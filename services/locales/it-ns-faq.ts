@@ -81,7 +81,7 @@ const translations: Record<string, string> = {
  'faq.questions.daily.q5': 'Come funziona il parcheggio ai valichi?',
  'faq.questions.daily.a5': 'Diversi P+R (Park & Ride) ai confini: Chiasso (gratuito), Stabio, Mendrisio. Parcheggi in città: CHF 15-25/giorno.',
  'faq.questions.daily.q6': 'Come funziona l\'abbonamento Arcobaleno per i frontalieri?',
- 'faq.questions.daily.a6': 'L\'abbonamento Arcobaleno è il titolo di trasporto integrato per il Ticino. Copre bus, treni regionali e funicolari. Zone da 1 a 8. Un frontaliere Como-Lugano usa tipicamente zone 3-4. Costo annuale: CHF 1.500-2.500 a seconda delle zone. Deducibile dall\'imposta alla fonte.',
+ 'faq.questions.daily.a6': 'L\'abbonamento Arcobaleno vale su tutti i mezzi della Comunità tariffale Arcobaleno in Ticino. Chi arriva dall\'Italia può usare la versione transfrontaliera, valida anche sui treni regionali Trenord. Tra Como e Lugano, via Chiasso, costa CHF 177 al mese o CHF 1.677 all\'anno; da Como a Chiasso o Mendrisio CHF 765 all\'anno (adulti, 2ª classe, listino valido dal 13.12.2026). In Ticino l\'abbonamento non è tra le spese che riducono l\'imposta alla fonte.',
  'faq.questions.daily.q7': 'Posso immatricolare l\'auto in Svizzera con il Permesso G?',
  'faq.questions.daily.a7': 'No, con il Permesso G devi usare un\'auto con targa italiana. Per veicoli aziendali con targa svizzera servono documenti specifici (modulo 15.20). L\'uso privato di un\'auto aziendale svizzera in Italia richiede l\'autorizzazione dell\'Agenzia delle Dogane.',
  'faq.questions.daily.q8': 'Quanto costa il carburante in Svizzera rispetto all\'Italia?',

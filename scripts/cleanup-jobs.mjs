@@ -23,7 +23,7 @@ import {
   DEFAULT_TIMEOUT_MS,
 } from './lib/validate-job-url.mjs';
 import { hardenJobLocaleFields, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
-import { classifyRetranslation } from './lib/translation-incomplete.mjs';
+import { classifyRetranslationInParallel } from './lib/retranslation-classify-pool.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { sliceSlugFieldsChanged } from './lib/slice-slug-fields-changed.mjs';
@@ -164,6 +164,23 @@ function logHeartbeatlessAge(counts) {
 
 function readJson(filePath) {
   return readJsonFile(filePath);
+}
+
+/**
+ * Write the dataset once and copy the bytes to its public twin. Serializing
+ * 34k records takes seconds per pass and both files hold the same text. The
+ * copy lands through temp + rename, like every other write of this file.
+ */
+function writeDataset(jobs) {
+  writeJson(DATA_JOBS_PATH, jobs);
+  const tmp = `${PUBLIC_JOBS_PATH}.${process.pid}.copy.tmp`;
+  try {
+    fs.copyFileSync(DATA_JOBS_PATH, tmp);
+    fs.renameSync(tmp, PUBLIC_JOBS_PATH);
+  } catch (error) {
+    fs.rmSync(tmp, { force: true });
+    throw error;
+  }
 }
 
 function dedupProofJob(job) {
@@ -867,13 +884,15 @@ async function main() {
   // This prevents deploy failures from the validate-jobs-quality gate.
   // tests/job-locale-slot-gate-contract.test.ts binds step 0 + 0b to the
   // blocking predicate of validate:translation-completeness.
+  // The padded records are written by whichever exit path ends the run: the
+  // final write already contains them, and writing here too would serialize the
+  // whole dataset twice more for bytes nobody reads.
+  let descriptionsPending = false;
   {
     const { jobs: repairedJobs, enriched } = repairShortDescriptions(dataJobs);
     dataJobs = repairedJobs;
     if (enriched > 0) {
-      writeJson(DATA_JOBS_PATH, dataJobs);
-      // Keep public copy in sync without reading either large file back into a string.
-      writeJson(PUBLIC_JOBS_PATH, dataJobs);
+      descriptionsPending = true;
       console.log(`📝 Description enrichment: padded ${enriched} short/garbage descriptions above ${MIN_REPAIRED_DESCRIPTION_CHARS} chars.`);
     }
   }
@@ -895,6 +914,7 @@ async function main() {
     console.log(`🎯 Housekeeping scoped to company selector: ${HOUSEKEEPING_SCOPE}`);
     console.log(`   Scoped jobs: ${scopedJobs.length} | Untouched jobs: ${untouchedJobs.length}`);
     if (scopedJobs.length === 0) {
+      if (descriptionsPending) writeDataset(dataJobs);
       console.log('ℹ️  Nessun job corrisponde allo scope richiesto — skip housekeeping scoped');
       return;
     }
@@ -1068,8 +1088,9 @@ async function main() {
 
   if (removed.length === 0) {
     if (routeClaimsChangedJobs || retiredActiveCount > 0) {
-      writeJson(DATA_JOBS_PATH, kept);
-      writeJson(PUBLIC_JOBS_PATH, kept);
+      writeDataset(kept);
+    } else if (descriptionsPending) {
+      writeDataset(dataJobs);
     }
     // A clean run must still persist repairs to the existing aggregate archive.
     // Otherwise legacy malformed entries survive indefinitely until a removal
@@ -1103,11 +1124,12 @@ async function main() {
   }
 
   const finalJobs = HOUSEKEEPING_SCOPE ? [...untouchedJobs, ...kept] : kept;
-  for (const job of kept) classifyRetranslation(job);
+  const classifyStartedAt = performance.now();
+  const { workers } = await classifyRetranslationInParallel(kept);
+  console.log(`🏷️  Retranslation state: ${kept.length} jobs classified in ${((performance.now() - classifyStartedAt) / 1000).toFixed(1)} s (${workers} thread(s)).`);
   localeReportJobs = finalJobs;
 
-  writeJson(DATA_JOBS_PATH, finalJobs);
-  writeJson(PUBLIC_JOBS_PATH, finalJobs);
+  writeDataset(finalJobs);
   updateMeta(finalJobs.length);
   writeCrossCrawlerDedupProofFile(dedupProofEntries, {
     candidatePath: DATA_JOBS_PATH,

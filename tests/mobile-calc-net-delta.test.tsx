@@ -123,6 +123,23 @@ describe('MobileCalcLayout net delta badge', () => {
   });
 });
 
+describe('MobileCalcLayout distance zone', () => {
+  it.each(['NEW', 'OLD'])('offers the 20 km choice to %s frontier workers', (frontierWorkerType) => {
+    const setInputs = vi.fn();
+    render(
+      <MobileCalcLayout
+        inputs={{ ...baseInputs, frontierWorkerType } as any}
+        setInputs={setInputs}
+        onCalculate={vi.fn()}
+        result={buildResult(5000, 4700)}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Oltre 20km' }));
+    expect(setInputs).toHaveBeenCalled();
+  });
+});
+
 describe('MobileCalcLayout analysis gate', () => {
   it('keeps the gate usable when localStorage reads and writes are blocked', () => {
     const realStorage = window.localStorage;

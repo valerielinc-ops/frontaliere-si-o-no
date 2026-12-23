@@ -177,19 +177,21 @@ describe('incremental manifest input contract', () => {
     const legacyStart = source.indexOf('const legacyTIReuseInput');
     const legacyEnd = source.indexOf('const legacyTIReuse =', legacyStart);
     const crossInputStart = source.indexOf('const crossLocaleActiveReuseInput');
-    const crossHashStart = source.lastIndexOf('const baseInputHash = incrementalManifests?.get(baseLocale)?.getHash(', crossInputStart);
     const crossEnd = source.indexOf('const crossLocaleActiveReuse =', crossInputStart);
 
     expect(source.slice(previousStart, previousEnd)).not.toContain('previousSlugsByLocale');
     expect(source.slice(legacyStart, legacyEnd)).not.toContain('previousSlugsByLocale');
     expect(source.slice(crossInputStart, crossEnd)).not.toContain('previousSlugsByLocale');
     expect(source.slice(crossInputStart, crossEnd)).not.toContain('slugPerLocale');
-    expect(source.slice(previousStart, previousEnd)).toContain('sourceInputHash: canonicalReuseHash');
-    expect(source).toContain('sourceInputHash: activeJobReuseHash');
-    expect(source.slice(crossHashStart, crossInputStart)).toContain('const baseInputHash = incrementalManifests?.get(baseLocale)?.getHash(');
-    expect(source.slice(crossInputStart, crossEnd)).toContain('sourceInputHash: baseInputHash');
-    expect(source.slice(crossHashStart, crossInputStart)).not.toContain('getReuseHash(');
-    expect(source).toContain('rewriteActiveBridgeHtmlWithChange(bridgeHtml, cachedHtml)');
+    // Aliases copied from a page on disk key on those bytes. The active reuse
+    // hash leaves out the article feed, which the copied page still prints.
+    expect(source.slice(previousStart, previousEnd)).toContain('sourceInputHash: canonicalHtmlDigest()');
+    expect(source.slice(crossInputStart, crossEnd)).toContain('sourceInputHash: baseHtmlDigest()');
+    expect(source).toContain('canonicalSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml)');
+    expect(source).toContain('baseSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml)');
+    expect(source.match(/sourceInputHash: activeSourceDigest\(\)/g)).toHaveLength(2);
+    expect(source).toContain('activeHtmlDigest ??= jobsSeoSourceHtmlDigest(html)');
+    expect(source).not.toContain('activeJobReuseHash');
   });
 
   it('keeps active reuse stable for crawledAt while the publish hash changes', () => {
@@ -271,12 +273,11 @@ describe('incremental manifest input contract', () => {
     expect(reuseStart).toBeGreaterThan(inputStart);
     const inputSource = source.slice(inputStart, reuseStart);
 
-    // The renderer receives records and renders their locale slug/title. Passing
-    // only stable ids would turn that dependency into { slug: '', digest: null }.
-    expect(inputSource).toContain(
-      'sameCompanyActiveJobs.length > 0 ? sameCompanyActiveJobs : selectRecentJobs(slug, slug, jobCanton)',
-    );
-    expect(inputSource).not.toContain('.map((relatedJob: any) => stableJobId(relatedJob))');
+    // The page prints the same string the input digests: candidate records
+    // would hide the links dropped at render time.
+    expect(inputSource).toContain('relatedJobsHtml: expiredRelatedJobs.html,');
+    expect(source.match(/staticBodyParts\.push\(expiredRelatedJobs\.html\)/g)).toHaveLength(2);
+    expect(source.match(/renderExpiredRelatedJobsHtml<any>\(/g)).toHaveLength(1);
 
     const expiredJob = { id: 'expired-job-1', slug: 'expired-role' };
     const relatedBefore = {
@@ -313,7 +314,7 @@ describe('incremental manifest input contract', () => {
   });
 
   it('bumps the digest contract when the reuse input shape changes', () => {
-    expect(JOB_DIGEST_ALGORITHM_VERSION).toBe('job-digest@10');
+    expect(JOB_DIGEST_ALGORITHM_VERSION).toBe('job-digest@11');
   });
 
   it('changes the cross-locale hash when the rendered datePosted changes', () => {

@@ -77,7 +77,7 @@ describe('isolated SumUp sandbox payment test flow', () => {
     expect(created.body).toEqual(expect.objectContaining({
       ok: true,
       checkoutId: 'sandbox_checkout_1',
-      amountCents: 299,
+      amountCents: 399,
       currency: 'EUR',
     }));
     const testId = String(created.body.testId);
@@ -95,7 +95,7 @@ describe('isolated SumUp sandbox payment test flow', () => {
     mocks.retrieveCheckout.mockResolvedValue({
       id: 'sandbox_checkout_1',
       checkout_reference: `google-pay-test-${testId}`,
-      amount: 2.99,
+      amount: 3.99,
       currency: 'EUR',
       status: 'PAID',
       transactions: [{ id: 'sandbox_transaction_1' }],

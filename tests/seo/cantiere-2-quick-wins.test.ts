@@ -32,9 +32,9 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
   it('keeps jobboard metadata concise and free of fixed inventory claims', () => {
     const entry = entrySource('jobboard', 'glossario');
     const metadata = entry.slice(0, entry.indexOf('structuredData:'));
-    expect(entry).toContain("title: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno'");
+    expect(entry).toContain("title: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno'");
     expect(entry).toContain("description: 'Cerca offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto, confronta le posizioni e candidati direttamente alle aziende.'");
-    expect(entry).toContain("ogTitle: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno'");
+    expect(entry).toContain("ogTitle: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno'");
     expect(entry).toContain("ogDescription: 'Offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto e candidati direttamente alle aziende.'");
     expect(metadata).not.toContain('1500+');
     expect(metadata).not.toContain('100+ aziende');
@@ -43,8 +43,8 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
 
   it('puts the primary guide query first in the guide title', () => {
     const entry = entrySource('guide', 'jobboard');
-    expect(entry).toContain("title: 'Guida frontaliere Svizzera 2026: permesso G, tasse e dogana'");
-    expect(entry).toContain("ogTitle: 'Guida frontaliere Svizzera 2026 — permesso G, tasse e dogana'");
+    expect(entry).toContain("title: 'Guida frontaliere Svizzera 2027: permesso G, tasse e dogana'");
+    expect(entry).toContain("ogTitle: 'Guida frontaliere Svizzera 2027 — permesso G, tasse e dogana'");
   });
 
   it('keeps every curated guide sibling inside the shared SERP budgets', () => {
@@ -148,9 +148,9 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
 
   it('describes the border map without an unverified crossing count', () => {
     const entry = entrySource("'border-map'", 'jobboard');
-    expect(entry).toContain("title: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live'");
+    expect(entry).toContain("title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live'");
     expect(entry).toContain("description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, tempi di attesa live, webcam e comuni italiani entro 20 km.'");
-    expect(entry).toContain("ogTitle: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live'");
+    expect(entry).toContain("ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live'");
     expect(entry).toContain("ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, tempi live, webcam e comuni di frontiera.'");
     expect(entry).not.toMatch(/title: '[^']*9 Valichi/);
     expect(entry).not.toMatch(/description: '[^']*9 valichi/);

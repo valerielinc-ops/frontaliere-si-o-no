@@ -8,8 +8,8 @@ import {
 import { ASSISTED_APPLICATION_EVENT_NAMES } from '../services/assistedApplicationExperiment';
 
 describe('price experiment v2 (two ways to pay)', () => {
-  it('uses a new experiment id, so v1 and v2 reports never mix', () => {
-    expect(ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID).toBe('assisted-application-price-v2');
+  it('uses a new experiment id, so the reports of two different offers never mix', () => {
+    expect(ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID).toBe('assisted-application-price-v3');
   });
 
   it('counts the choice shown, the option picked and the order confirmed per arm', () => {

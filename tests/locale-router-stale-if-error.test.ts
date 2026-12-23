@@ -44,9 +44,12 @@ afterEach(() => {
   delete (globalThis as unknown as { caches?: unknown }).caches;
 });
 
+/** The synthetic key the Worker keeps the last-good copy under. */
+const lastGoodUrl = (url: string) => url.replace(APEX, `${APEX}/__last-good`);
+
 function seedCache(url: string, body: string): void {
   cacheStore.set(
-    url,
+    lastGoodUrl(url),
     new Response(body, { status: 200, headers: { 'Cache-Control': 'public, max-age=300, s-maxage=86400' } }),
   );
 }

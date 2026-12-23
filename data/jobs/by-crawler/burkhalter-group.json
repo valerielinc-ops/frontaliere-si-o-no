@@ -1,7 +1,7 @@
 {
   "crawlerKey": "burkhalter-group",
-  "assembledAt": "2026-12-22T21:11:49.228Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T09:12:40.416Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "title": "Elektroinstallateur im Service (80 - 100%)",
@@ -47,7 +47,7 @@
         "de": "elektroinstallateur-im-service-80-100-elektro-arber-ag-kreuzlingen",
         "fr": "elektroinstallateur-im-service-80-100-elektro-arber-ag-kreuzlingen"
       },
-      "crawledAt": "2026-12-22T21:09:53.743Z",
+      "crawledAt": "2026-12-23T09:10:30.605Z",
       "coordinates": [
         47.6427089,
         9.1843834
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:09:53.743Z",
+      "validThrough": "2027-03-18T09:10:30.605Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.373Z"
     },
@@ -136,7 +136,7 @@
         "de": "servicemonteur-in-100-elektrotechnik-ag-eagb-basel",
         "fr": "technicien-technicienne-de-maintenance-100-elektrotechnik-ag-eagb-basel"
       },
-      "crawledAt": "2026-12-22T21:09:53.747Z",
+      "crawledAt": "2026-12-23T09:10:30.611Z",
       "coordinates": [
         47.5458233,
         7.5846756
@@ -157,7 +157,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:09:53.747Z",
+      "validThrough": "2027-03-15T09:10:30.611Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:00:05.390Z",
       "previousSlugsByLocale": {
@@ -179,7 +179,8 @@
       "previousSlugs": [
         "servicemonteur-in-100-elektrotechnik-ag-eagb-basel",
         "tecnico-a-di-assistenza-100-elektrotechnik-ag-eagb-basel"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Servicemonteur/in (80 - 100%)",
@@ -225,7 +226,7 @@
         "de": "servicemonteur-in-80-100-derungs-ag-flims-waldhaus",
         "fr": "technicien-ne-de-service-80-100-derungs-ag-flims-waldhaus"
       },
-      "crawledAt": "2026-12-22T21:09:53.749Z",
+      "crawledAt": "2026-12-23T09:10:30.613Z",
       "coordinates": [
         46.8312781,
         9.2849776
@@ -246,7 +247,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:09:53.749Z",
+      "validThrough": "2027-03-08T09:10:30.613Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:18.130Z",
       "previousSlugsByLocale": {
@@ -314,7 +315,7 @@
         "de": "projektleiter-in-sanitartechnik-100-demuth-ag-baden-dattwil",
         "fr": "chef-de-projet-sanitartechnik-100-demuth-ag-baden-dattwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.754Z",
+      "crawledAt": "2026-12-23T09:10:30.617Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -335,7 +336,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:09:53.754Z",
+      "validThrough": "2027-03-01T09:10:30.617Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-02T21:33:53.569Z",
       "previousSlugsByLocale": {
@@ -403,7 +404,7 @@
         "de": "bauspengler-in-efz-100-strassle-gebaudetechnik-ag-amriswil",
         "fr": "ferblantier-ere-cfc-100-strassle-gebaudetechnik-ag-amriswil"
       },
-      "crawledAt": "2026-12-22T21:09:53.756Z",
+      "crawledAt": "2026-12-23T09:10:30.619Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -424,7 +425,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:09:53.756Z",
+      "validThrough": "2027-02-24T09:10:30.619Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T09:33:12.632Z",
       "previousSlugsByLocale": {
@@ -493,7 +494,7 @@
         "de": "servicetechniker-in-sanitar-100-scherrer-gebaudetechnik-ag-schaffhausen",
         "fr": "technicien-ne-de-service-sanitaire-100-scherrer-gebaudetechnik-ag-schaffhausen"
       },
-      "crawledAt": "2026-12-22T21:09:53.761Z",
+      "crawledAt": "2026-12-23T09:10:30.626Z",
       "coordinates": [
         47.6920089,
         8.6238034
@@ -536,7 +537,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T21:09:53.761Z",
+      "validThrough": "2027-02-16T09:10:30.626Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-18T21:40:31.605Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-sanitaer-895"
@@ -585,7 +586,7 @@
         "de": "kopf-fahren-von-projekten-in-elektroinstallationen-100-sedelec-sa-succursale-de-la-cote-carouge",
         "fr": "chef-fe-de-projets-en-installations-electriques-100-sedelec-sa-succursale-de-la-cote-carouge"
       },
-      "crawledAt": "2026-12-22T21:09:53.763Z",
+      "crawledAt": "2026-12-23T09:10:30.628Z",
       "coordinates": [
         46.3939445,
         6.2296183
@@ -607,7 +608,7 @@
       },
       "firstSeenAt": "2026-10-30T21:29:05.984Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:09:53.763Z",
+      "validThrough": "2027-01-28T09:10:30.628Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -676,7 +677,7 @@
         "de": "monteur-luftung-quereinsteiger-100-m-kunz-ag-klosters-klosters-dorf",
         "fr": "installation-ventilation-entree-croisee-100-m-kunz-ag-klosters-klosters-dorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.765Z",
+      "crawledAt": "2026-12-23T09:10:30.631Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -698,7 +699,7 @@
       },
       "firstSeenAt": "2026-10-30T09:24:34.482Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:09:53.765Z",
+      "validThrough": "2027-01-28T09:10:30.631Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -766,7 +767,7 @@
         "de": "hilfsmitarbeiter-in-anlagebau-luftung-80-100-elsener-klima-ag-adliswil",
         "fr": "nettoyeur-euse-de-systemes-de-ventilation-80-100-elsener-klima-ag-adliswil"
       },
-      "crawledAt": "2026-12-22T21:09:53.770Z",
+      "crawledAt": "2026-12-23T09:10:30.633Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -788,7 +789,7 @@
       },
       "firstSeenAt": "2026-10-29T21:50:46.437Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:09:53.770Z",
+      "validThrough": "2027-01-27T09:10:30.633Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -861,7 +862,7 @@
         "de": "kaltetechniker-in-klima-luftung-80-100-elsener-klima-ag-adliswil",
         "fr": "technicien-ne-frigoriste-en-climatisation-ventilation-80-100-elsener-klima-ag-adliswil"
       },
-      "crawledAt": "2026-12-22T21:09:53.772Z",
+      "crawledAt": "2026-12-23T09:10:30.636Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -883,7 +884,7 @@
       },
       "firstSeenAt": "2026-10-29T21:50:46.438Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:09:53.772Z",
+      "validThrough": "2027-01-27T09:10:30.636Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -951,7 +952,7 @@
         "de": "servicetechniker-in-heizung-sanitar-100-botschi-ag-feuer-luft-wasser-mauren",
         "fr": "technicien-ne-de-service-chauffage-sanitaire-100-botschi-ag-feuer-luft-wasser-mauren"
       },
-      "crawledAt": "2026-12-22T21:09:53.774Z",
+      "crawledAt": "2026-12-23T09:10:30.638Z",
       "coordinates": [
         47.5646191,
         9.150227
@@ -995,7 +996,7 @@
       },
       "firstSeenAt": "2026-10-19T09:24:25.606Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.774Z",
+      "validThrough": "2027-01-22T09:10:30.638Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-heizung-sanitaer-1747"
     },
@@ -1043,7 +1044,7 @@
         "de": "spengler-in-80-100-banz-ag-ebikon",
         "fr": "ferblantier-ere-80-100-banz-ag-ebikon"
       },
-      "crawledAt": "2026-12-22T21:09:53.776Z",
+      "crawledAt": "2026-12-23T09:10:30.640Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -1065,7 +1066,7 @@
       },
       "firstSeenAt": "2026-10-07T21:26:55.297Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.776Z",
+      "validThrough": "2027-01-22T09:10:30.640Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1133,7 +1134,7 @@
         "de": "abdichter-in-80-100-banz-ag-ebikon",
         "fr": "etancheur-euse-80-100-banz-ag-ebikon"
       },
-      "crawledAt": "2026-12-22T21:09:53.777Z",
+      "crawledAt": "2026-12-23T09:10:30.641Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -1155,7 +1156,7 @@
       },
       "firstSeenAt": "2026-10-07T21:26:55.298Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.777Z",
+      "validThrough": "2027-01-22T09:10:30.641Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1219,7 +1220,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-saas-znl-der-tz-stromag-saas-fee",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-elektro-saas-znl-der-tz-stromag-saas-fee"
       },
-      "crawledAt": "2026-12-22T21:09:53.779Z",
+      "crawledAt": "2026-12-23T09:10:30.643Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -1279,7 +1280,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.779Z",
+      "validThrough": "2027-01-22T09:10:30.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1322,7 +1323,7 @@
         "de": "spenglermeister-in-spenglerpolier-in-80-100-banz-ag-ebikon",
         "fr": "maitre-fer-ferrier-contremaitre-80-100-banz-ag-ebikon"
       },
-      "crawledAt": "2026-12-22T21:09:53.783Z",
+      "crawledAt": "2026-12-23T09:10:30.645Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -1349,7 +1350,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.783Z",
+      "validThrough": "2027-01-22T09:10:30.645Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1412,7 +1413,7 @@
         "de": "projektleiter-in-service-unterhalt-100-k-schweizer-ag-allschwil",
         "fr": "chef-de-projet-service-unterhalt-100-k-schweizer-ag-allschwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.785Z",
+      "crawledAt": "2026-12-23T09:10:30.647Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -1439,7 +1440,7 @@
       "datePosted": "2026-08-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.785Z",
+      "validThrough": "2027-01-22T09:10:30.647Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1460,7 +1461,8 @@
       "previousSlugs": [
         "projektleiter-in-service-unterhalt-100-k-schweizer-ag-allschwil",
         "responsabile-di-progetto-service-unterhalt-100-k-schweizer-ag-allschwil"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Servicetechniker/in Elektro (80 - 100%)",
@@ -1502,7 +1504,7 @@
         "de": "servicetechniker-in-elektro-80-100-burkhalter-technics-ag-zurich",
         "fr": "technicien-de-service-in-electric-80-100-burkhalter-technics-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:53.792Z",
+      "crawledAt": "2026-12-23T09:10:30.649Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -1529,7 +1531,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.792Z",
+      "validThrough": "2027-01-22T09:10:30.649Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1592,7 +1594,7 @@
         "de": "bauleitende-r-sanitarinstallateur-in-efz-100-strassle-installationen-ag-amriswil",
         "fr": "directeur-de-la-construction-installateur-de-plomberie-dans-efz-100-strassle-installationen-ag-amriswil"
       },
-      "crawledAt": "2026-12-22T21:09:53.793Z",
+      "crawledAt": "2026-12-23T09:10:30.654Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -1644,7 +1646,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.793Z",
+      "validThrough": "2027-01-22T09:10:30.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1687,7 +1689,7 @@
         "de": "heizungsinstallateur-in-efz-100-strassle-installationen-ag-amriswil",
         "fr": "installation-de-chauffage-dans-efz-100-strassle-installationen-ag-amriswil"
       },
-      "crawledAt": "2026-12-22T21:09:53.799Z",
+      "crawledAt": "2026-12-23T09:10:30.656Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -1741,7 +1743,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.799Z",
+      "validThrough": "2027-01-22T09:10:30.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1784,7 +1786,7 @@
         "de": "bauleitende-r-heizungsinstallateur-in-100-hans-ziegler-ag-hauptsitz-lachen",
         "fr": "directeur-de-construction-installateur-de-chauffage-100-hans-ziegler-ag-hauptsitz-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:53.801Z",
+      "crawledAt": "2026-12-23T09:10:30.658Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -1811,7 +1813,7 @@
       "datePosted": "2026-08-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.801Z",
+      "validThrough": "2027-01-22T09:10:30.658Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1874,7 +1876,7 @@
         "de": "elektro-sicherheitsberater-in-80-100-k-schweizer-ag-allschwil",
         "fr": "consultant-en-securite-electrique-80-100-k-schweizer-ag-allschwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.803Z",
+      "crawledAt": "2026-12-23T09:10:30.660Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -1901,7 +1903,7 @@
       "datePosted": "2026-07-31",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.803Z",
+      "validThrough": "2027-01-22T09:10:30.660Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -1968,7 +1970,7 @@
         "de": "elektroinstallateur-in-mit-flair-fur-it-und-telematik-100-triulzi-ag-st-moritz",
         "fr": "installateur-trice-electricien-ne-mit-flair-fur-it-und-telematique-100-triulzi-ag-st-moritz"
       },
-      "crawledAt": "2026-12-22T21:09:53.805Z",
+      "crawledAt": "2026-12-23T09:10:30.662Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -1978,6 +1980,7 @@
         "it": [
           "teamleiter-in-fotovoltaik-100-elektro-hunziker-ag-gwatt-201838a1d9",
           "teamleiter-in-fotovoltaik-100-elektro-hunziker-ag-gwatt",
+          "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-gwatt-bf4ff538d5",
           "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz"
         ],
         "en": [
@@ -2018,7 +2021,7 @@
       },
       "firstSeenAt": "2026-09-28T03:38:03.399Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.805Z",
+      "validThrough": "2027-01-22T09:10:30.662Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9"
     },
@@ -2062,7 +2065,7 @@
         "de": "standortleiter-100-grichting-valterio-electro-sa-martigny",
         "fr": "chef-fe-de-chantier-100-grichting-valterio-electro-sa-martigny"
       },
-      "crawledAt": "2026-12-22T21:09:53.806Z",
+      "crawledAt": "2026-12-23T09:10:30.664Z",
       "coordinates": [
         46.1078651,
         7.0997695
@@ -2121,7 +2124,7 @@
       "datePosted": "2026-07-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.806Z",
+      "validThrough": "2027-01-22T09:10:30.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2164,7 +2167,7 @@
         "de": "projektleiter-in-gebaudeautomation-saia-80-100-burkhalter-technics-ag-zurich",
         "fr": "chef-de-projet-gebaudeautomation-saia-80-100-burkhalter-technics-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:53.808Z",
+      "crawledAt": "2026-12-23T09:10:30.666Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -2191,7 +2194,7 @@
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.808Z",
+      "validThrough": "2027-01-22T09:10:30.666Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -2212,96 +2215,6 @@
       "previousSlugs": [
         "projektleiter-in-gebaudeautomation-saia-80-100-burkhalter-technics-ag-zurich",
         "responsabile-di-progetto-gebaudeautomation-saia-80-100-burkhalter-technics-ag-zurich"
-      ]
-    },
-    {
-      "title": "Techniker/in Gebäudeautomation/MSRL (100%)",
-      "slug": "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart",
-      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "company": "AZ systems AG",
-      "companyKey": "burkhalter-group",
-      "companyDomain": "burkhalter.ch",
-      "location": "Landquart",
-      "addressLocality": "Landquart",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Ingegneria & Tecnica",
-      "sector": "Impiantistica & Tecnologia Edilizia",
-      "source": "burkhalter-dedicated-crawler",
-      "sourceLang": "de",
-      "postedDate": "2026-07-01",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "description": "Wir sind ein Schweizer Unternehmen mit Kompetenzen in der Gebäudeautomation. Mit unserem Standort in Landquart und 8 Mitarbeitenden sind wir im ganzen Kanton Graubünden und in angrenzenden Gebieten tätig. Wir gehören zur Burkhalter Gruppe, der führenden Anbieterin von gewerkübergreifender Gebäudetechnik in der Schweiz und im Fürstentum Liechtenstein.\n\nBist du bereit für den nächsten Karriereschritt? Wir suchen eine/n Techniker/in Gebäudeautomation/MSRL (100%).\n\n## Deine Aufgaben\n\n- Die qualitäts-, termin- und kostengerechte Programmierung und Inbetriebnahme von Steuerungs- und Visualisierungs-Software für komplexe HLK-Anlagen und Raumautomation\n- Fachliche Unterstützung bei der Erarbeitung von Spezifikationen, Pflichtenheften, Schemata und Terminplänen\n- Optimierung, Wartung und Support bestehender Systeme\n- Optional bei entsprechender Erfahrung die komplette Projektleitung von der Planung bis zur Abnahme\n\n## Dein Profil\n\n- Mehrjährige Erfahrung in den Bereichen SPS-Programmierung, Gebäudetechnik, Gebäude- und Raumautomation mit KNX und Dali\n- Kenntnisse textbasierter Programmierung zum Beispiel C#, C++ oder ST\n- Praktische Erfahrung in der Bauausführung und Inbetriebnahme\n- gute Auffassungsgabe, analytisches Denken und Handeln\n- Planungs- und Organisationsgeschick, sowie Teamfähigkeit\n- Kommunikationsfähigkeit und Verantwortungsbewusstsein\n\n## Deine Vorteile\n\n- überdurchschnittliches Gehalt\n- flexible Arbeitszeiten\n- 5+ Wochen Urlaub\n- ein aufgestelltes und motiviertes Team\n- ein vielseitiges Aufgabengebiet\n- moderner Arbeitsplatz\n- mit Obst, Gemüse, Kaffee, Tee etc. gesund in den Tag starten\n\nBei Fragen kannst du dich an Corsin Alig, Geschäftsleiter, wenden (+41 81 533 10 10). Du willst Gebäude zum Leben erwecken? Dann sende deine Bewerbung an: bewerbung@az-systems.ch.",
-      "titleByLocale": {
-        "it": "Tecnico/a Building Automation/MSRL (100%)",
-        "en": "Technician/building automation/MSRL (100%)",
-        "de": "Techniker/in Gebäudeautomation/MSRL (100%)",
-        "fr": "Technicien/automatisme du bâtiment/MSRL (100 %)"
-      },
-      "descriptionByLocale": {
-        "it": "Siamo un'azienda svizzera con competenze nell'automazione degli edifici. Con la nostra posizione a Landquart e 8 dipendenti, siamo attivi in tutto il cantone di Grigioni e nelle aree adiacenti. Apparteniamo al Gruppo Burkhalter, il principale fornitore di tecnologie per l'edilizia di cross-trade in Svizzera e nel Principato del Liechtenstein.\n\nSei pronto per il prossimo passo di carriera? Siamo alla ricerca di un tecnico nell'automazione degli edifici / MSRL (100%).\n\n## I tuoi compiti\n\n- La qualità, il tempo e la programmazione dei costi e la messa in servizio di software di controllo e visualizzazione per sistemi HVAC complessi e automazione delle camere\n- Supporto tecnico per lo sviluppo di specifiche, specifiche, orari e orari\n- Ottimizzazione, manutenzione e supporto dei sistemi esistenti\n- Opzionalmente, con un'esperienza adeguata, la gestione completa del progetto dalla pianificazione all'accettazione\n\n## Il tuo profilo\n\n- Diversi anni di esperienza nelle aree di programmazione PLC, tecnologia di costruzione, automazione di edifici e ambienti con KNX e Dali\n- Conoscenza della programmazione basata sul testo per esempio C#, C++ o ST\n- Esperienza pratica nella costruzione e messa in servizio\n- Buona comprensione, pensiero analitico e azione\n- Pianificazione e capacità organizzative, così come competenze di lavoro di squadra\n- Capacità di comunicazione e responsabilità\n\n## I vantaggi\n\n- sopra lo stipendio medio\n- Ore lavorative flessibili\n- 5+ settimane di vacanza\n- Un team consolidato e motivato\n- Un'area versatile di responsabilità\n- Posti di lavoro moderni\n- Iniziare la giornata sana con frutta, verdura, caffè, tè ecc.\n\nSe hai domande, puoi contattare Corsin Alig, Managing Director (+41 81 533 10 10). Vuoi portare gli edifici in vita? Invia la tua richiesta a: bewerbung@az-systems.ch.",
-        "en": "We are a Swiss company with competences in building automation. With our location in Landquart and 8 employees, we are active throughout the canton of Graubünden and in adjacent areas. We belong to the Burkhalter Group, the leading provider of cross-trade building technology in Switzerland and the Principality of Liechtenstein.\n\nAre you ready for the next career step? We are looking for a technician in building automation / MSRL (100%).\n\n## Your tasks\n\n- The quality, time and cost-related programming and commissioning of control and visualization software for complex HVAC systems and room automation\n- Technical support for the development of specifications, specifications, schedules and schedules\n- Optimization, maintenance and support of existing systems\n- Optionally, with appropriate experience, the complete project management from planning to acceptance\n\n## Your profile\n\n- Several years of experience in the areas of PLC programming, building technology, building and room automation with KNX and Dali\n- Knowledge of text-based programming for example C#, C++ or ST\n- Practical experience in construction and commissioning\n- Good understanding, analytical thinking and action\n- Planning and organizational skills, as well as teamwork skills\n- Communication skills and responsibility\n\n## Your advantages\n\n- above average salary\n- Flexible working hours\n- 5+ weeks of vacation\n- An established and motivated team\n- A versatile area of responsibility\n- Modern workplace\n- Start your day healthy with fruits, vegetables, coffee, tea etc.\n\nIf you have any questions, you can contact Corsin Alig, Managing Director (+41 81 533 10 10). Want to bring buildings to life? Then send your application to: bewerbung@az-systems.ch.",
-        "de": "Wir sind ein Schweizer Unternehmen mit Kompetenzen in der Gebäudeautomation. Mit unserem Standort in Landquart und 8 Mitarbeitenden sind wir im ganzen Kanton Graubünden und in angrenzenden Gebieten tätig. Wir gehören zur Burkhalter Gruppe, der führenden Anbieterin von gewerkübergreifender Gebäudetechnik in der Schweiz und im Fürstentum Liechtenstein.\n\nBist du bereit für den nächsten Karriereschritt? Wir suchen eine/n Techniker/in Gebäudeautomation/MSRL (100%).\n\n## Deine Aufgaben\n\n- Die qualitäts-, termin- und kostengerechte Programmierung und Inbetriebnahme von Steuerungs- und Visualisierungs-Software für komplexe HLK-Anlagen und Raumautomation\n- Fachliche Unterstützung bei der Erarbeitung von Spezifikationen, Pflichtenheften, Schemata und Terminplänen\n- Optimierung, Wartung und Support bestehender Systeme\n- Optional bei entsprechender Erfahrung die komplette Projektleitung von der Planung bis zur Abnahme\n\n## Dein Profil\n\n- Mehrjährige Erfahrung in den Bereichen SPS-Programmierung, Gebäudetechnik, Gebäude- und Raumautomation mit KNX und Dali\n- Kenntnisse textbasierter Programmierung zum Beispiel C#, C++ oder ST\n- Praktische Erfahrung in der Bauausführung und Inbetriebnahme\n- gute Auffassungsgabe, analytisches Denken und Handeln\n- Planungs- und Organisationsgeschick, sowie Teamfähigkeit\n- Kommunikationsfähigkeit und Verantwortungsbewusstsein\n\n## Deine Vorteile\n\n- überdurchschnittliches Gehalt\n- flexible Arbeitszeiten\n- 5+ Wochen Urlaub\n- ein aufgestelltes und motiviertes Team\n- ein vielseitiges Aufgabengebiet\n- moderner Arbeitsplatz\n- mit Obst, Gemüse, Kaffee, Tee etc. gesund in den Tag starten\n\nBei Fragen kannst du dich an Corsin Alig, Geschäftsleiter, wenden (+41 81 533 10 10). Du willst Gebäude zum Leben erwecken? Dann sende deine Bewerbung an: bewerbung@az-systems.ch.",
-        "fr": "Nous sommes une entreprise suisse ayant des compétences en automatisation du bâtiment. Avec notre emplacement à Landquart et 8 employés, nous sommes actifs dans tout le canton des Grisons et dans les zones adjacentes. Nous appartenons au groupe Burkhalter, le premier fournisseur de technologie de construction cross-trade en Suisse et dans la Principauté de Liechtenstein.\n\nÊtes-vous prêt pour la prochaine étape de carrière ? Nous recherchons un technicien en automatisation des bâtiments / MTRL (100%).\n\n## Vos tâches\n\n- La qualité, le temps et les coûts liés à la programmation et la mise en service de logiciels de contrôle et de visualisation pour les systèmes CVC complexes et l'automatisation des locaux\n- Support technique pour l'élaboration de spécifications, spécifications, calendriers et calendriers\n- Optimisation, maintenance et soutien des systèmes existants\n- Optionnellement, avec une expérience appropriée, la gestion complète du projet, de la planification à l'acceptation\n\n## Votre profil\n\n- Plusieurs années d'expérience dans les domaines de la programmation PLC, de la technologie du bâtiment, de l'automatisation des bâtiments et des locaux avec KNX et Dali\n- Connaissance de la programmation textuelle par exemple C#, C++ ou ST\n- Expérience pratique en construction et mise en service\n- Bonne compréhension, réflexion analytique et action\n- Compétences en planification et en organisation, ainsi qu'en travail d'équipe\n- Compétences et responsabilité en matière de communication\n\n## Vos avantages\n\n- au-dessus du salaire moyen\n- Durée du travail flexible\n- 5+ semaines de vacances\n- Une équipe établie et motivée\n- Un domaine de responsabilité polyvalent\n- Milieu de travail moderne\n- Commencez votre journée saine avec des fruits, légumes, café, thé, etc.\n\nSi vous avez des questions, vous pouvez contacter Corsin Alig, Directeur Général (+41 81 533 10 10). Vous voulez donner vie aux bâtiments ? Puis envoyez votre demande à: bewerbung@az-systems.ch."
-      },
-      "slugByLocale": {
-        "it": "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart",
-        "en": "technician-building-automation-msrl-100-az-systems-ag-landquart",
-        "de": "techniker-in-gebaudeautomation-msrl-100-az-systems-ag-landquart",
-        "fr": "technicien-automatisme-du-batiment-msrl-100-az-systems-ag-landquart"
-      },
-      "crawledAt": "2026-12-22T21:09:53.810Z",
-      "coordinates": [
-        46.9669411,
-        9.5551841
-      ],
-      "id": "burkhalter-group-10ad737ccb06",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "firstSeenAt": "2026-09-02T23:20:41.508Z",
-      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "postalCode": "7302",
-      "streetAddress": "Bahnhofplatz 3b",
-      "datePosted": "2026-07-01",
-      "postingDateSource": "reported",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.810Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "en": [
-          "techniker-in-gebaudeautomation-msrl-100-az-systems-ag-landquart",
-          "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart"
-        ],
-        "de": [
-          "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart"
-        ],
-        "fr": [
-          "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart",
-          "techniker-in-gebaudeautomation-msrl-100-az-systems-ag-landquart"
-        ],
-        "it": [
-          "techniker-in-gebaudeautomation-msrl-100-az-systems-ag-landquart"
-        ]
-      },
-      "previousSlugs": [
-        "techniker-in-gebaudeautomation-msrl-100-az-systems-ag-landquart",
-        "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart"
       ]
     },
     {
@@ -2344,7 +2257,7 @@
         "de": "bauleitende-r-sanitarinstallateur-in-100-angele-ag-feuer-luft-wasser-bronschhofen-sg",
         "fr": "directeur-de-construction-installateur-sanitaire-100-angele-ag-feuer-luft-wasser-bronschhofen-sg"
       },
-      "crawledAt": "2026-12-22T21:09:53.817Z",
+      "crawledAt": "2026-12-23T09:10:30.673Z",
       "coordinates": [
         47.4691438,
         9.0315766
@@ -2371,7 +2284,7 @@
       "datePosted": "2026-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.817Z",
+      "validThrough": "2027-01-22T09:10:30.673Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -2434,7 +2347,7 @@
         "de": "elektroinstallateur-in-mit-flair-fur-it-und-telematik-100-triulzi-ag-st-moritz",
         "fr": "installateur-trice-electricien-ne-mit-flair-fur-it-und-telematique-100-triulzi-ag-st-moritz"
       },
-      "crawledAt": "2026-12-22T21:09:53.819Z",
+      "crawledAt": "2026-12-23T09:10:30.675Z",
       "coordinates": [
         46.489223,
         9.845449
@@ -2463,6 +2376,7 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-mit-flair-fur-it-und-telematik-100-triulzi-ag-st-moritz",
+          "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz-ebe23e3693",
           "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz"
         ],
         "en": [
@@ -2486,7 +2400,7 @@
         "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz-ebe23e3693"
       ],
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.819Z",
+      "validThrough": "2027-01-22T09:10:30.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2529,7 +2443,7 @@
         "de": "servicetechniker-in-kalte-80-100-kalte-3000-ag-landquart",
         "fr": "technicien-ne-de-service-kalte-80-100-kalte-3000-ag-landquart"
       },
-      "crawledAt": "2026-12-22T21:09:53.821Z",
+      "crawledAt": "2026-12-23T09:10:30.677Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -2578,7 +2492,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.821Z",
+      "validThrough": "2027-01-22T09:10:30.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2621,7 +2535,7 @@
         "de": "kaltesystem-monteur-in-fur-montage-80-100-kalte-3000-ag-landquart",
         "fr": "monteur-euse-de-systemes-frigorifiques-pour-le-montage-80-100-kalte-3000-ag-landquart"
       },
-      "crawledAt": "2026-12-22T21:09:53.822Z",
+      "crawledAt": "2026-12-23T09:10:30.679Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -2672,7 +2586,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.822Z",
+      "validThrough": "2027-01-22T09:10:30.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2719,7 +2633,7 @@
         "de": "projektleiter-sanitar-80-100-kreis-wasser-ag-st-gallen",
         "fr": "gestionnaire-de-projet-sanitaire-80-100-kreis-wasser-ag-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:53.830Z",
+      "crawledAt": "2026-12-23T09:10:30.687Z",
       "coordinates": [
         47.410293,
         9.3385108
@@ -2740,7 +2654,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.830Z",
+      "validThrough": "2027-01-22T09:10:30.687Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-19T21:43:30.715Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/projektleiter-sanitaer-1684",
@@ -2805,7 +2719,7 @@
         "de": "elektro-servicemonteur-in-100-elektro-bau-ag-filiale-lenzburg-lenzburg",
         "fr": "monstre-de-service-electrique-100-elektro-bau-ag-filiale-lenzburg-lenzburg"
       },
-      "crawledAt": "2026-12-22T21:09:53.831Z",
+      "crawledAt": "2026-12-23T09:10:30.689Z",
       "coordinates": [
         47.3935972,
         8.1643977
@@ -2856,8 +2770,9 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.831Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.689Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Elektro-Servicemonteur/in (100%)",
@@ -2899,7 +2814,7 @@
         "de": "elektro-servicemonteur-in-100-elektro-bau-ag-rothrist-rothrist",
         "fr": "monstre-de-service-electrique-100-elektro-bau-ag-rothrist-rothrist"
       },
-      "crawledAt": "2026-12-22T21:09:53.832Z",
+      "crawledAt": "2026-12-23T09:10:30.691Z",
       "coordinates": [
         47.3096077,
         7.8926763
@@ -2951,8 +2866,9 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.691Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Chef de chantier / Cheffe de chantier – Installations électriques (100%)",
@@ -2994,7 +2910,7 @@
         "de": "bauleiter-bauleiter-elektrische-anlagen-100-sedelec-yverdon-succursale-de-sedelec-sa-lausanne-yverdon-les-bains",
         "fr": "chef-de-chantier-cheffe-de-chantier-installations-electriques-100-sedelec-yverdon-succursale-de-sedelec-sa-lausanne-yver"
       },
-      "crawledAt": "2026-12-22T21:09:53.833Z",
+      "crawledAt": "2026-12-23T09:10:30.693Z",
       "coordinates": [
         46.7838193,
         6.6264028
@@ -3048,7 +2964,7 @@
       "datePosted": "2026-05-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.833Z",
+      "validThrough": "2027-01-22T09:10:30.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3091,7 +3007,7 @@
         "de": "cfc-vielseitiger-elektrischer-installer-installer-elektronik-vielseitig-100-sedelec-yverdon-succursale-de-sedelec-sa-lau",
         "fr": "installateur-electricite-cfc-polyvalent-installateur-electricite-polyvalent-100-sedelec-yverdon-succursale-de-sedelec-sa"
       },
-      "crawledAt": "2026-12-22T21:09:53.834Z",
+      "crawledAt": "2026-12-23T09:10:30.695Z",
       "coordinates": [
         46.7838193,
         6.6264028
@@ -3139,7 +3055,7 @@
       "datePosted": "2026-05-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.834Z",
+      "validThrough": "2027-01-22T09:10:30.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3182,7 +3098,7 @@
         "de": "bauleiter-bauleiter-elektrische-anlagen-100-sedelec-saignelegier-succursale-de-sedelec-sa-lausanne-saignelegier",
         "fr": "chef-de-chantier-cheffe-de-chantier-installations-electriques-100-sedelec-saignelegier-succursale-de-sedelec-sa-lausanne"
       },
-      "crawledAt": "2026-12-22T21:09:53.835Z",
+      "crawledAt": "2026-12-23T09:10:30.697Z",
       "coordinates": [
         47.2541809,
         7.002328
@@ -3233,7 +3149,7 @@
       "datePosted": "2026-05-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.835Z",
+      "validThrough": "2027-01-22T09:10:30.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3276,7 +3192,7 @@
         "de": "servicemonteur-in-heizung-und-sanitar-100-m-kunz-ag-klosters-klosters-dorf",
         "fr": "monteur-euse-de-service-chauffage-et-sanitaire-100-m-kunz-ag-klosters-klosters-dorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.837Z",
+      "crawledAt": "2026-12-23T09:10:30.698Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -3328,7 +3244,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.837Z",
+      "validThrough": "2027-01-22T09:10:30.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3371,7 +3287,7 @@
         "de": "bauleitende-r-sanitarinstallateur-in-100-m-kunz-ag-klosters-klosters-dorf",
         "fr": "chef-fe-de-chantier-installateur-trice-sanitaire-100-m-kunz-ag-klosters-klosters-dorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.838Z",
+      "crawledAt": "2026-12-23T09:10:30.700Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -3423,7 +3339,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.838Z",
+      "validThrough": "2027-01-22T09:10:30.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3466,7 +3382,7 @@
         "de": "bauleitende-r-heizungsinstallateur-in-100-m-kunz-ag-klosters-klosters-dorf",
         "fr": "chef-fe-de-chantier-installateur-trice-en-chauffage-100-m-kunz-ag-klosters-klosters-dorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.839Z",
+      "crawledAt": "2026-12-23T09:10:30.702Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -3518,7 +3434,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.839Z",
+      "validThrough": "2027-01-22T09:10:30.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3561,7 +3477,7 @@
         "de": "bauleitende-r-sanitarinstallateur-in-100-m-kunz-ag-davos-davos-platz",
         "fr": "chef-fe-de-chantier-installateur-trice-sanitaire-100-m-kunz-ag-davos-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.840Z",
+      "crawledAt": "2026-12-23T09:10:30.704Z",
       "coordinates": [
         46.7895975,
         9.8161975
@@ -3588,7 +3504,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.840Z",
+      "validThrough": "2027-01-22T09:10:30.704Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -3651,7 +3567,7 @@
         "de": "heizungsinstallation-in-100-m-kunz-ag-davos-davos-platz",
         "fr": "installateur-trice-en-chauffage-100-m-kunz-ag-davos-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.841Z",
+      "crawledAt": "2026-12-23T09:10:30.706Z",
       "coordinates": [
         46.7895975,
         9.8161975
@@ -3697,7 +3613,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.841Z",
+      "validThrough": "2027-01-22T09:10:30.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3740,7 +3656,7 @@
         "de": "sanitarinstallateur-in-100-m-kunz-ag-davos-davos-platz",
         "fr": "installateur-trice-sanitaire-100-m-kunz-ag-davos-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.842Z",
+      "crawledAt": "2026-12-23T09:10:30.707Z",
       "coordinates": [
         46.7895975,
         9.8161975
@@ -3772,7 +3688,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.842Z",
+      "validThrough": "2027-01-22T09:10:30.707Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -3831,7 +3747,7 @@
         "de": "bauleitende-r-heizungsinstallateur-in-100-m-kunz-ag-davos-davos-platz",
         "fr": "chef-fe-de-chantier-installateur-trice-en-chauffage-100-m-kunz-ag-davos-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.843Z",
+      "crawledAt": "2026-12-23T09:10:30.709Z",
       "coordinates": [
         46.7895975,
         9.8161975
@@ -3858,7 +3774,7 @@
       "datePosted": "2026-04-22",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.843Z",
+      "validThrough": "2027-01-22T09:10:30.709Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -3921,7 +3837,7 @@
         "de": "solarservicetechniker-in-1010-elektro-hunziker-ag-gwatt",
         "fr": "solarservicetechniker-in-100-elektro-hunziker-ag-gwatt"
       },
-      "crawledAt": "2026-12-22T21:09:53.844Z",
+      "crawledAt": "2026-12-23T09:10:30.711Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -3970,7 +3886,7 @@
       "datePosted": "2026-04-17",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.844Z",
+      "validThrough": "2027-01-22T09:10:30.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4013,7 +3929,7 @@
         "de": "servicetechniker-in-sanitar-100-halter-gebaudetechnik-ag-dubendorf",
         "fr": "technicien-ne-de-service-sanitar-100-halter-gebaudetechnik-ag-dubendorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.845Z",
+      "crawledAt": "2026-12-23T09:10:30.713Z",
       "coordinates": [
         47.3939007,
         8.6488896
@@ -4065,7 +3981,7 @@
       "datePosted": "2026-03-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.845Z",
+      "validThrough": "2027-01-22T09:10:30.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4108,7 +4024,7 @@
         "de": "servicetechniker-in-heizung-100-halter-gebaudetechnik-ag-dubendorf",
         "fr": "technicien-des-services-100-halter-gebaudetechnik-ag-dubendorf"
       },
-      "crawledAt": "2026-12-22T21:09:53.846Z",
+      "crawledAt": "2026-12-23T09:10:30.714Z",
       "coordinates": [
         47.3939007,
         8.6488896
@@ -4135,7 +4051,7 @@
       "datePosted": "2026-03-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.846Z",
+      "validThrough": "2027-01-22T09:10:30.714Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -4198,7 +4114,7 @@
         "de": "gebaudetechnikplaner-in-fachrichtung-sanitar-80-100-langle-staub-gmbh-st-gallen",
         "fr": "planificateur-technologique-du-batiment-dans-le-domaine-de-l-assainissement-80-100-langle-staub-gmbh-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:53.857Z",
+      "crawledAt": "2026-12-23T09:10:30.724Z",
       "coordinates": [
         47.4194317,
         9.3701496
@@ -4247,7 +4163,7 @@
       "datePosted": "2026-03-26",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.857Z",
+      "validThrough": "2027-01-22T09:10:30.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4290,7 +4206,7 @@
         "de": "projektleiter-in-gebaudetechnikplanung-sanitar-80-100-langle-staub-gmbh-st-gallen",
         "fr": "chef-de-projet-planification-des-installations-sanitaires-80-100-langle-staub-gmbh-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:53.867Z",
+      "crawledAt": "2026-12-23T09:10:30.733Z",
       "coordinates": [
         47.4194317,
         9.3701496
@@ -4317,7 +4233,7 @@
       "datePosted": "2026-03-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.867Z",
+      "validThrough": "2027-01-22T09:10:30.733Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -4380,7 +4296,7 @@
         "de": "projektleiter-in-elektrischen-anlagen-100-sedelec-sa-carouge",
         "fr": "chef-fe-de-projet-en-installations-electriques-100-sedelec-sa-carouge"
       },
-      "crawledAt": "2026-12-22T21:09:53.869Z",
+      "crawledAt": "2026-12-23T09:10:30.738Z",
       "coordinates": [
         46.1823163,
         6.1355117
@@ -4407,7 +4323,7 @@
       "datePosted": "2026-03-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.869Z",
+      "validThrough": "2027-01-22T09:10:30.738Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -4428,7 +4344,8 @@
       "previousSlugs": [
         "chef-fe-de-projet-en-installations-electriques-100-sedelec-sa-carouge",
         "capo-progetto-in-impianti-elettrici-100-sedelec-sa-carouge"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Sanitär- und/oder Heizungsinstallateur/in (100%)",
@@ -4470,7 +4387,7 @@
         "de": "sanitar-und-oder-heizungsinstallateur-in-100-caotec-sa-brusio",
         "fr": "installateur-trice-sanitaire-et-ou-chauffage-100-caotec-sa-brusio"
       },
-      "crawledAt": "2026-12-22T21:09:53.872Z",
+      "crawledAt": "2026-12-23T09:10:30.740Z",
       "coordinates": [
         46.2496614,
         10.1292791
@@ -4527,7 +4444,7 @@
       "datePosted": "2026-02-26",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.872Z",
+      "validThrough": "2027-01-22T09:10:30.740Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4570,7 +4487,7 @@
         "de": "sanitar-und-oder-heizungsinstallateur-in-100-caotec-sa-brusio",
         "fr": "installateur-trice-sanitaire-et-ou-de-chauffage-100-caotec-sa-brusio-ug0mol"
       },
-      "crawledAt": "2026-12-22T21:09:53.875Z",
+      "crawledAt": "2026-12-23T09:10:30.744Z",
       "coordinates": [
         46.2496614,
         10.1292791
@@ -4609,7 +4526,7 @@
       "datePosted": "2026-02-26",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.875Z",
+      "validThrough": "2027-01-22T09:10:30.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4652,7 +4569,7 @@
         "de": "elektroinstallateur-in-efz-100-triulzi-ag-znl-bergun-filisur-bergun-filisur",
         "fr": "installateur-trice-electricien-ne-efz-100-triulzi-ag-znl-bergun-filisur-bergun-filisur"
       },
-      "crawledAt": "2026-12-22T21:09:53.877Z",
+      "crawledAt": "2026-12-23T09:10:30.746Z",
       "coordinates": [
         46.6199306,
         9.784457
@@ -4704,7 +4621,7 @@
       "datePosted": "2026-02-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.877Z",
+      "validThrough": "2027-01-22T09:10:30.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4747,7 +4664,7 @@
         "de": "montage-elektriker-in-efz-80-100-rast-elektro-ag-kublis",
         "fr": "electricien-ne-de-montage-cfc-80-100-rast-elektro-ag-kublis"
       },
-      "crawledAt": "2026-12-22T21:09:53.879Z",
+      "crawledAt": "2026-12-23T09:10:30.748Z",
       "coordinates": [
         46.9150041,
         9.7611799
@@ -4799,7 +4716,7 @@
       "datePosted": "2026-02-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.879Z",
+      "validThrough": "2027-01-22T09:10:30.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4842,7 +4759,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-triulzi-ag-st-moritz",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-triulzi-ag-st-moritz"
       },
-      "crawledAt": "2026-12-22T21:09:53.881Z",
+      "crawledAt": "2026-12-23T09:10:30.750Z",
       "coordinates": [
         46.489223,
         9.845449
@@ -4874,7 +4791,7 @@
       "datePosted": "2026-01-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.881Z",
+      "validThrough": "2027-01-22T09:10:30.750Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -4891,7 +4808,8 @@
         "it": [
           "bauleitende-r-elektroinstallateur-in-100-triulzi-ag-st-moritz"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Projektleiter/in Gebäudetechnikplanung Heizung (80 - 100%)",
@@ -4933,7 +4851,7 @@
         "de": "projektleiter-in-gebaudetechnikplanung-heizung-80-100-enplan-znl-der-langle-staub-gmbh-herisau",
         "fr": "gestionnaire-de-projet-planification-de-l-ingenierie-des-batiments-chauffage-80-100-enplan-znl-der-langle-staub-gmbh-her"
       },
-      "crawledAt": "2026-12-22T21:09:53.883Z",
+      "crawledAt": "2026-12-23T09:10:30.752Z",
       "coordinates": [
         47.3856675,
         9.2812286
@@ -4984,7 +4902,7 @@
       "datePosted": "2026-01-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.883Z",
+      "validThrough": "2027-01-22T09:10:30.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5027,7 +4945,7 @@
         "de": "projektleiter-in-installationen-oder-junior-projektleiter-in-100-elektro-saas-znl-der-tz-stromag-saas-fee",
         "fr": "chef-de-projet-installationen-oder-junior-chef-de-projet-100-elektro-saas-znl-der-tz-stromag-saas-fee-xpbpmd"
       },
-      "crawledAt": "2026-12-22T21:09:53.885Z",
+      "crawledAt": "2026-12-23T09:10:30.754Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -5060,7 +4978,7 @@
       "datePosted": "2026-01-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.885Z",
+      "validThrough": "2027-01-22T09:10:30.754Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -5123,7 +5041,7 @@
         "de": "sanitarplaner-angehender-projektleiter-sanitar-m-w-100-kreis-wasser-ag-st-gallen",
         "fr": "planificateur-sanitaire-gestionnaire-de-projet-sanitaire-h-f-100-kreis-wasser-ag-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:53.895Z",
+      "crawledAt": "2026-12-23T09:10:30.762Z",
       "coordinates": [
         47.410293,
         9.3385108
@@ -5144,7 +5062,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.895Z",
+      "validThrough": "2027-01-22T09:10:30.762Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-17T09:50:14.854Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/sanitaerplaner-angehender-projektleiter-sanitaer-m-w-1550",
@@ -5209,7 +5127,7 @@
         "de": "elektroinstallateur-in-luftung-und-gebaudeautomation-80-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "installateur-trice-electricien-ne-luftung-und-gebaudeautomation-80-100-imwinkelried-luftung-und-klima-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:53.899Z",
+      "crawledAt": "2026-12-23T09:10:30.764Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -5260,7 +5178,7 @@
       "datePosted": "2025-11-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.899Z",
+      "validThrough": "2027-01-22T09:10:30.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5303,7 +5221,7 @@
         "de": "elektroinstallateur-im-service-80-100-elektro-arber-ag-kreuzlingen",
         "fr": "installation-electrique-en-service-80-100-elektro-arber-ag-kreuzlingen"
       },
-      "crawledAt": "2026-12-22T21:09:53.900Z",
+      "crawledAt": "2026-12-23T09:10:30.766Z",
       "coordinates": [
         47.6427089,
         9.1843834
@@ -5330,7 +5248,7 @@
       "datePosted": "2025-11-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.900Z",
+      "validThrough": "2027-01-22T09:10:30.766Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -5409,7 +5327,7 @@
         "de": "projektleiter-in-telematik-ict-100-elektro-arber-ag-kreuzlingen",
         "fr": "gestionnaire-de-projet-en-telematik-tic-100-elektro-arber-ag-kreuzlingen"
       },
-      "crawledAt": "2026-12-22T21:09:53.902Z",
+      "crawledAt": "2026-12-23T09:10:30.768Z",
       "coordinates": [
         47.6427089,
         9.1843834
@@ -5458,7 +5376,7 @@
       "datePosted": "2025-11-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.902Z",
+      "validThrough": "2027-01-22T09:10:30.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5501,7 +5419,7 @@
         "de": "projekleiter-in-gebaudeautomation-80-100-burkhalter-automation-ag-pratteln",
         "fr": "chef-de-projet-automation-batiments-80-100-burkhalter-automation-ag-pratteln"
       },
-      "crawledAt": "2026-12-22T21:09:53.904Z",
+      "crawledAt": "2026-12-23T09:10:30.770Z",
       "coordinates": [
         47.5208062,
         7.6743755
@@ -5528,7 +5446,7 @@
       "datePosted": "2025-10-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.904Z",
+      "validThrough": "2027-01-22T09:10:30.770Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -5591,7 +5509,7 @@
         "de": "sachbearbeiter-in-gebaudeautomation-80-100-burkhalter-automation-ag-pratteln",
         "fr": "responsable-de-l-automatisation-des-batiments-80-100-burkhalter-automation-ag-pratteln"
       },
-      "crawledAt": "2026-12-22T21:09:53.905Z",
+      "crawledAt": "2026-12-23T09:10:30.771Z",
       "coordinates": [
         47.5208062,
         7.6743755
@@ -5618,7 +5536,7 @@
       "datePosted": "2025-10-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.905Z",
+      "validThrough": "2027-01-22T09:10:30.771Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -5681,7 +5599,7 @@
         "de": "elektro-sicherheitsberater-in-80-100-k-schweizer-ag-filiale-riehen-riehen",
         "fr": "consultant-en-securite-electrique-80-100-k-schweizer-ag-filiale-riehen-riehen"
       },
-      "crawledAt": "2026-12-22T21:09:53.907Z",
+      "crawledAt": "2026-12-23T09:10:30.773Z",
       "coordinates": [
         47.5852794,
         7.6499215
@@ -5708,7 +5626,7 @@
       "datePosted": "2025-10-17",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.907Z",
+      "validThrough": "2027-01-22T09:10:30.773Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -5771,7 +5689,7 @@
         "de": "projektleiter-in-heizungssanierungen-80-100-willi-gebaudetechnik-ag-chur",
         "fr": "chef-de-projet-heizungssanierungen-80-100-willi-gebaudetechnik-ag-chur"
       },
-      "crawledAt": "2026-12-22T21:09:53.909Z",
+      "crawledAt": "2026-12-23T09:10:30.775Z",
       "coordinates": [
         46.8581986,
         9.5080121
@@ -5821,7 +5739,7 @@
       "datePosted": "2025-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.909Z",
+      "validThrough": "2027-01-22T09:10:30.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5864,7 +5782,7 @@
         "de": "dachdecker-in-1010-sada-ag-glattpark-opfikon",
         "fr": "dachdecker-in-100-sada-ag-glattpark-opfikon"
       },
-      "crawledAt": "2026-12-22T21:09:53.910Z",
+      "crawledAt": "2026-12-23T09:10:30.777Z",
       "coordinates": [
         47.4169105,
         8.5625234
@@ -5914,7 +5832,7 @@
       "datePosted": "2025-09-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.910Z",
+      "validThrough": "2027-01-22T09:10:30.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5957,7 +5875,7 @@
         "de": "sanitarinstallateur-in-80-100-sprecher-ag-davos-glaris",
         "fr": "installateur-trice-sanitaire-80-100-sprecher-ag-davos-frauenkirch"
       },
-      "crawledAt": "2026-12-22T21:09:53.912Z",
+      "crawledAt": "2026-12-23T09:10:30.778Z",
       "coordinates": [
         46.7666214,
         9.7987071
@@ -6014,7 +5932,7 @@
       "datePosted": "2025-07-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.912Z",
+      "validThrough": "2027-01-22T09:10:30.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6057,7 +5975,7 @@
         "de": "projektleiter-in-heizungstechnik-100-gallati-ag-luzern",
         "fr": "chef-de-projet-heizungstechnik-100-gallati-ag-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:53.914Z",
+      "crawledAt": "2026-12-23T09:10:30.780Z",
       "coordinates": [
         47.0490246,
         8.2699265
@@ -6106,7 +6024,7 @@
       "datePosted": "2025-07-29",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.914Z",
+      "validThrough": "2027-01-22T09:10:30.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6149,7 +6067,7 @@
         "de": "heizungsinstallation-in-100-demuth-ag-baden-dattwil",
         "fr": "installation-de-chauffage-100-demuth-ag-baden-dattwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.915Z",
+      "crawledAt": "2026-12-23T09:10:30.782Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -6190,7 +6108,7 @@
       "datePosted": "2025-07-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.915Z",
+      "validThrough": "2027-01-22T09:10:30.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6233,7 +6151,7 @@
         "de": "servicetechniker-in-heizung-sanitar-100-angele-ag-feuer-luft-wasser-bronschhofen-sg",
         "fr": "technicien-de-service-chauffage-hygiene-100-angele-ag-feuer-luft-wasser-bronschhofen-sg"
       },
-      "crawledAt": "2026-12-22T21:09:53.922Z",
+      "crawledAt": "2026-12-23T09:10:30.789Z",
       "coordinates": [
         47.4691438,
         9.0315766
@@ -6260,7 +6178,7 @@
       "datePosted": "2025-07-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.922Z",
+      "validThrough": "2027-01-22T09:10:30.789Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -6323,7 +6241,7 @@
         "de": "sanit-rinstallateur-in-100-angele-ag-feuer-luft-wasser-bronschhofen-sg",
         "fr": "installation-sanitaire-100-angele-ag-feuer-luft-wasser-bronschhofen-sg"
       },
-      "crawledAt": "2026-12-22T21:09:53.930Z",
+      "crawledAt": "2026-12-23T09:10:30.797Z",
       "coordinates": [
         47.4691438,
         9.0315766
@@ -6358,7 +6276,7 @@
       "datePosted": "2025-07-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.930Z",
+      "validThrough": "2027-01-22T09:10:30.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6401,7 +6319,7 @@
         "de": "monteur-automaticien-cfc-monteuse-automaticienne-cfc-80-100-c2b-electrotechnique-succursale-de-grichting-valterio-electr",
         "fr": "monteur-automaticien-cfc-monteuse-automaticienne-cfc-80-100-c2b-electrotechnique-succursale-de-grichting-valterio-electro-sa-martigny-kq26pw"
       },
-      "crawledAt": "2026-12-22T21:09:53.932Z",
+      "crawledAt": "2026-12-23T09:10:30.798Z",
       "coordinates": [
         46.1078893,
         7.0998918
@@ -6463,7 +6381,7 @@
       "datePosted": "2025-06-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.932Z",
+      "validThrough": "2027-01-22T09:10:30.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6506,7 +6424,7 @@
         "de": "elektroinstallateure-elektroinstallateurinnen-efz-100-grichting-valterio-electro-sa-martigny",
         "fr": "installateurs-electriciens-installatrices-electriciennes-cfc-100-grichting-valterio-electro-sa-martigny"
       },
-      "crawledAt": "2026-12-22T21:09:53.934Z",
+      "crawledAt": "2026-12-23T09:10:30.800Z",
       "coordinates": [
         46.1078651,
         7.0997695
@@ -6533,7 +6451,7 @@
       "datePosted": "2025-06-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.934Z",
+      "validThrough": "2027-01-22T09:10:30.800Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -6596,7 +6514,7 @@
         "de": "chef-fe-de-chantier-100-grichting-valterio-electro-sa-collombey",
         "fr": "chef-fe-de-chantier-100-grichting-valterio-electro-sa-collombey"
       },
-      "crawledAt": "2026-12-22T21:09:53.935Z",
+      "crawledAt": "2026-12-23T09:10:30.802Z",
       "coordinates": [
         46.2693588,
         6.9555405
@@ -6646,7 +6564,7 @@
       "datePosted": "2025-06-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.935Z",
+      "validThrough": "2027-01-22T09:10:30.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6689,7 +6607,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-80-100-burkhalter-technics-ag-zurich",
         "fr": "directeur-du-batiment-r-installateur-electrique-80-100-burkhalter-technics-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:53.937Z",
+      "crawledAt": "2026-12-23T09:10:30.804Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -6716,7 +6634,7 @@
       "datePosted": "2025-06-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.937Z",
+      "validThrough": "2027-01-22T09:10:30.804Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -6779,7 +6697,7 @@
         "de": "montage-elektriker-in-80-100-burkhalter-technics-ag-zurich",
         "fr": "montage-elektriker-in-80-100-burkhalter-technics-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:53.939Z",
+      "crawledAt": "2026-12-23T09:10:30.806Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -6806,7 +6724,7 @@
       "datePosted": "2025-06-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.939Z",
+      "validThrough": "2027-01-22T09:10:30.806Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -6868,7 +6786,7 @@
         "de": "sanitarinstallateur-in-80-100-ulrich-huber-ag-malans",
         "fr": "installateur-trice-sanitaire-80-100-ulrich-huber-ag-malans"
       },
-      "crawledAt": "2026-12-22T21:09:53.941Z",
+      "crawledAt": "2026-12-23T09:10:30.807Z",
       "coordinates": [
         46.9709598,
         9.5592226
@@ -6900,7 +6818,7 @@
       "datePosted": "2025-05-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.941Z",
+      "validThrough": "2027-01-22T09:10:30.807Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -6959,7 +6877,7 @@
         "de": "projektleiter-in-elektro-100-k-schweizer-ag-allschwil",
         "fr": "chef-de-projet-100-k-schweizer-ag-allschwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.943Z",
+      "crawledAt": "2026-12-23T09:10:30.809Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -6991,7 +6909,7 @@
       "datePosted": "2025-05-19",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.943Z",
+      "validThrough": "2027-01-22T09:10:30.809Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7050,7 +6968,7 @@
         "de": "elektro-und-fckw-installation-100-merinat-s-a-vevey",
         "fr": "installer-electricite-installer-electricite-cfc-100-merinat-s-a-vevey"
       },
-      "crawledAt": "2026-12-22T21:09:53.944Z",
+      "crawledAt": "2026-12-23T09:10:30.811Z",
       "coordinates": [
         46.4615857,
         6.842294
@@ -7085,7 +7003,7 @@
       "datePosted": "2025-05-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.944Z",
+      "validThrough": "2027-01-22T09:10:30.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7128,7 +7046,7 @@
         "de": "elektro-und-fckw-installation-100-merinat-s-a-succursale-de-lausanne-lausanne",
         "fr": "installer-electricite-installer-electricite-cfc-100-merinat-s-a-succursale-de-lausanne-lausanne"
       },
-      "crawledAt": "2026-12-22T21:09:53.947Z",
+      "crawledAt": "2026-12-23T09:10:30.813Z",
       "coordinates": [
         46.5432538,
         6.6239502
@@ -7163,7 +7081,7 @@
       "datePosted": "2025-05-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.947Z",
+      "validThrough": "2027-01-22T09:10:30.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7206,7 +7124,7 @@
         "de": "elektro-und-fckw-installation-100-merinat-s-a-succursale-d-attalens-attalens",
         "fr": "installer-electricite-installer-electricite-cfc-100-merinat-s-a-succursale-d-attalens-attalens"
       },
-      "crawledAt": "2026-12-22T21:09:53.948Z",
+      "crawledAt": "2026-12-23T09:10:30.815Z",
       "coordinates": [
         46.5084544,
         6.8486817
@@ -7241,7 +7159,7 @@
       "datePosted": "2025-05-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.948Z",
+      "validThrough": "2027-01-22T09:10:30.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7284,7 +7202,7 @@
         "de": "projektleiter-in-gebaudetechnik-hlks-60-100-mathieu-ingenieure-ag-visp",
         "fr": "chef-de-projet-gebaudetechnik-hlks-60-100-mathieu-ingenieure-ag-visp-a49qp1"
       },
-      "crawledAt": "2026-12-22T21:09:53.950Z",
+      "crawledAt": "2026-12-23T09:10:30.816Z",
       "coordinates": [
         46.29387391848841,
         7.892500949590563
@@ -7317,7 +7235,7 @@
       "datePosted": "2025-04-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.950Z",
+      "validThrough": "2027-01-22T09:10:30.816Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7376,7 +7294,7 @@
         "de": "unterhaltsfachmann-frau-servicetechniker-in-80-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "specialiste-maintenance-technicien-ne-de-service-80-100-imwinkelried-luftung-und-klima-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:53.952Z",
+      "crawledAt": "2026-12-23T09:10:30.818Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -7427,7 +7345,7 @@
       "datePosted": "2025-04-03",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.952Z",
+      "validThrough": "2027-01-22T09:10:30.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7470,7 +7388,7 @@
         "de": "gebaudetechnikplaner-in-hls-60-100-mathieu-ingenieure-ag-visp",
         "fr": "projeteur-euse-en-technique-du-batiment-cvc-60-100-mathieu-ingenieure-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:53.954Z",
+      "crawledAt": "2026-12-23T09:10:30.820Z",
       "coordinates": [
         46.29387391848841,
         7.892500949590563
@@ -7497,7 +7415,7 @@
       "datePosted": "2025-04-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.954Z",
+      "validThrough": "2027-01-22T09:10:30.820Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -7560,7 +7478,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-80-100-burkhalter-elektrotechnik-ag-schaffhausen",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-80-100-burkhalter-elektrotechnik-ag-schaffhausen"
       },
-      "crawledAt": "2026-12-22T21:09:53.955Z",
+      "crawledAt": "2026-12-23T09:10:30.821Z",
       "coordinates": [
         47.6920089,
         8.6238034
@@ -7587,7 +7505,7 @@
       "datePosted": "2025-02-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.955Z",
+      "validThrough": "2027-01-22T09:10:30.821Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7650,7 +7568,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-80-100-oberholzer-ag-uster",
         "fr": "directeur-du-batiment-r-installateur-electrique-80-100-oberholzer-ag-uster"
       },
-      "crawledAt": "2026-12-22T21:09:53.957Z",
+      "crawledAt": "2026-12-23T09:10:30.823Z",
       "coordinates": [
         47.35818,
         8.72893
@@ -7682,7 +7600,7 @@
       "datePosted": "2025-01-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.957Z",
+      "validThrough": "2027-01-22T09:10:30.823Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7741,7 +7659,7 @@
         "de": "elektro-servicemonteur-in-fur-unterhalts-und-kleinauftrage-80-100-oberholzer-ag-uster",
         "fr": "fournisseur-de-services-electriques-pour-l-entretien-et-les-petites-commandes-80-100-oberholzer-ag-uster"
       },
-      "crawledAt": "2026-12-22T21:09:53.958Z",
+      "crawledAt": "2026-12-23T09:10:30.824Z",
       "coordinates": [
         47.35818,
         8.72893
@@ -7778,7 +7696,7 @@
       "datePosted": "2025-01-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.958Z",
+      "validThrough": "2027-01-22T09:10:30.824Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7837,7 +7755,7 @@
         "de": "netzelektriker-mit-weiterentwicklungspotential-100-elektro-niklaus-ag-bischofszell",
         "fr": "electriciens-reseau-avec-un-potentiel-de-developpement-supplementaire-100-elektro-niklaus-ag-bischofszell"
       },
-      "crawledAt": "2026-12-22T21:09:53.961Z",
+      "crawledAt": "2026-12-23T09:10:30.826Z",
       "coordinates": [
         47.4964555,
         9.2411993
@@ -7864,7 +7782,7 @@
       "datePosted": "2024-12-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.961Z",
+      "validThrough": "2027-01-22T09:10:30.826Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -7931,7 +7849,7 @@
         "de": "projektleiter-in-bedachung-100-sada-ag-glattpark-opfikon",
         "fr": "chef-de-projet-bedachung-100-sada-ag-glattpark-opfikon"
       },
-      "crawledAt": "2026-12-22T21:09:53.962Z",
+      "crawledAt": "2026-12-23T09:10:30.829Z",
       "coordinates": [
         47.4169105,
         8.5625234
@@ -7952,7 +7870,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.962Z",
+      "validThrough": "2027-01-22T09:10:30.829Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-11T21:28:41.967Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/projektleiter-in-bedachung-754",
@@ -8018,7 +7936,7 @@
         "de": "montage-elektriker-in-efz-100-elektrohuus-von-allmen-ag-gstaad",
         "fr": "montage-elektriker-in-efz-100-elektrohuus-von-allmen-ag-gstaad"
       },
-      "crawledAt": "2026-12-22T21:09:53.964Z",
+      "crawledAt": "2026-12-23T09:10:30.830Z",
       "coordinates": [
         46.4681047,
         7.2859582
@@ -8066,8 +7984,9 @@
       "datePosted": "2024-11-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.830Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Elektroinstallateur/in EFZ (80 - 100%)",
@@ -8109,7 +8028,7 @@
         "de": "elektroinstallateur-in-efz-80-100-elektro-burkhalter-ag-bern",
         "fr": "installateur-trice-electricien-ne-efz-80-100-elektro-burkhalter-ag-bern"
       },
-      "crawledAt": "2026-12-22T21:09:53.965Z",
+      "crawledAt": "2026-12-23T09:10:30.832Z",
       "coordinates": [
         46.950444,
         7.3939439
@@ -8158,7 +8077,7 @@
       "datePosted": "2024-11-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.965Z",
+      "validThrough": "2027-01-22T09:10:30.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8201,7 +8120,7 @@
         "de": "elektroinstallateur-in-efz-100-elektrohuus-von-allmen-ag-gstaad",
         "fr": "installateur-trice-electricien-ne-efz-100-elektrohuus-von-allmen-ag-gstaad"
       },
-      "crawledAt": "2026-12-22T21:09:53.967Z",
+      "crawledAt": "2026-12-23T09:10:30.834Z",
       "coordinates": [
         46.4681047,
         7.2859582
@@ -8252,8 +8171,9 @@
       "datePosted": "2024-10-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.967Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.834Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Servicetechniker/in (100%)",
@@ -8295,7 +8215,7 @@
         "de": "servicetechniker-in-1010-schultheis-mockli-ag-bulach",
         "fr": "servicetechniker-in-100-schultheis-mockli-ag-bulach"
       },
-      "crawledAt": "2026-12-22T21:09:53.969Z",
+      "crawledAt": "2026-12-23T09:10:30.835Z",
       "coordinates": [
         47.5075582,
         8.5391731
@@ -8344,7 +8264,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.969Z",
+      "validThrough": "2027-01-22T09:10:30.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8387,7 +8307,7 @@
         "de": "servicetechniker-in-1010-schultheis-mockli-ag-winterthur",
         "fr": "servicetechniker-in-100-schultheis-mockli-ag-winterthur"
       },
-      "crawledAt": "2026-12-22T21:09:53.970Z",
+      "crawledAt": "2026-12-23T09:10:30.837Z",
       "coordinates": [
         47.4957592,
         8.7649392
@@ -8436,7 +8356,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.970Z",
+      "validThrough": "2027-01-22T09:10:30.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8479,7 +8399,7 @@
         "de": "elektroinstallateur-in-100-schultheis-mockli-ag-bulach",
         "fr": "installation-electrique-100-schultheis-mockli-ag-bulach"
       },
-      "crawledAt": "2026-12-22T21:09:53.972Z",
+      "crawledAt": "2026-12-23T09:10:30.839Z",
       "coordinates": [
         47.5075582,
         8.5391731
@@ -8528,7 +8448,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.972Z",
+      "validThrough": "2027-01-22T09:10:30.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8571,7 +8491,7 @@
         "de": "elektroinstallateur-in-100-schultheis-mockli-ag-winterthur",
         "fr": "installation-electrique-100-schultheis-mockli-ag-winterthur"
       },
-      "crawledAt": "2026-12-22T21:09:53.973Z",
+      "crawledAt": "2026-12-23T09:10:30.840Z",
       "coordinates": [
         47.4957592,
         8.7649392
@@ -8620,7 +8540,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.973Z",
+      "validThrough": "2027-01-22T09:10:30.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8663,7 +8583,7 @@
         "de": "elektroinstallateur-in-100-schultheis-mockli-ag-frauenfeld",
         "fr": "installation-electrique-100-schultheis-mockli-ag-frauenfeld"
       },
-      "crawledAt": "2026-12-22T21:09:53.974Z",
+      "crawledAt": "2026-12-23T09:10:30.842Z",
       "coordinates": [
         47.556601,
         8.8790667
@@ -8712,7 +8632,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.974Z",
+      "validThrough": "2027-01-22T09:10:30.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8755,7 +8675,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-schultheis-mockli-ag-bulach",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-schultheis-mockli-ag-bulach"
       },
-      "crawledAt": "2026-12-22T21:09:53.976Z",
+      "crawledAt": "2026-12-23T09:10:30.844Z",
       "coordinates": [
         47.5075582,
         8.5391731
@@ -8787,7 +8707,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.976Z",
+      "validThrough": "2027-01-22T09:10:30.844Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -8846,7 +8766,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-schultheis-mockli-ag-winterthur",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-schultheis-mockli-ag-winterthur"
       },
-      "crawledAt": "2026-12-22T21:09:53.977Z",
+      "crawledAt": "2026-12-23T09:10:30.845Z",
       "coordinates": [
         47.4957592,
         8.7649392
@@ -8878,7 +8798,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.977Z",
+      "validThrough": "2027-01-22T09:10:30.845Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -8937,7 +8857,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-schultheis-mockli-ag-frauenfeld",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-schultheis-mockli-ag-frauenfeld"
       },
-      "crawledAt": "2026-12-22T21:09:53.979Z",
+      "crawledAt": "2026-12-23T09:10:30.847Z",
       "coordinates": [
         47.556601,
         8.8790667
@@ -8969,7 +8889,7 @@
       "datePosted": "2024-09-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.979Z",
+      "validThrough": "2027-01-22T09:10:30.847Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -9028,7 +8948,7 @@
         "de": "elektro-servicetechniker-in-100-robert-widmer-ag-elektrische-anlagen-luzern",
         "fr": "technicien-des-services-electriques-100-robert-widmer-ag-elektrische-anlagen-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:53.980Z",
+      "crawledAt": "2026-12-23T09:10:30.848Z",
       "coordinates": [
         47.0656402,
         8.2903717
@@ -9092,7 +9012,7 @@
       "datePosted": "2024-08-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.980Z",
+      "validThrough": "2027-01-22T09:10:30.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9135,7 +9055,7 @@
         "de": "gebaudeinformatiker-in-100-this-title-is-already-in-german-and-all-words-are-properly-translated-so-no-changes-are",
         "fr": "informaticien-ne-du-batiment-100-bassi-elektro-ag-arosa"
       },
-      "crawledAt": "2026-12-22T21:09:53.981Z",
+      "crawledAt": "2026-12-23T09:10:30.850Z",
       "coordinates": [
         46.782653,
         9.681166
@@ -9184,7 +9104,7 @@
       "datePosted": "2024-06-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.981Z",
+      "validThrough": "2027-01-22T09:10:30.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9227,7 +9147,7 @@
         "de": "elektroinstallateur-in-efz-100-bassi-elektro-ag-arosa",
         "fr": "installateur-trice-electricien-ne-efz-100-bassi-elektro-ag-arosa"
       },
-      "crawledAt": "2026-12-22T21:09:53.983Z",
+      "crawledAt": "2026-12-23T09:10:30.851Z",
       "coordinates": [
         46.782653,
         9.681166
@@ -9279,8 +9199,9 @@
       "datePosted": "2024-06-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.851Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Multimediatechniker/in (100%)",
@@ -9322,7 +9243,7 @@
         "de": "multimediatechniker-in-100-bassi-elektro-ag-arosa",
         "fr": "technicien-multimedia-100-bassi-elektro-ag-arosa"
       },
-      "crawledAt": "2026-12-22T21:09:53.985Z",
+      "crawledAt": "2026-12-23T09:10:30.853Z",
       "coordinates": [
         46.782653,
         9.681166
@@ -9371,7 +9292,7 @@
       "datePosted": "2024-06-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.985Z",
+      "validThrough": "2027-01-22T09:10:30.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9414,7 +9335,7 @@
         "de": "elektroinstallateure-efz-100-c2b-electrotechnique-succursale-de-grichting-valterio-electro-sa-martigny",
         "fr": "installateurs-electriciens-cfc-100-c2b-electrotechnique-succursale-de-grichting-valterio-electro-sa-martigny"
       },
-      "crawledAt": "2026-12-22T21:09:53.986Z",
+      "crawledAt": "2026-12-23T09:10:30.855Z",
       "coordinates": [
         46.1078893,
         7.0998918
@@ -9468,7 +9389,7 @@
       "datePosted": "2024-05-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.986Z",
+      "validThrough": "2027-01-22T09:10:30.855Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9511,7 +9432,7 @@
         "de": "bauleiter-100-c2b-electrotechnique-succursale-de-grichting-valterio-electro-sa-martigny",
         "fr": "chefs-de-chantier-100-c2b-electrotechnique-succursale-de-grichting-valterio-electro-sa-martigny"
       },
-      "crawledAt": "2026-12-22T21:09:53.988Z",
+      "crawledAt": "2026-12-23T09:10:30.856Z",
       "coordinates": [
         46.1078893,
         7.0998918
@@ -9578,7 +9499,7 @@
       "datePosted": "2024-05-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.988Z",
+      "validThrough": "2027-01-22T09:10:30.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9621,7 +9542,7 @@
         "de": "servicetechniker-in-fur-alternative-energien-100-wisler-elektro-ag-zaziwil",
         "fr": "technicien-de-service-pour-les-energies-alternatives-100-wisler-elektro-ag-zaziwil"
       },
-      "crawledAt": "2026-12-22T21:09:53.989Z",
+      "crawledAt": "2026-12-23T09:10:30.858Z",
       "coordinates": [
         46.8969075,
         7.6592895
@@ -9648,7 +9569,7 @@
       "datePosted": "2024-04-29",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.989Z",
+      "validThrough": "2027-01-22T09:10:30.858Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -9711,7 +9632,7 @@
         "de": "telematik-installateur-in-80-100-caviezel-ag-davos-platz",
         "fr": "telematique-installateur-in-80-100-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.991Z",
+      "crawledAt": "2026-12-23T09:10:30.859Z",
       "coordinates": [
         46.7902021,
         9.8213899
@@ -9763,7 +9684,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.991Z",
+      "validThrough": "2027-01-22T09:10:30.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9806,7 +9727,7 @@
         "de": "montage-elektriker-in-efz-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz",
         "fr": "electricien-ne-de-montage-cfc-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.992Z",
+      "crawledAt": "2026-12-23T09:10:30.861Z",
       "coordinates": [
         46.7921353,
         9.8177479
@@ -9855,7 +9776,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.992Z",
+      "validThrough": "2027-01-22T09:10:30.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9898,7 +9819,7 @@
         "de": "montage-elektriker-in-efz-80-100-caviezel-ag-davos-platz",
         "fr": "electricien-ne-de-montage-cfc-80-100-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.994Z",
+      "crawledAt": "2026-12-23T09:10:30.863Z",
       "coordinates": [
         46.7902021,
         9.8213899
@@ -9950,7 +9871,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.994Z",
+      "validThrough": "2027-01-22T09:10:30.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9993,7 +9914,7 @@
         "de": "elektro-servicemonteur-in-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz",
         "fr": "monteur-euse-de-service-electrique-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.995Z",
+      "crawledAt": "2026-12-23T09:10:30.864Z",
       "coordinates": [
         46.7921353,
         9.8177479
@@ -10042,7 +9963,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.995Z",
+      "validThrough": "2027-01-22T09:10:30.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10085,7 +10006,7 @@
         "de": "elektro-servicemonteur-in-80-100-caviezel-ag-davos-platz",
         "fr": "installateur-de-service-electrique-80-100-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:53.997Z",
+      "crawledAt": "2026-12-23T09:10:30.866Z",
       "coordinates": [
         46.7902021,
         9.8213899
@@ -10134,7 +10055,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.997Z",
+      "validThrough": "2027-01-22T09:10:30.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10177,7 +10098,7 @@
         "de": "bauleitende-elektroinstallateure-innen-80-100-caviezel-ag-davos-platz",
         "fr": "elettricisti-e-installatori-trici-con-responsabilita-di-cantiere-80-100-caviezel-ag-davos-platz-vfo35x"
       },
-      "crawledAt": "2026-12-22T21:09:53.998Z",
+      "crawledAt": "2026-12-23T09:10:30.868Z",
       "coordinates": [
         46.7902021,
         9.8213899
@@ -10211,7 +10132,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.998Z",
+      "validThrough": "2027-01-22T09:10:30.868Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -10270,7 +10191,7 @@
         "de": "bauleitende-elektroinstallateure-innen-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz",
         "fr": "elettricisti-e-installatori-trici-con-responsabilita-di-cantiere-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz-l554bl"
       },
-      "crawledAt": "2026-12-22T21:09:54.000Z",
+      "crawledAt": "2026-12-23T09:10:30.869Z",
       "coordinates": [
         46.7921353,
         9.8177479
@@ -10320,7 +10241,7 @@
       "datePosted": "2024-04-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.000Z",
+      "validThrough": "2027-01-22T09:10:30.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10363,7 +10284,7 @@
         "de": "servicetechniker-in-heizung-sanitar-80-100-ulrich-huber-ag-malans",
         "fr": "technicien-ne-de-service-heizung-sanitar-80-100-ulrich-huber-ag-malans"
       },
-      "crawledAt": "2026-12-22T21:09:54.001Z",
+      "crawledAt": "2026-12-23T09:10:30.871Z",
       "coordinates": [
         46.9709598,
         9.5592226
@@ -10412,7 +10333,7 @@
       "datePosted": "2024-02-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.001Z",
+      "validThrough": "2027-01-22T09:10:30.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10455,7 +10376,7 @@
         "de": "elektro-sicherheitsberater-in-mit-eidg-fa-100-elektrohus-znl-der-tz-stromag-susten",
         "fr": "conseiller-ere-en-securite-electrique-avec-brevet-federal-fa-100-elektrohus-znl-der-tz-stromag-susten"
       },
-      "crawledAt": "2026-12-22T21:09:54.003Z",
+      "crawledAt": "2026-12-23T09:10:30.873Z",
       "coordinates": [
         46.3115908,
         7.6406428
@@ -10510,7 +10431,7 @@
       "datePosted": "2023-11-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.003Z",
+      "validThrough": "2027-01-22T09:10:30.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10553,7 +10474,7 @@
         "de": "elektro-servicetechniker-in-100-elektrohus-znl-der-tz-stromag-susten",
         "fr": "technicien-en-electricite-100-elektrohus-znl-der-tz-stromag-susten"
       },
-      "crawledAt": "2026-12-22T21:09:54.004Z",
+      "crawledAt": "2026-12-23T09:10:30.874Z",
       "coordinates": [
         46.3115908,
         7.6406428
@@ -10612,7 +10533,7 @@
       "datePosted": "2023-11-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.004Z",
+      "validThrough": "2027-01-22T09:10:30.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10655,7 +10576,7 @@
         "de": "projektleiter-in-gebaudetechnik-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "chef-de-projet-gebaudetechnik-100-imwinkelried-luftung-und-klima-ag-visp-s9psu1"
       },
-      "crawledAt": "2026-12-22T21:09:54.006Z",
+      "crawledAt": "2026-12-23T09:10:30.876Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -10719,8 +10640,9 @@
       "datePosted": "2023-09-26",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.006Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.876Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Elektro-Servicemonteur/in (100%)",
@@ -10762,7 +10684,7 @@
         "de": "elektro-servicemonteur-in-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil",
         "fr": "installation-de-services-electriques-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.007Z",
+      "crawledAt": "2026-12-23T09:10:30.878Z",
       "coordinates": [
         47.508213,
         7.5551671
@@ -10811,7 +10733,7 @@
       "datePosted": "2023-08-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.007Z",
+      "validThrough": "2027-01-22T09:10:30.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10854,7 +10776,7 @@
         "de": "elektroinstallateur-in-efz-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil",
         "fr": "installateur-trice-electricien-ne-efz-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.009Z",
+      "crawledAt": "2026-12-23T09:10:30.879Z",
       "coordinates": [
         47.508213,
         7.5551671
@@ -10881,7 +10803,7 @@
       "datePosted": "2023-08-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.009Z",
+      "validThrough": "2027-01-22T09:10:30.879Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -10902,7 +10824,8 @@
       "previousSlugs": [
         "elektroinstallateur-in-efz-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil",
         "installatore-trice-elettrico-a-in-cfc-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Bauleitende/r Elektroinstallateur/in (100%)",
@@ -10944,7 +10867,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.011Z",
+      "crawledAt": "2026-12-23T09:10:30.881Z",
       "coordinates": [
         47.508213,
         7.5551671
@@ -10971,7 +10894,7 @@
       "datePosted": "2023-08-30",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.011Z",
+      "validThrough": "2027-01-22T09:10:30.881Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -10992,7 +10915,8 @@
       "previousSlugs": [
         "bauleitende-r-elektroinstallateur-in-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil",
         "bauleitende-r-installatore-trice-elettrico-a-in-100-elektro-gutzwiller-znl-der-elektro-schmidlin-ag-oberwil"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Projektleiter/in Lüftungs- & Klimatechnik (100%)",
@@ -11034,7 +10958,7 @@
         "de": "projektleiter-in-luftungs-klimatechnik-100-lke-luftungstechnik-ag-zizers",
         "fr": "chef-de-projet-luftungs-klimatechnik-100-lke-luftungstechnik-ag-zizers"
       },
-      "crawledAt": "2026-12-22T21:09:54.012Z",
+      "crawledAt": "2026-12-23T09:10:30.883Z",
       "coordinates": [
         46.9348492,
         9.557248
@@ -11083,7 +11007,7 @@
       "datePosted": "2023-08-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.012Z",
+      "validThrough": "2027-01-22T09:10:30.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11126,7 +11050,7 @@
         "de": "luftungsanlagenbauer-in-100-lke-luftungstechnik-ag-zizers",
         "fr": "constructeur-constructrice-de-systemes-de-ventilation-100-lke-luftungstechnik-ag-zizers"
       },
-      "crawledAt": "2026-12-22T21:09:54.014Z",
+      "crawledAt": "2026-12-23T09:10:30.884Z",
       "coordinates": [
         46.9348492,
         9.557248
@@ -11176,7 +11100,7 @@
       "datePosted": "2023-08-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.014Z",
+      "validThrough": "2027-01-22T09:10:30.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11219,7 +11143,7 @@
         "de": "servicetechniker-in-luftung-100-lke-luftungstechnik-ag-zizers",
         "fr": "technicien-ne-de-service-luftung-100-lke-luftungstechnik-ag-zizers"
       },
-      "crawledAt": "2026-12-22T21:09:54.015Z",
+      "crawledAt": "2026-12-23T09:10:30.886Z",
       "coordinates": [
         46.9348492,
         9.557248
@@ -11268,7 +11192,7 @@
       "datePosted": "2023-08-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.015Z",
+      "validThrough": "2027-01-22T09:10:30.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11311,7 +11235,7 @@
         "de": "die-anzahl-der-personen-80-100-wird-installiert-sprecher-ag-davos-glaris",
         "fr": "installateur-trice-de-chauffage-80-100-sprecher-ag-davos-glaris"
       },
-      "crawledAt": "2026-12-22T21:09:54.017Z",
+      "crawledAt": "2026-12-23T09:10:30.888Z",
       "coordinates": [
         46.7666214,
         9.7987071
@@ -11366,7 +11290,7 @@
       "datePosted": "2023-07-18",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.017Z",
+      "validThrough": "2027-01-22T09:10:30.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11409,7 +11333,7 @@
         "de": "automatiker-in-efz-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "automaticien-ne-cfc-100-imwinkelried-luftung-und-klima-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:54.019Z",
+      "crawledAt": "2026-12-23T09:10:30.890Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -11459,7 +11383,7 @@
       "datePosted": "2023-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.019Z",
+      "validThrough": "2027-01-22T09:10:30.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11502,7 +11426,7 @@
         "de": "projektleiter-in-automation-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "chef-de-projet-automation-100-imwinkelried-luftung-und-klima-ag-visp-ulhxwp"
       },
-      "crawledAt": "2026-12-22T21:09:54.020Z",
+      "crawledAt": "2026-12-23T09:10:30.891Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -11555,8 +11479,9 @@
       "datePosted": "2023-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.020Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.891Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "HLK Techniker/in HF / HLK Ingenieur/in FH (60 - 100%)",
@@ -11598,7 +11523,7 @@
         "de": "hlk-techniker-in-hf-hlk-ingenieur-in-fh-60-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "technicien-cvc-hf-ingenieur-cvc-hes-60-100-imwinkelried-luftung-und-klima-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:54.022Z",
+      "crawledAt": "2026-12-23T09:10:30.893Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -11630,7 +11555,7 @@
       "datePosted": "2023-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.022Z",
+      "validThrough": "2027-01-22T09:10:30.893Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -11647,7 +11572,8 @@
         "it": [
           "hlk-techniker-in-hf-hlk-ingenieur-in-fh-60-100-imwinkelried-luftung-und-klima-ag-visp"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Gebäudetechnikplaner/in Lüftung (60 - 100%)",
@@ -11689,7 +11615,7 @@
         "de": "gebaudetechnikplaner-in-luftung-60-100-imwinkelried-luftung-und-klima-ag-visp",
         "fr": "planificateur-de-technique-du-batiment-ventilation-60-100-imwinkelried-luftung-und-klima-ag-visp"
       },
-      "crawledAt": "2026-12-22T21:09:54.024Z",
+      "crawledAt": "2026-12-23T09:10:30.895Z",
       "coordinates": [
         46.2942876,
         7.8924291
@@ -11716,7 +11642,7 @@
       "datePosted": "2023-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.024Z",
+      "validThrough": "2027-01-22T09:10:30.895Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -11737,7 +11663,8 @@
       "previousSlugs": [
         "gebaudetechnikplaner-in-luftung-60-100-imwinkelried-luftung-und-klima-ag-visp",
         "progettista-tecnica-edilizia-ventilazione-60-100-imwinkelried-luftung-und-klima-ag-visp"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Servicemonteur/in für Unterhalts- und Kleinaufträge (100%)",
@@ -11779,7 +11706,7 @@
         "de": "servicemonteur-in-fur-unterhalts-und-kleinauftrage-100-elektro-siegrist-ag-sissach",
         "fr": "courtier-de-services-pour-l-entretien-et-les-petites-commandes-100-elektro-siegrist-ag-sissach"
       },
-      "crawledAt": "2026-12-22T21:09:54.025Z",
+      "crawledAt": "2026-12-23T09:10:30.897Z",
       "coordinates": [
         47.4608287,
         7.8235425
@@ -11806,7 +11733,7 @@
       "datePosted": "2023-06-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.025Z",
+      "validThrough": "2027-01-22T09:10:30.897Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -11873,7 +11800,7 @@
         "de": "servicemonteur-in-sanitar-und-heizungstechnik-100-wulser-lostorf-ag-lostorf",
         "fr": "installateur-de-services-en-technique-de-plomberie-et-de-chauffage-100-wulser-lostorf-ag-lostorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.027Z",
+      "crawledAt": "2026-12-23T09:10:30.898Z",
       "coordinates": [
         47.3807652,
         7.9483668
@@ -11914,7 +11841,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.027Z",
+      "validThrough": "2027-01-22T09:10:30.898Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-06-17T12:28:34.216Z"
     },
@@ -11958,7 +11885,7 @@
         "de": "heizungsinstallation-in-100-sada-ag-glattpark-opfikon",
         "fr": "installation-de-chauffage-100-sada-ag-glattpark-opfikon"
       },
-      "crawledAt": "2026-12-22T21:09:54.029Z",
+      "crawledAt": "2026-12-23T09:10:30.900Z",
       "coordinates": [
         47.4169105,
         8.5625234
@@ -11999,7 +11926,7 @@
       "datePosted": "2023-05-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.029Z",
+      "validThrough": "2027-01-22T09:10:30.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12042,7 +11969,7 @@
         "de": "elektroinstallateur-in-efz-80-100-caviezel-ag-davos-platz",
         "fr": "installateur-trice-electricien-ne-efz-80-100-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:54.030Z",
+      "crawledAt": "2026-12-23T09:10:30.901Z",
       "coordinates": [
         46.7902021,
         9.8213899
@@ -12094,7 +12021,7 @@
       "datePosted": "2023-05-09",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.030Z",
+      "validThrough": "2027-01-22T09:10:30.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12137,7 +12064,7 @@
         "de": "elektroinstallateur-in-efz-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz",
         "fr": "installateur-trice-electricien-ne-efz-80-100-elektro-christoffel-znl-der-caviezel-ag-davos-platz"
       },
-      "crawledAt": "2026-12-22T21:09:54.031Z",
+      "crawledAt": "2026-12-23T09:10:30.903Z",
       "coordinates": [
         46.7921353,
         9.8177479
@@ -12186,7 +12113,7 @@
       "datePosted": "2023-05-09",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.031Z",
+      "validThrough": "2027-01-22T09:10:30.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12229,7 +12156,7 @@
         "de": "heizungsinstallateur-in-100-guyer-warme-und-wasser-ag-zurich",
         "fr": "installation-de-chauffage-100-guyer-warme-und-wasser-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:54.033Z",
+      "crawledAt": "2026-12-23T09:10:30.905Z",
       "coordinates": [
         47.3765752,
         8.5603708
@@ -12256,7 +12183,7 @@
       "datePosted": "2023-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.033Z",
+      "validThrough": "2027-01-22T09:10:30.905Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -12319,7 +12246,7 @@
         "de": "elektro-servicetechniker-in-1010-fliri-conrad-electro-znl-der-electra-buin-sa-sta",
         "fr": "elektro-servicetechniker-in-100-fliri-conrad-electro-znl-der-electra-buin-sa-sta-maria"
       },
-      "crawledAt": "2026-12-22T21:09:54.034Z",
+      "crawledAt": "2026-12-23T09:10:30.911Z",
       "coordinates": [
         46.6020161,
         10.4249076
@@ -12371,7 +12298,7 @@
       "datePosted": "2023-05-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.034Z",
+      "validThrough": "2027-01-22T09:10:30.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12414,7 +12341,7 @@
         "de": "elektroinstallateur-in-efz-100-fliri-conrad-electro-znl-der-electra-buin-sa-sta-maria",
         "fr": "installateur-trice-electricien-ne-efz-100-fliri-conrad-electro-znl-der-electra-buin-sa-sta-maria"
       },
-      "crawledAt": "2026-12-22T21:09:54.035Z",
+      "crawledAt": "2026-12-23T09:10:30.913Z",
       "coordinates": [
         46.6020161,
         10.4249076
@@ -12464,7 +12391,7 @@
       "datePosted": "2023-05-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.035Z",
+      "validThrough": "2027-01-22T09:10:30.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12507,7 +12434,7 @@
         "de": "elektro-servicetechniker-in-100-electra-buin-sa-scuol",
         "fr": "technicien-ne-de-service-en-electricite-100-electra-buin-sa-scuol"
       },
-      "crawledAt": "2026-12-22T21:09:54.037Z",
+      "crawledAt": "2026-12-23T09:10:30.921Z",
       "coordinates": [
         46.7965618,
         10.3068875
@@ -12562,7 +12489,7 @@
       "datePosted": "2023-05-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.037Z",
+      "validThrough": "2027-01-22T09:10:30.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12605,7 +12532,7 @@
         "de": "elektroinstallateur-in-efz-100-electra-buin-sa-scuol",
         "fr": "installateur-trice-electricien-ne-efz-100-electra-buin-sa-scuol"
       },
-      "crawledAt": "2026-12-22T21:09:54.039Z",
+      "crawledAt": "2026-12-23T09:10:30.922Z",
       "coordinates": [
         46.7965618,
         10.3068875
@@ -12659,7 +12586,7 @@
       "datePosted": "2023-05-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.039Z",
+      "validThrough": "2027-01-22T09:10:30.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12702,7 +12629,7 @@
         "de": "heizungsinstallateur-in-100-ulrich-huber-ag-malans",
         "fr": "installateur-trice-de-chauffage-100-ulrich-huber-ag-malans"
       },
-      "crawledAt": "2026-12-22T21:09:54.040Z",
+      "crawledAt": "2026-12-23T09:10:30.924Z",
       "coordinates": [
         46.9709598,
         9.5592226
@@ -12754,7 +12681,7 @@
       "datePosted": "2023-04-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.040Z",
+      "validThrough": "2027-01-22T09:10:30.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12797,7 +12724,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-efz-80-100-derungs-ag-flims-waldhaus",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-efz-80-100-derungs-ag-flims-waldhaus"
       },
-      "crawledAt": "2026-12-22T21:09:54.043Z",
+      "crawledAt": "2026-12-23T09:10:30.926Z",
       "coordinates": [
         46.8312781,
         9.2849776
@@ -12849,8 +12776,9 @@
       "datePosted": "2023-04-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.926Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Servicetechniker/in (100%)",
@@ -12892,7 +12820,7 @@
         "de": "servicetechniker-in-1010-elektro-hunziker-ag-gwatt",
         "fr": "servicetechniker-in-100-elektro-hunziker-ag-gwatt"
       },
-      "crawledAt": "2026-12-22T21:09:54.044Z",
+      "crawledAt": "2026-12-23T09:10:30.929Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -12941,7 +12869,7 @@
       "datePosted": "2023-03-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.044Z",
+      "validThrough": "2027-01-22T09:10:30.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12984,7 +12912,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-hunziker-ag-gwatt",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-elektro-hunziker-ag-gwatt"
       },
-      "crawledAt": "2026-12-22T21:09:54.046Z",
+      "crawledAt": "2026-12-23T09:10:30.935Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -13011,7 +12939,7 @@
       "datePosted": "2023-03-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.046Z",
+      "validThrough": "2027-01-22T09:10:30.935Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -13074,7 +13002,7 @@
         "de": "gebaudetechnikplaner-in-fachrichtung-sanitar-80-100-shz-gebaudetechnik-ag-lachen",
         "fr": "planificateur-technologique-du-batiment-80-100-shz-gebaudetechnik-ag-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.048Z",
+      "crawledAt": "2026-12-23T09:10:30.937Z",
       "coordinates": [
         47.1896267,
         8.8482093
@@ -13125,7 +13053,7 @@
       "datePosted": "2023-03-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.048Z",
+      "validThrough": "2027-01-22T09:10:30.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13168,7 +13096,7 @@
         "de": "gebaudetechnikplaner-in-fachrichtung-heizung-80-100-shz-gebaudetechnik-ag-lachen",
         "fr": "planificateur-de-technologie-du-batiment-80-100-shz-gebaudetechnik-ag-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.049Z",
+      "crawledAt": "2026-12-23T09:10:30.938Z",
       "coordinates": [
         47.1896267,
         8.8482093
@@ -13221,7 +13149,7 @@
       "datePosted": "2023-03-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.049Z",
+      "validThrough": "2027-01-22T09:10:30.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13264,7 +13192,7 @@
         "de": "gebaudetechnikplaner-in-fachrichtung-luftung-80-100-shz-gebaudetechnik-ag-lachen",
         "fr": "planificateur-technologique-du-batiment-80-100-shz-gebaudetechnik-ag-lachen-b0741c"
       },
-      "crawledAt": "2026-12-22T21:09:54.050Z",
+      "crawledAt": "2026-12-23T09:10:30.940Z",
       "coordinates": [
         47.1896267,
         8.8482093
@@ -13313,7 +13241,7 @@
       "datePosted": "2023-03-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.050Z",
+      "validThrough": "2027-01-22T09:10:30.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13360,7 +13288,7 @@
         "de": "sanitarinstallateur-in-100-wulser-zofingen-ag-zofingen",
         "fr": "plombier-100-wulser-zofingen-ag-zofingen"
       },
-      "crawledAt": "2026-12-22T21:09:54.052Z",
+      "crawledAt": "2026-12-23T09:10:30.942Z",
       "coordinates": [
         47.2975064,
         7.955018
@@ -13381,7 +13309,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.052Z",
+      "validThrough": "2027-01-22T09:10:30.942Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.474Z",
       "previousSlugsByLocale": {
@@ -13437,7 +13365,7 @@
         "de": "sanitarinstallateur-in-100-wulser-lostorf-ag-lostorf",
         "fr": "plombier-100-wulser-lostorf-ag-lostorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.054Z",
+      "crawledAt": "2026-12-23T09:10:30.947Z",
       "coordinates": [
         47.3807652,
         7.9483668
@@ -13458,7 +13386,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.054Z",
+      "validThrough": "2027-01-22T09:10:30.947Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.474Z",
       "previousSlugsByLocale": {
@@ -13514,7 +13442,7 @@
         "de": "heizungsinstallateur-in-100-wulser-lostorf-ag-lostorf",
         "fr": "installateur-de-chauffage-100-wulser-lostorf-ag-lostorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.055Z",
+      "crawledAt": "2026-12-23T09:10:30.949Z",
       "coordinates": [
         47.3807652,
         7.9483668
@@ -13535,7 +13463,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.055Z",
+      "validThrough": "2027-01-22T09:10:30.949Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.477Z",
       "previousSlugsByLocale": {
@@ -13591,7 +13519,7 @@
         "de": "spengler-in-100-wulser-lostorf-ag-lostorf",
         "fr": "spengler-in-100-wulser-lostorf-ag-lostorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.057Z",
+      "crawledAt": "2026-12-23T09:10:30.951Z",
       "coordinates": [
         47.3807652,
         7.9483668
@@ -13612,7 +13540,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.057Z",
+      "validThrough": "2027-01-22T09:10:30.951Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.478Z",
       "previousSlugsByLocale": {
@@ -13668,7 +13596,7 @@
         "de": "sanit-rinstallateur-in-100-sada-ag-glattpark-opfikon",
         "fr": "installation-sanitaire-100-sada-ag-glattpark-opfikon"
       },
-      "crawledAt": "2026-12-22T21:09:54.058Z",
+      "crawledAt": "2026-12-23T09:10:30.958Z",
       "coordinates": [
         47.4169105,
         8.5625234
@@ -13703,7 +13631,7 @@
       "datePosted": "2023-03-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.058Z",
+      "validThrough": "2027-01-22T09:10:30.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13746,7 +13674,7 @@
         "de": "projektleiter-in-planung-sanitar-80-100-willi-gebaudetechnik-ag-chur",
         "fr": "chef-de-projet-planung-sanitar-80-100-willi-gebaudetechnik-ag-chur-kct76k"
       },
-      "crawledAt": "2026-12-22T21:09:54.060Z",
+      "crawledAt": "2026-12-23T09:10:30.964Z",
       "coordinates": [
         46.8581986,
         9.5080121
@@ -13797,7 +13725,7 @@
       "datePosted": "2023-03-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.060Z",
+      "validThrough": "2027-01-22T09:10:30.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13844,7 +13772,7 @@
         "de": "sanitarinstallateur-in-badumbauten-kundendienst-80-100-gallati-ag-luzern",
         "fr": "installateur-installatrice-sanitaire-renovations-de-salles-de-bains-service-clientele-80-100-gallati-ag-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.061Z",
+      "crawledAt": "2026-12-23T09:10:30.966Z",
       "coordinates": [
         47.0490246,
         8.2699265
@@ -13865,7 +13793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.061Z",
+      "validThrough": "2027-01-22T09:10:30.966Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-20T09:26:31.593Z",
       "previousSlugsByLocale": {
@@ -13892,7 +13820,8 @@
         "sanitarinstallateur-in-badumbauten-kundendienst-80-100-gallati-ag-luzern",
         "installatore-trice-di-impianti-sanitari-ristrutturazioni-di-bagni-servizio-clienti-80-100-gallati-ag-luzern"
       ],
-      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/sanitaerinstallateur-in-badumbauten-kundendienst-988"
+      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/sanitaerinstallateur-in-badumbauten-kundendienst-988",
+      "needsRetranslation": true
     },
     {
       "title": "Heizungsinstallateur/in (100%)",
@@ -13934,7 +13863,7 @@
         "de": "heizungsinstallation-in-100-gallati-ag-luzern",
         "fr": "chauffagiste-100-gallati-ag-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.063Z",
+      "crawledAt": "2026-12-23T09:10:30.974Z",
       "coordinates": [
         47.0490246,
         8.2699265
@@ -13961,8 +13890,9 @@
       "datePosted": "2023-03-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.974Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Servicemonteur/in Heizung (100%)",
@@ -14004,7 +13934,7 @@
         "de": "servicemonteur-in-heizung-100-gallati-ag-luzern",
         "fr": "chauffage-des-installateurs-de-services-100-gallati-ag-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.065Z",
+      "crawledAt": "2026-12-23T09:10:30.977Z",
       "coordinates": [
         47.0490246,
         8.2699265
@@ -14031,7 +13961,7 @@
       "datePosted": "2023-03-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.065Z",
+      "validThrough": "2027-01-22T09:10:30.977Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14052,7 +13982,8 @@
       "previousSlugs": [
         "servicemonteur-in-heizung-100-gallati-ag-luzern",
         "riscaldamento-dell-installatore-di-servizio-100-gallati-ag-luzern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Sanitärinstallateur/in (100%)",
@@ -14094,7 +14025,7 @@
         "de": "sanit-rinstallateur-in-100-gallati-ag-luzern",
         "fr": "installation-sanitaire-100-gallati-ag-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.066Z",
+      "crawledAt": "2026-12-23T09:10:30.978Z",
       "coordinates": [
         47.0490246,
         8.2699265
@@ -14129,8 +14060,9 @@
       "datePosted": "2023-03-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.066Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-22T09:10:30.978Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Servicetechniker/in Sanitärtechnik (100%)",
@@ -14172,7 +14104,7 @@
         "de": "servicetechniker-in-sanitartechnik-100-hans-ziegler-ag-hauptsitz-lachen",
         "fr": "technicien-technicienne-en-technique-sanitaire-100-hans-ziegler-ag-hauptsitz-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.068Z",
+      "crawledAt": "2026-12-23T09:10:30.980Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -14228,7 +14160,7 @@
       "datePosted": "2023-03-12",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.068Z",
+      "validThrough": "2027-01-22T09:10:30.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14271,7 +14203,7 @@
         "de": "servicetechniker-in-heizungstechnik-100-hans-ziegler-ag-hauptsitz-lachen",
         "fr": "technicien-des-services-100-hans-ziegler-ag-hauptsitz-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.070Z",
+      "crawledAt": "2026-12-23T09:10:30.982Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -14298,7 +14230,7 @@
       "datePosted": "2023-03-12",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.070Z",
+      "validThrough": "2027-01-22T09:10:30.982Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14361,7 +14293,7 @@
         "de": "heizungsinstallation-in-100-hans-ziegler-ag-hauptsitz-lachen",
         "fr": "installateur-trice-en-chauffage-100-hans-ziegler-ag-hauptsitz-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.071Z",
+      "crawledAt": "2026-12-23T09:10:30.986Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -14388,7 +14320,7 @@
       "datePosted": "2023-03-12",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.071Z",
+      "validThrough": "2027-01-22T09:10:30.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14435,7 +14367,7 @@
         "de": "luftungsanlagenbauer-in-100-hans-ziegler-ag-hauptsitz-lachen",
         "fr": "constructeur-trice-d-installations-de-ventilation-100-hans-ziegler-ag-hauptsitz-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.073Z",
+      "crawledAt": "2026-12-23T09:10:30.988Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -14456,7 +14388,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.073Z",
+      "validThrough": "2027-01-22T09:10:30.988Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-04T21:32:00.387Z",
       "previousSlugsByLocale": {
@@ -14520,7 +14452,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-siegrist-ag-sissach",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-elektro-siegrist-ag-sissach"
       },
-      "crawledAt": "2026-12-22T21:09:54.075Z",
+      "crawledAt": "2026-12-23T09:10:30.990Z",
       "coordinates": [
         47.4608287,
         7.8235425
@@ -14552,7 +14484,7 @@
       "datePosted": "2023-03-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.075Z",
+      "validThrough": "2027-01-22T09:10:30.990Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14611,7 +14543,7 @@
         "de": "sanitar-heizungsinstallateur-in-100-russi-heizung-sanitar-ag-andermatt",
         "fr": "installateur-sanitaire-chauffage-100-russi-heizung-sanitar-ag-andermatt"
       },
-      "crawledAt": "2026-12-22T21:09:54.076Z",
+      "crawledAt": "2026-12-23T09:10:30.991Z",
       "coordinates": [
         46.6339999,
         8.5919979
@@ -14660,7 +14592,7 @@
       "datePosted": "2023-02-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.076Z",
+      "validThrough": "2027-01-22T09:10:30.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14703,7 +14635,7 @@
         "de": "spengler-in-100-sada-ag-bassersdorf",
         "fr": "fer-ferrier-100-sada-ag-bassersdorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.078Z",
+      "crawledAt": "2026-12-23T09:10:30.993Z",
       "coordinates": [
         47.443104,
         8.616209
@@ -14730,7 +14662,7 @@
       "datePosted": "2023-02-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.078Z",
+      "validThrough": "2027-01-22T09:10:30.993Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14793,7 +14725,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-siegrist-ag-kaisten",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-elektro-siegrist-ag-kaisten"
       },
-      "crawledAt": "2026-12-22T21:09:54.079Z",
+      "crawledAt": "2026-12-23T09:10:30.994Z",
       "coordinates": [
         47.540671,
         8.0441539
@@ -14825,7 +14757,7 @@
       "datePosted": "2023-02-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.079Z",
+      "validThrough": "2027-01-22T09:10:30.994Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14884,7 +14816,7 @@
         "de": "bauleitende-r-heizungsmonteur-in-100-demuth-ag-baden-dattwil",
         "fr": "directeur-de-construction-installateur-de-chauffage-100-demuth-ag-baden-dattwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.081Z",
+      "crawledAt": "2026-12-23T09:10:30.999Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -14911,7 +14843,7 @@
       "datePosted": "2023-02-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.081Z",
+      "validThrough": "2027-01-22T09:10:30.999Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -14974,7 +14906,7 @@
         "de": "bauleitende-r-sanitarmonteur-in-100-demuth-ag-baden-dattwil",
         "fr": "gestionnaire-de-construction-installateur-sanitaire-100-demuth-ag-baden-dattwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.082Z",
+      "crawledAt": "2026-12-23T09:10:31.003Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -15024,7 +14956,7 @@
       "datePosted": "2023-02-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.082Z",
+      "validThrough": "2027-01-22T09:10:31.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15067,7 +14999,7 @@
         "de": "sanit-rinstallateur-in-100-demuth-ag-baden-dattwil",
         "fr": "installation-sanitaire-100-demuth-ag-baden-dattwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.084Z",
+      "crawledAt": "2026-12-23T09:10:31.011Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -15102,7 +15034,7 @@
       "datePosted": "2023-02-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.084Z",
+      "validThrough": "2027-01-22T09:10:31.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15145,7 +15077,7 @@
         "de": "bauleitende-r-sanitarinstallateur-in-100-ulrich-huber-ag-malans",
         "fr": "chef-fe-de-chantier-installateur-trice-sanitaire-100-ulrich-huber-ag-malans"
       },
-      "crawledAt": "2026-12-22T21:09:54.085Z",
+      "crawledAt": "2026-12-23T09:10:31.013Z",
       "coordinates": [
         46.9709598,
         9.5592226
@@ -15177,7 +15109,7 @@
       "datePosted": "2023-02-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.085Z",
+      "validThrough": "2027-01-22T09:10:31.013Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -15236,7 +15168,7 @@
         "de": "bauleitende-r-heizungsinstallateur-in-100-ulrich-huber-ag-malans",
         "fr": "chef-fe-de-chantier-installateur-trice-de-chauffage-100-ulrich-huber-ag-malans"
       },
-      "crawledAt": "2026-12-22T21:09:54.087Z",
+      "crawledAt": "2026-12-23T09:10:31.022Z",
       "coordinates": [
         46.9709598,
         9.5592226
@@ -15288,7 +15220,7 @@
       "datePosted": "2023-02-06",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.087Z",
+      "validThrough": "2027-01-22T09:10:31.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15331,7 +15263,7 @@
         "de": "sanit-rinstallateur-in-100-arnold-ag-heizung-sanitar-schattdorf",
         "fr": "installation-sanitaire-100-arnold-ag-heizung-sanitar-schattdorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.088Z",
+      "crawledAt": "2026-12-23T09:10:31.030Z",
       "coordinates": [
         46.856205,
         8.6389353
@@ -15366,7 +15298,7 @@
       "datePosted": "2023-02-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.088Z",
+      "validThrough": "2027-01-22T09:10:31.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15409,7 +15341,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-80-100-oberholzer-ag-wetzikon",
         "fr": "directeur-du-batiment-r-installateur-electrique-80-100-oberholzer-ag-wetzikon"
       },
-      "crawledAt": "2026-12-22T21:09:54.090Z",
+      "crawledAt": "2026-12-23T09:10:31.032Z",
       "coordinates": [
         47.3284976,
         8.8134115
@@ -15441,7 +15373,7 @@
       "datePosted": "2022-12-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.090Z",
+      "validThrough": "2027-01-22T09:10:31.032Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -15500,7 +15432,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-robert-widmer-ag-elektrische-anlagen-luzern",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-robert-widmer-ag-elektrische-anlagen-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.091Z",
+      "crawledAt": "2026-12-23T09:10:31.037Z",
       "coordinates": [
         47.0656402,
         8.2903717
@@ -15527,7 +15459,7 @@
       "datePosted": "2022-11-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.091Z",
+      "validThrough": "2027-01-22T09:10:31.037Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -15590,7 +15522,7 @@
         "de": "elektriker-cfc-vielseitiger-installateur-100-sedelec-la-vallee-succursale-de-sedelec-sa-lausanne-le-sentier",
         "fr": "installateur-electricien-cfc-polyvalent-100-sedelec-la-vallee-succursale-de-sedelec-sa-lausanne-le-sentier"
       },
-      "crawledAt": "2026-12-22T21:09:54.093Z",
+      "crawledAt": "2026-12-23T09:10:31.039Z",
       "coordinates": [
         46.6052123,
         6.233473
@@ -15631,7 +15563,7 @@
       "datePosted": "2022-11-09",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.093Z",
+      "validThrough": "2027-01-22T09:10:31.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15674,7 +15606,7 @@
         "de": "elektroinstallateur-in-efz-100-pauli-elektro-ag-burgdorf",
         "fr": "installateur-trice-electricien-ne-efz-100-pauli-elektro-ag-burgdorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.094Z",
+      "crawledAt": "2026-12-23T09:10:31.046Z",
       "coordinates": [
         47.0469909,
         7.629278
@@ -15725,7 +15657,7 @@
       "datePosted": "2022-10-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.094Z",
+      "validThrough": "2027-01-22T09:10:31.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15768,7 +15700,7 @@
         "de": "elektroinstallateur-in-100-burkhalter-technics-ag-zurich",
         "fr": "installation-electrique-100-burkhalter-technics-ag-zurich"
       },
-      "crawledAt": "2026-12-22T21:09:54.096Z",
+      "crawledAt": "2026-12-23T09:10:31.051Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -15817,7 +15749,7 @@
       "datePosted": "2022-09-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.096Z",
+      "validThrough": "2027-01-22T09:10:31.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15860,7 +15792,7 @@
         "de": "serviceman-in-100-schonholzer-ag-chur",
         "fr": "servicemonteur-in-100-schonholzer-ag-chur"
       },
-      "crawledAt": "2026-12-22T21:09:54.098Z",
+      "crawledAt": "2026-12-23T09:10:31.056Z",
       "coordinates": [
         46.8465381,
         9.509522
@@ -15919,7 +15851,7 @@
       "datePosted": "2022-08-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.098Z",
+      "validThrough": "2027-01-22T09:10:31.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15962,7 +15894,7 @@
         "de": "serviceman-in-100-elektro-schmidlin-ag-muttenz",
         "fr": "servicemonteur-in-100-elektro-schmidlin-ag-muttenz"
       },
-      "crawledAt": "2026-12-22T21:09:54.100Z",
+      "crawledAt": "2026-12-23T09:10:31.059Z",
       "coordinates": [
         47.5272059,
         7.6542598
@@ -16011,7 +15943,7 @@
       "datePosted": "2022-07-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.100Z",
+      "validThrough": "2027-01-22T09:10:31.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16054,7 +15986,7 @@
         "de": "elektroinstallateur-in-100-wisler-elektro-ag-zaziwil",
         "fr": "installation-electrique-100-wisler-elektro-ag-zaziwil"
       },
-      "crawledAt": "2026-12-22T21:09:54.101Z",
+      "crawledAt": "2026-12-23T09:10:31.063Z",
       "coordinates": [
         46.8969075,
         7.6592895
@@ -16103,7 +16035,7 @@
       "datePosted": "2022-06-09",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.101Z",
+      "validThrough": "2027-01-22T09:10:31.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16146,7 +16078,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektrohus-znl-der-tz-stromag-susten",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-elektrohus-znl-der-tz-stromag-susten"
       },
-      "crawledAt": "2026-12-22T21:09:54.103Z",
+      "crawledAt": "2026-12-23T09:10:31.065Z",
       "coordinates": [
         46.3115908,
         7.6406428
@@ -16195,7 +16127,7 @@
       "datePosted": "2022-05-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.103Z",
+      "validThrough": "2027-01-22T09:10:31.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16238,7 +16170,7 @@
         "de": "elektroinstallateur-in-efz-100-elektrohus-znl-der-tz-stromag-susten",
         "fr": "installateur-trice-electricien-ne-efz-100-elektrohus-znl-der-tz-stromag-susten"
       },
-      "crawledAt": "2026-12-22T21:09:54.104Z",
+      "crawledAt": "2026-12-23T09:10:31.070Z",
       "coordinates": [
         46.3115908,
         7.6406428
@@ -16287,7 +16219,7 @@
       "datePosted": "2022-05-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.104Z",
+      "validThrough": "2027-01-22T09:10:31.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16330,7 +16262,7 @@
         "de": "montage-elektriker-in-efz-100-robert-widmer-ag-elektrische-anlagen-luzern",
         "fr": "electricien-ne-de-montage-cfc-robert-widmer-ag-elektrische-anlagen-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.105Z",
+      "crawledAt": "2026-12-23T09:10:31.071Z",
       "coordinates": [
         47.0656402,
         8.2903717
@@ -16356,7 +16288,7 @@
       "datePosted": "2022-03-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.105Z",
+      "validThrough": "2027-01-22T09:10:31.071Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -16420,7 +16352,7 @@
         "de": "elektroinstallateur-in-efz-100-robert-widmer-ag-elektrische-anlagen-luzern",
         "fr": "installateur-trice-electricien-ne-efz-100-robert-widmer-ag-elektrische-anlagen-luzern"
       },
-      "crawledAt": "2026-12-22T21:09:54.107Z",
+      "crawledAt": "2026-12-23T09:10:31.073Z",
       "coordinates": [
         47.0656402,
         8.2903717
@@ -16446,7 +16378,7 @@
       "datePosted": "2022-03-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.107Z",
+      "validThrough": "2027-01-22T09:10:31.073Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -16510,7 +16442,7 @@
         "de": "motivierte-elektroinstallateure-hilfsmonteure-100-elektro-zurichsee-ag-horgen",
         "fr": "installateurs-electriques-motives-installateurs-auxiliaires-100-elektro-zurichsee-ag-horgen"
       },
-      "crawledAt": "2026-12-22T21:09:54.108Z",
+      "crawledAt": "2026-12-23T09:10:31.074Z",
       "coordinates": [
         47.2578784,
         8.6005977
@@ -16537,7 +16469,7 @@
       "datePosted": "2022-02-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.108Z",
+      "validThrough": "2027-01-22T09:10:31.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16580,7 +16512,7 @@
         "de": "elektroinstallateure-in-industrieorientiert-100-grichting-valterio-electro-sa-collombey",
         "fr": "installateurs-electriciens-installatrices-electriciennes-oriente-industrie-100-grichting-valterio-electro-sa-collombey"
       },
-      "crawledAt": "2026-12-22T21:09:54.110Z",
+      "crawledAt": "2026-12-23T09:10:31.079Z",
       "coordinates": [
         46.2693588,
         6.9555405
@@ -16614,7 +16546,7 @@
       "datePosted": "2022-02-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.110Z",
+      "validThrough": "2027-01-22T09:10:31.079Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -16673,7 +16605,7 @@
         "de": "bauleiter-in-100-grichting-valterio-electro-sa-sion",
         "fr": "chef-fe-de-chantier-100-grichting-valterio-electro-sa-sion"
       },
-      "crawledAt": "2026-12-22T21:09:54.111Z",
+      "crawledAt": "2026-12-23T09:10:31.084Z",
       "coordinates": [
         46.2181544,
         7.3427999
@@ -16729,7 +16661,7 @@
       "datePosted": "2022-02-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.111Z",
+      "validThrough": "2027-01-22T09:10:31.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16772,7 +16704,7 @@
         "de": "elektroinstallateure-cfc-grichting-valterio-electro-sa-sion",
         "fr": "installateurs-electriciens-installatrices-electriciennes-cfc-100-grichting-valterio-electro-sa-sion"
       },
-      "crawledAt": "2026-12-22T21:09:54.112Z",
+      "crawledAt": "2026-12-23T09:10:31.086Z",
       "coordinates": [
         46.2181544,
         7.3427999
@@ -16841,7 +16773,7 @@
       "datePosted": "2022-02-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.112Z",
+      "validThrough": "2027-01-22T09:10:31.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16884,7 +16816,7 @@
         "de": "elektroinstallateure-elektroinstallateurinnen-cfc-100-grichting-valterio-electro-sa-collombey",
         "fr": "installateurs-electriciens-installatrices-electriciennes-cfc-100-grichting-valterio-electro-sa-collombey"
       },
-      "crawledAt": "2026-12-22T21:09:54.114Z",
+      "crawledAt": "2026-12-23T09:10:31.097Z",
       "coordinates": [
         46.2693588,
         6.9555405
@@ -16948,7 +16880,7 @@
       "datePosted": "2022-02-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.114Z",
+      "validThrough": "2027-01-22T09:10:31.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16991,7 +16923,7 @@
         "de": "elektro-servicemonteur-in-fur-unterhalts-und-kleinauftrage-80-100-oberholzer-ag-wetzikon",
         "fr": "fournisseur-de-services-electriques-pour-l-entretien-et-les-petites-commandes-80-100-oberholzer-ag-wetzikon"
       },
-      "crawledAt": "2026-12-22T21:09:54.115Z",
+      "crawledAt": "2026-12-23T09:10:31.099Z",
       "coordinates": [
         47.3284976,
         8.8134115
@@ -17023,7 +16955,7 @@
       "datePosted": "2022-02-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.115Z",
+      "validThrough": "2027-01-22T09:10:31.099Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -17082,7 +17014,7 @@
         "de": "elektro-servicemonteur-in-mit-flair-fur-die-industrie-80-100-oberholzer-ag-wetzikon",
         "fr": "monstre-de-service-electrique-avec-flair-pour-l-industrie-80-100-oberholzer-ag-wetzikon"
       },
-      "crawledAt": "2026-12-22T21:09:54.117Z",
+      "crawledAt": "2026-12-23T09:10:31.106Z",
       "coordinates": [
         47.3284976,
         8.8134115
@@ -17114,7 +17046,7 @@
       "datePosted": "2022-02-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.117Z",
+      "validThrough": "2027-01-22T09:10:31.106Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -17173,7 +17105,7 @@
         "de": "elektroinstallateur-in-efz-100-elektro-bau-ag-rothrist-rothrist",
         "fr": "installateur-trice-electricien-ne-efz-100-elektro-bau-ag-rothrist-rothrist"
       },
-      "crawledAt": "2026-12-22T21:09:54.118Z",
+      "crawledAt": "2026-12-23T09:10:31.111Z",
       "coordinates": [
         47.3096077,
         7.8926763
@@ -17224,7 +17156,7 @@
       "datePosted": "2022-02-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.118Z",
+      "validThrough": "2027-01-22T09:10:31.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17267,7 +17199,7 @@
         "de": "kundendienst-elektroinstallateur-in-100-baumann-electro-ag-st-gallen",
         "fr": "kundendienst-installateur-trice-electricien-ne-100-baumann-electro-ag-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:54.126Z",
+      "crawledAt": "2026-12-23T09:10:31.130Z",
       "coordinates": [
         47.4084563,
         9.3109517
@@ -17294,7 +17226,7 @@
       "datePosted": "2022-01-31",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.126Z",
+      "validThrough": "2027-01-22T09:10:31.130Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -17315,7 +17247,8 @@
       "previousSlugs": [
         "kundendienst-elektroinstallateur-in-100-baumann-electro-ag-st-gallen",
         "kundendienst-installatore-trice-elettrico-a-in-100-baumann-electro-ag-st-gallen"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Installateur-électricien / Installatrice-électricienne avec CFC (100%)",
@@ -17357,7 +17290,7 @@
         "de": "elektrischer-elektronischer-installer-mit-fckw-100-sedelec-sa-lausanne-lausanne",
         "fr": "installer-electricite-installer-electricite-avec-cfc-100-sedelec-sa-lausanne-lausanne"
       },
-      "crawledAt": "2026-12-22T21:09:54.129Z",
+      "crawledAt": "2026-12-23T09:10:31.131Z",
       "coordinates": [
         46.5355465,
         6.6668244
@@ -17392,7 +17325,7 @@
       "datePosted": "2022-01-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.129Z",
+      "validThrough": "2027-01-22T09:10:31.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17435,7 +17368,7 @@
         "de": "telematiker-n-fckw-100-sedelec-sa-lausanne-lausanne",
         "fr": "telematicien-ne-cfc-100-sedelec-sa-lausanne-lausanne"
       },
-      "crawledAt": "2026-12-22T21:09:54.131Z",
+      "crawledAt": "2026-12-23T09:10:31.137Z",
       "coordinates": [
         46.5355465,
         6.6668244
@@ -17462,7 +17395,7 @@
       "datePosted": "2022-01-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.131Z",
+      "validThrough": "2027-01-22T09:10:31.137Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -17525,7 +17458,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-servicetechniker-in-100-elektro-ruegg-ag-lenzerheide",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-technicien-ne-de-service-100-elektro-ruegg-ag-lenzerheide"
       },
-      "crawledAt": "2026-12-22T21:09:54.132Z",
+      "crawledAt": "2026-12-23T09:10:31.142Z",
       "coordinates": [
         46.7246008,
         9.5558581
@@ -17583,7 +17516,7 @@
       "datePosted": "2021-12-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.132Z",
+      "validThrough": "2027-01-22T09:10:31.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17626,7 +17559,7 @@
         "de": "elektroinstallateur-in-efz-80-100-rast-elektro-ag-kublis",
         "fr": "installateur-trice-electricien-ne-efz-80-100-rast-elektro-ag-kublis"
       },
-      "crawledAt": "2026-12-22T21:09:54.134Z",
+      "crawledAt": "2026-12-23T09:10:31.144Z",
       "coordinates": [
         46.9150041,
         9.7611799
@@ -17678,7 +17611,7 @@
       "datePosted": "2021-12-20",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.134Z",
+      "validThrough": "2027-01-22T09:10:31.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17721,7 +17654,7 @@
         "de": "elektrischer-sicherheitsberater-conciller-mit-bundespatent-100-sedelec-sa-lausanne-lausanne",
         "fr": "conseiller-conceillere-en-securite-electrique-avec-brevet-federal-100-sedelec-sa-lausanne-lausanne"
       },
-      "crawledAt": "2026-12-22T21:09:54.135Z",
+      "crawledAt": "2026-12-23T09:10:31.151Z",
       "coordinates": [
         46.5355465,
         6.6668244
@@ -17748,7 +17681,7 @@
       "datePosted": "2021-11-19",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.135Z",
+      "validThrough": "2027-01-22T09:10:31.151Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -17811,7 +17744,7 @@
         "de": "elektroinstallateur-in-100-elektro-bau-ag-filiale-lenzburg-lenzburg",
         "fr": "installation-electrique-100-elektro-bau-ag-filiale-lenzburg-lenzburg"
       },
-      "crawledAt": "2026-12-22T21:09:54.137Z",
+      "crawledAt": "2026-12-23T09:10:31.153Z",
       "coordinates": [
         47.3935972,
         8.1643977
@@ -17860,7 +17793,7 @@
       "datePosted": "2021-11-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.137Z",
+      "validThrough": "2027-01-22T09:10:31.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17903,7 +17836,7 @@
         "de": "elektroinstallationsgerat-mit-cfc-elektroinstallationsgerat-mit-cfc-100-merinat-s-a-succursale-de-lausanne-lausanne",
         "fr": "depanneur-installateur-electricien-avec-cfc-depanneuse-installatrice-electricienne-avec-cfc-100-merinat-s-a-succursale-d"
       },
-      "crawledAt": "2026-12-22T21:09:54.138Z",
+      "crawledAt": "2026-12-23T09:10:31.157Z",
       "coordinates": [
         46.5432538,
         6.6239502
@@ -17953,7 +17886,7 @@
       "datePosted": "2021-10-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.138Z",
+      "validThrough": "2027-01-22T09:10:31.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17996,7 +17929,7 @@
         "de": "elektrischer-installationsgerat-mit-cfc-elektroinstallationsgerat-mit-cfc-100-merinat-s-a-vevey",
         "fr": "depanneur-installateur-electricien-avec-cfc-depanneuse-installatrice-electricienne-avec-cfc-100-merinat-s-a-vevey"
       },
-      "crawledAt": "2026-12-22T21:09:54.140Z",
+      "crawledAt": "2026-12-23T09:10:31.162Z",
       "coordinates": [
         46.4615857,
         6.842294
@@ -18028,7 +17961,7 @@
       "datePosted": "2021-10-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.140Z",
+      "validThrough": "2027-01-22T09:10:31.162Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -18087,7 +18020,7 @@
         "de": "elektrischer-installationsgerat-mit-cfc-elektroinstallationsgerat-mit-cfc-100-merinat-s-a-succursale-d-attalens-attalens",
         "fr": "depanneur-installateur-electricien-avec-cfc-depanneuse-installatrice-electricienne-avec-cfc-100-merinat-s-a-succursale-d"
       },
-      "crawledAt": "2026-12-22T21:09:54.141Z",
+      "crawledAt": "2026-12-23T09:10:31.167Z",
       "coordinates": [
         46.5084544,
         6.8486817
@@ -18114,7 +18047,7 @@
       "datePosted": "2021-10-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.141Z",
+      "validThrough": "2027-01-22T09:10:31.167Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -18177,7 +18110,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-efz-100-elektro-niklaus-ag-bischofszell",
         "fr": "directeur-du-batiment-r-installateur-electrique-dans-efz-100-elektro-niklaus-ag-bischofszell"
       },
-      "crawledAt": "2026-12-22T21:09:54.143Z",
+      "crawledAt": "2026-12-23T09:10:31.169Z",
       "coordinates": [
         47.4964555,
         9.2411993
@@ -18226,7 +18159,7 @@
       "datePosted": "2021-09-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.143Z",
+      "validThrough": "2027-01-22T09:10:31.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18269,7 +18202,7 @@
         "de": "elektro-servicetechniker-in-100-schachenmann-co-ag-basel",
         "fr": "technicien-des-services-electriques-100-schachenmann-co-ag-basel"
       },
-      "crawledAt": "2026-12-22T21:09:54.144Z",
+      "crawledAt": "2026-12-23T09:10:31.176Z",
       "coordinates": [
         47.5780722,
         7.5970675
@@ -18320,7 +18253,7 @@
       "datePosted": "2021-06-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.144Z",
+      "validThrough": "2027-01-22T09:10:31.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18363,7 +18296,7 @@
         "de": "elektroinstallateur-in-efz-100-schachenmann-co-ag-basel",
         "fr": "installateur-trice-electricien-ne-efz-100-schachenmann-co-ag-basel"
       },
-      "crawledAt": "2026-12-22T21:09:54.145Z",
+      "crawledAt": "2026-12-23T09:10:31.178Z",
       "coordinates": [
         47.5780722,
         7.5970675
@@ -18414,7 +18347,7 @@
       "datePosted": "2021-06-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.145Z",
+      "validThrough": "2027-01-22T09:10:31.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18457,7 +18390,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-schachenmann-co-ag-basel",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-schachenmann-co-ag-basel"
       },
-      "crawledAt": "2026-12-22T21:09:54.147Z",
+      "crawledAt": "2026-12-23T09:10:31.186Z",
       "coordinates": [
         47.5780722,
         7.5970675
@@ -18489,7 +18422,7 @@
       "datePosted": "2021-06-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.147Z",
+      "validThrough": "2027-01-22T09:10:31.186Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -18548,7 +18481,7 @@
         "de": "installer-electrician-installer-electrician-cfc-100-sedelec-sa-carouge",
         "fr": "installateur-electricien-installatrice-electricienne-cfc-100-sedelec-sa-carouge"
       },
-      "crawledAt": "2026-12-22T21:09:54.149Z",
+      "crawledAt": "2026-12-23T09:10:31.191Z",
       "coordinates": [
         46.1823163,
         6.1355117
@@ -18575,7 +18508,7 @@
       "datePosted": "2021-05-07",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.149Z",
+      "validThrough": "2027-01-22T09:10:31.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18618,7 +18551,7 @@
         "de": "elektroinstallateur-in-efz-100-schild-elektro-ag-grindelwald",
         "fr": "installateur-trice-electricien-ne-efz-100-schild-elektro-ag-grindelwald"
       },
-      "crawledAt": "2026-12-22T21:09:54.150Z",
+      "crawledAt": "2026-12-23T09:10:31.193Z",
       "coordinates": [
         46.6170625,
         8.0302137
@@ -18644,7 +18577,7 @@
       "datePosted": "2021-04-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.150Z",
+      "validThrough": "2027-01-22T09:10:31.193Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -18708,7 +18641,7 @@
         "de": "montage-elektriker-in-efz-100-schild-elektro-ag-grindelwald",
         "fr": "electricien-ne-de-montage-cfc-schild-elektro-ag-grindelwald"
       },
-      "crawledAt": "2026-12-22T21:09:54.152Z",
+      "crawledAt": "2026-12-23T09:10:31.197Z",
       "coordinates": [
         46.6170625,
         8.0302137
@@ -18734,7 +18667,7 @@
       "datePosted": "2021-04-28",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.152Z",
+      "validThrough": "2027-01-22T09:10:31.197Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -18798,7 +18731,7 @@
         "de": "elektroplaner-oder-elektroinstallateur-in-zusatzlehre-als-elektroplaner-elektroinstallateur-efz-mit-planerischer-erfahru",
         "fr": "planificateur-trice-electrique-oder-elektroinstallateur-in-formation-complementaire-als-planificateur-trice-electrique-e"
       },
-      "crawledAt": "2026-12-22T21:09:54.153Z",
+      "crawledAt": "2026-12-23T09:10:31.199Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -18868,7 +18801,7 @@
       "datePosted": "2021-04-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.153Z",
+      "validThrough": "2027-01-22T09:10:31.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18911,7 +18844,7 @@
         "de": "elektro-sicherheitsberater-in-mit-eidg-fa-100-tz-stromag-brig-glis",
         "fr": "conseiller-ere-en-securite-electrique-avec-brevet-federal-fa-100-tz-stromag-brig-glis"
       },
-      "crawledAt": "2026-12-22T21:09:54.155Z",
+      "crawledAt": "2026-12-23T09:10:31.206Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -18963,7 +18896,7 @@
       "datePosted": "2021-04-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.155Z",
+      "validThrough": "2027-01-22T09:10:31.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19006,7 +18939,7 @@
         "de": "elektro-sicherheitsberater-in-mit-eidg-fa-100-elektro-saas-znl-der-tz-stromag-saas-fee",
         "fr": "conseiller-en-securite-electrique-avec-certificat-federal-100-elektro-saas-znl-der-tz-stromag-saas-fee"
       },
-      "crawledAt": "2026-12-22T21:09:54.157Z",
+      "crawledAt": "2026-12-23T09:10:31.208Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -19077,7 +19010,7 @@
       "datePosted": "2021-04-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.157Z",
+      "validThrough": "2027-01-22T09:10:31.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19120,7 +19053,7 @@
         "de": "cfc-vielseitiger-elektro-installer-elektro-polyvalent-installer-100-sedelec-saignelegier-succursale-de-sedelec-sa-lausan",
         "fr": "installateur-electricien-cfc-polyvalent-installatrice-electricienne-polyvalente-100-sedelec-saignelegier-succursale-de-s"
       },
-      "crawledAt": "2026-12-22T21:09:54.158Z",
+      "crawledAt": "2026-12-23T09:10:31.213Z",
       "coordinates": [
         47.2541809,
         7.002328
@@ -19171,7 +19104,7 @@
       "datePosted": "2021-04-19",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.158Z",
+      "validThrough": "2027-01-22T09:10:31.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19214,7 +19147,7 @@
         "de": "elektro-servicemonteur-in-100-as-stuber-znl-der-sergio-lo-stanco-elektro-ag-utzenstorf",
         "fr": "monstre-de-service-electrique-100-as-stuber-znl-der-sergio-lo-stanco-elektro-ag-utzenstorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.160Z",
+      "crawledAt": "2026-12-23T09:10:31.215Z",
       "coordinates": [
         47.1319409,
         7.5527389
@@ -19241,7 +19174,7 @@
       "datePosted": "2021-02-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.160Z",
+      "validThrough": "2027-01-22T09:10:31.215Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -19304,7 +19237,7 @@
         "de": "elektro-servicemonteur-in-100-sergio-lo-stanco-elektro-ag-biberist",
         "fr": "monstre-de-service-electrique-100-sergio-lo-stanco-elektro-ag-biberist"
       },
-      "crawledAt": "2026-12-22T21:09:54.161Z",
+      "crawledAt": "2026-12-23T09:10:31.217Z",
       "coordinates": [
         47.1891999,
         7.5574592
@@ -19353,7 +19286,7 @@
       "datePosted": "2021-02-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.161Z",
+      "validThrough": "2027-01-22T09:10:31.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19396,7 +19329,7 @@
         "de": "elektroinstallateur-in-efz-oder-montage-elektriker-in-efz-100-as-stuber-znl-der-sergio-lo-stanco-elektro-ag-utzenstorf",
         "fr": "electro-installateur-dans-efz-ou-electricien-dans-efz-100-as-stuber-znl-der-sergio-lo-stanco-elektro-ag-utzenstorf"
       },
-      "crawledAt": "2026-12-22T21:09:54.163Z",
+      "crawledAt": "2026-12-23T09:10:31.219Z",
       "coordinates": [
         47.1319409,
         7.5527389
@@ -19446,7 +19379,7 @@
       "datePosted": "2021-02-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.163Z",
+      "validThrough": "2027-01-22T09:10:31.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19489,7 +19422,7 @@
         "de": "elektroinstallateur-in-efz-oder-montage-elektriker-in-efz-100-sergio-lo-stanco-elektro-ag-biberist",
         "fr": "monteur-electrique-en-edc-ou-electricien-en-edc-100-sergio-lo-stanco-elektro-ag-biberist"
       },
-      "crawledAt": "2026-12-22T21:09:54.164Z",
+      "crawledAt": "2026-12-23T09:10:31.221Z",
       "coordinates": [
         47.1891999,
         7.5574592
@@ -19544,7 +19477,7 @@
       "datePosted": "2021-02-11",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.164Z",
+      "validThrough": "2027-01-22T09:10:31.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19587,7 +19520,7 @@
         "de": "elektrischer-qualifizierter-monteur-100-sedelec-sa-carouge",
         "fr": "electricien-ne-de-montage-qualifie-100-sedelec-sa-carouge"
       },
-      "crawledAt": "2026-12-22T21:09:54.165Z",
+      "crawledAt": "2026-12-23T09:10:31.223Z",
       "coordinates": [
         46.1823163,
         6.1355117
@@ -19614,7 +19547,7 @@
       "datePosted": "2021-02-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.165Z",
+      "validThrough": "2027-01-22T09:10:31.223Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -19677,7 +19610,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-zurichsee-ag-horgen",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-elektro-zurichsee-ag-horgen"
       },
-      "crawledAt": "2026-12-22T21:09:54.167Z",
+      "crawledAt": "2026-12-23T09:10:31.225Z",
       "coordinates": [
         47.2578784,
         8.6005977
@@ -19709,7 +19642,7 @@
       "datePosted": "2020-11-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.167Z",
+      "validThrough": "2027-01-22T09:10:31.225Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -19768,7 +19701,7 @@
         "de": "elektro-servicemonteur-in-fur-unterhalts-und-kleinauftrage-100-elektro-zurichsee-ag-horgen",
         "fr": "fournisseur-de-services-electriques-pour-l-entretien-et-les-petites-commandes-100-elektro-zurichsee-ag-horgen"
       },
-      "crawledAt": "2026-12-22T21:09:54.168Z",
+      "crawledAt": "2026-12-23T09:10:31.226Z",
       "coordinates": [
         47.2578784,
         8.6005977
@@ -19800,7 +19733,7 @@
       "datePosted": "2020-11-27",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.168Z",
+      "validThrough": "2027-01-22T09:10:31.226Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -19859,7 +19792,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-m-h-elektro-ag-lachen",
         "fr": "directeur-du-batiment-r-installateur-electrique-100-m-h-elektro-ag-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.170Z",
+      "crawledAt": "2026-12-23T09:10:31.228Z",
       "coordinates": [
         47.1896345,
         8.8478643
@@ -19891,7 +19824,7 @@
       "datePosted": "2020-10-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.170Z",
+      "validThrough": "2027-01-22T09:10:31.228Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -19950,7 +19883,7 @@
         "de": "installer-elektronik-mit-cfc-installer-elektronik-mit-cfc-100-sedelec-sa-lausanne-lausanne",
         "fr": "depanneur-installateur-electricien-avec-cfc-depanneuse-installatrice-electricienne-avec-cfc-100-sedelec-sa-lausanne-laus"
       },
-      "crawledAt": "2026-12-22T21:09:54.171Z",
+      "crawledAt": "2026-12-23T09:10:31.230Z",
       "coordinates": [
         46.5355465,
         6.6668244
@@ -20002,7 +19935,7 @@
       "datePosted": "2020-10-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.171Z",
+      "validThrough": "2027-01-22T09:10:31.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20045,7 +19978,7 @@
         "de": "elektro-servicetechniker-in-100-tz-stromag-brig-glis",
         "fr": "technicien-ne-de-service-en-electricite-100-tz-stromag-brig-glis"
       },
-      "crawledAt": "2026-12-22T21:09:54.173Z",
+      "crawledAt": "2026-12-23T09:10:31.232Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -20107,7 +20040,7 @@
       "datePosted": "2020-09-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.173Z",
+      "validThrough": "2027-01-22T09:10:31.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20150,7 +20083,7 @@
         "de": "elektro-servicetechniker-in-1010-elektro-saas-znl-der-tz-stromag-saas-fee",
         "fr": "technicien-ne-de-service-en-electricite-100-elektro-saas-znl-der-tz-stromag-saas-fee"
       },
-      "crawledAt": "2026-12-22T21:09:54.174Z",
+      "crawledAt": "2026-12-23T09:10:31.234Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -20219,7 +20152,7 @@
       "datePosted": "2020-09-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.174Z",
+      "validThrough": "2027-01-22T09:10:31.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20262,7 +20195,7 @@
         "de": "elektroinstallateur-in-efz-100-tz-stromag-brig-glis",
         "fr": "installateur-trice-electricien-ne-efz-100-tz-stromag-brig-glis"
       },
-      "crawledAt": "2026-12-22T21:09:54.176Z",
+      "crawledAt": "2026-12-23T09:10:31.235Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -20320,7 +20253,7 @@
       "datePosted": "2020-09-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.176Z",
+      "validThrough": "2027-01-22T09:10:31.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20363,7 +20296,7 @@
         "de": "elektroinstallateur-in-efz-100-elektro-saas-znl-der-tz-stromag-saas-fee",
         "fr": "installateur-trice-electricien-ne-efz-100-elektro-saas-znl-der-tz-stromag-saas-fee"
       },
-      "crawledAt": "2026-12-22T21:09:54.177Z",
+      "crawledAt": "2026-12-23T09:10:31.237Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -20415,7 +20348,7 @@
       "datePosted": "2020-09-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.177Z",
+      "validThrough": "2027-01-22T09:10:31.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20458,7 +20391,7 @@
         "de": "elektro-servicemonteur-in-100-m-h-elektro-ag-lachen",
         "fr": "monstre-de-service-electrique-100-m-h-elektro-ag-lachen"
       },
-      "crawledAt": "2026-12-22T21:09:54.179Z",
+      "crawledAt": "2026-12-23T09:10:31.238Z",
       "coordinates": [
         47.1896345,
         8.8478643
@@ -20507,7 +20440,7 @@
       "datePosted": "2020-08-18",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.179Z",
+      "validThrough": "2027-01-22T09:10:31.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20550,7 +20483,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-tz-stromag-brig-glis",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-tz-stromag-brig-glis"
       },
-      "crawledAt": "2026-12-22T21:09:54.180Z",
+      "crawledAt": "2026-12-23T09:10:31.240Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -20615,7 +20548,7 @@
       "datePosted": "2020-02-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.180Z",
+      "validThrough": "2027-01-22T09:10:31.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20658,7 +20591,7 @@
         "de": "schaltanlagenmonteur-in-elektroinstallateur-in-mit-guten-kenntnissen-im-schaltanlagenbau-100-tz-stromag-brig-glis",
         "fr": "schaltanlagenmonteur-in-installateur-trice-electricien-ne-mit-guten-kenntnissen-im-schaltanlagenbau-100-tz-stromag-brig-"
       },
-      "crawledAt": "2026-12-22T21:09:54.182Z",
+      "crawledAt": "2026-12-23T09:10:31.241Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -20724,7 +20657,7 @@
       "datePosted": "2020-02-04",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.182Z",
+      "validThrough": "2027-01-22T09:10:31.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -20767,7 +20700,7 @@
         "de": "elektroinstallateur-in-efz-als-servicemonteur-in-100-elektro-stampfl-st-gallen",
         "fr": "installateur-trice-electricien-ne-efz-als-servicemonteur-in-100-elektro-stampfl-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:54.189Z",
+      "crawledAt": "2026-12-23T09:10:31.250Z",
       "coordinates": [
         47.420737,
         9.3759773
@@ -20794,7 +20727,7 @@
       "datePosted": "2019-10-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.189Z",
+      "validThrough": "2027-01-22T09:10:31.250Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -20857,7 +20790,7 @@
         "de": "servicetechniker-in-100-elektro-steiger-altstatten",
         "fr": "technicien-des-services-100-elektro-steiger-altstatten"
       },
-      "crawledAt": "2026-12-22T21:09:54.204Z",
+      "crawledAt": "2026-12-23T09:10:31.264Z",
       "coordinates": [
         47.3814967,
         9.5554983
@@ -20884,7 +20817,7 @@
       "datePosted": "2019-06-12",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.204Z",
+      "validThrough": "2027-01-22T09:10:31.264Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "fr": [
@@ -20905,7 +20838,8 @@
       "previousSlugs": [
         "servicetechniker-in-100-elektro-steiger-altstatten",
         "tecnico-a-di-servizio-100-elektro-steiger-altstatten"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Bauleitende/r Elektroinstallateur/in (100%)",
@@ -20947,7 +20881,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-baumann-electro-ag-st-gallen",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-baumann-electro-ag-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:54.212Z",
+      "crawledAt": "2026-12-23T09:10:31.273Z",
       "coordinates": [
         47.4084563,
         9.3109517
@@ -20974,7 +20908,7 @@
       "datePosted": "2019-05-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.212Z",
+      "validThrough": "2027-01-22T09:10:31.273Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -21037,7 +20971,7 @@
         "de": "elektroinstallateur-in-efz-100-elektro-steiger-altstatten",
         "fr": "installateur-trice-electricien-ne-efz-100-elektro-steiger-altstatten"
       },
-      "crawledAt": "2026-12-22T21:09:54.223Z",
+      "crawledAt": "2026-12-23T09:10:31.288Z",
       "coordinates": [
         47.3814967,
         9.5554983
@@ -21090,7 +21024,7 @@
       "datePosted": "2019-05-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.223Z",
+      "validThrough": "2027-01-22T09:10:31.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21133,7 +21067,7 @@
         "de": "elektroinstallateur-in-efz-100-baumann-electro-ag-st-gallen",
         "fr": "installateur-trice-electricien-ne-efz-100-baumann-electro-ag-st-gallen"
       },
-      "crawledAt": "2026-12-22T21:09:54.232Z",
+      "crawledAt": "2026-12-23T09:10:31.298Z",
       "coordinates": [
         47.4084563,
         9.3109517
@@ -21160,7 +21094,7 @@
       "datePosted": "2019-05-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.232Z",
+      "validThrough": "2027-01-22T09:10:31.298Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -21223,7 +21157,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-elektro-ruegg-ag-lenzerheide",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-elektro-ruegg-ag-lenzerheide"
       },
-      "crawledAt": "2026-12-22T21:09:54.234Z",
+      "crawledAt": "2026-12-23T09:10:31.299Z",
       "coordinates": [
         46.7246008,
         9.5558581
@@ -21288,7 +21222,7 @@
       "datePosted": "2019-04-29",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.234Z",
+      "validThrough": "2027-01-22T09:10:31.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21331,7 +21265,7 @@
         "de": "elektroinstallateur-in-efz-80-100-elektro-arber-ag-kreuzlingen",
         "fr": "installateur-trice-electricien-ne-efz-80-100-elektro-arber-ag-kreuzlingen"
       },
-      "crawledAt": "2026-12-22T21:09:54.235Z",
+      "crawledAt": "2026-12-23T09:10:31.301Z",
       "coordinates": [
         47.6427089,
         9.1843834
@@ -21382,7 +21316,7 @@
       "datePosted": "2019-04-25",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.235Z",
+      "validThrough": "2027-01-22T09:10:31.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21425,7 +21359,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-100-sergio-lo-stanco-elektro-ag-biberist",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-100-sergio-lo-stanco-elektro-ag-biberist"
       },
-      "crawledAt": "2026-12-22T21:09:54.237Z",
+      "crawledAt": "2026-12-23T09:10:31.303Z",
       "coordinates": [
         47.1891999,
         7.5574592
@@ -21452,7 +21386,7 @@
       "datePosted": "2019-04-14",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.237Z",
+      "validThrough": "2027-01-22T09:10:31.303Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -21515,7 +21449,7 @@
         "de": "elektroinstallateur-in-efz-80-100-schonholzer-ag-chur",
         "fr": "installateur-trice-electricien-ne-efz-80-100-schonholzer-ag-chur"
       },
-      "crawledAt": "2026-12-22T21:09:54.239Z",
+      "crawledAt": "2026-12-23T09:10:31.304Z",
       "coordinates": [
         46.8465381,
         9.509522
@@ -21547,7 +21481,7 @@
       "datePosted": "2019-04-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.239Z",
+      "validThrough": "2027-01-22T09:10:31.304Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "en": [
@@ -21606,7 +21540,7 @@
         "de": "bauleitende-r-elektroinstallateur-in-80-100-schonholzer-ag-chur",
         "fr": "bauleitende-r-installateur-trice-electricien-ne-80-100-schonholzer-ag-chur"
       },
-      "crawledAt": "2026-12-22T21:09:54.240Z",
+      "crawledAt": "2026-12-23T09:10:31.306Z",
       "coordinates": [
         46.8465381,
         9.509522
@@ -21671,7 +21605,7 @@
       "datePosted": "2019-04-13",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.240Z",
+      "validThrough": "2027-01-22T09:10:31.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21714,7 +21648,7 @@
         "de": "montage-elektriker-in-efz-100-schild-elektro-ag-brienz",
         "fr": "electricien-de-montage-dans-efz-100-schild-elektro-ag-brienz"
       },
-      "crawledAt": "2026-12-22T21:09:54.242Z",
+      "crawledAt": "2026-12-23T09:10:31.307Z",
       "coordinates": [
         46.7543061,
         8.034532
@@ -21772,7 +21706,7 @@
       "datePosted": "2019-04-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.242Z",
+      "validThrough": "2027-01-22T09:10:31.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21815,7 +21749,7 @@
         "de": "elektroinstallateur-in-efz-100-schild-elektro-ag-brienz",
         "fr": "installateur-trice-electricien-ne-efz-100-schild-elektro-ag-brienz"
       },
-      "crawledAt": "2026-12-22T21:09:54.243Z",
+      "crawledAt": "2026-12-23T09:10:31.309Z",
       "coordinates": [
         46.7543061,
         8.034532
@@ -21877,7 +21811,7 @@
       "datePosted": "2019-04-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.243Z",
+      "validThrough": "2027-01-22T09:10:31.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21920,7 +21854,7 @@
         "de": "elektroinstallateur-in-100-eigenmann-ag-munchwilen",
         "fr": "installateur-trice-electricien-ne-100-eigenmann-ag-munchwilen"
       },
-      "crawledAt": "2026-12-22T21:09:54.245Z",
+      "crawledAt": "2026-12-23T09:10:31.310Z",
       "coordinates": [
         47.4800309,
         8.9938264
@@ -21955,7 +21889,7 @@
       "datePosted": "2019-04-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.245Z",
+      "validThrough": "2027-01-22T09:10:31.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -21998,7 +21932,7 @@
         "de": "elektroinstallateur-in-efz-mit-flair-fur-telematik-100-tz-stromag-brig-glis",
         "fr": "installateur-trice-electricien-ne-efz-mit-flair-fur-telematique-100-tz-stromag-brig-glis"
       },
-      "crawledAt": "2026-12-22T21:09:54.246Z",
+      "crawledAt": "2026-12-23T09:10:31.312Z",
       "coordinates": [
         46.3079753,
         7.9669478
@@ -22052,7 +21986,7 @@
       "datePosted": "2019-04-02",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.246Z",
+      "validThrough": "2027-01-22T09:10:31.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -22095,7 +22029,7 @@
         "de": "elektroinstallateur-in-efz-100-robert-widmer-ag-elektrische-anlagen-kussnacht",
         "fr": "installateur-trice-electricien-ne-efz-100-robert-widmer-ag-elektrische-anlagen-kussnacht"
       },
-      "crawledAt": "2026-12-22T21:09:54.248Z",
+      "crawledAt": "2026-12-23T09:10:31.313Z",
       "coordinates": [
         47.086236,
         8.4412604
@@ -22155,7 +22089,7 @@
       "datePosted": "1970-01-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.248Z",
+      "validThrough": "2027-01-22T09:10:31.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -22198,7 +22132,7 @@
         "de": "montage-elektriker-in-efz-100-robert-widmer-ag-elektrische-anlagen-kussnacht",
         "fr": "montage-elektriker-in-efz-100-robert-widmer-ag-elektrische-anlagen-kussnacht"
       },
-      "crawledAt": "2026-12-22T21:09:54.249Z",
+      "crawledAt": "2026-12-23T09:10:31.315Z",
       "coordinates": [
         47.086236,
         8.4412604
@@ -22255,7 +22189,7 @@
       "datePosted": "1970-01-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:54.249Z",
+      "validThrough": "2027-01-22T09:10:31.315Z",
       "validThroughSource": "last-observed-window"
     }
   ]

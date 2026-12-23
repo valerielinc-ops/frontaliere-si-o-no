@@ -8,8 +8,8 @@ compatibility_date = "2026-01-01"
 
 # NOTE: routes carry a `request_limit_fail_open` flag that wrangler.toml CANNOT
 # express (API-only). It MUST be true (a defence-in-depth fail-open: if the
-# Worker ever errors or a daily cap is hit, the Worker is bypassed and the CDN
-# cache serves apex-keyed pages instead of error 1027) —
+# Worker ever errors or a daily cap is hit, the Worker is bypassed and the
+# request goes to the origin instead of error 1027) —
 # scripts/cf-locale-failover-setup.mjs asserts it after every deploy
 # (deploy-worker.yml runs it; after a MANUAL `npx wrangler deploy`, run it too).
 # NB: the account is on Workers Paid (10M req/mo included, overage ~$0.30/M), so

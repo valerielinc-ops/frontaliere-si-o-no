@@ -1304,7 +1304,7 @@ const PAY_LATER_ERRORS = Object.freeze({
   order_not_found: 404, not_pay_later: 409, not_submitted: 409, charge_not_held: 409, charge_not_releasable: 409,
 });
 
-/** «Addebita 5,99 €» / «Non addebitare»: the owner's answer on a held charge, idempotent, recorded in the order's events. */
+/** «Addebita» / «Non addebitare»: the owner's answer on a held charge, idempotent, recorded in the order's events. */
 async function handleChargeDecision(db, raw, adminEmail, decision) {
   const orderId = boundedString(raw.orderId, 200);
   if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);

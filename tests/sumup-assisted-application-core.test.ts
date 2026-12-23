@@ -97,7 +97,7 @@ describe('SumUp assisted-application payment client', () => {
     expect(SUMUP_API_REQUEST_TIMEOUT_MS).toBe(30_000);
   });
 
-  it('creates a 2.99 EUR widget checkout with a server-side status callback', async () => {
+  it('creates a widget checkout at today’s price with a server-side status callback', async () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -121,7 +121,7 @@ describe('SumUp assisted-application payment client', () => {
       'Content-Type': 'application/json',
     });
     expect(JSON.parse(init.body)).toEqual({
-      amount: 2.99,
+      amount: 3.99,
       checkout_reference: 'order-1',
       currency: 'EUR',
       description: 'Candidatura assistita',
@@ -162,7 +162,7 @@ describe('SumUp assisted-application payment client', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ amount: 29.99, valid_until: deadline.toISOString() });
   });
 
-  it('creates an isolated 2.99 EUR sandbox checkout for Google Pay testing', async () => {
+  it('creates an isolated sandbox checkout at today’s price for Google Pay testing', async () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => ({ id: 'sumup_sandbox_checkout_1' }),
@@ -177,7 +177,7 @@ describe('SumUp assisted-application payment client', () => {
     expect(url).toBe('https://api.sumup.com/v0.1/checkouts');
     expect(init.headers.Authorization).toBe('Bearer sup_sk_sandbox_test');
     expect(JSON.parse(init.body)).toEqual({
-      amount: 2.99,
+      amount: 3.99,
       checkout_reference: 'google-pay-test-11111111-1111-4111-8111-111111111111',
       currency: 'EUR',
       description: 'Google Pay sandbox test',
@@ -211,14 +211,14 @@ describe('SumUp assisted-application payment client', () => {
       .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ error_code: 'DUPLICATED_CHECKOUT' }) })
       .mockResolvedValueOnce({ ok: true, json: async () => ([{
         checkout_reference: 'order-1',
-        amount: 2.99,
+        amount: 3.99,
         currency: 'EUR',
         id: 'sumup_checkout_existing',
         status: 'PENDING',
       }]) })
       .mockResolvedValueOnce({ ok: true, json: async () => ({
         id: 'sumup_checkout_existing',
-        checkout_reference: 'order-1', amount: 2.99, currency: 'EUR',
+        checkout_reference: 'order-1', amount: 3.99, currency: 'EUR',
         status: 'PENDING',
       }) });
 
@@ -242,7 +242,7 @@ describe('SumUp assisted-application payment client', () => {
   it('does not recover an expired checkout from a duplicate-reference conflict', async () => {
     fetchMock.mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({}) })
       .mockResolvedValueOnce({ ok: true, json: async () => ([{
-        id: 'expired', checkout_reference: 'order-1', amount: 2.99, currency: 'EUR', status: 'EXPIRED',
+        id: 'expired', checkout_reference: 'order-1', amount: 3.99, currency: 'EUR', status: 'EXPIRED',
       }]) });
     await expect(createSumUpAssistedApplicationCheckout({ orderId: 'order-1', redirectUrl: 'https://example.test/' })).rejects.toThrow('sumup_api_request_failed');
   });
@@ -250,10 +250,10 @@ describe('SumUp assisted-application payment client', () => {
   it('revalidates the retrieved checkout after listing a duplicate reference', async () => {
     fetchMock.mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({}) })
       .mockResolvedValueOnce({ ok: true, json: async () => ([{
-        id: 'existing', checkout_reference: 'order-1', amount: 2.99, currency: 'EUR', status: 'PENDING',
+        id: 'existing', checkout_reference: 'order-1', amount: 3.99, currency: 'EUR', status: 'PENDING',
       }]) })
       .mockResolvedValueOnce({ ok: true, json: async () => ({
-        id: 'existing', checkout_reference: 'other-order', amount: 2.99, currency: 'EUR', status: 'PENDING',
+        id: 'existing', checkout_reference: 'other-order', amount: 3.99, currency: 'EUR', status: 'PENDING',
       }) });
     await expect(createSumUpAssistedApplicationCheckout({ orderId: 'order-1', redirectUrl: 'https://example.test/' })).rejects.toThrow('sumup_api_request_failed');
   });

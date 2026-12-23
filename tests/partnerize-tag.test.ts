@@ -1,83 +1,85 @@
-import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
-
 /**
- * Il tag Partnerize deve stare nel <head> di OGNI pagina emessa (doc Partnerize,
- * "The Partnerize Tag for Partners"): se sparisce da un emettitore, i click su
- * quella famiglia di pagine smettono di essere attribuiti e il Tag Health
- * Checker segna la pagina come non coperta — nessun errore, nessun test rosso,
- * solo commissioni perse. Da qui il pinning.
- *
- * Deliberatamente su TESTO, non su import: `build-plugins/constants.ts` legge
- * `public/assets/seo-static.css` a module-load, e nei checkout sparse (dove
- * `public/` non e' materializzato) l'import esplode con ENOENT. Leggere i
- * sorgenti come stringhe rende il test verde sia in CI sia in locale.
+ * The Partnerize tag was removed: no emitted page may load it, and the names
+ * that published pages still request must serve an inert file.
+ * The inline guard that used to travel with the tag is pinned in
+ * third-party-document-guard-emitters.test.ts.
  */
+import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+
+import * as constants from '../build-plugins/constants';
+import { listRetiredScriptFiles, listStaticScriptFiles, staticScriptsPlugin } from '../build-plugins/staticScriptsPlugin';
+import { thirdPartyShellAssetSnapshot } from '../scripts/ci/export-third-party-shell-assets';
 
 const ROOT = path.resolve(__dirname, '..');
+const VENDOR = /performancehorizon|prf\.hn\/tag|pzthc|c98741ed-da90-49d5-a83f-d66821a170e5/;
+const RETIRED = ['partnerize-tag.js', 'partnerize-tag-36e15c1b9672.js', 'partnerize-tag-bd99f75355f6.js'];
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
+const EMITTERS = [
+  'index.html',
+  'components/comparators/CurrencyExchange.tsx',
+  ...['constants', 'htmlTemplate', 'jobsSeoPagesPlugin', 'jobSectorPagesPlugin', 'jobRecencyPagesPlugin',
+    'affiliateRedirectPlugin', 'seoHubsPlugin', 'staticPagesPlugin', 'staticScriptsPlugin',
+    'articlesSiteShellBootstrap'].map((name) => `build-plugins/${name}.ts`),
+];
 
-const TAG_ID = 'c98741ed-da90-49d5-a83f-d66821a170e5';
-
-describe('Partnerize tag', () => {
-  it('lo snippet in constants.ts e\' quello consegnato da Partnerize, non riscritto', () => {
-    const constants = read('build-plugins/constants.ts');
-    expect(constants).toContain(`var tid = '${TAG_ID}';`);
-    // Le quattro parti che fanno il tag: rotazione dominio via SHA-1, montaggio
-    // dello script, health check, aggancio a DOMContentLoaded. Se una sparisce,
-    // qualcuno ha "semplificato" uno snippet che la doc vieta di modificare.
-    expect(constants).toContain("window.crypto.subtle.digest('SHA-1', bin)");
-    expect(constants).toContain("return h.slice(0, 6) + 'p.' + h + '.com';");
-    expect(constants).toContain("fetch('https://api.performancehorizon.com/v3/pzthc/' + tid");
-    expect(constants).toContain("if(document.readyState==='loading')document.addEventListener('DOMContentLoaded', pzti,{once:true});else pzti();");
-  });
-
-  it('cattura il contesto inline senza rendere parser-blocking il producer esterno', () => {
-    const constants = read('build-plugins/constants.ts');
-    expect(constants).toContain("export const PARTNERIZE_TAG_FILENAME = 'partnerize-tag.js';");
-    expect(constants).toContain(
-      'export const PARTNERIZE_TAG_SNIPPET = `<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script><script defer src="/assets/${PARTNERIZE_TAG_FILENAME}"></script>`;',
-    );
-    const plugin = read('build-plugins/staticScriptsPlugin.ts');
-    expect(plugin).toContain('[PARTNERIZE_TAG_FILENAME, PARTNERIZE_TAG_CONTENT]');
-    expect(plugin).toContain('[PARTNERIZE_TAG_VERSIONED_FILENAME, PARTNERIZE_TAG_CONTENT]');
-  });
-
-  it('viene emesso in dist/assets da staticScriptsPlugin', () => {
-    const plugin = read('build-plugins/staticScriptsPlugin.ts');
-    expect(plugin).toContain('[PARTNERIZE_TAG_FILENAME, PARTNERIZE_TAG_CONTENT]');
-    expect(plugin).toContain('[PARTNERIZE_TAG_VERSIONED_FILENAME, PARTNERIZE_TAG_CONTENT]');
-  });
-
-  it('e\' nel <head> di ogni emettitore di pagine', () => {
-    const emitters = [
-      'build-plugins/constants.ts', // ANALYTICS_SNIPPET → pagine statiche, whitepaper PDF
-      'build-plugins/htmlTemplate.ts', // buildSimplePage + HEAD_SUFFIX_*
-      'build-plugins/jobsSeoPagesPlugin.ts',
-      'build-plugins/jobSectorPagesPlugin.ts',
-      'build-plugins/jobRecencyPagesPlugin.ts',
-      'build-plugins/affiliateRedirectPlugin.ts', // pagine /go/<partner>/
-      'packages/articles/engine/ogPagesPlugin.ts', // pagine articolo
-      'packages/articles/engine/articleHubPagesPlugin.ts', // hub articoli
-    ];
-    for (const file of emitters) {
-      expect(read(file), `${file} non inietta piu' il tag Partnerize`).toContain(
-        '${PARTNERIZE_TAG_SNIPPET}',
-      );
+describe('Partnerize tag removal', () => {
+  it('no head snippet or shell script loads it', () => {
+    const exported = Object.values(constants).filter((value): value is string => typeof value === 'string');
+    for (const value of [...exported, ...listStaticScriptFiles().map(([, content]) => content)]) {
+      expect(value).not.toMatch(VENDOR);
+      expect(value).not.toContain('partnerize-tag');
     }
   });
 
-  it('la shell SPA usa il medesimo producer protetto prima del bootstrap React', () => {
-    const html = read('index.html');
-    const tag = '<script src="/assets/partnerize-tag.js"></script>';
-    expect(html).toContain(tag);
-    expect(html).not.toContain("var pzthc = function");
-    expect(html.indexOf(tag)).toBeLessThan(html.indexOf('<!-- SEO & Metadata -->'));
+  it('no page emitter, root page or comparator brings it back', () => {
+    for (const file of EMITTERS) {
+      const source = read(file);
+      expect(source, file).not.toMatch(VENDOR);
+      expect(source, file).not.toMatch(/<script[^>]+partnerize|pz-ad-landscape/);
+    }
   });
 
-  it('il contenitore del Dynamic Ad Widget espone il selettore configurato in dashboard', () => {
-    // Rinominare l'id senza aggiornare la dashboard spegne il widget in silenzio.
-    expect(read('components/comparators/CurrencyExchange.tsx')).toContain('id="pz-ad-landscape"');
+  it('overwrites every name published pages still request with the same inert file', () => {
+    const files = listRetiredScriptFiles();
+    expect(files.map(([name]) => name)).toEqual(RETIRED);
+    for (const [, content] of files) {
+      expect(content).not.toMatch(/https?:|\/\/[a-z0-9-]+\.[a-z]/i);
+      const touched: unknown[] = [];
+      const trap = new Proxy({}, { get: (_t, key) => { touched.push(key); return undefined; } });
+      expect(vm.runInNewContext(content, { window: trap, document: trap })).toBe(undefined);
+      expect(touched).toEqual([]);
+    }
+  });
+
+  it('writes them in the full build, and keeps them out of what fast emitters check', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'retired-tag-'));
+    try {
+      const close = staticScriptsPlugin(dir).closeBundle as () => Promise<void>;
+      await close();
+      for (const name of RETIRED) {
+        expect(fs.readFileSync(path.join(dir, 'dist', 'assets', name), 'utf-8')).toBe(constants.RETIRED_VENDOR_TAG_CONTENT);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+    expect(listStaticScriptFiles().filter(([name]) => name.startsWith('partnerize'))).toEqual([]);
+    expect(thirdPartyShellAssetSnapshot().assets.filter((asset) => asset.name.startsWith('partnerize'))).toEqual([]);
+  });
+
+  it('keeps their CDN cache headers, so no publisher re-uploads the old bytes over them', () => {
+    for (const name of RETIRED.slice(1)) {
+      // Same immutable prefix rules as before: a 600 s object would look stale
+      // to a publisher that still holds the vendor bytes under this name.
+      expect(read('public/_headers')).toContain('/assets/partnerize-tag-*');
+      expect(read('scripts/cf-locale-failover-setup.mjs')).toContain("'/assets/partnerize-tag-',");
+      expect(name).toMatch(/^partnerize-tag-[a-f0-9]{12}\.js$/);
+      expect(createHash('sha256').update(constants.RETIRED_VENDOR_TAG_CONTENT).digest('hex').slice(0, 12))
+        .not.toBe(name.slice(-15, -3));
+    }
   });
 });

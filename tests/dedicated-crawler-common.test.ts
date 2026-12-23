@@ -2661,3 +2661,92 @@ describe('mergeLocaleTextMap — sourceLocale-aware merge (issue #3453)', () => 
     expect(merged.en).toBe(existing.en);
   });
 });
+
+describe('normalizeContract — whole words only', () => {
+  it.each([
+    ['', 'Contabile', 'Lavoriamo in un\u2019azienda internazionale.'],
+    ['', 'Vendite area internazionale', ''],
+    ['', 'Tornitore', 'Comunicazione interna e uso di Internet.'],
+    ['', 'Analyst, early-stage ventures', ''],
+    ['', 'Stage Manager', ''],
+    ['', 'Contabile', 'Ha già svolto un tirocinio in contabilità.'],
+    ['', 'Magazziniere', 'Posto a tempo pieno.'],
+    ['Tempo pieno', 'Magazziniere', ''],
+    ['', 'Tecnico della temperatura', 'Risposte tempestive e contemporaneamente precise.'],
+    ['', 'Responsabile reparto', 'Segui le persone e gli apprendisti/e Lernende del team.'],
+    ['', 'Infermiere reparto di medicina interna', ''],
+    ['', 'Physiotherapeut/in', 'Du unterstützt die Studierenden während ihres Praktikums.'],
+  ])('keeps %j / %j full-time', (raw, title, description) => {
+    expect(normalizeContract(raw, title, description)).toBe('full-time');
+  });
+
+  // The site prints "internship" as Stage / Praktikum: an apprenticeship is neither.
+  it.each([
+    ['Lehrstelle Logistik EFZ', ''],
+    ['3 Lernende Logistiker/-innen EFZ', ''],
+    ['Apprendista panettiere AFC', 'Frequenza a tempo pieno la Scuola professionale.'],
+    ['Apprentissage de gestionnaire du commerce de détail', ''],
+  ])('keeps the apprenticeship %j out of internship and temporary', (title, description) => {
+    expect(normalizeContract('', title, description)).toBe('full-time');
+  });
+
+  it.each([
+    ['', 'Stage in contabilità', '', 'internship'],
+    ['', 'Praktikum Marketing', '', 'internship'],
+    ['', 'Hochschulpraktikum HR', '', 'internship'],
+    ['', 'Stage o apprendistato in falegnameria', '', 'internship'],
+    ['', 'Marketing', 'Offriamo uno stage di sei mesi.', 'internship'],
+    ['', 'Young Talent', 'Join our internship program.', 'internship'],
+    ['', 'Young Talent', 'Rejoignez notre programme de stage.', 'internship'],
+    ['', 'Bankeinstieg nach der Matura', 'Unser XY-Praktikum ist das Richtige für dich.', 'internship'],
+    ['Stagiaire', 'Comptabilité', '', 'internship'],
+    ['Tempo pieno', 'Tirocinio commessa', '', 'internship'],
+    ['INTERN', 'Assistant', '', 'internship'],
+    ['', 'Contabile', 'Contratto a tempo determinato.', 'temporary'],
+    ['', 'Contabile', 'Vertragsart: Temporär', 'temporary'],
+    ['FIXED_TERM', 'Assistant', '', 'temporary'],
+    ['Temporär', 'Monteur', '', 'temporary'],
+    ['Tempo parziale', 'Addetto vendite', '', 'part-time'],
+    ['', 'Consultant freelance', '', 'contract'],
+  ])('reads %j / %j / %j as %s', (raw, title, description, expected) => {
+    expect(normalizeContract(raw, title, description)).toBe(expected);
+  });
+});
+
+describe('normalizeContract — source values and clear description sentences', () => {
+  it.each([
+    ['https://schema.org/PartTimeEmployee', 'part-time'],
+    ['https://schema.org/TemporaryEmployee', 'temporary'],
+    ['InternshipEmployee', 'internship'],
+    ['http://schema.org/FULL_TIME', 'full-time'],
+    ['Temporary employment', 'temporary'],
+    ['https://schema.org/FullTimeEmployment', 'full-time'],
+    ['FULL_TIME,PART_TIME', 'full-time'],
+  ])('reads the source value %j as %s', (raw, expected) => {
+    expect(normalizeContract(raw, 'Assistant', '')).toBe(expected);
+  });
+
+  it.each([
+    ['This is an internship for students.', 'internship'],
+    ['We are looking for an intern to join us.', 'internship'],
+    ['Il presente stage ha una durata di sei mesi.', 'internship'],
+    ['Offriamo un tirocinio di 6 mesi.', 'internship'],
+    ['Die Stelle ist temporär, 6 Monate.', 'temporary'],
+    ['Un contrat freelance est proposé.', 'contract'],
+  ])('reads the description %j as %s', (description, expected) => {
+    expect(normalizeContract('', 'Assistant', description)).toBe(expected);
+  });
+
+  it.each([
+    'Richiesta esperienza o tirocinio concluso.',
+    'Offriamo un tirocinio di 3 anni come impiegato di commercio.',
+    'In this role you will supervise interns.',
+    'We are looking for an intern coordinator.',
+    'Du unterstützt die Studierenden während ihres Praktikums.',
+    'The product is still at a concept stage.',
+    'Internship experience is a plus.',
+    'Zu deinen Aufgaben gehört die Betreuung von Praktikanten.',
+  ])('keeps the description %j full-time', (description) => {
+    expect(normalizeContract('', 'Assistant', description)).toBe('full-time');
+  });
+});

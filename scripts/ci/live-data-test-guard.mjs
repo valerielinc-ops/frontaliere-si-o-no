@@ -470,6 +470,9 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   { file: "tests/ete-crawler.test.ts", roots: ["data/prospector/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/frontaliere-article-canonical-overrides.test.ts", roots: ["packages/articles/content/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/generated-content-parses.test.ts", roots: ["packages/articles/content/"], since: "2026-09-19", evidence: "replay", runtime: true },
+  // I dati pubblicati sono il soggetto: il test confronta gli snapshot annuali
+  // reali fra loro, una fixture non vedrebbe un anno con la tariffa sbagliata.
+  { file: "tests/health-premium-yoy-scale.test.ts", roots: ["data/health-premiums/"], since: "2026-12-23", evidence: "review", runtime: true },
   { file: "tests/healthInsurance.test.ts", roots: ["data/health-premiums/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/information-gain-families-floor.test.ts", roots: ["data/border-wait-averages.json", "data/health-premiums/", "public/data/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/ipersonal-source-locale-brand-slug.test.ts", roots: ["data/jobs/"], since: "2026-09-19", evidence: "replay", runtime: true },
@@ -529,6 +532,20 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  * classifying them as live-data tests would silently remove useful code gates.
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
+  {
+    file: 'tests/hub-demand-links.test.ts',
+    roots: ['data/evidence-index.json'],
+    since: '2026-12-23',
+    evidence: 'review',
+    reason: 'the evidence index is a fixture the test writes under its own mkdtemp root and hands to the plugin as rootDir; from the checkout it opens plugin sources under build-plugins and data/canton-url-slugs.json, the hand-kept table of canton names that no crawler writes',
+  },
+  {
+    file: 'tests/build-plugins/jobsSeoReuseInputs.test.ts',
+    roots: ['data/exchange-rate-snapshot.json', 'public/data/'],
+    since: '2026-12-23',
+    evidence: 'review',
+    reason: 'the two literals are only paths asserted absent from the list of JSON modules the jobs page imports; the import walker opens the imported exchange-rate file just to look for further imports, so no value reaches an assertion (same result with every JSON body replaced), and fuel-prices.json is never opened. The exchange-rate exemption case matches identifiers in source files; every page and table that is built lives under mkdtemp',
+  },
   {
     file: 'tests/git-commit-data-job-slice-ceiling.test.ts',
     roots: ['data/jobs/'],

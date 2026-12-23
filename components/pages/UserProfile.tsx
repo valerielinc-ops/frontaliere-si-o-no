@@ -369,7 +369,9 @@ export function profileToSimInputs(profile: UserProfileData): Partial<Simulation
  if (profile.municipality) {
  const muni = findMunicipality(profile.municipality);
  if (muni) {
- partial.distanceZone = (muni.distanceKm <= 20 ? 'WITHIN_20KM' : 'BEYOND_20KM') as SimulationInputs['distanceZone'];
+ // Il dataset e' l'elenco ufficiale dei comuni nella fascia di 20 km: chi c'e' e'
+ // entro la fascia, anche se `distanceKm` (stima dal centro) supera 20.
+ partial.distanceZone = 'WITHIN_20KM';
  }
  }
  if (profile.grossSalary) {

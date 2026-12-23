@@ -352,6 +352,7 @@ const frCalculator: Record<string, string> = {
  'calc.irpefSwissCredit': 'Crédit d\'impôt suisse (Art. 165)',
  'calc.regime.chResident': 'Résident tessinois',
  'calc.regime.oldFrontier': 'Ancien frontalier',
+ 'calc.regime.oldFrontierOver20km': 'Ancien frontalier, plus de 20 km',
  'calc.regime.newFrontier': 'Nouveau frontalier',
  'calc.notes.standardRates': 'Taux standards 2026',
  'calc.notes.taxTable': 'Tableau fiscal',

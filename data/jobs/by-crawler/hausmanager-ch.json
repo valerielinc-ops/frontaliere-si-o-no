@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hausmanager-ch",
-  "assembledAt": "2026-12-22T09:51:39.459Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T10:08:41.164Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "hausmanager-ch-c31a28a5926b",
@@ -34,7 +34,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhalts-spezialreinigung-20-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:36.311Z",
+      "crawledAt": "2026-12-23T10:08:35.947Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:36.311Z",
+      "validThrough": "2027-03-17T10:08:35.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://hausmanager.ch/job/fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:36.310Z",
+      "crawledAt": "2026-12-23T10:08:35.945Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -147,10 +147,14 @@
       "applyUrl": "https://hausmanager.ch/job/fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
+        "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
+        "specialista-manutenzione-specialistica-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
+        "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
+        "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
-        ],
         "it": [
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
@@ -161,19 +165,15 @@
           "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch"
         ],
+        "de": [
+          "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen"
+        ],
         "fr": [
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
           "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
           "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-6060-sarnen-hausmanager-ch-ch",
-        "fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-sarnen",
-        "specialista-manutenzione-specialistica-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
-        "specialist-specialist-maintenance-80-100-m-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060",
-        "specialiste-maintenance-specialisee-80-100-h-f-d-paul-hegglin-gmbh-fur-liegenschaftenunterhalt-und-hauswartungen-6060"
-      ],
       "firstSeenAt": "2026-12-16T22:30:22.545Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -189,7 +189,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:36.310Z",
+      "validThrough": "2027-03-17T10:08:35.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://hausmanager.ch/job/mitarbeiter-in-im-gartenunterhalt-ow-nw-lu-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:36.309Z",
+      "crawledAt": "2026-12-23T10:08:35.943Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -284,7 +284,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:36.309Z",
+      "validThrough": "2027-03-17T10:08:35.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "url": "https://hausmanager.ch/job/fachmann-frau-betriebsunterhalt-werkdienst-ow-nw-lu-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:36.307Z",
+      "crawledAt": "2026-12-23T10:08:35.939Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -377,7 +377,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:36.307Z",
+      "validThrough": "2027-03-17T10:08:35.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +411,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:36.305Z",
+      "crawledAt": "2026-12-23T10:08:35.936Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -470,7 +470,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:36.305Z",
+      "validThrough": "2027-03-17T10:08:35.936Z",
       "validThroughSource": "last-observed-window"
     }
   ]

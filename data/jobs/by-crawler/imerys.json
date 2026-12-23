@@ -1,7 +1,7 @@
 {
   "crawlerKey": "imerys",
-  "assembledAt": "2026-12-22T12:07:46.996Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T13:44:46.259Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "imerys-b9f350d1bf61",
@@ -35,7 +35,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/MECHANICAL-MAINTENANCE-SUPERVISOR_REQ-11824",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T12:07:42.520Z",
+      "crawledAt": "2026-12-23T13:44:38.404Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -79,7 +79,7 @@
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T12:07:42.520Z",
+      "validThrough": "2027-01-22T13:44:38.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/Manutentore-trice-Elettrico_REQ-11020",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T12:07:42.153Z",
+      "crawledAt": "2026-12-23T13:44:37.998Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -150,7 +150,7 @@
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T12:07:42.153Z",
+      "validThrough": "2027-01-22T13:44:37.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +185,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bodio-Switzerland/CAPO-REPARTO_REQ-12213",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T12:07:41.780Z",
+      "crawledAt": "2026-12-23T13:44:37.608Z",
       "addressLocality": "Bodio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -204,6 +204,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "REQ - 12213",
+      "previousSlugs": [
+        "capo-reparto-imerys-bodio"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "capo-reparto-imerys-bodio"
@@ -218,9 +221,6 @@
           "capo-reparto-imerys-bodio"
         ]
       },
-      "previousSlugs": [
-        "capo-reparto-imerys-bodio"
-      ],
       "firstSeenAt": "2026-11-02T21:48:42.725Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -238,7 +238,7 @@
       "postalCode": "6743",
       "streetAddress": "Bodio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T12:07:41.780Z",
+      "validThrough": "2027-01-31T13:44:37.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Events---Communication-Specialist--Fixed-Term---Maternity-Leave-Replacement-_REQ-12291",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T12:07:41.403Z",
+      "crawledAt": "2026-12-23T13:44:37.208Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -323,7 +323,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T12:07:41.403Z",
+      "validThrough": "2027-02-22T13:44:37.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -358,7 +358,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Management-Assistant_REQ-12292",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T12:07:41.019Z",
+      "crawledAt": "2026-12-23T13:44:36.796Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -377,12 +377,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "REQ - 12292",
+      "previousSlugs": [
+        "management-assistant-imerys-ch",
+        "management-assistant-imerys-bironico"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "management-assistant-imerys-bironico"
-        ],
         "it": [
           "management-assistant-imerys-ch"
+        ],
+        "en": [
+          "management-assistant-imerys-bironico"
         ],
         "de": [
           "management-assistant-imerys-ch"
@@ -391,10 +395,6 @@
           "management-assistant-imerys-ch"
         ]
       },
-      "previousSlugs": [
-        "management-assistant-imerys-ch",
-        "management-assistant-imerys-bironico"
-      ],
       "firstSeenAt": "2026-12-19T01:38:23.549Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -412,7 +412,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T12:07:41.019Z",
+      "validThrough": "2027-02-22T13:44:36.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +447,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/R-D-Applications-Development-Assistant_REQ-12373",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T12:07:40.638Z",
+      "crawledAt": "2026-12-23T13:44:36.382Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -497,7 +497,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T12:07:40.638Z",
+      "validThrough": "2027-03-14T13:44:36.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,7 +531,7 @@
       "url": "https://imerys.wd3.myworkdayjobs.com/en-US/IMERYS-Careers/job/Bironico-Switzerland/Junior-Business-Analyst_REQ-12374",
       "source": "Imerys Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T12:07:40.179Z",
+      "crawledAt": "2026-12-23T13:44:35.983Z",
       "addressLocality": "Bironico",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -578,7 +578,7 @@
       "postalCode": "6804",
       "streetAddress": "Bironico",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T12:07:40.179Z",
+      "validThrough": "2027-03-14T13:44:35.983Z",
       "validThroughSource": "last-observed-window"
     }
   ]

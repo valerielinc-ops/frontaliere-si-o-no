@@ -38,7 +38,10 @@ describe('canton display names', () => {
 });
 
 describe('French «in the canton of»', () => {
-  it('elides before a vowel and says «du Jura»', () => {
+  it('elides before a vowel and contracts the article', () => {
+    expect(['Tessin', 'Valais', 'Grisons', 'Vaud'].map(frenchCantonOfPhrase)).toEqual([
+      'dans le canton du Tessin', 'dans le canton du Valais', 'dans le canton des Grisons', 'dans le canton de Vaud',
+    ]);
     expect(['Argovie', 'Uri', 'Obwald', 'Jura', 'Zurich'].map(frenchCantonOfPhrase)).toEqual([
       "dans le canton d'Argovie", "dans le canton d'Uri", "dans le canton d'Obwald",
       'dans le canton du Jura', 'dans le canton de Zurich',

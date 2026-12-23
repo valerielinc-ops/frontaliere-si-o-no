@@ -57,6 +57,7 @@ describe('public-config edge failover', () => {
     expect(block).toContain('PUBLIC_CONFIG_CACHE_REQUEST_EXPRESSION');
     expect(block).toContain('PUBLIC_CONFIG_CACHE_ACTION_PARAMETERS');
     expect(SETUP).toContain('and not starts_with(http.request.uri.path, "/api/")');
+    expect(SETUP).toContain('and not starts_with(http.request.uri.path, "/__last-good/")');
     expect(SETUP).toMatch(/const PUBLIC_CONFIG_CACHE_REQUEST_EXPRESSION[\s\S]*http\.request\.uri\.query eq ""/);
   });
 

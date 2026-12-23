@@ -74,6 +74,8 @@ interface AssistedApplicationOrder {
   applicantName?: string | null;
   applicantEmail?: string | null;
   amountTotal?: number | string | null;
+  /** The amount the order was opened at; a checkout of the order asks this. */
+  expectedAmountCents?: number;
   candidateFacts?: CandidateFacts | null;
   candidateLinks?: Array<{ url: string; type: string }> | null;
 }
@@ -198,7 +200,7 @@ export default function AssistedApplicationUpload({
   const [locale] = useLocale();
   const [status, setStatus] = useState<PageStatus>('loading');
   const [order, setOrder] = useState<AssistedApplicationOrder | null>(null);
-  // «Paga dopo»: the 5.99 € charge after sending was refused; the fee is paid here with a normal checkout.
+  // «Paga dopo»: the charge after sending was refused; the fee is paid here with a normal checkout.
   const paymentBlocked = ['claimed', 'sending', 'sent', 'unknown'].includes(order?.unpaidWithdrawal?.status || '');
   const chargeFailed = !paymentBlocked && order?.paymentOption === 'on_submission' && !['withdrawn', 'refunded', 'closed'].includes(order.submissionStatus || '')
     && (!order.submissionCharge?.dunning?.closedAt || order.submissionCharge.dunning.closeReason === 'owner_kept')
@@ -230,7 +232,7 @@ export default function AssistedApplicationUpload({
   const [cvFileName, setCvFileName] = useState<string | null>(null);
   const [submitBusy, setSubmitBusy] = useState(false);
   const [paymentResumeBusy, setPaymentResumeBusy] = useState(false);
-  const [sumUpPayment, setSumUpPayment] = useState<{ checkoutId: string; orderId: string } | null>(null);
+  const [sumUpPayment, setSumUpPayment] = useState<{ checkoutId: string; orderId: string; amountCents?: number } | null>(null);
   const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
   const [sumUpPaymentError, setSumUpPaymentError] = useState<string | null>(null);
   const cvInputRef = useRef<HTMLInputElement>(null);
@@ -298,12 +300,12 @@ export default function AssistedApplicationUpload({
       }
       if (isAssistedApplicationOrderActive(data)) {
         setStatus('paid');
-        // A registered card is not revenue: the purchase is counted when the fee is charged (5.99 €), not before.
+        // A registered card is not revenue: the purchase is counted when the fee is charged, not before.
         if (data.paymentStatus === 'paid' && !paymentCompletionTracked.current) {
           paymentCompletionTracked.current = true;
           trackAssistedApplicationCompletionOnce(orderId, {
             ...orderEventContext(data),
-            price_eur_cents: Number(data.amountTotal ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS),
+            price_eur_cents: Number(data.amountTotal ?? data.expectedAmountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS),
           });
         }
         return true;
@@ -466,7 +468,7 @@ export default function AssistedApplicationUpload({
       }
       if (result.paymentProvider === 'sumup' && result.checkoutId) {
         closePaymentWindow(checkoutWindow);
-        const payment = { checkoutId: result.checkoutId, orderId };
+        const payment = { checkoutId: result.checkoutId, orderId, amountCents: result.amountCents };
         sumUpResponseIsActive.current = (candidate) => candidate === payment && isActive()
           && auth.currentUser?.uid === currentUser.uid;
         setSumUpPayment(payment);
@@ -519,7 +521,7 @@ export default function AssistedApplicationUpload({
     const isSumUp = order?.paymentProvider === 'sumup'
       || (!order?.paymentProvider && Boolean(order?.sumupCheckoutId));
     if (status !== 'pending' || !isSumUp || autoResumedOrder.current === orderId) return;
-    // Back from registering a card (the redirect carries the order id): the 2.99 € form must not open while
+    // Back from registering a card (the redirect carries the order id): the immediate-payment form must not open while
     // the server is still confirming the registration; the poll shows the new state as soon as it lands.
     const justRegistered = order?.cardSetup?.status === 'pending'
       && new URLSearchParams(window.location.search).get('assisted_application_order_id') === orderId;
@@ -1125,7 +1127,7 @@ export default function AssistedApplicationUpload({
         <SumUpPaymentWidget
           checkoutId={sumUpPayment.checkoutId}
           locale={locale}
-          amountCents={chargeFailed ? onSubmissionAmountCents : ASSISTED_APPLICATION_PRICE_EUR_CENTS}
+          amountCents={sumUpPayment.amountCents ?? (chargeFailed ? onSubmissionAmountCents : order?.expectedAmountCents)}
           title={t('jobBoard.assisted.paymentTitle')}
           compact
           onResponse={handleSumUpResponse}

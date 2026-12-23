@@ -1,7 +1,7 @@
 {
   "key": "nishcom",
   "label": "nishcom",
-  "generatedAt": "2026-12-22T22:37:44.086Z",
+  "generatedAt": "2026-12-23T13:52:47.204Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -48,64 +48,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 9113,
-  "avgDurationMs": 9113,
+  "durationMs": 18683,
+  "avgDurationMs": 18683,
   "durationHistory": [
-    9113
+    18683
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "nishcom-3ef2eab04f9a",
-      "slug": "responsabile-del-performance-marketing-80-100-nishcom-langenthal",
-      "company": "nishcom",
-      "companyKey": "nishcom",
-      "companyDomain": "nishcom.jobs.personio.de",
-      "title": "Performance Marketing Manager/in (80-100%)",
-      "location": "Langenthal",
-      "canton": "BE",
-      "url": "https://nishcom.jobs.personio.de/job/2844096",
-      "source": "nishcom Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-20T22:00:53.488Z",
-      "addressLocality": "Langenthal",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4900",
-      "streetAddress": "Chasseralstrasse 3",
-      "category": "Marketing",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-15",
-      "postedDate": "2026-10-15",
-      "postingDateSource": "reported",
-      "applyUrl": "https://nishcom.jobs.personio.de/job/2844096",
-      "firstSeenAt": "2026-12-19T22:03:06.983Z",
-      "salaryMin": 106500,
-      "salaryMax": 188500,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T22:00:53.488Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:01:54.653Z",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "nishcom-3827dca93d1b",
@@ -119,7 +71,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2633226",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.869Z",
+      "crawledAt": "2026-12-23T13:52:31.734Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -142,7 +94,7 @@
       "salaryMax": 167000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:37:38.869Z",
+      "validThrough": "2027-01-22T13:52:31.734Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -164,7 +116,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2915541",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.866Z",
+      "crawledAt": "2026-12-23T13:52:31.719Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -187,7 +139,7 @@
       "salaryMax": 185000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:37:38.866Z",
+      "validThrough": "2027-03-01T13:52:31.719Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -209,7 +161,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2936437",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.864Z",
+      "crawledAt": "2026-12-23T13:52:31.710Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -232,7 +184,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:37:38.864Z",
+      "validThrough": "2027-03-15T13:52:31.710Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -243,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

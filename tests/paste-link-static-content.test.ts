@@ -25,6 +25,7 @@ import itCore from '@/services/locales/it-core';
 import enCore from '@/services/locales/en-core';
 import deCore from '@/services/locales/de-core';
 import frCore from '@/services/locales/fr-core';
+import { formatAssistedApplicationPrice } from '../services/assistedApplicationPrice';
 
 const LOCALES: readonly PasteLinkLocale[] = ['it', 'en', 'de', 'fr'];
 const PATHS: Record<PasteLinkLocale, string> = {
@@ -61,7 +62,7 @@ describe('«Candidati con un link»: own static body, in all four languages', ()
       expect(n).toBeGreaterThanOrEqual(150);
       expect(n).toBeLessThanOrEqual(250);
       const text = plain(blocks);
-      expect(text).toMatch(/2[.,]99/);
+      expect(text).toMatch(/3[.,]99/);
       expect(text).not.toMatch(/[—–]|\bAI\b/);
       expect(blocks.filter((b) => /^<h2/.test(b)).length).toBe(3);
     });
@@ -87,10 +88,10 @@ describe('«Candidati con un link»: own static body, in all four languages', ()
   };
 
   const PRESENT_TENSE_CLAIMS: Record<PasteLinkLocale, string[]> = {
-    it: ['Da qui ti candidi', 'Incolli il link', 'Controlli i dati', 'Paghi 2,99', 'Il prezzo è di', 'Va bene la pagina'],
-    en: ['From here you apply', 'You paste the link', 'You check the details', 'You pay €2.99', 'The price is', 'works, on an employer'],
-    de: ['Von hier aus bewirbst du dich', 'Du fügst den Link', 'Du prüfst die gelesenen', 'Du zahlst 2,99', 'Der Preis beträgt', 'Die öffentliche Seite einer einzelnen Anzeige für eine Stelle in der Schweiz funktioniert'],
-    fr: ['Depuis ici, tu postules', 'Tu colles le lien', 'Tu vérifies les données', 'Tu paies 2,99', 'Le prix est de', 'convient, sur le site'],
+    it: ['Da qui ti candidi', 'Incolli il link', 'Controlli i dati', 'Paghi 3,99', 'Il prezzo è di', 'Va bene la pagina'],
+    en: ['From here you apply', 'You paste the link', 'You check the details', 'You pay €3.99', 'The price is', 'works, on an employer'],
+    de: ['Von hier aus bewirbst du dich', 'Du fügst den Link', 'Du prüfst die gelesenen', 'Du zahlst 3,99', 'Der Preis beträgt', 'Die öffentliche Seite einer einzelnen Anzeige für eine Stelle in der Schweiz funktioniert'],
+    fr: ['Depuis ici, tu postules', 'Tu colles le lien', 'Tu vérifies les données', 'Tu paies 3,99', 'Le prix est de', 'convient, sur le site'],
   };
 
   for (const locale of LOCALES) {
@@ -159,7 +160,9 @@ describe('«Candidati con un link»: wiring, indexing and head', () => {
       const seo = (SEO_PAGES as Record<string, { title: string; description: string; canonicalPath: string; structuredData?: unknown }>)[SEO_KEYS[locale]];
       expect(seo.canonicalPath).toBe(PATHS[locale]);
       expect(seo.title).toBe(CORE[locale]['jobBoard.pasteLink.seoTitle']);
-      expect(seo.description).toBe(CORE[locale]['jobBoard.pasteLink.seoDescription']);
+      // The runtime head puts the price in the string, with the no-break space of the number format.
+      expect(seo.description).toBe(CORE[locale]['jobBoard.pasteLink.seoDescription']
+        .replace('{price}', formatAssistedApplicationPrice(locale).replace(/\u00a0|\u202f/g, ' ')));
       // Title names Switzerland (how the page is searched) and stays inside the 66-character cap.
       expect(seo.title).toMatch(/Svizzera|Swiss|Schweiz|Suisse/);
       expect(seo.title.length).toBeLessThanOrEqual(66);

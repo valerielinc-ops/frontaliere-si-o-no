@@ -18,8 +18,6 @@ import {
   GTAG_SNIPPET,
   META_PIXEL_LOADER_FILENAME,
   META_PIXEL_LOADER_VERSIONED_FILENAME,
-  PARTNERIZE_TAG_FILENAME,
-  PARTNERIZE_TAG_VERSIONED_FILENAME,
   POSTHOG_INIT_FILENAME,
   SEO_STATIC_CSS_FILENAME,
   SEO_STATIC_CSS_LINK,
@@ -48,7 +46,6 @@ describe('stable asset filenames', () => {
     [AD_RECOVERY_FILENAME, 'site-support.js'],
     [POSTHOG_INIT_FILENAME, 'posthog-init.js'],
     [ADSENSE_LOADER_FILENAME, 'adsense-loader.js'],
-    [PARTNERIZE_TAG_FILENAME, 'partnerize-tag.js'],
     [META_PIXEL_LOADER_FILENAME, 'meta-pixel-base-code.js'],
   ])('%s is the stable name %s', (actual, expected) => {
     expect(actual).toBe(expected);
@@ -68,7 +65,6 @@ describe('stable asset filenames', () => {
     expect(GTAG_SNIPPET).not.toContain(GTAG_INIT_VERSIONED_FILENAME);
     expect(AD_RECOVERY_VERSIONED_FILENAME).toMatch(/^site-support-[a-f0-9]{12}\.js$/);
     expect(ADSENSE_LOADER_VERSIONED_FILENAME).toMatch(/^adsense-loader-[a-f0-9]{12}\.js$/);
-    expect(PARTNERIZE_TAG_VERSIONED_FILENAME).toMatch(/^partnerize-tag-[a-f0-9]{12}\.js$/);
     expect(META_PIXEL_LOADER_VERSIONED_FILENAME).toMatch(/^meta-pixel-base-code-[a-f0-9]{12}\.js$/);
 
     const staticScriptsSource = fs.readFileSync(

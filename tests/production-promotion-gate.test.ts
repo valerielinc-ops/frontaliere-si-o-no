@@ -174,6 +174,7 @@ describe('production promotion admission', () => {
     expect(needs(workflow.jobs.rearm)).toEqual(expect.arrayContaining([
       'validate-promotion-trigger',
       'matrix-setup',
+      'seo-source-gate',
       'prep',
       'build-locale',
     ]));

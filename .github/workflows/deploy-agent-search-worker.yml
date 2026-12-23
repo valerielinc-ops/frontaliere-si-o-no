@@ -9,8 +9,13 @@ on:
     branches: [main]
     paths:
       - 'infra/cloudflare-agent-search/**'
+      - 'scripts/agent-search-site-pages.mjs'
       - 'scripts/cf-worker-observability-settings.mjs'
       - '.github/workflows/deploy-agent-search-worker.yml'
+  # The calculators, border crossings and job hubs are read from the live site
+  # at deploy: once a week the Worker takes new pages and new titles.
+  schedule:
+    - cron: '20 3 * * 1'
   workflow_dispatch: {}
 
 concurrency:
@@ -23,7 +28,7 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,6 +50,12 @@ jobs:
       # way the Worker will: run 50816351127 deployed a Worker whose every build
       # failed (its downloads sent no User-Agent and the site answers 403), and
       # the live check below saw it only once the Worker was out.
+      # ~3,900 pages, four at a time. A failure stops the deploy: the Worker
+      # already online keeps its own copy.
+      - name: Read calculators, border crossings and job hubs from the live site
+        timeout-minutes: 12
+        run: node scripts/agent-search-site-pages.mjs
+
       - name: Build the index from the live sources (before deploying)
         timeout-minutes: 4
         run: node scripts/agent-search-build-check.mjs

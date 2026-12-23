@@ -386,8 +386,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  <span className="text-sm text-muted font-medium">{t('input.preDate')}</span>
  </button>
  </div>
- {/* Distance zone for NEW */}
- {inputs.frontierWorkerType === 'NEW' && (
+ {/* Distance zone: also for OLD, beyond 20 km the regime changes */}
  <div className="flex bg-surface-raised p-1 rounded-xl mt-2.5">
  {[
  { label: t('input.within20km'), value: 'WITHIN_20KM' },
@@ -407,7 +406,6 @@ const MobileCalcLayout: React.FC<Props> = ({
  </button>
  ))}
  </div>
- )}
  </div>
  </div>
 

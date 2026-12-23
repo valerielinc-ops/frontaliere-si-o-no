@@ -26,6 +26,7 @@ import { buildNearestExchangeAmountPath } from '../../services/exchangeSsgPaths'
 import { buildShareURL } from '../../services/urlStateService';
 import { useNavigationOptional } from '@/services/NavigationContext';
 import InlineNetDeltaBadge from './InlineNetDeltaBadge';
+import { formatBreakdownKey } from './breakdownLabel';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
 
 interface Props {
@@ -82,26 +83,7 @@ const BreakdownTable: React.FC<{ data: TaxBreakdownItem[]; currency: string; sho
  const { t } = useTranslation();
  const [mobileTooltipIdx, setMobileTooltipIdx] = useState<number | null>(null);
  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
- const translateKey = (key: string): string => {
- if (!key) return '';
- // Handle double-pipe-separated multi-key descriptions:"key1||key2||key3"
- if (key.includes('||')) {
- return key.split('||').map(k => translateKey(k.trim())).filter(Boolean).join('. ');
- }
- // Handle pipe-delimited params:"calc.netIncomeDescCH|12.5|C" => translate key + append params
- const parts = key.split('|');
- const baseKey = parts[0];
- const translated = t(baseKey);
- // If translation found (different from key), format with params
- if (translated !== baseKey && parts.length > 1) {
- if (baseKey === 'calc.healthInsuranceDesc') {
- // params: [monthlyPerPerson, familyMembers]
- return `${translated} (CHF ${parts[1]}/mese × ${parts[2]} ${t('calc.familyMembers')})`;
- }
- return `${translated}. ${parts.slice(1).map((p, i) => i === 0 ? `${t('calc.estimatedRate')}: ${p}%` : `${t('calc.table')}: ${p}`).join('. ')}.`;
- }
- return translated;
- };
+ const translateKey = (key: string): string => formatBreakdownKey(key, t);
  return (
  <div className="w-full text-sm">
  {data.map((item, idx) => {
@@ -374,9 +356,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  }
 
  // Tag 4: Work Type
- const workLabel = inputs.frontierWorkerType === 'NEW' 
- ? `${t('input.newFrontShort')} (${inputs.distanceZone === 'WITHIN_20KM' ? '<20km' : '>20km'})` 
- : t('input.oldFrontShort');
+ const workLabel = `${t(inputs.frontierWorkerType === 'NEW' ? 'input.newFrontShort' : 'input.oldFrontShort')} (${inputs.distanceZone === 'WITHIN_20KM' ? '<20km' : '>20km'})`;
  tags.push({ label: workLabel, icon: TrainFront, color: 'text-success', bg: 'bg-success-subtle' });
 
  // Tag 5: Income

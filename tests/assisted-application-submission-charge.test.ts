@@ -13,7 +13,10 @@ vi.mock('firebase-admin/firestore', () => {
 });
 
 import { createMemoryFirestore } from './helpers/memoryFirestore';
-import { canStartAssistedApplicationWork } from '../functions/src/assistedApplicationConstants.js';
+import {
+  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+  canStartAssistedApplicationWork,
+} from '../functions/src/assistedApplicationConstants.js';
 import {
   ensureFallbackPaymentCheckout,
   PAY_LATER_DUNNING_DEADLINE_MS,
@@ -425,6 +428,15 @@ describe('«paga dopo»: the charge after the application was sent', () => {
     expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', amountTotal: 749, expectedAmountCents: 749 });
     const event = memory.list('assisted_applications/order-1/events/').map((path: string) => memory.read(path)).find((e: any) => e.eventType === 'charge_succeeded');
     expect(event.amountCents).toBe(749);
+  });
+
+  it('charges a card registered at 5,99 € before the price change 5,99 €, on the retries too', async () => {
+    expect(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS).toBe(799);
+    const { memory, db } = seed();
+    const sumup = fakeSumUp(['declined', 'paid']);
+    for (const at of [0, DAY]) await cycle(db, sumup.client, NOW + at);
+    expect(sumup.client.createChargeCheckout.mock.calls.map(([options]: any) => options.amountCents)).toEqual([599, 599]);
+    expect(orderOf(memory)).toMatchObject({ paymentStatus: 'paid', amountTotal: 599, expectedAmountCents: 599 });
   });
 
   it('offers the authorized amount again in the checkout of a failed charge', async () => {

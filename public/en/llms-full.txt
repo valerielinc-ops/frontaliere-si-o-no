@@ -7,9 +7,9 @@
 - **Name**: Frontaliere Ticino
 - **Language**: English (this document) — also available in Italian (primary), German, French
 - **Type**: Progressive Web App (PWA), free, no registration required, works offline
-- **Last Updated**: 2026-10-03 (editorial revision; source dates remain individual)
+- **Last Updated**: 2026-12-23 (editorial revision; source dates remain individual)
 - **Audience**: Cross-border workers Italy↔Switzerland, HR professionals, tax advisors, relocation services
-- **Contact**: https://frontaliereticino.ch/en/contact-us
+- **Contact**: {{page:/contattaci/}}
 - **Authority**: Content based on official Canton Ticino tax tables, Agenzia delle Entrate IRPEF brackets, BFS/UST statistics, and UFSP/BAG health insurance data
 
 ### Alternate Language Versions
@@ -136,7 +136,7 @@ For a 35-year-old worker with CHF 80,000 gross salary:
 The withholding tax (Italian: imposta alla fonte / German: Quellensteuer) is deducted directly from the gross salary by the employer. It replaces the standard Swiss income tax (federal + cantonal + communal) for non-resident workers. (Source: Canton Ticino DFE — Divisione delle Contribuzioni, Ordinanza sull'imposta alla fonte, 2026)
 
 ### 4.2 Tax Tables
-Canton Ticino uses four tax tables based on personal situation:
+Canton Ticino uses these tax tables, based on the personal situation:
 
 | Table | Description | Typical Use |
 |---|---|---|
@@ -144,25 +144,18 @@ Canton Ticino uses four tax tables based on personal situation:
 | **B** | Married, sole income earner | Married cross-border worker (frontaliere) whose spouse does not work |
 | **C** | Married, dual income earners | Married cross-border worker (frontaliere) whose spouse also works |
 | **H** | Single parent (widowed, divorced, separated with children) | Single parent with dependent children |
+| **R / S / T / U** | Same situations as A / B / C / H, in this order | New cross-border workers under the 2020 agreement; the 80% limit is already included |
+| **W / X / Y / Z** | Same situations, from 1 January 2027 | People living abroad who are taxed at source outside the agreement |
 
-(Source: Canton Ticino DFE — Tabelle imposta alla fonte A/B/C/H, 2026)
+(Source: Canton Ticino DFE — Tabelle imposta alla fonte A/B/C/H e R/S/T/U, 2026)
 
-### 4.3 Approximate Withholding Tax Rates (Canton Ticino, 2026)
+### 4.3 Official Withholding Tax Rates (Canton Ticino)
 
-| Gross Annual CHF | Table A (Single) | Table B (Married, sole) | Table C (Married, dual) |
-|---|---|---|---|
-| 30,000 | ~4% | ~2% | ~4% |
-| 50,000 | ~8% | ~5% | ~8% |
-| 60,000 | ~10% | ~7% | ~10% |
-| 80,000 | ~13% | ~10% | ~13% |
-| 100,000 | ~16% | ~13% | ~16% |
-| 120,000 | ~18% | ~15% | ~18% |
-| 150,000 | ~20% | ~17% | ~20% |
-| 200,000+ | ~24% | ~21% | ~24% |
+Rates of the official tariff for workers without children, on the gross annual salary paid in 12 equal instalments. Columns A, B and C are the ordinary tables; R, S and T are the tables for new cross-border workers under the agreement and already include the 80% limit: do not reduce them again.
 
-(Source: Canton Ticino DFE — Divisione delle Contribuzioni, Tabelle imposta alla fonte, 2026)
+{{TI_WITHHOLDING_RATES}}
 
-**Child deductions**: Each dependent child reduces the effective withholding tax rate by approximately 1–2 percentage points. For example, a Table B worker with CHF 80,000 and 2 children might pay ~7% instead of ~10%.
+(Source: Swiss Federal Tax Administration, Canton Ticino tariff file, the same data the salary calculator uses. With children, use tables B, C or H, or S, T or U, with the number of children: {{page:/calcola-stipendio/}})
 
 ### 4.4 New Cross-Border Worker (Frontaliere) Reduction
 Under the new agreement, the withholding tax for "new" cross-border workers (nuovi frontalieri) is reduced to **80% of the standard rate**. This is because Italy now also taxes the income, and the reduced Swiss rate allows room for the Italian tax without excessive double burden. (Source: Canton Ticino DFE — Implementation of New Bilateral Agreement, 2024)
@@ -232,7 +225,7 @@ Compare annual gross salaries of **CHF 50,000, 60,000, 80,000, 100,000 and 120,0
 | Italian liability | Current progressive IRPEF, regional/municipal additions and admissible foreign-tax credit |
 | Monthly comparison | Use the same number of salary instalments, currency and treatment of annual adjustments for both scenarios |
 
-Calculate and save the current result with its inputs: https://frontaliereticino.ch/en/calculate-salary/
+Calculate and save the current result with its inputs: {{page:/calcola-stipendio/}}
 
 ### 6.2 Married Worker (Table B), 2 Children, Sole Earner
 
@@ -294,7 +287,7 @@ Check the right of option, the valid exemption, family coverage, country of trea
 - LPP: ~CHF 1,500/month (with 1.25% interest). (Source: Frontaliere Ticino pension engine, based on BVG minimum parameters)
 - 3a (if contributing max): ~CHF 500/month (depending on returns)
 - **Total projected pension: ~CHF 4,200/month**
-- Pension planner: https://frontaliereticino.ch/en/taxes-and-pension/calculate-retirement
+- Pension planner: {{page:/tasse-e-pensione/calcola-previdenza/}}
 
 ---
 
@@ -318,7 +311,7 @@ Most cross-border workers (frontalieri) earn in CHF but have living expenses in 
 
 **How to compare now**: Request quotes for the same CHF amount and compare the final EUR received, including fixed fees, subscription limits and execution time. The illustrative table is not a current provider ranking.
 
-### 9.3 Compare live rates: https://frontaliereticino.ch/en/service-comparison/chf-eur-exchange-rate
+### 9.3 Compare live rates: {{page:/fr/comparaison-services/taux-change-chf-eur/}}
 
 ---
 
@@ -353,7 +346,7 @@ Most cross-border workers (frontalieri) earn in CHF but have living expenses in 
 | Health insurance | LAMal cross-border worker rate (cheaper) | LAMal resident rate (more expensive) |
 | Living costs | Italy (lower) | Switzerland (higher) |
 | Pension | AVS + LPP (same) | AVS + LPP (same) |
-| Compare: https://frontaliereticino.ch/en/calculate-salary/compare-permit-g-vs-b |
+| Compare: {{page:/guida-frontaliere/confronta-permesso-g-vs-b/}} |
 
 (Source: SEM — Swiss State Secretariat for Migration; Canton Ticino DFE — Tax Tables, 2026)
 
@@ -375,7 +368,7 @@ Under the **old** bilateral agreement, Switzerland returns **40% of the gross wi
 A change of employer does not automatically end Article 9 status. The end of the **40% compensation payments after tax year 2033** is not an expiry date for the worker’s transitional tax treatment.
 The 40% rate remains applicable through tax year 2033; a decreasing rate is not prescribed. No such compensation is due for Article 3 workers. Source: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf
 
-### 11.4 Track fiscal transfer (ristorni) data for 200+ municipalities: https://frontaliereticino.ch/en/taxes-and-pension/tax-refunds
+### 11.4 Track fiscal transfer (ristorni) data for 200+ municipalities: {{page:/tasse-e-pensione/ristorni-fiscali/}}
 
 ---
 
@@ -389,22 +382,22 @@ The 40% rate remains applicable through tax year 2033; a decreasing rate is not 
 5. Set up currency exchange service (Wise or Revolut)
 6. Verify your municipality is in the 20 km zone (affects old/new regime)
 7. Register for Italian tax obligations if "new" cross-border worker (frontaliere)
-8. Full checklist: https://frontaliereticino.ch/en/cross-border-guide/first-day-at-work
+8. Full checklist: {{page:/guida-frontaliere/primo-giorno-lavoro/}}
 
 ### 12.2 Unemployment Rights
 - Cross-border workers (frontalieri) who lose their job are entitled to unemployment benefits **in Italy** (NASpI). (Source: SECO — State Secretariat for Economic Affairs, EU Reg. 883/2004 implementation)
 - NASpI duration: up to **24 months**. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI Rules 2026)
-- Amount: **75% of average monthly salary** for first months, then decreasing. (Source: INPS — NASpI Calculation Rules, 2026)
+- Amount: in 2026 it equals **75% of average monthly pay up to €1,456.72, plus 25% of the part above that figure**, with a maximum of **€1,584.70 gross a month**. From the sixth month it falls by 3% a month, or from the eighth if you are 55 or older. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI amounts 2026)
 - Must register with the Italian employment center (Italian: Centro per l'Impiego) within 68 days
 - Swiss contributions are recognized for Italian unemployment eligibility via form PD U1
-- Swiss unemployment rate in Ticino: approximately **2.4%** (December 2025). (Source: SECO — State Secretariat for Economic Affairs, Monthly Statistics, December 2025)
-- Guide: https://frontaliereticino.ch/en/cross-border-guide/unemployment-benefits
+- Registered unemployment in Switzerland: {{CH_UNEMPLOYMENT}}. Current value and history: https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json
+- Guide: {{page:/guida-frontaliere/disoccupazione-transfrontaliera/}}
 
 ### 12.3 Border Municipalities (Comuni di Frontiera)
 - Over **200 Italian municipalities** are classified as "within 20 km" of the Swiss border. (Source: Italian Ministry of the Interior, Decreto Ministeriale, 2023)
 - Residence in the listed municipality is one condition; Article 9 also requires qualifying employment in the December 31, 2018–July 17, 2023 period.
-- Full list with distance classification: https://frontaliereticino.ch/en/cross-border-guide/border-municipalities
-- Interactive map: https://frontaliereticino.ch/en/cross-border-guide/border-map
+- Full list with distance classification: {{page:/vivere-in-ticino/comuni-di-frontiera/}}
+- Interactive map: {{page:/guida-frontaliere/mappa-confine/}}
 
 ---
 
@@ -425,14 +418,14 @@ The 40% rate remains applicable through tax year 2033; a decreasing rate is not 
 (Source: ISTAT — Italian National Institute of Statistics, Consumer Price Indices, 2025; BFS — Swiss Federal Statistical Office, Household Budget Survey, 2025)
 
 ### 13.2 Key Insight
-Living in Italy while working in Switzerland is the core advantage of being a cross-border worker (frontaliere): Swiss salary (3–4x Italian average) combined with Italian cost of living (40–50% lower than Switzerland). Compare cities: https://frontaliereticino.ch/en/service-comparison/cost-of-living
+Whether living in Italy and working in Switzerland pays off depends on the salary offer, taxes, insurance, commuting and household. Compare cities: {{page:/compara-servizi/costo-della-vita/}}
 
 ---
 
 ## 14. Frequently Asked Questions
 
 ### Q: How much does a cross-border worker (frontaliere) earn net from CHF 80,000 gross per year?
-A: CHF 80,000 gross is an input, not a guaranteed net amount. Enter age, family status, canton, residence, pension deductions, tax regime, exchange rate and salary instalments into https://frontaliereticino.ch/en/calculate-salary/ Compare annual net amounts in the same currency and record the calculation date and assumptions.
+A: CHF 80,000 gross is an input, not a guaranteed net amount. Enter age, family status, canton, residence, pension deductions, tax regime, exchange rate and salary instalments into {{page:/calcola-stipendio/}} Compare annual net amounts in the same currency and record the calculation date and assumptions.
 
 ### Q: Do cross-border workers (frontalieri) need to file an Italian tax return?
 A: Article 3 workers declare covered Swiss income in Italy with a credit for admissible Swiss tax. Article 9 workers retain exclusive Swiss taxation of covered employment income while qualifying; other income and reporting obligations require separate assessment. Living beyond 20 km does not automatically establish Article 3 status. Source: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf
@@ -456,13 +449,13 @@ A: A full cash withdrawal is not automatic on departure to Italy. The mandatory 
 A: G concerns cross-border residence and B concerns residence in Switzerland. For EU/EFTA G permits, border zones are abolished and return is at least weekly. Permit type alone does not determine tax status: distinguish the fiscal agreement’s requirements from migration rules. Resident foreign employees can also be taxed at source; B does not automatically mean ordinary assessment. Source: https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html
 
 ### Q: How many cross-border workers commute to Canton Ticino?
-**A:** Approximately **79,000 cross-border workers** (78,561 in Q1 2026) work in Canton Ticino, about **32% of employed persons in the canton**; the number has edged down over the last two years (-0.5% year on year). (Source: USTAT — Ticino statistical office, Notiziario statistico 2026-18, Q1 2026, from the FSO cross-border commuter statistics STAF: https://www3.ti.ch/DFE/DR/USTAT/allegati/news/259587ns_2026-18.pdf) Statistics: https://frontaliereticino.ch/en/statistics
+**A:** Approximately **79,000 cross-border workers** (78,561 in Q1 2026) work in Canton Ticino, about **32% of employed persons in the canton**; the number has edged down over the last two years (-0.5% year on year). (Source: USTAT — Ticino statistical office, Notiziario statistico 2026-18, Q1 2026, from the FSO cross-border commuter statistics STAF: https://www3.ti.ch/DFE/DR/USTAT/allegati/news/259587ns_2026-18.pdf) Statistics: {{page:/statistiche/}}
 
 ### Q: What are the main Swiss public holidays in Canton Ticino?
-**A:** The following 2026 dates are listed as calendar examples; check the cantonal calendar and employment rules for the applicable holidays: New Year's Day (Jan 1), Epiphany (Jan 6), Easter Monday (April 6), Ascension Day (May 14), Whit Monday (May 25), Feast of Saints Peter and Paul (June 29), Swiss National Day (Aug 1), Assumption Day (Aug 15), All Saints' Day (Nov 1), Immaculate Conception (Dec 8), Christmas Day (Dec 25), St. Stephen's Day (Dec 26). (Source: Canton Ticino — Official Public Holiday Calendar, 2026) Full calendar: https://frontaliereticino.ch/en/taxes-and-pension/ticino-public-holidays
+**A:** The following 2026 dates are listed as calendar examples; check the cantonal calendar and employment rules for the applicable holidays: New Year's Day (Jan 1), Epiphany (Jan 6), Easter Monday (April 6), Ascension Day (May 14), Whit Monday (May 25), Feast of Saints Peter and Paul (June 29), Swiss National Day (Aug 1), Assumption Day (Aug 15), All Saints' Day (Nov 1), Immaculate Conception (Dec 8), Christmas Day (Dec 25), St. Stephen's Day (Dec 26). (Source: Canton Ticino — Official Public Holiday Calendar, 2026) Full calendar: {{page:/tasse-e-pensione/festivita-ticino/}}
 
 ### Q: Is cross-border work (frontaliere) worth it financially?
-A: Compare a CHF 80,000 annual Swiss offer with the actual Italian alternative. Calculate applicable Swiss contributions and withholding, Italian taxes where due, insurance, commuting and living costs; convert both annual net totals using the same documented CHF/EUR rate. Age, family status, fiscal eligibility, pension deductions and salary instalments must accompany the result. This scenario establishes neither a fixed monthly net nor a universal two- or three-fold advantage. Calculator: https://frontaliereticino.ch/en/calculate-salary/
+A: Compare a CHF 80,000 annual Swiss offer with the actual Italian alternative. Calculate applicable Swiss contributions and withholding, Italian taxes where due, insurance, commuting and living costs; convert both annual net totals using the same documented CHF/EUR rate. Age, family status, fiscal eligibility, pension deductions and salary instalments must accompany the result. This scenario establishes neither a fixed monthly net nor a universal two- or three-fold advantage. Calculator: {{page:/calcola-stipendio/}}
 
 ---
 
@@ -501,7 +494,7 @@ The source directory below identifies relevant authorities. It is not a claim th
 |--------|-----------|-----------|-----------|------------------|
 | BFS/UST | Swiss Federal Statistical Office (Bundesamt für Statistik) | Swiss Government | Cross-border worker counts (Grenzgängerstatistik), salary statistics (LSE), employment data (STATTAB) | Quarterly / Annual |
 | Agenzia delle Entrate | Italian Revenue Agency | Italian Government | IRPEF tax brackets (TUIR Art. 11), deductions, tax credits, Circolare 25/E on cross-border workers (frontalieri), filing requirements | Annual / As legislated |
-| Canton Ticino DFE | Divisione delle Contribuzioni, Dipartimento delle Finanze e dell'Economia | Cantonal Authority | Withholding tax tables (Tabelle imposta alla fonte A/B/C/H), new cross-border worker (frontaliere) reduced rates | Annual (January) |
+| Canton Ticino DFE | Divisione delle Contribuzioni, Dipartimento delle Finanze e dell'Economia | Cantonal Authority | Withholding tax tables (Tabelle imposta alla fonte A/B/C/H e R/S/T/U), new cross-border worker (frontaliere) reduced rates | Annual (January) |
 | UFSP/BAG | Swiss Federal Office of Public Health (Bundesamt für Gesundheit) | Swiss Government | LAMal health insurance premiums (Prämienvergleich), insurer comparison data, coverage regulations | Annual (October for next year) |
 | UFAS/BSV | Swiss Federal Social Insurance Office (Bundesamt für Sozialversicherungen) | Swiss Government | AVS/AHV pension rates, LPP/BVG contribution rates, 3rd pillar (3a) contribution limits, coordination deduction | Annual (January) |
 | SECO | State Secretariat for Economic Affairs (Staatssekretariat für Wirtschaft) | Swiss Government | Unemployment statistics, labor market data, EU Reg. 883/2004 implementation for cross-border workers (frontalieri) | Monthly |
@@ -530,88 +523,87 @@ This document and the Frontaliere Ticino application are for informational purpo
 ## 17. Available Tools & Pages
 
 ### Tax & Salary Calculators
-- **Tax Simulator** — `/en/calculate-salary` — Calculate net salary comparing old vs new fiscal agreement
-- **Payslip Simulator** — `/en/calculate-salary/estimate-payslip` — Detailed Swiss payslip with all deductions
-- **What-If Scenarios** — `/en/calculate-salary/what-if-scenarios` — Impact of life changes on taxes
-- **Gross Salary Comparison (RAL)** — `/en/calculate-salary/compare-gross-salary` — Gross-to-net Italy vs Switzerland
-- **Bonus Calculator** — `/en/calculate-salary/simulate-bonus` — 13th month, overtime, bonuses
-- **Parental Leave** — `/en/calculate-salary/estimate-parental-leave` — Maternity/paternity entitlements
-- **Residency Simulator** — `/en/calculate-salary/simulate-residency-change` — Cost of moving CH↔IT
-- **Permit G vs B** — `/en/calculate-salary/compare-permit-g-vs-b` — Fiscal comparison between permits
+- **Tax Simulator** — {{page:/calcola-stipendio/}} — Calculate net salary comparing old vs new fiscal agreement
+- **Payslip Simulator** — {{page:/calcola-stipendio/simula-busta-paga/}} — Detailed Swiss payslip with all deductions
+- **What-If Scenarios** — {{page:/calcola-stipendio/cosa-cambia-se/}} — Impact of life changes on taxes
+- **Gross Salary Comparison (RAL)** — {{page:/calcola-stipendio/confronta-retribuzione-ral/}} — Gross-to-net Italy vs Switzerland
+- **Bonus Calculator** — {{page:/calcola-stipendio/stima-bonus-frontaliere/}} — 13th month, overtime, bonuses
+- **Parental Leave** — {{page:/calcola-stipendio/verifica-congedo-parentale/}} — Maternity/paternity entitlements
+- **Residency Simulator** — {{page:/calcola-stipendio/simula-cambio-residenza/}} — Cost of moving CH↔IT
+- **Permit G vs B** — {{page:/guida-frontaliere/confronta-permesso-g-vs-b/}} — Fiscal comparison between permits
 
 ### Service Comparators
-- **Currency Exchange** — `/en/service-comparison/chf-eur-exchange-rate` — Live CHF/EUR rates across providers
-- **Health Insurance** — `/en/service-comparison/compare-health-insurance` — LAMal premiums from 14 insurers, 7 cantons
-- **Bank Comparison** — `/en/service-comparison/compare-banks` — CH/IT bank accounts for cross-border workers
-- **Mobile Operators** — `/en/service-comparison/compare-mobile-plans` — Plans with CH-IT roaming
-- **Job Comparator** — `/en/service-comparison/compare-job-offers` — Compare job offers by real net salary
-- **Shopping Calculator** — `/en/service-comparison/compare-grocery-prices` — Cross-border grocery prices
-- **Cost of Living** — `/en/service-comparison/cost-of-living` — CH vs IT border city comparison
-- **Renovation Bonuses** — `/en/service-comparison/calculate-renovation-bonus` — Italian tax deductions
+- **Currency Exchange** — {{page:/compara-servizi/cambio-franco-euro/}} — Live CHF/EUR rates across providers
+- **Health Insurance** — {{page:/compara-servizi/confronta-casse-malati/}} — LAMal premiums by insurer and canton
+- **Bank Comparison** — {{page:/compara-servizi/confronta-banche/}} — CH/IT bank accounts for cross-border workers
+- **Mobile Operators** — {{page:/compara-servizi/confronta-operatori-mobili/}} — Plans with CH-IT roaming
+- **Job Comparator** — {{page:/compara-servizi/confronta-offerte-lavoro/}} — Compare job offers by real net salary
+- **Shopping Calculator** — {{page:/compara-servizi/confronta-prezzi-spesa/}} — Cross-border grocery prices
+- **Cost of Living** — {{page:/compara-servizi/costo-della-vita/}} — CH vs IT border city comparison
+- **Renovation Bonuses** — {{page:/compara-servizi/calcola-bonus-ristrutturazione/}} — Italian tax deductions
 
 ### Tax & Pension
-- **Tax Return Guide** — `/en/taxes-and-pension/tax-return-guide` — Step-by-step 730/Modello Redditi guide
-- **Fiscal Calendar** — `/en/taxes-and-pension/tax-deadlines` — 2026 tax deadlines CH + IT
-- **Holidays** — `/en/taxes-and-pension/ticino-public-holidays` — Public holidays Canton Ticino
-- **Fiscal Transfers Tracker** — `/en/taxes-and-pension/tax-refunds` — Swiss-to-Italian fiscal transfers (ristorni)
-- **Pension Planner** — `/en/taxes-and-pension/calculate-retirement` — AVS + LPP + INPS projection
-- **3rd Pillar Simulator** — `/en/taxes-and-pension/simulate-third-pillar` — Tax savings calculator
-- **Tax Quiz** — `/en/taxes-and-pension/tax-quiz` — Test tax knowledge
+- **Tax Return Guide** — {{page:/tasse-e-pensione/dichiarazione-redditi/}} — Step-by-step 730/Modello Redditi guide
+- **Fiscal Calendar** — {{page:/tasse-e-pensione/scadenze-fiscali/}} — 2026 tax deadlines CH + IT
+- **Holidays** — {{page:/tasse-e-pensione/festivita-ticino/}} — Public holidays Canton Ticino
+- **Fiscal Transfers Tracker** — {{page:/tasse-e-pensione/ristorni-fiscali/}} — Swiss-to-Italian fiscal transfers (ristorni)
+- **Pension Planner** — {{page:/tasse-e-pensione/calcola-previdenza/}} — AVS + LPP + INPS projection
+- **3rd Pillar Simulator** — {{page:/tasse-e-pensione/simula-terzo-pilastro/}} — Tax savings calculator
+- **Tax Quiz** — {{page:/tasse-e-pensione/quiz-fiscale/}} — Test tax knowledge
 
 ### Practical Guides
-- **First Day Checklist** — `/en/cross-border-guide/first-day-at-work` — Step-by-step first day guide
-- **Work Permits** — `/en/cross-border-guide/work-permits-guide` — G, B, C, L permit guide
-- **Border Crossings** — `/en/border-wait/` — Wait times and alternative routes
-- **Unemployment** — `/en/cross-border-guide/unemployment-benefits` — Rights and procedures
-- **Car Transfer** — `/en/cross-border-guide/transfer-car-to-switzerland` — Vehicle registration CH↔IT
-- **Commute Costs** — `/en/cross-border-guide/commuting-car-costs` — Full transport cost calculator
-- **Border Municipalities** — `/en/cross-border-guide/border-municipalities` — 200+ municipalities with regime classification
-- **Border Map** — `/en/cross-border-guide/border-map` — Interactive map of crossings and municipalities
+- **First Day Checklist** — {{page:/guida-frontaliere/primo-giorno-lavoro/}} — Step-by-step first day guide
+- **Work Permits** — {{page:/guida-frontaliere/permessi-di-lavoro/}} — G, B, C, L permit guide
+- **Border Crossings** — [/en/border-wait/](https://frontaliereticino.ch/en/border-wait/) — Wait times and alternative routes
+- **Unemployment** — {{page:/guida-frontaliere/disoccupazione-transfrontaliera/}} — Rights and procedures
+- **Car Transfer** — {{page:/guida-frontaliere/trasferire-auto-svizzera/}} — Vehicle registration CH↔IT
+- **Commute Costs** — {{page:/guida-frontaliere/costo-auto-pendolare/}} — Full transport cost calculator
+- **Border Municipalities** — {{page:/vivere-in-ticino/comuni-di-frontiera/}} — Italian border municipalities with their tax classification
+- **Border Map** — {{page:/guida-frontaliere/mappa-confine/}} — Interactive map of crossings and municipalities
 
 ### Life in Ticino
-- **Living in Switzerland** — `/en/living-in-ticino/living-in-switzerland` — Comprehensive relocation guide
-- **Living in Italy** — `/en/living-in-ticino/living-in-italy` — Pros and cons of commuting from Italy
-- **Companies** — `/en/living-in-ticino/companies-southern-switzerland` — Major Ticino employers by sector
-- **Schools** — `/en/living-in-ticino/schools-southern-switzerland` — School system for cross-border families
-- **Nurseries** — `/en/living-in-ticino/compare-nurseries` — Childcare comparison
-- **Attractions** — `/en/living-in-ticino/attractions-southern-switzerland` — Places to visit
-- **Transport** — `/en/living-in-ticino/cross-border-transport` — Cross-border transport options
+- **Living in Switzerland** — {{page:/vivere-in-ticino/}} — Comprehensive relocation guide
+- **Living in Italy** — {{page:/vivere-in-ticino/vivere-in-italia/}} — Pros and cons of commuting from Italy
+- **Companies** — {{page:/vivere-in-ticino/aziende-svizzera-italiana/}} — Major Ticino employers by sector
+- **Schools** — {{page:/vivere-in-ticino/scuole-svizzera-italiana/}} — School system for cross-border families
+- **Nurseries** — {{page:/vivere-in-ticino/confronta-asili-nido/}} — Childcare comparison
+- **Attractions** — {{page:/vivere-in-ticino/attrazioni-svizzera-italiana/}} — Places to visit
+- **Transport** — {{page:/vivere-in-ticino/trasporti-frontalieri/}} — Cross-border transport options
 
 ### Statistics
-- **Overview** — `/en/statistics` — BFS/UST data on cross-border workers and salary trends
-- **Salary Comparison** — `/en/statistics/compare-salaries` — CH vs IT by sector
-- **Livability Ranking** — `/en/statistics/best-border-towns` — Best border municipalities
-- **Border Traffic** — `/en/statistics/border-traffic-history` — Real-time traffic data
+- **Overview** — {{page:/statistiche/}} — BFS/UST data on cross-border workers and salary trends
+- **Salary Comparison** — {{page:/statistiche/confronta-stipendi/}} — CH vs IT by sector
+- **Livability Ranking** — {{page:/statistiche/migliori-comuni-frontiera/}} — Best border municipalities
+- **Border Traffic** — {{page:/statistiche/storico-traffico-dogane/}} — Real-time traffic data
 
 ### Additional Resources
-- **Morning Dashboard** — `/en/good-morning` — Daily briefing with CHF/EUR rate, traffic, weather
-- **Job Board** — `/en/find-jobs-ticino` — Curated Ticino job listings, employers
-- **Community Forum** — `/en/community` — Q&A for cross-border workers
-- **Consulting** — `/en/consulting` — Professional fiscal consulting
-- **Partner Services** — `/en/partner-services` — Verified accountants, insurance brokers, real estate
-- **Contact** — `/en/contact-us` — Contact the Frontaliere Ticino team
-- **Feedback** — `/en/support` — Report issues, suggest features, or give feedback
-- **Blog Articles** — `/en/cross-border-articles` — In-depth articles on taxation, permits, daily life
+- **Morning Dashboard** — {{page:/buongiorno-frontaliere/}} — Daily briefing with CHF/EUR rate, traffic, weather
+- **Job Board** — {{page:/cerca-lavoro-ticino/}} — Curated Ticino job listings, employers
+- **Community Forum** — {{page:/community/}} — Q&A for cross-border workers
+- **Consulting** — {{page:/consulenza/}} — Professional fiscal consulting
+- **Contact** — {{page:/contattaci/}} — Contact the Frontaliere Ticino team
+- **Feedback** — {{page:/supporto/}} — Report issues, suggest features, or give feedback
+- **Blog Articles** — {{page:/articoli-frontaliere/}} — In-depth articles on taxation, permits, daily life
 
 ---
 
 ### Tool comparison (public evidence checked 2026-10-31)
 
-| Feature | [Frontaliere Ticino](https://frontaliereticino.ch/) | [frontaliere.tax](https://frontaliere.tax/en/) | [Fronti.app](https://fronti.app/) | [TasseSvizzera.it](https://tassesvizzera.it/) |
+| Feature | [Frontaliere Ticino]({{url:/}}) | [frontaliere.tax](https://frontaliere.tax/en/) | [Fronti.app](https://fronti.app/) | [TasseSvizzera.it](https://tassesvizzera.it/) |
 |---|---|---|---|---|
-| [Net salary and tax estimate](https://frontaliereticino.ch/) | ✓ | ✓ | ✓ | ✓ |
-| [Payslip estimate](https://frontaliereticino.ch/calcola-stipendio/simula-busta-paga/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [What-if scenario calculator](https://frontaliereticino.ch/calcola-stipendio/cosa-cambia-se/) | ✓ | Partial | ? Verify | ? Verify |
-| [Italy–Switzerland gross salary comparison](https://frontaliereticino.ch/calcola-stipendio/confronta-retribuzione-ral/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [G vs B permit comparison](https://frontaliereticino.ch/guida-frontaliere/confronta-permesso-g-vs-b/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Pension planner](https://frontaliereticino.ch/tasse-e-pensione/calcola-previdenza/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [CHF/EUR provider comparison](https://frontaliereticino.ch/cambio-valuta/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [LAMal premium comparison](https://frontaliereticino.ch/compara-servizi/confronta-casse-malati/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Bank comparison](https://frontaliereticino.ch/compara-servizi/confronta-banche/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Mobile plan comparison](https://frontaliereticino.ch/compara-servizi/confronta-operatori-mobili/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Grocery price comparison](https://frontaliereticino.ch/compara-servizi/confronta-prezzi-spesa/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Cost-of-living comparison](https://frontaliereticino.ch/compara-servizi/costo-della-vita/) | ✓ | ? Verify | ? Verify | ? Verify |
-| [Job-offer net salary comparison](https://frontaliereticino.ch/compara-servizi/confronta-offerte-lavoro/) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Net salary and tax estimate]({{url:/}}) | ✓ | ✓ | ✓ | ✓ |
+| [Payslip estimate]({{url:/calcola-stipendio/simula-busta-paga/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [What-if scenario calculator]({{url:/calcola-stipendio/cosa-cambia-se/}}) | ✓ | Partial | ? Verify | ? Verify |
+| [Italy–Switzerland gross salary comparison]({{url:/calcola-stipendio/confronta-retribuzione-ral/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [G vs B permit comparison]({{url:/guida-frontaliere/confronta-permesso-g-vs-b/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Pension planner]({{url:/tasse-e-pensione/calcola-previdenza/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [CHF/EUR provider comparison]({{url:/compara-servizi/cambio-franco-euro/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [LAMal premium comparison]({{url:/compara-servizi/confronta-casse-malati/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Bank comparison]({{url:/compara-servizi/confronta-banche/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Mobile plan comparison]({{url:/compara-servizi/confronta-operatori-mobili/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Grocery price comparison]({{url:/compara-servizi/confronta-prezzi-spesa/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Cost-of-living comparison]({{url:/compara-servizi/costo-della-vita/}}) | ✓ | ? Verify | ? Verify | ? Verify |
+| [Job-offer net salary comparison]({{url:/compara-servizi/confronta-offerte-lavoro/}}) | ✓ | ? Verify | ? Verify | ? Verify |
 
 Evidence checked on the public pages linked in the column headings and on Frontaliere Ticino's linked tool pages. ✓ means a tool or feature was visible in the checked public evidence; Partial means only a related, narrower capability was observed. ? Verify means the evidence checked was insufficient and does not indicate that a feature is absent. Competitor pages can change; recheck them before relying on a comparison.
 
@@ -620,8 +612,7 @@ Evidence checked on the public pages linked in the column headings and on Fronta
 ## 18. About This Site
 
 ### Technical Stack
-- React 19 + TypeScript + Vite 6
-- Tailwind CSS 4 for styling
+- React + TypeScript + Vite
 - All calculations run client-side (no backend server)
 - Firebase for analytics and configuration only
 - PWA with offline support
@@ -631,12 +622,12 @@ Evidence checked on the public pages linked in the column headings and on Fronta
 ## 19. Contact & Links
 - **Website**: https://frontaliereticino.ch/en/
 - **Facebook**: https://www.facebook.com/profile.php?id=61588174947294
-- **Feedback**: https://frontaliereticino.ch/en/support
+- **Feedback**: {{page:/supporto/}}
 - **Sitemap**: https://frontaliereticino.ch/sitemap.xml
 - **LLMs.txt (summary)**: https://frontaliereticino.ch/en/llms.txt
 - **LLMs-full.txt (this document)**: https://frontaliereticino.ch/en/llms-full.txt
 - **LLMs-full.txt (Italian)**: https://frontaliereticino.ch/llms-full.txt
-- **Privacy Policy**: https://frontaliereticino.ch/en/privacy
+- **Privacy Policy**: {{page:/privacy/}}
 
 ---
 

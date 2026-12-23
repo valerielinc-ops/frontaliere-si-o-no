@@ -81,7 +81,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.daily.q5': 'How does parking at border crossings work?',
  'faq.questions.daily.a5': 'Various P+R (Park & Ride) at borders: Chiasso (free), Stabio, Mendrisio. City parking: CHF 15-25/day.',
  'faq.questions.daily.q6': 'How does the Arcobaleno pass work for cross-border workers?',
- 'faq.questions.daily.a6': 'The Arcobaleno pass is the integrated transport ticket for Ticino. It covers buses, regional trains, and funiculars. Zones 1 to 8. A Como-Lugano commuter typically uses zones 3-4. Annual cost: CHF 1,500-2,500 depending on zones. Deductible from withholding tax.',
+ 'faq.questions.daily.a6': 'The Arcobaleno pass is valid on all services of the Arcobaleno fare network in Ticino. If you travel from Italy, the cross-border version also covers Trenord regional trains. Between Como and Lugano, via Chiasso, it costs CHF 177 per month or CHF 1,677 per year; from Como to Chiasso or Mendrisio it costs CHF 765 per year (adults, 2nd class, prices valid from 13.12.2026). In Ticino the pass is not among the expenses that reduce tax at source.',
  'faq.questions.daily.q7': 'Can I register my car in Switzerland with a G Permit?',
  'faq.questions.daily.a7': 'No, with a G Permit you must use a car with Italian plates. For company vehicles with Swiss plates, specific documentation is needed (form 15.20). Private use of a Swiss company car in Italy requires authorization from the Customs Agency.',
  'faq.questions.daily.q8': 'How much does fuel cost in Switzerland compared to Italy?',

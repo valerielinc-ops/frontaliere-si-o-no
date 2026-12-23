@@ -53,6 +53,9 @@ const TAB_LOADERS: Record<string, PrefetchFn[]> = {
  'plate-auctions': [
   () => import('@/components/pages/PlateAuctionsPage'),
  ],
+ 'job-board': [
+  () => import('@/components/community/JobBoard'),
+ ],
  vita: [
   () => import('@/components/tabs/VitaTabContent'),
   () => import('@/components/guide/FrontierGuide'),

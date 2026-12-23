@@ -22,10 +22,7 @@ import AssistedApplicationPaymentChoice, {
   useAssistedApplicationPaymentPrices,
   type AssistedApplicationPaymentOptionsProps,
 } from '@/components/community/AssistedApplicationPaymentChoice';
-import {
-  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
-  type AssistedApplicationPaymentOption,
-} from '@/services/assistedApplicationPaymentOptions';
+import type { AssistedApplicationPaymentOption } from '@/services/assistedApplicationPaymentOptions';
 
 export type { AssistedApplicationPaymentOptionsProps } from '@/components/community/AssistedApplicationPaymentChoice';
 
@@ -50,6 +47,10 @@ export interface AssistedApplicationOfferProps {
   /** Put the payment form on the promoted offer surface. */
   unifiedCheckout?: boolean;
   paymentWidget?: ReactNode;
+  /** The amount of the order already open for this offer; today's price until there is one. */
+  orderAmountCents?: number;
+  /** The same for the card registration of that order («pay once it is sent»). */
+  orderLaterAmountCents?: number;
   /** Two ways to pay (needs `unifiedCheckout`); the payment widget then shows the form of the chosen one. */
   paymentOptions?: AssistedApplicationPaymentOptionsProps;
   /** Real, localized job facts from the selected listing. */
@@ -87,6 +88,8 @@ export default function AssistedApplicationOffer({
   unifiedCheckout = false,
   paymentWidget = null,
   paymentOptions,
+  orderAmountCents,
+  orderLaterAmountCents,
   jobDetails,
   onChooseExternal,
   onChoosePaid,
@@ -105,11 +108,16 @@ export default function AssistedApplicationOffer({
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const { t } = useTranslation();
   const [locale] = useLocale();
-  const paymentPrices = useAssistedApplicationPaymentPrices(priceVariant, priceExperimentActive);
-  const { priceLocale, displayedPriceVariant, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage } = paymentPrices;
-  const attributedPriceVariant = priceExperimentActive && displayedPriceVariant === priceVariant
-    ? priceVariant
-    : null;
+  const paymentPrices = useAssistedApplicationPaymentPrices(priceVariant, priceExperimentActive, {
+    payLaterShown: unifiedCheckout && Boolean(paymentOptions?.enabled) && !paymentOptions?.laterBlocked,
+    orderAmountCents,
+    orderLaterAmountCents,
+  });
+  const { priceLocale, displayedPriceVariant, experimentOnScreen, amountCents, laterAmountCents, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage } = paymentPrices;
+  // An arm is counted only where the arms differ: elsewhere every arm, `control` included, reads the plain price.
+  const attributedPriceVariant = experimentOnScreen ? priceVariant : null;
+  // The other purchase this window points to has today's price, not this order's.
+  const pasteLinkPrice = formatPrice(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
@@ -143,7 +151,7 @@ export default function AssistedApplicationOffer({
       ...(attributedPriceVariant ? { price_variant: attributedPriceVariant } : {}),
       jobId,
       companyId,
-      price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+      price_eur_cents: amountCents,
       // Present only when the choice is on screen: a missing value means «the only way to pay is now».
       ...(twoOptions ? { payment_option: selectedOption } : {}),
       ...(trigger ? { trigger } : {}),
@@ -161,7 +169,7 @@ export default function AssistedApplicationOffer({
     companyId,
     ...(trigger ? { trigger } : {}),
     payment_option: option,
-    price_eur_cents: option === 'now' ? ASSISTED_APPLICATION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+    price_eur_cents: option === 'now' ? amountCents : laterAmountCents,
   });
 
   // The choice on screen: once per job, with the option that is preselected.
@@ -435,7 +443,7 @@ export default function AssistedApplicationOffer({
           {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
         </p>
       </details>
-      {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-10 md:col-span-2" />}
+      {showPasteLinkLine && <PasteLinkOfferLine price={pasteLinkPrice} className="order-10 md:col-span-2" />}
     </div>
   );
 
@@ -630,7 +638,7 @@ export default function AssistedApplicationOffer({
               {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
             </p>
           </details>
-          {showPasteLinkLine && <PasteLinkOfferLine price={currentPrice} className="order-5 md:col-span-2" />}
+          {showPasteLinkLine && <PasteLinkOfferLine price={pasteLinkPrice} className="order-5 md:col-span-2" />}
         </div>
         )}
       </div>

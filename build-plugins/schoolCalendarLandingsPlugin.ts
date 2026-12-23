@@ -22,6 +22,7 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
+import { META_DESCRIPTION_MAX_CHARS } from './shared/titleSuffix';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
 import { CALC_HREF } from './shared/calcHref';
@@ -132,8 +133,8 @@ const COPY: Record<SchoolLocale, SchoolCopy> = {
     closedTitle: 'Festivi e giorni di vacanza durante l’anno',
     closedIntro: 'Oltre alle vacanze, il calendario DECS indica questi giorni senza lezioni:',
     extraDayOff: 'giorno di vacanza (ponte)',
-    summerUntil: (from, to) => `dal ${from} fino al ${to}`,
-    summerUnknown: (from, next) => `dal ${from}; la data di rientro dipende dal calendario ${next}, che il DECS non ha ancora pubblicato`,
+    summerUntil: (from, to) => `da ${from} a ${to}`,
+    summerUnknown: (from, next) => `da ${from}; la data di rientro dipende dal calendario ${next}, che il DECS non ha ancora pubblicato`,
     frontalieri: 'Per le famiglie di frontalieri: le scuole italiane di confine seguono il calendario regionale lombardo, con inizio e vacanze diversi da quelli ticinesi. Confronta le due date prima di pianificare ferie e custodia dei figli.',
     exceptions: 'Le date valgono per tutte le scuole del Cantone; sono riservate le disposizioni delle scuole professionali e delle scuole specializzate superiori del settore sanitario.',
     source: (l) => `Fonte ufficiale: DECS, Calendario scolastico ${l} (PDF)`,
@@ -291,8 +292,27 @@ function renderPage(opts: {
   const compactDate = new Intl.DateTimeFormat(`${locale}-CH`, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const compactRange = ({ from, to }: SchoolDateRange): string =>
     `${compactDate.format(isoDate(from))}–${compactDate.format(isoDate(to))}`;
-  const description = previous
-    ? `${calendarTitles[locale]}. ${L.rows.carnival} ${compactRange(previous.carnival)}, ${L.rows.easter} ${compactRange(previous.easter)}.`
+  // Every break of the calendar year with its dates, in the order of the year.
+  const summer: SchoolDateRange | null = previous
+    ? { from: addDays(previous.lastDay, 1), to: addDays(cal.firstDay, -1) }
+    : null;
+  const annualBreaks: Record<SchoolLocale, (p: SchoolYearCalendar, s: SchoolDateRange) => string> = {
+    it: (p, s) => `Carnevale ${compactRange(p.carnival)}, Pasqua ${compactRange(p.easter)}, estate ${compactRange(s)}, autunno ${compactRange(cal.autumn)}`,
+    en: (p, s) => `Carnival ${compactRange(p.carnival)}, Easter ${compactRange(p.easter)}, summer ${compactRange(s)}, autumn ${compactRange(cal.autumn)}`,
+    de: (p, s) => `Fasnacht ${compactRange(p.carnival)}, Ostern ${compactRange(p.easter)}, Sommer ${compactRange(s)}, Herbst ${compactRange(cal.autumn)}`,
+    fr: (p, s) => `Carnaval ${compactRange(p.carnival)}, Pâques ${compactRange(p.easter)}, été ${compactRange(s)}, automne ${compactRange(cal.autumn)}`,
+  };
+  const christmas = { it: 'Natale dal', en: 'Christmas from', de: 'Weihnachten ab', fr: 'Noël dès le' }[locale];
+  // Months shortened with a dot («Nov.») already end the sentence.
+  const sentence = (text: string): string => (text.endsWith('.') ? text : `${text}.`);
+  const annualDescription = (): string => {
+    if (!previous || !summer) return '';
+    const base = `${calendarTitles[locale]}${locale === 'fr' ? ' ' : ''}: ${annualBreaks[locale](previous, summer)}`;
+    const full = sentence(`${base}, ${christmas} ${compactDate.format(isoDate(cal.christmas.from))}`);
+    return full.length <= META_DESCRIPTION_MAX_CHARS ? full : sentence(base);
+  };
+  const description = previous && summer
+    ? annualDescription()
     : L.description(label, cal);
 
   const breaks = [cal.autumn, cal.christmas, cal.carnival, cal.easter];

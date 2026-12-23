@@ -14,6 +14,8 @@ import {
 } from '../build-plugins/shared/expiredJobIndexPolicy';
 import {
   EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobCurrentLocales,
+  expiredJobListableLocales,
   expiredJobSitemapLocales,
 } from '../build-plugins/shared/expiredJobSitemapPolicy';
 
@@ -122,6 +124,32 @@ describe('expiredJobSitemapLocales', () => {
       { expiredAt: daysAgo(3) }, ALL, (locale) => { built++; return PATHS[locale]; }, noDemand, NOW,
     );
     expect(built).toBe(0);
+  });
+});
+
+describe('the current address without an Italian page', () => {
+  const record = {
+    slug: 'impiegato-ufficio-acme-lugano',
+    slugByLocale: { it: 'impiegato-ufficio-acme-lugano', en: 'office-clerk-acme-lugano', de: 'buerokraft-acme-lugano' },
+  };
+  const row = (slug: string): Record<L, string> => ({
+    it: `/cerca-lavoro-ticino/${slug}/`, en: `/en/find-jobs-ticino/${slug}/`, de: `/de/jobs-im-tessin/${slug}/`, fr: `/fr/trouver-emploi-tessin/${slug}/`,
+  });
+
+  it('knows the slug the job has today in each language, the main one when a language has none', () => {
+    expect(sorted(expiredJobCurrentLocales<L>(record, row('office-clerk-acme-lugano')))).toEqual(['en']);
+    expect(sorted(expiredJobCurrentLocales<L>(record, row('impiegato-ufficio-acme-lugano')))).toEqual(['fr', 'it']);
+    expect(expiredJobCurrentLocales<L>(record, row('office-worker-acme-lugano')).size).toBe(0);
+    expect(expiredJobCurrentLocales<L>(undefined, row('office-clerk-acme-lugano')).size).toBe(0);
+  });
+
+  it('only adds: an anchored group keeps every language, the others list the current address alone', () => {
+    const subsets = Array.from({ length: 16 }, (_, bits) => new Set([...ALL].filter((_locale, n) => bits & (1 << n))));
+    for (const indexable of subsets) for (const candidates of subsets) for (const current of subsets) {
+      expect(expiredJobListableLocales<L>({ itAnchored: true, indexable, candidates, current })).toEqual(indexable);
+      expect(sorted(expiredJobListableLocales<L>({ itAnchored: false, indexable, candidates, current })))
+        .toEqual(sorted(new Set([...indexable].filter((l) => candidates.has(l) && current.has(l)))));
+    }
   });
 });
 

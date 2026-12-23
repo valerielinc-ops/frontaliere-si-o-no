@@ -1,44 +1,15 @@
-#!/usr/bin/env node
 /**
- * scrape-concorsi-ti.mjs — Fetch the Canton Ticino public-sector job openings
- * (concorsi pubblici) from the official portal and serialize them to
- * `data/seo/concorsi-ti.json` for the AE-2 career landing pages.
+ * scrape-concorsi-ti.mjs — Transport and parser for the official Canton Ticino
+ * listing of general competitions (concorsi generali).
  *
  * Source (public, no authentication):
  *   https://www4.ti.ch/index.php?id=147427  — "Concorsi generali nell'Amministrazione cantonale"
  *
- * The detail pages live on https://www.concorsi.ti.ch/ and are indexed by a
- * `yid` query param. We parse the listing page HTML with a forgiving regex
- * sweep: the Canton Ticino CMS outputs static HTML rows so a polite one-shot
- * fetch is enough (no JS required, no rate-limit).
- *
- * Output shape (data/seo/concorsi-ti.json):
- *   {
- *     "source": "https://www4.ti.ch/index.php?id=147427",
- *     "fetchedAt": "2026-04-23T00:00:00.000Z",
- *     "count": 6,
- *     "concorsi": [
- *       {
- *         "ref": "26/25",
- *         "title": "Infermieri/e con specialità (salute mentale)",
- *         "organization": "OSC — Organizzazione sociopsichiatrica cantonale",
- *         "location": "Mendrisio",
- *         "deadline": "2026-10-31",
- *         "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4094"
- *       }, …
- *     ]
- *   }
- *
- * Graceful failure: if the network request fails or parsing returns zero
- * rows, the existing cached JSON is preserved (the build plugin falls back
- * to that snapshot so builds are never blocked by scrape outages).
+ * A library for the Ti.CH and OSC crawlers: it writes nothing. The detail pages
+ * live on https://www.concorsi.ti.ch/ and are indexed by a `yid` query param.
  */
 
 import { decode as decodeHTML } from 'html-entities';
-import fs, { realpathSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { FeedEndpointUnavailableError } from './lib/feed-endpoint-guard.mjs';
 import {
   RETRYABLE_STATUS,
@@ -46,9 +17,6 @@ import {
   isRetryBudgetExhausted,
 } from './lib/transient-fetch.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-const OUT_PATH = path.join(ROOT, 'data', 'seo', 'concorsi-ti.json');
 export const SOURCE_URL = 'https://www4.ti.ch/index.php?id=147427';
 export const OFFICIAL_LISTING_CANONICAL_URL =
   'https://www4.ti.ch/dfe/dr/sru/lavorare-per-lamministrazione-cantonale/concorsi-generali';
@@ -344,146 +312,4 @@ export function parseConcorsiHtml(html) {
     });
   }
   return rows;
-}
-
-async function fetchListing() {
-  try {
-    const res = await fetch(SOURCE_URL, {
-      headers: {
-        'user-agent': USER_AGENT,
-        accept: 'text/html,application/xhtml+xml',
-        'accept-language': 'it,en;q=0.8',
-      },
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} from ${SOURCE_URL}`);
-    }
-    const html = await res.text();
-    if (!isTichOfficialListingHtml(html) || parseConcorsiHtml(html).length === 0) {
-      throw new Error('direct response did not contain a verified official Ti.CH listing with rows');
-    }
-    return html;
-  } catch (error) {
-    const translated = await fetchTichOfficialListingViaTranslate(SOURCE_URL);
-    if (translated) return translated;
-    throw error;
-  }
-}
-
-function loadCached() {
-  try {
-    const raw = fs.readFileSync(OUT_PATH, 'utf-8');
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-function writeOut(payload) {
-  writeJsonAtomic(OUT_PATH, payload);
-}
-
-async function main() {
-  console.log(`[scrape-concorsi-ti] GET ${SOURCE_URL}`);
-  let concorsi = [];
-  try {
-    const html = await fetchListing();
-    concorsi = parseConcorsiHtml(html);
-    console.log(`[scrape-concorsi-ti] parsed ${concorsi.length} concorsi`);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    console.warn(`[scrape-concorsi-ti] fetch failed: ${msg}`);
-  }
-
-  if (concorsi.length === 0) {
-    const cached = loadCached();
-    if (cached?.concorsi?.length) {
-      console.warn(
-        `[scrape-concorsi-ti] using cached snapshot (${cached.concorsi.length} concorsi) from ${cached.fetchedAt ?? 'unknown date'}`,
-      );
-      return;
-    }
-    // Seed a verified snapshot captured via WebFetch on 2026-04-23 so the
-    // build plugin always has real data to cite (source URLs are still
-    // the canonical concorsi.ti.ch detail pages).
-    const seed = {
-      source: SOURCE_URL,
-      fetchedAt: new Date().toISOString(),
-      note:
-        'Seeded snapshot — network scrape returned 0 rows. Data verified manually against https://www4.ti.ch/index.php?id=147427 on 2026-04-23.',
-      count: 6,
-      concorsi: [
-        {
-          ref: '02/26',
-          title: 'Aiuto cucina',
-          organization: 'Ufficio della refezione e dei trasporti scolastici (DECS)',
-          location: 'Bellinzona',
-          deadline: '2026-12-31',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4059",
-        },
-        {
-          ref: '04/26',
-          title: 'Candidature spontanee per stage durante e post-studi universitari',
-          organization: 'Amministrazione cantonale',
-          location: null,
-          deadline: '2026-12-31',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4063",
-        },
-        {
-          ref: '23/26',
-          title: 'Medico capo clinica in psichiatria',
-          organization: 'Organizzazione sociopsichiatrica cantonale (OSC)',
-          location: 'Mendrisio',
-          deadline: '2026-12-31',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4091",
-        },
-        {
-          ref: '26/26',
-          title: 'Personale ai servizi generali',
-          organization: 'Organizzazione sociopsichiatrica cantonale (OSC)',
-          location: 'Mendrisio',
-          deadline: '2026-10-31',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4094",
-        },
-        {
-          ref: '30/26',
-          title: 'Medici assistenti',
-          organization: 'Organizzazione sociopsichiatrica cantonale (OSC)',
-          location: 'Mendrisio',
-          deadline: '2026-12-31',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4099",
-        },
-        {
-          ref: '180/25',
-          title:
-            "Collaboratori/trici amministrativi/e, addetti/e accoglienza e altri ruoli",
-          organization: 'Amministrazione cantonale',
-          location: null,
-          deadline: '2026-10-30',
-          url: "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=3994",
-        },
-      ],
-    };
-    writeOut(seed);
-    console.log(`[scrape-concorsi-ti] wrote seed snapshot → ${OUT_PATH}`);
-    return;
-  }
-
-  const payload = {
-    source: SOURCE_URL,
-    fetchedAt: new Date().toISOString(),
-    count: concorsi.length,
-    concorsi,
-  };
-  writeOut(payload);
-  console.log(`[scrape-concorsi-ti] wrote ${concorsi.length} concorsi → ${OUT_PATH}`);
-}
-
-if (process.argv[1] && (() => {
-  try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; }
-})()) {
-  main().catch((err) => {
-    console.error('[scrape-concorsi-ti] fatal:', err);
-    process.exitCode = 1;
-  });
 }

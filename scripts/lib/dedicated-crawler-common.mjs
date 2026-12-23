@@ -3775,6 +3775,52 @@ export async function enrichJobLocalesWithRetryDCC(job, crawlerConfig, ctx = {},
 
 // ── End FRO-234: Localization pipeline ──────────────────────────────────
 
+/**
+ * Italian-slug repair that runs after the translation pass. Same authority and
+ * same derivation as the quality-repair loop of hardenJobLocaleFields: a slug
+ * the immutable registry pins is never re-derived from the title. This pass
+ * used to skip the registry and undo the pin hardenJobLocaleFields had just
+ * restored, so a pinned slug with a German word in it (`…-fachfrau-mann-…`)
+ * moved at every crawl and moved back at every regenerate-slugs-by-locale run.
+ *
+ * @param {object} job mutated in place
+ * @param {() => object} getRegistry lazy slug-registry loader
+ * @returns {boolean} true when the Italian slug changed
+ */
+function repairItalianSlugAfterTranslation(job, getRegistry) {
+  const itSlug = String(job.slugByLocale?.it || '').trim();
+  if (itSlug.length <= 20) return false;
+  const company = String(job.company || '').trim();
+  // Judge the title portion only: a German word in the employer's name is fine.
+  const companySuffix = slugifyLocalizedLabel(company);
+  let titlePart = itSlug;
+  if (companySuffix.length >= 5) {
+    const idx = itSlug.indexOf(companySuffix.substring(0, 10));
+    if (idx > 3) titlePart = itSlug.substring(0, idx).replace(/-+$/, '');
+  }
+  if (!needsItalianSlugRepair(titlePart)) return false;
+
+  const itTitle = String(job.titleByLocale?.it || '').trim();
+  if (!itTitle) return false;
+  const titleSourceLang = jobTitleSourceLang(job, job.sourceLang || 'it');
+  const pinned = registryPinnedLocaleSlug(
+    getRegisteredSlug(job, getRegistry()), 'it', titleSourceLang, sourceSlugPinContext(job, titleSourceLang),
+  );
+  const slugTitle = titleSourceLang === 'it'
+    ? itTitle
+    : losslessSlugTitle(itTitle, String(job.title || '').trim()).trim();
+  const location = String(job.addressLocality || job.location || '').trim();
+  const next = pinned || slugifyLocalizedLabel([slugTitle, company, location].filter(Boolean).join(' '));
+  if (!next || next === itSlug) return false;
+
+  const slugsBefore = { ...job.slugByLocale };
+  const masterBefore = String(job.slug || '').trim();
+  job.slugByLocale.it = next;
+  if (masterBefore === itSlug) job.slug = next;
+  captureLostSlugs(job, slugsBefore, masterBefore);
+  return true;
+}
+
 export async function translateMissingJobLocales({
   dataJobsPath,
   isTargetJob = null,
@@ -4198,31 +4244,12 @@ export async function translateMissingJobLocales({
   );
 
   // Post-translation: re-derive Italian slugs that still contain foreign words.
-  // This catches cases where hardenJobLocaleFields ran before translations were available.
-  const GERMAN_SLUG_RE = /(?:^|-)(?:als|und|fur|oder|frau|mann|fach|stelle|lehrstelle|lehre|mitarbeiter|leiter|stellvertretend|verkauf|lernend|chauffeu|gartencenter|befristet|ablosen|disponentin|disponent|ladenleit|logistiker|projektleiter|elektroinstallateur|elektroplaner|unterhaltsfachmann|servicetechniker|immobilienberater|bauleiter|zeichner|fachrichtung|ingenieurbau|tunnelbau|tiefbau|innendienst|generalagentur|vorsorge|vermogen|wissenschaftlich|detailhandels|bekampfung|japankafer|lager)(?:-|$)/i;
-  const FRENCH_SLUG_RE = /(?:^|-)(?:apprentissage|gestionnaire|adjoint|auxiliaire|temporaire|vendeur|vendeuse|postes|vacants|gerante|gerant)(?:-|$)/i;
+  // This catches cases where hardenJobLocaleFields ran before translations were
+  // available. The registry is parsed only when a candidate needs the repair.
+  let repairRegistry = null;
+  const registryForRepair = () => (repairRegistry ??= loadSlugRegistry());
   for (const job of candidates) {
-    const itSlug = String(job.slugByLocale?.it || '').trim();
-    if (itSlug.length <= 20) continue;
-    // Extract title portion of slug (strip company suffix)
-    const companySuffix = (job.company || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    let titlePart = itSlug;
-    if (companySuffix.length >= 5) {
-      const idx = itSlug.indexOf(companySuffix.substring(0, Math.min(10, companySuffix.length)));
-      if (idx > 3) titlePart = itSlug.substring(0, idx).replace(/-+$/, '');
-    }
-    if (!GERMAN_SLUG_RE.test(titlePart) && !FRENCH_SLUG_RE.test(titlePart)) continue;
-
-    const itTitle = String(job.titleByLocale?.it || '').trim();
-    if (!itTitle) continue;
-    const company = String(job.company || '').trim();
-    const location = String(job.addressLocality || job.location || '').trim();
-    const parts = [itTitle, company, location].filter(Boolean).join('-');
-    const derived = parts.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
-    if (derived && derived !== itSlug) {
-      job.slugByLocale.it = derived;
-      changed = true;
-    }
+    if (repairItalianSlugAfterTranslation(job, registryForRepair)) changed = true;
   }
 
   // ── Save translation cache (FRO-324) ──
@@ -5648,11 +5675,12 @@ export function validateDedicatedLocaleCoverage({
 // Job classification utilities (migrated from shared-jobs-crawler — FRO-188)
 // ---------------------------------------------------------------------------
 
+// A source value is matched against these keys as a WHOLE value: as
+// substrings, "intern" hit "internazionale" and "temp" hit "tempo pieno".
 const CONTRACT_MAP = {
   full_time: 'full-time',
   fulltime: 'full-time',
   full: 'full-time',
-  fulltimeemployment: 'full-time',
   part_time: 'part-time',
   parttime: 'part-time',
   temporary: 'temporary',
@@ -5683,29 +5711,102 @@ export function guessCategory(title = '', description = '') {
  */
 export { workloadPercent };
 
+// Whole words only. `\b` is ASCII-only, so it would see a boundary next to
+// "é" or "ä"; the Unicode lookarounds do not.
+const contractWords = (alternatives) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives})(?![\\p{L}\\p{N}])`, 'u');
+
+const PART_TIME_WORDS = contractWords('part[\\s_-]?time|tempo parziale');
+
+// A source label or a job title: the bare word names the contract.
+const LABEL_CONTRACT_PATTERNS = [
+  ['internship', [
+    contractWords('intern|interns|internship|internships|stagiaire|stagiaires|stagista|stagisti|stagiste|tirocinio|tirocini|tirocinante|tirocinanti'),
+    // "early stage", "seed-stage", "stage manager" are not internships.
+    contractWords('(?<!(?:early|late|growth|seed|concept|multi)[\\s-])stages?(?![\\s-](?:manager|management|gate))'),
+    // German compounds: "Hochschulpraktikum", "Praktikumsstelle".
+    /praktik(?:um|ant|a(?![\p{L}]))/u,
+    // Apprenticeships are deliberately absent: the site prints this type as "Stage".
+  ]],
+  ['temporary', [
+    contractWords('temp|temporary|temporaneo|temporanea|temporaire|temporaires|temporär|temporäre|temporären|temporärer|temporäres|determinato|fixed[\\s-]term'),
+    /temporär(?:stelle|einsatz|job|anstellung|mitarbeit)/u,
+  ]],
+  ['contract', [contractWords('contractor|contractors|freelance|freelancer')]],
+];
+
+// A description is noisy ("a concept stage", "tirocinio concluso" as a
+// requirement), so only a phrase that describes THIS contract counts.
+const DESCRIPTION_CONTRACT_PATTERNS = [
+  ['internship', [
+    contractWords('(?:lo|questo|il presente) stage (?:è|si|avrà|ha|prevede|dura|offre)|(?:offriamo|proponiamo|offre|cerchiamo|ricerchiamo) (?:uno )?stage|contratto di stage|durata dello stage|stage (?:formativo|retribuito|curriculare|extracurriculare)'),
+    // In Ticino "tirocinio" is also an apprenticeship (years): only a length in months counts.
+    contractWords('(?:offriamo|proponiamo|offre|cerchiamo|ricerchiamo) (?:un )?tirocinio (?:\\p{L}+ )?di (?:\\d{1,2}|due|tre|quattro|sei|nove|dodici) mesi'),
+    contractWords('(?:this|the) internship|internship (?:position|opportunity|program(?:me)?)|as an intern|this is an? (?:\\p{L}+ )?internship'),
+    contractWords("(?:we are|we['’]re) (?:looking for|seeking|hiring) an? (?:\\p{L}+ )?intern(?![\\s-](?:coordinator|supervisor|manager|mentor|program(?:me)?))"),
+    // Not "ihres": "während ihres Praktikums" is mostly about students a qualified hire supervises.
+    contractWords('(?:das|dieses) praktikum (?:dauert|startet|beginnt|bietet|ist|richtet)|praktikum von \\d+|\\d+[\\s-]?monatige[snm]? praktikums?|(?:im rahmen|während) (?:des|deines) praktikums|(?:unser|unserem) (?:\\p{L}+-)?praktikum'),
+    contractWords("(?:ce|le) stage (?:dure|débute|est|se|s['’]adresse)|stage de \\d+ mois|convention de stage|durée du stage|(?:rejoignez|rejoins|intégrez) notre programme de stage"),
+  ]],
+  ['temporary', [
+    contractWords('tempo determinato|contratto determinato|fixed[\\s-]term'),
+    contractWords('temporary (?:position|contract|role|assignment|employment|job|appointment)|(?:position|role|contract) is temporary'),
+    contractWords('(?:contratto|impiego|incarico|posto) temporaneo|(?:assunzione|posizione|mansione) temporanea'),
+    contractWords('temporär(?:e|en|er|es)? (?:anstellung|stelle|einsatz|vertrag|basis|arbeitsverhältnis)|temporärstelle|temporäreinsatz'),
+    contractWords('(?:die|diese) (?:stelle|position|anstellung) ist temporär'),
+    contractWords('(?:contrat|poste|emploi) temporaire|mission temporaire|temporäranstellung|suchen (?:wir )?temporäre (?:mitarbeitende|mitarbeiter|unterstützung|aushilfen?)'),
+    // A labelled field: "Vertragsart: Temporär", "Type de contrat : Temporaire".
+    contractWords('(?:type de contrat|contract type|contract|employment type|tipo di contratto|anstellungsart|vertragsart)\\s*\\**\\s*:[\\s*]*(?:temporaire|temporary|temporaneo|temporär|fixed[\\s-]term)'),
+  ]],
+  ['contract', [
+    contractWords('freelance (?:contract|position|basis)|contratto (?:da )?freelance|as a (?:contractor|freelancer)|contractor (?:position|role)|contrat (?:en )?freelance'),
+  ]],
+];
+
+const cleanContractText = (v) => String(v ?? '').normalize('NFC').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+function contractFromText(text, patterns) {
+  for (const [contract, regexes] of patterns) {
+    if (regexes.some((re) => re.test(text))) return contract;
+  }
+  return '';
+}
+
 export function normalizeContract(raw = '', title = '', description = '') {
-  const s = String(`${raw} ${title} ${description}`).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-  // Workload precedence: rawContract, then title, then description \u2014 the
+  // Workload precedence: rawContract, then title, then description — the
   // description is NOISY (Swiss ads carry marketing percentages like "100%
   // Lohnfortzahlung bei Krankheit"), so a blanket max over every percent in
-  // the whole ad would flip an explicit "Verk\u00e4ufer 60%" title to full-time.
+  // the whole ad would flip an explicit "Verkäufer 60%" title to full-time.
   // Within the first source carrying a percent, a range classifies by its
   // upper bound (#3482), a single value by first match.
-  const normSource = (v) => String(v).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const [rawText, titleText, descriptionText] = [raw, title, description].map(cleanContractText);
   let percent = NaN;
-  for (const source of [normSource(raw), normSource(title), normSource(description)]) {
+  for (const source of [rawText, titleText, descriptionText]) {
     percent = workloadPercent(source);
     if (Number.isFinite(percent)) break;
   }
   if (Number.isFinite(percent) && percent > 0 && percent < PART_TIME_MAX_WORKLOAD) return 'part-time';
-  for (const [k, v] of Object.entries(CONTRACT_MAP)) {
-    if (s.replace(/[\s-]/g, '_').includes(k)) return v;
+
+  // The source value: first the whole value (a JSON-LD list arrives joined
+  // with commas), then the words of a label such as "Temporär" or "Praktikum".
+  // "https://schema.org/PartTimeEmployee" names the same value as "PART_TIME".
+  const rawValues = rawText.split(/[,;|]/).map((v) => v.trim()
+    .replace(/^https?:\/\/.*[/#]/, '')
+    .replace(/[\s-]+/g, '_')
+    .replace(/_?(?:employee|employment)$/, ''));
+  for (const [key, contract] of Object.entries(CONTRACT_MAP)) {
+    if (rawValues.includes(key)) return contract;
   }
-  if (/(part[- ]?time|tempo parziale)/.test(s)) return 'part-time';
-  if (/\b(intern|internship|stage|tirocinio|apprendist)\b/.test(s)) return 'internship';
-  if (/\b(temp|temporary|determinato|fixed[- ]term)\b/.test(s)) return 'temporary';
-  if (/\b(contractor|freelance|consul)\b/.test(s)) return 'contract';
-  return 'full-time';
+  // Part-time by words is deliberately unchanged: any "full" outweighs it.
+  const allText = `${rawText} ${titleText} ${descriptionText}`;
+  if (!allText.includes('full') && PART_TIME_WORDS.test(allText)) return 'part-time';
+
+  const rawLabel = rawText.replace(/_/g, ' ');
+  const fromRaw = contractFromText(rawLabel, LABEL_CONTRACT_PATTERNS);
+  if (fromRaw) return fromRaw;
+
+  return contractFromText(titleText, LABEL_CONTRACT_PATTERNS)
+    || contractFromText(descriptionText, DESCRIPTION_CONTRACT_PATTERNS)
+    || 'full-time';
 }
 
 // ─── Job quality scoring ──────────────────────────────────────────────────────

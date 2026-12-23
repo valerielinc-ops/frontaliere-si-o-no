@@ -245,7 +245,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/applicationConciergePaymentReminders.js': { count: 1, why: CONCIERGE },
   'functions/src/applicationContactsStore.js': { count: 1, why: 'contatti in azienda dopo un invio manuale (#22899): si cercano solo per una candidatura inviata e già saldata, non per un ordine ancora da incassare' },
   'functions/src/assistedApplicationAdminCore.js': { count: 2, why: 'rimborso del proprietario: si rimborsa solo ciò che è stato addebitato (payment_not_refundable)' },
-  'functions/src/assistedApplicationCheckout.js': { count: 17, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout, conferma dell’incasso dopo il ritiro)` },
+  'functions/src/assistedApplicationCheckout.js': { count: 18, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout, anche il rifiuto di un ordine non pagato più caro del prezzo letto; conferma dell’incasso dopo il ritiro)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
   'functions/src/assistedApplicationNotifications.js': { count: 5, why: `${PAYMENT_ONLY} (e-mail «paga dopo»: la ricevuta parte solo se l'addebito è riuscito, mai per un ordine ancora autorizzato. Il recupero di un recapito errato esclude gli ordini già pagati)` },
   'functions/src/assistedApplicationPaymentRecovery.js': { count: 6, why: PAYMENT_ONLY },

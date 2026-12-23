@@ -17,6 +17,7 @@ export type CanonicalContractType = 'full-time' | 'part-time' | 'temporary' | 'i
 // Relative path (not `@/data/...`) so this resolves under Node when build
 // plugins import it without the Vite path-alias resolver kicking in.
 import { normalizeJobCategory as normalizeJobCategoryCore } from './jobCategoryNormalization.mjs';
+import { isAtsHost } from './atsHosts';
 import COMPANY_LOGOS_MANIFEST from '../data/company-logos-manifest.json';
 import { companyLogoKeyForJob } from '../scripts/lib/company-logo-key.mjs';
 import { registrableDomain } from '../scripts/lib/prospector/registrable.mjs';
@@ -43,31 +44,6 @@ type JobLike = {
  /** Publisher-provided logo URL (projected from the publish form, https-only). */
  companyLogo?: string | null;
 };
-
-const ATS_HOST_MARKERS = [
- 'joblink.allibo.com',
- '.allibo.com',
- 'myworkdayjobs.com',
- 'myworkdaysite.com',
- 'ncoreplat.com',
- 'greenhouse.io',
- 'lever.co',
- 'smartrecruiters.com',
- 'teamtailor.com',
- 'personio.',
- 'umantis.com',
- 'zohorecruit.com',
- 'arca24.careers',
- 'oraclecloud.com',
- 'recruitee.com',
- 'successfactors.',
- 'tal.net',
- 'icims.com',
- 'workable.com',
- 'jobvite.com',
- 'service-now.com',
- 'talentics.ai',
-];
 
 function gFavicon(domain: string): string {
  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
@@ -800,11 +776,6 @@ export function hostFromExternalUrl(raw?: string): string {
  } catch {
  return '';
  }
-}
-
-function isAtsHost(host: string): boolean {
- if (!host) return false;
- return ATS_HOST_MARKERS.some((marker) => host.includes(marker));
 }
 
 function looksLike(value: string, regex: RegExp): boolean {

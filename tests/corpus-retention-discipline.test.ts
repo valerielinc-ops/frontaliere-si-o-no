@@ -253,7 +253,7 @@ describe('corpus retention discipline (#5330)', () => {
     const activeMarker = source.indexOf("logJobsSeoMem('after-active-pages'");
     const activePhase = source.indexOf('const ACTIVE_HTML_CACHE_CHUNK_SIZE');
     const activeLoop = source.indexOf(
-      'for (let activeJobIndex = 0; activeJobIndex < validJobs.length; activeJobIndex++)',
+      'for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++)',
       activePhase,
     );
     const useCount = source.indexOf('const canonicalFallbackUsesRemaining =');
@@ -285,7 +285,7 @@ describe('corpus retention discipline (#5330)', () => {
     const helper = source.indexOf('const cacheCanonicalCleaned =');
     const prepass = source.indexOf('const precomputeCanonicalFallbackWorkerBatch = async');
     const activeLoop = source.indexOf(
-      'for (let activeJobIndex = 0; activeJobIndex < validJobs.length; activeJobIndex++)',
+      'for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++)',
       prepass,
     );
     const merge = source.indexOf('const tStartMerge = Date.now();');
@@ -301,7 +301,7 @@ describe('corpus retention discipline (#5330)', () => {
     expect(source.slice(merge, merge + 900)).toContain('cacheCanonicalCleaned(entry.key, entry.cleaned);');
     expect(source.slice(merge, merge + 900)).not.toContain('canonicalCleanedCache.set(entry.key, entry.cleaned);');
     expect(source.slice(activeLoop, activeLoop + 700))
-      .toContain('validJobs.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
+      .toContain('activeJobsToRender.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
   });
 
   it('keeps the retention probe opt-in and limited to one candidate', () => {

@@ -23,8 +23,7 @@
  *   /contratti-lavoro-frontalieri/      /en/cross-border-work-contracts/ …
  *
  * Live signal comes from `careerJobsAggregate` (build-time read of
- * `data/jobs.json` + `data/seco-staffing-registry.json` +
- * `data/seo/concorsi-ti.json`). The editorial copy in `careerLandingsCopy`
+ * `data/jobs.json` + `data/seco-staffing-registry.json`). The editorial copy in `careerLandingsCopy`
  * stays unchanged — the long-form prose just moves below the divider.
  *
  * JSON-LD: BreadcrumbList + FAQPage + Article (locale-tagged).
@@ -77,6 +76,7 @@ import {
   buildCareerJobBoardUrl,
   type CareerJobsSnapshot,
   type CareerFeaturedJob,
+  type CompetitionNotice,
 } from './careerJobsAggregate';
 import {
   renderJobCardListHtml,
@@ -212,7 +212,7 @@ function renderStatTiles(
   concorsiCount: number,
 ): string {
   // Tile 1 count source is id-deterministic — agenzie uses the SECO registry,
-  // concorsi uses the cantonal snapshot, the rest use the live jobs aggregate.
+  // concorsi the open public-body listings, the rest the live jobs aggregate.
   const tile1Count =
     id === 'agenzie-lavoro-lugano'
       ? agencyCount
@@ -421,114 +421,90 @@ function renderSources(sources: CareerLandingCopy['sources'], label: string): st
   return `<section class="s-KZc0LQ"><h2 style="${H2_STYLE}">${esc(label)}</h2><ul class="s-T1AdGR">${items}</ul></section>`;
 }
 
-const COMPETITION_SNAPSHOT_SECTION_TITLE: Record<CareerLocale, string> = {
-  it: 'I concorsi attualmente aperti (snapshot ufficiale)',
-  en: 'Currently open competitions (official snapshot)',
-  de: 'Aktuell offene Concorsi (offizielle Momentaufnahme)',
-  fr: 'Concorsi actuellement ouverts (instantané officiel)',
-};
-
-const COMPETITION_NOTICE_COPY: Record<CareerLocale, {
-  intro: string;
-  reference: string;
-  deadline: string;
-  noNotices: string;
+const COMPETITION_LABELS: Record<CareerLocale, {
+  entities: string;
+  fetched: string;
+  unknown: string;
+  notice: string;
   verify: string;
+  none: string;
+  unverified: string;
+  unverifiedIntro: string;
+  role: string;
+  employer: string;
+  deadline: string;
+  seeNotice: string;
+  seen: string;
+  link: string;
+  source: string;
 }> = {
-  it: {
-    intro: 'Nello snapshot ufficiale risultano questi bandi attivi',
-    reference: 'riferimento',
-    deadline: 'scadenza',
-    noNotices: 'Lo snapshot ufficiale non contiene al momento bandi con scadenza futura; verifica la fonte prima di candidarti.',
-    verify: 'Le informazioni sono uno snapshot: verifica sempre la scheda originale prima di candidarti.',
-  },
-  en: {
-    intro: 'The official snapshot currently contains these open notices',
-    reference: 'reference',
-    deadline: 'deadline',
-    noNotices: 'The official snapshot currently contains no notices with a future deadline; check the source before applying.',
-    verify: 'This is a snapshot: always check the original notice before applying.',
-  },
-  de: {
-    intro: 'Der offizielle Snapshot enthält derzeit diese offenen Ausschreibungen',
-    reference: 'Referenz',
-    deadline: 'Frist',
-    noNotices: 'Der offizielle Snapshot enthält derzeit keine Ausschreibung mit künftiger Frist; bitte vor der Bewerbung die Quelle prüfen.',
-    verify: 'Die Angaben sind ein Snapshot: Bitte vor der Bewerbung immer die Originalausschreibung prüfen.',
-  },
-  fr: {
-    intro: "L'instantané officiel contient actuellement ces avis ouverts",
-    reference: 'référence',
-    deadline: 'échéance',
-    noNotices: "L'instantané officiel ne contient actuellement aucun avis avec une échéance future ; vérifiez la source avant de postuler.",
-    verify: "Ces données sont un instantané : vérifiez toujours l'avis original avant de postuler.",
-  },
+  it: { entities: 'Enti nel campione', fetched: 'Dati acquisiti', unknown: 'data non disponibile', notice: 'Bandi aperti degli enti pubblici', verify: 'Annunci rilevati sulla fonte negli ultimi 7 giorni e con scadenza non passata. Verifica sempre il bando prima di candidarti.', none: 'Nessun annuncio verificato negli ultimi 7 giorni: controlla le fonti ufficiali.', unverified: 'Ultimo elenco disponibile, non aggiornato', unverifiedIntro: 'Queste fonti non sono state rilette negli ultimi 7 giorni: i bandi potrebbero essere chiusi.', role: 'Posizione', employer: 'Ente', deadline: 'Scadenza', seeNotice: 'vedi bando', seen: 'Rilevato il', link: 'Fonte', source: 'Fonte ufficiale' },
+  en: { entities: 'Sampled employers', fetched: 'Data collected', unknown: 'date unavailable', notice: 'Open public-sector notices', verify: 'Listings seen on their source in the last 7 days whose deadline has not passed. Always check the notice before applying.', none: 'No listing has been verified in the last 7 days: check the official sources.', unverified: 'Last available list, out of date', unverifiedIntro: 'These sources have not been read again in the last 7 days: the notices may be closed.', role: 'Position', employer: 'Employer', deadline: 'Deadline', seeNotice: 'see notice', seen: 'Last seen', link: 'Source', source: 'Official source' },
+  de: { entities: 'Erfasste Arbeitgeber', fetched: 'Daten abgerufen', unknown: 'Datum unbekannt', notice: 'Offene Ausschreibungen öffentlicher Arbeitgeber', verify: 'In den letzten 7 Tagen an der Quelle erfasste Stellen, deren Frist nicht abgelaufen ist. Vor der Bewerbung immer die Ausschreibung prüfen.', none: 'In den letzten 7 Tagen wurde keine Stelle bestätigt: bitte die offiziellen Quellen prüfen.', unverified: 'Letzte verfügbare Liste, nicht aktuell', unverifiedIntro: 'Diese Quellen wurden seit über 7 Tagen nicht neu gelesen: Die Ausschreibungen können geschlossen sein.', role: 'Stelle', employer: 'Arbeitgeber', deadline: 'Frist', seeNotice: 'siehe Ausschreibung', seen: 'Erfasst am', link: 'Quelle', source: 'Offizielle Quelle' },
+  fr: { entities: 'Employeurs observés', fetched: 'Données acquises', unknown: 'date indisponible', notice: 'Avis ouverts des employeurs publics', verify: 'Annonces relevées à la source ces 7 derniers jours, dont l’échéance n’est pas passée. Vérifiez toujours l’avis avant de postuler.', none: 'Aucune annonce n’a été vérifiée ces 7 derniers jours : consultez les sources officielles.', unverified: 'Dernière liste disponible, non actualisée', unverifiedIntro: 'Ces sources n’ont pas été relues depuis plus de 7 jours : les avis peuvent être clos.', role: 'Poste', employer: 'Employeur', deadline: 'Échéance', seeNotice: 'voir l’avis', seen: 'Relevé le', link: 'Source', source: 'Source officielle' },
 };
 
-function formatCompetitionDeadline(deadline: string | null | undefined, locale: CareerLocale): string | null {
-  if (!deadline) return null;
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(deadline);
-  if (!match) return deadline;
+function formatCompetitionDate(date: string, locale: CareerLocale): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
+  if (!match) return date;
   const [, year, month, day] = match;
   return locale === 'en' ? `${month}/${day}/${year}` : `${day}.${month}.${year}`;
 }
 
-/**
- * Build the editorial competition sentence from the same notice records used
- * by the table below it. Keeping refs and deadlines out of hand-written locale
- * copy prevents a removed source record from surviving in one locale.
- */
-export function buildCompetitionNoticeNarrative(
+function renderCompetitionTable(
   locale: CareerLocale,
-  notices: readonly NonNullable<CareerJobsSnapshot['competitionNotices']>[number][],
+  notices: readonly CompetitionNotice[],
+  { showSeen = false }: { showSeen?: boolean } = {},
 ): string {
-  const labels = COMPETITION_NOTICE_COPY[locale];
-  if (notices.length === 0) return labels.noNotices;
-
-  const entries = notices.map((notice) => {
-    const reference = notice.ref ? `${labels.reference} ${notice.ref}` : null;
-    const title = notice.title?.trim() || '—';
-    const context = [notice.organization, notice.location]
-      .map((value) => value?.trim())
-      .filter((value): value is string => Boolean(value))
-      .join(', ');
-    const deadline = formatCompetitionDeadline(notice.deadline, locale);
-    const details = [
-      reference,
-      title,
-      context ? `(${context})` : null,
-      deadline ? `${labels.deadline} ${deadline}` : null,
-    ].filter((value): value is string => Boolean(value));
-    return details.join(' — ');
-  });
-
-  return `${labels.intro}: ${entries.join('; ')}. ${labels.verify}`;
+  const labels = COMPETITION_LABELS[locale];
+  const rows = notices.map((notice) => {
+    const title = esc(notice.titleByLocale?.[locale] || notice.title || '—');
+    const role = notice.slug
+      ? `<a href="${esc(buildCareerFeaturedJobUrl({ slug: notice.slug, slugByLocale: notice.slugByLocale ?? {} }, locale))}" style="${LINK_ACCENT_STYLE}">${title}</a>`
+      : title;
+    const deadline = notice.deadline ? formatCompetitionDate(notice.deadline, locale) : labels.seeNotice;
+    const seen = showSeen ? `<td>${esc(notice.verifiedOn ? formatCompetitionDate(notice.verifiedOn, locale) : labels.unknown)}</td>` : '';
+    const source = notice.url && /^https:\/\//.test(notice.url)
+      ? `<a href="${esc(notice.url)}" target="_blank" rel="noopener noreferrer">${esc(labels.source)}</a>`
+      : '—';
+    return `<tr><td>${role}</td><td>${esc(notice.organization || '—')}</td><td>${esc(deadline)}</td>${seen}<td>${source}</td></tr>`;
+  }).join('');
+  const heads = [labels.role, labels.employer, labels.deadline, ...(showSeen ? [labels.seen] : []), labels.link];
+  return `<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr>${heads.map((head) => `<th>${esc(head)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-/** Copy and original notices are tied to the same snapshot as the live cards. */
+/** Title, snippet and listing tables, all built from the same notice records. */
 export function buildCompetitionSummary(locale: CareerLocale, snapshot: CareerJobsSnapshot) {
-  const labels = {
-    it: { title: `Concorsi pubblici Ticino e Lugano: ${snapshot.liveCount} bandi e scadenze`, lede: `${snapshot.liveCount} annunci di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.`, entities: 'Enti nel campione', dates: 'Scadenze nei bandi ufficiali', fetched: 'Dati acquisiti', unknown: 'data non disponibile', notice: 'Bandi cantonali nello snapshot della fonte', role: 'Posizione', employer: 'Ente', deadline: 'Scadenza riportata', verify: 'Verifica il bando: lo snapshot non conferma che la posizione sia ancora aperta.', source: 'Fonte ufficiale' },
-    en: { title: `Lugano and Ticino: ${snapshot.liveCount} public-sector jobs`, lede: `${snapshot.liveCount} public-sector listings in Lugano and Ticino; requirements and deadlines in official notices.`, entities: 'Sampled employers', dates: 'Deadlines in official notices', fetched: 'Data collected', unknown: 'date unavailable', notice: 'Cantonal notices in the source snapshot', role: 'Position', employer: 'Employer', deadline: 'Reported deadline', verify: 'Check the notice: the snapshot does not confirm the position is still open.', source: 'Official source' },
-    de: { title: `Lugano und Tessin: ${snapshot.liveCount} öffentliche Stellen`, lede: `${snapshot.liveCount} öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.`, entities: 'Erfasste Arbeitgeber', dates: 'Fristen in offiziellen Ausschreibungen', fetched: 'Daten abgerufen', unknown: 'Datum unbekannt', notice: 'Kantonale Ausschreibungen im Quellen-Snapshot', role: 'Stelle', employer: 'Arbeitgeber', deadline: 'Gemeldete Frist', verify: 'Ausschreibung prüfen: Der Snapshot bestätigt keine weiterhin offene Stelle.', source: 'Offizielle Quelle' },
-    fr: { title: `Lugano et Tessin : ${snapshot.liveCount} emplois publics`, lede: `${snapshot.liveCount} annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.`, entities: 'Employeurs observés', dates: 'Échéances dans les avis officiels', fetched: 'Données acquises', unknown: 'date indisponible', notice: 'Avis cantonaux dans l’instantané source', role: 'Poste', employer: 'Employeur', deadline: 'Échéance indiquée', verify: 'Vérifiez l’avis : l’instantané ne confirme pas que le poste soit encore ouvert.', source: 'Source officielle' },
+  const labels = COMPETITION_LABELS[locale];
+  const n = snapshot.liveCount;
+  const copy = {
+    it: n ? { title: `Concorsi pubblici Ticino e Lugano: ${n} bandi e scadenze`, lede: `${n} annunci di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.`, count: `${n} annunci pubblici a Lugano e in Ticino.` } : { title: 'Concorsi pubblici Ticino e Lugano: bandi e scadenze', lede: 'Bandi di enti pubblici a Lugano e in Ticino; requisiti e scadenze nelle fonti ufficiali.', count: 'Concorsi pubblici a Lugano e in Ticino.' },
+    en: n ? { title: `Lugano and Ticino: ${n} public-sector jobs`, lede: `${n} public-sector listings in Lugano and Ticino; requirements and deadlines in official notices.`, count: `${n} public-sector jobs in Lugano and Ticino.` } : { title: 'Lugano and Ticino public-sector jobs', lede: 'Public-sector notices in Lugano and Ticino; requirements and deadlines in official notices.', count: 'Public-sector jobs in Lugano and Ticino.' },
+    de: n ? { title: `Lugano und Tessin: ${n} öffentliche Stellen`, lede: `${n} öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.`, count: `${n} öffentliche Stellen in Lugano und im Tessin.` } : { title: 'Öffentliche Stellen in Lugano und im Tessin', lede: 'Öffentliche Stellen in Lugano und im Tessin; Anforderungen und Fristen in den offiziellen Ausschreibungen.', count: 'Öffentliche Stellen in Lugano und im Tessin.' },
+    fr: n ? { title: `Lugano et Tessin : ${n} emplois publics`, lede: `${n} annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.`, count: `${n} emplois publics à Lugano et au Tessin.` } : { title: 'Emplois publics à Lugano et au Tessin', lede: 'Annonces publiques à Lugano et au Tessin ; conditions et échéances dans les avis officiels.', count: 'Emplois publics à Lugano et au Tessin.' },
   }[locale];
-  const entities = snapshot.topEmployers.slice(0, 2).map((employer) => employer.name).join(', ');
-  const stamp = snapshot.dataCollectedAt || labels.unknown;
-  const nextDeadline = (snapshot.competitionNotices ?? []).map((notice) => notice.deadline)
+  const notices = snapshot.competitionNotices ?? [];
+  const unverified = snapshot.unverifiedNotices ?? [];
+  const nextDeadline = notices.map((notice) => notice.deadline)
     .filter((date): date is string => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)).sort()[0];
   const shortEmployer = snapshot.topEmployers.find((employer) => employer.name.length <= 35)?.name;
   const employerSnippet = shortEmployer ? `${shortEmployer}. ` : '';
-  const description = ({
-    it: `${snapshot.liveCount} annunci pubblici a Lugano e in Ticino. ${employerSnippet}${nextDeadline ? `Scadenza riportata: ${nextDeadline}; verifica il bando ufficiale.` : 'Scadenze e requisiti nei bandi ufficiali.'}`,
-    en: `${snapshot.liveCount} public-sector jobs in Lugano and Ticino. ${employerSnippet}${nextDeadline ? `Reported deadline: ${nextDeadline}; check the official notice.` : 'Deadlines and requirements in official notices.'}`,
-    de: `${snapshot.liveCount} öffentliche Stellen in Lugano und im Tessin. ${employerSnippet}${nextDeadline ? `Gemeldete Frist: ${nextDeadline}; offizielle Ausschreibung prüfen.` : 'Fristen und Anforderungen in offiziellen Ausschreibungen.'}`,
-    fr: `${snapshot.liveCount} emplois publics à Lugano et au Tessin. ${employerSnippet}${nextDeadline ? `Échéance indiquée : ${nextDeadline} ; vérifiez l’avis officiel.` : 'Échéances et conditions dans les avis officiels.'}`,
+  const deadlineSnippet = ({
+    it: nextDeadline ? `Scadenza riportata: ${nextDeadline}; verifica il bando ufficiale.` : 'Scadenze e requisiti nei bandi ufficiali.',
+    en: nextDeadline ? `Reported deadline: ${nextDeadline}; check the official notice.` : 'Deadlines and requirements in official notices.',
+    de: nextDeadline ? `Gemeldete Frist: ${nextDeadline}; offizielle Ausschreibung prüfen.` : 'Fristen und Anforderungen in offiziellen Ausschreibungen.',
+    fr: nextDeadline ? `Échéance indiquée : ${nextDeadline} ; vérifiez l’avis officiel.` : 'Échéances et conditions dans les avis officiels.',
   })[locale];
-  const rows = (snapshot.competitionNotices ?? []).map((notice) => `<tr><td>${esc(notice.title || '—')}</td><td>${esc(notice.organization || '—')}</td><td>${esc(notice.deadline || '—')}</td><td>${notice.url && /^https:\/\//.test(notice.url) ? `<a href="${esc(notice.url)}" target="_blank" rel="noopener noreferrer">${esc(labels.source)}</a>` : '—'}</td></tr>`).join('');
+  const entities = snapshot.topEmployers.slice(0, 2).map((employer) => employer.name).join(', ');
+  const stamp = snapshot.dataCollectedAt ? formatCompetitionDate(snapshot.dataCollectedAt, locale) : labels.unknown;
+  const section = (heading: string, intro: string, table: string) =>
+    `<section class="s-KZc0LQ"><h2 style="${H2_STYLE}">${esc(heading)}</h2><p>${esc(intro)}</p>${table}</section>`;
   const html = `<p class="text-sm text-muted">${esc(labels.fetched)}: ${esc(stamp)}${entities ? ` · ${esc(labels.entities)}: ${esc(entities)}` : ''}</p>
-    ${rows ? `<section class="s-KZc0LQ"><h2 style="${H2_STYLE}">${esc(labels.notice)}</h2><p>${esc(labels.fetched)}: ${esc(snapshot.competitionFetchedAt || labels.unknown)}. ${esc(labels.verify)}</p><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th>${esc(labels.role)}</th><th>${esc(labels.employer)}</th><th>${esc(labels.deadline)}</th><th>${esc(labels.source)}</th></tr></thead><tbody>${rows}</tbody></table></div></section>` : ''}`;
-  return { title: labels.title, description, lede: labels.lede, html };
+    ${notices.length
+      ? section(labels.notice, labels.verify, renderCompetitionTable(locale, notices))
+      : `<p class="s-card">${esc(labels.none)}</p>`}
+    ${unverified.length ? section(labels.unverified, labels.unverifiedIntro, renderCompetitionTable(locale, unverified, { showSeen: true })) : ''}`;
+  return { title: copy.title, description: `${copy.count} ${employerSnippet}${deadlineSnippet}`, lede: copy.lede, html };
 }
 
 // ── Page assembly ────────────────────────────────────────────────────────────
@@ -566,11 +542,6 @@ function renderPage(opts: {
   });
   const competitionSummary = id === 'concorsi-pubblici-lugano' ? buildCompetitionSummary(locale, snapshot) : null;
   if (competitionSummary) {
-    const snapshotSectionTitle = COMPETITION_SNAPSHOT_SECTION_TITLE[locale];
-    const noticeNarrative = buildCompetitionNoticeNarrative(locale, snapshot.competitionNotices ?? []);
-    copy.sections = copy.sections.map((section) => section.title === snapshotSectionTitle
-      ? { ...section, paragraphs: [noticeNarrative, ...section.paragraphs.slice(1)] }
-      : section);
     copy.title = competitionSummary.title;
     copy.h1 = ({ it: 'Concorsi pubblici a Lugano e in Ticino', en: 'Public-sector jobs in Lugano and Ticino', de: 'Öffentliche Stellen in Lugano und im Tessin', fr: 'Emplois publics à Lugano et au Tessin' })[locale];
     copy.description = competitionSummary.description;
@@ -579,7 +550,7 @@ function renderPage(opts: {
   }
   const urlPath = buildCareerLandingPath(locale, id);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
-  // The competition snapshot is the source for Article.dateModified. Use the
+  // The newest listing crawl is the source for Article.dateModified. Use the
   // same timestamp in the visible page date so readers see the date attached
   // to the data they are evaluating, rather than only the build timestamp.
   const visibleDateStamp = id === 'concorsi-pubblici-lugano' && snapshot.dataCollectedAt
@@ -650,7 +621,11 @@ function renderPage(opts: {
   });
 
   // ── Template B header → above-the-fold ─────────────────────────────────
-  const statTilesHtml = `<div class="seo-fade-in">${renderStatTiles(id, templateB, snapshot, agencyCount, concorsiCount)}</div>`;
+  // Nothing verified (every source unread): no "0 open competitions" headline.
+  const noVerifiedCompetitions = Boolean(competitionSummary) && snapshot.liveCount === 0;
+  const statTilesHtml = noVerifiedCompetitions
+    ? ''
+    : `<div class="seo-fade-in">${renderStatTiles(id, templateB, snapshot, agencyCount, concorsiCount)}</div>`;
 
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(primaryCtaUrl)}" class="s-cta">${esc(templateB.primaryCtaLabel)} →</a></div>`;
 
@@ -682,7 +657,7 @@ function renderPage(opts: {
       <span> / </span>
       <span>${esc(copy.h1)}</span>
     </nav>
-    ${id in HERO_BADGES
+    ${id in HERO_BADGES && !noVerifiedCompetitions
       ? renderLandingHero(id, locale, {
           openings: snapshot.liveCount,
           // Salary provenance is explained alongside the sample statistic below.

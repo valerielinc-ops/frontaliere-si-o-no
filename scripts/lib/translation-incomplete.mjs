@@ -291,8 +291,8 @@ export function getRetranslationLocales(job) {
   return locales;
 }
 
-export function classifyRetranslation(job) {
-  const locales = getRetranslationLocales(job);
+/** Store a `getRetranslationLocales` verdict on the record. */
+export function applyRetranslationLocales(job, locales) {
   if (locales === null) {
     delete job.needsRetranslationLocales;
     job.needsRetranslation = true;
@@ -300,4 +300,8 @@ export function classifyRetranslation(job) {
   }
   job.needsRetranslationLocales = locales;
   job.needsRetranslation = locales.length > 0;
+}
+
+export function classifyRetranslation(job) {
+  applyRetranslationLocales(job, getRetranslationLocales(job));
 }

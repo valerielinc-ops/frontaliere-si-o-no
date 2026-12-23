@@ -311,7 +311,7 @@ describe('assisted-application payment recovery policy', () => {
     });
     expect(result).toEqual({ status: 200, body: {
       ok: true, status: 'open', paymentProvider: 'sumup', orderId: order.orderId,
-      checkoutId: status === 'open' ? 'sumup-existing' : 'sumup-renewed',
+      checkoutId: status === 'open' ? 'sumup-existing' : 'sumup-renewed', amountCents: 199,
     } });
   });
 
@@ -326,7 +326,7 @@ describe('assisted-application payment recovery policy', () => {
     });
     expect(result).toEqual({ status: 200, body: {
       ok: true, status: 'open', paymentProvider: 'stripe', orderId: order.orderId,
-      url: 'https://checkout.stripe.com/test/',
+      url: 'https://checkout.stripe.com/test/', amountCents: 199,
     } });
   });
 
@@ -472,12 +472,51 @@ describe('assisted-application payment recovery policy', () => {
     const result = await recovery.handleResumeAssistedApplicationPayment({
       method: 'POST', body: { orderId: order.orderId },
     }, { db, postingClosed: mocks.postingClosedForOrder, inspectPayment: vi.fn(async () => ({ status: 'open' })) });
-    expect(result).toEqual({ status: 200, body: { ok: true, status: 'open', paymentProvider: 'sumup', orderId: order.orderId, checkoutId: 'fallback-1' } });
+    expect(result).toEqual({ status: 200, body: { ok: true, status: 'open', paymentProvider: 'sumup', orderId: order.orderId, checkoutId: 'fallback-1', amountCents: 199 } });
     // A FAILED attempt on that checkout is offered again as it is, and the order stays a failed charge.
     expect(await recovery.inspectPendingAssistedApplicationPayment({ db, orderId: order.orderId, order,
       retrieveSumUp: vi.fn(async () => ({ id: 'fallback-1', checkout_reference: `${order.orderId}~sumup~2`, status: 'FAILED' })),
     })).toEqual({ status: 'open' });
     expect(db.store.assisted_applications[order.orderId]).toMatchObject({ paymentStatus: 'charge_failed', submissionStatus: 'submitted' });
+  });
+
+  it.each([
+    ['a 2,99 € order, resumed by the new page', 299, 399, 299],
+    ['a 2,99 € order, resumed by a page that sends no price', 299, undefined, 299],
+    ['a 3,99 € order, resumed by the new page', 399, 399, 399],
+  ])('returns the amount of the order: %s', async (_label, expectedAmountCents, quotedPriceEurCents, amountCents) => {
+    const order = pendingOrder('order-price', { paymentProvider: 'sumup', sumupCheckoutId: 'open-1', expectedAmountCents });
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents },
+    }, { db: makeDb({ assisted_applications: { [order.orderId]: order } }), postingClosed: mocks.postingClosedForOrder,
+      inspectPayment: vi.fn(async () => ({ status: 'open' })) });
+    expect(result).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'open-1', amountCents } });
+  });
+
+  it.each([undefined, 299])('gives a page showing 2,99 € (%s) no payment form for a 3,99 € order', async (quotedPriceEurCents) => {
+    const order = pendingOrder('order-dear', { paymentProvider: 'sumup', sumupCheckoutId: 'open-1', expectedAmountCents: 399 });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    const before = structuredClone(db.store);
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents },
+    }, { db, postingClosed: mocks.postingClosedForOrder, inspectPayment: vi.fn(async () => ({ status: 'open' })) });
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'assisted_application_price_changed' } });
+    expect(db.store).toEqual(before);
+    // A payment already made is still reconciled for that page.
+    expect(await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents },
+    }, { db, postingClosed: mocks.postingClosedForOrder, inspectPayment: vi.fn(async () => ({ status: 'paid' })) }))
+      .toMatchObject({ status: 200, body: { ok: true, status: 'paid', orderId: order.orderId } });
+  });
+
+  it.each([199, 'abc', 399.5])('refuses a resume quoting %j', async (quotedPriceEurCents) => {
+    const inspectPayment = vi.fn();
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: 'order-resume', quotedPriceEurCents },
+    }, { db: makeDb({ assisted_applications: { 'order-resume': pendingOrder('order-resume') } }),
+      postingClosed: mocks.postingClosedForOrder, inspectPayment });
+    expect(result).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
+    expect(inspectPayment).not.toHaveBeenCalled();
   });
 
   it('does not resume an order for a different Firebase user', async () => {
@@ -655,7 +694,7 @@ describe('payment reminders only after a payment attempt or an explicit choice',
     expect(await recovery.handleResumeAssistedApplicationPayment({
       method: 'POST', body: { orderId: 'resume' },
     }, { db, nowMs: NOW, postingClosed: mocks.postingClosedForOrder })).toEqual({ status: 200, body: {
-      ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'resume', checkoutId: 'sumup-new',
+      ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'resume', checkoutId: 'sumup-new', amountCents: 199,
     } });
   });
 });

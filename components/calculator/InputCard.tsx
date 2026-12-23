@@ -728,7 +728,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </button>
  </div>
 
- {inputs.frontierWorkerType === 'NEW' && (
+ {/* Vale anche per i vecchi frontalieri: oltre 20 km cambia il regime. */}
  <div className="pt-2 animate-fade-in">
  <SegmentField
  label={t('input.borderZone')}
@@ -740,7 +740,6 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  onChange={(v) => handleChange('distanceZone', v)}
  />
  </div>
- )}
  </div>
 
  {/* SECTION 3: FAMILY & INSURANCE */}
@@ -958,8 +957,8 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  )}
  </div>
 
- {/* SECTION 5: EXPERIMENTAL FEATURES - Only visible for OLD frontier workers */}
- {inputs.frontierWorkerType === 'OLD' && (
+ {/* SECTION 5: EXPERIMENTAL FEATURES - Only visible for OLD frontier workers within 20 km */}
+ {inputs.frontierWorkerType === 'OLD' && inputs.distanceZone !== 'OVER_20KM' && (
  <div className="bg-gradient-to-br from-warning-subtle via-warning-subtle to-warning-subtle rounded-2xl border border-warning-border overflow-hidden shadow-md">
  <SectionHeader 
  title={t('input.experimentalFeatures')} 

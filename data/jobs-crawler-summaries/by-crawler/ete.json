@@ -1,7 +1,7 @@
 {
   "key": "ete",
   "label": "Emil Egger AG",
-  "generatedAt": "2026-12-22T22:03:27.224Z",
+  "generatedAt": "2026-12-23T09:05:43.234Z",
   "total": 38,
   "discovered": 40,
   "parsed": 38,
@@ -68,15 +68,11 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-5/"
-      },
-      {
-        "status": 200,
         "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-6/"
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/spontanbewerbung-2/"
+        "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-5/"
       },
       {
         "status": 200,
@@ -84,7 +80,7 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/disponent-transports-lourds-levages-h-f-3/"
+        "url": "https://www.ete.ch/jobs/spontanbewerbung-2/"
       },
       {
         "status": 200,
@@ -96,11 +92,15 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/techn-kaufmann-projektleiter-maschinen-umzuege-industriemontage-100/"
+        "url": "https://www.ete.ch/jobs/disponent-transports-lourds-levages-h-f-3/"
       },
       {
         "status": 200,
         "url": "https://www.ete.ch/jobs/logistiker-in-7/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.ete.ch/jobs/techn-kaufmann-projektleiter-maschinen-umzuege-industriemontage-100/"
       },
       {
         "status": 200,
@@ -116,15 +116,11 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-6/"
-      },
-      {
-        "status": 200,
         "url": "https://www.ete.ch/jobs/accompagnateur-trice-de-transport-exceptionnelne-100/"
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/quereinsteigerin-fuer-kat-c-5/"
+        "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-6/"
       },
       {
         "status": 200,
@@ -136,7 +132,7 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/mecanicien-machines-de-chantier-agricoleh-f/"
+        "url": "https://www.ete.ch/jobs/quereinsteigerin-fuer-kat-c-5/"
       },
       {
         "status": 200,
@@ -144,15 +140,11 @@
       },
       {
         "status": 200,
+        "url": "https://www.ete.ch/jobs/mecanicien-machines-de-chantier-agricoleh-f/"
+      },
+      {
+        "status": 200,
         "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-m-w-d-abloeser-springer-vollzeit-oder-teilzeit/"
-      },
-      {
-        "status": 200,
-        "url": "https://www.ete.ch/jobs/chauffeur-c-e-transports-speciaux-h-f-11/"
-      },
-      {
-        "status": 200,
-        "url": "https://www.ete.ch/jobs/lehre-zum-logistikerin-efz-start-ab-sommer-2027/"
       },
       {
         "status": 200,
@@ -160,11 +152,19 @@
       },
       {
         "status": 200,
-        "url": "https://www.ete.ch/jobs/mechaniker-in-fuer-arbeitsbuehnen-und-stapler-80-100/"
+        "url": "https://www.ete.ch/jobs/lehre-zum-logistikerin-efz-start-ab-sommer-2027/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.ete.ch/jobs/chauffeur-c-e-transports-speciaux-h-f-11/"
       },
       {
         "status": 200,
         "url": "https://www.ete.ch/jobs/logisticien-ne-de-nuit-8/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.ete.ch/jobs/mechaniker-in-fuer-arbeitsbuehnen-und-stapler-80-100/"
       },
       {
         "status": 200,
@@ -196,113 +196,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 2,
+  "removedCount": 0,
   "unchangedCount": 38,
-  "durationMs": 63738,
-  "avgDurationMs": 63738,
+  "durationMs": 67508,
+  "avgDurationMs": 67508,
   "durationHistory": [
-    63738
+    67508
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "ete-89a84707d8c5",
-      "slug": "spedizioni-di-trasporto-in-carico-generale-100-emil-egger-ag-st-gallen-89a84707",
-      "slugDisambiguator": "89a84707",
-      "company": "Emil Egger AG",
-      "companyKey": "ete",
-      "companyDomain": "ete.ch",
-      "title": "Transport-DisponentIn Stückgut 100%",
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://www.ete.ch/jobs/transport-disponentin-stueckgut-100-2/",
-      "source": "Emil Egger AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:27:24.396Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.ete.ch/jobs/transport-disponentin-stueckgut-100-2/",
-      "firstSeenAt": "2026-10-17T09:23:31.270Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "postalCode": "9000",
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:27:24.396Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:17:41.760Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "id": "ete-a9ca67266d31",
-      "slug": "chauffeur-cat-c-e-per-attivita-di-shunting-e-movimentazione-cambio-notturno-permanente-emil-egger-ag-st-gallen-a9ca6726",
-      "slugDisambiguator": "a9ca6726",
-      "company": "Emil Egger AG",
-      "companyKey": "ete",
-      "companyDomain": "ete.ch",
-      "title": "Chauffeur Kat. C/E für Rangier- und Umschlagtätigkeiten (dauerhafte Nachtschicht)",
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://www.ete.ch/jobs/chauffeur-kat-c-e-fuer-rangier-und-umschlagtaetigkeiten-dauerhafte-nachtschicht/",
-      "source": "Emil Egger AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T10:27:24.377Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.ete.ch/jobs/chauffeur-kat-c-e-fuer-rangier-und-umschlagtaetigkeiten-dauerhafte-nachtschicht/",
-      "firstSeenAt": "2026-09-23T23:44:14.622Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "postalCode": "9000",
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T10:27:24.377Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:17:41.760Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "ete-d0e3a3f04e1e",
@@ -317,7 +220,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-poids-lourds-c-e-h-f-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.274Z",
+      "crawledAt": "2026-12-23T09:05:26.376Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -340,7 +243,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T22:03:11.274Z",
+      "validThrough": "2027-02-14T09:05:26.376Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -363,7 +266,7 @@
       "url": "https://www.ete.ch/jobs/disponent-in-arbeits-und-hebebuehnen-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.272Z",
+      "crawledAt": "2026-12-23T09:05:26.374Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -386,7 +289,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:03:11.272Z",
+      "validThrough": "2027-02-11T09:05:26.374Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -409,7 +312,7 @@
       "url": "https://www.ete.ch/jobs/mitarbeiterin-industrieumzuege-und-maschinenverschiebungen-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.250Z",
+      "crawledAt": "2026-12-23T09:05:26.373Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -432,7 +335,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:03:11.250Z",
+      "validThrough": "2027-02-11T09:05:26.373Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -455,7 +358,7 @@
       "url": "https://www.ete.ch/jobs/logisticien-ne-de-nuit-8/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.249Z",
+      "crawledAt": "2026-12-23T09:05:26.371Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -478,7 +381,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:03:11.249Z",
+      "validThrough": "2027-02-11T09:05:26.371Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -501,7 +404,7 @@
       "url": "https://www.ete.ch/jobs/mechaniker-in-fuer-arbeitsbuehnen-und-stapler-80-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.248Z",
+      "crawledAt": "2026-12-23T09:05:26.370Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -524,7 +427,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:03:11.248Z",
+      "validThrough": "2027-02-10T09:05:26.370Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -547,7 +450,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-c-e-transports-speciaux-h-f-11/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.247Z",
+      "crawledAt": "2026-12-23T09:05:26.369Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -570,7 +473,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.247Z",
+      "validThrough": "2027-01-22T09:05:26.369Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -593,7 +496,7 @@
       "url": "https://www.ete.ch/jobs/lehre-zum-logistikerin-efz-start-ab-sommer-2027/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.246Z",
+      "crawledAt": "2026-12-23T09:05:26.368Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -616,7 +519,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.246Z",
+      "validThrough": "2027-01-22T09:05:26.368Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -639,7 +542,7 @@
       "url": "https://www.ete.ch/jobs/mitarbeiterin-gueterumschlag-dauerhafte-nachtschicht-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.245Z",
+      "crawledAt": "2026-12-23T09:05:26.367Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -662,7 +565,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.245Z",
+      "validThrough": "2027-01-22T09:05:26.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -685,7 +588,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-m-w-d-abloeser-springer-vollzeit-oder-teilzeit/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.244Z",
+      "crawledAt": "2026-12-23T09:05:26.366Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -708,7 +611,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:03:11.244Z",
+      "validThrough": "2027-02-05T09:05:26.366Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -731,7 +634,7 @@
       "url": "https://www.ete.ch/jobs/mecanicien-machines-de-chantier-agricoleh-f/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.243Z",
+      "crawledAt": "2026-12-23T09:05:26.365Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -754,7 +657,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.243Z",
+      "validThrough": "2027-01-22T09:05:26.365Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -777,7 +680,7 @@
       "url": "https://www.ete.ch/jobs/fahrzeugschlosser-in-80-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.242Z",
+      "crawledAt": "2026-12-23T09:05:26.363Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -800,7 +703,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:03:11.242Z",
+      "validThrough": "2027-03-04T09:05:26.363Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -823,7 +726,7 @@
       "url": "https://www.ete.ch/jobs/quereinsteigerin-fuer-kat-c-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.241Z",
+      "crawledAt": "2026-12-23T09:05:26.362Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -846,7 +749,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.241Z",
+      "validThrough": "2027-01-22T09:05:26.362Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -869,7 +772,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-schwer-spezialtransport-m-w-d-auf-einer-8x6-zugmaschine-national-international/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.240Z",
+      "crawledAt": "2026-12-23T09:05:26.361Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -892,7 +795,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:03:11.240Z",
+      "validThrough": "2027-03-03T09:05:26.361Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -915,7 +818,7 @@
       "url": "https://www.ete.ch/jobs/it-operations-specialist-80-100-a-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.239Z",
+      "crawledAt": "2026-12-23T09:05:26.359Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -938,7 +841,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:03:11.239Z",
+      "validThrough": "2027-03-03T09:05:26.359Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -961,7 +864,7 @@
       "url": "https://www.ete.ch/jobs/accompagnateur-trice-de-transport-exceptionnelne-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.237Z",
+      "crawledAt": "2026-12-23T09:05:26.358Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -984,7 +887,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:03:11.237Z",
+      "validThrough": "2027-02-05T09:05:26.358Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1007,7 +910,7 @@
       "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-6/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.236Z",
+      "crawledAt": "2026-12-23T09:05:26.357Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1030,7 +933,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:03:11.236Z",
+      "validThrough": "2027-02-01T09:05:26.357Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1053,7 +956,7 @@
       "url": "https://www.ete.ch/jobs/ausnahmetransportbegleiter-in-100-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.235Z",
+      "crawledAt": "2026-12-23T09:05:26.355Z",
       "addressLocality": "Hasle bei Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1076,7 +979,7 @@
       "postalCode": "3415",
       "streetAddress": "Hasle bei Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:03:11.235Z",
+      "validThrough": "2027-02-01T09:05:26.355Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1099,7 +1002,7 @@
       "url": "https://www.ete.ch/jobs/marketing-manager-m-w-d/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.234Z",
+      "crawledAt": "2026-12-23T09:05:26.354Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1122,7 +1025,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:03:11.234Z",
+      "validThrough": "2027-02-01T09:05:26.354Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1145,7 +1048,7 @@
       "url": "https://www.ete.ch/jobs/logistiker-in-7/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.232Z",
+      "crawledAt": "2026-12-23T09:05:26.352Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1168,7 +1071,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:03:11.232Z",
+      "validThrough": "2027-01-27T09:05:26.352Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1191,7 +1094,7 @@
       "url": "https://www.ete.ch/jobs/techn-kaufmann-projektleiter-maschinen-umzuege-industriemontage-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.225Z",
+      "crawledAt": "2026-12-23T09:05:26.350Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1214,7 +1117,7 @@
       "postalCode": "4624",
       "streetAddress": "Härkingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:03:11.225Z",
+      "validThrough": "2027-02-20T09:05:26.350Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1237,7 +1140,7 @@
       "url": "https://www.ete.ch/jobs/allrounder-arbeits-und-hebebuehnen-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.223Z",
+      "crawledAt": "2026-12-23T09:05:26.346Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1260,7 +1163,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:03:11.223Z",
+      "validThrough": "2027-02-20T09:05:26.346Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1283,7 +1186,7 @@
       "url": "https://www.ete.ch/jobs/disponent-transports-lourds-levages-h-f-3/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.222Z",
+      "crawledAt": "2026-12-23T09:05:26.344Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1306,7 +1209,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:03:11.222Z",
+      "validThrough": "2027-03-19T09:05:26.344Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1329,7 +1232,7 @@
       "url": "https://www.ete.ch/jobs/specialiste-en-demenagements-industriels-h-f-7/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:03:11.218Z",
+      "crawledAt": "2026-12-23T09:05:26.343Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1352,7 +1255,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:03:11.218Z",
+      "validThrough": "2027-03-19T09:05:26.343Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1375,7 +1278,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-fuer-kat-c-e-als-springer-mit-erfahrung-im-spezialtransport-4/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.216Z",
+      "crawledAt": "2026-12-23T09:05:26.342Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1398,7 +1301,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:03:11.216Z",
+      "validThrough": "2027-03-18T09:05:26.342Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1421,7 +1324,7 @@
       "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-6/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.212Z",
+      "crawledAt": "2026-12-23T09:05:26.340Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1444,7 +1347,7 @@
       "postalCode": "8303",
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:03:11.212Z",
+      "validThrough": "2027-02-16T09:05:26.340Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1467,7 +1370,7 @@
       "url": "https://www.ete.ch/jobs/pneukranfahrer-in-100-5/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.211Z",
+      "crawledAt": "2026-12-23T09:05:26.339Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1490,7 +1393,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:03:11.211Z",
+      "validThrough": "2027-02-16T09:05:26.339Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1513,7 +1416,7 @@
       "url": "https://www.ete.ch/jobs/chauffeur-chauffeuse-kat-c-e-4/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.206Z",
+      "crawledAt": "2026-12-23T09:05:26.338Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1536,7 +1439,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.206Z",
+      "validThrough": "2027-01-22T09:05:26.338Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -1559,7 +1462,7 @@
       "url": "https://www.ete.ch/jobs/quereinsteiger-in-fuer-kat-c-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.205Z",
+      "crawledAt": "2026-12-23T09:05:26.336Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1582,7 +1485,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.205Z",
+      "validThrough": "2027-01-22T09:05:26.336Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1605,7 +1508,7 @@
       "url": "https://www.ete.ch/jobs/disponent-in-arbeits-und-hebebuehnen-100-2/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.201Z",
+      "crawledAt": "2026-12-23T09:05:26.335Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1628,7 +1531,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:03:11.201Z",
+      "validThrough": "2027-02-16T09:05:26.335Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1651,7 +1554,7 @@
       "url": "https://www.ete.ch/jobs/lkw-mechaniker-in-80-100/",
       "source": "Emil Egger AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:03:11.199Z",
+      "crawledAt": "2026-12-23T09:05:26.333Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1674,7 +1577,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:03:11.199Z",
+      "validThrough": "2027-01-22T09:05:26.333Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -1685,5 +1588,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

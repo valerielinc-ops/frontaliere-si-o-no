@@ -1,9 +1,9 @@
 {
   "key": "giorgio-armani",
   "label": "giorgio-armani",
-  "generatedAt": "2026-12-22T22:57:45.233Z",
+  "generatedAt": "2026-12-23T09:58:58.288Z",
   "total": 1,
-  "discovered": 36,
+  "discovered": 34,
   "parsed": 1,
   "written": 1,
   "lastFetchOutcome": "ok",
@@ -12,10 +12,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 14173,
-  "avgDurationMs": 14173,
+  "durationMs": 16075,
+  "avgDurationMs": 16075,
   "durationHistory": [
-    14173
+    16075
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -44,14 +44,14 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-03-15T22:57:44.524Z",
+      "validThrough": "2027-03-15T09:58:57.504Z",
       "id": "giorgio-armani-4b1bd9f3f934",
       "salaryMin": 59000,
       "salaryMax": 90500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6850",
-      "crawledAt": "2026-12-22T22:57:44.524Z",
+      "crawledAt": "2026-12-23T09:58:57.504Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
@@ -66,5 +66,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

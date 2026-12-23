@@ -1,7 +1,7 @@
 {
   "crawlerKey": "servicekuhn-ch",
-  "assembledAt": "2026-12-22T09:51:14.655Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T10:08:10.809Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "servicekuhn-ch-ddd8bb17d2f0",
@@ -34,7 +34,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechaniker-im-ruhestand/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:11.635Z",
+      "crawledAt": "2026-12-23T10:08:05.816Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T09:51:11.635Z",
+      "validThrough": "2027-03-12T10:08:05.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-diagnostiker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:11.634Z",
+      "crawledAt": "2026-12-23T10:08:05.814Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:51:11.634Z",
+      "validThrough": "2027-01-22T10:08:05.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://servicekuhn.ch/jobs/automobil-mechatroniker/",
       "source": "servicekuhn Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:51:11.632Z",
+      "crawledAt": "2026-12-23T10:08:05.810Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:51:11.632Z",
+      "validThrough": "2027-01-22T10:08:05.810Z",
       "validThroughSource": "last-observed-window"
     }
   ]

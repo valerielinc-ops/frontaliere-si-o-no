@@ -1,9 +1,16 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
+  backfillPublishedContent,
   discoverFastPublishJobs,
+  fastPublishContentFingerprint,
   fastPublishJobFingerprint,
   markFastPublishJobsPublished,
+  offerHoldFingerprint,
+  readFastPublishOfferHolds,
   readFastPublishPendingHubs,
+  settleRefreshedDeadlines,
+  updateFastPublishOfferHolds,
   updateFastPublishPendingHubs,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 
@@ -75,6 +82,26 @@ function job(id, daysAgo, overrides = {}) {
 }
 
 describe("jobs-fast durable state", () => {
+  it("counts the attempts of a defective offer across runs and forgets settled ones", async () => {
+    const db = new FakeFirestore();
+    const failed = [{ id: "bad", hash: "h1", reason: "asset-unavailable: logo 404" }];
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+    await updateFastPublishOfferHolds({ failed }, { db, now });
+    await updateFastPublishOfferHolds({ failed }, { db, now: now + 3_600_000 });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([
+      { ...failed[0], attempts: 2, nextAttemptAtMs: now + 3 * 3_600_000 },
+    ]);
+    // A systemic run goes back to the holds it read at the start.
+    const before = await readFastPublishOfferHolds({ db });
+    await updateFastPublishOfferHolds(
+      { failed: [...failed, { id: "healthy", hash: "h2", reason: "asset-unavailable: logo 404" }] }, { db, now },
+    );
+    await updateFastPublishOfferHolds({ remove: ["bad", "healthy"], restore: before }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual(before);
+    await updateFastPublishOfferHolds({ remove: ["bad"] }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+  });
+
   it("persists hub retries separately and acknowledges only verified routes", async () => {
     const db = new FakeFirestore();
     const hubs = [
@@ -370,7 +397,218 @@ describe("jobs-fast durable state", () => {
     for (const write of [false, true]) {
       const queued = await discoverFastPublishJobs(offers, { db, now, write });
       expect(queued.map((row) => row.id)).toEqual(expected);
+      expect(queued.filter((row) => row.recentNew).map((row) => row.id)).toEqual(expected.slice(0, 2));
     }
+  });
+
+  it("keeps the hold of a defective offer when a crawl only rewrites its bookkeeping", () => {
+    const base = job("same", 1, { validThrough: "2027-01-20T10:08:45.844Z" });
+    const recrawled = {
+      ...base,
+      validThrough: "2027-01-21T10:53:47.562Z",
+      crawlerMissStreak: 1,
+      needsRetranslation: false,
+      retranslationAttempts: 5,
+    };
+    expect(offerHoldFingerprint(recrawled)).toBe(offerHoldFingerprint(base));
+    expect(offerHoldFingerprint({ ...base, title: "Altro titolo" })).not.toBe(offerHoldFingerprint(base));
+    // The publish fingerprint must not move, or every published offer is queued again.
+    expect(fastPublishJobFingerprint(recrawled)).not.toBe(fastPublishJobFingerprint(base));
+  });
+
+  describe("deadline-only changes", () => {
+    const day = 86_400_000;
+    const at = (days) => new Date(now + days * day).toISOString();
+    const paths = ["/cerca-lavoro-ticino/offerta/"];
+    const run = (db, offers, { time = now, write = true } = {}) =>
+      discoverFastPublishJobs(offers, { db, now: time, write, pathsForJob: () => paths });
+    const publishedEntries = (db) =>
+      [...db.documents.values()].flatMap((bucket) => Object.values(bucket.published || {}));
+
+    async function publish(db, offer) {
+      const [row] = await run(db, [offer]);
+      await markFastPublishJobsPublished([{ id: row.id, hash: row.hash, paths }], { db });
+    }
+
+    /** Rewrite the state as the previous version stored it. */
+    function toLegacy(db) {
+      for (const bucket of db.documents.values())
+        for (const entry of Object.values(bucket.published || {})) {
+          delete entry.contentHash;
+          delete entry.validThrough;
+        }
+    }
+
+    it("does not queue a published offer when a crawl only moves its deadline", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30) });
+      await publish(db, offer);
+      for (const write of [false, true]) {
+        expect(await run(db, [{ ...offer, validThrough: at(31) }], { write })).toEqual([]);
+        // The derived window may step back by a few hours between two crawls.
+        expect(await run(db, [{ ...offer, validThrough: at(29.5) }], { write })).toEqual([]);
+      }
+      expect(
+        await run(db, [{ ...offer, validThrough: at(31), title: "Altro titolo" }]),
+      ).toHaveLength(1);
+    });
+
+    it("migrates published entries of the previous version without queueing them", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30) });
+      await publish(db, offer);
+      toLegacy(db);
+      expect(await run(db, [offer])).toEqual([]);
+      expect(publishedEntries(db)).toEqual([
+        expect.objectContaining({
+          hash: fastPublishJobFingerprint(offer),
+          contentHash: fastPublishContentFingerprint(offer),
+          validThrough: at(30),
+          paths,
+        }),
+      ]);
+      expect(await run(db, [{ ...offer, validThrough: at(31) }])).toEqual([]);
+    });
+
+    it("queues a deadline about to pass behind every other offer", async () => {
+      const db = new FakeFirestore();
+      const closing = job("offerta", 6, { validThrough: at(30) });
+      await publish(db, closing);
+      const time = now + 24 * day;
+      // Without a later deadline there is nothing to refresh.
+      expect(await run(db, [closing], { time })).toEqual([]);
+      const refreshed = { ...closing, validThrough: at(54) };
+      const newer = job("altra", 5);
+      let queued = [];
+      for (const write of [false, true]) {
+        queued = await run(db, [refreshed, newer], { time, write });
+        // `closing` is the older offer: only its low priority puts it last.
+        expect(queued.map((row) => [row.id, row.deadlineRefresh])).toEqual([
+          ["altra", false],
+          ["offerta", true],
+        ]);
+      }
+      await markFastPublishJobsPublished([{ id: "offerta", hash: queued[1].hash, paths }], { db });
+      expect(await run(db, [refreshed], { time })).toEqual([]);
+      expect(publishedEntries(db)[0].validThrough).toBe(at(54));
+    });
+
+    it("queues an offer that now closes well before the published deadline", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30) });
+      await publish(db, offer);
+      const queued = await run(db, [{ ...offer, validThrough: at(10).slice(0, 10) }]);
+      expect(queued.map((row) => row.deadlineRefresh)).toEqual([true]);
+    });
+
+    it("settles a refresh without publishing only when every live page has a good deadline", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30) });
+      await publish(db, offer);
+      const time = now + 24 * day;
+      const refreshed = { ...offer, validThrough: at(54) };
+      const settle = async (readLiveDeadline, write = true) => [
+        ...(await settleRefreshedDeadlines(await run(db, [refreshed], { time }), {
+          db,
+          now: time,
+          write,
+          readLiveDeadline,
+        })),
+      ];
+      expect(await settle(async () => at(30))).toEqual([]);
+      expect(await settle(async () => null)).toEqual([]);
+      expect(await settle(async () => { throw new Error("HTTP 503"); })).toEqual([]);
+      expect(await settle(async () => at(53), false)).toEqual(["offerta"]);
+      expect(await run(db, [refreshed], { time })).toHaveLength(1);
+      expect(await settle(async () => at(53))).toEqual(["offerta"]);
+      expect(await run(db, [refreshed], { time })).toEqual([]);
+      expect(publishedEntries(db)[0].validThrough).toBe(at(53));
+    });
+
+    /** Slug history as the crawl after #22746 rewrote it; the current slugs do not move. */
+    const history = {
+      previousSlugs: ["offerta-prima"],
+      previousSlugsByLocale: { en: ["offerta-prima"], de: ["offerta-prima"] },
+      previousSlugCantonByLocale: { en: { "offerta-prima": "TI" } },
+    };
+    const slugs = { it: "offerta", en: "offer", de: "stelle", fr: "offre" };
+
+    it("does not queue a published offer when only its slug history changes", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30), slugByLocale: slugs });
+      await publish(db, offer);
+      for (const write of [false, true])
+        expect(await run(db, [{ ...offer, ...history, validThrough: at(31) }], { write })).toEqual([]);
+      const renamed = { ...offer, ...history, slugByLocale: { ...slugs, en: "new-offer" } };
+      expect(await run(db, [renamed])).toHaveLength(1);
+    });
+
+    it("keeps the hold of a defective offer when only its slug history changes", () => {
+      const offer = job("offerta", 1, { slugByLocale: slugs });
+      expect(offerHoldFingerprint({ ...offer, ...history })).toBe(offerHoldFingerprint(offer));
+      expect(offerHoldFingerprint({ ...offer, slugByLocale: { ...slugs, en: "new-offer" } }))
+        .not.toBe(offerHoldFingerprint(offer));
+    });
+
+    /** `contentHash` as #23055 wrote it: it still covered the slug history. */
+    function toFirstContentHash(db, offer) {
+      const { validThrough, ...content } = offer;
+      const sorted = (value) =>
+        Array.isArray(value) ? value.map(sorted)
+          : value && typeof value === "object"
+            ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sorted(value[key])]))
+            : value;
+      const contentHash = createHash("sha256").update(JSON.stringify(sorted(content))).digest("hex");
+      for (const entry of publishedEntries(db)) entry.contentHash = contentHash;
+      return contentHash;
+    }
+
+    it("accepts the first contentHash definition and rewrites it without queueing", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30), slugByLocale: slugs, ...history });
+      await publish(db, offer);
+      expect(toFirstContentHash(db, offer)).not.toBe(fastPublishContentFingerprint(offer));
+      expect(await run(db, [{ ...offer, validThrough: at(31) }])).toEqual([]);
+      // The published deadline stays the published one.
+      expect(publishedEntries(db)).toEqual([
+        expect.objectContaining({
+          contentHash: fastPublishContentFingerprint(offer),
+          validThrough: at(30),
+        }),
+      ]);
+      expect(await run(db, [{ ...offer, previousSlugs: [], validThrough: at(31) }])).toEqual([]);
+    });
+
+    it.each([
+      ["without contentHash", (db) => toLegacy(db)],
+      ["with the first contentHash", (db, offer) => toFirstContentHash(db, offer)],
+    ])("proves a queued entry %s with a past version of the whole offer", async (_name, downgrade) => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, {
+        validThrough: at(30),
+        slugByLocale: slugs,
+        previousSlugs: ["offerta-ancora-prima"],
+      });
+      await publish(db, offer);
+      downgrade(db, offer);
+      const current = { ...offer, ...history, validThrough: at(31) };
+      const edited = { ...current, title: "Altro titolo" };
+      expect(await run(db, [current])).toHaveLength(1);
+      const other = { ...offer, title: "Mai pubblicato" };
+
+      expect(await backfillPublishedContent([other], { db, write: true }))
+        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
+      expect(await backfillPublishedContent([other, offer], { db }))
+        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
+      expect(await run(db, [current])).toHaveLength(1);
+      expect(await backfillPublishedContent([other, offer], { db, write: true }))
+        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
+      expect(publishedEntries(db)[0].validThrough).toBe(at(30));
+      expect(await run(db, [edited])).toHaveLength(1);
+      expect(await run(db, [current])).toEqual([]);
+      expect(await backfillPublishedContent([offer], { db, write: true }))
+        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
+    });
   });
 
   it("ignores volatile crawler timestamps without hiding content changes", () => {

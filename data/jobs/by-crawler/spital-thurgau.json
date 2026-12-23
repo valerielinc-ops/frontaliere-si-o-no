@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-thurgau",
-  "assembledAt": "2026-12-22T23:37:49.733Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:05:07.328Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "spital-thurgau-970f2e823f29",
@@ -34,7 +34,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1559/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:35.006Z",
+      "crawledAt": "2026-12-23T14:04:01.599Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:35.006Z",
+      "validThrough": "2027-01-22T14:04:01.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1706/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:34.332Z",
+      "crawledAt": "2026-12-23T14:04:01.325Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:34.332Z",
+      "validThrough": "2027-01-22T14:04:01.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3432/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:33.620Z",
+      "crawledAt": "2026-12-23T14:04:01.033Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -276,7 +276,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:33.620Z",
+      "validThrough": "2027-01-22T14:04:01.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3430/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:32.900Z",
+      "crawledAt": "2026-12-23T14:04:00.765Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -364,7 +364,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:32.900Z",
+      "validThrough": "2027-01-22T14:04:00.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -398,7 +398,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3455/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:32.202Z",
+      "crawledAt": "2026-12-23T14:04:00.474Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -454,7 +454,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:32.202Z",
+      "validThrough": "2027-01-22T14:04:00.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -488,7 +488,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3509/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:31.488Z",
+      "crawledAt": "2026-12-23T14:04:00.183Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -561,7 +561,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:31.488Z",
+      "validThrough": "2027-01-22T14:04:00.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -595,7 +595,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3512/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:30.731Z",
+      "crawledAt": "2026-12-23T14:03:59.896Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -651,7 +651,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:30.731Z",
+      "validThrough": "2027-01-22T14:03:59.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -685,7 +685,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3559/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:30.000Z",
+      "crawledAt": "2026-12-23T14:03:59.627Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -739,7 +739,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:30.000Z",
+      "validThrough": "2027-01-22T14:03:59.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -773,7 +773,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3551/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:29.287Z",
+      "crawledAt": "2026-12-23T14:03:59.341Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -844,7 +844,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:29.287Z",
+      "validThrough": "2027-01-22T14:03:59.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -878,7 +878,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3549/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:28.599Z",
+      "crawledAt": "2026-12-23T14:03:59.068Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -936,7 +936,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:28.599Z",
+      "validThrough": "2027-01-22T14:03:59.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -970,7 +970,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3548/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:27.911Z",
+      "crawledAt": "2026-12-23T14:03:58.781Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1024,7 +1024,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:27.911Z",
+      "validThrough": "2027-01-22T14:03:58.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1058,7 +1058,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3546/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:27.198Z",
+      "crawledAt": "2026-12-23T14:03:58.512Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1112,7 +1112,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:27.198Z",
+      "validThrough": "2027-01-22T14:03:58.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1146,7 +1146,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3545/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:26.502Z",
+      "crawledAt": "2026-12-23T14:03:58.246Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1205,7 +1205,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:26.502Z",
+      "validThrough": "2027-01-22T14:03:58.246Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,7 +1239,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3544/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:25.787Z",
+      "crawledAt": "2026-12-23T14:03:57.961Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1297,7 +1297,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:25.787Z",
+      "validThrough": "2027-01-22T14:03:57.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1331,7 +1331,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3572/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:25.113Z",
+      "crawledAt": "2026-12-23T14:03:57.692Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1394,7 +1394,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:25.113Z",
+      "validThrough": "2027-01-22T14:03:57.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1428,7 +1428,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3586/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:24.391Z",
+      "crawledAt": "2026-12-23T14:03:57.409Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1494,7 +1494,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:24.391Z",
+      "validThrough": "2027-01-22T14:03:57.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1528,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3617/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:23.683Z",
+      "crawledAt": "2026-12-23T14:03:57.119Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1599,7 +1599,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:23.683Z",
+      "validThrough": "2027-01-22T14:03:57.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1633,7 +1633,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3616/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:22.970Z",
+      "crawledAt": "2026-12-23T14:03:56.829Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1694,7 +1694,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:22.970Z",
+      "validThrough": "2027-01-22T14:03:56.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1728,7 +1728,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3294/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:22.226Z",
+      "crawledAt": "2026-12-23T14:03:56.546Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1794,7 +1794,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:22.226Z",
+      "validThrough": "2027-01-22T14:03:56.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1828,7 +1828,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1815/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:21.495Z",
+      "crawledAt": "2026-12-23T14:03:56.280Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1898,7 +1898,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:21.495Z",
+      "validThrough": "2027-01-22T14:03:56.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1932,7 +1932,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3631/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:20.818Z",
+      "crawledAt": "2026-12-23T14:03:55.994Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -1983,7 +1983,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:20.818Z",
+      "validThrough": "2027-01-22T14:03:55.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2017,7 +2017,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3023/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:20.122Z",
+      "crawledAt": "2026-12-23T14:03:55.708Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -2070,7 +2070,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:20.122Z",
+      "validThrough": "2027-01-22T14:03:55.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2104,7 +2104,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2787/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:19.431Z",
+      "crawledAt": "2026-12-23T14:03:55.419Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2158,7 +2158,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:19.431Z",
+      "validThrough": "2027-01-22T14:03:55.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2192,7 +2192,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2535/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:18.716Z",
+      "crawledAt": "2026-12-23T14:03:55.150Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -2245,7 +2245,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:18.716Z",
+      "validThrough": "2027-01-22T14:03:55.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2279,7 +2279,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2393/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:17.974Z",
+      "crawledAt": "2026-12-23T14:03:54.879Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -2339,7 +2339,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:17.974Z",
+      "validThrough": "2027-01-22T14:03:54.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2373,7 +2373,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2358/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:17.233Z",
+      "crawledAt": "2026-12-23T14:03:54.610Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2432,7 +2432,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:17.233Z",
+      "validThrough": "2027-01-22T14:03:54.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2466,7 +2466,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1666/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:16.495Z",
+      "crawledAt": "2026-12-23T14:03:54.346Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2529,7 +2529,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:16.495Z",
+      "validThrough": "2027-01-22T14:03:54.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2563,7 +2563,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3661/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:15.780Z",
+      "crawledAt": "2026-12-23T14:03:54.061Z",
       "addressLocality": "Chur",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2654,7 +2654,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:15.780Z",
+      "validThrough": "2027-01-22T14:03:54.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2688,7 +2688,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3663/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:15.049Z",
+      "crawledAt": "2026-12-23T14:03:53.766Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2760,7 +2760,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:15.049Z",
+      "validThrough": "2027-01-22T14:03:53.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2794,7 +2794,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3487/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:14.326Z",
+      "crawledAt": "2026-12-23T14:03:53.495Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2863,7 +2863,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:14.326Z",
+      "validThrough": "2027-01-22T14:03:53.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2897,7 +2897,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3375/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:13.594Z",
+      "crawledAt": "2026-12-23T14:03:53.230Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -2963,7 +2963,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:13.594Z",
+      "validThrough": "2027-01-22T14:03:53.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2997,7 +2997,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2891/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:12.910Z",
+      "crawledAt": "2026-12-23T14:03:52.944Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -3069,7 +3069,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:12.910Z",
+      "validThrough": "2027-01-22T14:03:52.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3103,7 +3103,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3690/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:12.146Z",
+      "crawledAt": "2026-12-23T14:03:52.662Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -3156,7 +3156,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:12.146Z",
+      "validThrough": "2027-01-22T14:03:52.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3190,7 +3190,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3537/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:11.431Z",
+      "crawledAt": "2026-12-23T14:03:52.399Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -3262,7 +3262,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:11.431Z",
+      "validThrough": "2027-01-22T14:03:52.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3296,7 +3296,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3699/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:10.690Z",
+      "crawledAt": "2026-12-23T14:03:52.115Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3356,7 +3356,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:10.690Z",
+      "validThrough": "2027-01-22T14:03:52.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3390,7 +3390,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3637/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:09.906Z",
+      "crawledAt": "2026-12-23T14:03:51.830Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3447,7 +3447,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:09.906Z",
+      "validThrough": "2027-01-22T14:03:51.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3481,7 +3481,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3583/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:09.206Z",
+      "crawledAt": "2026-12-23T14:03:51.545Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3539,7 +3539,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:09.206Z",
+      "validThrough": "2027-01-22T14:03:51.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3573,7 +3573,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3582/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:08.489Z",
+      "crawledAt": "2026-12-23T14:03:51.260Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3641,7 +3641,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:08.489Z",
+      "validThrough": "2027-01-22T14:03:51.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3675,7 +3675,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3542/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:07.741Z",
+      "crawledAt": "2026-12-23T14:03:50.972Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3737,7 +3737,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:07.741Z",
+      "validThrough": "2027-01-22T14:03:50.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3771,7 +3771,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3246/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:07.029Z",
+      "crawledAt": "2026-12-23T14:03:50.709Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -3832,7 +3832,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:07.029Z",
+      "validThrough": "2027-01-22T14:03:50.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3866,7 +3866,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3182/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:06.310Z",
+      "crawledAt": "2026-12-23T14:03:50.413Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -3933,7 +3933,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:06.310Z",
+      "validThrough": "2027-01-22T14:03:50.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3967,7 +3967,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2644/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:05.606Z",
+      "crawledAt": "2026-12-23T14:03:50.142Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4023,7 +4023,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:05.606Z",
+      "validThrough": "2027-01-22T14:03:50.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4057,7 +4057,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3107/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:04.898Z",
+      "crawledAt": "2026-12-23T14:03:49.874Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4125,7 +4125,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:04.898Z",
+      "validThrough": "2027-01-22T14:03:49.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4159,7 +4159,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3713/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:04.160Z",
+      "crawledAt": "2026-12-23T14:03:49.609Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4210,7 +4210,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:04.160Z",
+      "validThrough": "2027-01-22T14:03:49.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4244,7 +4244,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3636/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:03.437Z",
+      "crawledAt": "2026-12-23T14:03:49.325Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4303,7 +4303,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:03.437Z",
+      "validThrough": "2027-01-22T14:03:49.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4337,7 +4337,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3634/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:02.710Z",
+      "crawledAt": "2026-12-23T14:03:49.045Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4388,7 +4388,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:02.710Z",
+      "validThrough": "2027-01-22T14:03:49.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4422,7 +4422,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3749/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:01.976Z",
+      "crawledAt": "2026-12-23T14:03:48.775Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4477,7 +4477,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:01.976Z",
+      "validThrough": "2027-01-22T14:03:48.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4511,7 +4511,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3744/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:01.228Z",
+      "crawledAt": "2026-12-23T14:03:48.492Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -4566,7 +4566,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:01.228Z",
+      "validThrough": "2027-01-22T14:03:48.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4600,7 +4600,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3028/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:36:00.407Z",
+      "crawledAt": "2026-12-23T14:03:48.204Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4658,7 +4658,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:36:00.407Z",
+      "validThrough": "2027-01-22T14:03:48.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4692,7 +4692,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3763/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:59.704Z",
+      "crawledAt": "2026-12-23T14:03:47.941Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4747,7 +4747,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:59.704Z",
+      "validThrough": "2027-01-22T14:03:47.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4781,7 +4781,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3024/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:58.984Z",
+      "crawledAt": "2026-12-23T14:03:47.678Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4839,7 +4839,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:58.984Z",
+      "validThrough": "2027-01-22T14:03:47.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4873,7 +4873,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3781/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:58.280Z",
+      "crawledAt": "2026-12-23T14:03:47.407Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -4926,7 +4926,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:58.280Z",
+      "validThrough": "2027-01-22T14:03:47.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4960,7 +4960,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3784/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:57.589Z",
+      "crawledAt": "2026-12-23T14:03:47.124Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5011,7 +5011,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:57.589Z",
+      "validThrough": "2027-01-22T14:03:47.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5045,7 +5045,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3777/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:56.886Z",
+      "crawledAt": "2026-12-23T14:03:46.844Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5100,7 +5100,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:56.886Z",
+      "validThrough": "2027-01-22T14:03:46.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5134,7 +5134,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3799/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:56.157Z",
+      "crawledAt": "2026-12-23T14:03:46.561Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5187,7 +5187,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:56.157Z",
+      "validThrough": "2027-01-22T14:03:46.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5221,7 +5221,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3640/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:55.415Z",
+      "crawledAt": "2026-12-23T14:03:46.296Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5274,7 +5274,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:55.415Z",
+      "validThrough": "2027-01-22T14:03:46.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5308,7 +5308,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3811/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:54.681Z",
+      "crawledAt": "2026-12-23T14:03:46.017Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5361,7 +5361,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:54.681Z",
+      "validThrough": "2027-01-22T14:03:46.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5395,7 +5395,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3808/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:53.970Z",
+      "crawledAt": "2026-12-23T14:03:45.757Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5454,7 +5454,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:53.970Z",
+      "validThrough": "2027-01-22T14:03:45.757Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5488,7 +5488,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3795/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:53.299Z",
+      "crawledAt": "2026-12-23T14:03:45.471Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5539,7 +5539,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:53.299Z",
+      "validThrough": "2027-01-22T14:03:45.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5573,7 +5573,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3807/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:52.583Z",
+      "crawledAt": "2026-12-23T14:03:45.204Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5626,7 +5626,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:52.583Z",
+      "validThrough": "2027-01-22T14:03:45.204Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5660,7 +5660,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3536/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:51.855Z",
+      "crawledAt": "2026-12-23T14:03:44.933Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5712,7 +5712,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:51.855Z",
+      "validThrough": "2027-01-22T14:03:44.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5746,7 +5746,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3308/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:51.159Z",
+      "crawledAt": "2026-12-23T14:03:44.665Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5803,7 +5803,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:51.159Z",
+      "validThrough": "2027-01-22T14:03:44.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5837,7 +5837,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3270/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:50.432Z",
+      "crawledAt": "2026-12-23T14:03:44.398Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5889,7 +5889,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:50.432Z",
+      "validThrough": "2027-01-22T14:03:44.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5923,7 +5923,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3255/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:49.706Z",
+      "crawledAt": "2026-12-23T14:03:44.115Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -5990,7 +5990,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:49.706Z",
+      "validThrough": "2027-01-22T14:03:44.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6024,7 +6024,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2929/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:48.994Z",
+      "crawledAt": "2026-12-23T14:03:43.852Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6075,7 +6075,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:48.994Z",
+      "validThrough": "2027-01-22T14:03:43.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6109,7 +6109,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2794/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:48.287Z",
+      "crawledAt": "2026-12-23T14:03:43.587Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6161,7 +6161,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:48.287Z",
+      "validThrough": "2027-01-22T14:03:43.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6195,7 +6195,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1965/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:47.558Z",
+      "crawledAt": "2026-12-23T14:03:43.322Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6308,7 +6308,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:47.558Z",
+      "validThrough": "2027-01-22T14:03:43.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6342,7 +6342,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1728/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:46.849Z",
+      "crawledAt": "2026-12-23T14:03:43.050Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6399,7 +6399,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:46.849Z",
+      "validThrough": "2027-01-22T14:03:43.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6433,7 +6433,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1483/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:46.134Z",
+      "crawledAt": "2026-12-23T14:03:42.787Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6487,7 +6487,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:46.134Z",
+      "validThrough": "2027-01-22T14:03:42.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6521,7 +6521,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1392/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:45.382Z",
+      "crawledAt": "2026-12-23T14:03:42.524Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6605,7 +6605,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:45.382Z",
+      "validThrough": "2027-01-22T14:03:42.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6639,7 +6639,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3828/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:44.651Z",
+      "crawledAt": "2026-12-23T14:03:42.240Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6690,7 +6690,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:44.651Z",
+      "validThrough": "2027-01-22T14:03:42.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6724,7 +6724,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3827/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:43.950Z",
+      "crawledAt": "2026-12-23T14:03:41.953Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6775,7 +6775,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:43.950Z",
+      "validThrough": "2027-01-22T14:03:41.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6809,7 +6809,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3847/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:43.291Z",
+      "crawledAt": "2026-12-23T14:03:41.663Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -6860,7 +6860,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:43.291Z",
+      "validThrough": "2027-01-22T14:03:41.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6894,7 +6894,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3843/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:42.508Z",
+      "crawledAt": "2026-12-23T14:03:41.379Z",
       "addressLocality": "Romanshorn",
       "addressRegion": "TG",
       "postalCode": "8590",
@@ -6945,7 +6945,7 @@
       },
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:42.508Z",
+      "validThrough": "2027-01-22T14:03:41.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6979,7 +6979,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3829/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:41.760Z",
+      "crawledAt": "2026-12-23T14:03:41.113Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7025,7 +7025,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:41.760Z",
+      "validThrough": "2027-01-22T14:03:41.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7059,7 +7059,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3849/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:41.064Z",
+      "crawledAt": "2026-12-23T14:03:40.847Z",
       "addressLocality": "Romanshorn",
       "addressRegion": "TG",
       "postalCode": "8590",
@@ -7110,7 +7110,7 @@
       },
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:41.064Z",
+      "validThrough": "2027-01-22T14:03:40.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7144,7 +7144,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3535/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:40.329Z",
+      "crawledAt": "2026-12-23T14:03:40.584Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7200,7 +7200,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:40.329Z",
+      "validThrough": "2027-01-22T14:03:40.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7234,7 +7234,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3854/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:39.565Z",
+      "crawledAt": "2026-12-23T14:03:40.299Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7285,7 +7285,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:39.565Z",
+      "validThrough": "2027-01-22T14:03:40.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7319,7 +7319,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3859/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:38.878Z",
+      "crawledAt": "2026-12-23T14:03:40.036Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7372,7 +7372,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:38.878Z",
+      "validThrough": "2027-01-22T14:03:40.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7406,7 +7406,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3812/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:38.223Z",
+      "crawledAt": "2026-12-23T14:03:39.769Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7466,7 +7466,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:38.223Z",
+      "validThrough": "2027-01-22T14:03:39.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7500,7 +7500,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3805/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:37.549Z",
+      "crawledAt": "2026-12-23T14:03:39.503Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7576,7 +7576,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:37.549Z",
+      "validThrough": "2027-01-22T14:03:39.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7610,7 +7610,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3864/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:36.803Z",
+      "crawledAt": "2026-12-23T14:03:39.232Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7660,7 +7660,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:36.803Z",
+      "validThrough": "2027-01-22T14:03:39.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7694,7 +7694,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3861/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:36.070Z",
+      "crawledAt": "2026-12-23T14:03:38.963Z",
       "addressLocality": "Chur",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7749,7 +7749,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:36.070Z",
+      "validThrough": "2027-01-22T14:03:38.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7783,7 +7783,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3660/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:35.277Z",
+      "crawledAt": "2026-12-23T14:03:38.694Z",
       "addressLocality": "Chur",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7841,7 +7841,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:35.277Z",
+      "validThrough": "2027-01-22T14:03:38.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7875,7 +7875,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3858/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:34.581Z",
+      "crawledAt": "2026-12-23T14:03:38.431Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -7933,7 +7933,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T23:35:34.581Z",
+      "validThrough": "2027-01-26T14:03:38.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7967,7 +7967,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3857/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:33.865Z",
+      "crawledAt": "2026-12-23T14:03:38.162Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8027,7 +8027,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T23:35:33.865Z",
+      "validThrough": "2027-01-26T14:03:38.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8061,7 +8061,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3818/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:33.114Z",
+      "crawledAt": "2026-12-23T14:03:37.898Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8121,7 +8121,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:33.114Z",
+      "validThrough": "2027-01-22T14:03:37.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8155,7 +8155,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3591/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:32.426Z",
+      "crawledAt": "2026-12-23T14:03:37.613Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8209,7 +8209,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:35:32.426Z",
+      "validThrough": "2027-02-01T14:03:37.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8243,7 +8243,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3868/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:31.707Z",
+      "crawledAt": "2026-12-23T14:03:37.344Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8298,7 +8298,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:35:31.707Z",
+      "validThrough": "2027-02-02T14:03:37.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8332,7 +8332,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3881/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:31.010Z",
+      "crawledAt": "2026-12-23T14:03:37.060Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8382,7 +8382,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T23:35:31.010Z",
+      "validThrough": "2027-02-03T14:03:37.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8416,7 +8416,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1536/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:30.298Z",
+      "crawledAt": "2026-12-23T14:03:36.798Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8499,7 +8499,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:30.298Z",
+      "validThrough": "2027-01-22T14:03:36.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8533,7 +8533,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1500/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:29.625Z",
+      "crawledAt": "2026-12-23T14:03:36.534Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8606,7 +8606,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:29.625Z",
+      "validThrough": "2027-01-22T14:03:36.534Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8640,7 +8640,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3886/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:28.945Z",
+      "crawledAt": "2026-12-23T14:03:36.270Z",
       "addressLocality": "Romanshorn",
       "addressRegion": "TG",
       "postalCode": "8590",
@@ -8690,7 +8690,7 @@
       },
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:35:28.945Z",
+      "validThrough": "2027-02-04T14:03:36.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8724,7 +8724,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3877/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:28.258Z",
+      "crawledAt": "2026-12-23T14:03:35.997Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8775,7 +8775,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:35:28.258Z",
+      "validThrough": "2027-02-04T14:03:35.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8809,7 +8809,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3889/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:27.509Z",
+      "crawledAt": "2026-12-23T14:03:35.731Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -8861,7 +8861,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T23:35:27.509Z",
+      "validThrough": "2027-02-07T14:03:35.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8895,7 +8895,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3893/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:26.839Z",
+      "crawledAt": "2026-12-23T14:03:35.467Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -8953,7 +8953,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:35:26.839Z",
+      "validThrough": "2027-02-08T14:03:35.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8987,7 +8987,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2143/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:26.099Z",
+      "crawledAt": "2026-12-23T14:03:35.205Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9062,7 +9062,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:26.099Z",
+      "validThrough": "2027-01-22T14:03:35.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9096,7 +9096,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3385/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:25.427Z",
+      "crawledAt": "2026-12-23T14:03:34.944Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9144,7 +9144,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:25.427Z",
+      "validThrough": "2027-01-22T14:03:34.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9178,7 +9178,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3360/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:24.745Z",
+      "crawledAt": "2026-12-23T14:03:34.677Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9241,7 +9241,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:24.745Z",
+      "validThrough": "2027-01-22T14:03:34.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9275,7 +9275,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3027/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:24.084Z",
+      "crawledAt": "2026-12-23T14:03:34.415Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9326,7 +9326,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:24.084Z",
+      "validThrough": "2027-01-22T14:03:34.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9360,7 +9360,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3020/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:23.369Z",
+      "crawledAt": "2026-12-23T14:03:34.137Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9415,7 +9415,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:23.369Z",
+      "validThrough": "2027-01-22T14:03:34.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9449,7 +9449,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2652/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:22.657Z",
+      "crawledAt": "2026-12-23T14:03:33.874Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9535,7 +9535,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:22.657Z",
+      "validThrough": "2027-01-22T14:03:33.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9569,7 +9569,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3899/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:21.987Z",
+      "crawledAt": "2026-12-23T14:03:33.593Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9622,7 +9622,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:35:21.987Z",
+      "validThrough": "2027-02-14T14:03:33.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9656,7 +9656,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3606/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:21.292Z",
+      "crawledAt": "2026-12-23T14:03:33.327Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9710,7 +9710,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:21.292Z",
+      "validThrough": "2027-01-22T14:03:33.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9744,7 +9744,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3902/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:20.557Z",
+      "crawledAt": "2026-12-23T14:03:33.067Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9790,7 +9790,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:35:20.557Z",
+      "validThrough": "2027-02-15T14:03:33.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9824,7 +9824,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3904/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:19.818Z",
+      "crawledAt": "2026-12-23T14:03:32.802Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9875,7 +9875,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:35:19.818Z",
+      "validThrough": "2027-02-16T14:03:32.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9909,7 +9909,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3901/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:19.148Z",
+      "crawledAt": "2026-12-23T14:03:32.536Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -9964,7 +9964,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:35:19.148Z",
+      "validThrough": "2027-02-16T14:03:32.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9998,7 +9998,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3845/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:18.454Z",
+      "crawledAt": "2026-12-23T14:03:32.250Z",
       "addressLocality": "Chur",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10049,7 +10049,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:18.454Z",
+      "validThrough": "2027-01-22T14:03:32.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10083,7 +10083,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3905/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:17.791Z",
+      "crawledAt": "2026-12-23T14:03:31.969Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10134,7 +10134,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:35:17.791Z",
+      "validThrough": "2027-02-17T14:03:31.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10168,7 +10168,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3903/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:17.086Z",
+      "crawledAt": "2026-12-23T14:03:31.701Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10223,7 +10223,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:35:17.086Z",
+      "validThrough": "2027-02-17T14:03:31.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10257,7 +10257,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1705/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:16.401Z",
+      "crawledAt": "2026-12-23T14:03:31.437Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10325,7 +10325,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:16.401Z",
+      "validThrough": "2027-01-22T14:03:31.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10359,7 +10359,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3846/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:15.672Z",
+      "crawledAt": "2026-12-23T14:03:31.172Z",
       "addressLocality": "Romanshorn",
       "addressRegion": "TG",
       "postalCode": "8590",
@@ -10412,7 +10412,7 @@
       },
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:15.672Z",
+      "validThrough": "2027-01-22T14:03:31.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10446,7 +10446,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3910/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:14.968Z",
+      "crawledAt": "2026-12-23T14:03:30.906Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10499,7 +10499,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:35:14.968Z",
+      "validThrough": "2027-02-22T14:03:30.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10533,7 +10533,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3912/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:14.295Z",
+      "crawledAt": "2026-12-23T14:03:30.622Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "postalCode": "8280",
@@ -10584,7 +10584,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:35:14.295Z",
+      "validThrough": "2027-02-23T14:03:30.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10678,7 +10678,9 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T23:35:14.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:04:01.634Z"
     },
     {
       "id": "spital-thurgau-736e1998cfaa",
@@ -10711,7 +10713,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3919/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:13.741Z",
+      "crawledAt": "2026-12-23T14:03:30.352Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10761,7 +10763,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:35:13.741Z",
+      "validThrough": "2027-02-28T14:03:30.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10795,7 +10797,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3914/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:13.025Z",
+      "crawledAt": "2026-12-23T14:03:30.070Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -10848,7 +10850,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:35:13.025Z",
+      "validThrough": "2027-02-28T14:03:30.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10882,7 +10884,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3911/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:12.335Z",
+      "crawledAt": "2026-12-23T14:03:29.807Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -10940,7 +10942,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:35:12.335Z",
+      "validThrough": "2027-02-28T14:03:29.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10974,7 +10976,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3789/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:11.667Z",
+      "crawledAt": "2026-12-23T14:03:29.545Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11025,7 +11027,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:35:11.667Z",
+      "validThrough": "2027-02-28T14:03:29.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11059,7 +11061,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3931/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:10.952Z",
+      "crawledAt": "2026-12-23T14:03:29.262Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11112,7 +11114,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:35:10.952Z",
+      "validThrough": "2027-03-03T14:03:29.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11146,7 +11148,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3929/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:10.264Z",
+      "crawledAt": "2026-12-23T14:03:28.976Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11204,7 +11206,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:35:10.264Z",
+      "validThrough": "2027-03-03T14:03:28.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11238,7 +11240,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3876/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:09.562Z",
+      "crawledAt": "2026-12-23T14:03:28.690Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11291,7 +11293,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:35:09.562Z",
+      "validThrough": "2027-03-03T14:03:28.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11325,7 +11327,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3932/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:08.862Z",
+      "crawledAt": "2026-12-23T14:03:28.405Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11383,7 +11385,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:35:08.862Z",
+      "validThrough": "2027-03-04T14:03:28.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11417,7 +11419,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3930/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:08.181Z",
+      "crawledAt": "2026-12-23T14:03:28.120Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11468,7 +11470,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:35:08.181Z",
+      "validThrough": "2027-03-04T14:03:28.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11502,7 +11504,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3933/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:07.477Z",
+      "crawledAt": "2026-12-23T14:03:27.856Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11553,7 +11555,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:35:07.477Z",
+      "validThrough": "2027-03-07T14:03:27.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11587,7 +11589,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3940/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:06.769Z",
+      "crawledAt": "2026-12-23T14:03:27.565Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11638,7 +11640,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:35:06.769Z",
+      "validThrough": "2027-03-08T14:03:27.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11672,7 +11674,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3850/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:06.044Z",
+      "crawledAt": "2026-12-23T14:03:27.285Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -11723,7 +11725,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:06.044Z",
+      "validThrough": "2027-01-22T14:03:27.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11757,7 +11759,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3707/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:05.332Z",
+      "crawledAt": "2026-12-23T14:03:27.003Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "postalCode": "8280",
@@ -11816,7 +11818,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:05.332Z",
+      "validThrough": "2027-01-22T14:03:27.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11850,7 +11852,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2975/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:04.602Z",
+      "crawledAt": "2026-12-23T14:03:26.716Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "postalCode": "8570",
@@ -11908,7 +11910,7 @@
       },
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:04.602Z",
+      "validThrough": "2027-01-22T14:03:26.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11942,7 +11944,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/2268/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:03.916Z",
+      "crawledAt": "2026-12-23T14:03:26.454Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12008,7 +12010,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:35:03.916Z",
+      "validThrough": "2027-01-22T14:03:26.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12042,7 +12044,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/1641/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:03.198Z",
+      "crawledAt": "2026-12-23T14:03:26.167Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12090,7 +12092,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:35:03.198Z",
+      "validThrough": "2027-03-08T14:03:26.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12124,7 +12126,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3946/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:02.476Z",
+      "crawledAt": "2026-12-23T14:03:25.900Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -12175,7 +12177,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:35:02.476Z",
+      "validThrough": "2027-03-09T14:03:25.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12209,7 +12211,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3945/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:01.759Z",
+      "crawledAt": "2026-12-23T14:03:25.616Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12260,7 +12262,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:35:01.759Z",
+      "validThrough": "2027-03-09T14:03:25.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12294,7 +12296,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3944/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:01.064Z",
+      "crawledAt": "2026-12-23T14:03:25.347Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12345,7 +12347,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:35:01.064Z",
+      "validThrough": "2027-03-09T14:03:25.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12379,7 +12381,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3943/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:35:00.402Z",
+      "crawledAt": "2026-12-23T14:03:25.087Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -12430,7 +12432,7 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:35:00.402Z",
+      "validThrough": "2027-03-09T14:03:25.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12464,7 +12466,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3921/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:59.716Z",
+      "crawledAt": "2026-12-23T14:03:24.816Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "postalCode": "8280",
@@ -12516,7 +12518,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:34:59.716Z",
+      "validThrough": "2027-03-09T14:03:24.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12550,7 +12552,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3775/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:59.025Z",
+      "crawledAt": "2026-12-23T14:03:24.549Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12622,7 +12624,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:34:59.025Z",
+      "validThrough": "2027-01-22T14:03:24.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12656,7 +12658,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3751/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:58.292Z",
+      "crawledAt": "2026-12-23T14:03:24.267Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12715,7 +12717,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:34:58.292Z",
+      "validThrough": "2027-01-22T14:03:24.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12749,7 +12751,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3941/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:57.616Z",
+      "crawledAt": "2026-12-23T14:03:23.983Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12800,7 +12802,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:34:57.616Z",
+      "validThrough": "2027-03-10T14:03:23.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12834,7 +12836,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3939/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:56.872Z",
+      "crawledAt": "2026-12-23T14:03:23.702Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12880,7 +12882,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:34:56.872Z",
+      "validThrough": "2027-03-10T14:03:23.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12914,7 +12916,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3950/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:56.139Z",
+      "crawledAt": "2026-12-23T14:03:23.412Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -12965,7 +12967,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:34:56.139Z",
+      "validThrough": "2027-03-11T14:03:23.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12999,7 +13001,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3872/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:55.415Z",
+      "crawledAt": "2026-12-23T14:03:23.123Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13050,7 +13052,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:34:55.415Z",
+      "validThrough": "2027-01-27T14:03:23.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13084,7 +13086,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3869/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:54.749Z",
+      "crawledAt": "2026-12-23T14:03:22.829Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13135,7 +13137,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:34:54.749Z",
+      "validThrough": "2027-01-27T14:03:22.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13169,7 +13171,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3821/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:54.037Z",
+      "crawledAt": "2026-12-23T14:03:22.542Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13220,7 +13222,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:34:54.037Z",
+      "validThrough": "2027-01-22T14:03:22.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13254,7 +13256,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3770/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:53.313Z",
+      "crawledAt": "2026-12-23T14:03:22.281Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13316,7 +13318,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:34:53.313Z",
+      "validThrough": "2027-01-22T14:03:22.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13350,7 +13352,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3517/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:52.614Z",
+      "crawledAt": "2026-12-23T14:03:21.996Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13411,7 +13413,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:34:52.614Z",
+      "validThrough": "2027-01-22T14:03:21.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13445,7 +13447,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3961/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:51.822Z",
+      "crawledAt": "2026-12-23T14:03:21.710Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13496,7 +13498,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:51.822Z",
+      "validThrough": "2027-03-15T14:03:21.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13530,7 +13532,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3957/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:51.167Z",
+      "crawledAt": "2026-12-23T14:03:21.444Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13581,7 +13583,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:51.167Z",
+      "validThrough": "2027-03-15T14:03:21.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13615,7 +13617,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3937/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:50.461Z",
+      "crawledAt": "2026-12-23T14:03:21.164Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13666,7 +13668,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:50.461Z",
+      "validThrough": "2027-03-15T14:03:21.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13700,7 +13702,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3935/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:49.770Z",
+      "crawledAt": "2026-12-23T14:03:20.877Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13751,7 +13753,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:49.770Z",
+      "validThrough": "2027-03-15T14:03:20.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13785,7 +13787,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3934/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:49.100Z",
+      "crawledAt": "2026-12-23T14:03:20.594Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13836,7 +13838,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:49.100Z",
+      "validThrough": "2027-03-15T14:03:20.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13870,7 +13872,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3927/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:48.402Z",
+      "crawledAt": "2026-12-23T14:03:20.330Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -13915,7 +13917,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:34:48.402Z",
+      "validThrough": "2027-03-15T14:03:20.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13999,7 +14001,9 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:34:47.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:04:01.634Z"
     },
     {
       "id": "spital-thurgau-ced621b65b4a",
@@ -14032,7 +14036,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3960/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:46.984Z",
+      "crawledAt": "2026-12-23T14:03:20.050Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14083,7 +14087,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:34:46.984Z",
+      "validThrough": "2027-03-16T14:03:20.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14117,7 +14121,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3958/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:46.279Z",
+      "crawledAt": "2026-12-23T14:03:19.762Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14168,7 +14172,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:34:46.279Z",
+      "validThrough": "2027-03-16T14:03:19.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14202,7 +14206,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3951/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:45.597Z",
+      "crawledAt": "2026-12-23T14:03:19.475Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14252,7 +14256,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:34:45.597Z",
+      "validThrough": "2027-03-16T14:03:19.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14286,7 +14290,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3942/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:44.898Z",
+      "crawledAt": "2026-12-23T14:03:19.190Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14337,7 +14341,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:34:44.898Z",
+      "validThrough": "2027-03-16T14:03:19.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14371,7 +14375,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3924/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:44.246Z",
+      "crawledAt": "2026-12-23T14:03:18.917Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14416,7 +14420,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:34:44.246Z",
+      "validThrough": "2027-03-16T14:03:18.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14450,7 +14454,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3963/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:43.582Z",
+      "crawledAt": "2026-12-23T14:03:18.629Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14503,7 +14507,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:34:43.582Z",
+      "validThrough": "2027-03-18T14:03:18.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14537,7 +14541,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3962/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:42.906Z",
+      "crawledAt": "2026-12-23T14:03:18.344Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14590,7 +14594,7 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:34:42.906Z",
+      "validThrough": "2027-03-18T14:03:18.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14624,7 +14628,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3969/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:42.195Z",
+      "crawledAt": "2026-12-23T14:03:18.057Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14676,7 +14680,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:34:42.195Z",
+      "validThrough": "2027-03-21T14:03:18.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14710,7 +14714,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3959/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:41.532Z",
+      "crawledAt": "2026-12-23T14:03:17.770Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14761,7 +14765,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:34:41.532Z",
+      "validThrough": "2027-03-21T14:03:17.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14795,7 +14799,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3541/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:40.891Z",
+      "crawledAt": "2026-12-23T14:03:17.483Z",
       "addressLocality": "Kantonsspital Frauenfeld",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14846,7 +14850,7 @@
       },
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:34:40.891Z",
+      "validThrough": "2027-03-21T14:03:17.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14880,7 +14884,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3973/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:40.168Z",
+      "crawledAt": "2026-12-23T14:03:17.195Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -14898,12 +14902,9 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3973/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Übriges akademisches Personal",
       "contractDuration": "permanent",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "apotheker-in-spitalapotheker-in-stgag-ch"
@@ -14933,18 +14934,18 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:40.168Z",
+      "validThrough": "2027-03-22T14:03:17.195Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T23:34:40.168Z"
     },
     {
       "id": "spital-thurgau-76b2e982b098",
-      "slug": "psychologen-in-stgag-ch",
+      "slug": "psicologi-spital-thurgau-stgag-weinfelden",
       "slugByLocale": {
+        "it": "psicologi-spital-thurgau-stgag-weinfelden",
+        "en": "psychologists-spital-thurgau-stgag-weinfelden",
         "de": "psychologen-in-stgag-ch",
-        "it": "psychologen-in-stgag-ch",
-        "en": "psychologen-in-stgag-ch",
-        "fr": "psychologen-in-stgag-ch"
+        "fr": "psychologues-spital-thurgau-stgag-weinfelden"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -14968,7 +14969,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3972/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:39.479Z",
+      "crawledAt": "2026-12-23T14:03:16.909Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "postalCode": "8570",
@@ -14986,12 +14987,9 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3972/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Psychologie",
       "contractDuration": "permanent",
-      "needsRetranslation": true,
       "salaryMin": 81500,
       "salaryMax": 114000,
       "salarySource": "estimated",
@@ -15007,9 +15005,23 @@
       },
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:39.479Z",
+      "validThrough": "2027-03-22T14:03:16.909Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:34:39.479Z"
+      "firstSeenAt": "2026-12-22T23:34:39.479Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologen-in-stgag-ch"
+        ],
+        "en": [
+          "psychologen-in-stgag-ch"
+        ],
+        "fr": [
+          "psychologen-in-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "psychologen-in-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-9e777c4fd72a",
@@ -15042,7 +15054,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3971/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:38.789Z",
+      "crawledAt": "2026-12-23T14:03:16.636Z",
       "addressLocality": "Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -15087,33 +15099,33 @@
       },
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:38.789Z",
+      "validThrough": "2027-03-22T14:03:16.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-thurgau-f4b2492e0ac4",
-      "slug": "stellvertretende-operative-leitung-aemp-stgag-ch",
+      "slug": "gestione-operativa-aggiunto-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
+        "it": "gestione-operativa-aggiunto-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "deputy-operational-management-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
         "de": "stellvertretende-operative-leitung-aemp-stgag-ch",
-        "it": "stellvertretende-operative-leitung-aemp-stgag-ch",
-        "en": "stellvertretende-operative-leitung-aemp-stgag-ch",
-        "fr": "stellvertretende-operative-leitung-aemp-stgag-ch"
+        "fr": "gestion-operationnelle-adjointe-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
       "companyDomain": "stgag.ch",
       "title": "Stellvertretende Operative Leitung AEMP",
       "titleByLocale": {
-        "de": "Stellvertretende Operative Leitung AEMP",
         "it": "Gestione operativa aggiunto AEMP",
         "en": "Deputy Operational Management AEMP",
+        "de": "Stellvertretende Operative Leitung AEMP",
         "fr": "Gestion opérationnelle adjointe AEMP"
       },
       "description": "Zur Erweiterung unseres Kaderteams der Aufbereitungseinheit für Medizinprodukte (AEMP) suchen wir ab 1. April 2027 oder nach Vereinbarung eine engagierte und führungserfahrene\n\nStellvertretende Operative Leitung AEMP\n\n100%\n\nGemeinsam mit der operativen Leitung stellen Sie die hochqualitative, fachgerechte und wirtschaftliche Versorgung unserer Kunden sicher.\nEine verantwortungsvolle Schlüsselposition mit Gestaltungsoptionen in einer modernen AEMP mit See- und Weitblick bieten wir Ihnen.\n\nSie übernehmen:\n• Vertretung der operativen Leitung AEMP bei Abwesenheit in allen operativen, personellen und organisatorischen Belangen\n• Unterstützung der operativen Leitung bei der Dienst- und Ferienplanung, führen der Mitarbeitenden im Routinebetrieb und aktive Mitarbeit in diesem\n• Überwachung und Koordination des gesamten Aufbereitungsprozesses und Gewährleistung eines reibungslosen Betriebsablaufes sowie die termingerechte Versorgung unserer Kunden mit sterilen Medizinprodukten\n• Sicherstellung der konsequenten Einhaltung aller gesetzlichen (MepV, GPA, Swissmedic, etc.), normativen und hygienischen Vorgaben für eine hohe Qualität der Aufbereitung\n• Aktive Mitwirkung bei der Weiterentwicklung der Abteilungen und zugehörigen Projekte\n• Pflegen einer engen und lösungsorientierten Zusammenarbeit mit allen unseren Kunden und Schnittstellen\n\nSie bringen mit:\n• Abgeschlossene Ausbildung als Medizinproduktetechnologe/-technologin EFZ, oder Mindestqualifikation wie z. B. DGSV/SGSV Fachkunde II/III\n• Mehrjährige Berufserfahrung in einer AEMP/ZSVA, idealerweise mit Führungserfahrung\n• Fundierte Kenntnisse der Schweizer Gesetzgebung und Normen in der Medizinprodukteaufbereitung (MepV, EN ISO 13485 / 17665) sowie versierter Umgang mit Chargendokumentationssystemen und MS Office\n• Ausgeprägtes Qualitäts- und Hygienebewusstsein sowie strukturierte und belastbare Arbeitsweise\n• Kommunikative, motivierende Persönlichkeit mit Freude an Teamarbeit und Prozessgestaltung\n• Sehr gute Deutschkenntnisse in Wort und Schrift (Niveau C1)\n\nDie Spital Thurgau AG stellt sich vor:\n\nZum erfolgreichen Unternehmen Spital Thurgau AG gehören die Kantonsspitäler in Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau in Münsterlingen und Weinfelden sowie die Klink St. Katharinental für Rehabilitation und Langzeitpflege in Diessenhofen. Ebenfalls betreiben wir zentrale medizinische und administrative Dienste und Institute. Wir bieten ein umfassendes Leistungsangebot und investieren stetig in die hochwertige Infrastruktur. Unseren rund 4'100 Mitarbeitenden bieten wir attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Med.-technisches & Med.-therapeutisches Personal\n• Bereich: Spital Thurgau AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.04.2027",
       "descriptionByLocale": {
-        "de": "Zur Erweiterung unseres Kaderteams der Aufbereitungseinheit für Medizinprodukte (AEMP) suchen wir ab 1. April 2027 oder nach Vereinbarung eine engagierte und führungserfahrene\n\nStellvertretende Operative Leitung AEMP\n\n100%\n\nGemeinsam mit der operativen Leitung stellen Sie die hochqualitative, fachgerechte und wirtschaftliche Versorgung unserer Kunden sicher.\nEine verantwortungsvolle Schlüsselposition mit Gestaltungsoptionen in einer modernen AEMP mit See- und Weitblick bieten wir Ihnen.\n\nSie übernehmen:\n• Vertretung der operativen Leitung AEMP bei Abwesenheit in allen operativen, personellen und organisatorischen Belangen\n• Unterstützung der operativen Leitung bei der Dienst- und Ferienplanung, führen der Mitarbeitenden im Routinebetrieb und aktive Mitarbeit in diesem\n• Überwachung und Koordination des gesamten Aufbereitungsprozesses und Gewährleistung eines reibungslosen Betriebsablaufes sowie die termingerechte Versorgung unserer Kunden mit sterilen Medizinprodukten\n• Sicherstellung der konsequenten Einhaltung aller gesetzlichen (MepV, GPA, Swissmedic, etc.), normativen und hygienischen Vorgaben für eine hohe Qualität der Aufbereitung\n• Aktive Mitwirkung bei der Weiterentwicklung der Abteilungen und zugehörigen Projekte\n• Pflegen einer engen und lösungsorientierten Zusammenarbeit mit allen unseren Kunden und Schnittstellen\n\nSie bringen mit:\n• Abgeschlossene Ausbildung als Medizinproduktetechnologe/-technologin EFZ, oder Mindestqualifikation wie z. B. DGSV/SGSV Fachkunde II/III\n• Mehrjährige Berufserfahrung in einer AEMP/ZSVA, idealerweise mit Führungserfahrung\n• Fundierte Kenntnisse der Schweizer Gesetzgebung und Normen in der Medizinprodukteaufbereitung (MepV, EN ISO 13485 / 17665) sowie versierter Umgang mit Chargendokumentationssystemen und MS Office\n• Ausgeprägtes Qualitäts- und Hygienebewusstsein sowie strukturierte und belastbare Arbeitsweise\n• Kommunikative, motivierende Persönlichkeit mit Freude an Teamarbeit und Prozessgestaltung\n• Sehr gute Deutschkenntnisse in Wort und Schrift (Niveau C1)\n\nDie Spital Thurgau AG stellt sich vor:\n\nZum erfolgreichen Unternehmen Spital Thurgau AG gehören die Kantonsspitäler in Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau in Münsterlingen und Weinfelden sowie die Klink St. Katharinental für Rehabilitation und Langzeitpflege in Diessenhofen. Ebenfalls betreiben wir zentrale medizinische und administrative Dienste und Institute. Wir bieten ein umfassendes Leistungsangebot und investieren stetig in die hochwertige Infrastruktur. Unseren rund 4'100 Mitarbeitenden bieten wir attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Med.-technisches & Med.-therapeutisches Personal\n• Bereich: Spital Thurgau AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.04.2027",
         "it": "Per espandere il nostro team di gestione dell'unità di elaborazione del dispositivo medico (AEMP), stiamo cercando da 1. aprile 2027 o d'accordo un leader impegnato e esperto\n\nGestione operativa aggiunto AEMP\n\n100%\n\nInsieme alla gestione operativa, garantisci la fornitura di alta qualità, professionale ed economica dei nostri clienti.\nVi offriamo una posizione chiave responsabile con opzioni di design in un moderno AEMP con lago e vista.\n\nEssi:\n• Rappresentanza della gestione operativa AEMP in assenza di tutte le questioni operative, del personale e organizzative\n• Sostegno alla gestione operativa nella pianificazione del servizio e delle vacanze, guidare i dipendenti nel funzionamento di routine e la cooperazione attiva in questo\n• Monitoraggio e coordinamento dell'intero processo di elaborazione e garantire un funzionamento regolare e la fornitura tempestiva di dispositivi medici sterili ai nostri clienti\n• Garantire una conformità coerente con tutti i requisiti legali (MepV, GPA, Swissmedic, ecc.), requisiti normativi e igienici per un'alta qualità del trattamento\n• Partecipazione attiva all'ulteriore sviluppo dei dipartimenti e dei progetti associati\n• Mantenere una stretta e orientata alla soluzione collaborazione con tutti i nostri clienti e interfacce\n\nPortano con loro:\n• Formazione completa come tecnico di dispositivi medici EFZ, o qualifica minima come DGSV/SGSV Fachkunde II/III\n• Diversi anni di esperienza professionale in un AEMP/ZSVA, idealmente con esperienza di gestione\n• Conoscenza approfondita della legislazione e degli standard svizzeri nell'elaborazione di dispositivi medici (MepV, EN ISO 13485 / 17665) nonché la gestione esperta di sistemi di documentazione batch e MS Office\n• Forte consapevolezza della qualità e dell'igiene nonché metodi di lavoro strutturati e resilienti\n• Comunicante, motivante personalità con piacere nel lavoro di squadra e progettazione di processo\n• Conoscenza molto buona del tedesco in parola e scrittura (livello C1)\n\nSpital Thurgau AG si presenta:\n\nLa società di successo Spital Thurgau AG comprende gli ospedali cantonali a Frauenfeld e Münsterlingen, i servizi psichiatrici Thurgau a Münsterlingen e Weinfelden e Klink St. Katharinental per la riabilitazione e la cura a lungo termine a Diessenhofen. Operiamo anche servizi e istituti medici e amministrativi centrali. Offriamo una gamma completa di servizi e investiamo costantemente in infrastrutture di alta qualità. Offriamo ai nostri circa 4.100 dipendenti ambienti di lavoro attraenti, cooperazione interdisciplinare e opportunità di sviluppo mirate. Diventa anche parte della nostra storia di successo!\n\nPreferiamo applicazioni dirette, agenti di lavoro si prega di astenersi dal contatto.\n\n• Posizione: Ospedale cantonale Münsterlingen\n• Dipartimento: personale medico-tecnico e medico-terapeutico\n• Divisione: Spital Thurgau AG\n• Pensum: a tempo pieno\n• Occupazione: permanente\n• Data di entrata: 01.04.2027",
         "en": "To expand our medical device processing unit (AEMP) management team, we are looking from 1. April 2027 or by agreement a committed and experienced leader\n\nDeputy Operational Management AEMP\n\n100%\n\nTogether with the operational management, you ensure the high-quality, professional and economical supply of our customers.\nWe offer you a responsible key position with design options in a modern AEMP with lake and foresight.\n\nThey shall:\n• Representation of operational management AEMP in absence in all operational, personnel and organisational matters\n• Support of the operational management in service and holiday planning, lead the employees in routine operation and active cooperation in this\n• Monitoring and coordinating the entire processing process and ensuring a smooth operation as well as the timely supply of sterile medical devices to our customers\n• Ensuring consistent compliance with all legal requirements (MepV, GPA, Swissmedic, etc.), normative and hygienic requirements for a high quality of processing\n• Active participation in the further development of departments and associated projects\n• Maintain a close and solution-oriented cooperation with all our customers and interfaces\n\nThey bring with them:\n• Completed training as medical device technologist EFZ, or minimum qualification such as DGSV/SGSV Fachkunde II/III\n• Several years of professional experience in an AEMP/ZSVA, ideally with management experience\n• In-depth knowledge of Swiss legislation and standards in medical device processing (MepV, EN ISO 13485 / 17665) as well as experienced handling of batch documentation systems and MS Office\n• Strong quality and hygiene awareness as well as structured and resilient working methods\n• Communicative, motivating personality with pleasure in teamwork and process design\n• Very good knowledge of German in word and writing (level C1)\n\nSpital Thurgau AG introduces itself:\n\nThe successful company Spital Thurgau AG includes the cantonal hospitals in Frauenfeld and Münsterlingen, the psychiatric services Thurgau in Münsterlingen and Weinfelden and the Klink St. Katharinental for rehabilitation and long-term care in Diessenhofen. We also operate central medical and administrative services and institutes. We offer a comprehensive range of services and constantly invest in high-quality infrastructure. We offer our approximately 4,100 employees attractive working environments, interdisciplinary cooperation and targeted development opportunities. Become part of our success story too!\n\nWe prefer direct applications, job agents please refrain from contacting.\n\n• Location: Cantonal Hospital Münsterlingen\n• Department: Med.-technical & Med.-therapeutic staff\n• Division: Spital Thurgau AG\n• Pensum: Full-time\n• Employment: Permanent\n• Date of entry: 01.04.2027",
+        "de": "Zur Erweiterung unseres Kaderteams der Aufbereitungseinheit für Medizinprodukte (AEMP) suchen wir ab 1. April 2027 oder nach Vereinbarung eine engagierte und führungserfahrene\n\nStellvertretende Operative Leitung AEMP\n\n100%\n\nGemeinsam mit der operativen Leitung stellen Sie die hochqualitative, fachgerechte und wirtschaftliche Versorgung unserer Kunden sicher.\nEine verantwortungsvolle Schlüsselposition mit Gestaltungsoptionen in einer modernen AEMP mit See- und Weitblick bieten wir Ihnen.\n\nSie übernehmen:\n• Vertretung der operativen Leitung AEMP bei Abwesenheit in allen operativen, personellen und organisatorischen Belangen\n• Unterstützung der operativen Leitung bei der Dienst- und Ferienplanung, führen der Mitarbeitenden im Routinebetrieb und aktive Mitarbeit in diesem\n• Überwachung und Koordination des gesamten Aufbereitungsprozesses und Gewährleistung eines reibungslosen Betriebsablaufes sowie die termingerechte Versorgung unserer Kunden mit sterilen Medizinprodukten\n• Sicherstellung der konsequenten Einhaltung aller gesetzlichen (MepV, GPA, Swissmedic, etc.), normativen und hygienischen Vorgaben für eine hohe Qualität der Aufbereitung\n• Aktive Mitwirkung bei der Weiterentwicklung der Abteilungen und zugehörigen Projekte\n• Pflegen einer engen und lösungsorientierten Zusammenarbeit mit allen unseren Kunden und Schnittstellen\n\nSie bringen mit:\n• Abgeschlossene Ausbildung als Medizinproduktetechnologe/-technologin EFZ, oder Mindestqualifikation wie z. B. DGSV/SGSV Fachkunde II/III\n• Mehrjährige Berufserfahrung in einer AEMP/ZSVA, idealerweise mit Führungserfahrung\n• Fundierte Kenntnisse der Schweizer Gesetzgebung und Normen in der Medizinprodukteaufbereitung (MepV, EN ISO 13485 / 17665) sowie versierter Umgang mit Chargendokumentationssystemen und MS Office\n• Ausgeprägtes Qualitäts- und Hygienebewusstsein sowie strukturierte und belastbare Arbeitsweise\n• Kommunikative, motivierende Persönlichkeit mit Freude an Teamarbeit und Prozessgestaltung\n• Sehr gute Deutschkenntnisse in Wort und Schrift (Niveau C1)\n\nDie Spital Thurgau AG stellt sich vor:\n\nZum erfolgreichen Unternehmen Spital Thurgau AG gehören die Kantonsspitäler in Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau in Münsterlingen und Weinfelden sowie die Klink St. Katharinental für Rehabilitation und Langzeitpflege in Diessenhofen. Ebenfalls betreiben wir zentrale medizinische und administrative Dienste und Institute. Wir bieten ein umfassendes Leistungsangebot und investieren stetig in die hochwertige Infrastruktur. Unseren rund 4'100 Mitarbeitenden bieten wir attraktive Arbeitsumgebungen, interdisziplinäre Zusammenarbeit und gezielte Entwicklungsmöglichkeiten. Werden auch Sie Teil unserer Erfolgsgeschichte!\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: Med.-technisches & Med.-therapeutisches Personal\n• Bereich: Spital Thurgau AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.04.2027",
         "fr": "Pour développer notre équipe de gestion de l'unité de traitement des matériels médicaux (AEMP), nous cherchons à partir de 1. Avril 2027 ou par accord un dirigeant engagé et expérimenté\n\nGestion opérationnelle adjointe AEMP\n\n100%\n\nAvec la gestion opérationnelle, vous assurez l'approvisionnement de haute qualité, professionnel et économique de nos clients.\nNous vous offrons une position clé responsable avec des options de conception dans un AEMP moderne avec lac et prévoyance.\n\nIls:\n• Représentation de la gestion opérationnelle AEMP en absence dans toutes les questions opérationnelles, de personnel et d'organisation\n• Soutien de la gestion opérationnelle dans la planification des services et des vacances, diriger les employés dans le fonctionnement de routine et la coopération active dans ce\n• Surveiller et coordonner l'ensemble du processus de traitement et assurer un bon fonctionnement ainsi que la fourniture en temps opportun d'instruments médicaux stériles à nos clients\n• Assurer le respect cohérent de toutes les exigences légales (MepV, GPA, Swissmedic, etc.), des exigences normatives et hygiéniques pour une haute qualité de traitement\n• Participation active à la poursuite du développement des ministères et des projets associés\n• Maintenir une coopération étroite et orientée vers la solution avec tous nos clients et interfaces\n\nIls apportent avec eux:\n• Formation complétée en tant que technologue des instruments médicaux EFZ, ou qualification minimale telle que DGSV/SGSV Fachkunde II/III\n• Plusieurs années d'expérience professionnelle dans un AEMP/ZSVA, idéalement avec une expérience de gestion\n• Connaissance approfondie de la législation et des normes suisses en matière de traitement des matériels médicaux (MepV, EN ISO 13485 / 17665) ainsi que de la manipulation expérimentée des systèmes de documentation par lots et du MS Office\n• Une bonne connaissance de la qualité et de l'hygiène ainsi que des méthodes de travail structurées et résistantes\n• Personnalité communicative et motivante avec plaisir dans le travail d'équipe et la conception de processus\n• Très bonne connaissance de l'allemand en paroles et en écriture (niveau C1)\n\nSpital Thurgau AG se présente :\n\nLa société à succès Spital Thurgau AG comprend les hôpitaux cantonaux de Frauenfeld et Münsterlingen, les services psychiatriques Thurgau de Münsterlingen et Weinfelden et le Klink St. Katharinental pour la réadaptation et les soins de longue durée à Diessenhofen. Nous gérons également des services et des instituts médicaux et administratifs centraux. Nous offrons une gamme complète de services et investissons constamment dans des infrastructures de haute qualité. Nous offrons à nos quelque 4 100 employés des environnements de travail attrayants, une coopération interdisciplinaire et des possibilités de développement ciblées. Faites partie de notre histoire de réussite aussi!\n\nNous préférons les candidatures directes, les agents d'emploi s'il vous plaît ne pas contacter.\n\n• Lieu: Hôpital cantonal Münsterlingen\n• Département: Med.-technique & Med.-thérapeutique\n• Division: Spital Thurgau AG\n• Pensum: Temps plein\n• Emploi permanent\n• Date d'entrée: 01.04.2027"
       },
       "location": "Kantonsspital Münsterlingen",
@@ -15121,7 +15133,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3970/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:38.074Z",
+      "crawledAt": "2026-12-23T14:03:15.921Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -15139,11 +15151,24 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3970/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Med.-technisches & Med.-therapeutisches Personal",
       "contractDuration": "permanent",
+      "firstSeenAt": "2026-12-22T23:34:38.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ],
+        "en": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ],
+        "fr": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stellvertretende-operative-leitung-aemp-stgag-ch"
+      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -15159,34 +15184,33 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:38.074Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:34:38.074Z"
+      "validThrough": "2027-03-22T14:03:15.921Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-thurgau-715b9a590447",
-      "slug": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
+      "slug": "infermiere-qualificato-hf-fh-a-lungo-termine-spital-thurgau-stgag-diessenhofen",
       "slugByLocale": {
+        "it": "infermiere-qualificato-hf-fh-a-lungo-termine-spital-thurgau-stgag-diessenhofen",
+        "en": "qualified-nurse-hf-fh-long-term-spital-thurgau-stgag-diessenhofen",
         "de": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
-        "it": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
-        "en": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
-        "fr": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        "fr": "infirmiere-qualifiee-hf-fh-long-terme-spital-thurgau-stgag-diessenhofen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
       "companyDomain": "stgag.ch",
       "title": "Diplomierte Pflegefachperson HF/FH Langzeit",
       "titleByLocale": {
-        "de": "Diplomierte Pflegefachperson HF/FH Langzeit",
         "it": "Infermiere qualificato HF/FH a lungo termine",
         "en": "Qualified nurse HF/FH Long-term",
+        "de": "Diplomierte Pflegefachperson HF/FH Langzeit",
         "fr": "Infirmière qualifiée HF/FH Long terme"
       },
       "description": "Infolge einer Neuorientierung einer Mitarbeiterin suchen wir per 1. März 2027 eine ebenso empathische, aufgestellte und interessierte Nachfolge, nämlich Dich, als\n\nDiplomierte Pflegefachperson HF/FH Langzeit\n\n80 - 100%\n\nDu kannst an einem idyllischen Ort, in modernen Räumen mit sehr guten Rahmenbedingungen wirksam sein.\n\nDu übernimmst\n• Du bist als Berzugsperson verantwortlich für die professionelle (Bezugs-) Pflege und Betreuung unserer Bewohner/-innen, insbesondere für die zielorientierte Planung, Durchführung und Evaluation aller Schritte entlang des Pflegeprozesses\n• Du unterstützt das Wohlbefinden der Bewohner/-innen und gestaltest den Heimalltag aktiv mit\n• Du dokumentierst in der elektronischen Patientenakte, der Leistungserfassung und im RAI\n• Du unterstützt mit deiner Persönlichkeit, deiner Fachkompetenz, deinem offenen Kommunikationsstil, deinem wertschätzenden Umgang mit Allen, das positive Arbeits- und Wohnklima\n\nDu bringst mit\n• Wir wünschen uns eine gute Ausbildung, am liebsten schon Erfahrung im Umgang mit betagten Menschen, deine Ruhe und Gelassenheit, deinen kritischen Blick auf die Arbeitsumgebung, deinem Wunsch etwas zu bewegen, deine Freude am Beruf, deine natürliche Art, wie du in Beziehung mit den Bewohnenden und den Angehörigen trittst, die gewinnende Art und Weise, wie du dabei kommunizierst.\n\nDie Klinik St. Katharinental stellt sich vor\n\nDie Klinik St. Katharinental in Diessenhofen ist ein Unternehmen der Spital Thurgau AG mit insgesamt 132 Betten. In historischer Umgebung des ehemaligen Klosters bieten wir die Bereiche muskuloskelettale, internistische, onkologische und geriatrische Rehabilitation, Akutrheumatologie sowie Langzeitpflege an. Jährlich betreuen wir rund 1’700 stationäre Rehabilitationspatienten und erbringen ein umfangreiches ambulantes Angebot. Neben der einmaligen Lage direkt am Rhein warten eine wertschätzende Kultur, multiprofessionelle Zusammenarbeit, umfangreiche Aus- und Weiterbildungsmöglichkeiten sowie attraktive Lohn- und Sozialleistungen. Als Mitarbeitende der Klinik St. Katharinental profitieren wir von den Benefits der Spital Thurgau AG.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Klinik St. Katharinental, Diessenhofen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Klinik St. Katharinental\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.03.2027",
       "descriptionByLocale": {
-        "de": "Infolge einer Neuorientierung einer Mitarbeiterin suchen wir per 1. März 2027 eine ebenso empathische, aufgestellte und interessierte Nachfolge, nämlich Dich, als\n\nDiplomierte Pflegefachperson HF/FH Langzeit\n\n80 - 100%\n\nDu kannst an einem idyllischen Ort, in modernen Räumen mit sehr guten Rahmenbedingungen wirksam sein.\n\nDu übernimmst\n• Du bist als Berzugsperson verantwortlich für die professionelle (Bezugs-) Pflege und Betreuung unserer Bewohner/-innen, insbesondere für die zielorientierte Planung, Durchführung und Evaluation aller Schritte entlang des Pflegeprozesses\n• Du unterstützt das Wohlbefinden der Bewohner/-innen und gestaltest den Heimalltag aktiv mit\n• Du dokumentierst in der elektronischen Patientenakte, der Leistungserfassung und im RAI\n• Du unterstützt mit deiner Persönlichkeit, deiner Fachkompetenz, deinem offenen Kommunikationsstil, deinem wertschätzenden Umgang mit Allen, das positive Arbeits- und Wohnklima\n\nDu bringst mit\n• Wir wünschen uns eine gute Ausbildung, am liebsten schon Erfahrung im Umgang mit betagten Menschen, deine Ruhe und Gelassenheit, deinen kritischen Blick auf die Arbeitsumgebung, deinem Wunsch etwas zu bewegen, deine Freude am Beruf, deine natürliche Art, wie du in Beziehung mit den Bewohnenden und den Angehörigen trittst, die gewinnende Art und Weise, wie du dabei kommunizierst.\n\nDie Klinik St. Katharinental stellt sich vor\n\nDie Klinik St. Katharinental in Diessenhofen ist ein Unternehmen der Spital Thurgau AG mit insgesamt 132 Betten. In historischer Umgebung des ehemaligen Klosters bieten wir die Bereiche muskuloskelettale, internistische, onkologische und geriatrische Rehabilitation, Akutrheumatologie sowie Langzeitpflege an. Jährlich betreuen wir rund 1’700 stationäre Rehabilitationspatienten und erbringen ein umfangreiches ambulantes Angebot. Neben der einmaligen Lage direkt am Rhein warten eine wertschätzende Kultur, multiprofessionelle Zusammenarbeit, umfangreiche Aus- und Weiterbildungsmöglichkeiten sowie attraktive Lohn- und Sozialleistungen. Als Mitarbeitende der Klinik St. Katharinental profitieren wir von den Benefits der Spital Thurgau AG.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Klinik St. Katharinental, Diessenhofen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Klinik St. Katharinental\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.03.2027",
         "it": "Come risultato di un riorientamento di un dipendente, stiamo cercando 1. Marzo 2027 un successore altrettanto empatico, stabilito e interessato, vale a dire voi, come\n\nInfermiere qualificato HF/FH a lungo termine\n\n80 - 100%\n\nSi può essere efficaci in un luogo idilliaco, in spazi moderni con ottime condizioni.\n\nPrendilo.\n• Come persona di riferimento, sei responsabile per la cura e il supporto professionale (riferimento) dei nostri residenti, in particolare per la pianificazione, l'attuazione e la valutazione orientati agli obiettivi di tutti i passaggi lungo il processo di cura.\n• Sosteni il benessere dei residenti e forma attivamente la vita di tutti i giorni\n• Documenti nel file del paziente elettronico, nella registrazione delle prestazioni e nella RAI\n• Tu supporti con la tua personalità, la tua esperienza, il tuo stile di comunicazione aperto, il tuo trattamento apprezzativo di tutti, il clima di lavoro e di vita positivo\n\nPorta con te\n• Vogliamo una buona educazione, preferibilmente già esperienza nel trattare con gli anziani, la vostra pace e serenità, la vostra visione critica dell'ambiente di lavoro, il vostro desiderio di fare la differenza, il vostro piacere nella professione, il vostro modo naturale di riferire ai residenti e ai parenti, il modo vincente in cui comunicate.\n\nClinica St. Katharinental si presenta\n\nKlinik St. Katharinental a Diessenhofen è una società di Spital Thurgau AG con un totale di 132 posti letto. Nei dintorni storici dell'ex monastero offriamo le aree di riabilitazione muscoloscheletrica, internistica, oncologica e geriatrica, reumatologia acuta e cura a lungo termine. Ogni anno, ci occupiamo di circa 1.700 pazienti riabilitativi apatici e forniamo un ampio servizio ambulatoriale. Oltre alla posizione unica direttamente sul Reno, c'è una cultura apprezzativa, la cooperazione multiprofessionale, ampie opportunità di formazione e interessanti vantaggi salariali e sociali. Come dipendente di Klinik St. Katharinental, beneficiamo dei benefici di Spital Thurgau AG.\n\nPreferiamo applicazioni dirette, agenti di lavoro si prega di astenersi dal contatto.\n\n• Ubicazione: Klinik St. Katharinental, Diessenhofen\n• Dipartimento: Cura (compresa l'ostetrica)\n• Area: Clinica St. Katharinental\n• Pensum: a tempo pieno\n• Occupazione: permanente\n• Data di entrata: 01.03.2027",
         "en": "As a result of a reorientation of an employee, we are looking for 1. March 2027 an equally empathetic, established and interested successor, namely you, as\n\nQualified nurse HF/FH Long-term\n\n80 - 100%\n\nYou can be effective in an idyllic place, in modern spaces with very good conditions.\n\nYou take over\n• As a reference person, you are responsible for the professional (reference) care and support of our residents, in particular for the goal-oriented planning, implementation and evaluation of all steps along the care process.\n• You support the well-being of the residents and actively shape the everyday home life\n• You document in the electronic patient file, the performance recording and in the RAI\n• You support with your personality, your expertise, your open communication style, your appreciative treatment of everyone, the positive working and living climate\n\nYou bring with you\n• We want a good education, preferably already experience in dealing with elderly people, your peace and serenity, your critical view of the working environment, your desire to make a difference, your pleasure in the profession, your natural way of relating to the residents and relatives, the winning way in which you communicate.\n\nClinic St. Katharinental introduces itself\n\nKlinik St. Katharinental in Diessenhofen is a company of Spital Thurgau AG with a total of 132 beds. In the historical surroundings of the former monastery we offer the areas of musculoskeletal, internistic, oncological and geriatric rehabilitation, acute rheumatology and long-term care. Every year, we look after around 1,700 inpatient rehabilitation patients and provide an extensive outpatient service. In addition to the unique location directly on the Rhine, there is an appreciative culture, multi-professional cooperation, extensive training opportunities and attractive wage and social benefits. As an employee of Klinik St. Katharinental, we benefit from the benefits of Spital Thurgau AG.\n\nWe prefer direct applications, job agents please refrain from contacting.\n\n• Location: Klinik St. Katharinental, Diessenhofen\n• Department: Care (including midwife)\n• Area: Clinic St. Katharinental\n• Pensum: Full-time\n• Employment: Permanent\n• Date of entry: 01.03.2027",
+        "de": "Infolge einer Neuorientierung einer Mitarbeiterin suchen wir per 1. März 2027 eine ebenso empathische, aufgestellte und interessierte Nachfolge, nämlich Dich, als\n\nDiplomierte Pflegefachperson HF/FH Langzeit\n\n80 - 100%\n\nDu kannst an einem idyllischen Ort, in modernen Räumen mit sehr guten Rahmenbedingungen wirksam sein.\n\nDu übernimmst\n• Du bist als Berzugsperson verantwortlich für die professionelle (Bezugs-) Pflege und Betreuung unserer Bewohner/-innen, insbesondere für die zielorientierte Planung, Durchführung und Evaluation aller Schritte entlang des Pflegeprozesses\n• Du unterstützt das Wohlbefinden der Bewohner/-innen und gestaltest den Heimalltag aktiv mit\n• Du dokumentierst in der elektronischen Patientenakte, der Leistungserfassung und im RAI\n• Du unterstützt mit deiner Persönlichkeit, deiner Fachkompetenz, deinem offenen Kommunikationsstil, deinem wertschätzenden Umgang mit Allen, das positive Arbeits- und Wohnklima\n\nDu bringst mit\n• Wir wünschen uns eine gute Ausbildung, am liebsten schon Erfahrung im Umgang mit betagten Menschen, deine Ruhe und Gelassenheit, deinen kritischen Blick auf die Arbeitsumgebung, deinem Wunsch etwas zu bewegen, deine Freude am Beruf, deine natürliche Art, wie du in Beziehung mit den Bewohnenden und den Angehörigen trittst, die gewinnende Art und Weise, wie du dabei kommunizierst.\n\nDie Klinik St. Katharinental stellt sich vor\n\nDie Klinik St. Katharinental in Diessenhofen ist ein Unternehmen der Spital Thurgau AG mit insgesamt 132 Betten. In historischer Umgebung des ehemaligen Klosters bieten wir die Bereiche muskuloskelettale, internistische, onkologische und geriatrische Rehabilitation, Akutrheumatologie sowie Langzeitpflege an. Jährlich betreuen wir rund 1’700 stationäre Rehabilitationspatienten und erbringen ein umfangreiches ambulantes Angebot. Neben der einmaligen Lage direkt am Rhein warten eine wertschätzende Kultur, multiprofessionelle Zusammenarbeit, umfangreiche Aus- und Weiterbildungsmöglichkeiten sowie attraktive Lohn- und Sozialleistungen. Als Mitarbeitende der Klinik St. Katharinental profitieren wir von den Benefits der Spital Thurgau AG.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Klinik St. Katharinental, Diessenhofen\n• Abteilung: Pflege (inkl. Hebamme)\n• Bereich: Klinik St. Katharinental\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.03.2027",
         "fr": "À la suite d'une réorientation d'un employé, nous cherchons 1. Mars 2027 un successeur tout aussi empathique, établi et intéressé, à savoir vous, comme\n\nInfirmière qualifiée HF/FH Long terme\n\n80 - 100%\n\nVous pouvez être efficace dans un endroit idyllique, dans des espaces modernes avec de très bonnes conditions.\n\nTu prends le relais\n• En tant que personne de référence, vous êtes responsable des soins et du soutien professionnels (de référence) de nos résidents, en particulier de la planification, de la mise en oeuvre et de l'évaluation de toutes les étapes du processus de soins.\n• Vous soutenez le bien-être des résidents et façonnez activement la vie familiale quotidienne\n• Vous documentez dans le dossier de patient électronique, l'enregistrement des performances et dans la RAI\n• Vous soutenez avec votre personnalité, votre expertise, votre style de communication ouvert, votre traitement reconnaissant à tous, le travail positif et le climat de vie\n\nTu amènes avec toi\n• Nous voulons une bonne éducation, de préférence déjà l'expérience avec les personnes âgées, votre paix et la sérénité, votre vision critique de l'environnement de travail, votre désir de faire une différence, votre plaisir dans la profession, votre façon naturelle de relation avec les résidents et les parents, la manière gagnante de communiquer.\n\nClinique St. Katharinental se présente\n\nKlinik St. Katharinental à Diessenhofen est une société de Spital Thurgau AG avec un total de 132 lits. Dans le cadre historique de l'ancien monastère, nous offrons les zones de rééducation musculo-squelettique, interniste, oncologique et gériatrique, de rhumatologie aiguë et de soins de longue durée. Chaque année, nous nous occupons d'environ 1 700 patients hospitalisés en réadaptation et offrons un vaste service ambulatoire. En plus de l'emplacement unique directement sur le Rhin, il existe une culture appréciatrice, une coopération multiprofessionnelle, de vastes possibilités de formation et des avantages sociaux et salariaux attrayants. En tant qu'employé de Klinik St. Katharinental, nous bénéficions des avantages de Spital Thurgau AG.\n\nNous préférons les candidatures directes, les agents d'emploi s'il vous plaît ne pas contacter.\n\n• Lieu: Klinik St. Katharinental, Diessenhofen\n• Département: Soins (y compris la sage-femme)\n• Région: Clinique St. Katharinental\n• Pensum: Temps plein\n• Emploi permanent\n• Date d'entrée: 01.03.2027"
       },
       "location": "Diessenhofen",
@@ -15194,7 +15218,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3967/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:37.349Z",
+      "crawledAt": "2026-12-23T14:03:15.638Z",
       "addressLocality": "Diessenhofen",
       "addressRegion": "TG",
       "postalCode": "8253",
@@ -15212,11 +15236,24 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3967/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Pflege (inkl. Hebamme)",
       "contractDuration": "permanent",
+      "firstSeenAt": "2026-12-22T23:34:37.349Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+      ],
       "salaryMin": 81500,
       "salaryMax": 114000,
       "salarySource": "estimated",
@@ -15232,9 +15269,8 @@
       },
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:37.349Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:34:37.349Z"
+      "validThrough": "2027-03-22T14:03:15.638Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-thurgau-0545fb9c58f1",
@@ -15267,7 +15303,7 @@
       "url": "https://rekrutierung.stgag.ch/Vacancies/3632/Description/1?lang=ger",
       "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:34:36.582Z",
+      "crawledAt": "2026-12-23T14:03:15.361Z",
       "addressLocality": "Kantonsspital Münsterlingen",
       "addressRegion": "TG",
       "postalCode": "8596",
@@ -15285,12 +15321,9 @@
       "postingDateSource": "reported",
       "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3632/Application/CheckLogin/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "Übriges akademisches Personal",
       "contractDuration": "permanent",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "spitalapotheker-in-fph-spitalpharmazie-fph-klinische-pharmazie-stgag-ch"
@@ -15320,7 +15353,7 @@
       },
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:34:36.582Z",
+      "validThrough": "2027-03-22T14:03:15.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15507,6 +15540,88 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-22T23:36:35.039Z"
+    },
+    {
+      "id": "spital-thurgau-6a5f8548315b",
+      "slug": "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
+      "slugByLocale": {
+        "de": "hr-fachfrau-mann-stgag-ch",
+        "it": "risorse-umane-fachfrau-mann-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "hr-fachfrau-mann-stgag-ch",
+        "fr": "hr-fachfrau-mann-stgag-ch"
+      },
+      "company": "Spital Thurgau (STGAG)",
+      "companyKey": "spital-thurgau",
+      "companyDomain": "stgag.ch",
+      "title": "HR Fachfrau/-mann",
+      "titleByLocale": {
+        "de": "HR Fachfrau/-mann",
+        "it": "Risorse Umane Fachfrau/-mann",
+        "en": "HR Fachfrau/-mann",
+        "fr": "Ressources Humaines Fachfrau/-mann"
+      },
+      "description": "Für unser HR Service Center Team suchen wir per sofort oder nach Vereinbarung eine/n\n\nHR Fachfrau/-mann\n\n100%\n\nSie übernehmen\n• Personaladministration entlang des gesamten Mitarbeitenden-Lebenszyklus für den eigenen Zuständigkeitsbereich\n• Beratung und Unterstützung von Mitarbeitenden und Führungskräften personaladministrativen Fragestellungen\n• Administrative Unterstützung im Rekrutierungs- und Onboardingprozess\n• Mitarbeit bei der Weiterentwicklung und Digitalisierung der HR-Prozesse und Dienstleistungen des HR Service Centers\n\nSie bringen mit\n• Kaufmännische Grundausbildung mit Eidg. Fachausweis HR-Fachfrau/-mann oder gleichwertige Ausbildung\n• Mehrjährige Praxiserfahrung in einer vergleichbaren Position, von Vorteil im Gesundheitswesen\n• Hohe IT-Affinität sowie ausgeprägtes Prozess- und Qualitätsbewusstsein\n• Hohe Dienstleitungs- und Kundenorientierung sowie ausgeprägte Kommunikations- und Teamfähigkeit\n\nDie thurmed AG stellt sich vor\n\nDie thurmed AG erbringt Leistungen im Gesundheitswesen des Kantons Thurgau und der angrenzenden Regionen. Sie betreibt die Spital Thurgau AG, zu der unter anderem die Kantonsspitäler Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau, die Klinik St. Katharinental sowie weitere Gesellschaften, welche Leistungen in und für das Gesundheitswesen erbringen, gehören.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: HR\n• Bereich: thurmed AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
+      "descriptionByLocale": {
+        "de": "Für unser HR Service Center Team suchen wir per sofort oder nach Vereinbarung eine/n\n\nHR Fachfrau/-mann\n\n100%\n\nSie übernehmen\n• Personaladministration entlang des gesamten Mitarbeitenden-Lebenszyklus für den eigenen Zuständigkeitsbereich\n• Beratung und Unterstützung von Mitarbeitenden und Führungskräften personaladministrativen Fragestellungen\n• Administrative Unterstützung im Rekrutierungs- und Onboardingprozess\n• Mitarbeit bei der Weiterentwicklung und Digitalisierung der HR-Prozesse und Dienstleistungen des HR Service Centers\n\nSie bringen mit\n• Kaufmännische Grundausbildung mit Eidg. Fachausweis HR-Fachfrau/-mann oder gleichwertige Ausbildung\n• Mehrjährige Praxiserfahrung in einer vergleichbaren Position, von Vorteil im Gesundheitswesen\n• Hohe IT-Affinität sowie ausgeprägtes Prozess- und Qualitätsbewusstsein\n• Hohe Dienstleitungs- und Kundenorientierung sowie ausgeprägte Kommunikations- und Teamfähigkeit\n\nDie thurmed AG stellt sich vor\n\nDie thurmed AG erbringt Leistungen im Gesundheitswesen des Kantons Thurgau und der angrenzenden Regionen. Sie betreibt die Spital Thurgau AG, zu der unter anderem die Kantonsspitäler Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau, die Klinik St. Katharinental sowie weitere Gesellschaften, welche Leistungen in und für das Gesundheitswesen erbringen, gehören.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: HR\n• Bereich: thurmed AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
+        "it": "Für unser HR Service Center Team suchen wir per sofort oder nach Vereinbarung eine/n\n\nHR Fachfrau/-mann\n\n100%\n\nSie übernehmen\n• Personaladministration entlang des gesamten Mitarbeitenden-Lebenszyklus für den eigenen Zuständigkeitsbereich\n• Beratung und Unterstützung von Mitarbeitenden und Führungskräften personaladministrativen Fragestellungen\n• Administrative Unterstützung im Rekrutierungs- und Onboardingprozess\n• Mitarbeit bei der Weiterentwicklung und Digitalisierung der HR-Prozesse und Dienstleistungen des HR Service Centers\n\nSie bringen mit\n• Kaufmännische Grundausbildung mit Eidg. Fachausweis HR-Fachfrau/-mann oder gleichwertige Ausbildung\n• Mehrjährige Praxiserfahrung in einer vergleichbaren Position, von Vorteil im Gesundheitswesen\n• Hohe IT-Affinität sowie ausgeprägtes Prozess- und Qualitätsbewusstsein\n• Hohe Dienstleitungs- und Kundenorientierung sowie ausgeprägte Kommunikations- und Teamfähigkeit\n\nDie thurmed AG stellt sich vor\n\nDie thurmed AG erbringt Leistungen im Gesundheitswesen des Kantons Thurgau und der angrenzenden Regionen. Sie betreibt die Spital Thurgau AG, zu der unter anderem die Kantonsspitäler Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau, die Klinik St. Katharinental sowie weitere Gesellschaften, welche Leistungen in und für das Gesundheitswesen erbringen, gehören.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: HR\n• Bereich: thurmed AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
+        "en": "Für unser HR Service Center Team suchen wir per sofort oder nach Vereinbarung eine/n\n\nHR Fachfrau/-mann\n\n100%\n\nSie übernehmen\n• Personaladministration entlang des gesamten Mitarbeitenden-Lebenszyklus für den eigenen Zuständigkeitsbereich\n• Beratung und Unterstützung von Mitarbeitenden und Führungskräften personaladministrativen Fragestellungen\n• Administrative Unterstützung im Rekrutierungs- und Onboardingprozess\n• Mitarbeit bei der Weiterentwicklung und Digitalisierung der HR-Prozesse und Dienstleistungen des HR Service Centers\n\nSie bringen mit\n• Kaufmännische Grundausbildung mit Eidg. Fachausweis HR-Fachfrau/-mann oder gleichwertige Ausbildung\n• Mehrjährige Praxiserfahrung in einer vergleichbaren Position, von Vorteil im Gesundheitswesen\n• Hohe IT-Affinität sowie ausgeprägtes Prozess- und Qualitätsbewusstsein\n• Hohe Dienstleitungs- und Kundenorientierung sowie ausgeprägte Kommunikations- und Teamfähigkeit\n\nDie thurmed AG stellt sich vor\n\nDie thurmed AG erbringt Leistungen im Gesundheitswesen des Kantons Thurgau und der angrenzenden Regionen. Sie betreibt die Spital Thurgau AG, zu der unter anderem die Kantonsspitäler Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau, die Klinik St. Katharinental sowie weitere Gesellschaften, welche Leistungen in und für das Gesundheitswesen erbringen, gehören.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: HR\n• Bereich: thurmed AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027",
+        "fr": "Für unser HR Service Center Team suchen wir per sofort oder nach Vereinbarung eine/n\n\nHR Fachfrau/-mann\n\n100%\n\nSie übernehmen\n• Personaladministration entlang des gesamten Mitarbeitenden-Lebenszyklus für den eigenen Zuständigkeitsbereich\n• Beratung und Unterstützung von Mitarbeitenden und Führungskräften personaladministrativen Fragestellungen\n• Administrative Unterstützung im Rekrutierungs- und Onboardingprozess\n• Mitarbeit bei der Weiterentwicklung und Digitalisierung der HR-Prozesse und Dienstleistungen des HR Service Centers\n\nSie bringen mit\n• Kaufmännische Grundausbildung mit Eidg. Fachausweis HR-Fachfrau/-mann oder gleichwertige Ausbildung\n• Mehrjährige Praxiserfahrung in einer vergleichbaren Position, von Vorteil im Gesundheitswesen\n• Hohe IT-Affinität sowie ausgeprägtes Prozess- und Qualitätsbewusstsein\n• Hohe Dienstleitungs- und Kundenorientierung sowie ausgeprägte Kommunikations- und Teamfähigkeit\n\nDie thurmed AG stellt sich vor\n\nDie thurmed AG erbringt Leistungen im Gesundheitswesen des Kantons Thurgau und der angrenzenden Regionen. Sie betreibt die Spital Thurgau AG, zu der unter anderem die Kantonsspitäler Frauenfeld und Münsterlingen, die Psychiatrischen Dienste Thurgau, die Klinik St. Katharinental sowie weitere Gesellschaften, welche Leistungen in und für das Gesundheitswesen erbringen, gehören.\n\nWir bevorzugen Direktbewerbungen, Stellenvermittler verzichten bitte auf eine Kontaktaufnahme.\n\n• Standort: Kantonsspital Münsterlingen\n• Abteilung: HR\n• Bereich: thurmed AG\n• Pensum: Vollzeit\n• Anstellungsverhältnis: Unbefristet\n• Eintrittsdatum: 01.01.2027"
+      },
+      "location": "Kantonsspital Münsterlingen",
+      "canton": "TG",
+      "url": "https://rekrutierung.stgag.ch/Vacancies/3974/Description/1?lang=ger",
+      "source": "STGAG Dedicated Parser (embedded JSON @ stgag.ch/jobs/)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T14:03:15.089Z",
+      "addressLocality": "Kantonsspital Münsterlingen",
+      "addressRegion": "TG",
+      "postalCode": "8596",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Risorse Umane",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://rekrutierung.stgag.ch/Vacancies/3974/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "department": "HR",
+      "contractDuration": "permanent",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-fachfrau-mann-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hr-fachfrau-mann-stgag-ch"
+      ],
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Kantonsspital Münsterlingen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T14:03:15.089Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T14:03:15.089Z"
     }
   ]
 }

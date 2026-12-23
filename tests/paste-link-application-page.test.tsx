@@ -4,14 +4,14 @@
  * and the check restarts by itself once the candidate is signed in (also after a redirect, i.e. a new mount).
  */
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 const { previewMock, checkoutMock, trackMock } = vi.hoisted(() => ({ previewMock: vi.fn(), checkoutMock: vi.fn(), trackMock: vi.fn() }));
 
 vi.mock('@/services/firebase', () => ({ getPublicConfigValue: vi.fn(async () => 'on') }));
 vi.mock('@/services/i18n', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: (key: string, params?: { price?: string }) => (params?.price ? `${key} ${params.price}` : key) }),
   useLocale: () => ['it', () => {}],
 }));
 vi.mock('@/services/lazyRetry', () => ({ lazyRetry: (load: () => Promise<any>) => React.lazy(load) }));
@@ -22,12 +22,12 @@ vi.mock('@/services/assistedApplicationCheckout', () => ({
   isAssistedPaymentStartedResponse: () => false,
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 399,
   trackAssistedApplicationEvent: trackMock,
 }));
 vi.mock('@/components/community/preloadSumUpPaymentWidget', () => ({ preloadSumUpPaymentWidget: vi.fn() }));
 vi.mock('@/components/community/AssistedApplicationLegalLinks', () => ({ AssistedApplicationLegalLinks: () => null }));
-vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({ default: (props: any) => <div data-testid="card-panel" data-checkout={props.checkoutId || ''} /> }));
+vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({ default: (props: any) => <div data-testid="card-panel" data-checkout={props.checkoutId || ''} data-amount={props.amountCents ?? ''} /> }));
 vi.mock('@/components/community/AssistedApplicationUpload', () => ({ default: () => <div data-testid="upload" /> }));
 
 import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
@@ -87,8 +87,11 @@ describe('PasteLinkApplicationPage: the link form and explainer', () => {
   });
 
   it('renders a localized video with a poster, native controls and captions', async () => {
-    const italianVideo = PASTE_LINK_EXPLAINER_VIDEOS.it;
-    if (!italianVideo) throw new Error('Missing Italian explainer in the published video map');
+    const published = PASTE_LINK_EXPLAINER_VIDEOS.it;
+    if (!published) throw new Error('Missing Italian explainer in the published video map');
+    const italianVideo = { ...published, priceEurCents: 399 };
+    PASTE_LINK_EXPLAINER_VIDEOS.it = italianVideo;
+    onTestFinished(() => { PASTE_LINK_EXPLAINER_VIDEOS.it = published; });
     const { container } = render(<PasteLinkApplicationPage />);
     await screen.findByTestId('paste-link-input');
 
@@ -104,6 +107,34 @@ describe('PasteLinkApplicationPage: the link form and explainer', () => {
     expect(captions?.getAttribute('src')).toBe(italianVideo.captions);
     expect(captions?.getAttribute('srclang')).toBe('it');
     expect(screen.getByRole('button', { name: 'jobBoard.pasteLink.playVideo' })).toBeTruthy();
+  });
+});
+
+describe('PasteLinkApplicationPage: the price on screen', () => {
+  const amountOf = (text: string | null) => (text || '').replace(/\s/g, ' ');
+
+  it('hides an explainer whose narration says another price', async () => {
+    const published = PASTE_LINK_EXPLAINER_VIDEOS.it!;
+    PASTE_LINK_EXPLAINER_VIDEOS.it = { ...published, priceEurCents: 299 };
+    onTestFinished(() => { PASTE_LINK_EXPLAINER_VIDEOS.it = published; });
+    const { container } = render(<PasteLinkApplicationPage />);
+    await screen.findByTestId('paste-link-input');
+    expect(container.querySelector('video')).toBeNull();
+    expect(amountOf(container.textContent)).toContain('jobBoard.pasteLink.lede 3,99 €');
+  });
+
+  it.each([
+    ['the amount the server answered', { amountCents: 299 }, 299, '2,99 €'],
+    ['today’s price when an older server names none', {}, 399, '3,99 €'],
+  ])('shows %s on the open order, and measures it', async (_label, answer, cents, shown) => {
+    previewMock.mockResolvedValue(accepted);
+    checkoutMock.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1', ...answer });
+    savePendingPasteLink(LINK);
+    render(<PasteLinkApplicationPage authUser={user} />);
+    await settle();
+    expect((await screen.findByTestId('card-panel')).getAttribute('data-amount')).toBe(String(cents));
+    expect(amountOf(screen.getByTestId('paste-link-today').textContent)).toContain(shown);
+    expect(trackMock).toHaveBeenCalledWith('checkout_started', expect.objectContaining({ price_eur_cents: cents }));
   });
 });
 

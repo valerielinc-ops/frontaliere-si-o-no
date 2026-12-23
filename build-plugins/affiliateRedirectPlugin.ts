@@ -32,7 +32,7 @@ import {
  GTAG_LOADER_SNIPPET,
  META_PIXEL_BASE_CODE,
  TELEMETRY_SANITIZER_JS,
- PARTNERIZE_TAG_SNIPPET,
+ THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
  POSTHOG_SNIPPET,
  SEO_STATIC_CSS_LINK,
 } from './constants';
@@ -126,7 +126,7 @@ if(document.readyState!=='loading')patch();else document.addEventListener('DOMCo
  ${CF_BEACON_SNIPPET}
  ${POSTHOG_SNIPPET}
  ${ADSENSE_SNIPPET}
- ${PARTNERIZE_TAG_SNIPPET}
+ ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}
  <script>(function(){
 var u=${JSON.stringify(targetUrl)};
 ${pubrefRewriteJs}var redirected=false;
