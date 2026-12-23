@@ -102,6 +102,12 @@ scripts/lib/offensive-term-guard.mjs
 # model meta-response detector (refusals, requests for the input); it has no
 # imports of its own and is `identical` in nanako's loop-sync manifest.
 scripts/lib/ai-meta-response.mjs
+# Added 2026-12-23: build-plugins/shared/titleSuffix.ts, `identical` in the
+# corpus at host/shared/titleSuffix.ts, imports dedupeAdjacentTitleWords and
+# stripReferenceCodes from this module, which has no imports of its own. The
+# corpus needs it at scripts/lib/job-title-identity.mjs, next to host/, not only
+# under generator/: whoever aligns titleSuffix.ts there carries both files.
+scripts/lib/job-title-identity.mjs
 scripts/lib/prospector/entities.mjs
 scripts/lib/haversine.mjs
 scripts/lib/html-attr.mjs

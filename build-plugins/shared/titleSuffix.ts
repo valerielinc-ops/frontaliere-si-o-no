@@ -24,6 +24,7 @@
  *      to preserve) must call {@link truncateHeadline} explicitly.
  */
 
+import { dedupeAdjacentTitleWords, stripReferenceCodes } from '../../scripts/lib/job-title-identity.mjs';
 import { truncateCodeUnits } from './safeTruncate';
 import {
   TRAILING_STOPWORDS,
@@ -637,35 +638,370 @@ export const JOB_TITLE_CITY_CONNECTOR: Record<string, string> = {
   fr: 'à',
 };
 
+const LEGAL_FORM_TAIL = /[,\s]+(?:S\.?A\.?|SAGL|Sagl|S\u00c0RL|S\u00e0rl|Sarl|AG|GmbH|KG|Ltd\.?|LLC|Inc\.?)$/;
+
+/**
+ * The name people use for an employer, for titles that cannot hold the full
+ * one: the leading acronym («LIS – Lugano Istituti Sociali» → «LIS»), otherwise
+ * the name without brackets and legal form («Swisscom (Schweiz) AG» → «Swisscom»).
+ */
+export function shortEmployerName(company: string): string {
+  const name = String(company || '').replace(/\s+/g, ' ').trim();
+  const acronym = /^(\p{Lu}[\p{Lu}\d&]{1,7}) [–—-] \S/u.exec(name)?.[1];
+  if (acronym) return acronym;
+  const bare = name.replace(/\s*\([^()]*\)/g, '').replace(LEGAL_FORM_TAIL, '').trim();
+  return bare.length >= 2 ? bare : name;
+}
+
+const plainWords = (text: string): string[] => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/** Does `text` already name the employer, whatever the case, accents, spaces or legal form: «Physioswiss» for «Physio Swiss»? */
+export function namesEmployer(text: string, company: string): boolean {
+  const words = plainWords(text);
+  return [company, shortEmployerName(company)].some((name) => {
+    const wanted = plainWords(name).join('');
+    return wanted !== '' && words.some((_, start) => {
+      let joined = '';
+      for (let end = start; end < words.length && joined.length < wanted.length; end += 1) joined += words[end];
+      return joined === wanted;
+    });
+  });
+}
+
+/** Words that announce a number, a date or a role: without it they say something else («fino a Zofingen»). */
+const AWAITS_MORE = new Set([
+  'as', 'oppure', 'incluso', 'inclusa', 'inklusive', 'including', 'incluant', 'dipl', 'presso', 'vicino', 'près', 'near', 'nahe',
+  'tant', 'tempo', 'resp', 'specializing', 'region', 'regione', 'région', 'e/o', 'and/or', 'und/oder', 'et/ou',
+  "un'ottima", "un'interessante", 'fino', 'circa', 'ca', 'max', 'min', 'entro', 'partire', 'decorrere', 'ogni',
+  'bis', 'ab', 'am', 'etwa', 'rund', 'inkl', 'bzw', 'sowie',
+  'until', 'up', 'about', 'approx', 'starting', 'incl',
+  'jusqu', 'environ', 'env', 'dès', 'partir', 'compter',
+]);
+
+/** These close a title as they are: «Data & AI», «ETA SA», «Sekundarstufe I», «BIEL REGION», «Neuchâtel region». */
+const CLOSES_A_TITLE = /^(?:AI|SA|AG|I|REGION|region)$/;
+/** Two letters that are always a connector when a title ends on them. */
+const CONNECTOR_IN_CAPITALS = /^(?:OR|OU|OF|ET|IM|ZU)$/;
+
+/**
+ * A word a title cannot end on, in capitals too: «DEI PROCESSI PER». Up to two
+ * capital letters may be a name («Kat. C und E», «Payroll DE», «MO + DI»), so
+ * they count only after a word in capitals or, one letter, after a dash or «60%».
+ */
+function leavesOpen(word: string, previous = ''): boolean {
+  const bare = word.replace(/[.,:;]+$/, '');
+  if (CLOSES_A_TITLE.test(bare)) return false;
+  if (/^[A-Z]+$/.test(bare)) {
+    if (bare.length <= 2 && !CONNECTOR_IN_CAPITALS.test(bare) && !/\p{Lu}{3,}/u.test(previous)
+      && !(bare.length === 1 && /^[-–—]$|%$/.test(previous)) && !(previous && leavesOpen(previous))) return false;
+  }
+  const plain = bare.toLowerCase().replace('’', "'");
+  return plain.endsWith("'") || AWAITS_MORE.has(plain) || TRAILING_STOPWORDS.has(plain);
+}
+
+/**
+ * A whole-word prefix without what it leaves open («reti di», «diplomato/», «-
+ * fino a», one lone quote) and without a word said twice in a row («EFZ EFZ»).
+ * Every wording of the role passes from here: whole, lean, cut.
+ */
+function closedPhrase(text: string): string {
+  let out = (text.match(/"/g) ?? []).length % 2 ? text.replace(/"(?=[^"]*$)/, '') : text;
+  for (;;) {
+    const bare = out.replace(/(?:\s+[/+&*]+|\/+)$/, '').replace(CLAUSE_SEPARATOR_TAIL_RE, '');
+    const [, previous = '', last = ''] = /(?:(\S+)\s+)?(\S+)$/.exec(bare) ?? [];
+    // «à temps partiel/à»: the word before the slash stays.
+    const next = last && leavesOpen(last, previous) ? bare.slice(0, -last.length) : bare.replace(/\/(?:à|au|aux|zu|to)$/i, '');
+    if (next === out) return dedupeAdjacentTitleWords(out);
+    out = next;
+  }
+}
+
+/** Swiss qualifications people search by, in the four languages. */
+const CREDENTIALS = new Set([
+  'AFC', 'CFC', 'EFZ', 'EBA', 'CFP', 'AFP', 'HF', 'FH', 'HES', 'SSS', 'OSS', 'SRK', 'CRS', 'FMH', 'DNII', 'DN1', 'BSc', 'MSc', 'HES-SO',
+]);
+/** «HF / FH»: one qualification or the other for one job, not two jobs. */
+const QUALIFICATION_PAIR = new RegExp(`\\b(${[...CREDENTIALS].join('|')}) ?/ ?(?=(?:${[...CREDENTIALS, 'ETH', 'EPF'].join('|')})\\b)`, 'g');
+const bareWord = (word: string): string => word.replace(/[.,;:/]+$/, '');
+/** «EFZ», «HF/FH», and a pair with an abbreviation this list does not know: «FH/ETH», «FH/D». */
+const isCredential = (word: string): boolean => {
+  const parts = bareWord(word).split('/');
+  return parts.some((part) => CREDENTIALS.has(part)) && parts.every((part) => CREDENTIALS.has(part) || /^(?:[A-Z]{1,5}|Uni)$/.test(part));
+};
+const isPartTime = (word: string): boolean => /^\d{1,3}(?:[.,]\d{1,2})?(?:-\d{1,3}(?:[.,]\d{1,2})?)?%$/.test(bareWord(word));
+const LEVEL = /^(?:senior|junior|vice)-?$/i;
+const GRADE = /^(?:stv\.?|[A-C][12]|I{1,3}|IV|V)$/;
+
+/** What a bracket adds to `before` about grade, qualification or part time: «(Senior)», «HF/FH 60%» of «(HF/FH, 60%)», or ''. */
+function factsInBrackets(content: string, before: string): string {
+  const words = content.split(/[\s,;]+/).filter(Boolean);
+  if (words.length === 1 && GRADE.test(words[0])) return ` (${words[0]})`;
+  const level = words.find((word) => LEVEL.test(word));
+  // «HF (OT HF/TOA)»: the half this list knows is already there.
+  const said = (fact: string): boolean => says(before, fact)
+    || (fact.includes('/') && fact.split('/').every((part) => !CREDENTIALS.has(part) || says(before, part)));
+  const facts = words.filter((word) => isCredential(word) || isPartTime(word)).map(bareWord).filter((fact) => !said(fact));
+  return `${level ? ` (${level})` : ''}${facts.map((fact) => ` ${fact}`).join('')}`;
+}
+
+const BRACKETS = /(\s*)[([]([^()[\]]*)[)\]](?=(.?))/gu;
+/** «in (micro)biologia»: the space before the bracket still divides two words. */
+const bracketFacts = (_whole: string, space: string, content: string, next: string, at: number, all: string): string => (
+  factsInBrackets(content, all.slice(0, at)) + (space && /[\p{L}\d]/u.test(next) ? ' ' : ''));
+
+const WORKLOAD = /[\s,;–—-]*(?:\s(?:ca\.?|circa(?: il)?|about|environ|env\.?|etwa|rund|al|dal|à|au|zu|at|of|de|du|von|zwischen|tra|entre|between|from)\s+|\s(?:all|dall)['’])?\b(\d{1,3}(?:[.,]\d{1,2})?)\s*%?(?:\s*(?:[-–/]|und|bis|e|al|et|à|and|to)\s*(\d{1,3}(?:[.,]\d{1,2})?))?(?:\s*%)+/gi;
+/** A part-time workload in short («60-80%»); nothing for full time and 80-100%, true of most listings. */
+function shortWorkload(whole: string, low: string, high: string | undefined): string {
+  const from = Number(low.replace(',', '.'));
+  const to = high === undefined ? from : Number(high.replace(',', '.'));
+  if (to > 100 || from > to) return whole;
+  return from >= 80 && to >= 100 ? '' : ` ${high === undefined ? low : `${low}-${high}`}%`;
+}
+
+const fold = (word: string): string => word.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+const GENDER_ENDING = /^(?:[aeinors]?|in|er|en|es|ne|se|fe|te|ore|eur|rice|euse|esse|mann|frau|person|kraft)$/;
+/** «Praxisassistent» and «Praxisassistentin», «venditore» and «venditrice», «Kaufmann» and «Kauffrau». */
+function sameWord(a: string, b: string): boolean {
+  const [x, y] = [fold(a), fold(b)];
+  if (x === y) return true;
+  let common = 0;
+  while (common < x.length && x[common] === y[common]) common += 1;
+  return common >= 3 && GENDER_ENDING.test(x.slice(common)) && GENDER_ENDING.test(y.slice(common));
+}
+
+/** «Installatore/installatrice» → «Installatore/trice», «Pflegefachfrau/Pflegefachmann» → «Pflegefachfrau/mann». */
+function shortTwin(whole: string, a: string, b: string): string {
+  if (!sameWord(a, b)) return whole;
+  let common = 0;
+  while (common < a.length && a[common].toLowerCase() === b[common]?.toLowerCase()) common += 1;
+  if (common >= b.length) return common === a.length ? a : `${a.slice(0, common)}/${a.slice(common)}`;
+  const feminine = { in: 'in', rice: 'trice' }[a.slice(common)];
+  if (feminine) return `${a.slice(0, common)}${b.slice(common)}/${feminine}`;
+  const ending = b.slice(b.slice(common) === 'rice' ? common - 1 : common);
+  return common >= 3 ? `${a}/${ending}` : whole;
+}
+
+/**
+ * «Medizinische Praxisassistentin / Medizinischer Praxisassistent EFZ» names one
+ * job twice: the second form goes, what follows it stays.
+ */
+function withoutSecondGender(role: string): string {
+  const [first, second, ...others] = role.split(' / ');
+  if (!second) return role;
+  const a = first.split(' ');
+  const b = second.split(' ');
+  for (let n = Math.min(a.length, b.length); n > 0; n -= 1) {
+    if (!a.slice(-n).every((word, i) => sameWord(word, b[i]))) continue;
+    return [[...a, ...b.slice(n)].join(' '), ...others].join(' / ');
+  }
+  return role;
+}
+
+/**
+ * The role without what tells no job from another: the gender marker («m/w/d»),
+ * full time, the second gender, and brackets, unless they hold a grade, a
+ * qualification or a part-time workload.
+ */
+function leanRole(role: string): string {
+  const lean = withoutSecondGender(role
+    .replace(/^posto di apprendistato/i, 'Apprendistato')
+    .replace(/^place d['’]apprentissage/i, 'Apprentissage')
+    .replace(/(^|[^\p{L}/])(\p{L}{4,})\/(\p{L}{4,})(?![\p{L}/])/gu, (whole, lead: string, a: string, b: string) => lead + shortTwin(whole.slice(lead.length), a, b))
+    .replace(QUALIFICATION_PAIR, '$1/')
+    .replace(/(\p{L})\/ (?=\p{L})/gu, '$1 / ')
+    .replace(WORKLOAD, shortWorkload)
+    .replace(BRACKETS, bracketFacts)
+    // Again for what held a bracket: «(fonction de (co-)titulaire)».
+    .replace(BRACKETS, bracketFacts)
+    .replace(/[\s,]+[mwfh][/|][mwfhd](?:[/|][dxian*])?(?=$|[\s,])/gi, '')
+    .replace(/\s+/g, ' ')
+    .replace(/(?:\s+[-–—|])+(?=\s+[-–—|])/g, '')
+    .replace(/\s+(?=[,;])/g, '')
+    .trim());
+  return closedPhrase(lean).replace(/^[\s,;:–—|/-]+/, '') || role;
+}
+
+/** An adjective that comes first: the noun is still missing. */
+const ADJECTIVE_BEFORE_NOUN = /^(?:nuov[oaie]|grand[ei]|divers[ie]|vari[ae]?|piccol[oaie]|alt[oaie]|prim[oaie]|propri[oaie]?|ottim[oaie]|nouve(?:au|aux|lle|lles)|petite?s?|différente?s?|hautes?)$/u;
+/** In German every lowercase word with an ending is one, or a verb. */
+const GERMAN_ADJECTIVE = /^\p{Ll}+(?:e|en|er|es|em)$/u;
+const PHRASE_OPENER = /^(?:[^\p{L}\p{N}°º]|(?:dell|nell|all|dall|sull|d|l)['’])/iu;
+const CONJUNCTION = /^(?:e|ed|o|od|oppure|and|or|und|oder|sowie|et|ou)$/i;
+const NEEDS_OBJECT = /^(?:dans|per|für|zur|zum|pour|for|con|mit|avec|with)$/i;
+/**
+ * «per la riduzione» before «dell'inquinamento», «con interesse» before «per la
+ * formazione»: without what follows they say another job, or nothing.
+ */
+function dropsObject(kept: readonly string[], next: string): boolean {
+  if (!/['’]/.test(next) && (!leavesOpen(next) || CONJUNCTION.test(next))) return false;
+  let at = kept.length - 1;
+  while (at > 0 && !leavesOpen(kept[at], kept[at - 1])) at -= 1;
+  while (at > 0 && leavesOpen(kept[at - 1], kept[at - 2])) at -= 1;
+  // «is looking for a teacher | for …»: the object is there.
+  if (/^looking$/i.test(kept[at - 1] ?? '')) return false;
+  return NEEDS_OBJECT.test(kept[at] ?? '');
+}
+
+/** A quotation that does not close: «EFZ "Gestalten von». */
+const OPEN_QUOTE = /^[^"]*"(?:[^"]*"[^"]*")*[^"]*$|«[^»]*$/;
+/** «A / B», «A oder B»: two jobs, or two names of one. */
+const SECOND_JOB = /^(?:\/|o|od|oppure|or|oder|ou)$/;
+/** Shorter than this, the first of two jobs says too little on its own («Senior / Junior Project Manager»). */
+const ROLE_MIN_CHARS = 12;
+/**
+ * The longest beginning of the role that fits and reads as a role on its own:
+ * it stops before a preposition, a conjunction or a separator, never between an
+ * adjective and its noun («Elettricista di montaggio per nuove»). When that
+ * loses most of what a plain whole-word cut keeps («Apprendistato 2027» of
+ * «Apprendistato 2027 come Mediamatico…»), the whole-word cut wins. The words
+ * `keep` accepts are said even when they come after the cut: «… EFZ 60%». Of
+ * two jobs in one title («Magazziniere / Addetto alle casse») the second is
+ * whole or absent. Returns the beginning without and with those words; '' when
+ * not even the first word fits.
+ */
+function roleBeginning(role: string, locale: string, fits: (beginning: string) => boolean, keep: (word: string) => boolean): [string, string] {
+  const words = role.split(' ');
+  // English and German say the noun last: after «with» or «und» a cut loses it.
+  const nounLast = locale === 'de' || locale === 'en';
+  const inPhrase = (kept: readonly string[]): boolean => kept.some((word, i) => i > 0 && leavesOpen(word, kept[i - 1]) && !kept[i - 1].endsWith('-'));
+  let wholeWords: [string, string] = ['', ''];
+  let anyWords: [string, string] = ['', ''];
+  for (let end = words.length; end > 0; end -= 1) {
+    const last = words[end - 1];
+    const next = words[end] ?? '-';
+    const before = words.slice(0, end);
+    // «Neu- und Umbauten»: half a compound is not a word.
+    if (/\p{L}[-–]$/u.test(last) || /^[°º]/.test(next) || leavesOpen(last, words[end - 2]) || dropsObject(before, next)) continue;
+    const secondJob = before.map((word) => SECOND_JOB.test(word)).lastIndexOf(true);
+    if (secondJob > 0 && end < words.length && !SECOND_JOB.test(next)
+      && before.slice(0, secondJob).join(' ').replace(/^dipl\. /i, '').length >= ROLE_MIN_CHARS) continue;
+    if (OPEN_QUOTE.test(before.join(' '))) continue;
+    const start = closedPhrase(before.join(' '));
+    if (!start) continue;
+    // A second qualification belongs to a second job: «Sozialpädagoge HF oder Fachperson Betreuung EFZ».
+    const qualified = before.some(isCredential);
+    const kept = [...new Set(words.slice(end).filter((word) => keep(word) && !(qualified && isCredential(word))).map(bareWord))];
+    const beginning = closedPhrase([start, ...kept].join(' '));
+    if (!fits(beginning)) continue;
+    if (start.length < Math.max(wholeWords[0].length * (2 / 3), Math.min(anyWords[0].length * 0.4, 16))) break;
+    if (PHRASE_OPENER.test(next) || leavesOpen(next, last) || /[,;:/]$/.test(last) || isCredential(last) || isPartTime(last)) return [start, beginning];
+    if (end > 1 && (ADJECTIVE_BEFORE_NOUN.test(last) || (locale === 'de' && GERMAN_ADJECTIVE.test(last)))) continue;
+    if (!anyWords[0]) anyWords = [start, beginning];
+    if (!wholeWords[0] && !(nounLast && inPhrase(before))) wholeWords = [start, beginning];
+  }
+  return wholeWords[0] ? wholeWords : anyWords;
+}
+
+/** «Lehrstelle als», «Apprendistato come», «Apprenticeship as a»: the trade reads the same without the filler. */
+const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|apprenti|découverte)\S*(?: \d{4})?) (?:als|come|as an?|as|en tant que|comme)(?= )/iu;
+
+/** The role cut to size, without the filler when that saves its qualification or the words of the trade before it. */
+function cutRole(role: string, locale: string, fits: (role: string) => boolean): string {
+  const cut = cutWords(role, locale, fits);
+  const trade = (name: string): number => name.replace(TRAINEE_FILLER, '$1').split(' ').findIndex(isCredential);
+  if (cut === role || trade(role) < 0) return cut;
+  const terse = cutWords(role.replace(TRAINEE_FILLER, '$1'), locale, fits);
+  return trade(terse) > trade(cut) ? terse : cut;
+}
+
+/**
+ * Qualification and part time stay as long as the words before them do not
+ * shrink by more than a third.
+ */
+function cutWords(role: string, locale: string, fits: (role: string) => boolean): string {
+  const [plain] = roleBeginning(role, locale, fits, () => false);
+  for (const keep of [(word: string) => isCredential(word) || isPartTime(word), isCredential, isPartTime]) {
+    const [start, full] = roleBeginning(role, locale, fits, keep);
+    if (start.length >= plain.length * (2 / 3)) return full;
+  }
+  return plain;
+}
+
+/** Does `text` say `word` as a word of its own? Case-insensitive. */
+function says(text: string, word: string): boolean {
+  const whole = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Any occurrence: «hf» is inside «Fachfrau» before it stands on its own.
+  return word !== '' && new RegExp(`(?:^|[^\\p{L}\\p{N}])${whole}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+}
+
+/**
+ * An invitation in front of the role: «Wir suchen Sie: Eine Klassenhilfe …»,
+ * «We are looking for a deputy», «Luxushotel sucht Director of Brand», «Cercasi
+ * fisioterapista». With it go the person it speaks to («dich als», «te come»)
+ * and the article. The verb is a whole word: «Chercheur» and «Suchtberater» are roles.
+ */
+const INVITATION = new RegExp([
+  '^(?:.{0,170}?\\b(?:wir suchen|suchen wir|we are looking for|we[\'’]re looking for|we look for|(?:ri)?cerchiamo|(?:ti )?stiamo cercando|nous (?:vous |te )?(?:re)?cherchons|nous sommes à votre recherche)',
+  '|(?:[^:!?–—]{0,60} )?(?:sucht|(?:is|are) looking for|hotel looking for|seeks|(?:sta )?cerca(?:ndo)?|cherche|recherche(?= une? ))',
+  '|(?:.{0,130}?[.!?] |\\p{Lu}[\\p{L}-]+: )?(?:(?:dringend )?gesucht(?: wird| werden)?|cercasi(?: urgentemente)?|si cercan?o?|(?:urgently )?sought|seeking|looking for))(?!\\p{L})',
+  '(?:, [^,]{3,45},)?(?: genau| proprio)?(?: (?:dich|sie|euch|you|te/voi|te|lei|voi)(?!\\p{L}))?(?: ?[!:–-])?(?: rinforzo(?= come ))?(?: (?:ab|per) sofort(?: möglich)?(?= ))?(?: (?:als|as|come|comme|en tant que)(?= ))?',
+  '(?: (?:ein(?:e[nr]?)?(?:\\(n\\))?|un/una|un/a|un\\(e\\)|un·e|une?|una|degli|dei|delle|des|an?)(?= )| (?:un|en tant qu)[\'’])? ?',
+].join(''), 'iu');
+/** What follows an invitation when the title names no role at all: «Wir suchen DICH zur Verstärkung …». */
+const NO_ROLE = /^(?:(?:zur|zum|to|pour|per|di|nach|folgende|(?:the )?following|la seguente|le chiffre|verstärkung|rinforz\w*|reinforcement|le renforcement|renfort|team ?players?)(?![\p{L}-])|[^\p{L}\d]|.{0,6}$)/iu;
+
+/** The title without an invitation in front; '' when it invites and names no role. */
+function invitedRole(title: string): string {
+  const invitation = INVITATION.exec(title)?.[0] ?? '';
+  // «Fachspezialist Sucht» is about addiction.
+  if (!invitation || / Sucht(?!\p{L})/u.test(invitation)) return title;
+  const role = title.slice(invitation.length);
+  return NO_ROLE.test(role) ? '' : role.charAt(0).toUpperCase() + role.slice(1);
+}
+
+/**
+ * The title a page is named after: `title`, or the first of `others` (the
+ * employer's own, the other languages) that names the role when `title` only
+ * invites. When none does, `title` as it is.
+ */
+export function titleNamingRole(title: string, others: readonly unknown[]): string {
+  if (!title || invitedRole(title)) return title;
+  return others.find((other): other is string => typeof other === 'string' && invitedRole(other) !== '') ?? title;
+}
+
+/** The role as the employer wrote it, without codes, an invitation in front, zero-width break hints and loose separators at the ends. */
+export function cleanRole(title: string): string {
+  const text = String(title || '').replace(/[\u00AD\u200B\u2060\uFEFF]/g, '').replace(/<!\[CDATA\[|\]\]>|<[^<>]*>|\\?u(?:00a0|202f)/gi, ' ').replace(/\s+/g, ' ').trim();
+  const role = closedPhrase(stripReferenceCodes(invitedRole(text) || text))
+    // A source cut inside a bracket: «open rank (Prof. Ass».
+    .replace(/(.{12})\s+[([][^()[\]]*$/u, '$1')
+    // An invitation at the end: «Per un prestigioso Family Office internazionale cerchiamo:».
+    .replace(/(.{12}?),?\s+(?:we look|(?:ri)?cerchiamo|suchen wir|(?:que )?nous (?:re)?cherchons)$/iu, '$1')
+    .replace(/^[\s,;:–—|/-]+/, '');
+  return /\p{L}{2}/u.test(role.replace(/[([][^()[\]]*[)\]]/g, '')) ? role : '';
+}
+
+/** The role in the fullest wording that fits: whole, lean, or its longest readable beginning. */
+export function fittingRole(title: string, locale: string, fits: (role: string) => boolean): string {
+  const role = cleanRole(title);
+  if (fits(role)) return role;
+  const lean = leanRole(role);
+  return fits(lean) ? lean : cutRole(lean, locale, fits);
+}
+
+/**
+ * «Physiotherapeut/in 50-100% in Liestal – Genug Zeit für deine Patienten»: once
+ * the title has said the place, what follows a dash is no longer the role. It
+ * stays whole or not at all.
+ */
+function withoutSlogan(role: string, city: string, connector: string): string {
+  if (!city) return role;
+  const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu').exec(role)?.[1] ?? role;
+}
+
+const UNNAMED_JOB: Record<string, string> = { it: 'Offerta di lavoro', en: 'Job', de: 'Stelle', fr: 'Offre d’emploi' };
+
 /** Options for {@link composeSerpJobTitle}. */
 export interface SerpJobTitleOptions {
   /**
-   * Human-readable uniqueness token (e.g. "80%", "CHF 60-75k", "apr 2027",
-   * "rif. a1b2c3d4"). Rendered as ` · ${token}` and ALWAYS kept inside the
+   * Human-readable uniqueness token (e.g. "80%", "CHF 60-75k", "12 dic 2026").
+   * Rendered as ` · ${token}` and ALWAYS kept inside the
    * cap — the headline shrinks around it, never the other way round.
    */
   disambiguator?: string;
   brand?: string;
   maxChars?: number;
-  /**
-   * When `true`, the city is treated as DROPPABLE: it is included only when the
-   * full "{role} — {company} {conn} {city}" headline fits the budget verbatim;
-   * the moment that candidate would overflow (forcing the cascade to drop the
-   * company or truncate the role) the city is omitted so the role can occupy the
-   * whole budget without a mid-word `…`.
-   *
-   * Default `false` — city is mandatory (the standard cascade keeps it while it
-   * fits because it carries local-query intent AND guarantees multi-sede title
-   * uniqueness). Callers may opt in ONLY when they have proven, at the corpus
-   * level, that "{role} — {company}" (no city) is unique in the locale, so
-   * dropping the city cannot collapse two pages into a duplicate <title>
-   * (audit:title-uniqueness is a hard deploy gate). See the SSG plugin's
-   * `noCityTitleCollisionByLocale` guard (build-plugins/jobsSeoPagesPlugin.ts).
-   *
-   * Closes the #1931 follow-up #1932: cuts the residual mid-`…` titles
-   * (17.8 % active / 22.8 % expired) on non-colliding role+company pages.
-   */
-  cityOptional?: boolean;
   /**
    * Length function used for the FINAL brand-decision (mirrors
    * {@link buildTitleWithBrand}'s `measureLength` param). Default raw
@@ -681,40 +1017,28 @@ export interface SerpJobTitleOptions {
 }
 
 /**
- * Compose a job-page SERP <title> with a CTR-first token-priority cascade.
+ * Compose the SERP <title> of a job page: role, employer, city.
  *
- * SERP real estate is ~60 chars; every token must earn its place. Priority
- * (validated against Indeed / LinkedIn / Jobagent SERP patterns, which
- * front-load role + location and treat the company as expendable):
+ * About 60 characters show in the results: the FIRST candidate that fits wins.
+ * Reference codes never get here ({@link cleanRole}).
  *
- *   role > city > company > brand
+ *   1. "{role} — {company} {conn} {city}", then with the short company
+ *   2. the same with the lean role (no gender marker, no full time)
+ *   3. "{role} {conn} {city}", then the lean role: the employer goes before
+ *      any word of the role, its qualification or its part-time workload
+ *   4. "{role cut to size} {conn} {city}", with the employer when it fits after
+ *      all; see cutRole
+ *   5. the same without the city, when the city leaves no room for the role
  *
- * Candidate cascade — the FIRST one that fits the budget wins:
- *   1. "{role} — {company} {conn} {city}"   (everything fits)
- *   2. "{role} {conn} {city}"               (drop company, keep location)
- *   3. "{role} — {company}"                 (no city available)
- *   4. "{role}"                             (only the role fits)
- *   5. word-truncated role + " {conn} {city}" (city tail preserved)
- *   6. word-truncated role                  (no city to preserve)
+ * The city goes last: it carries the local query ("<role> <città>") and keeps a
+ * role open in N towns from collapsing into N equal titles. It is not repeated
+ * when the role or the employer already says it («agenzia generale Zug»).
  *
- * The city is NEVER dropped while it fits: it carries the local search
- * intent ("<role> <città>" queries) AND it is the disambiguator that keeps
- * multi-sede roles (same title × N cities) from collapsing into duplicate
- * titles (audit:title-uniqueness is a hard deploy gate). The company is the
- * first token sacrificed: it already appears in the H1, meta description
- * and JSON-LD `hiringOrganization`.
- *
- * EXCEPTION — `options.cityOptional` (#1932): for pages the caller has proven
- * non-colliding without the city, the city is droppable. WHEN a company exists,
- * the city survives only inside the full "role — company a city" candidate; the
- * moment that overflows the cascade skips the "role a city" and city-tail-
- * truncation steps and falls to the city-less "role — company" / "role" path so
- * the role fills the budget without a mid-`…`. WHEN there is no company,
- * "role a city" is the sole city-bearing candidate and is KEPT — so the city is
- * dropped only on OVERFLOW (via the empty `cityTail` in the truncation branch),
- * never when it would otherwise fit. This eliminates the residual mid-`…` titles
- * (17.8 % active / 22.8 % expired) where role+city blew the 66-char cap without
- * stripping the geo keyword from titles that had room for it.
+ * Never an ellipsis: a cut title ends on a whole word. Never the exact heading
+ * of the page, which is "{role} — {company}" (audit:h1-title-duplicates): the
+ * next candidate is used. That case used to be patched with a hash, and it was
+ * the most seen one: the title of every job whose city did not fit after a long
+ * employer name. A title without words («(m/w/d)») gives way to the employer.
  *
  * The brand suffix is appended only when the final headline still fits
  * (buildTitleWithBrand policy). The optional disambiguator is budgeted
@@ -733,73 +1057,58 @@ export function composeSerpJobTitle(
 ): string {
   const brand = options.brand ?? TITLE_BRAND_SUFFIX;
   const maxChars = options.maxChars ?? TITLE_MAX_CHARS;
-  const role = String(jobTitle || '').trim().replace(/\s+/g, ' ');
-  const cleanCompany = String(company || '').trim();
+  // «Galenica AG (Galenica)» says one name twice.
+  const cleanCompany = String(company || '').trim().replace(/^(.+?)\s*\(([^()]+)\)$/, (whole, name: string, again: string) => (
+    namesEmployer(name, again) ? name : whole));
+  const role = cleanRole(jobTitle);
+  const shortCompany = shortEmployerName(cleanCompany);
   const cleanCity = String(city || '').trim();
   const connector = JOB_TITLE_CITY_CONNECTOR[locale] || JOB_TITLE_CITY_CONNECTOR.it;
   const disambToken = String(options.disambiguator || '').trim().replace(/\s+/g, ' ');
   const disamb = disambToken ? ` · ${disambToken}` : '';
-  const budget = Math.max(1, maxChars - disamb.length);
   const measureLength = options.measureLength || ((value: string) => value.length);
-  const fitsWithDisambiguator = (headline: string): boolean =>
-    measureLength(`${headline}${disamb}`) <= maxChars;
-  const cityOptional = options.cityOptional === true;
-
-  // When the city is droppable, it survives ONLY in the full
-  // "role — company a city" candidate: once that overflows we fall straight to
-  // the city-less "role — company" path so the role takes the whole budget
-  // without a mid-word `…`. Otherwise the city is mandatory and stays while it
-  // fits (the standard cascade below).
-  //
-  // The "role a city" candidate is skipped only when the city is droppable AND
-  // a company exists to carry the city-less fallback — for a no-company job
-  // "role a city" is the ONLY candidate bearing the city, so keeping it ensures
-  // the city is dropped on OVERFLOW (via the `cityTail` logic below), never when
-  // it would otherwise fit. (#1932 reviewer 🔴.)
-  const candidates = [
-    cleanCompany && cleanCity ? `${role} — ${cleanCompany} ${connector} ${cleanCity}` : '',
-    (!cityOptional || !cleanCompany) && cleanCity ? `${role} ${connector} ${cleanCity}` : '',
-    cleanCompany ? `${role} — ${cleanCompany}` : '',
-    role,
-  ].filter(Boolean);
-  // The disambiguator is part of the emitted title, so fit candidates against
-  // the same escaped (or otherwise caller-supplied) measurement used by the
-  // emitter. Checking raw length alone lets an `&`/`<` expansion consume the
-  // reserved suffix budget; the final 66-char pass then truncates the suffix
-  // and collapses two otherwise distinct titles back together.
-  let headline = candidates.find(fitsWithDisambiguator);
-  if (!headline) {
-    // The city tail is preserved during truncation only when the city is
-    // mandatory; a droppable city is sacrificed before the role is truncated.
-    const cityTail = !cityOptional && cleanCity ? ` ${connector} ${cleanCity}` : '';
-    const roleBudget = budget - cityTail.length;
-    // Preserve the city tail while a meaningful role fragment (≥12 chars)
-    // still fits; a malformed/oversized `city` (crawler body-text leak)
-    // falls through to role-only truncation so the cap always holds.
-    const fallbackHeadline = cityTail && roleBudget >= 12
-      ? truncateHeadline(role, roleBudget) + cityTail
-      : truncateHeadline(role, budget);
-    headline = fitsWithDisambiguator(fallbackHeadline)
-      ? fallbackHeadline
-      : truncateHeadlineToMeasuredBudget(
-        fallbackHeadline,
-        maxChars,
-        (candidate) => measureLength(`${candidate}${disamb}`),
-      );
+  // The disambiguator is part of the emitted title, so candidates are measured
+  // with it, and with the caller's escaping: checking raw length alone lets an
+  // `&`/`<` expansion consume the reserved suffix budget.
+  const fits = (headline: string): boolean => measureLength(`${headline}${disamb}`) <= maxChars;
+  const finish = (headline: string): string => buildTitleWithBrand(headline + disamb, brand, maxChars, measureLength);
+  const heading = cleanCompany ? `${String(jobTitle || '').trim().replace(/\s+/g, ' ')} — ${cleanCompany}`.toLowerCase() : '';
+  const lean = leanRole(role);
+  const cityTail = cleanCity ? ` ${connector} ${cleanCity}` : '';
+  const placed = (name: string): string => (says(name, cleanCity) ? name : `${name}${cityTail}`);
+  const usable = (headline: string): boolean => fits(headline) && finish(headline).toLowerCase() !== heading;
+  const employers = cleanCompany ? [...new Set([cleanCompany, shortCompany])] : [];
+  // «Sales Consultant - Decathlon Schaffhausen» has said it: no «— Decathlon» after it.
+  const withEmployer = (name: string): string[] => (
+    namesEmployer(name, cleanCompany) ? [] : employers.map((employer) => placed(`${name} — ${employer}`)));
+  const unnamed = UNNAMED_JOB[locale] || UNNAMED_JOB.it;
+  let candidates = [...withEmployer(role), ...withEmployer(lean), placed(role), placed(lean)];
+  // Neither role nor employer: the title says it is a job, never the town alone.
+  if (!role) candidates = [placed(cleanCompany || unnamed), cleanCompany || unnamed];
+  // «Physiotherapie in Salmsach sucht Verstärkung»: an invitation stays whole or not at all, a cut one says nothing.
+  else if (!invitedRole(String(jobTitle).trim())) candidates = [...withEmployer(role), placed(role), ...withEmployer(unnamed)];
+  const chosen = candidates.find(usable);
+  if (chosen) return finish(chosen);
+  // A malformed city (crawler body text leaked into the field) leaves nothing to
+  // the role: the second pass drops it.
+  const roleOnly = withoutSlogan(lean, cleanCity, connector);
+  for (const withTail of [placed, (name: string): string => name]) {
+    const beginning = cutRole(roleOnly, locale, (name) => usable(withTail(name)));
+    if (beginning) return finish([...withEmployer(beginning), withTail(beginning)].find(usable) as string);
   }
-  return buildTitleWithBrand(headline + disamb, brand, maxChars, measureLength);
+  // One word too long for the space: «Installateur-électricien/installatrice-électricienne».
+  const firstForm = placed(lean.split(/[/ ]/)[0]);
+  if (role && usable(firstForm)) return finish(firstForm);
+  return finish(truncateHeadlineToMeasuredBudget(role || cleanCompany, maxChars, (value) => measureLength(`${value}${disamb}`)));
 }
 
 /**
  * Build a job-detail <title> headline that PREFERS the offer location over the
  * brand suffix. Thin wrapper over {@link composeSerpJobTitle} (no
  * disambiguator) kept for the SPA call sites (services/seoService.ts,
- * components/community/JobBoard.tsx) — the SSG composer additionally appends
- * a collision disambiguator AND may drop the city on non-colliding pages
- * (`cityOptional`, #1932), so SPA and static titles match for most
- * non-colliding jobs and diverge by the ` · token` suffix on colliding ones
- * or by a dropped city on overflow-prone unique ones. The indexed <title> is
- * the static SSG HTML; the SPA keeps the city (no corpus map at runtime).
+ * components/community/JobBoard.tsx): SPA and static titles match, except for
+ * the ` · token` the static page adds when another job has the same title. The
+ * indexed <title> is the static SSG HTML.
  * Callers must apply their own multi-location guard before passing
  * `city` (the blob "ganz Schweiz" etc. must not become a city token).
  */
