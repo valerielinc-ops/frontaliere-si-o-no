@@ -4458,7 +4458,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (canonicalPath.startsWith('/compara-servizi/cambio-franco-euro')) {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Cambio franco svizzero euro oggi</h2>`,
- `Il convertitore di valuta CHF-EUR utilizza i tassi di cambio aggiornati in tempo reale dalla fonte TwelveData, con cache Firestore per garantire velocità e affidabilità anche in caso di picchi di traffico.`,
+ `Il convertitore di valuta CHF-EUR utilizza i tassi di cambio della fonte TwelveData, aggiornati di frequente e conservati per rispondere in fretta anche quando le richieste sono molte.`,
  `<h2 class="s-o3IET6">Storico tasso di cambio CHF-EUR</h2>`,
  `Oltre alla conversione istantanea, viene mostrato lo storico del tasso di cambio franco svizzero / euro con grafici interattivi che coprono gli ultimi 12 mesi, utili per individuare il momento migliore per convertire lo stipendio.`,
  `Per i frontalieri, il tasso di cambio è un fattore determinante: una variazione dell'1 % su uno stipendio di 6000 CHF equivale a circa 55–60 EUR al mese. Monitorare il cambio aiuta a pianificare le conversioni e ridurre le commissioni bancarie.`,

@@ -39,7 +39,7 @@ const translations: Record<string, string> = {
   'weeklyEmployers.faq.title': 'Domande frequenti',
   'weeklyEmployers.faq.howOften.q': 'Ogni quanto viene aggiornata questa classifica?',
   'weeklyEmployers.faq.howOften.a':
-    'La classifica viene rigenerata automaticamente ogni lunedì mattina con i dati aggregati dei job-board monitorati dalla nostra pipeline.',
+    'La classifica viene rigenerata automaticamente ogni lunedì mattina con i dati aggregati dei siti di offerte di lavoro che seguiamo.',
   'weeklyEmployers.faq.whatIsDelta.q': 'Cosa indica il "delta" accanto al nome azienda?',
   'weeklyEmployers.faq.whatIsDelta.a':
     'Indica quante offerte in più sono state pubblicate questa settimana rispetto allo snapshot precedente. Un delta alto significa che l\'azienda sta attivamente assumendo ora.',
