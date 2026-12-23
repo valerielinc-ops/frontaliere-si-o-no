@@ -17,6 +17,7 @@ import { buildProfessionCityPath, PROFESSION_CITY_DEFS } from '../build-plugins/
 import { professionCityName } from '../build-plugins/professionCityNames';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { INFEED_AD_EXPERIMENT_RC_KILL_KEY, INFEED_AD_TREATMENT_CANTONS } from '../services/adExperiment';
+import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
 import { hasEnoughContentForStaticAd } from '../scripts/adsense-prereview-thresholds.mjs';
 import { isProfessionCantonPath } from '../build-plugins/professionCantonData';
 import { PROFESSION_LOCALES, type ProfessionLocale } from '../build-plugins/professionLandingsData';
@@ -518,7 +519,7 @@ describe('ad units and update date', () => {
   });
 
   it('drops the in-feed ads a thin page cannot carry, from the end', () => {
-    const short = 'x'.repeat(80);
+    const short = 'x'.repeat(60);
     // Text for four units: the second in-feed goes, the first stays.
     expect(adsAfter(render('it', 13, 'lugano', short))).toEqual([3]);
     expect(adsAfter(render('it', 5, 'lugano', short))).toEqual([]);
@@ -526,15 +527,23 @@ describe('ad units and update date', () => {
   });
 
   it('never gives up the end multiplex to make room for an in-feed ad', () => {
-    const seen = new Set<string>();
+    const treatment = INFEED_AD_TREATMENT_CANTONS as Set<string>;
+    const infeed = new Set<boolean>();
+    const multiplex = new Set<boolean>();
+    const hasMultiplex = (units: string[]): boolean => units.includes(AD_SLOTS.SSG_END_MULTIPLEX.slot);
     for (let length = 0; length <= 400; length += 20) {
       const units = slots(render('it', 5, 'lugano', 'x'.repeat(length)));
-      const infeed = units.includes(AD_SLOTS.JOBLIST_INFEED_DESKTOP.slot);
-      const multiplex = units.includes(AD_SLOTS.SSG_END_MULTIPLEX.slot);
-      seen.add(`${infeed}/${multiplex}`);
+      // The same page on a canton where the in-feed ads are suppressed.
+      treatment.add('TI');
+      const without = slots(render('it', 5, 'lugano', 'x'.repeat(length)));
+      treatment.delete('TI');
+      expect(without).not.toContain(AD_SLOTS.JOBLIST_INFEED_DESKTOP.slot);
+      expect(hasMultiplex(units), `length ${length}`).toBe(hasMultiplex(without));
+      infeed.add(units.includes(AD_SLOTS.JOBLIST_INFEED_DESKTOP.slot));
+      multiplex.add(hasMultiplex(units));
     }
-    // Short page: neither. Longer: the multiplex first. Longest: both.
-    expect([...seen]).toEqual(['false/false', 'false/true', 'true/true']);
+    // The sweep crosses both thresholds.
+    expect([infeed.size, multiplex.size]).toEqual([2, 2]);
   });
 
   it('suppresses the in-feed ads on a treatment canton, and the kill switch restores them', () => {
@@ -571,4 +580,78 @@ describe('ad units and update date', () => {
       vi.useRealTimers();
     }
   });
+});
+
+describe('the rest of the canton and the note under the list', () => {
+  const nurseIn = (id: string, place: string) => rawJob(id, { addressLocality: place, location: place });
+  const page = async (jobs: readonly object[]): Promise<string> => {
+    const root = temporaryRoot(jobs);
+    writeLedger(root, []);
+    await emit(root);
+    return read(root, buildProfessionCityPath('it', 'lugano', 'infermiere'));
+  };
+  const lugano = [1, 2, 3].map((n) => nurseIn(`lu${n}`, 'Lugano'));
+
+  it('counts the openings of the canton outside the city', async () => {
+    expect(await page(lugano)).toContain('Nel resto del cantone oggi non risultano altre offerte attive per infermiere.');
+    _resetProfessionJobsAggregateCache();
+    expect(await page([...lugano, nurseIn('ch1', 'Chiasso')])).toContain('Nel cantone c’è anche un’altra offerta attiva per infermiere fuori da Lugano.');
+    _resetProfessionJobsAggregateCache();
+    expect(await page([...lugano, nurseIn('ch1', 'Chiasso'), nurseIn('lo1', 'Locarno')]))
+      .toContain('Nel cantone ci sono anche altre 2 offerte attive per infermiere fuori da Lugano.');
+  });
+
+  it('suggests the job alert only under a short list', async () => {
+    const tip = 'Con poche offerte conviene attivare l’avviso';
+    expect(await page(lugano)).toContain(tip);
+    _resetProfessionJobsAggregateCache();
+    expect(await page([...lugano, nurseIn('lu4', 'Lugano'), nurseIn('lu5', 'Lugano')])).not.toContain(tip);
+  });
+});
+
+describe('text-to-HTML ratio of the sparsest page the family can render', () => {
+  const CDN = 'https://cdn.frontaliereticino.ch';
+  /** What the build adds to dist after this plugin: CDN hints and CDN asset URLs. */
+  const published = (html: string): string => html
+    .replace('<head>', `<head><link rel="preconnect" href="${CDN}" crossorigin><link rel="dns-prefetch" href="${CDN}"><script>window.__CDN_DATA_BASE__="${CDN}"</script><link rel=preconnect href=${CDN} crossorigin>`)
+    .replace(/(href|src)=("?)\/assets\//g, `$1=$2${CDN}/assets/`);
+
+  // One offer, no date, contract or salary, the shortest names a listing can have.
+  const job: FeaturedJob = {
+    id: 'x', title: 'Job', titleByLocale: {}, company: 'AG', companyKey: null, companyDomain: null,
+    city: 'Bern', addressLocality: 'Bern', canton: 'BE', contract: null, salaryMin: null, salaryMax: null,
+    postedDate: '', daysAgo: 9999, slug: 'j', slugByLocale: {}, employmentType: null, url: null,
+  };
+
+  // The audit fails at 10%; the margin absorbs what a later markup change adds.
+  it.each(PROFESSION_LOCALES)('keeps the margin in %s, for every city and profession', async (locale) => {
+    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
+      '../build-plugins/professionLandingsData',
+    );
+    vi.useFakeTimers({ toFake: ['Date'] });
+    // The shortest update sentence of the year.
+    vi.setSystemTime(new Date('2027-05-01T10:00:00Z'));
+    try {
+      const low: string[] = [];
+      for (const def of PROFESSION_CITY_DEFS) {
+        for (const id of allIds) {
+          for (const topEmployers of [[], [{ name: 'AG', count: 1 }]]) {
+            for (const others of [0, 1]) {
+              const snapshot: ProfessionJobsSnapshot = {
+                liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [job], jobs: [job], topEmployers,
+              };
+              const html = published(renderProfessionCityPage({
+                locale, cityKey: def.key, id, snapshot, cantonCount: 1 + others, distDir: '',
+              }).html);
+              const ratio = (Buffer.byteLength(extractVisibleText(html)) / Buffer.byteLength(html)) * 100;
+              if (ratio < 10.5) low.push(`${def.key} ${id} ${ratio.toFixed(2)}`);
+            }
+          }
+        }
+      }
+      expect(low).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  }, 60_000);
 });
