@@ -349,6 +349,14 @@ describe('classifyAdvertisement — what may be published', () => {
     expect(short.employmentType).toBe('TEMPORARY');
   });
 
+  it('keeps the declared workload bounds, and none it cannot read', () => {
+    const employment = (value: Record<string, unknown>) => classify(ad('w4', { jobContent: { employment: value } })).candidate.job;
+    expect(employment({ workloadPercentageMin: '60', workloadPercentageMax: '80' })).toMatchObject({ pensumMin: 60, pensumMax: 80 });
+    for (const value of [{}, { workloadPercentageMax: '80' }, { workloadPercentageMin: '90', workloadPercentageMax: '60' }]) {
+      expect(employment(value)).not.toHaveProperty('pensumMax');
+    }
+  });
+
   it('applies the 50-word floor after the contact data is gone', () => {
     const words = Array.from({ length: 46 }, (_, i) => `wort${i}`).join(' ');
     const description = `${words}\nKontakt: Maria Muster, maria.muster@acme.example, 091 123 45 67`;

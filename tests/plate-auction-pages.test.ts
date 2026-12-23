@@ -10,7 +10,7 @@ import { _resetForTests as resetTrafficEvidence, GSC_DEMAND_MIN_IMPRESSED_PATHS,
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { auditPage } from '../scripts/adsense-prereview-audit.mjs';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
-import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary } from '../services/plateAuctions/cantonPage';
+import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary } from '../services/plateAuctions/cantonPage';
 import { plateSourceStates, publishedSourceRows } from '../services/plateAuctions/sourceStatus';
 
 const tempDirs: string[] = [];
@@ -650,6 +650,21 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
     expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toBe(plateDocumentTitle(plateCantonTitle('fr', 'Grisons')));
     const hub = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir });
     expect(hub.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]).toBe(PLATE_HUB_HEADING.it);
+  });
+
+  it('serves the shared H1 on rankings, catalogue and single plate, never equal to the title', () => {
+    const rootDir = fixtureRoot();
+    const read = (html: string) => ({ h1: html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]?.replace(/&#39;|&#x27;/g, '’'), title: html.match(/<title>([^<]*)<\/title>/)?.[1] });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const rankings = read(renderPlateAuctionPage({ locale, view: 'rankings', rootDir }).html);
+      expect(rankings.h1).toBe(plateRankingsHeading(locale));
+      expect(rankings.h1).not.toBe(rankings.title);
+    }
+    const directory = read(renderPlateAuctionPage({ locale: 'it', view: 'directory', canton: 'GR', rootDir }).html);
+    expect(directory.h1).toBe(plateDirectoryHeading('it', 'Grigioni'));
+    const detail = read(renderPlateAuctionPage({ locale: 'de', view: 'detail', canton: 'GR', plate: 'GR1', rootDir }).html);
+    expect(detail.h1).toBe(plateDetailHeading('de', 'GR1', 'Graubünden'));
+    expect(detail.h1).not.toBe(detail.title);
   });
 
   it('shows no price of a blocked source, though the snapshot still holds its rows', () => {

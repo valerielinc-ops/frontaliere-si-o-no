@@ -110,6 +110,10 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  JOBGATE_V7_EXPERIMENT_ENABLED: 'false',
  JOBGATE_V7_EXPERIMENT_ARMS: '{"control":100}',
  JOBGATE_V7_EXPERIMENT_FORCE: '',
+ // nav-v1 (services/navExperiment.ts): off until Remote Config says `true`.
+ ADS_NAV_EXPERIMENT_ENABLED: 'false',
+ ADS_NAV_EXPERIMENT_ARMS: '{"control":100}',
+ ADS_NAV_EXPERIMENT_FORCE: '',
  // The custom promotional overlay is retired. Retain its legacy Remote Config
  // key as a disabled compatibility default; inline house ads and Google's
  // native Funding Choices recovery remain active.
@@ -209,6 +213,7 @@ const OPTIONAL_EMPTY_CONFIG_KEYS = new Set([
  'JOBGATE_V5_EXPERIMENT_FORCE',
  'JOBGATE_V6_EXPERIMENT_FORCE',
  'JOBGATE_V7_EXPERIMENT_FORCE',
+ 'ADS_NAV_EXPERIMENT_FORCE',
 ]);
 
 const FIREBASE_RUNTIME_LOGS = import.meta.env.MODE !== 'test';

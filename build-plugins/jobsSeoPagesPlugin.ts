@@ -120,6 +120,8 @@ import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath 
 import { releaseLocationFilterRoutes, renderLocationFilterPage } from './shared/locationFilterRoutes';
 import { readOrphanEnriched } from '../scripts/lib/orphan-enriched-store.mjs';
 import { keywordPageMatcher } from '../scripts/lib/keyword-page-match.mjs';
+import { withCurrentTrainingEstimate } from '../scripts/lib/structured-salary.mjs';
+import { isTrainingJob, withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from './shared/jobPostingFaq';
 import { hostFromUrl } from './shared/hostFromUrl';
@@ -515,7 +517,7 @@ import { loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { normalizeCantonCode, inferAnyCanton } from '../scripts/lib/target-swiss-locations.mjs';
 import { formatJobLocation, splitJobLocation } from '../scripts/lib/job-location-display.mjs';
 import { buildJobListEntry } from './shared/jobListEntry';
-import { startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
+import { EXPIRED_SWEEP_PHASE, ExpiredSweepClock, startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
@@ -5348,6 +5350,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  id: job.id,
  slug: job.slug,
  title: localizedTitle,
+ sourceTitle: job.title,
  description: capJsonLdDescription(localizedDescriptionRaw.trim() || fullRequirements.length ? jobPostingSourceDescriptionHtml : finalJobPostingDescription),
  company: job.company,
  companyKey: job.companyKey,
@@ -10429,7 +10432,7 @@ ${staticAnalyticsHtml}
  jobs: ReadonlyArray<any>,
  locale: 'it' | 'en' | 'de' | 'fr',
  ): string => {
- const values = jobs
+ const values = withoutTrainingRoles(jobs)
  .map((j: any) => ({ min: Number(j.salaryMin), max: Number(j.salaryMax), currency: String(j.currency || 'CHF') }))
  .filter((v) => Number.isFinite(v.min) && v.min > 0);
  if (values.length === 0) return '';
@@ -10444,10 +10447,12 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? 'Estimated salary range'
  : locale === 'de' ? 'Geschätzte Gehaltsspanne'
  : 'Fourchette salariale indicative';
- const note = locale === 'it' ? `Stima basata su ${values.length} annunci con dato salariale, lordo/mese.`
- : locale === 'en' ? `Estimate based on ${values.length} listings with salary data, gross/month.`
- : locale === 'de' ? `Schätzung basierend auf ${values.length} Anzeigen mit Gehaltsangabe, brutto/Monat.`
- : `Estimation basée sur ${values.length} annonces avec données salariales, brut/mois.`;
+ // salaryMin/salaryMax are annual amounts.
+ const single = values.length === 1;
+ const note = locale === 'it' ? `Stima lorda annua, basata su ${values.length} ${single ? 'annuncio' : 'annunci'} con dato salariale.`
+ : locale === 'en' ? `Gross annual estimate, based on ${values.length} ${single ? 'listing' : 'listings'} with salary data.`
+ : locale === 'de' ? `Geschätzter Bruttojahreslohn, basierend auf ${values.length} ${single ? 'Anzeige' : 'Anzeigen'} mit Gehaltsangabe.`
+ : `Estimation brute annuelle, basée sur ${values.length} ${single ? 'annonce' : 'annonces'} avec données salariales.`;
  return `<section class="s-7uP4UM"><h2>${esc(heading)}</h2><p><strong>${esc(rangeText)}</strong></p><p>${esc(note)}</p></section>`;
  };
  type CompanyHubFaqItem = { q: string; a: string };
@@ -10476,7 +10481,7 @@ ${staticAnalyticsHtml}
  // renderCompanyHubSalaryRangeHtml above (which reads j.currency), this
  // aggregate must exclude EUR-denominated postings itself, or an EUR salary
  // figure gets silently labeled/mixed in as CHF (review PR #4338, bug I sibling).
- const chfJobsForSalaryFaq = jobs.filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
+ const chfJobsForSalaryFaq = withoutTrainingRoles(jobs).filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
  const salaryMins = chfJobsForSalaryFaq.map((j: any) => Number(j.salaryMin)).filter((n) => Number.isFinite(n) && n > 0);
  if (salaryMins.length > 0) {
  const minV = Math.min(...salaryMins);
@@ -10486,10 +10491,10 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `What salary does ${companyName} pay?`
  : locale === 'de' ? `Wie viel zahlt ${companyName}?`
  : `Combien paie ${companyName} ?`;
- const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi al mese, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
- : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per month, depending on role. This is an automated estimate, not an official company disclosure.`
- : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Monat, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
- : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par mois, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
+ const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi all'anno, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
+ : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per year, depending on role. This is an automated estimate, not an official company disclosure.`
+ : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Jahr, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
+ : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par an, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
  items.push({ q, a });
  }
  const qFr = locale === 'it' ? `${companyName} assume anche frontalieri?`
@@ -13037,7 +13042,7 @@ ${staticAnalyticsHtml}
      const topSector = [...sectorCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '—';
      const topCity = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
      const avgSalary: number | null = (() => {
-       const sals = cantonJobsAll
+       const sals = withoutTrainingRoles(cantonJobsAll)
          .map((j) => Number((j as { salaryMin?: number }).salaryMin))
          .filter((n) => Number.isFinite(n) && n > 0);
        if (sals.length === 0) return null;
@@ -13476,6 +13481,7 @@ ${staticAnalyticsHtml}
          for (const j of realDataJobPool) {
            if (!jobMatchesSector(j as never, sector, entry.locale as never)) continue;
            matchCount++;
+           if (isTrainingJob(j)) continue;
            const jt = j as { salaryMin?: number | string | null; salaryMax?: number | string | null };
            const min = Number(jt.salaryMin);
            const max = Number(jt.salaryMax);
@@ -14261,6 +14267,12 @@ ${staticAnalyticsHtml}
   infer: withInferredCanton,
   isPublishedRoute: (locale, slug, path) => registryRoute(locale, slug)
    === (path && canonicalGermanRoutePath(locale, normalizedRoutePath(path))),
+  // Most slugs are registered in one language and carry the translated address
+  // in the others: without this they all kept a page without their posting.
+  keepsOtherSlug: (locale, slug) => {
+   const route = registryRoute(locale, slug);
+   return route !== undefined && demandRouteSlug(route) !== slug;
+  },
  });
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
@@ -14324,6 +14336,8 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
  }
+ const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
+ console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs}`);
  const inferredCantonSlugs = expiredArchiveOwners.adoptInferred();
  console.log(`[jobs-seo-pages] archive slugs filled by an inferred canton: ${inferredCantonSlugs}`);
  previousAliasLeaves.clear();
@@ -15756,6 +15770,9 @@ ${staticAnalyticsHtml}
   startedAt: performance.now(),
   overflowMissesAtStart: archiveOverflow.cacheMissCount,
   overflowReadsAtStart: archiveOverflow.diskReadCount,
+  overflowReadMsAtStart: archiveOverflow.readMs,
+  overflowParseMsAtStart: archiveOverflow.parseMs,
+  overflowBytesAtStart: archiveOverflow.bytesRead,
   overflowMs: 0, overflowCount: 0,
   claimsMs: 0, claimsCount: 0,
   renderMs: 0, renderCount: 0, renderBodyCount: 0,
@@ -15766,12 +15783,17 @@ ${staticAnalyticsHtml}
  });
  // Start at the sweep, after archive restoration and demand owner indexing.
  let expiredSweepTiming: ReturnType<typeof newExpiredSweepTiming>;
+ // The whole sweep in exclusive phases, for the one `[profile]` line at its end.
+ let expiredSweepClock: ExpiredSweepClock;
  const expiredSweepTimingDetails = () => ({
   sweepWindowMs: Math.round(performance.now() - expiredSweepTiming.startedAt),
   overflowMs: Math.round(expiredSweepTiming.overflowMs),
   overflowCount: expiredSweepTiming.overflowCount,
   overflowCacheMissCount: archiveOverflow.cacheMissCount - expiredSweepTiming.overflowMissesAtStart,
   overflowDiskReadCount: archiveOverflow.diskReadCount - expiredSweepTiming.overflowReadsAtStart,
+  overflowReadMs: Math.round(archiveOverflow.readMs - expiredSweepTiming.overflowReadMsAtStart),
+  overflowParseMs: Math.round(archiveOverflow.parseMs - expiredSweepTiming.overflowParseMsAtStart),
+  overflowBytes: archiveOverflow.bytesRead - expiredSweepTiming.overflowBytesAtStart,
   claimsMs: Math.round(expiredSweepTiming.claimsMs),
   claimsCount: expiredSweepTiming.claimsCount,
   renderMs: Math.round(expiredSweepTiming.renderMs),
@@ -15790,6 +15812,7 @@ ${staticAnalyticsHtml}
  });
  const logExpiredSweepProgress = (scanned: number, sampleOnly = false): void => {
   if (scanned % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0) return;
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.progressLog);
   const details = {
    expiredSlugIndex: scanned,
    expiredSlugs: expiredSweepTasks.length,
@@ -15815,6 +15838,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming = newExpiredSweepTiming();
  };
  const drainExpiredSweepSlot = async (expiredSlugIndex: number): Promise<void> => {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   const writerStartedAt = performance.now();
   expiredSweepTiming.writerBufferedEntriesPeak = Math.max(expiredSweepTiming.writerBufferedEntriesPeak, collector.count);
   expiredSweepTiming.writerPendingFlushPeak = Math.max(expiredSweepTiming.writerPendingFlushPeak, collector.pendingFlushCount);
@@ -15822,10 +15846,12 @@ ${staticAnalyticsHtml}
   await collector.awaitDrainSlot(2);
   const scanned = expiredSlugIndex + 1;
   const chunkComplete = scanned % EXPIRED_HTML_CACHE_CHUNK_SIZE === 0;
+  if (chunkComplete) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
   if (chunkComplete) await releaseExpiredHtmlCacheChunk();
   expiredSweepTiming.writerMs += performance.now() - writerStartedAt;
   expiredSweepTiming.writerCount++;
   if (chunkComplete) {
+   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
    const gcRunsBefore = jobsSeoHtmlGcRuns;
    const gcStartedAt = performance.now();
    maybeForceJobsSeoHtmlGc();
@@ -16182,7 +16208,10 @@ ${staticAnalyticsHtml}
   return canton !== null && canton !== AGGREGATE_KEY;
  };
  expiredSweepTiming = newExpiredSweepTiming();
+ expiredSweepClock = new ExpiredSweepClock();
+ const sweepStartCounters = expiredSweepTiming;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
  if (!slug) {
@@ -16196,6 +16225,7 @@ ${staticAnalyticsHtml}
  }
  const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
  const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
+ if (looksUpOverflow) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
  const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
  const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
  if (looksUpOverflow) {
@@ -16203,6 +16233,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowCount++;
  }
  // Resolve the task's candidate routes, even if every locale is rejected.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();
  // The task queue has no further readers of this payload after dispatch.
  sweepTask.owner = undefined;
@@ -16282,10 +16313,12 @@ ${staticAnalyticsHtml}
  expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
  expiredSweepTiming.claimsCount++;
  if (!hasCandidateRoute) {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jobPolicy);
  const expiredArchiveOverflowOwned = sweepTask.pathScoped
   ? !progressiveExpiredArchiveIndexByRow?.has(expiredRouteOwner)
   : !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
@@ -16431,18 +16464,21 @@ ${staticAnalyticsHtml}
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '';
  const jobExpiredAt = String(ejData?.expiredAt || '');
- const jobSalaryMin = typeof ejData?.salaryMin === 'number' && Number.isFinite(ejData.salaryMin) && ejData.salaryMin > 0
-  ? ejData.salaryMin
-  : typeof ejData?.baseSalary?.value?.minValue === 'number' && Number.isFinite(ejData.baseSalary.value.minValue) && ejData.baseSalary.value.minValue > 0
-   ? ejData.baseSalary.value.minValue
+ // The archive keeps the estimate of the day the listing closed; an
+ // apprenticeship may still carry the pay of an employee there.
+ const pay = withCurrentTrainingEstimate(ejData);
+ const jobSalaryMin = typeof pay?.salaryMin === 'number' && Number.isFinite(pay.salaryMin) && pay.salaryMin > 0
+  ? pay.salaryMin
+  : typeof pay?.baseSalary?.value?.minValue === 'number' && Number.isFinite(pay.baseSalary.value.minValue) && pay.baseSalary.value.minValue > 0
+   ? pay.baseSalary.value.minValue
    : undefined;
- const jobSalaryMax = typeof ejData?.salaryMax === 'number' && Number.isFinite(ejData.salaryMax) && ejData.salaryMax > 0
-  ? ejData.salaryMax
-  : typeof ejData?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(ejData.baseSalary.value.maxValue) && ejData.baseSalary.value.maxValue > 0
-   ? ejData.baseSalary.value.maxValue
+ const jobSalaryMax = typeof pay?.salaryMax === 'number' && Number.isFinite(pay.salaryMax) && pay.salaryMax > 0
+  ? pay.salaryMax
+  : typeof pay?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(pay.baseSalary.value.maxValue) && pay.baseSalary.value.maxValue > 0
+   ? pay.baseSalary.value.maxValue
    : undefined;
- const jobSalaryCurrency = String(ejData?.salaryCurrency || ejData?.currency || ejData?.baseSalary?.currency || ejData?.baseSalary?.value?.currency || 'CHF');
- const jobSalarySource = String(ejData?.salarySource || '');
+ const jobSalaryCurrency = String(pay?.salaryCurrency || pay?.currency || pay?.baseSalary?.currency || pay?.baseSalary?.value?.currency || 'CHF');
+ const jobSalarySource = String(pay?.salarySource || '');
  // Archived pages name the job in the page's language too (owner decision
  // 2026-11-10); the original title stays the identity (`owner.title` below).
  const recordedTitleForLocale = (loc: string): string =>
@@ -16498,6 +16534,7 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.localeGate);
  const leaf = demandRouteSlug(relPath);
  if (hasOffensiveTerm(leaf, locale)) {
   const sourceTitle = jobOffensiveSourceTitle(ejData);
@@ -16567,6 +16604,7 @@ ${staticAnalyticsHtml}
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageHead);
  const renderStartedAt = performance.now();
  expiredSweepTiming.renderCount++;
  const __tExpiredSoftLanding = startTimer();
@@ -16783,6 +16821,7 @@ ${staticAnalyticsHtml}
  // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.edgeRecord);
  if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
   const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
   const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
@@ -16900,6 +16939,7 @@ ${staticAnalyticsHtml}
   retainUnclaimedArchiveRoutes(slug, expiredRouteOwner);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.relatedJobs);
  const __tEjpDecide = phaseTimer();
  // Every statically emitted expired URL keeps the complete generated body.
  // `action` is part of the reuse input so older cached thin shells are invalidated.
@@ -16922,6 +16962,7 @@ ${staticAnalyticsHtml}
   esc,
   itemCache: expiredRelatedItemCacheFor(locale, !localeOwned),
  });
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.manifestInput);
  // `expiredPayloadJson` is the SAME string the template below interpolates into
  // `<script>window.__EXPIRED_JOB_DATA__=…</script>`, and `postalCode` the same
  // value the JSON-LD builder receives: the input digests exactly the bytes the
@@ -16995,6 +17036,7 @@ ${staticAnalyticsHtml}
    id: hasRealTitle ? ejData?.id : undefined,
    slug: hasRealTitle ? slug : undefined,
    title: hasRealTitle ? realTitle : undefined,
+   sourceTitle: hasRealTitle ? ejData?.title : undefined,
    description: hasRealTitle
     ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
     : undefined,
@@ -17021,10 +17063,10 @@ ${staticAnalyticsHtml}
    employmentType: hasRealTitle ? ejData?.employmentType : undefined,
    contract: hasRealTitle ? ejData?.contract : undefined,
    contractType: hasRealTitle ? ejData?.contractType : undefined,
-   salaryMin: hasRealTitle && typeof ejData?.salaryMin === 'number' ? ejData.salaryMin : undefined,
-   salaryMax: hasRealTitle && typeof ejData?.salaryMax === 'number' ? ejData.salaryMax : undefined,
-   salaryCurrency: hasRealTitle ? ejData?.salaryCurrency || ejData?.currency : undefined,
-   salarySource: hasRealTitle ? ejData?.salarySource : undefined,
+   salaryMin: hasRealTitle && typeof pay?.salaryMin === 'number' ? pay.salaryMin : undefined,
+   salaryMax: hasRealTitle && typeof pay?.salaryMax === 'number' ? pay.salaryMax : undefined,
+   salaryCurrency: hasRealTitle ? pay?.salaryCurrency || pay?.currency : undefined,
+   salarySource: hasRealTitle ? pay?.salarySource : undefined,
    category: hasRealTitle ? ejData?.category : undefined,
    sector: hasRealTitle ? ejData?.sector || ejData?.category : undefined,
    url: undefined,
@@ -17040,6 +17082,7 @@ ${staticAnalyticsHtml}
    : '';
   return currentJobPostingLd;
  };
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseLookup);
  const reuseLookupStartedAt = performance.now();
  const softLandingReuse = localeOwned ? jobsSeoReuse?.lookup(
   locale,
@@ -17069,6 +17112,7 @@ ${staticAnalyticsHtml}
  let softLandingHtml: string;
  let expiredRobotsTag: string;
  if (!softLandingReuse?.hit || jobsSeoReuse?.shouldRender(softLandingReuse)) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.body);
  expiredSweepTiming.renderBodyCount++;
  const __tEjpBody = phaseTimer();
  // FRO-320: Generate static body content so Google sees real text, not an empty SPA shell.
@@ -17201,6 +17245,7 @@ ${staticAnalyticsHtml}
  const staticBody = normalizeNationalCantonPhrases(staticBodyParts.join('\n'), locale as 'it' | 'en' | 'de' | 'fr', displayCanton);
  recordPhase('ejp:body', __tEjpBody);
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.robots);
  const __tEjpWcRobots = phaseTimer();
  // Make robots directive conditional on actual content quality.
  // Pages with >= MIN_INDEXABLE_WORDS of real text get index,follow (SEO value
@@ -17234,6 +17279,7 @@ ${staticAnalyticsHtml}
   continue;
  }
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jsonLd);
  const __tEjpJsonld = phaseTimer();
  // Build JSON-LD scripts for the archived page and its breadcrumbs.
  const breadcrumbLd = `<script type="application/ld+json">${inlineScriptJson({
@@ -17272,6 +17318,7 @@ ${staticAnalyticsHtml}
  //      pages out of six. Having the decision before the build is the
  //      precondition for skipping that work, which is the next step once these
  //      timers say what it is worth.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.shell);
  const __tEjpShell = phaseTimer();
  // Bot-gated Auto Ads loader (meta + adsense-loader) ONLY on real-traffic
  // expired pages (__slKeepProse): immediate Auto Ads (anchor/vignette/in-page)
@@ -17293,6 +17340,7 @@ ${staticAnalyticsHtml}
  softLandingHtml = __slFullHtml;
  softLandingFullCount++;
  } else {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reusedHtml);
   softLandingHtml = jobsSeoReuse.reusedHtml(softLandingReuse, STATIC_PAGE_BUILD_ID) || softLandingReuse.html;
   // A cache hit already carries the robots directive computed for identical manifest inputs.
   expiredRobotsTag = htmlHasIndexableRobots(softLandingHtml) ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW;
@@ -17301,15 +17349,18 @@ ${staticAnalyticsHtml}
   }
   softLandingFullCount++;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseFinish);
  jobsSeoReuse?.finish(softLandingReuse, softLandingHtml);
  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.write);
  const __tEjpWrite = phaseTimer();
  const canonicalEdgePath = normalizeExpiredJobEdgePath(relPath);
  const skipForExpiredJobEdge = Boolean(
   canonicalEdgePath && expiredJobEdgeStaticSkipPathsByLocale.get(locale)?.has(canonicalEdgePath),
  );
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
@@ -17379,6 +17430,7 @@ ${staticAnalyticsHtml}
  // `expiredIndexableLocales` is filled by decision-only sibling body renders.
  // Each eligible locale then gets its OWN <url> entry (#3499), so reciprocal
  // hreflang survives sanitizeSitemapHreflangReciprocity().
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.sitemap);
  const itPath = paths.it ? withSlash(paths.it) : '';
  const expiredListableLocales = expiredJobListableLocales({
   itAnchored: Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
@@ -17443,6 +17495,7 @@ ${staticAnalyticsHtml}
   );
  }
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
  // Bound the WriteCollector background-flush backlog INSIDE this
  // ~150k-page expired-soft-landing loop. Previously the only
@@ -17472,7 +17525,9 @@ ${staticAnalyticsHtml}
  const finalExpiredSweepTiming = expiredSweepTasks.length % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0
   ? expiredSweepTimingDetails()
   : {};
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
  await releaseExpiredHtmlCacheChunk();
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
  maybeForceJobsSeoHtmlGc();
  if (expiredArchiveOverflowPopulation > 0) {
   // The no-cache chunk path drains in-flight writes but deliberately leaves
@@ -17480,14 +17535,22 @@ ${staticAnalyticsHtml}
   // canary files from dist, so flush that final buffer first; otherwise it
   // can validate an older file at the same route instead of the page emitted
   // by this archive sweep.
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   await collector.flush();
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.publicationEvidence);
  expiredArchivePublicationEvidence.write({
   distDir,
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
  });
+ // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
+ console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
+  + ` | archiveRead: diskRead=${((archiveOverflow.readMs - sweepStartCounters.overflowReadMsAtStart) / 1000).toFixed(3)}s`
+  + ` parse=${((archiveOverflow.parseMs - sweepStartCounters.overflowParseMsAtStart) / 1000).toFixed(3)}s`
+  + ` bytes=${archiveOverflow.bytesRead - sweepStartCounters.overflowBytesAtStart}`
+  + ` records=${archiveOverflow.cacheMissCount - sweepStartCounters.overflowMissesAtStart}`);
 
  jobsSeoMemContext.sitemap.expiredEntries = expiredSitemapEntryCount;
  logJobsSeoMem('after-expired-cache-population', {

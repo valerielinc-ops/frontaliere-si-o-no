@@ -7,7 +7,8 @@
  * figure for every profession/city/cluster, contradicting the curated
  * salary facts shown next to it. Only `reported` / `existing` salaries
  * count; records without `salarySource` (not yet re-enriched) keep the
- * legacy behaviour and are included.
+ * legacy behaviour and are included. Apprentices and interns are left out: their
+ * pay is real, but it is not the pay of the profession.
  *
  * One definition shared by the profession / nursing / city / career
  * aggregates — the midpoint+median loop used to be copy-pasted in all four
@@ -15,6 +16,7 @@
  */
 
 import { isReportedAnnualChfSalary as isReportedAnnualChfSalaryValue } from '../../scripts/lib/reported-salary.mjs';
+import { isTrainingJob } from '../../scripts/lib/training-role.mjs';
 
 export interface SalaryCarrier {
   salaryMin?: number | null;
@@ -44,7 +46,7 @@ export function realSalaryMedianChf(
 ): number | null {
   const values: number[] = [];
   for (const job of jobs) {
-    if (job.salarySource === 'estimated') continue;
+    if (job.salarySource === 'estimated' || isTrainingJob(job)) continue;
     const mid = jobSalaryMidpoint(job);
     if (mid) values.push(mid);
   }

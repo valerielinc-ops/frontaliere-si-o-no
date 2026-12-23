@@ -13,6 +13,11 @@
  *    links to (the date policy of those is in jobSitemapLastmod.ts);
  *  - a page that declares `dateModified` in its JSON-LD repeats that value.
  *
+ * The build that runs this pass holds the Italian HTML only. A listing page of
+ * another language that it did not emit takes the day of its Italian version
+ * (`hreflang="it"`): same listing, same postings. Without it every EN/DE/FR
+ * listing entry stayed undated (20,401 of sitemap-jobs.xml on 2026-12-23).
+ *
  * Google trusts `<lastmod>` only while it stays accurate, so a page with neither
  * source keeps no tag. The event dataset, for one, has no modification date at
  * all (`crawledAt` is a liveness heartbeat), and the build clock is never a
@@ -53,6 +58,11 @@ const LOC_RX = /<loc>\s*([^<]+?)\s*<\/loc>/;
 const LASTMOD_DAY_RX = /<lastmod>\s*(\d{4}-\d{2}-\d{2})/;
 const HREF_RX = /href="([^"#?]+)/g;
 const DATE_MODIFIED_RX = /"dateModified"\s*:\s*"([^"]+)"/g;
+const ITALIAN_ALTERNATE_RX = /hreflang="it"\s+href="([^"]+)"/;
+
+function withLastmod(block: string, day: string): string {
+  return block.replace(/([ \t]*)<\/url>$/, (_, indent: string) => `${indent}  <lastmod>${day}</lastmod>\n${indent}</url>`);
+}
 
 /** `<loc>` to day, for every dated job detail of the job sitemaps. */
 export function collectJobDetailDays(files: readonly SitemapDocument[]): Map<string, string> {
@@ -93,8 +103,8 @@ export function newestDeclaredDay(html: string, now: Date = new Date()): string 
  * Add a `<lastmod>` to the undated entries of the eligible families.
  *
  * `readHtml` answers null for a page this build did not emit (a locale shard
- * holds only its own HTML): the entry then stays undated, which is the correct
- * failure mode. Returns only the documents it changed.
+ * holds only its own HTML): a listing entry then follows its Italian version,
+ * any other entry stays undated. Returns only the documents it changed.
  */
 export function deriveSitemapLastmods(
   files: readonly SitemapDocument[],
@@ -103,20 +113,43 @@ export function deriveSitemapLastmods(
 ): Map<string, string> {
   const jobDays = collectJobDetailDays(files);
   const out = new Map<string, string>();
+  const listingDays = new Map<string, string>();
+  const notEmitted = new Set<string>();
   for (const { file, xml } of files) {
     const isListing = JOB_LISTING_SITEMAP_RX.test(file) && !EXPIRED_JOB_SITEMAP_RX.test(file);
     const isDeclared = DECLARED_DATE_SITEMAPS.has(file);
     if (!isListing && !isDeclared) continue;
     const next = xml.replace(URL_BLOCK_RX, (block) => {
-      if (block.includes('<lastmod>')) return block;
       const loc = block.match(LOC_RX)?.[1];
+      const existing = block.match(LASTMOD_DAY_RX)?.[1];
+      if (block.includes('<lastmod>')) {
+        if (isListing && loc && existing) listingDays.set(loc, existing);
+        return block;
+      }
       const html = loc ? readHtml(loc) : null;
-      if (html === null) return block;
+      if (html === null) {
+        if (isListing && loc) notEmitted.add(loc);
+        return block;
+      }
       const day = isListing ? newestLinkedJobDay(html, jobDays) : newestDeclaredDay(html, now);
       if (!day) return block;
-      return block.replace(/([ \t]*)<\/url>$/, (_, indent: string) => `${indent}  <lastmod>${day}</lastmod>\n${indent}</url>`);
+      if (isListing && loc) listingDays.set(loc, day);
+      return withLastmod(block, day);
     });
     if (next !== xml) out.set(file, next);
+  }
+  // Second pass: the Italian version can sit later, or in another file.
+  for (const { file, xml } of files) {
+    if (!JOB_LISTING_SITEMAP_RX.test(file) || EXPIRED_JOB_SITEMAP_RX.test(file)) continue;
+    const current = out.get(file) ?? xml;
+    const next = current.replace(URL_BLOCK_RX, (block) => {
+      const loc = block.match(LOC_RX)?.[1];
+      if (!loc || !notEmitted.has(loc) || block.includes('<lastmod>')) return block;
+      const italian = block.match(ITALIAN_ALTERNATE_RX)?.[1];
+      const day = italian ? listingDays.get(italian) : undefined;
+      return day ? withLastmod(block, day) : block;
+    });
+    if (next !== current) out.set(file, next);
   }
   return out;
 }

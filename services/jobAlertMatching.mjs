@@ -41,6 +41,7 @@ import { cantonSearchTokens } from './cantonList.ts';
 import { STOPWORDS } from '../scripts/lib/query-tokenizer.mjs';
 import { professionSynonymText } from './professionSynonymsCore.mjs';
 import { expandAlertKeywords } from './jobAlertProfessionNames.mjs';
+import { readKeywordPlaces, readLocationTowns, splitAlertKeyword } from './jobAlertKeywordParts.mjs';
 import {
   canonicalCompanyProfileSlug,
   companyDisplayIdentityKeys,
@@ -339,6 +340,7 @@ export function freshnessBoost(job, nowMs) {
  *                                       HARD filter when non-empty: a job outside these (and the
  *                                       cantons) is dropped even if keywords match.
  * @property {string[]}  cantons       Lowercased canton codes (cantonFilter) — HARD geo filter too.
+ * @property {{name: string, label: string}[]} preferredTowns Towns from the keywords, or from the town field beside a canton: their jobs go first.
  * @property {string[]}  sectors       Lowercased sector / category signals.
  * @property {string[]}  contractTypes Lowercased contract-type signals.
  * @property {string[]}  specificJobIds    Exact job ids this alert is pinned to (hard scope).
@@ -581,17 +583,28 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
     const t = String(kw || '').toLowerCase().trim();
     if (t) hardKeywordInputs.push(t);
   }
+  // «infermiere lugano»: the town is read out of the keyword, so the role is
+  // matched as usual and the town drives geography (see below). A pinned alert
+  // ignores keywords altogether.
+  const explicitCantons = uniq((a.cantonFilter || []).map((c) => String(c || '').toLowerCase()));
+  const pinned = [a.specificJobId, a.specificJobIds, a.specificCompanyKey].flat().some(Boolean);
+  const places = pinned ? null : readKeywordPlaces(hardKeywordInputs, explicitCantons);
+  const roleInputs = places ? places.roles : hardKeywordInputs;
+  const hardSearchQueries = places
+    ? uniq(hardCriteria.searchQueries.map(splitAlertKeyword).filter((part) => !part.place).map((part) => part.role))
+    : hardCriteria.searchQueries;
+
   // The alert's hard-filter contract stays intact (at least one profession
   // keyword must match), but cross-locale aliases now count as the same
   // profession. Without this, an English "nurse" alert could never match an
   // Italian "infermiere" listing even though the shared job-search taxonomy
   // already knows both terms.
-  const hardKeywords = new Set(expandAlertKeywords(hardKeywordInputs));
+  const hardKeywords = new Set(expandAlertKeywords(roleInputs));
   const hardCategoryKeys = new Set(
-    hardKeywordInputs.map(alertCategoryKey).filter(Boolean),
+    roleInputs.map(alertCategoryKey).filter(Boolean),
   );
   const hardTaxonomyValues = new Set(
-    hardKeywordInputs.map(normalizeCategoryValue).filter(Boolean),
+    roleInputs.map(normalizeCategoryValue).filter(Boolean),
   );
 
   // 2. Soft intent tokens — boost relevance and, for keyword-less alerts, act as
@@ -657,7 +670,21 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
     ...(ex.sourceJobLocations || []).map((l) => String(l || '').toLowerCase()),
   ]);
 
-  const cantons = uniq((a.cantonFilter || []).map((c) => String(c || '').toLowerCase()));
+  // A town in the keyword scopes an alert with no explicit geography to its
+  // canton; it never widens one that has it.
+  const cantons = places && explicitCantons.length === 0 && alertLocations.length === 0
+    ? places.cantons
+    : explicitCantons;
+  // Jobs in these towns go first in the email (rankEmailJobs `preferred`): the
+  // town of the keyword, or the town field beside a canton (the filter stays
+  // «town or canton»). Not when a chosen canton lies outside the towns.
+  let townsAsked = places;
+  if (alertLocations.length > 0) {
+    townsAsked = explicitCantons.length > 0 ? readLocationTowns(alertLocations) : null;
+  }
+  const preferredTowns = townsAsked && explicitCantons.every((code) => townsAsked.cantons.includes(code))
+    ? townsAsked.towns
+    : [];
 
   // 5. Sector signals.
   const sectors = uniq([
@@ -731,8 +758,9 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
   );
 
   return {
-    hardKeywords, hardCategoryKeys, hardTaxonomyValues, hardSearchQueries: hardCriteria.searchQueries,
-    softTokens, softSearchQueries, company, companyKeys, locations, alertLocations, cantons, sectors, contractTypes,
+    hardKeywords, hardCategoryKeys, hardTaxonomyValues, hardSearchQueries,
+    softTokens, softSearchQueries, company, companyKeys, locations, alertLocations, cantons,
+    preferredTowns, sectors, contractTypes,
     specificJobIds, specificCompanyKey, preferredLocations: preferredLocationNames, preferredCantons,
     applicationIntentJobKeys: activeApplicationIntentJobKeys(ex.applicationIntent, ex.now),
   };
@@ -1632,7 +1660,7 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
       const geo = featureCache.geo(job);
       const geoHaystack = alertLocationNeedles.length > 0 ? featureCache.paddedLoc(job) : '';
       geoMatched = includesAny(geoHaystack, alertLocationNeedles)
-        || (cantons.length > 0 && geo.jobCanton && cantons.includes(geo.jobCanton));
+        || (geo.jobCanton && cantons.includes(geo.jobCanton));
       if (!geoMatched) return 0;
     }
     let cached = null;
@@ -1665,7 +1693,7 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
       // hard; soft profile-derived locations (geo_city, pref cities) still only rank.
       if (hasGeoScope && !geoMatched) {
         const geoHit = includesAny(locHaystack, alertLocationNeedles)
-          || (cantons.length > 0 && jobCanton && cantons.includes(jobCanton));
+          || (jobCanton && cantons.includes(jobCanton));
         if (!geoHit) return 0;
       }
     }

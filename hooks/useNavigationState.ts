@@ -23,6 +23,8 @@ import {
  learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs, buildPath, preservedSearch,
 } from '@/services/router';
 import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
+import { JOB_BOARD_STATIC_CONTENT_SELECTOR } from '@/services/initialPaintBootstrap';
+import { followsPublishedPage, loadNavArm } from '@/services/navExperiment';
 import type {
  ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab,
  GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, SeoLandingId,
@@ -804,6 +806,8 @@ export function useNavigationState(): NavigationState {
  // This prevents the 404 flash on GitHub Pages where a full page navigation would trigger
  // 404.html → sessionStorage redirect → index.html → React re-init before showing the page.
  useEffect(() => {
+ // nav-v1: a phone reads the prerendered job list before JobBoard mounts.
+ if (document.querySelector(JOB_BOARD_STATIC_CONTENT_SELECTOR)) void loadNavArm();
  const onClick = (e: MouseEvent) => {
  // Skip if modifier keys are held (user wants new tab/window)
  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -823,6 +827,9 @@ export function useNavigationState(): NavigationState {
 
  // Skip new-tab links, download links, hash-only links, and non-http links
  if (a.target === '_blank' || a.hasAttribute('download')) return;
+
+ // nav-v1 `document` arm: a job ad link stays a plain link.
+ if (followsPublishedPage(a)) return;
 
  const rawHref = a.getAttribute('href');
  if (!rawHref) return;

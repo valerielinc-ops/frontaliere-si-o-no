@@ -181,7 +181,7 @@ describe('generateSectorSnapshotPages', () => {
     { title: 'Meccanico CNC', company: 'Mikron', location: 'Agno', baseSalary: { value: { minValue: 62000, maxValue: 78000 } } },
   ];
 
-  const out = generateSectorSnapshotPages({ history: null, jobs: jobs as any, today });
+  const out = generateSectorSnapshotPages({ jobs: jobs as any, today });
 
   it('emits a page per sector × locale (≥56 pages)', () => {
     const expected = JOB_MARKET_SECTOR_KEYS.length * JOB_MARKET_SNAPSHOT_LOCALES.length;

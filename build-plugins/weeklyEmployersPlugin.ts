@@ -151,6 +151,7 @@ import {
 } from './shared/employerLinks';
 import { listSliceFileNames } from '../scripts/lib/crawler-slice-files.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
+import { withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
 import { DatasetReadError } from './shared/readJobsDatasetStrict';
 import { isHeldFromPublication } from '../scripts/lib/translation-publication-hold.mjs';
 import {
@@ -1302,7 +1303,7 @@ export function buildCompanyCityStats(opts: {
 
   // Salary average.
   const salaries: number[] = [];
-  for (const j of matching) {
+  for (const j of withoutTrainingRoles(matching)) {
     const mid = extractSalaryMidpoint(j);
     if (mid !== null) salaries.push(mid);
   }

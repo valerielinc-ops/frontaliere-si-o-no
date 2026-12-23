@@ -167,7 +167,7 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(breadcrumbStart).toBeGreaterThan(-1);
     expect(breadcrumbEnd).toBeGreaterThan(breadcrumbStart);
     const labelHelpers = source.slice(source.indexOf('function getCantonDisplayLabel('), source.indexOf('const CANTON_FALLBACK_POSTAL'))
-      + source.slice(source.indexOf('const frenchCantonPrep ='), source.indexOf('// Canton-aware breadcrumb label.'));
+      + source.slice(source.indexOf('const frenchCantonPrep ='), source.indexOf('const cantonPracticalNote0 ='));
     const labels = execute(`${labelHelpers}\nreturn { getCantonDisplayLabel, cantonSectionName };`, { AGGREGATE_KEY: '_AGGREGATE_', cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun, frenchCantonOfPhrase });
     const search = normal.slice(normal.indexOf('// --- Search suggestions ---'), normal.indexOf('// --- Frontalier info section:'));
     const nationalLabel = { it: 'Cerca lavoro in Svizzera', en: 'Find jobs in Switzerland', de: 'Jobs in der Schweiz', fr: 'Trouver un emploi en Suisse' }[locale];

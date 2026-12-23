@@ -3456,7 +3456,7 @@ Rules:
  'seo.shopping.description': 'Cross-border shopping calculator: price comparison, customs allowance and tips to save between Italy and Switzerland.',
  'seo.guide.description': 'Complete guide for cross-border workers: everything you need to know to work in Switzerland from Italy in 2027.',
  'seo.fisco.description': 'Tax section for cross-border workers: withholding tax, IRPEF, 2026 new agreement, tax simulator and pension planning.',
- 'seo.stats.description': 'Real-time cross-border worker statistics: salaries, employment, traffic, fuel prices and job market observatory.',
+ 'seo.stats.description': 'Cross-border worker statistics for Ticino: salaries, employment, border traffic, fuel prices and the job market observatory.',
  'seo.vita.description': 'Living as a cross-border worker: best municipalities, schools, Ticino companies, events and quality of life in Canton Ticino.',
  'seo.blog.description': 'Articles and guides for cross-border workers: taxation, pensions, job market, insurance and 2027 regulatory updates.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)

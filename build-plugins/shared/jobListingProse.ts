@@ -109,8 +109,8 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       crossLinks: `Prima di candidarti consigliamo due passaggi rapidi: simula lo stipendio netto con il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> per capire se l\'offerta ha senso rispetto al tuo lavoro attuale, e verifica il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a> per impostare il bonifico CHF→EUR al cambio più conveniente. Se l\'azienda offre opzioni LAMal, confronta i premi nel <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a>.`,
       faq: [
         {
-          question: 'Le offerte sono aggiornate in tempo reale?',
-          answer: 'Il crawler gira più volte al giorno (almeno 3 cicli) sui principali portali svizzeri, mentre le pagine carriera aziendali sono interrogate ogni 6-12 ore. La data visibile è quella di pubblicazione originale, non quella della scansione, così sai quanto è "fresca" l\'offerta.',
+          question: 'Ogni quanto vengono aggiornate le offerte?',
+          answer: 'Ogni giorno: il crawler legge i principali portali svizzeri e le pagine carriera delle aziende. La data visibile è quella di pubblicazione originale, non quella della scansione, così sai quanto è "fresca" l\'offerta.',
         },
         {
           question: 'Posso filtrare solo le offerte con permesso G ammesso?',
@@ -124,7 +124,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       scenario: 'Esempio pratico: un quadro IT con offerta CHF 8\'500 lordi/mese a Lugano. Imposta alla fonte ~13 % (~CHF 1\'105), AVS/AI/IPG 5,3 % (~CHF 450), LPP ~7 % (~CHF 595). Netto svizzero ~CHF 6\'350. Cambio EUR a 1,03 → ~EUR 6\'166. Rimborso 24,5 % al comune italiano (sul lordo CHF) → spinge il netto effettivo verso EUR 6\'500 mensili dopo le ritenute IRPEF a saldo.',
     },
     {
-      methodology: 'Questa pagina è una vetrina paginata: ogni 50 annunci vengono raccolti in una pagina separata per non saturare la prima vista, mantenendo i tempi di caricamento sotto i 2 secondi anche su connessione 4G dal valico di Chiasso o Stabio. La numerazione progressiva riflette la profondità temporale: pagine basse = offerte più recenti, pagine alte = offerte ancora valide ma pubblicate qualche settimana fa. Manteniamo online le offerte fino a 30 giorni dalla pubblicazione, poi le rimuoviamo per evitare candidature su posizioni già chiuse.',
+      methodology: 'Questa pagina è una vetrina paginata: ogni 50 annunci vengono raccolti in una pagina separata per non saturare la prima vista, mantenendo i tempi di caricamento sotto i 2 secondi anche su connessione 4G dal valico di Chiasso o Stabio. La numerazione progressiva riflette la profondità temporale: pagine basse = offerte più recenti, pagine alte = offerte ancora valide ma pubblicate qualche settimana fa. Un\'offerta resta in elenco finché la troviamo aperta sul sito del datore; quando sparisce dalla fonte la togliamo, per evitare candidature su posizioni già chiuse.',
       context: 'Lavorare in Ticino come frontaliere significa anche pianificare il pendolarismo: i carichi di traffico ai valichi di Brogeda, Stabio-Gaggiolo e Ponte Tresa variano molto tra picco mattutino (06:30-08:00) e fascia di rientro (16:30-19:00). Una scelta consapevole dell\'azienda — Lugano vs Mendrisio vs Bellinzona — può cambiare il tempo di percorrenza giornaliero di 30-45 minuti, equivalenti a 5-8 ore alla settimana di vita riavute. Le offerte qui elencate riportano sempre il comune di lavoro per facilitare questa valutazione.',
       crossLinks: `Per pianificare il budget mensile reale combina il <a class="s-IjpSYt" href="${CALC_HREF.it}">${CALC_LABEL.it}</a> con il <a class="s-IjpSYt" href="${FX_HREF.it}">${FX_LABEL.it}</a>: la differenza tra cambio interbancario e cambio retail di una banca italiana può costare fino a 2 % all\'anno sullo stipendio. Per la scelta cassa malati, il nostro <a class="s-IjpSYt" href="${HEALTH_HREF.it}">${HEALTH_LABEL.it}</a> mostra i premi LAMal per comune ticinese.`,
       faq: [
@@ -171,8 +171,8 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       crossLinks: `Two quick steps before applying: simulate net pay with the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> to see whether the listing improves your current package, and check the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a> to time CHF→EUR transfers at the best rate. If the employer offers LAMal coverage, compare premiums in the <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a>.`,
       faq: [
         {
-          question: 'Are listings updated in real time?',
-          answer: 'Our crawler runs at least three times per day on Swiss job boards; employer career pages are polled every 6-12 hours. The visible date is the original publication date — not the crawl timestamp — so you can judge how fresh the role is.',
+          question: 'How often are listings updated?',
+          answer: 'Every day: our crawler reads the main Swiss job boards and the employers\' career pages. The visible date is the original publication date — not the crawl timestamp — so you can judge how fresh the role is.',
         },
         {
           question: 'Can I filter to only G-permit-friendly roles?',
@@ -186,7 +186,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       scenario: 'Worked example: an IT manager with a CHF 8,500 monthly gross offer in Lugano. Source tax ~13 % (~CHF 1,105), AVS/AI/IPG 5.3 % (~CHF 450), LPP ~7 % (~CHF 595). Swiss net ~CHF 6,350. EUR rate at 1.03 → ~EUR 6,166. The 24.5 % municipal refund pushes effective take-home toward EUR 6,500 once the Italian IRPEF settlement is applied.',
     },
     {
-      methodology: 'This page is a paginated index: every 50 listings collect into a separate page so the first view stays fast — under 2 seconds on a 4G connection from the Chiasso or Stabio crossings. Page numbers reflect temporal depth: low pages = freshest roles, high pages = still-valid roles posted a few weeks ago. We keep listings online for 30 days then delist them to avoid sending you to closed positions.',
+      methodology: 'This page is a paginated index: every 50 listings collect into a separate page so the first view stays fast — under 2 seconds on a 4G connection from the Chiasso or Stabio crossings. Page numbers reflect temporal depth: low pages = freshest roles, high pages = still-valid roles posted a few weeks ago. A listing stays here for as long as we find it open on the employer\'s site; once it disappears from the source we delist it, so you are not sent to closed positions.',
       context: 'Working in Ticino as a cross-border worker also means planning your commute: traffic at the Brogeda, Stabio-Gaggiolo and Ponte Tresa crossings varies sharply between morning peak (06:30-08:00) and evening return (16:30-19:00). Choosing a Lugano vs Mendrisio vs Bellinzona role can change daily commute by 30-45 minutes — equivalent to 5-8 hours per week of life regained. Each listing on this page shows the work municipality so you can factor that in.',
       crossLinks: `To plan a real monthly budget combine the <a class="s-IjpSYt" href="${CALC_HREF.en}">${CALC_LABEL.en}</a> with the <a class="s-IjpSYt" href="${FX_HREF.en}">${FX_LABEL.en}</a>: the spread between interbank and Italian-bank retail FX can cost up to 2 % per year on your salary. For health insurance, our <a class="s-IjpSYt" href="${HEALTH_HREF.en}">${HEALTH_LABEL.en}</a> shows LAMal premiums by Ticino municipality.`,
       faq: [
@@ -233,8 +233,8 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       crossLinks: `Zwei schnelle Schritte vor der Bewerbung: Netto-Lohn mit dem <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> simulieren, um zu sehen, ob das Angebot Ihren aktuellen Gehalt übertrifft, und den <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a> prüfen, um CHF→EUR-Überweisungen zum besten Tarif zu planen. Wenn der Arbeitgeber LAMal anbietet, die Prämien im <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> vergleichen.`,
       faq: [
         {
-          question: 'Werden die Stellenangebote in Echtzeit aktualisiert?',
-          answer: 'Unser Crawler läuft mindestens dreimal täglich auf den Schweizer Stellenportalen; Karriereseiten der Arbeitgeber werden alle 6-12 Stunden geprüft. Das angezeigte Datum ist das Original-Veröffentlichungsdatum, nicht der Zeitpunkt des Crawls — so erkennen Sie, wie aktuell die Stelle ist.',
+          question: 'Wie oft werden die Stellenangebote aktualisiert?',
+          answer: 'Täglich: Unser Crawler liest die wichtigsten Schweizer Stellenportale und die Karriereseiten der Arbeitgeber. Das angezeigte Datum ist das Original-Veröffentlichungsdatum, nicht der Zeitpunkt des Crawls — so erkennen Sie, wie aktuell die Stelle ist.',
         },
         {
           question: 'Kann ich nur G-Bewilligungs-freundliche Stellen filtern?',
@@ -248,7 +248,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       scenario: 'Rechenbeispiel: ein IT-Kaderangestellter mit Bruttoangebot CHF 8\'500/Monat in Lugano. Quellensteuer ~13 % (~CHF 1\'105), AHV/IV/EO 5,3 % (~CHF 450), BVG ~7 % (~CHF 595). Schweizer Netto ~CHF 6\'350. EUR-Kurs 1,03 → ~EUR 6\'166. Die 24,5-%-Rückerstattung an die italienische Gemeinde hebt das effektive Netto nach IRPEF-Ausgleich auf rund EUR 6\'500.',
     },
     {
-      methodology: 'Diese Seite ist ein paginierter Index: alle 50 Stellen werden auf einer eigenen Seite gesammelt, damit die erste Ansicht schnell bleibt — unter 2 Sekunden auch über eine 4G-Verbindung an den Übergängen Chiasso oder Stabio. Die Seitenzahl spiegelt die zeitliche Tiefe wider: niedrige Seiten = neueste Stellen, hohe Seiten = noch gültige Stellen vor einigen Wochen. Wir halten Stellen 30 Tage online und entfernen sie dann, um Bewerbungen auf bereits geschlossene Positionen zu vermeiden.',
+      methodology: 'Diese Seite ist ein paginierter Index: alle 50 Stellen werden auf einer eigenen Seite gesammelt, damit die erste Ansicht schnell bleibt — unter 2 Sekunden auch über eine 4G-Verbindung an den Übergängen Chiasso oder Stabio. Die Seitenzahl spiegelt die zeitliche Tiefe wider: niedrige Seiten = neueste Stellen, hohe Seiten = noch gültige Stellen vor einigen Wochen. Eine Stelle bleibt in der Liste, solange wir sie auf der Seite des Arbeitgebers offen finden; verschwindet sie dort, entfernen wir sie, um Bewerbungen auf bereits geschlossene Positionen zu vermeiden.',
       context: 'Als Grenzgänger im Tessin müssen Sie auch das Pendeln planen: das Verkehrsaufkommen an den Übergängen Brogeda, Stabio-Gaggiolo und Ponte Tresa schwankt stark zwischen morgendlicher Spitze (06:30-08:00) und Heimfahrt (16:30-19:00). Die Wahl Lugano vs Mendrisio vs Bellinzona kann den täglichen Pendelweg um 30-45 Minuten verändern — entspricht 5-8 zurückgewonnenen Stunden Lebenszeit pro Woche. Jede Stelle auf dieser Seite zeigt die Arbeitsgemeinde, damit Sie diesen Faktor berücksichtigen können.',
       crossLinks: `Für ein realistisches Monatsbudget kombinieren Sie den <a class="s-IjpSYt" href="${CALC_HREF.de}">${CALC_LABEL.de}</a> mit dem <a class="s-IjpSYt" href="${FX_HREF.de}">${FX_LABEL.de}</a>: die Differenz zwischen Interbankenkurs und italienischem Bankenkurs kostet bis zu 2 % pro Jahr auf das Gehalt. Zur Krankenkassenwahl zeigt unser <a class="s-IjpSYt" href="${HEALTH_HREF.de}">${HEALTH_LABEL.de}</a> die LAMal-Prämien nach Tessiner Gemeinde.`,
       faq: [
@@ -295,8 +295,8 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       crossLinks: `Deux étapes rapides avant de postuler : simuler le net avec le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> pour vérifier si le poste améliore votre situation, et consulter le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> pour planifier les transferts CHF→EUR au meilleur taux. Si l\'employeur propose une couverture LAMal, comparez les primes dans le <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a>.`,
       faq: [
         {
-          question: 'Les offres sont-elles mises à jour en temps réel ?',
-          answer: 'Notre crawler tourne au moins trois fois par jour sur les portails suisses ; les pages carrières des employeurs sont consultées toutes les 6-12 heures. La date affichée est la date de publication d\'origine — pas l\'horodatage du crawl — ce qui permet de juger la fraîcheur du poste.',
+          question: 'À quelle fréquence les offres sont-elles mises à jour ?',
+          answer: 'Chaque jour : notre crawler lit les principaux portails suisses et les pages carrières des employeurs. La date affichée est la date de publication d\'origine — pas l\'horodatage du crawl — ce qui permet de juger la fraîcheur du poste.',
         },
         {
           question: 'Puis-je filtrer uniquement les postes ouverts aux permis G ?',
@@ -310,7 +310,7 @@ const VARIANTS: Record<ListingProseLocale, ReadonlyArray<ListingProseVariant>> =
       scenario: 'Cas concret : un cadre IT avec offre brute CHF 8\'500/mois à Lugano. Impôt à la source ~13 % (~CHF 1\'105), AVS/AI/APG 5,3 % (~CHF 450), LPP ~7 % (~CHF 595). Net suisse ~CHF 6\'350. Taux EUR à 1,03 → ~EUR 6\'166. Le remboursement de 24,5 % à la commune italienne porte le net effectif vers EUR 6\'500 mensuels après le solde IRPEF italien.',
     },
     {
-      methodology: 'Cette page est un index paginé : toutes les 50 offres sont regroupées sur une page distincte pour garder la première vue rapide — moins de 2 secondes même sur une connexion 4G aux passages de Chiasso ou Stabio. Le numéro de page reflète la profondeur temporelle : pages basses = postes les plus frais, pages hautes = postes encore valides publiés il y a quelques semaines. Nous gardons les offres en ligne pendant 30 jours puis les retirons pour éviter les candidatures sur des positions fermées.',
+      methodology: 'Cette page est un index paginé : toutes les 50 offres sont regroupées sur une page distincte pour garder la première vue rapide — moins de 2 secondes même sur une connexion 4G aux passages de Chiasso ou Stabio. Le numéro de page reflète la profondeur temporelle : pages basses = postes les plus frais, pages hautes = postes encore valides publiés il y a quelques semaines. Une offre reste dans la liste tant que nous la trouvons ouverte sur le site de l\'employeur ; dès qu\'elle disparaît de la source, nous la retirons, pour éviter les candidatures sur des positions fermées.',
       context: 'Travailler au Tessin comme frontalier signifie aussi planifier les trajets : la circulation aux passages de Brogeda, Stabio-Gaggiolo et Ponte Tresa varie fortement entre la pointe matinale (06:30-08:00) et le retour (16:30-19:00). Choisir un poste à Lugano vs Mendrisio vs Bellinzona peut changer le trajet quotidien de 30-45 minutes — soit 5-8 heures par semaine de vie récupérées. Chaque offre sur cette page indique la commune de travail pour faciliter ce calcul.',
       crossLinks: `Pour planifier un budget mensuel réaliste, combinez le <a class="s-IjpSYt" href="${CALC_HREF.fr}">${CALC_LABEL.fr}</a> avec le <a class="s-IjpSYt" href="${FX_HREF.fr}">${FX_LABEL.fr}</a> : l\'écart entre taux interbancaire et taux retail des banques italiennes peut coûter jusqu\'à 2 % par an sur le salaire. Pour le choix de la caisse maladie, notre <a class="s-IjpSYt" href="${HEALTH_HREF.fr}">${HEALTH_LABEL.fr}</a> affiche les primes LAMal par commune tessinoise.`,
       faq: [
