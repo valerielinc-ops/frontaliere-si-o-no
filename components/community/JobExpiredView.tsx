@@ -1220,6 +1220,7 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  adSlot={AD_SLOTS.JOBDETAIL_AUTH_GATE.slot}
  adFormat={AD_SLOTS.JOBDETAIL_AUTH_GATE.format}
  fullWidthResponsive={AD_SLOTS.JOBDETAIL_AUTH_GATE.fullWidthResponsive}
+ className="my-8"
  />
  )}
 
@@ -1242,7 +1243,7 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  <AdSenseBanner
  adSlot={AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot}
  adFormat={AD_SLOTS.AUTHGATE_END_MULTIPLEX.format}
- className="mt-2"
+ className="mt-8"
  />
  )}
 
