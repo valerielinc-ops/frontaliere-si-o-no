@@ -3,7 +3,8 @@
  *
  * Jobs come first: they carry most of the searches and an article is one of the
  * most common ways into the site. An article of a canton section links the job
- * board of that canton, every other article the Ticino one.
+ * board of that canton, one about the whole country the national board, the
+ * cross-border ones the Ticino board.
  *
  * Labels and paths are the ones of the site's own static menu (`NAV_LABELS` in
  * build-plugins/staticPagesPlugin.ts). They are written again here because this
@@ -21,6 +22,12 @@ const TICINO_JOBS: Record<NavLocale, string> = {
   en: '/en/find-jobs-ticino/', // cathedral-allow: TI board, the historical one
   de: '/de/jobs-im-tessin/', // cathedral-allow: TI board, the historical one
   fr: '/fr/trouver-emploi-tessin/', // cathedral-allow: TI board, the historical one
+};
+const NATIONAL_JOBS: Record<NavLocale, string> = {
+  it: '/cerca-lavoro-svizzera/',
+  en: '/en/find-jobs-switzerland/',
+  de: '/de/jobs-in-schweiz/',
+  fr: '/fr/trouver-emploi-suisse/',
 };
 const CANTON_JOBS_PREFIX: Record<NavLocale, string> = {
   it: '/cerca-lavoro-',
@@ -81,6 +88,7 @@ export interface ArticleNavSection {
 
 /** Job board of the section's canton: `articoli-zurigo` → `/cerca-lavoro-zurigo/`. */
 export function articleJobsPath(section: ArticleNavSection, locale: NavLocale): string {
+  if (section.kind === 'national') return NATIONAL_JOBS[locale];
   if (section.kind !== 'canton' || section.canton === 'TI') return TICINO_JOBS[locale];
   const slug = (section.indexSlug[locale] || '').replace(/^(?:articoli|articles)-|-(?:articles|artikel)$/, '');
   if (!slug) return TICINO_JOBS[locale];
