@@ -292,7 +292,7 @@ const enFisco: Record<string, string> = {
  'calendar.hf5.description': 'Working day in Ticino (holiday in other cantons) — employer may grant it',
  'calendar.hf6.title': 'New Year\'s Eve (December 31)',
  'calendar.hf6.description': 'Optional day in Canton Ticino — last day of the year',
- 'calendar.hf.notes': 'Optional day: the employer is not obliged to grant it, but many Ticino companies do.',
+ 'calendar.hf.notes': 'Not an official holiday: your employer is not obliged to grant it.',
  'taxReturn.title': 'Tax Return Guide',
  'taxReturn.subtitle': 'Everything a cross-border worker needs to know about filing tax returns in Italy and Switzerland.',
  'taxReturn.countryTab.italia': 'Italy',
