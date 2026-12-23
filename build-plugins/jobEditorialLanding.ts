@@ -13,6 +13,8 @@ import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { cantonPlacePhrase } from '../services/cantonList';
 import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
+import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
+import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline, swissDay } from './shared/publicSectorListings';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
 import {
  getJobPartTimeLandingSlug,
@@ -1351,6 +1353,23 @@ function isOfficialGazetteJob(job: JobLike): boolean {
  return source.includes('concorsi.ti.ch') || source.includes('ti.ch/concorsi');
 }
 
+/**
+ * The official-gazette competitions still open: a passed deadline closes a
+ * competition, and so does its disappearance from a source that was read in the
+ * meantime. The crawled dataset keeps both, the official portal lists neither.
+ */
+function openGazetteCompetitions(jobs: readonly JobLike[], now: Date): JobLike[] {
+ const official = jobs.filter((job) => isOfficialGazetteJob(job));
+ const today = swissDay(now);
+ const seenRecently = (job: JobLike): boolean => now.getTime() - Date.parse(String(job.crawledAt ?? '')) <= PUBLIC_LISTING_MAX_AGE_DAYS * 86_400_000;
+ const sourceRead = official.some(seenRecently);
+ return official.filter((job) => {
+  const deadline = publicListingDeadline(job as Parameters<typeof publicListingDeadline>[0]);
+  if (deadline && deadline < today) return false;
+  return !sourceRead || !job.crawledAt || seenRecently(job);
+ });
+}
+
 function buildSearchHref(baseUrl: string, localePrefix: string, sectionSlug: string, locale: JobLandingLocale, term: string): string {
  const searchSlug = `${SEARCH_ROUTE_PREFIX[locale]}-${slugifyTerm(term) || 'ticino'}`;
  return ensureTrailingSlash(`${baseUrl}${`${localePrefix}/${sectionSlug}/${searchSlug}`.replace(/\/+/g, '/')}`);
@@ -1813,7 +1832,7 @@ export function buildJobOfficialGazetteLandingModel(options: {
  const now = options.now instanceof Date ? options.now : new Date(options.now || new Date().toISOString());
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
  const landingHref = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}`.replace(/\/+/g, '/')}`);
- const officialJobs = options.jobs.filter((job) => isOfficialGazetteJob(job));
+ const officialJobs = openGazetteCompetitions(options.jobs, now);
  const latestJobs = officialJobs.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
  const allJobsHref = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}`.replace(/\/+/g, '/')}`);
  const feedJobs = toLinkedJobs(officialJobs, now, locale, { ...options, baseUrl }, 18);
@@ -1836,6 +1855,7 @@ export function buildJobOfficialGazetteLandingModel(options: {
  officialSourceLabel: copy.officialSourceLabel,
  officialSourceUrl: 'https://www.concorsi.ti.ch/',
  internalLinks: [
+ { label: publicCompetitionsLink(locale).label, href: `${baseUrl}${publicCompetitionsLink(locale).href}` },
  { label: copy.internalLinks[0], href: `${landingHref}#official-competitions` },
  { label: copy.internalLinks[1], href: allJobsHref },
  ],
