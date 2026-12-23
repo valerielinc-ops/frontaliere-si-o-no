@@ -1245,10 +1245,15 @@ function renderSnapshotPage(inp: SnapshotPageInputs): string {
   const beforeFirstReading = firstReading !== undefined && endDate.toISOString().slice(0, 10) < firstReading;
   const words = periodCopy(locale, period, periodName, longDate(locale), beforeFirstReading ? firstReading : null);
 
+  // The counts of a month run between two weekly readings ("May" is 27 April - 1 June):
+  // the range beside the title is the one the numbers cover.
+  const [rangeStart, rangeEnd] = period.status === 'measured'
+    ? [new Date(`${period.from}T00:00:00.000Z`), new Date(`${period.takenOn}T00:00:00.000Z`)]
+    : [startDate, endDate];
   const periodRange =
     kind === 'weekly'
       ? copy.weekDateRange(startDate, endDate, locale)
-      : `${formatDate(startDate, locale)} – ${formatDate(endDate, locale)}`;
+      : `${formatDate(rangeStart, locale)} – ${formatDate(rangeEnd, locale)}`;
 
   const tiles = periodTiles(locale, period);
   const statTiles = tiles.length > 0

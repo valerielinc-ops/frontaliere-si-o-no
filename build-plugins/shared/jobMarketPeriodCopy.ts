@@ -17,6 +17,8 @@ export interface PeriodName {
   readonly inPeriod: string;
   /** "Per la settimana 43 del 2026", "Per marzo 2026" */
   readonly forPeriod: string;
+  /** Weekly counts rarely fall on the first and last day of a month: the reader is told which ones were used. */
+  readonly isMonth?: boolean;
 }
 
 export interface PeriodCopy {
@@ -50,10 +52,10 @@ export function nameMonth(locale: JobMarketSnapshotLocale, firstDay: Date): Peri
   const month = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(firstDay);
   const year = firstDay.getUTCFullYear();
   switch (locale) {
-    case 'en': return { inPeriod: `in ${month} ${year}`, forPeriod: `For ${month} ${year}` };
-    case 'de': return { inPeriod: `im ${month} ${year}`, forPeriod: `Für ${month} ${year}` };
-    case 'fr': return { inPeriod: `en ${month} ${year}`, forPeriod: `Pour ${month} ${year}` };
-    default: return { inPeriod: `nel mese di ${month} ${year}`, forPeriod: `Per ${month} ${year}` };
+    case 'en': return { inPeriod: `in ${month} ${year}`, forPeriod: `For ${month} ${year}`, isMonth: true };
+    case 'de': return { inPeriod: `im ${month} ${year}`, forPeriod: `Für ${month} ${year}`, isMonth: true };
+    case 'fr': return { inPeriod: `en ${month} ${year}`, forPeriod: `Pour ${month} ${year}`, isMonth: true };
+    default: return { inPeriod: `nel mese di ${month} ${year}`, forPeriod: `Per ${month} ${year}`, isMonth: true };
   }
 }
 
@@ -61,6 +63,8 @@ interface PeriodWords {
   measured: (p: Extract<MarketPeriod, { status: 'measured' }>, date: Dates) => { summary: string; tagline: string };
   level: (p: Extract<MarketPeriod, { status: 'level' }>, name: PeriodName, date: Dates) => { summary: string; tagline: string };
   missing: (name: PeriodName) => { summary: string; tagline: string };
+  /** The dates that open and close the count of a month. */
+  monthWindow: (name: PeriodName, from: string, to: string) => string;
   balance: (start: number, end: number) => string;
   readings: (n: number) => string;
   concentrated: (employer: string, net: string) => string;
@@ -84,6 +88,7 @@ const WORDS: Record<JobMarketSnapshotLocale, PeriodWords> = {
       summary: `${name.forPeriod} non abbiamo rilevazioni degli annunci di lavoro in Ticino: quanti fossero nuovi, chiusi o attivi non lo sappiamo.`,
       tagline: 'Per questo periodo il dato manca. Sotto trovi le ultime rilevazioni.',
     }),
+    monthWindow: (name, from, to) => `${name.forPeriod} confrontiamo le due rilevazioni settimanali più vicine all'inizio e alla fine del mese: quella del ${from} e quella del ${to}.`,
     balance: (start, end) => end === start
       ? `All'inizio e alla fine gli annunci attivi erano gli stessi, ${formatCount(end)}.`
       : `All'inizio gli annunci attivi erano ${formatCount(start)}, alla fine ${formatCount(end)}: ${formatCount(Math.abs(end - start))} in ${end > start ? 'più' : 'meno'}.`,
@@ -107,6 +112,7 @@ const WORDS: Record<JobMarketSnapshotLocale, PeriodWords> = {
       summary: `${name.forPeriod} we have no count of job ads in Ticino: how many were new, closed or online is not known. The figure is missing, it is not zero.`,
       tagline: 'The figure for this period is missing. The latest counts are below.',
     }),
+    monthWindow: (name, from, to) => `${name.forPeriod} we compare the two weekly counts closest to the start and the end of the month: those of ${from} and ${to}.`,
     balance: (start, end) => end === start
       ? `The number of ads online was the same at the start and at the end, ${formatCount(end)}.`
       : `There were ${formatCount(start)} ads online at the start and ${formatCount(end)} at the end: ${formatCount(Math.abs(end - start))} ${end > start ? 'more' : 'fewer'}.`,
@@ -130,6 +136,7 @@ const WORDS: Record<JobMarketSnapshotLocale, PeriodWords> = {
       summary: `${name.forPeriod} haben wir keine Zählung der Stelleninserate im Tessin: Wie viele neu, geschlossen oder aktiv waren, wissen wir nicht.`,
       tagline: 'Für diesen Zeitraum fehlt der Wert. Die letzten Zählungen stehen weiter unten.',
     }),
+    monthWindow: (name, from, to) => `${name.forPeriod} vergleichen wir die beiden wöchentlichen Zählungen, die dem Monatsanfang und dem Monatsende am nächsten liegen: jene vom ${from} und jene vom ${to}.`,
     balance: (start, end) => end === start
       ? `Am Anfang und am Ende waren gleich viele Inserate aktiv, nämlich ${formatCount(end)}.`
       : `Am Anfang waren ${formatCount(start)} Inserate aktiv, am Ende ${formatCount(end)}: ${formatCount(Math.abs(end - start))} ${end > start ? 'mehr' : 'weniger'}.`,
@@ -153,6 +160,7 @@ const WORDS: Record<JobMarketSnapshotLocale, PeriodWords> = {
       summary: `${name.forPeriod}, nous n'avons aucun relevé des offres d'emploi au Tessin : on ne sait pas combien étaient nouvelles, fermées ou en ligne.`,
       tagline: 'Pour cette période, la donnée manque. Les derniers relevés sont plus bas.',
     }),
+    monthWindow: (name, from, to) => `${name.forPeriod}, nous comparons les deux relevés hebdomadaires les plus proches du début et de la fin du mois : celui du ${from} et celui du ${to}.`,
     balance: (start, end) => end === start
       ? `Le nombre d'offres en ligne était le même au début et à la fin : ${formatCount(end)}.`
       : `Il y avait ${formatCount(start)} offres en ligne au début et ${formatCount(end)} à la fin : ${formatCount(Math.abs(end - start))} de ${end > start ? 'plus' : 'moins'}.`,
@@ -178,6 +186,7 @@ export function periodCopy(
     return {
       ...words.measured(period, date),
       notes: [
+        ...(name.isMonth ? [words.monthWindow(name, date(period.from), date(period.takenOn))] : []),
         words.balance(period.activeStart, period.active),
         ...(period.readings > 2 || dayGap(period.from, period.takenOn) > 10 ? [words.readings(period.readings)] : []),
         ...(period.concentratedIn

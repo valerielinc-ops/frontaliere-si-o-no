@@ -92,6 +92,14 @@ describe('buildTicinoMarketHistory', () => {
     expect(marketWeek(history, mondayOfIsoWeek(2026, 46))).toMatchObject({ newJobs: 0, closedJobs: 0, active: 31 });
   });
 
+  it('counts the same title in another town as a new ad and a closed one', () => {
+    const history = buildTicinoMarketHistory([
+      reading('2026-11-09', [...ads(0, 30), { slug: 'lugano', employer: 'Fiduciaria X', city: 'Lugano', role: 'Contabile' }]),
+      reading('2026-11-16', [...ads(0, 30), { slug: 'bellinzona', employer: 'Fiduciaria X', city: 'Bellinzona', role: 'Contabile' }]),
+    ]);
+    expect(marketWeek(history, mondayOfIsoWeek(2026, 46))).toMatchObject({ newJobs: 1, closedJobs: 1, activeStart: 31, active: 31 });
+  });
+
   it('drops a reading that agrees with neither neighbour', () => {
     const history = buildTicinoMarketHistory([
       reading('2026-11-02', ads(0, 100)),
@@ -160,6 +168,16 @@ describe('periods', () => {
     expect(marketTrend(history, (d) => d.toISOString().slice(5, 10)).breaks).toEqual(['2026-11-02']);
   });
 
+  it('caps the trend at its last 12 readings', () => {
+    const days = Array.from({ length: 15 }, (_, i) => new Date(Date.UTC(2026, 3, 27 + i * 7)).toISOString().slice(0, 10));
+    const { series } = marketTrend(
+      buildTicinoMarketHistory(days.map((day, i) => reading(day, ads(0, 100 + i)))),
+      (d) => d.toISOString().slice(0, 10),
+    );
+    expect(series.map((point) => point.periodLabel)).toEqual(days.slice(-12));
+    expect(series.map((point) => point.value)).toEqual(Array.from({ length: 12 }, (_, i) => 103 + i));
+  });
+
   it('names the employer that alone moves the balance', () => {
     const big = { employer: 'Ospedale', employerKey: 'ospedale' };
     const history = buildTicinoMarketHistory([
@@ -214,6 +232,12 @@ describe('report pages', () => {
     de: /Für März 2026 haben wir keine Zählung/,
     fr: /Pour mars 2026, nous n'avons aucun relevé/,
   };
+  const WINDOW: Record<string, [string, string]> = {
+    it: ['27/04/2026', '01/06/2026'],
+    en: ['2026-04-27', '2026-06-01'],
+    de: ['27.04.2026', '01.06.2026'],
+    fr: ['27/04/2026', '01/06/2026'],
+  };
   const ZERO = /(^|[^\d'.,])0 (annunci|aziende|offerte|new|closed|employers|job|ads|neue|geschlossene|Arbeitgeber|Inserate|nouvelles|offres|employeurs|fermées)/i;
 
   it.each(JOB_MARKET_SNAPSHOT_LOCALES)('%s: a month without readings says so, stays online and never shows a zero', (locale) => {
@@ -234,6 +258,10 @@ describe('report pages', () => {
     // 100 at the start, 40 appeared, 45 gone, 95 at the end.
     for (const n of ['40', '45', '95']) expect(text, `${locale} ${n}`).toContain(n);
     expect(html).toMatch(/"temporalCoverage":"2026-04-27\/2026-06-01"/);
+    // «May» is counted from 27 April to 1 June, and the page says so.
+    const [opened, closed] = WINDOW[locale];
+    expect(text.split(opened).length, `${locale} ${opened}`).toBeGreaterThan(2);
+    expect(text.split(closed).length, `${locale} ${closed}`).toBeGreaterThan(2);
     expect(html).not.toContain('jobs-stats.json');
   });
 

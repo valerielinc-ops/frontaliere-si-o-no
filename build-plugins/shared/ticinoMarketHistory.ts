@@ -224,7 +224,11 @@ function withoutIsolatedReadings(readings: ReadonlyArray<RawReading>): RawReadin
   });
 }
 
-/** Give every ad an id that survives a new slug for the same title, employer and place. */
+/**
+ * Give every ad an id that survives a new slug for the same title, employer and
+ * place. The same title in another town is another job: it counts as new there
+ * and closed here.
+ */
 function toReadings(readings: ReadonlyArray<RawReading>): TicinoReading[] {
   const idBySlug = new Map<string, string>();
   const signature = (p: Posting): string => `${fold(p.employer)}|${fold(p.role)}|${fold(p.city)}`;
