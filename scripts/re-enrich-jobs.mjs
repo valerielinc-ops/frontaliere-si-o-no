@@ -17,7 +17,7 @@ import { callLLM, isAnyModelAvailable, flushScoresBeforeExit } from './lib/ai-mo
 import { detectLanguage } from './lib/detect-language.mjs';
 import { jobTitleSourceLang } from './lib/job-locale-utils.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
-import { reduceSalaryToPartTime, matchesEstimateFingerprint, isStaleTrainingEstimate } from './lib/structured-salary.mjs';
+import { reduceSalaryToPartTime, matchesEstimateFingerprint, isStaleEstimate } from './lib/structured-salary.mjs';
 import { sameLocalityAsHq } from './lib/dedicated-crawler-common.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
 
@@ -958,8 +958,8 @@ async function enrichJob(job, aiState) {
   // When FORCE_REESTIMATE=1, skip existing salary so sector estimation is reapplied
   const reportedSalary = extractReportedAnnualSalary(jobWithNormalizedCategory);
   const storedSalary = FORCE_REESTIMATE ? null : extractExistingAnnualSalary(jobWithNormalizedCategory);
-  // An apprenticeship stored with the pay of an employee is estimated again.
-  const existingSalary = storedSalary && !isStaleTrainingEstimate(job, storedSalary.salaryMin, storedSalary.salaryMax)
+  // An estimate of ours that no longer describes the job is computed again.
+  const existingSalary = storedSalary && !isStaleEstimate(jobWithNormalizedCategory, storedSalary.salaryMin, storedSalary.salaryMax)
     ? storedSalary
     : null;
   const estimated = estimateSalaryFromSectors(jobWithNormalizedCategory);

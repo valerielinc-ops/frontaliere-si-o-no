@@ -56,7 +56,7 @@ import {
   normalizeSalaryCantonCode,
   CANTON_TO_GROSSREGION,
 } from './swiss-canton-salary.mjs';
-import { trainingPayBand } from './training-pay.mjs';
+import { allTrainingBands, trainingPayBand } from './training-pay.mjs';
 import { originalJobTitle } from './training-role.mjs';
 
 // ── Ticino sector salary medians (annual gross CHF) ────────────────────────
@@ -343,23 +343,32 @@ function allSectorBands() {
   return sectorBands;
 }
 
-/**
- * True when the sector model wrote these bounds, whatever the canton or
- * category the job carried that day. An apprenticeship paid exactly a sector
- * band does not exist, so on a training role a match is a leftover estimate
- * even when its `salarySource` says `reported`.
- *
- * @param {(band: [number, number]) => { min: number, max: number } | null} [scale]
- *   Part-time reduction of a full-time band, when the listing states one.
- */
-export function isSectorEstimate(min, max, scale = () => null) {
-  if (allSectorBands().has(`${min}-${max}`)) return true;
-  for (const band of allSectorBands().values()) {
+function matchesAnyBand(bands, min, max, scale) {
+  for (const [low, high] of bands) {
+    if (low === min && high === max) return true;
+  }
+  for (const band of bands) {
     const scaled = scale(band);
     if (!scaled) return false;
     if (scaled.min === min && scaled.max === max) return true;
   }
   return false;
+}
+
+/** True when the training bands wrote these bounds, whatever the title said that day. */
+export function isTrainingEstimate(min, max, scale = () => null) {
+  return matchesAnyBand(allTrainingBands(), min, max, scale);
+}
+
+/**
+ * True when the sector model wrote these bounds, whatever the canton or
+ * category the job carried that day.
+ *
+ * @param {(band: [number, number]) => { min: number, max: number } | null} [scale]
+ *   Part-time reduction of a full-time band, when the listing states one.
+ */
+export function isSectorEstimate(min, max, scale = () => null) {
+  return matchesAnyBand([...allSectorBands().values()], min, max, scale);
 }
 
 /**

@@ -309,18 +309,21 @@ function qualificationsNamed(text) {
   };
 }
 
-function apprenticeshipBand(text, canton) {
-  const region = canton === 'TI' ? 'ti' : 'ch';
-  const row = APPRENTICESHIP_PAY.find(([, pattern]) => pattern.test(text));
-  const pay = row?.[2]?.[region];
-  if (!pay) return { ...MEDIAN_BANDS[region], profession: null };
-  const { eba, efz } = qualificationsNamed(text);
+function payBand(pay, { eba, efz }) {
   // The diploma covers both paths when the title names both or neither.
   const parsed = parsePay((eba && !efz ? pay.EBA : pay.EFZ) ?? pay.EFZ ?? pay.EBA);
   const years = eba && !efz ? parsed.years.slice(0, 2) : parsed.years;
   const first = Math.min(...years.map(([low]) => low));
   const last = Math.max(...years.map(([, high]) => high));
-  return { ...annualBand(first, last, parsed.months), profession: row[0] };
+  return annualBand(first, last, parsed.months);
+}
+
+function apprenticeshipBand(text, canton) {
+  const region = canton === 'TI' ? 'ti' : 'ch';
+  const row = APPRENTICESHIP_PAY.find(([, pattern]) => pattern.test(text));
+  const pay = row?.[2]?.[region];
+  if (!pay) return { ...MEDIAN_BANDS[region], profession: null };
+  return { ...payBand(pay, qualificationsNamed(text)), profession: row[0] };
 }
 
 /** Confederation, monthly in twelfths: HS1 during, HS2 after the bachelor, HS3 after the master. */
@@ -377,6 +380,19 @@ export function trainingPayBand(title, canton) {
   const region = String(canton ?? '').toUpperCase();
   if (kind === 'internship') return { ...internshipBand(text, region), kind, profession: null };
   return { ...apprenticeshipBand(text, region), kind };
+}
+
+let trainingBands = null;
+
+/** Every [min, max] pair this module can produce. */
+export function allTrainingBands() {
+  if (trainingBands) return trainingBands;
+  const apprenticeships = APPRENTICESHIP_PAY.flatMap(([, , pay]) => Object.values(pay))
+    .flatMap((pay) => [payBand(pay, { eba: true, efz: false }), payBand(pay, { eba: false, efz: true })]);
+  // One title per branch of internshipBand().
+  const internships = ['', 'master', 'werkstudent', 'vorpraktikum', '52 settimane'].map((text) => internshipBand(text, 'TI'));
+  trainingBands = [...Object.values(MEDIAN_BANDS), ...apprenticeships, ...internships].map(({ min, max }) => [min, max]);
+  return trainingBands;
 }
 
 export { APPRENTICESHIP_PAY, MEDIAN_BANDS };

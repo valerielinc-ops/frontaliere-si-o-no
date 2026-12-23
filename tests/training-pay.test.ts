@@ -43,6 +43,22 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     ['Retail Auditor Intern - EMEA Internship Program', 'internship'],
     ['Wissenschaftliche/-r Hochschulpraktikant/-in', 'internship'],
     ['Stage en gestion de projet', 'internship'],
+    // «(intern)» dice chi può candidarsi e non cancella il ruolo; dopo «in» può esserci un luogo.
+    ['Lehrstelle Kaufmann EFZ (intern)', 'apprenticeship'],
+    ['Apprendista (intern) impiegato di commercio AFC', 'apprenticeship'],
+    ['Praktikant Softwareentwicklung (intern)', 'internship'],
+    ['Stage Marketing in Lugano', 'internship'],
+    // Il ruolo offerto dopo una professione: il posto, la persona, il diploma accanto.
+    ['Logistiker:in Lehrstelle 2027', 'apprenticeship'],
+    ['Logistiker EBA - Lehre', 'apprenticeship'],
+    ['Kauffrau / Kaufmann Bank in Chur (Lehrbeginn 2027)', 'apprenticeship'],
+    ['Cuoco (apprendistato)', 'apprenticeship'],
+    ['Employé de commerce en apprentissage', 'apprenticeship'],
+    ['Avocat·e·s stagiaires', 'internship'],
+    ['Assistente marketing in stage', 'internship'],
+    ['Event Manager Internship', 'internship'],
+    ['Marketing intern', 'internship'],
+    ['Juristisches Volontariat', 'internship'],
   ])('«%s» → %s', (title, kind) => {
     expect(classifyTrainingRole(title)).toBe(kind);
   });
@@ -69,6 +85,22 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     'Buchhalter/in (intern)',
     'Software-Entwickler intern',
     'Oberärztin für intern.-onkologische Rehabilitation',
+    'Sachbearbeiter (m/w) intern',
+    'Auditor intern',
+    'Stellvertretung intern',
+    'Kundenberater intern/extern',
+    // La parola segue un altro ruolo: chi si candida lavora con apprendisti e stagisti.
+    'Verkäufer:in Lehrlinge begleiten',
+    'Recruiter Apprenticeship Program',
+    'Talent Acquisition Partner – Apprentices & Interns',
+    'Software Engineer Lernende Unterstützung',
+    'HR Business Partner Lernende',
+    'Praxisanleiter Auszubildende',
+    'Metallbauer/in EFZ mit Betreuung von Lernenden',
+    'Gestionnaire RH apprentis et stagiaires',
+    'Responsabile tirocini e stage',
+    'Lehrperson Vorlehre',
+    'Koch mit abgeschlossener Lehre',
     // L’apprendimento delle macchine.
     'Ingénieur apprentissage automatique',
     'Ingénieur(e) en apprentissage par renforcement',
@@ -149,6 +181,34 @@ describe('annunci già salvati con lo stipendio di un dipendente', () => {
     const published = { ...LOGISTICS_APPRENTICE, salaryMin: 10200, salaryMax: 16900, salarySource: 'reported' };
     expect(ensureStructuredSalary(published).job).toMatchObject({ salaryMin: 10200, salaryMax: 16900, salarySource: 'reported' });
     expect(withCurrentTrainingEstimate(published)).toBe(published);
+  });
+
+  it('la cifra scritta nell’annuncio vince anche quando coincide con una nostra fascia', () => {
+    const intern = { title: 'Stage Marketing in Lugano', category: 'marketing', canton: 'TI', ...EMPLOYEE_BAND, salarySource: 'reported' };
+    expect(ensureStructuredSalary(intern).job).toMatchObject({ salaryMin: 34500, salarySource: 'estimated' });
+    for (const description of ['Compenso annuo: CHF 60\'500 – 91\'500.', 'Offriamo 60’500 franchi all’anno.', 'Lohn: 7\'625 CHF pro Monat, zwölfmal.']) {
+      expect(ensureStructuredSalary({ ...intern, description }).job, description).toMatchObject({ ...EMPLOYEE_BAND, salarySource: 'reported' });
+    }
+    // Un numero che non è una paga non è una dichiarazione.
+    expect(ensureStructuredSalary({ ...intern, description: 'Azienda con 60\'500 clienti.' }).job.salarySource).toBe('estimated');
+  });
+
+  it('una nostra stima non diventa mai la cifra dell’azienda quando l’annuncio viene letto in altro modo', () => {
+    const internPay = { salaryMin: 34500, salaryMax: 54000, salarySource: 'estimated' };
+    const employee = { ...LOGISTICS_APPRENTICE, title: 'Logisticien CFC' };
+    const fresh = ensureStructuredSalary(employee).job;
+    // Letto come stage fino a ieri, oppure con il settore di un'altra categoria.
+    for (const stored of [internPay, { salaryMin: 79000, salaryMax: 134500, salarySource: 'estimated' }]) {
+      expect(ensureStructuredSalary({ ...employee, ...stored }).job).toMatchObject({
+        salaryMin: fresh.salaryMin, salaryMax: fresh.salaryMax, salarySource: 'estimated',
+      });
+    }
+    // Le tabelle degli apprendisti cambiano ogni anno: la fascia dell'anno prima è ancora una stima.
+    expect(ensureStructuredSalary({ ...LOGISTICS_APPRENTICE, salaryMin: 9300, salaryMax: 17100, salarySource: 'estimated' }).job)
+      .toMatchObject({ salaryMin: 9600, salaryMax: 17400, salarySource: 'estimated' });
+    // Una cifra che nessun nostro modello produce arriva dall'azienda, anche con il segno vecchio.
+    expect(ensureStructuredSalary({ ...employee, salaryMin: 71234, salaryMax: 80000, salarySource: 'estimated' }).job)
+      .toMatchObject({ salaryMin: 71234, salarySource: 'reported' });
   });
 
   it('l’archivio degli annunci chiusi si corregge in lettura, gli impieghi non cambiano', () => {
