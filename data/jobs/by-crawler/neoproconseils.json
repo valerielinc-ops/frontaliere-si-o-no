@@ -1,7 +1,7 @@
 {
   "crawlerKey": "neoproconseils",
-  "assembledAt": "2026-12-22T11:05:39.760Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T14:48:28.491Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "neoproconseils-14fdde329346",
@@ -34,7 +34,7 @@
       "url": "https://neoproconseils.ch/emplois/macon-genie-civil-h-f-ref-75114/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:34.162Z",
+      "crawledAt": "2026-12-23T14:48:20.586Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -61,14 +61,14 @@
         "it": [
           "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
         ],
-        "fr": [
-          "macon-genie-civil-h-f-neo-pro-conseils-sa-geneve"
-        ],
         "en": [
           "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
         ],
         "de": [
           "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
+        ],
+        "fr": [
+          "macon-genie-civil-h-f-neo-pro-conseils-sa-geneve"
         ]
       },
       "firstSeenAt": "2026-09-23T23:35:57.253Z",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:34.162Z",
+      "validThrough": "2027-01-22T14:48:20.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://neoproconseils.ch/emplois/macon-coffreur-h-f-ref-75128/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:34.159Z",
+      "crawledAt": "2026-12-23T14:48:20.581Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -174,7 +174,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:34.159Z",
+      "validThrough": "2027-01-22T14:48:20.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://neoproconseils.ch/emplois/electricien-du-batiment-h-f-ref-75131/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:34.158Z",
+      "crawledAt": "2026-12-23T14:48:20.576Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -261,7 +261,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:05:34.158Z",
+      "validThrough": "2027-01-22T14:48:20.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -271,7 +271,7 @@
         "it": "dipendente-di-affari-neo-pro-conseils-sa-geneve-ge",
         "en": "business-employee-neo-pro-conseils-sa-geneve-ge",
         "de": "geschaftsreisender-neo-pro-conseils-sa-geneve-ge",
-        "fr": "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
+        "fr": "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
       },
       "company": "NEO Pro conseils SA",
       "companyKey": "neoproconseils",
@@ -295,7 +295,7 @@
       "url": "https://neoproconseils.ch/emplois/employe-e-de-commerce-ref-75139/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T11:05:34.156Z",
+      "crawledAt": "2026-12-23T14:48:20.569Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -316,7 +316,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
+          "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
         ],
         "it": [
           "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
@@ -329,8 +329,7 @@
         ]
       },
       "previousSlugs": [
-        "employe-e-de-commerce-geneve-ge-neoproconseils-ch",
-        "employe-e-de-commerce-neo-pro-conseils-sa-geneve"
+        "employe-e-de-commerce-geneve-ge-neoproconseils-ch"
       ],
       "firstSeenAt": "2026-11-18T21:19:15.188Z",
       "salaryMin": 72000,
@@ -348,7 +347,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T11:05:34.156Z",
+      "validThrough": "2027-02-17T14:48:20.569Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -43,6 +43,7 @@
 // cantonSeoProse / jobsSeoPagesPlugin via the leaf module ./calcHref. Keeping
 // a local copy here let the DE cross-link drift to a dead /de/lohnrechner/
 // (404) and EN/FR to 301-redirect hops (#1948).
+import { frenchCantonNoun } from '../../services/cantonList';
 import { CALC_HREF } from './calcHref';
 import { FX_HREF, HEALTH_HREF, FUEL_HREF } from './comparatorHref';
 
@@ -130,7 +131,7 @@ function buildParagraphs(opts: SnapshotProseOpts): ProseParagraphs {
     },
     fr: {
       heading: 'Lire cet aperçu en tant que frontalier',
-      reading: `L’aperçu du canton ${canton} contient ${jobs} annonces actives dans l’échantillon disponible. Ce total décrit des annonces collectées, pas des embauches, des postes garantis ou toute la demande cantonale. Vérifiez la période affichée et la source employeur avant de postuler : une annonce peut avoir changé ou été fermée depuis la collecte. Comparez villes et secteurs dans la même observation ; des pages datées différemment ne prouvent pas à elles seules une croissance du marché.`,
+      reading: `L’aperçu du ${frenchCantonNoun(canton)} contient ${jobs} annonces actives dans l’échantillon disponible. Ce total décrit des annonces collectées, pas des embauches, des postes garantis ou toute la demande cantonale. Vérifiez la période affichée et la source employeur avant de postuler : une annonce peut avoir changé ou été fermée depuis la collecte. Comparez villes et secteurs dans la même observation ; des pages datées différemment ne prouvent pas à elles seules une croissance du marché.`,
       positioning: `Évaluez le trajet domicile–lieu de travail exact selon les horaires du poste, les retours possibles et des devis réels de transport ou logement. Le nom ${canton} ne définit pas une durée universelle. Le permis G UE/AELE exige un retour au moins hebdomadaire (${sem}) ; le statut fiscal frontalier Italie–Suisse impose des conditions territoriales et un retour en principe quotidien distincts (${tax}). Un permis B ne détermine pas à lui seul la résidence fiscale ni la disparition de toute obligation italienne.`,
       timing: `Avant de postuler, comparez missions, expérience, langue, taux d’activité, lieu et procédure de candidature. ${city ? `La ville mise en évidence dans l’échantillon est ${city}.` : 'Sans ville dominante, vérifiez le lieu de chaque offre.'} ${sector ? `Le secteur mis en évidence est ${sector}.` : 'Sans secteur dominant, utilisez le classement des offres individuelles.'} Ces indications orientent la recherche sans garantir adéquation ni réponse. Suivez les délais de l’employeur sans supposer que certains jours de la semaine assurent une réponse plus rapide.`,
       related: `Comparez les offres concrètes avec ${links.calc}, selon brut, mensualités, situation personnelle et statut fiscal vérifié ; le résultat est une estimation. Intégrez ${links.fx}, les primes ${links.health} et ${links.fuel}. Les citoyens UE résidant en Italie qui ont le droit d’option peuvent demander formellement l’exemption LAMal au canton de travail dans les trois mois suivant le début d’activité. L’inscription SSN seule ne suffit pas : vérifiez conditions et procédure auprès du canton et de l’ASL (${health}). Pour continuer : ${links.jobs}.`,

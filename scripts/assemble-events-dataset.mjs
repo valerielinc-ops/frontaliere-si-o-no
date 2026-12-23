@@ -77,6 +77,7 @@ import {
   EVENTS_SLICE_DIR,
   EVENTS_DATASET_PATH,
   loadEventsDataset,
+  withKnownStartTime,
   normalizeText,
   resolveItalianFrontierComuni,
   haversineKm,
@@ -105,6 +106,7 @@ export function loadEventImageLibrary(filePath = EVENT_IMAGE_LIBRARY_PATH) {
 }
 import { applyDescriptionRewrite, loadEventDescriptionRewriteCache, sanitizeEventForPublication } from './lib/event-description-policy.mjs';
 import { applyEditorialOverride, loadEditorialOverrides } from './lib/event-editorial-overrides.mjs';
+import { stampContentChanges } from './lib/event-content-changed.mjs';
 
 /** Keep published past records when a source slice is replaced or removed. */
 export function retainPublishedPastEvents(current, previous, todayIso = new Date().toISOString().slice(0, 10)) {
@@ -908,7 +910,7 @@ export function assemble({
   if (!Array.isArray(recovery.events)) throw new Error('Invalid event recovery archive: expected events array');
   const priorEvents = retainPublishedPastEvents(
     priorDataset.events.map(sanitizeEventForPublication),
-    recovery.events,
+    recovery.events.map(withKnownStartTime),
   );
   const priorById = new Map(priorEvents.map((event) => [event.id, event]));
   const priorRoutes = publishedEventRoutes(priorEvents, priorDataset.generatedAt?.slice(0, 10));
@@ -923,7 +925,7 @@ export function assemble({
     for (const rawEvent of slice.events) {
       if (!rawEvent || !rawEvent.id || !rawEvent.startDate || !rawEvent.title) continue;
       const ev = applyEditorialOverride(
-        sanitizeEventForPublication(stripUnauthorizedEventImage(rawEvent)),
+        sanitizeEventForPublication(stripUnauthorizedEventImage(withKnownStartTime(rawEvent))),
         editorialOverrides,
       );
       // Eventfrog & co. (scripts/lib/private-event-sources.mjs): a record of a
@@ -978,7 +980,7 @@ export function assemble({
     .map((event) => applyDescriptionRewrite(event, rewriteCache))
     .map((event) => applyEditorialOverride(event, editorialOverrides));
   const rewrittenDescriptions = eventsWithRewrites.filter((event) => event.description).length;
-  const events = eventsWithRewrites.sort(
+  const events = stampContentChanges(eventsWithRewrites, priorDataset.events).sort(
     (a, b) =>
       (a.startDate || '').localeCompare(b.startDate || '') ||
       (a.title || '').localeCompare(b.title || ''),

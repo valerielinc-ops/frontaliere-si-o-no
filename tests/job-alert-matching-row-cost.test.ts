@@ -37,6 +37,7 @@ import {
   jobMatchFeatures,
   partitionByGeoPreference,
   scoreJobForAlert,
+  textHasKeyword,
 } from '../services/jobAlertMatching.mjs';
 import { locTokenHit } from '../services/locToken.mjs';
 import {
@@ -94,10 +95,11 @@ function fixtureJobs(count = 84) {
     const [location, canton] = PLACES[i % PLACES.length];
     const title = TITLES[i % TITLES.length];
     // i % 32 === 6: an English title ending in "Manager" and a description
-    // starting with "Lugano": in the `en` fullText the keyword "manager lugano"
-    // exists only ACROSS the title/description join.
+    // starting with "Centrale": in the `en` fullText the keyword "manager
+    // centrale" exists only ACROSS the title/description join. Not a town name:
+    // "manager lugano" would be read as role + town.
     const crossJoin = i % 32 === 6;
-    const lead = crossJoin ? 'Lugano, sede centrale.' : `Cerchiamo ${title}.`;
+    const lead = crossJoin ? 'Centrale, sede storica.' : `Cerchiamo ${title}.`;
     let titleByLocale: Record<string, string> = {};
     if (crossJoin) titleByLocale = { en: 'Sales Manager' };
     else if (i % 2 === 0) titleByLocale = { de: `${title} (DE)`, en: `${title} EN`, fr: `${title} FR` };
@@ -126,7 +128,7 @@ const ALERTS = [
   { id: 'kw', email: 'a@example.test', locale: 'it', keywords: ['infermiere'] },
   { id: 'kw-geo', email: 'b@example.test', locale: 'de', keywords: ['engineer', 'elektriker'], locations: ['Zurich'] },
   { id: 'kw-canton', email: 'c@example.test', locale: 'fr', keywords: ['contabile'], cantonFilter: ['TI'] },
-  { id: 'cross-join', email: 'd@example.test', locale: 'en', keywords: ['manager lugano'] },
+  { id: 'cross-join', email: 'd@example.test', locale: 'en', keywords: ['manager centrale'] },
   { id: 'canton-only', email: 'e@example.test', locale: 'it', cantonFilter: ['TI'] },
   { id: 'blank-location', email: 'f@example.test', locale: 'it', keywords: ['cura'], locations: ['  ', '--'] },
   { id: 'one-tap', email: 'g@example.test', locale: 'en', sourceJobTitle: 'Sales Manager', sourceJobSlug: 'sales-manager' },
@@ -310,9 +312,9 @@ describe('scorer oracle (#9314): same score as the pre-#9314 scoreJobForAlert', 
     const profile = profileOf(ALERTS.find((a) => a.id === 'cross-join'));
     const { fullText, titleText } = jobMatchFeatures(job, 'en');
     // Guard the fixture: the only occurrence straddles the joining space.
-    expect(titleText.includes('manager lugano')).toBe(false);
-    expect(fullText.slice(titleText.length + 1).includes('manager lugano')).toBe(false);
-    expect(fullText.includes('manager lugano')).toBe(true);
+    expect(titleText.includes('manager centrale')).toBe(false);
+    expect(fullText.slice(titleText.length + 1).includes('manager centrale')).toBe(false);
+    expect(fullText.includes('manager centrale')).toBe(true);
     const cache = createJobFeatureCache();
     expect(oracleScore(job, profile, 'en')).toBeGreaterThan(0);
     // Twice: the second answer comes from the memo.
@@ -481,7 +483,7 @@ describe('matching cost per alert (#9314)', () => {
       id: 'across-batches',
       email: 'batch@example.test',
       locale: 'en',
-      keywords: ['manager lugano'],
+      keywords: ['manager centrale'],
     };
     const profile = profileOf(alert);
     const expectedScores = jobs.map((job) => scoreJobForAlert(job, profile, 'en'));
@@ -535,7 +537,7 @@ describe('matching cost per alert (#9314)', () => {
     expect(counts.descriptionScans).toBe(0);
   });
 
-  it('keeps trigram-prefiltered keyword results equal to exact full-text includes', () => {
+  it('keeps trigram-prefiltered keyword results equal to the unfiltered full-text answer', () => {
     const job = {
       id: 'trigram-prefilter',
       title: 'Senior exper',
@@ -554,7 +556,7 @@ describe('matching cost per alert (#9314)', () => {
     }
 
     for (const keyword of queries) {
-      expect(cache.keywordTest('en', keyword)(entry)).toBe(fullText.includes(keyword));
+      expect(cache.keywordTest('en', keyword)(entry)).toBe(textHasKeyword(fullText, keyword));
     }
   });
 

@@ -16,7 +16,8 @@
  * logic between the two modules.
  */
 
-import type { EmploymentType, JobPostingFacts } from './jobPostingSchema';
+import { cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
+import type { EmploymentType, JobPostingFacts, TrainingKind } from './jobPostingSchema';
 import { hostFromUrl } from './hostFromUrl';
 
 export type FaqLocale = 'it' | 'en' | 'de' | 'fr';
@@ -113,6 +114,32 @@ const PER_YEAR_LABEL: Record<FaqLocale, string> = {
   fr: 'bruts par an',
 };
 
+// An apprentice is not paid like an employee, so the estimate says what it rests
+// on: the pay per year of training of the trades, the minimums Ticino publishes,
+// the Confederation's internship rates (sources in scripts/lib/training-pay.mjs).
+const TRAINING_ESTIMATE: Record<FaqLocale, Record<TrainingKind, (range: string, company: string) => string>> = {
+  it: {
+    apprenticeship: (range, company) => `L'annuncio originale non indica lo stipendio. La nostra stima è ${range}: la cifra più bassa vale per il primo anno di tirocinio, la più alta per l'ultimo. Si basa sui salari per anno di tirocinio raccomandati dalle associazioni professionali e, in Ticino, sui salari minimi per apprendisti pubblicati dal Cantone. Non è una cifra comunicata da ${company}.`,
+    internship: (range, company) => `L'annuncio originale non indica lo stipendio. La nostra stima è ${range} per dodici mesi a tempo pieno: uno stage più breve va calcolato in proporzione. Si basa sulle retribuzioni della Confederazione per gli stage universitari e, per quelli prima degli studi superiori, sulle raccomandazioni della Società degli impiegati del commercio e, in Ticino, sul minimo cantonale per lo stage di 52 settimane. Non è una cifra comunicata da ${company}.`,
+    orientation: (range, company) => `Uno stage d'orientamento dura pochi giorni e di regola non è retribuito. La cifra ${range} riguarda il tirocinio: la più bassa vale per il primo anno, la più alta per l'ultimo. È una nostra stima, basata sui salari raccomandati dalle associazioni professionali e, in Ticino, sui salari minimi per apprendisti pubblicati dal Cantone. Non è una cifra comunicata da ${company}.`,
+  },
+  en: {
+    apprenticeship: (range, company) => `The original listing does not state a salary. Our estimate is ${range}: the lower figure is for the first year of the apprenticeship, the higher one for the last. It is based on the pay per training year that the trade associations recommend and, in Ticino, on the minimum apprentice wages published by the canton. It is not a figure communicated by ${company}.`,
+    internship: (range, company) => `The original listing does not state a salary. Our estimate is ${range} for twelve months full time: a shorter internship is paid in proportion. It is based on the Swiss Confederation's rates for university internships and, for internships before higher education, on the recommendations of the Swiss association of commercial employees and, in Ticino, on the cantonal minimum for the 52-week placement. It is not a figure communicated by ${company}.`,
+    orientation: (range, company) => `A trial placement lasts a few days and is usually unpaid. The figure ${range} refers to the apprenticeship: the lower amount is for the first year, the higher one for the last. It is our estimate, based on the pay recommended by the trade associations and, in Ticino, on the minimum apprentice wages published by the canton. It is not a figure communicated by ${company}.`,
+  },
+  de: {
+    apprenticeship: (range, company) => `Das Original-Inserat nennt keinen Lohn. Unsere Schätzung liegt bei ${range}: Der tiefere Betrag gilt für das erste Lehrjahr, der höhere für das letzte. Sie stützt sich auf die Löhne pro Lehrjahr, die die Berufsverbände empfehlen, und im Tessin auf die vom Kanton veröffentlichten Mindestlöhne für Lernende. Der Betrag stammt nicht von ${company}.`,
+    internship: (range, company) => `Das Original-Inserat nennt keinen Lohn. Unsere Schätzung liegt bei ${range} für zwölf Monate Vollzeit; ein kürzeres Praktikum wird anteilig bezahlt. Sie stützt sich auf die Ansätze des Bundes für Hochschulpraktika und bei Praktika vor dem Studium auf die Empfehlungen des Kaufmännischen Verbands und im Tessin auf den kantonalen Mindestlohn für das 52-wöchige Praktikum. Der Betrag stammt nicht von ${company}.`,
+    orientation: (range, company) => `Eine Schnupperlehre dauert wenige Tage und ist in der Regel unbezahlt. Der Betrag ${range} betrifft die Lehre: Der tiefere Wert gilt für das erste Lehrjahr, der höhere für das letzte. Es ist unsere Schätzung anhand der Löhne, die die Berufsverbände empfehlen, und im Tessin der vom Kanton veröffentlichten Mindestlöhne für Lernende. Der Betrag stammt nicht von ${company}.`,
+  },
+  fr: {
+    apprenticeship: (range, company) => `L'annonce d'origine n'indique pas de salaire. Notre estimation est de ${range} : le montant le plus bas vaut pour la première année d'apprentissage, le plus élevé pour la dernière. Elle repose sur les salaires par année d'apprentissage recommandés par les associations professionnelles et, au Tessin, sur les salaires minimaux des apprentis publiés par le canton. Ce montant n'a pas été communiqué par ${company}.`,
+    internship: (range, company) => `L'annonce d'origine n'indique pas de salaire. Notre estimation est de ${range} pour douze mois à plein temps : un stage plus court se calcule au prorata. Elle repose sur les rémunérations de la Confédération pour les stages universitaires et, pour les stages avant les études supérieures, sur les recommandations de la Société des employés de commerce et, au Tessin, sur le minimum cantonal pour le stage de 52 semaines. Ce montant n'a pas été communiqué par ${company}.`,
+    orientation: (range, company) => `Un stage d'orientation dure quelques jours et n'est en règle générale pas rémunéré. Le montant ${range} concerne l'apprentissage : le plus bas vaut pour la première année, le plus élevé pour la dernière. C'est notre estimation, fondée sur les salaires recommandés par les associations professionnelles et, au Tessin, sur les salaires minimaux des apprentis publiés par le canton. Ce montant n'a pas été communiqué par ${company}.`,
+  },
+};
+
 // The answer says which kind of figure it is. A reported salary is the
 // employer's statement; an estimate is labelled as ours and is never phrased
 // as "<company> offers" (owner decision 2026-10-24: estimates stay visible,
@@ -124,35 +151,37 @@ function buildSalaryFaq(schema: JobPostingFacts, opts: BuildJobPostingFaqOptions
   const perYear = PER_YEAR_LABEL[locale];
   const city = schema.jobLocation.address.addressLocality;
   const estimate = schema.salary.isEstimate;
+  const { training } = schema.salary;
+  const trainingAnswer = estimate && training ? TRAINING_ESTIMATE[locale][training](`${range} ${perYear}`, company) : null;
   if (locale === 'en') {
     return {
       q: `What salary does ${company} offer for this role?`,
-      a: estimate
+      a: trainingAnswer ?? (estimate
         ? `The original listing does not state a salary. Our estimate for this role and sector in ${city} is ${range} ${perYear} — an estimate, not a figure communicated by ${company}. The calculator on this site converts a gross salary into your actual net take-home once cross-border tax and social contributions are applied.`
-        : `${company} lists ${range} ${perYear} for this position in ${city}. This is the salary published in the original listing — the calculator on this site converts it to your actual net take-home once cross-border tax and social contributions are applied.`,
+        : `${company} lists ${range} ${perYear} for this position in ${city}. This is the salary published in the original listing — the calculator on this site converts it to your actual net take-home once cross-border tax and social contributions are applied.`),
     };
   }
   if (locale === 'de') {
     return {
       q: `Welches Gehalt bietet ${company} für diese Stelle?`,
-      a: estimate
+      a: trainingAnswer ?? (estimate
         ? `Das Original-Inserat nennt kein Gehalt. Unsere Schätzung für diese Rolle und Branche in ${city} liegt bei ${range} ${perYear} — eine Schätzung, kein von ${company} mitgeteilter Betrag. Der Rechner auf dieser Seite berechnet aus einem Bruttogehalt Ihr tatsächliches Netto nach Grenzgänger-Steuer und Sozialabgaben.`
-        : `${company} gibt ${range} ${perYear} für diese Position in ${city} an. Dies ist das im Original-Inserat veröffentlichte Gehalt — der Rechner auf dieser Seite berechnet daraus Ihr tatsächliches Netto nach Grenzgänger-Steuer und Sozialabgaben.`,
+        : `${company} gibt ${range} ${perYear} für diese Position in ${city} an. Dies ist das im Original-Inserat veröffentlichte Gehalt — der Rechner auf dieser Seite berechnet daraus Ihr tatsächliches Netto nach Grenzgänger-Steuer und Sozialabgaben.`),
     };
   }
   if (locale === 'fr') {
     return {
       q: `Quel salaire propose ${company} pour ce poste ?`,
-      a: estimate
+      a: trainingAnswer ?? (estimate
         ? `L'annonce d'origine n'indique pas de salaire. Notre estimation pour ce rôle et ce secteur à ${city} est de ${range} ${perYear} — une estimation, pas un montant communiqué par ${company}. Le calculateur de ce site convertit un salaire brut en net réel une fois l'impôt frontalier et les cotisations sociales appliqués.`
-        : `${company} indique ${range} ${perYear} pour ce poste à ${city}. Il s'agit du salaire publié dans l'annonce d'origine — le calculateur de ce site le convertit en net réel une fois l'impôt frontalier et les cotisations sociales appliqués.`,
+        : `${company} indique ${range} ${perYear} pour ce poste à ${city}. Il s'agit du salaire publié dans l'annonce d'origine — le calculateur de ce site le convertit en net réel une fois l'impôt frontalier et les cotisations sociales appliqués.`),
     };
   }
   return {
     q: `Che stipendio offre ${company} per questa posizione?`,
-    a: estimate
+    a: trainingAnswer ?? (estimate
       ? `L'annuncio originale non indica lo stipendio. La nostra stima per questo ruolo e settore a ${city} è ${range} ${perYear}: è una stima, non una cifra comunicata da ${company}. Il calcolatore di questo sito converte un lordo nel netto reale una volta applicate imposta da frontaliere e contributi sociali.`
-      : `${company} indica ${range} ${perYear} per questo ruolo a ${city}. Questo è lo stipendio pubblicato nell'annuncio originale — il calcolatore di questo sito lo converte nel netto reale una volta applicate imposta da frontaliere e contributi sociali.`,
+      : `${company} indica ${range} ${perYear} per questo ruolo a ${city}. Questo è lo stipendio pubblicato nell'annuncio originale — il calcolatore di questo sito lo converte nel netto reale una volta applicate imposta da frontaliere e contributi sociali.`),
   };
 }
 
@@ -238,8 +267,8 @@ function buildPermitFaq(opts: BuildJobPostingFaqOptions): JobFaqPair {
   }
   if (locale === 'fr') {
     return {
-      q: `Ai-je besoin d'un permis de frontalier pour un poste dans le canton de ${cantonDisplay} ?`,
-      a: `Les citoyens UE/AELE résidant dans un État UE/AELE peuvent demander un permis G et travailler dans toute la Suisse : les zones frontalières ne s'appliquent plus à eux, et ils doivent rentrer au moins une fois par semaine. L'employeur suisse dépose la demande auprès de l'office des migrations du canton de ${cantonDisplay} après signature du contrat. Les délais varient selon le canton — confirmez les détails auprès de l'office des migrations du canton de ${cantonDisplay} ou avec les RH pendant la candidature.`,
+      q: `Ai-je besoin d'un permis de frontalier pour un poste ${cantonPlacePhrase(cantonDisplay, 'fr')} ?`,
+      a: `Les citoyens UE/AELE résidant dans un État UE/AELE peuvent demander un permis G et travailler dans toute la Suisse : les zones frontalières ne s'appliquent plus à eux, et ils doivent rentrer au moins une fois par semaine. L'employeur suisse dépose la demande auprès de l'office des migrations du ${frenchCantonNoun(cantonDisplay)} après signature du contrat. Les délais varient selon le canton — confirmez les détails auprès de l'office des migrations du ${frenchCantonNoun(cantonDisplay)} ou avec les RH pendant la candidature.`,
     };
   }
   return {

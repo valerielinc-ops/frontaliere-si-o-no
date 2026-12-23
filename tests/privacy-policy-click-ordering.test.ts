@@ -38,4 +38,21 @@ describe('PrivacyPolicy: uso dei clic sugli annunci dichiarato', () => {
   it('richiama l\'ordine per clic nella sezione Profilazione e Decisioni Automatizzate', () => {
     expect(source).toContain('incluso l\'ordine degli annunci nelle email in base ai clic');
   });
+
+  it('dichiara gli annunci limitati anche per Google Ad Manager a chi rifiuta, in tutte le lingue', () => {
+    const refusal = {
+      it: /l'header bidding resta bloccato, mentre Google AdSense e Google Ad Manager mostrano soltanto <strong>annunci limitati/,
+      en: /header bidding remains blocked, while Google AdSense and Google Ad Manager display only <strong>limited ads/,
+      de: /bleibt Header Bidding blockiert, während Google AdSense und Google Ad Manager ausschliesslich <strong>eingeschränkte Anzeigen/,
+      fr: /le header bidding reste bloqué, tandis que Google AdSense et Google Ad Manager affichent uniquement des <strong>annonces limitées/,
+    } as const;
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const html = getPrivacyLegalDocument(locale).sections
+        .flatMap(section => section.blocks)
+        .map(block => 'html' in block ? block.html : '')
+        .join(' ');
+      expect(html).toMatch(refusal[locale]);
+    }
+  });
 });

@@ -3883,15 +3883,24 @@
     "expiredAt": "2026-11-15T09:14:50.214Z",
     "previousSlugs": [
       "devops-engineer-sap-papm-m-w-d-zkb-zurich",
-      "devops-engineer-sap-bw-m-w-d-zkb-zurich"
+      "devops-engineer-sap-bw-m-w-d-zkb-zurich",
+      "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
     ],
     "previousSlugsByLocale": {
       "it": [
         "devops-engineer-sap-papm-m-w-d-zkb-zurich",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f",
         "devops-engineer-sap-bw-m-w-d-zkb-zurich"
       ],
       "fr": [
-        "devops-engineer-sap-papm-m-w-d-zkb-zurich"
+        "devops-engineer-sap-papm-m-w-d-zkb-zurich",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
+      ],
+      "en": [
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
+      ],
+      "de": [
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
       ]
     },
     "postalCode": "8001",
@@ -3906,10 +3915,17 @@
     "previousSlugCantonByLocale": {
       "it": {
         "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH",
-        "devops-engineer-sap-bw-m-w-d-zkb-zurich": "ZH"
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
       },
       "fr": {
-        "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH"
+        "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
+      },
+      "en": {
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
+      },
+      "de": {
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
       }
     }
   },

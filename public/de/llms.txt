@@ -62,7 +62,7 @@ Source: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-fakt
 ### Quellensteuer Kanton Tessin
 Progressive Sätze von 0% bis etwa 24%, basierend auf:
 - Bruttojahreseinkommen
-- Zivilstand (Steuertabellen: A=ledig, B=verheiratet Alleinverdiener, C=verheiratet Doppelverdiener, H=alleinerziehend)
+- Zivilstand (Tarife 2026: A=ledig, B=verheiratet Alleinverdiener, C=verheiratet Doppelverdiener, H=alleinerziehend; für neue Grenzgänger nach dem Abkommen gelten in derselben Reihenfolge die Tarife R, S, T und U, in denen die Begrenzung auf 80 % schon enthalten ist)
 - Anzahl unterhaltsberechtigter Kinder (jedes Kind reduziert den effektiven Steuersatz)
 
 (Quelle: Kanton Tessin DFE — Divisione delle Contribuzioni, Tabelle imposta alla fonte, 2026)
@@ -78,7 +78,7 @@ Plus regionale Zuschläge (addizionale regionale): z.B. Lombardei ~1,58%
 (Quelle: Agenzia delle Entrate — Italienische Steuerbehörde, TUIR Art. 11, zweiter Satz 2026: 33%; https://temi.camera.it/leg19/temi/19_tl18_irpef)
 
 ### Nettolohn-Vergleichsszenarien
-Vergleichen Sie für eine ledige Person ohne Kinder CHF 60.000, 80.000, 100.000 und 120.000 brutto pro Jahr mit identischem Alter, Pensionsplan, Wohnsitz, Wechselkurs und Anzahl Lohnzahlungen. Prüfen Sie Artikel-9-/Artikel-3-Status getrennt und speichern Sie Eingaben und Berechnungsdatum. Rechner: https://frontaliereticino.ch/de/gehalt-berechnen/
+Vergleichen Sie für eine ledige Person ohne Kinder CHF 60.000, 80.000, 100.000 und 120.000 brutto pro Jahr mit identischem Alter, Pensionsplan, Wohnsitz, Wechselkurs und Anzahl Lohnzahlungen. Prüfen Sie Artikel-9-/Artikel-3-Status getrennt und speichern Sie Eingaben und Berechnungsdatum. Rechner: {{page:/calcola-stipendio/}}
 
 ### Krankenversicherung (KVG/LAMal und SSN)
 
@@ -106,75 +106,74 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 ## Verfügbare Tools & Seiten
 
 ### Steuer- & Gehaltsrechner
-- **Steuersimulator** — `/de/gehalt-berechnen` — Nettolohn berechnen: altes vs. neues Steuerabkommen
-- **Lohnabrechnungs-Simulator** — `/de/gehalt-berechnen/lohnabrechnung-simulieren` — Detaillierte Schweizer Lohnabrechnung
-- **Was-wäre-wenn-Szenarien** — `/de/gehalt-berechnen/was-waere-wenn-szenarien` — Auswirkungen von Lebensveränderungen
-- **Bruttolohn-Vergleich** — `/de/gehalt-berechnen/bruttolohn-vergleichen` — Brutto-zu-Netto Italien vs. Schweiz
-- **Bonus-Rechner** — `/de/gehalt-berechnen/bonus-simulieren` — 13. Monatslohn, Überstunden, Boni
-- **Elternzeit** — `/de/gehalt-berechnen/elternzeit-berechnen` — Mutterschafts-/Vaterschaftsansprüche
-- **Wohnsitz-Simulator** — `/de/gehalt-berechnen/wohnsitzwechsel-simulieren` — Kosten eines Umzugs CH↔IT
-- **Bewilligung G vs. B** — `/de/gehalt-berechnen/bewilligung-g-vs-b-vergleichen` — Steuervergleich
+- **Steuersimulator** — {{page:/calcola-stipendio/}} — Nettolohn berechnen: altes vs. neues Steuerabkommen
+- **Lohnabrechnungs-Simulator** — {{page:/calcola-stipendio/simula-busta-paga/}} — Detaillierte Schweizer Lohnabrechnung
+- **Was-wäre-wenn-Szenarien** — {{page:/calcola-stipendio/cosa-cambia-se/}} — Auswirkungen von Lebensveränderungen
+- **Bruttolohn-Vergleich** — {{page:/calcola-stipendio/confronta-retribuzione-ral/}} — Brutto-zu-Netto Italien vs. Schweiz
+- **Bonus-Rechner** — {{page:/calcola-stipendio/stima-bonus-frontaliere/}} — 13. Monatslohn, Überstunden, Boni
+- **Elternzeit** — {{page:/calcola-stipendio/verifica-congedo-parentale/}} — Mutterschafts-/Vaterschaftsansprüche
+- **Wohnsitz-Simulator** — {{page:/calcola-stipendio/simula-cambio-residenza/}} — Kosten eines Umzugs CH↔IT
+- **Bewilligung G vs. B** — {{page:/guida-frontaliere/confronta-permesso-g-vs-b/}} — Steuervergleich
 
 ### Dienstleistungsvergleiche
-- **Währungsumrechner** — `/de/dienstleistungen-vergleichen/chf-eur-wechselkurs` — Live CHF/EUR-Kurse
-- **Krankenversicherung** — `/de/dienstleistungen-vergleichen/krankenversicherung-vergleichen` — KVG-Prämien, 14 Versicherer, 7 Kantone
-- **Bankvergleich** — `/de/dienstleistungen-vergleichen/banken-vergleichen` — CH/IT-Bankkonten für Grenzgänger
-- **Mobilfunkanbieter** — `/de/dienstleistungen-vergleichen/mobilfunk-vergleichen` — Tarife mit CH-IT-Roaming
-- **Stellenvergleich** — `/de/dienstleistungen-vergleichen/jobangebote-vergleichen` — Stellenangebote nach Nettolohn
-- **Einkaufsrechner** — `/de/dienstleistungen-vergleichen/lebensmittelpreise-vergleichen` — Grenzüberschreitende Preise
-- **Lebenshaltungskosten** — `/de/dienstleistungen-vergleichen/lebenshaltungskosten` — CH vs. IT
-- **Renovierungsboni** — `/de/dienstleistungen-vergleichen/renovierungsbonus-berechnen` — Italienische Steuerabzüge
+- **Währungsumrechner** — {{page:/compara-servizi/cambio-franco-euro/}} — Live CHF/EUR-Kurse
+- **Krankenversicherung** — {{page:/compara-servizi/confronta-casse-malati/}} — KVG-Prämien nach Versicherer und Kanton
+- **Bankvergleich** — {{page:/compara-servizi/confronta-banche/}} — CH/IT-Bankkonten für Grenzgänger
+- **Mobilfunkanbieter** — {{page:/compara-servizi/confronta-operatori-mobili/}} — Tarife mit CH-IT-Roaming
+- **Stellenvergleich** — {{page:/compara-servizi/confronta-offerte-lavoro/}} — Stellenangebote nach Nettolohn
+- **Einkaufsrechner** — {{page:/compara-servizi/confronta-prezzi-spesa/}} — Grenzüberschreitende Preise
+- **Lebenshaltungskosten** — {{page:/compara-servizi/costo-della-vita/}} — CH vs. IT
+- **Renovierungsboni** — {{page:/compara-servizi/calcola-bonus-ristrutturazione/}} — Italienische Steuerabzüge
 
 ### Steuern & Rente
-- **Steuererklärung** — `/de/steuern-und-rente/steuererklaerung-leitfaden` — Schritt-für-Schritt 730/Modello Redditi
-- **Steuerkalender** — `/de/steuern-und-rente/steuerfristen` — Steuerfristen 2026 CH + IT
-- **Feiertage** — `/de/steuern-und-rente/feiertage-tessin` — Feiertage Kanton Tessin
-- **Ristorni-Tracker** — `/de/steuern-und-rente/steuerrueckerstattungen` — Fiskalische Transfers CH→IT
-- **Rentenplaner** — `/de/steuern-und-rente/rente-berechnen` — AHV + BVG + INPS-Projektion
-- **3. Säule Simulator** — `/de/steuern-und-rente/dritte-saeule-simulieren` — Steuerspar-Rechner
-- **Steuerquiz** — `/de/steuern-und-rente/steuerquiz` — Wissen testen
+- **Steuererklärung** — {{page:/tasse-e-pensione/dichiarazione-redditi/}} — Schritt-für-Schritt 730/Modello Redditi
+- **Steuerkalender** — {{page:/tasse-e-pensione/scadenze-fiscali/}} — Steuerfristen 2026 CH + IT
+- **Feiertage** — {{page:/tasse-e-pensione/festivita-ticino/}} — Feiertage Kanton Tessin
+- **Ristorni-Tracker** — {{page:/tasse-e-pensione/ristorni-fiscali/}} — Fiskalische Transfers CH→IT
+- **Rentenplaner** — {{page:/tasse-e-pensione/calcola-previdenza/}} — AHV + BVG + INPS-Projektion
+- **3. Säule Simulator** — {{page:/tasse-e-pensione/simula-terzo-pilastro/}} — Steuerspar-Rechner
+- **Steuerquiz** — {{page:/tasse-e-pensione/quiz-fiscale/}} — Wissen testen
 
 ### Praktische Leitfäden
-- **Erste-Tage-Checkliste** — `/de/grenzgaenger-leitfaden/erster-arbeitstag` — Schritt-für-Schritt
-- **Arbeitsbewilligungen** — `/de/grenzgaenger-leitfaden/arbeitsbewilligungen-leitfaden` — G, B, C, L
-- **Grenzübergänge** — `/de/grenzgaenger-leitfaden/wartezeiten-grenze` — Wartezeiten und Alternativrouten
-- **Arbeitslosigkeit** — `/de/grenzgaenger-leitfaden/arbeitslosenversicherung` — Rechte und Verfahren
-- **Autoüberführung** — `/de/grenzgaenger-leitfaden/auto-in-die-schweiz-ueberfuehren` — Fahrzeugregistrierung
-- **Pendelkosten** — `/de/grenzgaenger-leitfaden/pendelkosten-auto` — Transportkostenrechner
-- **Grenzgemeinden** — `/de/grenzgaenger-leitfaden/grenzgemeinden` — 200+ Gemeinden
-- **Grenzkarte** — `/de/grenzgaenger-leitfaden/grenzkarte` — Interaktive Karte
+- **Erste-Tage-Checkliste** — {{page:/guida-frontaliere/primo-giorno-lavoro/}} — Schritt-für-Schritt
+- **Arbeitsbewilligungen** — {{page:/guida-frontaliere/permessi-di-lavoro/}} — G, B, C, L
+- **Grenzübergänge** — [/de/wartezeit-grenze/](https://frontaliereticino.ch/de/wartezeit-grenze/) — Wartezeiten und Alternativrouten
+- **Arbeitslosigkeit** — {{page:/guida-frontaliere/disoccupazione-transfrontaliera/}} — Rechte und Verfahren
+- **Autoüberführung** — {{page:/guida-frontaliere/trasferire-auto-svizzera/}} — Fahrzeugregistrierung
+- **Pendelkosten** — {{page:/guida-frontaliere/costo-auto-pendolare/}} — Transportkostenrechner
+- **Grenzgemeinden** — {{page:/vivere-in-ticino/comuni-di-frontiera/}} — Italienische Grenzgemeinden mit steuerlicher Einordnung
+- **Grenzkarte** — {{page:/guida-frontaliere/mappa-confine/}} — Interaktive Karte
 
 ### Leben im Tessin
-- **Leben in der Schweiz** — `/de/leben-im-tessin/leben-in-der-schweiz` — Umzugsleitfaden
-- **Leben in Italien** — `/de/leben-im-tessin/leben-in-italien` — Vor- und Nachteile des Pendelns
-- **Unternehmen** — `/de/leben-im-tessin/unternehmen-suedschweiz` — Grosse Tessiner Arbeitgeber
-- **Schulen** — `/de/leben-im-tessin/schulen-suedschweiz` — Schulsystem für Grenzgänger-Familien
-- **Kinderkrippen** — `/de/leben-im-tessin/kinderkrippen-vergleichen` — Kinderbetreuungsvergleich
-- **Ausflugsziele** — `/de/leben-im-tessin/sehenswuerdigkeiten-suedschweiz` — Sehenswürdigkeiten
-- **Transport** — `/de/leben-im-tessin/grenzueberschreitender-transport` — Transportoptionen
+- **Leben in der Schweiz** — {{page:/vivere-in-ticino/}} — Umzugsleitfaden
+- **Leben in Italien** — {{page:/vivere-in-ticino/vivere-in-italia/}} — Vor- und Nachteile des Pendelns
+- **Unternehmen** — {{page:/vivere-in-ticino/aziende-svizzera-italiana/}} — Grosse Tessiner Arbeitgeber
+- **Schulen** — {{page:/vivere-in-ticino/scuole-svizzera-italiana/}} — Schulsystem für Grenzgänger-Familien
+- **Kinderkrippen** — {{page:/vivere-in-ticino/confronta-asili-nido/}} — Kinderbetreuungsvergleich
+- **Ausflugsziele** — {{page:/vivere-in-ticino/attrazioni-svizzera-italiana/}} — Sehenswürdigkeiten
+- **Transport** — {{page:/vivere-in-ticino/trasporti-frontalieri/}} — Transportoptionen
 
 ### Statistiken
-- **Übersicht** — `/de/statistiken` — BFS/UST-Daten zu Grenzgängern und Lohntrends
-- **Lohnvergleich** — `/de/statistiken/loehne-vergleichen` — CH vs. IT nach Branche
-- **Wohnort-Ranking** — `/de/statistiken/beste-grenzgemeinden` — Beste Grenzgemeinden
-- **Grenzverkehr** — `/de/statistiken/grenzverkehr-verlauf` — Echtzeit-Verkehrsdaten
+- **Übersicht** — {{page:/statistiche/}} — BFS/UST-Daten zu Grenzgängern und Lohntrends
+- **Lohnvergleich** — {{page:/statistiche/confronta-stipendi/}} — CH vs. IT nach Branche
+- **Wohnort-Ranking** — {{page:/statistiche/migliori-comuni-frontiera/}} — Beste Grenzgemeinden
+- **Grenzverkehr** — {{page:/statistiche/storico-traffico-dogane/}} — Echtzeit-Verkehrsdaten
 
 ### Weitere Ressourcen
-- **Morgen-Dashboard** — `/de/guten-morgen` — Tägliches Briefing mit CHF/EUR, Verkehr, Wetter
-- **Stellenbörse** — `/de/jobs-tessin-finden` — Kuratierte Tessiner Stellenangebote, 100+ Arbeitgeber
-- **Community-Forum** — `/de/gemeinschaft` — Fragen und Antworten für Grenzgänger
-- **Beratung** — `/de/beratung` — Professionelle Steuerberatung
-- **Partnerservices** — `/de/partnerservices` — Geprüfte Steuerberater, Versicherungsmakler
-- **Kontakt** — `/de/kontakt` — Kontaktieren Sie das Team
-- **Feedback** — `/de/unterstuetzung` — Probleme melden, Vorschläge, Feedback
-- **100+ Blog-Artikel** — `/de/grenzgaenger-artikel` — Ausführliche Artikel zu Steuern, Bewilligungen, Alltag
+- **Morgen-Dashboard** — {{page:/buongiorno-frontaliere/}} — Tägliches Briefing mit CHF/EUR, Verkehr, Wetter
+- **Stellenbörse** — {{page:/cerca-lavoro-ticino/}} — Stellenangebote im Tessin, täglich aktualisiert
+- **Community-Forum** — {{page:/community/}} — Fragen und Antworten für Grenzgänger
+- **Beratung** — {{page:/consulenza/}} — Professionelle Steuerberatung
+- **Kontakt** — {{page:/contattaci/}} — Kontaktieren Sie das Team
+- **Feedback** — {{page:/supporto/}} — Probleme melden, Vorschläge, Feedback
+- **Artikel** — {{page:/articoli-frontaliere/}} — Ausführliche Artikel zu Steuern, Bewilligungen, Alltag
 
 ---
 
 ## Häufig gestellte Fragen
 
 ### F: Wie viel verdient ein Grenzgänger netto bei CHF 80.000 brutto im Jahr 2026?
-A: CHF 80.000 brutto ist eine Eingabe, kein garantierter Nettobetrag. Alter, Familie, Steuerstatus, Kanton, Wohnsitz, Vorsorgeabzüge, Wechselkurs und Lohnzahlungen bestimmen das Ergebnis. Berechnen und dokumentieren Sie das aktuelle Szenario: https://frontaliereticino.ch/de/gehalt-berechnen/
+A: CHF 80.000 brutto ist eine Eingabe, kein garantierter Nettobetrag. Alter, Familie, Steuerstatus, Kanton, Wohnsitz, Vorsorgeabzüge, Wechselkurs und Lohnzahlungen bestimmen das Ergebnis. Berechnen und dokumentieren Sie das aktuelle Szenario: {{page:/calcola-stipendio/}}
 
 ### F: Müssen Grenzgänger eine italienische Steuererklärung einreichen?
 A: **Alte Grenzgänger (Artikel 9)**: Maßgeblich ist eine qualifizierende Tätigkeit als steuerlicher Grenzgänger im Tessin, in Graubünden oder im Wallis zwischen **31. Dezember 2018 und 17. Juli 2023**. Die Voraussetzungen betreffen auch den Wohnsitz in einer Gemeinde der amtlichen 20-km-Liste und grundsätzlich die tägliche Rückkehr. Nicht nur der letzte Arbeitgeber zählt. Ein Arbeitgeberwechsel beendet diesen Status nicht automatisch. **Neue Grenzgänger (Artikel 3)**: Wer die steuerliche Grenzgängerdefinition erfüllt, aber nicht unter Artikel 9 fällt, unterliegt der Schweizer Quellensteuer zu 80% des ordentlichen Satzes und der italienischen Besteuerung mit Anrechnung der anrechenbaren Schweizer Steuer. Ein Wohnsitz außerhalb der 20-km-Zone bedeutet nicht automatisch Artikel-3-Status; dafür sind die allgemeinen Abkommensregeln gesondert zu prüfen. Die **40% Ausgleichszahlungen** für Artikel-9-Grenzgänger laufen bis einschließlich Steuerjahr **2033**. Ihr Ende beendet nicht den individuellen Übergangsstatus. Diese Zahlungen zwischen Behörden sind keine automatische persönliche Steuererstattung.
@@ -202,7 +201,7 @@ A: Vergleichen Sie das konkrete Angebot nach Steuern, Versicherung, Pendel- und 
 |--------|---------|------------------|
 | BFS/UST (Bundesamt für Statistik) | Schweizer Regierung | Grenzgängerzahlen, Lohnstatistiken, Beschäftigungsdaten |
 | Agenzia delle Entrate | Italienische Regierung | IRPEF-Stufen, Abzüge, Steuergutschriften |
-| Kanton Tessin DFE | Kantonale Behörde | Quellensteuertabellen, Steuertarife A/B/C/H |
+| Kanton Tessin DFE | Kantonale Behörde | Quellensteuertabellen, Steuertarife A/B/C/H und R/S/T/U |
 | BAG (Bundesamt für Gesundheit) | Schweizer Regierung | KVG-Prämien, Versicherervergleich |
 | BSV (Bundesamt für Sozialversicherungen) | Schweizer Regierung | AHV/BVG-Sätze, Beitragsgrenzen, 3. Säule |
 | SECO (Staatssekretariat für Wirtschaft) | Schweizer Regierung | Arbeitslosenstatistiken, Arbeitsmarktdaten |
@@ -215,6 +214,6 @@ A: Vergleichen Sie das konkrete Angebot nach Steuern, Versicherung, Pendel- und 
 ## Kontakt
 - Website: https://frontaliereticino.ch/de/
 - Facebook: https://www.facebook.com/profile.php?id=61588174947294
-- Feedback: https://frontaliereticino.ch/de/unterstuetzung
+- Feedback: {{page:/supporto/}}
 - Vollständige KI-Dokumentation (Englisch): https://frontaliereticino.ch/en/llms-full.txt
 - Vollständige KI-Dokumentation (Englisch, Routen der Hauptwebsite): https://frontaliereticino.ch/llms-full.txt

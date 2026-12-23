@@ -14,6 +14,7 @@ import { hasActiveSlot } from '@/services/popupQueue';
 import { reportCaughtError } from '@/services/errorReporter';
 import { isNewsletterAutologinInFlight, parseNewsletterAutologin } from './newsletterAutologinSignal';
 import { resilientImport } from '@/services/resilientImport';
+import { isJobBoardSectionPathname } from '../scripts/lib/jobBoardSections.mjs';
 import {
  clearOneTapCooldown,
  isFedCmPromptContext,
@@ -1158,6 +1159,8 @@ export interface AuthJobContext {
  surface?: 'inline' | 'modal' | 'expired' | 'orphan' | 'bridge' | 'unknown';
  variant?: string;
  experimentId?: string;
+ /** The visitor closed the gate that saved this: a later sign-in is not its own. */
+ gateDismissed?: boolean;
 }
 
 /** Save job context before an OAuth redirect so the callback can enrich the newsletter subscription. */
@@ -1165,6 +1168,65 @@ export function saveAuthJobContext(ctx: AuthJobContext): void {
  try {
  sessionStorage.setItem(AUTH_JOB_CONTEXT_KEY, JSON.stringify(ctx));
  } catch { /* quota or private browsing */ }
+}
+
+/**
+ * The saved job context, left in place: read it before
+ * saveUserProfileToFirestore, which consumes it.
+ */
+function peekAuthJobContext(): AuthJobContext | null {
+ try {
+ const raw = sessionStorage.getItem(AUTH_JOB_CONTEXT_KEY);
+ return raw ? (JSON.parse(raw) as AuthJobContext) : null;
+ } catch {
+ return null;
+ }
+}
+
+/**
+ * The visitor closed the gate. The context stays, for the profile of a later
+ * sign-in, but no longer counts that sign-in as the gate's.
+ */
+export function markAuthJobGateDismissed(): void {
+ const context = peekAuthJobContext();
+ if (context) saveAuthJobContext({ ...context, gateDismissed: true });
+}
+
+/**
+ * Count a Google sign-in started from a job gate in the job_auth funnel, like
+ * the LinkedIn callback in App.tsx. Only the two ways in that nothing awaits
+ * come here: the GIS credential (rendered button, One Tap) and the redirect
+ * return; the popup is counted by the surface that awaits it. JobBoard cannot
+ * count these: App remounts it on the new uid, so it never sees the change.
+ * Once per sign-in: the context is consumed with it, and a restored session
+ * never reaches this.
+ */
+function trackGoogleJobGateSignIn(
+ Analytics: typeof import('@/services/analytics').Analytics,
+ context: AuthJobContext | null,
+ user: any,
+ pathname: string,
+): void {
+ // A context left in the tab by a gate does not make a sign-in elsewhere its own.
+ if (!context || context.gateDismissed || !isJobBoardSectionPathname(pathname)) return;
+ const email = getAuthEmail(user);
+ const surface: NonNullable<AuthJobContext['surface']> = context.surface || 'unknown';
+ const funnel = {
+  surface,
+  authState: 'registered' as const,
+  variant: context.variant,
+  experimentId: context.experimentId,
+  jobSlug: context.slug,
+ };
+ Analytics.trackJobAuthGate('success', { ...funnel, method: 'google' });
+ Analytics.trackJobAuthFunnel('auth_success', {
+  ...funnel,
+  method: 'google',
+  emailDomain: email && email.includes('@') ? email.split('@')[1] : undefined,
+  company: context.company || undefined,
+  location: context.location || undefined,
+  category: context.category || undefined,
+ });
 }
 
 /** Read and clear the saved job context (one-shot). Returns null if none was saved. */
@@ -1572,8 +1634,13 @@ function scheduleAuthObserver() {
  // Force UI refresh again after profile patching mutates the user object.
  publishAuthState(Object.create(result.user), false);
  }
+ // Read now: the profile write below consumes the job context, and the
+ // saved path is cleared further down.
+ const jobGateContext = providerName === 'google' ? peekAuthJobContext() : null;
+ const returnPath = (sessionStorage.getItem('auth_redirect_path') || window.location.pathname).split('?')[0];
  import('@/services/analytics').then(({ Analytics }) => {
  Analytics.trackUIInteraction('auth', providerName, 'login', 'success-redirect');
+ trackGoogleJobGateSignIn(Analytics, jobGateContext, result.user, returnPath);
  }).catch(error => reportCaughtError(error, 'auth.redirectAnalytics'));
  // Best-effort: save user profile to Firestore for personalization
  saveUserProfileToFirestore(result.user, providerName).catch(() => {});
@@ -1931,6 +1998,8 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  mirrorAuthSessionMarker(result.user);
  clearOneTapCooldown();
  const { Analytics } = await import('@/services/analytics');
+ // Before the profile writes below, which consume the context.
+ trackGoogleJobGateSignIn(Analytics, peekAuthJobContext(), result.user, window.location.pathname);
  Analytics.trackExperimentUIInteraction(
   'auth',
   'google',

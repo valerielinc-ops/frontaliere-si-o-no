@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 764,
+  "crawlerCount": 770,
   "groups": {
     "10": [
       "atec-personal",
@@ -21,6 +21,7 @@
       "interroll",
       "ipw",
       "jumbo",
+      "kanton-bern",
       "kiabi",
       "ksgl",
       "kulm-hotel",
@@ -56,6 +57,7 @@
       "hornbach",
       "igs-bern",
       "jysk",
+      "kanton-appenzell-ausserrhoden",
       "klinik-siloah",
       "luks",
       "michel-gruppe-ag",
@@ -707,6 +709,7 @@
       "siegfried",
       "spital-uster",
       "srg-ssr",
+      "stadt-winterthur",
       "swatchgroup",
       "transgourmet",
       "vicollective-ag",
@@ -737,6 +740,7 @@
       "riveneuve",
       "sobi",
       "spital-emmental",
+      "stadt-schaffhausen",
       "stiftung-diaconis",
       "svar-spitalverbund-ar",
       "swisslog",
@@ -763,6 +767,7 @@
       "has-healthcare",
       "hes-so-valais",
       "josef-mueller",
+      "kanton-nidwalden",
       "klinik-schoenberg",
       "molecular-partners",
       "patek-philippe",
@@ -800,6 +805,7 @@
       "fielmann",
       "fusalp",
       "hirslanden",
+      "kanton-luzern",
       "klinik-barmelweid",
       "localsearch",
       "lwphr",
@@ -1189,8 +1195,12 @@
     "jumbo": "data/jobs/by-crawler/jumbo.json",
     "jysk": "data/jobs/by-crawler/jysk.json",
     "kanton-aargau": "data/jobs/by-crawler/kanton-aargau.json",
+    "kanton-appenzell-ausserrhoden": "data/jobs/by-crawler/kanton-appenzell-ausserrhoden.json",
     "kanton-basel-landschaft": "data/jobs/by-crawler/kanton-basel-landschaft.json",
+    "kanton-bern": "data/jobs/by-crawler/kanton-bern.json",
     "kanton-gr": "data/jobs/by-crawler/kanton-gr.json",
+    "kanton-luzern": "data/jobs/by-crawler/kanton-luzern.json",
+    "kanton-nidwalden": "data/jobs/by-crawler/kanton-nidwalden.json",
     "kanton-solothurn": "data/jobs/by-crawler/kanton-solothurn.json",
     "kanton-st-gallen": "data/jobs/by-crawler/kanton-st-gallen.json",
     "kanton-zuerich": "data/jobs/by-crawler/kanton-zuerich.json",
@@ -1474,6 +1484,8 @@
     "stadt-bern": "data/jobs/by-crawler/stadt-bern.json",
     "stadt-chur": "data/jobs/by-crawler/stadt-chur.json",
     "stadt-luzern": "data/jobs/by-crawler/stadt-luzern.json",
+    "stadt-schaffhausen": "data/jobs/by-crawler/stadt-schaffhausen.json",
+    "stadt-winterthur": "data/jobs/by-crawler/stadt-winterthur.json",
     "stadt-zuerich": "data/jobs/by-crawler/stadt-zuerich.json",
     "stadtspital-zuerich": "data/jobs/by-crawler/stadtspital-zuerich.json",
     "staubli": "data/jobs/by-crawler/staubli.json",
@@ -1584,5 +1596,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:a68075d307def5a28a6375093602b6348496177a50104e95fc6d6aacc03858c2"
+  "digest": "sha256:40c29902de3b682f1f7f7816c6fa5c80d88db4ab947e7d901c05218f1bedccd1"
 }

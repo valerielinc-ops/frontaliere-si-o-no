@@ -89,15 +89,6 @@
     "candidatesCount": 2,
     "canton": "AG"
   },
-  "AG::de::bauarbeiter-in-mit-fuhrerschein-kat-b-zofingen-aargau-fachkraft-ch": {
-    "winnerJobIdentifier": "fachkraft-666979d7ecdb",
-    "winnerCanonical": "bauarbeiter-in-mit-fuhrerschein-kat-b-fachkraft-ch-gmbh-zofingen",
-    "decidedAt": "2026-10-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.8182,
-    "candidatesCount": 1,
-    "canton": "AG"
-  },
   "AG::de::besatzung-mcdonald-s-switzerland-baden": {
     "winnerJobIdentifier": "mcdonald-s-switzerland-b8a3470dfc93",
     "winnerCanonical": "besatzung-mcdonald-s-switzerland-baden-daettwil",
@@ -755,6 +746,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::en::dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-ff1ec03436ab",
+    "winnerCanonical": "dipl-nursing-professional-dipl-care-professional-imc-70-100-zurzach-care-baden",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5833,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::en::dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
     "winnerJobIdentifier": "gesundheitszentrum-fricktal-4df22cba14f2",
     "winnerCanonical": "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8",
@@ -797,6 +797,15 @@
     "decidedAt": "2026-10-27T00:00:00.000Z",
     "lastSeenAt": "2026-11-24T00:00:00.000Z",
     "score": 0.5,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
+  "AG::en::fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-6d0c81b670cf",
+    "winnerCanonical": "healthcare-specialist-60-100-zurzach-care-baden-dattwil",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5455,
     "candidatesCount": 2,
     "canton": "AG"
   },
@@ -1322,6 +1331,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::en::sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch": {
+    "winnerJobIdentifier": "kanton-aargau-63416a7ff3de",
+    "winnerCanonical": "personnel-personnel-bankruptcy-office-100-kanton-aargau-aarau-a9c41a",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.25,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::en::schreiner-in-als-cad-zeichner-quereinsteiger-ohne-buroerfahrung-willkommen-zofingen-aargau": {
     "winnerJobIdentifier": "fachkraft-1a687f8a7bce",
     "winnerCanonical": "carpenter-as-a-cad-drafter-career-changers-without-office-experience-welcome-fachkraft-ch-gmbh-zofingen-aargau",
@@ -1347,15 +1365,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1053,
     "candidatesCount": 2,
-    "canton": "AG"
-  },
-  "AG::en::spengler-in-fur-try-amp-hire-zofingen-aargau-fachkraft-ch": {
-    "winnerJobIdentifier": "fachkraft-3cea4725ce3f",
-    "winnerCanonical": "plunger-for-try-hire-fachkraft-ch-gmbh-zofingen-aargau",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4615,
-    "candidatesCount": 1,
     "canton": "AG"
   },
   "AG::en::studierende-studierenden-fur-die-ausbildung-zur-zum-dipl-rettungssanitaterin-dipl": {
@@ -1619,6 +1628,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::fr::dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-ffe8ac3de64e",
+    "winnerCanonical": "diplome-e-en-soins-infirmiers-imc-70-100-zurzach-care-baden-dattwil",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4667,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::fr::dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": {
     "winnerJobIdentifier": "gesundheitszentrum-fricktal-4df22cba14f2",
     "winnerCanonical": "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8",
@@ -1652,6 +1670,15 @@
     "decidedAt": "2026-10-27T00:00:00.000Z",
     "lastSeenAt": "2026-11-24T00:00:00.000Z",
     "score": 0.4286,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
+  "AG::fr::fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-2d7419dd885e",
+    "winnerCanonical": "sante-professionnelle-60-100-zurzach-care-baden",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4545,
     "candidatesCount": 2,
     "canton": "AG"
   },
@@ -2141,6 +2168,15 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
+  "AG::fr::sachbearbeiterin-sachbearbeiter-konkursamt-100-kanton-aargau-ch": {
+    "winnerJobIdentifier": "kanton-aargau-63416a7ff3de",
+    "winnerCanonical": "bureau-de-la-faillite-du-personnel-100-kanton-aargau-aarau-a9c41a",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::fr::schreiner-in-als-cad-zeichner-quereinsteiger-ohne-buroerfahrung-willkommen-zofingen-aargau": {
     "winnerJobIdentifier": "fachkraft-1a687f8a7bce",
     "winnerCanonical": "menuisier-ere-en-tant-que-dessinateur-trice-cao-les-personnes-en-reconversion-sans-experience-de-bureau-sont-les",
@@ -2546,15 +2582,6 @@
     "candidatesCount": 2,
     "canton": "AG"
   },
-  "AG::it::bauarbeiter-in-mit-fuhrerschein-kat-b-zofingen-aargau-fachkraft-ch": {
-    "winnerJobIdentifier": "fachkraft-666979d7ecdb",
-    "winnerCanonical": "operaio-a-edile-con-patente-di-guida-cat-b-fachkraft-ch-gmbh-zofingen-b20c24deae",
-    "decidedAt": "2026-10-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2,
-    "candidatesCount": 1,
-    "canton": "AG"
-  },
   "AG::it::berufsbildende-r-pflege-kantonsspital-aarau-ksa-aarau": {
     "winnerJobIdentifier": "ksa-860cd5cd29b0",
     "winnerCanonical": "istruzione-professionale-kantonsspital-aarau-ksa-aarau-b71808",
@@ -2879,6 +2906,15 @@
     "candidatesCount": 2,
     "canton": "AG"
   },
+  "AG::it::dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-ffe8ac3de64e",
+    "winnerCanonical": "dipl-infermieristica-professionale-dipl-professionista-imc-70-100-zurzach-care-baden-dattwil",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.6154,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
   "AG::it::dipl-pflegefachfrau-mann-imc-70-100-ksb-ch": {
     "winnerJobIdentifier": "ksb-b02c6511b49a",
     "winnerCanonical": "dipl-pflegefachfrau-mann-imc-70-100-kantonsspital-baden-ksb-baden",
@@ -3048,6 +3084,15 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1,
     "candidatesCount": 1,
+    "canton": "AG"
+  },
+  "AG::it::fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil": {
+    "winnerJobIdentifier": "zurzach-care-6d0c81b670cf",
+    "winnerCanonical": "specialista-della-salute-60-100-zurzach-care-baden-dattwil",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5,
+    "candidatesCount": 2,
     "canton": "AG"
   },
   "AG::it::fachfrau-fachmann-gesundheit-ksa-ch": {
@@ -4022,15 +4067,6 @@
     "candidatesCount": 1,
     "canton": "AG"
   },
-  "AG::it::operaio-a-edile-con-patente-di-guida-cat-b-fachkraft-ch-gmbh-zofingen": {
-    "winnerJobIdentifier": "fachkraft-666979d7ecdb",
-    "winnerCanonical": "operaio-a-edile-con-patente-di-guida-cat-b-fachkraft-ch-gmbh-zofingen-b20c24deae",
-    "decidedAt": "2026-10-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.9286,
-    "candidatesCount": 1,
-    "canton": "AG"
-  },
   "AG::it::optometrist-augenoptikermeister-w-m-d-fielmann-ch": {
     "winnerJobIdentifier": "fielmann-22ad24823fad",
     "winnerCanonical": "optometrista-augenoptikermeister-w-m-d-fielmann-group-zofingen",
@@ -4777,15 +4813,6 @@
     "score": 0.0769,
     "candidatesCount": 2,
     "canton": "AG"
-  },
-  "APPENZELLO::de::bauarbeiter-in-fur-belagsarbeiten-und-abbrucharbeiten-appenzell-appenzell-innerrhoden": {
-    "winnerJobIdentifier": "fachkraft-358fc1f85dc7",
-    "winnerCanonical": "bauarbeiter-in-fur-belagsarbeiten-und-abbrucharbeiten-fachkraft-ch-gmbh-appenzell",
-    "decidedAt": "2026-11-21T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.6364,
-    "candidatesCount": 1,
-    "canton": "APPENZELLO"
   },
   "APPENZELLO::de::elektroinstallateur-in-fur-service-und-reparaturarbeiten-appenzell-appenzell-innerrhoden": {
     "winnerJobIdentifier": "sta-b074fe7d869b",
@@ -6245,15 +6272,6 @@
     "candidatesCount": 2,
     "canton": "BASILEA"
   },
-  "BASILEA::it::apprendistato-mediamatiker-cfc-m-w-d-2027-hauptsitz-basel-helvetia-versicherungen-basel": {
-    "winnerJobIdentifier": "helvetia-5824b826f92f",
-    "winnerCanonical": "kv-apprendistato-cfc-privatversicherung-m-w-d-2027-hauptsitz-basel-helvetia-versicherungen-basel",
-    "decidedAt": "2026-09-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.7692,
-    "candidatesCount": 2,
-    "canton": "BASILEA"
-  },
   "BASILEA::it::assistant-adjoint-a-la-sante-et-aux-affaires-sociales-ags-universitatsspital-basel-basel": {
     "winnerJobIdentifier": "unispital-basel-e190ca0c5ac4",
     "winnerCanonical": "assistente-per-la-salute-e-gli-affari-sociali-ags-imc-universitatsspital-basel-basel",
@@ -7424,15 +7442,6 @@
     "candidatesCount": 2,
     "canton": "BASILEA"
   },
-  "BASILEA::it::lehrstelle-mediamatiker-efz-w-m-d-2027-hauptsitz-basel-helvetia-basel": {
-    "winnerJobIdentifier": "helvetia-5824b826f92f",
-    "winnerCanonical": "kv-apprendistato-cfc-privatversicherung-m-w-d-2027-hauptsitz-basel-helvetia-versicherungen-basel",
-    "decidedAt": "2026-10-12T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4667,
-    "candidatesCount": 1,
-    "canton": "BASILEA"
-  },
   "BASILEA::it::leitende-hebamme-unispital-basel-ch": {
     "winnerJobIdentifier": "unispital-basel-e74d93248621",
     "winnerCanonical": "le-ostetriche-senior-universitatsspital-basel-basel",
@@ -7802,15 +7811,6 @@
     "candidatesCount": 1,
     "canton": "BASILEA"
   },
-  "BASILEA::it::soc-managerin-manager-kanton-basel-landschaft-liestal": {
-    "winnerJobIdentifier": "kanton-basel-landschaft-25404d17491f",
-    "winnerCanonical": "direttore-soc-kantonale-verwaltung-basel-landschaft-liestal",
-    "decidedAt": "2026-10-23T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4,
-    "candidatesCount": 1,
-    "canton": "BASILEA"
-  },
   "BASILEA::it::stationsassistentin-stationsassistent-a-ksbl-liestal": {
     "winnerJobIdentifier": "ksbl-a9ff0b8938e0",
     "winnerCanonical": "assistente-di-stazione-a-kantonsspital-baselland-ksbl-liestal",
@@ -7818,15 +7818,6 @@
     "lastSeenAt": "2026-12-20T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 2,
-    "canton": "BASILEA"
-  },
-  "BASILEA::it::stationsleiterin-stationsleiter-lungenstation-unispital-basel-ch": {
-    "winnerJobIdentifier": "unispital-basel-0e8395bdea35",
-    "winnerCanonical": "station-manager-stazione-dei-polmoni-universitatsspital-basel-basel-ec4dc8bb49",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0769,
-    "candidatesCount": 1,
     "canton": "BASILEA"
   },
   "BASILEA::it::stazione-di-ventilazione-hf-fh-certificata-adullam-stiftung-basel": {
@@ -8900,6 +8891,15 @@
     "candidatesCount": 3,
     "canton": "BE"
   },
+  "BE::de::stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh": {
+    "winnerJobIdentifier": "privatklinik-meiringen-b2a526ea2e96",
+    "winnerCanonical": "stv-leitung-therapiekoordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4615,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::de::tes-champs-d-actions-hirslanden-search": {
     "winnerJobIdentifier": "hirslanden-0bafe8cf9edf",
     "winnerCanonical": "assc-a-80-maternite-service-pluridisciplinaire-adultes-hirslanden-biel-bienne",
@@ -9464,15 +9464,6 @@
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.8,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
-  "BE::de::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-confederazione-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern-9dl42s",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.5,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -10052,6 +10043,15 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
+  "BE::en::leitende-n-architekt-in-80-100-gim-architekten-bern": {
+    "winnerJobIdentifier": "gim-architekten-237eeca5f89e",
+    "winnerCanonical": "lead-architect-80-100-gim-architekten-ag-bern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4167,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::en::leiter-in-fachbereich-miliz-cfc-confederazione-bern": {
     "winnerJobIdentifier": "company-u7yhhr",
     "winnerCanonical": "head-of-the-cfc-militia-department-swiss-armed-forces-vtg-bern",
@@ -10430,15 +10430,6 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
-  "BE::en::scientific-officer-armed-forces-relations-confederazione-svizzera-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "scientific-officer-armed-forces-relations-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.6,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
   "BE::en::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
     "winnerJobIdentifier": "upd-5b73364654e2",
     "winnerCanonical": "medical-secretary-medical-secretary-universitare-psychiatrische-dienste-bern-upd-munsingen",
@@ -10653,6 +10644,15 @@
     "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.8,
     "candidatesCount": 4,
+    "canton": "BE"
+  },
+  "BE::en::stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh": {
+    "winnerJobIdentifier": "privatklinik-meiringen-b2a526ea2e96",
+    "winnerCanonical": "stv-head-of-therapy-coordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.4,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::en::teamleiter-in-pflege-80-100-concara-bern": {
@@ -11267,24 +11267,6 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
-  "BE::en::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-confederazione-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "scientific-officer-armed-forces-relations-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0714,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
-  "BE::en::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern-9dl42s": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "scientific-officer-armed-forces-relations-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3571,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
   "BE::en::zusteller-in-briefe-und-pakete-post": {
     "winnerJobIdentifier": "posta-svizzera-centro-regionale-d0a8a382f120",
     "winnerCanonical": "mail-and-parcel-delivery-worker-die-schweizerische-post-urtenen-schonbuhl",
@@ -11489,15 +11471,6 @@
     "decidedAt": "2026-10-14T00:00:00.000Z",
     "lastSeenAt": "2026-12-20T00:00:00.000Z",
     "score": 0.4545,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
-  "BE::fr::collaborateur-trice-scientifique-relations-avec-les-forces-armees-confederazione-svizzera-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "collaborateur-trice-scientifique-relations-avec-les-forces-armees-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.6429,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -11931,6 +11904,15 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1053,
     "candidatesCount": 1,
+    "canton": "BE"
+  },
+  "BE::fr::leitende-n-architekt-in-80-100-gim-architekten-bern": {
+    "winnerJobIdentifier": "gim-architekten-237eeca5f89e",
+    "winnerCanonical": "architecte-en-chef-80-100-gim-architekten-ag-bern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.3846,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::fr::leiter-in-fachbereich-miliz-cfc-confederazione-bern": {
@@ -12408,6 +12390,15 @@
     "lastSeenAt": "2026-12-22T00:00:00.000Z",
     "score": 0.1,
     "candidatesCount": 4,
+    "canton": "BE"
+  },
+  "BE::fr::stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh": {
+    "winnerJobIdentifier": "privatklinik-meiringen-b2a526ea2e96",
+    "winnerCanonical": "stv-responsable-de-la-coordination-therapeutique-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.375,
+    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::fr::teamleiter-in-pflege-80-100-concara-bern": {
@@ -13022,24 +13013,6 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
-  "BE::fr::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-confederazione-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "collaborateur-trice-scientifique-relations-avec-les-forces-armees-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0556,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
-  "BE::fr::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern-9dl42s": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "collaborateur-trice-scientifique-relations-avec-les-forces-armees-swiss-armed-forces-vtg-bern",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2778,
-    "candidatesCount": 2,
-    "canton": "BE"
-  },
   "BE::fr::zusteller-in-briefe-und-pakete-post": {
     "winnerJobIdentifier": "posta-svizzera-centro-regionale-139af0c854fe",
     "winnerCanonical": "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen",
@@ -13065,15 +13038,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.0625,
     "candidatesCount": 2,
-    "canton": "BE"
-  },
-  "BE::it::addetta-addetto-al-servizio-50-stiftung-diaconis-bern": {
-    "winnerJobIdentifier": "stiftung-diaconis-62d33501-bdb3-b0de-2ea9-55304055cfbd",
-    "winnerCanonical": "addetta-addetto-al-servizio-50-stiftung-diaconis-bern-7a40a2ccd9",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.8889,
-    "candidatesCount": 1,
     "canton": "BE"
   },
   "BE::it::addetto-alle-vendite-denner-ag-langenthal": {
@@ -13118,15 +13082,6 @@
     "decidedAt": "2026-09-26T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2727,
-    "candidatesCount": 1,
-    "canton": "BE"
-  },
-  "BE::it::apprenti-e-assistant-e-medical-e-cfc-swiss-medical-network": {
-    "winnerJobIdentifier": "company-2jf6oq",
-    "winnerCanonical": "apprendista-medico-cfc-swiss-medical-network-saint-imier-5d18feb9f3",
-    "decidedAt": "2026-10-25T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
     "candidatesCount": 1,
     "canton": "BE"
   },
@@ -13361,6 +13316,15 @@
     "decidedAt": "2026-10-16T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.6923,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
+  "BE::it::bau-projektleiter-in-80-100-gim-architekten-ag-bern": {
+    "winnerJobIdentifier": "gim-architekten-1000e4391ccd",
+    "winnerCanonical": "responsabile-lavori-progetto-80-100-gim-architekten-ag-bern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.5,
     "candidatesCount": 2,
     "canton": "BE"
   },
@@ -15524,6 +15488,15 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
+  "BE::it::leitende-n-architekt-in-80-100-gim-architekten-bern": {
+    "winnerJobIdentifier": "gim-architekten-237eeca5f89e",
+    "winnerCanonical": "architetto-a-capo-80-100-gim-architekten-ag-bern",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.3846,
+    "candidatesCount": 2,
+    "canton": "BE"
+  },
   "BE::it::leiter-in-fachbereich-miliz-cfc-confederazione-bern": {
     "winnerJobIdentifier": "company-u7yhhr",
     "winnerCanonical": "responsabile-fachbereich-miliz-cfc-swiss-armed-forces-vtg-bern-u7yhhr",
@@ -16280,15 +16253,6 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
-  "BE::it::mitarbeiterin-mitarbeiter-service-50-stiftung-diaconis-bern": {
-    "winnerJobIdentifier": "stiftung-diaconis-62d33501-bdb3-b0de-2ea9-55304055cfbd",
-    "winnerCanonical": "addetta-addetto-al-servizio-50-stiftung-diaconis-bern-7a40a2ccd9",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 1,
-    "canton": "BE"
-  },
   "BE::it::montage-elektriker-in-efz-100-schild-elektro-ag-grindelwald": {
     "winnerJobIdentifier": "burkhalter-group-223cdd466b54",
     "winnerCanonical": "montage-elektriker-in-cfc-100-schild-elektro-ag-grindelwald",
@@ -16899,15 +16863,6 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.6,
     "candidatesCount": 1,
-    "canton": "BE"
-  },
-  "BE::it::schreiner-100-anker-swiss-ticino-ag-krauchthal-362fead2": {
-    "winnerJobIdentifier": "anker-swiss-362fead28e4b",
-    "winnerCanonical": "carpentiere-100-anker-swiss-ticino-ag-krauchthal-362fead2",
-    "decidedAt": "2026-10-25T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.7778,
-    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::it::segretario-medico-segretario-medico-universitare-psychiatrische-dienste-bern-upd-munsingen": {
@@ -17751,7 +17706,7 @@
     "winnerJobIdentifier": "denner-9d62289d2c97",
     "winnerCanonical": "venditore-venditrice-denner-worb",
     "decidedAt": "2026-12-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-21T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1429,
     "candidatesCount": 2,
     "canton": "BE"
@@ -18665,15 +18620,6 @@
     "candidatesCount": 1,
     "canton": "BE"
   },
-  "BE::it::wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-confederazione-svizzera-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern-9dl42s",
-    "decidedAt": "2026-10-15T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.5,
-    "candidatesCount": 1,
-    "canton": "BE"
-  },
   "BE::it::wissenschaftliche-r-mitarbeiter-in-confederazione-bern": {
     "winnerJobIdentifier": "confederazione-ticino-e7d1611840a7",
     "winnerCanonical": "collaboratore-trice-scientifico-a-confederazione-svizzera-bern-bda1da1bb5",
@@ -18681,24 +18627,6 @@
     "lastSeenAt": "2026-12-01T00:00:00.000Z",
     "score": 0.1667,
     "candidatesCount": 1,
-    "canton": "BE"
-  },
-  "BE::it::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-confederazione-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "wissenschaftliche-r-collaboratore-trice-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern-9dl42s",
-    "decidedAt": "2026-10-15T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3571,
-    "candidatesCount": 1,
-    "canton": "BE"
-  },
-  "BE::it::wissenschaftliche-r-mitarbeiter-in-streitkraftebeziehungen-swiss-armed-forces-vtg-bern": {
-    "winnerJobIdentifier": "company-9dl42s",
-    "winnerCanonical": "collaboratore-trice-scientifico-a-per-le-relazioni-con-le-forze-armate-swiss-armed-forces-vtg-bern-e7d2ce7452",
-    "decidedAt": "2026-10-14T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2381,
-    "candidatesCount": 2,
     "canton": "BE"
   },
   "BE::it::wohnbereichsleiter-in-80-100-senevita-be-munsingen": {
@@ -19844,15 +19772,6 @@
     "candidatesCount": 1,
     "canton": "GE"
   },
-  "GE::de::manor-collaborateur-trice-logistique-50-geneve": {
-    "winnerJobIdentifier": "manor-c574520175ab",
-    "winnerCanonical": "logistik-mitarbeiter-50-manor-ag-geneve",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 1,
-    "canton": "GE"
-  },
   "GE::de::manor-collaborateur-trice-supermarche-boulangerie-50-geneve": {
     "winnerJobIdentifier": "manor-bfcec2907e92",
     "winnerCanonical": "mitarbeiter-in-supermarkt-backerei-50-manor-ag-geneve",
@@ -19994,15 +19913,6 @@
     "decidedAt": "2026-11-01T00:00:00.000Z",
     "lastSeenAt": "2026-12-01T00:00:00.000Z",
     "score": 0.3636,
-    "candidatesCount": 1,
-    "canton": "GE"
-  },
-  "GE::en::manor-collaborateur-trice-logistique-50-geneve": {
-    "winnerJobIdentifier": "manor-c574520175ab",
-    "winnerCanonical": "logistics-collaborator-50-manor-ag-geneve",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
     "candidatesCount": 1,
     "canton": "GE"
   },
@@ -20337,15 +20247,6 @@
     "lastSeenAt": "2026-12-01T00:00:00.000Z",
     "score": 0.8889,
     "candidatesCount": 2,
-    "canton": "GE"
-  },
-  "GE::it::collaborateur-trice-logistique-50-manor-ag-geneve": {
-    "winnerJobIdentifier": "manor-c574520175ab",
-    "winnerCanonical": "collaboratore-logistico-50-manor-ag-geneve",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4444,
-    "candidatesCount": 1,
     "canton": "GE"
   },
   "GE::it::collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve": {
@@ -20726,24 +20627,6 @@
     "candidatesCount": 2,
     "canton": "GE"
   },
-  "GE::it::manor-collaborateur-trice-logistique-50-geneve": {
-    "winnerJobIdentifier": "manor-c574520175ab",
-    "winnerCanonical": "collaboratore-logistico-50-manor-ag-geneve",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 1,
-    "canton": "GE"
-  },
-  "GE::it::manor-collaborateur-trice-logistique-50-geneve-2": {
-    "winnerJobIdentifier": "manor-c574520175ab",
-    "winnerCanonical": "collaboratore-logistico-50-manor-ag-geneve",
-    "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3,
-    "candidatesCount": 1,
-    "canton": "GE"
-  },
   "GE::it::manor-collaborateur-trice-supermarche-boulangerie-50-geneve": {
     "winnerJobIdentifier": "manor-bfcec2907e92",
     "winnerCanonical": "addetto-a-supermercato-panetteria-50-manor-ag-geneve",
@@ -20948,15 +20831,6 @@
     "decidedAt": "2026-12-18T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.4,
-    "candidatesCount": 1,
-    "canton": "GE"
-  },
-  "GE::it::stagiaire-en-maturite-commerciale-mpc-3-1-debut-aout-2027-livit-geneve": {
-    "winnerJobIdentifier": "livit-b1952afc5a3e",
-    "winnerCanonical": "apprendistato-commerciale-mpc-3-1-inizio-agosto-2027-livit-ag-geneve-32fcac4bb2",
-    "decidedAt": "2026-10-25T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4118,
     "candidatesCount": 1,
     "canton": "GE"
   },
@@ -21707,15 +21581,6 @@
     "candidatesCount": 5,
     "canton": "GR"
   },
-  "GR::en::dipl-pflegefachperson-hf-pensum-60-100-spital-davos-davos": {
-    "winnerJobIdentifier": "spital-davos-5795d1727096",
-    "winnerCanonical": "consulente-per-l-agenzia-generale-chur-100",
-    "decidedAt": "2026-08-24T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0714,
-    "candidatesCount": 1,
-    "canton": "GR"
-  },
   "GR::en::driver-data-collector-in-chur-switzerland-tsmg-chur-dfa1adf1": {
     "winnerJobIdentifier": "tsmg-d99433996e9d",
     "winnerCanonical": "autista-addetto-raccolta-dati-in-chur-switzerland-tsmg-chur",
@@ -22272,15 +22137,6 @@
     "lastSeenAt": "2026-12-17T00:00:00.000Z",
     "score": 0.3158,
     "candidatesCount": 13,
-    "canton": "GR"
-  },
-  "GR::fr::consulente-per-l-agenzia-generale-chur-100": {
-    "winnerJobIdentifier": "spital-davos-5795d1727096",
-    "winnerCanonical": "dipl-pflegefachperson-hf-pensum-60-100-spital-davos-davos",
-    "decidedAt": "2026-04-30T09:24:47.194Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0714,
-    "candidatesCount": 2,
     "canton": "GR"
   },
   "GR::fr::contacts-importants-gemeinde-st-moritz-st-moritz": {
@@ -22859,15 +22715,6 @@
     "candidatesCount": 2,
     "canton": "GR"
   },
-  "GR::it::assistente-chirurgia-e-ortopedia-100-spital-davos-davos": {
-    "winnerJobIdentifier": "spital-davos-016659b12606",
-    "winnerCanonical": "assistente-all-assistenza-srk-spitex-50-100-spital-davos-davos",
-    "decidedAt": "2026-05-29T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 1,
-    "canton": "GR"
-  },
   "GR::it::assistente-farmaceutico-al-50-80-flury-stiftung-schiers": {
     "winnerJobIdentifier": "flury-stiftung-4309b061e85f",
     "winnerCanonical": "assistente-chirurgico-flury-stiftung-schiers",
@@ -23091,15 +22938,6 @@
     "lastSeenAt": "2026-12-06T00:00:00.000Z",
     "score": 0.8182,
     "candidatesCount": 2,
-    "canton": "GR"
-  },
-  "GR::it::consulente-per-l-agenzia-generale-chur-100": {
-    "winnerJobIdentifier": "spital-davos-5795d1727096",
-    "winnerCanonical": "diplomierte-pflegefachperson-hf-pensum-60-100-becomes-diplomierte-pflegefachperson-hf-remains-the-same-as-pflegefachpers",
-    "decidedAt": "2026-05-12T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0556,
-    "candidatesCount": 1,
     "canton": "GR"
   },
   "GR::it::contabile-m-w-d-kulm-hotel-st-moritz-st-moritz": {
@@ -23480,15 +23318,6 @@
     "candidatesCount": 1,
     "canton": "GR"
   },
-  "GR::it::luxury-housekeeping-specialist-m-f-d-5-star-swiss-lqa-standards-m-w-d-kulm-hotel-st-moritz": {
-    "winnerJobIdentifier": "grand-hotel-kronenhof-5e8fcc0a578a",
-    "winnerCanonical": "partecipante-zimmerdame-roomboy-m-w-d-kulm-hotel-st-moritz-st-moritz",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3684,
-    "candidatesCount": 1,
-    "canton": "GR"
-  },
   "GR::it::luxury-spa-supervisor-m-w-d-kulm-hotel-st-moritz": {
     "winnerJobIdentifier": "kulm-hotel-fe14f6cf94b1",
     "winnerCanonical": "responsabile-executive-housekeeping-m-w-d-kulm-hotel-st-moritz-pontresina",
@@ -23858,15 +23687,6 @@
     "candidatesCount": 2,
     "canton": "GR"
   },
-  "GR::it::room-attendant-zimmerdame-roomboy-start-now-m-w-d-kulm-hotel-st-moritz": {
-    "winnerJobIdentifier": "kulm-hotel-875c16e64568",
-    "winnerCanonical": "addetto-alle-camere-cameriera-roomboy-m-w-d-kulm-hotel-st-moritz-pontresina",
-    "decidedAt": "2026-10-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4444,
-    "candidatesCount": 1,
-    "canton": "GR"
-  },
   "GR::it::sachbearbeiter-in-kanton-gr-ch": {
     "winnerJobIdentifier": "kanton-gr-750fcde4ac0d",
     "winnerCanonical": "sachbearbeiter-in-kantonale-verwaltung-graubunden-chur",
@@ -23891,15 +23711,6 @@
     "decidedAt": "2026-11-20T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2143,
-    "candidatesCount": 2,
-    "canton": "GR"
-  },
-  "GR::it::senior-specialist-asset-servicing-80-100-gkb-ch": {
-    "winnerJobIdentifier": "gkb-f238896e46cc",
-    "winnerCanonical": "senior-specialista-asset-servicing-80-100-graubundner-kantonalbank-chur",
-    "decidedAt": "2026-09-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4167,
     "candidatesCount": 2,
     "canton": "GR"
   },
@@ -25073,15 +24884,6 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
-  "LU::de::verkaufer-in-im-stundenlohn-denner": {
-    "winnerJobIdentifier": "denner-44e532a6e8a0",
-    "winnerCanonical": "verkaufer-in-im-stundenlohn-denner-hochdorf",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.8333,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
   "LU::de::verkaufer-in-im-stundenlohn-denner-0reuez": {
     "winnerJobIdentifier": "denner-08c5d4d2fbdc",
     "winnerCanonical": "verkaufer-in-im-stundenlohn-denner",
@@ -25694,15 +25496,6 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
-  "LU::en::gartner-in-garten-und-landschaftsbau-fur-gartenpflege-und-neuanlagen-sursee-luzern": {
-    "winnerJobIdentifier": "stellentreff-d75897572b44",
-    "winnerCanonical": "gardener-gardening-and-landscaping-for-garden-maintenance-and-new-landscaping-stellentreff-ag-sursee",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.05,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
   "LU::en::gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sursee-luzern": {
     "winnerJobIdentifier": "stellentreff-9b8b1353ae75",
     "winnerCanonical": "gardener-gardening-and-landscaping-for-new-plants-and-modifications-stellentreff-ag-sursee-luzern",
@@ -26106,15 +25899,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1667,
     "candidatesCount": 3,
-    "canton": "LU"
-  },
-  "LU::en::sanitarinstallateur-in-mit-firmenfahrzeug-und-flexiblen-arbeitszeiten-luzern-luzern": {
-    "winnerJobIdentifier": "stellentreff-5b44d1dcb2f5",
-    "winnerCanonical": "sanitary-installer-with-company-vehicle-and-flexible-working-hours-stellentreff-ag-luzern",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0526,
-    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::en::sozialarbeiter-in-sozialhilfe-60-80-stadt-luzern-luzern": {
@@ -26936,15 +26720,6 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
-  "LU::fr::gartner-in-garten-und-landschaftsbau-fur-gartenpflege-und-neuanlagen-sursee-luzern": {
-    "winnerJobIdentifier": "stellentreff-d75897572b44",
-    "winnerCanonical": "jardinier-ere-amenagement-paysager-pour-l-entretien-des-jardins-et-les-nouveaux-amenagements-stellentreff-ag-sursee",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.04,
-    "candidatesCount": 2,
-    "canton": "LU"
-  },
   "LU::fr::gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sursee-luzern": {
     "winnerJobIdentifier": "stellentreff-9b8b1353ae75",
     "winnerCanonical": "jardinier-jardiniere-jardinage-et-amenagement-paysager-pour-les-nouvelles-installations-et-les-transformations",
@@ -27251,15 +27026,6 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
-  "LU::fr::oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern": {
-    "winnerJobIdentifier": "lups-4af2f6d4c070",
-    "winnerCanonical": "medecin-principal-ou-specialiste-hospitalier-80-100-h-f-d-luzerner-psychiatrie-lups-luzern",
-    "decidedAt": "2026-10-09T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
   "LU::fr::personnel-de-service-civil-en-tant-que-cuisinier-poste-101150-luzerner-kantonsspital-luks-luzern": {
     "winnerJobIdentifier": "luks-08971abc56a7",
     "winnerCanonical": "employe-de-service-civil-en-tant-que-cuisinier-en-cuisine-principale-poste-51535-luzerner-kantonsspital-luks-sursee",
@@ -27375,15 +27141,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.0714,
     "candidatesCount": 3,
-    "canton": "LU"
-  },
-  "LU::fr::sanitarinstallateur-in-mit-firmenfahrzeug-und-flexiblen-arbeitszeiten-luzern-luzern": {
-    "winnerJobIdentifier": "stellentreff-5b44d1dcb2f5",
-    "winnerCanonical": "installateur-trice-sanitaire-avec-vehicule-de-fonction-et-horaires-de-travail-flexibles-stellentreff-ag-luzern",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0476,
-    "candidatesCount": 2,
     "canton": "LU"
   },
   "LU::fr::sozialarbeiter-in-sozialhilfe-60-80-stadt-luzern-luzern": {
@@ -27788,15 +27545,6 @@
     "decidedAt": "2026-12-22T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.25,
-    "candidatesCount": 2,
-    "canton": "LU"
-  },
-  "LU::it::addetto-a-alla-vendita-di-alberi-di-natale-con-paga-oraria-genossenschaft-migros-luzern-luzern": {
-    "winnerJobIdentifier": "company-cihd51",
-    "winnerCanonical": "addetto-a-alla-vendita-di-alberi-di-natale-con-paga-oraria-genossenschaft-migros-luzern-luzern-4bac605532",
-    "decidedAt": "2026-10-16T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.9286,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -28781,15 +28529,6 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
-  "LU::it::gartner-in-garten-und-landschaftsbau-fur-gartenpflege-und-neuanlagen-sursee-luzern": {
-    "winnerJobIdentifier": "stellentreff-d75897572b44",
-    "winnerCanonical": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-cura-dei-giardini-e-le-nuove-realizzazioni-stellentreff-ag-sursee",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.04,
-    "candidatesCount": 2,
-    "canton": "LU"
-  },
   "LU::it::gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sursee-luzern": {
     "winnerJobIdentifier": "stellentreff-9b8b1353ae75",
     "winnerCanonical": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuovi-impianti-e-modifiche-stellentreff-ag-sursee-luzern",
@@ -28815,15 +28554,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0,
     "candidatesCount": 2,
-    "canton": "LU"
-  },
-  "LU::it::gartner-in-garten-und-landschaftsbau-fur-unterhalt-und-plattenarbeiten-sursee-luzern": {
-    "winnerJobIdentifier": "stellentreff-122c3af8c437",
-    "winnerCanonical": "giardiniere-a-giardinaggio-e-paesaggistica-per-manutenzione-e-lavori-di-pavimentazione-stellentreff-ag-sursee",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0455,
-    "candidatesCount": 1,
     "canton": "LU"
   },
   "LU::it::gartner-in-garten-und-landschaftsbau-fur-vielseitige-kundenarbeiten-luzern-luzern": {
@@ -29210,24 +28940,6 @@
     "decidedAt": "2026-11-20T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.8571,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
-  "LU::it::manor-mitarbeiter-in-logistik-100-hochdorf-2": {
-    "winnerJobIdentifier": "manor-544554fc0556",
-    "winnerCanonical": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.75,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
-  "LU::it::manor-mitarbeiter-in-logistik-100-hochdorf-3": {
-    "winnerJobIdentifier": "manor-544554fc0556",
-    "winnerCanonical": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.75,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -29816,15 +29528,6 @@
     "candidatesCount": 1,
     "canton": "LU"
   },
-  "LU::it::sanitarinstallateur-in-mit-firmenfahrzeug-und-flexiblen-arbeitszeiten-luzern-luzern": {
-    "winnerJobIdentifier": "stellentreff-5b44d1dcb2f5",
-    "winnerCanonical": "installatore-installatrice-di-impianti-sanitari-con-veicolo-aziendale-e-orari-di-lavoro-flessibili-stellentreff-ag",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0,
-    "candidatesCount": 1,
-    "canton": "LU"
-  },
   "LU::it::sanitarinstallateur-in-mit-fuhrungskompetenz-sursee-luzern-fachkraft-ch": {
     "winnerJobIdentifier": "fachkraft-bcff7ac4efa8",
     "winnerCanonical": "installatore-trice-di-sanitari-con-competenze-manageriali-fachkraft-ch-gmbh-sursee-8377126a47",
@@ -29895,15 +29598,6 @@
     "lastSeenAt": "2026-12-20T00:00:00.000Z",
     "score": 0.0952,
     "candidatesCount": 2,
-    "canton": "LU"
-  },
-  "LU::it::schreiner-in-fur-spanndeckenmontage-und-schallschutz-sursee-luzern-stellentreff-ch": {
-    "winnerJobIdentifier": "stellentreff-b2986b3b2724",
-    "winnerCanonical": "falegname-per-il-montaggio-di-soffitti-tesi-e-l-isolamento-acustico-stellentreff-ag-sursee",
-    "decidedAt": "2026-10-31T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0909,
-    "candidatesCount": 1,
     "canton": "LU"
   },
   "LU::it::schreiner-in-projektleiter-in-mit-projektmanagement-und-teamfuhrung-entlebuch-luzern": {
@@ -31445,15 +31139,6 @@
     "candidatesCount": 1,
     "canton": "NW"
   },
-  "NW::en::commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": {
-    "winnerJobIdentifier": "buergenstock-hotels-2857e8fcf120",
-    "winnerCanonical": "commis-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen-daf4fe",
-    "decidedAt": "2026-10-23T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4667,
-    "candidatesCount": 1,
-    "canton": "NW"
-  },
   "NW::en::fachspezialist-in-technische-gebaudeausrustung-tga-gebaudebetrieb-swiss-armed-forces-vtg-buochs-o45mur": {
     "winnerJobIdentifier": "company-o45mur",
     "winnerCanonical": "technical-building-services-specialist-tga-building-operations-swiss-armed-forces-vtg-buochs",
@@ -31544,15 +31229,6 @@
     "candidatesCount": 2,
     "canton": "NW"
   },
-  "NW::fr::commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": {
-    "winnerJobIdentifier": "buergenstock-hotels-2857e8fcf120",
-    "winnerCanonical": "commission-de-grade-100-f-m-i-burgenstock-hotels-ag-obburgen-daf4fe",
-    "decidedAt": "2026-10-23T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.375,
-    "candidatesCount": 1,
-    "canton": "NW"
-  },
   "NW::fr::fachspezialist-in-technische-gebaudeausrustung-tga-gebaudebetrieb-swiss-armed-forces-vtg-buochs-o45mur": {
     "winnerJobIdentifier": "company-o45mur",
     "winnerCanonical": "specialiste-des-installations-techniques-du-batiment-tga-exploitation-des-batiments-swiss-armed-forces-vtg-buochs",
@@ -31640,15 +31316,6 @@
     "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-21T00:00:00.000Z",
     "score": 0.4,
-    "candidatesCount": 2,
-    "canton": "NW"
-  },
-  "NW::it::commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": {
-    "winnerJobIdentifier": "buergenstock-hotels-2857e8fcf120",
-    "winnerCanonical": "commis-de-rang-100-w-m-i-burgenstock-hotels-ag-obburgen",
-    "decidedAt": "2026-10-10T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.75,
     "candidatesCount": 2,
     "canton": "NW"
   },
@@ -34587,12 +34254,12 @@
     "canton": "SG"
   },
   "SG::it::assistent-in-filialleitung-denner": {
-    "winnerJobIdentifier": "denner-3f60fdf5fbe1",
-    "winnerCanonical": "assistente-alla-direzione-di-filiale-denner-haag",
-    "decidedAt": "2026-11-26T00:00:00.000Z",
+    "winnerJobIdentifier": "denner-57a428774f40",
+    "winnerCanonical": "assistente-alla-direzione-della-filiale-denner-uznach",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1,
-    "candidatesCount": 2,
+    "candidatesCount": 5,
     "canton": "SG"
   },
   "SG::it::assistent-in-filialleitung-denner-2": {
@@ -35744,15 +35411,6 @@
     "decidedAt": "2026-12-18T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.3571,
-    "candidatesCount": 1,
-    "canton": "SG"
-  },
-  "SG::it::fachfrau-mann-gesundheit-60-100-hoch-health-st-gallen": {
-    "winnerJobIdentifier": "hoch-health-2596a4279ab0",
-    "winnerCanonical": "professionista-della-salute-60-100-hoch-health-ostschweiz-st-gallen",
-    "decidedAt": "2026-10-05T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4615,
     "candidatesCount": 1,
     "canton": "SG"
   },
@@ -37394,15 +37052,6 @@
     "candidatesCount": 2,
     "canton": "SH"
   },
-  "SH::en::elektroinstallateur-in-mit-vielseitigen-fachkenntnissen-schaffhausen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-bedab1d2ee7d",
-    "winnerCanonical": "electrical-installer-mit-vielseitigen-fachkenntnissen-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-10-21T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4,
-    "candidatesCount": 2,
-    "canton": "SH"
-  },
   "SH::en::elektroinstallateur-in-teamleiter-in-fur-baustellenkoordination-schaffhausen-schaffhausen": {
     "winnerJobIdentifier": "fachkraft-adea0f102ede",
     "winnerCanonical": "electrician-team-leader-for-site-coordination-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
@@ -37536,15 +37185,6 @@
     "lastSeenAt": "2026-11-25T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 2,
-    "canton": "SH"
-  },
-  "SH::en::montage-elektriker-in-efz-fur-stark-und-schwachstrominstallationen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-5ecc406b5178",
-    "winnerCanonical": "assembly-electrician-efz-for-high-and-low-voltage-electrical-installations-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.1,
-    "candidatesCount": 1,
     "canton": "SH"
   },
   "SH::en::montage-elektriker-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
@@ -37781,15 +37421,6 @@
     "candidatesCount": 2,
     "canton": "SH"
   },
-  "SH::fr::elektroinstallateur-in-mit-vielseitigen-fachkenntnissen-schaffhausen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-bedab1d2ee7d",
-    "winnerCanonical": "installateur-trice-electricien-ne-mit-vielseitigen-fachkenntnissen-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-10-21T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 2,
-    "canton": "SH"
-  },
   "SH::fr::elektroinstallateur-in-teamleiter-in-fur-baustellenkoordination-schaffhausen-schaffhausen": {
     "winnerJobIdentifier": "fachkraft-adea0f102ede",
     "winnerCanonical": "installateur-installatrice-electricien-electricienne-chef-cheffe-d-equipe-pour-la-coordination-de-chantier-fachkraft-ch",
@@ -37925,30 +37556,12 @@
     "candidatesCount": 1,
     "canton": "SH"
   },
-  "SH::fr::montage-elektriker-in-efz-fur-stark-und-schwachstrominstallationen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-5ecc406b5178",
-    "winnerCanonical": "electricien-ne-de-montage-cfc-pour-installations-a-courant-fort-et-a-courant-faible-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0909,
-    "candidatesCount": 1,
-    "canton": "SH"
-  },
   "SH::fr::montage-elektriker-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
     "winnerJobIdentifier": "stellenpartner-71b42789917d",
     "winnerCanonical": "electricien-d-assemblage-pour-installations-haute-et-basse-tension-stellenpartner-ag-schaffhausen-schaffhausen",
     "decidedAt": "2026-10-05T00:00:00.000Z",
     "lastSeenAt": "2026-11-24T00:00:00.000Z",
     "score": 0.0526,
-    "candidatesCount": 2,
-    "canton": "SH"
-  },
-  "SH::fr::patissier-confiseur-genossenschaft-migros-ostschweiz-schaffhausen": {
-    "winnerJobIdentifier": "company-ndg9s3",
-    "winnerCanonical": "boulanger-patissier-genossenschaft-migros-ostschweiz-schaffhausen",
-    "decidedAt": "2026-10-05T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.7143,
     "candidatesCount": 2,
     "canton": "SH"
   },
@@ -38294,15 +37907,6 @@
     "candidatesCount": 1,
     "canton": "SH"
   },
-  "SH::it::elektroinstallateur-in-mit-vielseitigen-fachkenntnissen-schaffhausen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-bedab1d2ee7d",
-    "winnerCanonical": "installatore-trice-elettrico-a-in-con-vielseitigen-fachkenntnissen-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-10-21T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3077,
-    "candidatesCount": 2,
-    "canton": "SH"
-  },
   "SH::it::elektroinstallateur-in-teamleiter-in-fur-baustellenkoordination-schaffhausen-schaffhausen": {
     "winnerJobIdentifier": "sta-1bd5abb9e79d",
     "winnerCanonical": "installatore-trice-elettrico-a-in-teamleiter-in-per-baustellenkoordination-sta-personal-ag-schaffhausen",
@@ -38501,24 +38105,6 @@
     "candidatesCount": 2,
     "canton": "SH"
   },
-  "SH::it::manor-mitarbeiter-in-kasse-damenkonfektion-spielwaren-40-schaffhausen": {
-    "winnerJobIdentifier": "manor-ec8e22563d78",
-    "winnerCanonical": "addetto-a-alla-cassa-nel-reparto-abbigliamento-donna-40-manor-ag-schaffhausen",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.1765,
-    "candidatesCount": 1,
-    "canton": "SH"
-  },
-  "SH::it::manor-mitarbeiter-in-kasse-damenkonfektion-spielwaren-40-schaffhausen-2": {
-    "winnerJobIdentifier": "manor-ec8e22563d78",
-    "winnerCanonical": "addetto-a-alla-cassa-nel-reparto-abbigliamento-donna-40-manor-ag-schaffhausen",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.1667,
-    "candidatesCount": 1,
-    "canton": "SH"
-  },
   "SH::it::manor-mitarbeiter-in-kasse-parfumerie-40-schaffhausen": {
     "winnerJobIdentifier": "manor-2dea2c8d9ee1",
     "winnerCanonical": "addetto-a-alla-cassa-profumeria-40-manor-ag-schaffhausen",
@@ -38526,15 +38112,6 @@
     "lastSeenAt": "2026-11-25T00:00:00.000Z",
     "score": 0.2308,
     "candidatesCount": 1,
-    "canton": "SH"
-  },
-  "SH::it::montage-elektriker-in-efz-fur-stark-und-schwachstrominstallationen-schaffhausen": {
-    "winnerJobIdentifier": "stellentreff-5ecc406b5178",
-    "winnerCanonical": "elettricista-di-montaggio-afc-per-installazioni-di-corrente-forte-e-debole-stellentreff-ag-schaffhausen",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0476,
-    "candidatesCount": 2,
     "canton": "SH"
   },
   "SH::it::montage-elektriker-in-fur-stark-und-schwachstrominstallationen-schaffhausen-schaffhausen": {
@@ -38552,15 +38129,6 @@
     "decidedAt": "2026-12-19T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.875,
-    "candidatesCount": 2,
-    "canton": "SH"
-  },
-  "SH::it::pasticceria-pasticceria-genossenschaft-migros-ostschweiz-schaffhausen": {
-    "winnerJobIdentifier": "company-ndg9s3",
-    "winnerCanonical": "panettiere-pasticcere-genossenschaft-migros-ostschweiz-schaffhausen",
-    "decidedAt": "2026-10-05T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.5714,
     "candidatesCount": 2,
     "canton": "SH"
   },
@@ -39522,7 +39090,7 @@
     "winnerJobIdentifier": "soh-solothurner-spitaeler-eeddb8ecf71d",
     "winnerCanonical": "senior-urologist-male-female-solothurner-spitaler-ag-soh-solothurn",
     "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.0625,
     "candidatesCount": 1,
     "canton": "SO"
@@ -40206,7 +39774,7 @@
     "winnerJobIdentifier": "soh-solothurner-spitaeler-eeddb8ecf71d",
     "winnerCanonical": "medecin-specialiste-en-urologie-h-f-solothurner-spitaler-ag-soh-solothurn",
     "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.1176,
     "candidatesCount": 1,
     "canton": "SO"
@@ -41574,7 +41142,7 @@
     "winnerJobIdentifier": "soh-solothurner-spitaeler-eeddb8ecf71d",
     "winnerCanonical": "primario-di-urologia-uomo-donna-solothurner-spitaler-ag-soh-solothurn",
     "decidedAt": "2026-11-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-22T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.0588,
     "candidatesCount": 1,
     "canton": "SO"
@@ -46556,6 +46124,15 @@
     "candidatesCount": 1,
     "canton": "TI"
   },
+  "TI::de::optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch": {
+    "winnerJobIdentifier": "convit-5891066f7a44",
+    "winnerCanonical": "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca-hohte1-hohte1",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0,
+    "candidatesCount": 2,
+    "canton": "TI"
+  },
   "TI::de::physiotherapeut-80-100-eoc-ente-ospedaliero-cantonale-novaggio": {
     "winnerJobIdentifier": "company-uil2ol",
     "winnerCanonical": "graduierte-physiotherapeutin-eoc-ente-ospedaliero-cantonale-bellinzona",
@@ -46940,6 +46517,15 @@
     "decidedAt": "2026-12-18T00:00:00.000Z",
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.2941,
+    "candidatesCount": 2,
+    "canton": "TI"
+  },
+  "TI::en::optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch": {
+    "winnerJobIdentifier": "convit-5891066f7a44",
+    "winnerCanonical": "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca-hohte1-hohte1",
+    "decidedAt": "2026-12-23T00:00:00.000Z",
+    "lastSeenAt": "2026-12-23T00:00:00.000Z",
+    "score": 0.037,
     "candidatesCount": 2,
     "canton": "TI"
   },
@@ -55772,15 +55358,6 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
-  "ZH::en::backer-in-konditor-in-genossenschaft-migros-ostschweiz-winterthur": {
-    "winnerJobIdentifier": "company-2cmwmv",
-    "winnerCanonical": "baker-confectioner-genossenschaft-migros-ostschweiz-winterthur",
-    "decidedAt": "2026-11-16T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.4444,
-    "candidatesCount": 1,
-    "canton": "ZH"
-  },
   "ZH::en::backer-konditor-in-abteilung-feinbackerei-100-spruengli-dietikon": {
     "winnerJobIdentifier": "spruengli-727b4c44ad12",
     "winnerCanonical": "baker-confectioner-department-of-fine-bakery-100-confiserie-sprungli-ag-dietikon",
@@ -58490,15 +58067,6 @@
     "candidatesCount": 12,
     "canton": "ZH"
   },
-  "ZH::en::versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel": {
-    "winnerJobIdentifier": "groupe-mutuel-1822825450f3",
-    "winnerCanonical": "insurance-and-pension-advisor-m-f-80-100-groupe-mutuel-zurich",
-    "decidedAt": "2026-05-01T22:15:20.101Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 3,
-    "canton": "ZH"
-  },
   "ZH::en::verwaltungsassistent-in-universitat-zurich-zurich": {
     "winnerJobIdentifier": "uzh-694c8aca7413",
     "winnerCanonical": "administrative-assistant-universitat-zurich-zurich",
@@ -59630,15 +59198,6 @@
     "decidedAt": "2026-11-21T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.1429,
-    "candidatesCount": 1,
-    "canton": "ZH"
-  },
-  "ZH::fr::dipl-pflegefachperson-chirurgie-spital-buelach-bulach": {
-    "winnerJobIdentifier": "spital-buelach-78178ea3e946",
-    "winnerCanonical": "dipl-chirurgie-infirmiere-spital-bulach-bulach-5f8a40",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.5,
     "candidatesCount": 1,
     "canton": "ZH"
   },
@@ -61064,15 +60623,6 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
-  "ZH::fr::polizeiaspirant-in-kantonale-verwaltung-zurich": {
-    "winnerJobIdentifier": "kanton-zuerich-88b3b24b18bf",
-    "winnerCanonical": "aspirant-e-de-police-kantonale-verwaltung-zurich-zurich",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.3333,
-    "candidatesCount": 1,
-    "canton": "ZH"
-  },
   "ZH::fr::polizist-in-transportpolizei-ffs-officine-ferrovie-federali-ticino": {
     "winnerJobIdentifier": "sbb-1c31fd14eefd",
     "winnerCanonical": "policier-ere-de-la-police-des-transports-ffs-officine-ferrovie-federali-ticino-02e444",
@@ -61836,15 +61386,6 @@
     "lastSeenAt": "2026-12-06T00:00:00.000Z",
     "score": 0.5,
     "candidatesCount": 12,
-    "canton": "ZH"
-  },
-  "ZH::fr::versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel": {
-    "winnerJobIdentifier": "groupe-mutuel-1822825450f3",
-    "winnerCanonical": "conseiller-en-assurance-et-prevoyance-h-f-80-100-groupe-mutuel-zurich",
-    "decidedAt": "2026-07-24T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2353,
-    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::fr::verwaltungsassistent-in-universitat-zurich-zurich": {
@@ -65159,15 +64700,6 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
-  "ZH::it::facharbeiter-in-strassenunterhalt-kanton-zuerich-pfaffikon": {
-    "winnerJobIdentifier": "kanton-zuerich-4b2399f2b715",
-    "winnerCanonical": "manutenzione-stradale-kantonale-verwaltung-zurich-pfaffikon-ebb2bb4fd4",
-    "decidedAt": "2026-11-03T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.0833,
-    "candidatesCount": 1,
-    "canton": "ZH"
-  },
   "ZH::it::facharbeiter-in-strassenunterhalt-kanton-zuerich-wila": {
     "winnerJobIdentifier": "kanton-zuerich-69e5d1e9020a",
     "winnerCanonical": "lavoratori-qualificati-manutenzione-stradale-kantonale-verwaltung-zurich-wila-87dec3ae08",
@@ -67587,15 +67119,6 @@
     "lastSeenAt": "2026-12-23T00:00:00.000Z",
     "score": 0.5,
     "candidatesCount": 2,
-    "canton": "ZH"
-  },
-  "ZH::it::mitarbeiter-in-kapazitatsmanagement-spital-buelach-bulach": {
-    "winnerJobIdentifier": "spital-buelach-6b8e465745f3",
-    "winnerCanonical": "collaboratore-trice-etagenservice-spital-bulach",
-    "decidedAt": "2026-11-21T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.2222,
-    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::mitarbeiter-in-lagerbewirtschaftung-genossenschaft-migros-zurich": {
@@ -70100,15 +69623,6 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
-  "ZH::it::ufficiale-di-conservazione-stadt-zurich-zurich": {
-    "winnerJobIdentifier": "stadt-zuerich-1d045c8359c9",
-    "winnerCanonical": "ufficiale-di-conservazione-stadt-zurich-zurich-d1504e89f5",
-    "decidedAt": "2026-11-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.8333,
-    "candidatesCount": 2,
-    "canton": "ZH"
-  },
   "ZH::it::unterassistentinnen-unterassistenten-psychiatrische-universitatsklinik-zurich": {
     "winnerJobIdentifier": "puk-zuerich-9946db8a3246",
     "winnerCanonical": "soccorritori-assistenti-pubblici-psychiatrische-universitatsklinik-zurich-zurich",
@@ -71513,15 +71027,6 @@
     "candidatesCount": 1,
     "canton": "ZH"
   },
-  "ZH::it::versicherungs-und-vorsorgeberater-m-w-80-100-groupe-mutuel": {
-    "winnerJobIdentifier": "groupe-mutuel-1822825450f3",
-    "winnerCanonical": "versicherungs-e-vorsorgeberater-m-w-80-100-groupe-mutuel-zurich",
-    "decidedAt": "2026-04-30T09:24:47.194Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.7273,
-    "candidatesCount": 3,
-    "canton": "ZH"
-  },
   "ZH::it::verwaltungsassistent-in-universitat-zurich-zurich": {
     "winnerJobIdentifier": "uzh-694c8aca7413",
     "winnerCanonical": "assistente-amministrativo-a-universitat-zurich-zurich-362d775842",
@@ -71628,15 +71133,6 @@
     "lastSeenAt": "2026-12-21T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 2,
-    "canton": "ZH"
-  },
-  "ZH::it::zimmermann-zimmerin-fur-umbauten-und-fassadenbau-andelfingen-zurich-stellentreff-ch": {
-    "winnerJobIdentifier": "stellentreff-96d569bc3750",
-    "winnerCanonical": "carpentiere-carpentiere-per-ristrutturazioni-e-facciate-stellentreff-ag-andelfingen",
-    "decidedAt": "2026-10-22T00:00:00.000Z",
-    "lastSeenAt": "2026-11-22T00:00:00.000Z",
-    "score": 0.125,
-    "candidatesCount": 1,
     "canton": "ZH"
   },
   "ZH::it::zimmermann-zimmerin-glasmontagen-trennwande-ziel-festanstellung-winterthur-zurich": {

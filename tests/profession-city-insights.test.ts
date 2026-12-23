@@ -25,11 +25,11 @@ import { fingerprintPage, scoreCohorts, MIN_COHORT_PAGES } from '@/scripts/lib/i
 import { renderProfessionCityPage } from '@/build-plugins/professionCityLandings';
 import {
   renderProfessionCityInsights,
-  offerLines,
-  MAX_OFFER_TITLES,
-  type ProfessionCitySnapshots,
+  renderProfessionCityOffers,
+  distinctOffers,
+  MAX_OFFER_ROWS,
 } from '@/build-plugins/professionCityInsights';
-import { buildProfessionCityPath, PROFESSION_CITY_KEYS } from '@/build-plugins/professionCityData';
+import { buildProfessionCityPath, PROFESSION_CITY_BASELINE_KEYS } from '@/build-plugins/professionCityData';
 import { PROFESSION_IDS, type ProfessionId, type ProfessionLocale } from '@/build-plugins/professionLandingsData';
 import type { FeaturedJob, ProfessionJobsSnapshot } from '@/build-plugins/professionJobsAggregate';
 
@@ -138,7 +138,7 @@ const snapshotFor = (cityKey: string, id: ProfessionId): ProfessionJobsSnapshot 
 };
 
 const byCity: ProfessionCitySnapshots = Object.fromEntries(
-  PROFESSION_CITY_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, snapshotFor(k, id)]))]),
+  PROFESSION_CITY_BASELINE_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, snapshotFor(k, id)]))]),
 );
 
 const emptySnapshot: ProfessionJobsSnapshot = {
@@ -154,26 +154,26 @@ const visibleText = (html: string): string => html.replace(/<[^>]+>/g, ' ').repl
 
 describe('blocco professione × città: dati diversi, testo diverso', () => {
   it('due professioni sorelle nella stessa città producono blocchi diversi', () => {
-    const a = renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', snapshot: snapshotFor('lugano', 'infermiere'), byCity, minJobs: MIN_JOBS });
-    const b = renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'ingegnere', snapshot: snapshotFor('lugano', 'ingegnere'), byCity, minJobs: MIN_JOBS });
+    const a = renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', byCity, minJobs: MIN_JOBS });
+    const b = renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'ingegnere', byCity, minJobs: MIN_JOBS });
     expect(a).not.toBe('');
     expect(b).not.toBe('');
     expect(visibleText(a)).not.toBe(visibleText(b));
   });
 
   it('la stessa professione in due città produce blocchi diversi', () => {
-    const a = renderProfessionCityInsights({ locale: 'de', cityKey: 'zurich', id: 'infermiere', snapshot: snapshotFor('zurich', 'infermiere'), byCity, minJobs: MIN_JOBS });
-    const b = renderProfessionCityInsights({ locale: 'de', cityKey: 'bern', id: 'infermiere', snapshot: snapshotFor('bern', 'infermiere'), byCity, minJobs: MIN_JOBS });
+    const a = renderProfessionCityInsights({ locale: 'de', cityKey: 'zurich', id: 'infermiere', byCity, minJobs: MIN_JOBS });
+    const b = renderProfessionCityInsights({ locale: 'de', cityKey: 'bern', id: 'infermiere', byCity, minJobs: MIN_JOBS });
     expect(visibleText(a)).not.toBe(visibleText(b));
   });
 
   it('una pagina senza dati non produce il blocco', () => {
-    expect(renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', snapshot: emptySnapshot, minJobs: MIN_JOBS })).toBe('');
+    expect(renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', minJobs: MIN_JOBS })).toBe('');
     // Anche con le sorelle tutte sotto il floor: nessuna città, nessuna professione da nominare.
     const allBelow: ProfessionCitySnapshots = Object.fromEntries(
-      PROFESSION_CITY_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, { ...emptySnapshot, liveCount: MIN_JOBS - 1 }]))]),
+      PROFESSION_CITY_BASELINE_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, { ...emptySnapshot, liveCount: MIN_JOBS - 1 }]))]),
     );
-    expect(renderProfessionCityInsights({ locale: 'fr', cityKey: 'geneve', id: 'infermiere', snapshot: emptySnapshot, byCity: allBelow, minJobs: MIN_JOBS })).toBe('');
+    expect(renderProfessionCityInsights({ locale: 'fr', cityKey: 'geneve', id: 'infermiere', byCity: allBelow, minJobs: MIN_JOBS })).toBe('');
     const page = renderProfessionCityPage({ locale: 'it', cityKey: 'lugano', id: 'infermiere', snapshot: { ...emptySnapshot, liveCount: MIN_JOBS }, distDir: DIST });
     expect(page.html).not.toContain('data-profession-city-insights');
   });
@@ -194,26 +194,27 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
 
   it('nomina le offerte reali, una riga ciascuna, al massimo il tetto', () => {
     const snap = snapshotFor('zurich', 'infermiere');
-    const lines = offerLines(snap.jobs!, 'it', 'Zürich');
-    expect(lines.length).toBeGreaterThan(0);
-    expect(lines.length).toBeLessThanOrEqual(MAX_OFFER_TITLES);
-    expect(new Set(lines).size).toBe(lines.length);
-    const html = renderProfessionCityInsights({ locale: 'it', cityKey: 'zurich', id: 'infermiere', snapshot: snap, byCity, minJobs: MIN_JOBS });
-    for (const line of lines) expect(html).toContain(`<li>${line}</li>`);
+    const many = Array.from({ length: MAX_OFFER_ROWS + 5 }, (_, i) => ({ ...fakeJob('many', i), title: `Offerta ${i}` }));
+    expect(distinctOffers(many, 'it')).toHaveLength(MAX_OFFER_ROWS);
+    const shown = distinctOffers(snap.jobs!, 'it');
+    const html = renderProfessionCityOffers('it', snap.jobs!, 'ZH');
+    // The in-feed ads have their own list items.
+    expect(html.match(/<li class="border-b/g)).toHaveLength(shown.length);
+    for (const job of shown) expect(html).toContain(job.title);
   });
 
-  it('non ripete la località quando è la città della pagina', () => {
-    const job = { ...fakeJob('x', 0), title: 'Pflegefachperson Notfall', company: 'Theta Klinik' };
-    expect(offerLines([{ ...job, addressLocality: 'Basel BS' }], 'it', 'Basel')).toEqual(['Pflegefachperson Notfall — Theta Klinik']);
-    expect(offerLines([{ ...job, addressLocality: 'Riehen' }], 'it', 'Basel')).toEqual(['Pflegefachperson Notfall — Theta Klinik — Riehen']);
+  it('mostra una sola volta lo stesso annuncio ripubblicato dallo stesso datore', () => {
+    const job = { ...fakeJob('x', 0), title: 'Pflegefachperson Notfall', company: 'Theta Klinik', addressLocality: 'Basel' };
+    expect(distinctOffers([job, { ...job, id: 'x-2', slug: 'x-2' }], 'it')).toHaveLength(1);
+    expect(distinctOffers([job, { ...job, addressLocality: 'Riehen' }], 'it')).toHaveLength(2);
   });
 
   it('linka solo coppie sopra il floor, mai la pagina stessa', () => {
-    const html = renderProfessionCityInsights({ locale: 'en', cityKey: 'bern', id: 'infermiere', snapshot: snapshotFor('bern', 'infermiere'), byCity, minJobs: MIN_JOBS });
+    const html = renderProfessionCityInsights({ locale: 'en', cityKey: 'bern', id: 'infermiere', byCity, minJobs: MIN_JOBS });
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(0);
     expect(links).not.toContain(buildProfessionCityPath('en', 'bern', 'infermiere'));
-    for (const k of PROFESSION_CITY_KEYS) {
+    for (const k of PROFESSION_CITY_BASELINE_KEYS) {
       for (const id of PROFESSION_IDS) {
         if ((byCity[k]?.[id]?.liveCount ?? 0) < MIN_JOBS) expect(links).not.toContain(buildProfessionCityPath('en', k, id));
       }
@@ -223,7 +224,7 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
 
 describe('information gain della famiglia professione × città, sull’output del renderer', () => {
   const render = (locale: ProfessionLocale, withBlock: boolean) =>
-    PROFESSION_CITY_KEYS.flatMap((cityKey) =>
+    PROFESSION_CITY_BASELINE_KEYS.flatMap((cityKey) =>
       PROFESSION_IDS.flatMap((id) => {
         const snap = byCity[cityKey]![id]!;
         if (snap.liveCount < MIN_JOBS) return [];

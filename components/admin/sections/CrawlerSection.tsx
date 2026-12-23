@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw, RotateCcw, Zap } from 'lucide-react';
-import { cdnDataUrl } from '@/services/cdnDataBase';
 import { useAdminWorkflow } from '@/components/admin/AdminWorkflowProvider';
 import { useAdminNavigation } from '@/components/admin/lib/AdminNavigationContext';
 import { loadCrawlerData } from '@/components/admin/lib/jobsCrawlerConfig';
@@ -57,7 +56,7 @@ export default function CrawlerSection() {
     if (!force && loadedRef.current) return;
     setLoading(true);
     try {
-      const data = await loadCrawlerData(cdnDataUrl);
+      const data = await loadCrawlerData();
       setCrawlerSummaries(data.summaries);
       setCrawlerWorkflows(data.workflows);
       loadedRef.current = true;

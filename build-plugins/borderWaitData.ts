@@ -3,9 +3,9 @@
  *
  * F8 — The TomTom→Firestore pipeline (functions/src/trafficSchedulerCore.js,
  * scripts/collect-traffic.mjs, .github/workflows/traffic-scheduler.yml) already
- * collects per-crossing wait times every 15 min in commuter peak hours and
- * writes them to Firestore (`trafficCurrent/{slug}` + `trafficHistory/{slug}/
- * snapshots/{snapshotId}`). What was missing: static HTML pages so Google can
+ * collects per-crossing wait times in the slots of
+ * functions/src/lib/trafficCollectionCalendar.js and writes them to Firestore
+ * (`trafficCurrent/{slug}` + `trafficHistory/{slug}/snapshots/{snapshotId}`). What was missing: static HTML pages so Google can
  * index the time-sensitive "coda dogana {valico} oggi" intent.
  *
  * URL structure (mirror of F6 fuel-daily):

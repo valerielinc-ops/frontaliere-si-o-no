@@ -6733,10 +6733,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
-        "en": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
+        "it": "lavorare-secondo-i-vostri-desideri-physio-swiss-belp",
+        "en": "work-according-to-your-wishes-physio-swiss-belp",
         "de": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
-        "fr": "arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp"
+        "fr": "travaillez-selon-vos-souhaits-physio-swiss-belp"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
@@ -6744,12 +6744,13 @@
         "de": "/de/jobs-im-bern/arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp",
         "fr": "/fr/trouver-emploi-berne/arbeiten-ganz-nach-deinen-wunschen-physio-swiss-belp"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164671/arbeiten-ganz-nach-deinen-wuenschen",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -24459,6 +24460,94 @@
         "en": "/en/find-jobs-neuchatel/customer-advisor-h-f-d-100-agence-la-chaux-de-fonds-allianz-suisse-la-chaux-de-fonds",
         "de": "/de/jobs-im-neuenburg/customer-advisor-h-f-d-100-agence-la-chaux-de-fonds-allianz-suisse-la-chaux-de-fonds",
         "fr": "/fr/trouver-emploi-neuchatel/customer-advisor-h-f-d-100-agence-la-chaux-de-fonds-allianz-suisse-la-chaux-de-fonds"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/customer-field-quality-ingegnere-delvitech-sa-mendrisio/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/customer-field-quality-ingegnere-delvitech-sa-mendrisio/"
+      },
+      "queries": [
+        {
+          "query": "lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "offerte di lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "cerco lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavori mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavoro svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro: mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 12,
+      "totalClicks": 0,
+      "topQuery": "lavoro mendrisio",
+      "title": "Customer field quality ingegnere",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Delvitech SA",
+      "companyKey": "delvitech-sa",
+      "location": "Mendrisio",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "en": "customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "de": "customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "fr": "customer-field-quality-ingegnere-delvitech-sa-mendrisio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "en": "/en/find-jobs-ticino/customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "de": "/de/jobs-im-tessin/customer-field-quality-ingegnere-delvitech-sa-mendrisio",
+        "fr": "/fr/trouver-emploi-tessin/customer-field-quality-ingegnere-delvitech-sa-mendrisio"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -89900,6 +89989,64 @@
         "en": "/en/find-jobs-ticino/technicien-procede-et-usine-80-100-f-m-d-hitachi-energy-lenzburg-switzerland",
         "de": "/de/jobs-im-tessin/technicien-procede-et-usine-80-100-f-m-d-hitachi-energy-lenzburg-switzerland",
         "fr": "/fr/trouver-emploi-tessin/technicien-procede-et-usine-80-100-f-m-d-hitachi-energy-lenzburg-switzerland"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-fribourg/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-fribourg/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg/"
+      },
+      "queries": [
+        {
+          "query": "offre emploi fibre optique suisse",
+          "clicks": 1,
+          "impressions": 4
+        }
+      ],
+      "totalImpressions": 4,
+      "totalClicks": 1,
+      "topQuery": "offre emploi fibre optique suisse",
+      "title": "Technicienne ou technicien exploitation reseau fibre optique groupe",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Fribourg",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "en": "technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "de": "technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "fr": "technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-friburgo/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "en": "/en/find-jobs-fribourg/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "de": "/de/jobs-im-freiburg/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg",
+        "fr": "/fr/trouver-emploi-fribourg/technicienne-ou-technicien-exploitation-reseau-fibre-optique-groupe-e-fribourg"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

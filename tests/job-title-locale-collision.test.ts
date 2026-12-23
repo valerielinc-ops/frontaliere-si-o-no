@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { jobTitleLocaleKeys, jobTitleLocaleQualifiers } from '../build-plugins/shared/jobTitleLocaleCollision';
+import { jobTitleLocaleKey, jobTitleLocaleQualifiers } from '../build-plugins/shared/jobTitleLocaleCollision';
 import { composeSerpJobTitle, finalizeJobBoardTitle, TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { buildActiveJobPageInput, buildActiveJobPageReuseInput, computeInputHash } from '../build-plugins/shared/incrementalManifest.mjs';
 
@@ -15,11 +15,9 @@ describe('job title collisions across rendered locale variants', () => {
       expect(computeInputHash(project(clean), 'active-job')).not.toBe(computeInputHash(project(qualified), 'active-job'));
     }
   });
-  it('detects the audit collision created by dropping a localized city connector', () => {
-    const identity = ['Impiegato tecnico amministrativo', 'TPL Trasporti Pubblici Luganesi', 'Lugano'] as const;
-    const probes = locales.map((locale) => jobTitleLocaleKeys(...identity, locale, escapedLength));
-    expect(probes[0][0]).not.toBe(probes[1][0]);
-    expect(new Set(probes.map((keys) => keys[1])).size).toBe(1);
+  it('qualifies the locales whose headline reads the same', () => {
+    const identity = ['Impiegato tecnico amministrativo', 'TPL Trasporti Pubblici Luganesi', ''] as const;
+    expect(new Set(locales.map((locale) => jobTitleLocaleKey(...identity, locale, escapedLength))).size).toBe(1);
     expect(jobTitleLocaleQualifiers(...identity, escapedLength)).toEqual({ en: 'English', de: 'Deutsch', fr: 'Français' });
   });
 
@@ -28,17 +26,14 @@ describe('job title collisions across rendered locale variants', () => {
     ['Boutique Assistant Intern', 'Cartier', 'Lugano'],
     ['Apprendistato come impiegata/-o di commercio AFC Banca', 'La Posta Svizzera', 'Lugano'],
     ['Ricerca & sviluppo <sistemi> con responsabilità internazionali', 'A & B', 'Zürich'],
-  ])('keeps all city-choice combinations unique within the escaped title budget: %s', (title, company, location) => {
+  ])('keeps the four locales unique within the escaped title budget: %s', (title, company, location) => {
     const qualifiers = jobTitleLocaleQualifiers(title, company, location, escapedLength);
-    for (let mask = 0; mask < 16; mask++) {
-      const titles = locales.map((locale, index) => finalizeJobBoardTitle(composeSerpJobTitle(title, company, location, locale, {
-        cityOptional: Boolean(mask & (1 << index)),
-        disambiguator: qualifiers[locale],
-        measureLength: escapedLength,
-      }), TITLE_MAX_CHARS, escapedLength));
-      expect(new Set(titles.map((value) => value.toLowerCase())).size, titles.join('\n')).toBe(4);
-      for (const value of titles) expect(escapedLength(value)).toBeLessThanOrEqual(TITLE_MAX_CHARS);
-    }
+    const titles = locales.map((locale) => finalizeJobBoardTitle(composeSerpJobTitle(title, company, location, locale, {
+      disambiguator: qualifiers[locale],
+      measureLength: escapedLength,
+    }), TITLE_MAX_CHARS, escapedLength));
+    expect(new Set(titles.map((value) => value.toLowerCase())).size, titles.join('\n')).toBe(4);
+    for (const value of titles) expect(escapedLength(value)).toBeLessThanOrEqual(TITLE_MAX_CHARS);
   });
 
   it('leaves genuinely different locale headlines clean and has no shard state', () => {

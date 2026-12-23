@@ -32,6 +32,7 @@
  * Sitemap policy: bridge pages NOT added — they're alias filter URLs.
  */
 
+import { cantonPlacePhrase } from '../services/cantonList';
 import path from 'node:path';
 import fs from 'node:fs';
 import type { Plugin } from 'vite';
@@ -361,19 +362,19 @@ function renderOtherCantonBanner(
         ? `Weitere Stellen bei ${entry.displayName}`
         : `D'autres offres chez ${entry.displayName}`;
   const body = locale === 'it'
-    ? `Non risultano annunci attivi di ${companyLabel} in ${currentCantonLabelHtml}. Il cantone più vicino con offerte è ${cantonLabelHtml}: <strong>${esc(countLabel)}</strong>.`
+    ? `Non risultano annunci attivi di ${companyLabel} ${esc(cantonPlacePhrase(currentCantonLabel, 'it'))}. Il cantone più vicino con offerte è ${cantonLabelHtml}: <strong>${esc(countLabel)}</strong>.`
     : locale === 'en'
       ? `There are no active ${companyLabel} openings in ${currentCantonLabelHtml}. The nearest canton with jobs is ${cantonLabelHtml}: <strong>${esc(countLabel)}</strong>.`
       : locale === 'de'
         ? `Derzeit gibt es keine aktiven Stellen von ${companyLabel} im Kanton ${currentCantonLabelHtml}. Im nächstgelegenen Kanton mit offenen Stellen, ${cantonLabelHtml}, gibt es <strong>${esc(countLabel)}</strong>.`
-        : `Aucune offre active de ${companyLabel} n'est actuellement disponible dans le canton de ${currentCantonLabelHtml}. Le canton le plus proche avec des offres est ${cantonLabelHtml} : <strong>${esc(countLabel)}</strong>.`;
+        : `Aucune offre active de ${companyLabel} n'est actuellement disponible ${esc(cantonPlacePhrase(currentCantonLabel, 'fr'))}. Le canton le plus proche avec des offres est ${cantonLabelHtml} : <strong>${esc(countLabel)}</strong>.`;
   const cta = locale === 'it'
-    ? `Vedi gli annunci in ${cantonLabel}`
+    ? `Vedi gli annunci ${cantonPlacePhrase(cantonLabel, 'it')}`
     : locale === 'en'
       ? `View openings in ${cantonLabel}`
       : locale === 'de'
-        ? `Stellen in ${cantonLabel} ansehen`
-        : `Voir les offres à ${cantonLabel}`;
+        ? `Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen`
+        : `Voir les offres ${cantonPlacePhrase(cantonLabel, 'fr')}`;
   const alternatives = suggestions.slice(1, 4).map((suggestion) => {
     const label = getCantonDisplayName(suggestion.code, locale);
     const altHref = `${BASE_URL}${buildCantonCompanyPath(locale, suggestion.code, entry.companySlug)}`;
@@ -746,26 +747,26 @@ function renderUnmatchedPage(
   // this section today. Keep that fact on the URL itself. Do not consolidate
   // it to `/aziende/<slug>/`, whose intent and job set are Switzerland-wide.
   const emptyTitle = locale === 'it'
-    ? `${displayNameForTitle}: nessun annuncio in ${cantonDisplay}`
+    ? `${displayNameForTitle}: nessun annuncio ${cantonPlacePhrase(cantonDisplay, 'it')}`
     : locale === 'en'
       ? `${displayNameForTitle}: no jobs in ${cantonDisplay}`
       : locale === 'de'
-        ? `${displayNameForTitle}: keine Stellen im ${cantonDisplay}`
-        : `${displayNameForTitle} : aucune offre dans le ${cantonDisplay}`;
+        ? `${displayNameForTitle}: keine Stellen ${cantonPlacePhrase(cantonDisplay, 'de')}`
+        : `${displayNameForTitle} : aucune offre ${cantonPlacePhrase(cantonDisplay, 'fr')}`;
   const emptyDescription = locale === 'it'
-    ? `Al momento non risultano annunci attivi di ${entry.displayName} in ${cantonDisplay}. Questa pagina mantiene il filtro cantonale e viene aggiornata con il job board.`
+    ? `Al momento non risultano annunci attivi di ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'it')}. Questa pagina mantiene il filtro cantonale e viene aggiornata con il job board.`
     : locale === 'en'
       ? `There are currently no active ${entry.displayName} jobs in ${cantonDisplay}. This page keeps the canton filter and is refreshed with the job board.`
       : locale === 'de'
         ? `Derzeit gibt es keine aktiven Stellen von ${entry.displayName} im Kanton ${cantonDisplay}. Diese Seite behält den Kantonsfilter und wird mit dem Job Board aktualisiert.`
-        : `Il n'y a actuellement aucune offre active de ${entry.displayName} dans le canton de ${cantonDisplay}. Cette page conserve le filtre cantonal et est actualisée avec le job board.`;
+        : `Il n'y a actuellement aucune offre active de ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'fr')}. Cette page conserve le filtre cantonal et est actualisée avec le job board.`;
   const emptyH1 = locale === 'it'
-    ? `Nessun annuncio di ${entry.displayName} in ${cantonDisplay}`
+    ? `Nessun annuncio di ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'it')}`
     : locale === 'en'
       ? `No ${entry.displayName} jobs in ${cantonDisplay}`
       : locale === 'de'
-        ? `Keine Stellen von ${entry.displayName} im ${cantonDisplay}`
-        : `Aucune offre de ${entry.displayName} dans le ${cantonDisplay}`;
+        ? `Keine Stellen von ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'de')}`
+        : `Aucune offre de ${entry.displayName} ${cantonPlacePhrase(cantonDisplay, 'fr')}`;
   const proseOpts = {
     locale: locale as CantonSeoLocale,
     cantonDisplay,

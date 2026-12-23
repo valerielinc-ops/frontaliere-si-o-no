@@ -224,6 +224,7 @@ export function salaryHubPlugin(rootDir: string): Plugin {
         const indexHtml = buildScenarioIndexHtml({
           locale,
           allScenarios: scenarios,
+          results,
           relatedArticles: relatedArticlesByLocale[locale],
           distDir,
         });

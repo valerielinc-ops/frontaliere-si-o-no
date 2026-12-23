@@ -7363,6 +7363,17 @@ async function _runClaudeCliProcess(args, timeoutMs) {
   });
 }
 
+/** Attempts a Gemini reserve model gets when it answers «busy» or «too fast», whatever the caller asked for. */
+const GEMINI_BUSY_ATTEMPTS = 4;
+const _geminiBusyWaitMs = () => _envInt('GEMINI_BUSY_WAIT_MS', 15_000);
+
+/** How long a per-minute 429 asks to wait, or 0 when the body is about a daily quota (or is not a 429). */
+function _geminiMinuteWaitMs(status, raw) {
+  if (status !== 429 || !/PerMinute/i.test(raw) || /PerDay/i.test(raw)) return 0;
+  const asked = Number(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(raw)?.[1] ?? 60);
+  return Math.min(65_000, Math.ceil(asked * 1000) + 1000);
+}
+
 /**
  * Call a single Gemini model with retry.
  * Returns the text content on success.
@@ -7402,7 +7413,10 @@ async function _callGeminiRaw(model, messages, opts) {
 
   const endpoint = `${GEMINI_API_BASE}/${model}:generateContent?key=${apiKey}`;
 
-  for (let attempt = 1; attempt <= opts.maxRetriesPerModel; attempt++) {
+  // Raised below when the reserve is only momentarily busy: callers that ask for one attempt per model
+  // would otherwise drop the whole reserve on the first overloaded answer (run 51390828811).
+  let attempts = opts.maxRetriesPerModel;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
     _stats.calls++;
     try {
       const res = await fetch(endpoint, {
@@ -7415,8 +7429,12 @@ async function _callGeminiRaw(model, messages, opts) {
       const raw = await res.text();
 
       if (!res.ok) {
-        // Quota / rate-limit — mark exhausted if it looks permanent
-        if (isDailyLimitError(res.status, raw)) {
+        const minuteWaitMs = _geminiMinuteWaitMs(res.status, raw);
+        const busyWaitMs = res.status === 503 ? attempt * _geminiBusyWaitMs() : minuteWaitMs;
+        if (busyWaitMs > 0) attempts = Math.max(attempts, GEMINI_BUSY_ATTEMPTS);
+        // Quota / rate-limit — mark exhausted if it looks permanent. A per-minute limit says «exceeded your
+        // current quota» too, but it clears in seconds: it must not ban the model until midnight.
+        if (!minuteWaitMs && isDailyLimitError(res.status, raw)) {
           if (_shouldRecordScore(opts)) {
             markModelExhausted(model, 'quota', '', { recordScore: opts.recordScore });
             _stats.exhausted++;
@@ -7452,7 +7470,8 @@ async function _callGeminiRaw(model, messages, opts) {
           err.nonRetryable = true;
           throw err;
         }
-        if (isRetryableError(res.status, raw) && attempt < opts.maxRetriesPerModel) {
+        const pastDeadline = busyWaitMs > 0 && Date.now() + busyWaitMs >= (_finiteDeadlineMs(opts) ?? Infinity);
+        if (isRetryableError(res.status, raw) && attempt < attempts && !pastDeadline) {
           _stats.retries++;
           if (res.status === 429) {
             const cooldownOutcome = cooldownProvider(PROVIDER.GEMINI);
@@ -7460,8 +7479,8 @@ async function _callGeminiRaw(model, messages, opts) {
           }
           // Respect Retry-After header if present (capped at 2 minutes).
           const retryAfterMs = parseRetryAfter(res);
-          const waitMs = Math.max(attempt * opts.backoffMs, retryAfterMs);
-          console.warn(`⚠️  [${model}] ${res.status} retry ${attempt}/${opts.maxRetriesPerModel} — wait ${waitMs}ms`);
+          const waitMs = Math.max(attempt * opts.backoffMs, retryAfterMs, busyWaitMs);
+          console.warn(`⚠️  [${model}] ${res.status} retry ${attempt}/${attempts} — wait ${waitMs}ms`);
           await sleep(waitMs);
           continue;
         }

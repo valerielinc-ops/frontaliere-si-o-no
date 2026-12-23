@@ -306,9 +306,9 @@
       },
       "slugByLocale": {
         "it": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "en": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "de": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "fr": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        "en": "meccanico-lathe-operator-milling-operator-convenzionale-m-f-d-pemsa-geneve",
+        "de": "meccanico-dreher-fraser-convenzionale-m-f-d-pemsa-geneve",
+        "fr": "meccanico-tourneur-fraiseur-convenzionale-m-f-d-pemsa-geneve"
       },
       "id": "pemsa-d0d649b9fd41",
       "salaryMin": 71000,
@@ -331,7 +331,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ],
+        "de": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ],
+        "fr": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Installatore di quadri elettrici / Cablatore di officina (M/F/D)",
@@ -467,7 +478,7 @@
     },
     {
       "title": "TECNICO ELETTRONICO",
-      "slug": "tecnico-elettronico-pemsa-s-antonino",
+      "slug": "tecnico-elettronico-pemsa-s",
       "url": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "applyUrl": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "company": "PEMSA",
@@ -503,10 +514,10 @@
         "fr": "Industrie - Électronique\nTECHNIQUE ÉLECTRIQUE\nContrat à temps plein Interne à temps fixe\nCandidat\nPostulez à ce poste\nTECHNIQUE ÉLECTRIQUE\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous avons vu des centaines d'entreprises dans les domaines techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position de TECHNIQUE ÉLECTRIQUE\nMission :\n- Le mariage d'un mois, par agence, avec possibilité de prolongation.\n- Conception de cartes et câbles électroniques.\n- Création de bases de composants séparés.\nProfil :\n- Formation électronique ou électromécanique.\n- Connaissance approfondie du logiciel Altium pour la définition des câbles et des circuits imprimés.\n- Connaissance des pneumatiques.\n- Licence B – Automunito.\n- Disponibilité immédiate.\nVotre personne-ressource:\nVotre contact pour cet emplacement est Maximilian. Avec plus de 15 ans d'expérience de recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nS. Antonino\nType de travail\nTemps plein - Contrat à temps fixe - Interinale"
       },
       "slugByLocale": {
-        "it": "tecnico-elettronico-pemsa-s-antonino",
-        "en": "tecnico-elettronico-pemsa-s-antonino",
-        "de": "tecnico-elettronico-pemsa-s-antonino",
-        "fr": "tecnico-elettronico-pemsa-s-antonino"
+        "it": "tecnico-elettronico-pemsa-s",
+        "en": "technician-elettronico-pemsa-s",
+        "de": "techniker-elettronico-pemsa-s",
+        "fr": "technicien-elettronico-pemsa-s"
       },
       "id": "pemsa-9f4011263f4a",
       "salaryMin": 61000,
@@ -529,7 +540,24 @@
       "streetAddress": "S",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "en": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "de": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "fr": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ]
+      },
+      "previousSlugs": [
+        "tecnico-elettronico-pemsa-s-antonino"
+      ]
     },
     {
       "title": "Falegname di officina (M/F)",
@@ -1895,9 +1923,9 @@
       },
       "slugByLocale": {
         "it": "rullista-pemsa-bellinzona",
-        "en": "rullista-pemsa-bellinzona",
+        "en": "rullist-pemsa-bellinzona",
         "de": "rullista-pemsa-bellinzona",
-        "fr": "rullista-pemsa-bellinzona"
+        "fr": "rulliste-pemsa-bellinzona"
       },
       "id": "pemsa-2020ce472580",
       "salaryMin": 61000,
@@ -1919,7 +1947,15 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "en": [
+          "rullista-pemsa-bellinzona"
+        ],
+        "fr": [
+          "rullista-pemsa-bellinzona"
+        ]
+      }
     },
     {
       "title": "Giardinere",
@@ -10665,9 +10701,9 @@
       },
       "slugByLocale": {
         "it": "ferraiolo-pemsa-locarno-572a1c3f7b",
-        "en": "ferraiolo-pemsa-locarno-ew0266",
-        "de": "ferraiolo-pemsa-locarno-ew0266",
-        "fr": "ferraiolo-pemsa-locarno-ew0266"
+        "en": "ferraiolo-pemsa-locarno",
+        "de": "ferraiolo-pemsa-locarno",
+        "fr": "ferraiolo-pemsa-locarno"
       },
       "id": "pemsa-3dfd38ef651e",
       "previousSlugsByLocale": {
@@ -10678,17 +10714,17 @@
         "en": [
           "ironworker-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ],
         "de": [
           "eisenflechter-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ],
         "fr": [
           "ferrailleur-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ]
       },
       "previousSlugs": [
@@ -10697,7 +10733,8 @@
         "eisenflechter-pemsa-locarno",
         "ferrailleur-pemsa-locarno",
         "ferraiolo-pemsa-locarno-572a1c3f7b",
-        "ferraiolo-pemsa-locarno"
+        "ferraiolo-pemsa-locarno",
+        "ferraiolo-pemsa-locarno-ew0266"
       ],
       "salaryMin": 55500,
       "salaryMax": 75000,

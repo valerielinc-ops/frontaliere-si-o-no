@@ -84,7 +84,7 @@ function decodeHtmlEntities(value) {
  * a second copy of the segment copy. Links retain their visible label and
  * destination so the message remains useful in text-only clients.
  */
-function htmlToPlainText(html) {
+export function htmlToPlainText(html) {
   const text = String(html || '')
     .replace(/<head[\s\S]*?<\/head>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
@@ -654,6 +654,7 @@ export function buildWelcomeEmail({
   preferencesUrl = null,
   acquisitionSource = null,
   telegramChannelUrl = undefined,
+  signCtaHref = null,
 }) {
   const lang = normLocale(locale);
   const seg = SEGMENT_BUILDERS[segment] ? segment : 'general';
@@ -689,7 +690,10 @@ export function buildWelcomeEmail({
   // CTA measurably lifts clicks in longer emails) — once right under the
   // hook, once again after the quick links, before the reader reaches the
   // supporting/trust content lower down.
-  const ctaButtonHtml = renderCtaButton(content.ctaHref, content.ctaLabel);
+  // `signCtaHref` lets the sender sign the primary button alone, not the quick
+  // links that happen to share its URL.
+  const ctaHref = signCtaHref ? signCtaHref(content.ctaHref, seg) : content.ctaHref;
+  const ctaButtonHtml = renderCtaButton(ctaHref, content.ctaLabel);
 
   const bodyHtml = `
     ${renderBrandBar(lang)}

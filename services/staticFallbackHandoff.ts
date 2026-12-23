@@ -509,3 +509,35 @@ export function hideRootForCrossfade(
   root.style.transition = 'opacity 80ms ease-out';
   root.style.opacity = '0';
 }
+
+/** Marks a static node parked outside `#root` until the app draws its twin. */
+export const STATIC_HELD_ATTR = 'data-static-held';
+
+/**
+ * Park the static node matching `selector` right after `root`, so that
+ * createRoot().render() cannot remove it before the app shows its own copy: a
+ * suspended boundary would otherwise leave frames without it. The app copy
+ * removes it with {@link releaseHeldStaticNode} in the commit that draws it.
+ * A navigation before that drops it too (pushState emits no event).
+ */
+export function holdStaticNodeOutsideRoot(
+  root: HTMLElement,
+  selector: string,
+  location: Pick<Location, 'pathname'> = window.location,
+): void {
+  const node = root.querySelector<HTMLElement>(selector);
+  if (!node) return;
+  node.setAttribute(STATIC_HELD_ATTR, '');
+  root.after(node);
+  const path = location.pathname;
+  const watch = window.setInterval(() => {
+    if (node.isConnected && location.pathname === path) return;
+    node.remove();
+    window.clearInterval(watch);
+  }, 250);
+}
+
+/** Remove the parked static twin of a node the app has just drawn. */
+export function releaseHeldStaticNode(selector: string, doc: Document = document): void {
+  doc.querySelector(`${selector}[${STATIC_HELD_ATTR}]`)?.remove();
+}

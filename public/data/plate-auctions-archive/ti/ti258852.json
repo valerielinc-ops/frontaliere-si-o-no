@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ti-1549",
+      "sourceKey": "TI",
+      "sourceRecordId": "1549",
+      "canton": "Ticino",
+      "platePrefix": "TI",
+      "plateNumber": "258852",
+      "normalizedPlate": "TI258852",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 650,
+      "startingPriceChf": 600,
+      "bidCount": 1,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-16T19:00:00.000Z",
+      "closedAt": "2026-12-16T19:00:00.000Z",
+      "officialAuctionUrl": "https://www.carieauktion.ti.ch/ecari-auktion/",
+      "officialDetailUrl": "https://www.carieauktion.ti.ch/ecari-auktion/ui/app/details/app?id=1549",
+      "sourceFetchedAt": "2026-12-16T11:47:04.792Z",
+      "lastVerifiedAt": "2026-12-16T11:47:04.792Z",
+      "firstSeenAt": "2026-12-06T20:30:25.318Z",
+      "lastSeenAt": "2026-12-16T11:47:04.792Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "a34607c2d14b"
+    }
+  ]
+}

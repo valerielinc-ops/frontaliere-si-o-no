@@ -37,6 +37,7 @@ import { MUNICIPALITIES as BORDER_MUNICIPALITIES } from '@/data/municipalities';
 import { borderMunicipalityPathFor } from '@/build-plugins/borderMunicipalityData';
 import { TICINO_VITA_CORRIDOR_PROVINCES } from '@/build-plugins/shared/borderMunicipalityCorridors';
 import { slugifyCrossingName } from '../../services/borderCrossingSlug';
+import { compareWindows, isFastWindow } from '@/services/borderWaitBand';
 import { effectiveWaitMinutes, type BorderWaitCurrentEntry } from '@/services/borderWaitCurrentService';
 import { nearestOpenCrossing } from '@/services/nearestBorderCrossing';
 
@@ -113,26 +114,10 @@ function getBorderCrossing(province: string, lat: number, lng: number, name: str
  }
 }
 
-// Determine new/old agreement type based on distance from Swiss border
-function getAgreementType(distanceKm: number): 'new' | 'old' | 'both' {
- return distanceKm <= 20 ? 'both' : 'old';
-}
-
 function currentWaitLabel(slug: string, snapshot: WaitSnapshot = CURRENT_BORDER_WAIT): string {
  const current = snapshot.perCrossing?.[slug];
  const total = effectiveWaitMinutes(current);
  return typeof total === 'number' ? `${Math.max(0, Math.round(total))} min` : 'n.d.';
-}
-
-/**
- * Parses the low (`index=0`) or high (`index=1`) bound of a "X-Y min"
- * wait-time range label. Returns NaN when the range is missing (crossings
- * without traffic-history data yet), so existing NaN-guarded comparisons
- * downstream stay correct instead of throwing on `undefined.split(...)`.
- */
-function parseWaitBound(range: string | undefined, index: 0 | 1): number {
- const part = range?.split('-')[index];
- return part !== undefined ? parseInt(part, 10) : NaN;
 }
 
 function trafficToneClasses(level: BorderCrossing['trafficLevel']): string {
@@ -142,19 +127,14 @@ function trafficToneClasses(level: BorderCrossing['trafficLevel']): string {
 }
 
 
-// Custom marker icons per tipo (need the `L` handed over by MapCanvas)
+// Custom marker icon (needs the `L` handed over by MapCanvas)
 const TRAFFIC_COLORS = { high: '#ef4444', medium: '#f59e0b', low: '#10b981' } as const;
 const MUNICIPALITIES_PAGE_SIZE = 24;
 
-const createCustomIcon = (L: any, type: 'new' | 'old' | 'both') => {
- const colors = {
- new: '#533afd', // stripe-600
- old: '#ea580c', // orange-600
- both: '#9333ea' // stripe-600
- };
+const createCustomIcon = (L: any) => {
  return L.divIcon({
  className: 'custom-marker',
- html: `<div style="background-color: ${colors[type]}; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.4);"></div>`,
+ html: `<div style="background-color: #533afd; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.4);"></div>`,
  iconSize: [28, 28],
  iconAnchor: [14, 28],
  popupAnchor: [0, -28]
@@ -212,7 +192,6 @@ interface Municipality {
  borderCrossingCustomsPresent: boolean;
  borderCrossingHasWebcam: boolean;
  population: number;
- type: 'new' | 'old' | 'both';
  lat: number;
  lng: number;
  irpefAddizionale: number;
@@ -250,7 +229,7 @@ const MunicipalityLiveWaitSource: React.FC<{
  label: string;
 }> = React.memo(({ crossingSlug, label }) => {
  const liveWait = React.useContext(LiveWaitContext);
- return <p className="mt-3 text-xs text-muted">{label}: {liveWait.perCrossing?.[crossingSlug]?.source ?? 'storico dogane'}</p>;
+ return <p className="mt-3 text-xs text-muted">{label}: {liveWait.perCrossing?.[crossingSlug]?.source ?? 'n.d.'}</p>;
 });
 
 // ══════════ SCHOOL DIRECTORY DATA ══════════
@@ -446,11 +425,7 @@ const MunicipalityDetailPanel: React.FC<MunicipalityDetailPanelProps> = React.me
  <div>
  <h3 className="text-xl font-bold font-display text-strong">{municipality.name}</h3>
  <p className="text-sm text-muted mt-0.5">
- {municipality.province} · {
- municipality.type === 'both'
- ? `${t('guide.new')} + ${t('guide.old')}`
- : municipality.type === 'new' ? t('guide.new') : t('guide.old')
- }
+ {municipality.province} · {t('guide.listed')}
  </p>
  </div>
  <button
@@ -629,26 +604,15 @@ const MunicipalityCard: React.FC<MunicipalityCardProps> = React.memo(({ m, isSel
  role="button"
  tabIndex={0}
  aria-expanded={isSelected}
- className={`bg-gradient-to-br ${m.type === 'new' ? 'from-accent-subtle to-accent-subtle border-accent-border' : 'from-warning-subtle to-danger-subtle border-warning-border'} rounded-2xl border-2 p-5 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] cursor-pointer select-none ${isSelected ? 'ring-2 ring-accent ring-offset-2 shadow-lg' : ''}`}
+ className={`bg-gradient-to-br from-accent-subtle to-accent-subtle border-accent-border rounded-2xl border-2 p-5 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] cursor-pointer select-none ${isSelected ? 'ring-2 ring-accent ring-offset-2 shadow-lg' : ''}`}
  >
  <div className="flex items-start justify-between gap-4">
  <div className="flex-1">
  <div className="flex items-center gap-3 mb-2 flex-wrap">
  <h3 className="text-xl font-bold font-display text-strong">{m.name}</h3>
- {m.type === 'both' ? (
- <>
  <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-accent-strong text-on-accent">
- {t('guide.new')}
+ {t('guide.listed')}
  </span>
- <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-warning-strong text-on-accent">
- {t('guide.old')}
- </span>
- </>
- ) : (
- <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${m.type === 'new' ? 'bg-accent-strong text-on-accent' : 'bg-warning-strong text-on-accent'}`}>
- {m.type === 'new' ? t('guide.new') : t('guide.old')}
- </span>
- )}
  <span className="ml-auto text-xs text-accent font-medium">
  {isSelected ? '▲' : '▼'} {t('guide.municipalities.detail.clickHint')}
  </span>
@@ -713,7 +677,7 @@ const MunicipalityCard: React.FC<MunicipalityCardProps> = React.memo(({ m, isSel
  </div>
  </div>
  </div>
- <CheckCircle2 size={24} className={`flex-shrink-0 ${isSelected ? 'text-accent' : m.type === 'new' ? 'text-accent' : 'text-warning'}`} />
+ <CheckCircle2 size={24} className="flex-shrink-0 text-accent" />
  </div>
  </div>
 ));
@@ -741,21 +705,6 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  </p>
  </div>
  </div>
- {/* Legenda */}
- <div className="flex gap-4 mb-4 flex-wrap text-sm">
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-accent-strong"></div>
- <span className="text-body">{t('guide.legendNewOnly')}</span>
- </div>
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-warning-strong"></div>
- <span className="text-body">{t('guide.legendOldOnly')}</span>
- </div>
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-accent-strong"></div>
- <span className="text-body">{t('guide.legendBoth')}</span>
- </div>
- </div>
  <Suspense fallback={MAP_LOADING}>
  <LazyMapCanvas
  center={[46.0, 9.2]}
@@ -765,21 +714,16 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  placeholder={MAP_LOADING}
  >
  {({ Marker, Popup, L }) => {
- // Build the 3 icon variants once instead of calling createCustomIcon per
- // marker — Leaflet icon construction is part of the long task this boundary
- // isolates.
- const iconByType: Record<'new' | 'old' | 'both', any> = {
- new: createCustomIcon(L, 'new'),
- old: createCustomIcon(L, 'old'),
- both: createCustomIcon(L, 'both'),
- };
+ // Build the icon once instead of calling createCustomIcon per marker —
+ // Leaflet icon construction is part of the long task this boundary isolates.
+ const icon = createCustomIcon(L);
  return (
   <>
   {municipalities.map((m) => (
  <Marker
  key={m.name}
  position={[m.lat, m.lng]}
- icon={iconByType[m.type]}
+ icon={icon}
  >
  <Popup>
  <div className="text-sm">
@@ -790,16 +734,7 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  <p><strong>{t('guide.population')}:</strong> {m.population.toLocaleString('it-IT')}</p>
  <p><strong>{t('guide.borderCrossing')}:</strong> {m.borderCrossing}</p>
  <div className="flex gap-1 mt-2">
- {m.type === 'both' ? (
- <>
- <span className="px-2 py-0.5 rounded bg-accent-strong text-on-accent text-xs font-bold">{t('guide.new')}</span>
- <span className="px-2 py-0.5 rounded bg-warning-strong text-on-accent text-xs font-bold">{t('guide.old')}</span>
- </>
- ) : (
- <span className={`px-2 py-0.5 rounded ${m.type === 'new' ? 'bg-accent-strong' : 'bg-warning-strong'} text-on-accent text-xs font-bold`}>
- {m.type === 'new' ? t('guide.new') : t('guide.old')}
- </span>
- )}
+ <span className="px-2 py-0.5 rounded bg-accent-strong text-on-accent text-xs font-bold">{t('guide.listed')}</span>
  </div>
  </div>
  </div>
@@ -889,7 +824,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  };
 
  const [sortBy, setSortBy] = useState<'distance' | 'population'>('population');
- const [filterType, setFilterType] = useState<'all' | 'new' | 'old'>('all');
  const [filterProvince, setFilterProvince] = useState<string>('all');
  const [municipalitySearch, setMunicipalitySearch] = useState('');
  // INP fix: the input/buttons stay bound to the immediate value (typing/click
@@ -897,13 +831,12 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  // re-render reads DEFERRED copies so it runs at low priority off the
  // interaction's critical path. Real-user INP p75 on this page was ~1728ms
  // pre-fix (#2795); only `municipalitySearch` was deferred there — the sort/
- // filter-chip buttons (sortBy, filterType, filterProvince) fed the same
+ // filter-chip buttons (sortBy, filterProvince) fed the same
  // heavy `filteredMunicipalities` memo undeferred, which field data (#4302,
  // INP p75 1696ms) shows still dominates since chip clicks are at least as
  // common as typing a search query.
  const deferredMunicipalitySearch = useDeferredValue(municipalitySearch);
  const deferredSortBy = useDeferredValue(sortBy);
- const deferredFilterType = useDeferredValue(filterType);
  const deferredFilterProvince = useDeferredValue(filterProvince);
  const [municipalityPage, setMunicipalityPage] = useState(1);
  const [borderFilter, setBorderFilter] = useState<'all' | 'low-traffic' | '24h' | 'morning' | 'evening'>('all');
@@ -919,7 +852,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  const handleMunicipalityClick = useCallback((municipality: Municipality) => {
  const opening = selectedMunicipalityRef.current?.name !== municipality.name;
  setSelectedMunicipality(opening ? municipality : null);
- Analytics.trackMunicipalityView(municipality.name, municipality.type);
+ Analytics.trackMunicipalityView(municipality.name);
  if (opening) {
  Analytics.trackUIInteraction('guida', 'municipalities', 'card', 'detail_opened', municipality.name);
  }
@@ -952,7 +885,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  borderCrossingCustomsPresent: crossing.customsPresent,
  borderCrossingHasWebcam: (crossing.webcams?.length ?? 0) > 0,
  population: m.population,
- type: getAgreementType(m.distanceKm),
  lat: m.lat,
  lng: m.lng,
  irpefAddizionale: m.irpefAddizionale,
@@ -969,15 +901,12 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  const q = deferredMunicipalitySearch.trim().toLowerCase();
  if (q && !`${m.name} ${m.province} ${m.borderCrossing}`.toLowerCase().includes(q)) return false;
  if (deferredFilterProvince !== 'all' && m.province !== PROVINCE_NAMES[deferredFilterProvince]) return false;
- if (deferredFilterType === 'all') return true;
- if (deferredFilterType === 'new') return m.type === 'new' || m.type === 'both';
- if (deferredFilterType === 'old') return m.type === 'old' || m.type === 'both';
  return true;
  })
  .sort((a, b) => {
  if (deferredSortBy === 'distance') return a.distance - b.distance;
  return b.population - a.population;
- }), [lombardyMunicipalitiesBase, deferredFilterProvince, deferredFilterType, deferredSortBy, deferredMunicipalitySearch]);
+ }), [lombardyMunicipalitiesBase, deferredFilterProvince, deferredSortBy, deferredMunicipalitySearch]);
  const municipalityPageCount = Math.max(1, Math.ceil(filteredMunicipalities.length / MUNICIPALITIES_PAGE_SIZE));
  const currentMunicipalityPage = Math.min(municipalityPage, municipalityPageCount);
  const visibleMunicipalities = useMemo(() => {
@@ -1006,14 +935,14 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  // still part of the filtered result set.
  useEffect(() => {
  setMunicipalityPage(1);
- }, [deferredMunicipalitySearch, deferredSortBy, deferredFilterType, deferredFilterProvince]);
+ }, [deferredMunicipalitySearch, deferredSortBy, deferredFilterProvince]);
  useEffect(() => {
  if (municipalityPage !== currentMunicipalityPage) setMunicipalityPage(currentMunicipalityPage);
  }, [municipalityPage, currentMunicipalityPage]);
 
  // Dogane Canton Ticino - Italia (fonte centralizzata: data/borderCrossings.ts)
- // waitNow/waitSource (issue #4892 sibling fix): avgWaitMorning/avgWaitEvening
- // are hand-curated for only ~32/143 crossings and render 'n.d.' for the rest,
+ // waitNow (issue #4892 sibling fix): avgWaitMorning/avgWaitEvening are
+ // missing until a crossing has enough certified readings and render 'n.d.',
  // even though `liveWait` (fetched above) already has data for ~140/143 — the
  // exact same root defect fixed in BorderMunicipalitiesMap.tsx's popup, here in
  // FrontierGuide's own crossing cards. Reuses the currentWaitLabel/liveWait
@@ -1036,7 +965,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  traffic: c.trafficLevel,
  slug,
  waitNow: currentWaitLabel(slug, liveWait),
- waitSource: liveWait.perCrossing?.[slug]?.source ?? 'storico dogane',
  };
  }), [liveWait]);
 
@@ -1047,24 +975,18 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  if (borderFilter === 'low-traffic') return border.traffic === 'low';
  if (borderFilter === '24h') return border.hours === '24h';
  if (borderFilter === 'morning') {
- const maxWait = parseWaitBound(border.avgWaitMorning, 1);
- return !isNaN(maxWait) && maxWait <= 10;
+ return isFastWindow(border.avgWaitMorning, border.traffic, 10);
  }
  if (borderFilter === 'evening') {
- const maxWait = parseWaitBound(border.avgWaitEvening, 1);
- return !isNaN(maxWait) && maxWait <= 12;
+ return isFastWindow(border.avgWaitEvening, border.traffic, 12);
  }
  return true;
  })
  .sort((a, b) => {
  if (selectedTime === 'morning') {
- const aWait = parseWaitBound(a.avgWaitMorning, 0) || 999;
- const bWait = parseWaitBound(b.avgWaitMorning, 0) || 999;
- return aWait - bWait;
+ return compareWindows({ band: a.avgWaitMorning, trafficLevel: a.traffic }, { band: b.avgWaitMorning, trafficLevel: b.traffic });
  } else if (selectedTime === 'evening') {
- const aWait = parseWaitBound(a.avgWaitEvening, 0) || 999;
- const bWait = parseWaitBound(b.avgWaitEvening, 0) || 999;
- return aWait - bWait;
+ return compareWindows({ band: a.avgWaitEvening, trafficLevel: a.traffic }, { band: b.avgWaitEvening, trafficLevel: b.traffic });
  }
  return 0;
  }),
@@ -1144,39 +1066,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  }`}
  >
   {t('guide.population')}
- </button>
- </div>
- <div className="flex items-center gap-2">
- <span className="text-sm font-bold text-body">{t('guide.show')}:</span>
- <button
- onClick={() => setFilterType('all')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'all'
- ? 'bg-accent-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.all')}
- </button>
- <button
- onClick={() => setFilterType('new')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'new'
- ? 'bg-accent-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.newWithin20km')}
- </button>
- <button
- onClick={() => setFilterType('old')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'old'
- ? 'bg-warning-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.oldBeyond20km')}
  </button>
  </div>
  </div>
@@ -1342,8 +1231,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  onClick={() => {
  setBorderFilter('morning');
  const count = borderCrossings.filter(b => {
- const maxWait = parseWaitBound(b.avgWaitMorning, 1);
- return !isNaN(maxWait) && maxWait <= 10;
+ return isFastWindow(b.avgWaitMorning, b.traffic, 10);
  }).length;
  Analytics.trackBorderFilter('morning', count);
  }}
@@ -1355,8 +1243,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  onClick={() => {
  setBorderFilter('evening');
  const count = borderCrossings.filter(b => {
- const maxWait = parseWaitBound(b.avgWaitEvening, 1);
- return !isNaN(maxWait) && maxWait <= 12;
+ return isFastWindow(b.avgWaitEvening, b.traffic, 12);
  }).length;
  Analytics.trackBorderFilter('evening', count);
  }}
@@ -1376,27 +1263,25 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  onClick={() => {
  setSelectedTime('morning');
  const count = borderCrossings.filter(b => {
- const maxWait = parseWaitBound(b.avgWaitMorning, 1);
- return !isNaN(maxWait) && maxWait <= 8;
+ return isFastWindow(b.avgWaitMorning, b.traffic, 8);
  }).length;
  Analytics.trackBorderTimeSelection('morning', count);
  }}
  className={`flex-1 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${selectedTime === 'morning' ? 'bg-warning-strong text-on-accent' : 'bg-surface text-subtle'}`}
  >
-  {t('guide.border.morning')} (7-9)
+  {t('guide.border.morning')} (6–9)
  </button>
  <button
  onClick={() => {
  setSelectedTime('evening');
  const count = borderCrossings.filter(b => {
- const maxWait = parseWaitBound(b.avgWaitEvening, 1);
- return !isNaN(maxWait) && maxWait <= 12;
+ return isFastWindow(b.avgWaitEvening, b.traffic, 12);
  }).length;
  Analytics.trackBorderTimeSelection('evening', count);
  }}
  className={`flex-1 px-3 py-2 rounded-lg text-xs font-bold transition-colors ${selectedTime === 'evening' ? 'bg-accent-strong text-on-accent' : 'bg-surface text-subtle'}`}
  >
-  {t('guide.border.evening')} (17-19)
+  {t('guide.border.evening')} (16–19)
  </button>
  <button
  onClick={() => {
@@ -1434,12 +1319,10 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  if (borderFilter === 'low-traffic') return border.traffic === 'low';
  if (borderFilter === '24h') return border.hours === '24h';
  if (borderFilter === 'morning') {
- const maxWait = parseWaitBound(border.avgWaitMorning, 1);
- return !isNaN(maxWait) && maxWait <= 10;
+ return isFastWindow(border.avgWaitMorning, border.traffic, 10);
  }
  if (borderFilter === 'evening') {
- const maxWait = parseWaitBound(border.avgWaitEvening, 1);
- return !isNaN(maxWait) && maxWait <= 12;
+ return isFastWindow(border.avgWaitEvening, border.traffic, 12);
  }
  return true;
  })
@@ -1495,8 +1378,8 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  <div className="grid md:grid-cols-2 gap-4">
  {filteredBorderCrossings.map((border, idx) => {
  const isRecommended = 
- (selectedTime === 'morning' && parseWaitBound(border.avgWaitMorning, 1) <= 8) ||
- (selectedTime === 'evening' && parseWaitBound(border.avgWaitEvening, 1) <= 12) ||
+ (selectedTime === 'morning' && isFastWindow(border.avgWaitMorning, border.traffic, 8)) ||
+ (selectedTime === 'evening' && isFastWindow(border.avgWaitEvening, border.traffic, 12)) ||
  (selectedTime === 'night' && border.hours === '24h' && border.traffic === 'low');
 
  return (
@@ -1532,11 +1415,11 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  <span className="text-sm font-bold text-strong">{border.waitNow}</span>
  </div>
  <div className="flex items-center justify-between">
- <span className="text-sm text-subtle">{t('guide.border.waitMorning')} (7-9)</span>
+ <span className="text-sm text-subtle">{t('guide.border.waitMorning')} (6–9)</span>
  <span className={`text-sm font-bold ${selectedTime === 'morning' ? 'text-warning' : 'text-subtle'}`}>{border.avgWaitMorning ?? 'n.d.'}</span>
  </div>
  <div className="flex items-center justify-between">
- <span className="text-sm text-subtle">{t('guide.border.waitEvening')} (17-19)</span>
+ <span className="text-sm text-subtle">{t('guide.border.waitEvening')} (16–19)</span>
  <span className={`text-sm font-bold ${selectedTime === 'evening' ? 'text-accent' : 'text-subtle'}`}>{border.avgWaitEvening ?? 'n.d.'}</span>
  </div>
  <div className="pt-2 border-t border-edge">

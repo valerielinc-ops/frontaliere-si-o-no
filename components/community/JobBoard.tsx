@@ -19,6 +19,7 @@ import { jobDescriptionPreview } from '@/services/jobs/descriptionPreview';
  */
 
 import { updateJobBoardListingMetadata } from '@/services/seo/jobBoardListingMetadata';
+import { staticHubAnswer, staticHubHead } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
@@ -252,7 +253,8 @@ import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt }
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
 import type { BlogArticleId } from '@/services/router';
-import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { AGGREGATE_KEY, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { isKnownCityHub } from '@/build-plugins/cityJobsHub';
 import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { firstPageIndexFileName } from '@/build-plugins/shared/slimJobIndex';
@@ -296,7 +298,7 @@ import {
 } from '@/services/adExperiment';
 import type { InfeedAdVariant } from '@/services/adExperiment';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
+import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, markAuthJobGateDismissed, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import {
  parseJobDescription,
@@ -335,7 +337,19 @@ import {
 } from '@/services/rewardedApplicationAccess';
 import { isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
 import { preloadRewardedWebAd } from '@/services/rewardedWebAd';
-import { takeOfferwallResume } from '@/services/offerwallRecovery';
+import { readOfferwallPageState, shouldOpenJobWithPageLoad, takeOfferwallResume } from '@/services/offerwallRecovery';
+import { useNavExperiment } from '@/hooks/useNavExperiment';
+import { followsPublishedPage, opensJobsAsDocuments, type watchJobLink } from '@/services/navExperiment';
+import {
+ jobListReturnForDocument,
+ jobPageExists,
+ leaveForJobPage,
+ markJobListReturnApplied,
+ parkJobList,
+ restoreScrollPosition,
+ type JobListReturn,
+ type JobListView,
+} from '@/services/jobPageNavigation';
 import {
  clearAssistedCheckoutAuthResume,
  consumeAssistedCheckoutAuthResume,
@@ -2350,9 +2364,10 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
 }
 
 /**
- * "Similar jobs" cluster for one ad: same trade first, then place, then
- * employer. A job sharing none of the three, or already past its
- * `validThrough`, is left out: a shorter list beats an arbitrary one.
+ * "Similar jobs" cluster for one ad: the ad's own canton before any other;
+ * inside it same trade first, then place, then employer. A job sharing none of
+ * the three, or already past its `validThrough`, is left out: a shorter list
+ * beats an arbitrary one. An unknown canton is no shared canton.
  *
  * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
  * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
@@ -2363,15 +2378,18 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
  */
 export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
  const sourceKey = buildListingDedupKey(source);
+ const sourceCanton = resolveJobLinkCanton(source);
  const now = Date.now();
  const withScore = pool
  .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
   && !(Date.parse(j.validThrough || '') < now))
  .map((j) => {
- // Weights keep the order lexicographic: trade > place > employer.
- const score = similarTradeRank(source, j) * 4
+ // Weights keep the order lexicographic: canton > trade > place > employer.
+ const match = similarTradeRank(source, j) * 4
   + (isSamePlace(source, j) ? 2 : 0)
   + (isSameEmployer(source, j) ? 1 : 0);
+ const sameCanton = match > 0 && sourceCanton !== AGGREGATE_KEY && resolveJobLinkCanton(j) === sourceCanton;
+ const score = sameCanton ? match + 16 : match;
  const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
  return { job: j, score, freshness };
  })
@@ -2507,13 +2525,15 @@ interface JobCardProps {
  postedLabel: string;
  locale: string;
  t: (key: string, params?: Record<string, string>) => string;
- onSelect: (job: JobListing) => void;
+ onSelect: (job: JobListing, preserveJourney: boolean, tap: React.MouseEvent<HTMLAnchorElement>) => void;
+ /** nav-v1 `ref` of the card link; undefined outside the `document` arm. */
+ linkRef: typeof watchJobLink | undefined;
  /** Whether the job is in the visitor's saved list (#4466). */
  saved: boolean;
  /** Toggle save/unsave for this job. */
  onToggleSave: (job: JobListing) => void;
 }
-const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, saved, onToggleSave }: JobCardProps) => (
+const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, linkRef, saved, onToggleSave }: JobCardProps) => (
  <article
  key={job.id}
  className={`relative rounded-xl border p-3 sm:p-4 transition-colors min-h-[72px] ${
@@ -2537,8 +2557,9 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  <Bookmark className={`w-5 h-5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
  </button>
  <a
+ ref={linkRef}
  href={jobHref}
- onClick={(e) => { e.preventDefault(); onSelect(job); }}
+ onClick={(e) => onSelect(job, false, e)}
  className="block min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
  >
  <div className="flex items-start gap-3">
@@ -3775,16 +3796,30 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const isDesktopLg = useMediaQuery('(min-width: 1024px)'); // lg breakpoint
  const isDesktopXl = useMediaQuery('(min-width: 1280px)'); // xl breakpoint
 
+ const jobLinkRef = useNavExperiment();
+
  // --- List state preservation across detail navigation ---
  const savedListState = useRef<{ page: number; scrollY: number; query: string } | null>(null);
  const skipPageReset = useRef(false);
  const prevSlugRef = useRef(initialJobSlug);
+ // A job opened with a real page load leaves the list's state behind: read what
+ // this document got back (services/jobPageNavigation.ts).
+ const [listReturnAtMount] = useState(() => jobListReturnForDocument());
+ const pendingListReturnRef = useRef<JobListReturn | null>(listReturnAtMount?.kind === 'list' ? listReturnAtMount.state : null);
+ const detailListReturnRef = useRef<JobListReturn | null>(listReturnAtMount?.kind === 'job' ? listReturnAtMount.state : null);
+ const listViewRef = useRef<JobListView | null>(detailListReturnRef.current);
+ const detailOpenAttemptRef = useRef(0);
 
  // Restore page + scroll when returning from job detail to list
  useEffect(() => {
  const shouldRestore = shouldRestoreJobBoardListState(prevSlugRef.current, initialJobSlug, jobs);
  prevSlugRef.current = initialJobSlug;
- if (shouldRestore && savedListState.current) {
+ if (shouldRestore && detailListReturnRef.current) {
+ // Back to a list this document never showed: the effect below puts it back.
+ pendingListReturnRef.current = detailListReturnRef.current;
+ detailListReturnRef.current = null;
+ savedListState.current = null;
+ } else if (shouldRestore && savedListState.current) {
  const { page: savedPage, scrollY, query } = savedListState.current;
  skipPageReset.current = true;
  setPage(savedPage);
@@ -4799,16 +4834,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Preload only where "Candidati" is actually reachable: anonymous visitors
  // see the login gate instead of the CTA, so a request for them could never
  // be shown and would only inflate the unit's unfilled requests.
- const shouldPreloadRewardedApplicationAd = Boolean(
-  isJobDetailView
-  && !conciergeAction.active
+ // "Candidati" on this job would open the rewarded offer (see handleApply).
+ const offersRewardedApplication = (job: JobListing) => !conciergeAction.active
   && authResolved
   && hasAccess
   && assistedApplicationVariant === 'rewarded_ad'
   && !killSwitches.rewardedApplicationAd
-  && selectedJob
-  && isExternalApplicationJob(selectedJob)
-  && getRewardedApplicationAccessExpiresAt() === null,
+  && isExternalApplicationJob(job)
+  && getRewardedApplicationAccessExpiresAt() === null;
+ const shouldPreloadRewardedApplicationAd = Boolean(
+  isJobDetailView && selectedJob && offersRewardedApplication(selectedJob),
  );
  // The Candidati click is the visitor's opt-in to the rewarded video, which
  // then opens without a second click. Google's rewarded-web policy requires
@@ -5310,6 +5345,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return buildJobLocationLandingModel({
  jobs,
  locale,
+ countPending: jobsLoading || fullLoadPending,
+ served: staticHubHead(),
  location: editorialLandingDescriptor.location,
  now: new Date().toISOString(),
  localizedSlug: deriveLocalizedJobSlug,
@@ -5317,7 +5354,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  sectionSlug: getJobBoardSectionSlug(locale),
  localePrefix: locale === 'it' ? '' : `/${locale}`,
  });
- }, [editorialLandingDescriptor, jobs, locale]);
+ }, [editorialLandingDescriptor, jobs, jobsLoading, fullLoadPending, locale]);
 
  const editorialLocationTypeLanding = useMemo(() => {
  if (editorialLandingDescriptor?.kind !== 'location-type') return null;
@@ -6980,6 +7017,36 @@ const JobBoard: React.FC<JobBoardProps> = ({
  syncQueryParamsToUrl({ page: null });
  }, [deferredSearchQuery, firstPageCardCount, selectedCategory, selectedContract, selectedCompany, selectedDateRange, showNewOnly, showSinceLastVisitOnly, showSavedOnly]);
 
+ // Put back a list that a page load took away: first its filters and query,
+ // then, once they hold, its page and scroll position. Declared after the effect
+ // above, so the page set here is not reset to 1.
+ useEffect(() => {
+  const saved = pendingListReturnRef.current;
+  if (!saved || !authResolved || isJobDetailView || jobsLoading) return;
+  if (selectedCategory !== saved.category || selectedContract !== saved.contract || selectedCompany !== saved.company
+   || selectedDateRange !== saved.dateRange || selectedLocation !== saved.location || selectedSector !== saved.sector
+   || showNewOnly !== saved.newOnly || showSinceLastVisitOnly !== saved.sinceLastVisitOnly || showSavedOnly !== saved.savedOnly
+   || deferredSearchQuery.trim() !== saved.query) {
+   setSelectedCategory(saved.category as JobCategory | 'all');
+   setSelectedContract(saved.contract as ContractType | 'all');
+   setSelectedCompany(saved.company);
+   setSelectedDateRange(saved.dateRange as DateRange);
+   setSelectedLocation(saved.location);
+   setSelectedSector(saved.sector);
+   setShowNewOnly(saved.newOnly);
+   setShowSinceLastVisitOnly(saved.sinceLastVisitOnly);
+   setShowSavedOnly(saved.savedOnly);
+   applySearchQuery(saved.query);
+   return;
+  }
+  pendingListReturnRef.current = null;
+  markJobListReturnApplied(saved);
+  setPage(saved.page);
+  setMobileJobLimit(saved.mobileJobLimit);
+  syncQueryParamsToUrl({ page: saved.page > 1 ? String(saved.page) : null });
+  restoreScrollPosition(saved.scrollY);
+ }, [authResolved, isJobDetailView, jobsLoading, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
  if (!deferredSearchQuery.trim()) {
@@ -7862,24 +7929,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  setAuthError(null);
  setAuthGateOpen(false);
  releaseSlot('job-auth-gate');
- Analytics.trackJobAuthGate('success', {
-  surface: 'inline',
-  method: 'google',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
- Analytics.trackJobAuthFunnel('auth_success', {
-  method: 'google',
-  emailDomain,
-  ...jobContext,
-  surface: 'inline',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
+ // auth_success is not emitted here: services/authService counts the Google
+ // sign-in, which this effect misses when App remounts the board on the uid.
  Analytics.trackSelectContent('job_board_open_detail', `${unlockedJob.company}_${unlockedJob.title}`);
 
  const nextSlug = deriveLocalizedJobSlug(unlockedJob, locale);
@@ -7905,17 +7956,76 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onJobRouteChange?.(redirectSlug, getJobMetaForSlug(redirectSlug)?.canton);
  }, [authResolved, hasAccess, initialJobSlug, onJobRouteChange]);
 
+ // How a job opens, and what is kept of the list. Assigned on every render and
+ // read through the ref, so openDetail stays stable for the memoised cards.
+ const openJobRef = useRef<(job: JobListing, preserveJourney: boolean, followsLink: boolean, showInPlace: () => void) => void>(() => {});
+ openJobRef.current = (job, preserveJourney, followsLink, showInPlace) => {
+  const attempt = ++detailOpenAttemptRef.current;
+  const href = buildJobPath(job);
+  // A job without a slug resolves to the page already on screen.
+  const loadsPage = followsLink || (href !== window.location.pathname && (
+   (!preserveJourney && opensJobsAsDocuments()) || shouldOpenJobWithPageLoad({
+    ...readOfferwallPageState(),
+    directOpen: !preserveJourney,
+    offersOfferwall: offersRewardedApplication(job),
+    bot: shouldBypassAssistedApplicationExperiment,
+   })));
+  if (!preserveJourney) Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'list_select', loadsPage ? { transport_type: 'beacon' } : undefined);
+  const position = { page, scrollY: window.scrollY, query: searchQuery.trim() };
+  if (!isJobDetailView) {
+   // The visitor moved on from a list still waiting to be put back.
+   pendingListReturnRef.current = null;
+   listViewRef.current = {
+    ...position,
+    listUrl: `${window.location.pathname}${window.location.search}`,
+    mobileJobLimit,
+    category: selectedCategory,
+    contract: selectedContract,
+    company: selectedCompany,
+    dateRange: selectedDateRange,
+    location: selectedLocation,
+    sector: selectedSector,
+    newOnly: showNewOnly,
+    sinceLastVisitOnly: showSinceLastVisitOnly,
+    savedOnly: showSavedOnly,
+   };
+  }
+  // A job page reached with a load still owes the list its own state: a
+  // related job opened from it must not replace that with the job page's.
+  if (!(isJobDetailView && detailListReturnRef.current)) savedListState.current = position;
+  if (!loadsPage) {
+   showInPlace();
+   return;
+  }
+  if (followsLink) {
+   // nav-v1: the browser is following the link; only the list is kept.
+   parkJobList(href, listViewRef.current);
+   return;
+  }
+  const from = window.location.pathname;
+  void jobPageExists(href).then((exists) => {
+   // A later click or navigation wins over this one.
+   if (attempt !== detailOpenAttemptRef.current || window.location.pathname !== from) return;
+   if (exists) leaveForJobPage(href, listViewRef.current);
+   else showInPlace();
+  });
+ };
+
  // Reading the public description never scrolls to or activates the auth gate.
- const openDetail = useCallback((job: JobListing, preserveJourney = false) => {
-  if (!authResolved || isSpontaneousJob(job)) return;
- if (!preserveJourney) Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'list_select');
+ const openDetail = useCallback((job: JobListing, preserveJourney = false, tap?: React.MouseEvent<HTMLAnchorElement>) => {
+  const followsLink = !!tap && followsPublishedPage(tap.currentTarget);
+  if (!followsLink) {
+   tap?.preventDefault();
+   if (!authResolved || isSpontaneousJob(job)) return;
+  }
  // Public description first; sign-in is required only to continue to application.
- savedListState.current = { page, scrollY: window.scrollY, query: searchQuery.trim() };
+ openJobRef.current(job, preserveJourney, followsLink, () => {
  // Defer the heavier detail render while the parent keeps URL/history synchronous.
  startTransition(() => {
   onJobRouteChange?.(deriveLocalizedJobSlug(job, locale), resolveJobCanton(job));
  });
  window.scrollTo({ top: 0, behavior: 'instant' });
+ });
  Analytics.trackSelectContent('job_board_open_detail', `${job.company}_${job.title}`);
  if (enablePersonalization && behaviorData) {
  const { score, topSignal } = computePersonalScore(job, behaviorData, userProfile ?? null, jobMatchProfile);
@@ -7923,7 +8033,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  Analytics.trackJobMatchClick(topSignal, score);
  }
  }
- }, [authResolved, page, searchQuery, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
+ }, [authResolved, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
 
  const renderJobCard = (job: JobListing) => (
  <JobCard
@@ -7937,6 +8047,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  locale={locale}
  t={t}
  onSelect={openDetail}
+ linkRef={jobLinkRef}
  saved={savedJobIds.has(job.id)}
  onToggleSave={handleToggleSaveFromList}
  />
@@ -8012,6 +8123,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    experimentId: gateExperimentId,
    jobSlug: jobContext.jobSlug,
   });
+  markAuthJobGateDismissed();
   authUnlockCandidateRef.current = null;
   setAuthGateOpen(false);
   releaseSlot('job-auth-gate');
@@ -10270,6 +10382,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // render-delay 97%). Painting it on first mount (~2s) makes it the LCP; the
  // later loaded re-render is the same element/size so LCP isn't pushed back,
  // and the matching position keeps the hero shift-free (CLS).
+ const hubAnswerHtml = staticHubAnswer();
  const listingHero = (
  <div className="text-center space-y-3">
  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-subtle text-accent rounded-full text-xs font-medium">
@@ -10286,6 +10399,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : t('jobBoard.title', cantonI18n)}
  </h1>
  <p className="text-sm sm:text-base text-subtle max-w-2xl mx-auto">{t('jobBoard.subtitle', cantonI18n)}</p>
+ {hubAnswerHtml && (
+ <p data-hub-answer className="text-sm leading-6 text-body max-w-2xl mx-auto [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ )}
  {activeSearchHeadingQuery && !resultsResolving && (
  <p data-testid="job-board-search-result-summary" className="text-sm font-semibold text-accent" aria-live="polite">
  {t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
@@ -10527,7 +10643,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.totalJobs}</span> {editorialOfficialGazetteLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestJobs.length}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestCount}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5">{editorialOfficialGazetteLanding.officialSourceLabel} <a href={editorialOfficialGazetteLanding.officialSourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-accent no-underline hover:underline">concorsi.ti.ch <ArrowUpRight className="w-3.5 h-3.5" /></a></span>
  </div>
@@ -10650,7 +10766,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.totalJobs}</span> {editorialNursesHubLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestJobs.length}</span> {editorialNursesHubLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestCount}</span> {editorialNursesHubLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.variants.length}</span> {editorialNursesHubLanding.variantTitle}</span>
  </div>
@@ -10773,7 +10889,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.totalJobs}</span> {editorialCareVariantLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestJobs.length}</span> {editorialCareVariantLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestCount}</span> {editorialCareVariantLanding.latestLabel}</span>
  </div>
 
  {editorialCareVariantLanding.siblingLinks.length > 0 && (
@@ -10852,15 +10968,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <p className="mt-4 max-w-4xl text-sm sm:text-base leading-7 text-body">
  {editorialLocationLanding.description}
  </p>
- <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">
- {editorialLocationLanding.intro}
- </p>
+ {hubAnswerHtml
+ ? <p data-hub-answer className="mt-3 max-w-4xl text-sm leading-7 text-subtle [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ : <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">{editorialLocationLanding.intro}</p>}
  </section>
 
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.totalJobs}</span> {editorialLocationLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestJobs.length}</span> {editorialLocationLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestCount}</span> {editorialLocationLanding.latestLabel}</span>
  </div>
 
  {editorialLocationLanding.relatedTypeLinks.length > 0 && (
@@ -10987,7 +11103,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.totalJobs}</span> {editorialLocationTypeLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestJobs.length}</span> {editorialLocationTypeLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestCount}</span> {editorialLocationTypeLanding.latestLabel}</span>
  </div>
 
  {editorialLocationTypeLanding.siblingTypeLinks.length > 0 && (
@@ -11086,7 +11202,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.totalJobs}</span> {editorialLocationSectorLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestJobs.length}</span> {editorialLocationSectorLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestCount}</span> {editorialLocationSectorLanding.latestLabel}</span>
  </div>
 
  {editorialLocationSectorLanding.siblingSectorLinks.length > 0 && (
@@ -11184,7 +11300,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.totalJobs}</span> {editorialSectorRegionLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestJobs.length}</span> {editorialSectorRegionLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestCount}</span> {editorialSectorRegionLanding.latestLabel}</span>
  </div>
 
  {editorialSectorRegionLanding.siblingSectorLinks.length > 0 && (
@@ -11306,7 +11422,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
- onNavigateToCompany={(slug, canton) => { onJobRouteChange?.(slug, canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  activeJobs={sortedJobs}
  onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />
@@ -11848,9 +11963,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  >
  <JobSaveButton job={toSaveableJob(job)} surface="card_similar" />
  <a
+ ref={jobLinkRef}
  href={jobHref}
  onClick={(e) => {
- e.preventDefault();
  if (selectedJob) {
  Analytics.trackJobMatchSimilarClick(
  selectedJob.slug || '',
@@ -11859,7 +11974,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  relIdx,
  );
  }
- openDetail(job);
+ openDetail(job, false, e);
  }}
  className="block pr-9 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
  >
@@ -12086,6 +12201,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  id: selectedJob.id,
  slug: selectedJob.slug,
  title: selectedJobTitle,
+ sourceTitle: selectedJob.title,
  description: detailDescription,
  company: selectedJob.company,
  companyKey: selectedJob.companyKey,
@@ -12846,7 +12962,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
- </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob))} </span> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <button onClick={() => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job); }} className="block w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
+ </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob))} </span> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <a ref={jobLinkRef} href={buildJobPath(job)} onClick={(e) => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job, false, e); }} className="flex flex-col justify-center w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
  ) : (
  <Building2 className="w-5 h-5 text-muted" />
  )}
@@ -12860,7 +12976,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </div>
  </div>
- </button> <JobSaveButton job={toSaveableJob(job)} surface="card_similar" /> </div>
+ </a> <JobSaveButton job={toSaveableJob(job)} surface="card_similar" /> </div>
  );
  const nodes: React.ReactNode[] = [card];
  // One in-feed ad after every Nth related card (shared `shouldPlaceInfeedAd`

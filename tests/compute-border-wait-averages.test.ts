@@ -3,8 +3,8 @@
  * (`scripts/compute-border-wait-averages.mjs`).
  *
  * The script reads `data/border-wait-history/*.json` and emits
- * `data/border-wait-averages.json`. We exercise the formatting + the
- * degenerate-range filter through a temp repo root and a minimal fixture.
+ * `data/border-wait-averages.json`. We exercise the windows, the band and the
+ * minimum number of readings through a temp repo root and a minimal fixture.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { zurichHour } from '../scripts/lib/border-wait-local-hour.mjs';
 
 const SCRIPT = path.resolve(__dirname, '..', 'scripts', 'compute-border-wait-averages.mjs');
 
@@ -35,62 +36,70 @@ describe('compute-border-wait-averages', () => {
     // The script resolves repo root via `__dirname/..`, so when copied into
     // `<tmp>/scripts/` it will treat `<tmp>` as the repo root.
     fs.copyFileSync(SCRIPT, path.join(tmp, 'scripts', 'compute-border-wait-averages.mjs'));
-    fs.copyFileSync(
-      new URL('../scripts/lib/border-wait-ranking.mjs', import.meta.url),
-      path.join(tmp, 'scripts', 'lib', 'border-wait-ranking.mjs'),
-    );
+    for (const lib of ['border-wait-ranking.mjs', 'border-wait-local-hour.mjs']) {
+      fs.copyFileSync(path.join(path.dirname(SCRIPT), 'lib', lib), path.join(tmp, 'scripts', 'lib', lib));
+    }
   });
 
   afterEach(() => {
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('writes morning/evening ranges per crossing and drops degenerate values', () => {
-    const day = nDaysAgo(1);
-    const hours: Array<{ min: number; avg: number; max: number; samples: number } | null> =
-      Array(24).fill(null);
-    // Morning peak (06-09): avg 5..8 → range "5-8 min"
-    [5, 6, 7, 8].forEach((v, i) => (hours[6 + i] = bucket(v)));
-    // Evening peak (16-19): avg 12..18 → range "12-18 min"
-    [12, 14, 16, 18].forEach((v, i) => (hours[16 + i] = bucket(v)));
+  /** One reading per working hour, on the last `days` days: `hourly` gives the minutes at each SWISS hour. */
+  function writeHistory(days: number, hourly: (daysAgo: number) => Record<number, number>, over: Record<string, unknown> = {}) {
+    for (let daysAgo = 1; daysAgo <= days; daysAgo += 1) {
+      const day = nDaysAgo(daysAgo);
+      const swiss = hourly(daysAgo);
+      const cells = Array.from({ length: 24 }, (_, utcHour) => {
+        const minutes = swiss[zurichHour(day, utcHour).hour];
+        return minutes === undefined ? null : { ...bucket(minutes), ...over };
+      });
+      fs.writeFileSync(
+        path.join(tmp, 'data', 'border-wait-history', `${day}.json`),
+        JSON.stringify({ date: day, perCrossing: { 'chiasso-strada': cells } }),
+      );
+    }
+  }
 
-    const degenerateHours: Array<{ min: number; avg: number; max: number; samples: number } | null> =
-      Array(24).fill(null);
-    [0, 0, 1, 1].forEach((v, i) => (degenerateHours[6 + i] = bucket(v)));
-    [0, 1, 0, 1].forEach((v, i) => (degenerateHours[16 + i] = bucket(v)));
-
-    fs.writeFileSync(
-      path.join(tmp, 'data', 'border-wait-history', `${day}.json`),
-      JSON.stringify({
-        date: day,
-        perCrossing: {
-          'chiasso-strada': hours,
-          'biegno-indemini': degenerateHours,
-        },
-      }),
-    );
-
+  function computeAverages() {
     execFileSync('node', [path.join(tmp, 'scripts', 'compute-border-wait-averages.mjs')]);
+    return JSON.parse(fs.readFileSync(path.join(tmp, 'data', 'border-wait-averages.json'), 'utf-8'));
+  }
 
-    const out = JSON.parse(
-      fs.readFileSync(path.join(tmp, 'data', 'border-wait-averages.json'), 'utf-8'),
-    );
+  it('writes the p25-p90 band of the Swiss 6-9 and 16-19 windows', () => {
+    // 9 and 19 sit just outside the windows: with UTC hours one of the two
+    // would slip in whatever the season, and the band would reach 90 minutes.
+    writeHistory(4, (daysAgo) => ({
+      5: 90, 6: 2 * daysAgo, 7: 2 * daysAgo, 8: 2 * daysAgo, 9: 90,
+      15: 90, 16: 10, 17: 10 + daysAgo, 18: 10, 19: 90,
+    }));
 
-    expect(out['chiasso-strada']).toBeDefined();
-    expect(out['chiasso-strada'].morning).toMatch(/\b\d+-\d+ min\b/);
-    expect(out['chiasso-strada'].morningSamples).toBe(4);
-    expect(out['chiasso-strada'].eveningSamples).toBe(4);
-    expect(out['chiasso-strada'].evening).toMatch(/\b\d+-\d+ min\b/);
+    expect(computeAverages()['chiasso-strada']).toEqual({
+      morning: '4-8 min', morningSamples: 12, evening: '10-13 min', eveningSamples: 12,
+    });
+  });
 
-    // Degenerate (high < 2) → filtered out, editorial fallback wins.
-    expect(out['biegno-indemini']).toBeUndefined();
+  it('keeps a free-flowing crossing: zero minutes is a measure', () => {
+    writeHistory(3, (daysAgo) => ({ 6: 0, 7: 0, 8: 0, 16: 0, 17: 1, 18: daysAgo > 1 ? 1 : 0 }));
+
+    expect(computeAverages()['chiasso-strada']).toEqual({
+      morning: '0 min', morningSamples: 9, evening: '0-1 min', eveningSamples: 9,
+    });
+  });
+
+  it('gives the count and no band below eight certified readings', () => {
+    writeHistory(2, () => ({ 6: 12, 7: 15, 8: 9 }));
+
+    expect(computeAverages()['chiasso-strada']).toEqual({ morningSamples: 6 });
+  });
+
+  it('leaves out the readings that are not certified', () => {
+    writeHistory(10, () => ({ 6: 12, 7: 15, 8: 9 }), { waitQuality: undefined });
+
+    expect(computeAverages()).toEqual({});
   });
 
   it('returns an empty object when no history files are present', () => {
-    execFileSync('node', [path.join(tmp, 'scripts', 'compute-border-wait-averages.mjs')]);
-    const out = JSON.parse(
-      fs.readFileSync(path.join(tmp, 'data', 'border-wait-averages.json'), 'utf-8'),
-    );
-    expect(out).toEqual({});
+    expect(computeAverages()).toEqual({});
   });
 });

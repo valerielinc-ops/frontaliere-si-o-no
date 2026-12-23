@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zurich-insurance-sede-ticino",
-  "assembledAt": "2026-12-22T23:25:40.518Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:44:04.512Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1380709257",
@@ -35,7 +35,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-student-Data-Science-&-AI-%2860-80%29-12-months/1380709257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
@@ -85,7 +85,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:25:16.748Z",
+      "validThrough": "2027-03-21T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-BVG-Mahnwesen-DEITFR-%28mwd%29/1380557257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -170,7 +170,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:25:16.748Z",
+      "validThrough": "2027-02-01T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Project-Management-Officer-DILI-%28mwd%29/1380575457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
@@ -224,6 +224,7 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "previousSlugs": [
         "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
       ],
@@ -254,9 +255,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:16.748Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-18T13:42:33.518Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zurich-insurance-sede-ticino-1380569557",
@@ -343,7 +343,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T23:25:16.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:42:40.447Z"
     },
     {
       "id": "zurich-insurance-sede-ticino-1374028457",
@@ -377,7 +379,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Working-Student-Finance-Transformation-%2880-100%29-12-months/1374028457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-17",
       "postedDate": "2026-12-17",
       "postingDateSource": "reported",
@@ -421,7 +423,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:16.748Z",
+      "validThrough": "2027-03-17T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +458,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Claims-Process-Manager-&-Business-Solution-Architect-%28mwd%29/1380014957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-14",
       "postedDate": "2026-12-14",
       "postingDateSource": "reported",
@@ -506,7 +508,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:25:16.748Z",
+      "validThrough": "2027-03-14T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,88 +674,9 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T23:25:16.748Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
-    },
-    {
-      "id": "zurich-insurance-sede-ticino-1379898957",
-      "slug": "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-zurich-1379898957",
-      "slugByLocale": {
-        "it": "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-zurich-1379898957",
-        "en": "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-zurich-1379898957",
-        "de": "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-sede-ticino",
-        "fr": "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-zurich-1379898957"
-      },
-      "company": "Zurich Insurance",
-      "companyKey": "zurich-insurance-sede-ticino",
-      "companyDomain": "zurich.ch",
-      "title": "Werkstudent Regressteam Personenversicherung DE&IT (m/w/d)",
-      "titleByLocale": {
-        "it": "Studentessa di lavoro Rammarssteam Assicurazione personale DE&IT (m/f/d)",
-        "en": "Working student Regressteam Personal insurance DE&IT (m/f/d)",
-        "de": "Werkstudent Regressteam Personenversicherung DE&IT (m/w/d)",
-        "fr": "Étudiant en formation Régression Assurance personnelle DE&IT (h/f/d)"
-      },
-      "description": "138919 | 40 - 60% | Oerlikon, Zürich | Hybrid\n\nMöchtest du juristische Theorie in die Praxis umsetzen und dich mit spannenden haftpflichtrechtlichen Fragestellungen befassen? Suchst du neben deinem Studium eine Rolle, in der du eigenständig Regressfälle bearbeitest und wertvolle Erfahrung in der Versicherungswelt sammelst? Dann bist du bei uns genau richtig!\n\nBei Zurich erhältst du einen praxisnahen Einblick in die Personenversicherung und die spannende Arbeit im Regress. Du übernimmst von Beginn an verantwortungsvolle Aufgaben, bringst dein Wissen ein und entwickelst dich fachlich in einem erfahrenen Team weiter.\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Bereich Leistungen Personenversicherung im Team Regresse und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nFür ein befristetes Projekt unterstützt du das Team dabei, Regresspotenzial in Fällen der Unfall- und Unfallzusatzversicherung zu erkennen sowie berechtigte Ansprüche gegenüber Versicherungen, Privatpersonen und weiteren Beteiligten durchzusetzen. Dabei arbeitest du eng mit erfahrenen Fachpersonen zusammen und erhältst vertiefte Einblicke in die Fallführung sowie das Haftpflicht- und Sozialversicherungsrecht.\n\nDas erwartet dich\n\n• Du analysierst Unfall- und Unfallzusatzversicherungsfälle auf mögliches Regresspotenzial\n\n• Du prüfst haftpflichtrechtliche Fragestellungen im Rahmen des UVG-Regressabkommens und beurteilst die Erfolgsaussichten von Regressforderungen\n\n• Du führst Korrespondenz und Verhandlungen mit Versicherungsgesellschaften, Privatpersonen und weiteren Beteiligten\n\n• Du bearbeitest eigenständig Regressfälle, bis CHF 50'000 und setzt berechtigte Ansprüche durch\n\n• Du erhältst wertvolle Praxiserfahrung in den Bereichen Haftpflichtrecht, Sozialversicherungsrecht und Fallführung\n\nDas zeichnet dich aus\n\n• Laufendes Studium der Rechtswissenschaften (Bachelor oder Master), idealerweise ab dem 3. Semester\n\n• Interesse am Haftpflichtrecht und/oder Sozialversicherungsrecht\n\n• Analytisches Denkvermögen, eine schnelle Auffassungsgabe und Freude daran, komplexe Sachverhalte rechtlich zu beurteilen\n\n• Stilsichere schriftliche und mündliche Ausdrucksweise in Deutsch und Italienisch sowie idealerweise in einer weiteren Landessprache\n\n• Selbstständige, strukturierte Arbeitsweise sowie Eigeninitiative und Verantwortungsbewusstsein\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 40 - 60%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab sofort oder nach Vereinbarung\n\nReisetätigkeit: keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Silke, Talent Acquisition Consultant steht dir unter +41 44 628 20 59 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-      "descriptionByLocale": {
-        "it": "138919, 40 - 60%, Oerlikon, Zurigo, Hybrid\n\nVuoi mettere in pratica la teoria legale e affrontare entusiasmanti problemi di responsabilità? Vuoi trovare un ruolo nei tuoi studi, in cui si lavora indipendentemente su casi di re-gress e hanno una preziosa esperienza nel mondo assicurativo samel? Allora hai esattamente ragione con noi!\n\nA Zurigo avrete una visione pratica dell'assicurazione personale e del lavoro emozionante in Regress. Avrete compiti responsabili fin dall'inizio, vi porterete le vostre conoscenze e vi svilupperete professionalmente in un team esperto.\n\nIn questo ruolo, si rafforza la divisione aziendale della divisione sinistri nel settore delle prestazioni Assicurazione personale nel team di Rammarche a Zurigo Svizzera e dare un importante contributo al nostro successo congiunto.\n\nPer un progetto temporaneo, aiuterai il team a identificare il potenziale di re-gresso in caso di infortunio e infortunio supplementare assicurazione e far rispettare i diritti legittimi contro le compagnie di assicurazione, privati e altri soggetti interessati. Lavorerai a stretto contatto con esperti e acquisire approfondimenti sulla gestione dei casi, nonché responsabilità e diritto di sicurezza sociale.\n\nEcco cosa ti aspetta.\n\n- Analizza i casi di assicurazione infortuni e infortuni sul possibile re-gresso potenziale\n- Esaminate le questioni di responsabilità ai sensi dell'accordo UVG sui rimpianti e valutate le possibilità di successo dei requisiti di Regress\n- Conduci corrispondenza e negoziati con compagnie di assicurazione, privati e altri soggetti interessati\n- Lavorate indipendentemente Regressfallen, fino a CHF 50'000 e fate valere i diritti legittimi\n- Avrete una preziosa esperienza pratica nel campo della legislazione sulla responsabilità civile, della sicurezza sociale e della gestione dei casi\n\nE' questo che ti fa sentire bene\n\n- Studi di diritto attuale (Bachelor o Master), idealmente a partire dal terzo semestre\n- Interesse del diritto della responsabilità civile e/o della sicurezza sociale\n- Pensiero analitico, comprensione rapida e gioia nella valutazione legale di questioni complesse\n- Lingua elegante scritta e orale in tedesco e italiano, idealmente in un'altra lingua nazionale\n- Autolavoratori, metodi di lavoro strutturati, autoiniziativa e responsabilità\n\nBuono a sapersi\n\n- Tempo parziale o pieno: 40 - 60%\n- Luogo di lavoro: Oerlikon, Zurigo\n- Inizio dell'occupazione: d'ora in poi o su appuntamento\n- Attività di viaggio: nessuna\n- Lavori ibridi: fino al 40%\n\nTutto sulla tua domanda\n\nPuoi applicare direttamente online con noi in un primo passo. hai solo bisogno del tuo CV. Puoi trovare maggiori informazioni sul processo di applicazione qui.\n\nAbbiamo apprezzato un processo di applicazione efficiente e apprezzato. Il team di TantScif controlla personalmente la tua applicazione senza utilizzare l'intelligenza artificiale. Dal tuo primo incontro con il responsabile, riceverai sempre feedback individuali da noi. Siamo convinti che feedback significativi si basano su scambio personale.\n\nNon lavoriamo con agenzie di reclutamento per questa posizione. Le domande presentate non sollecitate non sono prese in considerazione né remunerate.\n\nHai qualche domanda?\n\nSiete invitati a contattare Silke, TotalSriving al +41 44 628 20 59.\n\nCurioso?\n\nLearn di più su Zurigo Svizzera come datore di lavoro.\n\nclicca qui\n\nZurigo Versicherungs-Gesellschaft AG, TantSriver Zurigo Svizzera",
-        "en": "138919, 40 - 60%, Oerlikon, Zurich, Hybrid\n\nDo you want to put legal theory into practice and deal with exciting liability issues? Do you want to find a role in your studies, in which you independently work on re-gress cases and have valuable experience in the insurance world sammel? Then you are exactly right with us!\n\nAt Zurich you will get a practical insight into personal insurance and the exciting work in the Regress. You will take on responsible tasks from the beginning, bring your knowledge and develop yourself professionally in an experienced team.\n\nIn this role, you strengthen the business division of the claims division in the area of benefits Personal insurance in the Regresse team at Zurich Switzerland and make an important contribution to our joint success.\n\nFor a temporary project, you will help the team to identify re-gress potential in case of accident and accident supplemental insurance and enforce legitimate claims against insurance companies, private individuals and other stakeholders. You will work closely with experienced specialists and gain deeper insights into case management as well as liability and social security law.\n\nThat's what awaits you\n\n- You analyze accident and accident insurance cases on possible re-gress potential\n- You examine questions of liability under the UVG Regres Agreement and assess the chances of success of Regress requirements\n- You conduct correspondence and negotiations with insurance companies, private individuals and other stakeholders\n- You work independently Regressfallen, up to CHF 50'000 and enforce legitimate claims\n- You will gain valuable practical experience in the fields of civil liability law, social security law and case management\n\nThat's what makes you feel good\n\n- Current law studies (Bachelor or Master's degree), ideally starting from the 3rd semester\n- Interest in civil liability law and/or social security law\n- Analytic thinking, a quick understanding and joy in legal assessment of complex issues\n- Stylish written and oral language in German and Italian, and ideally in another national language\n- Self-employed, structured working methods, self-initiative and responsibility\n\nGood to know\n\n- Part-time or full-time: 40 - 60%\n- Place of work: Oerlikon, Zurich\n- Start of employment: from now on or by appointment\n- Travel activity: none\n- Hybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly online with us in a first step – you only need your CV. You can find more information about the application process here.\n\nWe value an efficient and appreciative application process. The TalentScif team will personally check your application without using artificial intelligence. From your first meeting with the responsible manager, you will always receive individual feedback from us. We are convinced that meaningful feedback is based on personal exchange.\n\nWe do not work with recruitment agencies for this position. Applications submitted unsolicited are neither taken into account nor remunerated.\n\nDo you have any questions?\n\nYou are welcome to contact Silke, TalentSriving at +41 44 628 20 59.\n\nCurious?\n\nLearn more about Zurich Switzerland as an employer.\n\nclick here\n\nZurich Versicherungs-Gesellschaft AG, TalentSriver Zurich Switzerland",
-        "de": "138919 | 40 - 60% | Oerlikon, Zürich | Hybrid\n\nMöchtest du juristische Theorie in die Praxis umsetzen und dich mit spannenden haftpflichtrechtlichen Fragestellungen befassen? Suchst du neben deinem Studium eine Rolle, in der du eigenständig Regressfälle bearbeitest und wertvolle Erfahrung in der Versicherungswelt sammelst? Dann bist du bei uns genau richtig!\n\nBei Zurich erhältst du einen praxisnahen Einblick in die Personenversicherung und die spannende Arbeit im Regress. Du übernimmst von Beginn an verantwortungsvolle Aufgaben, bringst dein Wissen ein und entwickelst dich fachlich in einem erfahrenen Team weiter.\n\nIn dieser Rolle verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Bereich Leistungen Personenversicherung im Team Regresse und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg.\n\nFür ein befristetes Projekt unterstützt du das Team dabei, Regresspotenzial in Fällen der Unfall- und Unfallzusatzversicherung zu erkennen sowie berechtigte Ansprüche gegenüber Versicherungen, Privatpersonen und weiteren Beteiligten durchzusetzen. Dabei arbeitest du eng mit erfahrenen Fachpersonen zusammen und erhältst vertiefte Einblicke in die Fallführung sowie das Haftpflicht- und Sozialversicherungsrecht.\n\nDas erwartet dich\n\n• Du analysierst Unfall- und Unfallzusatzversicherungsfälle auf mögliches Regresspotenzial\n\n• Du prüfst haftpflichtrechtliche Fragestellungen im Rahmen des UVG-Regressabkommens und beurteilst die Erfolgsaussichten von Regressforderungen\n\n• Du führst Korrespondenz und Verhandlungen mit Versicherungsgesellschaften, Privatpersonen und weiteren Beteiligten\n\n• Du bearbeitest eigenständig Regressfälle, bis CHF 50'000 und setzt berechtigte Ansprüche durch\n\n• Du erhältst wertvolle Praxiserfahrung in den Bereichen Haftpflichtrecht, Sozialversicherungsrecht und Fallführung\n\nDas zeichnet dich aus\n\n• Laufendes Studium der Rechtswissenschaften (Bachelor oder Master), idealerweise ab dem 3. Semester\n\n• Interesse am Haftpflichtrecht und/oder Sozialversicherungsrecht\n\n• Analytisches Denkvermögen, eine schnelle Auffassungsgabe und Freude daran, komplexe Sachverhalte rechtlich zu beurteilen\n\n• Stilsichere schriftliche und mündliche Ausdrucksweise in Deutsch und Italienisch sowie idealerweise in einer weiteren Landessprache\n\n• Selbstständige, strukturierte Arbeitsweise sowie Eigeninitiative und Verantwortungsbewusstsein\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 40 - 60%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: ab sofort oder nach Vereinbarung\n\nReisetätigkeit: keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten Kennenlerngespräch mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Silke, Talent Acquisition Consultant steht dir unter +41 44 628 20 59 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-        "fr": "138919, 40 - 60%, Oerlikon, Zurich, Hybride\n\nVoulez-vous mettre la théorie juridique en pratique et traiter avec des questions de responsabilité passionnantes? Voulez-vous trouver un rôle dans vos études, dans lequel vous travaillez indépendamment sur des cas de régression et avez une expérience précieuse dans le monde de l'assurance samel? Alors vous avez exactement raison avec nous!\n\nA Zurich, vous aurez une idée pratique de l'assurance personnelle et du travail passionnant dans la Régression. Vous assumerez des tâches responsables dès le début, apporterez vos connaissances et vous développerez professionnellement dans une équipe expérimentée.\n\nDans ce rôle, vous renforcez la division des affaires de la division des réclamations dans le domaine des prestations Assurances personnelles dans l'équipe de la Regresse à Zurich Suisse et contribuez de façon importante à notre réussite commune.\n\nPour un projet temporaire, vous aiderez l'équipe à identifier les possibilités de régression en cas d'assurance complémentaire et d'accident et à faire valoir les créances légitimes contre les compagnies d'assurance, les particuliers et d'autres parties prenantes.\n\nC'est ce qui vous attend.\n\n- Vous analysez les cas d'accident et d'assurance accident sur les possibilités de régression\n- Vous examinez les questions de responsabilité en vertu de l'accord UVG Regres et évaluez les chances de réussite des exigences de régression\n- Vous effectuez de la correspondance et des négociations avec les compagnies d'assurance, les particuliers et d'autres parties prenantes\n- Vous travaillez indépendamment Regressfallen, jusqu'à CHF 50'000 et vous faites valoir des créances légitimes\n- Vous acquerrez une expérience pratique précieuse dans les domaines du droit de la responsabilité civile, du droit de la sécurité sociale et de la gestion des affaires.\n\nC'est ce qui te fait te sentir bien.\n\n- Études de droit en cours (Bachelor ou Master), idéalement à partir du 3ème semestre\n- Intérêts en matière de droit de la responsabilité civile et/ou de droit de la sécurité sociale\n- Pensée analytique, compréhension rapide et joie dans l'évaluation juridique des questions complexes\n- Élégant langage écrit et oral en allemand et en italien, et idéalement dans une autre langue nationale\n- Indépendants, méthodes de travail structurées, initiative et responsabilité\n\nBon à savoir\n\n- Temps partiel ou temps plein: 40 - 60%\n- Lieu de travail: Oerlikon, Zurich\n- Début de l'emploi: désormais sur rendez-vous ou sur rendez-vous\n- Activité de voyage: aucune\n- Travail hybride: jusqu'à 40%\n\nTout sur votre demande\n\nVous pouvez postuler directement en ligne avec nous dans un premier temps – vous n'avez besoin que de votre CV. Vous pouvez trouver plus d'informations sur le processus de candidature ici.\n\nNous apprécions un processus de demande efficace et appréciant. L'équipe TalentScif vérifiera personnellement votre demande sans utiliser l'intelligence artificielle. Dès votre première rencontre avec le gestionnaire responsable, vous recevrez toujours des commentaires individuels de notre part. Nous sommes convaincus que des commentaires significatifs sont basés sur des échanges personnels.\n\nNous ne travaillons pas avec les agences de recrutement pour ce poste. Les candidatures soumises sans demande ne sont ni prises en compte ni rémunérées.\n\nAvez-vous des questions?\n\nVous êtes invités à contacter Silke, TalentSriving au +41 44 628 20 59.\n\nCurieux?\n\nEn savoir plus sur Zurich Suisse en tant qu'employeur.\n\ncliquez ici\n\nZurich Versicherungs-Gesellschaft AG, TalentSriver Zurich Suisse"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Regressteam-Personenversicherung-DE&IT-%28mwd%29/1379898957/",
-      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Regressteam-Personenversicherung-DE&IT-%28mwd%29/1379898957/",
-      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:05:41.794Z",
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "admin",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Insurance",
-      "currency": "CHF",
-      "featured": false,
-      "requirements": [],
-      "requirementsByLocale": {},
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-sede-ticino"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "werkstudent-regressteam-personenversicherung-de-it-m-w-d-zurich-insurance-sede-ticino"
-        ]
-      },
-      "slugDisambiguator": "1379898957",
-      "firstSeenAt": "2026-12-18T02:24:23.883Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T23:05:41.794Z",
-      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T12:06:53.043Z"
+      "crawlerMissAt": "2026-12-23T13:42:40.447Z"
     },
     {
       "id": "zurich-insurance-sede-ticino-1379628357",
@@ -787,7 +710,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-MF-Auslandschaden-%28mwd%29/1379628357/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-09",
       "postedDate": "2026-12-09",
       "postingDateSource": "reported",
@@ -831,7 +754,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T23:25:16.748Z",
+      "validThrough": "2027-03-09T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,93 +843,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-22T23:25:24.623Z"
-    },
-    {
-      "id": "zurich-insurance-sede-ticino-1379459857",
-      "slug": "gestione-del-gruppo-servizio-clienti-incidente-servizi-di-assicurazione-personale-m-f-d-zurich-insurance-1379459857",
-      "slugByLocale": {
-        "it": "gestione-del-gruppo-servizio-clienti-incidente-servizi-di-assicurazione-personale-m-f-d-zurich-insurance-1379459857",
-        "en": "group-management-customer-team-accident-personal-insurance-services-m-f-d-zurich-insurance-zurich-1379459857",
-        "de": "gruppenleitung-kundenteam-unfall-leistungen-personenversicherungen-m-w-d-zurich-insurance",
-        "fr": "gestion-de-groupe-equipe-client-accident-services-d-assurances-personnelles-h-f-d-zurich-insurance-zurich-1379459857"
-      },
-      "company": "Zurich Insurance",
-      "companyKey": "zurich-insurance-sede-ticino",
-      "companyDomain": "zurich.ch",
-      "title": "Gruppenleitung Kundenteam Unfall - Leistungen Personenversicherungen (m/w/d)",
-      "titleByLocale": {
-        "it": "Gestione del gruppo Servizio clienti Incidente - Servizi di assicurazione personale (m/f/d)",
-        "en": "Group management Customer team Accident - Personal insurance services (m/f/d)",
-        "de": "Gruppenleitung Kundenteam Unfall - Leistungen Personenversicherungen (m/w/d)",
-        "fr": "Gestion de groupe Équipe client Accident - Services d'assurances personnelles (h/f/d)"
-      },
-      "description": "138483 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMotiviert dich der Gedanke, ein Kundenteam im Bereich Unfall zu führen, Orientierung zu geben und gemeinsam mit deinen Mitarbeitenden eine professionelle Schadenbearbeitung sicherzustellen? Begeistert dich ein dynamisches Umfeld, in dem du Prioritäten setzt, Menschen weiterentwickelst und Veränderungen aktiv mitgestaltest?\n\nAls Gruppenleitung Kundenteam Unfall verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Bereich Leistungen Personenversicherungen und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg. Du führst ein Team von rund 15 Schadenspezialistinnen und Schadenspezialisten im Bereich UVG/UVGZ und förderst deine Mitarbeitenden fachlich und persönlich. Gemeinsam mit den Fachverantwortlichen und dem Führungsteam der Region Deutschschweiz entwickelst du die Zusammenarbeit und Arbeitsweise weiter und stellst eine kundenorientierte und effiziente Leistungserbringung sicher.\n\nDas erwartet dich\n\n• Du führst ein Team von rund 15 Schadenspezialistinnen und Schadenspezialisten im Bereich UVG/UVGZ und förderst deren fachliche und persönliche Entwicklung.\n\n• Du verantwortest den Personalprozess von der Rekrutierung und dem Onboarding bis zu Beurteilungs- und Entwicklungsgesprächen.\n\n• Du arbeitest eng mit den Fachverantwortlichen deines Teams und dem Führungsteam der Region Deutschschweiz zusammen.\n\n• Du pflegst den Austausch mit internen und externen Partnerinnen und Partnern und entwickelst gemeinsam passende Lösungen für unsere Kundinnen und Kunden.\n\n• Du entwickelst deinen Bereich kontinuierlich weiter und gestaltest Veränderungen und Innovationen aktiv mit.\n\nDas zeichnet dich aus\n\n• Mehrjährige Berufserfahrung in der Versicherungsbranche und fundierte Erfahrung in der Schadenabwicklung im Bereich Unfall.\n\n• Erfahrung in der Führung und Entwicklung von Mitarbeitenden oder nachweisbare Erfahrung in einer vergleichbaren fachlichen Führungsrolle.\n\n• Verständnis für technische und digitale Weiterentwicklungen sowie ein sicherer Umgang mit IT-Themen.\n\n• Ausgeprägte Kunden- und Serviceorientierung sowie klare und wertschätzende Kommunikation.\n\n• Strukturierte, selbstständige und lösungsorientierte Arbeitsweise mit der Fähigkeit, auch in anspruchsvollen Situationen Prioritäten zu setzen.\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten persönlichen Kennenlernen mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-      "descriptionByLocale": {
-        "it": "138483 | 100 | Oerlikon, Zurich | Hybrid\n\nSei motivato dall'idea di guidare un team di clienti nel settore degli incidenti, dando orientamento e assicurando l'elaborazione di reclami professionali insieme ai tuoi dipendenti? Sei entusiasta di un ambiente dinamico in cui hai impostato le priorità, sviluppare le persone e modellare attivamente il cambiamento?\n\nIn qualità di Customer Team Accident di Gestione del Gruppo, fortifica l’unità business di Zurigo in Svizzera nell’ambito dei servizi di assicurazione personale e contribuisce in modo significativo al nostro successo congiunto. Conduci un team di circa 15 specialisti dei danni nella zona di UVG/UVGZ e supporta i tuoi dipendenti professionalmente e personalmente. Insieme agli specialisti e al team di gestione della Svizzera tedesca, continuerete a sviluppare metodi di cooperazione e di lavoro e a garantire un servizio efficiente e orientato al cliente.\n\nQuesto è ciò che vi aspetta\n\n• Conduci un team di circa 15 specialisti dei danni nel campo di UVG/UVGZ e promuovi il loro sviluppo professionale e personale.\n\n• Sei responsabile del processo del personale dal reclutamento e dall'imbarco alle discussioni di valutazione e sviluppo.\n\n• Lavorate a stretto contatto con gli specialisti del vostro team e con il team di gestione della Svizzera tedesca.\n\n• Si manterrà uno scambio con partner interni ed esterni e svilupperà congiuntamente soluzioni adatte ai nostri clienti.\n\n• Sviluppi continuamente la tua area e modella attivamente i cambiamenti e le innovazioni.\n\nQuesto ti fa a pezzi\n\n• Diversi anni di esperienza professionale nel settore assicurativo e esperienza approfondita nella gestione dei crediti nel settore degli infortuni.\n\n• Esperienza nella gestione e nello sviluppo dei dipendenti o esperienza dimostrabile in un ruolo di leadership professionale paragonabile.\n\n• Una comprensione degli sviluppi tecnici e digitali e una gestione sicura degli argomenti IT.\n\n• Forte orientamento al cliente e al servizio, nonché comunicazione chiara e apprezzata.\n\n• Metodo di lavoro strutturato, indipendente e orientato alla soluzione con la capacità di fissare priorità anche in situazioni difficili.\n\nBuono a sapersi\n\nTempo parziale o a tempo pieno: 80 - 100%\n\nLuogo di lavoro: Oerlikon, Zurigo\n\nApertura del lavoro: d'accordo\n\nAttività di viaggio: Nessuno\n\nLavoro ibrido: fino al 40%\n\nTutto sulla tua applicazione\n\nÈ possibile applicare direttamente a noi online in un primo passo – hai solo bisogno del tuo CV. Ulteriori informazioni sul processo di applicazione possono essere trovate qui.\n\nNoi attribuiamo importanza ad un processo di applicazione efficiente e apprezzabile. Il Talent Acquisition Team esaminerà personalmente la tua applicazione senza utilizzare l'intelligenza artificiale. Dal tuo primo incontro personale con il responsabile, riceverai sempre un feedback individuale da parte nostra. Perché siamo convinti: un feedback significativo si basa sullo scambio personale.\n\nPer questa posizione, non lavoriamo con agenzie di reclutamento. Le domande non richieste non sono considerate o remunerate.\n\nHai delle domande? Bernd, Senior Talent Acquisizione Consulente è a vostra disposizione su +41 44 628 42 14.\n\nSei diventato curioso?\n\nScopri di più su Zurigo Svizzera come datore di lavoro.\n\nClicca qui\n\nZurich Insurance Company AG | Talent Acquisizione Zurigo Svizzera",
-        "en": "138483 | 100 | Oerlikon, Zurich | Hybrid\n\nAre you motivated by the idea of leading a customer team in the area of accidents, giving orientation and ensuring professional claims processing together with your employees? Are you excited about a dynamic environment in which you set priorities, develop people and actively shape change?\n\nAs Group Management Customer Team Accident, you strengthen Zurich Switzerland’s Claims business unit in the area of personal insurance services and make an important contribution to our joint success. You lead a team of around 15 damage specialists in the area of UVG/UVGZ and support your employees professionally and personally. Together with the specialists and the management team of the German-speaking Switzerland region, you will continue to develop cooperation and working methods and ensure customer-oriented and efficient service provision.\n\nThis is what awaits you\n\n• You lead a team of around 15 damage specialists in the field of UVG/UVGZ and promote their professional and personal development.\n\n• You are responsible for the personnel process from recruitment and onboarding to assessment and development discussions.\n\n• You work closely with the specialists of your team and the management team of the German-speaking Switzerland region.\n\n• You will maintain an exchange with internal and external partners and jointly develop suitable solutions for our customers.\n\n• You continuously develop your area and actively shape changes and innovations.\n\nThis sets you apart\n\n• Several years of professional experience in the insurance industry and in-depth experience in claims handling in the area of accidents.\n\n• Experience in the management and development of employees or demonstrable experience in a comparable professional leadership role.\n\n• An understanding of technical and digital developments as well as a secure handling of IT topics.\n\n• Strong customer and service orientation as well as clear and appreciative communication.\n\n• Structured, independent and solution-oriented working method with the ability to set priorities even in demanding situations.\n\nGood to know\n\nPart-time or full-time: 80 - 100%\n\nPlace of work: Oerlikon, Zurich\n\nJob opening: by agreement\n\nTravel activity: None\n\nHybrid work: up to 40%\n\nEverything about your application\n\nYou can apply directly to us online in a first step – you only need your CV. More information about the application process can be found here.\n\nWe attach importance to an efficient and appreciative application process. The Talent Acquisition Team will personally review your application without using artificial intelligence. From your first personal meeting with the responsible manager, you will always receive individual feedback from us. Because we are convinced: meaningful feedback is based on personal exchange.\n\nFor this position, we do not work with recruitment agencies. Unsolicited applications shall not be considered or remunerated.\n\nDo you have any questions? Bernd, Senior Talent Acquisition Consultant is at your disposal on +41 44 628 42 14.\n\nHave you become curious?\n\nLearn more about Zurich Switzerland as an employer.\n\nClick here\n\nZurich Insurance Company AG | Talent Acquisition Zurich Switzerland",
-        "de": "138483 | 80 - 100% | Oerlikon, Zürich | Hybrid\n\nMotiviert dich der Gedanke, ein Kundenteam im Bereich Unfall zu führen, Orientierung zu geben und gemeinsam mit deinen Mitarbeitenden eine professionelle Schadenbearbeitung sicherzustellen? Begeistert dich ein dynamisches Umfeld, in dem du Prioritäten setzt, Menschen weiterentwickelst und Veränderungen aktiv mitgestaltest?\n\nAls Gruppenleitung Kundenteam Unfall verstärkst du bei Zurich Schweiz den Geschäftsbereich Claims im Bereich Leistungen Personenversicherungen und leistest einen wichtigen Beitrag zu unserem gemeinsamen Erfolg. Du führst ein Team von rund 15 Schadenspezialistinnen und Schadenspezialisten im Bereich UVG/UVGZ und förderst deine Mitarbeitenden fachlich und persönlich. Gemeinsam mit den Fachverantwortlichen und dem Führungsteam der Region Deutschschweiz entwickelst du die Zusammenarbeit und Arbeitsweise weiter und stellst eine kundenorientierte und effiziente Leistungserbringung sicher.\n\nDas erwartet dich\n\n• Du führst ein Team von rund 15 Schadenspezialistinnen und Schadenspezialisten im Bereich UVG/UVGZ und förderst deren fachliche und persönliche Entwicklung.\n\n• Du verantwortest den Personalprozess von der Rekrutierung und dem Onboarding bis zu Beurteilungs- und Entwicklungsgesprächen.\n\n• Du arbeitest eng mit den Fachverantwortlichen deines Teams und dem Führungsteam der Region Deutschschweiz zusammen.\n\n• Du pflegst den Austausch mit internen und externen Partnerinnen und Partnern und entwickelst gemeinsam passende Lösungen für unsere Kundinnen und Kunden.\n\n• Du entwickelst deinen Bereich kontinuierlich weiter und gestaltest Veränderungen und Innovationen aktiv mit.\n\nDas zeichnet dich aus\n\n• Mehrjährige Berufserfahrung in der Versicherungsbranche und fundierte Erfahrung in der Schadenabwicklung im Bereich Unfall.\n\n• Erfahrung in der Führung und Entwicklung von Mitarbeitenden oder nachweisbare Erfahrung in einer vergleichbaren fachlichen Führungsrolle.\n\n• Verständnis für technische und digitale Weiterentwicklungen sowie ein sicherer Umgang mit IT-Themen.\n\n• Ausgeprägte Kunden- und Serviceorientierung sowie klare und wertschätzende Kommunikation.\n\n• Strukturierte, selbstständige und lösungsorientierte Arbeitsweise mit der Fähigkeit, auch in anspruchsvollen Situationen Prioritäten zu setzen.\n\nGut zu wissen\n\nTeilzeit oder Vollzeit: 80 - 100%\n\nArbeitsort: Oerlikon, Zürich\n\nStellenantritt: nach Vereinbarung\n\nReisetätigkeit: Keine\n\nHybrides Arbeiten: bis zu 40%\n\nAlles rund um deine Bewerbung\n\nDu kannst dich in einem ersten Schritt direkt online bei uns bewerben – dafür benötigst du nur deinen Lebenslauf. Weitere Informationen zum Bewerbungsprozess findest du hier .\n\nWir legen Wert auf einen effizienten und wertschätzenden Bewerbungsprozess. Das Talent Acquisition Team prüft deine Bewerbung persönlich, ohne Einsatz künstlicher Intelligenz. Ab deinem ersten persönlichen Kennenlernen mit der zuständigen Führungskraft erhältst du von uns immer eine individuelle Rückmeldung. Denn wir sind überzeugt: Aussagekräftiges Feedback basiert auf dem persönlichen Austausch.\n\nFür diese Position arbeiten wir nicht mit Personalvermittlungen zusammen. Unaufgefordert eingereichte Bewerbungen werden weder berücksichtigt noch vergütet.\n\nHast du noch Fragen? Bernd, Senior Talent Acquisition Consultant steht dir unter +41 44 628 42 14 gerne zur Verfügung.\n\nNeugierig geworden?\n\nErfahre mehr über Zurich Schweiz als Arbeitgeberin.\n\nklicke hier\n\nZurich Versicherungs-Gesellschaft AG | Talent Acquisition Zurich Schweiz",
-        "fr": "Oerlikon, Zurich\n\nÊtes-vous motivé par l'idée de diriger une équipe de clients dans le domaine des accidents, en donnant une orientation et en assurant le traitement professionnel des réclamations avec vos employés? Êtes-vous excité par un environnement dynamique dans lequel vous fixez des priorités, développez des gens et façonnez activement le changement?\n\nEn tant que Group Management Customer Team Accident, vous renforcez l'unité d'affaires des sinistres de Zurich Suisse dans le domaine des services d'assurance personnelle et contribuez grandement à notre réussite commune. Vous dirigez une équipe d'environ 15 spécialistes des dommages dans le domaine des UVG/UVGZ et soutenez vos employés professionnellement et personnellement. En collaboration avec les spécialistes et l'équipe de direction de la Suisse germanophone, vous continuerez à développer la coopération et les méthodes de travail et assurer une prestation de service efficace et orientée vers le client.\n\nC'est ce qui vous attend.\n\n• Vous dirigez une équipe d'environ 15 spécialistes des dommages dans le domaine des UVG/UVGZ et favorisez leur développement professionnel et personnel.\n\n• Vous êtes responsable du processus du personnel, du recrutement et de l'embarquement aux discussions sur l'évaluation et le développement.\n\n• Vous travaillez en étroite collaboration avec les spécialistes de votre équipe et l'équipe de direction de la Suisse alémanique.\n\n• Vous maintiendrez un échange avec des partenaires internes et externes et développerez conjointement des solutions adaptées pour nos clients.\n\n• Vous développez continuellement votre domaine et façonnez activement les changements et les innovations.\n\nCela vous distingue\n\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance et une expérience approfondie dans le traitement des réclamations dans le domaine des accidents.\n\n• Expérience dans la gestion et le perfectionnement des employés ou expérience démontrable dans un rôle de leadership professionnel comparable.\n\n• Une compréhension des développements techniques et numériques ainsi qu'un traitement sécurisé des sujets informatiques.\n\n• Une forte orientation client et service ainsi qu'une communication claire et appréciée.\n\n• Méthode de travail structurée, indépendante et orientée vers la solution, capable de fixer des priorités même dans des situations exigeantes.\n\nBon à savoir\n\nTemps partiel ou temps plein: 80 - 100%\n\nLieu de travail: Oerlikon, Zurich\n\nOuverture d'emploi: par accord\n\nActivité de voyage : Néant\n\nTravail hybride: jusqu'à 40%\n\nTout sur votre application\n\nVous pouvez vous adresser directement à nous en ligne dans un premier temps – vous n'avez besoin que de votre CV. Vous trouverez plus d'informations sur le processus de demande ici.\n\nNous attachons de l'importance à un processus de demande efficace et apprécié. L'équipe d'acquisition de talents examinera personnellement votre demande sans utiliser l'intelligence artificielle. Dès votre première rencontre personnelle avec le gestionnaire responsable, vous recevrez toujours des commentaires individuels de notre part. Parce que nous sommes convaincus : une rétroaction significative est basée sur un échange personnel.\n\nPour ce poste, nous ne travaillons pas avec les agences de recrutement. Les demandes non sollicitées ne sont ni examinées ni rémunérées.\n\nVous avez des questions ? Bernd, Senior Talent Acquisition Consultant est à votre disposition au +41 44 628 42 14.\n\nTu es devenu curieux ?\n\nEn savoir plus sur Zurich Suisse en tant qu'employeur.\n\nCliquez ici\n\nZurich Insurance Company AG... . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.careers.zurich.com/job/Z%C3%BCrich-Gruppenleitung-Kundenteam-Unfall-Leistungen-Personenversicherungen-%28mwd%29/1379459857/",
-      "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Gruppenleitung-Kundenteam-Unfall-Leistungen-Personenversicherungen-%28mwd%29/1379459857/",
-      "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:05:41.794Z",
-      "datePosted": "2026-12-07",
-      "postedDate": "2026-12-07",
-      "postingDateSource": "reported",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "admin",
-      "contract": "internship",
-      "employmentType": "INTERN",
-      "experienceLevel": "mid",
-      "sector": "Insurance",
-      "currency": "CHF",
-      "featured": false,
-      "requirements": [],
-      "requirementsByLocale": {},
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "gruppenleitung-kundenteam-unfall-leistungen-personenversicherungen-m-w-d-zurich-insurance"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gruppenleitung-kundenteam-unfall-leistungen-personenversicherungen-m-w-d-zurich-insurance"
-        ],
-        "en": [
-          "gruppenleitung-kundenteam-unfall-leistungen-personenversicherungen-m-w-d-zurich-insurance"
-        ],
-        "fr": [
-          "gruppenleitung-kundenteam-unfall-leistungen-personenversicherungen-m-w-d-zurich-insurance"
-        ]
-      },
-      "slugDisambiguator": "1379459857",
-      "firstSeenAt": "2026-12-07T21:35:56.832Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:05:41.794Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T12:06:53.043Z"
     },
     {
       "id": "zurich-insurance-sede-ticino-1379320157",
@@ -1127,7 +963,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Schadenspezialist-Sach-und-Haft-%28mwd%29/1379041557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-02",
       "postedDate": "2026-12-02",
       "postingDateSource": "reported",
@@ -1171,7 +1007,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:25:16.748Z",
+      "validThrough": "2027-03-02T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1206,7 +1042,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Junior-Regressspezialist-DEIT-%28mwd%29/1378804057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-30",
       "postedDate": "2026-11-30",
       "postingDateSource": "reported",
@@ -1250,7 +1086,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:25:16.748Z",
+      "validThrough": "2027-02-28T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1121,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Sachbearbeiter-Schaden-Assistance-%28mwd%29/1378497257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-25",
       "postedDate": "2026-11-25",
       "postingDateSource": "reported",
@@ -1329,7 +1165,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:25:16.748Z",
+      "validThrough": "2027-02-23T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1364,7 +1200,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-BVG-Sachbearbeiter-Versichertenverwaltung-%28mwd%29/1375453757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-19",
       "postedDate": "2026-11-19",
       "postingDateSource": "reported",
@@ -1408,7 +1244,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1443,7 +1279,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Treasurer-EME-and-Life-%28100%29/1377395657/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-12",
       "postedDate": "2026-11-12",
       "postingDateSource": "reported",
@@ -1493,7 +1329,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:25:16.748Z",
+      "validThrough": "2027-02-10T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1364,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-KTG-%28mwd%29/1377269857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-11",
       "postedDate": "2026-11-11",
       "postingDateSource": "reported",
@@ -1586,7 +1422,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:25:16.748Z",
+      "validThrough": "2027-02-09T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1621,7 +1457,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-Kundenteam-UVG-%28mwd%29/1376454257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1671,7 +1507,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:25:16.748Z",
+      "validThrough": "2027-01-31T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1706,7 +1542,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Werkstudent-Schaden-SOS-&-Assistance-%28mwd%29%2C-befristet-f%C3%BCr-mind_-1-Jahr/1376447957/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-02",
       "postedDate": "2026-11-02",
       "postingDateSource": "reported",
@@ -1758,7 +1594,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:25:16.748Z",
+      "validThrough": "2027-01-31T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1879,7 +1715,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Kriens-Spezialist-Kundenteam-KTG-%28mwd%29/826021702/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-11-01",
       "postedDate": "2026-11-01",
       "postingDateSource": "reported",
@@ -1934,7 +1770,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:25:16.748Z",
+      "validThrough": "2027-01-30T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1969,7 +1805,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Versicherungsexperte-KMU-%28mwd%29-80-100/1375790557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-10-26",
       "postedDate": "2026-10-26",
       "postingDateSource": "reported",
@@ -2021,7 +1857,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:25:16.748Z",
+      "validThrough": "2027-01-24T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2056,7 +1892,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-VIP-Kundenbetreuer-im-Direct-Sales-DEFR-%28mwd%29/1374699257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-10-13",
       "postedDate": "2026-10-13",
       "postingDateSource": "reported",
@@ -2102,7 +1938,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2137,7 +1973,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Spezialist-SOS-First-Level-IT-FR-%28mwd%29/1374166557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-10-07",
       "postedDate": "2026-10-07",
       "postingDateSource": "reported",
@@ -2189,7 +2025,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2399,7 +2235,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Organisations-und-Sprachtalent-im-Schaden-SOS-247-%28mwd%29/1373613557/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-09-30",
       "postedDate": "2026-09-30",
       "postingDateSource": "reported",
@@ -2446,7 +2282,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2481,7 +2317,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Senior-Property-&-Casualty-Risk-Manager-80-100/1373463257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-09-29",
       "postedDate": "2026-09-29",
       "postingDateSource": "reported",
@@ -2524,7 +2360,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2639,7 +2475,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-maladie-%28hfd%29-80-100/1362611857/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-09-27",
       "postedDate": "2026-09-27",
       "postingDateSource": "reported",
@@ -2704,7 +2540,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2739,7 +2575,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Lead-Data-Solutions-Engineer-Einzelleben-%28mwd%29/1362412057/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-09-25",
       "postedDate": "2026-09-25",
       "postingDateSource": "reported",
@@ -2798,7 +2634,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2833,7 +2669,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Crissier-Gestionnaire-de-sinistres-accidents-%28hfd%29/1372924257/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-09-23",
       "postedDate": "2026-09-23",
       "postingDateSource": "reported",
@@ -2881,17 +2717,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:25:16.748Z",
+      "validThrough": "2027-01-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "zurich-insurance-sede-ticino-1380794757",
-      "slug": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
       "slugByLocale": {
+        "it": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
+        "en": "business-innovation-manager-m-f-d-zurich-insurance-zurich-1380794757",
         "de": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "business-innovation-manager-h-f-d-zurich-insurance-zurich-1380794757"
       },
       "slugDisambiguator": "1380794757",
       "company": "Zurich Insurance",
@@ -2917,7 +2753,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Business-Innovation-Manager-%28mwd%29/1380794757/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -2935,9 +2771,7 @@
       "currency": "CHF",
       "featured": false,
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 189000,
       "salaryMax": 331500,
       "salarySource": "estimated",
@@ -2952,18 +2786,32 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:25:16.748Z",
+      "validThrough": "2027-03-22T13:42:33.518Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:25:16.748Z"
+      "firstSeenAt": "2026-12-22T23:25:16.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "business-innovation-manager-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ]
     },
     {
       "id": "zurich-insurance-sede-ticino-1380796457",
-      "slug": "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "contact-center-solution-specialista-m-w-d-zurich-insurance-zurich-1380796457",
       "slugByLocale": {
+        "it": "contact-center-solution-specialista-m-w-d-zurich-insurance-zurich-1380796457",
+        "en": "quality-assurance-specialist-m-f-d-zurich-insurance-zurich-1380796457",
         "de": "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "contact-center-solution-specialiste-m-w-d-zurich-insurance-zurich-1380796457"
       },
       "slugDisambiguator": "1380796457",
       "company": "Zurich Insurance",
@@ -2989,7 +2837,7 @@
       "applyUrl": "https://www.careers.zurich.com/job/Z%C3%BCrich-Contact-Center-Solution-Specialist-%28mwd%29/1380796457/",
       "source": "Zurich Insurance Switzerland Dedicated Parser (SuccessFactors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:25:16.748Z",
+      "crawledAt": "2026-12-23T13:42:33.518Z",
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
@@ -3007,9 +2855,8 @@
       "currency": "CHF",
       "featured": false,
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -3024,9 +2871,23 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T23:25:16.748Z",
+      "validThrough": "2027-02-05T13:42:33.518Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:25:16.748Z"
+      "firstSeenAt": "2026-12-22T23:25:16.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "contact-center-solution-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "key": "bucher-suter",
   "label": "Bucher + Suter AG",
-  "generatedAt": "2026-12-22T22:52:24.667Z",
+  "generatedAt": "2026-12-23T13:16:20.791Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 81278,
-  "avgDurationMs": 81278,
+  "unchangedCount": 1,
+  "durationMs": 10286,
+  "avgDurationMs": 10286,
   "durationHistory": [
-    81278
+    10286
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "bucher-suter-2111639ee794",
       "slug": "senior-ai-solutions-consultant-bucher-suter-bern",
@@ -37,7 +39,7 @@
       "url": "https://www.bucher-suter.com/jobs/ai-solutions-consultant/",
       "source": "Bucher + Suter AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:51:04.691Z",
+      "crawledAt": "2026-12-23T13:16:10.993Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:51:04.691Z",
+      "validThrough": "2027-03-22T13:16:10.993Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -71,7 +73,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

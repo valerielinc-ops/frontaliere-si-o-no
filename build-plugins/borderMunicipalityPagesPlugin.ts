@@ -14,6 +14,7 @@ import { attestedWaitMinutes } from '../functions/src/borderWaitQuality.js';
 import fs from 'node:fs';
 import { irpefDisplayText, irpefDisplayTitle, leviesIrpefAddizionale } from '../services/irpefAddizionaleRegime';
 import { rentCaptionSuffix } from '../services/avgRentEstimate';
+import { typicalWaitLabel, waitBandMidpoint } from '../services/borderWaitBand';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
@@ -157,10 +158,10 @@ const BUTTON_LABELS = {
 } satisfies Record<string, Record<Locale, string>>;
 
 const WAIT_SOURCE_FALLBACK: Record<Locale, string> = {
-  it: 'dataset interno / storico dogane',
-  en: 'internal dataset / border history',
-  de: 'interner Datensatz / Grenzhistorie',
-  fr: 'jeu interne / historique des frontières',
+  it: 'nessuna misura recente',
+  en: 'no recent measurement',
+  de: 'keine aktuelle Messung',
+  fr: 'aucune mesure récente',
 };
 
 /**
@@ -249,6 +250,8 @@ interface Copy {
   liveRegion: string;
   hydratedBadge: string;
   simulatorSummary: (crossing: string, destination: string, minutes: string, wait: string) => string;
+  /** The summary while the crossing has no current reading: no total can be given. */
+  simulatorUnmeasured: (crossing: string, destination: string) => string;
   compareTitle: string;
   /** Column headers and prose labels of the nearest-comune comparison block. */
   colAddizionale: string;
@@ -324,6 +327,7 @@ const COPY = {
     liveRegion: 'Stima aggiornata',
     hydratedBadge: 'interattivo',
     simulatorSummary: (crossing: string, destination: string, minutes: string, wait: string) => `Verso ${destination} conviene ${crossing}: circa ${minutes} includendo ${wait} di attesa.`,
+    simulatorUnmeasured: (crossing: string, destination: string) => `Verso ${destination} il valico più vicino è ${crossing}, ma ora la sua attesa non è misurata: il tempo totale non è disponibile.`,
     compareTitle: 'Azioni utili da fare ora',
     colAddizionale: 'Addizionale comunale',
     colRent: 'Affitto bilocale',
@@ -392,6 +396,7 @@ const COPY = {
     liveRegion: 'Estimate updated',
     hydratedBadge: 'interactive',
     simulatorSummary: (crossing: string, destination: string, minutes: string, wait: string) => `Toward ${destination}, ${crossing} is the better option: about ${minutes} including ${wait} wait.`,
+    simulatorUnmeasured: (crossing: string, destination: string) => `Toward ${destination}, the nearest crossing is ${crossing}, but its wait is not being measured right now, so no total time is available.`,
     compareTitle: 'Useful next steps',
     colAddizionale: 'Municipal surcharge',
     colRent: 'One-bedroom rent',
@@ -460,6 +465,7 @@ const COPY = {
     liveRegion: 'Schätzung aktualisiert',
     hydratedBadge: 'interaktiv',
     simulatorSummary: (crossing: string, destination: string, minutes: string, wait: string) => `Richtung ${destination} passt ${crossing}: etwa ${minutes} inklusive ${wait} Wartezeit.`,
+    simulatorUnmeasured: (crossing: string, destination: string) => `Richtung ${destination} ist ${crossing} der nächste Übergang, doch seine Wartezeit wird derzeit nicht gemessen: Eine Gesamtzeit ist nicht verfügbar.`,
     compareTitle: 'Nützliche nächste Schritte',
     colAddizionale: 'Gemeindezuschlag',
     colRent: 'Miete 2-Zimmer',
@@ -528,6 +534,7 @@ const COPY = {
     liveRegion: 'Estimation mise à jour',
     hydratedBadge: 'interactif',
     simulatorSummary: (crossing: string, destination: string, minutes: string, wait: string) => `Vers ${destination}, ${crossing} est le meilleur choix: environ ${minutes} avec ${wait} d'attente.`,
+    simulatorUnmeasured: (crossing: string, destination: string) => `Vers ${destination}, le passage le plus proche est ${crossing}, mais son attente n’est pas mesurée en ce moment : la durée totale n’est pas disponible.`,
     compareTitle: 'Prochaines actions utiles',
     colAddizionale: 'Surtaxe communale',
     colRent: 'Loyer deux-pièces',
@@ -759,15 +766,15 @@ function formatDecimal(n: number, locale: Locale): string {
   return new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n);
 }
 
-function waitLabel(snapshot: WaitSnapshot, slug: string): string {
+function waitLabel(snapshot: WaitSnapshot, slug: string, locale: Locale): string {
   const total = currentWaitMinutes(snapshot, slug);
-  return total === null ? 'n.d.' : `${total} min`;
+  return typicalWaitLabel(total === null ? undefined : `${total} min`, locale);
 }
 
-function waitMinutesFromLabel(label: string): number | null {
-  const values = Array.from(label.matchAll(/\d+/g)).map((match) => Number.parseInt(match[0], 10)).filter(Number.isFinite);
-  if (values.length === 0) return null;
-  return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
+/** Middle of a typical-wait band in whole minutes; `null` when it is not measured. */
+function typicalWaitMinutes(band: string | undefined): number | null {
+  const midpoint = waitBandMidpoint(band);
+  return midpoint === null ? null : Math.round(midpoint);
 }
 
 function currentWaitMinutes(snapshot: WaitSnapshot, slug: string): number | null {
@@ -798,9 +805,11 @@ function estimateCommute(municipality: Municipality, crossingDistanceKm: number,
   lugano: number;
   locarno: number;
   costMonthly: number;
+  /** False when nothing measures the crossing: the minutes are the drive alone. */
+  waitIncluded: boolean;
 } {
-  const current = currentWaitMinutes(snapshot, slug);
-  const wait = typeof current === 'number' ? current : Number.parseInt(crossing.avgWaitMorning, 10) || 8;
+  const measured = currentWaitMinutes(snapshot, slug) ?? typicalWaitMinutes(crossing.avgWaitMorning);
+  const wait = measured ?? 0;
   const toCrossing = crossingDistanceKm * 1.7;
   const base = destinationBaseMinutes(crossing);
   const dailyKm = Math.max(18, (municipality.distanceKm + base.lugano / 2) * 2);
@@ -809,6 +818,7 @@ function estimateCommute(municipality: Municipality, crossingDistanceKm: number,
     lugano: Math.round(toCrossing + wait + base.lugano),
     locarno: Math.round(toCrossing + wait + base.locarno),
     costMonthly: Math.round(dailyKm * 22 * 0.22),
+    waitIncluded: measured !== null,
   };
 }
 
@@ -817,7 +827,8 @@ function renderScenarioBody(params: {
   municipality: Municipality;
   crossing: BorderCrossing;
   crossingDistanceKm: number;
-  liveWait: string;
+  /** «7 min», or `null` without a current reading. */
+  liveWait: string | null;
   commute: ReturnType<typeof estimateCommute>;
 }): { commute: string; jobs: string; money: string } {
   const { locale, municipality, crossing, crossingDistanceKm, liveWait, commute } = params;
@@ -830,39 +841,39 @@ function renderScenarioBody(params: {
   const irpef = irpefDisplayText(municipality, locale, formatDecimal(municipality.irpefAddizionale, locale));
   const rent = formatInt(municipality.avgRentMonthly, locale);
   const carCost = formatInt(commute.costMonthly, locale);
-  // Crossings without traffic-history data yet (e.g. future non-Ticino
-  // borders) fall back to 'n.d.' rather than interpolating "undefined"
-  // into the generated prose.
-  const avgMorning = crossing.avgWaitMorning ?? 'n.d.';
-  const avgEvening = crossing.avgWaitEvening ?? 'n.d.';
+  // A crossing without enough certified readings has no typical wait: the
+  // sentence is left out instead of printing a figure nobody measured.
+  const typical = crossing.avgWaitMorning && crossing.avgWaitEvening
+    ? { morning: crossing.avgWaitMorning, evening: crossing.avgWaitEvening }
+    : null;
 
   if (locale === 'en') {
     return {
-      commute: `From ${municipality.name}, the nearest crossing in the model is ${crossing.name}, about ${crossingKm} km as the crow flies from the municipal centre. With the current snapshot the crossing weighs around ${liveWait}; on ordinary days the declared historical wait is ${avgMorning} in the morning and ${avgEvening} in the evening.`,
-      jobs: `For a job in Ticino, a prudent estimate is around ${mendrisio} minutes to Mendrisio, ${lugano} minutes to Lugano and ${locarno} minutes to Locarno, including the approach to the crossing and the wait. These are orientation estimates: incidents, school traffic and weather can change the result a lot.`,
+      commute: `From ${municipality.name}, the nearest crossing in the model is ${crossing.name}, about ${crossingKm} km as the crow flies from the municipal centre. ${liveWait ? `The latest reading gives a wait of ${liveWait}.` : 'There is no recent reading of the wait at this crossing.'}${typical ? ` Over the last 30 days the typical wait was ${typical.morning} in the morning (06:00–09:00) and ${typical.evening} in the evening (16:00–19:00).` : ''}`,
+      jobs: `For a job in Ticino, a prudent estimate is around ${mendrisio} minutes to Mendrisio, ${lugano} minutes to Lugano and ${locarno} minutes to Locarno, including the approach to the crossing${commute.waitIncluded ? ' and the wait' : ' but not the wait, which is not measured here right now'}. These are orientation estimates: incidents, school traffic and weather can change the result a lot.`,
       money: `The real game is adding net salary, housing and time. Here you have a local surcharge of ${irpef}%, indicative rent of EUR ${rent} and an estimated monthly car cost from EUR ${carCost}. Before moving, compare at least three municipalities in the same corridor.`,
     };
   }
 
   if (locale === 'de') {
     return {
-      commute: `Von ${municipality.name} ist ${crossing.name} der nächste Übergang im Modell, etwa ${crossingKm} km Luftlinie vom Gemeindezentrum entfernt. Mit der aktuellen Momentaufnahme zählt der Übergang rund ${liveWait}; an normalen Tagen liegt der historische Richtwert bei ${avgMorning} am Morgen und ${avgEvening} am Abend.`,
-      jobs: `Für eine Stelle im Tessin ist eine vorsichtige Schätzung etwa ${mendrisio} Minuten nach Mendrisio, ${lugano} Minuten nach Lugano und ${locarno} Minuten nach Locarno, inklusive Anfahrt zur Grenze und Wartezeit. Es sind Orientierungswerte: Unfälle, Schulverkehr und Wetter ändern das Ergebnis stark.`,
+      commute: `Von ${municipality.name} ist ${crossing.name} der nächste Übergang im Modell, etwa ${crossingKm} km Luftlinie vom Gemeindezentrum entfernt. ${liveWait ? `Die letzte Messung ergibt eine Wartezeit von ${liveWait}.` : 'Für diesen Übergang liegt keine aktuelle Messung der Wartezeit vor.'}${typical ? ` In den letzten 30 Tagen betrug die übliche Wartezeit ${typical.morning} am Morgen (6–9 Uhr) und ${typical.evening} am Abend (16–19 Uhr).` : ''}`,
+      jobs: `Für eine Stelle im Tessin ist eine vorsichtige Schätzung etwa ${mendrisio} Minuten nach Mendrisio, ${lugano} Minuten nach Lugano und ${locarno} Minuten nach Locarno, inklusive Anfahrt zur Grenze${commute.waitIncluded ? ' und Wartezeit' : ', aber ohne die Wartezeit, die hier derzeit nicht gemessen wird'}. Es sind Orientierungswerte: Unfälle, Schulverkehr und Wetter ändern das Ergebnis stark.`,
       money: `Entscheidend ist die Summe aus Nettolohn, Wohnen und Zeit. Hier stehen kommunaler Zuschlag ${irpef}%, indikative Miete EUR ${rent} und geschätzte monatliche Autokosten ab EUR ${carCost}. Vergleiche vor einem Umzug mindestens drei Gemeinden desselben Korridors.`,
     };
   }
 
   if (locale === 'fr') {
     return {
-      commute: `Depuis ${municipality.name}, le passage le plus proche dans le modèle est ${crossing.name}, à environ ${crossingKm} km à vol d'oiseau du centre communal. Avec l'instantané actuel, le passage pèse environ ${liveWait}; les jours ordinaires, l'attente historique déclarée est ${avgMorning} le matin et ${avgEvening} le soir.`,
-      jobs: `Pour un emploi au Tessin, une estimation prudente est d'environ ${mendrisio} minutes vers Mendrisio, ${lugano} minutes vers Lugano et ${locarno} minutes vers Locarno, avec l'approche de la douane et l'attente. Ce sont des repères: accidents, écoles et météo peuvent beaucoup changer le résultat.`,
+      commute: `Depuis ${municipality.name}, le passage le plus proche dans le modèle est ${crossing.name}, à environ ${crossingKm} km à vol d'oiseau du centre communal. ${liveWait ? `La dernière mesure indique une attente de ${liveWait}.` : 'Il n’y a pas de mesure récente de l’attente à ce passage.'}${typical ? ` Sur les 30 derniers jours, l’attente habituelle a été de ${typical.morning} le matin (6 h–9 h) et de ${typical.evening} le soir (16 h–19 h).` : ''}`,
+      jobs: `Pour un emploi au Tessin, une estimation prudente est d'environ ${mendrisio} minutes vers Mendrisio, ${lugano} minutes vers Lugano et ${locarno} minutes vers Locarno, avec l'approche de la douane${commute.waitIncluded ? ' et l’attente' : ' mais sans l’attente, qui n’est pas mesurée ici en ce moment'}. Ce sont des repères: accidents, écoles et météo peuvent beaucoup changer le résultat.`,
       money: `Le vrai jeu consiste à additionner net, logement et temps. Ici vous avez une surtaxe communale de ${irpef}%, un loyer indicatif de EUR ${rent} et un coût voiture mensuel estimé dès EUR ${carCost}. Avant de changer de résidence, comparez au moins trois communes du même corridor.`,
     };
   }
 
   return {
-    commute: `Da ${municipality.name} la dogana più vicina nel modello è ${crossing.name}, a circa ${crossingKm} km in linea d'aria dal centro comunale. Con lo snapshot attuale il passaggio pesa circa ${liveWait}; nei giorni ordinari il dato storico dichiarato è ${avgMorning} al mattino e ${avgEvening} alla sera.`,
-    jobs: `Per un lavoro in Ticino, una stima prudente è circa ${mendrisio} minuti verso Mendrisio, ${lugano} minuti verso Lugano e ${locarno} minuti verso Locarno, includendo avvicinamento alla dogana e attesa. Sono stime orientative: incidenti, scuole e meteo cambiano molto il risultato.`,
+    commute: `Da ${municipality.name} la dogana più vicina nel modello è ${crossing.name}, a circa ${crossingKm} km in linea d'aria dal centro comunale. ${liveWait ? `L’ultima misura indica un’attesa di ${liveWait}.` : 'Per questo valico non c’è una misura recente dell’attesa.'}${typical ? ` Negli ultimi 30 giorni l’attesa tipica è stata ${typical.morning} al mattino (6–9) e ${typical.evening} la sera (16–19).` : ''}`,
+    jobs: `Per un lavoro in Ticino, una stima prudente è circa ${mendrisio} minuti verso Mendrisio, ${lugano} minuti verso Lugano e ${locarno} minuti verso Locarno, ${commute.waitIncluded ? 'inclusi l’avvicinamento alla dogana e l’attesa' : 'incluso l’avvicinamento alla dogana ma senza l’attesa, che ora qui non è misurata'}. Sono stime orientative: incidenti, scuole e meteo cambiano molto il risultato.`,
     money: `Il gioco vero è sommare netto, casa e tempo. Qui hai addizionale comunale ${irpef}%, affitto indicativo EUR ${rent} e costo auto mensile stimato da EUR ${carCost}. Prima di cambiare residenza, confronta almeno tre comuni dello stesso corridoio.`,
   };
 }
@@ -935,11 +946,7 @@ function buildHydrationData(params: {
       // Keep the current reading absent when the snapshot has no entry. The
       // historical morning/evening labels are separate values and must not be
       // smuggled into the `now` slot as if they were a live observation.
-      const morningLabel = crossing.avgWaitMorning ?? 'n.d.';
-      const eveningLabel = crossing.avgWaitEvening ?? 'n.d.';
       const nowMinutes = currentWaitMinutes(waitSnapshot, slug);
-      const morningMinutes = waitMinutesFromLabel(morningLabel);
-      const eveningMinutes = waitMinutesFromLabel(eveningLabel);
       const approachMinutes = Math.round(distanceKm * 1.7);
       const destinationBase = destinationBaseMinutes(crossing);
       const carCost = (baseMinutes: number) =>
@@ -949,9 +956,9 @@ function buildHydrationData(params: {
         slug,
         href: `/traffico-dogane/${slug}/oggi/`,
         waits: {
-          now: { minutes: nowMinutes, label: waitLabel(waitSnapshot, slug) },
-          morning: { minutes: morningMinutes, label: morningLabel },
-          evening: { minutes: eveningMinutes, label: eveningLabel },
+          now: { minutes: nowMinutes, label: waitLabel(waitSnapshot, slug, locale) },
+          morning: { minutes: typicalWaitMinutes(crossing.avgWaitMorning), label: typicalWaitLabel(crossing.avgWaitMorning, locale) },
+          evening: { minutes: typicalWaitMinutes(crossing.avgWaitEvening), label: typicalWaitLabel(crossing.avgWaitEvening, locale) },
         },
         destinations: {
           mendrisio: {
@@ -982,17 +989,20 @@ function renderHydrationPanel(params: {
   const { locale, municipality, routes, waitSnapshot, copy } = params;
   const data = buildHydrationData({ locale, municipality, routes, waitSnapshot, copy });
   const primaryRoute = data.routes[0];
-  const primaryWait = primaryRoute?.waits.now.label ?? 'n.d.';
+  const notAvailable = typicalWaitLabel(undefined, locale);
+  const primaryWait = primaryRoute?.waits.now.label ?? notAvailable;
   const defaultDest = data.defaultDestination as 'mendrisio' | 'lugano' | 'locarno';
   const defaultDestLabel = data.labels.destination[defaultDest];
   const primaryDest = primaryRoute?.destinations[defaultDest];
   const initialMinutes = primaryRoute && primaryDest && primaryRoute.waits.now.minutes != null
     ? `${primaryDest.baseMinutes + primaryRoute.waits.now.minutes} min`
-    : 'n.d.';
-  const initialCost = primaryDest ? `EUR ${formatInt(primaryDest.costMonthly, locale)}` : 'n.d.';
-  const initialSummary = primaryRoute
-    ? copy.simulatorSummary(primaryRoute.name, defaultDestLabel, initialMinutes, primaryWait)
-    : copy.simulatorText;
+    : notAvailable;
+  const initialCost = primaryDest ? `EUR ${formatInt(primaryDest.costMonthly, locale)}` : notAvailable;
+  const initialSummary = !primaryRoute
+    ? copy.simulatorText
+    : primaryRoute.waits.now.minutes === null
+      ? copy.simulatorUnmeasured(primaryRoute.name, defaultDestLabel)
+      : copy.simulatorSummary(primaryRoute.name, defaultDestLabel, initialMinutes, primaryWait);
   const activeBtn = 'border-accent-border bg-accent-subtle text-accent';
   const idleBtn = 'border-edge bg-surface-raised text-heading';
   const destBtnClass = (key: 'mendrisio' | 'lugano' | 'locarno') => key === defaultDest ? activeBtn : idleBtn;
@@ -1116,14 +1126,15 @@ export function renderPage(params: {
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
   const borderWaitUrl = `/traffico-dogane/${primary.slug}/oggi/`;
   const altWaitUrl = alternate ? `/traffico-dogane/${alternate.slug}/oggi/` : '/traffico-dogane/';
-  const liveWait = waitLabel(waitSnapshot, primary.slug);
+  const hasLiveWait = currentWaitMinutes(waitSnapshot, primary.slug) !== null;
+  const liveWait = waitLabel(waitSnapshot, primary.slug, locale);
   const hasWebcam = (crossing.webcams?.length ?? 0) > 0;
   const scenarioBody = renderScenarioBody({
     locale,
     municipality,
     crossing,
     crossingDistanceKm: primary.distanceKm,
-    liveWait,
+    liveWait: hasLiveWait ? liveWait : null,
     commute,
   });
   const aiSummary = summaryFor(locale, municipality);
@@ -1186,12 +1197,12 @@ export function renderPage(params: {
           <p class="mt-1 text-sm">${esc(copy.currentWait)}: <strong>${esc(liveWait)}</strong></p>
         </div>
         <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div><dt class="font-medium text-subtle">${esc(copy.morning)}</dt><dd class="text-heading">${esc(crossing.avgWaitMorning ?? 'n.d.')}</dd></div>
-          <div><dt class="font-medium text-subtle">${esc(copy.evening)}</dt><dd class="text-heading">${esc(crossing.avgWaitEvening ?? 'n.d.')}</dd></div>
+          <div><dt class="font-medium text-subtle">${esc(copy.morning)}</dt><dd class="text-heading">${esc(typicalWaitLabel(crossing.avgWaitMorning, locale))}</dd></div>
+          <div><dt class="font-medium text-subtle">${esc(copy.evening)}</dt><dd class="text-heading">${esc(typicalWaitLabel(crossing.avgWaitEvening, locale))}</dd></div>
           <div><dt class="font-medium text-subtle">${esc(copy.hours)}</dt><dd class="text-heading">${esc(crossing.hours)}</dd></div>
           <div><dt class="font-medium text-subtle">${esc(copy.customs)}</dt><dd class="text-heading">${crossing.customsPresent ? esc(copy.yes) : esc(copy.no)}</dd></div>
         </dl>
-        <p class="mt-4 text-sm leading-6 text-body">${hasWebcam ? esc(copy.webcam) : esc(copy.noWebcam)}. ${esc(copy.source)}: ${esc(waitSnapshot.perCrossing?.[primary.slug]?.source ?? WAIT_SOURCE_FALLBACK[locale])}.</p>
+        <p class="mt-4 text-sm leading-6 text-body">${hasWebcam ? esc(copy.webcam) : esc(copy.noWebcam)}. ${esc(copy.source)}: ${esc((hasLiveWait && waitSnapshot.perCrossing?.[primary.slug]?.source) || WAIT_SOURCE_FALLBACK[locale])}.</p>
         <div class="mt-4 flex flex-col gap-2">
           <a class="inline-flex items-center justify-center rounded-md bg-accent-strong px-4 py-3 text-sm font-semibold text-on-accent hover:bg-accent-strong-hover" href="${borderWaitUrl}">${esc(BUTTON_LABELS.borderWait[locale])}</a>
           <a class="inline-flex items-center justify-center rounded-md border border-edge bg-surface-raised px-4 py-3 text-sm font-semibold text-heading" href="${altWaitUrl}">${esc(BUTTON_LABELS.compareAlternative[locale])}</a>

@@ -96,10 +96,11 @@ import {
   type GscDemandEvidence,
   type UrlClass,
 } from './shared/trafficEvidenceFilter';
-import { hasClusterStopwordLead } from './shared/searchSlugStopwords';
+import { hasClusterStopwordLead, isEmptySearchLabel } from './shared/searchSlugStopwords';
 import { buildClusterThinHtml } from './shared/clusterThinShell';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
 import { buildCareerLandingPath } from './careerLandingsData';
+import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { isPublicSectorJobInCity } from './careerJobsAggregate';
 import {
   renderJobBoardCommuterContext,
@@ -125,6 +126,7 @@ import { cantonSearchTokens } from '../services/cantonList';
 import { encodeSearchGramAt, projectJobsForLocaleHaystack } from './relatedSearchPostingsCore.mjs';
 import {
   AGGREGATE_KEY,
+  isKnownCityHubSlug,
   resolveCantonSection,
   resolveJobCanton,
   resolveKnownJobCanton,
@@ -152,6 +154,8 @@ import {
   getActiveJobSitemapLocs,
   getJobSitemapAllowlist,
   jobsSeoPagesFlushed,
+  registerRelatedSearchClustersProducer,
+  resolveRelatedSearchClustersFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   setActiveJobSitemapLocs,
   setJobSitemapAllowlist,
@@ -257,15 +261,19 @@ const SVIZZERA_HUB_BRIDGE_LINK_COUNT = 60;
 // showed 2.132 such pages averaging position 25.4 (issue #4303), well
 // below the per-canton families that already gate+bridge (Zurigo 16.7,
 // Berna 11.0). Below this floor, `renderClusterPage` emits a real
-// `buildCanonicalBridgePage` bridge (200 OK, noindex,follow, canonical →
-// the Svizzera hub) instead of a thin near-duplicate page — same pattern
-// as `emitCantonHubBelowFloorBridge` (seoHubsPlugin.ts) and
-// professionCantonLandings.ts's below-floor path. This does NOT reinstate
+// `buildCanonicalBridgePage` bridge (200 OK, noindex,follow, self-canonical,
+// visible link to the Svizzera hub and to the few real matching jobs)
+// instead of a thin near-duplicate page. This does NOT reinstate
 // the `return null` (→ 404) suppression a past reviewer rejected here (see
 // the MIN_MATCHING_JOBS=0 comment above matchingJobs.length check below):
 // the URL still resolves 200 with live, crawlable content: it just stops
 // competing with the hub and real per-canton clusters for the same query.
 const MIN_JOBS_FOR_INDEXABLE_CLUSTER = 3;
+
+// Hysteresis: a page that already reached a sitemap leaves the index only when
+// it drops below this, so a count oscillating around the floor does not flip
+// robots on every deploy. A page never published still needs the floor above.
+const MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER = 2;
 
 // The P1 demand gate deliberately does not add another inventory threshold.
 // A substantive cluster that has Search Console demand can stay indexable with
@@ -496,6 +504,7 @@ const CACHE_KEY_INPUTS = [
   'build-plugins/careerJobsAggregate.ts',
   'build-plugins/shared/cantonResolvers.mjs',
   'build-plugins/careerLandingsData.ts',
+  'build-plugins/shared/publicCompetitionsLink.ts',
   'build-plugins/orphanQueryData.ts',
   'scripts/lib/query-tokenizer.mjs',
   'services/jobSearchIntent.ts',
@@ -1246,6 +1255,8 @@ interface ClusterContext {
   matchingJobCount: number;
   matchingJobs: RawJob[];
   topCompanies: string[];
+  /** The canonical URL is in the first-seen ledger: it was indexable before. */
+  reachedSitemap?: boolean;
   /**
    * URL canton group key used for the cluster's CANONICAL URL. Now hardcoded
    * to `AGGREGATE_KEY` so every cluster canonicalizes to the Switzerland-wide
@@ -2494,13 +2505,35 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
   },
 };
 
+const BELOW_FLOOR_JOBS_HEADING: Record<Locale, string> = {
+  it: 'Annunci trovati',
+  en: 'Matching listings',
+  de: 'Passende Stellenanzeigen',
+  fr: 'Annonces correspondantes',
+};
+
+/**
+ * Records whether this cluster's URL already reached a sitemap, which lowers
+ * its floor to MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER. Reads through the
+ * fail-closed `isPublished`: an empty, partial or released ledger would answer
+ * «never published» for every cluster and drop indexed pages, so it aborts
+ * the build instead.
+ */
+export function markReachedSitemap(
+  ctx: ClusterContext,
+  ledger: { isPublished(urlPaths: readonly string[]): boolean },
+): void {
+  ctx.reachedSitemap = ledger.isPublished([
+    buildClusterPath(ctx.candidate.locale, ctx.candidate.slug, ctx.cantonGroup),
+  ]);
+}
+
 /**
  * True when a cluster falls below MIN_JOBS_FOR_INDEXABLE_CLUSTER and has no
  * AI-enriched-intro exemption — i.e. `renderClusterPage` emits a
  * noindex,follow below-floor bridge instead of an indexable self-canonical
- * page. Its canonical target depends on intent: aggregate hub for generic
- * searches, the concorsi landing for Lugano, or the same URL when no
- * equivalent city landing exists. Single source of truth shared by the full render
+ * page with a self-canonical (one signal, see renderClusterBelowFloorBridge).
+ * Single source of truth shared by the full render
  * path (`renderClusterPage`) and the locale-shard render-skip path
  * (BUILD_LOCALE, LOCALE-SHARD-BUILD-PLAN Fase 0): both must agree on which
  * URLs are self-canonical, or the skip path's cheap `sitemapLocs` entries
@@ -2508,7 +2541,8 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
  * see CACHE_VERSION v8 history for the incident this de-duplication fixes.
  */
 export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry | undefined): boolean {
-  if (clusterMatchingJobCount(ctx) >= MIN_JOBS_FOR_INDEXABLE_CLUSTER) return false;
+  const floor = ctx.reachedSitemap ? MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER : MIN_JOBS_FOR_INDEXABLE_CLUSTER;
+  if (clusterMatchingJobCount(ctx) >= floor) return false;
 
   const publicTenderIntent = isPublicTenderIntent(ctx.keyword, ctx.city, ctx.candidate.locale);
   const citySpecificPublicTender = Boolean(
@@ -2528,9 +2562,8 @@ export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry
 
 /**
  * True when the cluster is an indexable self-canonical landing rather than a
- * below-floor noindex bridge. A city-specific bridge can self-canonicalize
- * when no equivalent landing exists, but it remains outside sitemaps and
- * hreflang groups because it is still noindex.
+ * below-floor noindex bridge. A bridge also self-canonicalizes, but it stays
+ * outside sitemaps and hreflang groups because it is noindex.
  */
 export function hasSelfCanonicalClusterUrl(
   ctx: ClusterContext,
@@ -2793,11 +2826,12 @@ export function decideClusterDemand(
  * Below-floor bridge (issue #4303 item 4): consolidates clusters with
  * fewer than MIN_JOBS_FOR_INDEXABLE_CLUSTER matching jobs into the
  * Switzerland-wide hub instead of emitting a thin near-duplicate page.
- * Mirrors the established pattern (`emitCantonHubBelowFloorBridge` in
- * seoHubsPlugin.ts, professionCantonLandings.ts's below-floor path):
- * still a real 200 OK page at the cluster's own `urlPath` (never a 404),
- * `noindex,follow` + `<link rel="canonical">` pointing at the live hub so
- * link equity and crawl budget consolidate there. Self-mapped in
+ * Still a real 200 OK page at the cluster's own `urlPath` (never a 404).
+ * ONE indexing signal: `noindex,follow` with a self-canonical. A canonical
+ * naming the hub next to `noindex` said both "drop me" and "index that one
+ * instead"; the visible CTA carries the visitor and `follow` carries the
+ * crawler to the hub. The real matching jobs (fewer than the floor) are
+ * listed, so a search with demand answers with ads. Self-mapped in
  * `searchConsoleCompat.ts` (SEARCH_COMBO_SEGMENT_PATTERN already resolves
  * this URL shape — see the comment added there).
  *
@@ -2815,24 +2849,19 @@ export function renderClusterBelowFloorBridge(
   keyword: string,
   hreflang: ReadonlyArray<{ locale: Locale; url: string }> = [],
   publicTender?: { city: string; matchingJobCount: number },
+  relatedJobs: ReadonlyArray<{ label: string; url: string }> = [],
 ): PageOutput {
   const hubPath = `${LOCALE_PREFIX[locale]}/${resolveCantonSection(locale as CantonLocale, AGGREGATE_KEY)}/`.replace(/\/+/g, '/');
-  const hubUrl = `${BASE_URL}${hubPath}`;
   const copy = BELOW_FLOOR_BRIDGE_COPY[locale] || BELOW_FLOOR_BRIDGE_COPY.it;
   const tenderCopy = publicTender ? COPY[locale].publicTender : null;
   const tenderLandingPath = publicTender && normalizeText(publicTender.city).trim() === 'lugano'
     ? buildCareerLandingPath(locale, 'concorsi-pubblici-lugano')
     : null;
-  // No hreflang on below-floor bridges. Most canonicalize to another page;
-  // Bellinzona/Mendrisio keep a self canonical because the site has no matching
-  // city landing, but remain noindex and outside alternate groups.
+  // No hreflang on below-floor bridges: they are noindex and stay outside
+  // alternate groups.
   void hreflang;
   let html = buildCanonicalBridgePage({
-    canonicalUrl: tenderLandingPath
-      ? `${BASE_URL}${tenderLandingPath}`
-      : publicTender
-        ? canonicalUrl
-        : hubUrl,
+    canonicalUrl,
     pathLabel: tenderLandingPath
       ?? (publicTender ? CONCORSI_TI_PORTAL_URL : hubPath),
     title: publicTender && tenderCopy ? tenderCopy.bridgeTitle(publicTender.city) : copy.title,
@@ -2851,6 +2880,10 @@ export function renderClusterBelowFloorBridge(
     '</head>',
     ` <script type="application/ld+json">${buildClusterBreadcrumbLd(locale)}</script>\n </head>`,
   );
+  if (relatedJobs.length > 0) {
+    const items = relatedJobs.map((job) => `<li><a href="${esc(job.url)}">${esc(job.label)}</a></li>`).join('');
+    html = html.replace('</main>', () => `<h2>${esc(BELOW_FLOOR_JOBS_HEADING[locale])}</h2><ul>${items}</ul></main>`);
+  }
   if (hasSalaryIntent(keyword)) {
     html = html.replace('</main>', `<p>${esc(buildSalaryAnswer(locale, ''))}</p><p><a href="${CALC_HREF[locale]}">${esc(COPY[locale].ctaCalculator)}</a></p></main>`);
   }
@@ -3990,6 +4023,13 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
       publicTenderIntent
         ? { city: publicTenderCity, matchingJobCount: clusterMatchingJobCount(ctx) }
         : undefined,
+      ctx.matchingJobs.flatMap((job) => {
+        const url = jobLocalizedUrl(job, locale, activeJobSitemapLocs);
+        const title = String(job.titleByLocale?.[locale] ?? job.title ?? '').trim();
+        return url && title
+          ? [{ url, label: [title, job.company, job.location].filter(Boolean).join(' · ') }]
+          : [];
+      }),
     );
   }
 
@@ -4055,7 +4095,7 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   const salaryAnswerHtml = salaryIntent
     ? `<p>${esc(buildSalaryAnswer(locale, salaryMedian > 0 ? `CHF ${salaryMedian.toLocaleString('de-CH')}` : ''))}</p>` : '';
   const aiIntroHtml = publicTenderIntent
-    ? `<p class="s-XHYGOJ">${esc(copy.publicTender.intro(publicTenderCity, clusterMatchingJobCount(ctx)))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(copy.publicTender.portalLabel)}</a></p>`
+    ? `<p class="s-XHYGOJ">${esc(copy.publicTender.intro(publicTenderCity, clusterMatchingJobCount(ctx)))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(copy.publicTender.portalLabel)}</a> · <a href="${publicCompetitionsLink(locale as Locale).href}">${esc(publicCompetitionsLink(locale as Locale).label)}</a></p>`
     : !salaryIntent && enriched?.intro
       ? `<p class="s-XHYGOJ">${esc(enriched.intro)}</p>`
       : renderSearchQueryIntro(
@@ -4347,6 +4387,30 @@ function renderHubRootHreflang(): string {
   return lines.join('\n');
 }
 
+/**
+ * Searches in the order the index lists them: the pages in the sitemap first,
+ * because page 1 is the only advertised one and used to list 9 of them among
+ * 200 links. Of the others, a label without a meaning («Essi», «Sito») is not
+ * linked; its page stays as it is.
+ */
+export function listedSearches<T extends { url: string; keyword: string }>(items: readonly T[], indexable: ReadonlySet<string>): T[] {
+  return [
+    ...items.filter((item) => indexable.has(item.url)),
+    ...items.filter((item) => !indexable.has(item.url) && !isEmptySearchLabel(item.keyword, isKnownCityHubSlug)),
+  ];
+}
+
+/**
+ * The searches of every index page. `published` counts them before
+ * {@link listedSearches} leaves some out: the number of pages follows it, so a
+ * page that already has an address never disappears because of a label.
+ */
+export function hubIndexPages<T>(items: readonly T[], published: number): T[][] {
+  const pages = Math.max(1, Math.ceil(published / HUB_PAGE_SIZE));
+  const start = (page: number): number => Math.floor((page * items.length) / pages);
+  return Array.from({ length: pages }, (_, page) => items.slice(start(page), start(page + 1)));
+}
+
 export function renderHubPage(input: HubPageInput): { urlPath: string; html: string; loc: string } {
   const { locale, items, page, totalPages, distDir, dateStamp } = input;
   const copy = COPY[locale];
@@ -4477,75 +4541,6 @@ export function renderHubPage(input: HubPageInput): { urlPath: string; html: str
 
 // ── Section landing post-process ────────────────────────────────────────
 
-/**
- * Inject a link to the per-locale hub into the existing job-board section
- * landing (emitted by `jobsSeoPagesPlugin`). Keeps the hub at BFS depth
- * ≤4 from `/`. If the section landing is missing (jobs plugin skipped),
- * we log a warning and skip — never fail on a missing/unwritable file.
- */
-function injectHubLinkIntoSectionLanding(
-  distDir: string,
-  locale: Locale,
-  hubUrl: string,
-  copy: LocaleCopy,
-): void {
-  const prefix = LOCALE_PREFIX[locale];
-  const section = getJobBoardSectionSlug(locale);
-  const sectionPath = path.join(distDir, prefix.replace(/^\//, ''), section, 'index.html');
-  if (!fs.existsSync(sectionPath)) {
-    console.warn(`\x1b[33m[related-search-clusters]\x1b[0m section landing missing at ${sectionPath} — skipping hub link injection.`);
-    return;
-  }
-
-  let html: string;
-  try {
-    html = fs.readFileSync(sectionPath, 'utf-8');
-  } catch (err) {
-    console.warn('\x1b[33m[related-search-clusters]\x1b[0m failed to read section landing:', err);
-    return;
-  }
-
-  // Idempotent: skip if our marker is already present.
-  if (html.includes('data-related-search-hub-link="1"')) return;
-
-  const hubPagePaths = listEmittedHubPagePaths(distDir, locale);
-  // FULL page list, deliberately. PR #1915 truncated it to head(20)+tail(5),
-  // pushing every cluster page hanging off a middle hub page one hop deeper —
-  // on the EN/DE/FR landings (which sit
-  // at depth 2, not 1) clusters landed at depth 5 and audit:max-bfs-depth
-  // regressed on sitemap-search-clusters-001..005 (run 27393621559, 47-73%
-  // below crawl depth vs baseline 0%). renderPageNavigator() on the hub pages
-  // does link every page-N, but only from depth 3 on non-IT locales — too
-  // deep. The full list keeps every cluster page reachable through the hub.
-  const tailPaths = hubPagePaths.slice(1); // pages 2..N
-  const pageAnchor = (urlPath: string, pageNum: number): string =>
-    `<a href="${esc(urlPath)}">${pageNum}</a>`;
-  const pageLinks = tailPaths.map((urlPath, idx) => pageAnchor(urlPath, idx + 2)).join(' ');
-  const pageLinkBlock = pageLinks
-    ? `<details><summary>${esc(copy.pageNavigatorLabel)}</summary><p>${pageLinks}</p></details>`
-    : '';
-  const linkBlock = `<nav class="s-4FS1gg" data-related-search-hub-link="1" aria-label="${esc(copy.searchBreadcrumb)}"><a class="s-chub" href="${esc(hubUrl)}">${esc(copy.hubH1)}</a>${pageLinkBlock}</nav>`;
-
-  let patched: string | null = null;
-  if (html.includes('<!-- end:job-board-main -->')) {
-    patched = html.replace('<!-- end:job-board-main -->', `${linkBlock}\n<!-- end:job-board-main -->`);
-  } else if (html.includes('</main>')) {
-    patched = html.replace('</main>', `${linkBlock}\n</main>`);
-  }
-
-  if (!patched) {
-    console.warn(`\x1b[33m[related-search-clusters]\x1b[0m no insertion anchor in ${sectionPath} — skipping.`);
-    return;
-  }
-
-  try {
-    fs.writeFileSync(sectionPath, patched, 'utf-8');
-  } catch (err) {
-    console.warn('\x1b[33m[related-search-clusters]\x1b[0m failed to write section landing:', err);
-  }
-
-}
-
 /** Per-locale copy for the top-cluster bridge nav injected by
  *  `patchSvizzeraSectionLanding` — mirrors the "Top job searches in
  *  Ticino" label staticPagesPlugin uses for the TI-only equivalent. */
@@ -4641,7 +4636,7 @@ function patchSvizzeraSectionLanding(
  * page (4) stays within the depth-4 gate.
  * Idempotent via the data marker; missing hub file -> warn and skip.
  */
-function injectPageIndexIntoOrphanHub(distDir: string, locale: Locale): void {
+export function injectPageIndexIntoOrphanHub(distDir: string, locale: Locale): void {
   const prefix = LOCALE_PREFIX[locale];
   const section = ORPHAN_LANDING_SECTION[locale];
   const hubPath = path.join(distDir, prefix.replace(/^\//, ''), section, 'index.html');
@@ -5922,7 +5917,20 @@ function patchMasterSitemap(distDir: string, dateStamp: string, shardFiles: Read
 // ── Plugin entry ────────────────────────────────────────────────────────
 
 export function relatedSearchClustersPlugin(rootDir: string): Plugin {
-  return withPhaseInstrument('related-search-clusters', buildRelatedSearchClustersPlugin(rootDir));
+  registerRelatedSearchClustersProducer();
+  const plugin = buildRelatedSearchClustersPlugin(rootDir);
+  const emit = plugin.closeBundle as (this: unknown) => Promise<void>;
+  return withPhaseInstrument('related-search-clusters', {
+    ...plugin,
+    async closeBundle() {
+      // hubDemandLinksPlugin links these pages: release it on every exit path.
+      try {
+        await emit.call(this);
+      } finally {
+        resolveRelatedSearchClustersFlushed();
+      }
+    },
+  });
 }
 
 function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
@@ -5930,15 +5938,8 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
     name: 'related-search-clusters',
     apply: 'build',
     // Vite groups closeBundle hooks by enforce: pre → default → post.
-    // staticPagesPlugin uses `enforce: 'post'` to emit the section-landing
-    // index.html files (/cerca-lavoro-ticino/, /en/find-jobs-ticino/, etc.)
-    // AFTER all default-order plugins. We need to run AFTER staticPages so
-    // injectHubLinkIntoSectionLanding() finds those landings on disk and
-    // can patch in the link to the cluster paginated hub. Joining the
-    // post group too — and being registered AFTER staticPages in
-    // vite.config.ts — guarantees that ordering. Without this we got 4
-    // "section landing missing — skipping hub link injection" warnings
-    // every build.
+    // The search hubs injectPageIndexIntoOrphanHub() patches come from an
+    // earlier plugin, so this one joins the post group.
     enforce: 'post',
     async closeBundle() {
       finalSitemapMirrorLocs = [];
@@ -6061,8 +6062,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
         if (restored) {
           // Re-run the cross-plugin patches against THIS build's dist.
           const __tCacheHitPatch = profileStart();
-          for (const { locale, url } of restored.hubs) {
-            injectHubLinkIntoSectionLanding(distDir, locale, url, COPY[locale]);
+          for (const { locale } of restored.hubs) {
             injectPageIndexIntoOrphanHub(distDir, locale);
           }
           for (const { locale, links } of restored.svizzeraLinks ?? []) {
@@ -6552,6 +6552,9 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       const familyKeyByCtx = new Map<ClusterContext, string>();
       const __tClusterDecide = profileStart();
       for (const ctx of contexts) {
+        // Read before any decision: the floor, the related links and the
+        // renderer all go through isClusterBelowFloor on this same object.
+        markReachedSitemap(ctx, trafficFilter);
         const emission = decideClusterEmission({
           ctx,
           locale: ctx.candidate.locale,
@@ -6968,37 +6971,43 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       }
 
       // ── Per-locale hub pages ──────────────────────────────────────────
+      const indexableLocs: ReadonlySet<string> = new Set(sitemapLocs);
       for (const [locale, list] of byLocale.entries()) {
-        const items: HubItem[] = list.map((ctx) => {
-          const path = buildClusterPath(locale, ctx.candidate.slug, ctx.cantonGroup);
-          return {
-            keyword: ctx.keyword,
-            city: ctx.city,
-            slug: ctx.candidate.slug,
-            url: `${BASE_URL}${path}`,
-            path,
-          };
-        });
-        const totalPages = Math.max(1, Math.ceil(items.length / HUB_PAGE_SIZE));
+        const items = listedSearches(
+          list.map((ctx): HubItem => {
+            const path = buildClusterPath(locale, ctx.candidate.slug, ctx.cantonGroup);
+            return {
+              keyword: ctx.keyword,
+              city: ctx.city,
+              slug: ctx.candidate.slug,
+              url: `${BASE_URL}${path}`,
+              path,
+            };
+          }),
+          indexableLocs,
+        );
+        const indexPages = hubIndexPages(items, list.length);
+        const totalPages = indexPages.length;
 
         // Top-N by retained match count for the Svizzera section-landing bridge
         // (issue #4400). Foreign-locale contexts retain this count while
         // releasing their matching-job rows in locale-sharded builds.
+        // Only pages this build advertises: a noindex target gains nothing.
         const svizzeraLinks = [...list]
           .sort((a, b) => clusterMatchingJobCount(b) - clusterMatchingJobCount(a))
-          .slice(0, SVIZZERA_HUB_BRIDGE_LINK_COUNT)
           .map((ctx) => ({
             label: ctx.city ? `${capitalize(ctx.keyword)} — ${ctx.city}` : capitalize(ctx.keyword),
             path: buildClusterPath(locale, ctx.candidate.slug, ctx.cantonGroup),
-          }));
+          }))
+          .filter((link) => indexableLocs.has(`${BASE_URL}${link.path}`))
+          .slice(0, SVIZZERA_HUB_BRIDGE_LINK_COUNT);
         svizzeraLinksByLocale.push({ locale, links: svizzeraLinks });
 
         for (let page = 1; page <= totalPages; page++) {
           const __tRenderHub = profileStart();
-          const slice = items.slice((page - 1) * HUB_PAGE_SIZE, page * HUB_PAGE_SIZE);
           const out = renderHubPage({
             locale,
-            items: slice,
+            items: indexPages[page - 1],
             page,
             totalPages,
             distDir,
@@ -7024,8 +7033,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       const written = await collector.flush();
       profileRecord('collector-flush', __tFlush);
       const __tHubInject = profileStart();
-      for (const { locale, url } of cachedHubs) {
-        injectHubLinkIntoSectionLanding(distDir, locale, url, COPY[locale]);
+      for (const { locale } of cachedHubs) {
         injectPageIndexIntoOrphanHub(distDir, locale);
       }
       for (const { locale, links } of svizzeraLinksByLocale) {

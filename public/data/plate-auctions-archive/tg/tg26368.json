@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109930",
+      "sourceKey": "TG",
+      "sourceRecordId": "109930",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "26368",
+      "normalizedPlate": "TG26368",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 0,
+      "endsAt": "2026-12-23T18:00:00.000Z",
+      "closedAt": "2026-12-23T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109930",
+      "sourceFetchedAt": "2026-12-23T13:57:37.417Z",
+      "lastVerifiedAt": "2026-12-23T13:57:37.417Z",
+      "firstSeenAt": "2026-12-09T20:54:28.871Z",
+      "lastSeenAt": "2026-12-23T13:57:37.417Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "66319a9f9706"
+    }
+  ]
+}

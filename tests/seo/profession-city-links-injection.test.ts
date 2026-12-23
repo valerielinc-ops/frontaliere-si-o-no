@@ -22,3 +22,16 @@ describe('buildCityLinkItems — canonical emitted hrefs', () => {
     expect(byLocale.it[0].href.endsWith('/')).toBe(true);
   });
 });
+
+describe('buildCityLinkItems — labels match the linked page', () => {
+  it.each([
+    ['it', 'zurich', 'elettricista', 'Elettricista · Zurigo'],
+    ['fr', 'geneve', 'elettricista', 'Électricien · Genève'],
+    ['de', 'zurich', 'logopedista', 'Logopäde · Zürich'],
+    ['it', 'bern', 'elettricista', 'Elettricista · Berna'],
+    ['fr', 'basel', 'elettricista', 'Électricien · Bâle'],
+  ] as const)('%s', (locale, city, id, label) => {
+    const byLocale = buildCityLinkItems([buildProfessionCityPath(locale, city, id)]);
+    expect(byLocale[locale].map((item) => item.label)).toEqual([label]);
+  });
+});

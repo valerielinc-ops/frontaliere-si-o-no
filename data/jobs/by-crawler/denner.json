@@ -16191,7 +16191,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-nidau",
         "en": "deputy-branch-manager-denner-nidau",
-        "de": "stv-filialleiter-in-denner",
+        "de": "stv-filialleiter-in-denner-nidau",
         "fr": "responsable-adjoint-e-de-filiale-denner-nidau"
       },
       "company": "Denner",
@@ -16247,7 +16247,7 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "de": [
-          "stv-filialleiter-in-denner-nidau",
+          "stv-filialleiter-in-denner",
           "stv-filialleiter-in-denner-ci8hvj"
         ],
         "it": [
@@ -27936,7 +27936,7 @@
     },
     {
       "id": "denner-7aea69c98370",
-      "slug": "filialleiter-in-in-ausbildung-denner-lyss",
+      "slug": "direttore-direttrice-di-filiale-in-formazione-denner-lyss",
       "titleByLocale": {
         "it": "Direttore/direttrice di filiale in formazione",
         "en": "Trainee Store Manager",
@@ -27944,10 +27944,10 @@
         "fr": "Directeur/directrice de filiale en formation"
       },
       "slugByLocale": {
-        "it": "filialleiter-in-in-ausbildung-denner-lyss",
-        "en": "filialleiter-in-in-ausbildung-denner-lyss",
+        "it": "direttore-direttrice-di-filiale-in-formazione-denner-lyss",
+        "en": "trainee-store-manager-denner-lyss",
         "de": "filialleiter-in-in-ausbildung-denner",
-        "fr": "filialleiter-in-in-ausbildung-denner-lyss"
+        "fr": "directeur-directrice-de-filiale-en-formation-denner-lyss"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28001,17 +28001,24 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "previousSlugs": [
+        "filialleiter-in-in-ausbildung-denner-lyss",
         "filialleiter-in-in-ausbildung-denner"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "filialleiter-in-in-ausbildung-denner"
+          "filialleiter-in-in-ausbildung-denner",
+          "filialleiter-in-in-ausbildung-denner-lyss"
         ],
         "en": [
-          "filialleiter-in-in-ausbildung-denner"
+          "filialleiter-in-in-ausbildung-denner",
+          "filialleiter-in-in-ausbildung-denner-lyss"
         ],
         "fr": [
-          "filialleiter-in-in-ausbildung-denner"
+          "filialleiter-in-in-ausbildung-denner",
+          "filialleiter-in-in-ausbildung-denner-lyss"
+        ],
+        "de": [
+          "filialleiter-in-in-ausbildung-denner-lyss"
         ]
       },
       "firstSeenAt": "2026-06-22T14:20:29.939Z",
@@ -28035,7 +28042,7 @@
     },
     {
       "id": "denner-7a1cbe9328eb",
-      "slug": "filialleiter-in-in-ausbildung-denner-ittigen",
+      "slug": "direttore-direttrice-di-filiale-in-formazione-denner-ittigen",
       "titleByLocale": {
         "it": "Direttore/direttrice di filiale in formazione",
         "en": "Trainee Store Manager",
@@ -28043,10 +28050,10 @@
         "fr": "Directeur/directrice de filiale en formation"
       },
       "slugByLocale": {
-        "it": "filialleiter-in-in-ausbildung-denner-ittigen",
-        "en": "filialleiter-in-in-ausbildung-denner-ittigen",
+        "it": "direttore-direttrice-di-filiale-in-formazione-denner-ittigen",
+        "en": "trainee-store-manager-denner-ittigen",
         "de": "filialleiter-in-in-ausbildung-denner",
-        "fr": "filialleiter-in-in-ausbildung-denner-ittigen"
+        "fr": "directeur-directrice-de-filiale-en-formation-denner-ittigen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28100,24 +28107,29 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "previousSlugs": [
+        "filialleiter-in-in-ausbildung-denner-ittigen",
         "filialleiter-in-in-ausbildung-denner",
         "filialleiter-in-in-ausbildung-denner-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "filialleiter-in-in-ausbildung-denner",
-          "filialleiter-in-in-ausbildung-denner-2"
+          "filialleiter-in-in-ausbildung-denner-2",
+          "filialleiter-in-in-ausbildung-denner-ittigen"
         ],
         "en": [
           "filialleiter-in-in-ausbildung-denner",
-          "filialleiter-in-in-ausbildung-denner-2"
+          "filialleiter-in-in-ausbildung-denner-2",
+          "filialleiter-in-in-ausbildung-denner-ittigen"
         ],
         "de": [
+          "filialleiter-in-in-ausbildung-denner-ittigen",
           "filialleiter-in-in-ausbildung-denner-2"
         ],
         "fr": [
           "filialleiter-in-in-ausbildung-denner",
-          "filialleiter-in-in-ausbildung-denner-2"
+          "filialleiter-in-in-ausbildung-denner-2",
+          "filialleiter-in-in-ausbildung-denner-ittigen"
         ]
       },
       "firstSeenAt": "2026-06-22T14:20:29.939Z",
@@ -28141,7 +28153,7 @@
     },
     {
       "id": "denner-b1658c12a43b",
-      "slug": "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz",
+      "slug": "vice-responsabile-di-filiale-denner-urtenen-schonbuhl-ekz-fe1956",
       "titleByLocale": {
         "it": "Vice responsabile di filiale",
         "en": "Deputy Store Manager",
@@ -28149,7 +28161,7 @@
         "fr": "Directeur/directrice adjoint/e de succursale"
       },
       "slugByLocale": {
-        "it": "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz",
+        "it": "vice-responsabile-di-filiale-denner-urtenen-schonbuhl-ekz-fe1956",
         "en": "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz",
         "de": "stv-filialleiter-in-denner",
         "fr": "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz"
@@ -28206,19 +28218,22 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "previousSlugs": [
+        "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz",
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-3"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-3"
+          "stv-filialleiter-in-denner-3",
+          "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz"
         ],
         "en": [
           "stv-filialleiter-in-denner",
           "stv-filialleiter-in-denner-3"
         ],
         "de": [
+          "stv-filialleiter-in-denner-urtenen-schonbuhl-ekz",
           "stv-filialleiter-in-denner-3"
         ],
         "fr": [
@@ -28247,7 +28262,7 @@
     },
     {
       "id": "denner-88409b012784",
-      "slug": "stv-filialleiter-in-denner-baar",
+      "slug": "vice-responsabile-di-filiale-denner-baar",
       "titleByLocale": {
         "it": "Vice responsabile di filiale",
         "en": "Deputy Store Manager",
@@ -28255,10 +28270,10 @@
         "fr": "Directeur/directrice adjoint/e de succursale"
       },
       "slugByLocale": {
-        "it": "stv-filialleiter-in-denner-baar",
-        "en": "stv-filialleiter-in-denner-baar",
+        "it": "vice-responsabile-di-filiale-denner-baar",
+        "en": "deputy-store-manager-denner-baar",
         "de": "stv-filialleiter-in-denner",
-        "fr": "stv-filialleiter-in-denner-baar"
+        "fr": "directeur-directrice-adjoint-e-de-succursale-denner-baar"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28312,24 +28327,29 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "previousSlugs": [
+        "stv-filialleiter-in-denner-baar",
         "stv-filialleiter-in-denner",
         "stv-filialleiter-in-denner-4"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-4"
+          "stv-filialleiter-in-denner-4",
+          "stv-filialleiter-in-denner-baar"
         ],
         "en": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-4"
+          "stv-filialleiter-in-denner-4",
+          "stv-filialleiter-in-denner-baar"
         ],
         "de": [
+          "stv-filialleiter-in-denner-baar",
           "stv-filialleiter-in-denner-4"
         ],
         "fr": [
           "stv-filialleiter-in-denner",
-          "stv-filialleiter-in-denner-4"
+          "stv-filialleiter-in-denner-4",
+          "stv-filialleiter-in-denner-baar"
         ]
       },
       "firstSeenAt": "2026-06-17T13:34:18.916Z",
@@ -28353,7 +28373,7 @@
     },
     {
       "id": "denner-9cca9f820b41",
-      "slug": "assistent-in-filialleitung-denner-2",
+      "slug": "assistente-alla-direzione-di-filiale-denner-baar",
       "titleByLocale": {
         "it": "Assistente alla direzione di filiale",
         "en": "Assistant Store Manager",
@@ -28361,10 +28381,10 @@
         "fr": "Assistant(e) de direction de succursale"
       },
       "slugByLocale": {
-        "it": "assistent-in-filialleitung-denner-2",
-        "en": "assistent-in-filialleitung-denner-2",
+        "it": "assistente-alla-direzione-di-filiale-denner-baar",
+        "en": "assistant-store-manager-denner-baar",
         "de": "assistent-in-filialleitung-denner",
-        "fr": "assistent-in-filialleitung-denner-2"
+        "fr": "assistant-e-de-direction-de-succursale-denner-baar"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28419,17 +28439,24 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "previousSlugs": [
+        "assistent-in-filialleitung-denner-2",
         "assistent-in-filialleitung-denner"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-2"
         ],
         "en": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-2"
         ],
         "fr": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-2"
+        ],
+        "de": [
+          "assistent-in-filialleitung-denner-2"
         ]
       },
       "firstSeenAt": "2026-08-31T17:40:35.590Z",

@@ -25,9 +25,15 @@ import { isCrossChannelStop, isNewsletterExcluded } from './lib/emailSuppression
 import { isNewsletterOptOutBinding } from './lib/newsletterOptOut.js';
 import { resolveWelcomeContext } from './lib/welcomeSegment.js';
 import { resolveSubscriberLocale } from './lib/subscriberLocale.js';
-import { buildWelcomeEmail } from './lib/welcomeEmailTemplate.js';
+import { buildWelcomeEmail, htmlToPlainText } from './lib/welcomeEmailTemplate.js';
 import { buildLifecycleEmailHeaders } from './lib/lifecycleEmailHeaders.js';
-import { makeOneClickUnsubscribeUrl, makePreferencesUrl, wrapAuthenticatedHrefs } from './lib/newsletterUrls.js';
+import {
+  generateAutologinCode,
+  makeAuthenticatedUrl,
+  makeOneClickUnsubscribeUrl,
+  makePreferencesUrl,
+  wrapAuthenticatedHrefs,
+} from './lib/newsletterUrls.js';
 import { shouldSkipSubscriber } from './jobAlertBackfillCore.js';
 import { inferInterest, resolveDripSegment } from './lib/newsletterSegments.js';
 import { makeMailerooRefOnSent } from './lib/mailerooRef.js';
@@ -300,15 +306,6 @@ export async function sendNewsletterWelcomeEmail({ email, locale, db: injectedDb
     console.warn('[newsletterWelcomeEmail] Telegram URL unavailable:', telegramErr?.message || telegramErr);
   }
 
-  const built = buildWelcomeEmail({
-    ...ctx,
-    locale: resolvedLocale,
-    jobAlertActive,
-    unsubscribeUrl,
-    preferencesUrl,
-    telegramChannelUrl,
-  });
-  const { subject } = built;
   // Autologin on every internal link: the recipient lands already signed in, so
   // "refine your alerts" or "back to the job" is one click, not a login wall.
   // The unsubscribe/preferences URLs carry their own HMAC token and are left
@@ -336,6 +333,29 @@ export async function sendNewsletterWelcomeEmail({ email, locale, db: injectedDb
     console.warn('[newsletterWelcomeEmail] Autologin policy read failed:', policyErr?.message || policyErr);
     mintScheme = undefined;
   }
+  // The calculator and comparator buttons sit outside the autologin perimeter:
+  // the one primary button is declared instead. Never for publishers.
+  const autologin = data.autologin_enabled !== false;
+  const signCtaHref = autologin
+    ? (href, segment) => (segment === 'publisher' ? href : makeAuthenticatedUrl(href, normalizedEmail, {
+      autologinCode: generateAutologinCode(normalizedEmail, { secret: newsletterSecret, scheme: mintScheme }),
+      utmSource: 'newsletter',
+      utmMedium: 'email',
+      utmCampaign: `welcome_${segment}`,
+      sessionGated: 'welcome email primary button: the one action the email asks its own recipient to take',
+    }))
+    : null;
+
+  const built = buildWelcomeEmail({
+    ...ctx,
+    locale: resolvedLocale,
+    jobAlertActive,
+    unsubscribeUrl,
+    preferencesUrl,
+    telegramChannelUrl,
+    signCtaHref,
+  });
+  const { subject } = built;
   const html = wrapAuthenticatedHrefs(built.html, normalizedEmail, {
     secret: newsletterSecret,
     utmSource: 'newsletter',
@@ -343,9 +363,10 @@ export async function sendNewsletterWelcomeEmail({ email, locale, db: injectedDb
     utmCampaign: `welcome_${ctx.segment}`,
     preserveExistingUtmMedium: true,
     scheme: mintScheme,
-    autologin: data.autologin_enabled !== false,
+    autologin,
   });
-  const text = built.text;
+  // Derived from the signed HTML, so both parts carry the same links.
+  const text = htmlToPlainText(html);
 
   const campaignId = `welcome_${ctx.segment}`;
 

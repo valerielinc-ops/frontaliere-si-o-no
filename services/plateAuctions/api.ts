@@ -4,10 +4,10 @@ import { articlesApiBase } from '@/services/runtimeArticleResolution';
 import type {
   PlateAuction,
   PlateAuctionSourceEntry,
-  PlateAuctionSourceStatus,
 } from './types';
 import { validatePlateAuction } from './types';
 import { parsePlateAuctionPath } from './paths';
+import { isPublishedPlateSource, normalizePlateSourceStatus } from './sourceStatus';
 import { isRecoveredPlateObservation } from '../../scripts/lib/plateAuctionSections.mjs';
 export { PLATE_AUCTION_DETAIL_SEED_ID } from '../../scripts/lib/plateAuctionSections.mjs';
 
@@ -134,8 +134,8 @@ function sanitizeSource(value: unknown): PlateAuctionSourceSnapshot | null {
   const required = ['canton', 'plateCode', 'officialUrl', 'accessMethod', 'fetchFrequency', 'timezone', 'parserVersion', 'rateLimit', 'termsOfUse', 'owner', 'status'];
   if (required.some((key) => typeof value[key] !== 'string')) return null;
   if (!/^https:\/\//i.test(value.officialUrl as string)) return null;
-  const status = value.status as PlateAuctionSourceStatus;
-  if (!['unverified', 'active', 'degraded', 'blocked', 'not-discovered', 'no-public-auction'].includes(status)) return null;
+  // An unknown status is read, not dropped: the source would take its rows' dates with it.
+  const status = normalizePlateSourceStatus(value.status);
   if (!['html-scrape', 'json-api', 'pdf', 'rss', 'manual'].includes(value.accessMethod as string)) return null;
   const rowCount = finiteOrUndefined(value.rowCount);
   if (rowCount === undefined || rowCount < 0) return null;
@@ -273,7 +273,7 @@ export function withStaticPlateAuctionDetail(snapshot: PlateAuctionApiSnapshot, 
   if (!row || row.dataConfidence === 'conflicting' || (!['closed', 'sold', 'unsold'].includes(row.auctionStatus) && !isRecoveredPlateObservation(row)) || route?.view !== 'detail') return snapshot;
   const code = row.sourceKey || row.platePrefix;
   if (route.canton !== code || route.plate?.toLowerCase() !== row.normalizedPlate.toLowerCase() || (route.vehicleType || 'car') !== row.vehicleType) return snapshot;
-  if (!Object.values(snapshot.sources).some((source) => source.plateCode === code && source.status === 'active')) return snapshot;
+  if (!Object.values(snapshot.sources).some((source) => source.plateCode === code && isPublishedPlateSource(source.status))) return snapshot;
   const samePlate = (candidate: PlateAuction) => (candidate.sourceKey || candidate.platePrefix) === code
     && candidate.normalizedPlate === row.normalizedPlate && candidate.vehicleType === row.vehicleType;
   if (snapshot.auctions.some(samePlate)) return snapshot;

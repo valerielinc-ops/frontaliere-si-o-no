@@ -624,7 +624,7 @@
         "en": "host-hostess-zurich-w-m-hermes-ch",
         "it": "host-hostess-zurich-w-m-hermes-ch",
         "de": "host-hostess-zurich-w-m-hermes-ch",
-        "fr": "host-hostess-zurich-w-m-hermes-ch"
+        "fr": "hotes-hotes-zurich-h-f-hermes-zurich-switzerland"
       },
       "company": "Hermès",
       "companyKey": "hermes",
@@ -686,7 +686,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:12:23.528Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:12:23.528Z"
+      "firstSeenAt": "2026-12-22T23:12:23.528Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "host-hostess-zurich-w-m-hermes-ch"
+        ]
+      }
     },
     {
       "id": "hermes-5688b98f723d",
@@ -694,8 +699,8 @@
       "slugByLocale": {
         "en": "cdi-sales-associate-w-m-hermes-ch",
         "it": "cdi-sales-associate-w-m-hermes-ch",
-        "de": "cdi-sales-associate-w-m-hermes-ch",
-        "fr": "cdi-sales-associate-w-m-hermes-ch"
+        "de": "cdi-vertriebspartner-m-w-hermes-lugano-ticino-switzerland",
+        "fr": "cdi-associe-de-vente-h-f-hermes-lugano-ticino-switzerland"
       },
       "company": "Hermès",
       "companyKey": "hermes",
@@ -757,7 +762,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:12:22.998Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:12:22.998Z"
+      "firstSeenAt": "2026-12-22T23:12:22.998Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "cdi-sales-associate-w-m-hermes-ch"
+        ],
+        "fr": [
+          "cdi-sales-associate-w-m-hermes-ch"
+        ]
+      }
     }
   ]
 }

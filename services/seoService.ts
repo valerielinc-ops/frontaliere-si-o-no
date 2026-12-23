@@ -484,6 +484,7 @@ async function resolveJobSeoBySlug(
  id: job?.id,
  slug: job?.slug || cleanSlug,
  title: localizedTitle || undefined,
+ sourceTitle: job?.title,
  description: String(job?.descriptionByLocale?.[locale] || job?.description || localizedDescription),
  company: job?.company,
  companyKey: job?.companyKey,

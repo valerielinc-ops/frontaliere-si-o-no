@@ -1,7 +1,7 @@
 {
   "key": "ronda-ch",
   "label": "Ronda AG",
-  "generatedAt": "2026-12-22T21:34:16.254Z",
+  "generatedAt": "2026-12-23T21:07:20.120Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 16197,
-  "avgDurationMs": 16197,
+  "unchangedCount": 0,
+  "durationMs": 13995,
+  "avgDurationMs": 13995,
   "durationHistory": [
-    16197
+    13995
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "ronda-ch-d7e476fc348e",
       "slug": "apprendistato-come-impiegato-a-di-commercio-tc-afc-ronda-ag-lausen-bl",
@@ -38,7 +36,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12171194-kaufmann-frau-kv-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:34:09.520Z",
+      "crawledAt": "2026-12-23T21:07:16.122Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -57,11 +55,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12171194-kaufmann-frau-kv-efz-lausen-bl-ronda-ag",
       "firstSeenAt": "2026-11-08T09:15:55.492Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:34:09.520Z",
+      "validThrough": "2027-01-22T21:07:16.122Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -83,7 +81,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12746540-produktionsmechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:34:09.518Z",
+      "crawledAt": "2026-12-23T21:07:16.120Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -102,11 +100,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12746540-produktionsmechaniker-in-efz-lausen-bl-ronda-ag",
       "firstSeenAt": "2026-11-08T09:15:55.491Z",
-      "salaryMin": 50000,
-      "salaryMax": 76000,
+      "salaryMin": 6800,
+      "salaryMax": 12800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:34:09.518Z",
+      "validThrough": "2027-01-22T21:07:16.120Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -128,7 +126,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12645221-polymechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:34:09.515Z",
+      "crawledAt": "2026-12-23T21:07:16.118Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -147,11 +145,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12645221-polymechaniker-in-efz-lausen-bl-ronda-ag",
       "firstSeenAt": "2026-11-08T09:15:55.490Z",
-      "salaryMin": 50000,
-      "salaryMax": 76000,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:34:09.515Z",
+      "validThrough": "2027-01-22T21:07:16.118Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -162,5 +160,7 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

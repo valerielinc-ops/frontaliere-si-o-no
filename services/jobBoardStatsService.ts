@@ -60,6 +60,14 @@ export interface JobBoardStatsData {
  avgMax: number;
  avgMid: number;
  medianMid: number;
+ /** Apprentices and interns, who are not in the averages above. */
+ training?: {
+  jobsWithSalary: number;
+  avgMin: number;
+  avgMax: number;
+  avgMid: number;
+  medianMid: number;
+ };
  };
   reportedSalaryData?: {
    salaryRangeCount: number;

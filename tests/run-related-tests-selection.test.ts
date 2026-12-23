@@ -327,6 +327,70 @@ describe('run-related-tests selection contract', () => {
     expect(result.stdout).not.toContain('tests/untouched.test.ts');
   });
 
+  it('asks git for the changed sources once, not once per changed file', () => {
+    // One `git diff` per file re-reads the whole index every time: on a pull
+    // request touching ~2,700 files the selection step ran out of its 10 minutes.
+    const sources = ['services/first.mjs', 'services/second.mjs', 'services/terzo caffè.mjs'];
+    const module = (value: number) => `export const impacted = ${value};\nexport const untouched = 1;\n`;
+    const files: Record<string, string> = {};
+    sources.forEach((source, index) => {
+      files[source] = module(1);
+      const specifier = `../${source}`;
+      files[`tests/impacted-${index}.test.ts`] = `import { impacted } from '${specifier}'; export const observed = impacted;\n`;
+      files[`tests/untouched-${index}.test.ts`] = `import { untouched } from '${specifier}'; export const observed = untouched;\n`;
+    });
+    const root = fixture(files);
+    for (const source of sources) fs.writeFileSync(path.join(root, source), module(2));
+
+    const bin = path.join(root, 'git-shim');
+    const calls = path.join(root, 'git-calls.log');
+    const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+    fs.mkdirSync(bin);
+    fs.writeFileSync(
+      path.join(bin, 'git'),
+      `#!/bin/sh\nprintf '%s\\n' "$*" >> '${calls}'\nexec '${realGit}' "$@"\n`,
+      { mode: 0o755 },
+    );
+
+    const result = select(root, sources, 'complete', { PATH: `${bin}${path.delimiter}${process.env.PATH}` });
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    sources.forEach((_, index) => {
+      expect(result.stdout).toContain(`tests/impacted-${index}.test.ts`);
+      expect(result.stdout).not.toContain(`tests/untouched-${index}.test.ts`);
+    });
+    const symbolDiffs = fs.readFileSync(calls, 'utf8').split('\n').filter((line) => line.includes('--unified=0'));
+    expect(symbolDiffs).toHaveLength(1);
+  });
+
+  it('keeps the later hunks of a file whose line holds a separator git does not split on', () => {
+    // U+2028 is legal inside a string literal and ends a line for a JS `^` with
+    // the `m` flag, but not for git: the batched patch must not be cut there.
+    const source = 'services/changed.mjs';
+    const module = (note: string, value: number) => [
+      `export const note = '${note}';`,
+      'export const spacer = 0;',
+      '',
+      'export function later() {',
+      '  const first = 0;',
+      `  return first + ${value};`,
+      '}',
+      '',
+      'export const untouched = 1;',
+      '',
+    ].join('\n');
+    const root = fixture({
+      [source]: module('a', 1),
+      'tests/later.test.ts': "import { later } from '../services/changed.mjs'; export const observed = later;\n",
+      'tests/untouched.test.ts': "import { untouched } from '../services/changed.mjs'; export const observed = untouched;\n",
+    });
+    fs.writeFileSync(path.join(root, source), module('x\u2028diff --git y.mjs', 2));
+
+    const result = select(root, [source]);
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    expect(result.stdout).toContain('tests/later.test.ts');
+    expect(result.stdout).not.toContain('tests/untouched.test.ts');
+  });
+
   it('propagates through a long private helper chain in linear time', () => {
     // Declared in reverse dependency order: the old round-based fixed point
     // impacted one helper per round and recompiled `\bname\b` for every

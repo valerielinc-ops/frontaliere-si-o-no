@@ -42,6 +42,7 @@ const DailyDialectPhrase = lazyRetry(() => import('@/components/vita/DailyDialec
 const SocialProofBadge = lazyRetry(() => import('@/components/shared/SocialProofBadge'));
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
+import FiscalExamplesSection from '@/components/calculator/FiscalExamplesSection';
 
 /* CLS fix (#3529): the ResultsView chunk resolves >500ms after the toggle /
    idle auto-calc, so its Suspense swap counts as layout shift. A 34px
@@ -174,6 +175,11 @@ export default function CalcolatoreTabContent() {
  </div>
  <div className="ml-auto flex-shrink-0 text-xs font-semibold text-on-accent/70 whitespace-nowrap hidden sm:block">{t('jobBoard.homeCta.button')}</div>
  </a>
+
+ {/* Below the job-board link, which keeps its place under the calculator.
+     Static import, no Suspense: the static page already shows this table, so
+     the first commit of the app must carry it. */}
+ {onCalculatorIndex && <FiscalExamplesSection />}
 
  {onCalculatorIndex && <TicinoWithholdingPanel comparisonInputs={inputs} />}
 

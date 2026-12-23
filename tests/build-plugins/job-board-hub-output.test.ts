@@ -1,4 +1,4 @@
-import { SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
+import { SECTOR_HUB_DISPLAY, SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import { jobsSeoPagesPlugin } from '../../build-plugins/jobsSeoPagesPlugin';
 import { emitSeoHubs } from '../../build-plugins/seoHubsPlugin';
 import { hubSlugFor } from '../../build-plugins/seoHubsData';
 import { normalizeCitySlug } from '../../build-plugins/shared/cantonCities';
+import { buildJobLocationLandingModel } from '../../build-plugins/jobEditorialLanding';
 import { employerProfilePagesPlugin } from '../../build-plugins/employerProfilePagesPlugin';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
 import { getActiveJobCountsByLocale } from '../../build-plugins/jobBoardSeo';
@@ -42,7 +43,7 @@ const jobs = Array.from({ length: 8 }, (_, i) => ({
   previousSlugs: i === 0 ? ['old-audit-position'] : [],
   requirements: ['IT', 'Go', ...Array.from({ length: 15 }, (_, item) => `Requisito originale ${item}`)],
   postingDateSource: i === 1 ? undefined : 'reported', datePosted: daysAgo(2), postedDate: daysAgo(2), crawledAt: daysAgo(1),
-  tags: i === 4 ? ['infermiere'] : [],
+  tags: i === 4 || i >= 6 ? ['infermiere'] : [],
   employmentType: 'FULL_TIME', contract: 'full-time', salaryMin: 70000, salaryMax: 90000,
   url: `https://example.test/careers/${i}/`,
 }));
@@ -105,13 +106,15 @@ beforeAll(async () => {
   // visible inventory and the smaller sitemap-eligible subset.
   const listingOnly = Array.from({ length: 120 }, (_, i) => ({ id: `listing-only-${i}`, slug: `listing-only-${i}`, title: `Posizione ${i}`, company: 'Audit Example SA', canton: 'ZH', location: 'Zürich', crawledAt: listingObservedAt }));
   const sgJobs = Array.from({ length: 6 }, (_, i) => ({ ...jobs[0], id: `sg-position-${i}`, slug: `sg-position-${i}`, canton: 'SG', location: 'St. Gallen' }));
+  // The canton only in words, as some crawlers write it: no two-letter code.
+  const jobStatedInWords = { ...jobs[0], id: 'stated-in-words', slug: 'stated-in-words', canton: 'Jura', location: 'Canton Jura', addressLocality: '', postalCode: '', streetAddress: undefined, previousSlugs: [], tags: ['infermiere'] };
   const invalidListings = [
     { ...jobs[0], id: 'missing-company', slug: 'missing-company', company: undefined },
     { ...jobs[0], id: 'blank-company', slug: 'blank-company', company: '  ' },
     { ...jobs[0], id: 'missing-title', slug: 'missing-title', title: '' },
     { ...jobs[0], id: 'foreign-location', slug: 'foreign-location', location: 'London', addressLocality: 'London' },
   ];
-  fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...jobs, { ...jobs[0], id: 'active-unverified', slug: 'active-unverified', postingDateSource: 'unknown', tags: ['infermiere'] }, { ...jobs[0], id: 'active-first-seen', slug: 'active-first-seen', postingDateSource: 'unknown', datePosted: '', postedDate: '', firstSeenAt: activeFirstSeenAt }, ...listingOnly, ...sgJobs, ...invalidListings, { title: 'Developer (m/f/d) #1?', company: 'Acme', canton: 'TI', description, crawledAt: listingObservedAt }, { title: 'Cuoco', company: 'Acme', canton: 'TI', titleByLocale: { it: 'Cuoco', en: 'Cook', de: 'Koch', fr: 'Cuisinier' }, crawledAt: listingObservedAt }, jobs[0], { ...jobs[1], id: 'short-translation', slug: 'short-translation', descriptionByLocale: { it: 'Testo breve' } }]));
+  fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...jobs, { ...jobs[0], id: 'active-unverified', slug: 'active-unverified', postingDateSource: 'unknown', tags: ['infermiere'] }, { ...jobs[0], id: 'active-first-seen', slug: 'active-first-seen', postingDateSource: 'unknown', datePosted: '', postedDate: '', firstSeenAt: activeFirstSeenAt }, ...listingOnly, ...sgJobs, jobStatedInWords, ...invalidListings, { title: 'Developer (m/f/d) #1?', company: 'Acme', canton: 'TI', description, crawledAt: listingObservedAt }, { title: 'Cuoco', company: 'Acme', canton: 'TI', titleByLocale: { it: 'Cuoco', en: 'Cook', de: 'Koch', fr: 'Cuisinier' }, crawledAt: listingObservedAt }, jobs[0], { ...jobs[1], id: 'short-translation', slug: 'short-translation', descriptionByLocale: { it: 'Testo breve' } }]));
   // The archive emitter consumes its historical snapshot, independently of
   // current listing counts: ZH has one archive page and SG has two.
   fs.mkdirSync(path.join(root, 'data/jobs-snapshots-history'));
@@ -248,6 +251,73 @@ describe('job-board emitted output', () => {
     expect(eyebrow?.textContent).not.toContain(updated);
   });
 
+  it.each([
+    ['it', 'Zurigo città', 'a Zurigo'],
+    ['en', 'Zurich city', 'in Zurich'],
+    ['de', 'der Stadt Zürich', 'in Zürich'],
+    ['fr', 'Zurich ville', 'à Zurich'],
+  ] as const)('answers at the top of every job hub with its own numbers and links its towns, in %s', (locale, town, atTown) => {
+    const emitted = (href: string) => fs.existsSync(path.join(root, 'dist', href.slice(1), 'index.html'));
+    const cityPath = `${hubPath(locale, 'ZH')}zurich/`;
+    const city = htmlDoc(cityPath);
+    expect(city.querySelector('h1')?.textContent).toContain(town);
+    const open = city.querySelector('main .s-9UotdJ')!.textContent!;
+    expect(Number(open)).toBeGreaterThan(6);
+    for (const [document, count] of [
+      [city, open],
+      [htmlDoc(hubPath(locale, 'ZH')), htmlDoc(hubPath(locale, 'ZH')).querySelector('[data-stat-tile="accent"] .s-I_TRkF')!.textContent!],
+    ] as const) {
+      const answer = document.querySelector('header [data-hub-answer]');
+      expect(answer?.querySelector('strong')?.textContent).toMatch(new RegExp(`^${count}\\b`));
+      expect(answer?.textContent).toContain('Audit Example SA (');
+      const links = [...answer!.querySelectorAll('a')].map((link) => link.getAttribute('href')!);
+      expect(links.length).toBeGreaterThan(0);
+      for (const href of links) expect(emitted(href), href).toBe(true);
+    }
+    // A town without jobs has no numbers to give: it links the towns that have them.
+    const empty = htmlDoc(`${hubPath(locale, 'ZH')}winterthur/`);
+    expect(empty.querySelector('[data-hub-answer]')).toBeNull();
+    expect(empty.querySelector(`[data-sister-hubs] a[href="${cityPath}"]`)?.textContent).toContain(atTown);
+    expect(city.querySelector(`[data-sister-hubs] a[href="${cityPath}"]`)).toBeNull();
+    // And every job page links the hub of its own town.
+    expect(htmlDoc(`${hubPath(locale, 'ZH')}audit-position-0/`).querySelector(`.pillrow a[href="${cityPath}"]`)?.textContent).toContain(atTown);
+    // The newest-jobs counter counts them all, not the few left out of the first list.
+    const lugano = htmlDoc(`${hubPath(locale, 'TI')}lugano/`);
+    const [active, newest] = [...lugano.querySelectorAll('main .s-9UotdJ')].map((tile) => Number(tile.textContent));
+    expect(newest).toBeGreaterThan(0);
+    expect(newest).toBeLessThanOrEqual(active);
+    expect(lugano.querySelector('header [data-hub-answer]')?.textContent).toContain('Lugano');
+  });
+
+  it.each(locales)('keeps the words of the town page when the app takes over in %s', async (locale) => {
+    const luganoPath = `${hubPath(locale, 'TI')}lugano/`;
+    const page = htmlDoc(luganoPath);
+    const described = page.querySelector('meta[name="description"]')!.getAttribute('content')!;
+    const heading = page.querySelector('main h1')!.textContent!;
+    expect(page.querySelector('[data-hub-lede]')?.textContent).toBe(described);
+    // It names a field of the town, which the app does not count.
+    const field = SECTOR_HUB_DISPLAY[locale].infermieri;
+    expect(page.querySelector('[data-hub-answer]')?.textContent).toContain(field);
+    expect(described.toLowerCase()).toContain(field.toLowerCase());
+
+    vi.resetModules();
+    vi.stubGlobal('document', page);
+    vi.stubGlobal('window', { location: { pathname: luganoPath } });
+    const { staticHubHead } = await import('../../services/staticHubAnswer');
+    vi.unstubAllGlobals();
+    const inApp = (location: string, countPending: boolean) => buildJobLocationLandingModel({
+      jobs: countPending ? [] : jobs.filter((job) => job.canton === 'TI'),
+      locale, location, countPending, served: staticHubHead(), localizedSlug: (job) => String(job.slug),
+      baseUrl: 'https://example.test', sectionSlug: buildCantonAwareSection(locale, 'TI'), localePrefix: prefix(locale),
+    });
+    expect(inApp('Lugano', true)).toMatchObject({ heading, description: described });
+    expect(inApp('Lugano', false).description).toBe(described);
+    // The next town opened in the app has words of its own, without fields nobody counted.
+    const next = inApp('Mendrisio', false);
+    expect(`${next.heading} ${next.description}`).not.toContain('Lugano');
+    expect(next.description.toLowerCase()).not.toContain(field.toLowerCase());
+  });
+
   it('uses the loaded listing snapshot for all hub counts and geographic metadata', () => {
     for (const locale of locales) {
       const index = JSON.parse(fs.readFileSync(path.join(root, 'dist/data', `jobs-${locale}-index.json`), 'utf8'));
@@ -328,6 +398,13 @@ describe('job-board emitted output', () => {
       expect(itemList.numberOfItems).toBe(itemList.itemListElement.length);
       expect(itemList.itemListElement).toHaveLength(0);
       expect(lastPage.querySelector('link[rel="next"]')).toBeNull();
+      // Whatever the order, a structured list names indexable pages only.
+      for (let page = 2; page <= 7; page++) {
+        const items = structured(htmlDoc(`${hub}${pageWord[locale]}-${page}/`)).find((entry) => entry['@type'] === 'ItemList').itemListElement;
+        for (const { url } of items) {
+          expect(htmlDoc(new URL(url).pathname).querySelector('meta[name="robots"]')?.getAttribute('content'), url).not.toContain('noindex');
+        }
+      }
       expect(fs.existsSync(path.join(root, 'dist', hub, `${pageWord[locale]}-8/index.html`))).toBe(false);
       expect(htmlDoc(hub).querySelector(`[data-explore-pagination] a[href$="/${pageWord[locale]}-7/"]`)).toBeTruthy();
       const detail = htmlDoc(`${hub}listing-only-0/`);
@@ -419,6 +496,14 @@ describe('job-board emitted output', () => {
       expect(structured(document).some((entry) => entry['@type'] === 'FAQPage')).toBe(true);
       expect(document.querySelector('a.mab-cta')?.getAttribute('href')).toMatch(/^https?:\/\//);
       expect(document.querySelector('#job-auth-gate')).toBeNull();
+    }
+  });
+
+  it('lists a job on the sector page of the canton its record names only in words', () => {
+    for (const locale of locales) {
+      const sectorPage = `${hubPath(locale, 'JU')}${SECTOR_HUB_SLUG[locale].infermieri}/`;
+      const listed = [...htmlDoc(sectorPage).querySelectorAll('a')].filter((a) => a.getAttribute('href')?.endsWith('/stated-in-words/'));
+      expect(listed.length, sectorPage).toBeGreaterThan(0);
     }
   });
 

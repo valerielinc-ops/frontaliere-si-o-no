@@ -212,6 +212,97 @@ export function printSummary(): void {
 }
 
 /**
+ * Phases of the expired sweep, the longest block of the build. Each value is an
+ * index into the clock's totals; `rest` is the code no other phase names.
+ */
+export const EXPIRED_SWEEP_PHASE = {
+  rest: 0,
+  /** Archive record of the slug: disk read and parse, detailed by the store. */
+  archiveRead: 1,
+  /** Which locales the slug may publish, and at which path. */
+  routes: 2,
+  /** Per-job decisions: demand, sitemap candidates, employer, titles. */
+  jobPolicy: 3,
+  /** Per-locale path guards and claims, before the page is rendered. */
+  localeGate: 4,
+  /** Title, description and the payload seeded in the page. */
+  pageHead: 5,
+  edgeRecord: 6,
+  relatedJobs: 7,
+  /** Input of the incremental manifest, with its digests. */
+  manifestInput: 8,
+  reuseLookup: 9,
+  /** Reused HTML: refresh of the build id and robots check. */
+  reusedHtml: 10,
+  body: 11,
+  robots: 12,
+  jsonLd: 13,
+  shell: 14,
+  reuseFinish: 15,
+  /** Collision checks and hand-over of the HTML to the write collector. */
+  write: 16,
+  /** Publication evidence, incremental manifest entry and HTML cache keys. */
+  pageRecords: 17,
+  sitemap: 18,
+  /** Archive rows and aliases dropped after their last reader. */
+  release: 19,
+  writerDrain: 20,
+  chunkRelease: 21,
+  forcedGc: 22,
+  progressLog: 23,
+  publicationEvidence: 24,
+} as const;
+
+export type ExpiredSweepPhase = (typeof EXPIRED_SWEEP_PHASE)[keyof typeof EXPIRED_SWEEP_PHASE];
+
+/**
+ * Cumulative time of the expired sweep, split by phase. `enter()` charges the
+ * time since the previous call to the phase being left, so the phases never
+ * overlap and none can be left open by a `continue`. It runs up to 25 times or
+ * so for each of ~900 thousand slugs: one clock read and three array writes, no
+ * string, no object. Natural GC pauses fall in whichever phase they interrupt.
+ */
+export class ExpiredSweepClock {
+  private readonly startedAt = performance.now();
+  private readonly ms = new Float64Array(Object.keys(EXPIRED_SWEEP_PHASE).length);
+  private readonly count = new Uint32Array(this.ms.length);
+  private phase: ExpiredSweepPhase = EXPIRED_SWEEP_PHASE.rest;
+  private since = this.startedAt;
+
+  enter(phase: ExpiredSweepPhase): void {
+    this.charge();
+    this.phase = phase;
+    this.count[phase]++;
+  }
+
+  private charge(): void {
+    const now = performance.now();
+    this.ms[this.phase] += now - this.since;
+    this.since = now;
+  }
+
+  /**
+   * `total=<s> rest=<s> <phase>=<s>/<entries> …`, longest first. `rest` is what
+   * the named phases leave of the total, so the printed entries add up to it.
+   */
+  summary(): string {
+    this.charge();
+    const totalMs = Math.round(this.since - this.startedAt);
+    const named = Object.entries(EXPIRED_SWEEP_PHASE)
+      .filter(([, phase]) => phase !== EXPIRED_SWEEP_PHASE.rest && this.count[phase] > 0)
+      .map(([name, phase]) => ({ name, ms: Math.round(this.ms[phase]), count: this.count[phase] }))
+      .sort((left, right) => right.ms - left.ms);
+    const restMs = named.reduce((left, { ms }) => left - ms, totalMs);
+    const seconds = (ms: number): string => `${(ms / 1000).toFixed(3)}s`;
+    return [
+      `total=${seconds(totalMs)}`,
+      `rest=${seconds(restMs)}`,
+      ...named.map(({ name, ms, count }) => `${name}=${seconds(ms)}/${count}`),
+    ].join(' ');
+  }
+}
+
+/**
  * Reset all collected stats. Mainly useful for tests; not called from the
  * plugin (which lives one-shot per build).
  */

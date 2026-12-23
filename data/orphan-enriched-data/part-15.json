@@ -16875,6 +16875,11 @@
           "impressions": 2
         },
         {
+          "query": "offre d'emploi tessin",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "\"it card\" -site:reddit.com -site:twitter.com -site:x.com -site:wykop.pl -site:tripadvisor.com -site:youtube.com -site:yelp.com -site:booking.com -site:facebook.com -site:instagram.com -site:tiktok.com",
           "clicks": 0,
           "impressions": 1
@@ -16910,7 +16915,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 21,
+      "totalImpressions": 23,
       "totalClicks": 0,
       "topQuery": "offerte di lavoro chiasso svizzera",
       "title": "chiasso",
@@ -16957,22 +16962,22 @@
         {
           "query": "lavoro a chiasso",
           "clicks": 0,
-          "impressions": 908
+          "impressions": 925
         },
         {
           "query": "lavoro chiasso",
           "clicks": 1,
-          "impressions": 63
+          "impressions": 65
         },
         {
           "query": "offerte lavoro chiasso",
           "clicks": 0,
-          "impressions": 54
+          "impressions": 55
         },
         {
           "query": "offerte di lavoro chiasso",
           "clicks": 1,
-          "impressions": 48
+          "impressions": 50
         },
         {
           "query": "cerco lavoro chiasso",
@@ -17020,14 +17025,14 @@
           "impressions": 22
         },
         {
-          "query": "offerte di lavoro a chiasso svizzera",
-          "clicks": 0,
+          "query": "chiasso offerte di lavoro",
+          "clicks": 1,
           "impressions": 19
         },
         {
-          "query": "chiasso offerte di lavoro",
-          "clicks": 1,
-          "impressions": 18
+          "query": "offerte di lavoro a chiasso svizzera",
+          "clicks": 0,
+          "impressions": 19
         },
         {
           "query": "annunci chiasso",
@@ -17055,7 +17060,7 @@
           "impressions": 14
         }
       ],
-      "totalImpressions": 1779,
+      "totalImpressions": 1804,
       "totalClicks": 10,
       "topQuery": "lavoro a chiasso",
       "title": "chiasso",
@@ -28430,7 +28435,7 @@
           "impressions": 19
         }
       ],
-      "totalImpressions": 1304,
+      "totalImpressions": 1305,
       "totalClicks": 124,
       "topQuery": "educatore sociale offerte lavoro ticino",
       "title": "Educatori",
@@ -63627,10 +63632,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "pre-internship-social-pedagogy-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
+        "it": "pre-tirocinio-educazione-sociale-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
         "en": "pre-internship-social-pedagogy-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
-        "de": "pre-internship-social-pedagogy-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
-        "fr": "pre-internship-social-pedagogy-80-100-m-f-d-luzerner-psychiatrie-lups-kriens"
+        "de": "vorpraktikantin-sozialpadagogik-80-100-m-w-d-lups-kriens",
+        "fr": "pre-stage-education-sociale-80-100-h-f-d-luzerner-psychiatrie-lups-kriens"
       },
       "localePaths": {
         "it": "/cerca-lavoro-lucerna/pre-internship-social-pedagogy-80-100-m-f-d-luzerner-psychiatrie-lups-kriens",
@@ -63644,6 +63649,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -92658,10 +92664,10 @@
         "fr": "verkaufer-in-food-coop-genossenschaft-neunkirch"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-food-coop-genossenschaft-neunkirch",
-        "en": "/en/find-jobs-bern/verkaufer-in-food-coop-genossenschaft-neunkirch",
+        "it": "/cerca-lavoro-sciaffusa/verkaufer-in-food-coop-genossenschaft-neunkirch",
+        "en": "/en/find-jobs-schaffhausen/verkaufer-in-food-coop-genossenschaft-neunkirch",
         "de": "/de/jobs-im-schaffhausen/verkaufer-in-food-coop-genossenschaft-neunkirch",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-food-coop-genossenschaft-neunkirch"
+        "fr": "/fr/trouver-emploi-schaffhouse/verkaufer-in-food-coop-genossenschaft-neunkirch"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

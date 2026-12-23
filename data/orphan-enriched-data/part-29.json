@@ -3271,18 +3271,18 @@
       },
       "queries": [
         {
+          "query": "apprendistato ticino 2026",
+          "clicks": 0,
+          "impressions": 22
+        },
+        {
           "query": "apprendistato ticino posti liberi",
           "clicks": 0,
-          "impressions": 20
+          "impressions": 21
         },
         {
           "query": "apprendistato ticino",
           "clicks": 1,
-          "impressions": 17
-        },
-        {
-          "query": "apprendistato ticino 2026",
-          "clicks": 0,
           "impressions": 17
         },
         {
@@ -3292,17 +3292,17 @@
         },
         {
           "query": "apprendistati ticino",
-          "clicks": 1,
-          "impressions": 5
-        },
-        {
-          "query": "apprendistato in ticino per italiani",
-          "clicks": 1,
-          "impressions": 5
+          "clicks": 2,
+          "impressions": 7
         },
         {
           "query": "apprendistato ticino",
           "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "apprendistato in ticino per italiani",
+          "clicks": 1,
           "impressions": 5
         },
         {
@@ -3336,6 +3336,16 @@
           "impressions": 2
         },
         {
+          "query": "apprendistato ticino 2026",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "apprendistato ticino posti liberi",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "posti apprendistato ticino",
           "clicks": 0,
           "impressions": 2
@@ -3359,21 +3369,11 @@
           "query": "stipendi apprendisti ticino 2026",
           "clicks": 0,
           "impressions": 2
-        },
-        {
-          "query": "cantone di basilea",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "apprendistati ticino",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 134,
-      "totalClicks": 3,
-      "topQuery": "apprendistato ticino posti liberi",
+      "totalImpressions": 147,
+      "totalClicks": 4,
+      "topQuery": "apprendistato ticino 2026",
       "title": "Apprendistato",
       "titleByLocale": {
         "it": "",
@@ -30652,6 +30652,11 @@
           "impressions": 59
         },
         {
+          "query": "teaching jobs",
+          "clicks": 0,
+          "impressions": 13
+        },
+        {
           "query": "teaching jobs in the canton of ticino",
           "clicks": 0,
           "impressions": 7
@@ -30665,9 +30670,14 @@
           "query": "please show education jobs in switzerland",
           "clicks": 0,
           "impressions": 2
+        },
+        {
+          "query": "teaching vacancies in switzerland",
+          "clicks": 0,
+          "impressions": 1
         }
       ],
-      "totalImpressions": 72,
+      "totalImpressions": 86,
       "totalClicks": 0,
       "topQuery": "teaching jobs in the canton of ticino",
       "title": "Educators",
@@ -97782,10 +97792,10 @@
         "fr": "verkaufer-in-im-stundenlohn-denner-3"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-argovia/verkaufer-in-im-stundenlohn-denner-3",
-        "en": "/en/find-jobs-aargau/verkaufer-in-im-stundenlohn-denner-3",
-        "de": "/de/jobs-im-aargau/verkaufer-in-im-stundenlohn-denner-3",
-        "fr": "/fr/trouver-emploi-argovie/verkaufer-in-im-stundenlohn-denner-3"
+        "it": "/cerca-lavoro-basilea/verkaufer-in-im-stundenlohn-denner-3",
+        "en": "/en/find-jobs-basel/verkaufer-in-im-stundenlohn-denner-3",
+        "de": "/de/jobs-in-basel/verkaufer-in-im-stundenlohn-denner-3",
+        "fr": "/fr/trouver-emploi-bale/verkaufer-in-im-stundenlohn-denner-3"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -98134,10 +98144,10 @@
         "fr": "verkaufer-in-kassen-services-coop-genossenschaft-sins"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-berna/verkaufer-in-kassen-services-coop-genossenschaft-sins",
-        "en": "/en/find-jobs-bern/verkaufer-in-kassen-services-coop-genossenschaft-sins",
+        "it": "/cerca-lavoro-argovia/verkaufer-in-kassen-services-coop-genossenschaft-sins",
+        "en": "/en/find-jobs-aargau/verkaufer-in-kassen-services-coop-genossenschaft-sins",
         "de": "/de/jobs-im-zurich/verkaufer-in-kassen-services-coop-genossenschaft-sins",
-        "fr": "/fr/trouver-emploi-berne/verkaufer-in-kassen-services-coop-genossenschaft-sins"
+        "fr": "/fr/trouver-emploi-argovie/verkaufer-in-kassen-services-coop-genossenschaft-sins"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

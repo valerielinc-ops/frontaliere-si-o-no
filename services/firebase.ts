@@ -22,9 +22,14 @@ import { openIndexedDbWithSchema } from './indexedDbSchema';
 import { isAutomatedAnalyticsVisitor } from './analyticsBotGate';
 import { fetchPublicConfigResponse, getPublicConfigEndpoint } from './publicConfigEndpoint';
 import { PUBLIC_CONFIG_CACHE_TTL_SECONDS } from './publicConfigConstants.mjs';
+import { isAnalyticsGranted, onConsentChange } from './consentService';
 import {
  ARTICLE_DETAIL_LAYOUT_ENABLED,
+ ARTICLE_LAYOUT_ARM_ATTRIBUTE,
+ ARTICLE_LAYOUT_ARM_KEY,
+ ARTICLE_LAYOUT_LEGACY_CACHE_KEY,
  ARTICLE_LAYOUT_PREVIEW_CACHE_KEY,
+ assignArticleLayoutVariant,
  resolveArticleLayoutPreviewExpiry,
 } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 
@@ -66,6 +71,10 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // «Incolla link» (pay for a posting of another site): off until the owner switches it on; the server reads the same key.
  PASTE_LINK_APPLICATION: 'off',
  ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN: 'off',
+ // Google's consent message shown again after a refusal (services/adsConsentReprompt.ts): off until switched on.
+ ADS_CONSENT_REPROMPT: 'off',
+ ADS_CONSENT_REPROMPT_FIRST_HOURS: '0',
+ ADS_CONSENT_REPROMPT_REPEAT_HOURS: '168',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.
@@ -101,6 +110,10 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  JOBGATE_V7_EXPERIMENT_ENABLED: 'false',
  JOBGATE_V7_EXPERIMENT_ARMS: '{"control":100}',
  JOBGATE_V7_EXPERIMENT_FORCE: '',
+ // nav-v1 (services/navExperiment.ts): off until Remote Config says `true`.
+ ADS_NAV_EXPERIMENT_ENABLED: 'false',
+ ADS_NAV_EXPERIMENT_ARMS: '{"control":100}',
+ ADS_NAV_EXPERIMENT_FORCE: '',
  // The custom promotional overlay is retired. Retain its legacy Remote Config
  // key as a disabled compatibility default; inline house ads and Google's
  // native Funding Choices recovery remain active.
@@ -200,6 +213,7 @@ const OPTIONAL_EMPTY_CONFIG_KEYS = new Set([
  'JOBGATE_V5_EXPERIMENT_FORCE',
  'JOBGATE_V6_EXPERIMENT_FORCE',
  'JOBGATE_V7_EXPERIMENT_FORCE',
+ 'ADS_NAV_EXPERIMENT_FORCE',
 ]);
 
 const FIREBASE_RUNTIME_LOGS = import.meta.env.MODE !== 'test';
@@ -779,11 +793,32 @@ export async function getPublicConfigValue(key: string): Promise<string | null> 
 }
 
 /**
+ * Deletes article-layout state that must not outlive its reason: the decision
+ * written before the 50/50 split, always, and the arm with its decision when
+ * the visitor has no analytics consent. The open page keeps its layout but
+ * stops counting in either arm.
+ */
+function dropStaleArticleLayoutState(): void {
+ if (typeof window === 'undefined') return;
+ if (!isAnalyticsGranted()) document.documentElement.removeAttribute(ARTICLE_LAYOUT_ARM_ATTRIBUTE);
+ try {
+  window.sessionStorage.removeItem(ARTICLE_LAYOUT_LEGACY_CACHE_KEY);
+  if (isAnalyticsGranted()) return;
+  window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
+  window.localStorage.removeItem(ARTICLE_LAYOUT_ARM_KEY);
+ } catch {
+  // Without storage there is no arm and no decision to delete.
+ }
+}
+onConsentChange(dropStaleArticleLayoutState);
+
+/**
  * Aggiorna la configurazione pubblica quando la cache di cinque minuti è
  * scaduta. La stessa richiesta in volo viene condivisa dai chiamanti.
  */
 export async function refreshRemoteConfig(): Promise<boolean> {
  if (typeof window === 'undefined') return false;
+ dropStaleArticleLayoutState();
  if (useFreshPublicConfigCache()) return true;
  if (publicConfigFetchPromise) return publicConfigFetchPromise;
 
@@ -822,9 +857,12 @@ export async function refreshRemoteConfig(): Promise<boolean> {
   } finally {
    try {
     // Never renew this candidate from the generic in-memory or session cache.
-    if (previewExpiry === null) window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
+    // The arm is drawn only with the flag on and analytics consent: otherwise nothing is stored.
+    const variant = previewExpiry === null || !isAnalyticsGranted() ? null : assignArticleLayoutVariant(() => window.localStorage);
+    if (variant === null) window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
     else window.sessionStorage.setItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY, JSON.stringify({
      enabled: true,
+     variant,
      fetchedAt: Date.now(),
      expiresAt: previewExpiry,
     }));

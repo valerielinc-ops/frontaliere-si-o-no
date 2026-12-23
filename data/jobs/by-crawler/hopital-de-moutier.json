@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-de-moutier",
-  "assembledAt": "2026-12-22T22:37:34.183Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:52:19.929Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "hopital-de-moutier-c6fd66dee64f",
@@ -36,7 +36,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000142606729-medecin-adjoint-e-en-psychiatrie-hospitaliere",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.372Z",
+      "crawledAt": "2026-12-23T13:52:03.893Z",
       "addressLocality": "Moutier",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:36:26.372Z",
+      "validThrough": "2027-01-22T13:52:03.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000148695029-apprenti-assc-domaine-psychiatrique-moutier",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.371Z",
+      "crawledAt": "2026-12-23T13:52:03.890Z",
       "addressLocality": "Moutier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:36:26.371Z",
+      "validThrough": "2027-01-22T13:52:03.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162483553-apprenti-e-cuisinier-ere-cfc-moutier",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.370Z",
+      "crawledAt": "2026-12-23T13:52:03.888Z",
       "addressLocality": "Moutier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -254,7 +254,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:36:26.370Z",
+      "validThrough": "2027-02-17T13:52:03.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162491749-apprenti-e-employe-e-de-commerce",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.369Z",
+      "crawledAt": "2026-12-23T13:52:03.883Z",
       "addressLocality": "Moutier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -340,7 +340,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:36:26.369Z",
+      "validThrough": "2027-02-17T13:52:03.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000164559629-chef-fe-de-clinique-",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.367Z",
+      "crawledAt": "2026-12-23T13:52:03.880Z",
       "addressLocality": "Moutier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -424,17 +424,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:36:26.367Z",
+      "validThrough": "2027-03-01T13:52:03.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-de-moutier-18e2db4db00a",
       "slug": "dottore-dermatologo-hopital-de-moutier-moutier",
       "slugByLocale": {
-        "fr": "medecin-dermatologue-hopital-de-moutier",
         "it": "dottore-dermatologo-hopital-de-moutier-moutier",
         "en": "doctor-dermatologist-hopital-de-moutier-moutier",
-        "de": "arzt-dermatologe-hopital-de-moutier-moutier"
+        "de": "arzt-dermatologe-hopital-de-moutier-moutier",
+        "fr": "medecin-dermatologue-hopital-de-moutier"
       },
       "company": "Hôpital de Moutier",
       "companyKey": "hopital-de-moutier",
@@ -454,13 +454,14 @@
         "de": "• Sie bewerten, diagnostizieren und behandeln dermatologische Zustände bei unseren Patienten\n\n• Sie führen medizinische und dermatologische Verfahren durch\n\n• Sie arbeiten eng mit anderen Fachärzten, Chirurgen und Radiologen zusammen, um eine vollständige Versorgung von Patienten mit komplexen Erkrankungen zu gewährleisten.\n\n• Sie arbeiten mit unserem Verwaltungsteam zusammen, um eine effektive Verwaltung der Krankenakten und eine genaue Abrechnung des Dienstes zu gewährleisten.\n\n• Sie engagieren sich in der Gesundheitsdatenanalyse und wissenschaftlichen Kommunikation\n\n• Diplom in Dermatologie: Sie haben einen anerkannten Abschluss in Dermatologie oder eine Mebeko-Äquivalenz\n\n• Relevante Berufserfahrung: Sie verfügen über umfangreiche klinische Erfahrung und fundierte Kenntnisse der aktuellen dermatologischen Praktiken und Verfahren\n\n• Kommunikation und Patientenbeziehung Fähigkeiten: Ihre fortgeschrittenen Kommunikationsfähigkeiten ermöglichen es Ihnen, effektive Beziehungen zu Patienten, Familien und Kollegen aufzubauen. Empathie, Mitgefühl und die Fähigkeit, komplexe medizinische Konzepte verständlich zu erklären, sind unerlässlich\n\n• Fähigkeit, in einem multidisziplinären Team zu arbeiten: Unsere Institution konzentriert sich auf interdisziplinäre Zusammenarbeit, Sie sind in der Lage, effektiv mit anderen Gesundheitsexperten zu arbeiten, um eine umfassende und koordinierte Versorgung zu bieten\n\nWir bieten eine abwechslungsreiche und anregende Aktivität in einer dynamischen und sich ständig weiterentwickelnden Einrichtung. Unsere Mitarbeiterinnen und Mitarbeiter profitieren von einer hochwertigen fachlichen Beratung sowie echten Karriereaussichten und sehr guten Lohnkonditionen.\nDank eines hochqualifizierten multidisziplinären Teams und einer hochmodernen technischen Plattform garantieren wir ein hervorragendes Arbeitsumfeld. Darüber hinaus legen wir großen Wert auf Weiterbildung, damit jeder seine Fähigkeiten entwickeln und sich professionell weiterentwickeln kann.\nWir achten besonders auf die Vielfalt der Lebenswege unserer Mitarbeiter. Unsere Positionen stehen sowohl Frauen als auch Männern im Geiste der Integration und der Chancengleichheit offen.\nUnsere Institution fördert Vielfalt und Gerechtigkeit und fördert Bewerbungen von Fachleuten aus allen Lebensbereichen, die in ein anspruchsvolles und innovatives medizinisches Umfeld investieren möchten.\nAmtsantritt: Sofort oder noch zu vereinbaren\nArbeitsstätte(n): Moutier\n\nAls fest in seiner Region verankertes Gemeinschaftsunternehmen bietet das Arc Network eine umfassende Patientenversorgung.\nEs besteht aus zwei Krankenhäusern in Moutier und Saint-Imier, fünf Medicentres und dem Medizinischen Zentrum Biel. Ergänzt wird das Versorgungsangebot durch ein Netz von Krankenwagen, zwei EMS, zwei radiologische Institute, ein Zentrum für physikalische und kognitive Therapien und einen häuslichen Krankenhausdienst.\nDank seiner multidisziplinären Expertise im Dienst von Patienten bietet das Arc Network medizinische Dienstleistungen mit hohem Mehrwert. Mit knapp 1.250 Mitarbeitern erfüllt sie den medizinischen und Krankenhausbedarf einer Bevölkerung von rund 80.000.\nIm Rahmen des VIVA-Projekts hat das Arc Network als erste voll integrierte Gesundheitsorganisation der Schweiz eine Krankenversicherung vorgeschlagen. Der VIVA-Gesundheitsplan ist für die Bewohner des Jura-Bogens zugänglich und gewährleistet eine optimale und koordinierte Versorgung.\nIm Rahmen der Stärkung unserer Dermatologieabteilung suchen wir:\nArzt Dermatologe",
         "fr": "Description de l'entreprise Établissement de proximité solidement ancré dans sa région, Le Réseau de l’Arc offre une prise en charge complète des patients. Il comprend deux sites hospitaliers situés à Moutier et à Saint-Imier, cinq Medicentres et le Centre Médical Bienne (Medizinisches Zentrum Biel). Son offre de soins est complétée par un réseau d’ambulances, deux EMS, deux instituts de radiologie, un centre de thérapies physiques et cognitives, ainsi qu’un service d’hospitalisation à domicile. Grâce à son expertise multidisciplinaire au service des patients, le Réseau de l’Arc propose des prestations médicales à haute valeur ajoutée. Avec près de 1 250 collaborateurs, il répond aux besoins médicaux et hospitaliers d’une population d’environ 80 000 habitants. Dans le cadre du projet VIVA, le Réseau de l’Arc est devenu la première organisation de soins entièrement intégrée de Suisse à proposer un plan d’assurance santé. Le plan de santé VIVA est accessible aux habitants de l’Arc jurassien, garantissant une prise en charge optimale et coordonnée. Dans le cadre du renforcement de notre département de dermatologie, nous sommes à la recherche d’un·e : Médecin Dermatologue Description du poste - Vous évaluez, diagnostiquez et traitez les affections dermatologiques auprès de nos patients - Vous réalisez des procédures médicales et dermatologiques - Vous travaillez en étroite collaboration avec d’autres spécialistes médicaux, chirurgiens, radiologues afin d’assurer une prise en charge complète des patients présentant des affections complexes - Vous collaborez avec notre équipe administrative pour assurer une gestion efficace des dossiers médicaux et une facturation précise du service - Vous participez à l’analyse des données de santé ainsi qu’à la communication scientifique \n• Qualifications - Diplôme de médecin spécialiste en dermatologie : vous êtes titulaire d’un diplôme reconnu en dermatologie ou possédez une équivalence Mebeko - Expérience professionnelle pertinente : Vous possédez une significative expérience clinique ainsi que des connaissances approfondies des pratiques et des procédures dermatologiques actuelles - Compétences en communication et en relation patient : \n• Vos compétences avancées en communication vous permettent d’établir des relations efficaces avec les patients, familles et collègues. L’empathie, la compassion et la capacité à expliquer des concepts médicaux complexes de manière compréhensible sont essentielles - Capacité à travailler en équipe pluridisciplinaire : Notre établissement met l’accent sur la collaboration interdisciplinaire, vous êtes apte à travailler efficacement avec d’autres professionnels de la santé afin d’offrir des soins complets et coordonnés Informations complémentaires \n• Nous offrons une activité variée et stimulante au sein d’un établissement dynamique en constante évolution. Nos collaborateurs bénéficient d’un encadrement professionnel de qualité ainsi que de réelles perspectives de développement de carrière et de très bonnes conditions de rémunération. Grâce à une équipe pluridisciplinaire hautement qualifiée et à un plateau technique de pointe, nous garantissons un environnement de travail propice à l’excellence. De plus, nous accordons une grande importance à la formation continue afin de permettre à chacun de développer ses compétences et d’évoluer professionnellement. Nous attachons une attention particulière à la diversité des parcours de vie de nos collaboratrices et collaborateurs. Nos postes sont ouverts aussi bien aux femmes qu’aux hommes, dans un esprit d’inclusion et d’égalité des chances. Notre établissement promeut la diversité et l’équité, en encourageant les candidatures de professionnels issus de tous horizons souhaitant s’investir dans un cadre médical exigeant et innovant. Entrée en fonction : De suite ou à convenir Lieu(x) de travail : Moutier"
       },
+      "needsRetranslation": false,
       "location": "Moutier",
       "canton": "BE",
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168510949-medecin-dermatologue",
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168510949-medecin-dermatologue",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.365Z",
+      "crawledAt": "2026-12-23T13:52:03.877Z",
       "addressLocality": "Moutier",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -478,6 +479,9 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "medecin-dermatologue-hopital-de-moutier"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-dermatologue-hopital-de-moutier"
@@ -489,9 +493,7 @@
           "medecin-dermatologue-hopital-de-moutier"
         ]
       },
-      "previousSlugs": [
-        "medecin-dermatologue-hopital-de-moutier"
-      ],
+      "firstSeenAt": "2026-07-27T12:33:25.319Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -506,18 +508,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:36:26.365Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-27T12:33:25.319Z"
+      "validThrough": "2027-03-22T13:52:03.877Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-de-moutier-bb53c407e95e",
       "slug": "medico-assistente-e-in-anestesia-hopital-de-moutier-moutier-b7c7d2d280",
       "slugByLocale": {
-        "fr": "medecin-adjoint-e-en-anesthesie-hopital-de-moutier",
         "it": "medico-assistente-e-in-anestesia-hopital-de-moutier-moutier-b7c7d2d280",
         "en": "assistant-doctor-in-anaesthesia-hopital-de-moutier-moutier",
-        "de": "assistenzarzt-an-anasthesie-hopital-de-moutier-moutier"
+        "de": "assistenzarzt-an-anasthesie-hopital-de-moutier-moutier",
+        "fr": "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
       },
       "company": "Hôpital de Moutier",
       "companyKey": "hopital-de-moutier",
@@ -543,7 +544,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168560399-medecin-adjoint-e-en-anesthesie",
       "source": "Hôpital de Moutier Dedicated Parser (SMN public board MZB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:36:26.363Z",
+      "crawledAt": "2026-12-23T13:52:03.873Z",
       "addressLocality": "Moutier",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -584,6 +585,10 @@
           "Zwischenmenschliche Qualitäten und collegialer Ansatz"
         ]
       },
+      "previousSlugs": [
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier",
+        "medico-assistente-e-in-anestesia-hopital-de-moutier-moutier"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-adjoint-e-en-anesthesie-hopital-de-moutier",
@@ -601,10 +606,7 @@
           "medico-assistente-e-in-anestesia-hopital-de-moutier-moutier"
         ]
       },
-      "previousSlugs": [
-        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier",
-        "medico-assistente-e-in-anestesia-hopital-de-moutier-moutier"
-      ],
+      "firstSeenAt": "2026-09-16T23:42:14.287Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -619,9 +621,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:36:26.363Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-16T23:42:14.287Z"
+      "validThrough": "2027-03-23T13:52:03.873Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-de-moutier-367ecd6769ee",

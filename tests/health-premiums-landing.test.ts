@@ -510,6 +510,9 @@ const DATASET: HealthPremiumsDataset = {
 
 // ── Slug tables & path builders ───────────────────────────────
 
+/** Nota che accompagna i premi stimati quando manca la tariffa ufficiale della fascia. */
+const DERIVATION_NOTE = /stimato in proporzione al premio adulto/i;
+
 describe('healthPremiumsData — slug tables', () => {
   it('exposes exactly 4 locales', () => {
     expect(HEALTH_PREMIUM_LOCALES).toEqual(['it', 'en', 'de', 'fr']);
@@ -1022,21 +1025,21 @@ describe('generateHealthPremiumsPages — real data replaces derivation', () => 
     expect(page).toBeTypeOf('string');
     // Real data → editorial note must NOT appear on TI.
     expect(page).not.toMatch(/stima basata sui massimali BAG/i);
-    expect(page).not.toMatch(/applicando i massimali statutari BAG/i);
+    expect(page).not.toMatch(DERIVATION_NOTE);
   });
 
   it('keeps the derivation note when byAgeClass is missing (VS)', () => {
     const page = generation.pages['/premi-cassa-malati/vallese/bambini-0-18/'];
     expect(page).toBeTypeOf('string');
     // VS fixture lacks byAgeClass → multiplier fallback → note must appear.
-    expect(page).toMatch(/massimali statutari BAG/i);
+    expect(page).toMatch(DERIVATION_NOTE);
   });
 
   it('keeps the derivation note when any insurer in the bracket is derived (GR)', () => {
     const page = generation.pages['/premi-cassa-malati/grigioni/bambini-0-18/'];
     expect(page).toBeTypeOf('string');
     // GR mixes real and derived insurers → allReal is false → note appears.
-    expect(page).toMatch(/massimali statutari BAG/i);
+    expect(page).toMatch(DERIVATION_NOTE);
   });
 
   it('adult (26+) leaves never show the derivation note regardless of canton', () => {
@@ -1045,7 +1048,7 @@ describe('generateHealthPremiumsPages — real data replaces derivation', () => 
         const path = `/premi-cassa-malati/${cantonSlug}/${ageSlug}/`;
         const page = generation.pages[path];
         expect(page, path).toBeTypeOf('string');
-        expect(page, path).not.toMatch(/massimali statutari BAG/i);
+        expect(page, path).not.toMatch(DERIVATION_NOTE);
       }
     }
   });

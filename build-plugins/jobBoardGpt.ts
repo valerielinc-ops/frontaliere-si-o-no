@@ -106,12 +106,15 @@ export const GPT_LOADER_CONTENT = `${FC_JOBBOARD_OFFERWALL_GATE_JS}(function(){
     try{if(window.localStorage.getItem('reader_noads_active')==='true')return false;}catch(e){}
     return !(${THIRD_PARTY_DOCUMENT_GUARD_JS})((${TELEMETRY_SANITIZER_JS}),window,document,false);
   }
-  var loader=createLoader('gpt',SCRIPT_SRC,canServe,emit);
+  var loader;
   function ensure(){
     if(typeof document==='undefined'||!canServe())return;
     var tag=window.googletag=window.googletag||{};
     tag.cmd=tag.cmd||[];
     if(typeof tag.cmd.push!=='function')tag.cmd=[];
+    // Registered only with consent: the document has one GPT loader, and for a
+    // visitor who refused the ad slots register it with the limited-ads library.
+    loader=loader||createLoader('gpt',SCRIPT_SRC,canServe,emit);
     loader.load();
     if(queued)return;
     queued=true;

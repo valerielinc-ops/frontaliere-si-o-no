@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ardian",
-  "assembledAt": "2026-12-22T09:17:07.449Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T13:22:39.577Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "ardian-61b3219950d2",
@@ -34,7 +34,7 @@
       "url": "https://ardian.wd103.myworkdayjobs.com/en-US/ArdianCareers/job/Zurich/Customized-Solutions-Intern---March---July-2027---Zurich--M-F-_JR1002285",
       "source": "Ardian Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:17:03.872Z",
+      "crawledAt": "2026-12-23T13:22:32.081Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:17:03.872Z",
+      "validThrough": "2027-01-22T13:22:32.081Z",
       "validThroughSource": "last-observed-window"
     }
   ]

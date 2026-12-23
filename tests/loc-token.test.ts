@@ -4,7 +4,7 @@ import { locTokenHit } from '../services/locToken.mjs';
 describe('locTokenHit — whole-token geo match (#2630)', () => {
   it('does not match a substring city collision', () => {
     expect(locTokenHit('bernex geneva ge', 'bern')).toBe(false);
-    expect(locTokenHit('berna italia', 'bern')).toBe(false);
+    expect(locTokenHit('bernasconi lugano', 'bern')).toBe(false);
   });
 
   it('matches a delimited whole token', () => {
@@ -15,7 +15,7 @@ describe('locTokenHit — whole-token geo match (#2630)', () => {
 
   it('matches a multi-word phrase as a token sequence', () => {
     expect(locTokenHit('san gallo sg', 'san gallo')).toBe(true);
-    expect(locTokenHit('sankt gallen', 'san gallo')).toBe(false);
+    expect(locTokenHit('gallo di san pietro', 'san gallo')).toBe(false);
   });
 
   it('is unicode-boundary aware', () => {
@@ -80,5 +80,35 @@ describe('city labels compose every declared Ticino canton alias', () => {
     expect(locTokenHit('Bellinzona TI', `Lugano, ${canton}`)).toBe(false);
     expect(locTokenHit('Lugano TI', `Chur, ${canton}`)).toBe(false);
     expect(locTokenHit('Lugano TI', `Unknown, ${canton}`)).toBe(false);
+  });
+});
+
+
+describe('Swiss town names are one place in the four site languages', () => {
+  it.each([
+    ['Zurigo', 'Zürich ZH'],
+    ['Berna', 'Bern BE'],
+    ['Basilea', 'Basel BS'],
+    ['Ginevra', 'Genève GE'],
+    ['Lausanne', 'Losanna VD'],
+    ['Lucerna', 'Luzern LU'],
+    ['San Gallo', 'St. Gallen SG'],
+    ['st-gallen', 'Sankt Gallen SG'],
+    ['Friburgo', 'Fribourg FR'],
+    ['Neuchâtel', 'Neuenburg NE'],
+    ['Sciaffusa', 'Schaffhausen SH'],
+    ['Soletta', 'Solothurn SO'],
+    ['Zugo', 'Zug ZG'],
+    ['Sion', 'Sitten VS'],
+    ['Bienne', 'Biel/Bienne BE'],
+  ])('%s finds "%s"', (needle, haystack) => {
+    expect(locTokenHit(haystack, needle)).toBe(true);
+  });
+
+  it('keeps whole-token boundaries', () => {
+    expect(locTokenHit('Bernex GE', 'Berna')).toBe(false);
+    expect(locTokenHit('Zurichsee ZH', 'Zurigo')).toBe(false);
+    expect(locTokenHit('Zugerberg ZG', 'Zugo')).toBe(false);
+    expect(locTokenHit('Sionne VS', 'Sion')).toBe(false);
   });
 });

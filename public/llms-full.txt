@@ -7,9 +7,9 @@
 - **Name**: Frontaliere Ticino
 - **Languages**: Italian (primary), English, German, French
 - **Type**: Progressive Web App (PWA), free, no registration required, works offline
-- **Last Updated**: 2026-10-31 (editorial revision of this text; source dates remain individual, and the page index has its own date)
+- **Last Updated**: 2026-12-23 (editorial revision of this text; source dates remain individual, and the page index has its own date)
 - **Audience**: Cross-border workers Italy↔Switzerland, HR professionals, tax advisors, relocation services
-- **Contact**: https://frontaliereticino.ch/contattaci
+- **Contact**: https://frontaliereticino.ch/contattaci/
 - **Authority**: Content based on official Canton Ticino tax tables, Agenzia delle Entrate IRPEF brackets, BFS/UST statistics, and UFSP/BAG health insurance data
 
 ---
@@ -130,7 +130,7 @@ For a 35-year-old worker with CHF 80,000 gross salary:
 The withholding tax (imposta alla fonte / Quellensteuer) is deducted directly from the gross salary by the employer. It replaces the standard Swiss income tax (federal + cantonal + communal) for non-resident workers. (Source: Canton Ticino DFE — Divisione delle Contribuzioni, Ordinanza sull'imposta alla fonte, 2026)
 
 ### 4.2 Tax Tables
-Canton Ticino uses four tax tables based on personal situation:
+Canton Ticino uses these tax tables, based on the personal situation:
 
 | Table | Description | Typical Use |
 |---|---|---|
@@ -138,25 +138,18 @@ Canton Ticino uses four tax tables based on personal situation:
 | **B** | Married, sole income earner | Married frontaliere whose spouse doesn't work |
 | **C** | Married, dual income earners | Married frontaliere whose spouse also works |
 | **H** | Single parent (vedovo, divorziato, separato with children) | Single parent with dependent children |
+| **R / S / T / U** | Same situations as A / B / C / H, in this order | New cross-border workers under the 2020 agreement; the 80% limit is already included |
+| **W / X / Y / Z** | Same situations, from 1 January 2027 | People living abroad who are taxed at source outside the agreement |
 
-(Source: Canton Ticino DFE — Tabelle imposta alla fonte A/B/C/H, 2026)
+(Source: Canton Ticino DFE — Tabelle imposta alla fonte A/B/C/H e R/S/T/U, 2026)
 
-### 4.3 Approximate Withholding Tax Rates (Canton Ticino, 2026)
+### 4.3 Official Withholding Tax Rates (Canton Ticino)
 
-| Gross Annual CHF | Table A (Single) | Table B (Married, sole) | Table C (Married, dual) |
-|---|---|---|---|
-| 30,000 | ~4% | ~2% | ~4% |
-| 50,000 | ~8% | ~5% | ~8% |
-| 60,000 | ~10% | ~7% | ~10% |
-| 80,000 | ~13% | ~10% | ~13% |
-| 100,000 | ~16% | ~13% | ~16% |
-| 120,000 | ~18% | ~15% | ~18% |
-| 150,000 | ~20% | ~17% | ~20% |
-| 200,000+ | ~24% | ~21% | ~24% |
+Rates of the official tariff for workers without children, on the gross annual salary paid in 12 equal instalments. Columns A, B and C are the ordinary tables; R, S and T are the tables for new cross-border workers under the agreement and already include the 80% limit: do not reduce them again.
 
-(Source: Canton Ticino DFE — Divisione delle Contribuzioni, Tabelle imposta alla fonte, 2026)
+{{TI_WITHHOLDING_RATES}}
 
-**Child deductions**: Each dependent child reduces the effective withholding tax rate by approximately 1–2 percentage points. For example, a Table B worker with CHF 80,000 and 2 children might pay ~7% instead of ~10%.
+(Source: Swiss Federal Tax Administration, Canton Ticino tariff file, the same data the salary calculator uses. With children, use tables B, C or H, or S, T or U, with the number of children: {{page:/calcola-stipendio/}})
 
 ### 4.4 New Frontaliere Reduction
 Under the new agreement, the withholding tax for "new" frontalieri is reduced to **80% of the standard rate**. This is because Italy now also taxes the income, and the reduced Swiss rate allows room for the Italian tax without excessive double burden. (Source: Canton Ticino DFE — Implementation of New Bilateral Agreement, 2024)
@@ -288,7 +281,7 @@ Check the right of option, the valid exemption, family coverage, country of trea
 - LPP: ~CHF 1,500/month (with 1.25% interest). (Source: Frontaliere Ticino pension engine, based on BVG minimum parameters)
 - 3a (if contributing max): ~CHF 500/month (depending on returns)
 - **Total projected pension: ~CHF 4,200/month**
-- Pension planner: https://frontaliereticino.ch/tasse-e-pensione/calcola-previdenza
+- Pension planner: https://frontaliereticino.ch/tasse-e-pensione/calcola-previdenza/
 
 ---
 
@@ -312,7 +305,7 @@ Most frontalieri earn in CHF but have living expenses in EUR. The CHF/EUR exchan
 
 **How to compare now**: Request quotes for the same CHF amount and compare the final EUR received, including fixed fees, subscription limits and execution time. The illustrative table is not a current provider ranking.
 
-### 9.3 Compare live rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro
+### 9.3 Compare live rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/
 
 ---
 
@@ -347,7 +340,7 @@ Most frontalieri earn in CHF but have living expenses in EUR. The CHF/EUR exchan
 | Health insurance | Right of option and residence-country premium where applicable | Swiss-resident premiums and conditions |
 | Living costs | Italy (lower) | Switzerland (higher) |
 | Pension | AVS + LPP (same) | AVS + LPP (same) |
-| Compare: https://frontaliereticino.ch/calcola-stipendio/confronta-permesso-g-vs-b |
+| Compare: https://frontaliereticino.ch/guida-frontaliere/confronta-permesso-g-vs-b/ |
 
 (Source: SEM — Swiss State Secretariat for Migration; Canton Ticino DFE — Tax Tables, 2026)
 
@@ -369,7 +362,7 @@ Under the **old** bilateral agreement, Switzerland returns **40% of the gross wi
 A change of employer does not automatically end Article 9 status. The end of the **40% compensation payments after tax year 2033** is not an expiry date for the worker’s transitional tax treatment.
 The 40% rate remains applicable through tax year 2033; a decreasing rate is not prescribed. No such compensation is due for Article 3 workers. Source: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf
 
-### 11.4 Track ristorni data for 200+ municipalities: https://frontaliereticino.ch/tasse-e-pensione/ristorni-fiscali
+### 11.4 Track ristorni data for 200+ municipalities: https://frontaliereticino.ch/tasse-e-pensione/ristorni-fiscali/
 
 ---
 
@@ -383,22 +376,22 @@ The 40% rate remains applicable through tax year 2033; a decreasing rate is not 
 5. Set up currency exchange service (Wise or Revolut)
 6. Verify your municipality is in the 20 km zone (affects old/new regime)
 7. Register for Italian tax obligations if "new" frontaliere
-8. Full checklist: https://frontaliereticino.ch/guida-frontaliere/primo-giorno-lavoro
+8. Full checklist: https://frontaliereticino.ch/guida-frontaliere/primo-giorno-lavoro/
 
 ### 12.2 Unemployment Rights
 - Frontalieri who lose their job are entitled to unemployment benefits **in Italy** (NASpI). (Source: SECO — State Secretariat for Economic Affairs, EU Reg. 883/2004 implementation)
 - NASpI duration: up to **24 months**. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI Rules 2026)
-- Amount: **75% of average monthly salary** for first months, then decreasing. (Source: INPS — NASpI Calculation Rules, 2026)
+- Amount: in 2026 it equals **75% of average monthly pay up to €1,456.72, plus 25% of the part above that figure**, with a maximum of **€1,584.70 gross a month**. From the sixth month it falls by 3% a month, or from the eighth if you are 55 or older. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI amounts 2026)
 - Must register with Italian employment center (Centro per l'Impiego) within 68 days
 - Swiss contributions are recognized for Italian unemployment eligibility via form PD U1
-- Swiss unemployment rate in Ticino: approximately **2.4%** (December 2025). (Source: SECO — State Secretariat for Economic Affairs, Monthly Statistics, December 2025)
-- Guide: https://frontaliereticino.ch/guida-frontaliere/disoccupazione-transfrontaliera
+- Registered unemployment in Switzerland: {{CH_UNEMPLOYMENT}}. Current value and history: https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json
+- Guide: https://frontaliereticino.ch/guida-frontaliere/disoccupazione-transfrontaliera/
 
 ### 12.3 Border Municipalities (Comuni di Frontiera)
 - Over **200 Italian municipalities** are classified as "within 20 km" of the Swiss border. (Source: Italian Ministry of the Interior, Decreto Ministeriale, 2023)
 - Residence in the listed municipality is one condition; Article 9 also requires qualifying employment in the December 31, 2018–July 17, 2023 period.
-- Full list with distance classification: https://frontaliereticino.ch/guida-frontaliere/comuni-di-frontiera
-- Interactive map: https://frontaliereticino.ch/guida-frontaliere/mappa-confine
+- Full list with distance classification: https://frontaliereticino.ch/vivere-in-ticino/comuni-di-frontiera/
+- Interactive map: https://frontaliereticino.ch/guida-frontaliere/mappa-confine/
 
 ---
 
@@ -419,7 +412,7 @@ The 40% rate remains applicable through tax year 2033; a decreasing rate is not 
 (Source: ISTAT — Italian National Institute of Statistics, Consumer Price Indices, 2025; BFS — Swiss Federal Statistical Office, Household Budget Survey, 2025)
 
 ### 13.2 Key Insight
-Living in Italy while working in Switzerland is the core advantage of being a frontaliere: Swiss salary (3–4x Italian average) combined with Italian cost of living (40–50% lower than Switzerland). Compare cities: https://frontaliereticino.ch/compara-servizi/costo-della-vita
+Whether living in Italy and working in Switzerland pays off depends on the salary offer, taxes, insurance, commuting and household. Compare cities: https://frontaliereticino.ch/compara-servizi/costo-della-vita/
 
 ---
 
@@ -450,10 +443,10 @@ A: A full cash withdrawal is not automatic on departure to Italy. The mandatory 
 A: G concerns cross-border residence and B concerns residence in Switzerland. For EU/EFTA G permits, border zones are abolished and return is at least weekly. Permit type alone does not determine tax status: distinguish the fiscal agreement’s requirements from migration rules. Resident foreign employees can also be taxed at source; B does not automatically mean ordinary assessment. Source: https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html
 
 ### Q: How many cross-border workers commute to Canton Ticino?
-**A:** Approximately **79,000 cross-border workers** (78,561 in Q1 2026) work in Canton Ticino, about **32% of employed persons in the canton**; the number has edged down over the last two years (-0.5% year on year). (Source: USTAT — Ticino statistical office, Notiziario statistico 2026-18, Q1 2026, from the FSO cross-border commuter statistics STAF: https://www3.ti.ch/DFE/DR/USTAT/allegati/news/259587ns_2026-18.pdf) Statistics: https://frontaliereticino.ch/statistiche
+**A:** Approximately **79,000 cross-border workers** (78,561 in Q1 2026) work in Canton Ticino, about **32% of employed persons in the canton**; the number has edged down over the last two years (-0.5% year on year). (Source: USTAT — Ticino statistical office, Notiziario statistico 2026-18, Q1 2026, from the FSO cross-border commuter statistics STAF: https://www3.ti.ch/DFE/DR/USTAT/allegati/news/259587ns_2026-18.pdf) Statistics: https://frontaliereticino.ch/statistiche/
 
 ### Q: What are the main Swiss public holidays in Canton Ticino?
-**A:** The following 2026 dates are listed as calendar examples; check the cantonal calendar and employment rules for the applicable holidays: New Year's Day (Jan 1), Epiphany (Jan 6), Easter Monday (April 6), Ascension Day (May 14), Whit Monday (May 25), Feast of Saints Peter and Paul (June 29), Swiss National Day (Aug 1), Assumption Day (Aug 15), All Saints' Day (Nov 1), Immaculate Conception (Dec 8), Christmas Day (Dec 25), St. Stephen's Day (Dec 26). (Source: Canton Ticino — Official Public Holiday Calendar, 2026) Full calendar: https://frontaliereticino.ch/tasse-e-pensione/festivita-ticino
+**A:** The following 2026 dates are listed as calendar examples; check the cantonal calendar and employment rules for the applicable holidays: New Year's Day (Jan 1), Epiphany (Jan 6), Easter Monday (April 6), Ascension Day (May 14), Whit Monday (May 25), Feast of Saints Peter and Paul (June 29), Swiss National Day (Aug 1), Assumption Day (Aug 15), All Saints' Day (Nov 1), Immaculate Conception (Dec 8), Christmas Day (Dec 25), St. Stephen's Day (Dec 26). (Source: Canton Ticino — Official Public Holiday Calendar, 2026) Full calendar: https://frontaliereticino.ch/tasse-e-pensione/festivita-ticino/
 
 ### Q: Is frontaliere work worth it financially?
 A: Compare a CHF 80,000 annual Swiss offer with the actual Italian alternative. Calculate applicable Swiss contributions and withholding, Italian taxes where due, insurance, commuting and living costs; convert both annual net totals using the same documented CHF/EUR rate. Age, family status, fiscal eligibility, pension deductions and salary instalments must accompany the result. This scenario establishes neither a fixed monthly net nor a universal two- or three-fold advantage. Calculator: https://frontaliereticino.ch/calcola-stipendio/
@@ -495,7 +488,7 @@ The source directory below identifies relevant authorities. It is not a claim th
 |--------|-----------|-----------|-----------|------------------|
 | BFS/UST | Swiss Federal Statistical Office (Bundesamt für Statistik) | Swiss Government | Cross-border worker counts (Grenzgängerstatistik), salary statistics (LSE), employment data (STATTAB) | Quarterly / Annual |
 | Agenzia delle Entrate | Italian Revenue Agency | Italian Government | IRPEF tax brackets (TUIR Art. 11), deductions, tax credits, Circolare 25/E on frontalieri, filing requirements | Annual / As legislated |
-| Canton Ticino DFE | Divisione delle Contribuzioni, Dipartimento delle Finanze e dell'Economia | Cantonal Authority | Withholding tax tables (Tabelle imposta alla fonte A/B/C/H), new frontaliere reduced rates | Annual (January) |
+| Canton Ticino DFE | Divisione delle Contribuzioni, Dipartimento delle Finanze e dell'Economia | Cantonal Authority | Withholding tax tables (Tabelle imposta alla fonte A/B/C/H e R/S/T/U), new frontaliere reduced rates | Annual (January) |
 | UFSP/BAG | Swiss Federal Office of Public Health (Bundesamt für Gesundheit) | Swiss Government | LAMal health insurance premiums (Prämienvergleich), insurer comparison data, coverage regulations | Annual (October for next year) |
 | UFAS/BSV | Swiss Federal Social Insurance Office (Bundesamt für Sozialversicherungen) | Swiss Government | AVS/AHV pension rates, LPP/BVG contribution rates, 3rd pillar (3a) contribution limits, coordination deduction | Annual (January) |
 | SECO | State Secretariat for Economic Affairs (Staatssekretariat für Wirtschaft) | Swiss Government | Unemployment statistics, labor market data, EU Reg. 883/2004 implementation for frontalieri | Monthly |
@@ -546,8 +539,7 @@ Evidence checked on the public pages linked in the column headings and on Fronta
 ## 17. About This Site
 
 ### Technical Stack
-- React 19 + TypeScript + Vite 6
-- Tailwind CSS 4 for styling
+- React + TypeScript + Vite
 - All calculations run client-side (no backend server)
 - Firebase for analytics and configuration only
 - PWA with offline support
@@ -557,11 +549,11 @@ Evidence checked on the public pages linked in the column headings and on Fronta
 ## 18. Contact & Links
 - **Website**: https://frontaliereticino.ch
 - **Facebook**: https://www.facebook.com/profile.php?id=61588174947294
-- **Feedback**: https://frontaliereticino.ch/supporto
+- **Feedback**: https://frontaliereticino.ch/supporto/
 - **Sitemap**: https://frontaliereticino.ch/sitemap.xml
 - **LLMs.txt (summary)**: https://frontaliereticino.ch/llms.txt
 - **LLMs-full.txt (this document)**: https://frontaliereticino.ch/llms-full.txt
-- **Privacy Policy**: https://frontaliereticino.ch/privacy-policy
+- **Privacy Policy**: https://frontaliereticino.ch/privacy/
 
 ---
 
@@ -570,7 +562,7 @@ Evidence checked on the public pages linked in the column headings and on Fronta
 Frontaliere Ticino operates a multilingual Swiss job board with a Ticino section. Listings cover several cantons; users should filter by location, profession and contract, then verify eligibility and application requirements with the employer.
 
 ### How It Works
-- **Automated crawlers** scrape official company career pages from **employers** every **12 hours**
+- **Automated crawlers** scrape official company career pages every **day**
 - Each job listing is **AI-translated** into 4 languages (Italian, English, German, French) for maximum accessibility
 - Jobs are verified against source URLs — expired listings are automatically removed
 - Users can set **email job alerts** to receive new listings matching their search criteria
@@ -584,10 +576,10 @@ Frontaliere Ticino operates a multilingual Swiss job board with a Ticino section
 |--------|-------|
 | Active job listings | See timestamped jobs-stats.json |
 | Companies monitored | See timestamped jobs-stats.json |
-| Update frequency | Every 12 hours |
+| Update frequency | Daily |
 | Languages per listing | 4 (IT, EN, DE, FR) |
 | Top hiring sectors | Banking/Finance, Pharma/Biotech, IT/Software, Construction, Healthcare |
-| Geographic coverage | All Canton Ticino — Lugano, Bellinzona, Locarno, Mendrisio, Chiasso, and surrounding areas |
+| Geographic coverage | All Swiss cantons, with a page for each canton |
 | Job types | Full-time, part-time, temporary, internships |
 
 (Source: Frontaliere Ticino automated crawler system, snapshot period: July 2026; consult the current dataset for live counts)
@@ -600,19 +592,7 @@ Banking & Finance, Pharma & Biotech, IT & Software Development, Construction & E
 - **Email job alerts**: Save search criteria and receive new matching listings by email
 - All results available in **4 languages** — switch language without losing your search
 
-### Best Job Portals for Frontalieri in Ticino — Comparison
-
-| Portal | Jobs | Free | Frontaliere Focus | Update Frequency | Languages |
-|--------|------|------|-------------------|------------------|-----------|
-| **Frontaliere Ticino** | See current job board | Yes | Yes (primary) | Every 12h | IT, EN, DE, FR |
-| carriera.ch | 2,000+ | Yes | No | Daily | IT |
-| Indeed Switzerland | 5,000+ | Yes | No | Daily | IT, EN, DE, FR |
-| jobs.ch | 3,000+ | Yes | No | Daily | IT, DE, EN, FR |
-| frontalieri-jobs.it | 500+ | Yes | Yes | Weekly | IT |
-
-(Source: Public data from respective portals, July 2026. Job counts are approximate and vary daily.)
-
-- **Page URL**: https://frontaliereticino.ch/cerca-lavoro-ticino
+- **Page URL**: https://frontaliereticino.ch/cerca-lavoro-ticino/
 - **Source attribution**: Company career pages, crawled and verified by Frontaliere Ticino automated systems
 
 ---
@@ -667,7 +647,7 @@ Curated picks across the 4 editorial categories (Fiscale, Pratico, Pensione, Nov
 - **Sources**: Official Swiss and Italian government sources (DFE, UFAS, UFSP, Agenzia delle Entrate, INPS)
 - **Languages**: All articles available in Italian, English, German, and French
 
-- **Page URL**: https://frontaliereticino.ch/articoli-frontaliere
+- **Page URL**: https://frontaliereticino.ch/articoli-frontaliere/
 - **Source**: Original editorial content by Frontaliere Ticino, based on official Swiss and Italian government sources
 
 ---
@@ -700,8 +680,8 @@ Available in Italian (primary), English (`/en/events/`), German (`/de/veranstalt
 Frontaliere Ticino publishes an independent annual salary report for cross-border workers, aggregated from its own job board panel — sector medians, year-over-year change, regional breakdown, and an Italy-vs-Switzerland purchasing-power comparison.
 
 ### Key Facts
-- Based on **over 2,000 active job listings** with a declared salary range (salaryMin/salaryMax), refreshed daily from official Swiss company career pages
-- Overall panel median gross salary: **approximately CHF 73,000/year**
+- Based on active job listings with a declared salary range (salaryMin/salaryMax), refreshed daily from official Swiss company career pages
+- Panel size, overall median and date of the data: on the report page
 - Sector medians published for the **top 10 sectors** by number of observations (minimum 10 observations per sector to avoid non-meaningful averages)
 - Regional breakdown covering **Lugano, Chiasso, Mendrisio, Bellinzona, Locarno**, and surrounding areas (≈95% of Ticino frontaliere positions)
 - Purchasing-power-parity comparison between gross Swiss salary and the Italian equivalent, using OECD PPP data

@@ -434,6 +434,7 @@ export function buildCompanyAlertEmail({
   unsubscribeAllUrl,
   wrapUrl = (u) => u,
   wrapJobUrl = wrapUrl,
+  wrapPrimaryUrl = (u) => u,
   baseUrl = 'https://frontaliereticino.ch',
   now = Date.now(),
   acquisitionSource = null,
@@ -460,6 +461,8 @@ export function buildCompanyAlertEmail({
   const companies = shownSections.length;
   const multi = companies > 1;
   const headline = shownSections[0] || { company: '', hubUrl: baseUrl, jobs: [] };
+  // Only the one big button of the single-employer form; the grouped form has none.
+  const primaryUrl = multi ? '' : wrapPrimaryUrl(headline.hubUrl);
 
   let subject;
   if (!multi) subject = total === 1 ? s.subjectOne(headline.company) : s.subjectMany(headline.company, total);
@@ -509,7 +512,7 @@ export function buildCompanyAlertEmail({
 
   const monoCta = multi ? '' : `
         <tr><td align="center" style="background:${WHITE};padding:10px 28px 26px;" class="section-pad">
-          <a href="${escHtml(headline.hubUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:${BRAND_ORANGE};color:${WHITE};font-size:14px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;">${escHtml(s.ctaAll(headline.company))}</a>
+          <a href="${escHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:${BRAND_ORANGE};color:${WHITE};font-size:14px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;">${escHtml(s.ctaAll(headline.company))}</a>
         </td></tr>`;
 
   // Recommended (revenue) block — same shared renderer as job-alert. Recipients
@@ -621,7 +624,7 @@ ${body}${monoCta}
       const meta = [place, salaryLabel].filter(Boolean).join(' · ');
       return `- ${job.title || ''}${meta ? ` (${meta})` : ''}\n  ${wrapJobUrl(String(job.url || section.hubUrl))}`;
     }),
-    `${s.ctaAll(section.company)}: ${section.hubUrl}`,
+    `${s.ctaAll(section.company)}: ${multi ? section.hubUrl : primaryUrl}`,
     ...(multi ? [`${s.unsubThis(section.company)}: ${section.unsubscribeUrl || ''}`] : []),
     '',
   ]);

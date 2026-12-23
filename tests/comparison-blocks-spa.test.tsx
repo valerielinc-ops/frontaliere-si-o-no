@@ -108,11 +108,11 @@ describe('prezzo della benzina per la SPA', () => {
 });
 
 describe('i testi accanto alla tabella non la contraddicono', () => {
-  it.each(LOCALES)('%s: 13 settimane per la NASpI e nessun premio LAMal scritto a mano', async (locale) => {
+  it.each(LOCALES)('%s: 13 settimane per la NASpI e nessuna forchetta di premi LAMal superata', async (locale) => {
     const guide = Object.values(await import(`../services/locales/${locale}-guide.ts`))[0] as Record<string, string>;
     expect(guide['guide.unemployment.it.who2']).toContain(String(NASPI_2026.MIN_WEEKS_REQUIRED));
     expect(served13(locale)).toContain(` ${NASPI_2026.MIN_WEEKS_REQUIRED} `);
-    expect(guide['guide.permitCompare.intro.p1']).not.toMatch(/\d{3}/);
+    expect(guide['guide.permitCompare.intro.p1']).not.toMatch(/\b200\b.*\b600\b/);
     expect(Object.keys(guide).filter((key) => key.startsWith('guide.unemployment.comparison.'))).toEqual([]);
   });
 });

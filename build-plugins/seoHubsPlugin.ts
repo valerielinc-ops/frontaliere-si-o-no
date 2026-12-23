@@ -21,13 +21,15 @@
 // site values into configureSiteShell() that the package's render functions
 // read via getSiteShell(). Same contract as build-plugins/ogPagesPlugin.ts.
 import './articlesSiteShellBootstrap';
+import { getCantonDisplayName } from './shared/cantonDisplay';
+import { cantonPlacePhrase, capitalizeFirst, frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import type fsT from 'node:fs';
 import { clampMetaDescription, finalizeJobBoardTitle } from './shared/titleSuffix';
 import { railGutters } from './shared/railGutters';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import type npT from 'node:path';
 import { MID_PLUGINS_FAST } from '../scripts/lib/mid-plugins-flag.mjs';
-import { ADSENSE_SNIPPET, BASE_URL, CDN_PRECONNECT_HINT, FAVICON_LINKS, META_PIXEL_BASE_CODE, PARTNERIZE_TAG_SNIPPET, ROBOTS_INDEX_ENHANCED_CONTENT } from './constants';
+import { ADSENSE_SNIPPET, BASE_URL, CDN_PRECONNECT_HINT, FAVICON_LINKS, META_PIXEL_BASE_CODE, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, ROBOTS_INDEX_ENHANCED_CONTENT } from './constants';
 import { WEBSITE_ID } from '../services/seo/organizationLd';
 import { asyncCssHeadBlock, rootShell } from './htmlTemplate';
 import { buildSeoPageHtml, renderLocaleVariantNavHtml } from './shared/seoPageShell';
@@ -434,7 +436,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     it: {
       jobs: [
         `Perché questo indice esiste e a chi serve. La pagina alfabetica delle offerte è il backbone navigazionale del job-board: i frontalieri trovano subito un ruolo specifico (es. "tornitore CNC", "infermiere SACD"), i motori di ricerca crawlano in profondità l'archivio senza dipendere da JavaScript e gli aggregatori di feed fiscali hanno un punto stabile da cui costruire alert. Il flusso ottimale per chi cerca lavoro come frontaliere è: aprire la pagina del ruolo specifico → leggere mansionario, sede e tipologia contrattuale → confrontare il lordo dichiarato con il netto stimato dal <a class="s-IjpSYt" href="${calcPath}">calcolatore stipendio</a> (Permesso G, ritenuta cantonale, contributi sociali) → considerare i costi del pendolarismo prima di decidere.`,
-        `Aggiornamenti e segnalazioni. L'archivio si aggiorna ogni mattina alle 6:00 UTC: il crawler estrae nuove offerte dai 40+ ATS aziendali integrati e dalle API ufficiali (Job-Room, concorsi.ti.ch, fonti cantonali), passa la deduplicazione cross-source e pubblica le nuove offerte sulla pagina indice. Le offerte scadute sono rimosse e l'indice rimane piatto: nessuna paginazione fantasma, nessun link rotto. Se trovi un'offerta sbagliata, scaduta o mal classificata segnalacela dalla home: lo correggiamo nel ciclo successivo.`,
+        `Aggiornamenti e segnalazioni. L'archivio si aggiorna ogni giorno: il crawler estrae nuove offerte dai 40+ ATS aziendali integrati e dalle API ufficiali (Job-Room, concorsi.ti.ch, fonti cantonali), passa la deduplicazione cross-source e pubblica le nuove offerte sulla pagina indice. Le offerte scadute sono rimosse e l'indice rimane piatto: nessuna paginazione fantasma, nessun link rotto. Se trovi un'offerta sbagliata, scaduta o mal classificata segnalacela dalla home: lo correggiamo nel ciclo successivo.`,
       ],
       sectors: [
         `Perché l'indice settoriale è il punto di partenza giusto. Per chi cerca lavoro come frontaliere il "filtro per settore" è quasi sempre più utile del filtro per parola chiave: la stessa mansione viene pubblicata con sinonimi diversi (es. "infermiere", "OSS", "personale sanitario") e il classifier testuale che alimenta queste pagine raccoglie tutte le varianti sotto una stessa categoria. Aprire la pagina settoriale dà una panoramica della concorrenza tra datori di lavoro nello stesso ramo, una mediana salariale di riferimento e l'elenco delle aziende che assumono di più — tre informazioni che la sola lista alfabetica delle offerte non offre. Il <a class="s-IjpSYt" href="${calcPath}">simulatore stipendio</a> traduce il lordo settoriale in netto reale.`,
@@ -452,7 +454,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     en: {
       jobs: [
         `Why this index exists and who it serves. The alphabetical openings page is the navigational backbone of the job board: cross-border workers find a specific role straight away (e.g. "CNC operator", "home-care nurse"), search engines crawl the archive deeply without depending on JavaScript and feed aggregators get a stable anchor for alert pipelines. The optimal flow when looking for a job as a frontaliere is: open the specific role's page → read the description, location and contract type → compare the gross figure with the net estimated by the <a class="s-IjpSYt" href="${calcPath}">salary calculator</a> (G permit, cantonal withholding, social charges) → factor in commute costs before deciding.`,
-        `Updates and reporting. The archive refreshes every morning at 06:00 UTC: the crawler pulls new openings from the 40+ integrated company ATS and official APIs (Job-Room, concorsi.ti.ch, cantonal sources), runs cross-source deduplication and publishes them on the index. Expired openings are removed and the index stays flat: no phantom pagination, no broken links. If you find a wrong, expired or mis-classified listing report it from the homepage: we fix it in the next cycle.`,
+        `Updates and reporting. The archive is updated every day: the crawler pulls new openings from the 40+ integrated company ATS and official APIs (Job-Room, concorsi.ti.ch, cantonal sources), runs cross-source deduplication and publishes them on the index. Expired openings are removed and the index stays flat: no phantom pagination, no broken links. If you find a wrong, expired or mis-classified listing report it from the homepage: we fix it in the next cycle.`,
       ],
       sectors: [
         `Why the sector index is the right starting point. For job seekers crossing the border, the "filter by sector" is almost always more useful than the keyword filter: the same role gets posted with different synonyms (e.g. "nurse", "healthcare assistant", "OSS") and the text classifier feeding these pages collects every variant under the same category. The sector page gives a snapshot of competing employers in the same branch, a reference salary median and the list of biggest hirers — three pieces of information that an alphabetical openings list simply can't give you. The <a class="s-IjpSYt" href="${calcPath}">salary simulator</a> turns the sector gross into a real net.`,
@@ -470,7 +472,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     de: {
       jobs: [
         `Warum dieser Index existiert und wem er dient. Die alphabetische Stellenseite ist das navigatorische Rückgrat des Job-Boards: Grenzgänger finden sofort eine bestimmte Rolle (z. B. "CNC-Dreher", "Pflegefachperson Spitex"), Suchmaschinen können das Archiv ohne JavaScript-Abhängigkeit tief crawlen und Feed-Aggregatoren haben einen stabilen Anker für Alert-Pipelines. Der optimale Ablauf für die Stellensuche als Grenzgänger ist: Seite der spezifischen Rolle öffnen → Stellenbeschreibung, Arbeitsort und Vertragsart lesen → das Brutto mit dem geschätzten Netto im <a class="s-IjpSYt" href="${calcPath}">Lohnrechner</a> (G-Bewilligung, kantonale Quellensteuer, Sozialabgaben) vergleichen → die Pendelkosten vor der Entscheidung berücksichtigen.`,
-        `Aktualisierungen und Meldungen. Das Archiv aktualisiert sich täglich um 06:00 UTC: der Crawler holt neue Stellen aus den 40+ integrierten Unternehmens-ATS und offiziellen APIs (Job-Room, concorsi.ti.ch, kantonale Quellen), führt eine quellenübergreifende Deduplikation durch und veröffentlicht sie auf der Indexseite. Abgelaufene Stellen werden entfernt, der Index bleibt flach: keine Phantom-Paginierung, keine toten Links. Wenn Sie eine falsche, abgelaufene oder falsch klassifizierte Stelle finden, melden Sie sie über die Startseite: wir korrigieren sie im nächsten Zyklus.`,
+        `Aktualisierungen und Meldungen. Das Archiv wird täglich aktualisiert: Der Crawler holt neue Stellen aus den 40+ integrierten Unternehmens-ATS und offiziellen APIs (Job-Room, concorsi.ti.ch, kantonale Quellen), führt eine quellenübergreifende Deduplikation durch und veröffentlicht sie auf der Indexseite. Abgelaufene Stellen werden entfernt, der Index bleibt flach: keine Phantom-Paginierung, keine toten Links. Wenn Sie eine falsche, abgelaufene oder falsch klassifizierte Stelle finden, melden Sie sie über die Startseite: wir korrigieren sie im nächsten Zyklus.`,
       ],
       sectors: [
         `Warum der Branchenindex der richtige Ausgangspunkt ist. Für die grenzüberschreitende Stellensuche ist der Branchenfilter fast immer nützlicher als der Stichwortfilter: dieselbe Rolle wird mit verschiedenen Synonymen ausgeschrieben (z. B. "Pflegefachperson", "Fachangestellte Gesundheit", "OSS") und der Textklassifikator, der diese Seiten speist, erfasst alle Varianten in derselben Kategorie. Die Branchenseite zeigt eine Momentaufnahme der konkurrierenden Arbeitgeber im selben Bereich, einen Referenz-Lohnmedian und die Top-Arbeitgeber — drei Informationen, die eine alphabetische Stellenliste nicht bieten kann. Der <a class="s-IjpSYt" href="${calcPath}">Lohnsimulator</a> wandelt den Branchenbrutto in reales Netto um.`,
@@ -488,7 +490,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     fr: {
       jobs: [
         `Pourquoi cet index existe et à qui il sert. La page alphabétique des offres est l'épine dorsale de la navigation du tableau d'offres : les frontaliers trouvent immédiatement un poste précis (ex. "tourneur CNC", "infirmier à domicile"), les moteurs de recherche peuvent crawler l'archive en profondeur sans dépendre de JavaScript et les agrégateurs de flux disposent d'un point d'ancrage stable pour leurs pipelines d'alertes. Le flux optimal pour la recherche d'emploi en tant que frontalier est : ouvrir la page du poste précis → lire le descriptif, le lieu et le type de contrat → comparer le brut affiché au net estimé par le <a class="s-IjpSYt" href="${calcPath}">simulateur de salaire</a> (permis G, retenue cantonale, charges sociales) → tenir compte des coûts du trajet avant de décider.`,
-        `Mises à jour et signalements. L'archive se met à jour tous les matins à 06h00 UTC : le crawler récupère les nouvelles offres des 40+ ATS d'entreprise intégrés et des API officielles (Job-Room, concorsi.ti.ch, sources cantonales), passe la déduplication multi-sources et les publie sur la page d'index. Les offres expirées sont retirées et l'index reste plat : pas de pagination fantôme, pas de liens cassés. Si vous trouvez une offre erronée, expirée ou mal classée, signalez-la depuis la page d'accueil : nous la corrigeons dans le cycle suivant.`,
+        `Mises à jour et signalements. L'archive se met à jour chaque jour : le crawler récupère les nouvelles offres des 40+ ATS d'entreprise intégrés et des API officielles (Job-Room, concorsi.ti.ch, sources cantonales), passe la déduplication multi-sources et les publie sur la page d'index. Les offres expirées sont retirées et l'index reste plat : pas de pagination fantôme, pas de liens cassés. Si vous trouvez une offre erronée, expirée ou mal classée, signalez-la depuis la page d'accueil : nous la corrigeons dans le cycle suivant.`,
       ],
       sectors: [
         `Pourquoi l'index sectoriel est le bon point de départ. Pour la recherche d'emploi côté frontalier, le filtre par secteur est presque toujours plus utile que le filtre par mot-clé : le même poste est publié avec différents synonymes (ex. "infirmier", "aide-soignant", "OSS") et le classifieur textuel qui alimente ces pages regroupe toutes les variantes sous la même catégorie. La page sectorielle donne un instantané des employeurs en concurrence dans la même branche, une médiane salariale de référence et la liste des plus gros recruteurs — trois informations que la liste alphabétique des offres ne peut pas fournir. Le <a class="s-IjpSYt" href="${calcPath}">simulateur de salaire</a> traduit le brut sectoriel en net réel.`,
@@ -1397,7 +1399,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}${jobBoardHeadTag}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}${jobBoardHeadTag}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
     ${rootShell(hasSpaBundle)}
@@ -1941,7 +1943,7 @@ function cantonHubIntro(locale: HubLocale, hub: CantonHubKind, cantonLabel: stri
       it: `Offerte di lavoro attive nel cantone ${c}, aggiornate ogni giorno e filtrabili per settore, livello, tipo di contratto e sede.`,
       en: `Active job openings in ${c}, Switzerland, updated daily and filterable by sector, level and contract type for cross-border workers.`,
       de: `Aktive Stellenangebote im Kanton ${c}, täglich aktualisiert und filterbar nach Branche, Level und Vertragsart für Grenzgänger.`,
-      fr: `Offres d’emploi actives dans le canton ${c}, mises à jour chaque jour et filtrables par secteur, niveau et type de contrat.`,
+      fr: `Offres d’emploi actives ${cantonPlacePhrase(c, 'fr')}, mises à jour chaque jour et filtrables par secteur, niveau et type de contrat.`,
     }[locale];
     return finalizeMeta(base, qualifier);
   }
@@ -1950,7 +1952,7 @@ function cantonHubIntro(locale: HubLocale, hub: CantonHubKind, cantonLabel: stri
       it: `Settori con offerte di lavoro attive nel cantone ${c}: sanità, banca, industria, edilizia, IT e oltre 40 categorie professionali.`,
       en: `Sectors hiring in ${c}, Switzerland: healthcare, banking, industry, construction, IT and over 40 professional job categories.`,
       de: `Branchen mit Stellenangeboten im Kanton ${c}: Gesundheit, Bank, Industrie, Bau, IT und über 40 Berufskategorien für Grenzgänger.`,
-      fr: `Secteurs qui recrutent dans le canton ${c} : santé, banque, industrie, construction, IT et plus de 40 catégories professionnelles.`,
+      fr: `Secteurs qui recrutent ${cantonPlacePhrase(c, 'fr')} : santé, banque, industrie, construction, IT et plus de 40 catégories professionnelles.`,
     }[locale];
     return finalizeMeta(base, qualifier);
   }
@@ -1958,7 +1960,7 @@ function cantonHubIntro(locale: HubLocale, hub: CantonHubKind, cantonLabel: stri
     it: `Aziende che assumono nel cantone ${c}, ordinate per posizioni aperte: scopri i datori che cercano frontalieri e candidati subito.`,
     en: `Companies hiring in ${c}, Switzerland, ranked by active positions: discover employers that recruit cross-border workers and apply.`,
     de: `Unternehmen, die im Kanton ${c} einstellen, sortiert nach offenen Stellen: entdecke Arbeitgeber für Grenzgänger und bewirb dich.`,
-    fr: `Entreprises qui recrutent dans le canton ${c}, classées par postes ouverts : découvrez les employeurs pour frontaliers et postulez.`,
+    fr: `Entreprises qui recrutent ${cantonPlacePhrase(c, 'fr')}, classées par postes ouverts : découvrez les employeurs pour frontaliers et postulez.`,
   }[locale];
   return finalizeMeta(base, qualifier);
 }
@@ -1977,12 +1979,12 @@ function buildPageNCompactProse(locale: HubLocale, cantonLabel: string, hub: Can
     return `${hubLabel} in ${cantonLabel} — page ${page} of ${totalPages}. The full archive collects ${totalItems.toLocaleString('en')} active listings across this canton, paginated 100 entries per page so the alphabetical order stays stable and cross-border workers can resume the scan from the exact role they left off. Each link below opens the detail page with full description, contract type, location and direct application URL. For the day's most recent openings sorted by date rather than alphabetically, jump to the canton overview page. The next page sits one click away under the navigator above.`;
   }
   if (locale === 'de') {
-    return `${hubLabel} in ${cantonLabel} — Seite ${page} von ${totalPages}. Das vollständige Archiv erfasst ${totalItems.toLocaleString('de')} aktive Stellen in diesem Kanton, paginiert zu 100 Einträgen pro Seite, sodass die alphabetische Reihenfolge stabil bleibt und Grenzgänger die Suche genau dort fortsetzen können, wo sie aufgehört haben. Jeder Link unten öffnet die Detailseite mit vollständiger Beschreibung, Vertragsart, Arbeitsort und direktem Bewerbungslink. Für die neuesten Stellen des Tages, sortiert nach Datum statt alphabetisch, wechseln Sie zur Kantonsübersicht. Die nächste Seite ist über die obige Navigation einen Klick entfernt.`;
+    return `${hubLabel} ${cantonPlacePhrase(cantonLabel, 'de')} — Seite ${page} von ${totalPages}. Das vollständige Archiv erfasst ${totalItems.toLocaleString('de')} aktive Stellen in diesem Kanton, paginiert zu 100 Einträgen pro Seite, sodass die alphabetische Reihenfolge stabil bleibt und Grenzgänger die Suche genau dort fortsetzen können, wo sie aufgehört haben. Jeder Link unten öffnet die Detailseite mit vollständiger Beschreibung, Vertragsart, Arbeitsort und direktem Bewerbungslink. Für die neuesten Stellen des Tages, sortiert nach Datum statt alphabetisch, wechseln Sie zur Kantonsübersicht. Die nächste Seite ist über die obige Navigation einen Klick entfernt.`;
   }
   if (locale === 'fr') {
-    return `${hubLabel} dans le canton de ${cantonLabel} — page ${page} sur ${totalPages}. L'archive complète recense ${totalItems.toLocaleString('fr')} offres actives dans ce canton, paginées par 100 entrées pour conserver un ordre alphabétique stable et permettre aux frontaliers de reprendre la recherche exactement là où ils l'ont laissée. Chaque lien ci-dessous ouvre la page de détail avec description complète, type de contrat, lieu et URL de candidature directe. Pour les offres les plus récentes du jour triées par date plutôt qu'alphabétiquement, rendez-vous sur la page de présentation du canton. La page suivante est à un clic de distance dans le navigateur ci-dessus.`;
+    return `${hubLabel} ${cantonPlacePhrase(cantonLabel, 'fr')} — page ${page} sur ${totalPages}. L'archive complète recense ${totalItems.toLocaleString('fr')} offres actives dans ce canton, paginées par 100 entrées pour conserver un ordre alphabétique stable et permettre aux frontaliers de reprendre la recherche exactement là où ils l'ont laissée. Chaque lien ci-dessous ouvre la page de détail avec description complète, type de contrat, lieu et URL de candidature directe. Pour les offres les plus récentes du jour triées par date plutôt qu'alphabétiquement, rendez-vous sur la page de présentation du canton. La page suivante est à un clic de distance dans le navigateur ci-dessus.`;
   }
-  return `${hubLabel} in ${cantonLabel} — pagina ${page} di ${totalPages}. L'archivio completo raccoglie ${totalItems.toLocaleString('it')} annunci attivi in questo cantone, paginati in 100 voci per pagina così l'ordine alfabetico resta stabile e i frontalieri possono riprendere la ricerca esattamente dal ruolo lasciato in sospeso. Ogni link qui sotto apre la pagina dettaglio con descrizione completa, tipo di contratto, sede e URL di candidatura diretta. Per le offerte più recenti del giorno ordinate per data anziché alfabeticamente, vai alla pagina di panoramica del cantone. La pagina successiva è a un click di distanza nel navigatore qui sopra.`;
+  return `${hubLabel} ${cantonPlacePhrase(cantonLabel, 'it')} — pagina ${page} di ${totalPages}. L'archivio completo raccoglie ${totalItems.toLocaleString('it')} annunci attivi in questo cantone, paginati in 100 voci per pagina così l'ordine alfabetico resta stabile e i frontalieri possono riprendere la ricerca esattamente dal ruolo lasciato in sospeso. Ogni link qui sotto apre la pagina dettaglio con descrizione completa, tipo di contratto, sede e URL di candidatura diretta. Per le offerte più recenti del giorno ordinate per data anziché alfabeticamente, vai alla pagina di panoramica del cantone. La pagina successiva è a un click di distanza nel navigatore qui sopra.`;
 }
 
 /**
@@ -1996,10 +1998,10 @@ function buildPageNCompactProse(locale: HubLocale, cantonLabel: string, hub: Can
 function cantonHubBody(locale: HubLocale, hub: CantonHubKind, cantonLabel: string): string {
   if (hub === 'tutti') {
     return {
-      it: `Le offerte aggregate in questa pagina coprono tutti i settori e tutti i livelli di esperienza. Per i frontalieri il filtro "tutti i settori" è il punto di partenza più rapido per misurare la dimensione del mercato locale: il numero totale di offerte attive in ${cantonLabel} è un proxy della domanda di lavoro complessiva, mentre la composizione per azienda e per ruolo aiuta a capire dove conviene concentrare la candidatura. Aggiorniamo l'indice quotidianamente dalle fonti pubbliche dei datori e da feed ATS aperti, deduplicando le rinominazioni e gli annunci multi-sede.`,
+      it: `Le offerte aggregate in questa pagina coprono tutti i settori e tutti i livelli di esperienza. Per i frontalieri il filtro "tutti i settori" è il punto di partenza più rapido per misurare la dimensione del mercato locale: il numero totale di offerte attive ${cantonPlacePhrase(cantonLabel, 'it')} è un proxy della domanda di lavoro complessiva, mentre la composizione per azienda e per ruolo aiuta a capire dove conviene concentrare la candidatura. Aggiorniamo l'indice quotidianamente dalle fonti pubbliche dei datori e da feed ATS aperti, deduplicando le rinominazioni e gli annunci multi-sede.`,
       en: `Aggregated openings on this page cover every sector and experience level. For Swiss-Italian cross-border workers the "all sectors" view is the fastest way to gauge market size: total active openings in ${cantonLabel} act as a proxy for overall demand, while the breakdown by employer and role highlights where applications are most likely to land. The index is refreshed daily from public employer pages and open ATS feeds, with renamed listings and multi-location ads deduplicated.`,
-      de: `Die hier aggregierten Stellen decken alle Branchen und Erfahrungsstufen ab. Für Grenzgänger ist die Gesamtansicht der schnellste Weg, die Marktgrösse zu messen: die Zahl der aktiven Stellen in ${cantonLabel} dient als Indikator für die Gesamtnachfrage, während die Aufteilung nach Arbeitgeber und Rolle zeigt, wo eine Bewerbung am ehesten landet. Der Index wird täglich aus öffentlichen Arbeitgeberseiten und offenen ATS-Feeds aktualisiert, mit Deduplizierung von Umbenennungen und Multi-Standort-Anzeigen.`,
-      fr: `Les offres agrégées sur cette page couvrent tous les secteurs et niveaux d'expérience. Pour les frontaliers, la vue "tous secteurs" est le moyen le plus rapide d'évaluer la taille du marché: le nombre total d'offres actives en ${cantonLabel} sert d'indicateur de la demande globale, tandis que la répartition par employeur et par rôle révèle où une candidature a le plus de chances d'aboutir. L'index est rafraîchi quotidiennement depuis les pages publiques des employeurs et les flux ATS ouverts, avec déduplication des renommages et annonces multi-sites.`,
+      de: `Die hier aggregierten Stellen decken alle Branchen und Erfahrungsstufen ab. Für Grenzgänger ist die Gesamtansicht der schnellste Weg, die Marktgrösse zu messen: die Zahl der aktiven Stellen ${cantonPlacePhrase(cantonLabel, 'de')} dient als Indikator für die Gesamtnachfrage, während die Aufteilung nach Arbeitgeber und Rolle zeigt, wo eine Bewerbung am ehesten landet. Der Index wird täglich aus öffentlichen Arbeitgeberseiten und offenen ATS-Feeds aktualisiert, mit Deduplizierung von Umbenennungen und Multi-Standort-Anzeigen.`,
+      fr: `Les offres agrégées sur cette page couvrent tous les secteurs et niveaux d'expérience. Pour les frontaliers, la vue "tous secteurs" est le moyen le plus rapide d'évaluer la taille du marché: le nombre total d'offres actives ${cantonPlacePhrase(cantonLabel, 'fr')} sert d'indicateur de la demande globale, tandis que la répartition par employeur et par rôle révèle où une candidature a le plus de chances d'aboutir. L'index est rafraîchi quotidiennement depuis les pages publiques des employeurs et les flux ATS ouverts, avec déduplication des renommages et annonces multi-sites.`,
     }[locale];
   }
   if (hub === 'settori') {
@@ -2007,14 +2009,14 @@ function cantonHubBody(locale: HubLocale, hub: CantonHubKind, cantonLabel: strin
       it: `L'indice settoriale è il filtro più utile per pianificare la ricerca: la stessa mansione viene pubblicata con sinonimi diversi (es. infermiere, OSS, personale sanitario) e il classifier raccoglie tutte le varianti sotto una stessa categoria. Aprire la pagina settoriale di ${cantonLabel} dà una panoramica della concorrenza fra datori, una mediana salariale di riferimento del settore e l'elenco degli arruolatori più attivi — tre informazioni che la sola lista alfabetica delle offerte non offre.`,
       en: `The sector index is the most useful filter for planning a job hunt: the same role is published under different keywords (e.g. nurse, healthcare assistant, medical staff) and our classifier collects every variant under one category. Opening the sector page for ${cantonLabel} gives a snapshot of employer competition, a median salary reference for the sector, and the list of most-active recruiters — three signals that an alphabetical job list alone cannot provide.`,
       de: `Der Branchenindex ist der nützlichste Filter für die Jobsuche: dieselbe Rolle wird mit unterschiedlichen Stichwörtern ausgeschrieben (z.B. Pflegefachperson, FaGe, medizinisches Personal) und unser Klassifikator fasst alle Varianten unter einer Kategorie zusammen. Die Branchenseite für ${cantonLabel} liefert eine Übersicht des Arbeitgeberwettbewerbs, einen Median-Lohnreferenzwert für die Branche und die Liste der aktivsten Rekrutierer — drei Signale, die eine alphabetische Jobliste nicht bietet.`,
-      fr: `L'index sectoriel est le filtre le plus utile pour planifier la recherche: le même rôle est publié sous des mots-clés différents (ex. infirmier, aide-soignant, personnel médical) et notre classifieur regroupe toutes les variantes sous une seule catégorie. La page sectorielle de ${cantonLabel} donne un aperçu de la concurrence entre employeurs, une médiane salariale de référence pour le secteur et la liste des recruteurs les plus actifs — trois signaux qu'une simple liste alphabétique d'offres ne fournit pas.`,
+      fr: `L'index sectoriel est le filtre le plus utile pour planifier la recherche: le même rôle est publié sous des mots-clés différents (ex. infirmier, aide-soignant, personnel médical) et notre classifieur regroupe toutes les variantes sous une seule catégorie. La page sectorielle du ${frenchCantonNoun(cantonLabel)} donne un aperçu de la concurrence entre employeurs, une médiane salariale de référence pour le secteur et la liste des recruteurs les plus actifs — trois signaux qu'une simple liste alphabétique d'offres ne fournit pas.`,
     }[locale];
   }
   return {
     it: `L'elenco raccoglie i datori con almeno una posizione attiva oggi nel cantone ${cantonLabel}, ordinati per numero di offerte aperte. Per i frontalieri la candidatura spontanea verso aziende in fase di crescita è uno dei canali più efficaci ma sottostimati: aziende con delta settimanale positivo ricevono CV anche fuori da posizioni specifiche e spesso aprono un colloquio esplorativo. Per ogni nome trovi la pagina hub con le offerte del momento, il settore principale, la città di sede e — quando l'ATS sorgente lo espone — la politica di telelavoro. Verifica sempre Permesso G, canton di ritenuta e contributi sociali sulla pagina ufficiale prima di candidarti.`,
     en: `The list shows employers with at least one active position today in ${cantonLabel}, ranked by number of open postings. For Swiss-Italian cross-border workers, speculative applications targeting fast-growing employers are one of the most effective but underrated channels: companies with a positive weekly delta routinely review CVs sent outside specific openings and often open an exploratory interview. Each company links to a dedicated hub page with current openings, primary sector, headquarters and — when the source ATS exposes it — the remote-work policy. Always verify Permit G eligibility, withholding canton, and social-security contributions on the official page before applying.`,
     de: `Die Liste zeigt Arbeitgeber mit mindestens einer aktiven Stelle heute im Kanton ${cantonLabel}, sortiert nach Anzahl offener Stellen. Für Grenzgänger sind Initiativbewerbungen bei wachsenden Unternehmen einer der effektivsten aber unterschätzten Kanäle: Unternehmen mit positivem Wochendelta prüfen Lebensläufe auch ausserhalb spezifischer Ausschreibungen und öffnen oft ein exploratives Gespräch. Jeder Eintrag verlinkt eine Hub-Seite mit aktuellen Stellen, Hauptbranche, Hauptsitz und — sofern die Quell-ATS dies anzeigt — der Homeoffice-Regelung. Prüfen Sie immer Grenzgängerbewilligung, Quellensteuer-Kanton und Sozialversicherungsbeiträge auf der offiziellen Seite vor der Bewerbung.`,
-    fr: `La liste regroupe les employeurs avec au moins un poste actif aujourd'hui dans le canton ${cantonLabel}, classés par nombre d'offres ouvertes. Pour les frontaliers, les candidatures spontanées auprès d'entreprises en croissance sont l'un des canaux les plus efficaces mais sous-estimés: les entreprises avec un delta hebdomadaire positif examinent les CV même en dehors d'ouvertures spécifiques et ouvrent souvent un entretien exploratoire. Chaque nom renvoie à une page hub avec les offres actuelles, le secteur principal, le siège et — lorsque l'ATS source l'expose — la politique de télétravail. Vérifiez toujours le Permis G, le canton de retenue et les cotisations sociales sur la page officielle avant de postuler.`,
+    fr: `La liste regroupe les employeurs avec au moins un poste actif aujourd'hui ${cantonPlacePhrase(cantonLabel, 'fr')}, classés par nombre d'offres ouvertes. Pour les frontaliers, les candidatures spontanées auprès d'entreprises en croissance sont l'un des canaux les plus efficaces mais sous-estimés: les entreprises avec un delta hebdomadaire positif examinent les CV même en dehors d'ouvertures spécifiques et ouvrent souvent un entretien exploratoire. Chaque nom renvoie à une page hub avec les offres actuelles, le secteur principal, le siège et — lorsque l'ATS source l'expose — la politique de télétravail. Vérifiez toujours le Permis G, le canton de retenue et les cotisations sociales sur la page officielle avant de postuler.`,
   }[locale];
 }
 
@@ -2105,10 +2107,10 @@ export function buildThinCantonHubHtml(args: {
   const intro = cantonHubIntro(locale, hub, cantonLabel);
   const bodyCopy = cantonHubBody(locale, hub, cantonLabel);
   const proseDetailsLabel = {
-    it: `Approfondisci · mercato del lavoro frontaliere a ${cantonLabel}`,
+    it: `Approfondisci · mercato del lavoro frontaliere ${cantonPlacePhrase(cantonLabel, 'it')}`,
     en: `Read more · cross-border job market in ${cantonLabel}`,
-    de: `Mehr erfahren · Grenzgänger-Arbeitsmarkt in ${cantonLabel}`,
-    fr: `En savoir plus · marché de l'emploi frontalier à ${cantonLabel}`,
+    de: `Mehr erfahren · Grenzgänger-Arbeitsmarkt ${cantonPlacePhrase(cantonLabel, 'de')}`,
+    fr: `En savoir plus · marché de l'emploi frontalier ${cantonPlacePhrase(cantonLabel, 'fr')}`,
   }[locale];
   // For paginated pages (page > 1) the canonical URL adds `/page-N/` and the
   // page title carries the page number so Search Console keeps each page
@@ -2340,7 +2342,7 @@ export function buildThinCantonHubHtml(args: {
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}
     ${jobBoardHeadTag}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
@@ -2387,22 +2389,7 @@ export function buildThinCantonHubHtml(args: {
 }
 
 function cantonDisplayLabel(canton: string, locale: HubLocale): string {
-  // Canton section slug strips the locale prefix and the leading 'cerca-lavoro-' /
-  // 'find-jobs-' / 'jobs-in(-der)?-' / 'trouver-emploi-'. Take the slug, strip
-  // hyphens, capitalize each word.
-  const section = resolveCantonSection(locale, canton);
-  const stripPrefix = section
-    .replace(/^cerca-lavoro-/, '')
-    .replace(/^find-jobs-/, '')
-    .replace(/^jobs-in-der-/, '')
-    .replace(/^jobs-in-/, '')
-    .replace(/^jobs-im-/, '')
-    .replace(/^trouver-emploi-/, '');
-  return stripPrefix
-    .split('-')
-    .filter((w) => w.length > 0)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
+  return getCantonDisplayName(canton, locale);
 }
 
 /**
@@ -2422,18 +2409,18 @@ function cantonHubAdvice(
 ): string {
   if (hub === 'tutti') {
     return {
-      it: `${total} offerte attive oggi a ${cantonLabel} su ${empCount} datori. Apri il calcolatore stipendio per convertire il lordo CHF in netto reale (Permesso G + Nuovo Accordo 2024) prima di candidarti.`,
+      it: `${total} offerte attive oggi ${cantonPlacePhrase(cantonLabel, 'it')} su ${empCount} datori. Apri il calcolatore stipendio per convertire il lordo CHF in netto reale (Permesso G + Nuovo Accordo 2024) prima di candidarti.`,
       en: `${total} active openings in ${cantonLabel} today across ${empCount} employers. Use the salary calculator to convert the gross CHF into a real net (G permit + 2024 agreement) before you apply.`,
-      de: `Heute ${total} aktive Stellen in ${cantonLabel} bei ${empCount} Arbeitgebern. Vor der Bewerbung den Lohnrechner nutzen, um den Brutto in echten Netto (Grenzgängerbewilligung G + Abkommen 2024) umzurechnen.`,
-      fr: `${total} offres actives aujourd'hui à ${cantonLabel} chez ${empCount} employeurs. Utilisez le calculateur de salaire pour convertir le brut CHF en net réel (permis G + accord 2024) avant de postuler.`,
+      de: `Heute ${total} aktive Stellen ${cantonPlacePhrase(cantonLabel, 'de')} bei ${empCount} Arbeitgebern. Vor der Bewerbung den Lohnrechner nutzen, um den Brutto in echten Netto (Grenzgängerbewilligung G + Abkommen 2024) umzurechnen.`,
+      fr: `${total} offres actives aujourd'hui ${cantonPlacePhrase(cantonLabel, 'fr')} chez ${empCount} employeurs. Utilisez le calculateur de salaire pour convertir le brut CHF en net réel (permis G + accord 2024) avant de postuler.`,
     }[locale];
   }
   if (hub === 'settori') {
     return {
-      it: `I settori a maggior domanda frontaliere in Svizzera sono sanità (~22 %), commercio e ristorazione (~18 %) ed edilizia (~12 %). A ${cantonLabel} ci sono oggi ${total} offerte aperte distribuite su questi rami.`,
+      it: `I settori a maggior domanda frontaliere in Svizzera sono sanità (~22 %), commercio e ristorazione (~18 %) ed edilizia (~12 %). ${capitalizeFirst(cantonPlacePhrase(cantonLabel, 'it'))} ci sono oggi ${total} offerte aperte distribuite su questi rami.`,
       en: `The top cross-border-demand sectors in Switzerland are healthcare (~22 %), retail and hospitality (~18 %) and construction (~12 %). ${cantonLabel} has ${total} active openings today across these branches.`,
-      de: `Die nachfragestärksten Grenzgänger-Branchen in der Schweiz sind Gesundheit (~22 %), Handel und Gastronomie (~18 %) und Bau (~12 %). In ${cantonLabel} gibt es heute ${total} offene Stellen in diesen Bereichen.`,
-      fr: `Les secteurs à plus forte demande frontalière en Suisse sont la santé (~22 %), le commerce et la restauration (~18 %) et la construction (~12 %). ${cantonLabel} compte aujourd'hui ${total} offres actives dans ces branches.`,
+      de: `Die nachfragestärksten Grenzgänger-Branchen in der Schweiz sind Gesundheit (~22 %), Handel und Gastronomie (~18 %) und Bau (~12 %). ${capitalizeFirst(cantonPlacePhrase(cantonLabel, 'de'))} gibt es heute ${total} offene Stellen in diesen Bereichen.`,
+      fr: `Les secteurs à plus forte demande frontalière en Suisse sont la santé (~22 %), le commerce et la restauration (~18 %) et la construction (~12 %). ${capitalizeFirst(frenchTheCanton(cantonLabel))} compte aujourd'hui ${total} offres actives dans ces branches.`,
     }[locale];
   }
   // aziende
@@ -2441,10 +2428,10 @@ function cantonHubAdvice(
     ? ` Top datore: ${topEmployerName} con ${topEmployerJobs} offerte.`
     : '';
   return {
-    it: `${empCount} datori attivi oggi a ${cantonLabel}.${top} La candidatura spontanea verso aziende che pubblicano regolarmente apre un colloquio esplorativo entro 6 settimane in molti casi.`,
+    it: `${empCount} datori attivi oggi ${cantonPlacePhrase(cantonLabel, 'it')}.${top} La candidatura spontanea verso aziende che pubblicano regolarmente apre un colloquio esplorativo entro 6 settimane in molti casi.`,
     en: `${empCount} employers hiring in ${cantonLabel} today.${topEmployerName ? ` Top employer: ${topEmployerName} with ${topEmployerJobs} openings.` : ''} Speculative applications to companies that post regularly often open an exploratory interview within 6 weeks.`,
-    de: `${empCount} aktive Arbeitgeber in ${cantonLabel}.${topEmployerName ? ` Top-Arbeitgeber: ${topEmployerName} mit ${topEmployerJobs} Stellen.` : ''} Initiativbewerbungen an Firmen, die regelmässig publizieren, führen oft innerhalb von 6 Wochen zu einem Sondierungsgespräch.`,
-    fr: `${empCount} employeurs actifs à ${cantonLabel}.${topEmployerName ? ` Top employeur : ${topEmployerName} avec ${topEmployerJobs} offres.` : ''} Les candidatures spontanées aux entreprises qui publient régulièrement ouvrent souvent un entretien exploratoire en moins de 6 semaines.`,
+    de: `${empCount} aktive Arbeitgeber ${cantonPlacePhrase(cantonLabel, 'de')}.${topEmployerName ? ` Top-Arbeitgeber: ${topEmployerName} mit ${topEmployerJobs} Stellen.` : ''} Initiativbewerbungen an Firmen, die regelmässig publizieren, führen oft innerhalb von 6 Wochen zu einem Sondierungsgespräch.`,
+    fr: `${empCount} employeurs actifs ${cantonPlacePhrase(cantonLabel, 'fr')}.${topEmployerName ? ` Top employeur : ${topEmployerName} avec ${topEmployerJobs} offres.` : ''} Les candidatures spontanées aux entreprises qui publient régulièrement ouvrent souvent un entretien exploratoire en moins de 6 semaines.`,
   }[locale];
 }
 
@@ -2626,7 +2613,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
           ],
           cta: {
             href: sectionRoot + '/',
-            label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen in ${cantonLabel} ansehen →`, fr: `Voir toutes les offres à ${cantonLabel} →` }[locale],
+            label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
           advice: cantonHubAdvice(locale, 'settori', cantonLabel, total, empCounts.size, null, 0),
         });
@@ -2685,7 +2672,7 @@ function emitThinCantonHubs(args: ThinCantonHubArgs): void {
           ],
           cta: {
             href: sectionRoot + '/',
-            label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen in ${cantonLabel} ansehen →`, fr: `Voir toutes les offres à ${cantonLabel} →` }[locale],
+            label: { it: `Sfoglia tutte le offerte di ${cantonLabel} →`, en: `Browse all openings in ${cantonLabel} →`, de: `Alle Stellen ${cantonPlacePhrase(cantonLabel, 'de')} ansehen →`, fr: `Voir toutes les offres ${cantonPlacePhrase(cantonLabel, 'fr')} →` }[locale],
           },
           advice: cantonHubAdvice(locale, 'aziende', cantonLabel, total, empCounts.size, topEmployer ? humanizeSlug(topEmployer[0]) : null, topEmployer ? topEmployer[1] : 0),
         });

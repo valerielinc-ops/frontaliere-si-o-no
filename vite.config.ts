@@ -32,6 +32,7 @@ import { jobRecencyPagesPlugin } from './build-plugins/jobRecencyPagesPlugin';
 import { expiredArchiveIndexPlugin } from './build-plugins/expiredArchiveIndexPlugin';
 import { jobSectorPagesPlugin } from './build-plugins/jobSectorPagesPlugin';
 import { orphanQueryLandingPlugin } from './build-plugins/orphanQueryLandingPlugin';
+import { hubDemandLinksPlugin } from './build-plugins/hubDemandLinksPlugin';
 import { relatedSearchClustersPlugin } from './build-plugins/relatedSearchClustersPlugin';
 import { staticPagesPlugin } from './build-plugins/staticPagesPlugin';
 import { sitemapAliasPlugin } from './build-plugins/sitemapAliasPlugin';
@@ -357,14 +358,9 @@ export default defineConfig(({ mode, command }) => {
  ...(sectionPagesEnabled() ? [sectionPagesPlugin()] : []),
  plateAuctionsPagesPlugin(__dirname),
  orphanQueryLandingPlugin(__dirname),
- // staticPagesPlugin emits the section-landing index.html files
+ // staticPagesPlugin emits the Ticino hub index.html files
  // (/cerca-lavoro-ticino/, /en/find-jobs-ticino/, etc.) that
- // relatedSearchClustersPlugin's `injectHubLinkIntoSectionLanding`
- // patches downstream. Must run BEFORE the cluster plugin in sequential
- // mode (the new always-on default) — otherwise the cluster plugin
- // logs "section landing missing — skipping hub link injection" and
- // the link from each section landing to the cluster paginated hub is
- // never written, breaking the hub's inbound link graph.
+ // hubDemandLinksPlugin and the other hub injectors patch downstream.
  staticPagesPlugin(__dirname),
  // Border-municipality pages patch the static hub after it has been flushed.
  // Keep this after staticPagesPlugin: with sequential closeBundle hooks,
@@ -593,6 +589,10 @@ export default defineConfig(({ mode, command }) => {
  // staticPagesFlushed + jobsSeoPagesFlushed; registered before the sequential
  // postWalkCoordinator so the patch lands before the shared HTML walk.
  tiHubLatestJobsPlugin(__dirname),
+ // Canton job hubs (25 sections × 4 locales) — fill the slot left after the job
+ // list with the hub's pages people search for (Search Console, 90 days) and
+ // the single link to the search index. Awaits every producer of those pages.
+ hubDemandLinksPlugin(__dirname),
  // Homepage "just added" block — splice the 10 most recently seen active jobs
  // (firstSeenAt, registry-checked) into `#homepage-discovery` of the four
  // homepage roots. Awaits staticPagesFlushed + jobsSeoPagesFlushed; emits

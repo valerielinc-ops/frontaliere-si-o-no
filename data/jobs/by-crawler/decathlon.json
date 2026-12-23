@@ -1,7 +1,7 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-22T23:08:36.046Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:48:53.545Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "decathlon-00b691867916",
@@ -34,7 +34,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/3885171-store-leader-incubation-mwd-ost-und-zentralschweiz-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:27.361Z",
+      "crawledAt": "2026-12-23T14:48:36.917Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:27.361Z",
+      "validThrough": "2027-01-22T14:48:36.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4067317-sports-leader-verkaufsberater-mwd-50-70-decathlon-spreitenbach-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:26.847Z",
+      "crawledAt": "2026-12-23T14:48:36.373Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:26.847Z",
+      "validThrough": "2027-01-22T14:48:36.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4278405-store-leader-incubation-mwd-nord-und-westschweiz-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:26.248Z",
+      "crawledAt": "2026-12-23T14:48:35.724Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -277,7 +277,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:26.248Z",
+      "validThrough": "2027-01-22T14:48:35.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4505065-conseiller-ere-sportif-futur-team-leader-velo-routegravel-hf-cdi-80-avry-matran",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:08:25.745Z",
+      "crawledAt": "2026-12-23T14:48:35.179Z",
       "addressLocality": "Matran",
       "postalCode": "1753",
       "addressRegion": "FR",
@@ -359,7 +359,7 @@
       },
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:25.745Z",
+      "validThrough": "2027-01-22T14:48:35.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4522013-befristet-sport-leader-verkaufsberater-mwd-50-auf-stundenlohnbasis-3800-interlaken",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:25.169Z",
+      "crawledAt": "2026-12-23T14:48:34.606Z",
       "addressLocality": "Interlaken",
       "postalCode": "3800",
       "addressRegion": "BE",
@@ -496,7 +496,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:25.169Z",
+      "validThrough": "2027-01-22T14:48:34.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +530,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577437-sport-leader-verkaufsberater-mwd-befristet-50-wintersport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:24.629Z",
+      "crawledAt": "2026-12-23T14:48:34.067Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -580,7 +580,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:24.629Z",
+      "validThrough": "2027-01-22T14:48:34.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +614,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577465-sport-leader-verkaufsberater-mwd-befristet-40-outdoorsport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:23.853Z",
+      "crawledAt": "2026-12-23T14:48:33.401Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:23.853Z",
+      "validThrough": "2027-01-22T14:48:33.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4599639-verkaufsberaterin-ski-20-40-befristet-bern-shoppyland-3321-urtenen-schonbuhl",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:22.973Z",
+      "crawledAt": "2026-12-23T14:48:32.762Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -755,7 +755,7 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:22.973Z",
+      "validThrough": "2027-01-22T14:48:32.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +789,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4603695-sport-leader-verkaufsberater-mwd-40-decathlon-rickenbach-befristet-9532-rickenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:22.448Z",
+      "crawledAt": "2026-12-23T14:48:32.215Z",
       "addressLocality": "Rickenbach",
       "postalCode": "9532",
       "addressRegion": "TG",
@@ -839,7 +839,7 @@
       },
       "streetAddress": "Rickenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:08:22.448Z",
+      "validThrough": "2027-01-22T14:48:32.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -873,7 +873,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4670115-befristet-sport-leader-verkaufsberater-mwd-werkstatt-velo-ski-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:21.829Z",
+      "crawledAt": "2026-12-23T14:48:31.572Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -923,7 +923,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:08:21.829Z",
+      "validThrough": "2027-01-27T14:48:31.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -957,7 +957,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4674097-team-leader-abteilungsleiter-mwd-100-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:21.213Z",
+      "crawledAt": "2026-12-23T14:48:30.778Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1005,7 +1005,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:08:21.213Z",
+      "validThrough": "2027-01-31T14:48:30.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689623-team-leader-abteilungsleiter-mwd-100-fitness-running-6020-emmen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:20.694Z",
+      "crawledAt": "2026-12-23T14:48:30.129Z",
       "addressLocality": "Emmen",
       "postalCode": "6032",
       "addressRegion": "LU",
@@ -1087,7 +1087,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:08:20.694Z",
+      "validThrough": "2027-02-10T14:48:30.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1121,7 +1121,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690595-sport-leader-verkaufsberater-mwd-befristet-20-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:20.130Z",
+      "crawledAt": "2026-12-23T14:48:29.490Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1171,7 +1171,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:08:20.130Z",
+      "validThrough": "2027-02-10T14:48:29.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1205,7 +1205,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692843-velo-und-werkstattmechanikerin-mwd-60-unbefristet-hinwil-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:19.625Z",
+      "crawledAt": "2026-12-23T14:48:28.932Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -1255,7 +1255,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:08:19.625Z",
+      "validThrough": "2027-02-11T14:48:28.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1289,7 +1289,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4694733-sport-leader-verkaufsberater-mwd-80-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:19.102Z",
+      "crawledAt": "2026-12-23T14:48:28.357Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1346,7 +1346,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:08:19.102Z",
+      "validThrough": "2027-02-14T14:48:28.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1380,7 +1380,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704157-sport-leader-sportberater-mwd-teamsport-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:18.502Z",
+      "crawledAt": "2026-12-23T14:48:27.666Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1435,7 +1435,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:18.502Z",
+      "validThrough": "2027-02-21T14:48:27.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1469,7 +1469,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704201-sport-leader-verkaufsberater-mwd-winter-wassersport-80-100-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:17.891Z",
+      "crawledAt": "2026-12-23T14:48:26.955Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1524,7 +1524,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:17.891Z",
+      "validThrough": "2027-02-21T14:48:26.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1558,7 +1558,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704219-sports-leader-verkaufsberater-mwd-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:17.278Z",
+      "crawledAt": "2026-12-23T14:48:26.331Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1606,7 +1606,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:17.278Z",
+      "validThrough": "2027-02-21T14:48:26.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1640,7 +1640,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704235-sports-leader-verkaufsberater-mwd-fitnessrunning-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:16.608Z",
+      "crawledAt": "2026-12-23T14:48:25.643Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1688,7 +1688,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:16.608Z",
+      "validThrough": "2027-02-21T14:48:25.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1722,7 +1722,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704403-sport-leader-verkaufsberater-bike-mwd-50-decathlon-basel-am-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:15.994Z",
+      "crawledAt": "2026-12-23T14:48:24.926Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1771,7 +1771,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:15.994Z",
+      "validThrough": "2027-02-21T14:48:24.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1805,7 +1805,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713443-verkaufsberater-mwd-befristet-60-80-marz-bis-august-basel-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:15.389Z",
+      "crawledAt": "2026-12-23T14:48:24.257Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1856,7 +1856,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:08:15.389Z",
+      "validThrough": "2027-02-28T14:48:24.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1890,7 +1890,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713479-sport-leader-mwd-80-decathlon-basel-winter-wassersport-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:14.828Z",
+      "crawledAt": "2026-12-23T14:48:23.607Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1935,7 +1935,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:08:14.828Z",
+      "validThrough": "2027-02-28T14:48:23.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1969,7 +1969,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4714825-verkaufsberater-in-50-fahrrad-teamsport-fitness-running-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:14.241Z",
+      "crawledAt": "2026-12-23T14:48:22.992Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -2017,7 +2017,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:08:14.241Z",
+      "validThrough": "2027-02-28T14:48:22.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2051,7 +2051,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715983-conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:08:13.652Z",
+      "crawledAt": "2026-12-23T14:48:22.412Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -2099,7 +2099,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:08:13.652Z",
+      "validThrough": "2027-03-01T14:48:22.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2133,7 +2133,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:13.125Z",
+      "crawledAt": "2026-12-23T14:48:21.858Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2185,7 +2185,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:08:13.125Z",
+      "validThrough": "2027-03-03T14:48:21.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2219,7 +2219,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:12.608Z",
+      "crawledAt": "2026-12-23T14:48:21.314Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -2269,7 +2269,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:08:12.608Z",
+      "validThrough": "2027-03-03T14:48:21.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2303,7 +2303,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4722711-befristet-sport-leader-verkaufsberater-mwd-fitness-80-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:12.065Z",
+      "crawledAt": "2026-12-23T14:48:20.742Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -2353,7 +2353,7 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:08:12.065Z",
+      "validThrough": "2027-03-04T14:48:20.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2387,7 +2387,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736617-sport-leader-verkaufsberater-mwd-outdoor-60-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:11.548Z",
+      "crawledAt": "2026-12-23T14:48:20.164Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2435,7 +2435,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:08:11.548Z",
+      "validThrough": "2027-03-15T14:48:20.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2469,7 +2469,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4736641-sport-leader-verkaufsberater-mwd-kasse-20-3027-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:10.970Z",
+      "crawledAt": "2026-12-23T14:48:19.574Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -2517,7 +2517,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:08:10.970Z",
+      "validThrough": "2027-03-15T14:48:19.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2551,7 +2551,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737311-verkaufsberater-kasse-kundendienst-80-januar-marz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:10.376Z",
+      "crawledAt": "2026-12-23T14:48:18.970Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2599,7 +2599,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:08:10.376Z",
+      "validThrough": "2027-03-15T14:48:18.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2633,7 +2633,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4737523-agent-decathlon-technical-support-dts-hfx-50-cdd-federal-workshop-1425-onnens",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:08:09.785Z",
+      "crawledAt": "2026-12-23T14:48:18.399Z",
       "addressLocality": "Onnens",
       "postalCode": "1425",
       "addressRegion": "VD",
@@ -2681,7 +2681,7 @@
       },
       "streetAddress": "Onnens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:08:09.785Z",
+      "validThrough": "2027-03-15T14:48:18.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2715,7 +2715,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4739185-sport-leader-verkaufsberater-fahrrad-mwd-80-100-decathlon-brig-3902-brig-glis",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:09.086Z",
+      "crawledAt": "2026-12-23T14:48:17.671Z",
       "addressLocality": "Brig-Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -2763,7 +2763,7 @@
       },
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:08:09.086Z",
+      "validThrough": "2027-03-16T14:48:17.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2797,7 +2797,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740741-sport-leader-verkaufsberater-mwd-winter-wasser-outdoor-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:08.539Z",
+      "crawledAt": "2026-12-23T14:48:17.112Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2845,7 +2845,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:08:08.539Z",
+      "validThrough": "2027-03-17T14:48:17.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2879,7 +2879,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740777-sport-leader-verkaufsberater-mwd-running-fitness-stundenlohnvertrag-50-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:07.944Z",
+      "crawledAt": "2026-12-23T14:48:16.458Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2928,7 +2928,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:08:07.944Z",
+      "validThrough": "2027-03-17T14:48:16.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2962,7 +2962,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4740895-velo-und-werkstattmechanikerin-mwd-100-8045-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:07.350Z",
+      "crawledAt": "2026-12-23T14:48:15.801Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -3016,7 +3016,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:08:07.350Z",
+      "validThrough": "2027-03-17T14:48:15.801Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3050,7 +3050,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744033-team-leader-abteilungsleiter-mwd-100-decathlon-winterthur-8404-winterthur",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:06.839Z",
+      "crawledAt": "2026-12-23T14:48:15.254Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "addressRegion": "ZH",
@@ -3098,7 +3098,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:08:06.839Z",
+      "validThrough": "2027-03-18T14:48:15.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3132,7 +3132,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4744967-velo-und-werkstattmechanikerin-mwd-70-100-basel-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:06.342Z",
+      "crawledAt": "2026-12-23T14:48:14.681Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -3183,7 +3183,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T23:08:06.342Z",
+      "validThrough": "2027-03-20T14:48:14.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3217,7 +3217,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4745247-verkaufsberater-efz-mwd-80-decathlon-schaffhausen-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:05.822Z",
+      "crawledAt": "2026-12-23T14:48:14.116Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -3265,7 +3265,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:08:05.822Z",
+      "validThrough": "2027-03-21T14:48:14.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3299,7 +3299,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4745317-velo-und-werkstattmechanikerin-80-unbefristet-decathlon-schaffhausen-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:08:05.201Z",
+      "crawledAt": "2026-12-23T14:48:13.469Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -3350,8 +3350,78 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:08:05.201Z",
+      "validThrough": "2027-03-21T14:48:13.469Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "decathlon-875d30fb2925",
+      "slug": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
+      "slugByLocale": {
+        "fr": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
+        "it": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
+        "en": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch",
+        "de": "technicien-ne-en-personnalisation-h-f-100-bussigny-decathlon-ch"
+      },
+      "company": "Decathlon",
+      "companyKey": "decathlon",
+      "companyDomain": "decathlon.ch",
+      "title": "Technicien-ne en Personnalisation (H/F) 100% - Bussigny",
+      "titleByLocale": {
+        "fr": "Technicien-ne en Personnalisation (H/F) 100% - Bussigny",
+        "it": "Personalizzazione Technician (M/F) 100% - Bussigny",
+        "en": "Personalization Technician (M/F) 100% - Bussigny",
+        "de": "Personalisierungstechniker (M/W) 100% - Bussigny"
+      },
+      "description": "Mission Chez Decathlon, le sport est au cœur de notre quotidien, et chaque membre de l'équipe peut s’investir et grandir. Ici, l’esprit d’équipe est essentiel : c’est en jouant collectif que nous atteignons nos objectifs ensemble. Rejoins une entreprise où il fait bon vivre, et intègre une équipe motivée et unie. Viens exprimer ton esprit d’initiative, prends des responsabilités et aide-nous à rendre le sport accessible à tous. Ton futur terrain de jeu Tu rejoindras le magasin de Bussigny ouvert en 2018, un véritable format XXL offrant une surface commerciale de 4 600 m². Tu feras partie d'une équipe dynamique de 70 collaborateurs. Ce magasin est une véritable locomotive : il se positionne à la 1ère place du pays en chiffre d'affaires ! De quoi relever de magnifiques défis à grande échelle dans l'agglomération dynamique de Lausanne. Rejoins- nous en tant que Technicien Atelier en Personnalisation! Ta mission :\n• Développement, Bar à customisation & Innovation produit : Imaginer, chercher, tester et déployer de nouvelles offres de personnalisation pour élargir notre catalogue et surprendre nos clients, avec comme projet phare le lancement et l'animation d'un véritable « bar à customisation » en magasin.\n• Stratégie & Dynamisation du périmètre : Être force de proposition pour faire monter le service en puissance, optimiser les flux et process avec notre Atelier Fédéral et le magasin de Lausanne Bel-Air faisant partie du même écosystème, repenser l'offre en magasin et booster le chiffre d'affaires de l'atelier.\n• Pré-impression & Graphisme : Vérification des fichiers et vectorisation des logos, préparation des fichiers techniques et création des BAT pour validation.\n• Production & Technique : Connaissance des spécificités liées au flocage (tissu, matière), réglage et entretien des machines, découpe, échenillage et pose sur presse à chaud (maîtrise des ajustements température/pression selon les matières). Optimisation des processus de flocage (diagnostic, administratif et temps de geste).\n• Contrôle Qualité & Gestion : Vérification rigoureuse du rendu final (centrage, couleurs, tenue du marquage), suivi des délais et respect des Prises En Charge (PEC) clients. Gestion des rendez-vous en ligne.\n• Entretien & Stock : Maintenance de premier niveau des équipements (nettoyage, réglages) et gestion autonome des stocks de consommables. Profil Ton profil\n• Profil intrapreneur : Tu as l’âme d’un(e) commerçant(e) et tu gères ton espace de personnalisation comme une véritable boutique indépendante au sein du magasin (autonomie, sens du résultat, pilotage de l'activité et fierté du rendu).\n• Expérience confirmée exigée : Tu disposes d'une solide expérience équivalente en personnalisation textile/objet, en atelier d'impression ou en graphisme opérationnel. Nous avons besoin de quelqu'un immédiatement opérationnel (impossible de partir de zéro sur le poste).\n• Créatif·ve et disruptif·ve : Tu as une vraie sensibilité artistique et un œil graphique, mais tu aimes aussi travailler de tes mains, tester des réglages, bricoler et trouver des solutions techniques pour des supports atypiques.\n• Maîtrise des logiciels (PAO & Découpe) :\n• Tu es parfaitement à l’aise avec la suite Adobe Illustrator (indispensable pour la vectorisation) et Photoshop (ou équivalents type CorelDRAW / Affinity Designer ).\n• Tu sais piloter des logiciels de découpe et d'impression (type VersaWorks, Silhouette Studio, CutStudio, Design Space ou RIP dédiés ).\n• Esprit « Game Changer » : Tu es autonome, force de proposition et tu as envie de challenger l'existant pour faire exploser le potentiel de l'atelier.\n• Relation client & Rigueur : Tu sais conseiller aussi bien un particulier qu'un responsable de club sportif (B2B) avec professionnalisme, tout en garantissant un sens du détail irréprochable. Ce que nous t’offrons ( valable pour un 100 %, proratisé selon ton taux d’activité ) :\n• Salaire et bonus : Un salaire fixe compris entre 4’500 CHF et 5’500 CHF bruts par mois, versé sur 13 mois. À cela s'ajoute un bonus mensuel (allant jusqu'à 10 % de ton salaire brut) directement lié aux perfs collectives du magasin. Sans oublier la participation annuelle aux bénéfices : elle n'est pas garantie, mais on se donne à fond toute l'année pour la décrocher !\n• Actionnariat : Une fois par an, tu peux devenir actionnaire de l’entreprise. C'est un excellent placement : la valeur de l'action n'a jamais été négative depuis la création de Decathlon il y a 50 ans !\n• Vacances : Parce que la récupération fait partie de la performance, tu profites de 5 semaines de vacances payées par an.\n• Passion Sport : Profite de 25 % de remise sur tes achats Decathlon (et même de 25 % de remise supplémentaire pour un produit de mobilité douce pour tes trajets domicile-travail). On t’offre aussi un bon de 225 CHF/an pour ton abonnement de sport ou de fitness.\n• Ton développement : Tu n'arrêtes jamais d'apprendre grâce à notre centaine de formations continues. De plus, tu bénéficies d'un moment privilégié chaque mois avec ton/ta Leader pour discuter de tes objectifs et de tes envies. Le parcours : comment on se rencontre ? On mise sur une évaluation objective et humaine. Pas de langue de bois ici : voici les étapes pour nous rejoindre.\n• Ta candidature : Pas besoin de lettre de motivation ! Envoie simplement ton CV et réponds à notre petit questionnaire.\n• L’Assessment : Dès que tu postules, tu recevras un email d’AssessFirst (pense à bien vérifier tes spams !). C’est un questionnaire de 30 minutes pour nous aider à découvrir ta personnalité, au-delà de ton CV. Rassure-toi, ce n'est pas une IA qui trie ton CV : ce sont bien nos équipes qui lisent chaque candidature et qui assurent la présélection ! Le vrai plus ? Tu obtiens tes résultats instantanément, un super bonus pour t'aider dans tes recherches ou tes futurs entretiens.\n• Entretien avec ton-ta futur-e Manager : une évaluation métier concrète pour parler de ton futur terrain de jeu, de tes compétences techniques et bien sûr valider ensemble l‘adéquation de ta personnalité avec nos valeurs.\n• Une dernière étape avec la direction du magasin est parfois ajoutée. Pour échanger sur ta vision globale et s'assurer que tu t'épanouiras aussi bien au sein du magasin que dans notre entreprise au global. Infos pratiques :\n• Prise de poste : Février 2027\n• Lieu de travail: Bussigny Prêt·e à relever le défi ? Rejoins-nous ! Il ne te reste plus qu’à postuler rapidement ;)",
+      "descriptionByLocale": {
+        "fr": "Mission Chez Decathlon, le sport est au cœur de notre quotidien, et chaque membre de l'équipe peut s’investir et grandir. Ici, l’esprit d’équipe est essentiel : c’est en jouant collectif que nous atteignons nos objectifs ensemble. Rejoins une entreprise où il fait bon vivre, et intègre une équipe motivée et unie. Viens exprimer ton esprit d’initiative, prends des responsabilités et aide-nous à rendre le sport accessible à tous. Ton futur terrain de jeu Tu rejoindras le magasin de Bussigny ouvert en 2018, un véritable format XXL offrant une surface commerciale de 4 600 m². Tu feras partie d'une équipe dynamique de 70 collaborateurs. Ce magasin est une véritable locomotive : il se positionne à la 1ère place du pays en chiffre d'affaires ! De quoi relever de magnifiques défis à grande échelle dans l'agglomération dynamique de Lausanne. Rejoins- nous en tant que Technicien Atelier en Personnalisation! Ta mission :\n• Développement, Bar à customisation & Innovation produit : Imaginer, chercher, tester et déployer de nouvelles offres de personnalisation pour élargir notre catalogue et surprendre nos clients, avec comme projet phare le lancement et l'animation d'un véritable « bar à customisation » en magasin.\n• Stratégie & Dynamisation du périmètre : Être force de proposition pour faire monter le service en puissance, optimiser les flux et process avec notre Atelier Fédéral et le magasin de Lausanne Bel-Air faisant partie du même écosystème, repenser l'offre en magasin et booster le chiffre d'affaires de l'atelier.\n• Pré-impression & Graphisme : Vérification des fichiers et vectorisation des logos, préparation des fichiers techniques et création des BAT pour validation.\n• Production & Technique : Connaissance des spécificités liées au flocage (tissu, matière), réglage et entretien des machines, découpe, échenillage et pose sur presse à chaud (maîtrise des ajustements température/pression selon les matières). Optimisation des processus de flocage (diagnostic, administratif et temps de geste).\n• Contrôle Qualité & Gestion : Vérification rigoureuse du rendu final (centrage, couleurs, tenue du marquage), suivi des délais et respect des Prises En Charge (PEC) clients. Gestion des rendez-vous en ligne.\n• Entretien & Stock : Maintenance de premier niveau des équipements (nettoyage, réglages) et gestion autonome des stocks de consommables. Profil Ton profil\n• Profil intrapreneur : Tu as l’âme d’un(e) commerçant(e) et tu gères ton espace de personnalisation comme une véritable boutique indépendante au sein du magasin (autonomie, sens du résultat, pilotage de l'activité et fierté du rendu).\n• Expérience confirmée exigée : Tu disposes d'une solide expérience équivalente en personnalisation textile/objet, en atelier d'impression ou en graphisme opérationnel. Nous avons besoin de quelqu'un immédiatement opérationnel (impossible de partir de zéro sur le poste).\n• Créatif·ve et disruptif·ve : Tu as une vraie sensibilité artistique et un œil graphique, mais tu aimes aussi travailler de tes mains, tester des réglages, bricoler et trouver des solutions techniques pour des supports atypiques.\n• Maîtrise des logiciels (PAO & Découpe) :\n• Tu es parfaitement à l’aise avec la suite Adobe Illustrator (indispensable pour la vectorisation) et Photoshop (ou équivalents type CorelDRAW / Affinity Designer ).\n• Tu sais piloter des logiciels de découpe et d'impression (type VersaWorks, Silhouette Studio, CutStudio, Design Space ou RIP dédiés ).\n• Esprit « Game Changer » : Tu es autonome, force de proposition et tu as envie de challenger l'existant pour faire exploser le potentiel de l'atelier.\n• Relation client & Rigueur : Tu sais conseiller aussi bien un particulier qu'un responsable de club sportif (B2B) avec professionnalisme, tout en garantissant un sens du détail irréprochable. Ce que nous t’offrons ( valable pour un 100 %, proratisé selon ton taux d’activité ) :\n• Salaire et bonus : Un salaire fixe compris entre 4’500 CHF et 5’500 CHF bruts par mois, versé sur 13 mois. À cela s'ajoute un bonus mensuel (allant jusqu'à 10 % de ton salaire brut) directement lié aux perfs collectives du magasin. Sans oublier la participation annuelle aux bénéfices : elle n'est pas garantie, mais on se donne à fond toute l'année pour la décrocher !\n• Actionnariat : Une fois par an, tu peux devenir actionnaire de l’entreprise. C'est un excellent placement : la valeur de l'action n'a jamais été négative depuis la création de Decathlon il y a 50 ans !\n• Vacances : Parce que la récupération fait partie de la performance, tu profites de 5 semaines de vacances payées par an.\n• Passion Sport : Profite de 25 % de remise sur tes achats Decathlon (et même de 25 % de remise supplémentaire pour un produit de mobilité douce pour tes trajets domicile-travail). On t’offre aussi un bon de 225 CHF/an pour ton abonnement de sport ou de fitness.\n• Ton développement : Tu n'arrêtes jamais d'apprendre grâce à notre centaine de formations continues. De plus, tu bénéficies d'un moment privilégié chaque mois avec ton/ta Leader pour discuter de tes objectifs et de tes envies. Le parcours : comment on se rencontre ? On mise sur une évaluation objective et humaine. Pas de langue de bois ici : voici les étapes pour nous rejoindre.\n• Ta candidature : Pas besoin de lettre de motivation ! Envoie simplement ton CV et réponds à notre petit questionnaire.\n• L’Assessment : Dès que tu postules, tu recevras un email d’AssessFirst (pense à bien vérifier tes spams !). C’est un questionnaire de 30 minutes pour nous aider à découvrir ta personnalité, au-delà de ton CV. Rassure-toi, ce n'est pas une IA qui trie ton CV : ce sont bien nos équipes qui lisent chaque candidature et qui assurent la présélection ! Le vrai plus ? Tu obtiens tes résultats instantanément, un super bonus pour t'aider dans tes recherches ou tes futurs entretiens.\n• Entretien avec ton-ta futur-e Manager : une évaluation métier concrète pour parler de ton futur terrain de jeu, de tes compétences techniques et bien sûr valider ensemble l‘adéquation de ta personnalité avec nos valeurs.\n• Une dernière étape avec la direction du magasin est parfois ajoutée. Pour échanger sur ta vision globale et s'assurer que tu t'épanouiras aussi bien au sein du magasin que dans notre entreprise au global. Infos pratiques :\n• Prise de poste : Février 2027\n• Lieu de travail: Bussigny Prêt·e à relever le défi ? Rejoins-nous ! Il ne te reste plus qu’à postuler rapidement ;)",
+        "it": "Mission A Decathlon, lo sport è al centro della nostra vita quotidiana, e ogni membro della squadra può investire e crescere. Qui, lo spirito di squadra è essenziale: è giocando insieme che raggiungiamo i nostri obiettivi insieme. Unisciti a una società in cui è bene vivere e integrare un team motivato e unito. Venite ad esprimere la vostra iniziativa, assumetevi la responsabilità e aiutateci a rendere lo sport accessibile a tutti. Il tuo futuro parco giochi Ti unirai al negozio di Bussigny aperto nel 2018, un vero formato XXL che offre una superficie commerciale di 4.600 m2. Sarete parte di un team dinamico di 70 collaboratori. Questo negozio è una vera locomotiva: è in primo luogo nel paese in fatturato! Grandi sfide su larga scala nella dinamica città di Losanna. Unisciti a noi come workshop tecnico di personalizzazione! La vostra missione:\n• Sviluppo, Personalizzazione Bar & Product Innovation: Immagina, cerca, prova e dispiega nuove offerte di personalizzazione per espandere il nostro catalogo e sorprendere i nostri clienti, con come progetto di punta il lancio e l'animazione di una vera e propria \"barra di personalizzazione\" in negozio.\n• Strategia perimetrale e dinamizzazione: Essere una forza proposta per portare il servizio al potere, ottimizzare i flussi e il processo con il nostro Workshop federale e il negozio di Losanna Bel-Air che fa parte dello stesso ecosistema, ripensare l'offerta in negozio e aumentare il fatturato del workshop.\n• Pre-Printing & Graphic Design: Controllo di file e loghi vettoriali, preparazione di file tecnici e creazione di BAT per la validazione.\n• Produzione & Tecnica: Conoscenza delle specificità relative al flaking (tessuto, materiale), regolazione e manutenzione delle macchine, taglio, stowing e posizionamento su pressa a caldo (controllo della temperatura/repressione regolazioni a seconda del materiale). Ottimizzazione dei processi di gregge (diagnostico, amministrativo e tempo di gesto).\n• Controllo qualità e gestione: verifica rigorosa del rendering finale (centraggio, colori, marcatura), monitoraggio delle scadenze e conformità al Customer Load Taking (PEC). Gestione degli appuntamenti online.\n• Manutenzione & Stock: Manutenzione di primo livello di attrezzature (pulizia, impostazioni) e gestione autonoma delle scorte di consumo. Profilo Il tuo profilo\n• Profilo Intrapreneur: Hai l'anima di un trader e gestisci il tuo spazio di personalizzazione come un vero e proprio negozio indipendente all'interno del negozio (autonomia, senso di risultato, controllo dell'attività e orgoglio del rendering).\n• Esperienza confermata necessaria: Hai una solida esperienza equivalente nella personalizzazione tessile/oggetto, officina di stampa o grafica operativa. Abbiamo bisogno di qualcuno immediatamente operativo (non può iniziare da zero sul turno).\n• Creativo e dirompente: Hai una reale sensibilità artistica e un occhio grafico, ma ti piace anche lavorare con le mani, le impostazioni di prova, i tinker e trovare soluzioni tecniche per i supporti atipici.\n• Software Mastery (PAO & Cut):\n• Sei perfettamente a tuo agio con la suite Adobe Illustrator e Photoshop (o equivalente CorelDRAW/Affinity Designer).\n• È possibile gestire software di taglio e stampa (tipo VersaWorks, Silhouette Studio, CutStudio, Space Design o RIP dedicato).\n• \"Gay Change\" Spirito: Tu sei autosufficiente, potente proposta e vuoi sfidare quello esistente per far esplodere il potenziale del workshop.\n• Customer Relations & Rigour: Sai come consigliare un individuo e un manager del club sportivo (B2B) con professionalità, assicurando al contempo un senso di dettaglio irreprensibile. Ciò che offriamo (valida per il 100 %, proratizzata secondo il vostro tasso di attività ) :\n• Salario e bonus: Uno stipendio fisso di CHF 4.500 e CHF 5.500 al mese, pagato oltre 13 mesi. A questo si aggiunge un bonus mensile (fino al 10% del tuo stipendio lordo) direttamente legato ai perf collettivi del negozio. Per non parlare della quota annuale di profitti: non è garantito, ma ci diamo tutto l'anno per ottenerlo!\n• Azionisti: Una volta all'anno, puoi diventare azionista della società. È un ottimo investimento: il valore della quota non è mai stato negativo dalla creazione di Decathlon 50 anni fa!\n• Vacanze: Poiché il recupero è parte della prestazione, si gode di 5 settimane di vacanza a pagamento all'anno.\n• Passion Sport: Approfitta del 25% di sconto sugli acquisti Decathlon (e anche del 25% di sconto extra per un prodotto di mobilità morbida per i tuoi viaggi di lavoro). Offriamo anche un voucher di 225 CHF/anno per il vostro abbonamento sportivo o fitness.\n• Il vostro sviluppo: Non smettete mai di imparare grazie ai nostri cento allenamenti continui. Inoltre, si gode di un momento privilegiato ogni mese con il vostro Leader per discutere i vostri obiettivi e desideri. Il viaggio: come ci incontriamo? È necessaria una valutazione oggettiva e umana. Nessuna lingua di legno qui: ecco i passi per unirsi a noi.\n• La vostra domanda: Non c'è bisogno di una lettera di copertura! Invia il tuo curriculum e rispondi al nostro piccolo questionario.\n• Valutazione: Non appena si applica, riceverai un'email da AssessFirst (penso a controllare il tuo spam!). È un questionario di 30 minuti per aiutarci a scoprire la tua personalità, oltre il tuo curriculum. Non preoccuparti, non è un'intelligenza artificiale che ordina il tuo CV: sono le nostre squadre che leggono ogni applicazione e garantiscono la proiezione! Il vero vantaggio? Si ottiene i risultati immediatamente, un grande bonus per aiutarvi nella vostra ricerca o future interviste.\n• Intervista con ton-ta futur-e Manager: una valutazione concreta del lavoro per parlare del tuo futuro parco giochi, delle tue competenze tecniche e, naturalmente, convalidare insieme l'idoneità della tua personalità per i nostri valori.\n• A volte viene aggiunto un ultimo passo con la gestione del negozio. Per scambiare la tua visione globale e assicurarti di fiorire sia all'interno del negozio che nella nostra azienda globale. Informazioni pratiche:\n• Assunzione: febbraio 2027\n• Luogo di lavoro: Bussigny Pronto per affrontare la sfida? Ci vediamo! Tutto quello che dovete fare è applicare rapidamente;)",
+        "en": "Mission At Decathlon, sport is at the heart of our daily lives, and every member of the team can invest and grow. Here, team spirit is essential: it is by playing together that we achieve our goals together. Join a company where it is good to live, and integrate a motivated and united team. Come and express your initiative, take responsibility and help us make sport accessible to all. Your future playground You will join the shop in Bussigny opened in 2018, a real XXL format offering a commercial area of 4,600 m2. You will be part of a dynamic team of 70 collaborators. This shop is a real locomotive: it is in the first place in the country in turnover! Great large-scale challenges in the dynamic city of Lausanne. Join us as a Personalization Technician Workshop! Your mission:\n• Development, Customization Bar & Product Innovation: Imagine, search, test and deploy new customization offers to expand our catalog and surprise our customers, with as a flagship project the launch and animation of a real \"customization bar\" in store.\n• Perimeter strategy & Dynamization: To be a proposal force to bring service to power, optimize flows and process with our Federal Workshop and the Lausanne Bel-Air store being part of the same ecosystem, rethink the offer in store and boost the turnover of the workshop.\n• Pre-Printing & Graphic Design: Checking files and vectoring logos, preparing technical files and creating BAT for validation.\n• Production & Technique: Knowledge of the specificities related to flaking (tissue, material), adjustment and maintenance of machines, cutting, stowing and placing on hot press (controlling temperature/pressure adjustments depending on the material). Optimization of flocking processes (diagnostic, administrative and gesture time).\n• Quality & Management Control: Rigorous verification of final rendering (centering, colors, marking keeping), tracking of deadlines and compliance with Customer Load Taking (PEC). Management of appointments online.\n• Maintenance & Stock: First-level maintenance of equipment (cleaning, settings) and autonomous management of consumable stocks. Profile Your profile\n• Intrapreneur profile: You have the soul of a trader and manage your personalization space as a real independent shop within the store (autonomy, sense of result, control of activity and pride of rendering).\n• Confirmed experience required: You have a solid equivalent experience in textile/object customization, printing workshop or operational graphics. We need someone immediately operational (cannot start from zero on the shift).\n• Creative and disruptive: You have a real artistic sensitivity and a graphic eye, but you also like to work with your hands, test settings, tinker and find technical solutions for atypical supports.\n• Software Mastery (PAO & Cut):\n• You're perfectly comfortable with the Adobe Illustrator suite and Photoshop (or CorelDRAW/Affinity Designer equivalents).\n• You can manage cutting and printing software (type VersaWorks, Silhouette Studio, CutStudio, Space Design or dedicated RIP).\n• \"Gay Change\" Spirit: You are self-sustaining, powerful proposal and you want to challenge the existing one to blow up the potential of the workshop.\n• Customer Relations & Rigour: You know how to advise an individual as well as a sports club manager (B2B) with professionalism, while ensuring a sense of detail that is irreproachable. What we offer (valid for 100 %, proratized according to your activity rate ) :\n• Salary and bonuses: A fixed salary of between CHF 4,500 and CHF 5,500 gross per month, paid over 13 months. To this is added a monthly bonus (up to 10% of your gross salary) directly related to the store's collective perfs. Not to mention the annual share of profits: it is not guaranteed, but we give ourselves all year round to get it!\n• Shareholders: Once a year, you can become a shareholder of the company. It is an excellent investment: the value of the share has never been negative since the creation of Decathlon 50 years ago!\n• Vacations: Because recovery is part of the performance, you enjoy 5 weeks of paid vacation a year.\n• Passion Sport: Enjoy 25% discount on your Decathlon purchases (and even 25% extra discount for a soft mobility product for your home-to-work journeys). We also offer a voucher of 225 CHF/year for your sports or fitness subscription.\n• Your development: You never stop learning thanks to our hundred continuous trainings. In addition, you enjoy a privileged moment every month with your Leader to discuss your goals and desires. The journey: how do we meet? An objective and human assessment is needed. No wood tongue here: here are the steps to join us.\n• Your application: No need for a cover letter! Just send your resume and answer our small questionnaire.\n• Assessment: As soon as you apply, you will receive an email from AssessFirst (think about checking your spam!). It's a 30-minute questionnaire to help us discover your personality, beyond your resume. Don't worry, it's not an AI that sorts your CV: it's our teams that read each application and ensure the screening! The real plus? You get your results instantly, a great bonus to help you in your research or future interviews.\n• Interview with ton-ta futur-e Manager: a concrete job evaluation to talk about your future playground, your technical skills and of course validate together your personality's suitability for our values.\n• A final step with the store management is sometimes added. To exchange your global vision and ensure that you will flourish both within the store and in our global company. Practical information:\n• Intake: February 2027\n• Workplace: Bussigny Ready to meet the challenge? Meet us! All you have to do is apply quickly ;)",
+        "de": "Mission Bei Decathlon steht Sport im Mittelpunkt unseres täglichen Lebens, und jedes Mitglied des Teams kann investieren und wachsen. Hier ist Teamgeist essentiell: Nur wenn wir gemeinsam spielen, erreichen wir gemeinsam unsere Ziele. Treten Sie einem Unternehmen bei, in dem es gut ist zu leben, und integrieren Sie ein motiviertes und vereintes Team. Kommen Sie und bringen Sie Ihre Initiative zum Ausdruck, übernehmen Sie Verantwortung und helfen Sie uns, den Sport für alle zugänglich zu machen. Dein zukünftiger Spielplatz Sie werden dem 2018 eröffneten Shop in Bussigny beitreten, einem echten XXL-Format mit einer Gewerbefläche von 4.600 m2. Sie werden Teil eines dynamischen Teams von 70 Mitarbeitern sein. Dieser Laden ist eine echte Lokomotive: Es ist in erster Linie im Land im Umsatz! Große Herausforderungen in der dynamischen Stadt Lausanne. Begleiten Sie uns als Personalisierungstechniker-Workshop! Ihre Mission:\n• Entwicklung, Customization Bar & Produktinnovation: Stellen Sie sich vor, suchen, testen und implementieren Sie neue Anpassungsangebote, um unseren Katalog zu erweitern und unsere Kunden zu überraschen, wobei als Flaggschiffprojekt die Einführung und Animation einer echten \"Customization Bar\" im Geschäft ist.\n• Perimeter-Strategie & -Dynamisierung: Als Vorschlagsgruppe, um den Service an die Macht zu bringen, Flüsse und Prozesse zu optimieren, wobei unser Federal Workshop und der Lausanne Bel-Air-Store Teil des gleichen Ökosystems sind, das Angebot zu überdenken und den Umsatz des Workshops zu steigern.\n• Pre-Printing & Graphic Design: Überprüfen von Dateien und Vectoring-Logos, Bereitstellen von technischen Dateien und Erstellen von BAT für die Validierung.\n• Produktion & Technik: Kenntnis der Besonderheiten im Zusammenhang mit Abplatzen (Gewebe, Material), Einstellung und Wartung von Maschinen, Schneiden, Verstauen und Aufsetzen auf heiße Presse (Kontrolle von Temperatur- / Druckeinstellungen in Abhängigkeit vom Material). Optimierung von Beflockungsprozessen (Diagnose-, Verwaltungs- und Gestenzeit).\n• Qualitäts- und Managementkontrolle: Strenge Überprüfung der endgültigen Wiedergabe (Zentrierung, Farben, Markierungshaltung), Nachverfolgung der Fristen und Einhaltung der Customer Load Taking (PEC). Verwaltung von Terminen online.\n• Wartung & Lagerhaltung: Erste Wartung der Ausrüstung (Reinigung, Einstellungen) und autonomes Management der Verbrauchsmaterialien. Profilieren Sie Ihr Profil\n• Intrapreneur-Profil: Sie haben die Seele eines Händlers und verwalten Ihren Personalisierungsraum als echten unabhängigen Shop im Laden (Autonomie, Ergebnissinn, Kontrolle der Aktivität und Stolz auf das Rendern).\n• Bestätigte Erfahrung erforderlich: Sie haben eine solide gleichwertige Erfahrung in Textil- / Objektanpassung, Druckwerkstatt oder Betriebsgrafik. Wir brauchen jemanden, der sofort einsatzbereit ist (kann nicht bei Null in der Schicht beginnen).\n• Kreativ und disruptiv: Sie haben eine echte künstlerische Sensibilität und ein grafisches Auge, aber Sie arbeiten auch gerne mit Ihren Händen, testen Einstellungen, basteln und finden technische Lösungen für atypische Unterstützungen.\n• Software Mastery (PAO & Cut):\n• Sie sind mit der Adobe Illustrator-Suite und Photoshop (oder CorelDRAW / Affinity Designer-Äquivalenten) vollkommen zufrieden.\n• Sie können Schneid- und Drucksoftware verwalten (Typ VersaWorks, Silhouette Studio, CutStudio, Space Design oder dediziertes RIP).\n• \"Gay Change\" Spirit: Sie sind ein selbsttragender, kraftvoller Vorschlag und möchten den bestehenden herausfordern, um das Potenzial des Workshops zu sprengen.\n• Customer Relations & Rigour: Sie wissen, wie man sowohl eine Einzelperson als auch einen Sportvereinsmanager (B2B) mit Professionalität berät und gleichzeitig ein einwandfreies Detailbewusstsein gewährleistet. Was wir anbieten (gültig für 100%, proratisiert nach Ihrer Aktivitätsrate) :\n• Gehalt und Prämien: Ein festes Gehalt zwischen CHF 4.500 und CHF 5.500 brutto pro Monat, gezahlt über 13 Monate. Dazu kommt ein monatlicher bonus (bis zu 10% ihres bruttogehalts), der sich direkt auf die kollektiven perfs des ladens bezieht. Ganz zu schweigen von dem jährlichen Gewinnanteil: Es ist nicht garantiert, aber wir geben uns das ganze Jahr über, um es zu bekommen!\n• Aktionäre: Einmal im Jahr können Sie Aktionär des Unternehmens werden. Es ist eine ausgezeichnete Investition: Der Wert der Aktie war seit der Gründung von Decathlon vor 50 Jahren nie negativ!\n• Urlaub: Da Erholung Teil der Leistung ist, genießen Sie 5 Wochen bezahlten Urlaub im Jahr.\n• Passionssport: Genießen Sie 25% Rabatt auf Ihre Decathlon-Einkäufe (und sogar 25% Extra-Rabatt für ein weiches Mobilitätsprodukt für Ihre Heim-zu-Arbeit-Reisen). Wir bieten auch einen Gutschein von 225 CHF/Jahr für Ihr Sport- oder Fitness-Abonnement an.\n• Ihre Entwicklung: Sie hören dank unserer hundert kontinuierlichen Schulungen nie auf zu lernen. Darüber hinaus genießen Sie jeden Monat einen privilegierten Moment mit Ihrem Leader, um Ihre Ziele und Wünsche zu besprechen. Die Reise: Wie begegnen wir uns? Eine objektive und menschliche Bewertung ist erforderlich. Keine Holzzunge hier: Hier sind die Schritte, um sich uns anzuschließen.\n• Ihre Bewerbung: Kein Anschreiben erforderlich! Senden Sie einfach Ihren Lebenslauf und beantworten Sie unseren kleinen Fragebogen.\n• Bewertung: Sobald Sie sich bewerben, erhalten Sie eine E-Mail von AssessFirst (denken Sie daran, Ihren Spam zu überprüfen!). Es ist ein 30-minütiger fragebogen, der uns hilft, ihre persönlichkeit zu entdecken, über ihren lebenslauf hinaus. Keine Sorge, es ist keine KI, die Ihren Lebenslauf sortiert: Es sind unsere Teams, die jede Anwendung lesen und das Screening sicherstellen! Das echte Plus? Sie erhalten Ihre Ergebnisse sofort, ein großer Bonus, um Ihnen bei Ihrer Forschung oder zukünftigen Interviews zu helfen.\n• Interview mit ton-ta futur-e Manager: eine konkrete Stellenbewertung, um über Ihren zukünftigen Spielplatz, Ihre technischen Fähigkeiten zu sprechen und natürlich gemeinsam die Eignung Ihrer Persönlichkeit für unsere Werte zu bestätigen.\n• Ein letzter Schritt mit der Ladenverwaltung wird manchmal hinzugefügt. Um Ihre globale Vision auszutauschen und sicherzustellen, dass Sie sowohl im Laden als auch in unserem globalen Unternehmen gedeihen. Praktische Informationen:\n• Aufnahme: Februar 2027\n• Arbeitsplatz: Bussigny Bereit für die Herausforderung? Treffen Sie uns! Alles, was Sie tun müssen, ist schnell anzuwenden ;"
+      },
+      "location": "Bussigny",
+      "canton": "VD",
+      "url": "https://joinus.decathlon.ch/fr_CH/annonce/4748487-technicien-ne-en-personnalisation-hf-100-bussigny-1030-bussigny",
+      "source": "Decathlon Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T14:48:12.863Z",
+      "addressLocality": "Bussigny",
+      "postalCode": "1030",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "retail",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4748487-technicien-ne-en-personnalisation-hf-100-bussigny-1030-bussigny",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bussigny",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T14:48:12.863Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T14:48:12.863Z"
     }
   ]
 }

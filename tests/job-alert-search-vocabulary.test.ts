@@ -7,7 +7,8 @@
  *
  * L'haystack stemmato di una riga non dipende dalla query; `matchesSearchQuery`
  * con token chiede `haystack.includes(' ' + t)` per ogni token `t`, cioè che
- * esista una parola dell'haystack che INIZIA con `t`. Qui lo si verifica su un
+ * esista una parola dell'haystack che INIZIA con `t` (per un token corto, che sia
+ * esattamente `t`). Qui lo si verifica su un
  * inventario con haystack volutamente vari (accenti, sinonimi di professione,
  * nomi di cantone, prefissi parziali, parole ripetute, query di uno o più token,
  * alfabeti non latini) e lo si confronta riga per riga con l'implementazione

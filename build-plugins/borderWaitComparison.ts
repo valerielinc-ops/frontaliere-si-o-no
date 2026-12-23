@@ -10,6 +10,7 @@ import { attestedWaitMinutes, borderWaitStatus } from '../functions/src/borderWa
 
 import { borderCrossings, type BorderCrossing } from '../data/borderCrossings';
 import { slugifyCrossingName } from '../services/borderCrossingSlug';
+import { typicalWaitLabel, waitBandMidpoint } from '../services/borderWaitBand';
 import {
   BORDER_CROSSING_DISPLAY,
   BORDER_WAIT_REGIONS,
@@ -112,7 +113,7 @@ function formatSnapshotTimestamp(value: string | null | undefined, locale: Borde
 
 function formatWait(value: number | null, locale: BorderWaitLocale): string {
   if (value === null) {
-    return locale === 'it' ? 'n.d.' : locale === 'de' ? 'k.A.' : locale === 'fr' ? 'n.d.' : 'n/a';
+    return typicalWaitLabel(undefined, locale);
   }
   return `${value} min`;
 }
@@ -128,52 +129,38 @@ function statusLabel(status: BorderWaitComparisonEntry['status'], locale: Border
   return labels[locale][status];
 }
 
-function historicalValue(value: string | undefined, locale: BorderWaitLocale): string {
-  if (!value || /^-+$/.test(value.trim())) {
-    return locale === 'it' ? 'n.d.' : locale === 'de' ? 'k.A.' : locale === 'fr' ? 'n.d.' : 'n/a';
-  }
-  return value;
-}
-
-/** Use the midpoint of a checked-in band; unknown (`---`) stays out of rank. */
-function avgWaitMorningMinutes(value: string | undefined): number | null {
-  const numbers = value?.match(/\d+(?:[.,]\d+)?/g)?.map((part) => Number(part.replace(',', '.'))) ?? [];
-  const finite = numbers.filter((number) => Number.isFinite(number));
-  return finite.length > 0 ? finite.reduce((sum, number) => sum + number, 0) / finite.length : null;
-}
-
 const PEER_RANKING_COPY: Record<
   BorderWaitLocale,
   { heading: string; metricLabel: string; peerNoun: string; sourceNote: string }
 > = {
   it: {
     heading: 'Classifica delle attese mattutine nel corridoio',
-    metricLabel: "l'attesa media del mattino",
+    metricLabel: "l'attesa tipica del mattino",
     peerNoun: 'valichi',
-    sourceNote: 'Valori centrali delle fasce avgWaitMorning archiviate nel dataset del sito.',
+    sourceNote: 'Valore centrale dell’attesa rilevata tra le 6 e le 9 negli ultimi 30 giorni, per i soli valichi con misure sufficienti.',
   },
   en: {
     heading: 'Morning-wait ranking in this corridor',
     metricLabel: 'the typical morning wait',
     peerNoun: 'crossings',
-    sourceNote: 'Midpoints of the checked-in avgWaitMorning bands in the site dataset.',
+    sourceNote: 'Midpoint of the waits recorded between 06:00 and 09:00 over the last 30 days, only for crossings with enough readings.',
   },
   de: {
     heading: 'Rangliste der morgendlichen Wartezeiten im Korridor',
     metricLabel: 'die übliche Wartezeit am Morgen',
     peerNoun: 'Übergängen',
-    sourceNote: 'Mittelpunkte der im Website-Datensatz gespeicherten avgWaitMorning-Spannen.',
+    sourceNote: 'Mitte der zwischen 6 und 9 Uhr in den letzten 30 Tagen erfassten Wartezeitspanne, nur für Übergänge mit genügend Messungen.',
   },
   fr: {
     heading: 'Classement des attentes matinales du corridor',
-    metricLabel: "l'attente moyenne du matin",
+    metricLabel: "l'attente habituelle du matin",
     peerNoun: 'passages',
-    sourceNote: 'Milieux des fourchettes avgWaitMorning enregistrées dans le jeu de données du site.',
+    sourceNote: 'Milieu de la fourchette d’attente relevée entre 6 h et 9 h sur les 30 derniers jours, uniquement pour les passages assez mesurés.',
   },
 };
 
 function sourceLabel(source: string | null | undefined, labels: Record<string, string>, locale: BorderWaitLocale): string {
-  if (!source) return locale === 'it' ? 'n.d.' : locale === 'de' ? 'k.A.' : locale === 'fr' ? 'n.d.' : 'n/a';
+  if (!source) return typicalWaitLabel(undefined, locale);
   return labels[source] ?? source;
 }
 
@@ -193,7 +180,7 @@ function comparisonCopy(locale: BorderWaitLocale, regionLabel: string, count: nu
       source: 'Fonte',
       current: 'Questo valico',
       historyHeading: 'Profilo storico indicativo',
-      historyLead: 'Medie editoriali della finestra mattina/sera: non sono il dato live e non includono il tempo del tragitto fino al valico.',
+      historyLead: 'Attesa tipica rilevata negli ultimi 30 giorni, al mattino (6–9) e la sera (16–19): non è l’ultima misura e non include il tragitto fino al valico. Dove le misure non bastano resta «n.d.».',
       morning: 'Mattina',
       evening: 'Sera',
       distance: 'Distanza',
@@ -207,7 +194,7 @@ function comparisonCopy(locale: BorderWaitLocale, regionLabel: string, count: nu
       source: 'Source',
       current: 'This crossing',
       historyHeading: 'Indicative historical profile',
-      historyLead: 'Editorial morning/evening averages: not live data and not the travel time to reach the crossing.',
+      historyLead: 'Typical wait recorded over the last 30 days, in the morning (06:00–09:00) and in the evening (16:00–19:00): not the latest reading and not the travel time to reach the crossing. Where readings are too few it stays “n/a”.',
       morning: 'Morning',
       evening: 'Evening',
       distance: 'Distance',
@@ -221,7 +208,7 @@ function comparisonCopy(locale: BorderWaitLocale, regionLabel: string, count: nu
       source: 'Quelle',
       current: 'Dieser Übergang',
       historyHeading: 'Richtwert aus der Historie',
-      historyLead: 'Redaktionelle Morgen-/Abend-Durchschnitte: keine Live-Daten und nicht die Fahrzeit bis zum Übergang.',
+      historyLead: 'Übliche Wartezeit der letzten 30 Tage am Morgen (6–9 Uhr) und am Abend (16–19 Uhr): nicht die letzte Messung und nicht die Fahrzeit bis zum Übergang. Bei zu wenigen Messungen steht «k. A.».',
       morning: 'Morgen',
       evening: 'Abend',
       distance: 'Entfernung',
@@ -235,7 +222,7 @@ function comparisonCopy(locale: BorderWaitLocale, regionLabel: string, count: nu
       source: 'Source',
       current: 'Ce passage',
       historyHeading: 'Profil historique indicatif',
-      historyLead: "Moyennes éditoriales matin/soir : il ne s'agit pas d'une donnée live ni du temps de trajet jusqu'au passage.",
+      historyLead: 'Attente habituelle relevée sur les 30 derniers jours, le matin (6 h–9 h) et le soir (16 h–19 h) : ce n’est ni la dernière mesure ni le temps de trajet jusqu’au passage. Quand les mesures sont trop peu nombreuses, « n.d. » s’affiche.',
       morning: 'Matin',
       evening: 'Soir',
       distance: 'Distance',
@@ -259,8 +246,15 @@ export function renderBorderWaitComparison(params: {
   if (candidates.length === 0) return '';
 
   const copy = comparisonCopy(locale, regionLabel, candidates.length + 1);
+  // Without a single typical wait the history table would be a column of
+  // «n.d.»: it is left out, and the distances it carries move to the sentence.
+  const hasHistory = [currentSlug, ...candidates.map(({ slug }) => slug)].some((slug) => {
+    const crossing = crossingForSlug(slug);
+    return Boolean(crossing?.avgWaitMorning || crossing?.avgWaitEvening);
+  });
   const peerNames = joinCrossingNames(
-    candidates.map(({ slug }) => BORDER_CROSSING_DISPLAY[slug]),
+    candidates.map(({ slug, distanceKm }) =>
+      hasHistory ? BORDER_CROSSING_DISPLAY[slug] : `${BORDER_CROSSING_DISPLAY[slug]} (${formatDistanceKm(distanceKm, locale)})`),
     locale,
   );
   const peerLead = {
@@ -278,7 +272,7 @@ export function renderBorderWaitComparison(params: {
           key: slug,
           name: BORDER_CROSSING_DISPLAY[slug],
           href: buildOggiPath(locale, slug),
-          value: avgWaitMorningMinutes(crossing.avgWaitMorning),
+          value: waitBandMidpoint(crossing.avgWaitMorning),
         }];
       })
     : [];
@@ -331,8 +325,8 @@ export function renderBorderWaitComparison(params: {
 
   const historyRows = rows.map(({ slug, crossing, distanceKm, isCurrent }) => `<tr>
     <td class="${TABLE_CELL_CLASS}"><a href="${buildOggiPath(locale, slug)}"${isCurrent ? '' : ` ${DECISION_MOMENT_SURFACE_ATTRIBUTE}="border" ${DECISION_MOMENT_NEXT_ACTION_ATTRIBUTE}="compare_crossing"`} style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${escapeHtml(BORDER_CROSSING_DISPLAY[slug])}</a></td>
-    <td class="${TABLE_CELL_CLASS}" style="text-align:right;font-variant-numeric:tabular-nums">${escapeHtml(historicalValue(crossing.avgWaitMorning, locale))}</td>
-    <td class="${TABLE_CELL_CLASS}" style="text-align:right;font-variant-numeric:tabular-nums">${escapeHtml(historicalValue(crossing.avgWaitEvening, locale))}</td>
+    <td class="${TABLE_CELL_CLASS}" style="text-align:right;font-variant-numeric:tabular-nums">${escapeHtml(typicalWaitLabel(crossing.avgWaitMorning, locale))}</td>
+    <td class="${TABLE_CELL_CLASS}" style="text-align:right;font-variant-numeric:tabular-nums">${escapeHtml(typicalWaitLabel(crossing.avgWaitEvening, locale))}</td>
     <td class="${TABLE_CELL_CLASS}" style="text-align:right;color:var(--color-subtle);font-variant-numeric:tabular-nums">${escapeHtml(formatDistanceKm(distanceKm, locale))}</td>
   </tr>`).join('\n');
 
@@ -354,7 +348,7 @@ export function renderBorderWaitComparison(params: {
       </table>
     </div>
     <p class="s-gu2hlZ">${escapeHtml(copy.note)}</p>
-    <p class="s-sau7he">${escapeHtml(copy.historyLead)}</p>
+    ${hasHistory ? `<p class="s-sau7he">${escapeHtml(copy.historyLead)}</p>
     <div class="s-card" style="overflow-x:auto;padding:0">
       <table class="${TABLE_CLASS}" style="font-size:14px;min-width:520px">
         <caption class="s-li0wom">${escapeHtml(copy.historyHeading)}</caption>
@@ -366,7 +360,7 @@ export function renderBorderWaitComparison(params: {
         </tr></thead>
         <tbody>${historyRows}</tbody>
       </table>
-    </div>
+    </div>` : ''}
   </section>`;
 }
 

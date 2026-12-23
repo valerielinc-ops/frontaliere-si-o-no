@@ -40,7 +40,6 @@ import {
   bucketHistoryByMonth,
   bucketHistoryByWeek,
   buildActiveJobsPool,
-  buildWeeklyTrendSeries,
   generateJobMarketSnapshotPages,
   generateSectorSnapshotPages,
   jobMarketSnapshotPlugin,
@@ -49,6 +48,7 @@ import {
   clearChCantonPagesCache,
   emitChCantonSnapshotPages,
 } from '../build-plugins/jobMarketSnapshotChCantonPages';
+import { buildTicinoMarketHistory, type WeeklySnapshot } from '../build-plugins/shared/ticinoMarketHistory';
 import { buildCantonSnapshotPath } from '../build-plugins/jobMarketSnapshotChCantonPathsData';
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
 import { createNoopPluginContext } from './utils/noopPluginContext';
@@ -148,6 +148,26 @@ function buildMultiWeekHistory(): any[] {
     }
   }
   return entries;
+}
+
+/** One reading every Monday of weeks 4-18: 20 ads, of which one new and one closed per week. */
+function buildWeeklyMarket() {
+  const cities = ['Lugano', 'Bellinzona', 'Mendrisio', 'Locarno', 'Chiasso'];
+  const snapshots: WeeklySnapshot[] = [];
+  for (let week = 4; week <= 18; week++) {
+    snapshots.push({
+      week: `2026-${String(week).padStart(2, '0')}`,
+      generatedAt: mondayOfIsoWeek(2026, week).toISOString(),
+      jobs: Array.from({ length: 20 }, (_, i) => week + i).map((n) => ({
+        slug: `ad-${n}`,
+        employer: `Datore ${n % 6}`,
+        employerKey: `datore-${n % 6}`,
+        city: cities[n % cities.length],
+        role: n % 2 ? 'Infermiere' : 'Cassiere',
+      })),
+    });
+  }
+  return buildTicinoMarketHistory(snapshots);
 }
 
 describe('active job market snapshot inventory', () => {
@@ -719,16 +739,6 @@ describe('bucketHistoryByWeek: the window does not depend on the assemble cache 
   });
 });
 
-describe('buildWeeklyTrendSeries', () => {
-  it('caps the series at 12 entries', () => {
-    const entries = buildMultiWeekHistory();
-    const buckets = bucketHistoryByWeek(entries, { requireComplete: true });
-    const series = buildWeeklyTrendSeries(buckets);
-    expect(series.length).toBeLessThanOrEqual(12);
-    expect(series.every((s) => typeof s.value === 'number')).toBe(true);
-  });
-});
-
 // ── Page generation ─────────────────────────────────────
 
 describe('generateJobMarketSnapshotPages — normal mode (rich history)', () => {
@@ -736,6 +746,7 @@ describe('generateJobMarketSnapshotPages — normal mode (rich history)', () => 
   const entries = buildMultiWeekHistory();
   const out = generateJobMarketSnapshotPages({
     history: { version: 1, generatedAt: today.toISOString(), entries },
+    market: buildWeeklyMarket(),
     jobs: [
       { title: 'Infermiere', company: 'EOC', location: 'Bellinzona', baseSalary: { value: { minValue: 70000, maxValue: 90000 } } },
       { title: 'Cassiere', company: 'Coop', location: 'Lugano', baseSalary: { value: { minValue: 48000, maxValue: 55000 } } },
@@ -922,9 +933,8 @@ describe('generateJobMarketSnapshotPages — normal mode (rich history)', () => 
 
 describe('generateSectorSnapshotPages — pathAlternates (regression #3499 sibling)', () => {
   const today = new Date('2026-04-27T06:00:00.000Z');
-  const entries = buildMultiWeekHistory();
   const sectorOut = generateSectorSnapshotPages({
-    history: { version: 1, generatedAt: today.toISOString(), entries },
+    market: buildWeeklyMarket(),
     jobs: [
       { title: 'Infermiere', company: 'EOC', location: 'Bellinzona', baseSalary: { value: { minValue: 70000, maxValue: 90000 } } },
       { title: 'Cassiere', company: 'Coop', location: 'Lugano', baseSalary: { value: { minValue: 48000, maxValue: 55000 } } },
