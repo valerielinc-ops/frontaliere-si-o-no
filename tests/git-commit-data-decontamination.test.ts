@@ -383,6 +383,33 @@ describe('git-commit-data.sh same-slice route hand-over', () => {
 
   });
 
+  // Without a canton the other posting has no page and no /job-canon entry:
+  // releasing the route would turn a live address into a 404.
+  it.each([undefined, 'XX'])('releases nothing to a posting without a known canton (%s)', (canton) => {
+    const nowhere = returnedCopy({ canton, location: '', addressLocality: '', postalCode: '' });
+    expect(jobDetailOwnershipRouteClaimsFor(nowhere, { expired: false }).every(({ resolved }: Job) => !resolved)).toBe(true);
+    const merged = slice(keeper(absorbed), nowhere);
+    const before = structuredClone(merged);
+    expect(releaseSiblingOwnedRoutes(merged, {
+      base: slice(keeper(absorbed)), remote: slice(keeper(absorbed)), local: slice(keeper(handedBack), nowhere),
+    })).toEqual([]);
+    expect(merged).toEqual(before);
+  });
+
+  it('releases nothing to a posting of another employer', () => {
+    const release = (first: string, second: string) => {
+      const [kept, copy] = [{ company: first }, returnedCopy({ company: second })];
+      return releaseSiblingOwnedRoutes(slice(keeper({ ...absorbed, ...kept }), copy), {
+        base: slice(keeper({ ...absorbed, ...kept })),
+        remote: slice(keeper({ ...absorbed, ...kept })),
+        local: slice(keeper({ ...handedBack, ...kept }), copy),
+      }).length;
+    };
+    expect(release('Muster Elektro AG', 'Beispiel Solar AG')).toBe(0);
+    expect(release('Muster', 'Muster Pronto')).toBe(0);
+    expect(release('Muster', 'MUSTER  Genossenschaft')).toBe(2);
+  });
+
   // Two writers moved one route in opposite directions. The slice order must
   // not decide who keeps it: the next crawl would rewrite the other answer.
   it.each([

@@ -262,8 +262,32 @@ function titleOverlap(expected = '', actual = '') {
   return matches / expWords.length;
 }
 
+/** Links of one listing block to PDFs, with their text; AIL's old download route counts as one. */
+function pdfLinksOf(block) {
+  return [...block.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1[^>]*>([\s\S]*?)<\/a>/gi)].flatMap((match) => {
+    try {
+      const url = new URL(decodeHtmlEntities(match[2]), BASE_URL);
+      const isPdf = /\.pdf$/i.test(url.pathname)
+        || (/\/downloadJobPosition$/i.test(url.pathname) && url.searchParams.has('uuid'));
+      return isPdf && isTrustedDomain(url.href)
+        ? [{ url, label: normalizeSpace(decodeHtmlEntities(match[3].replace(/<[^>]*>/g, ' '))) }]
+        : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
 export function parseListingPage(html) {
   const jobs = [];
+  // How many postings link each PDF: a document common to several of them (terms
+  // of employment, privacy notice) names none of them.
+  const postingsByPdf = new Map();
+  for (const [, block] of html.matchAll(/<article\s+class="job-position">([\s\S]*?)<\/article>/gi)) {
+    for (const href of new Set(pdfLinksOf(block).map(({ url }) => url.href))) {
+      postingsByPdf.set(href, (postingsByPdf.get(href) ?? 0) + 1);
+    }
+  }
 
   // Each job is in <article class="job-position">...</article>
   const articleRegex = /<article\s+class="job-position">([\s\S]*?)<\/article>/gi;
@@ -310,10 +334,11 @@ export function parseListingPage(html) {
         return null;
       }
     }).filter(Boolean);
-    const pdfUrlObject = links.find((url) =>
-      /\.pdf$/i.test(url.pathname) ||
-      (/\/downloadJobPosition$/i.test(url.pathname) && url.searchParams.has('uuid')),
-    );
+    const pdfs = pdfLinksOf(block);
+    const ownPdfs = pdfs.filter(({ url }) => postingsByPdf.get(url.href) === 1);
+    const isCall = ({ label }) => /\bbando\b/i.test(label);
+    // One call for two positions still gives both their text, but no address.
+    const pdfUrlObject = (ownPdfs.find(isCall) ?? ownPdfs[0] ?? pdfs.find(isCall))?.url;
     const pdfUrl = pdfUrlObject?.href || '';
 
     const applyUrlObject = links.find((url) =>
@@ -331,6 +356,7 @@ export function parseListingPage(html) {
       ...publication,
       validThrough,
       pdfUrl,
+      pdfShared: Boolean(pdfUrl) && ownPdfs.length === 0,
       uuid,
       applyUrl,
     });
@@ -532,12 +558,13 @@ export async function fetchAilJobs() {
  * `project-manager-delle-comunicazione-ail-lugano`, showed in turn nine
  * different vacancies, none of them a project manager in communication
  * (issue 22758). A posting without an application id is identified by the PDF
- * of its call; only one with neither is left on the careers page.
+ * of its call, when no other posting links the same one; only one with neither
+ * is left on the careers page.
  *
- * @param {{ applyUrl: string, pdfUrl?: string }} listing
+ * @param {{ applyUrl: string, pdfUrl?: string, pdfShared?: boolean }} listing
  */
-export function ailPostingUrls({ applyUrl, pdfUrl }) {
-  return { url: applyUrl === CAREERS_URL && pdfUrl ? pdfUrl : applyUrl, applyUrl };
+export function ailPostingUrls({ applyUrl, pdfUrl, pdfShared }) {
+  return { url: applyUrl === CAREERS_URL && pdfUrl && !pdfShared ? pdfUrl : applyUrl, applyUrl };
 }
 
 /**

@@ -219,6 +219,14 @@ function jobsByOwnUrl(payload) {
   return byUrl;
 }
 
+/** Employer as written, without the legal form: Coop's own feed says both «Coop» and «Coop Genossenschaft». */
+const employerName = (job) => String(job?.company ?? '')
+  .toLowerCase()
+  .replace(/\./g, '')
+  .replace(/[\s,]+/g, ' ')
+  .trim()
+  .replace(/(?: (?:ag|sa|gmbh|sagl|sàrl|sarl|genossenschaft))+$/, '');
+
 /** Order of two postings that does not depend on their place in the slice: oldest first, then URL. */
 function byAgeThenUrl(a, b) {
   const [ageA, ageB] = [a, b].map((job) => {
@@ -244,12 +252,16 @@ function byAgeThenUrl(a, b) {
  *
  * A route leaves a posting only when all of this holds:
  *  - the posting carries it as history, never as its current address;
+ *  - both postings name the same employer: a group's crawler also puts two of
+ *    its companies in one slice, and the address of one must not open a
+ *    vacancy of the other;
  *  - exactly one other posting of the merged slice holds the same slug, and
  *    serves it in every locale where this one does. Locale and slug, not the
  *    whole path: with the other posting in another canton the address left
  *    behind is answered by the /job-canon map, which is keyed on those two and
  *    redirects to the posting that still holds them. Kept here, it would open
- *    this posting instead;
+ *    this posting instead. A holder without a known canton has no page and no
+ *    entry in that map: the address would answer 404, so nothing is released;
  *  - a writer's own snapshot proves the hand-over. Either it holds the posting
  *    without the route while the other posting is live at that very URL, or it
  *    removed the route from the posting it had checked out and serves it from
@@ -290,11 +302,14 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
     const url = normalizeJobUrl(job.url || '');
     const ownerUrl = normalizeJobUrl(owner.url || '');
     if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) return false;
+    if (employerName(job) !== employerName(owner)) return false;
     const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
     if (own.length === 0
       || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) return false;
     const ownerLocales = new Set(
-      routeClaims(owner).filter((claim) => claim.slug === slug).map((claim) => claim.locale),
+      routeClaims(owner)
+        .filter((claim) => claim.slug === slug && claim.resolved)
+        .map((claim) => claim.locale),
     );
     if (own.some((claim) => !ownerLocales.has(claim.locale))) return false;
 

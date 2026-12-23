@@ -319,6 +319,27 @@ describe('AIL posting identity', () => {
     expect(ailPostingUrls(bare).url).toBe(bare.applyUrl);
   });
 
+  it('never takes a document common to several postings for the call of one', () => {
+    const service = '<a href="/dam/jcr:99999999-aaaa/Condizioni%20generali.pdf">Condizioni generali</a>';
+    const block = (title: string, own: string) => `<article class="job-position"><h4>${title}</h4>${service}${own}</article>`;
+    const call = (id: string) => `<a href="/dam/jcr:${id}/Bando.pdf"><span>Bando di concorso</span></a>`;
+    const listings = parseListingPage(
+      block('Contabile', call('44444444-aaaa')) + block('Capo progetto', call('55555555-aaaa')) + block('Giurista', ''),
+    );
+    expect(listings.map((listing) => listing.pdfUrl)).toEqual([
+      'https://www.ail.ch/dam/jcr:44444444-aaaa/Bando.pdf',
+      'https://www.ail.ch/dam/jcr:55555555-aaaa/Bando.pdf',
+      '',
+    ]);
+    expect(new Set(listings.slice(0, 2).map((listing) => ailPostingUrls(listing).url)).size).toBe(2);
+    // One call for two positions: both keep its text, neither takes its address.
+    const joint = parseListingPage(block('Contabile', call('66666666-aaaa')) + block('Giurista', call('66666666-aaaa')));
+    expect(joint.every((listing) => listing.pdfUrl.includes('/jcr:66666666-aaaa/'))).toBe(true);
+    expect(joint.some((listing) => ailPostingUrls(listing).url === listing.pdfUrl)).toBe(false);
+    // Alone on the page, nothing says the other document is shared: its name does.
+    expect(parseListingPage(block('Contabile', call('44444444-aaaa')))[0].pdfUrl).toContain('/jcr:44444444-aaaa/');
+  });
+
   it('recognises a stored posting by its application id, not by its slug', () => {
     const careersPage = 'https://www.ail.ch/AIL/risorse-umane/offerte-di-lavoro.html';
     const stored = { url: careersPage, applyUrl: postings[0].applyUrl, slug: 'capo-progetto-ail-lugano' };
