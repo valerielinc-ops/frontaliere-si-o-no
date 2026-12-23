@@ -110,6 +110,7 @@ import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
+import { releaseLocationFilterRoutes, renderLocationFilterPage } from './shared/locationFilterRoutes';
 import { readOrphanEnriched } from '../scripts/lib/orphan-enriched-store.mjs';
 import { keywordPageMatcher } from '../scripts/lib/keyword-page-match.mjs';
 import { inlineScriptJson } from './shared/inlineJsonScript';
@@ -14073,6 +14074,34 @@ ${staticAnalyticsHtml}
  }
  }
  } catch { /* file missing — skip */ }
+ // `localita-lugano`, `location-…`, `standort-…`, `localite-…` are the board's city
+ // filter, not postings: the registry and the orphan file both carry them. Take
+ // them out of the archive and give every URL its city hub or canton board.
+ {
+ const previousJobSlugs = collectActivePreviousJobSlugLeaves(validJobs);
+ const locationRoutes = releaseLocationFilterRoutes(tracking, RESERVED_HUB_SLUGS, (slug) => isCurrentSlug(slug) || previousJobSlugs.has(slug));
+ const listedHubs = new Map<string, any[]>();
+ for (const route of locationRoutes) if (route.ownSection && route.citySlug) listedHubs.set(`${route.canton}/${route.citySlug}`, []);
+ for (const job of validJobs) {
+ const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
+ listedHubs.get(`${canton}/${resolveCantonCityHub(canton, String((job as any).location || ''))?.slug}`)?.push(job);
+ }
+ for (const jobs of listedHubs.values()) jobs.sort((x, y) => firstParsableMs(y.crawledAt, y.datePosted) - firstParsableMs(x.crawledAt, x.datePosted));
+ let locationPages = 0;
+ for (const route of locationRoutes) {
+ if (!shouldEmitLocale(route.locale)) continue;
+ const targets = getSafeDistPageTargets(distDir, canonicalGermanRoutePath(route.locale, normalizedRoutePath(route.path)));
+ if (!targets || pathIsClaimedOrReserved(targets.indexPath)) continue;
+ // Linkable first: ten thin postings on top must not empty the list of a city that has others.
+ const jobs = (listedHubs.get(`${route.canton}/${route.citySlug}`) ?? []).filter((job) => activeCanonicalJobHref(job, route.locale) !== null);
+ const html = renderLocationFilterPage(route, { distDir, jobListHtml: route.ownSection ? jobCardListBody(jobs.slice(0, 10), route.locale) : '' });
+ _qw(targets.indexPath, html);
+ if (targets.flatPath) _qwFlat(targets.flatPath, html);
+ locationPages++;
+ await collector.awaitDrainSlot(6);
+ }
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Location filters: ${locationRoutes.length} URLs out of the job archive, ${locationPages} pages to their city or canton`);
+ }
 
  // 1b2. Merge GSC 404 compat paths into tracking so they get soft-landing pages
  // instead of thin "Pagina archiviata" pages from legacyRedirectsPlugin.
