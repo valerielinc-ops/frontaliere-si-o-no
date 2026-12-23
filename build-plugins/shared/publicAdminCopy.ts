@@ -178,12 +178,15 @@ export function publicAdminDescription(input: {
 }): string {
   const { locale, canton, total, employers, nextDeadline, readOn } = input;
   const copy = PUBLIC_ADMIN_COPY[locale];
-  const compose = (named: number): string => {
+  /** `null` when that many employers do not fit. */
+  const compose = (named: number): string | null => {
     let out = copy.lead(publicAdminCantonPhrase(locale, canton), total);
-    const add = (sentence: string): void => {
-      if (`${out} ${sentence}`.length <= DESCRIPTION_MAX) out = `${out} ${sentence}`;
+    const add = (sentence: string): boolean => {
+      if (`${out} ${sentence}`.length > DESCRIPTION_MAX) return false;
+      out = `${out} ${sentence}`;
+      return true;
     };
-    if (named > 0) add(copy.among(employers.slice(0, named).map((e) => `${e.name} (${e.count})`).join(', ')));
+    if (named > 0 && !add(copy.among(employers.slice(0, named).map((e) => `${e.name} (${e.count})`).join(', ')))) return null;
     if (nextDeadline) add(copy.nextDeadline(formatPostingDay(nextDeadline, locale)));
     for (const sentence of [copy.details, copy.lastRead(formatPostingDay(readOn, locale)), copy.linked]) {
       if (out.length >= DESCRIPTION_MIN) break;
@@ -193,10 +196,9 @@ export function publicAdminDescription(input: {
   };
   // As many employers as fit. Under the floor the render layer pads with a
   // generic sentence, so a long name gives way to a fuller text.
-  let out = '';
-  for (let named = Math.min(3, employers.length); named >= 0; named -= 1) {
-    out = compose(named);
-    if (out.length >= DESCRIPTION_MIN) break;
+  for (let named = Math.min(3, employers.length); named > 0; named -= 1) {
+    const out = compose(named);
+    if (out !== null && out.length >= DESCRIPTION_MIN) return out;
   }
-  return out;
+  return compose(0)!;
 }

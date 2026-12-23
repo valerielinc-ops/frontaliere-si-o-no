@@ -219,6 +219,15 @@ describe('titles and descriptions', () => {
     }
   });
 
+  it('names as many employers as fit, before any other sentence', () => {
+    const text = publicAdminDescription({
+      locale: 'de', canton: 'VD', total: 64, nextDeadline: '2999-12-23', readOn: '2026-12-23',
+      employers: [{ name: 'État de Vaud', count: 48 }, { name: 'Schweizer Armee', count: 9 }, { name: 'Schweizerische Eidgenossenschaft', count: 7 }],
+    });
+    expect(text).toContain('Arbeitgeber: État de Vaud (48), Schweizer Armee (9).');
+    expect(text.length).toBeLessThanOrEqual(150);
+  });
+
   it('reaches the snippet floor with facts, so nothing generic gets appended', () => {
     for (const locale of LOCALES) {
       for (const canton of PUBLIC_ADMIN_CANTONS) {
