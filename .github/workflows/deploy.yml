@@ -3359,12 +3359,19 @@ jobs:
       # leg that already lost its cache. This writes the occupancy per key family
       # to the summary, so a trend (and who fills the pool) is readable per build.
       # It changes no build outcome: continue-on-error, 3 minutes, read-only API.
+      # CACHE_LIMIT_GIB mirrors the repository setting. It is not read from
+      # GET /actions/cache/storage-limit: that endpoint needs repository admin,
+      # a scope the job token cannot hold, so every leg logged a 403 (2026-12-23).
+      # After changing the setting (PUT on the same endpoint), update this value.
+      # The oldest last access is the LRU frontier: GitHub expires an unread entry
+      # after 7 days, so a frontier of a few hours points to eviction or pruning.
       - name: Cache pool occupancy (per key family)
         if: always()
         continue-on-error: true
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
+          CACHE_LIMIT_GIB: '30'
         run: |
           set -euo pipefail
           if ! inventory="$(gh api --paginate --slurp -X GET "repos/${GITHUB_REPOSITORY}/actions/caches" -f per_page=100)"; then
@@ -3375,14 +3382,11 @@ jobs:
           usage="$(jq -er '[([.[].size_in_bytes] | add // 0), length] | @tsv' <<< "$caches")"
           IFS=$'	' read -r used_bytes count <<< "$usage"
           used_gib="$(awk -v b="$used_bytes" 'BEGIN { printf "%.2f", b / 1073741824 }')"
-          if ! cache_limit_gib="$(gh api "repos/${GITHUB_REPOSITORY}/actions/cache/storage-limit" --jq '.max_cache_size_gb')" ||
-              [[ ! "$cache_limit_gib" =~ ^[1-9][0-9]*$ ]]; then
-            echo "::warning title=Cache pool limit unavailable::GET /actions/cache/storage-limit failed or returned an invalid limit, using 25 GiB"
-            cache_limit_gib=25
-            limit_label="25 GiB fallback limit"
-          else
-            limit_label="${cache_limit_gib} GiB limit"
-          fi
+          oldest_access_hours="$(jq -r '
+                [.[].last_accessed_at | sub("\\.[0-9]+"; "") | fromdateiso8601] | min
+                | if . == null then "n/a" else ((now - .) / 3600 | floor) end' <<< "$caches")"
+          pool_line="${used_gib} GiB used in ${count} entries (${CACHE_LIMIT_GIB} GiB limit), oldest last access ${oldest_access_hours} h ago."
+          echo "[cache-pool] ${pool_line}"
           table="$(jq -r '
                 map({family: (.key | sub("-([0-9a-f]{7,}|[0-9]+)(-.*)?$"; "")),
                        scope: (if (.ref | startswith("refs/pull/")) then "pull-request" else "main/branch" end),
@@ -3393,7 +3397,7 @@ jobs:
                 | "| `\(.family)` | \(.scope) | \(.n) | \(.mib) |"' <<< "$caches")"
           {
             echo "### Actions cache pool after build-locale (${{ matrix.locale }})"
-            echo "${used_gib} GiB used in ${count} entries (${limit_label})."
+            echo "${pool_line}"
             if [ -n "$table" ]; then
               echo
               echo "| key family | scope | entries | MiB |"
@@ -3401,8 +3405,8 @@ jobs:
               echo "$table"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-          if awk -v b="$used_bytes" -v limit="$cache_limit_gib" 'BEGIN { exit !(b / 1073741824 >= 0.9 * limit) }'; then
-            echo "::warning title=Cache pool near the ${cache_limit_gib} GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: new entries may evict least recently used caches."
+          if awk -v b="$used_bytes" -v limit="$CACHE_LIMIT_GIB" 'BEGIN { exit !(b / 1073741824 >= 0.9 * limit) }'; then
+            echo "::warning title=Cache pool near the ${CACHE_LIMIT_GIB} GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: new entries may evict least recently used caches."
           fi
 
       # Save the current shadow snapshot only after the report and history row:

@@ -150,3 +150,68 @@ esac
     expect(r.list).toEqual([]);
   });
 });
+
+describe('deploy.yml build-locale: Cache pool occupancy with the job token', () => {
+  const dirs: string[] = [];
+  afterEach(() => { for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true }); });
+
+  // Answers like the job token does: the list is readable, anything else is a 403.
+  function runStep(caches: object[], limitGib?: string) {
+    const step = stepByName('Cache pool occupancy (per key family)');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cache-pool-'));
+    dirs.push(dir);
+    const calls = path.join(dir, 'calls.log');
+    const summary = path.join(dir, 'summary.md');
+    const body = path.join(dir, 'caches.json');
+    fs.writeFileSync(body, JSON.stringify([{ actions_caches: caches }]));
+    fs.writeFileSync(path.join(dir, 'gh'), `#!/usr/bin/env bash
+echo "$*" >> "${calls}"
+case "$*" in
+  *"/actions/caches "*) cat "${body}" ;;
+  *) echo "gh: Resource not accessible by integration (HTTP 403)" >&2; exit 1 ;;
+esac
+`, { mode: 0o755 });
+    const stdout = execFileSync('bash', ['-c', step.run.replaceAll('${{ matrix.locale }}', 'fr')], {
+      env: {
+        PATH: `${dir}:${process.env.PATH}`,
+        GITHUB_REPOSITORY: 'o/r',
+        GITHUB_STEP_SUMMARY: summary,
+        CACHE_LIMIT_GIB: limitGib ?? step.env.CACHE_LIMIT_GIB,
+      },
+      encoding: 'utf8',
+    });
+    return {
+      stdout,
+      summary: fs.readFileSync(summary, 'utf8'),
+      calls: fs.readFileSync(calls, 'utf8').split('\n').filter(Boolean),
+    };
+  }
+  const GIB = 1024 ** 3;
+  const cache = (id: number, gib: number, hoursAgo: number) => ({
+    id,
+    key: `jobs-seo-pair-v1-fr-${'a'.repeat(64)}-${id}-1-complete`,
+    ref: 'refs/heads/main',
+    size_in_bytes: gib * GIB,
+    last_accessed_at: new Date(Date.now() - hoursAgo * 3_600_000 - 60_000).toISOString(),
+  });
+
+  it('calls only the cache list and reports occupancy and the oldest last access', () => {
+    const r = runStep([cache(1, 4, 2), cache(2, 6, 13)], '30');
+    expect(r.calls).toHaveLength(1);
+    expect(r.calls[0]).toContain('repos/o/r/actions/caches ');
+    const line = '10.00 GiB used in 2 entries (30 GiB limit), oldest last access 13 h ago.';
+    expect(r.stdout).toContain(`[cache-pool] ${line}`);
+    expect(r.summary).toContain(line);
+    expect(r.stdout).not.toContain('::warning');
+  });
+
+  it('warns from 90% of the configured limit', () => {
+    expect(runStep([cache(1, 27, 1)], '30').stdout).toContain('Cache pool near the 30 GiB ceiling (fr)');
+    expect(runStep([cache(1, 26, 1)], '30').stdout).not.toContain('::warning');
+  });
+
+  it('survives an empty pool and declares a numeric limit in the workflow', () => {
+    expect(runStep([]).stdout).toContain('0.00 GiB used in 0 entries');
+    expect(stepByName('Cache pool occupancy (per key family)').env.CACHE_LIMIT_GIB).toMatch(/^[1-9][0-9]*$/);
+  });
+});
