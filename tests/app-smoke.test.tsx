@@ -31,6 +31,8 @@ vi.mock('@/services/router', () => ({
   buildPath: vi.fn(() => '/'),
   isLocaleRoot: vi.fn(() => false),
   isArticleSectionRoute: vi.fn(() => false),
+  isPasteLinkApplicationPath: vi.fn(() => false),
+  isApplicationConciergePath: vi.fn(() => false),
   buildAllLocalePaths: vi.fn(() => ({ it: '/', en: '/en/', de: '/de/', fr: '/fr/' })),
   getSeoSection: vi.fn(() => 'home'),
   updatePathForLocale: vi.fn(),
@@ -165,7 +167,7 @@ describe('App smoke test', () => {
 
     // Navigate to each tab — none should cause infinite re-renders
     // Use getAllByText since nav items appear in both desktop and mobile nav
-    const tabs = ['nav.confronti', 'nav.fisco', 'nav.guida', 'nav.vita', 'nav.stats'];
+    const tabs = ['Lavoro', 'nav.confronti', 'nav.fisco', 'nav.guida', 'nav.vita', 'nav.stats'];
     for (const tabText of tabs) {
       const btns = screen.getAllByText(tabText);
       await user.click(btns[0]);
@@ -190,6 +192,28 @@ describe('App smoke test', () => {
 
     consoleErrorSpy.mockRestore();
   });
+
+  it('shows «Lavoro» first in both menus and keeps six entries, with Statistiche in the footer', () => {
+    render(<App />);
+
+    const tablist = screen.getByRole('tablist', { name: 'Navigazione principale' });
+    expect([...tablist.querySelectorAll('[role="tab"]')].map((tab) => tab.getAttribute('aria-label')))
+      .toEqual(['Lavoro', 'nav.simulator', 'nav.confronti', 'nav.fisco', 'nav.guida', 'nav.vita']);
+
+    const mobile = screen.getByRole('navigation', { name: 'Navigazione mobile' });
+    expect([...mobile.querySelectorAll('a')].map((link) => link.textContent)).toEqual([
+      'Lavoro',
+      'nav.simulator.mobile',
+      'nav.confronti.mobile',
+      'nav.fisco.mobile',
+      'nav.guida.mobile',
+      'nav.vita.mobile',
+    ]);
+
+    const footerStats = [...document.querySelectorAll('footer a')].filter((a) => a.textContent === 'nav.stats');
+    expect(footerStats.length).toBeGreaterThanOrEqual(1);
+    consoleErrorSpy.mockRestore();
+  }, 15000);
 
   it('renders footer with privacy and API status links', () => {
     render(<App />);

@@ -62,6 +62,10 @@ const WhatsNewBellLazy = React.lazy(() => import('@/components/community/WhatsNe
 // top-level ErrorBoundary and blanking the whole page. Suspense lives INSIDE the
 // boundary so both the pending promise and the eventual reject are contained.
 // NEVER use for primary page content — that must surface real errors to the user.
+// Voce «Lavoro» del menu principale (desktop e barra mobile). Il primo livello ha
+// al massimo sei voci: Statistiche, la sezione meno cercata, vive nel footer.
+const JOBS_NAV_LABEL: Record<Locale, string> = { it: 'Lavoro', en: 'Jobs', de: 'Jobs', fr: 'Emploi' };
+
 function SafeLazy({ boundary, fallback = null, children }: { boundary: string; fallback?: React.ReactNode; children: React.ReactNode }) {
   return (
     <SilentErrorBoundary boundary={boundary}>
@@ -234,7 +238,7 @@ setDefaultConsent();
 // ensurePostHog(), so no events are lost.
 // SEO helpers live in hooks/seoHelpers.ts — shared between App.tsx and extracted hooks.
 import { updateMetaTags, trackSectionView } from '@/hooks/seoHelpers';
-import { useTranslation, getCantonI18nParams } from '@/services/i18n';
+import { useTranslation, getCantonI18nParams, type Locale } from '@/services/i18n';
 import { PasteLinkFooterLink } from '@/components/community/PasteLinkLine';
 // Static-page path builders for footer SEO cross-links (Layer 2A — internal linking).
 import { buildFuelTodayPath } from '@/build-plugins/fuelDailyData';
@@ -394,6 +398,7 @@ function safeCompanyFollowPath(value: unknown): string | null {
 
 const App: React.FC = () => {
  const { t, locale } = useTranslation();
+ const jobsNavLabel = JOBS_NAV_LABEL[locale];
  const companyFollowupCopy = COMPANY_FOLLOWUP_COPY[locale] || COMPANY_FOLLOWUP_COPY.it;
  const {
  user: authUser,
@@ -2763,6 +2768,21 @@ const App: React.FC = () => {
  {/* Navigation Links — hidden on mobile, shown on md+ */}
  <div role="tablist" aria-label="Navigazione principale" className="hidden md:flex items-center gap-1 mx-2 lg:mx-4 whitespace-nowrap flex-1 min-w-0 justify-between overflow-hidden">
  <a
+ href={buildPath({ activeTab: 'job-board' })}
+ role="tab" aria-selected={activeTab === 'job-board'}
+ onClick={(e) => { e.preventDefault(); handleTabChange('job-board'); }}
+ onMouseEnter={() => prefetchTab('job-board')}
+ aria-label={jobsNavLabel}
+ className={`relative flex-1 min-w-0 px-1.5 lg:px-2 py-3 min-h-[44px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${activeTab === 'job-board' ? 'text-accent' : 'text-tab-inactive-text hover:text-strong'}`}
+ >
+ <Briefcase size={16} aria-hidden="true" />
+ <span className="hidden xl:inline whitespace-nowrap">{jobsNavLabel}</span>
+ {activeTab === 'job-board' && (
+ <span className="absolute bottom-0 left-0 w-full h-0.5 bg-accent rounded-full animate-fade-in" />
+ )}
+ </a>
+
+ <a
  href={buildPath({ activeTab: 'calculator' })}
  role="tab" aria-selected={activeTab === 'calculator'}
  onClick={(e) => { e.preventDefault(); handleTabChange('calculator'); }}
@@ -2837,20 +2857,6 @@ const App: React.FC = () => {
  )}
  </a>
 
- <a
- href={buildPath({ activeTab: 'stats' })}
- role="tab" aria-selected={activeTab === 'stats'}
- onClick={(e) => { e.preventDefault(); handleTabChange('stats'); }}
- onMouseEnter={() => prefetchTab('stats')}
- aria-label={t('nav.stats')}
- className={`relative flex-1 min-w-0 px-1.5 lg:px-2 py-3 min-h-[44px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 group no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${activeTab === 'stats' ? 'text-accent' : 'text-tab-inactive-text hover:text-strong'}`}
- >
- <BarChart2 size={16} aria-hidden="true" />
- <span className="hidden xl:inline whitespace-nowrap">{t('nav.stats')}</span>
- {activeTab === 'stats' && (
- <span className="absolute bottom-0 left-0 w-full h-0.5 bg-accent rounded-full animate-fade-in" />
- )}
- </a>
 
  </div>
 
@@ -4517,12 +4523,12 @@ const App: React.FC = () => {
  >
  <div className="grid grid-cols-6 h-14">
  {([
+ { tab: 'job-board' as const, icon: Briefcase, label: jobsNavLabel },
  { tab: 'calculator' as const, icon: Calculator, label: t('nav.simulator.mobile') },
  { tab: 'confronti' as const, icon: Layers, label: t('nav.confronti.mobile') },
  { tab: 'fisco' as const, icon: PiggyBank, label: t('nav.fisco.mobile') },
  { tab: 'guida' as const, icon: BookOpen, label: t('nav.guida.mobile') },
  { tab: 'vita' as const, icon: Home, label: t('nav.vita.mobile') },
- { tab: 'stats' as const, icon: BarChart2, label: t('nav.stats.mobile') },
  ] as const).map(({ tab, icon: Icon, label }) => {
  const isActive = activeTab === tab;
  return (
