@@ -4489,7 +4489,7 @@ const PRESERVED_QUERY_PARAMS = new Set<string>([
  'debug', 'status',
 ]);
 
-function preservedSearch(currentSearch: string): string {
+export function preservedSearch(currentSearch: string): string {
  if (!currentSearch) return '';
  try {
  const params = new URLSearchParams(currentSearch);

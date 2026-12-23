@@ -20,8 +20,9 @@ import {
  updatePathForLocale, scrollToAnchor, AppRoute,
  preloadBlogData, resolveBlogSlug, getLocalizedJobSlug,
  preloadSwissData, resolveSwissSlug,
- learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs, buildPath,
+ learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs, buildPath, preservedSearch,
 } from '@/services/router';
+import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
 import type {
  ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab,
  GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, SeoLandingId,
@@ -893,6 +894,22 @@ export function useNavigationState(): NavigationState {
  (route as { staticOverlay?: boolean }).staticOverlay = false;
  }
  if (route.staticOverlay && !onSamePath) {
+ return;
+ }
+ // L'indice del calcolatore è una pagina prerenderizzata con pannello, titolo e
+ // canonical propri. In SPA pushRoute la riporterebbe alla radice e, partendo
+ // dalla home, nessuno stato cambierebbe per ridisegnare la vista.
+ if (isCalculatorIndexPath(pathname) && !onSamePath) {
+ // Il caricamento completo deve portare con sé autologin e campagna della
+ // pagina corrente, come fa pushRoute. A parità di chiave vince il link.
+ const params = new URLSearchParams(search);
+ const carried = [...new URLSearchParams(preservedSearch(window.location.search))]
+   .filter(([key]) => !params.has(key));
+ if (carried.length > 0) {
+ for (const [key, value] of carried) params.append(key, value);
+ targetUrl.search = params.toString();
+ a.href = targetUrl.href;
+ }
  return;
  }
 
