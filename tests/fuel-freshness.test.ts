@@ -516,9 +516,38 @@ describe('Italian "oggi" pages print the data day, not the build day', () => {
     const html = pages['/prezzi-benzina/italia/como/oggi/'];
     expect(html).toBeTruthy();
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
-    expect(title).toContain(snapshot);
-    expect(title).not.toContain(day(NOW));
+    const swiss = (iso: string) => iso.split('-').reverse().join('.');
+    expect(title).toBe(`Prezzo benzina a Como: da 1,759 EUR/l (${swiss(snapshot)})`);
+    expect(title).not.toContain(swiss(day(NOW)));
     expect(html).toContain(`Ultimo dato MIMIT disponibile: ${snapshot}`);
+  });
+
+  it('a recent MIMIT cut answers with "today", the lowest price and its date, in four languages', () => {
+    const snapshot = day(daysAgo(1));
+    const pages = generateFuelItalianCityPages({
+      dataset: {
+        generatedAt: NOW.toISOString(),
+        municipalities: [{
+          municipality: 'Livigno',
+          province: 'SO',
+          italy: { stations: [{ id: '1', stationName: 'Eni Livigno', brand: 'Eni', address: 'Via Saroch 1, 23041 Livigno', priceEur: 1.108, benzinaUpdatedAt: snapshot, isSelf: true }] },
+          swiss: { nearbyStations: [] },
+        }],
+      } as never,
+      today: NOW,
+    });
+    const date = snapshot.split('-').reverse().join('.');
+    const titles = Object.entries(pages)
+      .filter(([path]) => /benzina|gasoline|benzinpreis|essence/.test(path) && /livigno/.test(path))
+      .map(([, html]) => html.match(/<title>([^<]*)<\/title>/)![1].replace(/&#(?:39|x27);/g, "'"));
+    expect(titles.sort()).toEqual([
+      `Benzinpreis in Livigno heute: ab 1.108 EUR/l (${date})`,
+      `Gasoline price in Livigno today: from 1.108 EUR/l (${date})`,
+      `Prezzo benzina a Livigno oggi: da 1,108 EUR/l (${date})`,
+      `Prix de l'essence à Livigno aujourd'hui : dès 1,108 EUR/l (${date})`.length <= 66
+        ? `Prix de l'essence à Livigno aujourd'hui : dès 1,108 EUR/l (${date})`
+        : `Prix de l'essence à Livigno : dès 1,108 EUR/l (${date})`,
+    ].sort());
   });
 });
 

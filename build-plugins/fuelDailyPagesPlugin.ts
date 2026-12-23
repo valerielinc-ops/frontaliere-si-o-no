@@ -863,8 +863,8 @@ interface FuelCopy {
 
 const COPY: Record<FuelDailyLocale, FuelCopy> = {
   it: {
-    regionalH1: (f) => `Prezzo ${f} oggi in Ticino: stazioni di servizio`,
-    zoneH1: (f, z) => `Prezzo ${f} oggi a ${z}: stazioni di servizio`,
+    regionalH1: (f) => `Prezzo ${f.toLowerCase()} in Svizzera oggi — Ticino`,
+    zoneH1: (f, z) => `Prezzo ${f.toLowerCase()} oggi a ${z}: stazioni di servizio`,
     intro: (f, where, priceFmt, date) =>
       `Prezzo medio ${itFuelGenitive(f)} ${where} il ${date}: ${priceFmt} CHF/litro. Confronta le stazioni di servizio del campione TCS e controlla la data di acquisizione e il prezzo alla pompa.`,
     paragraph: (f, z, price, dYest, d7) =>
@@ -912,7 +912,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     ],
   },
   en: {
-    regionalH1: (f) => `${f} price in Ticino today: service stations`,
+    regionalH1: (f) => `${f} price in Switzerland today — Ticino`,
     zoneH1: (f, z) => `${f} price today in ${z}: service stations`,
     intro: (f, where, priceFmt, date) =>
       `Average ${f.toLowerCase()} price ${where} on ${date}: ${priceFmt} CHF per litre. The TCS station sample for the area is updated every morning.`,
@@ -961,7 +961,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     ],
   },
   de: {
-    regionalH1: (f) => `${f}preis im Tessin heute: Tankstellen`,
+    regionalH1: (f) => `${f}preis Schweiz heute — Tessin`,
     zoneH1: (f, z) => `${f}preis heute in ${z}: Tankstellen`,
     intro: (f, where, priceFmt, date) =>
       `Durchschnittlicher ${f}preis ${where} am ${date}: ${priceFmt} CHF pro Liter. Die überwachten Tankstellen der Region werden täglich von TCS aktualisiert.`,
@@ -1010,7 +1010,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     ],
   },
   fr: {
-    regionalH1: (f) => `Prix ${frFuelOf(f)} au Tessin aujourd'hui : stations-service`,
+    regionalH1: (f) => `Prix ${frFuelOf(f)} en Suisse aujourd'hui — Tessin`,
     zoneH1: (f, z) => `Prix ${frFuelOf(f)} aujourd'hui à ${z} : stations-service`,
     intro: (f, where, priceFmt, date) =>
       `Prix moyen ${frFuelOf(f)} ${where} le ${date} : ${priceFmt} CHF par litre. Les stations suivies dans la région sont actualisées chaque matin par TCS.`,
@@ -1732,14 +1732,15 @@ function renderRecentMonthsArchiveNav(args: {
 }
 
 /** Show the national sample separately from the regional price in the heading. */
-function renderSwissFuelComparison(dataset: FuelPricesDataset, fuel: FuelType, locale: FuelDailyLocale): string {
+/** Average of the national TCS sample, or `null` when it carries no dated price for this fuel. */
+function swissFuelSample(dataset: FuelPricesDataset, fuel: FuelType): { average: number; count: number; acquiredAt: string } | null {
   const snapshot = dataset.national;
   if (snapshot?.country !== 'CH' || snapshot.scope !== 'national'
     || snapshot.source?.sourceId !== 'tcs-benzinpreis-cloud-function'
-    || snapshot.source.timestampKind !== 'retrieved-snapshot') return '';
+    || snapshot.source.timestampKind !== 'retrieved-snapshot') return null;
 
   const acquiredAt = snapshot.source.observedAt;
-  if (!acquiredAt || !Number.isFinite(Date.parse(acquiredAt))) return '';
+  if (!acquiredAt || !Number.isFinite(Date.parse(acquiredAt))) return null;
   // The national registry also contains unpriced OSM inventory. Only include
   // the requested fuel from the TCS acquisition to which the date refers.
   const prices: number[] = [];
@@ -1750,11 +1751,15 @@ function renderSwissFuelComparison(dataset: FuelPricesDataset, fuel: FuelType, l
     if (price != null) prices.push(price);
   }
   const average = mean(prices);
-  if (average === null) return '';
+  return average === null ? null : { average, count: prices.length, acquiredAt };
+}
 
-  const price = formatPrice(average, locale);
-  const date = formatFuelDateDisplay(new Date(acquiredAt));
-  const count = prices.length.toLocaleString(`${locale}-CH`);
+function renderSwissFuelComparison(dataset: FuelPricesDataset, fuel: FuelType, locale: FuelDailyLocale): string {
+  const sample = swissFuelSample(dataset, fuel);
+  if (!sample) return '';
+  const price = formatPrice(sample.average, locale);
+  const date = formatFuelDateDisplay(new Date(sample.acquiredAt));
+  const count = sample.count.toLocaleString(`${locale}-CH`);
   const label = FUEL_TYPE_LABEL[locale][fuel];
   const copy = {
     it: { heading: `Prezzo ${fuel === 'diesel' ? 'del gasolio (diesel)' : 'della benzina'} in Svizzera`, detail: `Media del campione TCS di ${count} stazioni con prezzo disponibile, rilevato il ${date}.`, link: 'Confronta i prezzi delle stazioni per cantone' },
@@ -1815,12 +1820,20 @@ function renderPage(inp: PageInputs): string {
         fr: deltaYest === 0 ? `La variation par rapport à hier est ${deltaYestFmt}.` : `La variation par rapport à hier est de ${deltaYestFmt}.`,
       })[locale]
     : `${formatFuelDateDisplay(referenceDate)}: ${deltaYestFmt} ${comparisonLabel(1)}.`;
+  // TCS is read once a day and a build takes hours, so the newest price is
+  // normally yesterday's: it is still the answer to "price today", and title,
+  // description and stamp carry its date. Past 48 hours the page says so
+  // instead (`staleNote`) and drops the word.
+  const stale = !observationDate || today.getTime() - observationDate.getTime() > 48 * 60 * 60 * 1000;
+  // The regional page is the one people reach by asking for the price in
+  // SWITZERLAND (its en/de/fr address says so). When "Switzerland" left the
+  // title (2 October) and the heading (13 October) it lost those searches.
   const currentHeading = zone ? copy.zoneH1(fuelLabel, zoneLabel) : copy.regionalH1(fuelLabel);
-  const h1 = observedToday ? currentHeading : ({
-    it: `Prezzo ${fuelLabel.toLowerCase()} ${zone ? `a ${zoneLabel}` : 'in Ticino'}: stazioni di servizio — ultima rilevazione`,
-    en: `${fuelLabel} price ${zone ? `in ${zoneLabel}` : 'in Ticino'}: service stations — latest observation`,
-    de: `${fuelLabel}preis ${zone ? `in ${zoneLabel}` : 'im Tessin'}: Tankstellen — letzte Erhebung`,
-    fr: `Prix ${frFuelOf(fuelLabel)} ${zone ? `à ${zoneLabel}` : 'au Tessin'} : stations-service — dernier relevé`,
+  const h1 = !stale ? currentHeading : ({
+    it: `Prezzo ${fuelLabel.toLowerCase()} ${zone ? `a ${zoneLabel}: stazioni di servizio` : 'in Svizzera: Ticino'} — ultima rilevazione`,
+    en: `${fuelLabel} price ${zone ? `in ${zoneLabel}: service stations` : 'in Switzerland: Ticino'} — latest observation`,
+    de: `${fuelLabel}preis ${zone ? `in ${zoneLabel}: Tankstellen` : 'Schweiz: Tessin'} — letzte Erhebung`,
+    fr: `Prix ${frFuelOf(fuelLabel)} ${zone ? `à ${zoneLabel} : stations-service` : 'en Suisse : Tessin'} — dernier relevé`,
   })[locale];
   const whereLabel = fuelWhere(locale, zoneLabel, Boolean(zone));
   const observationStamp = observationDate
@@ -1842,17 +1855,29 @@ function renderPage(inp: PageInputs): string {
   const rateFmt = datedChfPerEur !== null
     ? datedChfPerEur.toFixed(4).replace('.', locale === 'it' || locale === 'fr' ? ',' : '.')
     : null;
-  // The H1 already leads with the user's question ("Prezzo diesel oggi ..."),
-  // but the previous SERP metadata dropped that intent and shipped only
-  // "Diesel Ticino: <price>". Keep the live qualifier out of stale pages while
-  // making the current-page title/description answer the query directly.
+  const todayWord = stale ? '' : ({ it: ' oggi', en: ' today', de: ' heute', fr: " aujourd'hui" })[locale];
   const descriptionLead = ({
-    it: `Prezzo ${fuelLabel.toLowerCase()} ${whereLabel}${observedToday ? ' oggi' : ''}`,
-    en: `${fuelLabel} price ${whereLabel}${observedToday ? ' today' : ''}`,
-    de: `${fuelLabel.toLowerCase()}preis ${whereLabel}${observedToday ? ' heute' : ''}`,
-    fr: `Prix ${frFuelOf(fuelLabel)} ${whereLabel}${observedToday ? " aujourd'hui" : ''}`,
+    it: `Prezzo ${fuelLabel.toLowerCase()} ${whereLabel}${todayWord}`,
+    en: `${fuelLabel} price ${whereLabel}${todayWord}`,
+    de: `${fuelLabel}preis ${whereLabel}${todayWord}`,
+    fr: `Prix ${frFuelOf(fuelLabel)} ${whereLabel}${todayWord}`,
   })[locale];
-  const intro = ({
+  const swissSample = zone ? null : swissFuelSample(dataset, fuel);
+  const swissPriceFmt = swissSample ? formatPrice(swissSample.average, locale) : null;
+  const euroHint = (about: string) => (eurEquivalentFmt !== null ? ` (${about} ${eurEquivalentFmt} EUR)` : '');
+  const ticinoPart = avg === null ? '' : ({
+    it: `; in Ticino ${priceFmt} CHF/l${euroHint('circa')}`,
+    en: `; in Ticino ${priceFmt} CHF/l${euroHint('about')}`,
+    de: `; im Tessin ${priceFmt} CHF/l${euroHint('rund')}`,
+    fr: ` ; au Tessin ${priceFmt} CHF/l${euroHint('environ')}`,
+  })[locale];
+  // Regional page: the Swiss average answers the question, Ticino follows.
+  const intro = swissPriceFmt !== null ? ({
+    it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}: media ${swissPriceFmt} CHF/l${ticinoPart}. Campione TCS del ${observationStamp}.`,
+    en: `${fuelLabel} price in Switzerland${todayWord}: average ${swissPriceFmt} CHF/l${ticinoPart}. TCS sample collected ${observationStamp}.`,
+    de: `${fuelLabel}preis in der Schweiz${todayWord}: Mittel ${swissPriceFmt} CHF/l${ticinoPart}. TCS-Stichprobe, abgerufen ${observationStamp}.`,
+    fr: `Prix ${frFuelOf(fuelLabel)} en Suisse${todayWord} : moyenne ${swissPriceFmt} CHF/l${ticinoPart}. Échantillon TCS acquis ${observationStamp}.`,
+  })[locale] : ({
     it: eurEquivalentFmt !== null && rateDateStamp
       ? `${descriptionLead}: media ${priceFmt} CHF/l, circa ${eurEquivalentFmt} EUR/l al cambio BCE ${rateDateStamp}. Fonte TCS, campione acquisito ${observationStamp}.`
       : `${descriptionLead}: media ${priceFmt} CHF/l, range ${range}. Fonte TCS, dati acquisiti ${observationStamp}.`,
@@ -1881,7 +1906,6 @@ function renderPage(inp: PageInputs): string {
   const euroRateNoteHtml = eurEquivalentFmt !== null && rateDateStamp && rateFmt && datedEcbSourceUrl
     ? `<p id="fuelEuroContext" class="text-sm text-muted">${esc(copy.euroRateNote(rateFmt, rateDateStamp))} <a href="${esc(datedEcbSourceUrl)}" rel="noopener noreferrer" target="_blank">${locale === 'de' ? 'EZB' : locale === 'fr' || locale === 'it' ? 'BCE' : 'ECB'}</a></p>`
     : '';
-  const stale = !observationDate || today.getTime() - observationDate.getTime() > 48 * 60 * 60 * 1000;
   const staleNote = stale ? ({
     it: 'Dato non recente: verifica il prezzo alla pompa prima del rifornimento.',
     en: 'Data is not recent: check the pump price before refuelling.',
@@ -2116,16 +2140,25 @@ function renderPage(inp: PageInputs): string {
   // BreadcrumbList already convey enough structure, and the live price is
   // surfaced in the visible page body.
 
-  // Keep the observed price and collection date in the snippet, even when the page rebuilds later.
-  const titleDate = observationDate ? formatFuelDateDisplay(observationDate) : '';
-  // French titles need the shorter non-dated lead to stay within the shared
-  // 66-character cap on long zone names; the description retains "aujourd'hui"
-  // and the dated TCS observation remains visible in the title.
-  const titleLead = locale === 'fr'
-    ? `Prix ${frFuelOf(fuelLabel)} ${whereLabel}`
-    : descriptionLead;
-  const titleHeadline = `${titleLead}: ${priceFmt} CHF/l`;
-  const title = clampSiteSuffix(`${titleHeadline}${titleDate ? ` · TCS ${titleDate}` : ''}`, 'Frontaliere Ticino', 66);
+  // Keep the observed price and its date in the snippet, even when the page rebuilds later.
+  const titleDate = observationDate ? ` (${formatFuelDateDisplay(observationDate)})` : '';
+  const colon = locale === 'fr' ? ' :' : ':';
+  const ticinoName = locale === 'de' || locale === 'fr' ? 'Tessin' : 'Ticino';
+  // Without a Ticino price the Swiss average stands in; without either, no figure.
+  const titlePrice = avg !== null
+    ? `${colon} ${zone ? '' : `${ticinoName} `}${priceFmt} CHF/l${titleDate}`
+    : swissPriceFmt !== null ? `${colon} ${swissPriceFmt} CHF/l${titleDate}` : '';
+  // Longest form first; French zone names may only fit without "aujourd'hui".
+  const titleCandidates = zone
+    ? [`${descriptionLead}${titlePrice}`, `${descriptionLead.replace(todayWord, '')}${titlePrice}`]
+    : [({
+        it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}${titlePrice}`,
+        en: `${fuelLabel} price Switzerland${todayWord}${titlePrice}`,
+        de: `${fuelLabel}preis Schweiz${todayWord}${titlePrice}`,
+        fr: `Prix ${fuelLabel.toLowerCase()} Suisse${todayWord}${titlePrice}`,
+      })[locale]];
+  const titleBase = titleCandidates.find((candidate) => candidate.length <= 66) ?? titleCandidates[titleCandidates.length - 1];
+  const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 66);
   const description = intro;
 
   // Main body markup (kept plain + inline-styled so we don't depend on the
@@ -4062,6 +4095,29 @@ const ITALIAN_STALE_NOTE: Record<FuelDailyLocale, (day: string) => string> = {
   fr: (day) => `Dernière donnée MIMIT disponible : ${day}. Ce n’est pas le prix du jour : vérifiez à la pompe avant le plein.`,
 };
 
+/** Title and description that give the lowest price and its date; `title` is null when no form fits. */
+function italianCityAnswer(
+  locale: FuelDailyLocale,
+  lead: string,
+  price: string,
+  observationDay: string,
+  stale: boolean,
+): { title: string | null; description: string } {
+  const day = formatFuelDateDisplay(new Date(`${observationDay}T12:00:00.000Z`));
+  const { today, colon, from, tail } = {
+    it: { today: ' oggi', colon: ':', from: 'da', tail: 'Le stazioni più economiche e il confronto con il Ticino.' },
+    en: { today: ' today', colon: ':', from: 'from', tail: 'The cheapest stations and the comparison with Ticino.' },
+    de: { today: ' heute', colon: ':', from: 'ab', tail: 'Die günstigsten Tankstellen und der Vergleich mit dem Tessin.' },
+    fr: { today: " aujourd'hui", colon: ' :', from: 'dès', tail: 'Les stations les moins chères et la comparaison avec le Tessin.' },
+  }[locale];
+  const now = stale ? '' : today;
+  const title = [now, ''].map((word) => `${lead}${word}${colon} ${from} ${price} EUR/l (${day})`).find((text) => text.length <= 66) ?? null;
+  const source = {
+    it: `dato MIMIT del ${day}`, en: `MIMIT data of ${day}`, de: `MIMIT-Daten vom ${day}`, fr: `donnée MIMIT du ${day}`,
+  }[locale];
+  return { title, description: `${lead}${now}${colon} ${from} ${price} EUR/l, ${source}. ${tail}` };
+}
+
 function renderItalianCityPage(opts: {
   entry: ItalianCityEntry;
   locale: FuelDailyLocale;
@@ -4327,13 +4383,18 @@ function renderItalianCityPage(opts: {
   // Bregano" used to ship the full 67-79 char H1), plus the dated badge when
   // it still fits. clampSiteSuffix never truncates its base, so the cut must
   // happen here.
-  const title = clampSiteSuffix(fitHeadingToTitleBudget(h1, dateStamp, 60, true), 'Frontaliere Ticino', 66);
+  // With a dated price the title answers "quanto costa la benzina a Livigno"
+  // itself; the word "today" goes once the MIMIT date is past the window.
+  const pricedAnswer = minPrice !== null && observationDay
+    ? italianCityAnswer(locale, h1.split(' — ')[0], minPriceFmt, observationDay, isFuelObservationStale(observationDay, today))
+    : null;
+  const title = clampSiteSuffix(pricedAnswer?.title ?? fitHeadingToTitleBudget(h1, dateStamp, 60, true), 'Frontaliere Ticino', 66);
   // Differentiate H1 ↔ <title> after brand drop. See station-detail branch.
   h1 = differentiateH1FromTitle(h1, title, locale);
   // Pre-cut removed: clampMetaDescription (150) runs downstream and is
   // word-aware. Slicing first only handed it a string already broken
   // mid-word, which is what reached the SERP snippet.
-  const description = intro;
+  const description = pricedAnswer?.description ?? intro;
 
   const bodyHtml = `<article class="s-xzWvwM">
   <nav aria-label="Breadcrumb" class="s-bcr">
