@@ -493,6 +493,20 @@ export function resolveOpenActiveJobPostingValidThrough(job: JobInput, now?: Dat
 }
 
 /**
+ * Clock of one active posting in a build that reuses HTML. Reuse pins time to
+ * the start of the UTC day, so every build of a day prints the same page. A
+ * deadline that has passed since midnight still looks open from there: such a
+ * posting takes the real time of its render (`renderNow`) and resolves like in
+ * a build without reuse, instead of being printed with a `validThrough` in the
+ * past.
+ */
+export function resolveReuseEmissionClock(job: JobInput, buildDay?: Date, renderNow?: Date): Date | undefined {
+  if (!buildDay || !renderNow) return buildDay;
+  const deadline = resolveJobPostingValidThrough(job, buildDay);
+  return deadline && Date.parse(deadline) <= renderNow.getTime() ? renderNow : buildDay;
+}
+
+/**
  * One clock per emission. Resolving the deadline and gating it with two
  * separate `new Date()` reads lets a run that crosses a deadline (e.g. a
  * date-only source deadline at 23:59:59.999Z) resolve it as open and then
@@ -593,6 +607,25 @@ export interface BuildCompanyOrganizationOptions {
   readonly knownSlugs?: ReadonlySet<string>;
 }
 
+type CompanyProfileFields = Pick<JobInput, 'company' | 'companySlug' | 'companyKey'>;
+
+function companyProfileSlugFor(job: CompanyProfileFields): string {
+  const rawCompany = String(job.company || job.companySlug || job.companyKey || '').trim();
+  return rawCompany
+    ? canonicalCompanyProfileSlug(String(job.company || job.companySlug || rawCompany), String(job.companyKey || ''))
+    : '';
+}
+
+/**
+ * Whether `buildCompanyOrganization` links this employer's profile page. The
+ * registry is read from disk at build time, so a page that reuses cached HTML
+ * must carry this answer in its input hash.
+ */
+export function hasKnownEmployerProfile(job: CompanyProfileFields, knownSlugs: ReadonlySet<string>): boolean {
+  const slug = companyProfileSlugFor(job);
+  return slug !== '' && knownSlugs.has(slug);
+}
+
 /**
  * Build one stable Organization identity for every job/company emitter.
  *
@@ -613,10 +646,7 @@ export function buildCompanyOrganization(
 
   const baseUrl = String(opts.baseUrl || CANONICAL_ORIGIN).replace(/\/+$/, '');
   const companyName = resolveCompanyName(job, opts.locale);
-  const rawCompany = String(job.company || job.companySlug || job.companyKey || '').trim();
-  const companySlug = rawCompany
-    ? canonicalCompanyProfileSlug(String(job.company || job.companySlug || rawCompany), String(job.companyKey || ''))
-    : '';
+  const companySlug = companyProfileSlugFor(job);
   const profileUrl = companySlug && opts.knownSlugs?.has(companySlug)
     ? `${baseUrl}${buildEmployerProfilePath('it', companySlug)}`
     : '';

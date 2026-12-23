@@ -49,7 +49,12 @@ export const SOURCE_VERSION = 'input@1';
 // job-digest@10: active-job seeds and related-job projections render
 // `qualityScore` and `needsRetranslation`; changes to either must invalidate
 // cached HTML.
-export const JOB_DIGEST_ALGORITHM_VERSION = 'job-digest@10';
+// job-digest@11: inputs now name everything these pages print. Active pages
+// carry their composed `title` (it depends on the other jobs of the locale), the
+// employer-profile link and the resolved logos; expired pages carry the rendered related links
+// instead of the candidate records, plus the ledger text printed outside the
+// payload; bridges copied from a page on disk key on that page's bytes.
+export const JOB_DIGEST_ALGORITHM_VERSION = 'job-digest@11';
 export const INCREMENTAL_MANIFEST_ENABLED = process.env.INCREMENTAL_MANIFEST === '1';
 
 // The full active-page input remains the publish key: every input field that
@@ -61,6 +66,7 @@ export const INCREMENTAL_MANIFEST_ENABLED = process.env.INCREMENTAL_MANIFEST ===
 export const ACTIVE_PAGE_VOLATILE_INPUT_KEYS = Object.freeze([
   'relatedArticlesDigest',
   'renderDateBucket',
+  'validThrough',
 ]);
 const ACTIVE_PAGE_VOLATILE_INPUT_KEY_SET = new Set(ACTIVE_PAGE_VOLATILE_INPUT_KEYS);
 
@@ -588,6 +594,11 @@ export function buildActiveJobPageInput({
   hreflangHtml = '',
   employerHubPath = '',
   titleLocaleQualifier = '',
+  title = '',
+  employerProfileKnown = false,
+  logoUrls = [],
+  renderDataDigest = '',
+  validThrough = '',
   renderDateBucket,
 }) {
   const minimalInput = buildMinimalJobInput(
@@ -616,6 +627,17 @@ export function buildActiveJobPageInput({
     hreflangDigest: activePageHreflangDigest(hreflangHtml),
     employerHubPath: String(employerHubPath ?? ''),
     titleLocaleQualifier: String(titleLocaleQualifier ?? ''),
+    // The composed <title> depends on which OTHER jobs of the locale collide
+    // with it, so nothing in this job's record can stand in for it.
+    title: String(title ?? ''),
+    // JobPosting and FAQ data link the employer profile only when it exists.
+    employerProfileKnown: Boolean(employerProfileKnown),
+    // Logos resolve through data/company-logos-manifest.json, not through the
+    // job records: this page's own logo first, then the related cards' in order.
+    logosDigest: sha256(JSON.stringify(logoUrls.map((url) => String(url ?? '')))).slice(0, 16),
+    renderDataDigest: String(renderDataDigest ?? ''),
+    // Publish key only: a cache hit refreshes the printed deadline in place.
+    validThrough: String(validThrough ?? ''),
     renderDateBucket,
   };
 }
@@ -652,11 +674,23 @@ export function buildActiveJobPageReuseInput(input) {
  * `postalCode` rides along because it is the one slug-derived field that the
  * inline payload does not carry.
  */
-export function expiredSoftLandingPayloadDigest(expiredPayloadJson, postalCode) {
+export function expiredSoftLandingPayloadDigest(
+  expiredPayloadJson,
+  postalCode,
+  renderedTitle = '',
+  renderedDescription = '',
+) {
   return sha256(JSON.stringify([
     String(expiredPayloadJson ?? ''),
     String(postalCode ?? ''),
+    String(renderedTitle ?? ''),
+    String(renderedDescription ?? ''),
   ])).slice(0, 16);
+}
+
+/** Digest the exact related-jobs section an expired page prints. */
+export function expiredRelatedJobsDigest(relatedJobsHtml) {
+  return sha256(String(relatedJobsHtml ?? '')).slice(0, 16);
 }
 
 /**
@@ -691,12 +725,19 @@ export function expiredSoftLandingPayloadDigest(expiredPayloadJson, postalCode) 
  * reuse block (258'998 pages on the IT leg) and buy nothing. The predicate is
  * fail-closed: it asks whether an unhashed source COULD have contributed, not
  * whether it did.
+ *
+ * Related links are hashed as the HTML the page prints, never as the candidate
+ * job records. A candidate whose target is missing from the active sitemap
+ * registry is dropped at render time, so equal candidates could print different
+ * links: that alone made the output probe discard the whole block (DE leg of
+ * 2026-12-22, 444,679 pages). It also hashed job fields no link prints.
  */
 export function buildExpiredSoftLandingPageInput({
   job,
   locale,
   slug,
-  relatedJobs = [],
+  relatedJobsHtml = '',
+  renderDataDigest = '',
   inputCache = null,
   path,
   title,
@@ -718,10 +759,16 @@ export function buildExpiredSoftLandingPageInput({
   postalCode,
   hreflangHtml = '',
   derivedFromUnhashedSource,
+  renderedTitle = '',
+  renderedDescription = '',
+  ledgerTitled = false,
+  employerProfileKnown = false,
   demandIndexable = true,
 }) {
   return {
-    ...buildMinimalJobInput(job, locale, slug, relatedJobs, inputCache),
+    ...buildMinimalJobInput(job, locale, slug, [], inputCache),
+    relatedJobsDigest: expiredRelatedJobsDigest(relatedJobsHtml),
+    renderDataDigest: String(renderDataDigest ?? ''),
     path,
     title,
     trackingPaths,
@@ -744,8 +791,20 @@ export function buildExpiredSoftLandingPageInput({
     // a stale `<link rel="alternate">` set on a cache hit.
     hreflangDigest: activePageHreflangDigest(hreflangHtml),
     ...(derivedFromUnhashedSource
-      ? { expiredPayloadDigest: expiredSoftLandingPayloadDigest(expiredPayloadJson, postalCode) }
+      ? {
+        expiredPayloadDigest: expiredSoftLandingPayloadDigest(
+          expiredPayloadJson,
+          postalCode,
+          renderedTitle,
+          renderedDescription,
+        ),
+        // A ledger title switches a whole section off even when the page never
+        // prints that title: keep it a visible field, so the output probe
+        // samples the two templates separately.
+        ledgerTitled: Boolean(ledgerTitled),
+      }
       : {}),
+    ...(employerProfileKnown ? { employerProfileKnown: true } : {}),
     // P1 noindex plan: the robots verdict moves with the calendar (30-day
     // grace) and with Search Console, neither of which is in the job record.
     // Only the noindex case is hashed, so an unchanged indexable page keeps

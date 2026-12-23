@@ -10,6 +10,7 @@ import {
   syncAuthoritativeJobSitemapIndex,
 } from '../scripts/lib/sitemap-shard.mjs';
 import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer } from './shared/archivedJobPosting';
+import { renderExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
@@ -223,8 +224,10 @@ import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/j
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
+  computeJobsSeoRenderDataDigest,
   createJobsSeoHtmlReuse,
   jobsSeoProbeShapeHints,
+  jobsSeoSourceHtmlDigest,
   htmlHasIndexableRobots,
   stripHtmlBuildId,
 } from './shared/incrementalHtmlReuse.mjs';
@@ -485,7 +488,10 @@ import {
   buildCompanyOrganization,
   buildJobPostingFacts,
   buildJobPostingSchema,
+  hasKnownEmployerProfile,
+  resolveJobPostingValidThrough,
   resolveOpenActiveJobPostingValidThrough,
+  resolveReuseEmissionClock,
   sanitizeLocalityForRegion,
   type JobInput,
 } from './shared/jobPostingSchema';
@@ -1201,6 +1207,8 @@ export function buildReservedHubSlugs(): Set<string> {
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
+const ACTIVE_BRIDGE_NOINDEX_MARKER_RE = /<!--JOB_BOARD_NOINDEX_TARGET-->/g;
+
 /**
  * Widen a head-element pattern so its removal also consumes the indentation and
  * the line break around it. Removing only the tag leaves a whitespace-only line
@@ -1219,7 +1227,10 @@ export function ensureRetainedActiveBridgeMetadata(
 ): string {
  const withoutOldMetadata = String(html)
   .replace(withWholeLine(ACTIVE_BRIDGE_CANONICAL_LINK_RE), '')
-  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '');
+  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '')
+  // Added back last: left in place, it would sit before the metadata on a
+  // reused bridge and after it on a fresh one.
+  .replace(withWholeLine(ACTIVE_BRIDGE_NOINDEX_MARKER_RE), '');
  const headClose = /<\/head\s*>/i;
  if (!headClose.test(withoutOldMetadata)) {
   throw new Error('retained active bridge HTML is missing </head>');
@@ -1729,6 +1740,8 @@ export type ActiveJobReuseFragments = {
  jobPostingCrawledAt: string | null;
  /** Current renderer's schema description, supplied after a fingerprint change. */
  jobPostingDescription?: string;
+ /** Current `window.__JOB_SEED__` JSON: it carries the crawler heartbeat too. */
+ jobSeed?: string;
  heroBadges: string;
  mobileAction: string;
  recentArticles: string;
@@ -1845,7 +1858,10 @@ export function replaceActiveJobPostingDates(
   ];
   if (crawledAt !== undefined) {
    if (!crawledAt) throw new Error('current JobPosting crawledAt unavailable');
-   fields.push(['crawledAt', crawledAt]);
+   // The heartbeat is not part of the emitted JobPosting contract: refresh it
+   // only where a cached page carries it. Requiring it rejected EVERY cached
+   // active page (10,458 of 10,458 on the DE leg of 2026-12-22).
+   if (/"crawledAt"\s*:/.test(script)) fields.push(['crawledAt', crawledAt]);
   }
   for (const [field, value] of fields) {
    const fieldPattern = new RegExp(`("${field}"\\s*:\\s*)(?:"[^"]*"|null)`);
@@ -1898,10 +1914,8 @@ export function replaceActiveJobPostingDates(
   delete record.crawledAt;
  } else if (crawledAt !== undefined) {
   if (!crawledAt) throw new Error('current JobPosting crawledAt unavailable');
-  if (!Object.prototype.hasOwnProperty.call(record, 'crawledAt')) {
-   throw new Error('missing JobPosting JSON-LD field: crawledAt');
-  }
-  record.crawledAt = crawledAt;
+  // Same rule as the string path above: never add a field the renderer omits.
+  if (Object.prototype.hasOwnProperty.call(record, 'crawledAt')) record.crawledAt = crawledAt;
  }
  if (jobPostingDescription !== undefined) {
   if (!Object.prototype.hasOwnProperty.call(record, 'description') || typeof record.description !== 'string') {
@@ -2080,58 +2094,18 @@ export function rewriteActiveJobHtmlWithChange(
   ACTIVE_JOB_REUSE_MARKERS.recentArticles,
   fragments.recentArticles,
  );
- return { html: replacement.html, changed: changed || replacement.changed };
+ rewritten = replacement.html;
+ changed ||= replacement.changed;
+ if (fragments.jobSeed === undefined) return { html: rewritten, changed };
+ const seed = replaceActiveJobSeedWithChange(rewritten, fragments.jobSeed);
+ return { html: seed.html, changed: changed || seed.changed };
 }
 
 export function rewriteActiveJobHtml(html: string, fragments: ActiveJobReuseFragments): string {
  return rewriteActiveJobHtmlWithChange(html, fragments).html;
 }
 
-/**
- * Refresh the volatile fragments of a cached active-page bridge from the
- * canonical page emitted in this build. Bridge inputs use the canonical's
- * stable reuse hash, so this rewrite is the proof that `crawledAt`, the
- * article feed and the other explicitly volatile fragments cannot remain
- * stale on a bridge cache hit.
- */
-export function rewriteActiveBridgeHtmlWithChange(
- bridgeHtml: string,
- canonicalHtml: string,
-): ActiveJobHtmlRewrite {
- let rewritten = bridgeHtml;
- let changed = false;
- for (const name of Object.values(ACTIVE_JOB_REUSE_MARKERS)) {
-  const startMarker = `<!-- jobs-seo-reuse:${name}:start -->`;
-  const endMarker = `<!-- jobs-seo-reuse:${name}:end -->`;
-  const start = canonicalHtml.indexOf(startMarker);
-  const contentStart = start < 0 ? -1 : start + startMarker.length;
-  const end = contentStart < 0 ? -1 : canonicalHtml.indexOf(endMarker, contentStart);
-  if (contentStart < 0 || end < 0) throw new Error(`missing active-page source marker: ${name}`);
-  const replacement = canonicalHtml.slice(contentStart, end);
-  const result = replaceActiveJobReuseFragmentWithChange(rewritten, name, replacement);
-  rewritten = result.html;
-  changed ||= result.changed;
- }
- const seed = replaceActiveJobSeedWithChange(rewritten, activeJobSeedJson(canonicalHtml));
- return { html: seed.html, changed: changed || seed.changed };
-}
-
-export function rewriteActiveBridgeHtml(bridgeHtml: string, canonicalHtml: string): string {
- return rewriteActiveBridgeHtmlWithChange(bridgeHtml, canonicalHtml).html;
-}
-
 const ACTIVE_JOB_SEED_SCRIPT_RE = /(<script\b[^>]*>\s*window\.__JOB_SEED__\s*=\s*)([\s\S]*?)(;\s*<\/script\s*>)/i;
-
-function activeJobSeedJson(html: string): string {
- const match = String(html).match(ACTIVE_JOB_SEED_SCRIPT_RE);
- if (!match) throw new Error('missing window.__JOB_SEED__ script');
- try {
-  JSON.parse(match[2]);
- } catch {
-  throw new Error('malformed window.__JOB_SEED__ JSON');
- }
- return match[2];
-}
 
 function replaceActiveJobSeedWithChange(html: string, seedJson: string): ActiveJobHtmlRewrite {
  const source = String(html);
@@ -2315,6 +2289,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const incrementalManifestInputCache = incrementalManifests
   ? getIncrementalManifestInputCache(rootDir)
   : null;
+ // Data tables the pages print through imported code. They are part of the
+ // emitter fingerprint, but a changed fingerprint only starts an output probe,
+ // and a sample can miss the few pages one table row touches.
+ const jobsSeoRenderDataDigest = incrementalManifests ? computeJobsSeoRenderDataDigest(rootDir) : '';
  if (incrementalManifests && jobsSeoEmitterFingerprints) {
   for (const manifest of incrementalManifests.values()) {
    manifest.setJobsSeoEmitterFingerprint(jobsSeoEmitterFingerprints);
@@ -4795,6 +4773,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  );
  const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
  const perJob_logoUrl = companyLogo(job);
+ // Read the time here, not once per build: a build lasts hours, and a deadline
+ // can pass between its start and the render of this job.
+ const perJob_emissionClock = resolveReuseEmissionClock(job as JobInput, jobsSeoReuseBuildNow, new Date());
  const perJob_relatedSeed = (() => {
  const s = String(job.slug || '');
  let h = 2166136261 >>> 0;
@@ -4929,129 +4910,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const employerHub = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`);
  const employerHubPath = employerHub?.path ?? '';
  const employerHubAnchor = employerHub?.title ?? employerHub?.label ?? '';
- const activeJobManifestInput = incrementalManifests
-  ? {
-   ...buildActiveJobPageInput({
-   job,
-   locale,
-   slug: perLocaleSlug[locale],
-   relatedJobs: perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null),
-   inputCache: incrementalManifestInputCache,
-   canonicalJob: job,
-   canton: jobCanton,
-   canonicalUrl: effectiveCanonicalUrl,
-   relatedArticlesHtml: recentArticlesHtml,
-   hreflangHtml,
-   employerHubPath,
-   titleLocaleQualifier: titleLocaleQualifierForJob(job, locale),
-   renderDateBucket: jobsSeoReuseBuildDay,
-   }),
-   // The profile can gain or lose reported pay without this job changing.
-   ...(employerHub ? { employerHubAnchor } : {}),
-   socialImage,
-  }
- : null;
- const activeJobReuseInput = activeJobManifestInput
-  ? buildActiveJobPageReuseInput(activeJobManifestInput)
-  : null;
- const buildCurrentActiveJobPostingDescription = (): string => {
-  const description = stripLeadingSectionLabel(String(job?.descriptionByLocale?.[locale] || job.description || ''));
-  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
-  const requirements = Array.isArray(rawRequirements)
-   ? rawRequirements.map((item: unknown) => String(item ?? '').trim()).filter(Boolean)
-   : [];
-  // The active renderer uses this exact shared serializer for the schema
-  // whenever it has source description or requirements. Without either, its
-  // richer canonical/editorial fallback requires the full render.
-  if (!description.trim() && requirements.length === 0) {
-   throw new Error('current JobPosting description requires full render');
-  }
-  const variants = renderJobDescriptionVariants(description, locale, requirements);
-  return capJsonLdDescription(variants.schema);
- };
- const buildActiveReuseFragments = activeJobManifestInput
-  ? (refreshJobPostingDescription = false): ActiveJobReuseFragments => {
-   const salaryText = formatActiveJobSalaryText(
-    locale,
-    perJob_salaryMin,
-    perJob_salaryMax,
-    perJob_salaryCurrency,
-    job.salarySource,
-   );
-  const resolvedJobPostingDate = resolveRolloutSchemaPostingDate(
-   job,
-   jobsSeoReuseBuildNow,
-  );
-   return {
-   jobPostingDatePosted: resolvedJobPostingDate.value,
-   jobPostingDateProvenance: resolvedJobPostingDate.provenance,
-   jobPostingCrawledAt: job?.crawledAt ? String(job.crawledAt) : null,
- jobPostingValidThrough: resolveOpenActiveJobPostingValidThrough(job as JobInput, jobsSeoReuseBuildNow),
-   ...(refreshJobPostingDescription
-    ? { jobPostingDescription: buildCurrentActiveJobPostingDescription() }
-    : {}),
-   heroBadges: renderHeroBadges({
-    job,
-    locale,
-    salaryMin: perJob_salaryMin,
-    salaryText,
-    esc,
-    now: jobsSeoReuseBuildNow,
-   }),
-   mobileAction: renderMobileActionBlock({
-    job,
-    locale,
-    canonicalUrl,
-    addressLocality: perJob_addressLocality,
-    salaryMin: perJob_salaryMin,
-    salaryText,
-    localeLabels: {
-     applyNow: localeCopy[locale].applyNow,
-     quickDetails: localeCopy[locale].quickDetails,
-     location: localeCopy[locale].location,
-     contract: localeCopy[locale].contract,
-    },
-    referralUrl,
-    esc,
-    now: jobsSeoReuseBuildNow,
-   }),
-   recentArticles: recentArticlesHtml,
-   };
-  }
-  : null;
- const outDir = np.join(distDir, canonicalPath.slice(1));
- const activeReuse = jobsSeoReuse?.lookup(
-  locale,
-  canonicalPath,
-  'active-job',
-  activeJobManifestInput,
-  'active',
-  jobsSeoProbeShapeHints(job),
-  {
-   reuseInput: activeJobReuseInput,
-   rewriteHtml: buildActiveReuseFragments
-    ? (html: string, context: { emitterFingerprintChanged?: boolean }) => rewriteActiveJobHtmlWithChange(
-      html,
-      buildActiveReuseFragments(Boolean(context?.emitterFingerprintChanged)),
-     )
-    : undefined,
-  },
- );
- let html: string;
- // Related jobs cross-link block — densifies BFS reachability so the
- // ~2400 job-detail pages are reachable from the city/sector hubs even
- // when those hubs only embed top-30 cards. Selection: same category
- // OR same location, sorted with a deterministic salt of the slug to
- // distribute outbound links across the whole job graph rather than
- // always picking the same freshest jobs (which would leave deeper
- // listings orphaned). Cap held at 6 (1.5× the original 4) — high
- // enough to keep the orphan pool reachable at ~8.2k edges
- // (6 × 1370 reachable details), while keeping the related list focused.
- const related = perJob_related.flatMap((relatedJob: any) => {
-  const href = activeCanonicalJobHref(relatedJob, locale);
-  return href ? [{ job: relatedJob, href }] : [];
- });
- if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
+ // Composed for EVERY emitted page, reused ones included. The title depends on
+ // the other jobs of the locale (collision maps) and claims a slot in the
+ // registry the expired pages read next: skipping it on a cache hit would
+ // publish a stale title here and change the expired titles after it.
  const localizedTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale));
  const jobLocation = perJob_jobLocation;
  const dc = getCantonDisplayLabel(perJob_cantonCode, locale);
@@ -5126,6 +4988,152 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // disambiguator on the SAME (city-less or city-bearing) headline shape.
  title = claimUniqueTitle(locale, title, `${String(job.slug || job.id || '')}::${locale}`,
  (d) => composeLocalizedJobTitle(d, cityIsDroppable));
+ recordPhase('title', __tPh_title);
+ // Same seed for the fresh page and for the refresh of a cached one.
+ const buildActiveJobSeed = () => {
+  const __jobSeed = buildSlimSeed(job, locale);
+  __jobSeed.slug = perLocaleSlug[locale];
+  return __jobSeed;
+ };
+ const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
+ const activeJobManifestInput = incrementalManifests
+  ? {
+   ...buildActiveJobPageInput({
+   job,
+   locale,
+   slug: perLocaleSlug[locale],
+   relatedJobs: activeRelatedJobs,
+   logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))],
+   renderDataDigest: jobsSeoRenderDataDigest,
+   validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock),
+   inputCache: incrementalManifestInputCache,
+   canonicalJob: job,
+   canton: jobCanton,
+   canonicalUrl: effectiveCanonicalUrl,
+   relatedArticlesHtml: recentArticlesHtml,
+   hreflangHtml,
+   employerHubPath,
+   titleLocaleQualifier,
+   title,
+   employerProfileKnown: hasKnownEmployerProfile(job, knownEmployerProfileSlugs),
+   renderDateBucket: jobsSeoReuseBuildDay,
+   }),
+   // The profile can gain or lose reported pay without this job changing.
+   ...(employerHub ? { employerHubAnchor } : {}),
+   socialImage,
+  }
+ : null;
+ const activeJobReuseInput = activeJobManifestInput
+  ? buildActiveJobPageReuseInput(activeJobManifestInput)
+  : null;
+ const buildCurrentActiveJobPostingDescription = (): string => {
+  const description = stripLeadingSectionLabel(String(job?.descriptionByLocale?.[locale] || job.description || ''));
+  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
+  const requirements = Array.isArray(rawRequirements)
+   ? rawRequirements.map((item: unknown) => String(item ?? '').trim()).filter(Boolean)
+   : [];
+  // The active renderer uses this exact shared serializer for the schema
+  // whenever it has source description or requirements. Without either, its
+  // richer canonical/editorial fallback requires the full render.
+  if (!description.trim() && requirements.length === 0) {
+   throw new Error('current JobPosting description requires full render');
+  }
+  const variants = renderJobDescriptionVariants(description, locale, requirements);
+  return capJsonLdDescription(variants.schema);
+ };
+ const buildActiveReuseFragments = activeJobManifestInput
+  ? (refreshJobPostingDescription = false): ActiveJobReuseFragments => {
+   const salaryText = formatActiveJobSalaryText(
+    locale,
+    perJob_salaryMin,
+    perJob_salaryMax,
+    perJob_salaryCurrency,
+    job.salarySource,
+   );
+  const resolvedJobPostingDate = resolveRolloutSchemaPostingDate(
+   job,
+   perJob_emissionClock,
+  );
+   return {
+   jobPostingDatePosted: resolvedJobPostingDate.value,
+   jobPostingDateProvenance: resolvedJobPostingDate.provenance,
+   jobPostingCrawledAt: job?.crawledAt ? String(job.crawledAt) : null,
+ jobPostingValidThrough: resolveOpenActiveJobPostingValidThrough(job as JobInput, perJob_emissionClock),
+   ...(refreshJobPostingDescription
+    ? { jobPostingDescription: buildCurrentActiveJobPostingDescription() }
+    : {}),
+   heroBadges: renderHeroBadges({
+    job,
+    locale,
+    salaryMin: perJob_salaryMin,
+    salaryText,
+    esc,
+    now: jobsSeoReuseBuildNow,
+   }),
+   mobileAction: renderMobileActionBlock({
+    job,
+    locale,
+    canonicalUrl,
+    addressLocality: perJob_addressLocality,
+    salaryMin: perJob_salaryMin,
+    salaryText,
+    localeLabels: {
+     applyNow: localeCopy[locale].applyNow,
+     quickDetails: localeCopy[locale].quickDetails,
+     location: localeCopy[locale].location,
+     contract: localeCopy[locale].contract,
+    },
+    referralUrl,
+    esc,
+    now: jobsSeoReuseBuildNow,
+   }),
+   recentArticles: recentArticlesHtml,
+   jobSeed: inlineScriptJson(buildActiveJobSeed()),
+   };
+  }
+  : null;
+ const outDir = np.join(distDir, canonicalPath.slice(1));
+ const activeReuse = jobsSeoReuse?.lookup(
+  locale,
+  canonicalPath,
+  'active-job',
+  activeJobManifestInput,
+  'active',
+  {
+   ...jobsSeoProbeShapeHints(job),
+   // Digests reach the stratum as presence only: name the branches they hide.
+   hreflang: Boolean(hreflangHtml),
+   articles: Boolean(recentArticlesHtml),
+   // Resolved values: the renderer omits the <img> without a curated logo and
+   // stashes an external one, and the generic share image is one shared file.
+   logo: perJob_logoUrl === COMPANY_LOGO_JSONLD_FALLBACK ? 'none' : isLocalLogo(perJob_logoUrl) ? 'local' : 'external',
+   socialImage: italianJobImageUrl ? 'job' : 'generic',
+  },
+  {
+   reuseInput: activeJobReuseInput,
+   rewriteHtml: buildActiveReuseFragments
+    ? (html: string, context: { emitterFingerprintChanged?: boolean }) => rewriteActiveJobHtmlWithChange(
+      html,
+      buildActiveReuseFragments(Boolean(context?.emitterFingerprintChanged)),
+     )
+    : undefined,
+  },
+ );
+ let html: string;
+ // Related jobs cross-link block — densifies BFS reachability so the
+ // ~2400 job-detail pages are reachable from the city/sector hubs even
+ // when those hubs only embed top-30 cards. Selection: same category
+ // OR same location, sorted with a deterministic salt of the slug to
+ // distribute outbound links across the whole job graph rather than
+ // always picking the same freshest jobs (which would leave deeper
+ // listings orphaned). Cap held at 6 (1.5× the original 4) — high
+ // enough to keep the orphan pool reachable at ~8.2k edges
+ // (6 × 1370 reachable details), while keeping the related list focused.
+ const related = perJob_related.flatMap((relatedJob: any) => {
+  const href = activeCanonicalJobHref(relatedJob, locale);
+  return href ? [{ job: relatedJob, href }] : [];
+ });
+ if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
  // Clean variant for og:title — the city-bearing probe minus any trailing
  // " · {disambiguator}". The disambig is needed in the HTML <title> for SEO
  // uniqueness, but social cards look better without the trailing metadata.
@@ -5158,7 +5166,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   )
   : baseTitleProbe;
  const ogTitle = truncateHeadline(socialTitleProbe, OG_TITLE_MAX_CHARS);
- recordPhase('title', __tPh_title);
  // stripLeadingSectionLabel: crawlers flatten the source page's
  // "Descrizione/Description/Beschreibung" heading into the first sentence
  // ("Descrizione Presso la sede di Zell, …") — Google then leads the SERP
@@ -5442,7 +5449,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  url: canonicalUrl,
  baseUrl: BASE_URL,
  knownSlugs: knownEmployerProfileSlugs,
- now: jobsSeoReuseBuildNow,
+ now: perJob_emissionClock,
  });
  // Deterministic per-job FAQ (salary, contract type, work-permit/border-zone,
  // how-to-apply) — high-volume active jobs (~19k) rule out AI generation, so
@@ -5528,9 +5535,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // seed must match that, not the legacy URL slug. Shape is identical to a
  // jobs-<locale>-index.json entry (shared buildSlimSeed). `<` is escaped so a
  // title/company containing it cannot break out of the inline <script>.
- const __jobSeed = buildSlimSeed(job, locale);
- __jobSeed.slug = perLocaleSlug[locale];
- const seedScript = `<script>window.__JOB_SEED__=${inlineScriptJson(__jobSeed)};</script>`;
+ const seedScript = `<script>window.__JOB_SEED__=${inlineScriptJson(buildActiveJobSeed())};</script>`;
  const contentRobotsTag = localizedDescription
   ? robotsMetaEnhancedForContent(`${fullJobDescriptionHtml}${jobFaqHtml}`)
   : ROBOTS_NOINDEX_FOLLOW;
@@ -5933,10 +5938,15 @@ ${staticAnalyticsHtml}
  if (incrementalManifests) {
   registerIncrementalPage(locale, canonicalPath, 'active-job', activeJobManifestInput, activeJobReuseInput);
  }
- const activeJobReuseHash = incrementalManifests?.get(locale)?.getReuseHash(
-  canonicalPath,
-  'active-job',
- ) ?? null;
+ // The aliases below copy this exact HTML: key them on its bytes. The active
+ // reuse hash leaves out the article feed, the build day and the crawler
+ // heartbeat, so an alias keyed on it was neither re-rendered nor republished
+ // by the shard delta when only those moved.
+ let activeHtmlDigest: string | null = null;
+ const activeSourceDigest = (): string => {
+  activeHtmlDigest ??= jobsSeoSourceHtmlDigest(html);
+  return activeHtmlDigest;
+ };
  const activeCacheKey = jobsSeoHtmlCacheKey(locale, canonicalPath);
  jobHtmlCache.set(activeCacheKey, html);
  activeHtmlPaths.set(activeCacheKey, canonicalPath);
@@ -5988,7 +5998,7 @@ ${staticAnalyticsHtml}
   ? {
    bridgeType: 'locale-slug',
    source: 'active-job',
-   sourceInputHash: activeJobReuseHash,
+   sourceInputHash: activeSourceDigest(),
    jobId: stableJobId(job),
    sourcePath: canonicalPath,
    targetPath: legacyRel,
@@ -6002,9 +6012,6 @@ ${staticAnalyticsHtml}
   legacyReuseInput,
   'previous-slug-legacy',
   jobsSeoProbeShapeHints(job),
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, html),
-  },
  );
  let legacyIndexHtml: string;
  if (legacyReuse?.hit && !jobsSeoReuse?.shouldRender(legacyReuse)) {
@@ -6060,7 +6067,7 @@ ${staticAnalyticsHtml}
   ? {
    bridgeType: 'legacy-ti',
    source: 'active-job',
-   sourceInputHash: activeJobReuseHash,
+   sourceInputHash: activeSourceDigest(),
    jobId: stableJobId(job),
    sourcePath: canonicalPath,
    targetPath: legacyTIRel,
@@ -6074,9 +6081,6 @@ ${staticAnalyticsHtml}
   legacyTIReuseInput,
   'previous-slug-legacy',
   jobsSeoProbeShapeHints(job),
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, html),
-  },
  );
  let legacyTIIndexHtml: string;
  if (legacyTIReuse?.hit && !jobsSeoReuse?.shouldRender(legacyTIReuse)) {
@@ -15741,6 +15745,17 @@ ${staticAnalyticsHtml}
  const recentJobPools = archiveRecommendations.cantonJobs;
  const selectRecentJobs = (seed: string, exclude: string, canton: string) =>
   archiveRecommendations.recent(hashCode(seed), exclude, canton);
+ // Rendered link items per (locale, href rule): see renderExpiredRelatedJobsHtml.
+ const expiredRelatedItemCaches = new Map<string, { company: Map<any, string | null>; recent: Map<any, string | null> }>();
+ const expiredRelatedItemCacheFor = (locale: string, includeSiblingLocale: boolean) => {
+  const key = `${locale}|${includeSiblingLocale}`;
+  let cache = expiredRelatedItemCaches.get(key);
+  if (!cache) {
+   cache = { company: new Map(), recent: new Map() };
+   expiredRelatedItemCaches.set(key, cache);
+  }
+  return cache;
+ };
  // No late archive reader needs the full active records after this projection.
  // Clearing the shared array also severs the reference held by the memory
  // context; the compact bridge records remain bounded to route/title fields.
@@ -16936,6 +16951,22 @@ ${staticAnalyticsHtml}
  // `action` is part of the reuse input so older cached thin shells are invalidated.
  const __slAction: 'full' = 'full';
  recordPhase('ejp:decide', __tEjpDecide);
+ // Rendered before the input on purpose: the page prints this exact string.
+ // Up to 5 jobs of the same employer, else 5 recent ones of the canton
+ // (deterministic by slug hash, O(1) via pre-computed pool), so every archived
+ // page keeps links to live listings.
+ const expiredRelatedJobs = renderExpiredRelatedJobsHtml<any>({
+  locale,
+  company: jobCompany,
+  displayCanton,
+  sameCompanyJobs: sameCompanyActiveJobs,
+  recentJobs: () => selectRecentJobs(slug, slug, jobCanton),
+  hrefFor: (job) => activeCanonicalJobHref(job, locale, !localeOwned),
+  titleFor: (job) => stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale)),
+  linkAttrsFor: jobSaveLinkAttrs,
+  esc,
+  itemCache: expiredRelatedItemCacheFor(locale, !localeOwned),
+ });
  // `expiredPayloadJson` is the SAME string the template below interpolates into
  // `<script>window.__EXPIRED_JOB_DATA__=…</script>`, and `postalCode` the same
  // value the JSON-LD builder receives: the input digests exactly the bytes the
@@ -16946,7 +16977,8 @@ ${staticAnalyticsHtml}
    job: ejData || { slug },
    locale,
    slug,
-   relatedJobs: sameCompanyActiveJobs.length > 0 ? sameCompanyActiveJobs : selectRecentJobs(slug, slug, jobCanton),
+   relatedJobsHtml: expiredRelatedJobs.html,
+   renderDataDigest: jobsSeoRenderDataDigest,
    inputCache: incrementalManifestInputCache,
    path: relPath,
    title: pageTitleRaw,
@@ -16969,6 +17001,19 @@ ${staticAnalyticsHtml}
    postalCode: ejData?.postalCode || slugInfo?.postalCode || '',
    hreflangHtml: hreflangLinks,
    derivedFromUnhashedSource: Boolean(gscInfo) || Boolean(slugInfo),
+   // Rendered outside the payload: the H1/breadcrumb title of a route without a
+   // recorded identity, the description falling back to Italian, and the
+   // generic job-market section that a ledger title alone switches off.
+   renderedTitle: jobTitle,
+   renderedDescription: jobDescription,
+   ledgerTitled: Boolean(gscInfo?.title),
+   // Only the JobPosting block links the employer profile.
+   employerProfileKnown: hasRealTitle && expiredDemandIndexable && !unverifiedEmployer
+    && hasKnownEmployerProfile({
+     company: recordedEmployer ? jobCompany : String(ejData?.company || gscInfo?.company || '').trim(),
+     companyKey: recordedEmployer ? expiredCompanyKey : ejData?.companyKey || slugInfo?.companyKey,
+     companySlug: recordedEmployer ? expiredCompanyKey : ejData?.companySlug || ejData?.companyKey || slugInfo?.companyKey,
+    }, knownEmployerProfileSlugs),
   })
   : null;
  let currentJobPostingLd: string | undefined;
@@ -17046,7 +17091,13 @@ ${staticAnalyticsHtml}
   'expired-soft-landing',
   softLandingManifestInput,
   'expired-soft-landing',
-  jobsSeoProbeShapeHints(ejData),
+  {
+   ...jobsSeoProbeShapeHints(ejData),
+   // Digests reach the stratum as presence only: name the branches they hide.
+   hreflang: Boolean(hreflangLinks),
+   identity: hasRealTitle,
+   related: `${expiredRelatedJobs.source}:${Math.min(expiredRelatedJobs.linkCount, 2)}`,
+  },
   {
    rewriteHtml: (html: string, context: { emitterFingerprintChanged?: boolean }) => {
     if (!context?.emitterFingerprintChanged) return { html, changed: false };
@@ -17089,16 +17140,7 @@ ${staticAnalyticsHtml}
  staticBodyParts.push(...composeExpiredCore());
 
  // --- Same-company active jobs ---
- if (sameCompanyActiveJobs.length > 0) {
- const companyJobsHeading = locale === 'it' ? `Altre offerte di ${esc(jobCompany)}` : locale === 'en' ? `More jobs at ${esc(jobCompany)}` : locale === 'de' ? `Weitere Stellen bei ${esc(jobCompany)}` : `Autres offres chez ${esc(jobCompany)}`;
- const companyJobsList = sameCompanyActiveJobs.flatMap((j: any) => {
- const jHref = activeCanonicalJobHref(j, locale, !localeOwned);
- if (!jHref) return [];
- const jTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(j, locale));
- return [`<li><a href="${jHref}"${jobSaveLinkAttrs(j)}>${esc(jTitle)}</a> — ${esc(j.location)}</li>`];
- }).join('');
- if (companyJobsList) staticBodyParts.push(`<section><h2>${companyJobsHeading}</h2><ul>${companyJobsList}</ul></section>`);
- }
+ if (expiredRelatedJobs.source === 'company' && expiredRelatedJobs.html) staticBodyParts.push(expiredRelatedJobs.html);
 
  // --- Search suggestions ---
  if (locale === 'it') {
@@ -17152,22 +17194,7 @@ ${staticAnalyticsHtml}
  // --- Fallback: recent active jobs when no same-company jobs were shown ---
  // This ensures even pages without ejData have cross-links to active listings,
  // adding both word count and genuine user value.
- if (sameCompanyActiveJobs.length === 0) {
- // Pick up to 5 recent active jobs (deterministic by slug hash, O(1) via pre-computed pool)
- const recentJobs = selectRecentJobs(slug, slug, jobCanton);
- if (recentJobs.length > 0) {
- const recentHeading = locale === 'it' ? 'Altre posizioni attive' : locale === 'en' ? 'Other active positions' : locale === 'de' ? 'Weitere offene Stellen' : 'Autres postes actifs';
- const recentList = recentJobs.flatMap((j: any) => {
- const jHref = activeCanonicalJobHref(j, locale, !localeOwned);
- if (!jHref) return [];
- const jTitle = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(j, locale));
- const jCompany = String(j.company || '');
- const jLoc = String(j.location || '');
- return [`<li><a href="${jHref}"${jobSaveLinkAttrs(j)}>${esc(jTitle)}</a>${jCompany ? ` \u2014 ${esc(jCompany)}` : ''}${jLoc ? `, ${esc(jLoc)}` : ''}</li>`];
- }).join('');
- if (recentList) staticBodyParts.push(`<section><h2>${recentHeading} — ${esc(displayCanton)}</h2><ul>${recentList}</ul></section>`);
- }
- }
+ if (expiredRelatedJobs.source === 'recent' && expiredRelatedJobs.html) staticBodyParts.push(expiredRelatedJobs.html);
 
  // --- Fallback enrichment for pages without expired-jobs.json data ---
  // Ensures pages without rich ejData still have enough content (>= 50 words)
@@ -17563,6 +17590,7 @@ ${staticAnalyticsHtml}
   claimedTitlesByLocale[locale].clear();
  }
  expiredFaqCache.clear();
+ expiredRelatedItemCaches.clear();
  expiredBySlug.clear();
  for (const slug of archiveOverflow.keys()) {
   if (!slug.startsWith('\0')) archiveOverflow.delete(slug);
@@ -17922,10 +17950,16 @@ ${staticAnalyticsHtml}
   canonicalPathForReuse,
  );
  if (!cachedHtml) continue;
- const canonicalReuseHash = incrementalManifests?.get(locale)?.getReuseHash(
-  canonicalPathForReuse,
-  'active-job',
- ) ?? null;
+ // Every alias below is this HTML plus its own metadata. Key it on the bytes
+ // read, not on the canonical's reuse hash: that hash leaves out the article
+ // feed, the build day and the crawler heartbeat, which the copied page still
+ // prints. The markers that could refresh them in place do not survive
+ // `minifyHtml`, and this source is the minified page read back from disk.
+ let canonicalSourceDigest: string | null = null;
+ const canonicalHtmlDigest = (): string => {
+  canonicalSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml);
+  return canonicalSourceDigest;
+ };
 
  // Locale-specific previous slugs + legacy (unknown locale → all locales)
  const prevSlugsForLocale = [
@@ -18031,7 +18065,7 @@ ${staticAnalyticsHtml}
     source: 'active-job',
     jobId: stableJobId(job),
     path: oldPath,
-    sourceInputHash: canonicalReuseHash,
+    sourceInputHash: canonicalHtmlDigest(),
     canton: jobCantonForBridge,
     oldSlug,
     currentSlug,
@@ -18045,9 +18079,7 @@ ${staticAnalyticsHtml}
    'previous-slugs-full-content',
    previousSlugReuseInput,
    'previous-slug-legacy',
-   {
-    rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, cachedHtml),
-   },
+   jobsSeoProbeShapeHints(job),
   );
   if (previousSlugReuse?.hit && !jobsSeoReuse?.shouldRender(previousSlugReuse)) {
    indexHtml = jobsSeoReuse.reusedHtml(previousSlugReuse, STATIC_PAGE_BUILD_ID) || previousSlugReuse.html;
@@ -18128,7 +18160,7 @@ ${staticAnalyticsHtml}
    source: 'active-job',
    jobId: stableJobId(job),
    path: legacyTIRelPath,
-   sourceInputHash: canonicalReuseHash,
+   sourceInputHash: canonicalHtmlDigest(),
    canton: jobCantonForBridge,
    oldSlug,
    currentSlug,
@@ -18143,9 +18175,7 @@ ${staticAnalyticsHtml}
   'previous-slugs-full-content',
   legacyTIReuseInput,
   'previous-slug-legacy',
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, cachedHtml),
-  },
+  jobsSeoProbeShapeHints(job),
  );
  const legacyTIBaseHtml = indexHtml ?? ensureBridgeHtml();
  const legacyTIHtml = legacyTIReuse?.hit && !jobsSeoReuse?.shouldRender(legacyTIReuse)
@@ -18325,15 +18355,6 @@ ${staticAnalyticsHtml}
   `${localePrefix[baseLocale]}/${buildCantonAwareSection(baseLocale, jobCantonForCrossLocale)}/${baseSlug}`
    .replace(/\/+/g, '/'),
  );
- // This bridge reads the canonical page back from disk after the active HTML
- // cache has been released. It therefore cannot use the active reuse hash:
- // that key deliberately omits `crawledAt`, while the copied JobPosting JSON-LD
- // still emits it. Use the publish hash so a source heartbeat that changes
- // emitted bytes invalidates this alias page too.
- const baseInputHash = incrementalManifests?.get(baseLocale)?.getHash(
-  baseCanonicalPath,
-  'active-job',
- ) ?? null;
  const crossLocaleCacheKey = jobsSeoHtmlCacheKey(baseLocale, baseCanonicalPath);
  const cachedHtml = readCachedOrEmittedHtml(
   jobHtmlCache,
@@ -18342,6 +18363,13 @@ ${staticAnalyticsHtml}
   baseCanonicalPath,
  );
  if (!cachedHtml) continue;
+ // Same source rule as the previous-slug bridges: this alias copies the page
+ // read back from disk, so its key is the digest of those bytes.
+ let baseSourceDigest: string | null = null;
+ const baseHtmlDigest = (): string => {
+  baseSourceDigest ??= jobsSeoSourceHtmlDigest(cachedHtml);
+  return baseSourceDigest;
+ };
  // Compute once per (job, baseLocale) — same HTML is written at every foreign slug path.
  let bridgeHtml: string | null = null;
  const getBridgeHtml = (): string => {
@@ -18408,7 +18436,7 @@ ${staticAnalyticsHtml}
  const crossLocaleActiveReuseInput = incrementalManifests
   ? {
    source: 'active-job',
-   sourceInputHash: baseInputHash,
+   sourceInputHash: baseHtmlDigest(),
    jobId: stableJobId(job),
    path: relPath,
    baseLocale,
@@ -18422,9 +18450,7 @@ ${staticAnalyticsHtml}
   'cross-locale-reconciliation',
   crossLocaleActiveReuseInput,
   'cross-locale-reconciliation',
-  {
-   rewriteHtml: (bridgeHtml: string) => rewriteActiveBridgeHtmlWithChange(bridgeHtml, cachedHtml),
-  },
+  jobsSeoProbeShapeHints(job),
  );
  const crossLocaleActiveHtml = crossLocaleActiveReuse?.hit && !jobsSeoReuse?.shouldRender(crossLocaleActiveReuse)
   ? jobsSeoReuse.reusedHtml(crossLocaleActiveReuse, STATIC_PAGE_BUILD_ID) || crossLocaleActiveReuse.html

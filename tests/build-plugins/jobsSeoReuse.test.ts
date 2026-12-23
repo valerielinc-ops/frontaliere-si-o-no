@@ -34,7 +34,6 @@ import {
   replaceJobPostingJsonLdWithChange,
   activeJobSourceValidThrough,
   ensureRetainedActiveBridgeMetadata,
-  rewriteActiveBridgeHtml,
   rewriteActiveJobHtml,
   shouldInvalidateActiveJobReuseWithoutJobPosting,
 } from '../../build-plugins/jobsSeoPagesPlugin';
@@ -401,17 +400,30 @@ describe('jobs SEO disk HTML reuse', () => {
     })).toBe(expected);
   });
 
-  it('fails closed when a cached JobPosting has no crawledAt field to refresh', () => {
+  it('leaves out a crawledAt the cached JobPosting never carried, like the renderer does', () => {
     const fragment = '<script type="application/ld+json">'
       + '{"@type":"JobPosting","datePosted":"2026-10-20T08:00:00.000Z",'
       + '"validThrough":"2026-12-20T08:00:00.000Z"}'
       + '</script>';
-    expect(() => replaceActiveJobPostingDates(
+    // `buildJobPostingSchema` does not emit the heartbeat. Demanding it here
+    // rejected every cached active page of the 2026-12-22 production builds.
+    const expected = fragment.replace('2026-12-20T08:00:00.000Z', '2026-12-21T08:00:00.000Z');
+    expect(replaceActiveJobPostingDates(
       fragment,
       '2026-10-20T08:00:00.000Z',
       '2026-12-21T08:00:00.000Z',
       '2026-10-24T08:00:00.000Z',
-    )).toThrow('missing JobPosting JSON-LD field: crawledAt');
+    )).toBe(expected);
+    const withDescription = fragment.replace('"validThrough"', '"description":"old","validThrough"');
+    const rewritten = replaceActiveJobPostingDates(
+      withDescription,
+      '2026-10-20T08:00:00.000Z',
+      '2026-12-21T08:00:00.000Z',
+      '2026-10-24T08:00:00.000Z',
+      'new',
+    );
+    expect(rewritten).toContain('"description":"new"');
+    expect(rewritten).not.toContain('crawledAt');
   });
 
   it('removes a stale cached crawledAt when the current job has no heartbeat', () => {
@@ -488,70 +500,26 @@ describe('jobs SEO disk HTML reuse', () => {
       .toBe(makeReuseHash([...afterJobs].sort(compareActiveJobsByStableOrder)));
   });
 
-  it('refreshes a cached active bridge from the current canonical bytes', () => {
-    const marker = (name: string, value: string) =>
-      `<!-- jobs-seo-reuse:${name}:start -->${value}<!-- jobs-seo-reuse:${name}:end -->`;
-    const previousCanonical = '<html><head><script>window.__JOB_SEED__={"slug":"legacy"};</script></head><body>'
-      + marker('job-posting', 'old-date')
-      + marker('hero-badges', 'old-badges')
-      + marker('mobile-action', 'old-action')
-      + marker('recent-articles', 'old-feed')
-      + '</body></html>';
-    const currentCanonical = '<html><head><script>window.__JOB_SEED__={"slug":"canonical"};</script></head><body>'
-      + marker('job-posting', 'current-date')
-      + marker('hero-badges', 'current-badges')
-      + marker('mobile-action', 'current-action')
-      + marker('recent-articles', 'current-feed')
-      + '</body></html>';
-    const cachedBridge = previousCanonical.replace(
-      '</head>',
-      ' <script>window.__BRIDGE_TARGET_SLUG__="current";</script></head>',
-    );
-    const expectedBridge = currentCanonical.replace(
-      '</head>',
-      ' <script>window.__BRIDGE_TARGET_SLUG__="current";</script></head>',
-    );
-
-    expect(rewriteActiveBridgeHtml(cachedBridge, currentCanonical)).toBe(expectedBridge);
-  });
-
-  it('repairs target metadata on a reused retained bridge after refreshing volatile fragments', () => {
-    const marker = (name: string, value: string) =>
-      `<!-- jobs-seo-reuse:${name}:start -->${value}<!-- jobs-seo-reuse:${name}:end -->`;
-    const oldCanonical = '<html><head><meta name="robots" content="index,follow">'
+  it('repairs target metadata on a reused retained bridge', () => {
+    const cachedBridge = '<html><head><meta name="robots" content="index,follow">'
       + '<link rel="canonical" href="https://frontaliereticino.ch/cerca-lavoro-ticino/old-route/">'
-      + '<script>window.__BRIDGE_TARGET_SLUG__="old-route";</script>'
-      + '<script>window.__JOB_SEED__={"slug":"old-route"};</script></head><body>'
-      + marker('job-posting', 'old-date')
-      + marker('hero-badges', 'old-badges')
-      + marker('mobile-action', 'old-action')
-      + marker('recent-articles', 'old-feed')
-      + '</body></html>';
-    const currentCanonical = '<html><head><link rel="canonical" '
-      + 'href="https://frontaliereticino.ch/cerca-lavoro-zurigo/current-route/">'
-      + '<script>window.__JOB_SEED__={"slug":"current-route"};</script></head><body>'
-      + marker('job-posting', 'current-date')
-      + marker('hero-badges', 'current-badges')
-      + marker('mobile-action', 'current-action')
-      + marker('recent-articles', 'current-feed')
-      + '</body></html>';
+      + '<script>window.__BRIDGE_TARGET_SLUG__="old-route";</script></head><body>job</body></html>';
     const plannedCanonical = 'https://frontaliereticino.ch/cerca-lavoro-zurigo/current-route/';
-    const reusedBridge = rewriteActiveBridgeHtml(oldCanonical, currentCanonical);
-    const emittedBridge = ensureRetainedActiveBridgeMetadata(
-      reusedBridge,
-      'current-route',
-      plannedCanonical,
-    );
+    const emittedBridge = ensureRetainedActiveBridgeMetadata(cachedBridge, 'current-route', plannedCanonical);
 
     expect(emittedBridge).toContain('<meta name="robots" content="noindex,follow">');
     expect(emittedBridge).toContain('window.__BRIDGE_TARGET_SLUG__="current-route";');
     expect(emittedBridge).not.toContain('window.__BRIDGE_TARGET_SLUG__="old-route";');
     expect(hasExactCanonicalHref(emittedBridge, plannedCanonical)).toBe(true);
-    expect(emittedBridge).toContain(marker('job-posting', 'current-date'));
-    expect(emittedBridge).toContain(marker('hero-badges', 'current-badges'));
-    expect(emittedBridge).toContain(marker('mobile-action', 'current-action'));
-    expect(emittedBridge).toContain(marker('recent-articles', 'current-feed'));
-    expect(emittedBridge).not.toContain('old-date');
+  });
+
+  it('puts the noindex marker of a reused bridge where a fresh one has it', () => {
+    const source = '<html><head>\n <meta name="robots" content="index,follow">\n </head><body></body></html>';
+    const target = 'https://example.invalid/cerca-lavoro-zurigo/new-route/';
+    const fresh = ensureRetainedActiveBridgeMetadata(source, 'new-route', target);
+
+    expect(fresh.match(/<!--JOB_BOARD_NOINDEX_TARGET-->/g)).toHaveLength(1);
+    expect(ensureRetainedActiveBridgeMetadata(fresh, 'new-route', target)).toBe(fresh);
   });
 
   it('emits the same bytes for a retained bridge on every pass, with no blank lines around the noindex marker', () => {
