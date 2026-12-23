@@ -285,6 +285,60 @@ describe('RewardedApplicationOffer — GPT path (no Offerwall held)', () => {
     expect(mocks.grantRewardedApplicationAccess).not.toHaveBeenCalled();
   });
 
+  it('asks for a click with the open card when the parent had none to open a tab with', async () => {
+    const onUnavailable = vi.fn(() => Promise.resolve<'needs_click'>('needs_click'));
+    const onContinue = vi.fn();
+    render(<RewardedApplicationOffer {...defaultProps} onUnavailable={onUnavailable} onContinue={onContinue} />);
+
+    await act(async () => {
+      callProp('onUnavailable', 'no_fill', { requestId: 5 } satisfies Info);
+    });
+
+    expect(screen.getByTestId('rewarded-application-handoff')).toHaveTextContent('Apri «Fisioterapista diplomato»');
+    expect(tracked('rewarded_application_handoff_shown')).toEqual([
+      expect.objectContaining({ handoff_reason: 'no_activation' }),
+    ]);
+    // No tab was attempted: it is not a blocked one.
+    expect(tracked('rewarded_application_direct_unconfirmed')).toEqual([]);
+
+    fireEvent.click(screen.getByTestId('rewarded-application-handoff-open'));
+    expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [true, 1],
+    [false, 0],
+  ] as const)('measures the return from a direct hand-off tab (opened: %s)', async (opened, returns) => {
+    const setVisibility = (state: DocumentVisibilityState) => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    vi.useFakeTimers();
+    try {
+      const onUnavailable = vi.fn(() => Promise.resolve(opened));
+      render(<RewardedApplicationOffer {...defaultProps} onUnavailable={onUnavailable} />);
+      await act(async () => {
+        callProp('onUnavailable', 'no_fill', { requestId: 5 } satisfies Info);
+      });
+
+      setVisibility('hidden');
+      setVisibility('visible');
+      act(() => {
+        vi.advanceTimersByTime(RETURN_TO_TAB_SETTLE_MS);
+      });
+
+      expect(tracked('rewarded_offer_ads_return')).toHaveLength(returns);
+      if (returns) {
+        expect(tracked('rewarded_offer_ads_return')).toEqual([
+          expect.objectContaining({ ...adContext, reason: 'no_fill', ads_total: 0 }),
+        ]);
+      }
+    } finally {
+      setVisibility('visible');
+      vi.useRealTimers();
+    }
+  });
+
   it('shows no open card when the parent confirms the direct hand-off tab', async () => {
     const onUnavailable = vi.fn(() => Promise.resolve(true));
     render(<RewardedApplicationOffer {...defaultProps} onUnavailable={onUnavailable} />);

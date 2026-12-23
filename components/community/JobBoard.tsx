@@ -77,7 +77,7 @@ const SumUpPaymentSheet = lazyRetry(() => import('@/components/community/SumUpPa
 import AssistedApplicationPaymentChoice, { useAssistedApplicationPaymentPrices } from '@/components/community/AssistedApplicationPaymentChoice';
 const AssistedApplicationCardPanel = lazyRetry(() => import('@/components/community/AssistedApplicationCardPanel'));
 const RewardedApplicationOffer = lazyRetry(() => import('@/components/community/RewardedApplicationOffer'));
-import type { RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
+import type { RewardedDirectHandoffOutcome, RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
 const AssistedApplicationUpload = lazyRetry(() => import('@/components/community/AssistedApplicationUpload'));
 const AssistedApplicationReview = lazyRetry(() => import('@/components/community/AssistedApplicationReview'));
 const SavedJobsAlertNudge = lazyRetry(() => import('@/components/community/SavedJobsAlertNudge'));
@@ -3131,8 +3131,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // goes straight to the Offerwall, and a failure never brings the choice back.
  const [rewardedApplicationFreeChosen, setRewardedApplicationFreeChosen] = useState(false);
  // The reason of a direct hand-off (no ad, paid fallback off) whose new tab
- // waits for confirmation: the offer's "open" card retries that hand-off.
+ // waits for a click or a confirmation: the offer's "open" card opens it.
  const rewardedDirectHandoffReasonRef = useRef<string | null>(null);
+ // The open rewarded offer already counted its exit towards the employer.
+ const rewardedExitCountedRef = useRef(false);
  // Synchronous twin of the two application offers' state: a double click on
  // "Candidati" runs handleApply twice before React re-renders, and the second
  // run must not emit a second apply/offer event pair (or a second rewarded
@@ -3147,6 +3149,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    setRewardedApplicationOpenCardOnly(false);
    setRewardedApplicationFreeChosen(false);
    rewardedDirectHandoffReasonRef.current = null;
+   rewardedExitCountedRef.current = false;
   }
  }, [rewardedApplicationJob]);
  const [assistedCheckoutBusy, setAssistedCheckoutBusy] = useState(false);
@@ -8411,7 +8414,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
   job: JobListing,
   surface: string,
   _trackHandoff: boolean,
-  sameTab = false,
   extraParams: Record<string, string> = {},
  ) => {
   const applyDestination = buildReferralUrl(job);
@@ -8424,20 +8426,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    { ...assistedApplicationJobContext(job, assistedApplicationVariant), surface, ...extraParams },
   );
   try {
-  if (sameTab) {
-   const pendingIntent = applicationIntentSyncRef.current;
-   if (pendingIntent?.jobId === String(job.id)) {
-    try {
-     await pendingIntent.promise;
-    } catch {
-     // Persistence is best-effort; never block the user's external hand-off.
-    }
-    applicationIntentSyncRef.current = null;
-   }
-   window.location.assign(applyDestination);
-  } else {
    window.open(applyDestination, '_blank', 'noopener,noreferrer');
-  }
   } catch {
    Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'handoff_error');
    setAuthError(t('jobBoard.authFailed'));
@@ -8475,22 +8464,27 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // a popup blocked despite the activation brings its "open" card back.
   const opened = watchNewTabOpened();
   const directReason = rewardedDirectHandoffReasonRef.current;
-  if (rewardedApplicationOpenCardOnly) {
-   // A resumed click whose access was granted before the reload: its apply
-   // signals were recorded then, so no second hand-off event.
-   void redirectExternalApplication(job, 'rewarded_application_entitlement', false, false);
+  if (rewardedExitCountedRef.current) {
+   // The "open" card after a blocked tab: the first attempt counted this
+   // exit, so the retry only opens the employer.
+   const destination = buildReferralUrl(job);
+   if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
+  } else if (rewardedApplicationOpenCardOnly) {
+   // A resumed click whose access was granted before the reload.
+   void redirectExternalApplication(job, 'rewarded_application_entitlement', false);
   } else if (directReason !== null) {
-   // The "open" card of a direct hand-off whose new tab was blocked: the
-   // click retries it, already counted as a hand-off the first time.
-   void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', false, false, {
+   // The "open" card of a direct hand-off that had no click's activation
+   // left: nothing was counted when the card appeared, this click is the exit.
+   void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', false, {
     handoff: 'direct_external',
     reason: directReason,
    });
   } else {
-   void redirectExternalApplication(job, 'rewarded_application_inline_completed', true, false, {
+   void redirectExternalApplication(job, 'rewarded_application_inline_completed', true, {
     handoff: 'rewarded_granted',
    });
   }
+  rewardedExitCountedRef.current = true;
   return opened.then((ok) => {
    if (ok) setRewardedApplicationJob(null);
    return ok;
@@ -8501,7 +8495,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // services/offerwallRecovery.ts): the offer has set the resume marker, and
  // the effect after handleApply reopens the same click once the page is back.
  // The application intent recorded by the click is given a moment to land
- // first, as before a same-tab hand-off.
+ // before the page unloads.
  const handleRewardedApplicationReload = () => {
   const job = rewardedApplicationJob;
   if (!job) return;
@@ -8518,7 +8512,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const handleRewardedApplicationUnavailable = (
   reason: string,
   info?: RewardedOfferUnavailableInfo,
- ): Promise<boolean> | undefined => {
+ ): Promise<RewardedDirectHandoffOutcome> | undefined => {
   const job = rewardedApplicationJob;
   if (!job) return;
   // The Offerwall and its GPT fallback could not LOAD, or the visitor refused
@@ -8540,26 +8534,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
    return;
   }
   // Paid fallback off, or an ineligible run (bots, non-production hosts): the
-  // offer has already tracked the technical detail, and the same click goes
-  // straight to the employer. No retry, no local video, no second click. A
-  // new tab needs a click's activation; without one (a late asynchronous
-  // outcome) the browser would block it, so the current tab is used.
-  if (!hasTransientUserActivation()) {
-   setRewardedApplicationJob(null);
-   void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, true, {
-    handoff: 'direct_external',
-    reason,
-   });
-   return undefined;
-  }
-  // Inside a click's activation the employer opens in a new tab. The offer
-  // stays mounted until that tab takes the foreground: a popup blocked
-  // anyway brings the offer's "open" card, whose click retries the same
-  // hand-off, so the visitor never loses the employer silently (PR #10366
-  // review). Watch before window.open: the new tab can hide the page at once.
+  // offer has already tracked the technical detail, and the visitor goes to the
+  // employer, always in a new tab (owner decision 2026-09-29).
   rewardedDirectHandoffReasonRef.current = reason;
+  // No click's activation left (a late outcome, such as the Offerwall appear
+  // timeout): the browser would block the tab, so the offer's "open" card asks
+  // for the click, and that click counts the exit.
+  if (!hasTransientUserActivation()) return Promise.resolve('needs_click');
+  // Inside a click's activation the employer opens at once. The offer stays
+  // mounted until that tab takes the foreground: a popup blocked anyway brings
+  // the offer's "open" card, whose click retries the same hand-off, so the
+  // visitor never loses the employer silently (PR #10366 review). Watch before
+  // window.open: the new tab can hide the page at once.
+  rewardedExitCountedRef.current = true;
   const opened = watchNewTabOpened();
-  void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, false, {
+  void redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, {
    handoff: 'direct_external',
    reason,
   });

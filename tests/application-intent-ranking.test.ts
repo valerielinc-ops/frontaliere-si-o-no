@@ -91,15 +91,18 @@ describe('application-intent ranking — bounded control/treatment', () => {
     })).toBe('acme:ingegnere-software-lugano');
   });
 
-  it('waits for the authenticated intent-profile write before same-tab hand-off', () => {
-    const start = JOB_BOARD_SOURCE.indexOf('const redirectExternalApplication = async');
-    const end = JOB_BOARD_SOURCE.indexOf('const handleAssistedExternal', start);
-    const redirectSource = JOB_BOARD_SOURCE.slice(start, end);
+  it('lets the authenticated intent-profile write land before the page unloads', () => {
+    // The hand-off to the employer opens a new tab, so the page stays and the
+    // write goes on; only the Offerwall recovery reload leaves the page.
+    const start = JOB_BOARD_SOURCE.indexOf('const handleRewardedApplicationReload = () => {');
+    const end = JOB_BOARD_SOURCE.indexOf('const handleRewardedApplicationUnavailable', start);
+    const reloadSource = JOB_BOARD_SOURCE.slice(start, end);
 
     expect(JOB_BOARD_SOURCE).toMatch(/applicationIntentSyncRef\.current\s*=\s*\{[\s\S]*?promise:\s*recordJobApplicationIntent\(job, surface\)/);
-    expect(redirectSource).toContain('await pendingIntent.promise');
-    expect(redirectSource.indexOf('await pendingIntent.promise'))
-      .toBeLessThan(redirectSource.indexOf('window.location.assign(applyDestination)'));
+    expect(reloadSource).toContain('pendingIntent.promise');
+    expect(reloadSource.indexOf('pendingIntent.promise'))
+      .toBeLessThan(reloadSource.indexOf('window.location.reload()'));
+    expect(JOB_BOARD_SOURCE).not.toContain('window.location.assign(applyDestination)');
   });
 
   it('uses a locale-independent stable key tie-break', () => {

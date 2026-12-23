@@ -213,6 +213,12 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
  */
 const replacementSafe = (value: string) => value.replace(/\$/g, '$$$$');
 
+/**
+ * What became of the tab of a direct hand-off: opened, blocked (`false`), or
+ * never attempted because no click was left to open it (`needs_click`).
+ */
+export type RewardedDirectHandoffOutcome = boolean | 'needs_click';
+
 /** Second argument of `onUnavailable`, passed only when it is true. */
 export interface RewardedOfferUnavailableInfo {
   /**
@@ -256,10 +262,10 @@ export interface RewardedApplicationOfferProps {
   /**
    * No ad for this click. When the parent opens the employer in a new tab
    * itself it returns whether that tab took the foreground, and keeps the
-   * offer mounted meanwhile: `false` brings the "open" card (no-reward
-   * copy), whose click calls `onContinue`.
+   * offer mounted meanwhile: `false` or `needs_click` bring the "open" card
+   * (no-reward copy), whose click calls `onContinue`.
    */
-  onUnavailable: (reason: string, info?: RewardedOfferUnavailableInfo) => void | Promise<boolean>;
+  onUnavailable: (reason: string, info?: RewardedOfferUnavailableInfo) => void | Promise<RewardedDirectHandoffOutcome>;
   onDismiss?: () => void;
   /**
    * The paid application comes first (owner decision 2026-10-03): when the
@@ -397,9 +403,9 @@ export default function RewardedApplicationOffer({
   const gptVideoStartedRef = useRef(false);
   const appearTimeoutTrackedRef = useRef(false);
   // Staged release behind the paid choice: the hidden Offerwall is complete,
-  // or the release did not happen (gate no longer held).
+  // or there is nothing to reveal (the reason: gate no longer held, blocker).
   const stagedReadyRef = useRef(false);
-  const stageFailedRef = useRef(false);
+  const stageFailedRef = useRef<string | null>(null);
   // The paid choice was on screen: a later failure goes to the employer.
   const paidOfferShownRef = useRef(paidOfferSeen);
   const offerwallWatchRef = useRef<AbortController | null>(null);
@@ -622,14 +628,26 @@ export default function RewardedApplicationOffer({
     handoffPhaseRef.current = 'direct_done';
     setHandoffKind('direct');
     setPhase('direct_done');
-    void opened.then((ok) => {
-      if (ok || !mountedRef.current) return;
+    // The page's ads when the visitor comes back, as after a reward.
+    const returnContext = { ...eventContext(), reason };
+    const disarmReturnWatch = watchReturnToTab(() => {
+      trackAssistedApplicationEvent('rewarded_offer_ads_return', { ...returnContext, ...collectAdVisibility() });
+    });
+    void opened.then((outcome) => {
+      if (outcome === true) return;
+      // No employer tab took the foreground: there is no return to measure.
+      disarmReturnWatch();
+      if (!mountedRef.current) return;
+      handoffDoneRef.current = false;
+      if (outcome === 'needs_click') {
+        showHandoff('no_activation');
+        return;
+      }
       trackAssistedApplicationEvent('rewarded_application_direct_unconfirmed', {
         ...eventContext(),
         handoff_mode: 'direct_external',
         reason,
       });
-      handoffDoneRef.current = false;
       showHandoff('tab_not_opened');
     });
   };
@@ -838,10 +856,6 @@ export default function RewardedApplicationOffer({
       }
     }
     offerwallStartedRef.current = true;
-    trackAssistedApplicationEvent('rewarded_offerwall_released', {
-      ...offerwallContext(),
-      ...(decision?.parked ? { reason: 'parked_reuse' } : {}),
-    });
     const watch = typeof AbortController !== 'undefined' ? new AbortController() : null;
     offerwallWatchRef.current = watch;
     const staged = phase === 'choice';
@@ -853,6 +867,13 @@ export default function RewardedApplicationOffer({
       // the wait is short (OFFERWALL_STAGED_APPEAR_TIMEOUT_MS).
       staged,
       ...(staged ? { appearTimeoutMs: OFFERWALL_STAGED_APPEAR_TIMEOUT_MS } : {}),
+      // Counted only when the release happened, not when it was refused.
+      onReleased: () => {
+        trackAssistedApplicationEvent('rewarded_offerwall_released', {
+          ...offerwallContext(),
+          ...(decision?.parked ? { reason: 'parked_reuse' } : {}),
+        });
+      },
       onStaged: ({ elapsedMs, root }) => {
         if (!mountedRef.current) return;
         stagedReadyRef.current = true;
@@ -950,7 +971,7 @@ export default function RewardedApplicationOffer({
       // The staged release did not happen (the gate was no longer held): the
       // paid choice stays up, and the free path goes on without the Offerwall.
       if (phaseRef.current === 'choice' && result.outcome === 'not_shown') {
-        stageFailedRef.current = true;
+        stageFailedRef.current = result.reason;
         trackAssistedApplicationEvent('rewarded_offerwall_not_shown', {
           ...offerwallContext(),
           reason: result.reason,
@@ -982,6 +1003,12 @@ export default function RewardedApplicationOffer({
         // (ineligible, or its slot already failed): the parent offers the
         // paid application, or hands off to the employer.
         reportUnavailable('offerwall_not_shown');
+        return;
+      }
+      if (result.reason === 'ad_blocked') {
+        // No ad can play for a confirmed blocker: no GPT request either.
+        abortFallback('ad_blocked');
+        reportUnavailable('ad_blocked');
         return;
       }
       // Nothing was released for this click: the GPT request runs as before.
@@ -1019,6 +1046,12 @@ export default function RewardedApplicationOffer({
     if (reloadFirst && decision) {
       setPhase('reloading');
       reloadForOfferwall(decision, { choice: 'free' });
+      return;
+    }
+    if (stageFailedRef.current === 'ad_blocked') {
+      // Inside the click, so the employer's tab opens without a further one.
+      setPhase('offerwall');
+      reportUnavailable('ad_blocked');
       return;
     }
     if (stageFailedRef.current) {

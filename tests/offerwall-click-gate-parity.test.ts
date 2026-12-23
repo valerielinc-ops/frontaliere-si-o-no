@@ -36,6 +36,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ADSENSE_LOADER_CONTENT,
+  FC_ADBLOCK_BRIDGE_JS,
   FC_JOBBOARD_OFFERWALL_GATE_JS,
   OFFERWALL_FC_SNIPPET,
 } from '@/build-plugins/constants';
@@ -79,7 +80,6 @@ type FakeWindow = {
   };
   __ftFcAdBlockBridge?: boolean;
   __ftAdBlock?: { blocked?: boolean; adsAllowed?: boolean };
-  __ftAdBlockReady?: boolean;
   __ftOfferwallGate?: { state?: string; release?: (showOfferwall?: boolean) => boolean };
 };
 
@@ -152,6 +152,17 @@ const ENUMS: Array<[string, { OFFERWALL: number | string; AD_BLOCKING: number | 
   ['numeric enum', { OFFERWALL: 1, AD_BLOCKING: 2 }],
   ['string enum', { OFFERWALL: 'offerwall', AD_BLOCKING: 'ad_blocking' }],
 ];
+function extractIndexHtmlBridge(): string {
+  const m = indexHtml.match(/<script>(\(function\(\)\{if\(window\.__ftFcAdBlockBridge\)[\s\S]*?)<\/script>/);
+  if (!m) throw new Error('index.html no longer contains the AdBlock bridge script');
+  return m[1];
+}
+/** Each gate copy with the AdBlock bridge that ships next to it. */
+const BRIDGE_FOR: Record<string, string> = {
+  [COPIES[0][1]]: extractIndexHtmlBridge(),
+  [COPIES[1][1]]: FC_ADBLOCK_BRIDGE_JS,
+};
+
 const CASES = COPIES.flatMap(([copy, src]) => ENUMS.map(([shape, ENUM]) => [`${copy}, ${shape}`, src, ENUM] as const));
 
 // Every section shape the shared matcher documents: TI legacy, other cantons
@@ -302,31 +313,31 @@ describe.each(CASES)('%s', (_name, src, ENUM) => {
     expect(later.calls).toEqual([[false, [ENUM.AD_BLOCKING, ENUM.OFFERWALL]]]);
   });
 
-  it('refuses release while blocker data is pending, then suppresses on a late blocker signal', () => {
+  it('releases on the click while the blocker verdict is still unknown', () => {
     const win = install(src, '/cerca-lavoro-ticino/');
     win.__ftFcAdBlockBridge = true;
     win.googlefc!.MessageTypeEnum = ENUM;
     const held = message();
     win.googlefc!.controlledMessagingFunction!(held);
 
-    expect(win.__ftOfferwallGate!.release!()).toBe(false);
-    expect(win.__ftOfferwallGate?.state).toBe('held');
-    expect(held.calls).toEqual([]);
+    expect(win.__ftOfferwallGate!.release!()).toBe(true);
+    expect(held.calls).toEqual([[false, [ENUM.AD_BLOCKING]]]);
+    expect(win.__ftOfferwallGate?.state).toBe('released');
 
+    // A verdict arriving after the release cannot complete the call twice.
     win.__ftAdBlock = { blocked: true, adsAllowed: false };
     win.dispatchEvent({ type: 'frontaliere:adblock-data' });
-    expect(held.calls).toEqual([[false, [ENUM.AD_BLOCKING, ENUM.OFFERWALL]]]);
-    expect(win.__ftOfferwallGate?.state).toBe('suppressed');
+    expect(held.calls).toEqual([[false, [ENUM.AD_BLOCKING]]]);
+    expect(win.__ftOfferwallGate?.state).toBe('released');
   });
 
-  it('allows a later release after non-blocking bridge data arrives', () => {
+  it('keeps holding after a non-blocking verdict, until the click', () => {
     const win = install(src, '/cerca-lavoro-ticino/');
     win.__ftFcAdBlockBridge = true;
     win.googlefc!.MessageTypeEnum = ENUM;
     const held = message();
     win.googlefc!.controlledMessagingFunction!(held);
 
-    expect(win.__ftOfferwallGate!.release!()).toBe(false);
     win.__ftAdBlock = { blocked: false, adsAllowed: false };
     win.dispatchEvent({ type: 'frontaliere:adblock-data' });
     expect(held.calls).toEqual([]);
@@ -431,20 +442,6 @@ describe.each(CASES)('%s', (_name, src, ENUM) => {
     win.googlefc!.controlledMessagingFunction!(second);
     expect(second.calls).toEqual([[false, [ENUM.AD_BLOCKING, ENUM.OFFERWALL]]]);
     expect(win.__ftOfferwallGate?.state).toBe('suppressed');
-  });
-
-  it('a ready result without a blocker releases, even when the global is explicitly flagged ready', () => {
-    const win = install(src, '/cerca-lavoro-ticino/');
-    win.__ftFcAdBlockBridge = true;
-    win.googlefc!.MessageTypeEnum = ENUM;
-    const held = message();
-    win.googlefc!.controlledMessagingFunction!(held);
-    expect(win.__ftOfferwallGate!.release!()).toBe(false);
-
-    win.__ftAdBlockReady = true;
-    expect(win.__ftOfferwallGate!.release!()).toBe(true);
-    expect(held.calls).toEqual([[false, [ENUM.AD_BLOCKING]]]);
-    expect(win.__ftOfferwallGate?.state).toBe('released');
   });
 
   it('reads the blocker result from the event payload when the global is stale', () => {
@@ -588,6 +585,82 @@ describe.each(CASES)('%s', (_name, src, ENUM) => {
     expect([offBoardOfferwall]
       .flatMap((m) => m.calls)
       .filter(([proceed]) => proceed === true)).toHaveLength(0);
+  });
+});
+
+/**
+ * Funding Choices as it behaves live (probe 2026-12-22, DI.run in Google's
+ * loader): the AdBlock detection module runs only after the typed controlled
+ * messaging call has proceeded. A gate that waits for the detection result
+ * before proceeding therefore waits forever.
+ */
+function fundingChoicesDetectingAfterProceed(
+  win: FakeWindow,
+  ENUM: { OFFERWALL: number | string; AD_BLOCKING: number | string },
+  { blocked }: { blocked: boolean },
+): { typedCall: () => unknown[][] } {
+  const fc = win.googlefc as unknown as Record<string, unknown> & {
+    callbackQueue?: Array<Record<string, () => void>>;
+    controlledMessagingFunction: (message: FakeMessage) => void;
+  };
+  const calls: unknown[][] = [];
+  const detect = () => {
+    fc.AdBlockerStatusEnum = { EXTENSION_AD_BLOCKER: 2, NO_AD_BLOCKER: 3 };
+    fc.AllowAdsStatusEnum = { ADS_ALLOWED: 1, ADS_NOT_ALLOWED: 2 };
+    fc.getAdBlockerStatus = () => (blocked ? 2 : 3);
+    fc.getAllowAdsStatus = () => 2;
+    for (const entry of fc.callbackQueue ?? []) entry.AD_BLOCK_DATA_READY?.();
+  };
+  return {
+    typedCall: () => {
+      // The first, enum-less call does not start the detection.
+      fc.controlledMessagingFunction(message());
+      (fc as Record<string, unknown>).MessageTypeEnum = ENUM;
+      fc.controlledMessagingFunction({
+        calls,
+        proceed: (...args: unknown[]) => {
+          calls.push(args);
+          detect();
+        },
+      });
+      return calls;
+    },
+  };
+}
+
+describe.each(CASES)('Funding Choices detects blockers only after proceed: %s', (_name, src, ENUM) => {
+  function load() {
+    const win = install(src, '/cerca-lavoro-ticino/');
+    // eslint-disable-next-line no-new-func
+    new Function('window', BRIDGE_FOR[src])(win);
+    expect(win.__ftFcAdBlockBridge).toBeTruthy();
+    return win;
+  }
+
+  it.each([false, true])('the click releases the held call, and the blocker verdict (blocked: %s) arrives after it', (blocked) => {
+    const win = load();
+    const calls = fundingChoicesDetectingAfterProceed(win, ENUM, { blocked }).typedCall();
+    expect(calls).toEqual([]);
+    expect(win.__ftAdBlock).toBeUndefined();
+
+    expect(win.__ftOfferwallGate!.release!()).toBe(true);
+    expect(calls).toEqual([[false, [ENUM.AD_BLOCKING]]]);
+    expect(win.__ftAdBlock?.blocked).toBe(blocked);
+  });
+
+  it('never proceeds the Offerwall without the click', () => {
+    const win = load();
+    const calls = fundingChoicesDetectingAfterProceed(win, ENUM, { blocked: false }).typedCall();
+    // Route changes, a repeated bridge verdict and time do not release it.
+    win.history.replaceState({}, '', '/cerca-lavoro-ticino/altro-annuncio/');
+    win.dispatchEvent({ type: 'popstate' });
+    win.dispatchEvent({ type: 'frontaliere:adblock-data', detail: { blocked: false, adsAllowed: true } });
+    expect(calls).toEqual([]);
+    expect(win.__ftOfferwallGate?.state).toBe('held');
+
+    // Leaving the board completes the call with the Offerwall filtered out.
+    win.history.pushState({}, '', '/articoli/fisco/');
+    expect(calls).toEqual([[false, [ENUM.AD_BLOCKING, ENUM.OFFERWALL]]]);
   });
 });
 

@@ -115,14 +115,14 @@ describe('assisted application JobBoard handoff', () => {
 
   it('hands off to the employer after the reward, and on a failure without the paid fallback', () => {
     expect(jobBoardSource).toMatch(
-      /const handleRewardedApplicationUnavailable = \(\s*reason: string,\s*info\?: RewardedOfferUnavailableInfo,\s*\): Promise<boolean> \| undefined => \{[\s\S]*?if \(!hasTransientUserActivation\(\)\) \{\s*setRewardedApplicationJob\(null\);\s*void redirectExternalApplication\(job, 'rewarded_application_inline_unavailable', true, true, \{\s*handoff: 'direct_external',\s*reason,\s*\}\);\s*return undefined;/,
+      /const handleRewardedApplicationUnavailable = \(\s*reason: string,\s*info\?: RewardedOfferUnavailableInfo,\s*\): Promise<RewardedDirectHandoffOutcome> \| undefined => \{[\s\S]*?rewardedDirectHandoffReasonRef\.current = reason;[\s\S]*?if \(!hasTransientUserActivation\(\)\) return Promise\.resolve\('needs_click'\);/,
     );
     expect(jobBoardSource).toMatch(
       /'external_apply_redirected',\s*\{ \.\.\.assistedApplicationJobContext\(job, assistedApplicationVariant\), surface, \.\.\.extraParams \},/,
     );
-    expect(jobBoardSource).toMatch(
-      /if \(sameTab\) \{[\s\S]*?window\.location\.assign\(applyDestination\);\s*\} else \{\s*window\.open\(applyDestination, '_blank', 'noopener,noreferrer'\);/,
-    );
+    // No hand-off of this board navigates the current tab (owner decision 2026-09-29).
+    expect(jobBoardSource).toContain("window.open(applyDestination, '_blank', 'noopener,noreferrer');");
+    expect(jobBoardSource).not.toContain('window.location.assign(applyDestination)');
     expect(jobBoardSource).not.toMatch(/rewarded-frontaliere-house|\.mp4\b/i);
   });
 
@@ -138,13 +138,13 @@ describe('assisted application JobBoard handoff', () => {
     // Watching starts before window.open; the offer unmounts only on a confirmed tab.
     expect(direct.indexOf('const opened = watchNewTabOpened();')).toBeGreaterThan(-1);
     expect(direct.indexOf('const opened = watchNewTabOpened();')).toBeLessThan(
-      direct.indexOf("redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, false, {"),
+      direct.indexOf("redirectExternalApplication(job, 'rewarded_application_inline_unavailable', true, {"),
     );
     expect(direct).toMatch(/return opened\.then\(\(ok\) => \{\s*if \(ok\) setRewardedApplicationJob\(null\);\s*return ok;\s*\}\);/);
     expect(direct).not.toContain('window.location.assign');
     // The card's click retries the same direct hand-off in a new tab.
     expect(jobBoardSource).toMatch(
-      /\} else if \(directReason !== null\) \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_inline_unavailable', false, false, \{\s*handoff: 'direct_external',\s*reason: directReason,\s*\}\);/,
+      /\} else if \(directReason !== null\) \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_inline_unavailable', false, \{\s*handoff: 'direct_external',\s*reason: directReason,\s*\}\);/,
     );
     expect(jobBoardSource).toMatch(/if \(!rewardedApplicationJob\) \{[\s\S]*?rewardedDirectHandoffReasonRef\.current = null;/);
   });
@@ -153,7 +153,7 @@ describe('assisted application JobBoard handoff', () => {
     // Owner decision 2026-09-29: the visitor keeps the site. The offer calls
     // onContinue only inside a click's activation (see RewardedApplicationOffer).
     expect(jobBoardSource).toMatch(
-      /const handleRewardedApplicationContinue = \(\): Promise<boolean> => \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_inline_completed', true, false, \{\s*handoff: 'rewarded_granted',\s*\}\);/,
+      /const handleRewardedApplicationContinue = \(\): Promise<boolean> => \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_inline_completed', true, \{\s*handoff: 'rewarded_granted',\s*\}\);/,
     );
     const start = jobBoardSource.indexOf('const handleAssistedExternal = () => {');
     const end = jobBoardSource.indexOf('const handleRewardedApplicationContinue = (): Promise<boolean> => {', start);
@@ -167,8 +167,7 @@ describe('assisted application JobBoard handoff', () => {
       jobBoardSource.indexOf('const redirectExternalApplication = async ('),
       jobBoardSource.indexOf('const handleAssistedExternal = () => {'),
     );
-    expect(redirect.indexOf('await ')).toBeGreaterThan(redirect.indexOf('if (sameTab) {'));
-    expect(redirect.indexOf('await ')).toBeLessThan(redirect.indexOf('} else {'));
+    expect(redirect).not.toContain('await ');
   });
 
   it('keeps the offer until the new tab takes the foreground, so a blocked popup brings the open card back', () => {
@@ -203,7 +202,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain('startInHandoff={rewardedApplicationOpenCardOnly}');
     // Its "open" click keeps the entitlement surface and opens a new tab.
     expect(jobBoardSource).toMatch(
-      /if \(rewardedApplicationOpenCardOnly\) \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_entitlement', false, false\);/,
+      /if \(rewardedApplicationOpenCardOnly\) \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_entitlement', false\);/,
     );
   });
 
