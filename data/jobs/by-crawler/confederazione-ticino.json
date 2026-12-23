@@ -297,9 +297,9 @@
       },
       "slugByLocale": {
         "de": "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
-        "it": "ufficiale-delle-operazioni-op-or-cer-confederazione-svizzera-bern",
-        "en": "operations-officer-op-or-cer-confederazione-svizzera-bern",
-        "fr": "officier-des-operations-op-or-cer-confederazione-svizzera-bern"
+        "it": "ufficiale-delle-operazioni-op-or-cer-swiss-armed-forces-vtg-bern",
+        "en": "operations-officer-op-or-cer-swiss-armed-forces-vtg-bern",
+        "fr": "officier-des-operations-op-or-cer-swiss-armed-forces-vtg-bern"
       },
       "id": "confederazione-ticino-a95c207ad1a7",
       "salaryMin": 68500,
@@ -324,19 +324,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T13:24:18.485Z",
       "previousSlugs": [
-        "operationsoffizier-in-op-of-cer-confederazione-bern"
+        "operationsoffizier-in-op-of-cer-confederazione-bern",
+        "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
+        "ufficiale-delle-operazioni-op-or-cer-confederazione-svizzera-bern",
+        "operations-officer-op-or-cer-confederazione-svizzera-bern",
+        "officier-des-operations-op-or-cer-confederazione-svizzera-bern"
       ],
       "previousSlugsByLocale": {
         "en": [
           "operationsoffizier-in-op-of-cer-confederazione-bern",
-          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
+          "operations-officer-op-or-cer-confederazione-svizzera-bern",
+          "ufficiale-delle-operazioni-op-or-cer-confederazione-svizzera-bern"
         ],
         "de": [
-          "operationsoffizier-in-op-of-cer-confederazione-bern"
+          "operationsoffizier-in-op-of-cer-confederazione-bern",
+          "ufficiale-delle-operazioni-op-or-cer-confederazione-svizzera-bern"
         ],
         "fr": [
           "operationsoffizier-in-op-of-cer-confederazione-bern",
-          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc"
+          "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
+          "officier-des-operations-op-or-cer-confederazione-svizzera-bern",
+          "ufficiale-delle-operazioni-op-or-cer-confederazione-svizzera-bern"
         ],
         "it": [
           "operationsoffizier-in-op-of-cer-swiss-armed-forces-vtg-bern-2p4gjc",
@@ -546,9 +555,9 @@
       },
       "slugByLocale": {
         "de": "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
-        "it": "tirocinante-universitario-a-in-diritto-confederazione-svizzera-bern",
-        "en": "university-intern-in-law-confederazione-svizzera-bern",
-        "fr": "stagiaire-universitaire-en-droit-confederazione-svizzera-bern"
+        "it": "tirocinante-universitario-a-in-diritto-swiss-armed-forces-vtg-bern",
+        "en": "university-intern-in-law-swiss-armed-forces-vtg-bern",
+        "fr": "stagiaire-universitaire-en-droit-swiss-armed-forces-vtg-bern"
       },
       "id": "confederazione-ticino-c985a6254531",
       "salaryMin": 68500,
@@ -573,19 +582,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-08-19T09:45:24.775Z",
       "previousSlugs": [
-        "hochschulpraktikant-in-recht-confederazione-bern"
+        "hochschulpraktikant-in-recht-confederazione-bern",
+        "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
+        "tirocinante-universitario-a-in-diritto-confederazione-svizzera-bern",
+        "university-intern-in-law-confederazione-svizzera-bern",
+        "stagiaire-universitaire-en-droit-confederazione-svizzera-bern"
       ],
       "previousSlugsByLocale": {
         "en": [
           "hochschulpraktikant-in-recht-confederazione-bern",
-          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
+          "university-intern-in-law-confederazione-svizzera-bern",
+          "tirocinante-universitario-a-in-diritto-confederazione-svizzera-bern"
         ],
         "de": [
-          "hochschulpraktikant-in-recht-confederazione-bern"
+          "hochschulpraktikant-in-recht-confederazione-bern",
+          "tirocinante-universitario-a-in-diritto-confederazione-svizzera-bern"
         ],
         "fr": [
           "hochschulpraktikant-in-recht-confederazione-bern",
-          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9"
+          "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
+          "stagiaire-universitaire-en-droit-confederazione-svizzera-bern",
+          "tirocinante-universitario-a-in-diritto-confederazione-svizzera-bern"
         ],
         "it": [
           "hochschulpraktikant-in-recht-swiss-armed-forces-vtg-bern-42ito9",
@@ -712,9 +730,9 @@
       },
       "slugByLocale": {
         "de": "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
-        "it": "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-confederazione-svizzera-bern",
-        "en": "scientific-mint-worker-armed-forces-relations-cooperation-confederazione-svizzera-bern",
-        "fr": "relations-avec-les-forces-armees-ouvrieres-de-scientific-mint-cooperation-confederazione-svizzera-bern"
+        "it": "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-swiss-armed-forces-vtg-bern",
+        "en": "scientific-mint-worker-armed-forces-relations-cooperation-swiss-armed-forces-vtg-bern",
+        "fr": "relations-avec-les-forces-armees-ouvrieres-de-scientific-mint-cooperation-swiss-armed-forces-vtg-bern"
       },
       "id": "confederazione-ticino-bb7bfd6914d2",
       "salaryMin": 68500,
@@ -739,19 +757,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T13:24:18.485Z",
       "previousSlugs": [
-        "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern"
+        "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
+        "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
+        "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-confederazione-svizzera-bern",
+        "scientific-mint-worker-armed-forces-relations-cooperation-confederazione-svizzera-bern",
+        "relations-avec-les-forces-armees-ouvrieres-de-scientific-mint-cooperation-confederazione-svizzera-bern"
       ],
       "previousSlugsByLocale": {
         "en": [
           "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
+          "scientific-mint-worker-armed-forces-relations-cooperation-confederazione-svizzera-bern",
+          "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-confederazione-svizzera-bern"
         ],
         "de": [
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
+          "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-confederazione-svizzera-bern"
         ],
         "fr": [
           "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-confederazione-bern",
-          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb"
+          "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
+          "relations-avec-les-forces-armees-ouvrieres-de-scientific-mint-cooperation-confederazione-svizzera-bern",
+          "relazioni-tra-i-lavoratori-e-le-forze-armate-di-scientific-mint-cooperazione-confederazione-svizzera-bern"
         ],
         "it": [
           "wissenschaftliche-r-mintarbeiter-in-streitkraftebeziehungen-kooperation-swiss-armed-forces-vtg-bern-v1lcmb",
@@ -1033,33 +1060,43 @@
       "slugByLocale": {
         "de": "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
         "it": "fachspezialist-in-verkehr-e-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
-        "en": "specialist-in-traffic-and-transport-confederazione-svizzera-bern",
-        "fr": "specialiste-du-trafic-et-des-transports-confederazione-svizzera-bern"
+        "en": "specialist-in-traffic-and-transport-swiss-armed-forces-vtg-bern",
+        "fr": "specialiste-du-trafic-et-des-transports-swiss-armed-forces-vtg-bern"
       },
       "id": "confederazione-ticino-eda729ffead4",
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-verkehr-und-transporte-confederazione-bern",
-          "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern"
+          "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern",
+          "specialista-in-traffico-e-trasporti-confederazione-svizzera-bern-c7cfe6d4f1"
         ],
         "en": [
           "fachspezialist-in-verkehr-und-transporte-confederazione-bern",
           "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern",
-          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d"
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
+          "specialist-in-traffic-and-transport-confederazione-svizzera-bern",
+          "specialista-in-traffico-e-trasporti-confederazione-svizzera-bern-c7cfe6d4f1"
         ],
         "de": [
           "fachspezialist-in-verkehr-und-transporte-confederazione-bern",
-          "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern"
+          "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern",
+          "specialista-in-traffico-e-trasporti-confederazione-svizzera-bern-c7cfe6d4f1"
         ],
         "fr": [
           "fachspezialist-in-verkehr-und-transporte-confederazione-bern",
           "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern",
-          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d"
+          "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
+          "specialiste-du-trafic-et-des-transports-confederazione-svizzera-bern",
+          "specialista-in-traffico-e-trasporti-confederazione-svizzera-bern-c7cfe6d4f1"
         ]
       },
       "previousSlugs": [
         "fachspezialist-in-verkehr-und-transporte-confederazione-bern",
-        "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern"
+        "fachspezialist-in-verkehr-e-transporte-confederazione-svizzera-bern",
+        "fachspezialist-in-verkehr-und-transporte-swiss-armed-forces-vtg-bern-yzlj4d",
+        "specialist-in-traffic-and-transport-confederazione-svizzera-bern",
+        "specialiste-du-trafic-et-des-transports-confederazione-svizzera-bern",
+        "specialista-in-traffico-e-trasporti-confederazione-svizzera-bern-c7cfe6d4f1"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1121,10 +1158,10 @@
         "fr": "## Mettre au point\n\nDans ce rôle, vous veillez à ce que les bonnes personnes soient prêtes à agir au bon moment. Ils gardent un aperçu des demandes, des affectations, des contrats et des salaires et accompagnent les personnes de premier contact à l'étranger.\nAvec nous, vous pouvez vous attendre à un travail diversifié avec une orientation internationale et une grande marge de manoeuvre – et vous apporterez une contribution précieuse aux missions internationales de la Suisse.\n\n- Date d'entrée: par accord\n- Type d'emploi: perpétuel\n- Numéro de référence: JRQ$540-21059\n- Lieu de travail: Kasernenstrasse 4, 6370 Oberdorf\n\nVous pouvez faire cette contribution\n\n- Superviser les processus de gestion des ressources humaines des opérations de maintien de la paix et coopérer avec d ' autres organes spécialisés\n\n- Créer des documents d'information pour le recrutement et coordonner toutes les étapes administratives, de la réception des demandes à la journée de recrutement\n\n- Recevoir les demandes des parties intéressées et des personnes sur le terrain, y répondre rapidement ou les transmettre aux autorités compétentes (assistance téléphonique)\n\n- Planification, coordination des mesures de recrutement du personnel (annonces, campagnes en ligne, manifestations des groupes cibles)\n\n- Faire une demande de cours de recrutement ou de formation\n\nCela les rend uniques.\n\n- Formation de base commerciale avec formation complémentaire en RH ou certificat de spécialiste en RH et plusieurs années d'expérience en ressources humaines\n\n- L'expérience d'une opération militaire de maintien de la paix est avantageuse, mais non obligatoire.\n\n- Une carrière militaire en tant qu'officier ou sous-officier supérieur est souhaitable, mais non obligatoire\n\n- Joueur d'équipe avec sa propre initiative, talent organisationnel et intérêt dans un environnement RH avec impact international\n\n- Bonne connaissance d'au moins une seconde langue officielle, très bonne connaissance de l'anglais et d'autres compétences linguistiques sont bénéfiques\n\nNous offrons ceci\n\n- Nous sommes attachés au modèle suisse de réussite et travaillons au profit de la population.\n\n- Grâce à l'égalité des chances, nous développons nos compétences et apportons différentes perspectives.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nVotre attachement à la sécurité et à la liberté\nLes opérations de commandement (Kdo Op) sont responsables de toutes les opérations militaires de l'armée suisse. L'opération Kdo comprend la Luftwaffe, l'armée, les quatre divisions territoriales, le Centre de compétence SWISSINT, le Commandement des forces spéciales et la police militaire. Environ 40 % des quelque 2 500 employés sont des employés civils – des ingénieurs à la mécanique des aéronefs aux analystes.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 emplois civils – dans 110 localités à travers la Suisse. La prochaine génération est également prise en charge : L'Armée suisse forme les apprenants dans plus de 30 professions.\n\n## Informations complémentaires\n\nEmployer l'armée suisse a du sens et apporte de nombreux avantages. Convainquez-vous d'armee.ch/avantages.\nDe plus amples informations sur la consolidation de la paix militaire sont disponibles à l'adresse suivante : www.peacekeeping.ch/.\nLes offres des recruteurs ne sont pas prises en compte.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
       },
       "slugByLocale": {
-        "de": "spezialist-in-personal-friedensforderung-confederazione-svizzera-oberdorf",
-        "it": "specialista-del-personale-per-la-promozione-della-pace-confederazione-svizzera-oberdorf-nw",
-        "en": "peacekeeping-personnel-specialist-confederazione-svizzera-oberdorf-nw",
-        "fr": "specialiste-en-ressources-humaines-pour-la-consolidation-de-la-paix-confederazione-svizzera-oberdorf-nw"
+        "de": "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+        "it": "specialista-del-personale-per-la-promozione-della-pace-swiss-armed-forces-vtg-oberdorf-nw",
+        "en": "peacekeeping-personnel-specialist-swiss-armed-forces-vtg-oberdorf-nw",
+        "fr": "specialiste-en-ressources-humaines-pour-la-consolidation-de-la-paix-swiss-armed-forces-vtg-oberdorf-nw"
       },
       "id": "confederazione-ticino-be85ec44b3db",
       "salaryMin": 69500,
@@ -1150,20 +1187,29 @@
       "firstSeenAt": "2026-11-23T21:48:28.626Z",
       "previousSlugs": [
         "spezialist-in-personal-friedensforderung-confederazione-oberdorf",
-        "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
+        "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+        "specialista-del-personale-per-la-promozione-della-pace-confederazione-svizzera-oberdorf-nw",
+        "peacekeeping-personnel-specialist-confederazione-svizzera-oberdorf-nw",
+        "spezialist-in-personal-friedensforderung-confederazione-svizzera-oberdorf",
+        "specialiste-en-ressources-humaines-pour-la-consolidation-de-la-paix-confederazione-svizzera-oberdorf-nw"
       ],
       "previousSlugsByLocale": {
         "en": [
           "spezialist-in-personal-friedensforderung-confederazione-oberdorf",
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+          "peacekeeping-personnel-specialist-confederazione-svizzera-oberdorf-nw",
+          "specialista-del-personale-per-la-promozione-della-pace-confederazione-svizzera-oberdorf-nw"
         ],
         "de": [
           "spezialist-in-personal-friedensforderung-confederazione-oberdorf",
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
+          "spezialist-in-personal-friedensforderung-confederazione-svizzera-oberdorf",
+          "specialista-del-personale-per-la-promozione-della-pace-confederazione-svizzera-oberdorf-nw"
         ],
         "fr": [
           "spezialist-in-personal-friedensforderung-confederazione-oberdorf",
-          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia"
+          "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",
+          "specialiste-en-ressources-humaines-pour-la-consolidation-de-la-paix-confederazione-svizzera-oberdorf-nw",
+          "specialista-del-personale-per-la-promozione-della-pace-confederazione-svizzera-oberdorf-nw"
         ],
         "it": [
           "spezialist-in-personal-friedensforderung-swiss-armed-forces-vtg-oberdorf-nw-n3l0ia",

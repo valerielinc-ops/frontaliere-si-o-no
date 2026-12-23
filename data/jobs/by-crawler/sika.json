@@ -2744,7 +2744,7 @@
       "slugByLocale": {
         "it": "tecnico-di-laboratorio-sika-zurich",
         "en": "lab-technician-sika-ch",
-        "de": "lab-technician-sika-zurich",
+        "de": "lab-technician-sika-ch",
         "fr": "lab-technicien-sika-zurich"
       },
       "company": "Sika",
@@ -2799,11 +2799,12 @@
           "lab-technician-sika-ch"
         ],
         "de": [
-          "lab-technician-sika-ch"
+          "lab-technician-sika-zurich"
         ]
       },
       "previousSlugs": [
-        "lab-technician-sika-ch"
+        "lab-technician-sika-ch",
+        "lab-technician-sika-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
