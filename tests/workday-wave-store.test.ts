@@ -158,8 +158,17 @@ describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)',
 
   it('provision.sh migra la VM solo se il tipo va aggiornato e lo stato è TERMINATED', () => {
     const provision = fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/provision.sh'), 'utf8');
-    expect(provision).toMatch(/if \[\[ "\$machine_type" != e2-highmem-8 \]\]; then[\s\S]*?if \[\[ "\$status" != TERMINATED \]\]; then[\s\S]*?exit 1\s+fi\s+gcloud compute instances set-machine-type .*--machine-type=e2-highmem-8/);
+    expect(provision).toMatch(/if \[\[ "\$machine_type" != "\$MACHINE" \]\]; then[\s\S]*?if \[\[ "\$status" != TERMINATED \]\]; then[\s\S]*?exit 1\s+fi\s+gcloud compute instances set-machine-type .*--machine-type="\$MACHINE"/);
     expect(provision).not.toMatch(/gcloud compute instances stop\b/);
+  });
+
+  it('provision.sh sceglie la macchina dalla zona e ripunta gli Scheduler esistenti senza toccarne la pausa', () => {
+    const provision = fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/provision.sh'), 'utf8');
+    expect(provision).toContain('Z="${CRAWLER_VM_ZONE:-europe-west8-c}"');
+    expect(provision).toMatch(/europe-west6-\*\) MACHINE=e2-highmem-8/);
+    expect(provision).toMatch(/\*\) MACHINE=c3-highmem-8/);
+    expect(provision).toMatch(/gcloud scheduler jobs update http "\$name" [^\n]*--uri="\$START_URI"/);
+    expect(provision).not.toMatch(/gcloud scheduler jobs resume "\$name"/);
   });
 
   it('il registro porta schedule.json nello sparse della famiglia', async () => {
