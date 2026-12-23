@@ -467,7 +467,7 @@ const translations: Record<string, string> = {
  'guide.livingIT.subtitle': 'La vita da frontaliere: cosa comporta risiedere in Italia',
  'guide.livingIT.documentsTitle': 'Documenti da Presentare',
  'guide.livingIT.doc1Title': 'Permesso G',
- 'guide.livingIT.doc1': 'Rilasciato dal Comune CH entro 8 giorni dall\'assunzione',
+ 'guide.livingIT.doc1': 'Lo rilascia il Cantone; lo chiede il datore di lavoro',
  'guide.livingIT.doc2Title': 'Certificato residenza',
  'guide.livingIT.doc2': 'Estratto dal Comune italiano',
  'guide.livingIT.doc3Title': 'Contratto lavoro',

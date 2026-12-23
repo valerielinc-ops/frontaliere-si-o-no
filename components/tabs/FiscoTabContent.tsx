@@ -84,6 +84,7 @@ export default function FiscoTabContent() {
  ]}
  source={t('fisco.table.source')}
  />
+ <p className="mt-2 text-xs text-muted leading-relaxed">{t('fisco.table.note')}</p>
  <FaqAccordion
  title={t('fisco.faq.title')}
  items={[

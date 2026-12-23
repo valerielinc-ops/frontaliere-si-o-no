@@ -1,7 +1,7 @@
 {
   "key": "city-pop",
   "label": "City Pop",
-  "generatedAt": "2026-12-22T22:50:26.924Z",
+  "generatedAt": "2026-12-23T14:50:29.628Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 151436,
-  "avgDurationMs": 151436,
+  "durationMs": 134840,
+  "avgDurationMs": 134840,
   "durationHistory": [
-    151436
+    134840
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:48:08.074Z",
+      "crawledAt": "2026-12-23T14:48:15.121Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bernerstrasse Süd 169",
@@ -62,7 +62,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:48:08.074Z",
+      "validThrough": "2027-02-25T14:48:15.121Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

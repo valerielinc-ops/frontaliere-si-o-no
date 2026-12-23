@@ -1,0 +1,27 @@
+{
+  "companyKey": "mipa-coatings-ch",
+  "companyName": "Mipa Coatings Schweiz AG",
+  "companyHost": "mipa-paints.com",
+  "verifiedEmployerDomain": "mipa-coatings.ch",
+  "platform": "mipa-paints.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.mipa-paints.com/karriere/schule/"
+  ],
+  "detailTemplate": "/karriere/schule/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 13,
+  "sampleTitles": [
+    "Chemikant (m/w/d)",
+    "Elektroniker (m/w/d) für Betriebstechnik",
+    "Fachinformatiker (m/w/d) für Systemintegration",
+    "Fachkraft (m/w/d) für Lagerlogistik",
+    "Fahrzeuglackierer (m/w/d)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-23T13:14:35.164Z",
+  "candidateKey": "mipa-coatings@islikon"
+}

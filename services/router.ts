@@ -72,7 +72,7 @@ import { PROFESSION_LANDING_ROUTES, isProfessionLandingPath, parseProfessionLand
 import { FRONTALIERE_PILLAR_ROUTES, isFrontalierePillarPath, parseFrontalierePillarPath } from '../build-plugins/frontalierePillarData';
 import { isProfessionCantonPath, parseProfessionCantonPath } from '../build-plugins/professionCantonData';
 import { isSalaryProfessionCantonPath, parseSalaryProfessionCantonPath } from '../build-plugins/salaryProfessionCantonData';
-import { isProfessionCityPath, parseProfessionCityPath } from '../build-plugins/professionCityData';
+import { matchProfessionCityShape } from '../scripts/lib/professionCityShape.mjs';
 import {
   isHealthFacilityPath,
   parseHealthFacilityPath,
@@ -3181,12 +3181,13 @@ export function parsePath(pathname: string): ParseResult {
    }
  }
 
- // Profession x TI-city landings (/lavoro-{city}-{role}/ + locale variants,
- // issue #4301). Same static-overlay pattern as the per-canton family above.
- if (isProfessionCityPath(pathname)) {
-   const parsed = parseProfessionCityPath(pathname);
-   if (parsed) {
-     return { route: { activeTab: 'job-board', staticOverlay: true }, locale: parsed.locale as Locale };
+ // Profession x municipality landings (/lavoro-{city}-{role}/ + locale
+ // variants). Recognised by shape, so the browser bundle carries no city list;
+ // the legacy Ticino and canton families share the shape and are matched above.
+ {
+   const city = matchProfessionCityShape(pathname);
+   if (city) {
+     return { route: { activeTab: 'job-board', staticOverlay: true }, locale: city.locale as Locale };
    }
  }
 

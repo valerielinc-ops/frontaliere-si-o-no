@@ -1,0 +1,26 @@
+{
+  "companyKey": "p-r-balexert-p2",
+  "companyName": "P+R Balexert P2",
+  "companyHost": "jobs.migros.ch",
+  "verifiedEmployerDomain": "balexert.ch",
+  "platform": "migros.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.migros.ch/fr/nos-entreprises/societe-cooperative-migros-geneve/postes-vacants"
+  ],
+  "detailTemplate": "/fr/nos-entreprises/job/societe-cooperative-migros-geneve/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Société coopérative Migros Genève Magasinière vente boulangerie (F/​H/​D) ‧ 75% 1196 Gland Emploi fixe (à durée indéterminée)",
+    "Société coopérative Migros Genève Vendeuse spécialisée caisse subito (F/​H/​D) ‧ 75% 1260 Nyon Stage",
+    "Société coopérative Migros Genève Vendeuse spécialisée Epicerie (F/​H/​D) ‧ 85% 1260 Nyon Emploi fixe (à durée indéterminée)",
+    "Société coopérative Migros Genève Vendeuse spécialisée caisse -service clients - fleurs (F/​H/​D) ‧ 80 – 100% 1225 Chêne-Bourg Emploi fixe (à durée indéterminée"
+  ],
+  "canton": "GE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-23T13:10:10.846Z",
+  "candidateKey": "balexert.ch"
+}

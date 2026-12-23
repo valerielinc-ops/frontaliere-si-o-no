@@ -19,19 +19,9 @@ import {
  parseTaxChecklistPreferences,
  type TaxChecklistProfile,
 } from '@/services/taxCalendarState';
+import { TAX_CALENDAR_YEARS, formatDeadline, localIsoDate, type TaxCalendarYear } from '@/services/italianTaxDeadlines';
+import { getTaxCalendarDeadlines, splitByPast, type TaxDeadline } from '@/services/taxCalendarDeadlines';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
-
-interface TaxDeadline {
- id: string;
- date: string; // YYYY-MM-DD
- title: string;
- description: string;
- category: 'irpef' | 'svizzera' | 'contributi' | 'dichiarazione' | 'altro' | 'festivo' | 'facoltativo';
- who: ('vecchio' | 'nuovo' | 'tutti')[];
- documents?: string[];
- penalty?: string;
- notes?: string;
-}
 
 const CATEGORY_ICONS = {
  irpef: Euro,
@@ -67,263 +57,22 @@ function getCategoryConfig(t: (key: string) => string): Record<string, CategoryC
  };
 }
 
-function getDeadlines2026(t: (key: string) => string): TaxDeadline[] {
- return [
- {
- id: 'd1', date: '2026-01-16',
- title: t('calendar.d1.title'),
- description: t('calendar.d1.description'),
- category: 'irpef', who: ['nuovo'],
- notes: t('calendar.d1.notes'),
- },
- {
- id: 'd2', date: '2026-02-28',
- title: t('calendar.d2.title'),
- description: t('calendar.d2.description'),
- category: 'dichiarazione', who: ['tutti'],
- documents: [t('calendar.d2.doc1'), t('calendar.d2.doc2')],
- },
- {
- id: 'd3', date: '2026-03-16',
- title: t('calendar.d3.title'),
- description: t('calendar.d3.description'),
- category: 'contributi', who: ['tutti'],
- notes: t('calendar.d3.notes'),
- },
- {
- id: 'd4', date: '2026-03-31',
- title: t('calendar.d4.title'),
- description: t('calendar.d4.description'),
- category: 'svizzera', who: ['vecchio', 'nuovo'],
- documents: ['Lohnausweis', t('calendar.d4.doc2')],
- penalty: t('calendar.d4.penalty'),
- },
- {
- id: 'd5', date: '2026-04-30',
- title: t('calendar.d5.title'),
- description: t('calendar.d5.description'),
- category: 'dichiarazione', who: ['tutti'],
- documents: [t('calendar.d5.doc1')],
- },
- {
- id: 'd6', date: '2026-05-16',
- title: t('calendar.d6.title'),
- description: t('calendar.d6.description'),
- category: 'irpef', who: ['nuovo'],
- },
- {
- id: 'd7', date: '2026-06-16',
- title: t('calendar.d7.title'),
- description: t('calendar.d7.description'),
- category: 'irpef', who: ['tutti'],
- notes: t('calendar.d7.notes'),
- },
- {
- id: 'd8', date: '2026-06-30',
- title: t('calendar.d8.title'),
- description: t('calendar.d8.description'),
- category: 'irpef', who: ['nuovo'],
- penalty: t('calendar.d8.penalty'),
- documents: [t('calendar.d8.doc1'), t('calendar.d8.doc2')],
- },
- {
- id: 'd9', date: '2026-07-31',
- title: t('calendar.d9.title'),
- description: t('calendar.d9.description'),
- category: 'irpef', who: ['nuovo'],
- },
- {
- id: 'd10', date: '2026-09-30',
- title: t('calendar.d10.title'),
- description: t('calendar.d10.description'),
- category: 'dichiarazione', who: ['tutti'],
- documents: [t('calendar.d10.doc1'), 'CU', t('calendar.d10.doc3')],
- penalty: t('calendar.d10.penalty'),
- },
- {
- id: 'd11', date: '2026-10-31',
- title: t('calendar.d11.title'),
- description: t('calendar.d11.description'),
- category: 'dichiarazione', who: ['tutti'],
- documents: [t('calendar.d11.doc1'), t('calendar.d11.doc2'), 'Lohnausweis'],
- penalty: t('calendar.d11.penalty'),
- notes: t('calendar.d11.notes'),
- },
- {
- id: 'd12', date: '2026-11-30',
- title: t('calendar.d12.title'),
- description: t('calendar.d12.description'),
- category: 'irpef', who: ['nuovo'],
- penalty: t('calendar.d12.penalty'),
- notes: t('calendar.d12.notes'),
- },
- {
- id: 'd13', date: '2026-12-16',
- title: t('calendar.d13.title'),
- description: t('calendar.d13.description'),
- category: 'irpef', who: ['tutti'],
- },
- {
- id: 'd14', date: '2026-12-31',
- title: t('calendar.d14.title'),
- description: t('calendar.d14.description'),
- category: 'svizzera', who: ['tutti'],
- notes: t('calendar.d14.notes'),
- },
- {
- id: 'd15', date: '2026-06-30',
- title: t('calendar.d15.title'),
- description: t('calendar.d15.description'),
- category: 'dichiarazione', who: ['tutti'],
- documents: [t('calendar.d15.doc1'), t('calendar.d15.doc2'), t('calendar.d15.doc3')],
- penalty: t('calendar.d15.penalty'),
- notes: t('calendar.d15.notes'),
- },
-
- // ── Festività ufficiali (giorni rossi) Canton Ticino 2026 ──
- {
- id: 'h1', date: '2026-01-01',
- title: t('calendar.h1.title'),
- description: t('calendar.h1.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h2', date: '2026-01-06',
- title: t('calendar.h2.title'),
- description: t('calendar.h2.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h3', date: '2026-03-19',
- title: t('calendar.h3.title'),
- description: t('calendar.h3.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h4', date: '2026-05-01',
- title: t('calendar.h4.title'),
- description: t('calendar.h4.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h6', date: '2026-04-06',
- title: t('calendar.h6.title'),
- description: t('calendar.h6.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h7', date: '2026-05-14',
- title: t('calendar.h7.title'),
- description: t('calendar.h7.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h8', date: '2026-05-25',
- title: t('calendar.h8.title'),
- description: t('calendar.h8.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h9', date: '2026-06-04',
- title: t('calendar.h9.title'),
- description: t('calendar.h9.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h10', date: '2026-06-29',
- title: t('calendar.h10.title'),
- description: t('calendar.h10.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h11', date: '2026-08-01',
- title: t('calendar.h11.title'),
- description: t('calendar.h11.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h12', date: '2026-08-15',
- title: t('calendar.h12.title'),
- description: t('calendar.h12.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h13', date: '2026-11-01',
- title: t('calendar.h13.title'),
- description: t('calendar.h13.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h14', date: '2026-12-08',
- title: t('calendar.h14.title'),
- description: t('calendar.h14.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h15', date: '2026-12-25',
- title: t('calendar.h15.title'),
- description: t('calendar.h15.description'),
- category: 'festivo', who: ['tutti'],
- },
- {
- id: 'h16', date: '2026-12-26',
- title: t('calendar.h16.title'),
- description: t('calendar.h16.description'),
- category: 'festivo', who: ['tutti'],
- },
-
- // ── Festività facoltative Canton Ticino 2026 ──
- {
- id: 'hf1', date: '2026-01-02',
- title: t('calendar.hf1.title'),
- description: t('calendar.hf1.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- {
- id: 'hf2', date: '2026-02-16',
- title: t('calendar.hf2.title'),
- description: t('calendar.hf2.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- {
- id: 'hf3', date: '2026-02-17',
- title: t('calendar.hf3.title'),
- description: t('calendar.hf3.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- {
- id: 'hf4', date: '2026-04-04',
- title: t('calendar.hf4.title'),
- description: t('calendar.hf4.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- {
- id: 'hf5', date: '2026-04-03',
- title: t('calendar.hf5.title'),
- description: t('calendar.hf5.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- {
- id: 'hf6', date: '2026-12-31',
- title: t('calendar.hf6.title'),
- description: t('calendar.hf6.description'),
- category: 'facoltativo', who: ['tutti'],
- notes: t('calendar.hf.notes'),
- },
- ];
-}
-
 interface TaxCalendarProps {
  initialTab?: 'fiscal' | 'holidays';
 }
 
-const MONTH_NAMES_IT = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
-const DAY_NAMES_IT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+/** Nomi di mesi e giorni (da lunedì) nella lingua della pagina, con l'iniziale maiuscola. */
+function calendarNames(locale: string): { months: string[]; days: string[] } {
+ const name = (date: Date, options: Intl.DateTimeFormatOptions) => {
+ const text = date.toLocaleDateString(locale, { ...options, timeZone: 'UTC' });
+ return text.charAt(0).toUpperCase() + text.slice(1);
+ };
+ return {
+ months: Array.from({ length: 12 }, (_, i) => name(new Date(Date.UTC(2026, i, 1)), { month: 'long' })),
+ // Il 5 gennaio 2026 è un lunedì.
+ days: Array.from({ length: 7 }, (_, i) => name(new Date(Date.UTC(2026, 0, 5 + i)), { weekday: 'short' })),
+ };
+}
 const CHECKLIST_DONE_KEY = 'ft_tax_checklist_done_v1';
 const CHECKLIST_PREFS_KEY = 'ft_tax_checklist_prefs_v1';
 const SUBSCRIBED_KEY = 'newsletter_subscribed';
@@ -332,16 +81,37 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  const { t, locale } = useTranslation();
  const { user, signIn: googleSignIn, signInFacebook: facebookSignIn } = useAuth();
  const CATEGORY_CONFIG = useMemo(() => getCategoryConfig(t), [t]);
- const DEADLINES_2026 = useMemo(() => getDeadlines2026(t), [t]);
+ const deadlines = useMemo(() => getTaxCalendarDeadlines(t), [t]);
+ const { months: MONTH_NAMES, days: DAY_NAMES } = useMemo(() => calendarNames(locale), [locale]);
  const [activeTab, setActiveTab] = useState<'fiscal' | 'holidays'>(initialTab || 'fiscal');
  const [filterCategory, setFilterCategory] = useState<string>('all');
  const [filterType, setFilterType] = useState<'tutti' | 'vecchio' | 'nuovo'>('tutti');
  const [selectedDate, setSelectedDate] = useState<string | null>(null);
  const [viewMode, setViewMode] = useState<'calendar' | 'list'>('calendar');
+ // Apre sul mese di oggi; fuori dagli anni verificati, sul mese più vicino.
+ const [viewYear, setViewYear] = useState<TaxCalendarYear>(() => {
+ const now = new Date().getFullYear();
+ return TAX_CALENDAR_YEARS.find(y => y >= now) ?? TAX_CALENDAR_YEARS[TAX_CALENDAR_YEARS.length - 1];
+ });
  const [currentMonth, setCurrentMonth] = useState(() => {
  const now = new Date();
- return now.getFullYear() === 2026 ? now.getMonth() : 0; // default Jan 2026
+ if (now.getFullYear() < TAX_CALENDAR_YEARS[0]) return 0;
+ return now.getFullYear() > TAX_CALENDAR_YEARS[TAX_CALENDAR_YEARS.length - 1] ? 11 : now.getMonth();
  });
+ /** Mese prima o dopo, passando da un anno all'altro; null oltre gli anni del calendario. */
+ const monthAt = (delta: -1 | 1): { year: TaxCalendarYear; month: number } | null => {
+ const month = currentMonth + delta;
+ if (month >= 0 && month <= 11) return { year: viewYear, month };
+ const year = TAX_CALENDAR_YEARS.find(y => y === viewYear + delta);
+ return year ? { year, month: delta === 1 ? 0 : 11 } : null;
+ };
+ const moveMonth = (delta: -1 | 1) => {
+ const target = monthAt(delta);
+ if (!target) return;
+ setViewYear(target.year);
+ setCurrentMonth(target.month);
+ setSelectedDate(null);
+ };
  const [checklistProfile, setChecklistProfile] = useState<TaxChecklistProfile>('tutti');
  const [reminderEnabled, setReminderEnabled] = useState<boolean>(false);
  const [reminderSignupOpen, setReminderSignupOpen] = useState<boolean>(false);
@@ -356,22 +126,22 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  const [checklistNotice, setChecklistNotice] = useState<string | null>(null);
 
  const checklistDeadlineIds = useMemo(
-  () => new Set(DEADLINES_2026.map(deadline => deadline.id)),
-  [DEADLINES_2026],
+  () => new Set(deadlines.map(deadline => deadline.id)),
+  [deadlines],
  );
 
  const today = new Date();
- const todayStr = today.toISOString().split('T')[0];
+ const todayStr = localIsoDate(today);
 
  // Split deadlines into fiscal and holidays
  const fiscalCategories = new Set(['irpef', 'svizzera', 'contributi', 'dichiarazione', 'altro']);
  const holidayCategories = new Set(['festivo', 'facoltativo']);
 
  const activeDeadlines = useMemo(() => {
- return DEADLINES_2026.filter(d =>
+ return deadlines.filter(d =>
  activeTab === 'fiscal' ? fiscalCategories.has(d.category) : holidayCategories.has(d.category)
  );
- }, [DEADLINES_2026, activeTab]);
+ }, [deadlines, activeTab]);
 
  // Reset filter when switching tabs
  const handleTabChange = (tab: 'fiscal' | 'holidays') => {
@@ -454,13 +224,15 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  };
  }, [reminderSignupOpen, reminderEnabled, user, locale]);
 
+ // Solo le categorie con almeno una data: un filtro vuoto non serve.
  const activeCategoryConfig = useMemo(() => {
- return Object.fromEntries(
- Object.entries(CATEGORY_CONFIG).filter(([key]) =>
- activeTab === 'fiscal' ? fiscalCategories.has(key) : holidayCategories.has(key)
- )
- );
- }, [CATEGORY_CONFIG, activeTab]);
+ const used = new Set<string>(activeDeadlines.map(d => d.category));
+ return Object.fromEntries(Object.entries(CATEGORY_CONFIG).filter(([key]) => used.has(key)));
+ }, [CATEGORY_CONFIG, activeDeadlines]);
+
+ // Le scadenze dipendono dai redditi in Italia, non dall'essere vecchio o nuovo frontaliere:
+ // il filtro per profilo compare solo se qualche data riguarda un gruppo solo.
+ const hasProfileSplit = useMemo(() => activeDeadlines.some(d => !d.who.includes('tutti')), [activeDeadlines]);
 
  const filteredDeadlines = useMemo(() => {
  return activeDeadlines
@@ -472,11 +244,13 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  .sort((a, b) => a.date.localeCompare(b.date));
  }, [activeDeadlines, filterCategory, filterType, activeTab]);
 
+ // La checklist lascia fuori gli anni già chiusi: restano nel calendario.
  const checklistDeadlines = useMemo(() => {
  return activeDeadlines
+ .filter(d => d.date >= `${todayStr.slice(0, 4)}-01-01`)
  .filter(d => checklistProfile === 'tutti' || d.who.includes('tutti') || d.who.includes(checklistProfile))
  .sort((a, b) => a.date.localeCompare(b.date));
- }, [activeDeadlines, checklistProfile]);
+ }, [activeDeadlines, checklistProfile, todayStr]);
 
  const checklistUpcoming = useMemo(() => {
  return checklistDeadlines.filter(d => d.date >= todayStr).slice(0, 8);
@@ -683,7 +457,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  }, [filteredDeadlines]);
 
  const nextDeadline = useMemo(() => {
- return activeDeadlines.find(d => d.date >= todayStr);
+ return splitByPast(activeDeadlines, todayStr).upcoming[0];
  }, [activeDeadlines, todayStr]);
 
  const getDaysUntil = (dateStr: string) => {
@@ -692,15 +466,11 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  return diff;
  };
 
- const formatDate = (dateStr: string) => {
- const d = new Date(dateStr);
- return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
- };
+ const formatDate = (dateStr: string) => formatDeadline(dateStr, locale);
 
  // Calendar grid helpers
- const year = 2026;
- const daysInMonth = new Date(year, currentMonth + 1, 0).getDate();
- const firstDayOfWeek = (new Date(year, currentMonth, 1).getDay() + 6) % 7; // Monday=0
+ const daysInMonth = new Date(viewYear, currentMonth + 1, 0).getDate();
+ const firstDayOfWeek = (new Date(viewYear, currentMonth, 1).getDay() + 6) % 7; // Monday=0
 
  const calendarDays = useMemo(() => {
  const days: (number | null)[] = [];
@@ -709,7 +479,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  return days;
  }, [daysInMonth, firstDayOfWeek]);
 
- const getDateStr = (day: number) => `2026-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+ const getDateStr = (day: number) => `${viewYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
  const selectedDeadlines = useMemo(() => {
  if (!selectedDate) return [];
@@ -720,30 +490,31 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  const monthEventCounts = useMemo(() => {
  const counts: number[] = Array(12).fill(0);
  filteredDeadlines.forEach(d => {
- const m = parseInt(d.date.substring(5, 7)) - 1;
- counts[m]++;
+ if (d.date.startsWith(`${viewYear}-`)) counts[parseInt(d.date.substring(5, 7)) - 1]++;
  });
  return counts;
- }, [filteredDeadlines]);
+ }, [filteredDeadlines, viewYear]);
 
  // Events for the current month (left column in calendar view)
  const currentMonthDeadlines = useMemo(() => {
- return filteredDeadlines.filter(d => {
- const m = parseInt(d.date.substring(5, 7)) - 1;
- return m === currentMonth;
- });
- }, [filteredDeadlines, currentMonth]);
+ const prefix = `${viewYear}-${String(currentMonth + 1).padStart(2, '0')}-`;
+ const { upcoming, past } = splitByPast(filteredDeadlines.filter(d => d.date.startsWith(prefix)), todayStr);
+ return [...upcoming, ...past];
+ }, [filteredDeadlines, viewYear, currentMonth, todayStr]);
 
- // Group all events by month for list view
- const groupedByMonth = useMemo(() => {
- const groups: Record<number, TaxDeadline[]> = {};
- filteredDeadlines.forEach(d => {
- const m = parseInt(d.date.substring(5, 7)) - 1;
- if (!groups[m]) groups[m] = [];
- groups[m].push(d);
+ // Vista elenco: prima i mesi con date ancora utili, sotto quelle passate
+ const listSections = useMemo(() => {
+ const byMonth = (items: TaxDeadline[]) => {
+ const groups = new Map<string, TaxDeadline[]>();
+ items.forEach(d => {
+ const key = d.date.slice(0, 7);
+ groups.set(key, [...(groups.get(key) ?? []), d]);
  });
- return groups;
- }, [filteredDeadlines]);
+ return [...groups.entries()];
+ };
+ const { upcoming, past } = splitByPast(filteredDeadlines, todayStr);
+ return [{ past: false, months: byMonth(upcoming) }, { past: true, months: byMonth(past) }];
+ }, [filteredDeadlines, todayStr]);
 
  const toggleChecklist = (id: string) => {
  setCompletedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
@@ -755,9 +526,9 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  .join('');
  const html = `
  <html>
- <head><title>Checklist fiscale 2026</title></head>
+ <head><title>Checklist fiscale ${todayStr.slice(0, 4)}</title></head>
  <body style="font-family: Arial, sans-serif; padding: 24px;">
- <h1>Checklist fiscale personalizzata 2026</h1>
+ <h1>Checklist fiscale personalizzata ${todayStr.slice(0, 4)}</h1>
  <p>Profilo: ${checklistProfile}</p>
  <table style="border-collapse: collapse; width: 100%; font-size: 13px;">
  <thead><tr><th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Data</th><th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Attivita</th><th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Stato</th></tr></thead>
@@ -842,8 +613,8 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  {/* Header */}
  <Callout status="warning" icon={activeTab === 'fiscal' ? <Calendar size={32} /> : <Star size={32} />} className="p-5 sm:p-8">
  <div>
- <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{activeTab === 'fiscal' ? t('calendar.title') : t('calendar.holidaysTitle')}</ToolTitle>
- <p className="text-muted mt-1">{activeTab === 'fiscal' ? t('calendar.subtitle') : t('calendar.holidaysSubtitle')}</p>
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t(activeTab === 'fiscal' ? 'calendar.title' : 'calendar.holidaysTitle', { year: viewYear })}</ToolTitle>
+ <p className="text-muted mt-1">{activeTab === 'fiscal' ? t('calendar.subtitle') : t('calendar.holidaysSubtitle', { year: viewYear })}</p>
  </div>
 
  {/* Tab switcher — only show if no initialTab forced */}
@@ -981,6 +752,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  </div>
  )}
 
+ {hasProfileSplit && (
  <div className="flex gap-1">
  {(['tutti', 'vecchio', 'nuovo'] as const).map(profile => (
  <button
@@ -992,6 +764,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  </button>
  ))}
  </div>
+ )}
 
  <div className="grid sm:grid-cols-3 gap-2 text-xs">
  <div className="p-2 rounded-lg bg-surface-alt border border-edge">
@@ -1048,7 +821,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  </div>
 
  <div className="flex items-center gap-2">
- {activeTab === 'fiscal' && (
+ {activeTab === 'fiscal' && hasProfileSplit && (
  <div className="flex gap-1">
  {(['tutti', 'vecchio', 'nuovo'] as const).map(ft => (
  <button key={ft}
@@ -1086,10 +859,23 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  <>
  {/* Month navigation */}
  <div className="bg-surface rounded-2xl border border-edge p-4 shadow-sm">
+ <div className="flex gap-2 mb-3" role="group" aria-label={t('calendar.yearLabel')}>
+ {TAX_CALENDAR_YEARS.map(y => (
+ <button
+ key={y}
+ type="button"
+ onClick={() => { setViewYear(y); setSelectedDate(null); Analytics.trackCalendarEvent('filter', `year_${y}`); }}
+ aria-pressed={viewYear === y}
+ className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${viewYear === y ? 'bg-warning-strong-hover text-on-accent' : 'bg-surface text-subtle border border-edge'}`}
+ >
+ {y}
+ </button>
+ ))}
+ </div>
  <div className="flex items-center gap-3">
  <button
- onClick={() => { setCurrentMonth(m => Math.max(0, m - 1)); setSelectedDate(null); }}
- disabled={currentMonth === 0}
+ onClick={() => moveMonth(-1)}
+ disabled={!monthAt(-1)}
  className="p-2.5 rounded-xl bg-surface-raised hover:bg-warning-subtle disabled:opacity-30 transition-[color,background-color,opacity]"
  aria-label="Mese precedente"
  >
@@ -1097,7 +883,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  </button>
 
  <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 flex-grow">
- {MONTH_NAMES_IT.map((name, i) => (
+ {MONTH_NAMES.map((name, i) => (
  <button
  key={i}
  onClick={() => { setCurrentMonth(i); setSelectedDate(null); }}
@@ -1120,8 +906,8 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  </div>
 
  <button
- onClick={() => { setCurrentMonth(m => Math.min(11, m + 1)); setSelectedDate(null); }}
- disabled={currentMonth === 11}
+ onClick={() => moveMonth(1)}
+ disabled={!monthAt(1)}
  className="p-2.5 rounded-xl bg-surface-raised hover:bg-warning-subtle disabled:opacity-30 transition-[color,background-color,opacity]"
  aria-label="Mese successivo"
  >
@@ -1137,7 +923,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  <div className="bg-surface rounded-xl border border-edge p-3">
  <h3 className="text-sm font-bold text-body mb-3 flex items-center gap-2">
  <Calendar size={14} />
- {MONTH_NAMES_IT[currentMonth]} 2026
+ {MONTH_NAMES[currentMonth]} {viewYear}
  <span className="ml-auto text-xs font-normal text-muted">{currentMonthDeadlines.length} {currentMonthDeadlines.length === 1 ? 'evento' : 'eventi'}</span>
  </h3>
  <div className="space-y-2">
@@ -1178,7 +964,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  <div className="bg-surface rounded-xl border border-edge overflow-hidden">
  {/* Day names header */}
  <div className="grid grid-cols-7 bg-surface-alt border-b border-edge">
- {DAY_NAMES_IT.map(day => (
+ {DAY_NAMES.map(day => (
  <div key={day} className="py-2 text-center text-xs font-bold text-muted uppercase">
  {day}
  </div>
@@ -1279,14 +1065,15 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  {/* ══════════ LIST VIEW (all events grouped by month) ══════════ */}
  {viewMode === 'list' && (
  <div className="space-y-4">
- {(Object.entries(groupedByMonth) as [string, TaxDeadline[]][])
- .sort(([a], [b]) => Number(a) - Number(b))
- .map(([monthIdx, events]) => (
- <div key={monthIdx} className="bg-surface rounded-xl border border-edge overflow-hidden">
+ {listSections.map(section => section.months.length > 0 && (
+ <section key={section.past ? 'past' : 'upcoming'} className="space-y-4">
+ {section.past && <h2 className="text-lg font-bold font-display text-strong pt-4">{t('calendar.past')}</h2>}
+ {section.months.map(([month, events]) => (
+ <div key={month} className="bg-surface rounded-xl border border-edge overflow-hidden">
  <div className="bg-surface-alt px-4 py-2 border-b border-edge flex items-center justify-between">
  <h3 className="text-sm font-bold text-body flex items-center gap-2">
  <Calendar size={14} />
- {MONTH_NAMES_IT[Number(monthIdx)]} 2026
+ {MONTH_NAMES[Number(month.slice(5, 7)) - 1]} {month.slice(0, 4)}
  </h3>
  <span className="text-xs font-bold text-muted bg-surface-raised px-2 py-0.5 rounded-full">
  {events.length}
@@ -1296,6 +1083,8 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  {events.map(d => renderEventCard(d, false))}
  </div>
  </div>
+ ))}
+ </section>
  ))}
 
  {filteredDeadlines.length === 0 && (
@@ -1314,6 +1103,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  <AlertTriangle size={18} className="text-warning flex-shrink-0 mt-0.5" />
  <div className="text-xs text-warning">
  <strong>{t('calendar.disclaimer')}:</strong> {t('calendar.disclaimerText')}
+ {activeTab === 'fiscal' && <> {t('calendar.note2027')}</>}
  </div>
  </div>
  </div>

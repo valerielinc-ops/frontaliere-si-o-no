@@ -16,6 +16,7 @@
  * logic between the two modules.
  */
 
+import { cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
 import type { EmploymentType, JobPostingFacts } from './jobPostingSchema';
 import { hostFromUrl } from './hostFromUrl';
 
@@ -238,8 +239,8 @@ function buildPermitFaq(opts: BuildJobPostingFaqOptions): JobFaqPair {
   }
   if (locale === 'fr') {
     return {
-      q: `Ai-je besoin d'un permis de frontalier pour un poste dans le canton de ${cantonDisplay} ?`,
-      a: `Les citoyens UE/AELE résidant dans un État UE/AELE peuvent demander un permis G et travailler dans toute la Suisse : les zones frontalières ne s'appliquent plus à eux, et ils doivent rentrer au moins une fois par semaine. L'employeur suisse dépose la demande auprès de l'office des migrations du canton de ${cantonDisplay} après signature du contrat. Les délais varient selon le canton — confirmez les détails auprès de l'office des migrations du canton de ${cantonDisplay} ou avec les RH pendant la candidature.`,
+      q: `Ai-je besoin d'un permis de frontalier pour un poste ${cantonPlacePhrase(cantonDisplay, 'fr')} ?`,
+      a: `Les citoyens UE/AELE résidant dans un État UE/AELE peuvent demander un permis G et travailler dans toute la Suisse : les zones frontalières ne s'appliquent plus à eux, et ils doivent rentrer au moins une fois par semaine. L'employeur suisse dépose la demande auprès de l'office des migrations du ${frenchCantonNoun(cantonDisplay)} après signature du contrat. Les délais varient selon le canton — confirmez les détails auprès de l'office des migrations du ${frenchCantonNoun(cantonDisplay)} ou avec les RH pendant la candidature.`,
     };
   }
   return {

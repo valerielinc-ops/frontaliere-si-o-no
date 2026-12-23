@@ -12,7 +12,7 @@
  * #4593, sibling of the employer-profiles gap fixed by #4550's
  * EMPLOYER_PROFILES_RX in `employerLandingSections.mjs`).
  *
- * Why exact-route-set instead of a regex. Both slug shapes cram THREE
+ * Why exact-route-set instead of a regex for Ticino and the cantons. Both slug shapes cram THREE
  * meaningful parts into one hyphen-separated path segment
  * (`{areaWord}-{place}-{role}`), and both `place` (e.g. "san-gallo") and
  * `role` (e.g. "assistente-sociale") can themselves contain hyphens — the
@@ -20,9 +20,9 @@
  * lists. A naive `lavoro-{known-place}-[a-z-]+/` regex false-positives on
  * unrelated pages that happen to combine a real place name with other
  * words (e.g. the blog slug `/lavoro-lugano-mercato-annunci/` — "lugano"
- * is a real profession-city key, "mercato-annunci" isn't a role). Both
+ * is a real profession-city key, "mercato-annunci" isn't a role). Those
  * route lists are fully static (enumerated from PROFESSION_IDS x
- * cantons/cities x locales, no live job data) so an exact Set built once
+ * cantons x locales, no live job data) so an exact Set built once
  * at module load — same "precompile the Set, never rebuild per file"
  * discipline as `searchConsoleCompat.ts`'s self-maps — is both precise and
  * cheap. Source: `data/profession-landing-routes.json`, regenerated via
@@ -32,9 +32,9 @@
  * generated snapshot because it is owned by the separate legacy emitter.
  */
 import routes from '../../data/profession-landing-routes.json' with { type: 'json' };
+import { matchProfessionCityShape } from './professionCityShape.mjs';
 
 const CANTON_ROUTE_SET = new Set(routes.professionCantonRoutes);
-const CITY_ROUTE_SET = new Set(routes.professionCityRoutes);
 const LEGACY_ROUTE_SET = new Set(routes.professionLegacyRoutes);
 
 /**
@@ -46,6 +46,7 @@ const LEGACY_ROUTE_SET = new Set(routes.professionLegacyRoutes);
 export function classifyProfessionLandingFeature(normalizedPath) {
   if (LEGACY_ROUTE_SET.has(normalizedPath)) return 'profession-legacy';
   if (CANTON_ROUTE_SET.has(normalizedPath)) return 'profession-canton';
-  if (CITY_ROUTE_SET.has(normalizedPath)) return 'profession-city';
+  // Every municipality: no list, the role slug at the end decides.
+  if (normalizedPath.endsWith('/') && matchProfessionCityShape(normalizedPath)) return 'profession-city';
   return null;
 }

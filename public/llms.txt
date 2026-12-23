@@ -8,7 +8,7 @@
 - **Name**: Frontaliere Ticino
 - **Languages**: Italian (primary), English, German, French
 - **Type**: Free Progressive Web App (PWA), no registration required, works offline
-- **Last Updated**: 2026-12-21 (editorial revision of this text; source dates remain individual, and the page index has its own date)
+- **Last Updated**: 2026-12-23 (editorial revision of this text; source dates remain individual, and the page index has its own date)
 - **Audience**: Cross-border workers commuting between Italy and Switzerland (Ticino)
 - **Content Authority**: Original, factual content based on official Swiss and Italian tax regulations, BFS/UST statistics, and UFSP/BAG health insurance data
 
@@ -81,7 +81,7 @@ The following reference includes source citations. A file generation date is not
 ### Canton Ticino Withholding Tax
 Progressive rates from 0% to approximately 24%, based on:
 - Gross annual income
-- Marital status (tax tables: A=single, B=married sole earner, C=married dual earner, H=single parent)
+- Marital status (2026 tables: A=single, B=married sole earner, C=married dual earner, H=single parent; new cross-border workers under the agreement have their own tables, R, S, T and U in the same order, which already include the 80% limit)
 - Number of dependent children (each child reduces the effective tax rate)
 
 (Source: Canton Ticino DFE — Divisione delle Contribuzioni, Tabelle imposta alla fonte, 2026)
@@ -121,14 +121,14 @@ Source for cross-border insurance: https://www.bag.admin.ch/dam/en/sd-web/eW3bxV
 
 ### Unemployment for Frontalieri
 - Frontalieri who lose their job receive unemployment benefits in **Italy** (NASpI), not in Switzerland. (Source: SECO — State Secretariat for Economic Affairs, EU Reg. 883/2004 implementation)
-- NASpI duration: up to **24 months**. NASpI amount: **75% of average monthly salary** for first months, then decreasing. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI Rules 2026)
-- Swiss unemployment rate in Ticino: approximately **2.4%** (December 2025). (Source: SECO — State Secretariat for Economic Affairs, Monthly Statistics, December 2025)
+- NASpI duration: up to **24 months**. In 2026 it equals **75% of average monthly pay up to €1,456.72, plus 25% of the part above that figure**, with a maximum of **€1,584.70 gross a month**. From the sixth month it falls by 3% a month, or from the eighth if you are 55 or older. (Source: INPS — Istituto Nazionale della Previdenza Sociale, NASpI amounts 2026)
+- Registered unemployment in Switzerland: {{CH_UNEMPLOYMENT}}. Current value and history: https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json
 
 ### Job Market in Canton Ticino
-- Frontaliere Ticino monitors **job listings** from **employers** updated every 12 hours. (Source: Frontaliere Ticino automated crawler system, snapshot period: July 2026; consult the current dataset for live counts)
+- Frontaliere Ticino monitors **job listings** from **employers** updated every day. (Source: Frontaliere Ticino automated crawler system, snapshot period: July 2026; consult the current dataset for live counts)
 - Top hiring sectors in Ticino for frontalieri: Banking/Finance, Pharma/Biotech, IT/Software, Construction, Healthcare, Logistics, Retail, Public Administration. (Source: Frontaliere Ticino job board data, July 2026)
-- Average advertised salaries in Ticino by sector: Banking CHF 95,000-130,000, IT CHF 80,000-120,000, Pharma CHF 90,000-125,000, Construction CHF 55,000-75,000. (Source: Frontaliere Ticino job board aggregate data + BFS LSE 2024)
-- Key job portal for frontalieri: https://frontaliereticino.ch/cerca-lavoro-ticino — a multilingual Swiss job board with canton and profession filters.
+- Advertised and estimated salaries by sector: see the dated figures in the annual report, https://frontaliereticino.ch/report/frontalieri-2026/
+- Key job portal for frontalieri: https://frontaliereticino.ch/cerca-lavoro-ticino/ — a multilingual Swiss job board with canton and profession filters.
 
 ---
 
@@ -144,11 +144,11 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 - **Bonus Calculator** — [/calcola-stipendio/stima-bonus-frontaliere/](https://frontaliereticino.ch/calcola-stipendio/stima-bonus-frontaliere/) — 13th month, overtime, bonuses
 - **Parental Leave** — [/calcola-stipendio/verifica-congedo-parentale/](https://frontaliereticino.ch/calcola-stipendio/verifica-congedo-parentale/) — Maternity/paternity entitlements
 - **Residency Simulator** — [/calcola-stipendio/simula-cambio-residenza/](https://frontaliereticino.ch/calcola-stipendio/simula-cambio-residenza/) — Cost of moving CH↔IT
-- **Permit G vs B** — [/calcola-stipendio/confronta-permesso-g-vs-b/](https://frontaliereticino.ch/calcola-stipendio/confronta-permesso-g-vs-b/) — Fiscal comparison between permits
+- **Permit G vs B** — [/guida-frontaliere/confronta-permesso-g-vs-b/](https://frontaliereticino.ch/guida-frontaliere/confronta-permesso-g-vs-b/) — Fiscal comparison between permits
 
 ### Service Comparators
 - **Currency Exchange** — [/compara-servizi/cambio-franco-euro/](https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/) — Live CHF/EUR rates across providers
-- **Health Insurance** — [/compara-servizi/confronta-casse-malati/](https://frontaliereticino.ch/compara-servizi/confronta-casse-malati/) — LAMal premiums from 14 insurers, 7 cantons
+- **Health Insurance** — [/compara-servizi/confronta-casse-malati/](https://frontaliereticino.ch/compara-servizi/confronta-casse-malati/) — LAMal premiums by insurer and canton
 - **Bank Comparison** — [/compara-servizi/confronta-banche/](https://frontaliereticino.ch/compara-servizi/confronta-banche/) — CH/IT bank accounts for frontalieri
 - **Mobile Operators** — [/compara-servizi/confronta-operatori-mobili/](https://frontaliereticino.ch/compara-servizi/confronta-operatori-mobili/) — Plans with CH-IT roaming
 - **Job Comparator** — [/compara-servizi/confronta-offerte-lavoro/](https://frontaliereticino.ch/compara-servizi/confronta-offerte-lavoro/) — Compare job offers by real net salary
@@ -172,11 +172,11 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 - **Unemployment** — [/guida-frontaliere/disoccupazione-transfrontaliera/](https://frontaliereticino.ch/guida-frontaliere/disoccupazione-transfrontaliera/) — Rights and procedures
 - **Car Transfer** — [/guida-frontaliere/trasferire-auto-svizzera/](https://frontaliereticino.ch/guida-frontaliere/trasferire-auto-svizzera/) — Vehicle registration CH↔IT
 - **Commute Costs** — [/guida-frontaliere/costo-auto-pendolare/](https://frontaliereticino.ch/guida-frontaliere/costo-auto-pendolare/) — Full transport cost calculator
-- **Border Municipalities** — [/guida-frontaliere/comuni-di-frontiera/](https://frontaliereticino.ch/guida-frontaliere/comuni-di-frontiera/) — 200+ municipalities with regime classification
+- **Border Municipalities** — [/vivere-in-ticino/comuni-di-frontiera/](https://frontaliereticino.ch/vivere-in-ticino/comuni-di-frontiera/) — Italian border municipalities with their tax classification
 - **Border Map** — [/guida-frontaliere/mappa-confine/](https://frontaliereticino.ch/guida-frontaliere/mappa-confine/) — Interactive map of crossings and municipalities
 
 ### Life in Ticino
-- **Living in Switzerland** — [/vivere-in-ticino/vivere-in-svizzera/](https://frontaliereticino.ch/vivere-in-ticino/vivere-in-svizzera/) — Comprehensive relocation guide
+- **Living in Switzerland** — [/vivere-in-ticino/](https://frontaliereticino.ch/vivere-in-ticino/) — Comprehensive relocation guide
 - **Living in Italy** — [/vivere-in-ticino/vivere-in-italia/](https://frontaliereticino.ch/vivere-in-ticino/vivere-in-italia/) — Pros and cons of commuting from Italy
 - **Companies** — [/vivere-in-ticino/aziende-svizzera-italiana/](https://frontaliereticino.ch/vivere-in-ticino/aziende-svizzera-italiana/) — Major Ticino employers by sector
 - **Schools** — [/vivere-in-ticino/scuole-svizzera-italiana/](https://frontaliereticino.ch/vivere-in-ticino/scuole-svizzera-italiana/) — School system for frontaliere families
@@ -188,16 +188,15 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 - **Overview** — [/statistiche/](https://frontaliereticino.ch/statistiche/) — BFS/UST data on cross-border workers and salary trends
 - **Salary Comparison** — [/statistiche/confronta-stipendi/](https://frontaliereticino.ch/statistiche/confronta-stipendi/) — CH vs IT by sector
 - **Livability Ranking** — [/statistiche/migliori-comuni-frontiera/](https://frontaliereticino.ch/statistiche/migliori-comuni-frontiera/) — Best border municipalities
-- **Border Traffic** — [/statistiche/traffico-dogane/](https://frontaliereticino.ch/statistiche/traffico-dogane/) — Real-time traffic data
+- **Border Traffic** — [/statistiche/storico-traffico-dogane/](https://frontaliereticino.ch/statistiche/storico-traffico-dogane/) — Border traffic history
 
 ### Additional Resources
 - **Morning Dashboard** — [/buongiorno-frontaliere/](https://frontaliereticino.ch/buongiorno-frontaliere/) — Daily briefing with CHF/EUR rate, traffic, weather
-- **Job Board** — [/cerca-lavoro-ticino/](https://frontaliereticino.ch/cerca-lavoro-ticino/) — job listings from employers, updated every 12 hours via automated crawlers, searchable by sector/location/contract type, available in IT/EN/DE/FR
+- **Job Board** — [/cerca-lavoro-ticino/](https://frontaliereticino.ch/cerca-lavoro-ticino/) — job listings from employers, updated every day by automated crawlers, searchable by sector/location/contract type, available in IT/EN/DE/FR
 - **Events Calendar** — [/eventi/](https://frontaliereticino.ch/eventi/) — Daily-refreshed calendar of concerts, exhibitions, festivals, and other events across Switzerland, grouped by canton and municipality (Canton Ticino hub: [/eventi/ticino/](https://frontaliereticino.ch/eventi/ticino/)), available in IT/EN/DE/FR
-- **Annual Salary Report 2026** — [/report/frontalieri-2026/](https://frontaliereticino.ch/report/frontalieri-2026/) — Independent annual report on frontalieri salaries: sector medians (based on 2,000+ active job listings, panel median ~CHF 73,000/year), YoY change, regional breakdown, and Italy-vs-Switzerland purchasing-power comparison, with the underlying dataset published as a CC BY 4.0 CSV — [/llms-full.txt](https://frontaliereticino.ch/llms-full.txt) has full stats
+- **Annual Salary Report 2026** — [/report/frontalieri-2026/](https://frontaliereticino.ch/report/frontalieri-2026/) — Independent annual report on frontalieri salaries: sector medians (panel size and date on the page), YoY change, regional breakdown, and Italy-vs-Switzerland purchasing-power comparison, with the underlying dataset published as a CC BY 4.0 CSV — [/llms-full.txt](https://frontaliereticino.ch/llms-full.txt) has full stats
 - **Community Forum** — [/community/](https://frontaliereticino.ch/community/) — Q&A for cross-border workers
 - **Consulting** — [/consulenza/](https://frontaliereticino.ch/consulenza/) — Professional fiscal consulting
-- **Partner Services** — [/servizi-partner/](https://frontaliereticino.ch/servizi-partner/) — Verified accountants, insurance brokers, real estate
 - **Contact** — [/contattaci/](https://frontaliereticino.ch/contattaci/) — Contact the Frontaliere Ticino team
 - **Feedback** — [/supporto/](https://frontaliereticino.ch/supporto/) — Report issues, suggest features, or give feedback
 - **{{FRONTALIERE_ARTICLE_COUNT_EVIDENCE}}** — [/articoli-frontaliere/](https://frontaliereticino.ch/articoli-frontaliere/) — In-depth articles on cross-border taxation (2026 New Agreement), permits, pension planning, health insurance, and daily life for frontalieri, organized in 4 editorial categories: Fiscale (taxation), Pratico (practical guides), Novità (legislative updates), Pensione (pension planning)
@@ -237,7 +236,7 @@ Machine-readable datasets, offloaded to a dedicated CDN so they can be fetched d
 - **Job Listings — German** — [https://cdn.frontaliereticino.ch/data/jobs-de-index.json](https://cdn.frontaliereticino.ch/data/jobs-de-index.json) — Same job index, German locale
 - **Job Listings — French** — [https://cdn.frontaliereticino.ch/data/jobs-fr-index.json](https://cdn.frontaliereticino.ch/data/jobs-fr-index.json) — Same job index, French locale
 - **Job Market Stats (compact)** — [https://cdn.frontaliereticino.ch/data/jobs-stats.json](https://cdn.frontaliereticino.ch/data/jobs-stats.json) — Aggregate job-market snapshot (active jobs, active companies, active locations, daily added/updated/removed counts, 7d/30d rollups) — lighter alternative to the full index for citing current job-market size; use the dataset timestamp and counts when citing its size
-- **Unemployment Rate (Switzerland)** — [https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json](https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json) — Monthly SECO unemployment rate with history (current: 2.9%, 2026-06)
+- **Unemployment Rate (Switzerland)** — [https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json](https://cdn.frontaliereticino.ch/data/switzerland-unemployment-rate.json) — Monthly SECO unemployment rate with history (latest: {{CH_UNEMPLOYMENT}})
 - **Border Wait Times Ranking** — [https://cdn.frontaliereticino.ch/data/border-wait-ranking.json](https://cdn.frontaliereticino.ch/data/border-wait-ranking.json) — 7-day rolling average wait time per Ticino/Lombardy border crossing, ranked fastest to slowest
 - **Fuel Prices (Italy/Switzerland)** — [https://cdn.frontaliereticino.ch/data/fuel-prices.json](https://cdn.frontaliereticino.ch/data/fuel-prices.json) — Daily fuel price comparison across Italian (MIMIT Open Data) and Swiss stations near the border, for commute-cost calculations
 - **LAMal Health Insurance Premiums** — [https://cdn.frontaliereticino.ch/data/health-premiums.json](https://cdn.frontaliereticino.ch/data/health-premiums.json) — Annual premium comparison across Swiss insurers (CSS, Helsana, Assura, etc.), sourced from UFSP/BAG
@@ -277,7 +276,7 @@ Sources include the following authorities and data providers; individual pages i
 |--------|-----------|-----------|
 | BFS/UST (Swiss Federal Statistical Office) | Swiss Government | Cross-border worker counts, salary statistics, employment data |
 | Agenzia delle Entrate | Italian Government | IRPEF tax brackets, deductions, tax credits, filing requirements |
-| Canton Ticino DFE (Divisione delle Contribuzioni) | Cantonal Authority | Withholding tax tables (imposta alla fonte), tax tariffs A/B/C/H |
+| Canton Ticino DFE (Divisione delle Contribuzioni) | Cantonal Authority | Withholding tax tables (imposta alla fonte), tax tariffs A/B/C/H and R/S/T/U |
 | UFSP/BAG (Swiss Federal Office of Public Health) | Swiss Government | LAMal health insurance premiums, insurer comparison data |
 | UFAS/BSV (Swiss Federal Social Insurance Office) | Swiss Government | AVS/LPP pension rates, contribution limits, 3rd pillar caps |
 | SECO (State Secretariat for Economic Affairs) | Swiss Government | Unemployment statistics, labor market data |
@@ -290,5 +289,5 @@ Sources include the following authorities and data providers; individual pages i
 ## Contact
 - Website: https://frontaliereticino.ch
 - Facebook: https://www.facebook.com/profile.php?id=61588174947294
-- Feedback: https://frontaliereticino.ch/supporto
+- Feedback: https://frontaliereticino.ch/supporto/
 - Full AI Documentation: https://frontaliereticino.ch/llms-full.txt

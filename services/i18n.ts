@@ -725,7 +725,7 @@ export function useLocale(): [Locale, (l: Locale) => void] {
  return [locale, setLocale];
 }
 
-import { frenchCantonOfPhrase, getCantonLabel, type CantonLocale } from './cantonList';
+import { cantonPlacePhrase, frenchCantonOfPhrase, getCantonLabel, type CantonLocale } from './cantonList';
 // Il sentinel viveva anche qui come letterale: stessa stringa, due
 // definizioni. Ora che `services/jobBoardSlugs.ts` e' un modulo foglia
 // (niente dipendenze SPA, quindi importabile da qui senza ciclo) c'e' una
@@ -746,7 +746,7 @@ const AGGREGATE_CANTON_PREP: Record<Locale, string> = {
 // grammatically correct (just less idiomatic than these hand-tuned forms).
 const CANTON_PREP_OVERRIDES: Record<string, Partial<Record<Locale, string>>> = {
  TI: { it: 'in Ticino', en: 'in Ticino', de: 'im Tessin', fr: 'au Tessin' },
- GR: { it: 'in Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'aux Grisons' },
+ GR: { it: 'nei Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'aux Grisons' },
  VS: { it: 'in Vallese', en: 'in Valais', de: 'im Wallis', fr: 'en Valais' },
 };
 
@@ -756,7 +756,7 @@ function defaultCantonPrep(label: string, locale: Locale): string {
  case 'fr': return frenchCantonOfPhrase(label);
  case 'en': return `in ${label}`;
  case 'it':
- default: return `in ${label}`;
+ default: return cantonPlacePhrase(label, 'it');
  }
 }
 

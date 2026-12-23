@@ -6,6 +6,7 @@ import {
   loadSectorProseData,
   type SectorCountableJob,
 } from '../build-plugins/jobSectorLanding';
+import { sectorHubEvidence } from '../build-plugins/shared/sectorHubEvidence';
 import type { JobBoardLocale } from '../build-plugins/jobBoardSeo';
 
 const ROOT = resolve(__dirname, '..');
@@ -32,10 +33,11 @@ describe('sector category landings — results-first ordering', () => {
   const sectorProseData = loadSectorProseData(ROOT);
 
   it.each(LOCALES)('%s renders three jobs before the collapsed category context', (locale) => {
+    const matchingJobs = [1, 2, 3, 4].map(makeJob);
     const html = buildSectorLandingHtml({
       sector: 'infermieri',
       locale,
-      matchingJobs: [1, 2, 3, 4].map(makeJob),
+      matchingJobs,
       count: 4,
       year: 2026,
       dateStamp: '2026-09-01',
@@ -53,6 +55,6 @@ describe('sector category landings — results-first ordering', () => {
     expect(third).toBeGreaterThan(first);
     expect(context).toBeGreaterThan(third);
     expect(fourth).toBeGreaterThan(context);
-    expect(body).toContain(buildSectorHubSeo(locale, 'infermieri', 4, 2026).intro);
+    expect(body).toContain(buildSectorHubSeo(locale, 'infermieri', 4, 2026, sectorHubEvidence(matchingJobs)).intro);
   });
 });

@@ -59,8 +59,11 @@ fi
 if ! command -v rclone >/dev/null 2>&1; then
   # Same install as upload-cdn-file.sh: unzip exit 1 is a warning (#7503), the
   # working binary on disk is the contract.
+  # Version and hash as in scripts/ci/install-pinned-rclone.sh, repeated because
+  # sparse checkouts have this file alone (tests/ci/publish-ui-release.test.ts).
   if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
-       https://downloads.rclone.org/rclone-current-linux-amd64.zip -o "$rtmp/rclone.zip"; then
+       https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip -o "$rtmp/rclone.zip" \
+     && echo "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  $rtmp/rclone.zip" | sha256sum -c - >/dev/null; then
     unzip -q -o -j "$rtmp/rclone.zip" '*/rclone' -d "$rtmp/rclone-bin" || true
     if [ -s "$rtmp/rclone-bin/rclone" ] && chmod +x "$rtmp/rclone-bin/rclone" \
        && timeout -k 5 30 "$rtmp/rclone-bin/rclone" version >/dev/null 2>&1; then

@@ -2,29 +2,19 @@
  * Profession × city landings — internal-links injector.
  *
  * {@link professionCityLandings} emits `/lavoro-{city}-{role}/` (+ /en/jobs-,
- * /de/arbeit-, /fr/travail-) but — unlike its sibling family
- * {@link professionCantonLandings}, which already has
- * {@link professionCantonLandingsLinksPlugin} — nothing on a crawlable page
- * links INTO these city pages, so 208 URLs (62.65%) ship beyond
- * `audit:max-bfs-depth`'s MAX_DEPTH=4 (epic #4301/#4488).
+ * /de/arbeit-, /fr/travail-); without real links into them the pages ship past
+ * `audit:max-bfs-depth`'s MAX_DEPTH=4 (epic #4301/#4488). This plugin links
+ * them from pages that already exist, after every producer has flushed:
  *
- * This plugin closes that orphan tier the same way
- * {@link professionCantonLandingsLinksPlugin} closed the profession-canton
- * tier (CLAUDE.md regola #5 — real internal `<a href>` links from a hub
- * reachable from `/`, never by relaxing the gate): after the city emitter AND
- * staticPagesPlugin flush, it injects one "Lavoro per città e professione"
- * block into each locale's HTML sitemap page:
+ *   1. each city hub `/cerca-lavoro-{canton}/{city}/` → up to 12 professions of
+ *      that city, by openings;
+ *   2. each full canton page of a profession (and each Ticino landing) → up to
+ *      12 municipalities of the canton with that profession's page;
+ *   3. the HTML sitemap page of each locale (in the main navigation) → the hubs
+ *      of the municipalities that have a page, plus a direct link to every pair
+ *      its hub does not link.
  *
- *   it → /mappa-del-sito/      (in the main nav → depth 1 from `/`)
- *   en → /en/site-map/         (in the /en/ nav  → depth 2 from `/`)
- *   de → /de/seitenplan/       (in the /de/ nav  → depth 2 from `/`)
- *   fr → /fr/plan-du-site/     (in the /fr/ nav  → depth 2 from `/`)
- *
- * Idempotent via the `data-profession-cities-links` marker, distinct from
- * {@link professionCantonLandingsLinksPlugin}'s and
- * {@link employerProfilePagesLinksPlugin}'s own markers on the same page —
- * see `build-plugins/shared/injectAfterMain.ts` for why independent
- * injectors can safely stack on one file.
+ * Idempotent through one marker per block, see `shared/injectAfterMain.ts`.
  */
 
 import fs from 'node:fs';
@@ -32,38 +22,71 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import {
   PROFESSION_LOCALES,
-  professionRoleKeyword,
-  type ProfessionLocale,
+  buildProfessionLandingPath,
+  type AnyProfessionId,
   type ProfessionId,
+  type ProfessionLocale,
 } from './professionLandingsData';
 import {
+  PROFESSION_CITY_BASELINE_IDS,
   buildProfessionCityPath,
   parseProfessionCityPath,
   getProfessionCityDef,
+  getProfessionCityPages,
+  type ProfessionCityPageRef,
 } from './professionCityData';
-import { staticPagesFlushed, professionCitiesFlushed } from './shared/buildSignals';
-import { injectBlockAfterMain } from './shared/injectAfterMain';
+import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
+import { professionCityHubPath } from './professionCityLandings';
+import { fitPlacePrepositions, professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
+import {
+  staticPagesFlushed,
+  professionCitiesFlushed,
+  professionCantonsFlushed,
+  professionLandingsFlushed,
+  shouldAwaitProfessionLandingsFlushed,
+  jobsSeoPagesFlushed,
+  shouldAwaitJobsSeoPagesFlushed,
+} from './shared/buildSignals';
+import { injectBlockAfterMain, injectBlockBeforeMainClose } from './shared/injectAfterMain';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { SITE_MAP_PAGE_DIR as SITEMAP_PAGE_DIR } from './shared/siteMapPageDir';
 
 const MARKER = 'data-profession-cities-links';
+const HUB_MARKER = 'data-profession-city-hub-links';
+const TOWNS_MARKER = 'data-profession-city-towns';
+/** Professions on a city hub, municipalities on a canton page. */
+export const MAX_BLOCK_LINKS = 12;
 
-const BLOCK_COPY: Record<ProfessionLocale, { heading: string; intro: string }> = {
+const BLOCK_COPY: Record<ProfessionLocale, {
+  heading: string;
+  intro: string;
+  hubHeading: (city: string) => string;
+  /** `role` capitalised, `sentenceRole` as written inside a sentence. */
+  townsHeading: (role: string, sentenceRole: string) => string;
+}> = {
   it: {
     heading: 'Lavoro per città e professione',
-    intro: 'Offerte attive e stipendio mediano per professione nelle principali città svizzere.',
+    intro: 'Offerte attive per professione nei comuni svizzeri: la pagina di ogni comune elenca i mestieri con offerte.',
+    hubHeading: (c) => `Lavoro per professione a ${c}`,
+    townsHeading: (r) => `${r}: offerte per città`,
   },
   en: {
     heading: 'Jobs by city and profession',
-    intro: 'Active openings and median salary by profession in major Swiss cities.',
+    intro: 'Active openings by profession in Swiss towns: each town page lists the professions that have openings.',
+    hubHeading: (c) => `Jobs by profession in ${c}`,
+    townsHeading: (r) => `${r} jobs by town`,
   },
   de: {
     heading: 'Stellen nach Stadt und Beruf',
-    intro: 'Aktive Stellen und Medianlohn nach Beruf in den wichtigsten Schweizer Städten.',
+    intro: 'Aktive Stellen nach Beruf in Schweizer Gemeinden: Die Seite jeder Gemeinde nennt die Berufe mit offenen Stellen.',
+    hubHeading: (c) => `Stellen nach Beruf in ${c}`,
+    townsHeading: (r) => `${r}-Stellen nach Ort`,
   },
   fr: {
     heading: 'Emplois par ville et profession',
-    intro: 'Offres actives et salaire médian par métier dans les principales villes suisses.',
+    intro: 'Offres actives par métier dans les communes suisses : la page de chaque commune indique les métiers qui recrutent.',
+    hubHeading: (c) => `Emplois par profession à ${c}`,
+    townsHeading: (_r, s) => `Emploi ${s} par ville`,
   },
 };
 
@@ -73,12 +96,6 @@ function esc(s: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-/** Title-cased role keyword (mirror of professionCityLandings' internal label builder). */
-function professionLabel(locale: ProfessionLocale, id: ProfessionId): string {
-  const role = professionRoleKeyword(locale, id).replace(/-/g, ' ');
-  return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
 interface LinkItem {
@@ -114,8 +131,9 @@ export function buildCityLinkItems(
     const parsed = parseProfessionCityPath(path);
     if (!parsed) continue;
     const { locale, cityKey, id } = parsed;
-    const city = getProfessionCityDef(cityKey)?.display ?? cityKey;
-    const role = professionLabel(locale, id);
+    // Same names the linked page shows.
+    const city = professionCityName(locale, cityKey, getProfessionCityDef(cityKey)?.display ?? cityKey);
+    const role = professionCityRoleName(locale, id);
     byLocale[locale].push({
       href: buildProfessionCityPath(locale, cityKey, id),
       label: `${role} · ${city}`,
@@ -125,6 +143,55 @@ export function buildCityLinkItems(
     byLocale[loc].sort((a, b) => a.label.localeCompare(b.label));
   }
   return byLocale;
+}
+
+interface CountedLink extends LinkItem {
+  readonly count: number;
+}
+
+const byCountThenLabel = (a: CountedLink, b: CountedLink): number => b.count - a.count || a.label.localeCompare(b.label);
+
+/** Links of one locale towards the pages of the build, grouped as they are injected. */
+export function planCityLinks(locale: ProfessionLocale, pages: readonly ProfessionCityPageRef[]): {
+  /** Per municipality: all its professions with a page, most openings first. */
+  byCity: Map<string, CountedLink[]>;
+  /** Per canton and profession: its municipalities with a page, most openings first. */
+  byCantonProfession: Map<string, CountedLink[]>;
+} {
+  const byCity = new Map<string, CountedLink[]>();
+  const byCantonProfession = new Map<string, CountedLink[]>();
+  const push = (map: Map<string, CountedLink[]>, key: string, link: CountedLink): void => {
+    const list = map.get(key);
+    if (list) list.push(link);
+    else map.set(key, [link]);
+  };
+  for (const { cityKey, id, count } of pages) {
+    const def = getProfessionCityDef(cityKey);
+    const href = buildProfessionCityPath(locale, cityKey, id);
+    // A canton-owned address is the canton page, not this pair's.
+    if (!def || isProfessionCantonPath(href)) continue;
+    push(byCity, cityKey, { href, label: professionCityRoleName(locale, id), count });
+    push(byCantonProfession, `${def.cantonUrlKey} ${id}`, { href, label: professionCityName(locale, cityKey, def.display), count });
+  }
+  for (const list of [...byCity.values(), ...byCantonProfession.values()]) list.sort(byCountThenLabel);
+  return { byCity, byCantonProfession };
+}
+
+/** A heading and a comma-separated run of links: little markup per name. */
+function renderCompactBlock(marker: string, heading: string, links: readonly CountedLink[]): string {
+  return `<aside ${marker}><h2 class="s-h2">${esc(heading)}</h2><p>${links
+    .map((l) => `<a href="${esc(l.href)}">${esc(l.label)} (${l.count})</a>`)
+    .join(', ')}</p></aside>`;
+}
+
+/** Inject `block` at the end of the main content of an emitted page; false when the file is absent. */
+function patchPage(distDir: string, urlPath: string, block: string, marker: string, failures: string[]): boolean {
+  const file = np.join(distDir, urlPath.replace(/^\/+/, ''), 'index.html');
+  if (!fs.existsSync(file)) return false;
+  const { html, outcome } = injectBlockBeforeMainClose(fs.readFileSync(file, 'utf-8'), block, marker);
+  if (outcome === 'no-anchor') failures.push(` - [no-anchor] ${np.relative(distDir, file)}`);
+  if (outcome === 'inserted') fs.writeFileSync(file, html, 'utf-8');
+  return outcome !== 'no-anchor';
 }
 
 export function professionCityLinksPlugin(rootDir: string): Plugin {
@@ -138,13 +205,14 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
       const distDir = np.resolve(rootDir, 'dist');
       if (!fs.existsSync(distDir)) return;
 
-      // Wait for the city emitter (gives us emitted paths) AND
-      // staticPagesPlugin (writes the sitemap pages we patch) so both
-      // producers have flushed to disk before we read+patch — mirrors
-      // professionCantonLandingsLinksPlugin's race fix.
-      const [emittedPaths] = await Promise.all([
+      // Wait for the city emitter and for every producer of the pages patched
+      // here: sitemap pages, city hubs, canton and Ticino profession pages.
+      const [emittedPaths, cantonPaths, tiPaths] = await Promise.all([
         professionCitiesFlushed,
+        professionCantonsFlushed,
+        shouldAwaitProfessionLandingsFlushed() ? professionLandingsFlushed : Promise.resolve([] as readonly string[]),
         staticPagesFlushed,
+        shouldAwaitJobsSeoPagesFlushed() ? jobsSeoPagesFlushed : Promise.resolve(),
       ]);
 
       if (emittedPaths.length === 0) {
@@ -152,16 +220,53 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
         return;
       }
 
-      const byLocale = buildCityLinkItems(emittedPaths);
-
+      const pages = getProfessionCityPages();
+      // Full pages only: a bridge never gets (nor gives) links.
+      const fullPages = new Set([...cantonPaths, ...tiPaths]);
       const failures: string[] = [];
       let injected = 0;
+      let hubs = 0;
+      let towns = 0;
       for (const locale of PROFESSION_LOCALES) {
         // Per-locale shard build (BUILD_LOCALE): skip locales this shard did
         // not emit — their sitemap pages are absent and would hard-fail as
         // missing-file. No-op in the default all-locale build.
         if (!shouldEmitLocale(locale)) continue;
-        const items = byLocale[locale];
+        const copy = BLOCK_COPY[locale];
+        const { byCity, byCantonProfession } = planCityLinks(locale, pages);
+
+        const hubLinks: LinkItem[] = [];
+        const direct: string[] = [];
+        for (const [cityKey, links] of byCity) {
+          const def = getProfessionCityDef(cityKey)!;
+          const city = professionCityName(locale, cityKey, def.display);
+          const hubPath = professionCityHubPath(locale, def);
+          const top = links.slice(0, MAX_BLOCK_LINKS);
+          if (patchPage(distDir, hubPath, renderCompactBlock(HUB_MARKER, fitPlacePrepositions(locale, copy.hubHeading(city), city), top), HUB_MARKER, failures)) {
+            hubs++;
+            hubLinks.push({ href: hubPath, label: city });
+            direct.push(...links.slice(MAX_BLOCK_LINKS).map((l) => l.href));
+          } else {
+            direct.push(...links.map((l) => l.href));
+          }
+        }
+
+        for (const [key, links] of byCantonProfession) {
+          const [canton, id] = key.split(' ') as [string, AnyProfessionId];
+          // Ticino has its own landings, for the 24 first professions only.
+          const target = canton !== 'TI'
+            ? buildProfessionCantonPath(locale, canton, id)
+            : PROFESSION_CITY_BASELINE_IDS.includes(id) ? buildProfessionLandingPath(locale, id as ProfessionId) : undefined;
+          if (!target || !fullPages.has(target)) continue;
+          const heading = copy.townsHeading(professionCityRoleName(locale, id), professionCityRoleInSentence(locale, id));
+          const block = renderCompactBlock(TOWNS_MARKER, heading, links.slice(0, MAX_BLOCK_LINKS));
+          if (patchPage(distDir, target, block, TOWNS_MARKER, failures)) towns++;
+        }
+
+        const items = [
+          ...hubLinks.sort((a, b) => a.label.localeCompare(b.label)),
+          ...buildCityLinkItems(direct)[locale],
+        ];
         if (items.length === 0) continue; // nothing emitted for this locale
         const indexPath = np.join(distDir, SITEMAP_PAGE_DIR[locale], 'index.html');
         if (!fs.existsSync(indexPath)) {
@@ -181,10 +286,10 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
       }
 
       console.log(
-        `\x1b[36m[profession-city-landings-links]\x1b[0m Injected per-city links into ${injected} locale sitemap page(s).`,
+        `\x1b[36m[profession-city-landings-links]\x1b[0m Injected links into ${injected} locale sitemap page(s), ${hubs} city hub(s) and ${towns} canton profession page(s).`,
       );
 
-      // Hard-fail on any miss: an un-patched sitemap page re-opens the
+      // Hard-fail on any miss: an un-patched page re-opens the
       // sitemap-profession-cities.xml orphan tier audit:max-bfs-depth hard-fails on.
       if (failures.length > 0) {
         throw new Error(

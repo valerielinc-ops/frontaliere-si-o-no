@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { removePreviousSlugRoutes } from './slug-history-journal.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import { isUnknownEmployer } from './unknown-employer.mjs';
 
 import {
   dropForeignOwnedVacancies,
@@ -187,6 +188,155 @@ function historicalRoutesMissingFromRemote(payload, remotePayload) {
     }
   }
   return [...candidates];
+}
+
+function heldSlugs(job) {
+  const slugs = new Set();
+  const note = (value) => {
+    const slug = String(value ?? '').trim();
+    if (slug) slugs.add(slug);
+  };
+  note(job?.slug);
+  for (const value of Object.values(job?.slugByLocale || {})) note(value);
+  for (const value of Array.isArray(job?.previousSlugs) ? job.previousSlugs : []) note(value);
+  for (const values of Object.values(job?.previousSlugsByLocale || {})) {
+    if (Array.isArray(values)) for (const value of values) note(value);
+  }
+  return slugs;
+}
+
+/** Postings of one snapshot by URL. A URL shared by several postings names none of them. */
+function jobsByOwnUrl(payload) {
+  const byUrl = new Map();
+  if (payload === undefined || payload === null) return byUrl;
+  const shared = new Set();
+  for (const job of jobsFromPayload(payload, 'slice')) {
+    const url = normalizeJobUrl(job?.url || '');
+    if (!url) continue;
+    if (byUrl.has(url)) shared.add(url);
+    byUrl.set(url, job);
+  }
+  for (const url of shared) byUrl.delete(url);
+  return byUrl;
+}
+
+/** Employer as written, without the legal form: Coop's own feed says both «Coop» and «Coop Genossenschaft». */
+const employerName = (job) => String(job?.company ?? '')
+  .toLowerCase()
+  .replace(/\./g, '')
+  .replace(/[\s,]+/g, ' ')
+  .trim()
+  .replace(/(?: (?:ag|sa|gmbh|sagl|sàrl|sarl|genossenschaft))+$/, '');
+
+/** Order of two postings that does not depend on their place in the slice: oldest first, then URL. */
+function byAgeThenUrl(a, b) {
+  const [ageA, ageB] = [a, b].map((job) => {
+    const seen = Date.parse(job?.firstSeenAt || job?.datePosted || job?.postedDate || '');
+    return Number.isNaN(seen) ? Infinity : seen;
+  });
+  if (ageA !== ageB) return ageA < ageB ? -1 : 1;
+  const [urlA, urlB] = [a, b].map((job) => normalizeJobUrl(job?.url || ''));
+  return urlA < urlB ? -1 : 1;
+}
+
+/**
+ * Release the routes the append-only merge gave back to a posting after a
+ * writer had moved them to another posting of the SAME slice.
+ *
+ * `dropForeignOwnedHistoricalSlugs` covers a route owned by another crawler.
+ * Inside one slice nothing did: Coop republishes a vacancy under a new UUID,
+ * the older record absorbs the routes of the copy it replaces, and when the
+ * copy returns as a live posting the crawler hands its routes back. The merge
+ * then read the hand-over as a loss and banked the routes on the older record
+ * again, on every crawl (issue 22758; replaying the merge of 2026-12-22 10:28
+ * on the Coop slice returns the same 11 wrong routes that were published).
+ *
+ * A route leaves a posting only when all of this holds:
+ *  - the posting carries it as history, never as its current address;
+ *  - both postings name the same employer: a group's crawler also puts two of
+ *    its companies in one slice, and the address of one must not open a
+ *    vacancy of the other;
+ *  - exactly one other posting of the merged slice holds the same slug, and
+ *    serves it in every locale where this one does. Locale and slug, not the
+ *    whole path: with the other posting in another canton the address left
+ *    behind is answered by the /job-canon map, which is keyed on those two and
+ *    redirects to the posting that still holds them. Kept here, it would open
+ *    this posting instead. A holder without a known canton has no page and no
+ *    entry in that map: the address would answer 404, so nothing is released;
+ *  - a writer's own snapshot proves the hand-over. Either it holds the posting
+ *    without the route while the other posting is live at that very URL, or it
+ *    removed the route from the posting it had checked out and serves it from
+ *    the other one, which is what the write-time identity check
+ *    (`decontaminateJobs`, by URL-derived hash) leaves behind.
+ * Everything else keeps both copies. When the two writers prove opposite
+ * hand-overs, the older posting keeps the route (then the lower URL), whatever
+ * the order of the slice. Mutates `mergedPayload`.
+ *
+ * @param {unknown} mergedPayload
+ * @param {{ base?: unknown, remote?: unknown, local?: unknown }} snapshots
+ * @returns {{ slug: string, from: string, owner: string }[]}
+ */
+export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local } = {}) {
+  const holders = new Map();
+  for (const job of jobsFromPayload(mergedPayload, 'merged slice')) {
+    if (!job || typeof job !== 'object') continue;
+    for (const slug of heldSlugs(job)) {
+      if (!holders.has(slug)) holders.set(slug, new Set());
+      holders.get(slug).add(job);
+    }
+  }
+  const contested = [...holders].filter(([, jobs]) => jobs.size === 2);
+  if (contested.length === 0) return [];
+
+  const baseByUrl = jobsByOwnUrl(base);
+  const writers = [remote, local].map(jobsByOwnUrl);
+  const mergedByUrl = jobsByOwnUrl(mergedPayload);
+  const holds = (byUrl, url, slug) => byUrl.has(url) && heldSlugs(byUrl.get(url)).has(slug);
+  const active = new Map();
+  const activeRoutesOf = (job) => {
+    if (!active.has(job)) active.set(job, new Set(activeRouteClaims(job).map((claim) => claim.routeKey)));
+    return active.get(job);
+  };
+
+  /** True when a writer moved `slug` from `job` to `owner` and every address of it keeps an answer. */
+  const movedTo = (job, owner, slug) => {
+    const url = normalizeJobUrl(job.url || '');
+    const ownerUrl = normalizeJobUrl(owner.url || '');
+    if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) return false;
+    if (isUnknownEmployer(employerName(job)) || employerName(job) !== employerName(owner)) return false;
+    const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
+    if (own.length === 0
+      || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) return false;
+    const ownerLocales = new Set(
+      routeClaims(owner)
+        .filter((claim) => claim.slug === slug && claim.resolved)
+        .map((claim) => claim.locale),
+    );
+    if (own.some((claim) => !ownerLocales.has(claim.locale))) return false;
+
+    const ownerIsLive = own.every((claim) => activeRoutesOf(owner).has(claim.routeKey));
+    return writers.some((writer) => writer.has(url) && !holds(writer, url, slug)
+      && (ownerIsLive || (holds(baseByUrl, url, slug) && holds(writer, ownerUrl, slug))));
+  };
+
+  const released = [];
+  const routesByJob = new Map();
+  for (const [slug, pair] of contested) {
+    const [first, second] = [...pair].sort(byAgeThenUrl);
+    // Never both: one holder is left and keeps the route.
+    const job = movedTo(second, first, slug) ? second : movedTo(first, second, slug) ? first : null;
+    if (!job) continue;
+    const ownerUrl = normalizeJobUrl((job === first ? second : first).url);
+    if (!routesByJob.has(job)) routesByJob.set(job, new Map());
+    routesByJob.get(job).set(slug, ownerUrl);
+    released.push({ slug, from: normalizeJobUrl(job.url), owner: ownerUrl });
+  }
+  for (const [job, routes] of routesByJob) {
+    removePreviousSlugRoutes(job, routes, {
+      source: 'crawler-commit-ownership.releaseSiblingOwnedRoutes',
+    });
+  }
+  return released;
 }
 
 /**

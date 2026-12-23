@@ -15,6 +15,7 @@ import {
  getChains, filterSupermarkets, type Supermarket,
 } from '@/data/supermarketData';
 import { lazyRetry } from '@/services/lazyRetry';
+import { exceedsSwissCustomsAllowance } from '@/services/swissCustomsAllowance';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 
 // Lazy-load Leaflet map to avoid loading ~200KB on initial render
@@ -125,8 +126,7 @@ const ShoppingCalculator: React.FC = () => {
  const totalCHinEUR = totalCH * effectiveRate;
  const savings = totalCHinEUR - totalIT;
  const savingsPercent = totalCHinEUR > 0 ? (savings / totalCHinEUR) * 100 : 0;
- const CUSTOMS_LIMIT_CHF = 300;
- const exceedsCustoms = totalIT / effectiveRate > CUSTOMS_LIMIT_CHF;
+ const exceedsCustoms = exceedsSwissCustomsAllowance(totalIT, effectiveRate);
  return { totalIT, totalCH, totalCHinEUR, savings, savingsPercent, selectedCount: selectedItems.length, exceedsCustoms, annualSavings: savings * 52 };
  }, [selectedProducts, effectiveRate]);
 

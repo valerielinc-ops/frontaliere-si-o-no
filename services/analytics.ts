@@ -1520,6 +1520,11 @@ export const Analytics = {
   logFirebaseOnly('affiliate_impression', affiliateTelemetry(partnerId, context, attribution));
  },
 
+ /** Consent message shown again after a refusal, and how it ended. GA4 only. */
+ trackAdsConsentReprompt: (outcome: 'shown' | 'accepted' | 'refused' | 'dismissed', consentState: 'granted' | 'denied') => {
+  logFirebaseOnly('ads_consent_reprompt', { action: outcome, consent_state: consentState });
+ },
+
  /** Affiliate click retains the historical stream and the canonical network reference. */
  trackAffiliateClick: (partnerId: string, context: string, attribution: AffiliateTelemetry = {}) => {
   log('affiliate_click', affiliateTelemetry(partnerId, context, attribution));
@@ -2326,9 +2331,10 @@ export const Analytics = {
  },
 
  /** Tab-scoped, deduplicated journey stages, emitted to Firebase only. */
- trackJobApplicationStep: (identity: JobJourneyIdentity, step: JobJourneyStep) => {
+ /** `transport`: `beacon` for a step logged right before the document is left. */
+ trackJobApplicationStep: (identity: JobJourneyIdentity, step: JobJourneyStep, transport?: { transport_type: 'beacon' }) => {
   const event = recordJobJourneyStep(identity, step);
-  if (event) logFirebaseOnly('job_application_journey', event);
+  if (event) logFirebaseOnly('job_application_journey', transport ? { ...event, ...transport } : event);
  },
 
  /**

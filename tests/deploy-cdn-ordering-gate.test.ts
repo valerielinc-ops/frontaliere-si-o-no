@@ -1576,6 +1576,15 @@ describe('job-canon CDN releases keep the build marker after the complete payloa
     }
   });
 
+  it('looks for a newer fast UI release after its start marker and before any asset upload', () => {
+    const at = (text: string) => { const index = prep.indexOf(text); expect(index, text).toBeGreaterThan(-1); return index; };
+    const guardAt = at('publish-ui-release.mjs" guard-deploy "$stage/assets"');
+    // Before the marker, a swap could start after the check and be overwritten.
+    expect(guardAt).toBeGreaterThan(at('copyto "$_publish_marker_file" "$bkt/cdn-publish-start-id.txt"'));
+    expect(guardAt).toBeLessThan(at('_r2_sync 420 "$stage/assets" assets'));
+    expect(prep.slice(guardAt, guardAt + 200)).toContain('|| echo "::warning::');
+  });
+
   it('uploads immutable R2 release maps before the asset purge and last build marker', () => {
     const mapUploadAt = prep.indexOf('_r2_sync 120 "$job_canon_release_dir" "job-canon/releases/$DEPLOY_BUILD_ID" "public,max-age=31536000,immutable"');
     const purgeAt = prep.indexOf('if ! _purge_r2_changed_assets; then', mapUploadAt);
