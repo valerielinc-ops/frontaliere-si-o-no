@@ -534,17 +534,13 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  <EmployerHubCta company={job.company} companyKey={job.companyKey} locale={locale as Locale} />
  );
 
- // Logged-out visitors get the closed line and three live alternatives right
- // under the job identity, above the gate. The gate and the ad under it follow,
- // so no ad unit sits next to these links.
+ // Logged-out visitors get three live alternatives right under the job
+ // identity, above the gate. The gate and the ad under it follow, so no ad unit
+ // sits next to these links. That the offer is closed stays behind sign-in
+ // (#2148).
  const topSimilarJobs = relatedJobs.slice(0, 3);
- const closedSummary = !alreadySignedIn && (
- <div className="mt-3 space-y-3" data-expired-closed>
- <p className="rounded-xl border border-warning-border bg-warning-subtle px-3 py-2 text-sm font-semibold text-heading">
- {BANNER_COPY[locale] ?? BANNER_COPY.it}
- </p>
- {(topSimilarJobs.length > 0 || relatedJobsPending) && (
- <section data-expired-similar-top aria-busy={topSimilarJobs.length === 0}>
+ const topSimilarSection = !alreadySignedIn && (topSimilarJobs.length > 0 || relatedJobsPending) && (
+ <section className="mt-3" data-expired-similar-top aria-busy={topSimilarJobs.length === 0}>
  <h2 className="text-sm font-bold font-display text-heading">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
  <ul className="mt-2 space-y-2">
  {topSimilarJobs.length === 0 ? [0, 1, 2].map((row) => (
@@ -566,8 +562,6 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  ))}
  </ul>
  </section>
- )}
- </div>
  );
 
  const jobHeader = (
@@ -629,7 +623,7 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
- {closedSummary}
+ {topSimilarSection}
  {employerHubCta}
  {/* And the follow CTA right under it: same employer, same question, and the
      one ask on this page that needs no account. It used to hang off the

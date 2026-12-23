@@ -1,5 +1,5 @@
 /**
- * Expired ad, logged out: closed line, three live alternatives, then the gate.
+ * Expired ad, logged out: three live alternatives, then the gate.
  * Similar jobs: same trade first, never an expired or unrelated one. «All jobs»
  * stays in the ad's canton.
  */
@@ -168,14 +168,13 @@ describe('expired ad, logged out', () => {
     canton: 'ZH',
   }));
 
-  it('shows the closed line, then three linked jobs, then the gate', () => {
+  it('shows three linked jobs above the gate, without revealing that the offer is closed', () => {
     const { container } = render(<JobExpiredView job={zurichJob} relatedJobs={related} />);
-    const closed = screen.getByText('Questa posizione non è più attiva.');
+    expect(screen.queryByText(/non è più attiva/i)).toBeNull();
     const top = container.querySelector('[data-expired-similar-top]') as HTMLElement;
     const gate = container.querySelector('#job-auth-gate') as HTMLElement;
     expect([...top.querySelectorAll('a')].map((a) => a.getAttribute('href')))
       .toEqual(related.slice(0, 3).map((r) => r.href));
-    expect(closed.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(top.compareDocumentPosition(gate) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(top.querySelector('ins, [data-job-related-ad]')).toBeNull();
     // The lower grid does not repeat them and keeps its in-feed ad.
@@ -211,7 +210,7 @@ describe('expired ad, logged out', () => {
 
   it('does not add the block for signed-in visitors', () => {
     const { container } = render(<JobExpiredView job={zurichJob} relatedJobs={related} hasAccess />);
-    expect(container.querySelector('[data-expired-closed]')).toBeNull();
+    expect(container.querySelector('[data-expired-similar-top]')).toBeNull();
     expect(container.querySelectorAll('[data-job-related-grid] article')).toHaveLength(6);
     expect(container.querySelector('[data-job-related-grid]')?.textContent).toContain('Ruolo simile 0');
     expect(container.querySelector('[data-job-detail-mobile-sidebar] a'))
