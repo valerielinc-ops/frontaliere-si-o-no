@@ -445,6 +445,21 @@ describe('per-slot first-party creative delivery', () => {
     frame('unfilled'); await start(); await vi.advanceTimersByTimeAsync(1200);
     expect(emit.mock.calls.filter(([name]) => name === 'house_ad_impression')).toHaveLength(1);
   });
+  it('reads the document once per refresh, and not at all for a scroll with no card on screen', async () => {
+    // The verdict walks every element of the page: once per slot it made each
+    // ad change and each scroll cost as many walks as there are slots.
+    for (let i = 0; i < 6; i++) frame('unfilled', `article-inline-${i}`);
+    let reads = 0; await start(() => { reads++; return true; });
+    await vi.advanceTimersByTimeAsync(1200);
+    reads = 0; w.__ftHouseAds.refresh();
+    expect(reads).toBe(1);
+    // Six new cards on screen: one verdict for the refresh and one for the measure.
+    for (let i = 0; i < 6; i++) frame('unfilled', `article-late-${i}`);
+    w.__ftHouseAds.refresh(); await vi.advanceTimersByTimeAsync(1100);
+    w.HTMLElement.prototype.getBoundingClientRect = function () { return { top: 2000, left: 0, width: 300, height: 250, right: 300, bottom: 2250 }; };
+    reads = 0; w.dispatchEvent(new w.Event('scroll'));
+    expect(reads).toBe(0);
+  });
   it('removes first-party slots when entitlement/privacy excludes the page', async () => {
     let allowed = true; const empty = frame('unfilled'); await start(() => allowed);
     expect(empty.host.childElementCount).toBe(1); allowed = false; w.__ftHouseAds.refresh();

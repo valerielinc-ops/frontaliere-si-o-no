@@ -85,6 +85,46 @@ describe('signed-origin autonomous SDK startup', () => {
    expect(dom.window.location.href).toBe('https://frontaliereticino.ch/');
   } finally { dom.window.close(); }
  });
+ it('spends the sanitizer only on URLs it could change, and still finds the one that matters', () => {
+  // The page is walked at every DOM change: a thousand plain links went through
+  // the full URL sanitizer each time, 60-75 ms per walk on a slowed phone.
+  const links = Array.from({ length: 1000 }, (_, i) => `<li class="card"><a href="/cerca-lavoro-ticino/annuncio-${i}/">Annuncio</a><img src="https://cdn.frontaliereticino.ch/images/logo-${i}.webp"></li>`).join('');
+  const dom = new JSDOM(`<!doctype html><body><ul>${links}</ul><a id="last" href="/a/">x</a></body>`, { url: 'https://frontaliereticino.ch/' });
+  try {
+   const win = dom.window as unknown as PrivacyWindow;
+   let calls = 0;
+   const sanitize = (properties: Record<string, unknown>) => { calls++; return sanitizeTelemetryProperties(properties); };
+   const check = () => isSensitiveThirdPartyDocument(sanitize, win, dom.window.document);
+   expect(check()).toBe(false);
+   expect(calls).toBeLessThan(5);
+   const last = dom.window.document.getElementById('last')!;
+   for (const name of ['href', 'data-url', 'data-apply-href', 'xlink:href', 'formaction', 'poster', 'srcset']) {
+    last.setAttribute(name, signed);
+    expect(check(), name).toBe(true);
+    last.setAttribute(name, '/a/');
+    expect(check(), name).toBe(false);
+   }
+   // getAttribute() cannot read this one back from an HTML element.
+   last.setAttributeNS(null, 'HREF', signed);
+   expect(check()).toBe(true);
+  } finally { dom.window.close(); }
+ });
+ it('takes no shortcut for a path the sanitizer would change', () => {
+  const dom = new JSDOM('<!doctype html><body><a>x</a></body>', { url: 'https://frontaliereticino.ch/' });
+  try {
+   const link = dom.window.document.querySelector('a')!;
+   const win = dom.window as unknown as PrivacyWindow;
+   const changed = (value: string) => sanitizeTelemetryProperties({ page_location: value }).page_location !== value;
+   for (const value of [
+    '/a/', '/a/b.html', 'https://frontaliereticino.ch/a/', 'https://cdn.frontaliereticino.ch/x.js',
+    '//user:pw@example.test/', '/a/?ac=1', '/a/#ac=1', '/a/\n?token=1', 'https://frontaliereticino.ch@example.test/a/',
+    'https://frontaliereticino.ch.example.test/?email=a%40b.test', 'https://u:p@frontaliereticino.ch/a/', '/a/%E0%A4%A?ne=1', '/a/#%E0%A4%A',
+   ]) {
+    link.setAttribute('href', value);
+    expect(isSensitiveThirdPartyDocument(sanitizeTelemetryProperties, win, dom.window.document), value).toBe(changed(value));
+   }
+  } finally { dom.window.close(); }
+ });
  it.each(['srcset', 'imagesrcset'])('attests each %s URL candidate without splitting SVG data or descriptors', (attribute) => {
   const dom = new JSDOM('<!doctype html><body><img src="/favicon.svg"></body>', { url: 'https://frontaliereticino.ch/' });
   try {
