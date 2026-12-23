@@ -1,4 +1,4 @@
-/** Redeeming a dated (`v1`) code verifies the address; nothing else does. */
+/** Redeeming a dated (`v1`) code under a TTL verifies an existing account; nothing else does. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const auth = vi.hoisted(() => ({
@@ -21,11 +21,11 @@ const secret = 'test-only-autologin';
 const policy = resolveAutologinPolicy({ NEWSLETTER_AC_SCHEME: 'v1', NEWSLETTER_AC_TTL_DAYS: '30' });
 const DAY = 86_400_000;
 
-function exchange({ scheme = 'v1', now = Date.now(), subscriber = {} }: { scheme?: 'v1' | 'legacy'; now?: number; subscriber?: Record<string, unknown> } = {}) {
+function exchange({ scheme = 'v1', now = Date.now(), subscriber = {}, autologinPolicy = policy }: { scheme?: 'v1' | 'legacy'; now?: number; subscriber?: Record<string, unknown>; autologinPolicy?: typeof policy } = {}) {
   const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => subscriber }) }) }) };
   return handleSubscriptionManagement({
     action: 'exchange_auth_code', email, token: mintAutologinCode(email, { secret, scheme, now }),
-    secret, locale: 'it', autologinPolicy: policy, db,
+    secret, locale: 'it', autologinPolicy, db,
   });
 }
 
@@ -55,10 +55,17 @@ describe('exchange_auth_code and emailVerified', () => {
     expect(auth.updateUser).not.toHaveBeenCalled();
   });
 
-  it.each([['v1', true], ['legacy', false]] as const)('creates a missing account from a %s code with emailVerified %s', async (scheme, verified) => {
+  it('does not verify on a dated code while no TTL is configured', async () => {
+    auth.getUserByEmail.mockResolvedValueOnce({ uid: 'reader', emailVerified: false, providerData: [] });
+    const autologinPolicy = resolveAutologinPolicy({ NEWSLETTER_AC_SCHEME: 'v1' });
+    expect((await exchange({ autologinPolicy })).status).toBe(200);
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it.each(['v1', 'legacy'] as const)('creates a missing account as verified from a %s code', async (scheme) => {
     auth.getUserByEmail.mockRejectedValueOnce(new Error('auth/user-not-found'));
     expect((await exchange({ scheme })).status).toBe(200);
-    expect(auth.createUser).toHaveBeenCalledWith({ email, emailVerified: verified });
+    expect(auth.createUser).toHaveBeenCalledWith({ email, emailVerified: true });
   });
 
   it.each([

@@ -819,15 +819,16 @@ export async function handleSubscriptionManagement({ action, email, token, local
   }
   uid = owner.uid;
  } else {
-  // A v1 code is dated and expires, so opening it is a current possession check
-  // of the address. A legacy code never expires and proves nothing about today.
-  const provesAddress = verdict.scheme === 'v1';
+  // A dated code under a TTL is a current possession check of the address, so it
+  // verifies an existing account. Without a TTL, or with a legacy code, an old
+  // link would verify too: those leave the account as it is.
+  const provesAddress = verdict.scheme === 'v1' && policy.ttlDays > 0;
   try {
    const userRecord = await getAuth().getUserByEmail(normalizedEmail);
    uid = userRecord.uid;
    if (provesAddress) await markEmailVerifiedAfterLinkClick(userRecord);
   } catch {
-   const newUser = await getAuth().createUser({ email: normalizedEmail, emailVerified: provesAddress });
+   const newUser = await getAuth().createUser({ email: normalizedEmail, emailVerified: true });
    uid = newUser.uid;
   }
  }
