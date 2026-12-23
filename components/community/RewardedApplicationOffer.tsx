@@ -228,7 +228,7 @@ export interface RewardedOfferUnavailableInfo {
   paidOfferShown: boolean;
 }
 
-export interface RewardedOfferPaidChoice extends Pick<AssistedApplicationOfferProps, 'unifiedCheckout' | 'paymentOptions' | 'paymentWidget'> {
+export interface RewardedOfferPaidChoice extends Pick<AssistedApplicationOfferProps, 'unifiedCheckout' | 'paymentOptions' | 'paymentWidget' | 'orderAmountCents' | 'orderLaterAmountCents'> {
   onChoiceVisible?: () => void;
   onChooseFree?: () => void;
   onChoosePaid: () => void | Promise<void>;
@@ -1360,6 +1360,8 @@ export default function RewardedApplicationOffer({
         unifiedCheckout={choice.unifiedCheckout}
         paymentOptions={choice.paymentOptions}
         paymentWidget={choice.paymentWidget}
+        orderAmountCents={choice.orderAmountCents}
+        orderLaterAmountCents={choice.orderLaterAmountCents}
         externalLabel={t('jobBoard.assisted.externalCtaVideo')}
         onChooseExternal={chooseFree}
         onChoosePaid={choice.onChoosePaid}

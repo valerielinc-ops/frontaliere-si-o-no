@@ -3455,40 +3455,40 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  pasteLinkApplication: {
  title: 'Candidati con un link a un annuncio in Svizzera',
  h1: 'Candidati a un annuncio con un link',
- description: 'Incolla il link di un annuncio di lavoro in Svizzera: lo leggiamo, ti mostriamo i dati e, se vuoi, prepariamo la candidatura per 2,99 €.',
+ description: 'Incolla il link di un annuncio di lavoro in Svizzera: lo leggiamo, ti mostriamo i dati e, se vuoi, prepariamo la candidatura per 3,99 €.',
  keywords: 'candidarsi con un link, annuncio di lavoro Svizzera, candidatura assistita, candidatura da link',
  ogTitle: 'Candidati a un annuncio con un link',
- ogDescription: 'Incolla il link, controlla i dati dell’annuncio e fai preparare la candidatura per 2,99 €.',
+ ogDescription: 'Incolla il link, controlla i dati dell’annuncio e fai preparare la candidatura per 3,99 €.',
  canonicalPath: '/candidati-con-un-link/',
  },
 
  pasteLinkApplicationEn: {
  title: 'Apply to a Swiss job with a link | Frontaliere Ticino',
  h1: 'Apply to a job with a link',
- description: 'Paste the link of a job posting in Switzerland: we read it, show you the details and, if you want, prepare the application for €2.99.',
+ description: 'Paste the link of a job posting in Switzerland: we read it, show you the details and, if you want, prepare the application for €3.99.',
  keywords: 'apply with a link, job posting Switzerland, assisted application, application from a link',
  ogTitle: 'Apply to a job with a link',
- ogDescription: 'Paste the link, check the posting details and have the application prepared for €2.99.',
+ ogDescription: 'Paste the link, check the posting details and have the application prepared for €3.99.',
  canonicalPath: '/en/apply-with-a-link/',
  },
 
  pasteLinkApplicationDe: {
  title: 'Mit einem Link auf eine Stelle in der Schweiz bewerben',
  h1: 'Mit einem Link bewerben',
- description: 'Füge den Link einer Stellenanzeige in der Schweiz ein: Wir lesen sie, zeigen dir die Daten und bereiten auf Wunsch die Bewerbung für 2,99 € vor.',
+ description: 'Füge den Link einer Stellenanzeige in der Schweiz ein: Wir lesen sie, zeigen dir die Daten und bereiten auf Wunsch die Bewerbung für 3,99 € vor.',
  keywords: 'mit Link bewerben, Stellenanzeige Schweiz, unterstützte Bewerbung, Bewerbung per Link',
  ogTitle: 'Mit einem Link bewerben',
- ogDescription: 'Link einfügen, Daten der Anzeige prüfen und die Bewerbung für 2,99 € vorbereiten lassen.',
+ ogDescription: 'Link einfügen, Daten der Anzeige prüfen und die Bewerbung für 3,99 € vorbereiten lassen.',
  canonicalPath: '/de/mit-link-bewerben/',
  },
 
  pasteLinkApplicationFr: {
  title: 'Postuler avec un lien à une offre en Suisse',
  h1: 'Postuler avec un lien',
- description: 'Colle le lien d’une offre d’emploi en Suisse : nous la lisons, te montrons les données et, si tu veux, préparons la candidature pour 2,99 €.',
+ description: 'Colle le lien d’une offre d’emploi en Suisse : nous la lisons, te montrons les données et, si tu veux, préparons la candidature pour 3,99 €.',
  keywords: 'postuler avec un lien, offre d’emploi Suisse, candidature assistée, candidature depuis un lien',
  ogTitle: 'Postuler avec un lien',
- ogDescription: 'Colle le lien, vérifie les données de l’offre et fais préparer la candidature pour 2,99 €.',
+ ogDescription: 'Colle le lien, vérifie les données de l’offre et fais préparer la candidature pour 3,99 €.',
  canonicalPath: '/fr/postuler-avec-un-lien/',
  },
 

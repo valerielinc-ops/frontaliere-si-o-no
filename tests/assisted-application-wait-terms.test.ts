@@ -324,6 +324,16 @@ describe('the ad\'s own word that it is closed', () => {
   });
 });
 
+describe('Terms 6.5.1: the price of paying once the application is sent', () => {
+  it.each(['it', 'en', 'de', 'fr'])('%s: reads 7,99 € once sent, against 3,99 € paid at once', (locale) => {
+    const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');
+    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes('6.5.1')) || '';
+    const amounts = locale === 'en' ? ['€7.99', '€3.99'] : ['7,99 €', '3,99 €'];
+    for (const amount of amounts) expect(clause).toContain(amount);
+    expect(clause).not.toMatch(/5[.,]99|2[.,]99/);
+  });
+});
+
 describe('Terms 6.5: an ad that closes while the application waits for the candidate', () => {
   const refundBlock = (locale: string) => {
     const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');

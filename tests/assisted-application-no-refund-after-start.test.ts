@@ -213,10 +213,10 @@ describe('Terms 6.5 and the mandate say it, in the four languages', () => {
       expect(html, locale).not.toMatch(/rimborsiamo automaticamente|automatically refund|erstatten wir automatisch|remboursons automatiquement/);
       expect(html, locale).not.toMatch(/20\d\d/);
     }
-    expect(getTermsLegalDocument('it').updated).toBe('Ultimo aggiornamento: 21 dicembre 2026');
-    expect(getTermsLegalDocument('en').updated).toBe('Last updated: 21 December 2026');
-    expect(getTermsLegalDocument('de').updated).toBe('Letzte Aktualisierung: 21. Dezember 2026');
-    expect(getTermsLegalDocument('fr').updated).toBe('Dernière mise à jour : 21 décembre 2026');
+    expect(getTermsLegalDocument('it').updated).toBe('Ultimo aggiornamento: 23 dicembre 2026');
+    expect(getTermsLegalDocument('en').updated).toBe('Last updated: 23 December 2026');
+    expect(getTermsLegalDocument('de').updated).toBe('Letzte Aktualisierung: 23. Dezember 2026');
+    expect(getTermsLegalDocument('fr').updated).toBe('Dernière mise à jour : 23 décembre 2026');
   });
 
   it('asks for the express request and the acknowledgement in the mandate, before anything starts', () => {

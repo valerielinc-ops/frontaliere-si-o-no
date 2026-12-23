@@ -89,7 +89,7 @@ export function useAssistedApplicationPaymentProvider(enabled = true): AssistedA
 
   return { provider, ready };
 }
-/** Price presentation test; the charged amount stays €2.99 in every arm. */
+/** Price presentation test; the charged amount is the same in every arm. */
 export const ASSISTED_APPLICATION_PRICE_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_PRICE_VARIANT';
 export const ASSISTED_APPLICATION_PRICE_VARIANTS = PRICE_VARIANTS as readonly [
   'control',
@@ -113,7 +113,7 @@ export const ASSISTED_APPLICATION_CONSENT_VERSION = 'assisted-application-v3';
 
 /**
  * Owner decision 2026-09-29: on the rewarded job-board arm, when the Offerwall
- * and its GPT fallback cannot be LOADED, offer the 2,99 € assisted
+ * and its GPT fallback cannot be LOADED, offer the paid assisted
  * application (with the free external path next to it) instead of silently
  * redirecting. Remote Config flag, local default OFF (services/firebase.ts).
  */
@@ -652,7 +652,8 @@ export function useAssistedApplicationPriceVariant(enabled = true): AssistedAppl
 export function resolveAssistedApplicationPriceVariant(distinctId: string): AssistedApplicationPriceVariant {
   const normalized = String(distinctId || '').trim();
   if (!normalized) return 'control';
-  const bucketKey = `${ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID}:${normalized}`;
+  // The salt stays on v2: a new report id must not move devices to another arm.
+  const bucketKey = `assisted-application-price-v2:${normalized}`;
   return ASSISTED_APPLICATION_PRICE_VARIANTS[hashDistinctId(bucketKey) % ASSISTED_APPLICATION_PRICE_VARIANTS.length];
 }
 

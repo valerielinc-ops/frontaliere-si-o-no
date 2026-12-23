@@ -3,6 +3,7 @@ import {
   CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL,
   CREATE_ASSISTED_APPLICATION_CHECKOUT_URL,
 } from './functionsBase';
+import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
 import { fetchWithAttemptTimeout, PAYMENT_ATTEMPT_TIMEOUT_MS, retryTransientPaymentCall } from './assistedApplicationTransientRetry';
 import { isLikelyBot } from './botPatterns';
 import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
@@ -73,6 +74,8 @@ export interface AssistedApplicationCheckoutStripeResult {
   paymentProvider?: 'stripe';
   url: string;
   orderId: string;
+  /** What this order asks, which may be less than today's price; absent from older functions. */
+  amountCents?: number;
   /** Existing paid orders return to the application flow instead of checkout. */
   resumePaidOrder?: true;
 }
@@ -82,6 +85,8 @@ export interface AssistedApplicationCheckoutSumUpResult {
   paymentProvider: 'sumup';
   checkoutId: string;
   orderId: string;
+  /** What this order asks, which may be less than today's price; absent from older functions. */
+  amountCents?: number;
   /** Present only for backwards-compatible responses from older functions. */
   url?: string;
 }
@@ -306,7 +311,8 @@ export async function createAssistedApplicationCheckout(
   // One key per user and job, persisted: every attempt below is the same request for the server, which
   // answers a repeat with the same order, never with a second order or a second checkout.
   const requestKey = persistentRequestKey(input, user);
-  const body = JSON.stringify({ ...input, requestKey });
+  // The price this page shows: the server charges no more than this.
+  const body = JSON.stringify({ ...input, quotedPriceEurCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS, requestKey });
   const timeoutMs = checkoutAttemptTimeoutMs(input);
 
   const attemptOnce = async (): Promise<AssistedApplicationCheckoutResult> => {

@@ -63,14 +63,14 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // «Paga dopo»: off until the owner switches it on in Remote Config; the server reads the same key.
  ASSISTED_APPLICATION_PAY_ON_SUBMISSION: 'off',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
- // «Incolla link» (pay 2.99 € for a posting of another site): off until the owner switches it on; the server reads the same key.
+ // «Incolla link» (pay for a posting of another site): off until the owner switches it on; the server reads the same key.
  PASTE_LINK_APPLICATION: 'off',
  ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN: 'off',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.
  ASSISTED_APPLICATION_ANSWER_AI_ENABLED: 'false',
- // 2,99 € assisted-application offer shown when the job-board Offerwall and
+ // Paid assisted-application offer shown when the job-board Offerwall and
  // its GPT fallback fail to load (services/assistedApplicationExperiment.ts).
  // Default 'false' keeps today's direct redirect; flip to 'true' in Remote
  // Config (the key is allowlisted in functions/src/publicConfigKeys.js).

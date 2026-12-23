@@ -5,6 +5,7 @@ import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs'
 import { buildCorrezioniSeo } from './seo/seo-correzioni';
 import { METHODOLOGY_COPY } from './editorialMethodology';
 import { localizeArticlePageIdentity } from './seo/article-page-identity';
+import { formatAssistedApplicationPrice } from './assistedApplicationPrice';
 /**
  * SEO Service - Dynamic Meta Tags Management
  * Manages SEO metadata for different sections of the app
@@ -1770,7 +1771,7 @@ function isLocaleChunkLoaded(locale: Locale): boolean {
 /** «Incolla link»: head of its page. No structured data: a posting of another site is never ours to describe. */
 function buildPasteLinkSeoMetadata(locale: Locale): SEOMetadata {
  const title = t('jobBoard.pasteLink.seoTitle');
- const description = t('jobBoard.pasteLink.seoDescription');
+ const description = t('jobBoard.pasteLink.seoDescription', { price: formatAssistedApplicationPrice(locale) });
  return {
   title,
   description,
