@@ -13,6 +13,7 @@ import {
 import { AGGREGATE_KEY, createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { calculatePercentile } from './salary-insights.mjs';
 import { reportedAnnualChfSalaryRange } from './reported-salary.mjs';
+import { withoutTrainingRoles } from './training-role.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -542,7 +543,7 @@ function summarizeReportedSalaryCoverage(currentJobs = []) {
 
 function buildSalaryLeaders(currentJobs = [], projector) {
   const map = new Map();
-  for (const job of safeArray(currentJobs)) {
+  for (const job of withoutTrainingRoles(safeArray(currentJobs))) {
     const salary = getSalaryNumbers(job);
     if (!salary) continue;
     const descriptor = projector(job);

@@ -1,0 +1,166 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+import { buildJobPostingFaqPairs, type FaqLocale } from '../build-plugins/shared/jobPostingFaq';
+import { buildJobPostingFacts, buildJobPostingSchema, type JobInput } from '../build-plugins/shared/jobPostingSchema';
+import { ensureStructuredSalary, withCurrentTrainingEstimate } from '../scripts/lib/structured-salary.mjs';
+import { APPRENTICESHIP_PAY, FEDERAL_INTERNSHIP_MONTHLY, MEDIAN_BANDS, trainingPayBand } from '../scripts/lib/training-pay.mjs';
+import { classifyTrainingRole, TRAINING_FALLBACK_BAND, withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
+
+/** What the estimator printed until December 2026 on a logistics apprenticeship in Vaud. */
+const EMPLOYEE_BAND = { salaryMin: 60500, salaryMax: 91500 };
+const LOGISTICS_APPRENTICE = {
+  title: 'Apprentissage de logisticienne/logisticien CFC',
+  company: 'Azienda di prova SA',
+  category: 'logistics',
+  canton: 'VD',
+  location: 'Lausanne',
+};
+
+describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
+  it.each([
+    ['Lehrstelle Detailhandelsfachfrau/-mann EFZ', 'apprenticeship'],
+    ['Lernende/r Logistiker:in EFZ', 'apprenticeship'],
+    ['Apprentissage de gestionnaire du commerce de détail CFC', 'apprenticeship'],
+    ['Apprendista impiegato di commercio AFC', 'apprenticeship'],
+    ['Tirocinio impiegata di vendita AFC', 'apprenticeship'],
+    ['Praktikant:in Marketing', 'internship'],
+    ['Stagiaire en communication', 'internship'],
+    ['Stagista ufficio tecnico', 'internship'],
+    ['Finance Intern', 'internship'],
+    ['Schnupperlehre Köchin/Koch', 'orientation'],
+  ])('«%s» → %s', (title, kind) => {
+    expect(classifyTrainingRole(title)).toBe(kind);
+  });
+
+  it.each([
+    'Logistiker:in EFZ',
+    'Berufsbildner:in Logistik',
+    'Verantwortliche:r Lernende',
+    'Responsable des apprentis',
+    'Mitarbeiter Verkauf intern',
+    'Ingénieur apprentissage automatique',
+    'Early Stage Investment Manager',
+    'Stage Manager',
+    'International Account Manager',
+    '',
+  ])('«%s» resta un impiego', (title) => {
+    expect(classifyTrainingRole(title)).toBeNull();
+  });
+});
+
+describe('fasce per anno di formazione', () => {
+  it('apprendista in logistica: i salari raccomandati, non quelli di un dipendente', () => {
+    // 800 CHF al primo anno e 1'450 all'ultimo, da dodici a tredici mensilità.
+    expect(trainingPayBand(LOGISTICS_APPRENTICE.title, 'VD')).toMatchObject({ min: 9600, max: 18900, kind: 'apprenticeship', profession: 'logistics' });
+    // La formazione biennale si ferma al secondo anno.
+    expect(trainingPayBand('Apprentissage de logisticien AFP', 'VD')).toMatchObject({ min: 9600, max: 14300 });
+  });
+
+  it('in Ticino valgono i minimi cantonali della professione', () => {
+    // Commercio al dettaglio AFC: 650 e 1'100 CHF per tredici mensilità.
+    expect(trainingPayBand('Apprendista impiegato del commercio al dettaglio AFC', 'TI')).toMatchObject({ min: 8500, max: 14300 });
+  });
+
+  it('stage universitario: le retribuzioni della Confederazione per dodici mesi', () => {
+    const { duringBachelor, afterMaster } = FEDERAL_INTERNSHIP_MONTHLY;
+    expect(trainingPayBand('Hochschulpraktikum Kommunikation', 'BE')).toMatchObject({ min: duringBachelor * 12, max: afterMaster * 12, kind: 'internship' });
+  });
+
+  it('ogni riga delle tabelle ha importi crescenti e plausibili', () => {
+    for (const [profession, , regions] of APPRENTICESHIP_PAY) {
+      for (const pay of Object.values(regions).flatMap((region) => Object.values(region as Record<string, string>))) {
+        const years = pay.split(' x')[0].split(' | ').map((year) => Number(year.split('-')[0]));
+        expect(years, `${profession}: ${pay}`).toEqual([...years].sort((a, b) => a - b));
+        expect(Math.min(...years), profession).toBeGreaterThanOrEqual(200);
+        // Il massimo dell'elenco: costruttore stradale AFC in Ticino, terzo anno, 2'915 CHF.
+        expect(Math.max(...years), profession).toBeLessThanOrEqual(2915);
+      }
+    }
+  });
+
+  it('la fascia generica usata nel browser esce dalle stesse tabelle', () => {
+    expect(TRAINING_FALLBACK_BAND.apprenticeship).toEqual(MEDIAN_BANDS.ch);
+    expect(TRAINING_FALLBACK_BAND.orientation).toEqual(TRAINING_FALLBACK_BAND.apprenticeship);
+    expect(TRAINING_FALLBACK_BAND.internship).toEqual({
+      min: FEDERAL_INTERNSHIP_MONTHLY.duringBachelor * 12,
+      max: FEDERAL_INTERNSHIP_MONTHLY.afterMaster * 12,
+    });
+  });
+});
+
+describe('annunci già salvati con lo stipendio di un dipendente', () => {
+  it.each(['estimated', 'reported'])('la vecchia stima segnata «%s» viene rifatta', (salarySource) => {
+    const { job } = ensureStructuredSalary({ ...LOGISTICS_APPRENTICE, ...EMPLOYEE_BAND, salarySource });
+    expect(job).toMatchObject({ salaryMin: 9600, salaryMax: 18900, salarySource: 'estimated' });
+    expect(job.baseSalary.value).toMatchObject({ minValue: 9600, maxValue: 18900, unitText: 'YEAR' });
+    expect(ensureStructuredSalary(job).changed).toBe(false);
+  });
+
+  it('un salario scritto dall’azienda resta com’è', () => {
+    const published = { ...LOGISTICS_APPRENTICE, salaryMin: 10200, salaryMax: 16900, salarySource: 'reported' };
+    expect(ensureStructuredSalary(published).job).toMatchObject({ salaryMin: 10200, salaryMax: 16900, salarySource: 'reported' });
+    expect(withCurrentTrainingEstimate(published)).toBe(published);
+  });
+
+  it('l’archivio degli annunci chiusi si corregge in lettura, gli impieghi non cambiano', () => {
+    const archived = { ...LOGISTICS_APPRENTICE, ...EMPLOYEE_BAND, salarySource: 'reported' };
+    expect(withCurrentTrainingEstimate(archived)).toMatchObject({ salaryMin: 9600, salaryMax: 18900 });
+    const employee = { ...archived, title: 'Logisticien CFC' };
+    expect(withCurrentTrainingEstimate(employee)).toBe(employee);
+    expect(withCurrentTrainingEstimate(undefined)).toBeUndefined();
+  });
+});
+
+describe('pagina dell’annuncio', () => {
+  const YEAR_WORDS: Record<FaqLocale, [string, string]> = {
+    it: ['primo anno di tirocinio', 'associazioni professionali'],
+    en: ['first year of the apprenticeship', 'trade associations'],
+    de: ['erste Lehrjahr', 'Berufsverbände'],
+    fr: ['première année d\'apprentissage', 'associations professionnelles'],
+  };
+  const input: JobInput = { ...LOGISTICS_APPRENTICE, slug: 'annuncio-di-prova', url: 'https://example.com/annuncio' };
+  const salaryAnswer = (job: JobInput, locale: FaqLocale) => buildJobPostingFaqPairs(buildJobPostingFacts(job, locale), {
+    locale, jobUrl: 'https://example.com/annuncio', cantonDisplay: 'Vaud', isTicino: false,
+  })[0].a;
+
+  it.each(Object.keys(YEAR_WORDS) as FaqLocale[])('%s: la risposta sullo stipendio dice su quali anni e su quale fonte si basa', (locale) => {
+    const estimated = { ...input, salaryMin: 9600, salaryMax: 18900, salarySource: 'estimated' };
+    for (const words of YEAR_WORDS[locale]) expect(salaryAnswer(estimated, locale)).toContain(words);
+    const published = { ...estimated, salarySource: 'reported' };
+    expect(salaryAnswer(published, locale)).not.toContain(YEAR_WORDS[locale][1]);
+  });
+
+  it('un titolo tradotto non fa perdere il ruolo: conta quello scritto dall’azienda', () => {
+    const translated = { ...input, title: 'Logista interno', sourceTitle: 'Praktikant:in Logistik' };
+    expect(buildJobPostingFacts(translated, 'it').salary).toMatchObject({ training: 'internship' });
+  });
+
+  it('senza alcuna cifra salvata il baseSalary usa la fascia dell’apprendistato', () => {
+    const schema = buildJobPostingSchema(input, { locale: 'it', url: 'https://example.com/annuncio' });
+    const { min, max } = TRAINING_FALLBACK_BAND.apprenticeship;
+    expect(schema?.baseSalary.value).toMatchObject({ minValue: min, maxValue: max });
+  });
+});
+
+describe('medie e fasce che riassumono più annunci', () => {
+  const employee = { title: 'Logistiker:in EFZ', salaryMin: 62000 };
+  const apprentice = { title: 'Lernende:r Logistiker:in EFZ', salaryMin: 9600 };
+
+  it('gli apprendisti non abbassano lo stipendio dei dipendenti', () => {
+    expect(withoutTrainingRoles([employee, apprentice])).toEqual([employee]);
+  });
+
+  it('un gruppo di soli apprendisti resta com’è', () => {
+    expect(withoutTrainingRoles([apprentice])).toEqual([apprentice]);
+  });
+
+  it('le pagine azienda chiamano annue le cifre annue', () => {
+    const plugin = readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
+    const start = plugin.indexOf('const renderCompanyHubSalaryRangeHtml');
+    const hub = plugin.slice(start, plugin.indexOf('const renderCompanyHubFaqHtml', start));
+    expect(start).toBeGreaterThan(0);
+    expect(hub).toContain('Stima lorda annua');
+    expect(hub).not.toMatch(/lordo\/mese|al mese|gross\/month|per month|brutto\/Monat|pro Monat|brut\/mois|par mois/);
+  });
+});

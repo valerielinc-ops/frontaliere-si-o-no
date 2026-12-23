@@ -1,4 +1,4 @@
-import { estimateSwissSalary } from './salary-estimation.mjs';
+import { estimateSwissSalary, isSectorEstimate } from './salary-estimation.mjs';
 
 function toFiniteNumber(value) {
   const n = Number(value);
@@ -91,11 +91,53 @@ function normalizeCurrency(job) {
   return raw === 'EUR' ? 'EUR' : 'CHF';
 }
 
+/**
+ * True when a training role still carries an estimate an earlier run stored.
+ * Until December 2026 the estimator gave an apprentice the band of a junior
+ * employee, and a later change of category or canton moved that band away from
+ * the fingerprint, so many of those figures are marked `reported`. A salary
+ * the employer published matches no sector band and is kept.
+ *
+ * @param {object} job
+ * @param {number | null} min
+ * @param {number | null} max
+ */
+export function isStaleTrainingEstimate(job, min, max) {
+  if (estimateSwissSalary(job).level !== 'training') return false;
+  if (job?.salarySource === 'estimated') return true;
+  return isSectorEstimate(min, max, ([low, high]) => reduceSalaryToPartTime(low, high, job));
+}
+
+/**
+ * The job with the current training estimate in place of a stale one, or the
+ * same object when there is nothing to correct. For records read long after
+ * the crawl, such as the archive of expired listings.
+ *
+ * @template T
+ * @param {T} job
+ * @returns {T}
+ */
+export function withCurrentTrainingEstimate(job) {
+  if (!job || typeof job !== 'object') return job;
+  const { min, max } = existingSalaryBounds(job);
+  if (min === null || !isStaleTrainingEstimate(job, min, max)) return job;
+  return ensureStructuredSalary(job).job;
+}
+
+function existingSalaryBounds(job) {
+  return {
+    min: toFiniteNumber(job.salaryMin) ?? toFiniteNumber(job?.baseSalary?.value?.minValue),
+    max: toFiniteNumber(job.salaryMax) ?? toFiniteNumber(job?.baseSalary?.value?.maxValue),
+  };
+}
+
 export function ensureStructuredSalary(job) {
   if (!job || typeof job !== 'object') return { job, changed: false };
 
-  const existingMin = toFiniteNumber(job.salaryMin) ?? toFiniteNumber(job?.baseSalary?.value?.minValue);
-  const existingMax = toFiniteNumber(job.salaryMax) ?? toFiniteNumber(job?.baseSalary?.value?.maxValue);
+  const existing = existingSalaryBounds(job);
+  const stale = isStaleTrainingEstimate(job, existing.min, existing.max);
+  const existingMin = stale ? null : existing.min;
+  const existingMax = stale ? null : existing.max;
   const hasExisting = existingMin != null && existingMin > 0;
   const estimated = inferSalaryRange(job);
   let minValue = hasExisting ? existingMin : estimated.min;

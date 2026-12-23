@@ -17,7 +17,7 @@ import { callLLM, isAnyModelAvailable, flushScoresBeforeExit } from './lib/ai-mo
 import { detectLanguage } from './lib/detect-language.mjs';
 import { jobTitleSourceLang } from './lib/job-locale-utils.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
-import { reduceSalaryToPartTime, matchesEstimateFingerprint } from './lib/structured-salary.mjs';
+import { reduceSalaryToPartTime, matchesEstimateFingerprint, isStaleTrainingEstimate } from './lib/structured-salary.mjs';
 import { sameLocalityAsHq } from './lib/dedicated-crawler-common.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
 
@@ -957,7 +957,11 @@ async function enrichJob(job, aiState) {
   // --- Salary: prefer reported text > existing structured salary > sector estimation ---
   // When FORCE_REESTIMATE=1, skip existing salary so sector estimation is reapplied
   const reportedSalary = extractReportedAnnualSalary(jobWithNormalizedCategory);
-  const existingSalary = FORCE_REESTIMATE ? null : extractExistingAnnualSalary(jobWithNormalizedCategory);
+  const storedSalary = FORCE_REESTIMATE ? null : extractExistingAnnualSalary(jobWithNormalizedCategory);
+  // An apprenticeship stored with the pay of an employee is estimated again.
+  const existingSalary = storedSalary && !isStaleTrainingEstimate(job, storedSalary.salaryMin, storedSalary.salaryMax)
+    ? storedSalary
+    : null;
   const estimated = estimateSalaryFromSectors(jobWithNormalizedCategory);
   // Part-time roles state an employment percentage (e.g. "Part-time (20%)").
   // The sector estimate is a full-time-equivalent band, so reduce it to the

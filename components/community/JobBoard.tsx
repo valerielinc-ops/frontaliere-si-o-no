@@ -12176,6 +12176,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  id: selectedJob.id,
  slug: selectedJob.slug,
  title: selectedJobTitle,
+ sourceTitle: selectedJob.title,
  description: detailDescription,
  company: selectedJob.company,
  companyKey: selectedJob.companyKey,

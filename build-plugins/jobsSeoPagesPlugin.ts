@@ -119,6 +119,8 @@ import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath 
 import { releaseLocationFilterRoutes, renderLocationFilterPage } from './shared/locationFilterRoutes';
 import { readOrphanEnriched } from '../scripts/lib/orphan-enriched-store.mjs';
 import { keywordPageMatcher } from '../scripts/lib/keyword-page-match.mjs';
+import { withCurrentTrainingEstimate } from '../scripts/lib/structured-salary.mjs';
+import { isTrainingJob, withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from './shared/jobPostingFaq';
 import { hostFromUrl } from './shared/hostFromUrl';
@@ -5391,6 +5393,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  id: job.id,
  slug: job.slug,
  title: localizedTitle,
+ sourceTitle: job.title,
  description: capJsonLdDescription(localizedDescriptionRaw.trim() || fullRequirements.length ? jobPostingSourceDescriptionHtml : finalJobPostingDescription),
  company: job.company,
  companyKey: job.companyKey,
@@ -10463,7 +10466,7 @@ ${staticAnalyticsHtml}
  jobs: ReadonlyArray<any>,
  locale: 'it' | 'en' | 'de' | 'fr',
  ): string => {
- const values = jobs
+ const values = withoutTrainingRoles(jobs)
  .map((j: any) => ({ min: Number(j.salaryMin), max: Number(j.salaryMax), currency: String(j.currency || 'CHF') }))
  .filter((v) => Number.isFinite(v.min) && v.min > 0);
  if (values.length === 0) return '';
@@ -10478,10 +10481,12 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? 'Estimated salary range'
  : locale === 'de' ? 'Geschätzte Gehaltsspanne'
  : 'Fourchette salariale indicative';
- const note = locale === 'it' ? `Stima basata su ${values.length} annunci con dato salariale, lordo/mese.`
- : locale === 'en' ? `Estimate based on ${values.length} listings with salary data, gross/month.`
- : locale === 'de' ? `Schätzung basierend auf ${values.length} Anzeigen mit Gehaltsangabe, brutto/Monat.`
- : `Estimation basée sur ${values.length} annonces avec données salariales, brut/mois.`;
+ // salaryMin/salaryMax are annual amounts.
+ const single = values.length === 1;
+ const note = locale === 'it' ? `Stima lorda annua, basata su ${values.length} ${single ? 'annuncio' : 'annunci'} con dato salariale.`
+ : locale === 'en' ? `Gross annual estimate, based on ${values.length} ${single ? 'listing' : 'listings'} with salary data.`
+ : locale === 'de' ? `Geschätzter Bruttojahreslohn, basierend auf ${values.length} ${single ? 'Anzeige' : 'Anzeigen'} mit Gehaltsangabe.`
+ : `Estimation brute annuelle, basée sur ${values.length} ${single ? 'annonce' : 'annonces'} avec données salariales.`;
  return `<section class="s-7uP4UM"><h2>${esc(heading)}</h2><p><strong>${esc(rangeText)}</strong></p><p>${esc(note)}</p></section>`;
  };
  type CompanyHubFaqItem = { q: string; a: string };
@@ -10510,7 +10515,7 @@ ${staticAnalyticsHtml}
  // renderCompanyHubSalaryRangeHtml above (which reads j.currency), this
  // aggregate must exclude EUR-denominated postings itself, or an EUR salary
  // figure gets silently labeled/mixed in as CHF (review PR #4338, bug I sibling).
- const chfJobsForSalaryFaq = jobs.filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
+ const chfJobsForSalaryFaq = withoutTrainingRoles(jobs).filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
  const salaryMins = chfJobsForSalaryFaq.map((j: any) => Number(j.salaryMin)).filter((n) => Number.isFinite(n) && n > 0);
  if (salaryMins.length > 0) {
  const minV = Math.min(...salaryMins);
@@ -10520,10 +10525,10 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `What salary does ${companyName} pay?`
  : locale === 'de' ? `Wie viel zahlt ${companyName}?`
  : `Combien paie ${companyName} ?`;
- const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi al mese, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
- : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per month, depending on role. This is an automated estimate, not an official company disclosure.`
- : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Monat, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
- : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par mois, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
+ const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi all'anno, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
+ : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per year, depending on role. This is an automated estimate, not an official company disclosure.`
+ : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Jahr, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
+ : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par an, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
  items.push({ q, a });
  }
  const qFr = locale === 'it' ? `${companyName} assume anche frontalieri?`
@@ -13070,7 +13075,7 @@ ${staticAnalyticsHtml}
      const topSector = [...sectorCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '—';
      const topCity = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
      const avgSalary: number | null = (() => {
-       const sals = cantonJobsAll
+       const sals = withoutTrainingRoles(cantonJobsAll)
          .map((j) => Number((j as { salaryMin?: number }).salaryMin))
          .filter((n) => Number.isFinite(n) && n > 0);
        if (sals.length === 0) return null;
@@ -13508,6 +13513,7 @@ ${staticAnalyticsHtml}
          for (const j of realDataJobPool) {
            if (!jobMatchesSector(j as never, sector, entry.locale as never)) continue;
            matchCount++;
+           if (isTrainingJob(j)) continue;
            const jt = j as { salaryMin?: number | string | null; salaryMax?: number | string | null };
            const min = Number(jt.salaryMin);
            const max = Number(jt.salaryMax);
@@ -16439,18 +16445,21 @@ ${staticAnalyticsHtml}
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '';
  const jobExpiredAt = String(ejData?.expiredAt || '');
- const jobSalaryMin = typeof ejData?.salaryMin === 'number' && Number.isFinite(ejData.salaryMin) && ejData.salaryMin > 0
-  ? ejData.salaryMin
-  : typeof ejData?.baseSalary?.value?.minValue === 'number' && Number.isFinite(ejData.baseSalary.value.minValue) && ejData.baseSalary.value.minValue > 0
-   ? ejData.baseSalary.value.minValue
+ // The archive keeps the estimate of the day the listing closed; an
+ // apprenticeship may still carry the pay of an employee there.
+ const pay = withCurrentTrainingEstimate(ejData);
+ const jobSalaryMin = typeof pay?.salaryMin === 'number' && Number.isFinite(pay.salaryMin) && pay.salaryMin > 0
+  ? pay.salaryMin
+  : typeof pay?.baseSalary?.value?.minValue === 'number' && Number.isFinite(pay.baseSalary.value.minValue) && pay.baseSalary.value.minValue > 0
+   ? pay.baseSalary.value.minValue
    : undefined;
- const jobSalaryMax = typeof ejData?.salaryMax === 'number' && Number.isFinite(ejData.salaryMax) && ejData.salaryMax > 0
-  ? ejData.salaryMax
-  : typeof ejData?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(ejData.baseSalary.value.maxValue) && ejData.baseSalary.value.maxValue > 0
-   ? ejData.baseSalary.value.maxValue
+ const jobSalaryMax = typeof pay?.salaryMax === 'number' && Number.isFinite(pay.salaryMax) && pay.salaryMax > 0
+  ? pay.salaryMax
+  : typeof pay?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(pay.baseSalary.value.maxValue) && pay.baseSalary.value.maxValue > 0
+   ? pay.baseSalary.value.maxValue
    : undefined;
- const jobSalaryCurrency = String(ejData?.salaryCurrency || ejData?.currency || ejData?.baseSalary?.currency || ejData?.baseSalary?.value?.currency || 'CHF');
- const jobSalarySource = String(ejData?.salarySource || '');
+ const jobSalaryCurrency = String(pay?.salaryCurrency || pay?.currency || pay?.baseSalary?.currency || pay?.baseSalary?.value?.currency || 'CHF');
+ const jobSalarySource = String(pay?.salarySource || '');
  // Archived pages name the job in the page's language too (owner decision
  // 2026-11-10); the original title stays the identity (`owner.title` below).
  const recordedTitleForLocale = (loc: string): string =>
@@ -16995,6 +17004,7 @@ ${staticAnalyticsHtml}
    id: hasRealTitle ? ejData?.id : undefined,
    slug: hasRealTitle ? slug : undefined,
    title: hasRealTitle ? realTitle : undefined,
+   sourceTitle: hasRealTitle ? ejData?.title : undefined,
    description: hasRealTitle
     ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
     : undefined,
@@ -17021,10 +17031,10 @@ ${staticAnalyticsHtml}
    employmentType: hasRealTitle ? ejData?.employmentType : undefined,
    contract: hasRealTitle ? ejData?.contract : undefined,
    contractType: hasRealTitle ? ejData?.contractType : undefined,
-   salaryMin: hasRealTitle && typeof ejData?.salaryMin === 'number' ? ejData.salaryMin : undefined,
-   salaryMax: hasRealTitle && typeof ejData?.salaryMax === 'number' ? ejData.salaryMax : undefined,
-   salaryCurrency: hasRealTitle ? ejData?.salaryCurrency || ejData?.currency : undefined,
-   salarySource: hasRealTitle ? ejData?.salarySource : undefined,
+   salaryMin: hasRealTitle && typeof pay?.salaryMin === 'number' ? pay.salaryMin : undefined,
+   salaryMax: hasRealTitle && typeof pay?.salaryMax === 'number' ? pay.salaryMax : undefined,
+   salaryCurrency: hasRealTitle ? pay?.salaryCurrency || pay?.currency : undefined,
+   salarySource: hasRealTitle ? pay?.salarySource : undefined,
    category: hasRealTitle ? ejData?.category : undefined,
    sector: hasRealTitle ? ejData?.sector || ejData?.category : undefined,
    url: undefined,
