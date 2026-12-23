@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109939",
+      "sourceKey": "TG",
+      "sourceRecordId": "109939",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "48937",
+      "normalizedPlate": "TG48937",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 500,
+      "bidCount": 0,
+      "endsAt": "2026-12-23T18:00:00.000Z",
+      "closedAt": "2026-12-23T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109939",
+      "sourceFetchedAt": "2026-12-21T05:37:28.704Z",
+      "lastVerifiedAt": "2026-12-21T05:37:28.704Z",
+      "firstSeenAt": "2026-12-09T20:54:28.871Z",
+      "lastSeenAt": "2026-12-21T05:37:28.704Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "60868fb84a32"
+    }
+  ]
+}

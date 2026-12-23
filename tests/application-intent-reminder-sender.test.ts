@@ -309,6 +309,33 @@ describe('application-intent reminder sender — main()', () => {
     expect(cascade.calls).toHaveLength(1);
   });
 
+  it.each([[true], [false]])('signs the card, «manage» and concierge links and attributes them: autologin_enabled %s', async (enabled) => {
+    const listing = job(1);
+    __setJobsForTest([listing]);
+    const { db, docs } = memoryDb();
+    const intent = producerRecord('uid-1', listing, 3);
+    docs.set(`application_intents/${intent.intentId}`, intent.data);
+    docs.set('newsletter_subscribers/uid-1@example.invalid', { status: 'confirmed', autologin_enabled: enabled });
+
+    await runSender(db);
+
+    const { html, text } = cascade.calls[0][0].payload;
+    const urls = [...String(html).matchAll(/href="(https:[^"]+)"/g)].map((m) => new URL(m[1].replace(/&amp;/g, '&')));
+    const ours = urls.filter((url) => url.hostname === 'frontaliereticino.ch');
+    const card = ours.filter((url) => url.pathname.includes('software-engineer-1'));
+    const manage = ours.filter((url) => url.pathname === '/profilo/');
+    expect(card.length).toBeGreaterThan(0);
+    expect(manage.length).toBeGreaterThan(0);
+    for (const url of [...card, ...manage]) {
+      expect(url.searchParams.has('ac'), url.pathname).toBe(enabled);
+      expect(url.searchParams.get('utm_source')).toBe('application_intent_reminder');
+    }
+    const unsubscribe = ours.filter((url) => url.pathname === '/disiscrivi-promemoria-candidature/');
+    expect(unsubscribe.length).toBeGreaterThan(0);
+    for (const url of unsubscribe) expect(url.searchParams.has('ac')).toBe(false);
+    expect(String(text).includes('ac=')).toBe(enabled);
+  });
+
   // Without a central row a complaint about the reminder had nowhere to land
   // (UNKNOWN_RECIPIENT): the sender now creates the saved-jobs digest's
   // address record first, which is not a subscription.

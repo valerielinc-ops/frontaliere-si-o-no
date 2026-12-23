@@ -35,7 +35,13 @@ import {
   inboxUnclassified,
   sanitizeFollowup,
 } from './assistedApplicationFollowup.js';
-import { ASSISTED_APPLICATION_SENDER, buildReviewPageUrl, customerEmailFor, resolveOrderLocale } from './assistedApplicationNotifications.js';
+import {
+  ASSISTED_APPLICATION_SENDER,
+  buildReviewPageUrl,
+  customerEmailFor,
+  resolveOrderAutologin,
+  resolveOrderLocale,
+} from './assistedApplicationNotifications.js';
 import { getReviewTokenSecret, mintReviewToken } from './assistedApplicationReviewToken.js';
 
 // Next look at an order whose inbox holds a message still being classified.
@@ -174,6 +180,7 @@ async function draftFollowup({ db, orderId, context, nowMs, codex, sendCascade, 
       job: draft.job?.title || order.jobTitle,
       company: order.companyName,
       jobUrl: order.jobUrl,
+      autologin: await resolveOrderAutologin(order, to),
       reviewUrl: buildReviewPageUrl(order, token, locale),
       deadlineAt: pending.deadlineAt,
       days,

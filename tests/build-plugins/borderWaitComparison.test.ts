@@ -1,10 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   getBorderComparisonCandidates,
   renderBorderWaitComparison,
   renderBorderWaitPicker,
 } from '@/build-plugins/borderWaitComparison';
-import { borderCrossings } from '@/data/borderCrossings';
+
+// The live file is rewritten at every collection and may hold no band at all.
+vi.mock('@/data/border-wait-averages.json', () => ({
+  default: {
+    'chiasso-brogeda': { morning: '0-3 min', morningSamples: 40, evening: '0-8 min', eveningSamples: 40 },
+    'chiasso-centro': { morning: '0 min', morningSamples: 40, evening: '0-5 min', eveningSamples: 40 },
+    gaggiolo: { morningSamples: 6, eveningSamples: 6 },
+    'maslianico-pizzamiglio': { morning: '2-9 min', morningSamples: 40, evening: '1-4 min', eveningSamples: 40 },
+  },
+}));
 
 const sourceLabels = {
   tomtom: 'Stima TomTom',
@@ -74,11 +83,31 @@ describe('border-wait comparison', () => {
     expect(html).toContain('I valichi vicini, in ordine di distanza');
     expect(html.match(/data-bw-source-labels=/g)).toHaveLength(1);
     expect(html).not.toMatch(/data-bw-field="source" data-bw-source-labels=/);
-    const expectedMorning = borderCrossings.find(({ name }) => name === 'Chiasso-Brogeda')?.avgWaitMorning;
-    expect(expectedMorning).toEqual(expect.any(String));
-    if (!expectedMorning) throw new Error('Chiasso-Brogeda has no checked-in morning average');
-    expect(html).toContain(expectedMorning);
+    // The typical waits, with zero minutes kept and a gap where there is no band.
+    const history = html.slice(html.indexOf('Profilo storico indicativo'));
+    const historyRow = (slug: string) => history.split('</tr>').find((row) => row.includes(`/${slug}/`)) ?? '';
+    expect(historyRow('chiasso-brogeda')).toMatch(/>0-3 min<[\s\S]*>0-8 min</);
+    expect(historyRow('chiasso-centro')).toMatch(/>0 min<[\s\S]*>0-5 min</);
+    expect(historyRow('maslianico-roggiana').match(/>n\.d\.</g)).toHaveLength(2);
+    expect(html).toContain('Attesa tipica rilevata negli ultimi 30 giorni, al mattino (6–9) e la sera (16–19)');
+    expect(html).not.toMatch(/avgWaitMorning|Medie editoriali/);
     expect(html).toContain('non disponibile');
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('drops the history table and keeps the distances when no crossing has a typical wait, in %s', (locale) => {
+    const html = renderBorderWaitComparison({
+      locale,
+      currentSlug: 'ponte-tresa',
+      current: undefined,
+      perCrossing: {},
+      regionLabel: 'Ticino–Varese',
+      sourceLabels,
+    });
+
+    expect(html).toContain('data-bw-comparison-table');
+    expect(html.match(/<table/g)).toHaveLength(1);
+    expect(html).not.toContain('data-peer-comparison');
+    expect(html).toMatch(/\(\d+[.,]\d km\)/);
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('has localized picker controls in %s', (locale) => {

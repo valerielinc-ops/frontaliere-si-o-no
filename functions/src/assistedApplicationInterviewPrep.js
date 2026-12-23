@@ -36,7 +36,13 @@ import {
 } from './assistedApplicationEmailLayout.js';
 import { escapeHtml } from './assistedApplicationEmployerMail.js';
 import { assistedEmailTracking, assistedMailerooRefOnSent } from './assistedApplicationEmailEvents.js';
-import { ASSISTED_APPLICATION_SENDER, customerEmailFor, resolveOrderLocale } from './assistedApplicationNotifications.js';
+import {
+  ASSISTED_APPLICATION_SENDER,
+  buildAuthenticatedJobUrl,
+  customerEmailFor,
+  resolveOrderAutologin,
+  resolveOrderLocale,
+} from './assistedApplicationNotifications.js';
 
 const S = (description) => (description ? { type: 'string', description } : { type: 'string' });
 const LIST = (items) => ({ type: 'array', items });
@@ -392,7 +398,8 @@ async function preparePack({ db, orderRef, orderId, messageId, codex, sendCascad
     answers: [draft.factSources?.answers || '', ...Object.values(answers), message.summaryCandidate || '', message.interviewWhen || ''].join('\n'),
   };
   const { pack, dropped } = sanitizeInterviewPrep(raw, sources);
-  const email = buildInterviewPrepEmail({ pack, locale, name: order.applicantName || order.customerName || '', job: draft.job?.title || order.jobTitle, company: order.companyName, jobUrl: order.jobUrl, orderId });
+  const jobUrl = buildAuthenticatedJobUrl(order.jobUrl, await resolveOrderAutologin(order, to));
+  const email = buildInterviewPrepEmail({ pack, locale, name: order.applicantName || order.customerName || '', job: draft.job?.title || order.jobTitle, company: order.companyName, jobUrl, orderId });
   const { failed } = await sendCascade([{
     payload: { from: ASSISTED_APPLICATION_SENDER, to: [to], subject: email.subject, html: email.html, text: email.text, ...assistedEmailTracking(orderId, 'interview_prep') },
     recipient: { email: to },

@@ -166,6 +166,8 @@ type EventPrice = {
 interface SiteEvent {
   id: string;
   title: string;
+  /** Day the visible content last changed (scripts/lib/event-content-changed.mjs). */
+  contentChangedAt?: string;
   startDate: string;
   endDate?: string;
   startTime?: string;
@@ -1923,7 +1925,10 @@ function mirroredEventImageObject(event: SiteEvent): ImageObjectLd | null {
       name: event.imageAuthor.name,
       ...(event.imageAuthor.url ? { url: event.imageAuthor.url } : {}),
     }
-    : undefined;
+    // A picture that came with the event belongs to whoever credits it, not to the site.
+    : !generated && (event.imageCredit || event.sourceName)
+      ? { '@type': 'Organization' as const, name: String(event.imageCredit || event.sourceName) }
+      : undefined;
   return imageObjectLd({
     contentUrl: `${BASE_URL}${raw}`,
     caption: cleanEventText(event.title),
@@ -4925,7 +4930,7 @@ export function buildSitemap(
     hasOtherEvents?: boolean;
     ladders?: Array<{ comune: string | undefined; pages: number[] }>;
   }>,
-  detailEntries: Array<{ canton: string; comune: string; slug: string; imageUrl?: string }> = [],
+  detailEntries: Array<{ canton: string; comune: string; slug: string; imageUrl?: string; contentChangedAt?: string }> = [],
 ): string {
   // National index hub (issue #3645, F3) — always included: this function
   // only runs when the plugin's own `all.length === 0` early-return in
@@ -4948,7 +4953,7 @@ export function buildSitemap(
     }
   }
   // Per-event detail pages: upcoming and ongoing only, see closeBundle().
-  for (const e of detailEntries) entries.push(eventDetailSitemapUrl(e.canton, e.comune, e.slug, e.imageUrl));
+  for (const e of detailEntries) entries.push(eventDetailSitemapUrl(e.canton, e.comune, e.slug, e.imageUrl, undefined, e.contentChangedAt));
   // #3516: half-canton merges (BS/BL → /eventi/basilea/) can push the same
   // hub <loc> twice within this one file — dedupe keep-first at assembly.
   return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
@@ -4956,11 +4961,11 @@ export function buildSitemap(
 
 /**
  * Sitemap for indexable archived event details and the first archive page.
- * Event dates are source dates; sitemap lastmod stays absent because an event
- * date is not the page's modification date.
+ * An event date is not the page's modification date: lastmod is emitted only
+ * from the recorded change of the content (`contentChangedAt`).
  */
 export function buildHistoricalSitemap(
-  historicalEntries: ReadonlyArray<{ canton: string; comune: string; slug: string; imageUrl?: string; event?: Pick<SiteEvent, 'endDate' | 'startDate'> }>,
+  historicalEntries: ReadonlyArray<{ canton: string; comune: string; slug: string; imageUrl?: string; event?: Pick<SiteEvent, 'endDate' | 'startDate' | 'contentChangedAt'> }>,
   historicalArchivePageCount = 0,
   /**
    * Low-yield rule (F8b). Absent = every detail is listed in all four locales
@@ -4988,7 +4993,7 @@ export function buildHistoricalSitemap(
   }
   for (const entry of historicalEntries) {
     if (!lowYield) {
-      entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl));
+      entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, undefined, entry.event?.contentChangedAt));
       continue;
     }
     const kept = lowYieldSitemapLocales(
@@ -5000,7 +5005,7 @@ export function buildHistoricalSitemap(
       lowYield.rule,
       { changedAtMs: lowYieldEventEndedMs(entry.event), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS },
     );
-    if (kept.length > 0) entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, kept));
+    if (kept.length > 0) entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, kept, entry.event?.contentChangedAt));
   }
   return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
 }
@@ -5033,11 +5038,13 @@ function historicalEventsArchiveSitemapUrl(page: number): string {
   return localeUrlBlocks((locale) => historicalEventsArchivePath(locale, page), '    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>');
 }
 
-function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string, keptLocales?: readonly Locale[]): string {
+function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string, keptLocales?: readonly Locale[], contentChangedAt?: string): string {
+  // Only a recorded change of the page is a lastmod; without one the tag stays absent.
+  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(contentChangedAt ?? '') ? `    <lastmod>${contentChangedAt}</lastmod>\n` : '';
   const image = imageUrl && (imageUrl.startsWith('/images/events/library/') || imageUrl.startsWith('/images/events/openagenda-'))
     ? `    <image:image><image:loc>${BASE_URL}${imageUrl}</image:loc></image:image>\n`
     : '';
-  return localeUrlBlocks((locale) => pathForEventDetail(locale, comune, slug, canton), `${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`, keptLocales);
+  return localeUrlBlocks((locale) => pathForEventDetail(locale, comune, slug, canton), `${lastmod}${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`, keptLocales);
 }
 
 function digestSitemapUrl(canton: string, slug: Record<Locale, string>): string {
@@ -5558,7 +5565,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       // so two different cantons sharing a comune name never share a dedup
       // bucket. Built once (locale-independent), then resolved per locale into
       // a full href for the event cards.
-      const detailSlugs = new Map<string, { canton: string; comune: string; slug: string; imageUrl?: string }>();
+      const detailSlugs = new Map<string, { canton: string; comune: string; slug: string; imageUrl?: string; contentChangedAt?: string }>();
       // P1 noindex plan: which detail pages Search Console demand keeps indexable.
       const demandIndexable = eventDetailDemandGate(rootDir);
       const liveSlugMigrations: EventSlugMigration[] = [];
@@ -5580,7 +5587,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           liveSlugMigrations.push(...changedEventSlugMigrations(publicList, canton, comune, slugs));
           liveSlugMigrations.push(...historicalEventSlugMigrations(publicList, canton, comune, slugs));
           for (const ev of list) {
-            detailSlugs.set(ev.id, { canton, comune, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl });
+            detailSlugs.set(ev.id, { canton, comune, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl, contentChangedAt: ev.contentChangedAt });
           }
         }
 
@@ -5592,7 +5599,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           liveSlugMigrations.push(...changedEventSlugMigrations(publicOther, canton, OTHER_EVENTS_COMUNE_KEY, slugs));
           liveSlugMigrations.push(...historicalEventSlugMigrations(publicOther, canton, OTHER_EVENTS_COMUNE_KEY, slugs));
           for (const ev of otherEvents) {
-            detailSlugs.set(ev.id, { canton, comune: OTHER_EVENTS_COMUNE_KEY, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl });
+            detailSlugs.set(ev.id, { canton, comune: OTHER_EVENTS_COMUNE_KEY, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl, contentChangedAt: ev.contentChangedAt });
           }
         }
       }
@@ -5992,8 +5999,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
 
       // Upcoming and ended detail URLs are kept in separate sitemaps. Each
       // family lists only URLs that cleared the rendered-content floor; ended
-      // details remain in the archive sitemap after their endDate. Sitemaps
-      // omit lastmod because the event date is not the page's modification date.
+      // details remain in the archive sitemap after their endDate. Lastmod is the
+      // recorded content change, never the event date.
       const detailContentIndexable = (entry: { canton: string; comune: string; slug: string }): boolean => {
         const wordCount = detailMinWordCounts.get(detailKey(entry.canton, entry.comune, entry.slug));
         // A locale shard that did not render this URL cannot contribute a
