@@ -392,7 +392,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'IRPEF e perché riguarda anche i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "L’IRPEF è l’imposta italiana sul reddito delle persone fisiche. Riguarda il salario svizzero dei nuovi frontalieri fiscali perché l’accordo prevede imposizione italiana con credito per l’imposta svizzera. Il salario dei vecchi frontalieri qualificati dall’articolo 9 resta invece soggetto alla sola imposizione svizzera. Non basta una data di assunzione per stabilire il regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { '@type': 'Question', name: "Quali sono gli scaglioni IRPEF 2026 per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Nel 2026 gli scaglioni IRPEF italiani sono: 23% fino a €28.000, 33% tra €28.000 e €50.000, 43% oltre €50.000. A questi si sommano addizionale regionale (1,23%–3,33%) e comunale (0–0,9%). Per i nuovi frontalieri, i primi €10.000 di reddito svizzero convertito in EUR sono esenti grazie alla franchigia." } },
- { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Il reddito lordo svizzero va convertito in euro al cambio medio annuo BCE dell'anno d'imposta e indicato nel quadro RC (lavoro dipendente estero) del Redditi PF o nel quadro C del 730. Va allegata copia della Lohnausweis svizzera. L'imposta alla fonte pagata in Svizzera si indica nel quadro CE come credito d'imposta per evitare la doppia tassazione." } },
+ { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
  { '@type': 'Question', name: "Come funziona il credito d'imposta per la doppia tassazione?", acceptedAnswer: { '@type': 'Answer', text: "Il credito d'imposta permette di detrarre dall'IRPEF italiana le imposte già pagate in Svizzera sullo stesso reddito. Il credito è limitato alla quota di IRPEF proporzionalmente riferita al reddito estero. In pratica si paga la differenza tra IRPEF italiana teorica e imposta alla fonte svizzera effettivamente versata, evitando la doppia imposizione come previsto dalla Convenzione contro le doppie imposizioni." } },
  { '@type': 'Question', name: "Cos'è l'acconto IRPEF e devo pagarlo anche come frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Sì. L'acconto IRPEF è un anticipo sulle tasse dell'anno in corso, pari al 100% dell'imposta dell'anno precedente (se superiore a €51,65), diviso in due rate: 40% a giugno e 60% a novembre. I nuovi frontalieri sono soggetti all'acconto a partire dal secondo anno di dichiarazione. Se non si paga, si applicano sanzioni e interessi." } },
  { '@type': 'Question', name: "Il vecchio frontaliere paga IRPEF sul reddito svizzero?", acceptedAnswer: { '@type': 'Answer', text: "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } }
@@ -443,7 +443,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { '@type': 'Question', name: "Cosa sono i ristorni fiscali per i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "I ristorni fiscali sono somme che i Cantoni Grigioni, Ticino e Vallese versano all'Italia a beneficio dei Comuni di frontiera. L'Accordo 2020 prevede il 40% dell'imposta lorda dei frontalieri dell'art. 9, fino all'anno fiscale 2033. Il pagamento avviene su un conto di Tesoreria intestato al MEF e le autorità italiane trasferiscono le somme ai Comuni." } },
  { '@type': 'Question', name: "Chi riceve i ristorni: i frontalieri o i comuni?", acceptedAnswer: { '@type': 'Answer', text: "I comuni italiani di frontiera, non i singoli frontalieri. Il comune usa i ristorni per finanziare infrastrutture e servizi locali (scuole, strade, trasporti, servizi sociali). Il frontaliere non riceve denaro direttamente, ma beneficia indirettamente attraverso migliori servizi nel proprio comune di residenza. Alcuni comuni hanno azzerato l'addizionale IRPEF grazie ai ristorni." } },
  { '@type': 'Question', name: "I ristorni cambiano con l’accordo fiscale Italia-Svizzera del 2020?", acceptedAnswer: { '@type': 'Answer', text: "L’articolo 9 prevede una compensazione all’Italia pari al 40% del gettito sui vecchi frontalieri fino all’anno fiscale 2033, senza riduzione graduale della percentuale. Dopo tale anno la Svizzera conserva il gettito. Questo non fa passare automaticamente i vecchi frontalieri al regime concorrente. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { '@type': 'Question', name: "Quali comuni italiani ricevono i ristorni?", acceptedAnswer: { '@type': 'Answer', text: "I comuni italiani entro 20 km dal confine svizzero nelle province di Como, Varese, Verbano-Cusio-Ossola, Sondrio (per il Canton Ticino e Grigioni) e i comuni confinanti per Canton Vallese e Giura. L'elenco è stabilito dalla Convenzione CH-IT del 1974 e aggiornato periodicamente. I principali beneficiari storici sono Como, Chiasso, Ponte Tresa, Luino e Varese." } },
+ { '@type': 'Question', name: "Quali comuni italiani ricevono i ristorni?", acceptedAnswer: { '@type': 'Answer', text: "I Cantoni Ticino, Grigioni e Vallese versano all'Italia il 40% dell'imposta dei vecchi frontalieri, fino all'anno fiscale 2033. Le autorità italiane trasferiscono poi le somme ai comuni di confine. Non è un rimborso per chi lavora." } },
  { '@type': 'Question', name: "Quanto valgono complessivamente i ristorni annui?", acceptedAnswer: { '@type': 'Answer', text: "L'Accordo fissa una percentuale, non un importo: il 40% dell'imposta lorda dei frontalieri dell'art. 9, fino all'anno fiscale 2033. Le somme dipendono dal gettito dei Cantoni. Lo Stato italiano garantisce inoltre ai Comuni di frontiera 89 milioni di euro l'anno (L. 83/2023 art. 10)." } },
  { '@type': 'Question', name: "I ristorni riguardano anche i nuovi frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "No. Per i nuovi frontalieri la Svizzera applica l'80% dell'imposta alla fonte ordinaria e non è prevista alcuna compensazione: l'Italia tassa il reddito con credito per l'imposta svizzera." } }
  ],
@@ -632,7 +632,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è il tasso di cambio CHF/EUR per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Il tasso di cambio CHF/EUR è il rapporto tra franco svizzero ed euro. Indica quanti euro corrispondono a 1 franco (o viceversa). Per un frontaliere è cruciale: determina quanto vale in euro lo stipendio ricevuto in CHF, quanto si pagano le tasse italiane convertendo il reddito svizzero, e quanto costa convertire ogni mese gli stipendi in euro per le spese in Italia. Oscillazioni dell'1% su uno stipendio di CHF 5.000 valgono €50 al mese." } },
- { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "L'Agenzia delle Entrate richiede il cambio medio annuo BCE dell'anno fiscale per convertire il reddito svizzero. Questo valore è pubblicato ufficialmente dall'Agenzia delle Entrate ogni anno (circolare dedicata). Non si usa il cambio giornaliero né quello della banca. Esempio: per il 2025 la media dei tassi di riferimento BCE è circa CHF 1 = €1,067 (da confermare nelle tabelle ufficiali). Usare il cambio sbagliato è un errore frequente che può causare ricalcoli." } },
+ { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
  { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Wise e Revolut applicano il cambio interbancario con markup 0,25–0,5%, mentre banche tradizionali applicano markup 2–3%. Per un frontaliere che cambia CHF 5.000/mese, la differenza è CHF 100–150/mese, ovvero CHF 1.200–1.800/anno. PostFinance, UBS e Credit Suisse hanno spread più alti; N26 e Revolut offrono condizioni competitive. Molti frontalieri mantengono conto in CHF (svizzero) + conto in EUR (italiano o Wise)." } },
  { '@type': 'Question', name: "Come proteggersi dal rischio di cambio CHF/EUR?", acceptedAnswer: { '@type': 'Answer', text: "Le strategie principali: 1) Mantenere un conto CHF svizzero e convertire solo il necessario ogni mese; 2) Diversificare negli strumenti a cambio forward (Wise, Interactive Brokers) per bloccare un tasso; 3) Tenere un cuscinetto di liquidità CHF per evitare conversioni forzate in periodi di franco debole; 4) Considerare il franco come valuta di riserva (storicamente rifugio), quindi meno volatile in valore reale." } },
  { '@type': 'Question', name: "Il cambio CHF/EUR influisce sul mutuo in Italia?", acceptedAnswer: { '@type': 'Answer', text: "Sì, indirettamente. Le banche italiane valutano il reddito svizzero convertendolo in EUR al cambio attuale per calcolare la capacità di rimborso. Cambi sfavorevoli possono ridurre la somma concessa. Per mitigare, alcune banche accettano la media dei 12 cambi mensili ufficiali. Inoltre, chi ha un mutuo in euro paga con stipendio in franchi: un franco forte riduce la rata in termini relativi; un franco debole la aumenta." } },
@@ -953,7 +953,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si compila il modello 730 da frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il nuovo frontaliere dichiara il reddito CH al quadro C (redditi da lavoro dipendente) convertito in EUR al cambio medio annuo BNS, compila il rigo RC6 per i contributi AVS deducibili, applica la franchigia €10.000 al rigo C14, e inserisce l'imposta alla fonte pagata al rigo CR10 per il credito d'imposta estero. Serve il certificato di salario CH (Lohnausweis) rilasciato dal datore entro gennaio. La scadenza 730 è il 30 settembre."
+ "text": "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Il termine del 730/2026 era il 30 settembre 2026. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  },
  {
@@ -961,7 +961,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per un nuovo frontaliere l'omessa dichiarazione del reddito CH è evasione fiscale: scambio automatico di informazioni CRS tra CH e IT dal 2018 rende la scoperta quasi certa. Sanzioni: 120–240% dell'IRPEF non versata, più interessi legali (~3% annui), più obbligo di ravvedimento operoso. Per redditi sopra €50.000 scatta anche la denuncia penale (D.lgs 74/2000). Un vecchio frontaliere è esente dall'IRPEF ma deve comunque compilare il quadro RW se detiene conti CH."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  }
  ]
@@ -1105,7 +1105,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta per evitare la doppia tassazione?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Le imposte pagate in Svizzera (imposta alla fonte) vengono detratte dall'IRPEF italiana tramite il credito d'imposta nel quadro CE della dichiarazione dei redditi. Il credito non può superare la quota di IRPEF relativa al reddito estero."
+ "text": "L'imposta pagata in Svizzera si scala dall'IRPEF con il credito d'imposta. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Il credito non può superare la quota di IRPEF relativa al reddito svizzero."
  }
  },
  {
@@ -1575,7 +1575,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Entro quando va richiesta la rettifica TDR in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La richiesta di rettifica dell'imposta alla fonte (TDR) va presentata entro il 31 marzo dell'anno successivo a quello fiscale. Per il reddito 2025, la scadenza è il 31 marzo 2026."
+ "text": "In Ticino la correzione dell'imposta alla fonte si chiede online entro il 31 marzo dell'anno dopo: per il 2026, entro il 31 marzo 2027. I frontalieri dell'Accordo possono chiederla anche per i versamenti al pilastro 3a e i riscatti del secondo pilastro, se almeno il 90% dei loro redditi è imponibile in Svizzera. Il risparmio non è garantito: l'aliquota si calcola su tutti i redditi, anche italiani. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
  {
@@ -1583,7 +1583,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La mancata dichiarazione dei redditi esteri comporta sanzioni dal 120% al 240% dell'imposta dovuta, più interessi di mora. Per il quadro RW (monitoraggio conto svizzero) la sanzione va dal 3% al 15% delle somme non dichiarate."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  },
  {
@@ -1591,7 +1591,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quando viene emesso il certificato di salario svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il Lohnausweis (certificato di salario) viene emesso dal datore di lavoro svizzero entro il 31 gennaio dell'anno successivo. È il documento base per la dichiarazione dei redditi sia in Italia sia per la TDR in Svizzera."
+ "text": "Il datore di lavoro svizzero rilascia il certificato di salario (Lohnausweis) dopo la fine dell'anno. Riporta lo stipendio lordo, i contributi e l'imposta alla fonte trattenuta: serve per la dichiarazione dei redditi in Italia e, in Ticino, per chiedere la correzione dell'imposta alla fonte."
  }
  },
  {
@@ -1805,7 +1805,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  shopping: {
  title: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  description: 'Confronta i prezzi della spesa tra Migros, Coop, Aldi in Svizzera e Esselunga, Lidl, Eurospin in Italia. Mappa interattiva di 40+ supermercati di frontiera.',
- keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 300, indice convenienza zona confine',
+ keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 150, indice convenienza zona confine',
  ogTitle: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona: risparmio fino al 42%!',
  canonicalPath: '/compara-servizi/confronta-prezzi-spesa/',
@@ -1837,7 +1837,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Quali sono i limiti doganali per la spesa in Italia?",
- "acceptedAnswer": { "@type": "Answer", "text": "Il limite di franchigia doganale è di CHF 300 per persona al giorno. Oltre questa soglia, si applicano dazi e IVA svizzera (8.1%). Per carne e latticini esistono limiti quantitativi specifici: max 1 kg di carne, 1 kg di burro. L'alcol è soggetto a limiti separati." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Per riportare in Svizzera la spesa fatta in Italia: la franchigia è di 150 franchi a persona al giorno e vale anche per i bambini. Se il totale supera 150 franchi, l'IVA svizzera si paga su tutto il valore: 2,6% per gli alimenti, 8,1% per il resto. Ci sono anche limiti di quantità a persona: 1 kg di carne, 1 kg o litro di burro e panna, 5 litri di bevande fino a 18% vol e 1 litro oltre 18% vol. Oltre queste quantità si paga il dazio." }
  },
  {
  "@type": "Question",
@@ -3249,7 +3249,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta per frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta evita la doppia imposizione: le tasse pagate in Svizzera (imposta alla fonte) vengono detratte dall'IRPEF italiana nel quadro CE della dichiarazione dei redditi. Il credito è limitato alla quota di imposta italiana corrispondente al reddito estero. È essenziale conservare il certificato di salario svizzero (Lohnausweis) come prova dell'imposta alla fonte pagata."
+ "text": "L'imposta pagata in Svizzera si scala dall'IRPEF con il credito d'imposta. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Il credito non può superare la quota di IRPEF relativa al reddito svizzero. Conserva il certificato di salario svizzero: prova l'imposta trattenuta."
  }
  },
  {
@@ -3265,7 +3265,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "In quale quadro della dichiarazione si indica il credito d'imposta?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta per le imposte pagate all'estero si indica nel Quadro CE del Modello Redditi PF (Persone Fisiche). Si riportano il reddito prodotto all'estero e l'imposta estera definitiva pagata."
+ "text": "Dipende dal modello. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38."
  }
  },
  {
@@ -3281,7 +3281,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo convertire l'imposta svizzera da CHF a EUR?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, l'imposta alla fonte pagata in CHF va convertita in EUR usando il tasso di cambio medio annuo pubblicato dall'Agenzia delle Entrate. Per il 2025 la media dei tassi di riferimento BCE è di circa 0,937 franchi per euro, cioè circa 1,067 euro per franco."
+ "text": "Sì. L'imposta alla fonte si converte con lo stesso cambio dello stipendio a cui si riferisce: quello del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. La media del mese vale solo se in quei giorni il cambio non è stato fissato. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -3859,9 +3859,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'tax-return': {
  title: 'Dichiarazione Redditi Frontalieri 2026 | Italia e Svizzera',
  description: 'Dichiarazione redditi frontalieri 2026: Italia (730, Redditi PF, credito d\'imposta) e Svizzera (imposta alla fonte, rettifica, TDR). Guida con scadenze.',
- keywords: 'dichiarazione redditi frontaliere, 730 frontaliere, credito imposta svizzera, quadro CE, redditi svizzeri italia, modello unico frontaliere, scadenze fiscali frontaliere, imposta alla fonte, rettifica quellensteuer, TDR frontaliere',
+ keywords: 'dichiarazione redditi frontaliere, 730 frontaliere, credito imposta svizzera, rigo G4 730, redditi svizzeri italia, modello unico frontaliere, scadenze fiscali frontaliere, imposta alla fonte, rettifica quellensteuer, TDR frontaliere',
  ogTitle: 'Dichiarazione Redditi Frontalieri 2026 | Italia e Svizzera',
- ogDescription: 'Dichiarazione redditi frontalieri 2026: guida Italia (730, quadro CE) e Svizzera (imposta alla fonte, rettifica, TDR). Passo passo con scadenze.',
+ ogDescription: 'Dichiarazione redditi frontalieri 2026: guida Italia (730, rigo G4) e Svizzera (imposta alla fonte, correzione). Passo passo con scadenze.',
  canonicalPath: '/tasse-e-pensione/dichiarazione-redditi/',
  structuredData: [
  {
@@ -3902,14 +3902,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scadenze fiscali 2026",
- "text": "Rispetta le scadenze: certificato stipendio (31/01), CU precompilato (31/03), precompilata online (30/04), invio 730 (30/06), invio Redditi PF (30/09), acconto IRPEF (30/11).",
+ "text": "Le scadenze del 2026: Certificazione Unica entro il 16 marzo, precompilata online dal 30 aprile, modello 730 entro il 30 settembre, modello Redditi Persone fisiche entro il 2 novembre, secondo acconto IRPEF entro il 30 novembre.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  },
  {
  "@type": "HowToStep",
  "position": 5,
  "name": "Compilazione e invio",
- "text": "Compila il Modello Redditi PF con quadro RC per redditi di lavoro dipendente, quadro CE per il credito d'imposta sulle tasse svizzere, e quadro RW per il monitoraggio del conto bancario svizzero.",
+ "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa il quadro RC, il quadro CE e, se devi dichiarare il conto svizzero, il quadro RW.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  }
  ]
@@ -3965,7 +3965,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'tax-return-italia': {
  title: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
- description: 'Dichiarazione redditi Italia frontalieri 2026: Modello 730, Redditi PF, IRPEF con franchigia €10.000, credito d\'imposta, quadro CE e RW.',
+ description: 'Dichiarazione redditi Italia frontalieri 2026: Modello 730, Redditi PF, IRPEF con franchigia €10.000, credito d\'imposta nel rigo G4 o nel quadro CE.',
  keywords: 'dichiarazione redditi frontaliere italia, 730 frontaliere, redditi PF frontaliere, credito imposta svizzera, quadro CE, quadro RW, IRPEF frontaliere, franchigia 10000, scadenze fiscali italia 2026',
  ogTitle: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
  ogDescription: 'Guida alla dichiarazione dei redditi in Italia per frontalieri: 730, Redditi PF, IRPEF, credito d\'imposta e scadenze 2026.',
@@ -3983,7 +3983,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
- { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Quadro RC per redditi, quadro CE per credito d'imposta, quadro RW per conto svizzero. Scadenza 730: 30/06, Redditi PF: 30/09.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
+ { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC, CE e, se serve, RW. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
  ]
  },
  {
@@ -4019,7 +4019,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta nel quadro CE?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Nel quadro CE si indica l'imposta alla fonte svizzera pagata, convertita in euro al cambio medio annuo. Il credito d'imposta riduce l'IRPEF dovuta fino a concorrenza: non può mai superare l'IRPEF italiana calcolata sul reddito estero. L'eventuale eccedenza del credito può essere riportata nelle otto dichiarazioni successive."
+ "text": "Il quadro CE serve a chi usa il modello Redditi Persone fisiche; nel modello 730 il credito per l'imposta svizzera va nel quadro G, rigo G4. Il credito riduce l'IRPEF, ma non può superare la quota di IRPEF relativa al reddito svizzero. La parte che non riesci a usare si può riportare nelle otto dichiarazioni successive."
  }
  },
  {
@@ -4027,7 +4027,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quale tasso di cambio uso per convertire lo stipendio CHF in EUR?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Si usa il cambio medio annuo pubblicato dall'Agenzia delle Entrate (provvedimento di gennaio dell'anno successivo). Per il 2025, il tasso viene pubblicato a gennaio 2026. Non si usa il cambio del giorno di pagamento."
+ "text": "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -4091,7 +4091,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come viene calcolato il rimborso della rettifica?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'Ufficio di tassazione ricalcola l'imposta alla fonte includendo le deduzioni dichiarate. La differenza tra l'imposta trattenuta dal datore di lavoro e quella ricalcolata viene rimborsata direttamente sul conto bancario, generalmente entro 3-6 mesi."
+ "text": "L'ufficio cantonale ricalcola l'imposta alla fonte con i dati corretti. Se chiedi di considerare i versamenti al pilastro 3a o i riscatti del secondo pilastro, l'aliquota si calcola su tutti i tuoi redditi, anche italiani: il risparmio non è garantito. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
  {
@@ -4507,7 +4507,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Chi riceve i ristorni fiscali?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I ristorni vengono versati ai comuni italiani situati nella fascia di 20 km dal confine svizzero. I comuni principali beneficiari sono nelle province di Como, Varese, Verbano-Cusio-Ossola e Sondrio."
+ "text": "I Cantoni Ticino, Grigioni e Vallese versano all'Italia il 40% dell'imposta dei vecchi frontalieri, fino all'anno fiscale 2033. Le autorità italiane trasferiscono poi le somme ai comuni di confine. Non è un rimborso per chi lavora."
  }
  },
  {
@@ -6456,7 +6456,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola il credito d'imposta per le tasse pagate in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta si calcola come rapporto tra reddito estero e reddito complessivo, moltiplicato per l'IRPEF lorda dovuta. Il limite massimo del credito è la minore tra (a) l'imposta svizzera effettivamente pagata e (b) la quota proporzionale di IRPEF relativa al reddito svizzero. La franchigia di 10.000 EUR (art. 1 c. 175 L.213/2023) riduce la base imponibile prima del calcolo. Il credito si richiede nel Modello 730/Redditi PF compilando il Quadro CE (redditi esteri)."
+ "text": "Il credito è il minore tra l'imposta svizzera pagata in via definitiva e la quota di IRPEF relativa al reddito svizzero. La franchigia di 10.000 euro (art. 4 della legge 83/2023) si toglie dal reddito prima del calcolo. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE."
  }
  },
  {
@@ -6869,7 +6869,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto è la tassa salute frontalieri nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La legge prevede il 3–6% del salario netto svizzero, con quota familiare progressiva e limiti di 30–200 euro per mese lavorato, raddoppiabili in caso di omesso pagamento o comunicazione. La quota annuale è definita dalla Regione o Provincia autonoma competente: per importo e scadenza 2026 occorre consultare il relativo provvedimento, non applicare automaticamente il 6%."
+ "text": "Al 23 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un documento della Camera dei deputati del 20 dicembre. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, i frontalieri che scelgono l'imposta sostitutiva italiana pari al 25% di quella svizzera e chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano. Non riguarda gli altri nuovi frontalieri che rientrano ogni giorno."
  }
  },
  {
@@ -6964,7 +6964,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Si può cambiare cassa malati dopo aver scelto la LAMal?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. Un eventuale nuovo esercizio del diritto di opzione verso il SSN italiano va verificato con il Cantone di lavoro in base agli eventi e ai requisiti applicabili. Il cambio di cassa malati all'interno del sistema LAMal è possibile una volta all'anno: comunicando la disdetta entro il 30 novembre con effetto dal 1° gennaio dell'anno successivo (franchigia ordinaria) o entro il 31 marzo ed il 30 settembre per le franchigie opzionali. Il nuovo assicuratore LAMal non può rifiutare l'adesione per motivi di salute: è obbligato per legge ad accettare chiunque rispetti i requisiti di residenza e attività."
+ "text": "Sì. La disdetta deve arrivare alla cassa entro il 30 novembre per cambiare dal 1° gennaio, oppure entro il 31 marzo per cambiare dal 1° luglio. Conta la data di ricezione, non il timbro postale. La copertura di base è uguale in tutte le casse: cambia il premio. La cassa non può rifiutarti per motivi di salute. Tornare al servizio sanitario italiano è un'altra cosa: la scelta fatta all'inizio non si riapre perché cambia il premio."
  }
  },
  {
@@ -6980,7 +6980,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "La LAMal è detraibile dalle tasse italiane?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i nuovi frontalieri (dal 17/07/2023) i premi LAMal effettivamente versati in Svizzera sono deducibili fino a €3.000 annui ai fini IRPEF italiana, come previsto dall'art. 3 del Nuovo Accordo. La deduzione va indicata nel Quadro RP del modello Redditi PF conservando le ricevute della cassa malati e l'attestazione annuale del premio versato. Per i vecchi frontalieri la LAMal non è deducibile in Italia, ma non essendo tassati in Italia, non ne hanno beneficio diretto."
+ "text": "Le istruzioni del modello 730/2026 non elencano i premi della LAMal tra le spese da detrarre, e l'Accordo sui frontalieri non prevede la deduzione di 3.000 euro l'anno che si legge spesso. Un vecchio frontaliere non dichiara in Italia lo stipendio tassato solo in Svizzera, quindi per lui la domanda non si pone. Nei casi particolari chiedi a un CAF. Fonte: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Serve la carta di credito o si paga in euro a Fox Town?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (7,7%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
+ "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Chi non abita in Svizzera può chiedere al banco Tax Refund il rimborso dell'IVA svizzera (aliquota 8,1%) per acquisti oltre CHF 300; il servizio trattiene una commissione."
  }
  },
  {
@@ -7271,7 +7271,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Quanto pagano di tasse i frontalieri in Svizzera nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "L’imposta dipende dalla tariffa cantonale, dal reddito e dalla situazione familiare. Per i nuovi frontalieri fiscali si applica l’80% dell’ordinaria imposta alla fonte svizzera, a cui si affianca l’imposta italiana con credito. I vecchi qualificati dall’articolo 9 restano tassati solo in Svizzera sul salario interessato. Usa il tariffario dell’anno e il tuo status documentato, non una percentuale media generalizzata. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Qual è la differenza fra nuovi e vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta permette al nuovo frontaliere di detrarre dall'IRPEF italiana l'imposta alla fonte già versata in Svizzera. Si compila nel quadro CE del 730/Redditi allegando l'attestazione dell'imposta svizzera (art. 15 Convenzione Italia-Svizzera). Evita la doppia imposizione sullo stesso reddito." } },
+ { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta evita che un nuovo frontaliere paghi due volte sullo stesso stipendio: dall'IRPEF si scala l'imposta alla fonte già pagata in Svizzera. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Conserva il certificato di salario svizzero: prova l'imposta trattenuta." } },
  { "@type": "Question", "name": "Le tasse svizzere sono più basse di quelle italiane?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto dipende da reddito, situazione personale, contributi, regime fiscale e deduzioni riconosciute nei due Paesi. Per un nuovo frontaliere qualificato va considerata anche l'imposta italiana e il credito per quella svizzera; confronta il netto del tuo caso." } },
  { "@type": "Question", "name": "Come si calcola l'imposta alla fonte in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta alla fonte è una ritenuta mensile applicata dal datore di lavoro svizzero secondo le tabelle A/B/C/H del Canton Ticino: A per single senza figli, B per single con figli, C per coniugati, H per monoparentali. L'aliquota è progressiva e dipende dal reddito lordo mensile, dalla confessione religiosa e dal numero di figli a carico." } },
  { "@type": "Question", "name": "Devo presentare la dichiarazione dei redditi in Italia da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
@@ -7347,7 +7347,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Cosa cambia con il regime fiscale dei frontalieri nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Chi è considerato nuovo frontaliere secondo il Nuovo Accordo?", "acceptedAnswer": { "@type": "Answer", "text": "È nuovo frontaliere fiscale chi soddisfa la definizione dell’accordo ma non può beneficiare dell’articolo 9 per attività qualificante nel periodo 31 dicembre 2018–17 luglio 2023. La definizione richiede residenza in un comune dell’elenco ufficiale entro 20 km, lavoro in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. Il solo cambio di datore non determina il regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "La franchigia di €10.000 è cumulabile con altre deduzioni?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, la franchigia di €10.000 si somma alle normali deduzioni IRPEF italiane (no tax area, detrazioni per lavoro dipendente, detrazioni familiari). Viene applicata come riduzione della base imponibile ai fini IRPEF, non come credito d'imposta. Va indicata nel quadro CE del modello Redditi PF o 730." } },
+ { "@type": "Question", "name": "La franchigia di €10.000 è cumulabile con altre deduzioni?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. I 10.000 euro si tolgono dal reddito prima di calcolare l'IRPEF; le altre deduzioni, le detrazioni e il credito per l'imposta svizzera si applicano a parte. Nel modello 730 indichi lo stipendio intero nel quadro C: la franchigia la toglie chi calcola l'imposta." } },
  { "@type": "Question", "name": "Quanto pagherò in più rispetto al vecchio regime?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta italiana residua dipende dal reddito complessivo, dalle deduzioni e detrazioni spettanti, dalle addizionali e dal credito per l'imposta svizzera. Usa dati personali aggiornati e non un importo standard." } },
  { "@type": "Question", "name": "Cosa succede ai vecchi frontalieri dopo il 2033?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "La nuova legge si applica anche a chi lavora fuori Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'accordo del 2020 si applica, per la Svizzera, ai frontalieri che soddisfano i requisiti nei Cantoni Ticino, Grigioni e Vallese. Per i nuovi frontalieri qualificati si applicano imposta svizzera alla fonte e imposizione italiana con credito; verifica separatamente la deduzione italiana e le condizioni individuali." } },

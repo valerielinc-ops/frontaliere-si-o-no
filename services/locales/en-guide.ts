@@ -454,7 +454,7 @@ const enGuide: Record<string, string> = {
  'guide.livingIT.subtitle': 'Cross-border life: what it means to reside in Italy',
  'guide.livingIT.documentsTitle': 'Documents to Submit',
  'guide.livingIT.doc1Title': 'Permit G',
- 'guide.livingIT.doc1': 'Issued by CH municipality within 8 days of hiring',
+ 'guide.livingIT.doc1': 'Issued by the canton; your employer applies for it',
  'guide.livingIT.doc2Title': 'Residence certificate',
  'guide.livingIT.doc2': 'Extract from Italian municipality',
  'guide.livingIT.doc3Title': 'Employment contract',
