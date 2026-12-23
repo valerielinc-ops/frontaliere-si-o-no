@@ -10592,7 +10592,7 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.mercato-lavoro-ticino-frontalieri.excerpt': 'Are you looking for work in Ticino as a border worker? Discover the tax advantages, the procedures for the G permit and how to orient yourself in the Ticino labour market.',
     'blog.article.mercato-lavoro-ticino-frontalieri.imageAlt': 'Professional in Lugano\'s business district, Ticino\'s economic center, with lake and offices',
     'blog.article.frontaliere-tasse-single-2026.title': 'Border taxation 2026: practical guide for singles',
-    'blog.article.frontaliere-tasse-single-2026.excerpt': 'New agreement 2024, tax at source, deductibles €10,000, AVS/LPP, LAMal: everything you need to know about the taxation of a single border crossing.',
+    'blog.article.frontaliere-tasse-single-2026.excerpt': 'Single in 2026: old cross-border workers are taxed only in Switzerland; new ones pay 80% at source and file in Italy with a €10,000 allowance.',
     'blog.article.frontaliere-tasse-single-2026.imageAlt': 'Lake Lugano landscape with Swiss-Italian border mountains, representing the Ticino border region.',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.title': 'Border payroll 2026: actual net and New Deal',
     'blog.article.busta-paga-frontalieri-netto-nuovo-accordo.excerpt': 'How the net is formed from the Swiss paycheck. Tax at source, AVS, LPP, exemption 10,000 from the New Frontier Agreement and procedure 730 in Italy.',
