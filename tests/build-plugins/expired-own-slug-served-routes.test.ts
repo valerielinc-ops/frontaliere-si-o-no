@@ -105,10 +105,11 @@ async function buildSite(registry: Record<string, Partial<Routes>>, archive: obj
 it('serves the posting in each language whose slug the row carries, and keeps every other address', async () => {
   // The rows carry the German slug alone; the registry serves the other three
   // languages at a translated address, in the same section or in another one.
+  // The names are no town: a second town in the slug would refuse the row.
   const sections: Record<string, Record<Locale, string>> = {
-    bern: { it: 'BE', en: 'BE', de: 'BE', fr: 'BE' },
-    tessin: { it: 'TI', en: 'TI', de: 'BE', fr: 'TI' },
-    zuerich: { it: 'ZH', en: 'ZH', de: 'BE', fr: 'ZH' },
+    gleich: { it: 'BE', en: 'BE', de: 'BE', fr: 'BE' },
+    zweite: { it: 'TI', en: 'TI', de: 'BE', fr: 'TI' },
+    dritte: { it: 'ZH', en: 'ZH', de: 'BE', fr: 'ZH' },
   };
   const registry: Record<string, Partial<Routes>> = {};
   const archive: object[] = [];

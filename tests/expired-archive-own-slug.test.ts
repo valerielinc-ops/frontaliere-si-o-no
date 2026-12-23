@@ -104,8 +104,8 @@ describe('ownSlugNamesPosting()', () => {
     ['Wil', 'SG'],
     ['Lugano', 'TI'],
   ])('takes a final «ag» after a company name for its legal form (%s %s)', (location, canton) => {
-    const slug = 'reinigung-muster-ag';
-    expect(ownSlugNamesPosting(row(slug, location, canton, { company: 'Muster AG', companyKey: 'muster' }), slug)).toBe(true);
+    const slug = 'reinigung-beispiel-ag';
+    expect(ownSlugNamesPosting(row(slug, location, canton, { company: 'Beispiel AG', companyKey: 'beispiel' }), slug)).toBe(true);
     expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(true);
   });
 
@@ -144,14 +144,46 @@ describe('ownSlugNamesPosting()', () => {
     ['reinigung-putz-beispiel-ins-bern', 'Ins', 'BE'],
     ['reinigung-putz-beispiel-luzern-kriens', 'Luzern, Kriens', 'LU'],
     // Sales (FR) and Wald (ZH) are municipalities, here they are words of the title.
-    ['sales-manager-putz-beispiel-biel', 'Biel', 'BE'],
-    ['pflege-wald-und-wiese-putz-beispiel-biel', 'Biel', 'BE'],
+    ['sales-manager-putz-beispiel-biel', 'Biel', 'BE', { title: 'Sales Manager' }],
+    ['pflege-wald-und-wiese-putz-beispiel-biel', 'Biel', 'BE', { titleByLocale: { de: 'Pflege Wald und Wiese' } }],
     // The town followed by its canton, and employers that carry a town in their name.
     ['reinigung-putz-beispiel-biel-bern', 'Biel', 'BE'],
     ['spezialist-roche-riga', 'Riga', 'BS', { company: 'Roche', companyKey: 'roche' }],
+    ['reinigung-bellinzona-sa', 'Lugano', 'TI', { company: 'Bellinzona SA', companyKey: 'bellinzona-sa' }],
+    ['reinigung-garage-bellinzona-lugano', 'Lugano Center', 'TI', { company: 'Garage Bellinzona', companyKey: 'garage-bellinzona' }],
     ['maurer-bau-beispiel-ag-zweigniederlassung-altdorf-biel', 'Biel', 'BE', { company: 'Bau Beispiel AG, Zweigniederlassung Altdorf', companyKey: 'bau-beispiel' }],
   ] as Array<[string, string, string, Partial<Row>?]>)('accepts %s for a posting in %s: one town only', (slug, location, canton, extra) => {
     expect(ownSlugNamesPosting(row(slug, location, canton, extra), slug)).toBe(true);
+  });
+
+  // The words after the town are a company the row does not have.
+  it.each([
+    ['impiegato-lugano-ag', 'Zürich', 'ZH'],
+    ['impiegato-lugano-sa', 'Zürich', 'ZH'],
+    ['impiegato-lugano-gmbh', 'Zürich', 'ZH'],
+    ['impiegato-bellinzona-ag', 'Lugano', 'TI'],
+    ['impiegato-bellinzona-sa', 'Lugano', 'TI'],
+    ['impiegato-bellinzona-fleisch-beispiel', 'Lugano', 'TI'],
+    ['impiegato-beispiel-lausanne', 'Geneva (Genève)', 'GE'],
+  ])('refuses %s for a posting in %s: another town, whatever follows it', (slug, location, canton) => {
+    expect(ownSlugNamesPosting(row(slug, location, canton, { company: 'Esempio Sagl', companyKey: 'esempio' }), slug)).toBe(false);
+  });
+
+  it.each([
+    ['reinigung-beispiel-sg-abtwil', 'SG Abtwil', 'AG'],
+    ['reinigung-beispiel-zh-buchs', 'ZH Buchs', 'SG'],
+    ['reinigung-beispiel-schafisheim-5033-buchs', 'Schafisheim + 5033 Buchs', 'SG'],
+  ])('refuses %s: the source writes %s and the record says %s', (slug, location, canton) => {
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(false);
+  });
+
+  it.each([
+    ['reinigung-beispiel-ag-wohlen', 'AG Wohlen', 'AG'],
+    ['reinigung-beispiel-region-be-bern', '/Region, BE-Bern', 'BE'],
+    ['reinigung-beispiel-8304-wallisellen', '8304 Wallisellen', 'ZH'],
+    ['reinigung-beispiel-region-bl-basel-land', '/Region, BL-Basel Land', 'BS'],
+  ])('keeps %s: the source writes %s and the record says %s', (slug, location, canton) => {
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(true);
   });
 
   it('does not take the country for a place', () => {

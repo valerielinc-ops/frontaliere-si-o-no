@@ -70,7 +70,6 @@ function withoutEmployerSuffix(leaf: string, job: ExpiredArchiveRecord): string 
   return companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
 }
 
-const CONJUNCTIONS = new Set(['e', 'o', 'et', 'ou', 'und', 'oder', 'and', 'or']);
 const spaced = (slug: string): string => slug.replaceAll('-', ' ');
 /** The register lists «Biel/Bienne» and not «Biel»: each half names the town as well. */
 const isMunicipality = (slug: string): boolean => (
@@ -83,20 +82,10 @@ const isSameTown = (a: string, b: string): boolean => {
     || [...doubleNamesWith(spaced(a))].some((name) => names.has(name));
 };
 
-/** The longest municipality written right at the start or at the end of `segments`. */
-function municipalityAtEdge(segments: readonly string[], edge: 'start' | 'end'): string | null {
-  for (let size = Math.min(4, segments.length); size >= 1; size--) {
-    const name = (edge === 'end' ? segments.slice(-size) : segments.slice(0, size)).join('-');
-    // «Au» is also a French preposition.
-    if (name.length > 2 && isMunicipality(name)) return name;
-  }
-  return null;
-}
-
 /**
- * «wil-sg», «lugano-zh»: the canton code a slug writes after a town, of that
- * canton or not. After any other word the letters are something else, and «ag»
- * after a town outside Aargau is a company («muster-ag»: Mustér is a town).
+ * «wil-sg», «lugano-zh»: the canton code a slug writes after a town of that
+ * canton or after the row's own place. After any other word the letters are
+ * something else, and «ag» after a town outside Aargau is a company.
  */
 function cantonCodeAfterTown(segments: readonly string[], places: ReadonlySet<string>): string | null {
   const code = (segments.at(-1) ?? '').toUpperCase();
@@ -105,41 +94,38 @@ function cantonCodeAfterTown(segments: readonly string[], places: ReadonlySet<st
   for (let size = Math.min(4, before.length); size >= 1; size--) {
     if (cantonsOfName(canonicalSwissCityName(before.slice(-size).join(' '))).has(code)) return code;
   }
-  if (code === 'AG') return null;
-  return municipalityAtEdge(before, 'end') || [...places].some((place) => endsWith(before.join('-'), place)) ? code : null;
+  return code !== 'AG' && [...places].some((place) => endsWith(before.join('-'), place)) ? code : null;
+}
+
+/** The longest official name at the end of a slug: «st-gallen» before «gallen». */
+function lastTown(segments: readonly string[]): string | null {
+  for (let size = Math.min(4, segments.length); size >= 1; size--) {
+    const town = segments.slice(-size).join('-');
+    // «ag» alone is a code or a company, and cantonCodeAfterTown() has read it.
+    if (town.length <= 2) return null;
+    if (isMunicipality(town) || cantonsOfName(canonicalSwissCityName(spaced(town))).size > 0) return town;
+  }
+  return null;
 }
 
 /**
- * «biel-lugano»: a second municipality next to one of the row's own places, or
- * at the end of the slug. One in the middle of a title is not evidence («sales»
- * and «wald» are municipalities too), nor are the words of the employer («roche»,
- * «zweigniederlassung-altdorf») or the name of the row's canton («burgdorf-bern»).
+ * The municipalities a slug names, wherever they are. The words of the title are
+ * not one («sales manager»), in whichever language it was written, nor are those
+ * of the employer («roche», «zweigniederlassung-altdorf»).
  */
-function namesSecondTown(
-  segments: readonly string[], places: ReadonlySet<string>, job: ExpiredArchiveRecord, canton: string,
-): boolean {
-  const contains = (a: string, b: string): boolean => `-${a}-`.includes(`-${b}-`);
-  const cantonNames = (['it', 'en', 'de', 'fr'] as const).map((locale) => getCantonUrlSlug(resolveCantonGroup(canton), locale));
-  const employer = [job.companyKey, job.company].map((name) => normalizeCitySlug(name || ''));
-  const isOther = (town: string | null): boolean => town !== null
-    && !employer.some((name) => contains(name, town))
-    && !cantonNames.includes(normalizeCitySlug(canonicalSwissCityName(town.replaceAll('-', ' '))))
-    && ![...places].some((place) => contains(town, place) || contains(place, town) || isSameTown(place, town));
-  if (isOther(municipalityAtEdge(segments, 'end'))) return true;
-  for (const place of places) {
-    // Inside a slug «au» is a French preposition.
-    if (place.length <= 3) continue;
-    const words = place.split('-');
-    for (let at = 0; at + words.length <= segments.length; at++) {
-      if (words.some((word, index) => segments[at + index] !== word)) continue;
-      const before = segments.slice(0, at);
-      const after = segments.slice(at + words.length);
-      if (CONJUNCTIONS.has(before.at(-1) ?? '')) before.pop();
-      if (CONJUNCTIONS.has(after[0] ?? '')) after.shift();
-      if (isOther(municipalityAtEdge(before, 'end')) || isOther(municipalityAtEdge(after, 'start'))) return true;
-    }
+function townsNamedBy(segments: readonly string[], job: ExpiredArchiveRecord): string[] {
+  const known = new Set([job.companyKey, job.company, job.title, ...Object.values(job.titleByLocale || {})]
+    .flatMap((text) => (typeof text === 'string' ? normalizeCitySlug(text).split('-') : [])));
+  const towns: string[] = [];
+  for (let at = 0; at < segments.length;) {
+    let size = Math.min(4, segments.length - at);
+    while (size > 0 && !isMunicipality(segments.slice(at, at + size).join('-'))) size--;
+    const words = segments.slice(at, at + size);
+    // «Au» is also a French preposition.
+    if (words.join('-').length > 2 && !words.every((word) => known.has(word))) towns.push(words.join('-'));
+    at += Math.max(1, size);
   }
-  return false;
+  return towns;
 }
 
 /**
@@ -156,23 +142,29 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   const raw = job.location || job.addressLocality || '';
   const location = splitJobLocation(raw, job.canton);
   if (!raw || location.conflict || !location.canton) return false;
+  // «SG Abtwil» in Aargau, «5033 Buchs» in St. Gallen: the text of the source
+  // contradicts the canton of the record, which is then no evidence of a place.
+  const written = [
+    ...[...raw.matchAll(/(?:^|[/,(]\s*)([A-Z]{2})(?=[\s/-]\p{L})/gu)].map(([, code]) => code).filter((code) => CANTON_CODES.includes(code)),
+    ...[...raw.matchAll(/(?<!\d)\d{4}(?!\d)/g)].map(([code]) => resolveSwissPostalCodeCanton(code)).filter(Boolean),
+  ].map((code) => resolveCantonGroup(code));
+  if (written.length > 0 && !written.includes(resolveCantonGroup(location.canton))) return false;
   // Every place the source lists: «Biel/Bienne», «Luzern / hybrid». One that
   // officially lies in another canton contradicts the record itself.
-  const named = new Set<string>();
   const places = new Set<string>();
   const towns = new Set<string>();
   for (const part of [location.city, raw, ...raw.split(/[/,()]/), job.addressLocality || '']) {
-    const written = part.trim().replace(/^\d{4}\s+/, '');
-    const cantons = cantonsOfName(canonicalSwissCityName(written));
+    const name = part.trim().replace(/^\d{4}\s+/, '');
+    const cantons = cantonsOfName(canonicalSwissCityName(name));
     if (cantons.size > 0 && !cantons.has(location.canton)) return false;
     // «HFR Tafers», «Rapperswil Center»: the town is one of the words.
-    for (const name of [written, ...written.split(/\s+/)]) {
-      if (name.length > 3 && cantonsOfName(canonicalSwissCityName(name)).size > 0) towns.add(normalizeCitySlug(name));
+    for (const word of [name, ...name.split(/\s+/)]) {
+      const town = normalizeCitySlug(word);
+      // «(Genève)» alone leaves an empty name, which would equal any town.
+      if (town && word.length > 3 && cantonsOfName(canonicalSwissCityName(word)).size > 0) towns.add(town);
     }
-    const place = normalizeCitySlug(written);
+    const place = normalizeCitySlug(name);
     if (place && !COUNTRY_NAMES.has(place)) places.add(place);
-    // «Au» is also a French preposition: three letters prove nothing inside a slug.
-    if (place.length > 3 && places.has(place) && `-${slug}-`.includes(`-${place}-`)) named.add(place);
   }
   const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
   for (const town of towns) places.add(town);
@@ -180,16 +172,21 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   if (code && resolveCantonGroup(code) !== resolveCantonGroup(location.canton)) return false;
   // «nidau-be»: the town is the word before the code.
   if (code) segments.pop();
-  if (named.size > 0) return !namesSecondTown(segments, places, job, location.canton);
-  // The longest official name wins: «st-gallen» before «gallen».
-  for (let size = Math.min(4, segments.length); size >= 1; size--) {
-    const town = segments.slice(-size).join('-');
-    const cantons = cantonsOfName(canonicalSwissCityName(spaced(town)));
-    if (cantons.size === 0) continue;
-    return cantons.has(location.canton) && (towns.size === 0 || towns.has(town))
-      && !namesSecondTown(segments, new Set([...places, town]), job, location.canton);
-  }
-  return true;
+  const contains = (a: string, b: string): boolean => `-${a}-`.includes(`-${b}-`);
+  // In «burgdorf-bern» the second word is the row's canton.
+  const cantonNames = (['it', 'en', 'de', 'fr'] as const).map((locale) => getCantonUrlSlug(resolveCantonGroup(location.canton), locale));
+  const namesOwnPlace = [...places].some((place) => contains(segments.join('-'), place));
+  // The last town is where the page says the job is, even when the title or the
+  // employer has the same name («eth-zurich-zurich» for a posting in Lugano).
+  const last = lastTown(segments);
+  const others = new Set([...(last ? [last] : []), ...townsNamedBy(segments, job)].filter((town) => (
+    ![...places].some((place) => contains(town, place) || contains(place, town) || isSameTown(place, town))
+    && !(namesOwnPlace && cantonNames.includes(normalizeCitySlug(canonicalSwissCityName(spaced(town)))))
+  )));
+  if (others.size === 0) return true;
+  // «Ticino»: the row names no town, so the slug may name one of that canton.
+  const [town] = others;
+  return towns.size === 0 && others.size === 1 && cantonsOfName(canonicalSwissCityName(spaced(town))).has(location.canton);
 }
 
 /** Validate the recorded location, using a slug only to detect contradictory locality evidence. */
