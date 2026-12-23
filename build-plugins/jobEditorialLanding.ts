@@ -13,7 +13,7 @@ import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { frenchCantonOfPhrase } from '../services/cantonList';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
-import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline } from './shared/publicSectorListings';
+import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline, swissDay } from './shared/publicSectorListings';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
 import {
  getJobPartTimeLandingSlug,
@@ -1392,7 +1392,7 @@ function isOfficialGazetteJob(job: JobLike): boolean {
  */
 function openGazetteCompetitions(jobs: readonly JobLike[], now: Date): JobLike[] {
  const official = jobs.filter((job) => isOfficialGazetteJob(job));
- const today = now.toISOString().slice(0, 10);
+ const today = swissDay(now);
  const seenRecently = (job: JobLike): boolean => now.getTime() - Date.parse(String(job.crawledAt ?? '')) <= PUBLIC_LISTING_MAX_AGE_DAYS * 86_400_000;
  const sourceRead = official.some(seenRecently);
  return official.filter((job) => {
