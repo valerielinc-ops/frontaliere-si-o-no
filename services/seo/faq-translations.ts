@@ -916,15 +916,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene di più il permesso G o il permesso B in Svizzera?": {
  en: {
  q: "Is a G permit or B permit more convenient in Switzerland?",
- a: "It depends on salary and family situation. With a salary above CHF 80,000, the B permit (resident) is often more convenient because Swiss rates are lower than Italian IRPEF. With a salary below CHF 60,000, the G permit can be advantageous thanks to the lower cost of living in Italy."
+ a: "No salary level makes the G or B permit better for everyone. They describe different residence situations, and the result depends on income, tax rules, family, housing, health cover and commuting. Compare the actual costs of your case and check the tax treatment with the competent authorities."
  },
  de: {
  q: "Ist die G- oder die B-Bewilligung in der Schweiz vorteilhafter?",
- a: "Das hängt vom Lohn und der familiären Situation ab. Bei einem Lohn über CHF 80.000 ist die B-Bewilligung (Aufenthalt) oft vorteilhafter, da die Schweizer Steuersätze niedriger sind als die italienische IRPEF. Bei einem Lohn unter CHF 60.000 kann die G-Bewilligung dank der niedrigeren Lebenshaltungskosten in Italien günstiger sein."
+ a: "Es gibt keinen Lohn, ab dem G oder B für alle günstiger ist. Die Bewilligungen beschreiben unterschiedliche Wohnsituationen; das Ergebnis hängt von Einkommen, Steuerregeln, Familie, Wohnung, Krankenversicherung und Arbeitsweg ab. Vergleichen Sie die tatsächlichen Kosten Ihres Falls und klären Sie die Besteuerung mit den zuständigen Behörden."
  },
  fr: {
  q: "Quel est le plus avantageux : le permis G ou le permis B en Suisse ?",
- a: "Cela dépend du salaire et de la situation familiale. Avec un salaire supérieur à CHF 80 000, le permis B (séjour) est souvent plus avantageux car les taux suisses sont inférieurs à l'IRPEF italienne. Avec un salaire inférieur à CHF 60 000, le permis G peut être avantageux grâce au coût de la vie plus bas en Italie."
+ a: "Aucun niveau de salaire ne rend le permis G ou B plus avantageux pour tout le monde. Ils décrivent des situations de résidence différentes ; le résultat dépend du revenu, du régime fiscal, de la famille, du logement, de l'assurance maladie et des trajets. Comparez les coûts réels de votre cas et vérifiez le traitement fiscal auprès des autorités compétentes."
  }
  },
 
@@ -948,15 +948,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto si risparmia sull'affitto vivendo in Italia con permesso G?": {
  en: {
  q: "How much can you save on rent by living in Italy with a G permit?",
- a: "An apartment in Como or Varese costs around €600–900/month, compared to CHF 1,200–1,800/month for an equivalent in Lugano or Bellinzona. The rent saving is about €500–800/month, partially offset by transport costs (fuel, motorway, travel time)."
+ a: "No general figure is reliable without comparing similar homes available in the same period. Rent, service charges and transport vary by municipality and district. Use current listings for both places and include the commute and how often you travel."
  },
  de: {
  q: "Wie viel spart man bei der Miete, wenn man mit G-Bewilligung in Italien lebt?",
- a: "Eine Wohnung in Como oder Varese kostet ca. 600–900 €/Monat, verglichen mit CHF 1.200–1.800/Monat für eine vergleichbare Wohnung in Lugano oder Bellinzona. Die Mietersparnis beträgt ca. 500–800 €/Monat, teilweise kompensiert durch Transportkosten (Benzin, Autobahn, Fahrzeit)."
+ a: "Eine allgemeine Ersparnis lässt sich nicht angeben, ohne ähnliche Wohnungen aus demselben Zeitraum zu vergleichen. Miete, Nebenkosten und Fahrkosten hängen von Gemeinde und Quartier ab. Nutzen Sie aktuelle Inserate für beide Orte und rechnen Sie Arbeitsweg und Pendeltage dazu."
  },
  fr: {
  q: "Combien économise-t-on sur le loyer en vivant en Italie avec un permis G ?",
- a: "Un appartement à Côme ou Varèse coûte environ 600 à 900 €/mois, contre CHF 1 200 à 1 800/mois pour un équivalent à Lugano ou Bellinzone. L'économie sur le loyer est d'environ 500 à 800 €/mois, partiellement compensée par les frais de transport (essence, autoroute, temps de trajet)."
+ a: "Aucune économie générale ne peut être indiquée sans comparer des logements similaires disponibles à la même période. Le loyer, les charges et les transports varient selon la commune et le quartier. Consultez des annonces récentes pour les deux lieux et tenez compte du trajet et de sa fréquence."
  }
  },
 

@@ -2931,8 +2931,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'permit-compare': {
- title: 'Permesso G vs B 2026: Tasse, Contributi e Costo della Vita',
- description: 'Permesso G o B nel 2026? Confronta tasse, contributi e costo della vita Svizzera-Italia con la simulazione fiscale: calcolo netto e spese reali.',
+ title: 'Permesso G o B nel 2026: il netto su CHF 80.000 a confronto',
+ description: 'Permesso G o B: netto 2026 a parità di lordo, entro e oltre 20 km dal confine. Confronto fiscale, con affitto e cassa malati da aggiungere.',
  keywords: 'permesso G vs B, confronto permesso frontaliere dimora, tasse permesso G, tasse permesso B svizzera, conviene trasferirsi svizzera, frontaliere vs residente',
  ogTitle: 'Confronto Permesso G vs B Costo Vita | Conviene Trasferirsi?',
  ogDescription: '⚖️ Confronto permesso G vs B costo vita: tasse, contributi e spese. Conviene vivere in Svizzera o pendolare?',
@@ -2943,7 +2943,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Permesso G vs B",
  "url": `${BASE_URL}/guida-frontaliere/confronta-permesso-g-vs-b/`,
- "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): tasse, contributi, costi",
+ "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): netto 2026 a parità di lordo",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },

@@ -39,13 +39,13 @@ export function renderComparisonTable(input: {
 }
 
 const SOURCES_LABEL: Record<ComparisonLocale, (date: string) => string> = {
-  it: (date) => `Fonti, consultate il ${date}`,
-  en: (date) => `Sources, checked on ${date}`,
-  de: (date) => `Quellen, geprüft am ${date}`,
-  fr: (date) => `Sources, consultées le ${date}`,
+  it: (date) => `Fonti, consultate il ${date}:`,
+  en: (date) => `Sources, checked on ${date}:`,
+  de: (date) => `Quellen, geprüft am ${date}:`,
+  fr: (date) => `Sources, consultées le ${date} :`,
 };
 
 export function renderComparisonSources(locale: ComparisonLocale, sources: readonly ComparisonSource[]): string {
   const links = sources.map(({ label, url }) => `<a class="s-OsohZU" href="${url}" rel="noopener">${label}</a>`).join(' · ');
-  return `<p class="s-tTvoK-">${SOURCES_LABEL[locale](formatUpdatedDate(SOURCES_CHECKED_AT, locale))}: ${links}</p>`;
+  return `<p class="s-tTvoK-">${SOURCES_LABEL[locale](formatUpdatedDate(SOURCES_CHECKED_AT, locale))} ${links}</p>`;
 }

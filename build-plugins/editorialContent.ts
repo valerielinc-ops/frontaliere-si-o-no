@@ -2553,19 +2553,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Guide: G vs B permit comparison ──────────────────────
  '/guida-frontaliere/confronta-permesso-g-vs-b': {
  en: [
- 'This guide compares the practical differences between the G permit (cross-border worker, residence in Italy) and the B permit (residence in Switzerland). Key distinctions include taxation method, healthcare access, pension accrual, family member rights, and implications for daily life quality.',
- 'The G permit requires returning to Italy at least weekly and limits access to Swiss social services, but allows the cost-of-living advantage of Italian residence. The B permit grants full Swiss residency with ordinary taxation, access to Swiss healthcare and education, but at significantly higher living costs.',
- 'Decision factors covered: salary threshold where B permit becomes advantageous, family configuration impact, commute time savings, children\'s education options, and the long-term pension implications of each permit type under the bilateral social security agreement.',
+ 'The G permit is for people who work in Switzerland and return to their home abroad, normally at least once a week. The B permit is for people who live in Switzerland. The permit alone does not decide how your salary is taxed: residence, distance from the border and the date you started cross-border work also count.',
+ 'No salary level makes one permit better for everyone. Compare rent for similar homes, health premiums for every family member, travel costs for your actual office days and the tax that applies to your household.',
+ 'Before moving, check schooling, commuting time and pension records. Contributions paid in Switzerland stay on your record under either permit.',
  ],
  de: [
- 'Dieser Leitfaden vergleicht die praktischen Unterschiede zwischen dem Ausweis G (Grenzgänger, Wohnsitz in Italien) und dem Ausweis B (Wohnsitz in der Schweiz). Hauptunterschiede: Besteuerungsmethode, Zugang zur Gesundheitsversorgung, Vorsorgeaufbau, Rechte der Familienangehörigen und Auswirkungen auf die Lebensqualität.',
- 'Der Ausweis G erfordert die wöchentliche Rückkehr nach Italien und schränkt den Zugang zu Schweizer Sozialdiensten ein, ermöglicht aber den Lebenshaltungskostenvorteil des italienischen Wohnsitzes. Der Ausweis B gewährt vollständigen Schweizer Wohnsitz mit ordentlicher Besteuerung, aber zu erheblich höheren Lebenshaltungskosten.',
- 'Behandelte Entscheidungsfaktoren: Gehaltsschwelle, ab der Ausweis B vorteilhaft wird, Einfluss der Familienkonstellation, eingesparte Pendelzeit, Bildungsoptionen für Kinder und langfristige Vorsorgeauswirkungen jedes Bewilligungstyps.',
+ 'Die Bewilligung G gilt für Personen, die in der Schweiz arbeiten und in der Regel mindestens einmal pro Woche an ihren Wohnort im Ausland zurückkehren. Die Bewilligung B gilt für Personen, die in der Schweiz wohnen. Die Bewilligung allein bestimmt die Besteuerung nicht: Auch Wohnsitz, Entfernung zur Grenze und Beginn der Grenzgängertätigkeit zählen.',
+ 'Es gibt keinen Lohn, ab dem eine Bewilligung für alle besser ist. Vergleichen Sie Mieten ähnlicher Wohnungen, Krankenkassenprämien für jedes Familienmitglied, Fahrkosten für Ihre Arbeitstage vor Ort und die Steuern Ihres Haushalts.',
+ 'Prüfen Sie vor einem Umzug auch Schule, Arbeitsweg und Vorsorgeunterlagen. In der Schweiz bezahlte Beiträge bleiben mit beiden Bewilligungen angerechnet.',
  ],
  fr: [
- 'Ce guide compare les différences pratiques entre le permis G (frontalier, résidence en Italie) et le permis B (résidence en Suisse). Les distinctions clés incluent la méthode de taxation, l\'accès aux soins de santé, l\'accumulation de la prévoyance, les droits des membres de la famille et les implications sur la qualité de vie.',
- 'Le permis G exige un retour en Italie au moins hebdomadaire et limite l\'accès aux services sociaux suisses, mais permet l\'avantage du coût de la vie italien. Le permis B accorde la pleine résidence suisse avec taxation ordinaire, mais à des coûts de vie nettement plus élevés.',
- 'Facteurs de décision couverts : seuil salarial où le permis B devient avantageux, impact de la configuration familiale, économies de temps de trajet, options éducatives pour les enfants et implications de prévoyance à long terme de chaque type de permis.',
+ 'Le permis G concerne les personnes qui travaillent en Suisse et rentrent à leur domicile à l’étranger, en principe au moins une fois par semaine. Le permis B concerne les personnes qui vivent en Suisse. Le permis ne détermine pas à lui seul l’imposition : la résidence, la distance de la frontière et la date de début du travail frontalier comptent aussi.',
+ 'Aucun niveau de salaire ne rend un permis préférable pour tout le monde. Comparez les loyers de logements similaires, les primes d’assurance maladie de chaque membre de la famille, les trajets selon vos jours sur site et les impôts de votre ménage.',
+ 'Avant de déménager, vérifiez aussi l’école, la durée du trajet et votre dossier de prévoyance. Les cotisations versées en Suisse restent acquises avec l’un ou l’autre permis.',
  ],
  },
 

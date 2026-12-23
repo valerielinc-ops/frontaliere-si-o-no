@@ -93,6 +93,7 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
@@ -4276,7 +4277,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const isHealthComparison = italianPath.replace(/\/+$/, '') === HEALTH_HREF.it.slice(0, -1);
  // Confronti con verdetto e tabella: aprono il testo della pagina nelle quattro lingue.
  if (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') {
- editorialBlocks.push(...(renderUnemploymentComparison(italianPath, locale) ?? []));
+ editorialBlocks.push(...(renderUnemploymentComparison(italianPath, locale)
+ ?? renderPermitComparison(italianPath, locale)
+ ?? []));
  }
  // Check SECTION_EDITORIAL for ALL locales (including Italian).
  // If the entry has an 'it' key, use it instead of the inline chain below.
@@ -5879,9 +5882,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // client-side. AI crawlers (ChatGPT, Perplexity, Gemini) only see
  // static HTML, so we inject simplified comparison tables here.
  let comparisonTableHtml = '';
- if (canonicalPath.startsWith('/guida-frontaliere/confronta-permesso-g-vs-b')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Aspetto</th><th class="s-bgy2Ol">Permesso G (frontaliere)</th><th class="s-bgy2Ol">Permesso B (residente)</th></tr></thead><tbody><tr><td class="s-aVO1nD">Residenza</td><td class="s-bgy2Ol">Italia o altro Stato estero</td><td class="s-bgy2Ol">Svizzera</td></tr><tr><td class="s-aVO1nD">Fiscalità del salario svizzero</td><td class="s-bgy2Ol">Dipende dalla categoria fiscale e dall’accordo Italia-Svizzera</td><td class="s-bgy2Ol">Dipende dalla residenza fiscale e dalla situazione personale</td></tr><tr><td class="s-aVO1nD">Costo della vita</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td></tr><tr><td class="s-aVO1nD">Spostamenti</td><td class="s-bgy2Ol">Tratta transfrontaliera e frequenza da calcolare</td><td class="s-bgy2Ol">Tragitto locale da calcolare</td></tr><tr><td class="s-aVO1nD">Assicurazione sanitaria</td><td class="s-bgy2Ol">Diritto di opzione per chi possiede i requisiti</td><td class="s-bgy2Ol">Regole svizzere per i residenti</td></tr></tbody></table><p class="s-tTvoK-">Per il trattamento fiscale consulta le <a class="s-OsohZU" href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">FAQ dell’AFC</a>; per il diritto di opzione sanitario verifica le <a class="s-OsohZU" href="https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/assicurazione-malattia-obbligatoria-lamal" rel="noopener">informazioni del Canton Ticino</a>.</p>';
- } else if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
+ if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
