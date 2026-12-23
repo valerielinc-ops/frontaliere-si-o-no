@@ -88,6 +88,8 @@ export const SOCIAL_SERVER_RC_KEYS = new Set([
   'SERVER_YOUTUBE_CLIENT_SECRET',
   'SERVER_YOUTUBE_REFRESH_TOKEN',
   'SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY',
+  // Reserve model of the explainer scripts when Codex is out of quota (ai-models.mjs).
+  'SERVER_GEMINI_API_KEY',
 ]);
 
 export const SOCIAL_SCOPED_RC_KEYS = new Set([
@@ -531,6 +533,7 @@ export const RC_TO_ENV = {
 
   // LLM providers (AI model chain for articles + crawlers)
   GROQ_API_KEY:                   ['GROQ_API_KEY'],
+  SERVER_GEMINI_API_KEY:          ['SERVER_GEMINI_API_KEY'],
   OPENROUTER_API_KEY:             ['OPENROUTER_API_KEY'],
   // Read by scripts/check-ai-visibility.mjs, which documents it as the
   // primary citation platform. Unmapped until now, so the key could never

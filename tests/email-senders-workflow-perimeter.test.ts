@@ -63,6 +63,8 @@ interface SenderPerimeter {
   mustList?: string[];
   /** Chiavi che NON devono comparire (segreti di altri canali). */
   mustNotList?: string[];
+  /** Chiavi che il codice sa leggere ma che questo job non deve ricevere (con motivo): e vietato elencarle. */
+  keysWithheld?: string[];
 }
 
 const UNRELATED = ['GITHUB_PAT', 'LINKEDIN_ACCESS_TOKEN', 'TIKTOK_ACCESS_TOKEN', 'FB_PAGE_ACCESS_TOKEN'];
@@ -145,6 +147,10 @@ const SENDERS: SenderPerimeter[] = [
     ],
     mustList: [...AUTOLOGIN_POLICY, 'NEWSLETTER_SECRET', 'MAILEROO_API_KEY', 'OMNIROUTE_PROVIDERS_JSON', 'ENABLE_OMNIROUTE_FALLBACK',
       'ENABLE_CODEX_ARTICLE_FALLBACK', 'NEWSLETTER_CAMPAIGN_CONTENT_FREEZE', 'NEWSLETTER_RESUME_RECEIPT_SCAN'],
+    // La riserva Gemini del router legge la sua chiave, ma la newsletter lavora su dati degli
+    // iscritti e il piano gratuito di Gemini non deve riceverli (GEMINI_FALLBACK_ENABLED solo
+    // nel job degli explainer video, che scrive da pagine pubbliche).
+    keysWithheld: ['SERVER_GEMINI_API_KEY'],
     mustNotList: UNRELATED,
     maxTimeoutMinutes: 360,
   },
@@ -255,7 +261,7 @@ describe.each(SENDERS)('$name — perimetro del workflow', (sender) => {
     for (const rel of closure.files) {
       if (skip.has(rel) || !/\.(m?js|ts)$/.test(rel)) continue;
       for (const name of envNamesRead(rel)) {
-        if (mapped.has(name) && !listed.has(name)) missing.push(`${name} (${rel})`);
+        if (mapped.has(name) && !listed.has(name) && !sender.keysWithheld?.includes(name)) missing.push(`${name} (${rel})`);
       }
     }
     expect(missing, `chiavi lette dal codice e assenti da --only-env: ${missing.join(', ')}`).toEqual([]);
@@ -275,6 +281,7 @@ describe.each(SENDERS)('$name — perimetro del workflow', (sender) => {
   it('le chiavi del canale ci sono e i segreti di altri canali no', () => {
     for (const needed of sender.mustList ?? []) expect(listed.has(needed), needed).toBe(true);
     for (const unrelated of sender.mustNotList ?? UNRELATED) expect(listed.has(unrelated), unrelated).toBe(false);
+    for (const withheld of sender.keysWithheld ?? []) expect(listed.has(withheld), withheld).toBe(false);
   });
 
   it('install con cache: composite npm-ci-cached, nessun npm ci diretto ne cache: npm', () => {
