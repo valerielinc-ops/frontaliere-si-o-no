@@ -27,6 +27,8 @@ import {
   IncrementalManifest,
   releaseIncrementalManifestState,
 } from '../../build-plugins/shared/incrementalManifest.mjs';
+import { versionedJobOgImageUrl } from '../../build-plugins/shared/jobOgImageVersion.mjs';
+import { createJobOgLogoFingerprintResolver } from '../../build-plugins/shared/jobOgLogoFingerprint.mjs';
 import {
   buildCompanyOrganization,
   hasKnownEmployerProfile,
@@ -461,6 +463,29 @@ describe('data tables printed through imported code', () => {
   });
 });
 
+describe('employer logo inside the social image', () => {
+  it.each([
+    ['the logo file kept its bytes', 'logo v1', true],
+    ['the logo file changed under the same path', 'logo v2', false],
+  ])('when %s', (_name, bytes, reused) => {
+    const root = newRoot();
+    const logo = path.join(root, 'public/images/brands/esempio.webp');
+    fs.mkdirSync(path.dirname(logo), { recursive: true });
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data/company-logos-manifest.json'), '{"esempio":"/images/brands/esempio.webp"}');
+    // As in the plugin: the input holds the printed URL, which carries the
+    // digest of the logo bytes.
+    const reuseHash = (content: string) => {
+      fs.writeFileSync(logo, content);
+      const socialImage = versionedJobOgImageUrl(
+        'https://example.invalid', 'infermiere-chiasso', 'foto-1', createJobOgLogoFingerprintResolver(root)('esempio'),
+      );
+      return computeInputHash(buildActiveJobPageReuseInput({ socialImage }), 'active-job');
+    };
+    expect(reuseHash(bytes) === reuseHash('logo v1')).toBe(reused);
+  });
+});
+
 describe('deadline clock of a build that reuses HTML', () => {
   const day = new Date('2026-12-22T00:00:00.000Z');
   const now = new Date('2026-12-22T08:00:00.000Z');
@@ -477,6 +502,23 @@ describe('deadline clock of a build that reuses HTML', () => {
     expect(clock).toBe(now);
     expect(resolveOpenActiveJobPostingValidThrough(closed, clock)).toBe(resolveOpenActiveJobPostingValidThrough(closed, now));
     expect(Date.parse(resolveOpenActiveJobPostingValidThrough(closed, clock)!)).toBeGreaterThan(now.getTime());
+  });
+
+  it('rolls a deadline that passes between the start of the build and the render of the job', () => {
+    const closing = job('2026-12-22T10:00:00.000Z');
+    const buildStart = now;
+    const render = new Date('2026-12-22T12:00:00.000Z');
+    expect(resolveReuseEmissionClock(closing, day, buildStart)).toBe(day);
+    const clock = resolveReuseEmissionClock(closing, day, render);
+    expect(clock).toBe(render);
+    expect(Date.parse(resolveOpenActiveJobPostingValidThrough(closing, clock)!)).toBeGreaterThan(render.getTime());
+
+    // The plugin reads the time inside the per-job loop, never once per build.
+    const plugin = fs.readFileSync(path.resolve(__dirname, '../../build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
+    const loopStart = plugin.indexOf('const job = activeJobsToRender[activeJobIndex];');
+    const clockRead = plugin.indexOf('resolveReuseEmissionClock(job as JobInput, jobsSeoReuseBuildNow, new Date())');
+    expect(loopStart).toBeGreaterThan(-1);
+    expect(clockRead).toBeGreaterThan(loopStart);
   });
 
   it('keeps the day clock, hence identical pages, for every other posting', () => {

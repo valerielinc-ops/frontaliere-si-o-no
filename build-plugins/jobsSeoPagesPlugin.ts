@@ -2399,7 +2399,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   ? new Date(`${cacheDateStamp}T00:00:00.000Z`)
   : undefined;
  const jobsSeoReuseBuildDay = jobsSeoReuseBuildNow ? cacheDateStamp : undefined;
- const jobsSeoReuseWallClock = jobsSeoReuseBuildNow ? new Date() : undefined;
 
  // ─── Parameterized defaults ──────────────────────────────────────────
  // DEFAULT_CANTON / DEFAULT_CANTON_DISPLAY are module-level (see above
@@ -4772,7 +4771,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  );
  const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
  const perJob_logoUrl = companyLogo(job);
- const perJob_emissionClock = resolveReuseEmissionClock(job as JobInput, jobsSeoReuseBuildNow, jobsSeoReuseWallClock);
+ // Read the time here, not once per build: a build lasts hours, and a deadline
+ // can pass between its start and the render of this job.
+ const perJob_emissionClock = resolveReuseEmissionClock(job as JobInput, jobsSeoReuseBuildNow, new Date());
  const perJob_relatedSeed = (() => {
  const s = String(job.slug || '');
  let h = 2166136261 >>> 0;

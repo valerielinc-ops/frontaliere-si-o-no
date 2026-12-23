@@ -496,13 +496,14 @@ export function resolveOpenActiveJobPostingValidThrough(job: JobInput, now?: Dat
  * Clock of one active posting in a build that reuses HTML. Reuse pins time to
  * the start of the UTC day, so every build of a day prints the same page. A
  * deadline that has passed since midnight still looks open from there: such a
- * posting takes the real build time and resolves like in a build without
- * reuse, instead of being printed with a `validThrough` in the past.
+ * posting takes the real time of its render (`renderNow`) and resolves like in
+ * a build without reuse, instead of being printed with a `validThrough` in the
+ * past.
  */
-export function resolveReuseEmissionClock(job: JobInput, buildDay?: Date, buildNow?: Date): Date | undefined {
-  if (!buildDay || !buildNow) return buildDay;
+export function resolveReuseEmissionClock(job: JobInput, buildDay?: Date, renderNow?: Date): Date | undefined {
+  if (!buildDay || !renderNow) return buildDay;
   const deadline = resolveJobPostingValidThrough(job, buildDay);
-  return deadline && Date.parse(deadline) <= buildNow.getTime() ? buildNow : buildDay;
+  return deadline && Date.parse(deadline) <= renderNow.getTime() ? renderNow : buildDay;
 }
 
 /**
