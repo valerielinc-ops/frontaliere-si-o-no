@@ -59,7 +59,7 @@ export const PILLAR_PROFESSION_IDS: readonly ProfessionId[] = [
 ];
 
 const IT: FrontalierePillarCopy = {
-  title: 'Frontaliere in Svizzera: guida completa 2026',
+  title: 'Frontaliere in Svizzera: guida completa 2027',
   description:
     'Permesso G, stipendio, tasse, cassa malati e lavoro in Ticino: tutto quello che serve a un frontaliere, con calcolatori e guide passo-passo.',
   eyebrow: 'Guida frontaliere',
@@ -91,7 +91,7 @@ const IT: FrontalierePillarCopy = {
     {
       heading: 'Tasse del frontaliere: vecchi e nuovi, imposta alla fonte',
       paragraphsHtml: [
-        'Dal 2024 convivono due regimi: i <strong>«vecchi» frontalieri</strong> dell\'articolo 9 (attività frontaliera in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023) restano tassati esclusivamente in Svizzera, mentre i <strong>«nuovi»</strong> sono in tassazione concorrente: pagano l\'imposta alla fonte svizzera ridotta e dichiarano anche in Italia con credito d\'imposta. La <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulazione per nuovi frontalieri</a> stima l\'impatto reale; le <a href="/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/">aliquote alla fonte Ticino 2026</a> e la guida alla <a href="/tasse-e-pensione/dichiarazione-redditi/">dichiarazione dei redditi</a> completano il quadro.',
+        'Dal 2024 convivono due regimi: i <strong>«vecchi» frontalieri</strong> dell\'articolo 9 (attività frontaliera in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023) restano tassati esclusivamente in Svizzera, mentre i <strong>«nuovi»</strong> sono in tassazione concorrente: pagano l\'imposta alla fonte svizzera ridotta e dichiarano anche in Italia con credito d\'imposta. La <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulazione per nuovi frontalieri</a> stima l\'impatto reale; le <a href="/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027/">aliquote alla fonte Ticino 2027</a> e la guida alla <a href="/tasse-e-pensione/dichiarazione-redditi/">dichiarazione dei redditi</a> completano il quadro.',
       ],
     },
     {
@@ -162,7 +162,7 @@ const IT: FrontalierePillarCopy = {
 };
 
 const EN: FrontalierePillarCopy = {
-  title: 'Cross-border worker in Switzerland: complete 2026 guide',
+  title: 'Cross-border worker in Switzerland: complete 2027 guide',
   description:
     'G permit, net salary, taxes, health insurance and jobs in Ticino: everything a cross-border worker needs, with calculators and step-by-step guides.',
   eyebrow: 'Cross-border guide',
@@ -264,7 +264,7 @@ const EN: FrontalierePillarCopy = {
 };
 
 const DE: FrontalierePillarCopy = {
-  title: 'Grenzgänger in der Schweiz: der komplette Ratgeber 2026',
+  title: 'Grenzgänger in der Schweiz: der komplette Ratgeber 2027',
   description:
     'G-Bewilligung, Nettolohn, Steuern, Krankenkasse und Stellen im Tessin: alles, was Grenzgänger brauchen — mit Rechnern und Schritt-für-Schritt-Guides.',
   eyebrow: 'Grenzgänger-Ratgeber',
@@ -366,7 +366,7 @@ const DE: FrontalierePillarCopy = {
 };
 
 const FR: FrontalierePillarCopy = {
-  title: 'Frontalier en Suisse : le guide complet 2026',
+  title: 'Frontalier en Suisse : le guide complet 2027',
   description:
     'Permis G, salaire net, impôts, caisse maladie et emploi au Tessin : tout ce qu\'il faut à un frontalier, avec calculateurs et guides pas à pas.',
   eyebrow: 'Guide frontalier',

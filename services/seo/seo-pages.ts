@@ -742,7 +742,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Come funziona il calcolatore stipendio per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Inserisci il tuo stipendio lordo annuo in CHF, stato civile, numero di figli, comune di residenza e tipo di frontaliere (nuovo o vecchio). Il simulatore calcola automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte ticinese, IRPEF italiana con franchigia, e mostra il netto mensile in CHF e EUR." } },
- { "@type": "Question", "name": "Il calcolatore è aggiornato al 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il calcolatore utilizza le aliquote 2026: tabelle imposta alla fonte Ticino, scaglioni IRPEF, contributi AVS 5.3%, LPP per fascia d'età, e il tasso di cambio CHF/EUR aggiornato in tempo reale. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato." } },
+ { "@type": "Question", "name": "Il calcolatore è aggiornato al 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il calcolatore utilizza le aliquote 2026: tabelle imposta alla fonte Ticino, scaglioni IRPEF, contributi AVS 5.3%, LPP per fascia d'età, e il tasso di cambio CHF/EUR aggiornato in tempo reale. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato. Nel pannello «Stima dell’imposta alla fonte in Ticino» è selezionabile anche l'anno fiscale 2027, con la tariffa ufficiale; il confronto del netto resta sulle tariffe 2026." } },
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con uno stipendio lordo CH di CHF 60.000 il netto mensile è circa 3.200–3.500 €, superiore di 800–1.200 € rispetto all'equivalente italiano. La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
@@ -756,12 +756,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  guide: {
- title: 'Guida frontaliere Svizzera 2026: permesso G, tasse e dogana',
- h1: 'Frontalieri Svizzera — guida completa 2026 a permesso G, tasse, dogana e primo giorno',
- description: 'Guida frontalieri Svizzera 2026: permesso G, tasse, LAMal, dogana, auto e primo giorno. Requisiti, costi e strumenti pratici.',
+ title: 'Guida frontaliere Svizzera 2027: permesso G, tasse e dogana',
+ h1: 'Frontalieri Svizzera — guida completa 2027 a permesso G, tasse, dogana e primo giorno',
+ description: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana, auto e primo giorno. Requisiti, costi e strumenti pratici.',
  keywords: 'frontalieri svizzera, guida frontaliere svizzera, permesso g come ottenerlo, nuovo accordo frontalieri 2026, primo giorno frontaliere, dogana svizzera tempi, trasferire auto svizzera, disoccupazione frontaliere, comuni di frontiera svizzera, lamal frontalieri',
- ogTitle: 'Guida frontaliere Svizzera 2026 — permesso G, tasse e dogana',
- ogDescription: 'Guida frontalieri Svizzera 2026: permesso G, tasse, LAMal, dogana e auto. Requisiti, costi e checklist pratiche per iniziare.',
+ ogTitle: 'Guida frontaliere Svizzera 2027 — permesso G, tasse e dogana',
+ ogDescription: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana e auto. Requisiti, costi e checklist pratiche per iniziare.',
  canonicalPath: '/guida-frontaliere/',
  structuredData: [
  {
@@ -1608,24 +1608,24 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  permits: {
- title: 'Permesso G Svizzera 2026: Requisiti, Costi e Durata 5 Anni',
+ title: 'Permesso G Svizzera 2027: Requisiti, Costi e Durata 5 Anni',
  h1: 'Permesso G e permessi di lavoro in Svizzera',
- description: 'Permesso G 2026 per frontalieri: residenza all’estero, contratto svizzero e rientro almeno settimanale. Requisiti e costi a confronto con B, C e L.',
+ description: 'Permesso G 2027 per frontalieri: residenza all’estero, contratto svizzero e rientro almeno settimanale. Requisiti e costi a confronto con B, C e L.',
  keywords: 'permesso g svizzera, permesso b svizzera, permesso c svizzera, permesso l svizzera, permesso frontaliere requisiti, permesso dimora svizzera, documenti permesso lavoro svizzera',
  ogTitle: 'Permessi Lavoro Svizzera | Guida G, B, C, L per Frontalieri',
- ogDescription: 'Permesso G: residenza principale all’estero, contratto CH e rientro almeno settimanale. Permesso B: dimora in Svizzera. Confronta G, B, C e L con requisiti, documenti e costi aggiornati 2026.',
+ ogDescription: 'Permesso G: residenza principale all’estero, contratto CH e rientro almeno settimanale. Permesso B: dimora in Svizzera. Confronta G, B, C e L con requisiti, documenti e costi aggiornati 2027.',
  canonicalPath: '/guida-frontaliere/permessi-di-lavoro/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Permesso G Svizzera 2026: Requisiti, Costi e Durata 5 Anni",
+ "headline": "Permesso G Svizzera 2027: Requisiti, Costi e Durata 5 Anni",
  "url": `${BASE_URL}/guida-frontaliere/permessi-di-lavoro/`,
  "description": "Guida completa ai permessi di lavoro in Svizzera: G (frontalieri), B (dimora), C (domicilio), L (breve durata)",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00"
+ "dateModified": "2026-12-23T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -1933,8 +1933,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  border: {
- title: 'Traffico Dogana Chiasso 2026: Attese e Brogeda Live',
- description: 'Traffico dogana Chiasso 2026: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
+ title: 'Traffico Dogana Chiasso 2027: Attese e Brogeda Live',
+ description: 'Traffico dogana Chiasso 2027: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
  keywords: 'traffico dogana chiasso brogeda, tempi di attesa dogana chiasso, coda dogana chiasso, valichi frontiera svizzera italia, dogana chiasso, tempi attesa dogana, ponte tresa orari, gaggiolo brogeda, stabio valico, percorsi alternativi frontiera, coda brogeda',
  ogTitle: 'Traffico Dogana Chiasso Brogeda | Tempi di Attesa e Code',
  ogDescription: 'Traffico dogana Chiasso e Brogeda: tempi di attesa live, webcam e valichi alternativi per evitare le code.',
@@ -1959,7 +1959,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "A che ora c'è più traffico alla dogana di Chiasso?", "acceptedAnswer": { "@type": "Answer", "text": "Le ore di punta sono 7:00-8:30 (ingresso in Svizzera) e 17:00-18:30 (rientro in Italia). Il lunedì e il venerdì sono i giorni più trafficati." } },
  { "@type": "Question", "name": "Come evitare le code alla frontiera Svizzera-Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Controlla traffico e orari prima di partire, confronta percorsi alternativi e valuta il treno quando adatto al tragitto. Viaggiare in treno non esclude eventuali controlli doganali; evita di interpretarlo come una garanzia di assenza di controlli." } },
  { "@type": "Question", "name": "Traffico dogana Chiasso Brogeda: quanto si attende in media oggi?", "acceptedAnswer": { "@type": "Answer", "text": "Il tempo di attesa di oggi dipende dall’ora, dalla direzione e dagli eventi in corso. Consulta la pagina traffico dogane e controlla l’orario dell’ultima osservazione: un dato scaduto non descrive la coda attuale. Una media storica non può sostituire una misura aggiornata." } },
- { "@type": "Question", "name": "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Confronta il percorso completo, le condizioni del traffico e il tipo di veicolo. Brogeda Autostrada, a Chiasso, è presidiata 24 ore su 24 per il traffico turistico. Per gli altri uffici e per lo sdoganamento commerciale verifica gli orari del servizio specifico nel repertorio UDSC; non si può garantire un risparmio fisso di minuti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" } },
+ { "@type": "Question", "name": "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2027?", "acceptedAnswer": { "@type": "Answer", "text": "Confronta il percorso completo, le condizioni del traffico e il tipo di veicolo. Brogeda Autostrada, a Chiasso, è presidiata 24 ore su 24 per il traffico turistico. Per gli altri uffici e per lo sdoganamento commerciale verifica gli orari del servizio specifico nel repertorio UDSC; non si può garantire un risparmio fisso di minuti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" } },
  { "@type": "Question", "name": "Come vedo il traffico dogana Chiasso in tempo reale?", "acceptedAnswer": { "@type": "Answer", "text": "Apri la pagina traffico dogane e leggi fonte, direzione e orario dell’osservazione. Le stime di flusso e le webcam non sono la stessa misura: verifica la freschezza di ciascun dato. Gli orari degli uffici UDSC descrivono i servizi disponibili, non la lunghezza della coda." } }
  ]
  }
@@ -2051,9 +2051,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // Il conteggio nei quattro meta resta letterale, perché i parser di build leggono questi
  // campi come testo; tests/border-municipality-count.test.ts lo confronta col dataset.
  municipalities: {
- title: '518 Comuni di Frontiera Svizzera 2026 | Mappa Interattiva',
+ title: '518 Comuni di Frontiera Svizzera 2027 | Mappa Interattiva',
  description: 'I 518 comuni italiani dell’elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero. Mappa con distanze e addizionale IRPEF.',
- keywords: 'comuni di frontiera, elenco comuni frontalieri svizzera 2026, comuni frontalieri svizzera mappa, comuni 20 km confine svizzera, comuni como varese frontiera, distanza valichi frontiera, mappa comuni frontiera',
+ keywords: 'comuni di frontiera, elenco comuni frontalieri svizzera 2027, comuni frontalieri svizzera mappa, comuni 20 km confine svizzera, comuni como varese frontiera, distanza valichi frontiera, mappa comuni frontiera',
  ogTitle: '518 Comuni di Frontiera Svizzera — Mappa e Distanze',
  ogDescription: 'Mappa interattiva dei 518 comuni italiani di frontiera dell’elenco ufficiale. Distanze dai valichi, addizionale IRPEF e trasporti per frontalieri.',
  canonicalPath: '/vivere-in-ticino/comuni-di-frontiera/',
@@ -2461,13 +2461,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'border-map': {
- title: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live',
+ title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
  description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, tempi di attesa live, webcam e comuni italiani entro 20 km.',
  keywords: 'mappa valichi ticino, mappa dogane svizzera italia, valichi confine ticino, chiasso brogeda mappa, gaggiolo ponte tresa mappa, webcam valichi confine, tempi attesa dogane ticino, comuni frontiera svizzera, mappa comuni frontalieri, addizionale irpef comuni confine, dove vivere frontaliere, comuni como varese frontalieri, affitti comuni frontiera',
- ogTitle: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live',
+ ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
  ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, tempi live, webcam e comuni di frontiera.',
  canonicalPath: '/guida-frontaliere/mappa-confine/',
- h1: 'Mappa confine Svizzera-Italia 2026 — valichi, comuni 20 km e addizionali IRPEF',
+ h1: 'Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa',
  structuredData: [
  {
  "@context": "https://schema.org",
@@ -2491,7 +2491,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi con tempi medi d'attesa più bassi al mattino sono Zenna-Dirinella (2-5 min, Locarnese), Ponte Tresa (5-15 min, Luganese ovest), Luino-Fornasette (4-10 min, Malcantone) e Bizzarone-Novazzano (4-10 min, Mendrisiotto). Brogeda A2 e Chiasso Centro restano i più congestionati con 15-30 minuti di coda nelle fasce di punta. Verifica i tempi aggiornati sulle webcam BAZG/USTRA incorporate nelle schede di ogni valico." } },
  { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
  { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: la mappa incorpora i feed live di BAZG (Ufficio federale della dogana e della sicurezza dei confini) e di USTRA (Ufficio federale delle strade) per i valichi autostradali Chiasso-Brogeda e Gaggiolo. I feed si aggiornano ogni 60-120 secondi. Per i valichi minori senza webcam ufficiale pubblichiamo i tempi medi calcolati dai dati storici BAZG delle ultime 12 settimane per ogni fascia oraria." } },
- { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2026?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2026 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
+ { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
  { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Tempi ottimali dal centro di Lugano: 25-35 min via autostrada A2 verso Como, 20-25 min verso Varese via Ponte Tresa in orari non di punta. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
  { "@type": "Question", "name": "La mappa confine Svizzera-Italia mostra anche le dogane secondarie?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. La nostra mappa confine Svizzera-Italia distingue i 4 valichi principali aperti 24/7 (Chiasso-Brogeda A2, Chiasso Strada, Gaggiolo, Ponte Tresa) dalle 5 dogane secondarie con orari ridotti (Bizzarone-Novazzano 06:00-23:00, Luino-Fornasette 06:00-21:00, Zenna-Dirinella 06:00-22:00, Maslianico-Roggiana 05:00-23:00, Chiasso Centro 05:00-01:00). Per ogni valico indichiamo orari, stato attuale (aperto/chiuso/coda), tipologia di merci ammesse e restrizioni (es. Pizzamiglio/Maslianico non ammette camion > 3,5 t). Dati ufficiali UDSC/BAZG aggiornati mensilmente." } }
  ],
@@ -2500,14 +2500,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Mappa confine Svizzera-Italia 2026 — valichi, comuni 20 km e addizionali IRPEF",
+ "headline": "Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa",
  "url": `${BASE_URL}/guida-frontaliere/mappa-confine/`,
  "abstract": "La mappa confine Svizzera-Italia è lo strumento di riferimento per frontalieri: 9 valichi ticinesi, comuni italiani entro 20 km, addizionali IRPEF e ristorni fiscali in un unico colpo d'occhio.",
  "description": "Mappa interattiva dei valichi Ticino-Italia (Chiasso-Brogeda, Chiasso Centro, Gaggiolo, Ponte Tresa, Bizzarone, Luino, Zenna, Maslianico, Chiasso Strada) con tempi d'attesa, webcam, orari, e lista dei comuni di frontiera con le addizionali IRPEF 2026.",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00",
+ "dateModified": "2026-12-23T00:00:00+01:00",
  "keywords": "mappa confine italia svizzera, valichi ticino, comuni frontalieri 20 km, addizionali irpef frontiera",
  "speakable": SPEAKABLE_SECTION
  },
@@ -3290,10 +3290,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  jobboard: {
- title: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno',
+ title: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  description: 'Cerca offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto, confronta le posizioni e candidati direttamente alle aziende.',
  keywords: 'offerte di lavoro ticino, lavoro ticino, offerte lavoro ticino, cerco lavoro ticino, lavoro in svizzera per italiani, posti vacanti ticino, offerte di lavoro frontalieri svizzera, lavoro frontaliere ticino 2026, impiego ticino, lavoro lugano, lavoro mendrisio, offerte lavoro ticino oggi, posti di lavoro ticino, lavoro ticino offerte, offerte di lavoro lugano, lavoro in ticino, offerte di lavoro ticino negli ultimi 3 giorni, lavoro ticino da ieri, lavoro ticino negli ultimi 3 giorni, case anziani ticino offerte di lavoro',
- ogTitle: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno',
+ ogTitle: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  ogDescription: 'Offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto e candidati direttamente alle aziende.',
  canonicalPath: '/cerca-lavoro-ticino/',
  structuredData: [
@@ -4777,10 +4777,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ─── Blog / Articoli ─────────────────────────────────────────────────────,
 
  blog: {
- title: 'Articoli Frontaliere 2026 | Guide Pratiche Svizzera-Italia',
+ title: 'Articoli Frontaliere 2027 | Guide Pratiche Svizzera-Italia',
  description: 'Articoli e guide aggiornate per frontalieri: stipendio netto, nuovo accordo fiscale 2024, LAMal vs CMI, terzo pilastro 3a, migliori comuni, costo della.',
- keywords: 'articoli frontalieri, guida frontaliere 2026, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
- ogTitle: 'Articoli Frontaliere 2026 | Guide Pratiche',
+ keywords: 'articoli frontalieri, guida frontaliere 2027, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
+ ogTitle: 'Articoli Frontaliere 2027 | Guide Pratiche',
  ogDescription: 'Articoli aggiornati per frontalieri: stipendio netto, tasse, assicurazioni, pensione e vita pratica per chi lavora in Svizzera.',
  canonicalPath: '/articoli-frontaliere/',
  structuredData: [
@@ -6523,7 +6523,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'sindacati': {
- title: 'Sindacati Frontalieri Svizzera 2026 | Guida',
+ title: 'Sindacati Frontalieri Svizzera: Costi, Sedi e Tutele',
  description: 'UNIA, Syndicom, SEV, OCST: sindacati per frontalieri in Ticino. Costi, sedi, servizi legali, CCL e assistenza su licenziamento, busta paga e controversie.',
  keywords: 'sindacati frontalieri, unia ticino, ocst, syndicom, sev, sindacato svizzero, contratto collettivo, ccl, diritti lavoratori frontalieri, assistenza legale',
  ogTitle: 'Sindacati per Frontalieri in Ticino — Guida Completa',
@@ -6989,11 +6989,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'outlet-fox-town-mendrisio': {
- title: 'Fox Town Outlet Mendrisio — Orari, Sconti, Come Arrivare 2026',
- h1: 'Fox Town Mendrisio — l\'outlet della Svizzera italiana: orari, marchi, sconti 2026',
+ title: 'Fox Town Outlet Mendrisio — Orari 2027, Sconti, Come Arrivare',
+ h1: 'Fox Town Mendrisio — l\'outlet della Svizzera italiana: orari 2027, marchi e sconti',
  description: 'Guida Fox Town Mendrisio: orari, oltre 160 marchi di lusso, sconti 30-70%, come arrivare da Como e Varese, parcheggio gratuito, ristoranti e cashback frontalieri.',
  keywords: 'fox town mendrisio, outlet svizzera, outlet mendrisio, outlet ticino, fox town orari, fox town marchi, outlet lusso svizzera, outlet vicino confine italiano, outlet fox town sconti',
- ogTitle: 'Fox Town Mendrisio — Outlet Svizzera di Lusso 2026',
+ ogTitle: 'Fox Town Mendrisio — Outlet Svizzera di Lusso, Orari 2027',
  ogDescription: '🛍️ Oltre 160 marchi di lusso scontati 30-70% a soli 3 km dal confine italiano. Orari, parcheggio, ristoranti e consigli per risparmiare a Fox Town Mendrisio.',
  canonicalPath: '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/',
  structuredData: [
@@ -7036,10 +7036,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Quali sono gli orari di Fox Town Mendrisio nel 2026?",
+ "name": "Quali sono gli orari di Fox Town Mendrisio nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Fox Town Mendrisio è aperto tutti i giorni dell'anno, compresi domeniche e festivi, dalle 11:00 alle 19:00. Chiude solo il 25 dicembre (Natale) e il 1° gennaio (Capodanno) mattina. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
+ "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
  }
  },
  {
