@@ -47,13 +47,13 @@ describe('renderHubJobAnswer', () => {
   it('answers in the four languages with the numbers and the day', () => {
     expect(text(render('it', 1234, 41))).toBe(`A Lugano ci sono ${(1234).toLocaleString('de-CH')} offerte di lavoro attive al 23 dicembre 2026, di cui 41 pubblicate negli ultimi 7 giorni.`);
     expect(text(render('en', 12, 4))).toBe('There are 12 open jobs in Lugano as of 23 December 2026, 4 of them posted in the last 7 days.');
-    expect(text(render('de', 12, 4))).toBe('In Lugano sind am 23. Dezember 2026 12 Stellen offen, davon 4 aus den letzten 7 Tagen.');
+    expect(text(render('de', 12, 4))).toBe('In Lugano sind 12 Stellen offen (Stand 23. Dezember 2026), davon 4 aus den letzten 7 Tagen.');
     expect(text(render('fr', 12, 4))).toBe('Au 23 décembre 2026, 12 offres d’emploi sont ouvertes à Lugano, dont 4 publiées ces 7 derniers jours.');
   });
 
   it('agrees with a single job and leaves out what is not there', () => {
     expect(text(render('it', 1, 1))).toBe('A Lugano c’è 1 offerta di lavoro attiva al 23 dicembre 2026, di cui 1 pubblicata negli ultimi 7 giorni.');
-    expect(text(render('de', 1, 0))).toBe('In Lugano ist am 23. Dezember 2026 1 Stelle offen.');
+    expect(text(render('de', 1, 0))).toBe('In Lugano ist 1 Stelle offen (Stand 23. Dezember 2026).');
     expect(text(render('fr', 1, 0))).toBe('Au 23 décembre 2026, 1 offre d’emploi est ouverte à Lugano.');
     expect(render('it', 0, 0)).toBe('');
   });

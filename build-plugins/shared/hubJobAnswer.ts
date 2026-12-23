@@ -113,7 +113,7 @@ function opening(locale: HubAnswerLocale, where: string, active: number, recent:
       return `${active === 1 ? 'There is <strong>1 open job</strong>' : `There are <strong>${n} open jobs</strong>`} ${place} as of ${day}`
         + (recent > 0 ? `, <strong>${r}</strong> of them posted in the last 7 days.` : '.');
     case 'de':
-      return `${capitalize(place)} ${active === 1 ? 'ist' : 'sind'} am ${day} <strong>${n} ${active === 1 ? 'Stelle' : 'Stellen'}</strong> offen`
+      return `${capitalize(place)} ${active === 1 ? 'ist' : 'sind'} <strong>${n} ${active === 1 ? 'Stelle' : 'Stellen'}</strong> offen (Stand ${day})`
         + (recent > 0 ? `, davon <strong>${r}</strong> aus den letzten 7 Tagen.` : '.');
     case 'fr':
     default:
