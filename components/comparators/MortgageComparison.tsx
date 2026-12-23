@@ -50,6 +50,7 @@ import {
  LineChart,
  Line,
 } from 'recharts';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // ── Default rates (March 2026, verified from SNB/ECB/Numbeo/global-rates) ──
 
@@ -285,9 +286,9 @@ export default function MortgageComparison() {
  <Home size={16} />
  {t('mortgage.badge')}
  </div>
- <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong">
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong">
  {t('mortgage.title')}
- </h1>
+ </ToolTitle>
  <p className="text-sm text-subtle max-w-2xl mx-auto">
  {t('mortgage.subtitle')}
  </p>

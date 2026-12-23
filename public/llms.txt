@@ -127,7 +127,7 @@ Source for cross-border insurance: https://www.bag.admin.ch/dam/en/sd-web/eW3bxV
 ### Job Market in Canton Ticino
 - Frontaliere Ticino monitors **job listings** from **employers** updated every day. (Source: Frontaliere Ticino automated crawler system, snapshot period: July 2026; consult the current dataset for live counts)
 - Top hiring sectors in Ticino for frontalieri: Banking/Finance, Pharma/Biotech, IT/Software, Construction, Healthcare, Logistics, Retail, Public Administration. (Source: Frontaliere Ticino job board data, July 2026)
-- Advertised and estimated salaries by sector: see the dated figures in the annual report, https://frontaliereticino.ch/report/frontalieri-2026/
+- Official and estimated salaries by sector: see the dated figures in the annual report, https://frontaliereticino.ch/report/frontalieri-2026/
 - Key job portal for frontalieri: https://frontaliereticino.ch/cerca-lavoro-ticino/ — a multilingual Swiss job board with canton and profession filters.
 
 ---
@@ -194,7 +194,7 @@ All URLs below are canonical (`https://frontaliereticino.ch`), trailing-slash-te
 - **Morning Dashboard** — [/buongiorno-frontaliere/](https://frontaliereticino.ch/buongiorno-frontaliere/) — Daily briefing with CHF/EUR rate, traffic, weather
 - **Job Board** — [/cerca-lavoro-ticino/](https://frontaliereticino.ch/cerca-lavoro-ticino/) — job listings from employers, updated every day by automated crawlers, searchable by sector/location/contract type, available in IT/EN/DE/FR
 - **Events Calendar** — [/eventi/](https://frontaliereticino.ch/eventi/) — Daily-refreshed calendar of concerts, exhibitions, festivals, and other events across Switzerland, grouped by canton and municipality (Canton Ticino hub: [/eventi/ticino/](https://frontaliereticino.ch/eventi/ticino/)), available in IT/EN/DE/FR
-- **Annual Salary Report 2026** — [/report/frontalieri-2026/](https://frontaliereticino.ch/report/frontalieri-2026/) — Independent annual report on frontalieri salaries: sector medians (panel size and date on the page), YoY change, regional breakdown, and Italy-vs-Switzerland purchasing-power comparison, with the underlying dataset published as a CC BY 4.0 CSV — [/llms-full.txt](https://frontaliereticino.ch/llms-full.txt) has full stats
+- **Annual Salary Report 2026** — [/report/frontalieri-2026/](https://frontaliereticino.ch/report/frontalieri-2026/) — Citable Ticino data: weekly job-ad readings, waiting times at the Italian border crossings and official median wages by economic division next to the site estimate, each with a CSV download (site data CC BY 4.0; official figures: cite Ustat/RSS)
 - **Community Forum** — [/community/](https://frontaliereticino.ch/community/) — Q&A for cross-border workers
 - **Consulting** — [/consulenza/](https://frontaliereticino.ch/consulenza/) — Professional fiscal consulting
 - **Contact** — [/contattaci/](https://frontaliereticino.ch/contattaci/) — Contact the Frontaliere Ticino team

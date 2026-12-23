@@ -3,7 +3,7 @@
 // Loaded by components/pages/{PublisherPublishPage,PublisherDashboardPage,ForEmployersPage,JournalistDashboardPage}.tsx through useTranslationNamespace('publisher')
 // (services/i18n.ts), NOT with the de-core chunk every route waits for.
 const deNsPublisher: Record<string, string> = {
- 'publisher.subtitle': 'Erreichen Sie Tausende von Grenzgängern im Tessin. Ihr Inserat bleibt 30 Tage online mit automatischer Verlängerung.',
+ 'publisher.subtitle': 'Erreichen Sie jede Woche Tausende Menschen in der Schweiz und in Italien. Ihr Inserat bleibt 30 Tage online mit automatischer Verlängerung.',
  'publisher.loginRequired': 'Melden Sie sich an, um ein Stelleninserat aufzugeben.',
  'publisher.loginCta': 'Anmelden',
  'publisher.gate.subtitle': 'Melden Sie sich mit Google, LinkedIn oder E-Mail an, um Ihr Stelleninserat aufzugeben. Die Registrierung umfasst die in den Nutzungsbedingungen beschriebenen Mitteilungen.',
@@ -132,7 +132,7 @@ const deNsPublisher: Record<string, string> = {
  'publisher.featured.label': 'Anzeige hervorheben (oben im Listing und in E-Mails)',
  'publisher.featured.hint': 'Maximale Sichtbarkeit unter den gesponserten Anzeigen; im Sponsored-Plan enthalten.',
  'publisher.metaTitle': 'Stellenanzeige für Grenzgänger aufgeben | Frontaliere Ticino',
- 'publisher.metaDescription': 'Geben Sie Ihre Stellenanzeige auf und erreichen Sie Tausende Grenzgänger im Tessin. 30 Tage online, kostenlose oder gesponserte Option.',
+ 'publisher.metaDescription': 'Geben Sie Ihre Stellenanzeige auf und erreichen Sie jede Woche Tausende Menschen in der Schweiz und Italien. Gratis oder 30 Tage hervorgehoben.',
  'publisher.loadingAuth': 'Anmeldung wird geprüft...',
  'publisher.ad.category': 'Kategorie',
  'publisher.ad.category.placeholder': 'Kategorie auswählen',

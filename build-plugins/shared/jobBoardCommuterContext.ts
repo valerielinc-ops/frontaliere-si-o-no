@@ -217,10 +217,10 @@ function buildMethodology(locale: CommuterLocale, nationalScope: boolean): strin
 function buildCommuterParagraph(locale: CommuterLocale, location: string, row: CityCommuteRow | null): string {
   const loc = location;
   if (!row) {
-    if (locale === 'it') return `Per il frontaliere italiano residente nella zona di frontiera (entro 20 km dalla Svizzera), candidarsi a un ruolo a ${loc} richiede il Permesso G. La domanda parte dal datore svizzero, che presenta la richiesta all\'Ufficio della migrazione del Cantone Ticino dopo la firma del contratto: la prima emissione richiede 2-6 settimane, poi è rinnovata annualmente fino al limite contrattuale. Il rientro al domicilio italiano deve avvenire almeno una volta a settimana per mantenere lo status. Non serve un visto separato; il permesso vale come titolo di soggiorno settimanale.`;
-    if (locale === 'en') return `For Italian-resident G-permit candidates inside the 20 km border zone, applying to a role in ${loc} requires the cross-border permit. The application is filed by the Swiss employer at the Ticino cantonal migration office after the contract is signed: first issuance takes 2-6 weeks and is renewed yearly up to the contract end. Weekly return to the Italian domicile is required to keep the status; no separate visa is needed.`;
-    if (locale === 'de') return `Für italienische Grenzgänger mit Wohnsitz innerhalb der 20-km-Grenzzone erfordert eine Bewerbung in ${loc} die G-Bewilligung. Der Antrag wird vom Schweizer Arbeitgeber beim Migrationsamt des Kantons Tessin nach Vertragsunterzeichnung eingereicht: die Erstausstellung dauert 2-6 Wochen, danach erfolgt die jährliche Verlängerung. Eine wöchentliche Rückkehr zum italienischen Wohnsitz ist Pflicht — kein separates Visum nötig.`;
-    return `Pour les frontaliers résidents italiens dans la zone des 20 km, postuler à ${loc} requiert le permis G. La demande est faite par l\'employeur suisse à l\'office cantonal des migrations du Tessin après la signature du contrat : la première délivrance prend 2-6 semaines, puis renouvellement annuel. Retour hebdomadaire au domicile italien obligatoire — pas de visa séparé.`;
+    if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana ha bisogno del Permesso G per lavorare a ${loc}. Per i cittadini UE/AELS la distanza dal confine non conta. La domanda parte dal datore svizzero, che presenta la richiesta all\'Ufficio della migrazione del Cantone Ticino dopo la firma del contratto: la prima emissione richiede 2-6 settimane. Il permesso dura cinque anni con un contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
+    if (locale === 'en') return `If you live in Italy and go home at least once a week, you need a G permit to work in ${loc}. For EU/EFTA citizens, distance from the border does not matter. The application is filed by the Swiss employer at the Ticino cantonal migration office after the contract is signed: first issuance takes 2-6 weeks. The permit lasts five years with an open-ended contract or one longer than a year, otherwise as long as the contract. Renewal is not automatic: you must apply before it expires.`;
+    if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, braucht für eine Stelle in ${loc} die G-Bewilligung. Für EU/EFTA-Bürger spielt die Entfernung zur Grenze keine Rolle. Der Antrag wird vom Schweizer Arbeitgeber beim Migrationsamt des Kantons Tessin nach Vertragsunterzeichnung eingereicht: die Erstausstellung dauert 2-6 Wochen. Die Bewilligung gilt fünf Jahre bei unbefristetem oder über einjährigem Vertrag, sonst für die Vertragsdauer. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
+    return `Si vous habitez en Italie et rentrez au moins une fois par semaine, il vous faut un permis G pour travailler à ${loc}. Pour les citoyens UE/AELE, la distance de la frontière ne compte pas. La demande est faite par l\'employeur suisse à l\'office cantonal des migrations du Tessin après la signature du contrat : la première délivrance prend 2-6 semaines. Le permis dure cinq ans avec un contrat à durée indéterminée ou de plus d\'un an, sinon autant que le contrat. Le renouvellement n\'est pas automatique : il faut le demander avant l\'échéance.`;
   }
 
   const drive = row.driveMinutes ?? 30;
@@ -408,20 +408,20 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
   ];
 }
 
-function buildCrossLinks(locale: CommuterLocale, nationalScope = false): string {
+function buildCrossLinks(locale: CommuterLocale): string {
   const calc = `<a class="s-U9K6Vf" href="${CALC_HREF[locale]}">`;
   const fx = `<a class="s-U9K6Vf" href="${FX_HREF[locale]}">`;
   const health = `<a class="s-U9K6Vf" href="${HEALTH_HREF[locale]}">`;
   if (locale === 'it') {
-    return `Tre strumenti gratuiti per chiudere il cerchio prima di candidarti: ${calc}calcolatore stipendio netto frontaliere</a> con i due regimi fiscali (vecchio + nuovo accordo 2024); ${fx}comparatore cambio CHF/EUR</a> con i tassi di banche italiane, cambia-valute svizzeri e Wise/Revolut; ${health}comparatore casse malati LAMal</a> per scegliere il premio mensile più conveniente ${nationalScope ? 'nel tuo cantone di lavoro' : 'nel tuo comune ticinese di lavoro'}.`;
+    return `Tre strumenti gratuiti per chiudere il cerchio prima di candidarti: ${calc}calcolatore stipendio netto frontaliere</a> con i due regimi fiscali (vecchio + nuovo accordo 2024); ${fx}comparatore cambio CHF/EUR</a> con i tassi di banche italiane, cambia-valute svizzeri e Wise/Revolut; ${health}comparatore casse malati LAMal</a> con i premi per chi abita in Italia e per chi abita in Svizzera.`;
   }
   if (locale === 'en') {
-    return `Three free tools to close the loop before applying: ${calc}cross-border net salary calculator</a> with both tax regimes (old + 2024 new agreement); ${fx}CHF/EUR exchange comparator</a> with rates from Italian banks, Swiss bureaus de change and Wise/Revolut; ${health}LAMal health-insurance comparator</a> to pick the cheapest premium in your ${nationalScope ? 'work canton' : 'Ticino work municipality'}.`;
+    return `Three free tools to close the loop before applying: ${calc}cross-border net salary calculator</a> with both tax regimes (old + 2024 new agreement); ${fx}CHF/EUR exchange comparator</a> with rates from Italian banks, Swiss bureaus de change and Wise/Revolut; ${health}LAMal health-insurance comparator</a> with premiums for people who live in Italy and for people who live in Switzerland.`;
   }
   if (locale === 'de') {
-    return `Drei kostenlose Tools zum Abschluss vor der Bewerbung: ${calc}Netto-Grenzgänger-Lohnrechner</a> mit beiden Steuerregimen (altes + neues Abkommen 2024); ${fx}CHF/EUR-Wechselkurs-Vergleich</a> mit den Kursen italienischer Banken, Schweizer Wechselstuben und Wise/Revolut; ${health}LAMal-Krankenkassen-Vergleich</a> zur Wahl der günstigsten Monatsprämie in Ihrem ${nationalScope ? 'Arbeitskanton' : 'Tessiner Arbeitsgemeinde'}.`;
+    return `Drei kostenlose Tools zum Abschluss vor der Bewerbung: ${calc}Netto-Grenzgänger-Lohnrechner</a> mit beiden Steuerregimen (altes + neues Abkommen 2024); ${fx}CHF/EUR-Wechselkurs-Vergleich</a> mit den Kursen italienischer Banken, Schweizer Wechselstuben und Wise/Revolut; ${health}LAMal-Krankenkassen-Vergleich</a> mit den Prämien für Personen mit Wohnsitz in Italien und in der Schweiz.`;
   }
-  return `Trois outils gratuits pour boucler la boucle avant de postuler : ${calc}calculateur de salaire net frontalier</a> avec les deux régimes fiscaux (ancien + nouvel accord 2024) ; ${fx}comparateur de change CHF/EUR</a> avec les taux des banques italiennes, bureaux de change suisses et Wise/Revolut ; ${health}comparateur des caisses maladie LAMal</a> pour choisir la prime mensuelle la plus avantageuse dans votre ${nationalScope ? 'canton de travail' : 'commune tessinoise de travail'}.`;
+  return `Trois outils gratuits pour boucler la boucle avant de postuler : ${calc}calculateur de salaire net frontalier</a> avec les deux régimes fiscaux (ancien + nouvel accord 2024) ; ${fx}comparateur de change CHF/EUR</a> avec les taux des banques italiennes, bureaux de change suisses et Wise/Revolut ; ${health}comparateur des caisses maladie LAMal</a> avec les primes pour les personnes domiciliées en Italie et en Suisse.`;
 }
 
 export interface JobBoardCommuterContextOpts {
@@ -597,7 +597,7 @@ export function renderJobBoardCommuterContext(
   const salaryParagraph = buildSalaryParagraph(locale);
   const scenarioCallout = buildScenarioCallout(locale, location, row, nationalScope);
   const faq = buildFaq(locale, location, sectorOrType, isRegionLocation(location, cantonDisplay), nationalScope);
-  const crossLinks = buildCrossLinks(locale, nationalScope);
+  const crossLinks = buildCrossLinks(locale);
 
   const faqHtml = faq
     .map(

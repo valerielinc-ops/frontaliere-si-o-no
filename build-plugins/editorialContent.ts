@@ -867,29 +867,29 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/calcola-stipendio/simula-busta-paga': {
  it: [
  'Il simulatore di busta paga ricostruisce voce per voce lo stipendio netto del frontaliere partendo dal lordo annuo in franchi svizzeri. Le deduzioni sociali obbligatorie — AVS/AI/IPG al 5,3 %, assicurazione contro la disoccupazione AC all\'1,1 %, infortuni non professionali LAA e indennità giornaliera di malattia IJM — vengono sottratte prima del calcolo dell\'imposta alla fonte cantonale, seguendo esattamente la sequenza di una busta paga reale svizzera.',
- 'L\'imposta alla fonte viene calcolata secondo le tabelle A/B/C/H del Canton Ticino aggiornate al 2026, che tengono conto di stato civile, numero di figli a carico e appartenenza religiosa. La tabella A si applica ai celibi senza figli, la B ai celibi con figli, la C ai coniugati e la H ai nuclei monoparentali. Il risultato viene convertito in euro al tasso di cambio selezionato per quantificare il potere d\'acquisto reale in Italia.',
+ 'L\'imposta alla fonte viene calcolata con le tabelle 2026 del Canton Ticino. Per i vecchi frontalieri la A vale per chi è solo, la B per chi è sposato e ha un solo reddito in famiglia, la C per gli sposati con due redditi, la H per i genitori soli. Per i nuovi frontalieri le tabelle corrispondenti sono R, S, T e U. Il risultato viene convertito in euro al tasso di cambio selezionato per quantificare il potere d\'acquisto reale in Italia.',
  'Dopo la simulazione è possibile confrontare il netto ottenuto con i costi effettivi della vita da frontaliere: trasporto quotidiano attraverso il confine, premio della cassa malati LAMal, pranzi in zona lavorativa, parcheggio presso i valichi e assicurazione auto con targhe svizzere. Questo confronto permette di stimare il risparmio mensile effettivo rispetto a un impiego equivalente in Italia.',
  'Una busta paga svizzera (Lohnabrechnung) riporta voci che i lavoratori italiani possono trovare poco familiari: AVS/AI/IPG al 5,3 % copre previdenza vecchiaia, invalidità e indennità per perdita di guadagno; AC all\'1,1 % è l\'assicurazione contro la disoccupazione; LAA copre gli infortuni non professionali; IJM fornisce le indennità giornaliere di malattia; e il LPP è il contributo pensionistico obbligatorio del secondo pilastro, che varia per fascia d\'età dal 7 % (25–34 anni) fino al 18 % (55–64 anni).',
  'Comprendere la differenza tra lordo e netto in Svizzera rispetto all\'Italia è fondamentale per una corretta pianificazione finanziaria. In Svizzera le deduzioni sociali totalizzano il 12–16 % del lordo a seconda dell\'età, mentre in Italia i contributi INPS raggiungono il 9,19 % per i dipendenti, con aliquote IRPEF più elevate. Il sistema svizzero accumula più capitale previdenziale tramite il LPP obbligatorio: uno stipendio netto inferiore costruisce in realtà più risparmio pensionistico di un ruolo equivalente in Italia.',
  ],
  en: [
  'The payslip simulator reconstructs your net salary step by step starting from the gross annual amount in Swiss francs: AVS/AI/IPG (5.3%), unemployment insurance (1.1%), non-occupational accident insurance, and daily sickness benefits are deducted before calculating the withholding tax.',
- 'Withholding tax is computed using the Canton Ticino A/B/C/H tax tables, updated for 2026, accounting for marital status, number of children, and religious affiliation. The result is then converted to euros at the selected exchange rate to show real purchasing power in Italy.',
- 'After the simulation you can compare the net result against actual cross-border living costs: transport, LAMal health insurance, lunches, parking, and car insurance with Swiss plates — giving you a realistic estimate of monthly savings.',
+ 'Withholding tax is computed with the 2026 Canton Ticino tables: A, B, C and H for old cross-border workers, R, S, T and U for new ones. The table depends on marital status, the spouse\'s income and children. The result is then converted to euros at the selected exchange rate to show real purchasing power in Italy.',
+ 'After the simulation you can compare the net result against actual cross-border living costs: transport, health insurance if you choose LAMal, lunches, parking and car insurance. This gives you a realistic estimate of monthly savings.',
  'A Swiss payslip (Lohnabrechnung) typically lists several deductions that Italian workers may find unfamiliar: AVS/AI/APG at 5.3% covers old-age, disability, and maternity insurance; AC at 1.1% is unemployment insurance; NBU covers non-occupational accident insurance; KTG provides daily sickness benefits; and LPP is the mandatory occupational pension contribution that varies by age bracket (7% at age 25–34 rising to 18% at age 55–64).',
  'Understanding the difference between gross and net salary in Switzerland versus Italy is crucial for accurate financial planning. In Switzerland, social deductions total roughly 12–16% of gross pay depending on age, while in Italy INPS contributions reach 9.19% for employees plus higher IRPEF rates. The Swiss system front-loads pension savings via mandatory LPP, meaning a lower net salary actually builds more retirement capital than an equivalent Italian role — a factor often overlooked during salary negotiations.',
  ],
  de: [
  'Der Lohnabrechnungssimulator berechnet Ihr Nettogehalt Schritt für Schritt ab dem Bruttojahresbetrag in Schweizer Franken: AHV/IV/EO (5,3 %), Arbeitslosenversicherung (1,1 %), Nichtberufsunfallversicherung und Krankentaggeld werden vor der Quellensteuer abgezogen.',
- 'Die Quellensteuer wird anhand der Tessiner Steuertabellen A/B/C/H berechnet, aktualisiert für 2026, unter Berücksichtigung von Familienstand, Kinderzahl und Konfession. Das Ergebnis wird zum gewählten Wechselkurs in Euro umgerechnet, um die reale Kaufkraft in Italien zu zeigen.',
- 'Nach der Simulation können Sie das Nettoergebnis mit den tatsächlichen Grenzgänger-Lebenshaltungskosten vergleichen: Transport, LAMal-Versicherung, Mittagessen, Parkplatz und Autoversicherung mit Schweizer Kennzeichen.',
+ 'Die Quellensteuer wird mit den Tessiner Tarifen 2026 berechnet: A, B, C und H für alte Grenzgänger, R, S, T und U für neue. Der Tarif hängt von Zivilstand, Einkommen des Ehepartners und Kindern ab. Das Ergebnis wird zum gewählten Wechselkurs in Euro umgerechnet, um die reale Kaufkraft in Italien zu zeigen.',
+ 'Nach der Simulation können Sie das Nettoergebnis mit den tatsächlichen Grenzgänger-Lebenshaltungskosten vergleichen: Arbeitsweg, Krankenkasse bei Versicherung nach KVG, Mittagessen, Parkplatz und Autoversicherung.',
  'Eine Schweizer Lohnabrechnung listet typischerweise mehrere Abzüge auf, die italienischen Arbeitnehmern unbekannt sein können: AHV/IV/EO mit 5,3 % deckt Alters-, Invaliditäts- und Mutterschaftsversicherung; ALV mit 1,1 % ist die Arbeitslosenversicherung; NBU die Nichtberufsunfallversicherung; KTG das Krankentaggeld; und BVG der obligatorische Pensionskassenbeitrag, der je nach Alter variiert (7 % bei 25–34 Jahren bis 18 % bei 55–64 Jahren).',
  'Das Verständnis des Unterschieds zwischen Brutto- und Nettogehalt in der Schweiz versus Italien ist entscheidend für die Finanzplanung. In der Schweiz betragen die Sozialabzüge je nach Alter insgesamt 12–16 % des Bruttogehalts, während in Italien die INPS-Beiträge 9,19 % für Arbeitnehmer plus höhere IRPEF-Sätze erreichen. Das Schweizer System baut über die obligatorische BVG mehr Vorsorgekapital auf als eine gleichwertige italienische Stelle — ein bei Gehaltsverhandlungen oft übersehener Faktor.',
  ],
  fr: [
  'Le simulateur de fiche de paie reconstitue votre salaire net étape par étape à partir du brut annuel en francs suisses : AVS/AI/APG (5,3 %), assurance chômage (1,1 %), assurance accidents non professionnels et indemnités journalières de maladie sont déduits avant le calcul de l\'impôt à la source.',
- 'L\'impôt à la source est calculé selon les barèmes A/B/C/H du Canton du Tessin, mis à jour pour 2026, en tenant compte de l\'état civil, du nombre d\'enfants et de l\'appartenance religieuse. Le résultat est converti en euros au taux de change sélectionné pour montrer le pouvoir d\'achat réel en Italie.',
- 'Après la simulation, vous pouvez comparer le résultat net aux coûts réels de la vie transfrontalière : transport, assurance LAMal, repas, parking et assurance auto avec plaques suisses.',
+ 'L\'impôt à la source est calculé avec les barèmes 2026 du canton du Tessin : A, B, C et H pour les anciens frontaliers, R, S, T et U pour les nouveaux. Le barème dépend de l\'état civil, du revenu du conjoint et des enfants. Le résultat est converti en euros au taux de change sélectionné pour montrer le pouvoir d\'achat réel en Italie.',
+ 'Après la simulation, vous pouvez comparer le résultat net aux coûts réels de la vie transfrontalière : transport, caisse maladie si vous choisissez la LAMal, repas, parking et assurance auto.',
  'Une fiche de paie suisse (Lohnabrechnung) liste typiquement plusieurs déductions peu familières aux travailleurs italiens : AVS/AI/APG à 5,3 % couvre l\'assurance vieillesse, invalidité et maternité ; AC à 1,1 % est l\'assurance chômage ; AANP couvre les accidents non professionnels ; IJM fournit les indemnités journalières maladie ; et la LPP est la cotisation de prévoyance obligatoire qui varie selon l\'âge (7 % de 25 à 34 ans jusqu\'à 18 % de 55 à 64 ans).',
  'Comprendre la différence entre salaire brut et net en Suisse versus en Italie est crucial pour une planification financière précise. En Suisse, les déductions sociales totalisent environ 12–16 % du brut selon l\'âge, tandis qu\'en Italie les cotisations INPS atteignent 9,19 % pour les salariés plus des taux IRPEF plus élevés. Le système suisse accumule davantage de capital retraite via la LPP obligatoire, ce qui signifie qu\'un salaire net inférieur construit en réalité plus de prévoyance — un facteur souvent négligé lors des négociations salariales.',
  ],
@@ -945,19 +945,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/calcola-stipendio/': {
  en: [
  'The salary calculation tool uses the 2026 tax and social security parameters for Switzerland and Italy, applying the rules of the New Fiscal Agreement on cross-border worker taxation that entered into force in 2024.',
- 'Results account for Canton Ticino specifics: withholding tax rates, A/B/C/H classification tables, per-child deductions, and automatic CHF-EUR conversion at market rates.',
+ 'Results account for Canton Ticino specifics: withholding tax rates, tables for old (A, B, C, H) and new cross-border workers (R, S, T, U), dependent children and automatic CHF-EUR conversion at market rates.',
  'For a reliable estimate, enter your gross annual salary in Swiss francs: the system automatically applies AVS/AI/IPG, AC, LAA, IJM, and LPP contributions based on the age brackets defined by federal law.',
  '<p class="s-tTvoK-">Source: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Federal Tax Administration (FTA)</a></p>',
  ],
  de: [
  'Das Gehaltsberechnungstool verwendet die Steuer- und Sozialversicherungsparameter 2026 für die Schweiz und Italien und wendet die Regeln des Neuen Steuerabkommens über die Besteuerung von Grenzgängern an, das 2024 in Kraft trat.',
- 'Die Ergebnisse berücksichtigen Tessiner Besonderheiten: Quellensteuersätze, Klassifizierungstabellen A/B/C/H, Kinderabzüge und automatische CHF-EUR-Umrechnung zu Marktkursen.',
+ 'Die Ergebnisse berücksichtigen Tessiner Besonderheiten: Quellensteuersätze, Tarife für alte (A, B, C, H) und neue Grenzgänger (R, S, T, U), Kinder und automatische CHF-EUR-Umrechnung zu Marktkursen.',
  'Für eine zuverlässige Schätzung geben Sie Ihr Bruttojahresgehalt in Schweizer Franken ein: Das System wendet automatisch AHV/IV/EO-, ALV-, UVG-, KTG- und BVG-Beiträge nach Altersgruppen des Bundesgesetzes an.',
  '<p class="s-tTvoK-">Quelle: <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Eidgenössische Steuerverwaltung (ESTV)</a></p>',
  ],
  fr: [
  'L\'outil de calcul de salaire utilise les paramètres fiscaux et de sécurité sociale 2026 pour la Suisse et l\'Italie, en appliquant les règles du Nouvel Accord fiscal sur l\'imposition des frontaliers entré en vigueur en 2024.',
- 'Les résultats tiennent compte des spécificités du Tessin : taux d\'impôt à la source, barèmes A/B/C/H, déductions par enfant et conversion automatique CHF-EUR aux taux du marché.',
+ 'Les résultats tiennent compte des spécificités du Tessin : taux d\'impôt à la source, barèmes des anciens (A, B, C, H) et des nouveaux frontaliers (R, S, T, U), enfants à charge et conversion automatique CHF-EUR aux taux du marché.',
  'Pour une estimation fiable, saisissez votre salaire brut annuel en francs suisses : le système applique automatiquement les cotisations AVS/AI/APG, AC, LAA, IJM et LPP selon les tranches d\'âge prévues par la loi fédérale.',
  '<p class="s-tTvoK-">Source : <a class="s-OsohZU" href="https://www.estv.admin.ch" rel="noopener">Administration fédérale des contributions (AFC)</a></p>',
  ],
@@ -1218,17 +1218,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/tasse-e-pensione/quiz-fiscale': {
  en: [
  'The weekly tax quiz tests cross-border worker knowledge on taxes, deductions, permits, and regulations. Each week 5 questions are selected from the pool: Swiss and Italian taxation, AVS/LPP contributions, LAMal health insurance, and G/B work permits.',
- 'Questions cover real scenarios: cantonal withholding tax rates, IRPEF franchise for new cross-border workers, pillar 3a deductions, unemployment obligations, and quasi-resident status. Scores contribute to gamification achievements.',
+ 'Questions cover real scenarios: cantonal withholding tax rates, the IRPEF allowance for new cross-border workers, social security contributions, health insurance and permits. Scores contribute to gamification achievements.',
  'New questions are added regularly to reflect legislative changes. Each wrong answer links to the relevant guide section, turning every mistake into a focused learning opportunity.',
  ],
  de: [
  'Das wöchentliche Steuerquiz testet das Wissen des Grenzgängers über Steuern, Abzüge, Bewilligungen und Vorschriften. Jede Woche werden 5 Fragen aus dem Pool ausgewählt: Schweizer und italienische Besteuerung, AHV/BVG-Beiträge, KVG-Versicherung und Arbeitsbewilligungen G/B.',
- 'Die Fragen decken reale Szenarien ab: kantonale Quellensteuersätze, IRPEF-Franchise für neue Grenzgänger, Säule-3a-Abzüge, Arbeitslosigkeitspflichten und Quasi-Ansässigen-Status. Punktzahlen tragen zu Gamification-Erfolgen bei.',
+ 'Die Fragen decken reale Szenarien ab: kantonale Quellensteuersätze, IRPEF-Freibetrag für neue Grenzgänger, Sozialversicherungsbeiträge, Krankenversicherung und Bewilligungen. Punktzahlen tragen zu Gamification-Erfolgen bei.',
  'Neue Fragen werden regelmässig ergänzt, um Gesetzesänderungen abzubilden. Jede falsche Antwort verlinkt auf den passenden Leitfadenabschnitt und macht jeden Fehler zu einer gezielten Lernmöglichkeit.',
  ],
  fr: [
  'Le quiz fiscal hebdomadaire teste les connaissances du frontalier sur les impôts, les déductions, les permis et la réglementation. Chaque semaine, 5 questions sont sélectionnées : fiscalité suisse et italienne, cotisations AVS/LPP, assurance LAMal et permis de travail G/B.',
- 'Les questions couvrent des scénarios réels : taux d\'impôt à la source cantonal, franchise IRPEF pour les nouveaux frontaliers, déductions pilier 3a, obligations chômage et statut de quasi-résident. Les scores contribuent aux succès de gamification.',
+ 'Les questions couvrent des scénarios réels : taux d\'impôt à la source cantonal, abattement IRPEF pour les nouveaux frontaliers, cotisations sociales, assurance maladie et permis. Les scores contribuent aux succès de gamification.',
  'De nouvelles questions sont ajoutées régulièrement pour refléter les évolutions législatives. Chaque mauvaise réponse renvoie à la section du guide concernée, transformant chaque erreur en opportunité d\'apprentissage ciblée.',
  ],
  },
@@ -1688,19 +1688,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  },
  '/guida-frontaliere/': {
  en: [
- 'The cross-border guide collects practical and up-to-date information for those who work in Ticino and live in Italy: administrative procedures, permits, required documents, and tips based on the experience of thousands of cross-border workers.',
+ 'The cross-border guide collects practical and up-to-date information for those who work in Ticino and live in Italy: administrative procedures, permits, required documents and practical tips.',
  'Each section is designed to be consulted independently and contains direct links to official forms, relevant offices, and calculation tools to verify practical implications immediately.',
  'The guides cover the entire cross-border lifecycle: from first employment to retirement, including unemployment, car transfer, border crossings, and cross-border maternity/paternity leave.',
  '<p class="s-tTvoK-">Source: <a class="s-OsohZU" href="https://www.seco.admin.ch" rel="noopener">SECO - State Secretariat for Economic Affairs</a></p>',
  ],
  de: [
- 'Der Grenzgänger-Leitfaden sammelt praktische und aktuelle Informationen für alle, die im Tessin arbeiten und in Italien leben: Verwaltungsverfahren, Bewilligungen, erforderliche Dokumente und Tipps aus der Erfahrung Tausender Grenzgänger.',
+ 'Der Grenzgänger-Leitfaden sammelt praktische und aktuelle Informationen für alle, die im Tessin arbeiten und in Italien leben: Verwaltungsverfahren, Bewilligungen, erforderliche Dokumente und praktische Tipps.',
  'Jeder Abschnitt ist für eigenständige Nutzung konzipiert und enthält direkte Links zu offiziellen Formularen, zuständigen Ämtern und Berechnungstools zur sofortigen Überprüfung praktischer Auswirkungen.',
  'Die Leitfäden decken den gesamten Grenzgänger-Lebenszyklus ab: vom ersten Arbeitstag bis zur Pensionierung, einschliesslich Arbeitslosigkeit, Autotransfer, Grenzübergänge und grenzüberschreitendem Mutter-/Vaterschaftsurlaub.',
  '<p class="s-tTvoK-">Quelle: <a class="s-OsohZU" href="https://www.seco.admin.ch" rel="noopener">SECO - Staatssekretariat für Wirtschaft</a></p>',
  ],
  fr: [
- 'Le guide frontalier rassemble des informations pratiques et actualisées pour ceux qui travaillent au Tessin et vivent en Italie : procédures administratives, permis, documents requis et conseils basés sur l\'expérience de milliers de frontaliers.',
+ 'Le guide frontalier rassemble des informations pratiques et actualisées pour ceux qui travaillent au Tessin et vivent en Italie : procédures administratives, permis, documents requis et conseils pratiques.',
  'Chaque section est conçue pour être consultée de manière indépendante et contient des liens directs vers les formulaires officiels, les bureaux compétents et les outils de calcul pour vérifier immédiatement les implications pratiques.',
  'Les guides couvrent l\'ensemble du cycle de vie du frontalier : du premier emploi à la retraite, en passant par le chômage, le transfert auto, les postes frontières et le congé maternité/paternité transfrontalier.',
  '<p class="s-tTvoK-">Source : <a class="s-OsohZU" href="https://www.seco.admin.ch" rel="noopener">SECO - Secrétariat d\'État à l\'économie</a></p>',

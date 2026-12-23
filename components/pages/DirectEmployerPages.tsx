@@ -5,6 +5,7 @@ import { TranslationNamespaceGate } from '@/components/shared/TranslationNamespa
 import { buildPath } from '@/services/router';
 import { isDirectEmployerChannelEnabled, loadPermanentEmployers, markPermanentEmployer, type PermanentEmployer } from '@/services/directEmployerChannel';
 import { normalizeEmployerOrigin } from '@/services/employerChannelOrigin.mjs';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 function sourceParam(): string {
   if (typeof window === 'undefined') return '';
@@ -16,7 +17,7 @@ function PageFrame({ children, eyebrow, title, intro }: { children: React.ReactN
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
       <header className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{eyebrow}</p>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-heading sm:text-4xl">{title}</h1>
+        <ToolTitle className="mt-3 font-display text-3xl font-semibold tracking-tight text-heading sm:text-4xl">{title}</ToolTitle>
         <p className="mt-4 text-base leading-7 text-body">{intro}</p>
       </header>
       <div className="mt-8">{children}</div>

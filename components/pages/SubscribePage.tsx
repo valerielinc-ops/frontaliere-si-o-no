@@ -47,7 +47,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft, Sparkles, ShieldCheck, Loader2, Check, ChevronDown,
-  Zap, Ban, RefreshCw, Quote,
+  Zap, Ban, RefreshCw,
 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import { useNavigation } from '@/services/NavigationContext';
@@ -83,9 +83,6 @@ interface SubscribeCopy {
   price: string;
   priceNote: string;
   benefits: { icon: 'zap' | 'ban' | 'refresh'; title: string; body: string }[];
-  socialProof: string;
-  testimonial: string;
-  testimonialAuthor: string;
   faq: FaqItem[];
   cancelNote: string;
   signInPrompt: string;
@@ -117,9 +114,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Attivo all’istante', body: 'Il tuo account smette di vedere pubblicità nel momento stesso in cui il pagamento è confermato.' },
       { icon: 'refresh', title: 'Nessun vincolo', body: 'Disdici quando vuoi dal portale Stripe: l’addebito si ferma a fine periodo già pagato, senza penali.' },
     ],
-    socialProof: 'Sostenuto da una community di oltre 2.500 frontalieri',
-    testimonial: 'Uso il calcolatore ogni mese per il conguaglio: vale la pena pagare per non vedere più pubblicità mentre lo faccio.',
-    testimonialAuthor: 'Frontaliere, Canton Ticino',
     faq: [
       { q: 'Cosa cambia esattamente dopo l’abbonamento?', a: 'Tutti i banner, i video pubblicitari e gli interstitial spariscono dal sito sul tuo account, su ogni pagina. Contenuti, calcolatori e dati restano identici — cambia solo l’assenza di pubblicità.' },
       { q: 'Posso disdire quando voglio?', a: 'Sì. Il pulsante "Gestisci abbonamento" apre il portale Stripe: puoi disdire in un clic, senza scrivere a nessuno. L’addebito si ferma a fine periodo già pagato.' },
@@ -155,9 +149,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Active instantly', body: 'Your account stops seeing ads the moment payment is confirmed.' },
       { icon: 'refresh', title: 'No lock-in', body: 'Cancel anytime from Stripe’s portal: billing stops at the end of the period you already paid for, no penalties.' },
     ],
-    socialProof: 'Backed by a community of 2,500+ cross-border workers',
-    testimonial: 'I use the calculator every month for my tax reconciliation — worth paying to stop seeing ads while I do it.',
-    testimonialAuthor: 'Cross-border worker, Ticino',
     faq: [
       { q: 'What exactly changes after subscribing?', a: 'Every banner, video ad and interstitial disappears from the site on your account, on every page. Content, calculators and data stay identical — only the ads go.' },
       { q: 'Can I cancel anytime?', a: 'Yes. The "Manage subscription" button opens Stripe’s portal: cancel in one click, no need to contact anyone. Billing stops at the end of the period you already paid for.' },
@@ -192,9 +183,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Sofort aktiv', body: 'Ihr Konto sieht ab dem Moment der Zahlungsbestätigung keine Werbung mehr.' },
       { icon: 'refresh', title: 'Keine Mindestlaufzeit', body: 'Jederzeit über das Stripe-Portal kündbar: die Abbuchung endet am Ende des bereits bezahlten Zeitraums, ohne Strafgebühren.' },
     ],
-    socialProof: 'Unterstützt von einer Community von über 2.500 Grenzgängern',
-    testimonial: 'Ich nutze den Rechner jeden Monat für meinen Lohnausgleich — es lohnt sich, dafür keine Werbung mehr zu sehen.',
-    testimonialAuthor: 'Grenzgänger, Kanton Tessin',
     faq: [
       { q: 'Was ändert sich genau nach dem Abo?', a: 'Jeder Banner, jede Videowerbung und jedes Interstitial verschwindet auf Ihrem Konto von der gesamten Website, auf jeder Seite. Inhalte, Rechner und Daten bleiben identisch — nur die Werbung fällt weg.' },
       { q: 'Kann ich jederzeit kündigen?', a: 'Ja. Die Schaltfläche „Abonnement verwalten“ öffnet das Stripe-Portal: Kündigung mit einem Klick, ohne jemanden kontaktieren zu müssen. Die Abbuchung endet am Ende des bereits bezahlten Zeitraums.' },
@@ -230,9 +218,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Actif instantanément', body: 'Votre compte cesse de voir de la publicité dès que le paiement est confirmé.' },
       { icon: 'refresh', title: 'Aucun engagement', body: 'Résiliable à tout moment depuis le portail Stripe : le prélèvement s’arrête à la fin de la période déjà payée, sans pénalité.' },
     ],
-    socialProof: 'Soutenu par une communauté de plus de 2 500 frontaliers',
-    testimonial: 'J’utilise le calculateur chaque mois pour ma régularisation fiscale — ça vaut le coup de payer pour ne plus voir de pub en le faisant.',
-    testimonialAuthor: 'Frontalier, Tessin',
     faq: [
       { q: 'Qu’est-ce qui change exactement après l’abonnement ?', a: 'Toutes les bannières, publicités vidéo et interstitiels disparaissent du site sur votre compte, sur chaque page. Contenus, calculateurs et données restent identiques — seule la publicité disparaît.' },
       { q: 'Puis-je résilier à tout moment ?', a: 'Oui. Le bouton « Gérer l’abonnement » ouvre le portail Stripe : résiliez en un clic, sans contacter personne. Le prélèvement s’arrête à la fin de la période déjà payée.' },
@@ -502,7 +487,6 @@ const SubscribePage: React.FC = () => {
             {copy.subscribeCta}
           </button>
 
-          <p className="mt-4 text-xs text-on-accent/50">{copy.socialProof}</p>
         </div>
       </section>
 
@@ -524,15 +508,6 @@ const SubscribePage: React.FC = () => {
             })}
           </Reveal>
         </div>
-      </section>
-
-      {/* Testimonial / social proof */}
-      <section className="px-4 pb-14 sm:pb-20">
-        <Reveal className="mx-auto max-w-2xl rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
-          <Quote className="mx-auto mb-4 h-6 w-6 text-accent-hover" aria-hidden="true" />
-          <p className="mb-4 text-lg font-medium leading-relaxed text-on-accent">“{copy.testimonial}”</p>
-          <p className="text-sm text-on-accent/60">{copy.testimonialAuthor}</p>
-        </Reveal>
       </section>
 
       {/* Checkout / sign-in */}

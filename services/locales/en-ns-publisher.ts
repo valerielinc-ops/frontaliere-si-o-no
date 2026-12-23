@@ -3,7 +3,7 @@
 // Loaded by components/pages/{PublisherPublishPage,PublisherDashboardPage,ForEmployersPage,JournalistDashboardPage}.tsx through useTranslationNamespace('publisher')
 // (services/i18n.ts), NOT with the en-core chunk every route waits for.
 const enNsPublisher: Record<string, string> = {
- 'publisher.subtitle': 'Reach thousands of cross-border workers in Ticino. Your ad stays online for 30 days with automatic renewal.',
+ 'publisher.subtitle': 'Reach thousands of people in Switzerland and Italy every week. Your ad stays online for 30 days with automatic renewal.',
  'publisher.loginRequired': 'Sign in to post a job ad.',
  'publisher.loginCta': 'Sign in',
  'publisher.gate.subtitle': 'Sign in with Google, LinkedIn or email to post your job ad. Registration includes the communications described in the Terms and Conditions.',
@@ -132,7 +132,7 @@ const enNsPublisher: Record<string, string> = {
  'publisher.featured.label': 'Feature this ad (top of the listing and in emails)',
  'publisher.featured.hint': 'Maximum visibility among sponsored ads; included in the Sponsored plan.',
  'publisher.metaTitle': 'Post a cross-border job ad | Frontaliere Ticino',
- 'publisher.metaDescription': 'Post your job ad and reach thousands of cross-border commuters in Ticino. Live for 30 days, free or sponsored options.',
+ 'publisher.metaDescription': 'Post your job ad and reach thousands of people in Switzerland and Italy every week. Free with no expiry, or featured for 30 days.',
  'publisher.loadingAuth': 'Checking your sign-in...',
  'publisher.ad.category': 'Category',
  'publisher.ad.category.placeholder': 'Select a category',

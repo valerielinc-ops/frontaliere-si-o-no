@@ -64,6 +64,7 @@ import type {
  PublisherJobStatus,
  PublisherTier,
 } from '@/services/publisherTypes';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 const CREATE_CHECKOUT_ENDPOINT =
  'https://europe-west6-frontaliere-ticino.cloudfunctions.net/createPublisherCheckout';
@@ -1307,9 +1308,9 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-success-subtle mb-2">
  <Mail className="w-7 h-7 text-success" />
  </div>
- <h1 className="text-2xl font-bold font-display text-strong">
+ <ToolTitle className="text-2xl font-bold font-display text-strong">
  {t('publisher.gate.checkEmailTitle')}
- </h1>
+ </ToolTitle>
  <p className="text-subtle max-w-sm mx-auto">{t('publisher.gate.checkEmailBody')}</p>
  </div>
  </div>
@@ -1321,9 +1322,9 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent-subtle mb-1">
  <Briefcase className="w-7 h-7 text-link" />
  </div>
- <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong">
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong">
  {t('publisher.title')}
- </h1>
+ </ToolTitle>
  <p className="text-subtle max-w-sm mx-auto">{t('publisher.gate.subtitle')}</p>
  </div>
 
@@ -1489,9 +1490,9 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent-subtle mb-4">
  <Briefcase className="w-7 h-7 text-link" />
  </div>
- <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
  {t('publisher.payFirst.stepPayTitle')}
- </h1>
+ </ToolTitle>
  <p className="text-subtle max-w-lg mx-auto">{t('publisher.subtitle')}</p>
  </div>
 
@@ -1586,9 +1587,9 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent-subtle mb-4">
  <Briefcase className="w-7 h-7 text-link" />
  </div>
- <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
+ <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
  {isEdit ? t('publisher.editTitle') : t('publisher.title')}
- </h1>
+ </ToolTitle>
  <p className="text-subtle max-w-lg mx-auto">{t(isFree ? 'publisher.subtitle.free' : 'publisher.subtitle')}</p>
  </div>
 
@@ -2270,7 +2271,7 @@ function PublisherFreePublishContent() {
  return (
  <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{t('directEmployer.eyebrow')}</p>
- <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-heading sm:text-4xl">{t('directEmployer.title')}</h1>
+ <ToolTitle className="mt-3 font-display text-3xl font-semibold tracking-tight text-heading sm:text-4xl">{t('directEmployer.title')}</ToolTitle>
  <p className="mt-4 max-w-2xl text-base leading-7 text-body">{t('directEmployer.intro')}</p>
  <div role="status" className="mt-8 rounded-xl border border-warning-border bg-warning-subtle px-4 py-3 text-sm leading-6 text-warning">{t('directEmployer.disabled')}</div>
  </div>

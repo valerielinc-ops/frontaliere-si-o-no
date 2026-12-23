@@ -3,7 +3,7 @@
 // Loaded by components/pages/{PublisherPublishPage,PublisherDashboardPage,ForEmployersPage,JournalistDashboardPage}.tsx through useTranslationNamespace('publisher')
 // (services/i18n.ts), NOT with the fr-core chunk every route waits for.
 const frNsPublisher: Record<string, string> = {
- 'publisher.subtitle': 'Touchez des milliers de frontaliers au Tessin. Votre annonce reste en ligne 30 jours avec renouvellement automatique.',
+ 'publisher.subtitle': 'Touchez chaque semaine des milliers de personnes en Suisse et en Italie. Votre annonce reste en ligne 30 jours avec renouvellement automatique.',
  'publisher.loginRequired': 'Connectez-vous pour publier une offre d\'emploi.',
  'publisher.loginCta': 'Se connecter',
  'publisher.gate.subtitle': 'Connectez-vous avec Google, LinkedIn ou e-mail pour publier votre offre. L’inscription inclut les communications décrites dans les conditions.',
@@ -132,7 +132,7 @@ const frNsPublisher: Record<string, string> = {
  'publisher.featured.label': 'Mettre en avant (en haut du listing et dans les e-mails)',
  'publisher.featured.hint': 'Visibilité maximale parmi les annonces sponsorisées ; inclus dans le plan Sponsorisé.',
  'publisher.metaTitle': 'Publier une offre d\'emploi pour frontaliers | Frontaliere Ticino',
- 'publisher.metaDescription': 'Publiez votre offre d\'emploi et touchez des milliers de frontaliers au Tessin. En ligne 30 jours, option gratuite ou sponsorisée.',
+ 'publisher.metaDescription': 'Publiez votre offre d\'emploi et touchez chaque semaine des milliers de personnes en Suisse et en Italie. Gratuit, ou mis en avant 30 jours.',
  'publisher.loadingAuth': 'Vérification de la connexion...',
  'publisher.ad.category': 'Catégorie',
  'publisher.ad.category.placeholder': 'Sélectionnez une catégorie',

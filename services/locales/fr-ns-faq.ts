@@ -85,7 +85,7 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.daily.q7': 'Puis-je immatriculer ma voiture en Suisse avec un Permis G ?',
  'faq.questions.daily.a7': 'Non, avec un Permis G, vous devez utiliser une voiture avec des plaques italiennes. Pour les véhicules d\'entreprise avec plaques suisses, des documents spécifiques sont nécessaires (formulaire 15.20). L\'utilisation privée d\'une voiture d\'entreprise suisse en Italie nécessite une autorisation de l\'Agence des douanes.',
  'faq.questions.daily.q8': 'Combien coûte le carburant en Suisse par rapport à l\'Italie ?',
- 'faq.questions.daily.a8': 'En moyenne, l\'essence en Suisse coûte CHF 1.75-1.85/L (≈ 1.80-1.90 €), en Italie environ 1.70-1.80 €/L. Le diesel suisse est plus cher : CHF 1.85-1.95/L vs 1.65-1.75 €/L en Italie. Beaucoup de frontaliers font le plein en Italie avant la frontière.',
+ 'faq.questions.daily.a8': 'Cela dépend du jour et de la station. Sur la page des prix des carburants, nous comparons les stations italiennes et suisses proches de la frontière, avec les derniers prix disponibles.',
  'faq.questions.family.q1': 'Les enfants de frontaliers peuvent-ils aller à l\'école en Suisse ?',
  'faq.questions.family.a1': 'Seulement s\'ils résident en Suisse (Permis B). Avec le Permis G, les enfants fréquentent l\'école en Italie.',
  'faq.questions.family.q2': 'Ai-je droit aux allocations familiales suisses ?',

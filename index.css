@@ -2027,8 +2027,10 @@ article[data-job-detail-content] > .google-auto-placed:has(ins[data-ad-status="u
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 
-/* Content-visibility for off-screen content — performance, non-critical */
-.content-auto { content-visibility: auto; contain-intrinsic-size: auto 850px; }
+/* Article cards below the first row. The reserve is the height a card really
+   has (about 350px at every width): at 850px a list of 16 looked twice as long
+   as it is, with empty cards that shrank under the finger while scrolling. */
+.content-auto { content-visibility: auto; contain-intrinsic-size: auto 350px; }
 
 /* Hide native spin buttons — cosmetic */
 input::-webkit-outer-spin-button,

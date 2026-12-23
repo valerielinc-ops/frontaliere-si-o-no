@@ -209,6 +209,7 @@ jobs:
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PARITY_ARTIFACT_DIR: ${{ runner.temp }}/jobs-fast-parity
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
+          JOBS_FAST_REMOVALS_FILE: ${{ runner.temp }}/jobs-fast-sitemap-removals.tsv
           JOBS_FAST_HISTORY_CAP_MARKER: ${{ runner.temp }}/jobs-fast-history-cap-required
           ASSET_CDN: 'https://cdn.frontaliereticino.ch'
           STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META == 'off' && 'off' || '' }}
@@ -219,6 +220,17 @@ jobs:
           else
             npx --no-install tsx scripts/publish-jobs-fast.mjs --publish
           fi
+
+      # R2 keeps no versions: without this list, the URLs a run took out of the
+      # sitemaps can only be rebuilt from the artifact of the previous deploy.
+      - name: Upload sitemap removal list
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: jobs-fast-sitemap-removals-${{ github.run_id }}
+          path: ${{ runner.temp }}/jobs-fast-sitemap-removals.tsv
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Upload dry-run parity mismatch
         if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run == true && steps.fast-publish.outcome == 'failure'
@@ -317,7 +329,7 @@ jobs:
             --exact-title \
             --description "La corsia veloce voleva togliere $BLOCKED URL dalle sitemap degli annunci, oltre il tetto di MAX_SITEMAP_REMOVALS_PER_RUN in scripts/publish-jobs-fast.mjs. Non ne ha tolto nessuno; gli annunci nuovi sono stati pubblicati.
 
-          Controlla se la corsia calcola gli stessi indirizzi del deploy completo: il log del run riporta cinque esempi. Se le chiusure sono vere, il prossimo deploy completo riscrive le sitemap.
+          La corsia toglie solo il vecchio indirizzo delle offerte che ripubblica nello stesso giro: tante rimozioni indicano un errore negli indirizzi calcolati. Il log del run riporta cinque esempi; il prossimo deploy completo riscrive le sitemap.
 
           Run: $RUN_URL" \
             --priority 2 \
