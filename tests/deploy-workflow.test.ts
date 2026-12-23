@@ -570,9 +570,16 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
   it('joins every background dist check before anything rewrites, packs or uploads dist', () => {
     const steps = (YAML.parse(DEPLOY_YML) as any).jobs['build-locale'].steps as any[];
     const indexOf = (name: string) => steps.findIndex((step) => step.name === name);
-    const started = steps
+    const allStarted = steps
       .map((step, index) => ({ index, name: /background-step\.sh start (\S+)/.exec(String(step.run ?? ''))?.[1], step }))
       .filter((entry): entry is { index: number; name: string; step: any } => entry.name !== undefined);
+    // The pack step runs its own helper beside tar and waits for it before it ends.
+    const joinsItself = ({ name, step }: { name: string; step: any }) => (
+      step.run.indexOf(`background-step.sh wait ${name}`) > step.run.indexOf(`background-step.sh start ${name}`));
+    expect(allStarted.filter(joinsItself).map(({ name, step }) => [name, step.name])).toEqual([
+      ['hreflang-prepass-handoff', 'Pack non-IT locale shard source artifact'],
+    ]);
+    const started = allStarted.filter((entry) => !joinsItself(entry));
     expect(started.map(({ name }) => name).sort()).toEqual(['dotfile-html', 'jobposting-schema', 'section-tree-metrics']);
 
     const joinIndex = indexOf('Join read-only dist checks');
