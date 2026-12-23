@@ -894,8 +894,12 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
   return wholeWords[0] ? wholeWords : anyWords;
 }
 
-/** «Lehrstelle als», «Apprendistato come», «Apprenticeship as a»: the trade reads the same without the filler. */
-const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|seconda formazione|apprenti|découverte)\S*(?: professionale)?(?: \d{4})?) (?:als|come|as an?|as|en tant que|comme)(?= )/iu;
+/**
+ * «Lehrstelle als», «Apprendistato come», «Apprenticeship as a»: the trade reads
+ * the same without the filler. «en tant qu'» goes whole or stays as it is
+ * written: «en tant que infirmier» is not French.
+ */
+const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|seconda formazione|apprenti|découverte)\S*(?: professionale)?(?: \d{4})?) (?:(?:als|come|as an?|as|en tant que|comme) |en tant qu['’](?=\p{L}))/iu;
 
 /** «Career change / second apprenticeship as …»: the first name does not say the trade. */
 const TRAINING_ENTRY = /^(?:career change|quereinstieg|inserimento professionale|ingresso laterale|riconversione professionale|reconversion professionnelle) ?\/ ?/iu;
@@ -903,10 +907,12 @@ const TRAINING_ENTRY = /^(?:career change|quereinstieg|inserimento professionale
 /** The role cut to size, without the filler when that saves its qualification or the words of the trade before it. */
 function cutRole(role: string, locale: string, fits: (role: string) => boolean): string {
   const cut = cutWords(role, locale, fits);
-  const trade = (name: string): number => name.replace(TRAINEE_FILLER, '$1').split(' ').findIndex(isCredential);
+  // «en tant qu'» counts as said: dropping it alone is no gain («Apprentissage assistant de détail/dans EBA»).
+  const trade = (name: string): number => name
+    .replace(TRAINEE_FILLER, (filler: string, start: string) => (/['’]$/.test(filler) ? filler : `${start} `)).split(' ').findIndex(isCredential);
   if (cut === role || trade(role) < 0) return cut;
-  const training = role.replace(TRAINING_ENTRY, '').replace(/ en tant qu['’](?=\p{L})/iu, ' en tant que ');
-  const terse = cutWords((training.charAt(0).toUpperCase() + training.slice(1)).replace(TRAINEE_FILLER, '$1'), locale, fits);
+  const training = role.replace(TRAINING_ENTRY, '');
+  const terse = cutWords((training.charAt(0).toUpperCase() + training.slice(1)).replace(TRAINEE_FILLER, '$1 '), locale, fits);
   return trade(terse) > trade(cut) ? terse : cut;
 }
 
@@ -1087,7 +1093,8 @@ export function composeSerpJobTitle(
   // with it, and with the caller's escaping: checking raw length alone lets an
   // `&`/`<` expansion consume the reserved suffix budget.
   const fits = (headline: string): boolean => measureLength(`${headline}${disamb}`) <= maxChars;
-  const finish = (headline: string): string => buildTitleWithBrand(headline + disamb, brand, maxChars, measureLength);
+  // «tra il 70% e l'80%»: a shortened workload brings its own space.
+  const finish = (headline: string): string => buildTitleWithBrand(headline.replace(/(\p{L}['’]) (?=\d)/gu, '$1') + disamb, brand, maxChars, measureLength);
   const heading = cleanCompany ? `${String(jobTitle || '').trim().replace(/\s+/g, ' ')} — ${cleanCompany}`.toLowerCase() : '';
   const lean = leanRole(role);
   const cityTail = cleanCity ? ` ${connector} ${cleanCity}` : '';

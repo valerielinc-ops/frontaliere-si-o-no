@@ -138,6 +138,40 @@ describe('composeSerpJobTitle', () => {
  expect(out.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
  });
 
+ it.each([
+  ["Enseignement en tant qu'ingénieur automatique: en EFZ 2027", 'Kirchberg', "Enseignement en tant qu'ingénieur automatique: en EFZ à Kirchberg"],
+  ["Formation en tant qu'infirmier(e) diplômé(e) HF (m/f/a) en cours avec début en mars ou septembre", 'Walzenhausen', "Formation en tant qu'infirmier diplômé HF en cours à Walzenhausen"],
+  ['Apprentissage expérimental en tant qu’ingénieur d’usine et d’appareils EFZ (début de l’apprentissage en 2028)', 'Ebikon', 'Apprentissage expérimental en tant qu’ingénieur EFZ à Ebikon'],
+ ])('keeps the elision of the employer: %s', (title, city, start) => {
+ const out = composeSerpJobTitle(title, 'Example', city, 'fr');
+ expect(out.startsWith(start), out).toBe(true);
+ });
+
+ it('never writes a word whole where the source elides it, nor leaves the elision without its word', () => {
+ for (const [locale, title] of [
+  ['fr', "Place d'apprentissage d'agent d'entretien d'ouvrages et d'installations CFC à partir d'août 2027"],
+  ['fr', "Deuxième apprentissage en tant qu'opératrice d'installations de l'industrie alimentaire CFC, entrée à l'automne"],
+  ['fr', "Nous recherchons un aide-soignant ou une aide-soignante pour l'unité d'hospitalisation de l'hôpital d'Aigle CFC 80%"],
+  ['fr', 'Stage en tant qu’assistant(e) en santé et social EBA avec début en août 2027 à l’hôpital'],
+  ['it', "Cercasi un'infermiera per l'unità d'urgenza dell'ospedale d'Acquarossa, diploma d'infermiera HF, dall'autunno"],
+  ['it', "Infermiere/a tra il 70% e l'80% per il servizio di psichiatria, un'attività dell'ospedale d'Acquarossa"],
+  ['it', "Apprendistato come operatrice d'edilizia dell'azienda d'impianti all'avanguardia AFC dall'agosto 2027"],
+ ]) {
+  // Every length, so that the cut falls on each word in turn.
+  for (let maxChars = 30; maxChars <= TITLE_MAX_CHARS + 30; maxChars += 1) {
+   const out = composeSerpJobTitle(title, 'Example', 'Ebikon', locale, { maxChars, brand: '' });
+   for (const [word] of out.matchAll(/(?<!\p{L})\p{L}+['’]\S*/gu)) expect(title.toLowerCase(), out).toContain(word.toLowerCase());
+   expect(out, title).not.toMatch(/\p{L}['’](?![\p{L}\d])/u);
+   expect(out, title).not.toMatch(/(?<!\p{L})(?:que|de|le|la|un|una|della|alla|dalla) [aeiouàâéèêîôù]/iu);
+  }
+ }
+ });
+
+ it('keeps the workload after an elision', () => {
+ expect(composeSerpJobTitle("Fisioterapista con percentuale di attività dell'80%, da concordare | Physioswiss", 'Example', 'Fully', 'it')).toMatch(/^Fisioterapista con percentuale di attività dell'80%/);
+ expect(composeSerpJobTitle('Impiegato/a gestione mezzi di carico / pianificazione (a) con un grado d’occupazione dell’80%', 'Example', 'Schachen', 'it')).toMatch(/^Impiegato\/a gestione mezzi di carico 80%/);
+ });
+
  it('says the hours once', () => {
  const once = (title: string, disambiguator?: string) => {
   const out = composeSerpJobTitle(title, 'Example AG', 'Pfäffikon', 'it', { disambiguator });
