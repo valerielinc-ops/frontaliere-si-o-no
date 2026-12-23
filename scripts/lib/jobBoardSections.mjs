@@ -95,10 +95,6 @@ export function isJobBoardSectionPathname(pathname) {
   return JOB_BOARD_SECTION_PATHNAME_RX.test(String(pathname || ''));
 }
 
-/** The 11 first cities, still the `role_landing` list of services/adPageTemplate.ts. */
-export const PROFESSION_CITY_SLUG_SOURCE =
-  'lugano|mendrisio|bellinzona|locarno|chiasso|zurich|basel|bern|luzern|geneve|lausanne';
-
 /**
  * Profession × city landing pages are job-payload pages too, but they use
  * the locale-natural `/jobs-{city}-{role}/` (or `lavoro`/`arbeit`/`travail`)
