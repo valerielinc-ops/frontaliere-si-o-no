@@ -33,6 +33,7 @@ import { commitInChunks } from './lib/firestore-batch.mjs';
 import { localeOf } from './lib/subscriberLocale.mjs';
 import { pathToFileURL } from 'node:url';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
+import { maskAddress } from './lib/suppressionDecay.mjs';
 
 function argValue(flag) {
   const i = process.argv.indexOf(flag);
@@ -98,7 +99,7 @@ export async function sendWinbacks(items) {
 async function main() {
   // One-off test send — no Firestore, just deliver a single win-back to inspect it.
   if (TEST_EMAIL) {
-    console.log(`✉️  Test win-back → ${TEST_EMAIL} (locale=${TEST_LOCALE})`);
+    console.log(`✉️  Test win-back → ${maskAddress(TEST_EMAIL)} (locale=${TEST_LOCALE})`);
     // The address is whatever the operator typed: no sign-in code for it.
     const failed = await sendWinbacks([{ email: TEST_EMAIL, locale: TEST_LOCALE, autologin: false }]);
     if (failed.has(TEST_EMAIL.toLowerCase())) {
@@ -137,10 +138,10 @@ async function main() {
 
   if (!APPLY) {
     console.log('\n🔍 DRY-RUN — no writes, no emails. Re-run with --apply (and --send to email).');
-    for (const w of winback.slice(0, 10)) console.log(`   [winback] ${w.email} (${w.locale})`);
-    for (const s of sunset.slice(0, 10)) console.log(`   [sunset]  ${s.email}`);
-    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${r.email}`);
-    for (const p of reprobe.slice(0, 10)) console.log(`   [reprobe] ${p.email}`);
+    for (const w of winback.slice(0, 10)) console.log(`   [winback] ${maskAddress(w.email)} (${w.locale})`);
+    for (const s of sunset.slice(0, 10)) console.log(`   [sunset]  ${maskAddress(s.email)}`);
+    for (const r of reactivate.slice(0, 10)) console.log(`   [reactivate] ${maskAddress(r.email)}`);
+    for (const p of reprobe.slice(0, 10)) console.log(`   [reprobe] ${maskAddress(p.email)}`);
     return;
   }
 

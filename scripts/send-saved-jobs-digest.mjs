@@ -185,7 +185,8 @@ const MUTED_ON_DARK = '#94a3b8';
 
 const TARGET_EMAIL_RAW = (process.env.TARGET_EMAIL || '').trim().toLowerCase();
 if (TARGET_EMAIL_RAW) {
-  console.log(`🎯 TARGET_EMAIL set — limiting send to: ${TARGET_EMAIL_RAW}`);
+  // This repository and its Actions logs are public: no recipient address in a log line.
+  console.log('🎯 TARGET_EMAIL set — limiting send to one address');
 }
 
 // Same apex-domain requirement as jobAlertUnsubscribe/newsletterManageSubscription
@@ -1432,7 +1433,7 @@ async function main() {
       }
     }
 
-    console.log(`   ✉️  ${email} (${locale}) — ${selected.savedEntries.length} saved, ${recommendations.length} recommended`);
+    console.log(`   ✉️  (${locale}) — ${selected.savedEntries.length} saved, ${recommendations.length} recommended`);
     const built = buildDigestItem({
       uid,
       email,
@@ -1444,7 +1445,7 @@ async function main() {
       autologin: subscriberData?.autologin_enabled !== false,
     });
     if (DRY_RUN) {
-      console.log(`   📝 [dry-run] would send to ${email} (${locale}) — subject: ${built.subject}`);
+      console.log(`   📝 [dry-run] would send (${locale}) — subject: ${built.subject}`);
       sentCount++;
       continue;
     }

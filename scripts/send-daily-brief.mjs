@@ -83,6 +83,7 @@ import { resolveEffectivePreferredHour, computeScheduledSendAt, perUserSendTimeE
 import { buildDeliveryDocId } from '../functions/src/lib/deliveryDocId.js';
 import { ARTICLES_API_BASE as API_BASE } from './lib/articles-api-base.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
+import { maskAddress } from './lib/suppressionDecay.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -749,7 +750,7 @@ async function runMain(runState) {
     logScheduleDistribution(emails.map((e) => ({ scheduledAt: e.meta.scheduledAt })), { getScheduledAt: (i) => i.scheduledAt, indent: '   ' });
     if (emails[0]) {
       console.log(`\u{1F4DD} [dry-run] sample subject: ${emails[0].payload.subject}`);
-      console.log(`\u{1F4DD} [dry-run] sample to: ${emails[0].payload.to[0]}, tier ${emails[0].meta.tierDays}d, scheduledAt: ${emails[0].meta.scheduledAt ?? 'immediate'}`);
+      console.log(`\u{1F4DD} [dry-run] sample to: ${maskAddress(emails[0].payload.to[0])}, tier ${emails[0].meta.tierDays}d, scheduledAt: ${emails[0].meta.scheduledAt ?? 'immediate'}`);
       console.log(`\u{1F4DD} [dry-run] List-Unsubscribe: ${emails[0].payload.headers['List-Unsubscribe']}`);
     }
     const starved = cadenceStats.evaluated - cadenceStats.off - due.length;

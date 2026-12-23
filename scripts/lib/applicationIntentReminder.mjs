@@ -201,7 +201,8 @@ export function resolveApplicationIntentJob(data, documentId, jobsById) {
     documentId,
   ];
   for (const candidate of directCandidates) {
-    if (jobsById.has(candidate)) return jobsById.get(candidate);
+    // An absent field must not match a job that has no id (both read as undefined).
+    if (candidate != null && jobsById.has(candidate)) return jobsById.get(candidate);
     for (const job of jobsById.values()) if (jobMatchesIdentity(job, candidate)) return job;
   }
   const identityCandidates = [

@@ -64,6 +64,7 @@ import { createSenderMetrics, emitSenderMetrics } from './lib/sender-metrics.mjs
 import { installFirestoreOpCounterOnAdminSdk } from './lib/firestore-op-counter.mjs';
 import { bulkCascadeOptions } from './lib/bulk-send-throttle.mjs';
 import { createBatchedStateWriter } from './lib/batched-state-writes.mjs';
+import { maskAddress } from './lib/suppressionDecay.mjs';
 
 /**
  * Per-phase telemetry (perf-plan email senders, E3): one `DRIP_METRICS` line per run
@@ -333,7 +334,7 @@ async function runTest() {
     unsubscribeUrl: makeOneClickUnsubscribeUrl(TARGET_EMAIL),
     preferencesUrl: makePreferencesUrl(TARGET_EMAIL, opt('locale', 'it'), { fallbackUnsigned: true }),
   });
-  console.log(`🧪 Test drip: step ${TEST_STEP} (${cardId}) → ${TARGET_EMAIL}`);
+  console.log(`🧪 Test drip: step ${TEST_STEP} (${cardId}) → ${maskAddress(TARGET_EMAIL)}`);
   const { sent, failed } = await sendEmailCascade([{
     payload: {
       from: FROM_EMAIL,
@@ -350,7 +351,7 @@ async function runTest() {
     console.error('❌ Test send failed:', failed[0]?.error);
     process.exit(1);
   }
-  console.log(`✅ Test drip sent to ${TARGET_EMAIL} (messageId=${sent[0]?.messageId || 'n/a'})`);
+  console.log(`✅ Test drip sent to ${maskAddress(TARGET_EMAIL)} (messageId=${sent[0]?.messageId || 'n/a'})`);
 }
 
 async function runScan() {
@@ -392,7 +393,7 @@ async function runScan() {
     const first = capped[0];
     console.log('🧪 Dry-run: no provider call, no state written.');
     console.log(`  would send: ${capped.length}`);
-    console.log(`  sample: step ${first.step} (${first.cardId}) → ${first.email} | scheduledAt=${first.payload.scheduledAt || 'immediate'}`);
+    console.log(`  sample: step ${first.step} (${first.cardId}) → ${maskAddress(first.email)} | scheduledAt=${first.payload.scheduledAt || 'immediate'}`);
     return;
   }
 

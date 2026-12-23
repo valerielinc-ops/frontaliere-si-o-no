@@ -209,7 +209,10 @@ async function runSender(db: unknown) {
   } finally {
     spy.mockRestore();
   }
-  return lines.join('\n');
+  const output = lines.join('\n');
+  // The Actions logs of this repository are public.
+  expect(output).not.toMatch(/\S+@\S+\.\S+/);
+  return output;
 }
 
 describe('application-intent reminder sender — main()', () => {
