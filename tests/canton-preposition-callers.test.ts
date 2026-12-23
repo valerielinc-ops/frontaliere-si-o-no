@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { getCantonDisplayName, type CantonDisplayLocale } from '@/build-plugins/shared/cantonDisplay';
 import * as editorial from '@/build-plugins/jobEditorialLanding';
 import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
+import { resolveCantonSection } from '@/build-plugins/shared/cantonSection';
 import { renderCantonSeoProse, buildCantonSeoProseFaqItems, type CantonSeoSlot } from '@/build-plugins/shared/cantonSeoProse';
 import { renderCompanyHubFrontalierContext } from '@/build-plugins/shared/companyHubFrontalierContext';
 import { buildJobPostingFaqPairs } from '@/build-plugins/shared/jobPostingFaq';
@@ -71,6 +72,13 @@ function proseTexts(cantonDisplay: string, locale: CantonDisplayLocale): string 
 const readable = (html: string): string => html.replace(/&#39;|&#x27;|&apos;/g, "'").replace(/<[^>]+>/g, ' ');
 
 describe('one preposition per canton, across the callers', () => {
+  it.each(LOCALES)('%s: a link to the board shared by two half-cantons names that board', (locale) => {
+    for (const [one, other] of [['BL', 'BS'], ['AI', 'AR']]) {
+      expect(resolveCantonSection(locale, one)).toBe(resolveCantonSection(locale, other));
+      expect(cantonLocative(locale, one)).toBe(cantonLocative(locale, other));
+    }
+  });
+
   it.each(LOCALES)('%s: titles, landings, hub prose and FAQ agree for the 26 cantons', (locale) => {
     const failures: string[] = [];
     const check = (where: string, name: string, text: string) => {

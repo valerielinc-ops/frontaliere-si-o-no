@@ -32,7 +32,6 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import {
   PROFESSION_LOCALES,
-  professionRoleKeyword,
   type ProfessionLocale,
   type ProfessionId,
 } from './professionLandingsData';
@@ -41,6 +40,7 @@ import {
   parseProfessionCityPath,
   getProfessionCityDef,
 } from './professionCityData';
+import { professionCityName, professionCityRoleName } from './professionCityNames';
 import { staticPagesFlushed, professionCitiesFlushed } from './shared/buildSignals';
 import { injectBlockAfterMain } from './shared/injectAfterMain';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
@@ -73,12 +73,6 @@ function esc(s: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-/** Title-cased role keyword (mirror of professionCityLandings' internal label builder). */
-function professionLabel(locale: ProfessionLocale, id: ProfessionId): string {
-  const role = professionRoleKeyword(locale, id).replace(/-/g, ' ');
-  return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
 interface LinkItem {
@@ -114,8 +108,9 @@ export function buildCityLinkItems(
     const parsed = parseProfessionCityPath(path);
     if (!parsed) continue;
     const { locale, cityKey, id } = parsed;
-    const city = getProfessionCityDef(cityKey)?.display ?? cityKey;
-    const role = professionLabel(locale, id);
+    // Same names the linked page shows.
+    const city = professionCityName(locale, cityKey, getProfessionCityDef(cityKey)?.display ?? cityKey);
+    const role = professionCityRoleName(locale, id);
     byLocale[locale].push({
       href: buildProfessionCityPath(locale, cityKey, id),
       label: `${role} · ${city}`,

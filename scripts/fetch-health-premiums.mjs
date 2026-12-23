@@ -45,6 +45,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { httpFetchWithRetry } from './lib/transient-fetch.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { buildDomesticHealthQuotes, assertDomesticHealthQuotes } from './lib/domestic-health-premiums.mjs';
+import { assertHealthPremiumYoyScale } from './lib/health-premium-yoy-scale.mjs';
 import { BAG_AGE_CLASSES as AGE_CLASS_MAP, BAG_ACCIDENT_COVER, BAG_MODELS as TARIFF_TYPE_MAP, bagFranchiseAmount, bagSwissRegion, isOrdinaryBagChildTier } from './lib/health-premium-codes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -711,6 +712,15 @@ async function main() {
     expectedYear: expectedDatasetYear,
     requireLugano: expectedDatasetYear === CURRENT_YEAR,
   });
+  // Uno snapshot che non è confrontabile con l'anno prima o dopo misura un'altra
+  // tariffa: fermarsi prima di sovrascrivere il file buono.
+  for (const year of [datasetYear - 1, datasetYear + 1]) {
+    const file = path.join(DATA_DIR, `${year}.json`);
+    if (!fs.existsSync(file)) continue;
+    const other = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const [newer, older] = year > datasetYear ? [other, output] : [output, other];
+    assertHealthPremiumYoyScale(newer, older);
+  }
   const resolvedDataOut = path.join(DATA_DIR, `${datasetYear}.json`);
   const resolvedPublicOut = path.join(PUBLIC_DIR, `${datasetYear}.json`);
 
