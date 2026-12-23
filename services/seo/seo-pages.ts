@@ -1567,7 +1567,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quando scade la dichiarazione dei redditi per frontalieri in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il Modello 730 scade il 30 settembre 2026, il Modello Redditi PF (ex Unico) scade il 2 novembre 2026 per l'invio telematico. Il pagamento del saldo IRPEF e primo acconto scade il 30 giugno 2026."
+ "text": "Il modello 730 si invia entro il 30 settembre. Il modello Redditi Persone fisiche scade per legge il 31 ottobre: nel 2026 e nel 2027 non è un giorno lavorativo, quindi il termine è il 2 novembre. Il saldo IRPEF e il primo acconto si pagano entro il 30 giugno. Le istruzioni 2027 dell'Agenzia delle Entrate e le proroghe possono ancora spostare le date."
  }
  },
  {
@@ -1599,7 +1599,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono le scadenze per il versamento dell'acconto IRPEF?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il primo acconto IRPEF (40%) scade il 30 giugno 2026. Il secondo acconto (60%) scade il 30 novembre 2026. Per importi inferiori a €257,52 l'acconto si versa in un'unica soluzione a novembre."
+ "text": "Il primo acconto IRPEF (40%) si paga entro il 30 giugno, il secondo (60%) entro il 30 novembre: vale per il 2026 e per il 2027. Se l'acconto è inferiore a 257,52 euro si paga in una sola volta a novembre. Una proroga può spostare le date."
  }
  }
  ]

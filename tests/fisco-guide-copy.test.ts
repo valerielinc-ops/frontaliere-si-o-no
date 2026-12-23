@@ -1,6 +1,6 @@
 import { createElement, type FC } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import itFisco from '@/services/locales/it-fisco';
 import enFisco from '@/services/locales/en-fisco';
 import deFisco from '@/services/locales/de-fisco';
@@ -13,18 +13,28 @@ const state = vi.hoisted(() => ({ locale: 'it', step: 'overview', missing: [] as
 vi.mock('@/services/i18n', () => ({
   useTranslation: () => ({
     locale: state.locale,
-    t: (key: string) => {
+    t: (key: string, params: Record<string, string | number> = {}) => {
       const value = TEXTS[state.locale][key];
       if (!value) state.missing.push(`${state.locale}:${key}`);
-      return value ?? key;
+      return Object.entries(params).reduce((text, [name, v]) => text.replaceAll(`{${name}}`, String(v)), value ?? key);
     },
   }),
 }));
 vi.mock('@/services/router', () => ({ getHashSection: () => state.step, pushRoute: () => {} }));
 vi.mock('@/services/lazyRetry', () => ({ lazyRetry: () => () => null }));
+vi.mock('@/services/authService', () => ({
+  useAuth: () => ({ user: null, signIn: () => {}, signInFacebook: () => {} }),
+  getAuthEmail: () => null,
+  renderGoogleButtonWithReadiness: () => {},
+  signInWithLinkedIn: () => {},
+}));
+vi.mock('@/services/newsletterSubscribers', () => ({ upsertNewsletterSubscriber: () => {}, markNewsletterSubscribedLocally: () => {} }));
+vi.mock('@/hooks/useLinkedInSignInAvailable', () => ({ useLinkedInSignInAvailable: () => false, linkedInPendingClass: () => '' }));
+vi.mock('@/components/shared/EmailConsentCheckbox', () => ({ default: () => null }));
 
 const { default: SwissTaxReturn, WITHHOLDING_EXAMPLE_2026 } = await import('@/components/fisco/SwissTaxReturn');
 const { default: TaxReturnGuide } = await import('@/components/fisco/TaxReturnGuide');
+const { default: TaxCalendar } = await import('@/components/fisco/TaxCalendar');
 const { ticinoTariffRate } = await import('@/services/withholdingTariffTi');
 const { calculateSimulation } = await import('@/services/calculationService');
 const { DEFAULT_INPUTS } = await import('@/constants');
@@ -40,6 +50,7 @@ function render(locale: string, step: string, component: FC): string {
 const numbers = (text: string) => text.replaceAll('&#x27;', "'").replace(/['’\u00a0\u202f ,.]/g, '');
 
 beforeEach(() => { state.missing.length = 0; });
+afterEach(() => { vi.useRealTimers(); });
 
 describe('guida alla dichiarazione dei redditi', () => {
   it.each(LOCALES)('ogni scheda ha tutti i testi in %s', locale => {
@@ -60,11 +71,39 @@ describe('guida alla dichiarazione dei redditi', () => {
     }
   });
 
-  it('le date del 2026 compaiono nella lingua della pagina', () => {
-    expect(render('it', 'timeline', TaxReturnGuide)).toContain('2 novembre 2026');
-    expect(render('en', 'timeline', TaxReturnGuide)).toContain('2 November 2026');
-    expect(render('de', 'timeline', TaxReturnGuide)).toContain('2. November 2026');
-    expect(render('fr', 'timeline', TaxReturnGuide)).toContain('2 novembre 2026');
+  // Giorni fissi: si prova il passaggio tra i due anni verificati, non una finestra mobile.
+  it.each([
+    ['2026-10-20', '2026'],
+    ['2026-12-23', '2027'],
+    ['2027-01-01', '2027'],
+  ])('il %s la guida mostra le scadenze del %s nella lingua della pagina', (today, year) => {
+    vi.useFakeTimers({ now: new Date(`${today}T12:00:00`), toFake: ['Date'] });
+    expect(render('it', 'timeline', TaxReturnGuide)).toContain(`2 novembre ${year}`);
+    expect(render('en', 'timeline', TaxReturnGuide)).toContain(`2 November ${year}`);
+    expect(render('de', 'timeline', TaxReturnGuide)).toContain(`2. November ${year}`);
+    expect(render('fr', 'timeline', TaxReturnGuide)).toContain(`2 novembre ${year}`);
+    expect(render('it', 'timeline', TaxReturnGuide)).toContain(`Saldo ${Number(year) - 1} e primo acconto ${year}`);
+  });
+});
+
+describe('calendario fiscale', () => {
+  it.each([
+    ['2026-12-23', 'Dicembre 2026', '31 dicembre 2026'],
+    ['2027-01-01', 'Gennaio 2027', '16 marzo 2027'],
+    ['2027-12-31', 'Dicembre 2027', '31 dicembre 2027'],
+  ])('il %s apre su %s e ha una prossima scadenza', (today, month, next) => {
+    vi.useFakeTimers({ now: new Date(`${today}T12:00:00`), toFake: ['Date'] });
+    const html = render('it', '', TaxCalendar);
+    expect(html).toContain(month);
+    expect(html).toContain('Prossima scadenza');
+    expect(html).toContain(next);
+    expect(html).toContain(`Calendario Scadenze Fiscali ${today.slice(0, 4)}`);
+  });
+
+  it.each(LOCALES)('ha tutti i testi in %s', locale => {
+    vi.useFakeTimers({ now: new Date('2027-01-01T12:00:00'), toFake: ['Date'] });
+    expect(render(locale, '', TaxCalendar)).not.toMatch(/calendar\.|\{(year|prev|next)\}/);
+    expect(state.missing).toEqual([]);
   });
 });
 

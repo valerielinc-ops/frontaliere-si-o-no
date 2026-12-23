@@ -436,15 +436,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quando scade la dichiarazione dei redditi per frontalieri in Italia?": {
  en: {
  q: "When is the tax return deadline for cross-border workers in Italy?",
- a: "Model 730 (if applicable) by 30 September 2026. Modello Redditi PF (ex Unico) by 2 November 2026. First IRPEF instalment (40%) by 30 June 2026. Second instalment (60%) by 30 November 2026. Balance from the previous year's return by 30 June 2026."
+ a: "Form 730 must be filed by 30 September. The Redditi Persone fisiche form is due by law on 31 October: in 2026 and 2027 that is not a working day, so the deadline is 2 November. The IRPEF balance and the first advance are due by 30 June. The Italian Revenue Agency's 2027 instructions and any extensions may still change the dates."
  },
  de: {
  q: "Wann ist die Abgabefrist der Steuererklärung für Grenzgänger in Italien?",
- a: "Modell 730 (falls zutreffend) bis 30. September 2026. Modello Redditi PF (ex Unico) bis 2. November 2026. Erste IRPEF-Rate (40 %) bis 30. Juni 2026. Zweite Rate (60 %) bis 30. November 2026. Saldo aus der Vorjahreserklärung bis 30. Juni 2026."
+ a: "Das Formular 730 ist bis zum 30. September einzureichen. Für das Formular Redditi Persone fisiche gilt von Gesetzes wegen der 31. Oktober: 2026 und 2027 ist das kein Werktag, die Frist endet daher am 2. November. Restzahlung und erste Vorauszahlung der IRPEF sind bis zum 30. Juni fällig. Die Anleitungen 2027 der Agenzia delle Entrate und Fristverlängerungen können die Termine noch verschieben."
  },
  fr: {
  q: "Quelle est la date limite de la déclaration fiscale pour les frontaliers en Italie ?",
- a: "Modèle 730 (le cas échéant) avant le 30 septembre 2026. Modello Redditi PF (ex Unico) avant le 2 novembre 2026. Premier acompte IRPEF (40 %) avant le 30 juin 2026. Deuxième acompte (60 %) avant le 30 novembre 2026. Solde de la déclaration précédente avant le 30 juin 2026."
+ a: "Le formulaire 730 s'envoie jusqu'au 30 septembre. Pour le formulaire Redditi Persone fisiche, la loi fixe le 31 octobre : en 2026 et en 2027, ce n'est pas un jour ouvrable, l'échéance est donc le 2 novembre. Le solde de l'IRPEF et le premier acompte se paient jusqu'au 30 juin. Les instructions 2027 de l'Agenzia delle Entrate et des reports peuvent encore déplacer les dates."
  }
  },
 
@@ -500,15 +500,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono le scadenze per il versamento dell'acconto IRPEF?": {
  en: {
  q: "What are the deadlines for paying IRPEF instalments?",
- a: "The first IRPEF instalment (40%) is due by 30 June 2026. The second instalment (60%) is due by 30 November 2026. For amounts below €257.52, the instalment is paid in a single payment in November."
+ a: "The first IRPEF advance (40%) is due by 30 June and the second (60%) by 30 November, in both 2026 and 2027. If the advance is below €257.52, it is paid in one go in November. An extension may change the dates."
  },
  de: {
  q: "Welche Fristen gelten für die IRPEF-Vorauszahlungen?",
- a: "Die erste IRPEF-Vorauszahlung (40 %) ist bis zum 30. Juni 2026 fällig. Die zweite Rate (60 %) ist bis zum 30. November 2026 fällig. Bei Beträgen unter 257,52 € wird die Vorauszahlung als Einmalzahlung im November geleistet."
+ a: "Die erste IRPEF-Vorauszahlung (40 %) ist bis zum 30. Juni fällig, die zweite (60 %) bis zum 30. November, 2026 wie 2027. Liegt die Vorauszahlung unter 257,52 Euro, wird sie auf einmal im November bezahlt. Eine Fristverlängerung kann die Termine verschieben."
  },
  fr: {
  q: "Quelles sont les échéances de versement des acomptes IRPEF ?",
- a: "Le premier acompte IRPEF (40 %) est dû avant le 30 juin 2026. Le deuxième acompte (60 %) est dû avant le 30 novembre 2026. Pour les montants inférieurs à 257,52 €, l'acompte est versé en un seul paiement en novembre."
+ a: "Le premier acompte IRPEF (40 %) se paie jusqu'au 30 juin, le deuxième (60 %) jusqu'au 30 novembre, en 2026 comme en 2027. Si l'acompte est inférieur à 257,52 euros, il se paie en une seule fois en novembre. Un report peut déplacer les dates."
  }
  },
 
