@@ -10,6 +10,7 @@ import municipalitiesFile from '../data/canton-municipalities.json';
 import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
+import { frenchCantonOfPhrase } from '../services/cantonList';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
 import {
@@ -98,12 +99,12 @@ const CANTON_SLUG_LOCALE: Record<string, Record<JobLandingLocale, string>> = (()
 
 // French preposition for canton names — keep legacy special cases for
 // TI/GR/VS exactly; add Jura/Vaud/Argovie special cases for the wider
-// rollout. Default fallback "dans le canton de X" stays grammatically safe.
+// rollout. Default fallback "dans le canton de X" (with elision) stays safe.
 const frenchCantonPrep = (display: string): string => {
  if (['Tessin', 'Jura'].includes(display)) return `au ${display}`;
  if (display === 'Grisons') return `aux ${display}`;
  if (['Valais', 'Vaud', 'Argovie'].includes(display)) return `en ${display}`;
- return `dans le canton de ${display}`;
+ return frenchCantonOfPhrase(display);
 };
 
 // German preposition for canton names — legacy cases (Tessin/Wallis/Jura)

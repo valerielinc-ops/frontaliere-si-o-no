@@ -11263,8 +11263,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
- onNavigateToCompany={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
- onNavigateToLocation={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ onNavigateToCompany={(slug, canton) => { onJobRouteChange?.(slug, canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ activeJobs={sortedJobs}
  onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />
  );
@@ -11281,8 +11281,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
- onNavigateToCompany={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
- onNavigateToLocation={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ onNavigateToCompany={(slug, canton) => { onJobRouteChange?.(slug, canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ activeJobs={sortedJobs}
  onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />
  );

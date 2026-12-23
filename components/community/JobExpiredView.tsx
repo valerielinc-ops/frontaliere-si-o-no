@@ -9,7 +9,7 @@ import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.m
  * replace application actions without changing AuthGate or crawler access.
  */
 
-import { Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield, Users } from 'lucide-react';
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
@@ -30,7 +30,7 @@ import { cdnImageUrl } from '@/services/cdnImageBase';
 import { AD_SLOTS, shouldPlaceInfeedAd } from '@/services/adsenseSlots';
 import { getJobLocationSnapshot } from '@/services/jobLocationSnapshot';
 import { buildPath } from '@/services/router';
-import { jobCantonListing } from '@/services/jobCantonListing';
+import { jobCantonListing, jobCompanyTarget, jobLocationTarget, type ActiveEmployerJob } from '@/services/jobCantonListing';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useCaptureImpression } from '@/hooks/useCaptureImpression';
 import EmailInput, { validateEmailStrict } from '@/components/shared/EmailInput';
@@ -97,10 +97,10 @@ interface JobExpiredViewProps {
  hasAccess?: boolean;
  /** Total active jobs count for social proof in auth gate. */
  totalActiveJobs?: number;
- /** SPA navigation: navigate to company filter page. */
- onNavigateToCompany?: (companySlug: string) => void;
- /** SPA navigation: navigate to location filter page. */
- onNavigateToLocation?: (locationSlug: string) => void;
+ /** SPA navigation: navigate to company filter page of a canton. */
+ onNavigateToCompany?: (companySlug: string, canton: string) => void;
+ /** Active jobs, to know which employer pages the ad's canton has. */
+ activeJobs?: readonly ActiveEmployerJob[];
  /** SPA navigation: navigate to a job detail or listing (empty string = listing root). */
  onNavigateToJob?: (jobSlug: string, canton?: string) => void;
  /** SPA navigation: open the "publish a job" flow. If omitted, the publish callout is hidden. */
@@ -112,16 +112,6 @@ interface JobExpiredViewProps {
 // Canonical TI legacy section table — imported, never re-declared (issue #7491).
 const SECTION_BY_LOCALE: Record<string, string> = SECTION_LEGACY_TI;
 const PREFIX_BY_LOCALE: Record<string, string> = { it: '', en: '/en', de: '/de', fr: '/fr' };
-
-const COMPANY_ROUTE_PREFIX: Record<string, string> = { it: 'azienda', en: 'company', de: 'unternehmen', fr: 'entreprise' };
-const LOCATION_ROUTE_PREFIX: Record<string, string> = { it: 'localita', en: 'location', de: 'standort', fr: 'localite' };
-function slugifyCompanyName(name: string): string {
- return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-function slugifyLocationName(name: string): string {
- return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
 
 const BANNER_COPY: Record<string, string> = {
  it: 'Questa posizione non è più attiva.',
@@ -158,8 +148,9 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 }
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
+const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
 
-export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
+export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
@@ -224,13 +215,15 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  category: job.sector || null,
  };
 
- const companySlug = job.company ? `${COMPANY_ROUTE_PREFIX[locale] || 'azienda'}-${slugifyCompanyName(job.company)}` : '';
- const companyHref = companySlug ? `${prefix}/${sectionSlug}/${companySlug}/`.replace(/\/+/g, '/') : '';
+ // Memoized: it scans the whole active pool, and this view re-renders at every
+ // key typed in the email field.
+ const companyTarget = useMemo(() => (job.company
+  ? jobCompanyTarget({ company: job.company, companyKey: job.companyKey, canton: job.canton, location: jobLocation }, activeJobs, locale)
+  : null), [job.company, job.companyKey, job.canton, jobLocation, activeJobs, locale]);
  // The evergreen `/aziende/<slug>/` hub for THIS employer is resolved inside
  // <EmployerHubCta> (see `employerHubCta` below): the hook lives with the
  // markup so no surface can hold the hub without rendering it the shared way.
- const locationSlug = jobLocation ? `${LOCATION_ROUTE_PREFIX[locale] || 'localita'}-${slugifyLocationName(jobLocation)}` : '';
- const locationHref = locationSlug ? `${prefix}/${sectionSlug}/${locationSlug}/`.replace(/\/+/g, '/') : '';
+ const locationTarget = jobLocation ? jobLocationTarget({ canton: job.canton, location: jobLocation }, locale) : null;
 
  // ── Analytics ──
 
@@ -423,25 +416,29 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  // "open in new tab" cannot bypass the handler into a possible-404 full-nav,
  // which an <a href> would allow. See issue #1183 / PR #1156 Non implementato.
  const handleCompanyClick = (e: MouseEvent<HTMLButtonElement>) => {
- if (!companySlug) return;
+ if (!companyTarget) return;
  e.preventDefault();
  e.stopPropagation();
  e.nativeEvent.stopImmediatePropagation?.();
- Analytics.trackSelectContent('job_board_company_filter_open', job.company);
- if (onNavigateToCompany) {
- onNavigateToCompany(companySlug);
- } else if (companyHref) {
- window.history.pushState({ route: { activeTab: 'job-board', jobSlug: companySlug } }, '', companyHref.split('?')[0]);
+ const { slug, canton, href } = companyTarget;
+ if (slug) Analytics.trackSelectContent('job_board_company_filter_open', job.company);
+ if (slug && onNavigateToCompany) {
+ onNavigateToCompany(slug, canton);
+ } else if (!slug && onNavigateToJob) {
+ onNavigateToJob('', canton);
+ } else {
+ window.history.pushState({ route: { activeTab: 'job-board', jobBoardCanton: canton, ...(slug ? { jobSlug: slug } : {}) } }, '', href);
  window.dispatchEvent(new PopStateEvent('popstate'));
  window.scrollTo({ top: 0, behavior: 'smooth' });
  }
  };
 
+ // A city hub is a static page: the browser opens the href itself. Only the
+ // canton listing navigates in-app, like «all jobs».
  const handleLocationClick = (e: { preventDefault(): void }) => {
- if (!onNavigateToLocation || !locationSlug) return;
- e.preventDefault();
+ if (!locationTarget) return;
+ if (!locationTarget.slug) { handleCtaClick(e); return; }
  Analytics.trackSelectContent('job_board_location_filter_open', jobLocation);
- onNavigateToLocation(locationSlug);
  };
 
  const relatedJobPath = (rj: RelatedJob) => rj.href ?? `${prefix}/${sectionSlug}/${rj.slug}/`.replace(/\/+/g, '/');
@@ -553,7 +550,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  <div className={JOB_DETAIL_HEADER_COPY_CLASS}>
  <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{localizedTitle}</h1>
  <p className={JOB_DETAIL_HEADER_SUBTITLE_CLASS}>
- {job.company && (companyHref ? (
+ {job.company && (companyTarget ? (
  <button
  type="button"
  onClick={handleCompanyClick}
@@ -563,9 +560,9 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </button>
  ) : job.company)}
  {job.company && jobLocation ? ' · ' : ''}
- {jobLocation && (locationHref ? (
+ {jobLocation && (locationTarget ? (
  <a
- href={locationHref}
+ href={locationTarget.href}
  onClick={handleLocationClick}
  className="hover:text-accent hover:underline underline-offset-2 transition-colors"
  >
@@ -614,7 +611,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  // gate and the end-of-page ad in the gated layout. `companyFollowCta` used to
  // hang off THIS banner and moved up beside the hub link for exactly the reason
  // this comment already gave: whatever sits here is below the gate.
- const companyBanner = job.company && companyHref && (
+ const companyBanner = job.company && companyTarget && (
  <>
  <button
  type="button"

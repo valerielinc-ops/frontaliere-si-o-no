@@ -105,3 +105,28 @@ export function getCityCanton(city: string): string | null {
 export function normalizeCitySlug(city: string): string {
   return normalizeCitySlugCore(city);
 }
+
+const CITY_HUB_LOOKUP = new Map<string, Map<string, { slug: string; display: string }>>();
+
+/**
+ * City hub `/<canton section>/<slug>/` of a job location, or null when the
+ * location is not a municipality of the canton group. The build emits one hub
+ * per municipality, and links to it must resolve the location the same way.
+ */
+export function resolveCantonCityHub(canton: string, location: string): { slug: string; display: string } | null {
+  const rawSlug = normalizeCitySlug(String(location || '').split(/[,(]/)[0].trim());
+  if (!rawSlug) return null;
+  let lookup = CITY_HUB_LOOKUP.get(canton);
+  if (!lookup) {
+    lookup = new Map();
+    for (const city of getCantonCities(canton)) {
+      const slug = normalizeCitySlug(city);
+      // Strip the parenthetical disambiguator from display ("Aesch (BL)" → "Aesch").
+      const display = String(city).replace(/\s*\([^)]*\)\s*$/, '').trim();
+      if (slug && !lookup.has(slug)) lookup.set(slug, { slug, display });
+    }
+    CITY_HUB_LOOKUP.set(canton, lookup);
+  }
+  // Fallback: "Pratteln BL" / "Lugano-Paradiso" — the first token usually is the city.
+  return lookup.get(rawSlug) ?? lookup.get(rawSlug.split('-')[0]) ?? null;
+}

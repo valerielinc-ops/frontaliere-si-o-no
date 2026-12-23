@@ -361,6 +361,7 @@ import {
 import { hasExactCanonicalHref } from './shared/headLinkPatterns';
 import { EMPLOYER_BRANDS, type EmployerBrand } from '../services/employerBrands';
 import { isLocationMatch } from '../services/textUtils';
+import { frenchCantonOfPhrase } from '../services/cantonList';
 import {
  BRAND_CANONICAL_MAP,
  isBrandAlias,
@@ -518,7 +519,7 @@ import {
   type CantonLocale,
 } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
-import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
+import { getCantonCities, normalizeCitySlug, resolveCantonCityHub } from './shared/cantonCities';
 import { historicalArchiveHeading } from './shared/historicalArchiveHeading';
 import {
  MIN_JOBS_PER_CANTON_COMPANY_CITY,
@@ -3294,7 +3295,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (['Tessin', 'Jura'].includes(dc)) return `au ${dc}`;
  if (dc === 'Grisons') return `aux ${dc}`;
  if (dc === 'Valais') return `en ${dc}`;
- return `dans le canton de ${dc}`;
+ return frenchCantonOfPhrase(dc);
  };
  const germanCantonPrep = (dc: string): string => {
  if (['Tessin', 'Wallis', 'Jura'].includes(dc)) return `im ${dc}`;
@@ -9282,42 +9283,12 @@ ${staticAnalyticsHtml}
  // garbled values) are skipped: emitting them would create URLs that
  // SPA navigation routes to a job-detail handler ("Annuncio non
  // trovato") because isKnownCityHub() returns false for them.
- const cantonCityCanonical: Map<string, Map<string, { slug: string; display: string }>> = new Map();
- const cantonCityCanonicalize = (canton: string, rawLocation: string): { slug: string; display: string } | null => {
-   const rawSlug = normalizeCitySlug(rawLocation);
-   if (!rawSlug) return null;
-   let lookup = cantonCityCanonical.get(canton);
-   if (!lookup) {
-     lookup = new Map();
-     const cantonCities = getCantonCities(canton);
-     for (const city of cantonCities) {
-       const slug = normalizeCitySlug(city);
-       if (!slug) continue;
-       // Strip the parenthetical disambiguator from display ("Aesch (BL)" → "Aesch").
-       const display = String(city).replace(/\s*\([^)]*\)\s*$/, '').trim();
-       if (!lookup.has(slug)) lookup.set(slug, { slug, display });
-     }
-     cantonCityCanonical.set(canton, lookup);
-   }
-   const direct = lookup.get(rawSlug);
-   if (direct) return direct;
-   // Fallback: location like "Pratteln BL" / "Lugano-Paradiso" — first
-   // hyphen-separated token usually matches the canonical city.
-   const head = rawSlug.split('-')[0];
-   if (head && head !== rawSlug) {
-     const headHit = lookup.get(head);
-     if (headHit) return headHit;
-   }
-   return null;
- };
  const jobsByCantonCity: Map<string, Map<string, typeof validJobs>> = new Map();
  const cityDisplayByCantonCity: Map<string, Map<string, string>> = new Map();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
  const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
- const rawLocation = String((job as any).location || '').split(/[,(]/)[0].trim();
- if (!rawLocation) continue;
- const canonical = cantonCityCanonicalize(canton, rawLocation);
+ const canonical = resolveCantonCityHub(canton, String((job as any).location || ''));
  if (!canonical) continue;
  const citySlug = canonical.slug;
  if (!jobsByCantonCity.has(canton)) jobsByCantonCity.set(canton, new Map());
