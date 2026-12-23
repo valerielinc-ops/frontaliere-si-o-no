@@ -15,6 +15,8 @@ import {
   offerwallConsentState,
   offerwallGateWaitMs,
   planOfferwallClick,
+  readOfferwallPageState,
+  shouldOpenJobWithPageLoad,
   takeOfferwallResume,
   waitForOfferwallGate,
 } from '@/services/offerwallRecovery';
@@ -257,5 +259,87 @@ describe('reopenAdsConsentMessage', () => {
       },
     };
     expect(() => reopenAdsConsentMessage()).not.toThrow();
+  });
+});
+
+describe('shouldOpenJobWithPageLoad', () => {
+  const base = {
+    consent: 'granted',
+    pendingOfferwall: false,
+    adBlocked: false,
+    directOpen: true,
+    offersOfferwall: true,
+    bot: false,
+  } as const;
+
+  it.each([
+    ['released', 'granted', true],
+    ['released', 'denied', true],
+    ['off_board', 'granted', true],
+    ['off_board', 'none', true],
+    ['suppressed', 'granted', true],
+    ['suppressed', 'denied', true],
+    ['suppressed', 'none', false],
+    ['held', 'granted', false],
+    ['held', 'none', false],
+    ['absent', 'granted', false],
+  ] as const)('gate %s with consent %s: page load %s', (status, consent, expected) => {
+    expect(shouldOpenJobWithPageLoad({ ...base, status, consent })).toBe(expected);
+  });
+
+  it.each([
+    ['continuing a journey (Candidati, sign-in return, unlock)', { directOpen: false }],
+    ['a job whose Candidati does not offer the Offerwall', { offersOfferwall: false }],
+    ['a bot', { bot: true }],
+    ['an ad blocker', { adBlocked: true }],
+    ['an Offerwall still parked or staged on this page', { pendingOfferwall: true }],
+  ])('stays in the SPA for %s', (_label, override) => {
+    for (const status of ['released', 'off_board', 'suppressed'] as const) {
+      expect(shouldOpenJobWithPageLoad({ ...base, status, ...override })).toBe(false);
+    }
+  });
+});
+
+describe('readOfferwallPageState', () => {
+  type Signals = Window & { __ftAdBlock?: unknown; __ftAdBlockProbe?: string };
+  afterEach(() => {
+    delete (window as Signals).__ftAdBlock;
+    delete (window as Signals).__ftAdBlockProbe;
+    document.getElementById('ft-offerwall-stage')?.remove();
+    document.body.innerHTML = '';
+  });
+
+  it('reads the gate, the stored decision and a clean page', () => {
+    window.localStorage.setItem('frontaliere_ads_consent', 'denied');
+    gateWindow.__ftOfferwallGate = { state: 'released' };
+    expect(readOfferwallPageState()).toEqual({
+      status: 'released',
+      consent: 'denied',
+      pendingOfferwall: false,
+      adBlocked: false,
+    });
+  });
+
+  it('sees an Offerwall parked or staged on this page', () => {
+    const root = document.createElement('div');
+    root.className = 'fc-message-root';
+    root.setAttribute('data-ft-offerwall-discarded', '');
+    document.body.appendChild(root);
+    expect(readOfferwallPageState().pendingOfferwall).toBe(true);
+    root.remove();
+
+    const stage = document.createElement('style');
+    stage.id = 'ft-offerwall-stage';
+    document.head.appendChild(stage);
+    expect(readOfferwallPageState().pendingOfferwall).toBe(true);
+  });
+
+  it.each([
+    ['the Funding Choices verdict', { __ftAdBlock: { blocked: true } }, true],
+    ['the loader probe', { __ftAdBlockProbe: 'blocked' }, true],
+    ['an allow-listing', { __ftAdBlock: { blocked: true, adsAllowed: true } }, false],
+  ])('reads a blocker from %s', (_label, signals, expected) => {
+    Object.assign(window, signals);
+    expect(readOfferwallPageState().adBlocked).toBe(expected);
   });
 });

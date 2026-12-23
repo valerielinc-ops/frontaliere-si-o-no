@@ -4,6 +4,7 @@ import { buildJobDemand } from '../scripts/lib/indexing-jobs-demand.mjs';
  * Google Indexing API job planner: what gets notified, in which order, and
  * what is never sent (non-job pages, live pages as URL_DELETED, over budget).
  */
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'parse5';
 import { ASCII_NAMED_REFS } from '../scripts/lib/html-ascii-named-refs.mjs';
@@ -24,6 +25,7 @@ import {
   recordNotification,
   reserveQuota,
   judgeLive,
+  newJobValueGroup,
   hasRobotsNoindex,
   decodeHtmlText,
   spentOn,
@@ -315,8 +317,9 @@ describe('planSubmissions', () => {
     ], day1);
     const plan = planSubmissions(l, { today: day1, max: 10 });
     expect(plan.filter((p) => p.tier === 'new').map((p) => p.url)).toEqual([
-      job('/en/find-jobs-ticino/fresh-ti/'),
+      // Same group, same day: the Italian page goes first.
       job('/cerca-lavoro-ticino/fresh-ti/'),
+      job('/en/find-jobs-ticino/fresh-ti/'),
       job('/cerca-lavoro-zurigo/fresh-zh/'),
       job('/cerca-lavoro-berna/late/'),
     ]);
@@ -424,38 +427,64 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     expect(urlLocale(`${S}/cerca-lavoro-ticino/a/`)).toBe('it');
   });
 
-  it('ranks new jobs by canton, listed Italian alternate, and impressed title phrases before date', () => {
-    const gr = job('/de/jobs-in-graubunden/fachkraft/');
-    const de = job('/de/jobs-in-zurich/ingenieur/');
-    const it = job('/cerca-lavoro-zurigo/ingegnere/');
+  it('ranks new jobs by canton demand and impressed title phrases before date, never by "has an Italian page"', () => {
+    const ti = job('/cerca-lavoro-ticino/cuoco/');
+    const grDe = job('/de/jobs-in-graubunden/fachkraft/');
+    const grIt = job('/cerca-lavoro-grigioni/operaio/');
+    const vd = job('/fr/trouver-emploi-vaud/infirmier/');
+    const zhDe = job('/de/jobs-in-zurich/ingenieur/');
+    const zhIt = job('/cerca-lavoro-zurigo/ingegnere/');
     const demanded = job('/en/find-jobs-zurich/senior-data-analyst/');
+    // Two jobs whose Italian page only the dataset knows: the listed page is the one to send.
     const rest = job('/de/jobs-in-zurich/hauswart/');
     const datasetIt = job('/cerca-lavoro-zurigo/custode/');
+    const grRest = job('/de/jobs-in-graubunden/maurer/');
+    const datasetGrIt = job('/cerca-lavoro-grigioni/muratore/');
     const entries = [
-      { loc: rest, lastmod: today, group: datasetIt, sourceLang: 'de' },
-      { loc: datasetIt, lastmod: today, group: datasetIt, sourceLang: 'de' },
+      { loc: rest, lastmod: '2026-12-02', group: datasetIt, sourceLang: 'de' },
+      { loc: datasetIt, lastmod: '2026-12-02', group: datasetIt, sourceLang: 'de' },
+      { loc: grRest, lastmod: '2026-12-02', group: datasetGrIt, sourceLang: 'de' },
+      { loc: datasetGrIt, lastmod: '2026-12-02', group: datasetGrIt, sourceLang: 'de' },
+      { loc: zhDe, lastmod: today, group: zhIt, sourceLang: 'de' },
+      { loc: zhIt, lastmod: today, group: zhIt, sourceLang: 'de' },
       { loc: demanded, lastmod: '2026-12-03' },
-      { loc: gr, lastmod: '2026-12-02' },
-      { loc: de, lastmod: '2026-12-03', group: it, sourceLang: 'de' },
-      { loc: it, lastmod: '2026-12-03', group: it, sourceLang: 'de' },
+      { loc: vd, lastmod: '2026-12-02' },
+      { loc: grDe, lastmod: '2026-12-02', group: grIt, sourceLang: 'de' },
+      { loc: grIt, lastmod: '2026-12-02', group: grIt, sourceLang: 'de' },
+      { loc: ti, lastmod: '2026-12-03' },
     ];
-    const datasetOnly = new Set([datasetIt]);
     const l = createLedger(day0);
+    const datasetOnly = new Set([datasetIt, datasetGrIt]);
     observeSitemap(l, entries, today, { datasetOnly });
     const groups = buildJobGroups(entries, datasetOnly);
     const newValueCounts = [0, 0, 0];
     const hasDemand = buildJobDemand({ gsc: { queries: {
       'vacancy dáta analyst': { imp: 5 },
-      'jobs zurich hauswart': { imp: 0 },
+      'jobs zurich ingenieur': { imp: 0 },
     } } });
     const newItems = planSubmissions(l, { today, max: 10, groups, hasDemand, newValueCounts })
       .filter((item) => item.tier === 'new');
     expect(newItems.map(({ url, valueGroup }) => [url, valueGroup])).toEqual([
-      [de, 1], [gr, 1], [demanded, 2], [rest, 3],
+      [ti, 1], [grIt, 1], [grRest, 1], [demanded, 2], [vd, 2], [zhDe, 3], [rest, 3],
     ]);
-    expect(newValueCounts).toEqual([2, 1, 1]);
+    expect(newValueCounts).toEqual([3, 2, 2]);
+    // Without the demand file only the canton counts, then the date.
     expect(planSubmissions(l, { today, max: 10, groups }).filter((item) => item.tier === 'new').map((item) => item.url))
-      .toEqual([de, gr, rest, demanded]);
+      .toEqual([ti, grIt, grRest, vd, zhDe, demanded, rest]);
+  });
+
+  it('knows the section of every canton with demand in every language', () => {
+    const { cantons } = JSON.parse(fs.readFileSync('data/canton-url-slugs.json', 'utf8'));
+    const prefix = { it: 'cerca-lavoro-', en: 'en/find-jobs-', de: 'de/jobs-in-', fr: 'fr/trouver-emploi-' } as const;
+    const groupOf = (canton: string, locale: keyof typeof prefix) => {
+      const lead = locale === 'de' && cantons[canton].dePrefix ? `de/${cantons[canton].dePrefix}` : prefix[locale];
+      return newJobValueGroup([job(`/${lead}${cantons[canton][locale]}/x/`)], () => false);
+    };
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(['TI', 'GR'].map((canton) => groupOf(canton, locale)), locale).toEqual([1, 1]);
+      expect(['VS', 'VD', 'GE', 'FR'].map((canton) => groupOf(canton, locale)), locale).toEqual([2, 2, 2, 2]);
+      expect(['ZH', 'BE', 'LU'].map((canton) => groupOf(canton, locale)), locale).toEqual([3, 3, 3]);
+    }
   });
 
   it('a new job costs one request: the Italian URL, never its three alternates', () => {
@@ -491,14 +520,23 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
       .toBe(job('/en/find-jobs-ticino/one-en/'));
   });
 
-  it('uses the language the job was written in when the source knows it, Italian otherwise', () => {
-    const entries = fourLocales('one', '2026-12-04').map((e) => ({ ...e, sourceLang: 'de' }));
-    const { l } = seed(entries);
-    expect(planSubmissions(l, { today, max: 10, groups: buildJobGroups(entries, new Set()) }).find((p) => p.tier === 'new')?.url)
-      .toBe(job('/de/jobs-im-tessin/one-de/'));
-    const unknown = seed(fourLocales('two', '2026-12-04').map((e) => ({ ...e, sourceLang: 'xx' })));
-    expect(planSubmissions(unknown.l, { today, max: 10, groups: unknown.groups }).find((p) => p.tier === 'new')?.url)
-      .toBe(job('/cerca-lavoro-ticino/two/'));
+  it('notifies the Italian page in Ticino and Grisons, the source language elsewhere', () => {
+    const chosen = (section: Record<string, string>, sourceLang: string, listed: string[] = ['it', 'en', 'de', 'fr']) => {
+      const group = job(`/${section.it}/one/`);
+      const entries = Object.entries(section).map(([locale, path]) => ({ loc: job(`/${path}/one/`), lastmod: '2026-12-04', group, sourceLang, locale }))
+        .filter((e) => listed.includes(e.locale));
+      const { l } = seed(entries);
+      const url = planSubmissions(l, { today, max: 10, groups: buildJobGroups(entries, new Set()) }).find((p) => p.tier === 'new')?.url;
+      return url && urlLocale(url);
+    };
+    const ti = { it: 'cerca-lavoro-ticino', en: 'en/find-jobs-ticino', de: 'de/jobs-im-tessin', fr: 'fr/trouver-emploi-tessin' };
+    const gr = { it: 'cerca-lavoro-grigioni', en: 'en/find-jobs-grisons', de: 'de/jobs-in-graubunden', fr: 'fr/trouver-emploi-grisons' };
+    const zh = { it: 'cerca-lavoro-zurigo', en: 'en/find-jobs-zurich', de: 'de/jobs-in-zurich', fr: 'fr/trouver-emploi-zurich' };
+    expect(['de', 'en', 'it', 'xx'].map((lang) => chosen(ti, lang))).toEqual(['it', 'it', 'it', 'it']);
+    expect(chosen(gr, 'de')).toBe('it');
+    expect(['de', 'en', 'fr', 'xx'].map((lang) => chosen(zh, lang))).toEqual(['de', 'en', 'fr', 'it']);
+    // The Italian page is not listed yet (translation pending): the language it was written in.
+    expect(chosen(ti, 'de', ['en', 'de'])).toBe('de');
   });
 
   it('a job stays new for 72 hours, then falls to the backlog', () => {

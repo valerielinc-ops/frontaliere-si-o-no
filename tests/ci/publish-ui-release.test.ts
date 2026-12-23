@@ -101,6 +101,15 @@ describe('release plan', () => {
     ]);
   });
 
+  it('leaves the retired vendor tag to the full deploy instead of failing on its frozen names', () => {
+    const dir = assetsDir({
+      [`releases/${ID}/index-entry.js`]: '',
+      'partnerize-tag.js': 'inert',
+      'partnerize-tag-bd99f75355f6.js': 'inert',
+    });
+    expect(planRelease({ assetsDir: dir, buildId: ID }).keys).toEqual([`assets/releases/${ID}/index-entry.js`]);
+  });
+
   it('stops on a loader whose bytes do not match its name, and on a missing release', () => {
     const entry = { [`releases/${ID}/index-entry.js`]: '' };
     expect(() => planRelease({ assetsDir: assetsDir({ ...entry, 'gtag-init-0123456789ab.js': 'x' }), buildId: ID })).toThrow(/content hash/);

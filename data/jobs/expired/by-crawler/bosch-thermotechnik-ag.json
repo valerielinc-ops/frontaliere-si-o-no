@@ -3496,7 +3496,8 @@
       "tecnico-di-servizio-area-idraulica-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
       "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon",
       "service-technician-area-of-hydraulics-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
-      "technicien-de-service-zone-hydraulique-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
+      "technicien-de-service-zone-hydraulique-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
+      "tecnico-di-servizio-settore-idraulico-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3513,7 +3514,8 @@
         "service-technician-hydraulics-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
         "technicien-de-service-hydraulique-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
         "tecnico-di-servizio-area-idraulica-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
-        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon"
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon",
+        "tecnico-di-servizio-settore-idraulico-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
       ],
       "en": [
         "anlagenfuhrer-produktion-w-m-d-bosch-frauenfeld",
@@ -3521,7 +3523,8 @@
         "premaster-in-product-management-f-m-div-ref-293937-gg-bosch-thermotechnik-ag-frauenfeld",
         "premaster-im-produktmanagement-w-m-div-ref293937g-bosch-frauenfeld",
         "service-technician-area-of-hydraulics-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
-        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon"
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
       ],
       "fr": [
         "anlagenfuhrer-produktion-w-m-d-bosch-frauenfeld",
@@ -3532,12 +3535,14 @@
         "premaster-im-produktmanagement-w-m-div-ref293937g-bosch-thermotechnik-ag-frauenfeld",
         "technicien-de-service-zone-hydraulique-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
         "technicien-de-service-hydraulique-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
-        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon"
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
       ],
       "de": [
         "lehrstelle-kaufmann-frau-efz-m-2027-m-w-div-bosch-buttikon",
         "premaster-im-produktmanagement-w-m-div-ref293937g-bosch-frauenfeld",
-        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon"
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon"
       ]
     },
     "postalCode": "8500",
@@ -3567,6 +3572,38 @@
         "sourceIdentity": "url:https://jobs.bosch.com/en/job/ref293937g-premaster-im-produktmanagement-w-m-div-ref293937g",
         "firstSeenAt": "2026-08-12T10:20:16.772Z",
         "title": "PreMaster im Produktmanagement (w/m/div.) REF293937G"
+      }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "tecnico-di-servizio-settore-idraulico-100-f-m-div-ref289394q-bosch-thermotechnik-ag-buttikon": "AG",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon": "AG"
+      },
+      "en": {
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon": "AG",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon": "AG"
+      },
+      "de": {
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon": "AG",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon": "AG"
+      },
+      "fr": {
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-buttikon": "AG",
+        "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon": "AG"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
+        "path": "/cerca-lavoro-argovia/servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
+        "canton": "AG"
+      },
+      {
+        "locale": "it",
+        "slug": "servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
+        "path": "/cerca-lavoro-ticino/servicetechniker-bereich-hydraulik-100-w-m-div-ref289394q-bosch-thermotechnik-ag-buttikon",
+        "canton": "TI"
       }
     ]
   },
@@ -3752,18 +3789,29 @@
     "expiredAt": "2026-09-24T22:26:49.070Z",
     "previousSlugs": [
       "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
-      "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon"
+      "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon",
+      "tecnico-di-servizio-sul-campo-idraulica-industriale-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon",
+      "field-service-technician-industrial-hydraulics-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon",
+      "technicien-du-service-mobile-hydraulique-industrielle-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon"
     ],
     "previousSlugsByLocale": {
       "it": [
         "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
-        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon"
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon",
+        "tecnico-di-servizio-sul-campo-idraulica-industriale-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon"
       ],
       "en": [
-        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon"
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon",
+        "field-service-technician-industrial-hydraulics-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon"
       ],
       "fr": [
-        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon"
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon",
+        "technicien-du-service-mobile-hydraulique-industrielle-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon"
+      ],
+      "de": [
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon"
       ]
     },
     "salaryMin": 74000,
@@ -3771,7 +3819,41 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.bosch.com/en/job/ref271176q-servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q",
-    "firstSeenAt": "2026-07-15T11:01:45.693Z"
+    "firstSeenAt": "2026-07-15T11:01:45.693Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "tecnico-di-servizio-sul-campo-idraulica-industriale-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon": "AG"
+      },
+      "en": {
+        "field-service-technician-industrial-hydraulics-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon": "AG"
+      },
+      "de": {
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon": "AG"
+      },
+      "fr": {
+        "technicien-du-service-mobile-hydraulique-industrielle-100-f-m-div-ref-271176-q-bosch-thermotechnik-ag-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-buttikon": "AG",
+        "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon": "AG"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
+        "path": "/cerca-lavoro-argovia/servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
+        "canton": "AG"
+      },
+      {
+        "locale": "it",
+        "slug": "servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
+        "path": "/cerca-lavoro-ticino/servicetechniker-im-aussendienst-bereich-industriehydraulik-100-w-m-div-ref271176q-bosch-thermotechnik-ag-buttikon",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "slug": "tirocinio-vendite-di-robert-bosch-ag-f-m-div-ref286882s-bosch-thermotechnik-ag-solothurn-zuchwil",

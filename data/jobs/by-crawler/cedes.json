@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cedes",
-  "assembledAt": "2026-12-22T11:04:49.055Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T14:46:31.374Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "cedes-72b795707363",
@@ -48,7 +48,7 @@
       "url": "https://www.cedes.com/en/career/jobs/it-system-engineer/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:04:45.467Z",
+      "crawledAt": "2026-12-23T14:46:21.036Z",
       "previousSlugs": [
         "it-system-engineer-cedes-landquart"
       ],
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T11:04:45.467Z",
+      "validThrough": "2027-03-19T14:46:21.036Z",
       "validThroughSource": "last-observed-window"
     }
   ]

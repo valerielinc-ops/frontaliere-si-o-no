@@ -141,6 +141,21 @@ function freshBridgeJob(i: number) {
   };
 }
 
+/** An employer that never says which canton: `count` jobs located in «Svizzera». */
+function nationwideJobs(company: string, count: number) {
+  const companyKey = company.toLowerCase().replaceAll(' ', '-');
+  return Array.from({ length: count }, (_, i) => ({
+    ...job(i + 1),
+    id: `${companyKey}-${i}`,
+    slug: `consulente-${i}-${companyKey}`,
+    company,
+    companyKey,
+    location: 'Svizzera',
+    canton: undefined,
+    title: `Consulente ${company} ${i}`,
+  }));
+}
+
 function englishOnlyJob(i: number) {
   return {
     ...job(i),
@@ -254,6 +269,8 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
+      ...nationwideJobs('Ovunque Co', 3),
+      ...nationwideJobs('Ovunque Piccola Co', 2),
       ...Array.from({ length: 3 }, (_, i) => englishOnlyJob(i + 1)),
       {
         ...job(109),
@@ -851,6 +868,24 @@ describe('employerProfilePagesPlugin', () => {
     const html = read('aziende/acme-corp/index.html');
     expect(html).toMatch(/data-employer-cta=["']?employer_profile["']?/);
     expect(html).not.toMatch(/prima paghi|pay first|paga prima/i);
+  });
+
+  it('links the national pages, never Ticino, for an employer without a stated canton', () => {
+    const profile = read('aziende/ovunque-co/index.html');
+    expect(profile).toMatch(/href=["']?\/cerca-lavoro-svizzera\/informatica\/["'\s>]/);
+    expect(profile).toContain('Tutte le offerte in Svizzera');
+    expect(profile).not.toMatch(/cerca-lavoro-ticino\/informatica/);
+    const bridge = read('aziende/ovunque-piccola-co/index.html');
+    expect(bridge).toMatch(/href=["']?\/cerca-lavoro-svizzera\/["'\s>]/);
+    expect(bridge).toContain('Esplora tutte le offerte in Svizzera');
+  });
+
+  it('names the canton in words, not by its code', () => {
+    expect(read('aziende/small-co/index.html')).toContain('Tutte le offerte in Ticino');
+    expect(read('de/aziende/tiny-co/index.html')).toContain('Alle Stellen im Tessin');
+    for (const page of ['aziende/small-co', 'aziende/tiny-co', 'fr/aziende/small-co']) {
+      expect(read(`${page}/index.html`)).not.toMatch(/(?:offerte in|offres à) TI\b/);
+    }
   });
 
   it('emits a noindex,follow bridge (not a 404) for the below-floor company', () => {

@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+
+import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
+import { AGGREGATE_KEY, ALL_CANTON_CODES, resolveCantonSection, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { CANTON_DISPLAY } from '@/build-plugins/shared/cantonDisplay';
+import { renderJobExploreLinks } from '@/build-plugins/shared/jobExploreLinks';
+import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
+import { SECTOR_HUB_SLUG } from '@/build-plugins/shared/jobSectorPaths';
+
+const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+
+describe('hub links of a job page', () => {
+  it('sends a physiotherapist in Dietikon to the Zurich sector page', () => {
+    const html = renderJobExploreLinks({ locale: 'it', linkCanton: 'ZH', sector: 'fisioterapisti' });
+    expect(hrefs(html)).toEqual(['/cerca-lavoro-zurigo/fisioterapisti/']);
+    expect(html).toContain('nel Canton Zurigo');
+  });
+
+  it('never leaves the job canton, in any locale', () => {
+    for (const canton of ALL_CANTON_CODES) {
+      for (const locale of LOCALES) {
+        const prefix = locale === 'it' ? '' : `/${locale}`;
+        const own = `${prefix}/${resolveCantonSection(locale, canton)}/${SECTOR_HUB_SLUG[locale].infermieri}/`;
+        const [first, ...others] = hrefs(renderJobExploreLinks({ locale, linkCanton: canton, sector: 'infermieri' }));
+        expect(first).toBe(own);
+        // Ticino alone also promotes the same trade in three large markets.
+        expect(others).toHaveLength(canton === 'TI' ? 3 : 0);
+      }
+    }
+  });
+
+  it('adds no pill row without a city or a sector', () => {
+    expect(renderJobExploreLinks({ locale: 'de', linkCanton: 'ZH' })).toBe('');
+  });
+});
+
+describe('a job whose canton is not stated', () => {
+  const sectorLinks = (job: { canton?: string; location?: string }) => LOCALES.map((locale) =>
+    hrefs(renderJobExploreLinks({ locale, linkCanton: resolveJobLinkCanton(job), sector: 'infermieri' })));
+  const sectorPage = (canton: string) => LOCALES.map((locale) => [
+    `${locale === 'it' ? '' : `/${locale}`}/${resolveCantonSection(locale, canton)}/${SECTOR_HUB_SLUG[locale].infermieri}/`,
+  ]);
+
+  it.each([
+    ['Svizzera'], ['Switzerland'], ['Schweiz'], ['Suisse'], ['Romandia'], ['Remote'], [''], [undefined],
+  ])('links the national sector page, never Ticino, for location %j', (location) => {
+    expect(resolveJobLinkCanton({ location })).toBe(AGGREGATE_KEY);
+    // One link: no Ticino page and none of the Ticino-only promotions.
+    expect(sectorLinks({ location })).toEqual(sectorPage(AGGREGATE_KEY));
+    // The address of the job page itself does not move.
+    expect(resolveJobCanton({ location })).toBe('TI');
+  });
+
+  it('says Switzerland in the link text', () => {
+    const texts = LOCALES.map((locale) => renderJobExploreLinks({
+      locale, linkCanton: resolveJobLinkCanton({ location: 'Remote' }), sector: 'infermieri',
+    }));
+    ['in Svizzera', 'in Switzerland', 'in der Schweiz', 'en Suisse']
+      .forEach((where, index) => expect(texts[index]).toContain(where));
+  });
+
+  it.each([
+    ['Canton Vaud', 'VD'], ['Canton Vaud, Svizzera', 'VD'], ['Kanton Zürich', 'ZH'],
+    ['Canton de Genève', 'GE'], ['Cantone dei Grigioni', 'GR'], ['Ticino', 'TI'],
+    ['Svizzera, Canton Vaud', 'VD'], ['Basel-Landschaft', 'BASILEA'], ['Basel-Land', 'BASILEA'], ['Bâle-Ville', 'BASILEA'],
+  ])('reads the canton named in words: %s', (location, canton) => {
+    expect(resolveJobLinkCanton({ location })).toBe(canton);
+    expect(sectorLinks({ location }).map(([own]) => [own])).toEqual(sectorPage(canton));
+  });
+
+  it('reads every canton name in the four languages', () => {
+    for (const [canton, names] of Object.entries(CANTON_DISPLAY)) {
+      const { it: italian, en, de, fr } = names;
+      for (const location of [
+        `Canton ${italian}`, `Cantone di ${italian}`, `Canton of ${en}`, `Kanton ${de}`, `Canton de ${fr}`, `Canton d'${fr}`, de,
+      ]) expect(resolveJobLinkCanton({ location }), location).toBe(canton);
+    }
+  });
+
+  it('does not guess when the recorded canton is unreadable', () => {
+    expect(resolveJobLinkCanton({ canton: 'XX', location: 'Canton Vaud' })).toBe(AGGREGATE_KEY);
+    expect(resolveJobLinkCanton({ canton: 'BS', location: 'Remote' })).toBe('BASILEA');
+    expect(resolveJobLinkCanton({ location: 'Canton Vaud, Canton Jura' })).toBe(AGGREGATE_KEY);
+  });
+
+  it('reads a full canton name in the canton field, however short', () => {
+    expect(['Vaud', 'Jura', 'Uri', 'Zürich'].map((canton) => resolveJobLinkCanton({ canton })))
+      .toEqual(['VD', 'JU', 'UR', 'ZH']);
+  });
+});
+
+describe('cantonLocative', () => {
+  it('reads naturally in the four languages', () => {
+    expect(LOCALES.map((locale) => cantonLocative(locale, 'TI')))
+      .toEqual(['in Ticino', 'in Ticino', 'im Tessin', 'au Tessin']);
+    expect(LOCALES.map((locale) => cantonLocative(locale, 'AG')))
+      .toEqual(['nel Canton Argovia', 'in the canton of Aargau', 'im Kanton Aargau', "dans le canton d'Argovie"]);
+  });
+
+  it('names the URL group of a half-canton and Switzerland for an unknown code', () => {
+    expect(cantonLocative('fr', 'BS')).toBe('à Bâle');
+    expect(cantonLocative('it', '_AGGREGATE_')).toBe('in Svizzera');
+    expect(cantonLocative('de', 'XX')).toBe('in der Schweiz');
+  });
+});

@@ -1269,144 +1269,33 @@ export const ADSENSE_SNIPPET = `<meta name="google-adsense-account" content="${A
  ${AD_RECOVERY_SNIPPET}
  ${ADSENSE_LAZY_LOADER}`;
 
-/**
- * Partnerize Partner Tag — programma affiliato Wise (tag id
- * `c98741ed-da90-49d5-a83f-d66821a170e5`).
- *
- * Il codice in `PARTNERIZE_TAG_CONTENT` e' quello consegnato da Partnerize,
- * VERBATIM nel wrapper privacy del documento: la documentazione ("The Partnerize Tag for Partners: Implementation
- * and Optimization") chiede di non modificarlo, perche' ogni edit puo' rompere
- * l'attribuzione. Non riscriverlo, non minificarlo, non sostituire il `tid` con
- * una costante interpolata: se Partnerize rigenera lo snippet si sostituisce il
- * blocco intero.
- *
- * Cosa fa: a DOMContentLoaded calcola lo SHA-1 di `pzt<N>` (N casuale 0-99), ne
- * ricava il dominio `<primi6>p.<hash>.com` e da li' carica il tag vero,
- * riprovando su un dominio diverso fino a 3 volte. La rotazione serve a
- * resistere a ITP e agli ad-blocker. Poi fa POST dello stato di salute
- * (`loaded`, errori, `window.location.href`) su `api.performancehorizon.com`:
- * e' quello che alimenta il Tag Health Checker nella dashboard Partnerize.
- *
- * Abilita, senza altro codice qui, le feature che si accendono dalla dashboard:
- * Partnerize Link Switcher e Ascend Link Switcher (riscrittura dei link di
- * tracciamento), Keyword Monetization (link affiliati automatici sulle parole
- * chiave configurate) e Dynamic Ad Widget, che serve creativi dentro il
- * contenitore `#pz-ad-landscape` (components/comparators/CurrencyExchange.tsx).
- *
- * Perche' file esterno e non inline: la doc chiede il tag su OGNI pagina, e
- * questo build ne emette oltre 55k. Inline sarebbero ~2,6 KB x 55k ~ 140 MB di
- * HTML in piu'. Il guard canonico inline cattura l'ingresso prima di React;
- * asset e caricamento terze parti sono differiti. Il corpo vendor resta
- * invariato, con ingresso idempotente anche se DOMContentLoaded e' gia' passato.
- */
-export const PARTNERIZE_TAG_FILENAME = 'partnerize-tag.js';
-export const PARTNERIZE_TAG_CONTENT = `(function initializePartnerize() {
-            ${thirdPartyDocumentGuardCall('initializePartnerize')}
-            if(window.__FT_PARTNERIZE_STARTED__)return;
-            window.__FT_PARTNERIZE_STARTED__=true;
-            var pztt = 3;
-            var pztp = {"p":"pzt","mi":0,"ma":99,"e":[]};
-            var tid = 'c98741ed-da90-49d5-a83f-d66821a170e5';
-
-            var pzth = function (i) {
-                var enc = new TextEncoder();
-                var bin = enc.encode(i);
-                return window.crypto.subtle.digest('SHA-1', bin).then(function (b) {
-                    var u = new Uint8Array(b);
-                    var a = [];
-                    for (var j = 0; j < u.length; j++) {
-                        var hex = u[j].toString(16);
-                        if (hex.length < 2) hex = '0' + hex;
-                        a.push(hex);
-                    }
-                    return a.join('');
-                });
-            };
-
-            var pzth2d = function (h) {
-                return h.slice(0, 6) + 'p.' + h + '.com';
-            };
-
-            var pztd = function () {
-                var i;
-                do {
-                    i = Math.floor(Math.random() * ((pztp.ma + 1) - pztp.mi)) + pztp.mi;
-                } while (pztp.e && pztp.e.indexOf(i) !== -1);
-                return pzth(pztp.p + i).then(pzth2d);
-            };
-
-            var pzti = function () {
-                if (pztt <= 0) return;
-                var s = document.createElement('script');
-                s.onerror = function () {
-                    pztt--;
-                    pzti();
-                };
-                s.onload = function () {
-                    l = true;
-                    pzthc();
-                };
-                var d;
-                pztd().then(function (domain) {
-                    d = domain;
-                    s.src = 'https://' + d + '/tag/' + tid;
-                    document.body.appendChild(s);
-                }).catch(function () {
-                    e.push({ error: 'Load failed from ' + d, parameter: '' });
-                    pzthc();
-                });
-            };
-
-            var l = false;
-            var e = [];
-
-            window.pztr = window.pztr || function (t, f, m, p) {
-                var b = (window.pztb = window.pztb || {});
-                var x = (b[t] = b[t] || { fe: {} });
-                (x.fe[f] = x.fe[f] || []).push({ error: m, parameter: p });
-            };
-            window.pztb = window.pztb || {};
-            window.pztb[tid] = window.pztb[tid] || { fe: {} };
-
-            var pzthc = function () {
-                var features_errors = window.pztb[tid].fe;
-                window.pztb[tid].fe = {};
-                var loaded = l;
-                var errors = e;
-                l = false;
-                e = [];
-
-                if (Object.keys(features_errors).length === 0) {
-                    features_errors = { x: [] };
-                }
-
-                fetch('https://api.performancehorizon.com/v3/pzthc/' + tid, {
-                    method: 'POST',
-                    headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({
-                        loaded: loaded,
-                        errors: errors,
-                        features_errors: features_errors,
-                        url: window.location.href
-                    })
-                }).catch(function () {});
-            };
-
-            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded', pzti,{once:true});else pzti();
-        })();`;
-export const PARTNERIZE_TAG_VERSIONED_FILENAME = `partnerize-tag-${createHash('sha256').update(PARTNERIZE_TAG_CONTENT).digest('hex').slice(0, 12)}.js`;
 // Capture only potential query/fragment/userinfo provenance during parsing.
-// No auth classification or raw context is retained here: the deferred producer
+// No auth classification or raw context is retained here: each deferred producer
 // uses the canonical sanitizer and semantic DOM checks before starting an SDK.
 export const THIRD_PARTY_DOCUMENT_INITIAL_GUARD = `try{window.__FT_SENSITIVE_DOCUMENT__=!!(window.__FT_SENSITIVE_DOCUMENT__||/[?#@]/.test(window.location.href+(document.referrer||'')));}catch(e){window.__FT_SENSITIVE_DOCUMENT__=true;}`;
-export const PARTNERIZE_TAG_SNIPPET = `<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script><script defer src="/assets/${PARTNERIZE_TAG_FILENAME}"></script>`;
+/** Goes inline in every <head>, before React can clean the URL. */
+export const THIRD_PARTY_DOCUMENT_GUARD_SNIPPET = `<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script>`;
 
-/** Combined analytics snippet (GA4 + Meta + PostHog + AdSense + Partnerize) for static pages without the SPA bundle. */
+/**
+ * The Partnerize tag was removed on 2026-12-23. Archived pages and published
+ * corpus articles still request these names, so every full deploy overwrites
+ * them with an inert file. The hashed names are every digest the vendor tag was
+ * published under; they keep the immutable cache header, or a publisher that
+ * still holds the old bytes would upload the tag again.
+ */
+export const RETIRED_VENDOR_TAG_CONTENT = '/* Retired script: intentionally does nothing. */\n';
+export const RETIRED_VENDOR_TAG_FILENAMES = [
+ 'partnerize-tag.js',
+ 'partnerize-tag-36e15c1b9672.js',
+ 'partnerize-tag-bd99f75355f6.js',
+] as const;
+
+/** Combined analytics snippet (GA4 + Meta + PostHog + AdSense + document guard) for static pages without the SPA bundle. */
 export const ANALYTICS_SNIPPET = `${GTAG_SNIPPET}
  ${META_PIXEL_BASE_CODE}
  ${POSTHOG_SNIPPET}
  ${ADSENSE_SNIPPET}
- ${PARTNERIZE_TAG_SNIPPET}`;
+ ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}`;
 
 /** Favicon link tags shared across all static HTML pages. */
 export const FAVICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48">

@@ -520,6 +520,7 @@ export function publisherAdPagesPlugin(rootDir: string): Plugin {
             bodyHtml,
             distDir,
             skipMainWrap: true,
+            containsEmployerText: true,
           });
 
           if (wordCount < MIN_INDEXABLE_WORDS) thinSkipped++;
@@ -554,6 +555,7 @@ export function publisherAdPagesPlugin(rootDir: string): Plugin {
               bodyHtml: renderApplyStub(rec, locale),
               distDir,
               skipMainWrap: true,
+              containsEmployerText: true,
             });
             collector.add(np.join(distDir, stubPath, 'index.html'), stubHtml);
             pagesWritten++;

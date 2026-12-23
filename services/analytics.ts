@@ -2331,9 +2331,10 @@ export const Analytics = {
  },
 
  /** Tab-scoped, deduplicated journey stages, emitted to Firebase only. */
- trackJobApplicationStep: (identity: JobJourneyIdentity, step: JobJourneyStep) => {
+ /** `transport`: `beacon` for a step logged right before the document is left. */
+ trackJobApplicationStep: (identity: JobJourneyIdentity, step: JobJourneyStep, transport?: { transport_type: 'beacon' }) => {
   const event = recordJobJourneyStep(identity, step);
-  if (event) logFirebaseOnly('job_application_journey', event);
+  if (event) logFirebaseOnly('job_application_journey', transport ? { ...event, ...transport } : event);
  },
 
  /**

@@ -147,6 +147,11 @@ describe('public/robots.txt group semantics (RFC 9309)', () => {
     }
   });
 
+  it('publishes directives, not our reasons (they live in docs/ROBOTS-TXT.md)', () => {
+    // The file is public: until 2026-12 it carried 107 lines of internal notes.
+    expect(raw.split(/\r?\n/).filter((line) => line.includes('#'))).toHaveLength(1);
+  });
+
   it('has no `Host:` record (Yandex-only extension; the canonical host is an edge 301)', () => {
     expect(raw).not.toMatch(/^\s*host\s*:/im);
   });

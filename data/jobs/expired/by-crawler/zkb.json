@@ -302,6 +302,12 @@
       "fr": [
         "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000",
         "devops-teamleiter-in-ebanking-services-zkb-zurich"
+      ],
+      "en": [
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000"
+      ],
+      "de": [
+        "devops-teamleiter-in-ebanking-services-zkb-zurich-16efa000"
       ]
     },
     "postalCode": "8001",
@@ -368,6 +374,12 @@
       "fr": [
         "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10",
         "devops-teamleiter-in-mobile-apps-zkb-zurich"
+      ],
+      "en": [
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10"
+      ],
+      "de": [
+        "devops-teamleiter-in-mobile-apps-zkb-zurich-0263ad10"
       ]
     },
     "postalCode": "8001",
@@ -3416,7 +3428,8 @@
         "kundenberater-in-privatkunden-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich"
+        "kundenberater-in-privatkunden-zurcher-kantonalbank-zurich",
+        "kundenberater-in-privatkunden-zkb-zurich-855125ff"
       ]
     },
     "postalCode": "8001",
@@ -3883,15 +3896,24 @@
     "expiredAt": "2026-11-15T09:14:50.214Z",
     "previousSlugs": [
       "devops-engineer-sap-papm-m-w-d-zkb-zurich",
-      "devops-engineer-sap-bw-m-w-d-zkb-zurich"
+      "devops-engineer-sap-bw-m-w-d-zkb-zurich",
+      "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
     ],
     "previousSlugsByLocale": {
       "it": [
         "devops-engineer-sap-papm-m-w-d-zkb-zurich",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f",
         "devops-engineer-sap-bw-m-w-d-zkb-zurich"
       ],
       "fr": [
-        "devops-engineer-sap-papm-m-w-d-zkb-zurich"
+        "devops-engineer-sap-papm-m-w-d-zkb-zurich",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
+      ],
+      "en": [
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
+      ],
+      "de": [
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f"
       ]
     },
     "postalCode": "8001",
@@ -3906,10 +3928,17 @@
     "previousSlugCantonByLocale": {
       "it": {
         "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH",
-        "devops-engineer-sap-bw-m-w-d-zkb-zurich": "ZH"
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
       },
       "fr": {
-        "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH"
+        "devops-engineer-sap-papm-m-w-d-zkb-zurich": "ZH",
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
+      },
+      "en": {
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
+      },
+      "de": {
+        "devops-engineer-sap-bw-m-w-d-zkb-zurich-7380028f": "ZH"
       }
     }
   },
@@ -4011,6 +4040,9 @@
       "fr": [
         "ai-engineer-m-w-d-zkb-zurich-f3f20fbe",
         "ai-engineer-m-w-d-zkb-zurich"
+      ],
+      "de": [
+        "ai-engineer-m-w-d-zkb-zurich-f3f20fbe"
       ]
     },
     "postalCode": "8001",
@@ -5015,7 +5047,8 @@
         "kundenberater-in-direktbank-zkb-zurich"
       ],
       "de": [
-        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich"
+        "kundenberater-in-direktbank-zurcher-kantonalbank-zurich",
+        "kundenberater-in-direktbank-zkb-zurich-01980734"
       ]
     },
     "postalCode": "8001",
@@ -7549,7 +7582,8 @@
         "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933"
       ],
       "de": [
-        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich"
+        "java-kotlin-software-engineer-f-u00fcr-den-handel-m-w-d-zkb-zurich",
+        "devops-engineer-java-kotlin-handel-m-w-d-zkb-zurich-1c5f0933"
       ],
       "fr": [
         "java-kotlin-software-ingenieur-f-u00fcr-den-handel-m-w-d-zurcher-kantonalbank-zurich",
@@ -13130,7 +13164,8 @@
         "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
       ],
       "de": [
-        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon"
+        "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon",
+        "kundenberater-in-privatkunden-affluent-zkb-dietikon-a4aadf25"
       ]
     },
     "postalCode": "8953",

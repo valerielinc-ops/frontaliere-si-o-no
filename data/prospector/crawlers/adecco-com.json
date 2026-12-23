@@ -1,0 +1,24 @@
+{
+  "companyKey": "adecco-com",
+  "companyName": "Adecco",
+  "companyHost": "careers.adeccogroup.com",
+  "verifiedEmployerDomain": "adecco.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://careers.adeccogroup.com/en/search-jobs?acm=ALL&alrpm=ALL&ascf=[%7B%22key%22:%22travel%22,%22value%22:%22Adecco%22%7D]&ss=paid&utm_source=adecco.com&utm_medium=vanity_url&utm_campaign=adecco_jobs_07_23"
+  ],
+  "detailTemplate": "/en/job/lower-silesia/*/37746/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Service Delivery Manager - On-site Multiple locations",
+    "Service Delivery Manager - Polska Południowa Multiple locations"
+  ],
+  "canton": "SG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-23T12:59:47.611Z",
+  "candidateKey": "adecco@necker"
+}

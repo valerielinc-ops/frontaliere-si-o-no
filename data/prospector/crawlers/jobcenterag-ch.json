@@ -1,0 +1,24 @@
+{
+  "companyKey": "jobcenterag-ch",
+  "companyName": "Jobcenter Bern AG",
+  "companyHost": "jobcenterag.ch",
+  "verifiedEmployerDomain": "jobcenterag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobcenterag.ch/"
+  ],
+  "detailTemplate": "/stellensuchende/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Infos für EU Bürger",
+    "Weiterbildung für temporär Mitarbeitende"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-23T13:23:12.995Z",
+  "candidateKey": "jobcenter-bern@bern"
+}
