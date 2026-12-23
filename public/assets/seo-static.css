@@ -2031,7 +2031,7 @@ main.seo-static-content > * { min-width: 0; width: 100%; }
 [data-weather-page] [data-temp-display]{font-family:var(--font-display);font-feature-settings:'tnum','lnum';}
 
 /* borderWaitMapPlugin: live border-wait cards */
-.bw-head-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.bw-head-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 10px}
 .bw-live{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--color-success-subtle);color:var(--color-success-strong);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .bw-live-dot{width:8px;height:8px;border-radius:50%;background:var(--color-success-strong);display:inline-block}
 .bw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 28px}
