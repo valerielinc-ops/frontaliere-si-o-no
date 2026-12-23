@@ -11,6 +11,10 @@ import { RC_TO_ENV, SOCIAL_SCOPED_RC_KEYS, SOCIAL_SERVER_RC_KEYS } from '../scri
 // public content: these tests guard both the switch and who turns it on.
 describe('Gemini reserve', () => {
   const ROOT = path.resolve(__dirname, '..');
+  const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
+  const filesUnder = (top: string) => (readdirSync(path.join(ROOT, top), { recursive: true }) as string[])
+    .map((name) => path.join(top, name))
+    .filter((file) => /\.(ya?ml|m?js|cjs|ts|sh)$/.test(file) && !file.includes('node_modules'));
 
   beforeAll(() => { __installScoreStoreForTests(null); });
   beforeEach(() => {
@@ -49,16 +53,21 @@ describe('Gemini reserve', () => {
     expect(getPreferredModel({ chain: [AI_MODELS.GEMMA_4_26B] })).toBe(AI_MODELS.GEMMA_4_26B);
   });
 
-  it('loads the key only for the caller that names it', () => {
+  it('keeps the key a scoped server parameter that the explainer names', () => {
     expect(RC_TO_ENV.SERVER_GEMINI_API_KEY).toEqual(['SERVER_GEMINI_API_KEY']);
     expect(SOCIAL_SERVER_RC_KEYS.has('SERVER_GEMINI_API_KEY')).toBe(true);
     expect(SOCIAL_SCOPED_RC_KEYS.has('SERVER_GEMINI_API_KEY')).toBe(true);
+    expect(read('.github/workflows/social-explainer-video.yml')).toContain('--only-env=SERVER_GEMINI_API_KEY');
   });
 
+  // Workflows, composite actions shared with the mail senders, scripts and functions: whoever
+  // sets the switch gets the reserve, so every one of them is looked at.
   it('is switched on only by the explainer, which writes from public pages', () => {
-    const dir = path.join(ROOT, '.github', 'workflows');
-    const enabled = readdirSync(dir).filter((file) => /\.ya?ml$/.test(file)
-      && readFileSync(path.join(dir, file), 'utf8').includes('GEMINI_FALLBACK_ENABLED'));
-    expect(enabled).toEqual(['social-explainer-video.yml']);
+    const assigns = /GEMINI_FALLBACK_ENABLED['"\]]*\s*[:=](?!=)\s*['"]?(1|true)/;
+    const enabled = ['.github', 'scripts', 'functions/src']
+      .flatMap((top) => filesUnder(top))
+      .filter((file) => read(file).split('\n')
+        .some((line) => !/^\s*(#|\/\/|\*|\/\*)/.test(line) && assigns.test(line)));
+    expect(enabled).toEqual(['.github/workflows/social-explainer-video.yml']);
   });
 });

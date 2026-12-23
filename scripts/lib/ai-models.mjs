@@ -4362,8 +4362,15 @@ function _routeCodexPrimaryFirst(chain) {
 }
 
 /** The reserve goes right after Codex, which `_routeCodexPrimaryFirst` keeps in front of it. */
+let _warnedGeminiKeyMissing = false;
 function _withGeminiReserve(chain) {
-  if (!getGeminiApiKey()) return chain;
+  if (!getGeminiApiKey()) {
+    if (isGeminiFallbackOn() && !_warnedGeminiKeyMissing) {
+      _warnedGeminiKeyMissing = true;
+      console.warn('⚠️  [gemini] riserva accesa ma SERVER_GEMINI_API_KEY manca: senza Codex non ci sono modelli di riserva Gemini');
+    }
+    return chain;
+  }
   const reserve = [AI_MODELS.GEMINI_31_FLASH_LITE_GA, AI_MODELS.GEMINI_35_FLASH_LITE, AI_MODELS.GEMMA_4_31B];
   return [...reserve, ...chain.filter((model) => !reserve.includes(model))];
 }

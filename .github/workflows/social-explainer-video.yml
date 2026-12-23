@@ -143,11 +143,6 @@ jobs:
         if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
         run: node scripts/load-rc-env.mjs
 
-      # Server-only key, so it is named: the reserve for when Codex is out of quota.
-      - name: Load the Gemini reserve
-        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
-        run: node scripts/load-rc-env.mjs --only-env=SERVER_GEMINI_API_KEY
-
       - name: Select the Sunday article for this dry run
         if: env.DRY_LONG_CUT_WEEKDAY != 'remote-config'
         shell: bash
@@ -290,6 +285,11 @@ jobs:
       # NB: each flag is appended with an `if`, never with `[ c ] && ARGS+=…`.
       # continue-on-error: the contents that WERE built must still be
       # committed below; the run is failed at the end instead.
+      # Server-only key, so it is named: the reserve for when Codex is out of quota.
+      - name: Load the Gemini reserve
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
+        run: node scripts/load-rc-env.mjs --only-env=SERVER_GEMINI_API_KEY
+
       - name: Build the videos and queue them
         id: build
         if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
