@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { buildJobPostingFaqPairs, type FaqLocale } from '../build-plugins/shared/jobPostingFaq';
 import { buildJobPostingFacts, buildJobPostingSchema, type JobInput } from '../build-plugins/shared/jobPostingSchema';
+import { realSalaryMedianChf } from '../build-plugins/shared/realSalaryMedian';
+import { buildJobsStatsSummary } from '../scripts/lib/job-board-stats.mjs';
 import { ensureStructuredSalary, withCurrentTrainingEstimate } from '../scripts/lib/structured-salary.mjs';
 import { APPRENTICESHIP_PAY, FEDERAL_INTERNSHIP_MONTHLY, MEDIAN_BANDS, trainingPayBand } from '../scripts/lib/training-pay.mjs';
 import { classifyTrainingRole, TRAINING_FALLBACK_BAND, withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
@@ -29,6 +31,18 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     ['Stagista ufficio tecnico', 'internship'],
     ['Finance Intern', 'internship'],
     ['Schnupperlehre Köchin/Koch', 'orientation'],
+    ['Berufswahlpraktikum Dentalassistent/in', 'orientation'],
+    ['Auszubildende/r Fachfrau/Fachmann Gesundheit EFZ', 'apprenticeship'],
+    // La parola fra parentesi, o accanto a una di coordinamento, è ancora il ruolo di chi si candida.
+    ['Fachfrau / Fachmann Betreuung EFZ (Lehrstelle)', 'apprenticeship'],
+    ['Lernende Fachfrau Betreuung Kind/Lernender Fachmann Betreuung Kind', 'apprenticeship'],
+    ['Gestionnaire du commerce de détail - textile (apprentissage)', 'apprenticeship'],
+    ['Apprentissage Automaticien/ne CFC', 'apprenticeship'],
+    ['Junior Project Coordinator (Internship)', 'internship'],
+    ['Internship - Career Center Coordinator', 'internship'],
+    ['Retail Auditor Intern - EMEA Internship Program', 'internship'],
+    ['Wissenschaftliche/-r Hochschulpraktikant/-in', 'internship'],
+    ['Stage en gestion de projet', 'internship'],
   ])('«%s» → %s', (title, kind) => {
     expect(classifyTrainingRole(title)).toBe(kind);
   });
@@ -38,8 +52,30 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     'Berufsbildner:in Logistik',
     'Verantwortliche:r Lernende',
     'Responsable des apprentis',
+    'Maître d’apprentissage horlogerie (H/F)',
+    'Trainer:in (Lernende)',
+    'Teamleitung Lernende und Berufsbildung',
+    'Head of Apprenticeship Program',
+    'Program Manager Apprenticeships',
+    'Apprenticeship Trainer',
+    'HR Specialist - Apprenticeship & Vocational Training',
+    'Coordinatrice stages',
+    'Assistant-e en soins et santé communautaire avec mandat d’encadrement apprenti-e-s',
+    'Chef·fe de stage',
+    'Referente per gli apprendisti',
+    'Lernende Organisation Coach',
+    // «Intern» tedesco: dentro l’azienda.
     'Mitarbeiter Verkauf intern',
+    'Buchhalter/in (intern)',
+    'Software-Entwickler intern',
+    'Oberärztin für intern.-onkologische Rehabilitation',
+    // L’apprendimento delle macchine.
     'Ingénieur apprentissage automatique',
+    'Ingénieur(e) en apprentissage par renforcement',
+    // Lo stage che non è un tirocinio: il palco, la fase, l’incarico a termine delle ferrovie.
+    'Restaurant supervisor (m/w) - restaurant is your stage',
+    'Stage Teamleiter:in in Zürich Altstetten',
+    'Ressourcenplaner:in Einsatzplanung (Stage 18 Monate)',
     'Early Stage Investment Manager',
     'Stage Manager',
     'International Account Manager',
@@ -51,15 +87,26 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
 
 describe('fasce per anno di formazione', () => {
   it('apprendista in logistica: i salari raccomandati, non quelli di un dipendente', () => {
-    // 800 CHF al primo anno e 1'450 all'ultimo, da dodici a tredici mensilità.
-    expect(trainingPayBand(LOGISTICS_APPRENTICE.title, 'VD')).toMatchObject({ min: 9600, max: 18900, kind: 'apprenticeship', profession: 'logistics' });
+    // 800 CHF al primo anno e 1'450 all'ultimo per dodici mensilità: l'elenco svizzero non parla di tredicesima.
+    expect(trainingPayBand(LOGISTICS_APPRENTICE.title, 'VD')).toMatchObject({ min: 9600, max: 17400, kind: 'apprenticeship', profession: 'logistics' });
     // La formazione biennale si ferma al secondo anno.
-    expect(trainingPayBand('Apprentissage de logisticien AFP', 'VD')).toMatchObject({ min: 9600, max: 14300 });
+    expect(trainingPayBand('Apprentissage de logisticien AFP', 'VD')).toMatchObject({ min: 9600, max: 13200 });
   });
 
   it('in Ticino valgono i minimi cantonali della professione', () => {
     // Commercio al dettaglio AFC: 650 e 1'100 CHF per tredici mensilità.
     expect(trainingPayBand('Apprendista impiegato del commercio al dettaglio AFC', 'TI')).toMatchObject({ min: 8500, max: 14300 });
+  });
+
+  it('il muratore ticinese è pagato a ore: 42 per 52 settimane, tredicesima compresa', () => {
+    const hoursPerYear = 42 * 52;
+    const year = (hourly: number) => Math.round((hourly * hoursPerYear) / 100) * 100;
+    expect(trainingPayBand('Apprendista muratore AFC', 'TI')).toMatchObject({ min: year(6.6), max: year(13.25) });
+    expect(trainingPayBand('Apprendista muratore CFP', 'TI')).toMatchObject({ min: year(4.8), max: year(8) });
+  });
+
+  it('stage di 52 settimane in Ticino: dal minimo cantonale di 1\'300 CHF per tredici mensilità', () => {
+    expect(trainingPayBand('Stage 52 settimane impiegata/impiegato di commercio', 'TI')).toMatchObject({ min: 16900, max: 25100, kind: 'internship' });
   });
 
   it('stage universitario: le retribuzioni della Confederazione per dodici mesi', () => {
@@ -73,9 +120,9 @@ describe('fasce per anno di formazione', () => {
         // Conta l'importo più alto di ogni anno: l'agricoltore parte da 1'400 CHF al secondo e da 1'250 al terzo.
         const years = pay.split(' x')[0].split(' | ').map((year) => Number(year.split('-').at(-1)));
         expect(years, `${profession}: ${pay}`).toEqual([...years].sort((a, b) => a - b));
-        expect(Math.min(...years), profession).toBeGreaterThanOrEqual(200);
+        expect(Math.min(...years), String(profession)).toBeGreaterThanOrEqual(200);
         // Il massimo dell'elenco SDBB: posatore di pavimenti AFC, quarto anno, 3'000 CHF.
-        expect(Math.max(...years), profession).toBeLessThanOrEqual(3000);
+        expect(Math.max(...years), String(profession)).toBeLessThanOrEqual(3000);
       }
     }
   });
@@ -93,8 +140,8 @@ describe('fasce per anno di formazione', () => {
 describe('annunci già salvati con lo stipendio di un dipendente', () => {
   it.each(['estimated', 'reported'])('la vecchia stima segnata «%s» viene rifatta', (salarySource) => {
     const { job } = ensureStructuredSalary({ ...LOGISTICS_APPRENTICE, ...EMPLOYEE_BAND, salarySource });
-    expect(job).toMatchObject({ salaryMin: 9600, salaryMax: 18900, salarySource: 'estimated' });
-    expect(job.baseSalary.value).toMatchObject({ minValue: 9600, maxValue: 18900, unitText: 'YEAR' });
+    expect(job).toMatchObject({ salaryMin: 9600, salaryMax: 17400, salarySource: 'estimated' });
+    expect(job.baseSalary.value).toMatchObject({ minValue: 9600, maxValue: 17400, unitText: 'YEAR' });
     expect(ensureStructuredSalary(job).changed).toBe(false);
   });
 
@@ -106,7 +153,7 @@ describe('annunci già salvati con lo stipendio di un dipendente', () => {
 
   it('l’archivio degli annunci chiusi si corregge in lettura, gli impieghi non cambiano', () => {
     const archived = { ...LOGISTICS_APPRENTICE, ...EMPLOYEE_BAND, salarySource: 'reported' };
-    expect(withCurrentTrainingEstimate(archived)).toMatchObject({ salaryMin: 9600, salaryMax: 18900 });
+    expect(withCurrentTrainingEstimate(archived)).toMatchObject({ salaryMin: 9600, salaryMax: 17400 });
     const employee = { ...archived, title: 'Logisticien CFC' };
     expect(withCurrentTrainingEstimate(employee)).toBe(employee);
     expect(withCurrentTrainingEstimate(undefined)).toBeUndefined();
@@ -126,7 +173,7 @@ describe('pagina dell’annuncio', () => {
   })[0].a;
 
   it.each(Object.keys(YEAR_WORDS) as FaqLocale[])('%s: la risposta sullo stipendio dice su quali anni e su quale fonte si basa', (locale) => {
-    const estimated = { ...input, salaryMin: 9600, salaryMax: 18900, salarySource: 'estimated' };
+    const estimated = { ...input, salaryMin: 9600, salaryMax: 17400, salarySource: 'estimated' };
     for (const words of YEAR_WORDS[locale]) expect(salaryAnswer(estimated, locale)).toContain(words);
     const published = { ...estimated, salarySource: 'reported' };
     expect(salaryAnswer(published, locale)).not.toContain(YEAR_WORDS[locale][1]);
@@ -154,6 +201,23 @@ describe('medie e fasce che riassumono più annunci', () => {
 
   it('un gruppo di soli apprendisti resta com’è', () => {
     expect(withoutTrainingRoles([apprentice])).toEqual([apprentice]);
+  });
+
+  it('le statistiche contano tutti gli annunci e tengono separate le medie', () => {
+    const board = [
+      { ...employee, slug: 'a', salaryMax: 78000 },
+      { ...apprentice, slug: 'b', salaryMax: 17400 },
+    ];
+    expect(buildJobsStatsSummary(board).salary.coverage).toMatchObject({
+      jobsWithSalary: 2, coveragePct: 100, avgMin: 62000, avgMax: 78000, medianMid: 70000,
+      training: { jobsWithSalary: 1, avgMin: 9600, avgMax: 17400 },
+    });
+  });
+
+  it('la mediana di una professione non conta la paga pubblicata per un apprendista', () => {
+    const reported = (title: string, salaryMin: number) => ({ title, salaryMin, salaryMax: salaryMin, salarySource: 'reported' });
+    const staff = [60000, 64000, 68000].map((pay) => reported('Logistiker:in EFZ', pay));
+    expect(realSalaryMedianChf([...staff, reported('Lernende:r Logistiker:in EFZ', 9600)])).toBe(64000);
   });
 
   it('le pagine azienda chiamano annue le cifre annue', () => {

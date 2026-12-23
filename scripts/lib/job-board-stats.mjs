@@ -13,7 +13,7 @@ import {
 import { AGGREGATE_KEY, createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { calculatePercentile } from './salary-insights.mjs';
 import { reportedAnnualChfSalaryRange } from './reported-salary.mjs';
-import { withoutTrainingRoles } from './training-role.mjs';
+import { isTrainingJob, withoutTrainingRoles } from './training-role.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -482,21 +482,8 @@ function aggregateActionLeaders(entries = [], bucketKey = 'companyStats', action
   return toLeaderItems(Array.from(map.values()), 'added');
 }
 
-function summarizeSalaryCoverage(currentJobs = []) {
-  const salaryRows = safeArray(currentJobs)
-    .map((job) => getSalaryNumbers(job))
-    .filter(Boolean);
-
-  if (salaryRows.length === 0) {
-    return {
-      jobsWithSalary: 0,
-      coveragePct: 0,
-      avgMin: 0,
-      avgMax: 0,
-      avgMid: 0,
-      medianMid: 0,
-    };
-  }
+function averageSalaries(salaryRows) {
+  if (salaryRows.length === 0) return { avgMin: 0, avgMax: 0, avgMid: 0, medianMid: 0 };
 
   const mids = salaryRows.map((row) => row.midpoint).sort((a, b) => a - b);
   const midIndex = Math.floor(mids.length / 2);
@@ -507,8 +494,6 @@ function summarizeSalaryCoverage(currentJobs = []) {
   const avg = (values) => Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
 
   return {
-    jobsWithSalary: salaryRows.length,
-    coveragePct: Number(((salaryRows.length / Math.max(safeArray(currentJobs).length, 1)) * 100).toFixed(1)),
     avgMin: avg(salaryRows.map((row) => row.min)),
     avgMax: avg(salaryRows.map((row) => row.max)),
     avgMid: avg(salaryRows.map((row) => row.midpoint)),
@@ -516,9 +501,25 @@ function summarizeSalaryCoverage(currentJobs = []) {
   };
 }
 
+/** Coverage counts every listing; the averages are those of employees, with trainees on their own. */
+function summarizeSalaryCoverage(currentJobs = []) {
+  const jobs = safeArray(currentJobs);
+  const salariesOf = (group) => group.map((job) => getSalaryNumbers(job)).filter(Boolean);
+  const employees = salariesOf(jobs.filter((job) => !isTrainingJob(job)));
+  const trainees = salariesOf(jobs.filter(isTrainingJob));
+  const jobsWithSalary = employees.length + trainees.length;
+
+  return {
+    jobsWithSalary,
+    coveragePct: jobsWithSalary === 0 ? 0 : Number(((jobsWithSalary / jobs.length) * 100).toFixed(1)),
+    ...averageSalaries(employees),
+    training: { jobsWithSalary: trainees.length, ...averageSalaries(trainees) },
+  };
+}
+
 function summarizeReportedSalaryCoverage(currentJobs = []) {
   const salaryRows = safeArray(currentJobs)
-    .filter((job) => String(job?.canton || '').toUpperCase() === 'TI')
+    .filter((job) => String(job?.canton || '').toUpperCase() === 'TI' && !isTrainingJob(job))
     .map((job) => reportedAnnualChfSalaryRange(job))
     .filter(Boolean);
   const exactSalaries = salaryRows

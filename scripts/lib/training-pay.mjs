@@ -26,10 +26,11 @@ import { classifyTrainingRole, normalizeTrainingTitle } from './training-role.mj
 /**
  * [key, pattern on the normalized title, monthly CHF per year of training].
  * "800-900" is a recommended range, "x13" the number of monthly salaries the
- * canton prescribes. Yearly and hourly Ticino amounts are converted to months
- * (hourly: 42 hours a week, the mean of the 37.5 winter and 46.5 summer hours
- * the canton states for masons). The first match wins, so the specific trade comes
- * before the general one. The comment gives the official names.
+ * canton prescribes and "x12-13" its "da versare 12/13 volte all'anno". The
+ * Swiss list never states a thirteenth salary, and neither does Ticino where it
+ * only says "salario mensile costante": those rows count twelve. Yearly and
+ * hourly Ticino amounts are converted to months. The first match wins, so the
+ * specific trade comes before the general one. The comment gives the official names.
  */
 const APPRENTICESHIP_PAY = [
   // Impiegato del commercio al dettaglio AFC (panetteria-confetteria) · Assistente del commercio al dettaglio CFP (panetteria-confetteria)
@@ -153,13 +154,16 @@ const APPRENTICESHIP_PAY = [
   // Gleisbauer/in EFZ · Gleisbaupraktiker/in EBA · Costruttore di binari AFC · Addetto alla costruzione di binari CFP
   ['track-builder', /gleisbau|voies ferrees|costruttore di binari/, { ch: { EFZ: '900-1100 | 1000-1400 | 1200-1700', EBA: '900-1100 | 1000-1400' }, ti: { EFZ: '1745.40 | 2327.20 | 2909 x12', EBA: '1683 | 2244 x12' } }],
   // Maurer/in EFZ · Maurer/in EBA · Muratore AFC · Muratore CFP
-  ['bricklayer', /\bmaurer|\bmacon|muratore/, { ch: { EFZ: '950 | 1320 | 1860', EBA: '840 | 1200' }, ti: { EFZ: '1201.20 | 1810.90 | 2411.50 x13', EBA: '873.60 | 1456 x13' } }],
+  // Ticino pays CHF 6.60 / 9.95 / 13.25 an hour (CFP 4.80 / 8.00) in thirteen salaries. A year has
+  // 42 x 52 = 2'184 hours, 42 being the mean of 37.5 in winter and 46.5 in summer: 168 a salary.
+  ['bricklayer', /\bmaurer|\bmacon|muratore/, { ch: { EFZ: '950 | 1320 | 1860', EBA: '840 | 1200' }, ti: { EFZ: '1108.80 | 1671.60 | 2226 x13', EBA: '806.40 | 1344 x13' } }],
   // Gipser/in-Trockenbauer/in EFZ · Gipserpraktiker EBA · Gessatore-costruttore a secco AFC · Aiuto gessatore CFP
   ['plasterer', /gipser|platrier|gessator/, { ch: { EFZ: '900-950 | 1025-1225 | 1635-1835', EBA: '900-950 | 1025-1225' }, ti: { EFZ: '975 | 1355 | 1940 x13', EBA: '700 | 1000 x13' } }],
   // Maler/in EFZ · Malerpraktiker/in EBA · Pittore AFC · Aiuto pittore CFP
   ['painter', /\bmaler|\bpeintre|pittore/, { ch: { EFZ: '700-750 | 820-1020 | 1530-1730', EBA: '700-750 | 820-1020' }, ti: { EFZ: '870 | 1040 | 1585 x13', EBA: '700 | 900 x13' } }],
   // Schreiner/in EFZ · Schreinerpraktiker/in EBA · Falegname AFC · Falegname CFP
   ['joiner', /schreiner|menuisier|ebenist|falegname/, { ch: { EFZ: '700 | 1000 | 1350 | 1650', EBA: '600 | 800' }, ti: { EFZ: '400 | 800 | 1200 | 1700 x13', EBA: '400 | 800 x13' } }],
+  // The Swiss list prints two rows for the EFZ and two for the EBA; the first of each is also Ticino's.
   // Zimmermann/Zimmerin EFZ · Holzbearbeiter/in EBA · Carpentiere AFC · Addetto alla lavorazione del legno CFP
   ['carpenter', /zimmermann|zimmerin|zimmerleute|charpentier|carpentier/, { ch: { EFZ: '814 | 1061 | 1440 | 1838', EBA: '758 | 974' }, ti: { EFZ: '814 | 1061 | 1440 | 1838 x13', EBA: '758 | 974 x13' } }],
   // Metallbauer/in EFZ · Metallbaupraktiker/in EBA · Metalcostruttore AFC · Aiuto metalcostruttore CFP
@@ -256,7 +260,7 @@ const APPRENTICESHIP_PAY = [
   ['display-design', /polydesign/, { ch: { EFZ: '800 | 1000 | 1200 | 1450' }, ti: { EFZ: '500-900 | 550-1100 | 800-1300 | 1100-1500 x12-13' } }],
 ];
 
-const MONTHS_UNSTATED = [12, 13];
+const MONTHS_UNSTATED = [12];
 
 /** "800-900 | 1000-1150 x12-13" -> monthly bounds per year and annual months. */
 function parsePay(value) {
@@ -283,17 +287,16 @@ function annualBand(first, last, months) {
   return { min: toHundred(first * months[0]), max: toHundred(last * months[months.length - 1]) };
 }
 
-/** Median first-year and final-year pay of the trades listed for the region. */
+/** Median yearly pay of the first and of the final year, over the trades listed for the region. */
 function medianBand(region) {
   const trades = APPRENTICESHIP_PAY
     .map(([, , pay]) => pay[region]?.EFZ)
     .filter(Boolean)
-    .map((value) => parsePay(value).years);
-  return annualBand(
-    median(trades.map((years) => middleOf(years[0]))),
-    median(trades.map((years) => middleOf(years[years.length - 1]))),
-    MONTHS_UNSTATED,
-  );
+    .map(parsePay);
+  return {
+    min: toHundred(median(trades.map(({ years, months }) => middleOf(years[0]) * months[0]))),
+    max: toHundred(median(trades.map(({ years, months }) => middleOf(years[years.length - 1]) * months[months.length - 1]))),
+  };
 }
 
 const MEDIAN_BANDS = { ch: medianBand('ch'), ti: medianBand('ti') };
@@ -324,9 +327,12 @@ function apprenticeshipBand(text, canton) {
 export const FEDERAL_INTERNSHIP_MONTHLY = Object.freeze({ duringBachelor: 2875, afterBachelor: 4020, afterMaster: 4500 });
 /** Kaufmännischer Verband, thirteen a year: during commercial school, after the baccalaureate. */
 export const PRE_DEGREE_INTERNSHIP_MONTHLY = Object.freeze({ duringSchool: 1930, afterBaccalaureate: 2100 });
+/** Ticino, thirteen a year: the minimum for the 52-week placement of the commercial baccalaureate, same list as "ti". */
+export const TICINO_52_WEEKS_MONTHLY = 1300;
 
 const GRADUATE_RE = /\bmaster\b|\brechtspraktik|\bjuristisch|\blegal\b|\bphd\b|\bpostgrad/;
 const STUDENT_JOB_RE = /\bwerkstudent|\bworking student/;
+const TICINO_52_WEEKS_RE = /\b52 settimane\b|\bmaturita professionale commerciale\b/;
 const DEGREE_RE = /hochschul|universit|\bbachelor\b|\bstudierende\b/;
 const PRE_DEGREE_RE = new RegExp([
   String.raw`\bvorpraktik`, String.raw`\bpraktik\w* vor\b`, String.raw`\bpre (?:he[gs]|hes|supsi|fh)\b`,
@@ -336,10 +342,15 @@ const PRE_DEGREE_RE = new RegExp([
   String.raw`\boberstufe\b`, String.raw`\bberufsfeld\b`,
 ].join('|'));
 
-function internshipBand(text) {
+// PRE_DEGREE_RE also covers care, childcare, sales and catering. No official figure was found for a
+// placement there before the studies, and the commercial one is closer than the student rates.
+function internshipBand(text, canton) {
   const { duringBachelor, afterBachelor, afterMaster } = FEDERAL_INTERNSHIP_MONTHLY;
   if (GRADUATE_RE.test(text)) return annualBand(afterBachelor, afterMaster, [12]);
   if (STUDENT_JOB_RE.test(text)) return annualBand(duringBachelor, afterBachelor, [12]);
+  if (canton === 'TI' && TICINO_52_WEEKS_RE.test(text)) {
+    return annualBand(TICINO_52_WEEKS_MONTHLY, PRE_DEGREE_INTERNSHIP_MONTHLY.duringSchool, [13]);
+  }
   if (!DEGREE_RE.test(text) && PRE_DEGREE_RE.test(text)) {
     const { duringSchool, afterBaccalaureate } = PRE_DEGREE_INTERNSHIP_MONTHLY;
     return annualBand(duringSchool, afterBaccalaureate, [13]);
@@ -363,8 +374,9 @@ export function trainingPayBand(title, canton) {
   const kind = classifyTrainingRole(title);
   if (!kind) return null;
   const text = normalizeTrainingTitle(title);
-  if (kind === 'internship') return { ...internshipBand(text), kind, profession: null };
-  return { ...apprenticeshipBand(text, String(canton ?? '').toUpperCase()), kind };
+  const region = String(canton ?? '').toUpperCase();
+  if (kind === 'internship') return { ...internshipBand(text, region), kind, profession: null };
+  return { ...apprenticeshipBand(text, region), kind };
 }
 
 export { APPRENTICESHIP_PAY, MEDIAN_BANDS };
