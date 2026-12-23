@@ -42,9 +42,16 @@ export interface StaticPageFrame {
   body: StaticPagePart | null;
   /** `body` without the blocks the view prints itself: what stays once it is there. */
   bodyAfterView: StaticPagePart | null;
+  /**
+   * Job detail only: copies of the served related offers and of the links to
+   * their sections, for the view that has no listing to compute them from.
+   */
+  relatedOffers?: StaticPagePart | null;
+  offerLinks?: StaticPagePart | null;
 }
 
-type CapturedParts = Pick<StaticPageFrame, 'heading' | 'view' | 'body'>;
+type CapturedParts = Pick<StaticPageFrame, 'heading' | 'view' | 'body'>
+  & Partial<Pick<StaticPageFrame, 'relatedOffers' | 'offerLinks'>>;
 
 const normalizePath = (path: string): string => (path.endsWith('/') ? path : `${path}/`);
 
@@ -198,7 +205,16 @@ function captureJobDetail(main: HTMLElement): CapturedParts | null {
     heading: null,
     view: part(Array.from(main.childNodes), main.className),
     body: null,
+    // Copies: the originals are part of `view`, which React replaces as a whole.
+    relatedOffers: copyOf(main, 'section.related:not([data-relevant-articles])'),
+    offerLinks: copyOf(main, 'nav.fn'),
   };
+}
+
+/** A detached copy of one served block. */
+function copyOf(main: HTMLElement, selector: string): StaticPagePart | null {
+  const block = main.querySelector(selector);
+  return block ? part([block.cloneNode(true)], '') : null;
 }
 
 let current: StaticPageFrame | null = null;

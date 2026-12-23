@@ -271,7 +271,7 @@ import AdSenseBanner from '@/components/shared/AdSenseBanner';
 import { resolveHouseAdImageSector, sanitizeHouseAdContextLabel, type HouseAdCreativeContext } from '@/services/houseAdContext';
 import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
-import { StaticPageView } from '@/components/shared/StaticPageFrame';
+import { StaticOfferLinks, StaticPageView } from '@/components/shared/StaticPageFrame';
 import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
 import { dropHeldApplyTap } from '@/services/heldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
@@ -12098,6 +12098,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
+ <StaticOfferLinks hasRelatedOffers={relatedJobs.length > 0} />
  {/* AdSense — end multiplex, after the page content so the two units never stack */}
  {AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot && (
  <AdSenseBanner
@@ -13048,6 +13049,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
+
+ <StaticOfferLinks hasRelatedOffers={relatedJobs.length > 0} />
 
  {/* AdSense — between related jobs and articles */}
  {AD_SLOTS.JOBDETAIL_BETWEEN_SECTIONS && (
