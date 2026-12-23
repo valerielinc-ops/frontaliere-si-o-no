@@ -911,8 +911,22 @@ describe('employerProfilePagesPlugin', () => {
     expect(title).not.toContain('| Frontaliere Ticino');
   });
 
-  it('writes a sitemap listing the indexable IT canonical only', () => {
+  it('lists every indexable locale as its own url, with a reciprocal hreflang group', () => {
     const xml = read('sitemap-employer-profiles.xml');
+    const blocks = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => ({
+      loc: m[0].match(/<loc>([^<]+)<\/loc>/)![1],
+      alternates: [...m[0].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((a) => ({ lang: a[1], href: a[2] })),
+    }));
+    const locs = new Set(blocks.map((block) => block.loc));
+    expect(locs.size).toBe(blocks.length);
+    for (const prefix of ['', '/en', '/de', '/fr']) {
+      expect(locs).toContain(`https://frontaliereticino.ch${prefix}/aziende/acme-corp/`);
+    }
+    for (const block of blocks) {
+      expect(block.alternates.some((alternate) => alternate.href === block.loc), block.loc).toBe(true);
+      for (const alternate of block.alternates) expect(locs, `${block.loc} -> ${alternate.href}`).toContain(alternate.href);
+    }
+    expect(xml).not.toContain('/aziende/tiny-co/');
     expect(xml).toContain('https://frontaliereticino.ch/aziende/acme-corp/');
     expect(xml).toContain('/aziende/small-co/');
     expect(xml).toContain('/aziende/comune-di-minusio/');
