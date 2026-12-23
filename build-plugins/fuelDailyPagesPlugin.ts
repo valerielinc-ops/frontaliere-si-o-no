@@ -1,6 +1,12 @@
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
 import { formatPageGenerationDate } from './shared/pageGenerationDate';
-import { fuelObservation } from './shared/fuelObservation';
+import {
+  FUEL_PRICE_FRESH_HOURS,
+  fuelObservation,
+  fuelPriceDate,
+  fuelPriceDateLabel,
+  isFuelPriceStale,
+} from './shared/fuelObservation';
 import {
   convertFuelPrice,
   datedFuelExchangeRate,
@@ -356,6 +362,8 @@ interface SwissStation {
   address?: string;
   sp95PriceChf?: number | null;
   sp95PriceEur?: number;
+  /** Prices TCS calls outdated: shown with their date, never averaged or ranked. */
+  lastKnownPrices?: Partial<Record<'sp95' | 'diesel', { priceChf: number; updatedAt: string | null }>>;
   /** Real per-station diesel price (CHF/L) populated from the TCS Firestore feed. */
   dieselPriceChf?: number | null;
   dieselPriceEur?: number | null;
@@ -536,10 +544,19 @@ interface HistorySnapshot {
   stations?: Record<string, { diesel?: number | null; benzina?: number | null } | undefined>;
 }
 
+interface ZoneStationPrice {
+  name: string;
+  brand: string;
+  address: string;
+  priceChf: number;
+  slug: string;
+  priceDate: ReturnType<typeof fuelPriceDate>;
+}
+
 interface ZonePrice {
   avg: number | null;
-  stations: Array<{ name: string; brand: string; address: string; priceChf: number; slug: string; observedAt: string | null }>;
-  cheapestStations: Array<{ name: string; brand: string; address: string; priceChf: number; slug: string; observedAt: string | null }>;
+  stations: ZoneStationPrice[];
+  cheapestStations: ZoneStationPrice[];
 }
 
 // Each fuel is optional: never infer a diesel price from petrol.
@@ -550,6 +567,15 @@ function pricesFromStation(station: SwissStation): { diesel: number | null; benz
   const diesel = station.dieselSource === 'derived' || station.dieselSource === 'monthly_average'
     ? null : observed(station.dieselPriceChf);
   return benzina === null && diesel === null ? null : { benzina, diesel };
+}
+
+/** Last price TCS still knows for a fuel that has no usable one, or null. */
+function lastKnownFromStation(station: SwissStation, fuel: FuelType): { priceChf: number; updatedAt: string | null } | null {
+  const known = station.lastKnownPrices?.[fuel === 'diesel' ? 'diesel' : 'sp95'];
+  if (!known || !Number.isFinite(known.priceChf) || known.priceChf <= 0) return null;
+  if (pricesFromStation(station)?.[fuel] != null) return null;
+  const updatedAt = typeof known.updatedAt === 'string' && Number.isFinite(Date.parse(known.updatedAt)) ? known.updatedAt : null;
+  return { priceChf: known.priceChf, updatedAt };
 }
 
 // ── Helpers ────────────────────────────────────────────────────
@@ -628,6 +654,7 @@ function computeZonePrice(
   stations: SwissStation[],
   fuel: FuelType,
   stationContexts: readonly StationContext[] = [],
+  now: Date = new Date(),
 ): ZonePrice {
   const contextByStation = new Map(
     stationContexts
@@ -635,15 +662,12 @@ function computeZonePrice(
       .map((context) => [stationContextLookupKey(context.station), context] as const),
   );
   const prices: number[] = [];
-  const stationPrices: Array<{ name: string; brand: string; address: string; priceChf: number; slug: string; observedAt: string | null }> = [];
+  const stationPrices: ZoneStationPrice[] = [];
   for (const s of stations) {
     const p = pricesFromStation(s);
     const price = p?.[fuel];
     if (price === null || price === undefined) continue;
     prices.push(price);
-    const observedAt = fuel === 'diesel'
-      ? s.dieselUpdatedAt ?? s.updatedAt ?? s.observedAt
-      : s.updatedAt ?? s.observedAt;
     const context = contextByStation.get(stationContextLookupKey(s));
     stationPrices.push({
       name: String(s.name || s.brand || '—').trim(),
@@ -651,14 +675,17 @@ function computeZonePrice(
       address: String(s.address || '').trim(),
       priceChf: price,
       slug: context?.slug ?? '',
-      observedAt: typeof observedAt === 'string' && Number.isFinite(Date.parse(observedAt)) ? observedAt : null,
+      priceDate: fuelPriceDate(s, fuel),
     });
   }
   const rankedStations = stationPrices.sort((a, b) => a.priceChf - b.priceChf);
+  // A two-week-old price is often the lowest of the list: the trip calculator
+  // starts from the prices reported in the last 48 hours when there are enough.
+  const freshStations = rankedStations.filter((station) => !isFuelPriceStale(station.priceDate?.iso, now));
   return {
     avg: mean(prices),
     stations: rankedStations,
-    cheapestStations: rankedStations.slice(0, 3),
+    cheapestStations: (freshStations.length >= 3 ? freshStations : rankedStations).slice(0, 3),
   };
 }
 
@@ -713,6 +740,33 @@ function lookbackPrice(
   if (!src) return null;
   const val = src[fuel];
   return typeof val === 'number' ? val : null;
+}
+
+/**
+ * Average change of the SAME stations between a past daily snapshot and now.
+ * The snapshot averages cover another sample (the stations nearest to the
+ * Italian towns), so subtracting two averages showed a rise where no price had
+ * moved: Mendrisio, 2026-12-23, +0.013 CHF with every price from 19-20.12.
+ * `undefined` when the snapshot has no per-station prices to compare.
+ */
+function sameStationsDelta(
+  history: HistorySnapshot[],
+  stations: readonly ZoneStationPrice[],
+  fuel: FuelType,
+  daysAgo: number,
+  today: Date,
+): number | null | undefined {
+  const target = new Date(today.getTime() - daysAgo * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const past = history.find((snapshot) => snapshot.date === target)?.stations;
+  const slugs = new Set(stations.map((station) => station.slug).filter(Boolean));
+  if (!past || Object.keys(past).length === 0 || slugs.size === 0) return undefined;
+  const changes = stations.flatMap((station) => {
+    // `x` next to `x-2`: the snapshot has one entry for two stations.
+    if (!station.slug || slugs.has(`${station.slug}-2`)) return [];
+    const before = past[station.slug]?.[fuel];
+    return typeof before === 'number' ? [station.priceChf - before] : [];
+  });
+  return changes.length >= Math.min(2, stations.length) ? mean(changes) : null;
 }
 
 function formatDelta(delta: number | null, locale: FuelDailyLocale): string {
@@ -889,7 +943,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     euroEquivalent: (price, date) => `≈ ${price} EUR/l · cambio BCE ${date}`,
     euroRateNote: (rate, date) =>
       `Controvalore indicativo calcolato sulla media in CHF con il tasso di riferimento BCE (1 EUR = ${rate} CHF) del ${date}. Il tasso BCE è informativo: il cambio applicato al pagamento e gli eventuali costi possono differire.`,
-    dataUnavailableNote: 'Base dati in costruzione: il confronto richiede almeno due snapshot giornalieri. ',
+    dataUnavailableNote: 'Un confronto manca: servono i prezzi delle stesse stazioni nei due giorni. ',
     dataUnavailableLinkLabel: 'Consulta lo storico completo dei prezzi al confine',
     periodAvgUnavailableNote: 'Media dei 7 giorni non ancora disponibile: lo storico si popola giorno per giorno.',
     periodAvgLabel: 'Media 7 giorni',
@@ -899,7 +953,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'Ogni quanto viene aggiornato il prezzo?',
         a: (f, z) =>
-          `Il prezzo ${itFuelGenitive(f)} ${z} viene aggiornato ogni giorno. I dati provengono da TCS Benzinpreis, che raccoglie prezzi segnalati dagli utenti in Svizzera.`,
+          `Leggiamo i prezzi ${itFuelGenitive(f)} ${z} ogni giorno da TCS Benzinpreis, che raccoglie le segnalazioni degli automobilisti in Svizzera. Un prezzo cambia solo quando qualcuno lo segnala di nuovo: la data accanto a ogni stazione dice a quando risale.`,
       },
       {
         q: 'Conviene rifornirsi in Italia o in Svizzera?',
@@ -938,7 +992,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     euroEquivalent: (price, date) => `≈ EUR ${price}/L · ECB rate ${date}`,
     euroRateNote: (rate, date) =>
       `Indicative euro equivalent calculated from the CHF average using the ECB reference rate (EUR 1 = CHF ${rate}) dated ${date}. ECB rates are for information; your payment rate and any fees may differ.`,
-    dataUnavailableNote: 'Baseline data still being collected: the comparison needs at least two daily snapshots. ',
+    dataUnavailableNote: 'A comparison is missing: it needs prices from the same stations on both days. ',
     dataUnavailableLinkLabel: 'See the full cross-border fuel price history',
     periodAvgUnavailableNote: 'Seven-day average not available yet: the history fills in day by day.',
     periodAvgLabel: '7-day average',
@@ -948,7 +1002,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'How often is the price updated?',
         a: (f, z) =>
-          `The ${f.toLowerCase()} price ${z} is updated daily. Data is sourced from TCS Benzinpreis, which collects user-reported station prices in Switzerland.`,
+          `We read ${f.toLowerCase()} prices ${z} every day from TCS Benzinpreis, which collects reports from drivers in Switzerland. A price changes only when someone reports it again: the date next to each station tells you how old it is.`,
       },
       {
         q: 'Is it cheaper to refuel in Italy or in Switzerland?',
@@ -987,7 +1041,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     euroEquivalent: (price, date) => `≈ ${price} EUR/L · EZB-Kurs ${date}`,
     euroRateNote: (rate, date) =>
       `Ungefährer Euro-Gegenwert aus dem CHF-Durchschnitt mit dem EZB-Referenzkurs (1 EUR = CHF ${rate}) vom ${date}. Der EZB-Kurs dient nur der Information; der Zahlungskurs und allfällige Kosten können abweichen.`,
-    dataUnavailableNote: 'Basis-Datensatz wird aufgebaut: der Vergleich benötigt mindestens zwei Tagesschnappschüsse. ',
+    dataUnavailableNote: 'Ein Vergleich fehlt: Er braucht die Preise derselben Tankstellen an beiden Tagen. ',
     dataUnavailableLinkLabel: 'Vollständige Treibstoffpreis-Historie an der Grenze ansehen',
     periodAvgUnavailableNote: '7-Tage-Durchschnitt noch nicht verfügbar: die Historie baut sich Tag für Tag auf.',
     periodAvgLabel: '7-Tage-Durchschnitt',
@@ -997,7 +1051,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'Wie oft wird der Preis aktualisiert?',
         a: (f, z) =>
-          `Der ${f}preis ${z} wird täglich aktualisiert. Die Daten stammen von TCS Benzinpreis, das von Nutzern gemeldete Schweizer Tankstellenpreise sammelt.`,
+          `Wir rufen die ${f}preise ${z} täglich bei TCS Benzinpreis ab, das Meldungen von Autofahrern in der Schweiz sammelt. Ein Preis ändert sich erst, wenn ihn jemand neu meldet: Das Datum neben jeder Tankstelle zeigt, von wann er stammt.`,
       },
       {
         q: 'Ist Tanken in Italien oder in der Schweiz günstiger?',
@@ -1036,7 +1090,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
     euroEquivalent: (price, date) => `≈ ${price} EUR/l · taux BCE ${date}`,
     euroRateNote: (rate, date) =>
       `Contre-valeur indicative calculée depuis la moyenne CHF avec le taux de référence BCE (1 EUR = ${rate} CHF) du ${date}. Le taux BCE est informatif ; le taux appliqué au paiement et les éventuels frais peuvent différer.`,
-    dataUnavailableNote: "Base de données en construction : la comparaison nécessite au moins deux clichés quotidiens. ",
+    dataUnavailableNote: 'Une comparaison manque : il faut les prix des mêmes stations aux deux dates. ',
     dataUnavailableLinkLabel: "Voir l'historique complet des prix aux frontières",
     periodAvgUnavailableNote: "Moyenne 7 jours pas encore disponible : l'historique se remplit jour après jour.",
     periodAvgLabel: 'Moyenne 7 jours',
@@ -1046,7 +1100,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'À quelle fréquence le prix est-il mis à jour ?',
         a: (f, z) =>
-          `Le prix ${frFuelOf(f)} ${z} est mis à jour chaque jour. Les données proviennent de TCS Benzinpreis, qui recueille les prix signalés par les utilisateurs en Suisse.`,
+          `Nous lisons chaque jour les prix ${frFuelOf(f)} ${z} sur TCS Benzinpreis, qui recueille les signalements des automobilistes en Suisse. Un prix ne change que lorsque quelqu’un le signale de nouveau : la date à côté de chaque station indique de quand il date.`,
       },
       {
         q: 'Est-il plus avantageux de faire le plein en Italie ou en Suisse ?',
@@ -1239,27 +1293,27 @@ function buildStationEditorialAssessment(
   if (locale === 'it') {
     return {
       heading: 'Recensione editoriale della stazione',
-      body: `Frontaliere Ticino assegna ${scoreFmt}/5 a ${brandDisplay} ${city} per il ${fuelLabel.toLowerCase()}: nel campione la stazione è in posizione ${rankText} nel ranking locale, con prezzo ${priceFmt} CHF/litro contro una media zona di ${zoneAvgFmt} CHF/litro. Il giudizio riflette competitività di prezzo giornaliera e posizionamento della stazione rispetto alle alternative vicine.`,
+      body: `Frontaliere Ticino assegna ${scoreFmt}/5 a ${brandDisplay} ${city} per il ${fuelLabel.toLowerCase()}: nel campione la stazione è in posizione ${rankText} nel ranking locale, con prezzo ${priceFmt} CHF/litro contro una media zona di ${zoneAvgFmt} CHF/litro. Il giudizio riflette il prezzo rispetto alla media di zona e il posizionamento della stazione rispetto alle alternative vicine.`,
       ratingValue: score,
     };
   }
   if (locale === 'de') {
     return {
       heading: 'Redaktionelle Bewertung der Tankstelle',
-      body: `Frontaliere Ticino vergibt ${scoreFmt}/5 an ${brandDisplay} ${city} für ${fuelLabel}: in der Stichprobe liegt die Station auf Rang ${rankText} im lokalen Vergleich, mit einem Preis von ${priceFmt} CHF/Liter gegenüber einem Zonendurchschnitt von ${zoneAvgFmt} CHF/Liter. Das Urteil spiegelt die Preiswettbewerbsfähigkeit des Tages und die Position der Station gegenüber nahen Alternativen wider.`,
+      body: `Frontaliere Ticino vergibt ${scoreFmt}/5 an ${brandDisplay} ${city} für ${fuelLabel}: in der Stichprobe liegt die Station auf Rang ${rankText} im lokalen Vergleich, mit einem Preis von ${priceFmt} CHF/Liter gegenüber einem Zonendurchschnitt von ${zoneAvgFmt} CHF/Liter. Das Urteil spiegelt den Preis im Vergleich zum Zonendurchschnitt und die Position der Station gegenüber nahen Alternativen wider.`,
       ratingValue: score,
     };
   }
   if (locale === 'fr') {
     return {
       heading: 'Évaluation éditoriale de la station',
-      body: `Frontaliere Ticino attribue ${scoreFmt}/5 à ${brandDisplay} ${city} pour ${frFuelThe(fuelLabel)} : dans l’échantillon, la station occupe la position ${rankText} dans le classement local, avec un prix de ${priceFmt} CHF/litre contre une moyenne de zone de ${zoneAvgFmt} CHF/litre. Cette note reflète la compétitivité du prix du jour et le positionnement de la station face aux alternatives proches.`,
+      body: `Frontaliere Ticino attribue ${scoreFmt}/5 à ${brandDisplay} ${city} pour ${frFuelThe(fuelLabel)} : dans l’échantillon, la station occupe la position ${rankText} dans le classement local, avec un prix de ${priceFmt} CHF/litre contre une moyenne de zone de ${zoneAvgFmt} CHF/litre. Cette note reflète le prix par rapport à la moyenne de zone et le positionnement de la station face aux alternatives proches.`,
       ratingValue: score,
     };
   }
   return {
     heading: 'Editorial station review',
-    body: `Frontaliere Ticino assigns ${scoreFmt}/5 to ${brandDisplay} ${city} for ${fuelLabel.toLowerCase()}: the station ranks in the sample ${rankText} in the local comparison, with a price of ${priceFmt} CHF/litre versus a zone average of ${zoneAvgFmt} CHF/litre. The score reflects day-of-price competitiveness and the station's position against nearby alternatives.`,
+    body: `Frontaliere Ticino assigns ${scoreFmt}/5 to ${brandDisplay} ${city} for ${fuelLabel.toLowerCase()}: the station ranks in the sample ${rankText} in the local comparison, with a price of ${priceFmt} CHF/litre versus a zone average of ${zoneAvgFmt} CHF/litre. The score reflects the price against the zone average and the station's position against nearby alternatives.`,
     ratingValue: score,
   };
 }
@@ -1626,25 +1680,25 @@ function renderFuelTodayMethodologyAndScenarios(args: {
   const copy = {
     it: {
       heading: (f: string) => `Fonte e metodo del confronto sul prezzo ${itFuelGenitive(f)}`,
-      body: `La media e l’intervallo ${fuelLabel.toLowerCase()} riguardano soltanto le stazioni del campione in ${zoneLabel}. Le stazioni presenti per più comuni vengono contate una sola volta. Il radar TCS raccoglie prezzi segnalati dagli utenti: non è un registro federale e non garantisce copertura completa o un prezzo ancora valido alla pompa. La data di acquisizione indica quando abbiamo letto la fonte, non quando il gestore ha cambiato il listino. Per il diesel, la media corrente usa soltanto prezzi diesel disponibili, senza ricavarli dal prezzo della benzina. Lo storico conserva snapshot giornalieri; un intervallo senza dati non equivale a un prezzo invariato. Confronta stazioni dello stesso carburante e considera la distanza effettiva dal percorso prima di decidere.`,
+      body: `La media e l’intervallo ${fuelLabel.toLowerCase()} riguardano soltanto le stazioni del campione in ${zoneLabel}. Le stazioni presenti per più comuni vengono contate una sola volta. Il radar TCS raccoglie prezzi segnalati dagli utenti: non è un registro federale e non garantisce copertura completa o un prezzo ancora valido alla pompa. La data accanto a un prezzo è quella dell’ultima segnalazione al TCS; se il TCS non la indica, è il giorno in cui abbiamo letto il dato. Per il diesel, la media corrente usa soltanto prezzi diesel disponibili, senza ricavarli dal prezzo della benzina. Lo storico conserva snapshot giornalieri; un intervallo senza dati non equivale a un prezzo invariato. Confronta stazioni dello stesso carburante e considera la distanza effettiva dal percorso prima di decidere.`,
       scenario: (f: string) => `Esempio di calcolo del pieno di ${f.toLowerCase()}`,
       calculation: `Ipotizzando un rifornimento di 50 litri al prezzo medio mostrato di ${priceFmt} CHF/l, il costo è ${exampleCost} CHF. Il costo effettivo dipende dal prezzo della stazione scelta e dai litri erogati. Per confrontare l’Italia occorrono il prezzo italiano dello stesso carburante e un cambio CHF/EUR con data nota. Dal risparmio lordo sottrai il carburante della deviazione e gli altri costi del viaggio. Non esiste una soglia universale di convenienza valida per ogni tragitto.`,
     },
     en: {
       heading: (f: string) => `${f} price source and comparison method`,
-      body: `The ${fuelLabel.toLowerCase()} average and range cover only sampled stations in ${zoneLabel}. Stations appearing for several municipalities are counted once. The TCS radar collects user-reported prices: it is not a federal registry and does not guarantee full coverage or that a price remains valid at the pump. Collection time is when we read the source, not when the operator changed its price. The current diesel average uses available diesel prices only, without deriving them from petrol. History stores daily snapshots; a gap does not mean prices stayed unchanged. Compare the same fuel and consider the actual distance from your route before choosing a station.`,
+      body: `The ${fuelLabel.toLowerCase()} average and range cover only sampled stations in ${zoneLabel}. Stations appearing for several municipalities are counted once. The TCS radar collects user-reported prices: it is not a federal registry and does not guarantee full coverage or that a price remains valid at the pump. The date next to a price is the day it was last reported to TCS; when TCS gives none, it is the day we read it. The current diesel average uses available diesel prices only, without deriving them from petrol. History stores daily snapshots; a gap does not mean prices stayed unchanged. Compare the same fuel and consider the actual distance from your route before choosing a station.`,
       scenario: (f: string) => `${f} fill-up calculation example, not a spending forecast`,
       calculation: `Assuming a 50-litre fill at the displayed average of ${priceFmt} CHF/l, the cost is CHF ${exampleCost}. Actual cost depends on the selected station and litres dispensed. An Italian comparison needs the same fuel and a dated CHF/EUR exchange rate. Subtract detour fuel and other travel costs from gross savings. There is no universal break-even threshold for every journey.`,
     },
     de: {
       heading: (f: string) => `Quelle und Methode des ${f}preisvergleichs`,
-      body: `Mittelwert und Spanne für ${fuelLabel} beziehen sich nur auf die erfassten Tankstellen in ${zoneLabel}. Für mehrere Gemeinden aufgeführte Tankstellen werden einmal gezählt. Der TCS-Radar sammelt Meldungen von Nutzern: Er ist kein Bundesregister und garantiert weder vollständige Abdeckung noch einen weiterhin gültigen Zapfsäulenpreis. Die Abrufzeit bezeichnet das Lesen der Quelle, nicht die Preisänderung durch den Betreiber. Der aktuelle Dieselmittelwert verwendet nur vorhandene Dieselpreise und keine Ableitung aus Benzinpreisen. Die Historie enthält tägliche Momentaufnahmen; eine Datenlücke bedeutet keinen unveränderten Preis. Vergleichen Sie denselben Kraftstoff und berücksichtigen Sie die tatsächliche Entfernung von Ihrer Route.`,
+      body: `Mittelwert und Spanne für ${fuelLabel} beziehen sich nur auf die erfassten Tankstellen in ${zoneLabel}. Für mehrere Gemeinden aufgeführte Tankstellen werden einmal gezählt. Der TCS-Radar sammelt Meldungen von Nutzern: Er ist kein Bundesregister und garantiert weder vollständige Abdeckung noch einen weiterhin gültigen Zapfsäulenpreis. Das Datum neben einem Preis ist der Tag der letzten Meldung beim TCS; fehlt es dort, ist es der Tag unseres Abrufs. Der aktuelle Dieselmittelwert verwendet nur vorhandene Dieselpreise und keine Ableitung aus Benzinpreisen. Die Historie enthält tägliche Momentaufnahmen; eine Datenlücke bedeutet keinen unveränderten Preis. Vergleichen Sie denselben Kraftstoff und berücksichtigen Sie die tatsächliche Entfernung von Ihrer Route.`,
       scenario: (f: string) => `Rechenbeispiel für einen ${f}-Tankvorgang, keine Ausgabenprognose`,
       calculation: `Bei angenommenen 50 Litern zum angezeigten Mittelwert von ${priceFmt} CHF/l ergeben sich CHF ${exampleCost}. Der tatsächliche Betrag hängt von Tankstelle und getankten Litern ab. Für Italien benötigen Sie den Preis desselben Kraftstoffs und einen datierten CHF/EUR-Kurs. Ziehen Sie den Kraftstoff für den Umweg und weitere Fahrtkosten von der Bruttoersparnis ab. Eine allgemeingültige Rentabilitätsschwelle für jede Strecke gibt es nicht.`,
     },
     fr: {
       heading: (f: string) => `Source et méthode de comparaison du prix ${frFuelOf(f)}`,
-      body: `La moyenne et la plage ${fuelLabel.toLowerCase()} concernent seulement les stations observées en ${zoneLabel}. Une station présente pour plusieurs communes compte une seule fois. Le radar TCS recueille les prix signalés par les utilisateurs : ce n’est pas un registre fédéral et il ne garantit ni une couverture complète ni un prix encore valable à la pompe. L’heure d’acquisition indique la lecture de la source, pas la modification du tarif par la station. La moyenne actuelle du diesel utilise uniquement les prix diesel disponibles, sans les déduire de l’essence. L’historique conserve des instantanés quotidiens ; une lacune ne signifie pas que le prix est resté identique. Comparez le même carburant et la distance réelle depuis votre trajet.`,
+      body: `La moyenne et la plage ${fuelLabel.toLowerCase()} concernent seulement les stations observées en ${zoneLabel}. Une station présente pour plusieurs communes compte une seule fois. Le radar TCS recueille les prix signalés par les utilisateurs : ce n’est pas un registre fédéral et il ne garantit ni une couverture complète ni un prix encore valable à la pompe. La date à côté d’un prix est celle du dernier signalement au TCS ; si le TCS ne l’indique pas, c’est le jour où nous avons lu le relevé. La moyenne actuelle du diesel utilise uniquement les prix diesel disponibles, sans les déduire de l’essence. L’historique conserve des instantanés quotidiens ; une lacune ne signifie pas que le prix est resté identique. Comparez le même carburant et la distance réelle depuis votre trajet.`,
       scenario: (f: string) => `Exemple de calcul d’un plein de ${frFuelOf(f)}, pas une prévision de dépense`,
       calculation: `Pour un plein supposé de 50 litres à la moyenne affichée de ${priceFmt} CHF/l, le coût est de ${exampleCost} CHF. Le montant réel dépend de la station et des litres délivrés. Comparer l’Italie nécessite le même carburant et un taux CHF/EUR daté. Déduisez le carburant du détour et les autres frais de trajet de l’économie brute. Il n’existe pas de seuil de rentabilité universel pour tous les trajets.`,
     },
@@ -1764,10 +1818,10 @@ function renderSwissFuelComparison(dataset: FuelPricesDataset, fuel: FuelType, l
   const count = sample.count.toLocaleString(`${locale}-CH`);
   const label = FUEL_TYPE_LABEL[locale][fuel];
   const copy = {
-    it: { heading: `Prezzo ${fuel === 'diesel' ? 'del gasolio (diesel)' : 'della benzina'} in Svizzera`, detail: `Media del campione TCS di ${count} stazioni con prezzo disponibile, rilevato il ${date}.`, link: 'Confronta i prezzi delle stazioni per cantone' },
+    it: { heading: `Prezzo ${fuel === 'diesel' ? 'del gasolio (diesel)' : 'della benzina'} in Svizzera`, detail: `Media del campione TCS di ${count} stazioni con prezzo disponibile, letto il ${date}.`, link: 'Confronta i prezzi delle stazioni per cantone' },
     en: { heading: `${label} price in Switzerland`, detail: `Average for the TCS sample of ${count} stations with a price, collected on ${date}.`, link: 'Compare station prices by canton' },
-    de: { heading: `${label}preis in der Schweiz`, detail: `Durchschnitt der TCS-Stichprobe aus ${count} Tankstellen mit Preisangabe, erhoben am ${date}.`, link: 'Tankstellenpreise nach Kanton vergleichen' },
-    fr: { heading: `Prix ${frFuelOf(label)} en Suisse`, detail: `Moyenne de l’échantillon TCS de ${count} stations avec un prix disponible, relevé le ${date}.`, link: 'Comparer les prix des stations par canton' },
+    de: { heading: `${label}preis in der Schweiz`, detail: `Durchschnitt der TCS-Stichprobe aus ${count} Tankstellen mit Preisangabe, abgerufen am ${date}.`, link: 'Tankstellenpreise nach Kanton vergleichen' },
+    fr: { heading: `Prix ${frFuelOf(label)} en Suisse`, detail: `Moyenne de l’échantillon TCS de ${count} stations avec un prix disponible, lu le ${date}.`, link: 'Comparer les prix des stations par canton' },
   }[locale];
   return `<section aria-labelledby="fuelSwissComparison" class="s-card">
     <h2 id="fuelSwissComparison" class="s-h2">${esc(copy.heading)}</h2>
@@ -1783,7 +1837,7 @@ function renderPage(inp: PageInputs): string {
   const zoneLabel = zone ? FUEL_ZONE_DISPLAY[zone] : copy.regionalLabel;
   // A rebuild must not relabel an older observation as today's price.
   const stations = zone ? collectZoneStations(dataset, zone) : collectAllStations(dataset);
-  const zonePrice = computeZonePrice(stations, fuel, stationContexts);
+  const zonePrice = computeZonePrice(stations, fuel, stationContexts, today);
   const avg = zonePrice.avg;
   const snapshotObservedAt = dataset.national?.observedAt
     ?? dataset.sources?.switzerland?.latestObservedUpdate
@@ -1794,24 +1848,33 @@ function renderPage(inp: PageInputs): string {
     fuel,
     snapshotObservedAt,
   );
-  const observationDate = observation.collectedAt ? new Date(observation.collectedAt) : null;
-  const referenceDate = observationDate ?? today;
+  // Two dates, never swapped: the history is indexed by the day we READ the
+  // prices, while the page prints the day of the newest price itself. Reading
+  // the same prices again must not make them look like today's.
+  const collectedDate = observation.collectedAt ? new Date(observation.collectedAt) : null;
+  const observationDate = observation.priceAt ? new Date(observation.priceAt) : null;
+  const referenceDate = collectedDate ?? today;
   const dateStamp = referenceDate.toISOString().slice(0, 10);
-  const observedToday = Boolean(observationDate) && formatFuelDateDisplay(referenceDate) === formatFuelDateDisplay(today);
+  const collectedToday = Boolean(collectedDate) && formatFuelDateDisplay(referenceDate) === formatFuelDateDisplay(today);
+  const observedToday = observationDate !== null && formatFuelDateDisplay(observationDate) === formatFuelDateDisplay(today);
   // Snapshot filenames are UTC dates. A late UTC sample can already belong to
   // the next Swiss civil day; use dated comparisons rather than relabeling it.
   const snapshotDayMatchesCivilDay = formatFuelDateDisplay(new Date(`${dateStamp}T12:00:00Z`)) === formatFuelDateDisplay(referenceDate);
-  const relativeComparisons = observedToday && snapshotDayMatchesCivilDay;
-  const yesterday = observationDate ? lookbackPrice(history, zone, fuel, 1, referenceDate) : null;
-  const weekAgo = observationDate ? lookbackPrice(history, zone, fuel, 7, referenceDate) : null;
-  const deltaYest = computeDeltaVsYesterday(avg, yesterday);
-  const delta7 = computeDeltaVsYesterday(avg, weekAgo);
+  const relativeComparisons = collectedToday && snapshotDayMatchesCivilDay;
+  const yesterday = collectedDate ? lookbackPrice(history, zone, fuel, 1, referenceDate) : null;
+  const weekAgo = collectedDate ? lookbackPrice(history, zone, fuel, 7, referenceDate) : null;
+  const changeSince = (days: number) =>
+    collectedDate ? sameStationsDelta(history, zonePrice.stations, fuel, days, referenceDate) : null;
+  const changeYest = changeSince(1);
+  const change7 = changeSince(7);
+  const deltaYest = changeYest === undefined ? computeDeltaVsYesterday(avg, yesterday) : changeYest;
+  const delta7 = change7 === undefined ? computeDeltaVsYesterday(avg, weekAgo) : change7;
   const priceFmt = formatPrice(avg, locale);
   const deltaYestFmt = formatDeltaDisplay(deltaYest, locale);
   const delta7Fmt = formatDeltaDisplay(delta7, locale);
   const comparisonLabel = (days: number) => relativeComparisons
     ? (days === 1 ? copy.vsYesterday : copy.vs7d)
-    : observationDate
+    : collectedDate
       ? `vs ${formatFuelDateDisplay(new Date(`${new Date(referenceDate.getTime() - days * 86400000).toISOString().slice(0, 10)}T12:00:00Z`))}`
       : ({ it: 'Confronto non disponibile', en: 'Comparison unavailable', de: 'Vergleich nicht verfügbar', fr: 'Comparaison indisponible' })[locale];
   const dailyComparison = deltaYest === null ? '' : relativeComparisons
@@ -1824,9 +1887,9 @@ function renderPage(inp: PageInputs): string {
     : `${formatFuelDateDisplay(referenceDate)}: ${deltaYestFmt} ${comparisonLabel(1)}.`;
   // TCS is read once a day and a build takes hours, so the newest price is
   // normally yesterday's: it is still the answer to "price today", and title,
-  // description and stamp carry its date. Past 48 hours the page says so
-  // instead (`staleNote`) and drops the word.
-  const stale = !observationDate || today.getTime() - observationDate.getTime() > 48 * 60 * 60 * 1000;
+  // description and stamp carry its date. When the newest price is older than
+  // 48 hours the page says so instead (`staleNote`) and drops the word.
+  const stale = isFuelPriceStale(observation.priceAt, today);
   // The regional page is the one people reach by asking for the price in
   // SWITZERLAND (its en/de/fr address says so). When "Switzerland" left the
   // title (2 October) and the heading (13 October) it lost those searches.
@@ -1873,25 +1936,31 @@ function renderPage(inp: PageInputs): string {
     de: `; im Tessin ${priceFmt} CHF/l${euroHint('rund')}`,
     fr: ` ; au Tessin ${priceFmt} CHF/l${euroHint('environ')}`,
   })[locale];
+  const reportedStamp = observation.reported ? ({
+    it: `Ultima segnalazione al TCS: ${observationStamp}.`,
+    en: `Latest report to TCS: ${observationStamp}.`,
+    de: `Letzte Meldung beim TCS: ${observationStamp}.`,
+    fr: `Dernier signalement au TCS : ${observationStamp}.`,
+  })[locale] : null;
   // Regional page: the Swiss average answers the question, Ticino follows.
   const intro = swissPriceFmt !== null ? ({
-    it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}: media ${swissPriceFmt} CHF/l${ticinoPart}. Campione TCS del ${observationStamp}.`,
-    en: `${fuelLabel} price in Switzerland${todayWord}: average ${swissPriceFmt} CHF/l${ticinoPart}. TCS sample collected ${observationStamp}.`,
-    de: `${fuelLabel}preis in der Schweiz${todayWord}: Mittel ${swissPriceFmt} CHF/l${ticinoPart}. TCS-Stichprobe, abgerufen ${observationStamp}.`,
-    fr: `Prix ${frFuelOf(fuelLabel)} en Suisse${todayWord} : moyenne ${swissPriceFmt} CHF/l${ticinoPart}. Échantillon TCS acquis ${observationStamp}.`,
+    it: `Prezzo ${fuelLabel.toLowerCase()} in Svizzera${todayWord}: media ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `Campione TCS del ${observationStamp}.`}`,
+    en: `${fuelLabel} price in Switzerland${todayWord}: average ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `TCS sample collected ${observationStamp}.`}`,
+    de: `${fuelLabel}preis in der Schweiz${todayWord}: Mittel ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `TCS-Stichprobe, abgerufen ${observationStamp}.`}`,
+    fr: `Prix ${frFuelOf(fuelLabel)} en Suisse${todayWord} : moyenne ${swissPriceFmt} CHF/l${ticinoPart}. ${reportedStamp ?? `Échantillon TCS acquis ${observationStamp}.`}`,
   })[locale] : ({
     it: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: media ${priceFmt} CHF/l, circa ${eurEquivalentFmt} EUR/l al cambio BCE ${rateDateStamp}. Fonte TCS, campione acquisito ${observationStamp}.`
-      : `${descriptionLead}: media ${priceFmt} CHF/l, range ${range}. Fonte TCS, dati acquisiti ${observationStamp}.`,
+      ? `${descriptionLead}: media ${priceFmt} CHF/l, circa ${eurEquivalentFmt} EUR/l al cambio BCE ${rateDateStamp}. ${reportedStamp ?? `Fonte TCS, campione acquisito ${observationStamp}.`}`
+      : `${descriptionLead}: media ${priceFmt} CHF/l, range ${range}. ${reportedStamp ?? `Fonte TCS, dati acquisiti ${observationStamp}.`}`,
     en: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: average ${priceFmt} CHF/l (about ${eurEquivalentFmt} EUR/l at ECB rate ${rateDateStamp}). TCS sample collected ${observationStamp}.`
-      : `${descriptionLead}: average ${priceFmt} CHF/l, range ${range}. TCS source, collected ${observationStamp}.`,
+      ? `${descriptionLead}: average ${priceFmt} CHF/l (about ${eurEquivalentFmt} EUR/l at ECB rate ${rateDateStamp}). ${reportedStamp ?? `TCS sample collected ${observationStamp}.`}`
+      : `${descriptionLead}: average ${priceFmt} CHF/l, range ${range}. ${reportedStamp ?? `TCS source, collected ${observationStamp}.`}`,
     de: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead}: Mittel ${priceFmt} CHF/l (rund ${eurEquivalentFmt} EUR/l zum EZB-Kurs ${rateDateStamp}). TCS-Stichprobe abgerufen ${observationStamp}.`
-      : `${descriptionLead}: Mittel ${priceFmt} CHF/l, Spanne ${range}. Quelle TCS, abgerufen ${observationStamp}.`,
+      ? `${descriptionLead}: Mittel ${priceFmt} CHF/l (rund ${eurEquivalentFmt} EUR/l zum EZB-Kurs ${rateDateStamp}). ${reportedStamp ?? `TCS-Stichprobe abgerufen ${observationStamp}.`}`
+      : `${descriptionLead}: Mittel ${priceFmt} CHF/l, Spanne ${range}. ${reportedStamp ?? `Quelle TCS, abgerufen ${observationStamp}.`}`,
     fr: eurEquivalentFmt !== null && rateDateStamp
-      ? `${descriptionLead} : moyenne ${priceFmt} CHF/l (environ ${eurEquivalentFmt} EUR/l au taux BCE du ${rateDateStamp}). Échantillon TCS acquis ${observationStamp}.`
-      : `${descriptionLead} : moyenne ${priceFmt} CHF/l, plage ${range}. Source TCS, relevé acquis ${observationStamp}.`,
+      ? `${descriptionLead} : moyenne ${priceFmt} CHF/l (environ ${eurEquivalentFmt} EUR/l au taux BCE du ${rateDateStamp}). ${reportedStamp ?? `Échantillon TCS acquis ${observationStamp}.`}`
+      : `${descriptionLead} : moyenne ${priceFmt} CHF/l, plage ${range}. ${reportedStamp ?? `Source TCS, relevé acquis ${observationStamp}.`}`,
   })[locale];
   const introTagline = ({
     it: `Media ${priceFmt} CHF/l · ${range} CHF/l · ${zonePrice.stations.length} stazioni campionate in ${shortArea}.`,
@@ -1899,7 +1968,21 @@ function renderPage(inp: PageInputs): string {
     de: `Mittel ${priceFmt} CHF/l · ${range} CHF/l · ${zonePrice.stations.length} erfasste Tankstellen in ${shortArea}.`,
     fr: `Moyenne ${priceFmt} CHF/l · ${range} CHF/l · ${zonePrice.stations.length} stations observées en ${shortArea}.`,
   })[locale] + (deltaYest === null ? '' : ` ${deltaYestFmt} ${comparisonLabel(1)}.`);
-  const provenance = ({
+  const reported = observation.reported;
+  const reportedSpan = reported && observation.collectedAt ? {
+    oldest: formatFuelDateDisplay(new Date(reported.oldestAt)),
+    newest: formatFuelDateDisplay(new Date(reported.newestAt)),
+    read: formatFuelDateDisplay(new Date(observation.collectedAt)),
+    fresh: reported.freshCount,
+    total: observation.count,
+  } : null;
+  const sameDay = reportedSpan?.oldest === reportedSpan?.newest;
+  const provenance = reportedSpan ? ({
+    it: `Prezzi segnalati al TCS dagli automobilisti ${sameDay ? `il ${reportedSpan.newest}` : `tra il ${reportedSpan.oldest} e il ${reportedSpan.newest}`}; ${reportedSpan.fresh} su ${reportedSpan.total} nelle 48 ore prima della nostra lettura, il ${reportedSpan.read}.`,
+    en: `Prices reported to TCS by drivers ${sameDay ? `on ${reportedSpan.newest}` : `between ${reportedSpan.oldest} and ${reportedSpan.newest}`}; ${reportedSpan.fresh} of ${reportedSpan.total} in the 48 hours before we read them, on ${reportedSpan.read}.`,
+    de: `Preise von Autofahrern ${sameDay ? `am ${reportedSpan.newest}` : `zwischen dem ${reportedSpan.oldest} und dem ${reportedSpan.newest}`} beim TCS gemeldet; ${reportedSpan.fresh} von ${reportedSpan.total} in den 48 Stunden vor unserem Abruf am ${reportedSpan.read}.`,
+    fr: `Prix signalés au TCS par les automobilistes ${sameDay ? `le ${reportedSpan.newest}` : `entre le ${reportedSpan.oldest} et le ${reportedSpan.newest}`} ; ${reportedSpan.fresh} sur ${reportedSpan.total} dans les 48 heures avant notre lecture, le ${reportedSpan.read}.`,
+  })[locale] : ({
     it: `Dati acquisiti: ${observationStamp}. L’orario di variazione del prezzo alla pompa non è fornito dalla fonte.`,
     en: `Data collected: ${observationStamp}. The source does not provide the time of the price change at the pump.`,
     de: `Daten abgerufen: ${observationStamp}. Die Quelle nennt keinen Zeitpunkt der Preisänderung an der Zapfsäule.`,
@@ -1978,7 +2061,7 @@ function renderPage(inp: PageInputs): string {
             logoAlt: s.brand || s.name,
             iconSvg: logoUrl ? undefined : ICON_FUEL_SVG,
             title: s.name,
-            subtitle: s.address,
+            subtitle: [s.address, s.priceDate ? fuelPriceDateLabel(s.priceDate, locale) : ''].filter(Boolean).join(' · '),
             metric: `${formatPrice(s.priceChf, locale)} ${copy.currencyLabel}`,
             metricTone: 'accent',
           });
@@ -1989,6 +2072,30 @@ function renderPage(inp: PageInputs): string {
         })
         .join('')}</ol>`
     : `<p class="s-gWHXua">${esc(copy.trendEmpty)}</p>`;
+  // Stations nobody has reported lately: outside the ranking, but still there.
+  const outdatedLinks = (stationContexts ?? []).flatMap((context) => {
+    const known = context.lastKnown[fuel];
+    if (!known || (zone && !stationBelongsToZone(context.station, zone))) return [];
+    const href = buildFuelStationPath(locale, fuel, context.zone, context.slug);
+    if (!isFuelLeafEmitted(href, emittedStationPaths)) return [];
+    const label = [`${context.brandDisplay} ${context.streetDisplay}`.trim(), context.city].filter(Boolean).join(', ');
+    return [`<li><a class="text-accent underline" href="${esc(href)}">${esc(label)}</a></li>`];
+  });
+  const outdatedStationsHtml = outdatedLinks.length > 0
+    ? `<h3 class="s-h2" style="font-size:18px;margin:18px 0 6px">${esc(({
+        it: 'Stazioni senza un prezzo recente',
+        en: 'Stations without a recent price',
+        de: 'Tankstellen ohne aktuellen Preis',
+        fr: 'Stations sans prix récent',
+      })[locale])}</h3>
+    <p class="s-C63fWv">${esc(({
+        it: 'Da settimane nessuno segnala un prezzo al TCS: restano fuori da media e classifica. Nella pagina trovi l’ultimo prezzo noto.',
+        en: 'Nobody has reported a price to TCS for weeks: they are left out of the average and the ranking. Their page shows the last known price.',
+        de: 'Seit Wochen hat niemand dem TCS einen Preis gemeldet: Sie zählen nicht zu Durchschnitt und Rangliste. Ihre Seite zeigt den letzten bekannten Preis.',
+        fr: 'Depuis des semaines, personne ne signale de prix au TCS : elles restent hors de la moyenne et du classement. Leur page donne le dernier prix connu.',
+      })[locale])}</p>
+    <ul>${outdatedLinks.join('')}</ul>`
+    : '';
   const tripCalculatorHtml = avg !== null
     ? renderFuelTripCalculatorMarkup({
         locale,
@@ -2000,7 +2107,7 @@ function renderPage(inp: PageInputs): string {
         referenceSource: ({ it: 'TCS · media campione', en: 'TCS · sample average', de: 'TCS · Stichprobenmittel', fr: 'TCS · moyenne de l’échantillon' })[locale],
         referenceDate: observationStamp,
         alternativeSource: stationsForEditorial[0] ? `TCS · ${stationsForEditorial[0].name || stationsForEditorial[0].brand || 'station'}` : null,
-        alternativeDate: stationsForEditorial[0]?.observedAt ? formatFuelDateDisplay(new Date(stationsForEditorial[0].observedAt)) : null,
+        alternativeDate: stationsForEditorial[0]?.priceDate ? formatFuelDateDisplay(new Date(stationsForEditorial[0].priceDate.iso)) : null,
         showExchangeRateNote: false,
         copy: fuelTripCopy(locale),
       })
@@ -2012,7 +2119,7 @@ function renderPage(inp: PageInputs): string {
     const d = new Date(referenceDate.getTime() - i * 24 * 60 * 60 * 1000);
     const key = d.toISOString().slice(0, 10);
     if (i === 0) {
-      trendRows.push({ date: key, price: observationDate ? avg : null });
+      trendRows.push({ date: key, price: collectedDate ? avg : null });
     } else {
       const val = lookbackPrice(history, zone, fuel, i, referenceDate);
       trendRows.push({ date: key, price: val });
@@ -2031,7 +2138,7 @@ function renderPage(inp: PageInputs): string {
   // we don't need a separate page-level fallback paragraph anymore.
   const swissSeriesByRange = FUEL_RANGE_KEYS.reduce(
     (acc, rk) => {
-      acc[rk] = buildFuelHistorySeries(history, zone, fuel, FUEL_RANGE_DAYS[rk], referenceDate, observationDate ? avg : null);
+      acc[rk] = buildFuelHistorySeries(history, zone, fuel, FUEL_RANGE_DAYS[rk], referenceDate, collectedDate ? avg : null);
       return acc;
     },
     {} as Record<FuelRangeKey, FuelSeriesPoint[]>,
@@ -2072,8 +2179,8 @@ function renderPage(inp: PageInputs): string {
       ? `<p class="s-T__epv">${esc(copy.periodAvgUnavailableNote)}</p>`
       : '';
 
-  // "Base dati in costruzione" fallback note — shown when either delta cannot
-  // be computed (no yesterday snapshot, or no 7-day-ago snapshot). Links to
+  // Note shown when either delta cannot be computed (no snapshot for that day,
+  // or too few of today's stations had a price in it). Links to
   // the long-form stats page where the full history chart lives.
   const statsHref = FUEL_STATS_HUB_PATH[locale];
   const unavailableNoteHtml =
@@ -2130,7 +2237,7 @@ function renderPage(inp: PageInputs): string {
     url: canonicalUrl,
     description: intro,
     inLanguage: locale,
-    ...(observation.collectedAt ? { dateModified: observation.collectedAt } : {}),
+    ...(observation.priceAt ? { dateModified: observation.priceAt } : {}),
   });
 
   // Product LD is intentionally NOT emitted for daily zone pages.
@@ -2207,6 +2314,7 @@ function renderPage(inp: PageInputs): string {
   <section class="s-ziawP1" aria-labelledby="stations">
     <h2 id="stations" class="s-h2">${esc(copy.stationsLabel(stationList.length, whereLabel))}</h2>
     ${stationsHtml}
+    ${outdatedStationsHtml}
   </section>
   ${tripCalculatorHtml}
   ${DRIVEBY_AD_SNIPPET}
@@ -2510,6 +2618,8 @@ interface StationContext {
   brandName: string;
   streetDisplay: string;
   prices: { diesel: number | null; benzina: number | null };
+  /** Outdated price of a fuel with no usable one: the page stays, dated. */
+  lastKnown: Record<FuelType, ReturnType<typeof lastKnownFromStation>>;
 }
 
 // Defensive twin of the crawler-side dedup (`scripts/lib/fuel-station-dedup.mjs`):
@@ -2532,7 +2642,13 @@ export function collectSwissStationContexts(dataset: FuelPricesDataset): Station
   const out: StationContext[] = [];
   const slugSeen = new Set<string>();
   for (const s of swissCategoryStations(dataset)) {
-    if (!s || !pricesFromStation(s)) continue;
+    if (!s) continue;
+    // A station nobody has reported lately is still there: it keeps its page
+    // with the last known price. Only a station never priced has none.
+    const lastKnown = { diesel: lastKnownFromStation(s, 'diesel'), benzina: lastKnownFromStation(s, 'benzina') };
+    const prices = pricesFromStation(s)
+      ?? (lastKnown.diesel || lastKnown.benzina ? { diesel: null, benzina: null } : null);
+    if (!prices) continue;
     // Skip totally-empty stations (no brand + no name = unidentifiable)
     if (!s.brand && !s.name) continue;
     const dedupKey = stationPluginDedupKey(s);
@@ -2540,8 +2656,6 @@ export function collectSwissStationContexts(dataset: FuelPricesDataset): Station
     seen.add(dedupKey);
     const zone = zoneForAddress(s.address);
     if (!zone) continue; // outside the 5 Ticino zones
-    const prices = pricesFromStation(s);
-    if (!prices) continue;
     const baseSlug = buildStationSlug({ brand: s.brand, name: s.name, address: s.address });
     if (!baseSlug) continue;
       // Ensure slug uniqueness across the full set (rare collision possible)
@@ -2578,6 +2692,7 @@ export function collectSwissStationContexts(dataset: FuelPricesDataset): Station
       brandName: baseBrandDisplay,
       streetDisplay: street,
       prices,
+      lastKnown,
     });
   }
   return out;
@@ -2606,13 +2721,13 @@ function groupByZone(contexts: readonly StationContext[]): Map<FuelZone, Station
 
 interface StationCopy {
   h1: (brand: string, street: string, city: string, fuelLabel: string) => string;
-  intro: (brand: string, city: string, price: string, fuelLabel: string) => string;
+  intro: (brand: string, city: string, price: string, fuelLabel: string, dateLabel: string) => string;
   paragraph: (brand: string, city: string, price: string, zoneAvg: string, fuelLabel: string) => string;
   ranking: (rank: string, total: number, city: string) => string;
   infoHeading: string;
   infoBrand: string;
   infoAddress: string;
-  infoUpdated: string;
+  infoUpdated: Record<'reported' | 'collected', string>;
   currency: string;
   backToZone: (zone: string) => string;
   rankCheapest: string;
@@ -2631,10 +2746,10 @@ interface StationCopy {
 /** Shared reading guidance: no assumed taxes, premiums, queue costs or exchange rate. */
 function fuelComparisonNotes(locale: FuelDailyLocale, place: string, source: 'TCS' | 'MIMIT'): string[] {
   const sourceNote = source === 'TCS' ? {
-    it: 'Il radar TCS raccoglie prezzi segnalati dagli utenti. L’acquisizione indica quando abbiamo letto il dato, non quando il gestore ha modificato il prezzo. La presenza di una stazione nel campione non garantisce che il prezzo sia ancora valido alla pompa.',
-    en: 'The TCS radar collects user-reported prices. Collection time records when we read the data, not when the operator changed its price. A station appearing in this sample does not guarantee that the displayed price is still valid at the pump.',
-    de: 'Der TCS-Radar sammelt Preisangaben von Nutzern. Die Abrufzeit bezeichnet das Lesen der Daten, nicht die Preisänderung durch den Betreiber. Eine erfasste Tankstelle garantiert keinen weiterhin gültigen Preis an der Zapfsäule.',
-    fr: 'Le radar TCS recueille les prix signalés par les utilisateurs. L’acquisition indique quand nous avons lu le relevé, pas quand le gestionnaire a modifié le tarif. La présence d’une station ne garantit pas que son prix soit encore valable à la pompe.',
+    it: 'Il radar TCS raccoglie prezzi segnalati dagli utenti. La data accanto a un prezzo è quella dell’ultima segnalazione al TCS; se il TCS non la indica, è il giorno in cui abbiamo letto il dato. La presenza di una stazione nel campione non garantisce che il prezzo sia ancora valido alla pompa.',
+    en: 'The TCS radar collects user-reported prices. The date next to a price is the day it was last reported to TCS; when TCS gives none, it is the day we read it. A station appearing in this sample does not guarantee that the displayed price is still valid at the pump.',
+    de: 'Der TCS-Radar sammelt Preisangaben von Nutzern. Das Datum neben einem Preis ist der Tag der letzten Meldung beim TCS; fehlt es dort, ist es der Tag unseres Abrufs. Eine erfasste Tankstelle garantiert keinen weiterhin gültigen Preis an der Zapfsäule.',
+    fr: 'Le radar TCS recueille les prix signalés par les utilisateurs. La date à côté d’un prix est celle du dernier signalement au TCS ; si le TCS ne l’indique pas, c’est le jour où nous avons lu le relevé. La présence d’une station ne garantit pas que son prix soit encore valable à la pompe.',
   }[locale] : {
     it: 'I prezzi MIMIT Osservaprezzi sono comunicati dai gestori delle stazioni. Controlla la data della comunicazione e la modalità di rifornimento: self-service e servito possono avere listini diversi. La data di generazione della pagina non sostituisce la data del prezzo dichiarato dal gestore.',
     en: 'MIMIT Osservaprezzi prices are reported by station operators. Check the reporting date and service mode: self-service and attended pumps may have different prices. The page generation date does not replace the date of the operator’s price report.',
@@ -2676,13 +2791,13 @@ function fuelComparisonNotes(locale: FuelDailyLocale, place: string, source: 'TC
 const STATION_COPY: Record<FuelDailyLocale, StationCopy> = {
   it: {
     h1: (b, st, c, f) => `Prezzo ${f.toLowerCase()} ${b} ${st} a ${c}`,
-    intro: (b, c, p, f) => `Il campione TCS riporta ${f.toLowerCase()} a ${p} CHF/litro per la stazione ${b} di ${c}. Controlla la data di acquisizione e verifica il prezzo alla pompa prima del rifornimento.`,
+    intro: (b, c, p, f, d) => `Il campione TCS riporta ${f.toLowerCase()} a ${p} CHF/litro per la stazione ${b} di ${c}${d ? `, ${d}` : ''}. Verifica il prezzo alla pompa prima del rifornimento.`,
     paragraph: (b, c, p, zAvg, f) => `Alla stazione ${b} di ${c} il prezzo ${itFuelGenitive(f)} è ${p} CHF/litro rispetto alla media di zona di ${zAvg} CHF/litro. Questo dato ti aiuta a capire se conviene fare rifornimento qui oppure in una stazione vicina. Incrocia il valore con lo storico settimanale del prezzo in zona per decidere se aspettare o pieno subito. Usa la mappa dei valichi doganali per verificare la fila prima di spostarti e la guida frontaliere per capire costi e tempi complessivi del tragitto casa-lavoro.`,
     ranking: (r, t, c) => `Posizione nella classifica di ${c}: ${r} (${t} stazioni rilevate).`,
     infoHeading: 'Informazioni stazione',
     infoBrand: 'Brand',
     infoAddress: 'Indirizzo',
-    infoUpdated: 'Acquisizione dato prezzo',
+    infoUpdated: { reported: 'Prezzo segnalato il', collected: 'Prezzo letto il' },
     currency: 'CHF/litro',
     backToZone: (z) => `Torna al prezzo medio zona ${z}`,
     rankCheapest: 'più economica',
@@ -2697,13 +2812,13 @@ const STATION_COPY: Record<FuelDailyLocale, StationCopy> = {
   },
   en: {
     h1: (b, st, c, f) => `${f} price ${b} ${st} in ${c}`,
-    intro: (b, c, p, f) => `The TCS sample reports ${f.toLowerCase()} at ${p} CHF per litre for the ${b} station in ${c}. Check the collection date and confirm the pump price before refuelling.`,
+    intro: (b, c, p, f, d) => `The TCS sample reports ${f.toLowerCase()} at ${p} CHF per litre for the ${b} station in ${c}${d ? `, ${d}` : ''}. Confirm the pump price before refuelling.`,
     paragraph: (b, c, p, zAvg, f) => `At the ${b} station in ${c} the ${f.toLowerCase()} price is ${p} CHF per litre vs the zone average of ${zAvg} CHF per litre. Use this gap to decide whether to fill up here or at a nearby station. Cross-check with the weekly zone trend to plan your refuel, check the border crossing queue before you drive, and use the cross-border commuter guide for the full commute picture.`,
     ranking: (r, t, c) => `Rank in ${c}: ${r} (${t} stations observed).`,
     infoHeading: 'Station info',
     infoBrand: 'Brand',
     infoAddress: 'Address',
-    infoUpdated: 'Price data collected',
+    infoUpdated: { reported: 'Price reported on', collected: 'Price read on' },
     currency: 'CHF/litre',
     backToZone: (z) => `Back to ${z} zone average`,
     rankCheapest: 'cheapest',
@@ -2718,13 +2833,13 @@ const STATION_COPY: Record<FuelDailyLocale, StationCopy> = {
   },
   de: {
     h1: (b, st, c, f) => `${f}preis ${b} ${st} in ${c}`,
-    intro: (b, c, p, f) => `Die TCS-Stichprobe nennt ${p} CHF pro Liter für ${f} an der Tankstelle ${b} in ${c}. Prüfen Sie das Abrufdatum und bestätigen Sie den Preis vor dem Tanken an der Zapfsäule.`,
+    intro: (b, c, p, f, d) => `Die TCS-Stichprobe nennt ${p} CHF pro Liter für ${f} an der Tankstelle ${b} in ${c}${d ? `, ${d}` : ''}. Prüfen Sie den Preis vor dem Tanken an der Zapfsäule.`,
     paragraph: (b, c, p, zAvg, f) => `An der Tankstelle ${b} in ${c} liegt der ${f}preis bei ${p} CHF pro Liter gegenüber dem Zonendurchschnitt von ${zAvg} CHF pro Liter. Nutze die Differenz, um zu entscheiden, ob du hier oder an einer benachbarten Tankstelle tankst. Die Seite zeigt den verfügbaren Datenstand; ein Neuaufbau bestätigt keinen neuen Preis an der Zapfsäule. Vergleiche mit dem Wochenverlauf der Zone, prüfe die Wartezeit am nächsten Grenzübergang und konsultiere den Grenzgänger-Leitfaden für die gesamte Pendel-Kostenrechnung. So planst du deinen Tankstopp optimal: vor oder nach der Grenze, mit oder ohne Umweg, je nach Tagesdifferenz zwischen Italien und der Schweiz.`,
     ranking: (r, t, c) => `Rang in ${c}: ${r} (${t} erfasste Tankstellen).`,
     infoHeading: 'Tankstellen-Infos',
     infoBrand: 'Marke',
     infoAddress: 'Adresse',
-    infoUpdated: 'Preisdaten abgerufen',
+    infoUpdated: { reported: 'Preis gemeldet am', collected: 'Preis abgerufen am' },
     currency: 'CHF/Liter',
     backToZone: (z) => `Zurück zum Zonendurchschnitt ${z}`,
     rankCheapest: 'günstigste',
@@ -2739,13 +2854,13 @@ const STATION_COPY: Record<FuelDailyLocale, StationCopy> = {
   },
   fr: {
     h1: (b, st, c, f) => `Prix ${frFuelOf(f)} ${b} ${st} à ${c}`,
-    intro: (b, c, p, f) => `L’échantillon TCS indique ${frFuelOf(f)} à ${p} CHF le litre pour la station ${b} à ${c}. Vérifiez la date d’acquisition et le prix à la pompe avant de faire le plein.`,
+    intro: (b, c, p, f, d) => `L’échantillon TCS indique ${frFuelThe(f)} à ${p} CHF le litre pour la station ${b} à ${c}${d ? `, ${d}` : ''}. Vérifiez le prix à la pompe avant de faire le plein.`,
     paragraph: (b, c, p, zAvg, f) => `À la station ${b} de ${c}, le prix ${frFuelOf(f)} est de ${p} CHF le litre contre une moyenne de zone de ${zAvg} CHF le litre. Utilisez cet écart pour choisir si faire le plein ici ou dans une station voisine. Croisez avec la tendance hebdomadaire de la zone, vérifiez le temps d'attente au poste-frontière le plus proche et consultez le guide frontalier pour l'ensemble du calcul du trajet.`,
     ranking: (r, t, c) => `Classement à ${c} : ${r} (${t} stations observées).`,
     infoHeading: 'Infos station',
     infoBrand: 'Marque',
     infoAddress: 'Adresse',
-    infoUpdated: 'Acquisition du prix',
+    infoUpdated: { reported: 'Prix signalé le', collected: 'Prix lu le' },
     currency: 'CHF/litre',
     backToZone: (z) => `Retour à la moyenne de zone ${z}`,
     rankCheapest: 'la moins chère',
@@ -2759,6 +2874,56 @@ const STATION_COPY: Record<FuelDailyLocale, StationCopy> = {
     contextParagraphs: (b, c, z, _f) => fuelComparisonNotes('fr', `${b}, ${c} (${z})`, 'TCS'),
   },
 };
+
+/**
+ * Wording of a station whose price TCS calls outdated (nobody has reported one
+ * for weeks). The page answers with the last known price and the day it was
+ * reported, and keeps it out of every average and ranking.
+ */
+function lastKnownStationCopy(
+  locale: FuelDailyLocale,
+  fuelLabel: string,
+  station: string,
+  city: string,
+  zone: string,
+  priceFmt: string,
+  day: string | null,
+  zoneAvgFmt: string | null,
+): { intro: string; badge: string; note: string } {
+  return {
+    it: {
+      intro: `Ultimo prezzo ${fuelLabel.toLowerCase()} noto da ${station} a ${city}: ${priceFmt} CHF/litro${day ? `, segnalato il ${day}` : ''}.${zoneAvgFmt ? ` Media attuale a ${zone}: ${zoneAvgFmt} CHF/litro.` : ''}`,
+      badge: 'Ultimo prezzo noto',
+      note: `${day ? `Dal ${day} nessuno ha segnalato al TCS un prezzo nuovo per questa stazione` : 'Da settimane nessuno segnala al TCS un prezzo nuovo per questa stazione'}: non è il prezzo di oggi e non entra nella media né nella classifica di ${zone}. Controlla il listino alla pompa, oppure scegli dalla classifica una stazione con un prezzo recente.`,
+    },
+    en: {
+      intro: `Last known ${fuelLabel.toLowerCase()} price at ${station} in ${city}: ${priceFmt} CHF/litre${day ? `, reported on ${day}` : ''}.${zoneAvgFmt ? ` Current ${zone} average: ${zoneAvgFmt} CHF/litre.` : ''}`,
+      badge: 'Last known price',
+      note: `${day ? `Nobody has reported a new price for this station to TCS since ${day}` : 'Nobody has reported a new price for this station to TCS for weeks'}: it is not today's price and it is left out of the ${zone} average and ranking. Check the pump, or pick a station with a recent price from the ranking.`,
+    },
+    de: {
+      intro: `Letzter bekannter ${fuelLabel}preis bei ${station} in ${city}: ${priceFmt} CHF/Liter${day ? `, gemeldet am ${day}` : ''}.${zoneAvgFmt ? ` Aktueller Durchschnitt in ${zone}: ${zoneAvgFmt} CHF/Liter.` : ''}`,
+      badge: 'Letzter bekannter Preis',
+      note: `${day ? `Seit dem ${day} hat niemand dem TCS einen neuen Preis für diese Tankstelle gemeldet` : 'Seit Wochen hat niemand dem TCS einen neuen Preis für diese Tankstelle gemeldet'}: Es ist nicht der heutige Preis, und er zählt weder zum Durchschnitt noch zur Rangliste von ${zone}. Prüfen Sie den Preis an der Zapfsäule oder wählen Sie in der Rangliste eine Tankstelle mit aktuellem Preis.`,
+    },
+    fr: {
+      intro: `Dernier prix connu ${frFuelOf(fuelLabel)} chez ${station} à ${city} : ${priceFmt} CHF/litre${day ? `, signalé le ${day}` : ''}.${zoneAvgFmt ? ` Moyenne actuelle à ${zone} : ${zoneAvgFmt} CHF/litre.` : ''}`,
+      badge: 'Dernier prix connu',
+      note: `${day ? `Depuis le ${day}, personne n’a signalé au TCS un nouveau prix pour cette station` : 'Depuis des semaines, personne n’a signalé au TCS un nouveau prix pour cette station'} : ce n’est pas le prix du jour et il ne compte ni dans la moyenne ni dans le classement de ${zone}. Vérifiez le prix à la pompe ou choisissez dans le classement une station au prix récent.`,
+    },
+  }[locale];
+}
+
+/** Said on a station page whose price is older than 48 hours. */
+function staleStationNote(locale: FuelDailyLocale, dateLabel: string): string {
+  const lead = dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1);
+  return {
+    it: `${lead}: non è un prezzo di oggi. Controlla il listino alla pompa prima di fare rifornimento.`,
+    en: `${lead}: this is not today's price. Check the pump before refuelling.`,
+    de: `${lead}: kein heutiger Preis. Prüfen Sie ihn vor dem Tanken an der Zapfsäule.`,
+    fr: `${lead} : ce n’est pas le prix du jour. Vérifiez-le à la pompe avant de faire le plein.`,
+  }[locale];
+}
 
 /**
  * Compose a per-station signature paragraph injected into the "station
@@ -2782,15 +2947,19 @@ interface StationSignatureInput {
   total: number;
   station: SwissStation;
   slug: string;
+  /** «prezzo segnalato il …», or empty when the source gives no date. */
+  dateLabel: string;
+  /** Outdated price: no "current" quote and no ranking slot. */
+  outdated: boolean;
 }
 
+const sentences = (parts: readonly string[]): string =>
+  parts.map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('. ');
+
 function buildStationSignaturePargaraph(inp: StationSignatureInput): string {
-  const { locale, brand, street, city, zone, fuelLabel, priceFmt, zoneAvgFmt, rankIndex, total, station, slug } = inp;
+  const { locale, brand, street, city, zone, fuelLabel, priceFmt, zoneAvgFmt, rankIndex, total, station, slug, dateLabel, outdated } = inp;
   const rankText = total > 0 ? `${rankIndex + 1}/${total}` : '—';
   const streetText = street && street.length > 0 ? street : (station.address ?? '');
-  const updatedText = station.updatedAt ?? station.observedAt
-    ? String(station.updatedAt ?? station.observedAt).slice(0, 10)
-    : '';
   const coords =
     typeof station.lat === 'number' && typeof station.lng === 'number'
       ? `${station.lat.toFixed(4)}, ${station.lng.toFixed(4)}`
@@ -2806,42 +2975,50 @@ function buildStationSignaturePargaraph(inp: StationSignatureInput): string {
   if (locale === 'it') {
     const parts = [
       `Questa scheda fa riferimento specifico alla stazione ${brand} ${streetText || slug} a ${city} (zona ${zone})`,
-      `oggi quotata ${priceFmt} CHF/litro per ${fuelLabel.toLowerCase()} contro una media zona di ${zoneAvgFmt} CHF/litro, posizione ${rankText} nella classifica locale`,
+      outdated
+        ? `ultimo prezzo noto ${priceFmt} CHF/litro per ${fuelLabel.toLowerCase()}, contro una media zona di ${zoneAvgFmt} CHF/litro`
+        : `quotata ${priceFmt} CHF/litro per ${fuelLabel.toLowerCase()} contro una media zona di ${zoneAvgFmt} CHF/litro, posizione ${rankText} nella classifica locale`,
     ];
     if (coords) parts.push(`coordinate ${coords}`);
     if (neighbour) parts.push(`comune italiano più vicino: ${neighbour}${distanceKm ? ` (${distanceKm} km)` : ''}`);
-    if (updatedText) parts.push(`acquisizione dato prezzo: ${updatedText}`);
-    return `${parts.join('. ')}. Usa questa pagina come riferimento puntuale per la tua routine di rifornimento: il confronto con il prezzo italiano vicino e con le altre stazioni della zona ${zone} cambia di giorno in giorno.`;
+    if (dateLabel) parts.push(dateLabel);
+    return `${sentences(parts)}. Usa questa pagina come riferimento puntuale per la tua routine di rifornimento: il confronto con il prezzo italiano vicino e con le altre stazioni della zona ${zone} cambia di giorno in giorno.`;
   }
   if (locale === 'de') {
     const parts = [
       `Dieses Datenblatt bezieht sich speziell auf die Tankstelle ${brand} ${streetText || slug} in ${city} (Zone ${zone})`,
-      `heute notiert zu ${priceFmt} CHF/Liter für ${fuelLabel} gegenüber einem Zonendurchschnitt von ${zoneAvgFmt} CHF/Liter, Rang ${rankText} in der lokalen Rangliste`,
+      outdated
+        ? `letzter bekannter Preis ${priceFmt} CHF/Liter für ${fuelLabel}, gegenüber einem Zonendurchschnitt von ${zoneAvgFmt} CHF/Liter`
+        : `notiert zu ${priceFmt} CHF/Liter für ${fuelLabel} gegenüber einem Zonendurchschnitt von ${zoneAvgFmt} CHF/Liter, Rang ${rankText} in der lokalen Rangliste`,
     ];
     if (coords) parts.push(`Koordinaten ${coords}`);
     if (neighbour) parts.push(`nächstgelegener italienischer Ort: ${neighbour}${distanceKm ? ` (${distanceKm} km)` : ''}`);
-    if (updatedText) parts.push(`Preisdaten abgerufen: ${updatedText}`);
-    return `${parts.join('. ')}. Nutze diese Seite als präzise Referenz für deine Tankroutine: der Vergleich mit dem nächsten italienischen Preis und mit den übrigen Tankstellen der Zone ${zone} ändert sich täglich.`;
+    if (dateLabel) parts.push(dateLabel);
+    return `${sentences(parts)}. Nutze diese Seite als präzise Referenz für deine Tankroutine: der Vergleich mit dem nächsten italienischen Preis und mit den übrigen Tankstellen der Zone ${zone} ändert sich täglich.`;
   }
   if (locale === 'fr') {
     const parts = [
       `Cette fiche se réfère spécifiquement à la station ${brand} ${streetText || slug} à ${city} (zone ${zone})`,
-      `aujourd'hui cotée ${priceFmt} CHF/litre pour ${frFuelThe(fuelLabel)} contre une moyenne de zone de ${zoneAvgFmt} CHF/litre, position ${rankText} dans le classement local`,
+      outdated
+        ? `dernier prix connu ${priceFmt} CHF/litre pour ${frFuelThe(fuelLabel)}, contre une moyenne de zone de ${zoneAvgFmt} CHF/litre`
+        : `cotée ${priceFmt} CHF/litre pour ${frFuelThe(fuelLabel)} contre une moyenne de zone de ${zoneAvgFmt} CHF/litre, position ${rankText} dans le classement local`,
     ];
     if (coords) parts.push(`coordonnées ${coords}`);
     if (neighbour) parts.push(`commune italienne la plus proche : ${neighbour}${distanceKm ? ` (${distanceKm} km)` : ''}`);
-    if (updatedText) parts.push(`prix acquis : ${updatedText}`);
-    return `${parts.join('. ')}. Utilisez cette page comme référence précise pour votre routine de plein : la comparaison avec le prix italien voisin et avec les autres stations de la zone ${zone} change chaque jour.`;
+    if (dateLabel) parts.push(dateLabel);
+    return `${sentences(parts)}. Utilisez cette page comme référence précise pour votre routine de plein : la comparaison avec le prix italien voisin et avec les autres stations de la zone ${zone} change chaque jour.`;
   }
   // en
   const parts = [
     `This page refers specifically to the ${brand} ${streetText || slug} station in ${city} (${zone} zone)`,
-    `quoted today at ${priceFmt} CHF/litre for ${fuelLabel.toLowerCase()} vs a zone average of ${zoneAvgFmt} CHF/litre, rank ${rankText} in the local leaderboard`,
+    outdated
+      ? `last known price ${priceFmt} CHF/litre for ${fuelLabel.toLowerCase()}, vs a zone average of ${zoneAvgFmt} CHF/litre`
+      : `quoted at ${priceFmt} CHF/litre for ${fuelLabel.toLowerCase()} vs a zone average of ${zoneAvgFmt} CHF/litre, rank ${rankText} in the local leaderboard`,
   ];
   if (coords) parts.push(`coordinates ${coords}`);
   if (neighbour) parts.push(`nearest Italian municipality: ${neighbour}${distanceKm ? ` (${distanceKm} km)` : ''}`);
-  if (updatedText) parts.push(`price data collected: ${updatedText}`);
-  return `${parts.join('. ')}. Use this page as a precise reference for your refuelling routine: the comparison with the closest Italian price and with the other stations in the ${zone} zone shifts day by day.`;
+  if (dateLabel) parts.push(dateLabel);
+  return `${sentences(parts)}. Use this page as a precise reference for your refuelling routine: the comparison with the closest Italian price and with the other stations in the ${zone} zone shifts day by day.`;
 }
 
 // ── Per-station hero + map + chart helpers (2026-05-18 redesign) ──
@@ -2904,9 +3081,9 @@ const STATION_REDESIGN: Record<FuelDailyLocale, StationRedesignLabels> = {
     historyAriaLabel: (z, f, avg) => `Andamento storico del prezzo ${f.toLowerCase()} nella zona ${z}, media ${avg} CHF/litro nell'intervallo selezionato.`,
     historyAriaLabelStation: (b, f, avg) => `Andamento storico del prezzo ${f.toLowerCase()} alla stazione ${b}, media ${avg} CHF/litro nell'intervallo selezionato.`,
     historyTrendLabel: 'Andamento prezzo',
-    adviceCheaper: (delta, z) => `Buona scelta: oggi questa stazione è ${delta} CHF/litro più economica della media zona ${z}.`,
+    adviceCheaper: (delta, z) => `Buona scelta: questa stazione è ${delta} CHF/litro più economica della media zona ${z}.`,
     adviceMedian: (z) => `Prezzo in linea con la media della zona ${z}: scegli in base alla comodità del percorso.`,
-    advicePremium: (delta, z) => `Attenzione: oggi questa stazione è ${delta} CHF/litro più cara della media zona ${z}. Valuta una stazione più economica nella classifica.`,
+    advicePremium: (delta, z) => `Attenzione: questa stazione è ${delta} CHF/litro più cara della media zona ${z}. Valuta una stazione più economica nella classifica.`,
     rankSuffix: (idx, tot) => tot > 0 ? `${idx + 1}° su ${tot}` : '—',
   },
   en: {
@@ -2927,9 +3104,9 @@ const STATION_REDESIGN: Record<FuelDailyLocale, StationRedesignLabels> = {
     historyAriaLabel: (z, f, avg) => `Historical ${f.toLowerCase()} price trend in the ${z} zone, average ${avg} CHF/litre over the selected range.`,
     historyAriaLabelStation: (b, f, avg) => `Historical ${f.toLowerCase()} price trend at ${b}, average ${avg} CHF/litre over the selected range.`,
     historyTrendLabel: 'Price trend',
-    adviceCheaper: (delta, z) => `Good pick: today this station is ${delta} CHF/litre cheaper than the ${z}-zone average.`,
+    adviceCheaper: (delta, z) => `Good pick: this station is ${delta} CHF/litre cheaper than the ${z}-zone average.`,
     adviceMedian: (z) => `Price in line with the ${z}-zone average: pick by route convenience.`,
-    advicePremium: (delta, z) => `Heads up: today this station is ${delta} CHF/litre above the ${z}-zone average. Consider a cheaper one from the ranking.`,
+    advicePremium: (delta, z) => `Heads up: this station is ${delta} CHF/litre above the ${z}-zone average. Consider a cheaper one from the ranking.`,
     rankSuffix: (idx, tot) => tot > 0 ? `#${idx + 1} of ${tot}` : '—',
   },
   de: {
@@ -2950,9 +3127,9 @@ const STATION_REDESIGN: Record<FuelDailyLocale, StationRedesignLabels> = {
     historyAriaLabel: (z, f, avg) => `Historischer ${f}-Preisverlauf in der Zone ${z}, Durchschnitt ${avg} CHF/Liter im ausgewählten Zeitraum.`,
     historyAriaLabelStation: (b, f, avg) => `Historischer ${f}-Preisverlauf bei ${b}, Durchschnitt ${avg} CHF/Liter im ausgewählten Zeitraum.`,
     historyTrendLabel: 'Preisverlauf',
-    adviceCheaper: (delta, z) => `Gute Wahl: heute ist diese Tankstelle ${delta} CHF/Liter günstiger als der Zonen-${z}-Schnitt.`,
+    adviceCheaper: (delta, z) => `Gute Wahl: Diese Tankstelle ist ${delta} CHF/Liter günstiger als der Zonen-${z}-Schnitt.`,
     adviceMedian: (z) => `Preis im Schnitt der Zone ${z}: wähle nach Route.`,
-    advicePremium: (delta, z) => `Achtung: heute ist diese Tankstelle ${delta} CHF/Liter teurer als der Zonen-${z}-Schnitt. Eine günstigere findest du in der Rangliste.`,
+    advicePremium: (delta, z) => `Achtung: Diese Tankstelle ist ${delta} CHF/Liter teurer als der Zonen-${z}-Schnitt. Eine günstigere findest du in der Rangliste.`,
     rankSuffix: (idx, tot) => tot > 0 ? `${idx + 1}/${tot}` : '—',
   },
   fr: {
@@ -2973,9 +3150,9 @@ const STATION_REDESIGN: Record<FuelDailyLocale, StationRedesignLabels> = {
     historyAriaLabel: (z, f, avg) => `Tendance historique du prix ${frFuelOf(f)} dans la zone ${z}, moyenne ${avg} CHF/litre sur la période sélectionnée.`,
     historyAriaLabelStation: (b, f, avg) => `Tendance historique du prix ${frFuelOf(f)} chez ${b}, moyenne ${avg} CHF/litre sur la période sélectionnée.`,
     historyTrendLabel: 'Tendance du prix',
-    adviceCheaper: (delta, z) => `Bon choix : aujourd'hui cette station est ${delta} CHF/litre moins chère que la moyenne de la zone ${z}.`,
+    adviceCheaper: (delta, z) => `Bon choix : cette station est ${delta} CHF/litre moins chère que la moyenne de la zone ${z}.`,
     adviceMedian: (z) => `Prix conforme à la moyenne de la zone ${z} : choisissez selon votre itinéraire.`,
-    advicePremium: (delta, z) => `Attention : aujourd'hui cette station est ${delta} CHF/litre plus chère que la moyenne de la zone ${z}. Voyez le classement pour une option moins chère.`,
+    advicePremium: (delta, z) => `Attention : cette station est ${delta} CHF/litre plus chère que la moyenne de la zone ${z}. Voyez le classement pour une option moins chère.`,
     rankSuffix: (idx, tot) => tot > 0 ? `${idx + 1}/${tot}` : '—',
   },
 };
@@ -3015,6 +3192,8 @@ interface StationHeroInput {
   readonly lat: number | null;
   readonly lng: number | null;
   readonly rootDir: string | undefined;
+  /** Shown instead of the difference and the rank when the price is outdated. */
+  readonly outdatedBadge: string | null;
 }
 
 /** Top hero card: brand identity + headline price + quick actions. */
@@ -3067,8 +3246,8 @@ function renderStationHero(inp: StationHeroInput): string {
       <div class="s-6aG_zc">${esc(inp.currency)} · ${esc(inp.fuelLabel)}</div>
     </div>
     <div class="s-D7-ehZ">
-      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:${deltaBg};color:${deltaTone};font-weight:700;font-size:13px;font-variant-numeric:tabular-nums">${esc(inp.deltaZoneFmt)} vs ${esc(inp.zoneLabel)}</span>
-      <a class="s-Ys_0Hs" href="${esc(inp.zonePath)}">${ICON_TROPHY_SVG} ${esc(rankText)} a ${esc(inp.city)} →</a>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:${deltaBg};color:${deltaTone};font-weight:700;font-size:13px;font-variant-numeric:tabular-nums">${esc(inp.outdatedBadge ?? `${inp.deltaZoneFmt} vs ${inp.zoneLabel}`)}</span>
+      ${inp.outdatedBadge ? '' : `<a class="s-Ys_0Hs" href="${esc(inp.zonePath)}">${ICON_TROPHY_SVG} ${esc(rankText)} a ${esc(inp.city)} →</a>`}
     </div>
   </div>
   ${actionsHtml}
@@ -3278,25 +3457,25 @@ function renderFuelStationFrontalierContext(args: {
       h: `${fuelLabel} per frontalieri: leggere il prezzo di ${brand} a ${city}`,
       p1: `Il prezzo rilevato per ${fuelLabel.toLowerCase()} presso ${brand} a ${city} è ${priceFmt} CHF/litro. La media delle stazioni campionate nella zona ${zone} è ${zoneAvgFmt} CHF/litro. Si tratta di una media aritmetica, non della mediana né di una media ponderata per quantità vendute. Il confronto descrive il campione disponibile e non dimostra che questa stazione sia la più economica fra tutti i distributori della zona. Le stazioni prive di un prezzo per questo carburante non contribuiscono al calcolo.`,
       p2: `Per confrontare un distributore italiano serve il prezzo dello stesso carburante, riferito a un periodo confrontabile. Converti i due valori nella stessa valuta con un cambio CHF/EUR datato, quindi moltiplica la differenza per i litri previsti. Lo stipendio del conducente non cambia il prezzo alla pompa. Dal possibile risparmio vanno sottratti carburante, pedaggi e altri costi della deviazione; il valore attribuito al tempo dipende dalle esigenze personali. Non esiste una distanza massima o una soglia di stipendio che renda sempre conveniente il rifornimento da un lato del confine.`,
-      p3: `La fonte svizzera è il radar TCS, basato su segnalazioni degli utenti. L’orario di acquisizione mostrato nella scheda indica quando il dato è stato letto, non quando il gestore ha modificato il prezzo. Rigenerare questa pagina non aggiorna la rilevazione. Prima del viaggio controlla anche indirizzo e modalità di servizio; una volta alla stazione verifica il prezzo esposto, che può essere cambiato rispetto al campione.`,
+      p3: `La fonte svizzera è il radar TCS, basato su segnalazioni degli utenti. La data accanto a un prezzo è quella dell’ultima segnalazione al TCS; se il TCS non la indica, è il giorno in cui abbiamo letto il dato. Prima del viaggio controlla anche indirizzo e modalità di servizio; una volta alla stazione verifica il prezzo esposto, che può essere cambiato rispetto al campione.`,
     },
     en: {
       h: `${fuelLabel} for cross-border workers: reading ${brand}'s price in ${city}`,
       p1: `The observed ${fuelLabel.toLowerCase()} price at ${brand} in ${city} is ${priceFmt} CHF/litre. The average for sampled stations in ${zone} is ${zoneAvgFmt} CHF/litre. This is an arithmetic mean, not a median or an average weighted by litres sold. The comparison describes the available sample and does not establish that this station is the cheapest among every provider in the area. Stations without a price for this fuel do not contribute to the calculation.`,
       p2: `An Italian comparison needs a price for the same fuel and a comparable observation period. Convert both values to the same currency using a dated CHF/EUR exchange rate, then multiply the difference by your planned litres. The driver’s salary does not change the pump price. Subtract fuel, tolls and other detour costs from potential savings; the value of time depends on personal circumstances. No universal maximum distance or salary threshold makes refuelling on either side of the border worthwhile.`,
-      p3: `The Swiss source is the TCS radar, based on user reports. The collection time in the station information records when the data was read, not when the operator changed its price. Rebuilding this page does not refresh the observation. Before travelling, also check the address and service mode; at the station, confirm the displayed pump price, which may have changed since collection.`,
+      p3: `The Swiss source is the TCS radar, based on user reports. The date next to a price is the day it was last reported to TCS; when TCS gives none, it is the day we read it. Before travelling, also check the address and service mode; at the station, confirm the displayed pump price, which may have changed since collection.`,
     },
     de: {
       h: `${fuelLabel} für Grenzgänger: den Preis von ${brand} in ${city} einordnen`,
       p1: `Der erfasste Preis für ${fuelLabel} bei ${brand} in ${city} beträgt ${priceFmt} CHF/Liter. Der Durchschnitt der erfassten Tankstellen in ${zone} beträgt ${zoneAvgFmt} CHF/Liter. Dies ist das arithmetische Mittel, weder der Median noch ein nach verkauften Litern gewichteter Wert. Der Vergleich beschreibt die verfügbare Stichprobe und belegt nicht, dass diese Tankstelle unter sämtlichen Anbietern der Zone am günstigsten ist. Tankstellen ohne Preisangabe für diesen Kraftstoff gehen nicht in die Berechnung ein.`,
       p2: `Ein Vergleich mit Italien benötigt denselben Kraftstoff und einen vergleichbaren Erhebungszeitraum. Rechnen Sie beide Werte mit einem datierten CHF/EUR-Kurs in dieselbe Währung um und multiplizieren Sie die Differenz mit der geplanten Literzahl. Der Lohn des Fahrers verändert den Preis an der Zapfsäule nicht. Ziehen Sie Kraftstoff, Maut und weitere Umwegkosten von einer möglichen Ersparnis ab. Der Wert der Zeit hängt von persönlichen Bedürfnissen ab. Es gibt keine allgemeine maximale Entfernung oder Lohngrenze, die das Tanken auf einer Seite stets wirtschaftlich macht.`,
-      p3: `Die Schweizer Quelle ist der TCS-Radar mit Meldungen von Nutzern. Die Abrufzeit in den Tankstellenangaben bezeichnet das Lesen des Datensatzes, nicht die Preisänderung des Betreibers. Ein Neuaufbau der Seite erneuert die Erhebung nicht. Prüfen Sie vor der Fahrt auch Adresse und Bedienungsart. Bestätigen Sie vor Ort den angezeigten Zapfsäulenpreis, denn er kann sich seit dem Abruf geändert haben.`,
+      p3: `Die Schweizer Quelle ist der TCS-Radar mit Meldungen von Nutzern. Das Datum neben einem Preis ist der Tag der letzten Meldung beim TCS; fehlt es dort, ist es der Tag unseres Abrufs. Prüfen Sie vor der Fahrt auch Adresse und Bedienungsart. Bestätigen Sie vor Ort den angezeigten Zapfsäulenpreis, denn er kann sich seit dem Abruf geändert haben.`,
     },
     fr: {
       h: `${fuelLabel} pour frontaliers : comprendre le prix de ${brand} à ${city}`,
       p1: `Le prix relevé pour ${frFuelThe(fuelLabel)} chez ${brand} à ${city} est de ${priceFmt} CHF/litre. La moyenne des stations observées dans la zone ${zone} est de ${zoneAvgFmt} CHF/litre. Il s’agit d’une moyenne arithmétique, pas d’une médiane ni d’une moyenne pondérée par les litres vendus. La comparaison décrit l’échantillon disponible et ne prouve pas que cette station soit la moins chère parmi tous les distributeurs de la zone. Les stations sans prix pour ce carburant sont exclues du calcul.`,
       p2: `La comparaison avec une station italienne nécessite le même carburant et des périodes de relevé comparables. Convertissez les deux valeurs dans la même devise avec un taux CHF/EUR daté, puis multipliez l’écart par les litres prévus. Le salaire du conducteur ne modifie pas le prix à la pompe. Déduisez du gain potentiel le carburant, les péages et les autres coûts du détour ; la valeur du temps dépend de vos besoins personnels. Aucune distance maximale ni aucun seuil salarial ne rend toujours avantageux le plein d’un côté de la frontière.`,
-      p3: `La source suisse est le radar TCS, alimenté par les utilisateurs. L’heure d’acquisition dans la fiche indique quand le relevé a été lu, pas quand l’exploitant a modifié son prix. La régénération de cette page ne renouvelle pas l’observation. Avant le trajet, contrôlez aussi l’adresse et le mode de service ; à la station, vérifiez le tarif affiché, qui peut avoir changé depuis l’acquisition.`,
+      p3: `La source suisse est le radar TCS, alimenté par les utilisateurs. La date à côté d’un prix est celle du dernier signalement au TCS ; si le TCS ne l’indique pas, c’est le jour où nous avons lu le relevé. Avant le trajet, contrôlez aussi l’adresse et le mode de service ; à la station, vérifiez le tarif affiché, qui peut avoir changé depuis l’acquisition.`,
     },
   };
   const c = copy[locale] || copy.it;
@@ -3327,17 +3506,18 @@ function renderStationPage(opts: {
   const copy = STATION_COPY[locale];
   const fuelLabel = FUEL_TYPE_LABEL[locale][fuel];
   const zoneLabel = FUEL_ZONE_DISPLAY[ctx.zone];
-  // TCS observation day of this fuel's price, never the build clock (same
-  // rule as the zone /oggi/ pages and the Italian station pages).
-  const observedAtRaw = fuel === 'diesel'
-    ? ctx.station.dieselUpdatedAt ?? ctx.station.updatedAt ?? ctx.station.observedAt
-    : ctx.station.updatedAt ?? ctx.station.observedAt;
-  const observedAtMs = typeof observedAtRaw === 'string' ? Date.parse(observedAtRaw) : Number.NaN;
-  const dateStamp = Number.isFinite(observedAtMs) ? new Date(observedAtMs).toISOString().slice(0, 10) : '';
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
-  const price = ctx.prices[fuel];
+  const lastKnown = ctx.prices[fuel] === null ? ctx.lastKnown[fuel] : null;
+  const price = ctx.prices[fuel] ?? lastKnown?.priceChf ?? null;
   if (price === null) return renderFuelBelowFloorBridge(canonicalPath, { selfCanonical: true });
+  // Day of this fuel's price, never the build clock nor, when TCS dates the
+  // price, the day we read it (same rule as the zone /oggi/ pages).
+  const priceDate = lastKnown
+    ? (lastKnown.updatedAt ? { iso: lastKnown.updatedAt, kind: 'reported' as const } : null)
+    : fuelPriceDate(ctx.station, fuel);
+  const dateStamp = stationObservationDay(ctx, fuel) ?? '';
+  const dateLabel = priceDate ? fuelPriceDateLabel(priceDate, locale) : '';
   const priceFmt = formatPrice(price, locale);
   const zoneAvgFmt = formatPrice(zoneAvg, locale);
 
@@ -3356,12 +3536,21 @@ function renderStationPage(opts: {
       : copy.rankPremium;
 
   // Delta vs zone average
-  const deltaZone = zoneAvg !== null ? Number((price - zoneAvg).toFixed(3)) : null;
+  const deltaZone = zoneAvg !== null && !lastKnown ? Number((price - zoneAvg).toFixed(3)) : null;
   const deltaZoneFmt = formatDelta(deltaZone, locale);
 
   let h1 = copy.h1(ctx.brandDisplay, ctx.streetDisplay, ctx.city, fuelLabel);
-  const intro = copy.intro(ctx.brandDisplay, ctx.city, priceFmt, fuelLabel);
-  const paragraph = copy.paragraph(ctx.brandDisplay, ctx.city, priceFmt, zoneAvgFmt, fuelLabel);
+  const outdated = lastKnown
+    ? lastKnownStationCopy(
+        locale, fuelLabel, `${ctx.brandDisplay} ${ctx.streetDisplay}`.trim(), ctx.city, zoneLabel, priceFmt,
+        lastKnown.updatedAt ? formatFuelDateDisplay(new Date(lastKnown.updatedAt)) : null,
+        zoneAvg === null ? null : zoneAvgFmt,
+      )
+    : null;
+  const intro = outdated?.intro ?? copy.intro(ctx.brandDisplay, ctx.city, priceFmt, fuelLabel, dateLabel);
+  const paragraph = outdated?.note ?? copy.paragraph(ctx.brandDisplay, ctx.city, priceFmt, zoneAvgFmt, fuelLabel);
+  const freshnessNote = outdated?.note
+    ?? (priceDate && isFuelPriceStale(priceDate.iso, today) ? staleStationNote(locale, dateLabel) : '');
   // Above-the-fold tagline (≤120 chars). Long intro/paragraph migrate
   // to the body section below the editorial review (advice), keeping
   // mobile-first hierarchy and preserving text-to-HTML ratio.
@@ -3513,8 +3702,9 @@ function renderStationPage(opts: {
     lat: hasGeo ? (ctx.station.lat as number) : null,
     lng: hasGeo ? (ctx.station.lng as number) : null,
     rootDir,
+    outdatedBadge: outdated?.badge ?? null,
   });
-  const adviceHtml = renderStationAdvice(locale, deltaZone, deltaZoneFmt, zoneLabel);
+  const adviceHtml = outdated ? '' : renderStationAdvice(locale, deltaZone, deltaZoneFmt, zoneLabel);
   const locationHtml = hasGeo
     ? renderStationLocationCard({
         locale,
@@ -3537,7 +3727,7 @@ function renderStationPage(opts: {
         zoneAvg,
         stationSlug: ctx.slug,
         brand: ctx.brandDisplay,
-        stationPriceToday: price,
+        stationPriceToday: ctx.prices[fuel],
       })
     : '';
 
@@ -3554,22 +3744,23 @@ function renderStationPage(opts: {
   <header class="s-S1RSUf">
     ${dateStamp ? `<p class="s-eyb">${esc(dateStamp)}</p>` : ''}
     <h1 class="s-h1">${esc(h1)}</h1>
-    <p class="s-lede">${esc(stationTaglineByLocale[locale])}</p>
+    <p class="s-lede">${esc(outdated?.intro ?? stationTaglineByLocale[locale])}</p>
+    ${freshnessNote ? `<p role="note" class="text-sm text-warning">${esc(freshnessNote)}</p>` : ''}
   </header>
   ${heroHtml}
   ${adviceHtml}
   ${locationHtml}
   ${historyHtml}
-  <section class="s-card" style="margin:0 0 24px" aria-labelledby="stationReview">
+  ${outdated ? '' : `<section class="s-card" style="margin:0 0 24px" aria-labelledby="stationReview">
     <h2 id="stationReview" class="s-h2" style="margin:0 0 12px;font-size:20px">${esc(editorialAssessment.heading)}</h2>
     <p class="s-E7ZJqo">${esc(editorialAssessment.body)}</p>
-  </section>
+  </section>`}
   <section class="s-card" style="margin:0 0 24px" aria-labelledby="stationInfo">
     <h2 id="stationInfo" class="s-h2" style="margin:0 0 12px;font-size:20px">${esc(copy.infoHeading)}</h2>
     <dl class="s-RPPdPW">
       <dt class="s-bovPrI">${esc(copy.infoBrand)}</dt><dd class="s-q3nqK4">${esc(ctx.brandDisplay)}</dd>
       <dt class="s-bovPrI">${esc(copy.infoAddress)}</dt><dd class="s-q3nqK4">${esc(ctx.station.address ?? '—')}</dd>
-      ${dateStamp ? `<dt class="s-bovPrI">${esc(copy.infoUpdated)}</dt><dd class="s-q3nqK4">${esc(dateStamp)}</dd>` : ''}
+      ${priceDate ? `<dt class="s-bovPrI">${esc(copy.infoUpdated[priceDate.kind])}</dt><dd class="s-q3nqK4">${esc(formatFuelDateDisplay(new Date(priceDate.iso)))}</dd>` : ''}
     </dl>
   </section>
   <section class="s-ziawP1" aria-labelledby="stationContext">
@@ -3591,10 +3782,12 @@ function renderStationPage(opts: {
         total,
         station: ctx.station,
         slug: ctx.slug,
+        dateLabel,
+        outdated: outdated !== null,
       }),
     )}</p>
   </section>
-  ${renderFuelStationFrontalierContext({ locale, brand: ctx.brandDisplay, city: ctx.city, zone: zoneLabel, fuel, fuelLabel, priceFmt, zoneAvgFmt })}
+  ${outdated ? '' : renderFuelStationFrontalierContext({ locale, brand: ctx.brandDisplay, city: ctx.city, zone: zoneLabel, fuel, fuelLabel, priceFmt, zoneAvgFmt })}
   <section class="s-GCEyQg" aria-label="${esc(copy.contextHeading)}">
     <p class="s-kvHUMU">${esc(intro)}</p>
     <p class="s-yOfiVn">${esc(paragraph)}</p>
@@ -4050,7 +4243,7 @@ function fitHeadingToTitleBudget(
 }
 
 /** Freshness window of a "today" fuel page: past it, the page says so. */
-export const FUEL_OBSERVATION_STALE_HOURS = 48;
+export const FUEL_OBSERVATION_STALE_HOURS = FUEL_PRICE_FRESH_HOURS;
 
 /**
  * The newest MIMIT reporting date (YYYY-MM-DD) among the given stations for
@@ -4060,12 +4253,11 @@ export const FUEL_OBSERVATION_STALE_HOURS = 48;
  * answering and every Italian title still read the build day).
  */
 /** Day of the Swiss station price the page shows, or null when the source gives none. */
-function stationObservationDay(station: StationContext['station'], fuel: FuelType): string | null {
-  const observedAt = fuel === 'diesel'
-    ? station.dieselUpdatedAt ?? station.updatedAt ?? station.observedAt
-    : station.updatedAt ?? station.observedAt;
-  const ms = typeof observedAt === 'string' ? Date.parse(observedAt) : Number.NaN;
-  return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : null;
+function stationObservationDay(ctx: StationContext, fuel: FuelType): string | null {
+  const iso = ctx.prices[fuel] === null
+    ? ctx.lastKnown[fuel]?.updatedAt ?? null
+    : fuelPriceDate(ctx.station, fuel)?.iso ?? null;
+  return iso ? new Date(iso).toISOString().slice(0, 10) : null;
 }
 
 export function latestItalianObservationDay(
@@ -4290,12 +4482,7 @@ function renderItalianCityPage(opts: {
         referenceDate: cheapest ? formatFuelObservationDate(italianStationObservationAt(cheapest, fuel), locale) : null,
         alternativeSource: crossBorder ? `TCS · ${crossBorder.swissStation.name || crossBorder.swissStation.brand || 'station'}` : null,
         alternativeDate: crossBorder
-          ? formatFuelObservationDate(
-            fuel === 'diesel'
-              ? crossBorder.swissStation.dieselUpdatedAt || crossBorder.swissStation.updatedAt || crossBorder.swissStation.observedAt
-              : crossBorder.swissStation.updatedAt || crossBorder.swissStation.observedAt,
-            locale,
-          )
+          ? formatFuelObservationDate(fuelPriceDate(crossBorder.swissStation, fuel)?.iso, locale)
           : null,
         exchangeRateDate: crossBorder ? formatFuelObservationDate(crossBorder.exchangeRateDate, locale) : null,
         copy: fuelTripCopy(locale),
@@ -4618,7 +4805,7 @@ export function generateFuelStationPages(opts: {
           rootDir,
         });
         pages[canonicalPath] = html;
-        const observedDay = stationObservationDay(ctx.station, fuel);
+        const observedDay = stationObservationDay(ctx, fuel);
         if (observedDay) opts.lastmodByPath?.set(canonicalPath, observedDay);
         emitted++;
         if (emitted >= maxPages) {
@@ -6036,7 +6223,7 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
 
       const STATION_MIN_WORDS = 250;
       const unavailableStationPaths = new Set(swissContexts.flatMap((ctx) =>
-        FUEL_TYPES.filter((fuel) => ctx.prices[fuel] === null).flatMap((fuel) =>
+        FUEL_TYPES.filter((fuel) => ctx.prices[fuel] === null && ctx.lastKnown[fuel] === null).flatMap((fuel) =>
           FUEL_DAILY_LOCALES.map((locale) => buildFuelStationPath(locale, fuel, ctx.zone, ctx.slug)))));
 
       const samePathSet = (left: ReadonlySet<string>, right: ReadonlySet<string>): boolean =>
@@ -6193,6 +6380,7 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
         updatedAt: c.station.updatedAt ?? null,
         dieselUpdatedAt: c.station.dieselUpdatedAt ?? null,
         observedAt: c.station.observedAt ?? null,
+        lastKnown: c.lastKnown,
         priceStatus: c.station.priceStatus,
       }));
       // The national index uses every canonical provider row. Reuse the
@@ -6222,6 +6410,7 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
           updatedAt: station.updatedAt ?? null,
           dieselUpdatedAt: station.dieselUpdatedAt ?? null,
           observedAt: station.observedAt ?? null,
+          lastKnown: { diesel: lastKnownFromStation(station, 'diesel'), benzina: lastKnownFromStation(station, 'benzina') },
           priceStatus: station.priceStatus,
         };
       });

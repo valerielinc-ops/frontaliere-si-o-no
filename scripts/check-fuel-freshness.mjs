@@ -10,6 +10,12 @@
  *
  *   node scripts/check-fuel-freshness.mjs [--max-age-hours 48] [--now ISO]
  *        [--fuel data/fuel-prices.json] [--cantons data/fuel-prices-cantons.json]
+ *        [--history data/fuel-prices-history]
+ *
+ * The retrieval time alone proves nothing about the prices: a source that
+ * keeps answering with the same file looks fresh on every run. So the Swiss
+ * prices are also compared with the previous daily snapshots, and the newest
+ * price reported to TCS has to fall inside the window.
  *
  * Exit 1 when any tracked source is older than the window (or undated),
  * 0 otherwise. Prints one JSON line with the measured ages either way, so the
@@ -31,11 +37,58 @@ function ageHours(now, iso, { dateOnly = false } = {}) {
   return Number(((now.getTime() - ms) / 3_600_000).toFixed(1));
 }
 
+/** Fewer shared prices than this cannot tell a frozen source from a quiet one. */
+const MIN_COMPARABLE_PRICES = 10;
+
+function comparablePrices(older, newer) {
+  const pairs = [];
+  for (const [slug, prices] of Object.entries(newer?.stations ?? {})) {
+    for (const fuel of ['benzina', 'diesel']) {
+      const before = older?.stations?.[slug]?.[fuel];
+      if (typeof before === 'number' && typeof prices?.[fuel] === 'number') pairs.push([before, prices[fuel]]);
+    }
+  }
+  return pairs;
+}
+
+/**
+ * Hours between the newest daily snapshot and the oldest one in a row with the
+ * very same Swiss prices, or null without enough prices to compare. In the 85
+ * days to 2026-12-23 two consecutive days were identical only from 16 to 23
+ * October, when the dataset was not being refreshed; otherwise some price always moved.
+ */
+export function unchangedPriceHours(history) {
+  const snapshots = (history ?? [])
+    .filter((snapshot) => /^\d{4}-\d{2}-\d{2}$/.test(snapshot?.date ?? ''))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const latest = snapshots[0];
+  if (!latest) return null;
+  let since = null;
+  for (const snapshot of snapshots.slice(1)) {
+    const pairs = comparablePrices(snapshot, latest);
+    if (pairs.length < MIN_COMPARABLE_PRICES) break;
+    since ??= latest.date;
+    if (pairs.some(([before, now]) => before !== now)) break;
+    since = snapshot.date;
+  }
+  return since === null ? null : (Date.parse(latest.date) - Date.parse(since)) / 3_600_000;
+}
+
+/** Newest price date given by TCS itself, or null when the dataset has none. */
+function newestReportedPrice(fuel) {
+  const dates = (fuel?.national?.stations ?? [])
+    .flatMap((station) => [station?.updatedAt, station?.dieselUpdatedAt])
+    .filter((value) => typeof value === 'string' && Number.isFinite(Date.parse(value)));
+  return dates.length > 0 ? new Date(Math.max(...dates.map((value) => Date.parse(value)))).toISOString() : null;
+}
+
 /**
  * Pure evaluation, exported for tests. Returns one entry per source with its
  * age and whether it breaches the window, plus the overall verdict.
+ *
+ * @param {{ fuel: any, cantons?: any, history?: any[], now?: Date, maxAgeHours?: number }} input
  */
-export function evaluateFuelFreshness({ fuel, cantons, now = new Date(), maxAgeHours = DEFAULT_MAX_AGE_HOURS }) {
+export function evaluateFuelFreshness({ fuel, cantons, history, now = new Date(), maxAgeHours = DEFAULT_MAX_AGE_HOURS }) {
   const checks = [
     {
       source: 'TCS (prezzi Svizzera, pagine /oggi/)',
@@ -58,6 +111,15 @@ export function evaluateFuelFreshness({ fuel, cantons, now = new Date(), maxAgeH
     checks.push({ source: 'fuel-prices-cantons.json generatedAt', key: 'cantons', age: ageHours(now, cantons?.generatedAt) });
   }
   for (const check of checks) check.stale = check.age === null || check.age > maxAgeHours;
+  const reportedAt = newestReportedPrice(fuel);
+  if (reportedAt) {
+    const age = ageHours(now, reportedAt);
+    checks.push({ source: 'TCS (prezzo segnalato più di recente)', key: 'tcsReported', age, stale: age > maxAgeHours });
+  }
+  const unchanged = unchangedPriceHours(history);
+  if (unchanged !== null) {
+    checks.push({ source: 'TCS (prezzi identici in tutte le stazioni)', key: 'tcsUnchanged', age: unchanged, stale: unchanged >= maxAgeHours });
+  }
   return { ok: checks.every((c) => !c.stale), maxAgeHours, checks };
 }
 
@@ -74,6 +136,16 @@ function readJsonOrNull(file) {
   }
 }
 
+function readRecentHistory(dir, days = 10) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((file) => /^\d{4}-\d{2}-\d{2}\.json$/.test(file))
+    .sort()
+    .slice(-days)
+    .map((file) => readJsonOrNull(path.join(dir, file)))
+    .filter(Boolean);
+}
+
 function main() {
   const maxAgeHours = Number(argValue('--max-age-hours') ?? DEFAULT_MAX_AGE_HOURS);
   const nowArg = argValue('--now');
@@ -83,6 +155,7 @@ function main() {
   const verdict = evaluateFuelFreshness({
     fuel: readJsonOrNull(fuelPath),
     cantons: fs.existsSync(cantonsPath) ? readJsonOrNull(cantonsPath) : undefined,
+    history: readRecentHistory(path.resolve(ROOT, argValue('--history') ?? 'data/fuel-prices-history')),
     now,
     maxAgeHours,
   });

@@ -892,7 +892,7 @@ describe('fuel-daily page generation — observation date', () => {
   it('does not turn an absent snapshot into an unchanged price', () => {
     const withoutHistory = generateFuelDailyPages({ rootDir: '/tmp/frontaliere-fuel-no-snapshot', dataset, history: [], today: observedAt });
     const html = withoutHistory['/prezzi-benzina/chiasso/oggi/'];
-    expect(html).toContain('il confronto richiede almeno due snapshot giornalieri');
+    expect(html).toContain('servono i prezzi delle stesse stazioni nei due giorni');
     expect(html).not.toContain('Il delta rispetto a ieri è stabile');
     expect(html).not.toContain('stabile vs ieri');
   });

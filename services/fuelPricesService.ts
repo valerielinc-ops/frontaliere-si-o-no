@@ -64,6 +64,8 @@ export interface FuelNationalStation {
  observedAt?: string | null;
  source: string;
  sourceObservedAt?: string | null;
+ /** Prices TCS calls outdated: dated, and never averaged or ranked. */
+ lastKnownPrices?: Partial<Record<'sp95' | 'diesel', { priceChf: number; updatedAt: string | null }>>;
  sourceQuality?: string;
  sp95SourceQuality?: string | null;
  dieselSourceQuality?: string | null;

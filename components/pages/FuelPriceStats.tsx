@@ -582,7 +582,7 @@ export default function FuelPriceStats() {
   const swissPriceChf = view.swiss.minPriceChf;
   const italyDate = italianStation ? italyStationObservationDate(italianStation, fuelType) : null;
   const swissDate = fuelType === 'diesel'
-   ? swissStation?.dieselUpdatedAt || swissStation?.updatedAt || swissStation?.observedAt || data.sources.switzerland.latestObservedUpdate
+   ? swissStation?.dieselUpdatedAt || swissStation?.observedAt || data.sources.switzerland.latestObservedUpdate
    : swissStation?.updatedAt || swissStation?.observedAt || data.sources.switzerland.latestObservedUpdate;
   const italySource = italianStation ? `MIMIT · ${italianStation.stationName}` : 'MIMIT';
   const swissSource = swissStation ? `TCS · ${swissStation.name || swissStation.brand}` : data.sources.switzerland.provider;

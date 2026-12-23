@@ -243,7 +243,7 @@ jobs:
             --title "Dati carburante più vecchi di 48 ore (update-fuel-prices)" \
             --description "## Dati carburante non aggiornati
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          Lo step \`Check fuel data freshness (max 48h)\` ha trovato almeno una fonte (TCS, MIMIT o dataset per cantone) più vecchia di 48 ore: titoli e H1 delle pagine \`/prezzi-*/oggi/\` mostrano la data dell'ultima rilevazione invece di quella del giorno. Il log dello step stampa l'età misurata di ogni fonte." \
+          Lo step \`Check fuel data freshness (max 48h)\` ha trovato almeno una fonte (TCS, MIMIT o dataset per cantone) più vecchia di 48 ore, oppure prezzi TCS identici in tutte le stazioni da due giorni: titoli e H1 delle pagine \`/prezzi-*/oggi/\` mostrano la data dell'ultima rilevazione invece di quella del giorno. Il log dello step stampa l'età misurata di ogni fonte." \
             --priority 2 \
             --label Bug \
             --workflow "${{ github.workflow }}"

@@ -137,6 +137,8 @@ describe('Fuel per-station signature paragraph', () => {
     total: 20,
     station: { id: 'agip-gen-1', address: 'Via Generica 1, 6830 Chiasso', updatedAt: '2026-04-24T06:00:00Z', lat: 45.8350, lng: 9.0300 },
     slug: 'agip-via-generica-1-chiasso',
+    dateLabel: 'prezzo segnalato il 24.04.2026',
+    outdated: false,
     ...overrides,
   });
 
