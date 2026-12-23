@@ -2305,8 +2305,8 @@ export const Analytics = {
  /**
  * Vista dettaglio comune — single event, no double-fire with select_content
  */
- trackMunicipalityView: (name: string, taxLevel: string) => {
- log('municipality_view', { municipality_name: name, tax_level: taxLevel });
+ trackMunicipalityView: (name: string) => {
+ log('municipality_view', { municipality_name: name });
  },
 
  /**
