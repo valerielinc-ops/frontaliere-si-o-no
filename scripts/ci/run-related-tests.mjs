@@ -379,6 +379,7 @@ const sourceTreeLintTests = new Map([
   ['tests/deploy-cdn-ordering-gate.test.ts', /^(?:\.github\/workflows\/deploy\.yml|scripts\/lib\/deploy-it-pages-prep\.sh)$/],
   // Both run or read the fast UI publish and the deploy it must not undo from disk.
   ['tests/ci/ui-release-lifecycle.test.ts', /^scripts\/(?:lib\/deploy-it-pages-prep\.sh|cf-purge-cache\.mjs|ci\/(?:publish-ui-release|ui-release-swap|cdn-chunk-graph)\.mjs)$/],
+  ['tests/ci/ui-fast-publish-checkout.test.ts', /^(?:\.github\/workflows\/ui-fast-publish\.yml|scripts\/(?:load-rc-env|cf-purge-cache|publish-versioned-cdn-assets|ci\/(?:publish-ui-release|ui-release-swap|cdn-chunk-graph))\.mjs)$/],
   ['tests/ci/publish-ui-release.test.ts', /^(?:\.github\/workflows\/(?:deploy|ui-fast-publish)\.yml|scripts\/lib\/(?:deploy-it-pages-prep|upload-cdn-file|upload-cdn-json-dir)\.sh)$/],
   ['tests/job-og-cache-prewarm.test.ts', /^(?:\.github\/workflows\/(?:deploy|og-jobs-cache-prewarm|deploy-publish)\.yml|scripts\/ci\/prepare-r2-og-delta\.mjs|scripts\/lib\/push-section-shard\.sh)$/],
   ['tests/r2-og-manifest-carry.test.ts', /^\.github\/workflows\/deploy\.yml$/],

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -207,7 +208,8 @@ describe('ui-fast-publish.yml', () => {
     expect(steps[indexOf('publish-ui-release.mjs activate')].if).toBe('inputs.activate');
     expect(indexOf('publish-ui-release.mjs activate')).toBeGreaterThan(indexOf('publish-ui-release.mjs publish'));
     expect(workflow.jobs.release.if).toBe("inputs.rollback_release == ''");
-    expect(workflow.jobs.rollback.if).toBe("inputs.rollback_release != ''");
+    // The branch is checked here, before any step can load a credential.
+    expect(workflow.jobs.rollback.if).toBe("inputs.rollback_release != '' && github.ref == 'refs/heads/main'");
     expect(workflow.jobs.rollback.steps.at(-1).run).toBe('node scripts/ci/publish-ui-release.mjs rollback');
   });
 
@@ -236,6 +238,24 @@ describe('ui-fast-publish.yml', () => {
       expect(read(file), file).toContain(`https://downloads.rclone.org/${version}/rclone-${version}-linux-amd64.zip`);
       expect(read(file), file).toContain(`echo "${sha}  $rtmp/rclone.zip" | sha256sum -c -`);
     }
+  });
+
+  it('upload-cdn-file.sh fails on a wrong rclone archive and only skips when the host is down', () => {
+    const dir = assetsDir({ 'a.json': '{}' });
+    const stub = (name: string, body: string) => writeFileSync(path.join(dir, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
+    stub('curl', '[ "$CURL_FAILS" = 1 ] && exit 6; while [ $# -gt 0 ]; do [ "$1" = -o ] && echo tampered > "$2"; shift; done');
+    stub('sha256sum', 'read -r want file; [ "$(cat "$file")" != tampered ]');
+    const upload = (curlFails: string) => spawnSync('/bin/bash', [path.join(ROOT, 'scripts/lib/upload-cdn-file.sh'), path.join(dir, 'a.json'), 'data/a.json'], {
+      encoding: 'utf8',
+      env: {
+        PATH: `${dir}:/usr/bin:/bin`, RUNNER_TEMP: dir, CURL_FAILS: curlFails,
+        R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', R2_S3_ENDPOINT: 'https://r2.invalid', R2_BUCKET: 'b',
+      },
+    });
+    const wrong = upload('0');
+    expect([wrong.status, wrong.stdout]).toEqual([1, expect.stringContaining('does not match its sha256')]);
+    const down = upload('1');
+    expect([down.status, down.stdout]).toEqual([0, expect.stringContaining('skipping CDN upload')]);
   });
 
   it('gives the live pair the cache policy of the full deploy', () => {

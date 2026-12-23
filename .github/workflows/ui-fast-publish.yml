@@ -14,6 +14,9 @@ name: UI fast publish
 # it. A rollback lasts until the next full deploy, which publishes main again:
 # revert the faulty commit too.
 #
+# If a run ends with "the previous interface was NOT restored", the bootstrap and
+# index.css may come from two releases: activate again, which writes both.
+#
 # It stays out of the it-cdn-assets-publish group: a release waiting there would
 # hold the full deploy, or cancel one that is queued. The two sides exclude each
 # other through markers in the bucket instead (scripts/ci/ui-release-swap.mjs).
@@ -60,39 +63,21 @@ jobs:
           echo "UI_RELEASE_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
           echo "DEPLOY_BUILD_ID=$(date +%s%3N)" >> "$GITHUB_ENV"
 
-      # The bundle's static closure plus what its plugins and Tailwind scan.
-      # data/ and public/data/ come from the snapshot; public/images is not
-      # bundled. The full tree took 157-266 s on the last five deploys. Tailwind
-      # scans every text file of the repository, tests/ and docs/ included:
-      # without them release 1798018839779 had 246 rules fewer than the deploy's
-      # stylesheet.
+      # The deploy's tree without what the bundle cannot tell apart. Tailwind
+      # scans every text file of the repository, so a missing directory means
+      # missing CSS rules: release 1798018839779 lost 246 that way. data/ and
+      # public/data/ come from the snapshot, as in the deploy, and Tailwind does
+      # not read .webp (0.9 GB). Checked by tests/ci/ui-fast-publish-checkout.test.ts.
+      # The full tree took 157-266 s on the last five deploys.
       - name: Checkout the bundle sources
         uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
-            /*.ts
-            /*.tsx
-            /*.js
-            /*.json
-            /*.css
-            /*.html
-            /.npmrc
-            /.github/
-            /build-plugins/
-            /components/
-            /docs/
-            /functions/
-            /hooks/
-            /infra/
-            /packages/
-            /public/*.*
-            /public/assets/
-            /public/fonts/
-            /public/icons/
-            /scripts/
-            /services/
-            /tests/
+            /*
+            !/data/
+            !/public/data/
+            !/public/images/**/*.webp
           sparse-checkout-cone-mode: false
 
       - name: Grow swap (the bundle heap preflight requires it)
@@ -212,7 +197,7 @@ jobs:
 
   rollback:
     name: Roll back a live UI release
-    if: inputs.rollback_release != ''
+    if: inputs.rollback_release != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -223,6 +208,7 @@ jobs:
           sparse-checkout: |
             /build-plugins/
             /infra/
+            /packages/articles/engine/
             /scripts/
             /services/
           sparse-checkout-cone-mode: false
