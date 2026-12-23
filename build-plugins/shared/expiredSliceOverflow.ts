@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -117,10 +118,48 @@ export class ExpiredSliceOverflow<T> {
 
 type ArchiveRecord = ExpiredArchiveRecordWithIdentity;
 type ArchiveClaim = {
-  rank: number; identity: string; ambiguous: boolean; verified: boolean;
+  rank: number; identity: number; ambiguous: boolean; verified: boolean;
   /** A row with a recorded canton names this slug, whether or not it won it. */
-  explicit?: boolean;
+  explicit: boolean;
 };
+
+/**
+ * One claim per tracked archive slug (1.41 M in the 2026-12 archive), kept to
+ * the end of the expired sweep. Each is a small integer inside the Map, the
+ * number of its identity and 5 bits for the rest, instead of an object of its
+ * own; `get` returns a copy, so a change must be written back with `set`.
+ */
+class ArchiveClaims {
+  private packed = new Map<string, number>();
+
+  get size(): number { return this.packed.size; }
+  has(slug: string): boolean { return this.packed.has(slug); }
+  keys(): IterableIterator<string> { return this.packed.keys(); }
+  clear(): void { this.packed.clear(); }
+
+  get(slug: string): ArchiveClaim | undefined {
+    const value = this.packed.get(slug);
+    return value === undefined ? undefined : ArchiveClaims.unpack(value);
+  }
+
+  set(slug: string, { rank, identity, ambiguous, verified, explicit }: ArchiveClaim): void {
+    this.packed.set(slug, identity * 32 + rank * 8 + (ambiguous ? 4 : 0) + (verified ? 2 : 0) + (explicit ? 1 : 0));
+  }
+
+  * [Symbol.iterator](): Generator<[string, ArchiveClaim]> {
+    for (const [slug, value] of this.packed) yield [slug, ArchiveClaims.unpack(value)];
+  }
+
+  private static unpack(value: number): ArchiveClaim {
+    return {
+      identity: Math.floor(value / 32),
+      rank: (value & 24) >> 3,
+      ambiguous: (value & 4) !== 0,
+      verified: (value & 2) !== 0,
+      explicit: (value & 1) !== 0,
+    };
+  }
+}
 type OverflowStore<T> = Pick<ExpiredSliceOverflow<T>, 'get' | 'has' | 'delete' | 'add' | 'retain'>;
 export type CantonInference<T> = {
   /** A copy of a row without `canton` carrying the canton its place proves, or null. */
@@ -137,7 +176,7 @@ const NO_ROUTE_CLAIMS: readonly RouteClaim[] = Object.freeze([]);
 const ROUTE_CLAIM_MEMO_SIZE = 2;
 type PathScopedArchiveOwner<T> = {
   job: T;
-  identity: string;
+  identity: number;
   locale: string;
   slug: string;
   path: string;
@@ -145,19 +184,26 @@ type PathScopedArchiveOwner<T> = {
   ambiguous: boolean;
 };
 
-function archiveIdentity(job: ArchiveRecord): string {
+/**
+ * Who a posting is, only ever compared for equality: the first 53 bits of a
+ * SHA-1 of the fields that tell two postings apart. A tie decides who owns a
+ * URL, so it must not happen by chance: among the 96 thousand identities of the
+ * 2026-12 archive the odds are about 1 in 2 million.
+ */
+export function archiveIdentity(job: ArchiveRecord): number {
   // A reused board URL or slug alone is not a stable posting identity.
   const url = job.sourceIdentity || identityUrlKey(job.url);
   const company = job.companyKey || job.company || '';
   const location = job.location || job.addressLocality || '';
-  return job.id && company
+  const digest = createHash('sha1').update(job.id && company
     ? JSON.stringify([job.id, url, company, location])
-    : JSON.stringify([url, company, location, job.title || job.titleByLocale || '']);
+    : JSON.stringify([url, company, location, job.title || job.titleByLocale || ''])).digest();
+  return digest.readUInt32BE(0) * 2 ** 21 + (digest.readUInt32BE(4) >>> 11);
 }
 
 /** The current and historical spellings compete under one policy across RAM and disk. */
 export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
-  private claims = new Map<string, ArchiveClaim>();
+  private claims = new ArchiveClaims();
   // A raw slug can name several different canonical URLs when its canton
   // differs. Keep the exceptional collision set keyed by the emitted route;
   // ordinary aliases retain the compact slug index above.
@@ -170,7 +216,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private pathScopedPathsBySlug = new Map<string, Set<string>>();
   private pathScopedOrder = new Map<string, number>();
   private unresolvedPathClaims = new Map<string, Map<string, number>>();
-  private identities = new WeakMap<T, string>();
+  private identities = new WeakMap<T, number>();
+  // archiveIdentity() -> a small number. Shared with `inferred`, whose claims
+  // and owners move here in adoptInferred().
+  private identityNumbers = new Map<number, number>();
   private redirectClaims = new Map<string, T | null>();
   // jobDetailOwnershipRouteClaimsFor() derives every locale × alias route of a
   // record; add() needs the claims of one slug several times per variant. Group
@@ -198,6 +247,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       add: (slugs, job, recency) => overflow.add(slugs.map((slug) => INFERRED_KEY + slug), job, recency),
       retain: (slug, key) => overflow.retain(INFERRED_KEY + slug, INFERRED_KEY + key),
     }, includes);
+    this.inferred.identityNumbers = this.identityNumbers;
   }
 
   add(
@@ -277,7 +327,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     let retained = 0;
     for (const job of jobs) {
       const explicit = this.inferred !== undefined && hasRecordedCanton(job);
-      let identity: string | undefined;
+      let identity: number | undefined;
       const spill: string[] = [];
       for (const slug of expiredJobSlugVariants(job)) {
         if (!include(slug)) continue;
@@ -286,7 +336,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         const prior = this.claims.get(slug);
         // Kept through every claims.set() below and on the paths that keep `prior`.
         const named = explicit || prior?.explicit === true;
-        if (prior) prior.explicit = named;
+        if (prior && prior.explicit !== named) {
+          prior.explicit = named;
+          this.claims.set(slug, prior);
+        }
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
         if (!verified) this.rememberUnresolvedPathClaims(job, slug, rank);
@@ -389,12 +442,17 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     }
   }
 
-  private identityOf(job: T): string {
+  private identityOf(job: T): number {
     // The cross-locale pass runs after compaction removes title and employer
     // fields. Keep its ownership proof without keeping the row alive.
     let identity = this.identities.get(job);
     if (identity === undefined) {
-      identity = archiveIdentity(job);
+      const key = archiveIdentity(job);
+      identity = this.identityNumbers.get(key);
+      if (identity === undefined) {
+        identity = this.identityNumbers.size;
+        this.identityNumbers.set(key, identity);
+      }
       this.identities.set(job, identity);
     }
     return identity;
@@ -469,7 +527,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     return true;
   }
 
-  private addPathScopedRecord(job: T, slug: string, identity: string, rank: number): void {
+  private addPathScopedRecord(job: T, slug: string, identity: number, rank: number): void {
     let located: boolean | undefined;
     for (const claim of this.verifiedRouteClaims(job, slug)) {
       if (!claim.resolved || !claim.path) continue;
@@ -499,7 +557,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     }
   }
 
-  private addPathScopedOwner(job: T, slug: string, identity: string, rank: number, verified: boolean): void {
+  private addPathScopedOwner(job: T, slug: string, identity: number, rank: number, verified: boolean): void {
     if (!verified) {
       this.applyUnresolvedPathClaims(slug);
       return;
@@ -604,6 +662,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.unresolvedPathClaims.clear();
     this.redirectClaims.clear();
     this.identities = new WeakMap();
+    this.identityNumbers = new Map();
   }
 }
 
@@ -718,7 +777,8 @@ export class ExpiredSweepRouteClaims {
 
 /** References to verified paths still pending after the main expired sweep. */
 export class HistoricalArchivePayloads<T extends ArchiveRecord> {
-  private owners = new Map<string, string>();
+  /** null: two postings claim the path, so nobody gets it. */
+  private owners = new Map<string, number | null>();
 
   constructor(private readonly overflow: ExpiredSliceOverflow<T>) {}
 
@@ -730,7 +790,7 @@ export class HistoricalArchivePayloads<T extends ArchiveRecord> {
       const key = `\0${path}`;
       const prior = this.owners.get(key);
       if (prior !== undefined && prior !== identity) {
-        this.owners.set(key, '');
+        this.owners.set(key, null);
         this.overflow.delete(key);
       } else if (prior === undefined) {
         this.owners.set(key, identity);

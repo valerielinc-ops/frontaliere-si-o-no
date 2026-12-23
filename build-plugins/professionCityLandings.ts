@@ -1,11 +1,10 @@
 /**
- * professionCityLandings.ts — profession x city landing pages
- * (issue #4301 TI cities, issue #4488 major CH cities).
+ * profession x city landing pages (issue #4301 TI cities, #4488 major CH
+ * cities, then every Swiss municipality).
  *
  * Emits `/lavoro-{city}-{role}/` (+ /en/jobs-, /de/arbeit-, /fr/travail-)
- * across the 5 legacy TI hubs plus the 6 major non-TI cities
- * (Zürich, Basel, Bern, Luzern, Genève, Lausanne — PROFESSION_CITY_DEFS).
- * Which pairs get a page is decided by {@link decideProfessionCityPair}: a
+ * for the municipalities of professionCityData.ts and the 29 professions of
+ * the canton family. Which pairs get a page is decided by {@link decideProfessionCityPair}: a
  * pair enters at MIN_JOBS real active jobs (or one job plus 90-day GSC demand)
  * and, once its URL reached a sitemap, stays while at least one job is left.
  * Mined evidence for the TI gap: data/search-location-gaps.json
@@ -35,12 +34,8 @@ import { WriteCollector } from './batchWrite';
 import { renderHreflangTags, type HreflangPaths } from './shared/hreflang';
 import { buildDayStampIso } from './shared/buildDayStamp';
 import { cleanSitemapFiles } from './shared/distNamespaceCleanup';
-import {
-  CITY_HUB_DISPLAY_NAME,
-  CITY_HUB_LOCALE_PREFIX,
-  buildCityHubPath,
-  type CityHubKey,
-} from './cityJobsHub';
+import { CITY_HUB_LOCALE_PREFIX } from './cityJobsHub';
+import { frenchTheCanton } from '../services/cantonList';
 import { getCantonDisplayName } from './shared/cantonDisplay';
 import { resolveCantonSection } from './shared/cantonSection';
 import { professionSalaryPresentation } from './shared/professionSalaryPresentation';
@@ -49,21 +44,30 @@ import {
   aggregateProfessionJobsByCity,
   countRecentlyExpiredProfessionJobsByCity,
   type ProfessionJobsSnapshot,
+  type ProfessionCitySnapshots,
 } from './professionJobsAggregate';
 import {
   PROFESSION_IDS,
   PROFESSION_LOCALES,
   PROFESSION_LOCALE_PREFIX,
+  buildProfessionLandingPath,
+  type AnyProfessionId,
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
 import {
   buildProfessionCityPath,
+  PROFESSION_CITY_BASELINE_IDS,
+  PROFESSION_CITY_BASELINE_KEYS,
+  PROFESSION_CITY_IDS,
   PROFESSION_CITY_KEYS,
   getProfessionCityDef,
+  recordProfessionCityPages,
+  recordProfessionCityWrittenPaths,
   type ProfessionCityDef,
+  type ProfessionCityPageRef,
 } from './professionCityData';
-import { isProfessionCantonPath } from './professionCantonData';
+import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
 import {
   BREADCRUMB_CLASS,
   BREADCRUMB_LINK_CLASS,
@@ -73,12 +77,13 @@ import {
   differentiateH1FromTitle,
 } from './shared/seoContentTokens';
 import { resolveProfessionCitiesFlushed } from './shared/buildSignals';
+import { shouldEmitLocale } from './shared/localeEmitFilter';
 import {
   renderProfessionCityInsights,
   renderProfessionCityOffers,
-  type ProfessionCitySnapshots,
 } from './professionCityInsights';
 import {
+  fitPlacePrepositions,
   professionCityHeadlineName,
   professionCityName,
   professionCityRoleInSentence,
@@ -103,13 +108,12 @@ const MIN_JOBS = 3;
 /** Window of expired jobs that still earns an unpublished pair a bridge. */
 const EXPIRED_BRIDGE_DAYS = 14;
 /**
- * Cities whose pairs have always had a file (page or bridge). Frozen: cities
- * added later get no file for a pair that never had a reason to exist.
+ * The 11 cities × 24 professions have always had a file (page or bridge).
+ * Cities and professions added later get no file for a pair that never had a
+ * reason to exist.
  */
-const BASELINE_CITY_KEYS: ReadonlySet<string> = new Set([
-  'lugano', 'mendrisio', 'bellinzona', 'locarno', 'chiasso',
-  'zurich', 'basel', 'bern', 'luzern', 'geneve', 'lausanne',
-]);
+const BASELINE_CITY_KEYS: ReadonlySet<string> = new Set(PROFESSION_CITY_BASELINE_KEYS);
+const BASELINE_IDS: ReadonlySet<AnyProfessionId> = new Set(PROFESSION_CITY_BASELINE_IDS);
 const SITEMAP_FILE = 'sitemap-profession-cities.xml';
 /** Below this many offers the page suggests turning on the job alert. */
 const SHORT_LIST_BELOW = 5;
@@ -146,6 +150,13 @@ const OG_LOCALE: Record<ProfessionLocale, string> = {
   it: 'it_CH', en: 'en_US', de: 'de_CH', fr: 'fr_CH',
 };
 
+/** Canton keys that stand for two half-cantons counted together. */
+type MergedCantons = 'BASILEA' | 'APPENZELLO';
+
+function mergedCantonsOf(cantonUrlKey: string): MergedCantons | undefined {
+  return cantonUrlKey === 'BASILEA' || cantonUrlKey === 'APPENZELLO' ? cantonUrlKey : undefined;
+}
+
 interface Copy {
   eyebrow: string;
   /** `role` is the in-sentence form. */
@@ -169,13 +180,15 @@ interface Copy {
   /**
    * Listings of the profession in the whole canton, reposts counted. Never a
    * difference with the city figure: neighbourhoods fall outside it.
-   * `twoBasel` when the count merges BS and BL.
+   * `merged` when the count adds up the two half-cantons of that name.
    */
-  cantonTotal: (role: string, count: number, twoBasel: boolean) => string;
+  cantonTotal: (role: string, count: number, merged?: MergedCantons) => string;
   /** How to read the offer list; `role` is the in-sentence form. */
   listNote: (role: string, city: string) => string;
   /** Added under a list of fewer than SHORT_LIST_BELOW offers. */
   fewOffers: string;
+  /** Link to the canton page of the profession; `canton` is null for Ticino. */
+  cantonLink: (role: string, sentenceRole: string, canton: string | null) => string;
 }
 
 const COPY: Record<ProfessionLocale, Copy> = {
@@ -195,14 +208,15 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} a ${c}: ${count} di lavoro`, `${r} a ${c}: ${count}`, `${r} a ${c}`];
     },
     metaDesc: (n, r, c) => `${n === 1 ? '1 offerta' : `${n} offerte`} per ${r} a ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni giorno.`,
-    cantonTotal: (r, n, twoBasel) => {
-      const where = twoBasel ? 'Nei due cantoni di Basilea' : 'Nell’intero cantone';
+    cantonTotal: (r, n, merged) => {
+      const where = merged ? `Nei due cantoni di ${merged === 'BASILEA' ? 'Basilea' : 'Appenzello'}` : 'Nell’intero cantone';
       return n === 1
         ? `${where} c’è un solo annuncio attivo per ${r}.`
         : `${where} gli annunci attivi per ${r} sono ${n}, comprese le ripubblicazioni.`;
     },
     listNote: (r, c) => `L’elenco raccoglie gli annunci attivi per ${r} a ${c}: data di pubblicazione, contratto e stipendio compaiono solo quando l’annuncio li dichiara, e lo stesso ruolo ripubblicato dallo stesso datore nella stessa località è mostrato una volta sola. Ogni riga apre la scheda con il testo dell’annuncio e il modo per candidarsi.`,
     fewOffers: 'Con poche offerte conviene attivare l’avviso, per sapere quando ne escono di nuove.',
+    cantonLink: (_r, s, c) => `Lavoro come ${s} ${c ? `nel Canton ${c}` : 'in Ticino'}`,
   },
   en: {
     eyebrow: 'Jobs by profession',
@@ -220,14 +234,15 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} ${jobs} in ${c}: ${n === 1 ? '1 opening' : `${n} openings`}`, `${r} ${jobs} in ${c} (${n})`, `${r} ${jobs} in ${c}`];
     },
     metaDesc: (n, r, c) => `${n} ${r} ${n === 1 ? 'opening' : 'openings'} in ${c}: real employers, salary sources and direct apply. Updated daily.`,
-    cantonTotal: (r, n, twoBasel) => {
-      const where = twoBasel ? 'Across the two Basel cantons' : 'Across the whole canton';
+    cantonTotal: (r, n, merged) => {
+      const where = merged ? `Across the two ${merged === 'BASILEA' ? 'Basel' : 'Appenzell'} cantons` : 'Across the whole canton';
       return n === 1
         ? `${where} there is only one active ${r} listing.`
         : `${where} there are ${n} active ${r} listings, reposts included.`;
     },
     listNote: (r, c) => `This list gathers the active ${r} listings in ${c}: publication date, contract type and salary appear only when the listing states them, and a role reposted by the same employer in the same place is shown once. Each row opens the full listing with its description and a way to apply.`,
     fewOffers: 'With only a few openings, turn on the new-job alert to hear when others are published.',
+    cantonLink: (r, _s, c) => `${r} jobs in ${c ? `Canton ${c}` : 'Ticino'}`,
   },
   de: {
     eyebrow: 'Stellen nach Beruf',
@@ -245,14 +260,15 @@ const COPY: Record<ProfessionLocale, Copy> = {
       return [`${r} ${jobs} in ${c}: ${n === 1 ? '1 offene Stelle' : `${n} offene Stellen`}`, `${r} ${jobs} in ${c} (${n})`, `${r} ${jobs} in ${c}`];
     },
     metaDesc: (n, r, c) => `${n} ${r}-${n === 1 ? 'Stelle' : 'Stellen'} in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
-    cantonTotal: (r, n, twoBasel) => {
-      const where = twoBasel ? 'In den beiden Basler Kantonen' : 'Im ganzen Kanton';
+    cantonTotal: (r, n, merged) => {
+      const where = merged ? `In den beiden ${merged === 'BASILEA' ? 'Basler' : 'Appenzeller'} Kantonen` : 'Im ganzen Kanton';
       return n === 1
         ? `${where} gibt es nur ein aktives Inserat als ${r}.`
         : `${where} gibt es ${n} aktive Inserate als ${r}, erneute Ausschreibungen mitgezählt.`;
     },
     listNote: (r, c) => `Die Liste sammelt die aktiven Stellen als ${r} in ${c}: Veröffentlichungsdatum, Vertragsart und Lohn erscheinen nur, wenn das Inserat sie nennt, und eine Stelle, die derselbe Arbeitgeber am selben Ort erneut ausschreibt, wird nur einmal gezeigt. Jede Zeile öffnet das Inserat mit Beschreibung und Bewerbungsmöglichkeit.`,
     fewOffers: 'Bei wenigen Stellen lohnt sich die Benachrichtigung, damit Sie neue Inserate nicht verpassen.',
+    cantonLink: (r, _s, c) => `${r}-Stellen ${c ? `im Kanton ${c}` : 'im Tessin'}`,
   },
   fr: {
     eyebrow: 'Emplois par profession',
@@ -267,14 +283,15 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbTicino: 'Tessin',
     titles: (_r, s, c, n) => [`Emploi ${s} à ${c} : ${n === 1 ? '1 offre' : `${n} offres`}`, `Emploi ${s} à ${c} (${n})`, `Emploi ${s} à ${c}`],
     metaDesc: (n, r, c) => `${n} ${n === 1 ? 'offre' : 'offres'} ${r} à ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
-    cantonTotal: (r, n, twoBasel) => {
-      const where = twoBasel ? 'Dans les deux cantons de Bâle' : 'Dans l’ensemble du canton';
+    cantonTotal: (r, n, merged) => {
+      const where = merged ? `Dans les deux cantons ${merged === 'BASILEA' ? 'de Bâle' : 'd’Appenzell'}` : 'Dans l’ensemble du canton';
       return n === 1
         ? `${where}, on compte une seule annonce active pour ${r}.`
         : `${where}, on compte ${n} annonces actives pour ${r}, republications comprises.`;
     },
     listNote: (r, c) => `La liste réunit les offres actives pour ${r} à ${c} : date de publication, contrat et salaire n’apparaissent que si l’annonce les indique, et un poste republié par le même employeur au même endroit n’est affiché qu’une fois. Chaque ligne ouvre l’annonce avec sa description et le moyen de postuler.`,
     fewOffers: 'Quand les offres sont rares, activez l’alerte pour savoir quand de nouvelles paraissent.',
+    cantonLink: (_r, s, c) => `Emploi ${s} ${c ? `dans ${frenchTheCanton(c)}` : 'au Tessin'}`,
   },
 };
 
@@ -292,35 +309,38 @@ function compactJourneyMarkup(html: string): string {
     .replace(/>\s+</g, '><');
 }
 
+function resolveCityDef(cityKey: string): ProfessionCityDef {
+  const def = getProfessionCityDef(cityKey);
+  if (!def) throw new Error(`[profession-cities] unknown city: ${cityKey}`);
+  return def;
+}
+
 /**
- * Resolve the canton context for a city key. Unknown keys degrade to a
- * TI-shaped def so `renderProfessionCityPage` / `renderBelowFloorBridge` keep
- * their legacy behaviour when called outside the enumerated set.
+ * Always-live city hub path — the below-floor bridge + CTA target:
+ * `/cerca-lavoro-{canton}/{city}/` (`ticino` for the Ticino municipalities),
+ * which jobsSeoPagesPlugin.ts emits for every (municipality, locale) whatever
+ * its job count.
  */
-function resolveCityDef(cityKey: CityHubKey): ProfessionCityDef {
-  return (
-    getProfessionCityDef(cityKey) ?? {
-      key: cityKey,
-      display: CITY_HUB_DISPLAY_NAME[cityKey] ?? cityKey,
-      cantonUrlKey: 'TI',
-      cantonBfs: 'TI',
-      isTi: true,
-    }
+export function professionCityHubPath(locale: ProfessionLocale, def: ProfessionCityDef): string {
+  return `${CITY_HUB_LOCALE_PREFIX[locale]}/${resolveCantonSection(locale, def.cantonUrlKey)}/${def.hubSlug}/`.replace(
+    /\/+/g,
+    '/',
   );
 }
 
 /**
- * Always-live city hub path — the below-floor bridge + CTA target. TI keeps the
- * frozen legacy slug (`/cerca-lavoro-ticino/{city}/`); every non-TI city maps to
- * the canton-aware hub (`/cerca-lavoro-{canton}/{city}/`) jobsSeoPagesPlugin.ts
- * emits unconditionally for every (canton, city, locale).
+ * The canton page of a profession, only when it is a full page: the same job
+ * floor as the canton family (Ticino uses its own landings, 24 professions).
  */
-function cityHubTarget(locale: ProfessionLocale, def: ProfessionCityDef): string {
-  if (def.isTi) return buildCityHubPath(locale, def.key);
-  return `${CITY_HUB_LOCALE_PREFIX[locale]}/${resolveCantonSection(locale, def.cantonUrlKey)}/${def.key}/`.replace(
-    /\/+/g,
-    '/',
-  );
+function cantonProfessionPath(
+  locale: ProfessionLocale,
+  def: ProfessionCityDef,
+  id: AnyProfessionId,
+  cantonLiveCount: number,
+): string | undefined {
+  if (cantonLiveCount < MIN_JOBS) return undefined;
+  if (def.cantonUrlKey !== 'TI') return buildProfessionCantonPath(locale, def.cantonUrlKey, id);
+  return BASELINE_IDS.has(id) ? buildProfessionLandingPath(locale, id as ProfessionId) : undefined;
 }
 
 /** Canton section root (`/cerca-lavoro-{canton}/`) — the non-TI breadcrumb crumb target. */
@@ -347,12 +367,12 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
   },
   de: {
     title: (r, c) => `${r}-Stellen in ${c}`,
-    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${r}-Stellen fur eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
+    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${r}-Stellen für eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
     cta: (c) => `Zu den Stellen in ${c}`,
   },
   fr: {
     title: (r, c) => `Emplois ${r} à ${c}`,
-    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} à ${c} pour une page dediee actuellement. Consultez toutes les offres actives à ${c}.`,
+    body: (r, c) => `Il n'y a pas assez d'offres actives pour ${r} à ${c} pour une page dédiée actuellement. Consultez toutes les offres actives à ${c}.`,
     cta: (c) => `Voir les offres à ${c}`,
   },
 };
@@ -361,26 +381,23 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
  * Below-floor bridge: a (city, profession) pair that doesn't meet MIN_JOBS
  * this build gets a noindex,follow canonical bridge instead of a hard 404 —
  * same rationale as professionCantonLandings.ts's renderBelowFloorBridge.
- * The bridge targets the always-live city hub (cityHubTarget → TI legacy or
- * canton-aware `/cerca-lavoro-{canton}/{city}/`), emitted unconditionally for
- * every (canton, city, locale) by jobsSeoPagesPlugin.ts regardless of job
- * counts, so it's always a safe redirect target.
+ * The bridge targets the always-live city hub (professionCityHubPath).
  */
-function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: CityHubKey, id: ProfessionId): string {
+function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: string, id: AnyProfessionId): string {
   const def = resolveCityDef(cityKey);
   const cityDisplay = professionCityName(locale, cityKey, def.display);
   const role = professionCityRoleName(locale, id);
   const copy = BRIDGE_COPY[locale];
-  const targetPath = cityHubTarget(locale, def);
+  const targetPath = professionCityHubPath(locale, def);
   const targetUrl = `${BASE_URL}${targetPath}`;
   // Every hreflang alternate points at the city hub's OWN localized URL
   // (not the below-floor page's URL) — that hub is the only guaranteed-live
   // target across all 4 locales, same invariant as salaryStatsBridge.ts.
   const hreflangEntries: Array<{ hreflang: string; href: string }> = PROFESSION_LOCALES.map((loc) => ({
     hreflang: loc,
-    href: `${BASE_URL}${cityHubTarget(loc, def)}`,
+    href: `${BASE_URL}${professionCityHubPath(loc, def)}`,
   }));
-  hreflangEntries.push({ hreflang: 'x-default', href: `${BASE_URL}${cityHubTarget('it', def)}` });
+  hreflangEntries.push({ hreflang: 'x-default', href: `${BASE_URL}${professionCityHubPath('it', def)}` });
   const html = buildCanonicalBridgePage({
     canonicalUrl: targetUrl,
     pathLabel: targetPath,
@@ -392,16 +409,17 @@ function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: CityHubKey, i
     noindex: true,
     hreflangEntries,
   });
-  return html.replace(
+  const bridge = html.replace(
     '</head>',
     `    <meta http-equiv="refresh" content="0; url=${targetUrl}">\n  </head>`,
   );
+  return fitPlacePrepositions(locale, bridge, cityDisplay);
 }
 
 export function renderProfessionCityPage(opts: {
   locale: ProfessionLocale;
-  cityKey: CityHubKey;
-  id: ProfessionId;
+  cityKey: string;
+  id: AnyProfessionId;
   snapshot: ProfessionJobsSnapshot;
   /**
    * Every (city, profession) snapshot of the build — the two peer axes of the
@@ -409,11 +427,15 @@ export function renderProfessionCityPage(opts: {
    * the block then shows only this pair's own offers.
    */
   byCity?: ProfessionCitySnapshots;
+  /** Which other pairs have a page to link to (default: MIN_JOBS openings). */
+  hasPage?: (cityKey: string, id: AnyProfessionId) => boolean;
   /** Active openings of the profession in the whole canton, this city included. */
   cantonCount?: number;
+  /** Canton page of the profession, when it has one. */
+  cantonPageHref?: string;
   distDir: string;
 }): { html: string; words: number } {
-  const { locale, cityKey, id, snapshot, byCity, cantonCount, distDir } = opts;
+  const { locale, cityKey, id, snapshot, byCity, hasPage, cantonCount, cantonPageHref, distDir } = opts;
   const c = COPY[locale];
   const def = resolveCityDef(cityKey);
   const cityDisplay = professionCityName(locale, cityKey, def.display);
@@ -424,11 +446,11 @@ export function renderProfessionCityPage(opts: {
   const canonicalPath = buildProfessionCityPath(locale, cityKey, id);
   const homeHref = locale === 'it' ? '/' : `${PROFESSION_LOCALE_PREFIX[locale]}/`;
 
-  // Second breadcrumb crumb = the canton. TI keeps the frozen 'Ticino'/'Tessin'
-  // label linked to home (issue #4301 byte-freeze); a non-TI city links to its
-  // live canton section root (`/cerca-lavoro-{canton}/`).
-  const cantonCrumbLabel = def.isTi ? c.breadcrumbTicino : getCantonDisplayName(def.cantonUrlKey, locale);
-  const cantonCrumbHref = def.isTi ? homeHref : cantonSectionRoot(locale, def);
+  // Second breadcrumb crumb = the canton. The 5 first Ticino hubs keep the
+  // 'Ticino'/'Tessin' label linked to home (issue #4301); every other city
+  // links to its canton section root (`/cerca-lavoro-{canton}/`).
+  const cantonCrumbLabel = def.isLegacyTi ? c.breadcrumbTicino : getCantonDisplayName(def.cantonUrlKey, locale);
+  const cantonCrumbHref = def.isLegacyTi ? homeHref : cantonSectionRoot(locale, def);
 
   const salary = professionSalaryPresentation(locale, def.cantonBfs, snapshot.reportedSalary);
 
@@ -459,7 +481,7 @@ export function renderProfessionCityPage(opts: {
     .replace(/\/{2,}/g, '/');
   const roleSearchHref = buildProfessionJourneySearchHref(
     jobBoardPath,
-    `${professionCitySearchRole(locale, id)} ${def.display.toLowerCase()}`,
+    `${professionCitySearchRole(locale, id)} ${def.plainName.toLowerCase()}`,
   );
   // The alert keeps the role alone: its sender matches the keyword as one
   // phrase, so «role city» would hardly ever fire.
@@ -474,7 +496,7 @@ export function renderProfessionCityPage(opts: {
 
   // CTA + prose link to the city hub itself — the always-live, broader
   // listing for this city (also the below-floor bridge target).
-  const ctaHref = cityHubTarget(locale, def);
+  const ctaHref = professionCityHubPath(locale, def);
 
   // Il contenuto che solo questa coppia ha: le sue offerte reali, poi la
   // stessa professione nelle altre città e le altre professioni della città
@@ -483,12 +505,15 @@ export function renderProfessionCityPage(opts: {
   const moreOffers = total > 0
     ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-3 font-semibold text-accent hover:underline">${esc(c.moreOffers(sentenceRole, cityDisplay))} →</a></p>`
     : '';
-  const insights = renderProfessionCityInsights({ locale, cityKey, id, byCity, minJobs: MIN_JOBS });
+  const insights = renderProfessionCityInsights({ locale, cityKey, id, byCity, hasPage, minJobs: MIN_JOBS });
+  const cantonLink = cantonPageHref
+    ? `<p class="my-3"><a href="${esc(cantonPageHref)}" class="inline-block py-3 text-accent hover:underline">${esc(c.cantonLink(role, sentenceRole, def.cantonUrlKey === 'TI' ? null : getCantonDisplayName(def.cantonUrlKey, locale)))}</a></p>`
+    : '';
 
   const professionCityInlineAd = adSlotHtml('ARTICLE_INLINE_MOBILE');
 
   const note = [
-    cantonCount ? c.cantonTotal(sentenceRole, cantonCount, def.cantonUrlKey === 'BASILEA') : '',
+    cantonCount ? c.cantonTotal(sentenceRole, cantonCount, mergedCantonsOf(def.cantonUrlKey)) : '',
     c.listNote(sentenceRole, cityDisplay),
     total < SHORT_LIST_BELOW ? c.fewOffers : '',
   ].filter(Boolean).join(' ');
@@ -536,6 +561,7 @@ ${salary.noteHtml}
 ${employers}
 ${journeyHtml}
 ${insights}
+${cantonLink}
 <p class="my-4"><a href="${esc(ctaHref)}" class="${CTA_PRIMARY_CLASS}">${esc(c.cta(cityDisplay))} →</a></p>
 ${professionCityInlineAd}</div>`;
   // The end multiplex is gated without the in-feed items, so they never displace
@@ -562,7 +588,7 @@ ${professionCityInlineAd}</div>`;
     fr: buildProfessionCityPath('fr', cityKey, id),
   } as HreflangPaths;
 
-  const html = buildSeoPageHtml({
+  const rendered = buildSeoPageHtml({
     locale,
     title: pageTitle,
     description: c.metaDesc(total, sentenceRole, cityDisplay),
@@ -579,6 +605,7 @@ ${professionCityInlineAd}</div>`;
     robots: 'index,follow',
     distDir,
   });
+  const html = fitPlacePrepositions(locale, rendered, cityDisplay);
 
   return { html, words: countHtmlBodyWords(html) };
 }
@@ -641,6 +668,15 @@ function removeSitemapFromIndex(distDir: string): void {
   }
 }
 
+/** A pair that gets a file in this build: a page, or a bridge. */
+interface PlannedPair {
+  readonly id: AnyProfessionId;
+  /** Locales this family owns (the canton family owns the rest of the URLs). */
+  readonly locales: readonly ProfessionLocale[];
+  /** Absent for a bridge. */
+  readonly page?: { readonly snapshot: ProfessionJobsSnapshot; readonly demandProtected: boolean };
+}
+
 export async function emitProfessionCityPages(opts: { rootDir: string; distDir: string }): Promise<ProfessionCityEmitResult> {
   const result: ProfessionCityEmitResult = { pagesWritten: 0, pagesSkippedForJobs: 0, pagesSkippedForWordCount: 0, pagesDemandProtected: 0, pagesKeptAsPublished: 0, pairsWithoutFile: 0, bridgesWritten: 0, emittedPaths: [] };
   // Everything read from the shared evidence filter is read before the first
@@ -648,7 +684,7 @@ export async function emitProfessionCityPages(opts: { rootDir: string; distDir: 
   const traffic = getTrafficEvidenceFilter(opts.rootDir);
   const demand = traffic.gscDemand();
   let expired: ReturnType<typeof countRecentlyExpiredProfessionJobsByCity> | undefined;
-  const recentlyExpiredCount = (cityKey: CityHubKey, id: ProfessionId): number => {
+  const recentlyExpiredCount = (cityKey: string, id: AnyProfessionId): number => {
     if (expired === undefined) {
       expired = countRecentlyExpiredProfessionJobsByCity(opts.rootDir, EXPIRED_BRIDGE_DAYS);
       if (expired === null) console.warn('[profession-cities] expired-jobs archive unreadable: no bridge is earned by expired jobs');
@@ -657,109 +693,119 @@ export async function emitProfessionCityPages(opts: { rootDir: string; distDir: 
   };
   const byCity = aggregateProfessionJobsByCity(opts.rootDir);
   const byCanton = aggregateProfessionJobsByCanton(opts.rootDir);
-  const collector = new WriteCollector({ distDir: opts.distDir, pluginName: 'professionCityLandings' });
 
+  // First pass: decide every pair, so that pages link only to pages.
+  const plan = new Map<string, PlannedPair[]>();
+  const pageCounts = new Map<string, Map<AnyProfessionId, number>>();
+  const pageRefs: ProfessionCityPageRef[] = [];
   for (const cityKey of PROFESSION_CITY_KEYS) {
     // No early `continue` on a missing city bucket: a city with zero matched
-    // jobs this build must still get bridges for every profession, or a
-    // previously-live page for that city would 404 with no recovery path.
+    // jobs this build must still get bridges for its published pairs, or a
+    // previously-live page would 404 with no recovery path.
     const perProfession = byCity[cityKey];
-    for (const id of PROFESSION_IDS) {
-      // Collision guard (audit:sitemap-canonicals regression #4593): for a
-      // handful of (locale, city) pairs the city slug byte-matches the
-      // canton slug at that SAME locale (e.g. EN/DE "basel" city == "basel"
-      // canton; FR "geneve" city == "geneve" canton — CITY_HUB_SLUG has no
-      // non-TI entries so the city slug is locale-invariant, while the
-      // canton slug varies by locale, so only some locales collide). When
-      // that happens, `buildProfessionCityPath` and `buildProfessionCantonPath`
-      // produce the IDENTICAL URL — professionCantonLandings (registered
-      // FIRST in vite.config.ts) already owns that path with a real,
-      // self-canonical page; this family must never write to it (was
-      // silently overwriting the canton page's HTML with a below-floor
-      // bridge whose canonical pointed elsewhere, while the CANTON sitemap
-      // still listed the URL as self-canonical — the sitemap/HTML mismatch
-      // `audit:sitemap-canonicals` flags). Checked per-locale via the
-      // canton family's own exported path index — no hand-maintained slug
-      // collision table to drift out of sync.
-      const reservedLocales = new Set(
-        PROFESSION_LOCALES.filter((locale) => isProfessionCantonPath(buildProfessionCityPath(locale, cityKey, id))),
-      );
-      if (reservedLocales.size === PROFESSION_LOCALES.length) {
-        // Every locale for this (city, profession) pair collides — the
-        // canton family owns the URL in all 4 locales, nothing left for
-        // this family to emit (not even a bridge — there's no city-only
-        // slot to redirect from).
-        continue;
-      }
-      const emittableLocales = PROFESSION_LOCALES.filter((locale) => !reservedLocales.has(locale));
-      const groupPaths = emittableLocales.map((locale) => buildProfessionCityPath(locale, cityKey, id));
+    for (const id of PROFESSION_CITY_IDS) {
+      // Collision guard (audit:sitemap-canonicals regression #4593): for some
+      // (locale, city) pairs the city slug byte-matches the canton slug at that
+      // SAME locale (EN/DE "basel", FR "geneve"), so `buildProfessionCityPath`
+      // and `buildProfessionCantonPath` produce the identical URL.
+      // professionCantonLandings owns it with a real self-canonical page; this
+      // family must never write to it.
+      const locales = PROFESSION_LOCALES.filter((locale) => !isProfessionCantonPath(buildProfessionCityPath(locale, cityKey, id)));
+      // Every locale collides: nothing left for this family, not even a bridge.
+      if (locales.length === 0) continue;
+      const groupPaths = locales.map((locale) => buildProfessionCityPath(locale, cityKey, id));
       const demandProtected = demand.active && demand.hasImpressions(groupPaths);
       // Canton-owned URLs are not in `groupPaths`: they never make a city pair published.
       const published = traffic.isPublished(groupPaths);
-      const writeBridges = (): void => {
-        for (const locale of emittableLocales) {
-          const canonicalPath = buildProfessionCityPath(locale, cityKey, id);
-          const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
-          collector.add(np.join(outDir, 'index.html'), renderBelowFloorBridge(locale, cityKey, id));
-          result.bridgesWritten++;
-        }
-      };
-
       const snapshot = perProfession?.[id];
       const liveCount = snapshot?.liveCount ?? 0;
       const decision = decideProfessionCityPair({
         liveCount,
         demandProtected,
         published,
-        baselineCity: BASELINE_CITY_KEYS.has(cityKey),
+        baselineCity: BASELINE_CITY_KEYS.has(cityKey) && BASELINE_IDS.has(id),
         recentlyExpired: () => recentlyExpiredCount(cityKey, id),
       });
-      if (!snapshot || decision !== 'page') {
+      let pair: PlannedPair | undefined;
+      if (snapshot && decision === 'page') {
+        pair = { id, locales, page: { snapshot, demandProtected } };
+        let counts = pageCounts.get(cityKey);
+        if (!counts) pageCounts.set(cityKey, (counts = new Map()));
+        counts.set(id, liveCount);
+      } else {
         result.pagesSkippedForJobs++;
-        if (decision === 'bridge') writeBridges();
+        if (decision === 'bridge') pair = { id, locales };
         else result.pairsWithoutFile++;
+      }
+      if (!pair) continue;
+      const planned = plan.get(cityKey);
+      if (planned) planned.push(pair);
+      else plan.set(cityKey, [pair]);
+    }
+  }
+
+  // Second pass: render one city at a time and hand its files to disk before
+  // the next, so the heap never holds the whole family.
+  const collector = new WriteCollector({ distDir: opts.distDir, pluginName: 'professionCityLandings' });
+  const writtenPaths: string[] = [];
+  const fileOf = (urlPath: string): string => np.join(opts.distDir, urlPath.replace(/^\/+/, ''), 'index.html');
+  for (const [cityKey, pairs] of plan) {
+    const def = resolveCityDef(cityKey);
+    for (const { id, locales, page } of pairs) {
+      const writeBridges = (): void => {
+        for (const locale of locales) {
+          const canonicalPath = buildProfessionCityPath(locale, cityKey, id);
+          if (shouldEmitLocale(locale)) collector.add(fileOf(canonicalPath), renderBelowFloorBridge(locale, cityKey, id));
+          writtenPaths.push(canonicalPath);
+          result.bridgesWritten++;
+        }
+      };
+      if (!page) {
+        writeBridges();
         continue;
       }
-      // Render all 4 locales first, emit ALL-OR-NOTHING (same rationale as
-      // professionCantonLandings.ts): a single locale dropping below the
+      const { snapshot, demandProtected } = page;
+      const cantonLive = byCanton[def.cantonUrlKey]?.[id]?.liveCount ?? 0;
+      // Render this pass's locales first, emit ALL-OR-NOTHING (same rationale
+      // as professionCantonLandings.ts): a single locale dropping below the
       // words gate while the others ship would dangle hreflang at a missing
-      // target. hreflang itself still references all 4 buildProfessionCityPath
-      // URLs unconditionally (including any reserved one) — that URL is real
-      // and live, just served by the canton family instead of this one, so
-      // it's a valid cross-locale alternate exactly like a below-floor
-      // bridge's hub target.
-      const rendered = PROFESSION_LOCALES.map((locale) => ({
+      // target. hreflang itself references all 4 URLs, including a canton-owned
+      // one: it is real and live, just served by the canton family.
+      const rendered = locales.filter(shouldEmitLocale).map((locale) => ({
         locale,
         ...renderProfessionCityPage({
           locale, cityKey, id, snapshot, byCity, distDir: opts.distDir,
-          cantonCount: byCanton[resolveCityDef(cityKey).cantonUrlKey]?.[id]?.liveCount ?? 0,
+          hasPage: (otherCity, otherId) => (pageCounts.get(otherCity)?.has(otherId) ?? false)
+            && !isProfessionCantonPath(buildProfessionCityPath(locale, otherCity, otherId)),
+          cantonCount: cantonLive + (snapshot.outsideCantonCount ?? 0),
+          cantonPageHref: cantonProfessionPath(locale, def, id, cantonLive),
         }),
       }));
       if (rendered.some((r) => r.words < MIN_INDEXABLE_WORDS)) {
         result.pagesSkippedForWordCount += PROFESSION_LOCALES.length;
-        // Same below-floor-bridge treatment as the job floor above (sibling
-        // bug class, see professionCantonLandings.ts): a bare `continue` here
-        // leaves this pair's slot empty for a locale-partitioned CI build to
-        // fill with a different verdict per locale.
+        // Same below-floor bridge as the job floor: a bare `continue` would
+        // leave this pair's slot empty for a locale-partitioned build to fill
+        // with a different verdict per locale.
         writeBridges();
         continue;
       }
-      if (liveCount < MIN_JOBS) {
+      if (snapshot.liveCount < MIN_JOBS) {
         if (demandProtected) result.pagesDemandProtected++;
         else result.pagesKeptAsPublished++;
       }
-      for (const r of rendered) {
-        if (reservedLocales.has(r.locale)) continue;
-        const canonicalPath = buildProfessionCityPath(r.locale, cityKey, id);
-        const outDir = np.join(opts.distDir, canonicalPath.replace(/^\/+/, ''));
-        collector.add(np.join(outDir, 'index.html'), r.html);
+      for (const r of rendered) collector.add(fileOf(buildProfessionCityPath(r.locale, cityKey, id)), r.html);
+      for (const locale of locales) {
+        const canonicalPath = buildProfessionCityPath(locale, cityKey, id);
+        writtenPaths.push(canonicalPath);
         result.pagesWritten++;
         result.emittedPaths.push(canonicalPath);
       }
+      pageRefs.push({ cityKey, id, count: snapshot.liveCount });
     }
+    await collector.flush();
   }
-
-  await collector.flush();
+  recordProfessionCityWrittenPaths(writtenPaths);
+  recordProfessionCityPages(pageRefs);
 
   cleanSitemapFiles(opts.distDir, [SITEMAP_FILE]);
   const dateStamp = buildDayStampIso();

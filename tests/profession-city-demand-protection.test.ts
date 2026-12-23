@@ -34,12 +34,7 @@ vi.mock('../build-plugins/professionJobsAggregate', async (importOriginal) => {
 
 vi.mock('../build-plugins/professionCityData', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../build-plugins/professionCityData')>();
-  return { ...actual, PROFESSION_CITY_KEYS: ['lugano'] };
-});
-
-vi.mock('../build-plugins/professionLandingsData', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../build-plugins/professionLandingsData')>();
-  return { ...actual, PROFESSION_IDS: ['infermiere'] };
+  return { ...actual, PROFESSION_CITY_KEYS: ['lugano'], PROFESSION_CITY_IDS: ['infermiere'] };
 });
 
 vi.mock('../build-plugins/constants', async (importOriginal) => {

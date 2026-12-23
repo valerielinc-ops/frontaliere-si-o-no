@@ -1,3 +1,4 @@
+import { PROFESSION_CITY_SHAPE_SOURCE } from './professionCityShape.mjs';
 import { classifyProfessionLandingFeature } from './professionLandingsSections.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { JOB_BOARD_SECTION_PREFIX_SOURCE } from './jobBoardSectionPrefixes.mjs';
@@ -94,6 +95,10 @@ export function isJobBoardSectionPathname(pathname) {
   return JOB_BOARD_SECTION_PATHNAME_RX.test(String(pathname || ''));
 }
 
+/** The 11 first cities, still the `role_landing` list of services/adPageTemplate.ts. */
+export const PROFESSION_CITY_SLUG_SOURCE =
+  'lugano|mendrisio|bellinzona|locarno|chiasso|zurich|basel|bern|luzern|geneve|lausanne';
+
 /**
  * Profession × city landing pages are job-payload pages too, but they use
  * the locale-natural `/jobs-{city}-{role}/` (or `lavoro`/`arbeit`/`travail`)
@@ -102,18 +107,12 @@ export function isJobBoardSectionPathname(pathname) {
  * segment (routing, GSC prefix extraction) must not silently accept a leaf
  * landing as a section root.
  *
- * The city list mirrors `build-plugins/professionCityData.ts`. These are the
- * eleven enumerated city hubs from which profession landings are emitted;
- * anchoring the city prevents an editorial `/en/jobs-…/` guide from being
- * swallowed by the job-payload exemption. The city alternation is exported
- * for services/adPageTemplate.ts, whose `role_landing` bucket (and its inline
- * twin in the AdSense loader) must follow the same eleven hubs.
+ * The family covers every municipality, so it is recognised by shape
+ * (professionCityShape.mjs): the closed list of role slugs at the end of the
+ * segment keeps an editorial `/en/jobs-…/` guide out of the exemption.
  */
-export const PROFESSION_CITY_SLUG_SOURCE =
-  'lugano|mendrisio|bellinzona|locarno|chiasso|zurich|basel|bern|luzern|geneve|lausanne';
-
 export const JOB_BOARD_PROFESSION_CITY_RX = new RegExp(
-  `(?:^|/)(?:lavoro|jobs|arbeit|travail)-(?:${PROFESSION_CITY_SLUG_SOURCE})-[a-z0-9][a-z0-9-]*(?:/index\\.html)?/?$`,
+  `${PROFESSION_CITY_SHAPE_SOURCE}(?:/index\\.html)?/?$`,
 );
 
 /**

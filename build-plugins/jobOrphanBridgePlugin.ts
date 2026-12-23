@@ -72,6 +72,7 @@ import type { Plugin } from 'vite';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { resolveCantonSection, isCompanyHubNamespaceSlug, type CantonLocale } from './shared/cantonSection';
 import { getCantonForSlug as getProductionCantonForSlug } from './shared/slugCantonIndex';
+import { releaseJobsJson } from './shared/loadJobsJson';
 import { buildBridgeBreadcrumbLd, JOBS_SECTION_LABEL } from './shared/bridgeBreadcrumb';
 import { renderBridgePageProse } from './shared/bridgePageProse';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
@@ -345,6 +346,22 @@ function renderMatchedPage(
   });
 }
 
+/**
+ * This plugin is the last reader of `data/jobs.json` (the canton index above),
+ * right after legacy-redirects, which leaves the corpus cached for it. Release
+ * it whatever the outcome: a skipped bridge must not pin it for the end of the
+ * build.
+ */
+function thenReleaseJobs(rootDir: string, run: () => Promise<void>): () => Promise<void> {
+  return async () => {
+    try {
+      await run();
+    } finally {
+      releaseJobsJson(rootDir);
+    }
+  };
+}
+
 export function jobOrphanBridgePlugin(
   rootDir: string,
   options: JobOrphanBridgeOptions = {},
@@ -365,7 +382,7 @@ export function jobOrphanBridgePlugin(
     closeBundle: {
       order: 'post',
       sequential: true,
-      handler: async () => {
+      handler: thenReleaseJobs(rootDir, async () => {
       // The paths served from the edge dataset are known only when the jobs plugin
       // is done; a bridge written before that would hide the archived job.
       if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
@@ -487,7 +504,7 @@ export function jobOrphanBridgePlugin(
       if (skippedUnsafeDistPaths > 0) {
         console.warn(`[job-orphan-bridge] skipped ${skippedUnsafeDistPaths} paths with unsafe dist path segments`);
       }
-      },
+      }),
     },
   };
 }

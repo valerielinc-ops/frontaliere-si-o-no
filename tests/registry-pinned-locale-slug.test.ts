@@ -17,6 +17,7 @@ import {
   garbledPinRepairPolicy,
   registryPinnedLocaleSlug,
   sourceSlugPinContext,
+  stableSlugHash,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 
 const REGISTERED = {
@@ -350,6 +351,30 @@ describe('registryPinnedLocaleSlug', () => {
         sourceTitle: '',
       });
       expect(registryPinnedLocaleSlug(GARBLED, 'de', 'it', sourceSlugPinContext(job, 'de'))).toBeNull();
+    });
+  });
+
+  describe('a suffix that marks a collision between two postings', () => {
+    const posting = { url: 'https://www.muster.example/stellen/990031', sourceLang: 'de' };
+    const pinOf = (locale: string, registered: string, current: string) => registryPinnedLocaleSlug(
+      { canonicalSlug: 'cuoco-muster-chur', slugByLocale: { [locale]: registered } },
+      locale,
+      'de',
+      sourceSlugPinContext({ ...posting, slugByLocale: { [locale]: current } }, 'de'),
+    );
+
+    it('keeps the suffixed Italian slug over the plain registered one', () => {
+      expect(pinOf('it', 'cuoco-muster-chur', 'cuoco-muster-chur-0846548e7a')).toBe('cuoco-muster-chur-0846548e7a');
+    });
+
+    it('keeps the pin when the registered slug carries a suffix itself', () => {
+      expect(pinOf('it', 'cuoco-muster-chur-1e7069e019', 'cuoco-muster-chur-0846548e7a'))
+        .toBe('cuoco-muster-chur-1e7069e019');
+    });
+
+    it('keeps the plain pin outside Italian, where the route claims decide', () => {
+      const suffix = stableSlugHash(posting);
+      expect(pinOf('fr', 'cuisinier-muster-coire', `cuisinier-muster-coire-${suffix}`)).toBe('cuisinier-muster-coire');
     });
   });
 });
