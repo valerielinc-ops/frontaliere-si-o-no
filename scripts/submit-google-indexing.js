@@ -3,9 +3,14 @@
  * Google Search Console — CI/CD Integration Script
  *
  * Runs after deployment (alongside submit-indexnow.js) to:
- *   1. Ping sitemaps (sitemap index + sub-sitemaps + sitemap-news.xml)
+ *   1. Notify the WebSub hub of the RSS feeds
  *   2. Inspect a sample of URLs for indexing status (max 20)
  *   3. Query search analytics for last 7 days summary
+ *
+ * Sitemaps are not sent from here: scripts/sync-gsc-sitemaps.mjs is the only
+ * place that keeps them registered, in the monitor-gsc-seo.yml run this publish
+ * dispatches right after this step. The fixed list that used to live here had 8
+ * of the 197 published files.
  *
  * Environment variables (loaded from Firebase Remote Config via load-rc-env.mjs):
  *   GSC_CLIENT_ID      — OAuth2 client ID
@@ -21,7 +26,6 @@ import { createSign } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { CORE_SITEMAPS } from './lib/sitemap-files.mjs';
-import { submitNewJobsSitemap } from './lib/new-jobs-search-notify.mjs';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
@@ -236,48 +240,7 @@ function getUrlsFromSitemap() {
   return [...urls].sort();
 }
 
-// ── 1. Sitemap Ping ─────────────────────────────────────────
-async function pingSitemaps(accessToken) {
-  log('📡', 'Sitemap ping...');
-
-  const sitemaps = [
-    `${SITE_URL}/sitemap.xml`,
-    ...CORE_SITEMAPS.map((file) => `${SITE_URL}/${file}`),
-    `${SITE_URL}/sitemap-news.xml`,
-  ];
-
-  const headers = { Authorization: `Bearer ${accessToken}` };
-  let ok = 0;
-  let fail = 0;
-
-  for (const sitemapUrl of sitemaps) {
-    const encoded = encodeURIComponent(sitemapUrl);
-    const apiUrl = `https://www.googleapis.com/webmasters/v3/sites/${ENCODED_SITE_URL}/sitemaps/${encoded}`;
-
-    try {
-      const res = await fetchWithRetry(apiUrl, { method: 'PUT', headers });
-      if (res.ok) {
-        ok++;
-        log('✅', `Sitemap: ${sitemapUrl}`);
-      } else {
-        fail++;
-        const text = await res.text().catch(() => '');
-        log('⚠️', `Sitemap ${sitemapUrl}: ${res.status} — ${text.slice(0, 150)}`);
-        if (res.status === 403 && text.includes('insufficient authentication scopes')) {
-          log('💡', 'Token con scope insufficienti — rigenera con: node scripts/setup-google-oauth.mjs <CLIENT_ID> <CLIENT_SECRET>');
-        }
-      }
-    } catch (err) {
-      fail++;
-      log('❌', `Sitemap ${sitemapUrl}: ${err.message}`);
-    }
-  }
-
-  log('📊', `Sitemaps: ${ok} OK, ${fail} errori`);
-  return { ok, fail };
-}
-
-// ── 1b. WebSub Hub Ping ─────────────────────────────────────
+// ── 1. WebSub Hub Ping ──────────────────────────────────────
 async function pingWebSubHub() {
   log('🔔', 'WebSub hub ping...');
   const HUB_URL = 'https://pubsubhubbub.appspot.com/';
@@ -520,18 +483,11 @@ async function main() {
     }
     console.log('');
 
-    // The new jobs sitemap is explicitly registered on the domain property.
-    await submitNewJobsSitemap(accessToken);
-
     // Detect which site property is registered in GSC
     await detectSiteProperty(accessToken);
     console.log('');
 
-    // 1. Ping sitemaps
-    await pingSitemaps(accessToken);
-    console.log('');
-
-    // 1b. Notify WebSub hub (no auth needed)
+    // 1. Notify WebSub hub (no auth needed)
     await pingWebSubHub();
     console.log('');
 
