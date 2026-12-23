@@ -2,7 +2,7 @@ import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.m
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 import { PART_TIME_MAX_WORKLOAD, workloadPercent } from '../../scripts/lib/employment-workload.mjs';
 import { firstParsableDateStr } from './firstParsableDate';
-import { postingCalendarDay, renderPostedDateTime } from './jobPostedDate';
+import { formatDeadlineSentence, postingCalendarDay, renderPostedDateTime } from './jobPostedDate';
 /**
  * Shared HTML renderer for job cards used across SEO landing-page plugins.
  *
@@ -90,6 +90,9 @@ export interface JobCardOptions {
   linkifyLocation?: (raw: string, locale: JobCardLocale) => string;
   /** Explicit logo override; bypasses the auto-resolver. */
   logoUrl?: string | null;
+  /** Open application deadline stated by the source (`YYYY-MM-DD`). The caller
+   *  decides that it is stated and not past; without it the card is unchanged. */
+  applicationDeadline?: string;
 }
 
 // ── Locale labels ────────────────────────────────────────────────────
@@ -405,6 +408,11 @@ export function renderJobCardHtml(
     ? `<span class="jc-chip" data-posted="${escHtml(postedIso)}">${ICON_CLOCK}${postedTimeHtml}</span>`
     : '';
 
+  const deadline = opts.applicationDeadline;
+  const deadlineChip = deadline
+    ? `<span class="jc-chip"><time datetime="${escHtml(deadline)}">${escHtml(formatDeadlineSentence(deadline, locale))}</time></span>`
+    : '';
+
   // No `aria-label`: WCAG 2.5.3 (Label in Name) requires the accessible name
   // to contain the visible text. Letting the browser compute the name from
   // the visible content (title, company/location, chips) yields a richer,
@@ -422,7 +430,7 @@ export function renderJobCardHtml(
  // landings. Use h2 so a card title never skips from the page h1 to h3 when
  // the listing has no separate section heading; the class keeps the visual
  // treatment unchanged wherever the card is reused.
- return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${pensumChip}${postedChip}</div></a>${renderSaveIsland(job, company)}</article>`;
+ return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${pensumChip}${postedChip}${deadlineChip}</div></a>${renderSaveIsland(job, company)}</article>`;
 }
 
 // ── List renderer ────────────────────────────────────────────────────

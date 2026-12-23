@@ -314,9 +314,9 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     expect(plugin).toContain('const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);');
     expect(plugin).toContain('const itemListItems = mapCantonJobsToListItems(cappedJobs, locale);');
     expect(plugin).toContain('numberOfItems: itemListItems.length,');
-    expect(plugin).toContain('const jobListHtml = jobCardListBody(listedCompanyJobs, locale);');
+    expect(plugin).toContain('const jobListHtml = jobCardListBody(listedCompanyJobs, locale, !!publicEmployer);');
     expect(plugin).toContain('const openRolesListHtml = jobCardListBody(listedCompanyJobs, locale);');
-    expect(plugin).toContain('const listHtml = jobCardListBody(cappedJobs, locale);');
+    expect(plugin).toContain('const listHtml = jobCardListBody(cappedJobs, locale, !!publicEmployer);');
     // Open-offer totals belong to ItemList/page copy, not Organization's
     // employee-count property (which would publish a false, volatile fact).
     expect(plugin).not.toContain('numberOfEmployees');
