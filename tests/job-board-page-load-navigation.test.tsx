@@ -13,6 +13,11 @@ vi.mock('@/components/shared/AdSenseBanner', async (importOriginal) => ({
   default: () => null,
 }));
 
+// The real module: the global mock misses exports the detail view reads.
+vi.mock('@/services/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/analytics')>()),
+}));
+
 const leaveForJobPage = vi.hoisted(() => vi.fn());
 vi.mock('@/services/jobPageNavigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/jobPageNavigation')>()),

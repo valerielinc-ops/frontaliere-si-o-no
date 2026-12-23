@@ -20,7 +20,10 @@ const analytics = vi.hoisted(() => {
   });
   return { Analytics };
 });
-vi.mock('@/services/analytics', () => ({ Analytics: analytics.Analytics }));
+vi.mock('@/services/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/analytics')>()),
+  Analytics: analytics.Analytics,
+}));
 
 const reader = vi.hoisted(() => ({
   uid: 'uid-google',
