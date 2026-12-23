@@ -451,16 +451,16 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  // ── Q16: TDR rectification deadline ──
  "Entro quando va richiesta la rettifica TDR in Svizzera?": {
  en: {
- q: "By when must the TDR rectification be requested in Switzerland?",
- a: "The TDR rectification is submitted to the Cantonal Tax Office before 31 March of the year following the tax year. You need: salary statement, LAMal receipts, pillar 3a contributions, transport costs, and medical expenses. The form can be downloaded from the tax authority website or submitted electronically."
+ q: "By when must a correction of the tax at source be requested in Switzerland?",
+ a: "In Ticino you request a correction of the tax at source online by 31 March of the following year: for 2026, by 31 March 2027. Cross-border workers under the Agreement can also request it for pillar 3a payments and second-pillar buy-ins, if at least 90% of their income is taxable in Switzerland. A saving is not guaranteed: the rate is based on all income, including income in Italy. Source: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  },
  de: {
- q: "Bis wann muss die TDR-Berichtigung in der Schweiz beantragt werden?",
- a: "Die TDR-Berichtigung wird bis zum 31. März des Folgejahres beim kantonalen Steueramt eingereicht. Benötigt werden: Lohnausweis, KVG-Belege, Säule-3a-Beiträge, Transportkosten und Arztkosten. Das Formular kann von der Website der Steuerbehörde heruntergeladen oder elektronisch eingereicht werden."
+ q: "Bis wann muss die Korrektur der Quellensteuer in der Schweiz beantragt werden?",
+ a: "Im Tessin wird die Korrektur der Quellensteuer bis zum 31. März des Folgejahres online beantragt: für 2026 bis zum 31. März 2027. Grenzgänger im Sinne des Abkommens können sie auch für 3a-Einzahlungen und Einkäufe in die zweite Säule verlangen, wenn mindestens 90 % ihrer Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen. Quelle: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  },
  fr: {
- q: "Avant quand faut-il demander la rectification TDR en Suisse ?",
- a: "La rectification TDR est soumise à l'Office cantonal des impôts avant le 31 mars de l'année suivant l'année fiscale. Documents nécessaires : certificat de salaire, quittances LAMal, cotisations pilier 3a, frais de transport et frais médicaux. Le formulaire peut être téléchargé du site de l'autorité fiscale ou soumis électroniquement."
+ q: "Jusqu'à quand peut-on demander la correction de l'impôt à la source en Suisse ?",
+ a: "Au Tessin, la correction de l'impôt à la source se demande en ligne jusqu'au 31 mars de l'année suivante : pour 2026, jusqu'au 31 mars 2027. Les frontaliers au sens de l'Accord peuvent aussi la demander pour les versements 3a et les rachats dans le deuxième pilier, si au moins 90 % de leurs revenus sont imposables en Suisse. L'économie n'est pas garantie : le taux dépend de tous les revenus, y compris italiens. Source : https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
 
@@ -468,15 +468,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quando viene emesso il certificato di salario svizzero?": {
  en: {
  q: "When is the Swiss salary certificate issued?",
- a: "The salary certificate (Lohnausweis) is the official document issued by the Swiss employer that details gross salary, social contributions, withholding tax, and benefits in kind. It serves for the TDR rectification in Switzerland and the Italian tax return (Modello Redditi PF)."
+ a: "The Swiss employer issues the salary certificate (Lohnausweis) after the end of the year. It shows gross salary, contributions and tax withheld at source: you need it for the Italian tax return and, in Ticino, to request a correction of the tax at source."
  },
  de: {
  q: "Wann wird der Schweizer Lohnausweis ausgestellt?",
- a: "Der Lohnausweis ist das offizielle Dokument des Schweizer Arbeitgebers, das Bruttolohn, Sozialabzüge, Quellensteuer und Naturalleistungen aufführt. Er dient für die TDR-Berichtigung in der Schweiz und die italienische Steuererklärung (Modello Redditi PF)."
+ a: "Der Schweizer Arbeitgeber stellt den Lohnausweis nach Jahresende aus. Er enthält Bruttolohn, Beiträge und abgezogene Quellensteuer: Sie brauchen ihn für die italienische Steuererklärung und im Tessin für die Korrektur der Quellensteuer."
  },
  fr: {
  q: "Quand le certificat de salaire suisse est-il émis ?",
- a: "Le certificat de salaire (Lohnausweis) est le document officiel émis par l'employeur suisse détaillant le salaire brut, les cotisations sociales, l'impôt à la source et les avantages en nature. Il sert pour la rectification TDR en Suisse et la déclaration fiscale italienne (Modello Redditi PF)."
+ a: "L'employeur suisse établit le certificat de salaire (Lohnausweis) après la fin de l'année. Il indique le salaire brut, les cotisations et l'impôt retenu à la source : il sert pour la déclaration de revenus en Italie et, au Tessin, pour demander la correction de l'impôt à la source."
  }
  },
 
@@ -1076,15 +1076,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come funziona il credito d'imposta per frontalieri?": {
  en: {
  q: "How does the tax credit for cross-border workers work?",
- a: "The tax credit avoids double taxation: taxes paid in Switzerland (withholding tax) are deducted from Italian IRPEF in Section CE of the tax return. The credit is limited to the Italian tax share corresponding to the foreign income. It is essential to keep the Swiss salary certificate (Lohnausweis) as proof of the withholding tax paid."
+ a: "Tax paid in Switzerland is deducted from Italian income tax (IRPEF) through the tax credit. In the 730 form the credit goes in section G, line G4; in the Redditi Persone fisiche form it goes in section CE. The credit cannot exceed the share of IRPEF due on the Swiss income. Keep your Swiss salary certificate: it proves the tax withheld."
  },
  de: {
  q: "Wie funktioniert die Steuergutschrift für Grenzgänger?",
- a: "Die Steuergutschrift vermeidet Doppelbesteuerung: In der Schweiz gezahlte Steuern (Quellensteuer) werden im Abschnitt CE der Steuererklärung von der italienischen IRPEF abgezogen. Die Gutschrift ist auf den italienischen Steueranteil begrenzt, der dem ausländischen Einkommen entspricht. Es ist unerlässlich, den Schweizer Lohnausweis als Nachweis der bezahlten Quellensteuer aufzubewahren."
+ a: "Die in der Schweiz bezahlte Steuer wird mit der Steueranrechnung von der italienischen IRPEF abgezogen. Im Formular 730 kommt die Anrechnung in Abschnitt G, Zeile G4; im Formular Redditi Persone fisiche in Abschnitt CE. Die Anrechnung darf den IRPEF-Anteil auf dem Schweizer Einkommen nicht übersteigen. Bewahren Sie den Schweizer Lohnausweis auf: Er belegt die abgezogene Steuer."
  },
  fr: {
  q: "Comment fonctionne le crédit d'impôt pour les frontaliers ?",
- a: "Le crédit d'impôt évite la double imposition : les impôts payés en Suisse (impôt à la source) sont déduits de l'IRPEF italienne dans la section CE de la déclaration fiscale. Le crédit est limité à la part d'impôt italien correspondant au revenu étranger. Il est essentiel de conserver le certificat de salaire suisse (Lohnausweis) comme preuve de l'impôt à la source payé."
+ a: "L'impôt payé en Suisse se déduit de l'IRPEF italienne grâce au crédit d'impôt. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Le crédit ne peut pas dépasser la part d'IRPEF due sur le revenu suisse. Conservez le certificat de salaire suisse : il prouve l'impôt retenu."
  }
  },
 
@@ -1108,15 +1108,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "In quale quadro della dichiarazione si indica il credito d'imposta?": {
  en: {
  q: "In which section of the tax return is the tax credit declared?",
- a: "The tax credit for taxes paid abroad is declared in Section CE (Quadro CE) of the Modello Redditi PF (Individual Income Tax Return). You report the income produced abroad and the definitive foreign tax paid."
+ a: "It depends on the form. In the 730 form the credit goes in section G, line G4; in the Redditi Persone fisiche form it goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead."
  },
  de: {
  q: "In welchem Abschnitt der Steuererklärung wird die Steuergutschrift angegeben?",
- a: "Die Steuergutschrift für im Ausland gezahlte Steuern wird im Abschnitt CE (Quadro CE) des Modello Redditi PF (Einkommensteuererklärung) angegeben. Man gibt das im Ausland erzielte Einkommen und die gezahlte ausländische Definitivsteuer an."
+ a: "Das hängt vom Formular ab. Im Formular 730 kommt die Anrechnung in Abschnitt G, Zeile G4; im Formular Redditi Persone fisiche in Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus."
  },
  fr: {
  q: "Dans quelle section de la déclaration fiscale le crédit d'impôt est-il indiqué ?",
- a: "Le crédit d'impôt pour les impôts payés à l'étranger est déclaré dans la Section CE (Quadro CE) du Modello Redditi PF (déclaration d'impôt sur le revenu). On y indique le revenu produit à l'étranger et l'impôt étranger définitif payé."
+ a: "Cela dépend du formulaire. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38."
  }
  },
 
@@ -1140,15 +1140,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo convertire l'imposta svizzera da CHF a EUR?": {
  en: {
  q: "Do I need to convert the Swiss tax from CHF to EUR?",
- a: "Yes, the withholding tax paid in CHF must be converted to EUR using the annual average exchange rate published by the Agenzia delle Entrate. For 2025 the average of ECB reference rates is about 0.937 francs per euro, or about 1.067 euro per franc."
+ a: "Yes. Convert the tax at source at the same exchange rate as the salary it relates to: that of the day you received it, or of the closest previous day. The monthly average applies only if no rate was set on those days. Source: Italian 730/2026 instructions, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  },
  de: {
  q: "Muss ich die Schweizer Steuer von CHF in EUR umrechnen?",
- a: "Ja, die in CHF gezahlte Quellensteuer muss zum Jahresdurchschnittskurs, der von der Agenzia delle Entrate veröffentlicht wird, in EUR umgerechnet werden. Für 2025 liegt der Durchschnitt der EZB-Referenzkurse bei rund 0,937 Franken pro Euro, also rund 1,067 Euro pro Franken."
+ a: "Ja. Die Quellensteuer wird zum selben Kurs umgerechnet wie der Lohn, auf den sie sich bezieht: zum Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages. Der Monatsdurchschnitt gilt nur, wenn an diesen Tagen kein Kurs festgelegt wurde. Quelle: Anleitung zum Formular 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  },
  fr: {
  q: "Dois-je convertir l'impôt suisse de CHF en EUR ?",
- a: "Oui, l'impôt à la source payé en CHF doit être converti en EUR en utilisant le taux de change moyen annuel publié par l'Agenzia delle Entrate. Pour 2025, la moyenne des taux de référence BCE est d'environ 0,937 franc pour un euro, soit environ 1,067 euro pour un franc."
+ a: "Oui. L'impôt à la source se convertit au même cours que le salaire auquel il se rapporte : celui du jour où vous l'avez reçu, ou du jour précédent le plus proche. La moyenne du mois ne vaut que si aucun cours n'a été fixé ces jours-là. Source : instructions du 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  },
 
@@ -1444,15 +1444,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come funziona il credito d'imposta nel quadro CE?": {
  en: {
  q: "How does the tax credit work in Section CE?",
- a: "In Section CE, you declare the Swiss withholding tax paid, converted to EUR at the annual average exchange rate. The tax credit reduces the IRPEF due, up to the limit: it can never exceed the Italian IRPEF calculated on the foreign income. Any excess credit can be carried forward to the next eight tax returns."
+ a: "Section CE is for people who use the Redditi Persone fisiche form; in the 730 form the credit for Swiss tax goes in section G, line G4. The credit reduces IRPEF, but it cannot exceed the share of IRPEF due on the Swiss income. Any part you cannot use can be carried forward to the next eight tax returns."
  },
  de: {
  q: "Wie funktioniert die Steuergutschrift im Abschnitt CE?",
- a: "Im Abschnitt CE wird die gezahlte Schweizer Quellensteuer angegeben, zum Jahresdurchschnittskurs in EUR umgerechnet. Die Steuergutschrift reduziert die geschuldete IRPEF bis zur Obergrenze: Sie kann nie die auf das ausländische Einkommen berechnete italienische IRPEF übersteigen. Ein allfälliger Überschuss der Steuergutschrift kann in die nächsten acht Steuererklärungen vorgetragen werden."
+ a: "Der Abschnitt CE gilt für das Formular Redditi Persone fisiche; im Formular 730 kommt die Anrechnung der Schweizer Steuer in Abschnitt G, Zeile G4. Die Anrechnung senkt die IRPEF, darf aber den IRPEF-Anteil auf dem Schweizer Einkommen nicht übersteigen. Was Sie nicht nutzen können, lässt sich in die nächsten acht Steuererklärungen übertragen."
  },
  fr: {
  q: "Comment fonctionne le crédit d'impôt dans la section CE ?",
- a: "Dans la section CE, on déclare l'impôt à la source suisse payé, converti en EUR au taux de change moyen annuel. Le crédit d'impôt réduit l'IRPEF due, dans la limite : il ne peut jamais dépasser l'IRPEF italienne calculée sur le revenu étranger. L'éventuel excédent du crédit peut être reporté sur les huit déclarations suivantes."
+ a: "Le cadre CE concerne le formulaire Redditi Persone fisiche ; dans le formulaire 730, le crédit pour l'impôt suisse va dans le cadre G, ligne G4. Le crédit réduit l'IRPEF, mais il ne peut pas dépasser la part d'IRPEF due sur le revenu suisse. La part que vous ne pouvez pas utiliser peut être reportée dans les huit déclarations suivantes."
  }
  },
 
@@ -1460,15 +1460,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quale tasso di cambio uso per convertire lo stipendio CHF in EUR?": {
  en: {
  q: "Which exchange rate should I use to convert CHF salary to EUR?",
- a: "Use the annual average exchange rate published by the Agenzia delle Entrate (notice issued in January of the following year). For 2025, the rate is published in January 2026. Do not use the exchange rate on the day of payment."
+ a: "To declare a salary in Swiss francs in Italy, use the exchange rate of the day you received it, or of the closest previous day. Only if no rate was set on those days do you use the monthly average. Source: Italian 730/2026 instructions, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  },
  de: {
  q: "Welchen Wechselkurs verwende ich zur Umrechnung des CHF-Lohns in EUR?",
- a: "Man verwendet den Jahresdurchschnittskurs, der von der Agenzia delle Entrate veröffentlicht wird (Bekanntmachung im Januar des Folgejahres). Für 2025 wird der Kurs im Januar 2026 veröffentlicht. Nicht den Wechselkurs am Zahltag verwenden."
+ a: "Für die Deklaration eines Frankenlohns in Italien gilt der Kurs des Tages, an dem Sie den Lohn erhalten haben, oder des nächstliegenden Vortages. Nur wenn an diesen Tagen kein Kurs festgelegt wurde, gilt der Monatsdurchschnitt. Quelle: Anleitung zum Formular 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  },
  fr: {
  q: "Quel taux de change utiliser pour convertir le salaire CHF en EUR ?",
- a: "Utilisez le taux de change moyen annuel publié par l'Agenzia delle Entrate (avis publié en janvier de l'année suivante). Pour 2025, le taux est publié en janvier 2026. N'utilisez pas le taux de change du jour de paiement."
+ a: "Pour déclarer en Italie un salaire en francs, on utilise le cours du jour où vous l'avez reçu, ou du jour précédent le plus proche. La moyenne du mois ne sert que si aucun cours n'a été fixé ces jours-là. Source : instructions du 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  },
 
@@ -1523,16 +1523,16 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  // ── Q83: TDR refund calculation ──
  "Come viene calcolato il rimborso della rettifica?": {
  en: {
- q: "How is the TDR rectification refund calculated?",
- a: "The Tax Office recalculates the withholding tax including the declared deductions. The difference between the tax withheld by the employer and the recalculated tax is refunded directly to the bank account, generally within 3–6 months."
+ q: "How is the refund after a correction calculated?",
+ a: "The cantonal office recalculates the tax at source with the correct data. If you ask it to take account of pillar 3a payments or second-pillar buy-ins, the rate is based on all your income, including income in Italy: a saving is not guaranteed. Source: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  },
  de: {
- q: "Wie wird die TDR-Berichtigungsrückerstattung berechnet?",
- a: "Das Steueramt berechnet die Quellensteuer inkl. der deklarierten Abzüge neu. Die Differenz zwischen der vom Arbeitgeber einbehaltenen Steuer und der neuberechneten Steuer wird direkt auf das Bankkonto überwiesen, in der Regel innerhalb von 3–6 Monaten."
+ q: "Wie wird die Rückerstattung nach einer Korrektur berechnet?",
+ a: "Das kantonale Amt berechnet die Quellensteuer mit den richtigen Angaben neu. Sollen 3a-Einzahlungen oder Einkäufe in die zweite Säule berücksichtigt werden, richtet sich der Steuersatz nach allen Ihren Einkünften, auch nach den italienischen: Eine Ersparnis ist nicht garantiert. Quelle: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  },
  fr: {
- q: "Comment le remboursement de la rectification est-il calculé ?",
- a: "L'Office des impôts recalcule l'impôt à la source en incluant les déductions déclarées. La différence entre l'impôt retenu par l'employeur et l'impôt recalculé est remboursée directement sur le compte bancaire, généralement sous 3 à 6 mois."
+ q: "Comment le remboursement après une correction est-il calculé ?",
+ a: "L'office cantonal recalcule l'impôt à la source avec les données correctes. Si vous demandez de tenir compte des versements 3a ou des rachats dans le deuxième pilier, le taux dépend de tous vos revenus, y compris italiens : l'économie n'est pas garantie. Source : https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
 
@@ -1700,15 +1700,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Chi riceve i ristorni fiscali?": {
  en: {
  q: "Who receives the fiscal rebates?",
- a: "The rebates are paid to Italian municipalities located within 20 km of the Swiss border. The main beneficiary municipalities are in the provinces of Como, Varese, Verbano-Cusio-Ossola, and Sondrio."
+ a: "The cantons of Ticino, Graubünden and Valais pay Italy 40% of the tax of old cross-border workers, up to tax year 2033. The Italian authorities then transfer the money to the border municipalities. It is not a refund for workers."
  },
  de: {
  q: "Wer erhält die steuerlichen Rückvergütungen?",
- a: "Die Rückvergütungen werden an italienische Gemeinden innerhalb von 20 km zur Schweizer Grenze ausgezahlt. Die wichtigsten Empfängergemeinden liegen in den Provinzen Como, Varese, Verbano-Cusio-Ossola und Sondrio."
+ a: "Die Kantone Tessin, Graubünden und Wallis überweisen Italien 40 % der Steuer der alten Grenzgänger, bis zum Steuerjahr 2033. Die italienischen Behörden leiten die Beträge an die Grenzgemeinden weiter. Es ist keine Rückerstattung an die Arbeitnehmenden."
  },
  fr: {
  q: "Qui reçoit les rétrocessions fiscales ?",
- a: "Les rétrocessions sont versées aux communes italiennes situées dans un rayon de 20 km de la frontière suisse. Les principales communes bénéficiaires se trouvent dans les provinces de Côme, Varèse, Verbano-Cusio-Ossola et Sondrio."
+ a: "Les cantons du Tessin, des Grisons et du Valais versent à l'Italie 40 % de l'impôt des anciens frontaliers, jusqu'à l'année fiscale 2033. Les autorités italiennes transfèrent ensuite ces sommes aux communes frontalières. Ce n'est pas un remboursement pour les travailleurs."
  }
  },
 
@@ -2006,15 +2006,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcolano le tasse dei frontalieri oltre 20 km dal confine?": {
  en: {
  q: "How are taxes calculated for cross-border workers living more than 20 km from the border?",
- a: "Cross-border workers residing more than 20 km from the Swiss border pay full withholding tax in Switzerland and full IRPEF in Italy (without the €10,000 exemption). The tax credit for Swiss taxes paid is deducted from IRPEF. The simulator automatically calculates the difference based on the municipality of residence."
+ a: "If your municipality is not on the official list, the cross-border tax agreement does not apply to you. Switzerland withholds the ordinary tax at source and Italy taxes the same salary, with a credit for the Swiss tax. The €10,000 Italian allowance has its own conditions: distance from the border alone does not exclude it. Source: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
  },
  de: {
  q: "Wie werden die Steuern für Grenzgänger berechnet, die mehr als 20 km von der Grenze entfernt wohnen?",
- a: "Grenzgänger mit Wohnsitz mehr als 20 km von der Schweizer Grenze zahlen die volle Quellensteuer in der Schweiz und die volle IRPEF in Italien (ohne den Freibetrag von 10.000 €). Die Steuergutschrift für die in der Schweiz gezahlten Steuern wird von der IRPEF abgezogen. Der Simulator berechnet den Unterschied automatisch anhand der Wohngemeinde."
+ a: "Steht Ihre Gemeinde nicht auf der offiziellen Liste, gilt das Steuerabkommen für Grenzgänger nicht. Die Schweiz zieht die ordentliche Quellensteuer ab, und Italien besteuert denselben Lohn unter Anrechnung der Schweizer Steuer. Der italienische Freibetrag von 10'000 Euro hat eigene Voraussetzungen: Die Entfernung zur Grenze allein schliesst ihn nicht aus. Quelle: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
  },
  fr: {
  q: "Comment sont calculés les impôts des frontaliers résidant à plus de 20 km de la frontière ?",
- a: "Les frontaliers résidant à plus de 20 km de la frontière suisse paient l'impôt à la source intégral en Suisse et l'IRPEF complète en Italie (sans franchise de 10 000 €). Le crédit d'impôt pour les impôts suisses payés est déduit de l'IRPEF. Le simulateur calcule automatiquement la différence en fonction de la commune de résidence."
+ a: "Si votre commune ne figure pas sur la liste officielle, l'accord fiscal sur les frontaliers ne s'applique pas à vous. La Suisse retient l'impôt à la source ordinaire et l'Italie impose le même salaire, avec un crédit pour l'impôt suisse. La franchise italienne de 10 000 euros a ses propres conditions : la distance de la frontière ne suffit pas à l'exclure. Source : https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
  }
  },
  "Quanto costa la simulazione tasse frontalieri?": {
@@ -3609,15 +3609,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono i requisiti per lavorare come frontaliere in Svizzera nel 2026?": {
  en: {
  q: "What are the requirements to work as a cross-border worker in Switzerland in 2026?",
- a: "To work as a cross-border worker in Switzerland you need: EU/EFTA citizenship, residence in an Italian municipality (preferably within 20 km of the border for the transitional regime), an employment contract with a Swiss employer, and the G permit issued by the canton. The G permit is valid for 5 years for open-ended contracts and is issued within 5–10 working days of the application."
+ a: "To work as a cross-border worker in Switzerland you need EU/EFTA citizenship, a home in an EU/EFTA country, an employment contract with a Swiss employer and the G permit issued by the canton. The G permit lasts five years if the contract is open-ended or longer than one year, otherwise as long as the contract. There is no limit on distance from the border."
  },
  de: {
- q: "Welche Voraussetzungen gelten 2026 fuer die Arbeit als Grenzgaenger in der Schweiz?",
- a: "Um als Grenzgaenger in der Schweiz zu arbeiten, sind erforderlich: Staatsangehoerigkeit EU/EFTA, Wohnsitz in einer italienischen Gemeinde (vorzugsweise innerhalb von 20 km zur Grenze fuer das Uebergangsregime), ein Arbeitsvertrag mit einem Schweizer Arbeitgeber und die G-Bewilligung des Kantons. Die G-Bewilligung ist bei unbefristeten Vertraegen 5 Jahre gueltig und wird innerhalb von 5–10 Arbeitstagen nach Antragstellung ausgestellt."
+ q: "Welche Voraussetzungen gelten 2026 für die Arbeit als Grenzgänger in der Schweiz?",
+ a: "Wer als Grenzgänger in der Schweiz arbeiten will, braucht die Staatsangehörigkeit eines EU/EFTA-Staates, einen Wohnsitz in einem EU/EFTA-Staat, einen Arbeitsvertrag mit einem Schweizer Arbeitgeber und die G-Bewilligung des Kantons. Die G-Bewilligung gilt fünf Jahre, wenn der Vertrag unbefristet ist oder länger als ein Jahr dauert, sonst so lange wie der Vertrag. Eine Höchstentfernung zur Grenze gibt es nicht."
  },
  fr: {
  q: "Quelles sont les conditions pour travailler comme frontalier en Suisse en 2026 ?",
- a: "Pour travailler comme frontalier en Suisse, il faut : la citoyennete UE/AELE, la residence dans une commune italienne (de preference dans un rayon de 20 km de la frontiere pour le regime transitoire), un contrat de travail avec un employeur suisse, et le permis G delivre par le canton. Le permis G est valable 5 ans pour les contrats a duree indeterminee et est delivre dans un delai de 5 a 10 jours ouvres apres la demande."
+ a: "Pour travailler comme frontalier en Suisse, il faut la nationalité d'un pays de l'UE/AELE, un domicile dans un pays de l'UE/AELE, un contrat de travail avec un employeur suisse et le permis G délivré par le canton. Le permis G dure cinq ans si le contrat est à durée indéterminée ou dépasse un an, sinon autant que le contrat. Il n'y a pas de limite de distance par rapport à la frontière."
  }
  },
 
@@ -3761,15 +3761,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Qual è la differenza tra LAMal e SSN per un frontaliere?": {
  en: {
  q: "What is the difference between LAMal and the Italian SSN for a cross-border worker?",
- a: "LAMal premiums depend on residence, age and accident cover. The official 2026 Italy table gives CHF 279–487.20/month for adults aged 26+ without accident cover, with a CHF 300 deductible. The specific SSN contribution for eligible Article 9 cross-border workers is distinct from voluntary SSN enrolment: 3–6% of net Swiss salary, within EUR 30–200 per month worked, subject to regional implementation and applicable conditions. Eligible residents in Italy must formally request exemption from the competent canton within three months to exercise their right of option."
+ a: "With LAMal you pay a premium to a Swiss insurer; with the SSN you stay in the Italian health service. In 2026 an adult who lives in Italy pays between CHF 279.00 and CHF 487.20 a month for LAMal without accident cover, with a CHF 300 deductible. To stay in the SSN you must request an exemption from the canton where you work within three months of starting. As of 23 December 2026 the Italian regions had not yet implemented the health contribution for old cross-border workers, according to a Chamber of Deputies document."
  },
  de: {
- q: "Was ist der Unterschied zwischen LAMal und SSN fuer einen Grenzgaenger?",
- a: "LAMal-Praemien richten sich nach Wohnsitzland, Alter und Unfalldeckung. Die offizielle Italien-Tabelle 2026 nennt CHF 279–487.20 monatlich fuer Erwachsene ab 26 Jahren ohne Unfalldeckung bei CHF 300 Franchise. Der besondere SSN-Beitrag fuer berechtigte Grenzgaenger nach Artikel 9 ist von der freiwilligen SSN-Einschreibung zu unterscheiden: 3–6 % des Schweizer Nettolohns, begrenzt auf EUR 30–200 je gearbeitetem Monat, unter den geltenden Voraussetzungen und gemaess regionaler Umsetzung. Berechtigte Personen mit Wohnsitz in Italien muessen die Befreiung innerhalb von drei Monaten formell beim zustaendigen Kanton beantragen."
+ q: "Was ist der Unterschied zwischen KVG und SSN für Grenzgänger?",
+ a: "Mit der KVG zahlen Sie einer Schweizer Kasse eine Prämie; mit dem SSN bleiben Sie im italienischen Gesundheitsdienst. Erwachsene mit Wohnsitz in Italien zahlen 2026 für die KVG ohne Unfalldeckung zwischen 279.00 und 487.20 Franken pro Monat, bei einer Franchise von 300 Franken. Wer im SSN bleiben will, muss innerhalb von drei Monaten nach Arbeitsbeginn beim Arbeitskanton die Befreiung beantragen. Den Gesundheitsbeitrag für alte Grenzgänger haben die italienischen Regionen laut einem Dokument der Abgeordnetenkammer bis zum 23. Dezember 2026 noch nicht umgesetzt."
  },
  fr: {
- q: "Quelle est la difference entre la LAMal et le SSN pour un frontalier ?",
- a: "Les primes LAMal dependent du pays de residence, de l age et de la couverture accident. Le tableau officiel Italie 2026 indique CHF 279–487.20 par mois pour les adultes de 26 ans et plus sans accident, avec une franchise de CHF 300. La contribution SSN specifique des frontaliers eligibles selon l article 9 est distincte de l inscription volontaire : 3–6 % du salaire suisse net, limitee a EUR 30–200 par mois travaille, sous les conditions applicables et selon la mise en oeuvre regionale. Les residents italiens eligibles doivent demander formellement une exemption au canton competent dans les trois mois."
+ q: "Quelle est la différence entre la LAMal et le SSN pour un frontalier ?",
+ a: "Avec la LAMal, vous payez une prime à une caisse suisse ; avec le SSN, vous restez dans le service de santé italien. En 2026, un adulte domicilié en Italie paie entre 279.00 et 487.20 francs par mois pour la LAMal sans couverture accidents, avec une franchise de 300 francs. Pour rester au SSN, il faut demander l'exemption au canton de travail dans les trois mois suivant le début du travail. Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés."
  }
  },
 
@@ -3911,15 +3911,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si diventa frontaliere in Svizzera?": {
  en: {
  q: "How do you become a cross-border worker in Switzerland?",
- a: "You need: a Swiss employment contract, residence in a municipality within 20 km of the border, the G permit issued by the cantonal migration office, and AVS/BVG registration. The process takes about 2–4 weeks from contract signature."
+ a: "You need a job with a Swiss employer and the G permit, which you request from the canton where you will work before you start. EU/EFTA citizens can live anywhere in an EU/EFTA country, with no limit on distance from the border, and must return home at least once a week. Within three months of starting work, choose between Swiss health insurance and the health service of the country where you live."
  },
  de: {
- q: "Wie wird man Grenzgaenger in der Schweiz?",
- a: "Benoetigt werden: ein Schweizer Arbeitsvertrag, Wohnsitz in einer Gemeinde innerhalb von 20 km zur Grenze, die G-Bewilligung des kantonalen Migrationsamtes sowie die Anmeldung bei AHV/BVG. Der Prozess dauert nach Vertragsunterzeichnung ca. 2–4 Wochen."
+ q: "Wie wird man Grenzgänger in der Schweiz?",
+ a: "Sie brauchen eine Stelle bei einem Schweizer Arbeitgeber und die G-Bewilligung, die Sie vor dem ersten Arbeitstag beim Arbeitskanton beantragen. Staatsangehörige der EU/EFTA können überall in einem EU/EFTA-Staat wohnen, ohne Höchstentfernung zur Grenze, und müssen mindestens einmal pro Woche nach Hause zurückkehren. Innerhalb von drei Monaten nach Arbeitsbeginn wählen Sie zwischen der Schweizer Krankenversicherung und dem Gesundheitsdienst des Wohnsitzlandes."
  },
  fr: {
  q: "Comment devient-on frontalier en Suisse ?",
- a: "Il faut : un contrat de travail suisse, la residence dans une commune situee dans un rayon de 20 km de la frontiere, le permis G delivre par le service cantonal de la migration et l'affiliation AVS/LPP. La procedure prend environ 2 a 4 semaines apres la signature du contrat."
+ a: "Il faut un emploi chez un employeur suisse et le permis G, à demander au canton de travail avant de commencer. Les ressortissants de l'UE/AELE peuvent habiter n'importe où dans un pays de l'UE/AELE, sans limite de distance par rapport à la frontière, et doivent rentrer chez eux au moins une fois par semaine. Dans les trois mois suivant le début du travail, choisissez entre l'assurance maladie suisse et le service de santé du pays où vous habitez."
  }
  },
 
@@ -3971,15 +3971,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa vivere da frontaliere tra Italia e Svizzera?": {
  en: {
  q: "How much does it cost to live as a cross-border worker between Italy and Switzerland?",
- a: "Budget for housing, commuting, health cover and taxes using your actual situation. For LAMal, use the official annual table for your country of residence, age and accident cover. SSN costs depend on the applicable scheme: the specific Article 9 contribution for eligible cross-border workers is 3–6% of net Swiss salary, within EUR 30–200 per month worked, subject to regional implementation and applicable conditions. This is distinct from voluntary SSN enrolment; no single percentage applies to every cross-border worker."
+ a: "Add up housing, commuting, health cover and taxes for your own case. For LAMal, use the official annual table for the country where you live, your age and accident cover. As of 23 December 2026 the Italian regions had not yet implemented the health contribution for old cross-border workers, according to a Chamber of Deputies document."
  },
  de: {
- q: "Was kostet es, als Grenzgaenger zwischen Italien und der Schweiz zu leben?",
- a: "Beruecksichtigen Sie Wohnen, Pendeln, Krankenversicherung und Steuern anhand Ihrer konkreten Situation. Fuer LAMal gilt die offizielle Jahrestabelle nach Wohnsitzland, Alter und Unfalldeckung. SSN-Kosten haengen vom anwendbaren System ab: Der besondere Beitrag nach Artikel 9 betraegt fuer berechtigte Grenzgaenger 3–6 % des Schweizer Nettolohns, begrenzt auf EUR 30–200 je gearbeitetem Monat, unter den geltenden Voraussetzungen und gemaess regionaler Umsetzung. Er ist von der freiwilligen SSN-Einschreibung zu unterscheiden; es gibt keinen einheitlichen Satz fuer alle Grenzgaenger."
+ q: "Was kostet es, als Grenzgänger zwischen Italien und der Schweiz zu leben?",
+ a: "Rechnen Sie Wohnen, Arbeitsweg, Krankenversicherung und Steuern für Ihren Fall zusammen. Für die KVG gilt die offizielle Jahrestabelle nach Wohnsitzland, Alter und Unfalldeckung. Den Gesundheitsbeitrag für alte Grenzgänger haben die italienischen Regionen laut einem Dokument der Abgeordnetenkammer bis zum 23. Dezember 2026 noch nicht umgesetzt."
  },
  fr: {
- q: "Combien coute la vie de frontalier entre l'Italie et la Suisse ?",
- a: "Calculez logement, trajets, assurance maladie et impots selon votre situation reelle. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de residence, l age et la couverture accident. Les couts SSN dependent du regime applicable : la contribution specifique de l article 9 pour les frontaliers eligibles est de 3–6 % du salaire suisse net, limitee a EUR 30–200 par mois travaille, sous les conditions applicables et selon la mise en oeuvre regionale. Elle est distincte de l inscription volontaire au SSN ; aucun taux unique ne concerne tous les frontaliers."
+ q: "Combien coûte la vie de frontalier entre l'Italie et la Suisse ?",
+ a: "Additionnez logement, trajets, assurance maladie et impôts pour votre cas. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de domicile, l'âge et la couverture accidents. Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés."
  }
  },
 
@@ -4118,9 +4118,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qu'est-ce que la contribution sante pour frontaliers ?", a: "La contribution au SSN italien repose sur la loi 213/2023, article 1, alinéas 237–239, et le décret du 14 novembre 2025. Elle concerne les catégories légales, dont les anciens frontaliers de l'article 9 ayant opté pour la couverture italienne, et les membres de famille à charge. Ce n'est pas un impôt suisse réservé aux nouveaux frontaliers." }
  },
  "Quanto è la tassa salute frontalieri nel 2026?": {
- en: { q: "How much is the 2026 cross-border health contribution?", a: "The statutory range is 3–6% of Swiss net salary, with a progressive family contribution and limits of EUR 30–200 per month worked, which may double for omitted payment or reporting. The competent region or autonomous province sets the annual contribution: check its implementing measure for the 2026 amount and deadline rather than automatically applying 6%." },
- de: { q: "Wie hoch ist die Gesundheitsabgabe der Grenzgaenger 2026?", a: "Der gesetzliche Rahmen beträgt 3–6% des Schweizer Nettolohns, mit einem progressiven Familienbeitrag und Grenzen von 30–200 Euro je gearbeitetem Monat; bei unterlassener Zahlung oder Meldung können diese verdoppelt werden. Die zuständige Region oder autonome Provinz legt den Jahresbeitrag fest. Für Betrag und Frist 2026 ist deren Umsetzungsvorschrift zu prüfen; 6% gelten nicht automatisch." },
- fr: { q: "Combien s'eleve la contribution sante des frontaliers en 2026 ?", a: "La fourchette légale est de 3–6% du salaire net suisse, avec une contribution familiale progressive et des limites de 30–200 euros par mois travaillé, pouvant doubler en cas de défaut de paiement ou de déclaration. La région ou province autonome compétente fixe la contribution annuelle. Pour le montant et l'échéance 2026, consultez sa décision d'application plutôt que d'appliquer automatiquement 6%." }
+ en: { q: "How much is the 2026 cross-border health contribution?", a: "As of 23 December 2026, the Italian regions had not yet implemented the health contribution introduced in 2024, according to a Chamber of Deputies document of 20 December. The 2027 budget, passed by the Chamber on 22 December and not yet law, provides for a fixed amount set by the region of between €30 and €150 a month and, for dependent family members, up to €50 a month. It concerns old cross-border workers who chose the Italian health service, cross-border workers who opt for the Italian substitute tax equal to 25% of the Swiss tax, and residents of Italy who work and stay in Switzerland and use the Italian health service. It does not concern other new cross-border workers who return home every day." },
+ de: { q: "Wie hoch ist der Gesundheitsbeitrag der Grenzgänger 2026?", a: "Stand 23. Dezember 2026 haben die italienischen Regionen den 2024 eingeführten Gesundheitsbeitrag laut einem Dokument der Abgeordnetenkammer vom 20. Dezember noch nicht umgesetzt. Das Haushaltsgesetz 2027, das die Abgeordnetenkammer am 22. Dezember angenommen hat und das noch nicht in Kraft ist, sieht einen von der Region festgelegten Fixbetrag zwischen 30 und 150 Euro pro Monat vor, für unterhaltsberechtigte Angehörige bis zu 50 Euro pro Monat. Betroffen sind alte Grenzgänger, die sich für den italienischen Gesundheitsdienst entschieden haben, Grenzgänger, die die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählen, und Personen mit Wohnsitz in Italien, die in der Schweiz arbeiten und sich dort aufhalten und den italienischen Gesundheitsdienst nutzen. Die übrigen neuen Grenzgänger, die täglich zurückkehren, sind nicht betroffen." },
+ fr: { q: "À combien s'élève la contribution santé des frontaliers en 2026 ?", a: "Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé introduite en 2024, selon un document de la Chambre des députés du 20 décembre. Le budget 2027, adopté par la Chambre le 22 décembre et pas encore en vigueur, prévoit un montant fixe décidé par la région, entre 30 et 150 euros par mois, et, pour les membres de la famille à charge, jusqu'à 50 euros par mois. La contribution concerne les anciens frontaliers qui ont choisi le service de santé italien, les frontaliers qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, ainsi que les personnes domiciliées en Italie qui travaillent et séjournent en Suisse et utilisent le service de santé italien. Elle ne concerne pas les autres nouveaux frontaliers qui rentrent chaque jour." }
  },
  "I vecchi frontalieri devono pagare la tassa salute?": {
  en: { q: "Do old cross-border workers have to pay the health contribution?", a: "Existing cross-border workers are not excluded: the law expressly refers to Article 9(1) workers who exercised the SSN option. Healthcare coverage, individual circumstances and territorial measures must be checked; a G permit or hiring date alone is insufficient." },
@@ -4160,9 +4160,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Vaut-il mieux choisir la LAMal ou le SSN italien comme frontalier ?", a: "Le droit d’option dépend de la nationalité et du domicile. Les personnes éligibles choisissant le SSN doivent demander formellement l’exemption à l’autorité compétente du canton de travail dans les trois mois suivant le début du contrat ; l’inscription au SSN seule ne suffit pas. Le choix ne se modifie pas librement : vérifier les nouveaux événements auprès du canton. Pendant un séjour temporaire en Suisse, les personnes autorisées à utiliser la CEAM peuvent recevoir les soins médicalement nécessaires du système public, compte tenu du traitement et de la durée du séjour, aux conditions et aux coûts applicables aux assurés locaux. Cela ne se limite pas aux urgences et ne garantit pas la gratuité. La CEAM ne couvre pas les voyages pour soins programmés, les soins privés ou le rapatriement ; les soins programmés et la couverture dans le pays de résidence suivent des procédures distinctes à vérifier au préalable avec l’ASL et l’assureur. L’éligibilité dépend aussi de l’affiliation et de la nationalité : toute carte n’est pas automatiquement utilisable en Suisse. Les assurés LAMal domiciliés en Italie reçoivent le formulaire S1 de leur assureur et le font enregistrer auprès de l’institution sanitaire italienne compétente pour accéder aux prestations selon les règles du pays de résidence. https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en" }
  },
  "Si può cambiare cassa malati dopo aver scelto la LAMal?": {
- en: { q: "Can you change health fund after opting for LAMal?", a: "Yes. Health fund changes take effect on 1 January or 1 July, with notice by 30 November (or 31 March for July). Basic LAMal coverage is identical across funds, so you only compare premiums." },
- de: { q: "Kann man nach der Wahl der KVG die Krankenkasse wechseln?", a: "Ja. Kassenwechsel werden zum 1. Januar oder 1. Juli wirksam, mit Kuendigung bis zum 30. November (bzw. 31. Maerz fuer den 1. Juli). Die KVG-Grundleistungen sind bei allen Kassen identisch; verglichen werden nur die Praemien." },
- fr: { q: "Peut-on changer de caisse maladie apres avoir choisi la LAMal ?", a: "Oui. Les changements de caisse prennent effet au 1er janvier ou 1er juillet, moyennant un preavis au 30 novembre (ou au 31 mars pour le 1er juillet). La couverture LAMal de base est identique d'une caisse a l'autre ; seules les primes se comparent." }
+ en: { q: "Can you change health fund after opting for LAMal?", a: "Yes. Your notice must reach the insurer by 30 November to switch from 1 January, or by 31 March to switch from 1 July. The date of receipt counts, not the postmark. Basic cover is the same with every insurer: only the premium changes. An insurer cannot refuse you because of your health. Going back to the Italian health service is a different matter: the choice made at the start does not reopen because the premium changes." },
+ de: { q: "Kann man nach der Wahl der KVG die Krankenkasse wechseln?", a: "Ja. Die Kündigung muss bis zum 30. November bei der Kasse eintreffen, um auf den 1. Januar zu wechseln, oder bis zum 31. März für einen Wechsel auf den 1. Juli. Massgebend ist das Eingangsdatum, nicht der Poststempel. Die Grundversicherung ist bei allen Kassen gleich: Nur die Prämie ändert sich. Eine Kasse darf Sie nicht wegen Ihrer Gesundheit ablehnen. Die Rückkehr zum italienischen Gesundheitsdienst ist etwas anderes: Die Wahl vom Anfang lässt sich nicht neu treffen, weil sich die Prämie ändert." },
+ fr: { q: "Peut-on changer de caisse maladie après avoir choisi la LAMal ?", a: "Oui. La résiliation doit parvenir à la caisse au plus tard le 30 novembre pour changer au 1er janvier, ou le 31 mars pour changer au 1er juillet. C'est la date de réception qui compte, pas le cachet de la poste. La couverture de base est la même dans toutes les caisses : seule la prime change. Une caisse ne peut pas vous refuser pour des raisons de santé. Revenir au service de santé italien est une autre question : le choix fait au début ne se rouvre pas parce que la prime change." }
  },
  "I familiari del frontaliere sono coperti dalla LAMal?": {
  en: { q: "Are family members of a cross-border worker covered by LAMal?", a: "Yes. A G-permit cross-border worker can extend LAMal to their spouse and minor children without gainful activity, each with their own premium (approx. CHF 200-400 for the spouse, CHF 120-200 per child). Alternatively, family members can stay on the Italian SSN." },
@@ -4170,9 +4170,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Les proches du frontalier sont-ils couverts par la LAMal ?", a: "Oui. Un frontalier avec permis G peut etendre la LAMal a son conjoint sans activite lucrative et aux enfants mineurs, avec une prime propre (environ CHF 200-400 pour le conjoint, CHF 120-200 par enfant). Les proches peuvent aussi rester au SSN italien." }
  },
  "La LAMal è detraibile dalle tasse italiane?": {
- en: { q: "Is LAMal tax-deductible in Italy?", a: "LAMal premiums are deductible in Italy up to €1,291 per year (Law 296/2006 ceiling for health insurance). The portion above is a cost but does not reduce IRPEF. Keep the annual premium statement from your health fund as proof." },
- de: { q: "Ist die KVG in Italien steuerlich absetzbar?", a: "Die KVG-Praemien sind in Italien bis 1.291 EUR pro Jahr abzugsfaehig (Hoechstbetrag fuer Krankenversicherungen gemaess Gesetz 296/2006). Der darueber hinausgehende Teil ist ein Kostenfaktor, reduziert aber die IRPEF nicht. Die jaehrliche Praemienbescheinigung der Krankenkasse ist als Nachweis aufzubewahren." },
- fr: { q: "La LAMal est-elle deductible des impots italiens ?", a: "Les primes LAMal sont deductibles en Italie jusqu'a 1 291 EUR par an (plafond de la loi 296/2006 pour l'assurance maladie). La part au-dela est un cout qui ne reduit pas l'IRPEF. Conservez l'attestation annuelle de primes fournie par la caisse." }
+ en: { q: "Is LAMal tax-deductible in Italy?", a: "The Italian 730/2026 instructions do not list LAMal premiums among deductible expenses, and the cross-border agreement does not provide for the €3,000 a year deduction that is often quoted. Old cross-border workers do not declare in Italy a salary taxed only in Switzerland, so the question does not arise for them. For special cases, ask an Italian tax assistance centre (CAF). Source: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ de: { q: "Sind KVG-Prämien in Italien steuerlich absetzbar?", a: "Die Anleitung zum italienischen Formular 730/2026 führt KVG-Prämien nicht unter den abziehbaren Ausgaben auf, und das Grenzgängerabkommen sieht den oft genannten Abzug von 3'000 Euro pro Jahr nicht vor. Alte Grenzgänger deklarieren den nur in der Schweiz besteuerten Lohn nicht in Italien; für sie stellt sich die Frage nicht. In besonderen Fällen hilft eine italienische Steuerberatungsstelle (CAF). Quelle: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ fr: { q: "La LAMal est-elle déductible des impôts italiens ?", a: "Les instructions du formulaire italien 730/2026 ne citent pas les primes LAMal parmi les dépenses déductibles, et l'Accord sur les frontaliers ne prévoit pas la déduction de 3 000 euros par an que l'on lit souvent. Un ancien frontalier ne déclare pas en Italie le salaire imposé uniquement en Suisse : la question ne se pose donc pas pour lui. Dans les cas particuliers, adressez-vous à un centre d'assistance fiscale italien (CAF). Source : https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" }
  },
 
  // ── Fox Town outlet FAQ ──
@@ -4219,9 +4219,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Ou trouver un emploi de frontalier au Tessin ?", a: "Les principales sources d'offres pour frontaliers sont le portail federal JobRoom, les bourses cantonales (lavoro.swiss), des sites prives comme jobs.ch, jobup.ch et indeed.ch, les agences d'interim (Adecco, Manpower, Randstad, Kelly), ainsi que la bourse dediee sur frontaliereticino.ch/cerca-lavoro-ticino avec environ 6 000 annonces mises a jour quotidiennement depuis des crawls specifiques au Tessin." }
  },
  "Come diventare frontaliere in Svizzera passo per passo?": {
- en: { q: "How to become a cross-border worker in Switzerland step by step?", a: "To become a cross-border worker you need: (1) EU/EFTA citizenship and residence in an Italian municipality within 20 km of the Swiss border; (2) an employment contract with a Swiss employer; (3) application for the G permit at the migration office of the work canton, attaching contract and ID. After about 30 days you receive the G permit, valid for 5 years and renewable. Before day one: open a Swiss bank account, choose between LAMal and SSN within 3 months, and register with AIRE if you change residence." },
- de: { q: "Wie wird man Schritt fuer Schritt Grenzgaenger in der Schweiz?", a: "Um Grenzgaenger zu werden benoetigen Sie: (1) EU/EFTA-Staatsbuergerschaft und Wohnsitz in einer italienischen Gemeinde innerhalb von 20 km zur Schweizer Grenze; (2) einen Arbeitsvertrag mit einem Schweizer Arbeitgeber; (3) Antrag auf die G-Bewilligung beim Migrationsamt des Arbeitskantons unter Beilage von Vertrag und Ausweis. Nach rund 30 Tagen erhalten Sie die G-Bewilligung, gueltig 5 Jahre und verlaengerbar. Vor dem ersten Arbeitstag: Schweizer Bankkonto eroeffnen, innerhalb von 3 Monaten zwischen KVG und SSN waehlen, bei Wohnsitzwechsel AIRE-Eintragung vornehmen." },
- fr: { q: "Comment devenir frontalier en Suisse etape par etape ?", a: "Pour devenir frontalier il faut : (1) la citoyennete UE/EFTA et une residence dans une commune italienne situee dans un rayon de 20 km de la frontiere suisse ; (2) un contrat de travail avec un employeur suisse ; (3) une demande de permis G aupres de l'office des migrations du canton de travail, avec contrat et piece d'identite. Apres environ 30 jours vous recevez le permis G, valable 5 ans et renouvelable. Avant le premier jour : ouvrir un compte bancaire suisse, choisir entre LAMal et SSN dans les 3 mois, et s'inscrire a l'AIRE en cas de changement de residence." }
+ en: { q: "How to become a cross-border worker in Switzerland step by step?", a: "To become a cross-border worker you need: (1) EU/EFTA citizenship and a home in an EU/EFTA country; (2) an employment contract with a Swiss employer; (3) a G permit application at the migration office of the canton where you work, with your contract and ID. With a contract longer than one year the G permit lasts 5 years and can be renewed. Before day one: open a Swiss bank account. Within 3 months of starting, choose between LAMal and the SSN." },
+ de: { q: "Wie wird man Schritt für Schritt Grenzgänger in der Schweiz?", a: "Sie brauchen: (1) die Staatsangehörigkeit eines EU/EFTA-Staates und einen Wohnsitz in einem EU/EFTA-Staat; (2) einen Arbeitsvertrag mit einem Schweizer Arbeitgeber; (3) ein Gesuch für die G-Bewilligung beim Migrationsamt des Arbeitskantons, mit Vertrag und Ausweis. Bei einem Vertrag von mehr als einem Jahr gilt die G-Bewilligung 5 Jahre und kann verlängert werden. Vor dem ersten Arbeitstag: Schweizer Bankkonto eröffnen. Innerhalb von 3 Monaten nach Arbeitsbeginn wählen Sie zwischen KVG und SSN." },
+ fr: { q: "Comment devenir frontalier en Suisse étape par étape ?", a: "Il faut : (1) la nationalité d'un pays de l'UE/AELE et un domicile dans un pays de l'UE/AELE ; (2) un contrat de travail avec un employeur suisse ; (3) une demande de permis G auprès de l'office des migrations du canton de travail, avec le contrat et une pièce d'identité. Avec un contrat de plus d'un an, le permis G dure 5 ans et se renouvelle. Avant le premier jour : ouvrez un compte bancaire suisse. Dans les 3 mois suivant le début du travail, choisissez entre LAMal et SSN." }
  },
  "Chi è il frontaliere secondo la legge svizzera?": {
  en: { q: "Who is a cross-border worker according to Swiss law?", a: "The G permit concerns working in Switzerland with a main residence abroad and return at least weekly. The treaty tax definition is separate: it requires a border-zone municipality, work in the specified region and return home in principle daily. Holding the permit alone does not determine tax status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
@@ -4249,9 +4249,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Frontalier : quel est le total d'impots paye entre Suisse et Italie ?", a: "Il n’existe pas de taux total universel : statut fiscal, revenu et situation familiale comptent. Les nouveaux frontaliers fiscaux paient 80% du taux suisse ordinaire et l’impôt italien avec crédit de l’impôt suisse. Les anciens admissibles à l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Come si compila il modello 730 da frontaliere?": {
- en: { q: "How do you fill in the 730 tax form as a cross-border worker?", a: "The new cross-border worker declares the Swiss salary in section C (employment income) converted to EUR at the BNS annual average rate, fills line RC6 for deductible AVS contributions, applies the EUR 10,000 allowance at line C14, and enters the withholding tax paid at line CR10 for the foreign tax credit. You need the Swiss salary certificate (Lohnausweis) issued by the employer by January. The 730 deadline is 30 September." },
- de: { q: "Wie fuellt ein Grenzgaenger die Steuererklaerung Modello 730 aus?", a: "Der neue Grenzgaenger deklariert das CH-Einkommen im Abschnitt C (Einkommen aus unselbststaendiger Erwerbstaetigkeit) zum jaehrlichen SNB-Durchschnittskurs in EUR, traegt in Zeile RC6 die abziehbaren AHV-Beitraege ein, wendet in Zeile C14 den Freibetrag von EUR 10'000 an und gibt die gezahlte Quellensteuer in Zeile CR10 fuer die Anrechnung der auslaendischen Steuer an. Noetig ist der Schweizer Lohnausweis, den der Arbeitgeber bis Januar ausstellt. Frist 730: 30. September." },
- fr: { q: "Comment remplir le modele 730 en tant que frontalier ?", a: "Le nouveau frontalier declare le revenu suisse au cadre C (revenus d'activite salariee) converti en EUR au taux moyen annuel BNS, remplit la ligne RC6 pour les cotisations AVS deductibles, applique la franchise de 10 000 EUR a la ligne C14 et indique l'impot a la source paye a la ligne CR10 pour le credit d'impot etranger. Il faut le certificat de salaire suisse (Lohnausweis) delivre par l'employeur avant janvier. Echeance 730 : 30 septembre." }
+ en: { q: "How do you fill in the 730 tax form as a cross-border worker?", a: "In the Italian 730 form, a new cross-border worker enters the Swiss salary in section C with code 4, in full: whoever calculates the tax deducts the €10,000 allowance. The credit for Swiss tax goes in section G, line G4. Section CE is only for people who use the Redditi Persone fisiche form. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead. The deadline for the 730/2026 was 30 September 2026. Instructions: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ de: { q: "Wie füllen Grenzgänger das italienische Formular 730 aus?", a: "Im italienischen Formular 730 trägt ein neuer Grenzgänger den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein: Den Freibetrag von 10'000 Euro zieht ab, wer die Steuer berechnet. Die Anrechnung der Schweizer Steuer kommt in Abschnitt G, Zeile G4. Der Abschnitt CE gilt nur für das Formular Redditi Persone fisiche. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus. Die Frist für das Formular 730/2026 lief am 30. September 2026 ab. Anleitung: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ fr: { q: "Comment remplir le formulaire 730 quand on est frontalier ?", a: "Dans le formulaire italien 730, un nouveau frontalier inscrit le salaire suisse en entier dans le cadre C avec le code 4 : c'est la personne qui calcule l'impôt qui déduit l'abattement de 10 000 euros. Le crédit pour l'impôt suisse va dans le cadre G, ligne G4. Le cadre CE ne concerne que le formulaire Redditi Persone fisiche. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38. Le délai du 730/2026 était le 30 septembre 2026. Instructions : https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" }
  },
  "Quali sanzioni rischia il frontaliere che omette la dichiarazione del reddito svizzero?": {
  en: { q: "What penalties does a cross-border worker face for omitting the declaration of Swiss income?", a: "For a new cross-border worker, failing to declare Swiss income is tax evasion: the automatic CRS information exchange between CH and IT since 2018 makes discovery almost certain. Penalties: 120–240% of unpaid IRPEF, plus statutory interest (about 3% per year), plus mandatory voluntary disclosure. Above EUR 50,000 of evaded income criminal charges also apply (D.lgs 74/2000). An old cross-border worker is exempt from IRPEF but must still file form RW if holding Swiss accounts." },
@@ -4279,9 +4279,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "La LAMal est-elle vraiment obligatoire pour tous les frontaliers ?", a: "Les citoyens UE résidant en Italie qui disposent du droit d’option peuvent demander formellement une exemption de la LAMal à l’autorité du canton de travail dans les trois mois suivant le début de l’activité. L’inscription au SSN seule ne suffit pas. Le choix ne peut pas être modifié librement. Pour une personne précédemment assurée LAMal, la naissance d’un enfant peut permettre un nouvel exercice dans les trois mois, selon la situation familiale : vérifier auparavant avec le canton et l’ASL italienne. Source : OFSP, https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" }
  },
  "Come cambiare cassa malati frontaliere senza penali?": {
- en: { q: "How to change cross-border health insurer without penalties?", a: "The basic LAMal policy can be cancelled twice a year: by 30 November with effect 1 January (franchise change or insurer change), or by 31 March with effect 1 July (only if the premium increases). The notice must be sent by registered letter with return receipt to the old insurer, and you must already have signed with the new one: even a one-day gap is sanctioned. Supplementary insurances can be cancelled freely with three months' notice by 31 December." },
- de: { q: "Wie wechselt man als Grenzgaenger die Krankenkasse ohne Strafe?", a: "Die KVG-Grundversicherung kann zweimal im Jahr gekuendigt werden: bis 30. November mit Wirkung 1. Januar (Franchiseanpassung oder Kassenwechsel) oder bis 31. Maerz mit Wirkung 1. Juli (nur bei Praemienerhoehung). Die Kuendigung geht per Einschreiben mit Rueckschein an die bisherige Kasse, und mit der neuen Kasse muss bereits unterschrieben sein: auch eine Luecke von einem Tag wird sanktioniert. Zusatzversicherungen koennen mit dreimonatiger Frist auf den 31. Dezember frei gekuendigt werden." },
- fr: { q: "Comment changer d'assurance maladie frontaliere sans penalites ?", a: "La resiliation de l'assurance de base LAMal est possible deux fois par an : avant le 30 novembre avec effet au 1er janvier (changement de franchise ou de caisse) ou avant le 31 mars avec effet au 1er juillet (uniquement en cas de hausse de prime). La resiliation s'envoie en recommandee avec accuse de reception a l'ancienne caisse, et la nouvelle doit deja etre signee : meme un jour sans couverture est sanctionne. Les assurances complementaires se resilient librement avec un preavis de 3 mois au 31 decembre." }
+ en: { q: "How to change cross-border health insurer without penalties?", a: "Your notice must reach the insurer by 30 November to switch from 1 January, or by 31 March to switch from 1 July. The date of receipt counts, not the postmark. People who live in Italy have the ordinary deductible, so both dates apply to them. Source: https://www.bag.admin.ch/dam/it/sd-web/UaUqe-X7nP5h/wechsel-in-der-okp-erklaerung-begriffe-2025.pdf#page=2" },
+ de: { q: "Wie wechseln Grenzgänger die Krankenkasse ohne Nachteile?", a: "Die Kündigung muss bis zum 30. November bei der Kasse eintreffen, um auf den 1. Januar zu wechseln, oder bis zum 31. März für einen Wechsel auf den 1. Juli. Massgebend ist das Eingangsdatum, nicht der Poststempel. Wer in Italien wohnt, hat die ordentliche Franchise: Beide Termine gelten also. Quelle: https://www.bag.admin.ch/dam/it/sd-web/UaUqe-X7nP5h/wechsel-in-der-okp-erklaerung-begriffe-2025.pdf#page=2" },
+ fr: { q: "Comment changer de caisse maladie sans pénalité quand on est frontalier ?", a: "La résiliation doit parvenir à la caisse au plus tard le 30 novembre pour changer au 1er janvier, ou le 31 mars pour changer au 1er juillet. C'est la date de réception qui compte, pas le cachet de la poste. Les personnes domiciliées en Italie ont la franchise ordinaire : les deux dates valent donc pour elles. Source : https://www.bag.admin.ch/dam/it/sd-web/UaUqe-X7nP5h/wechsel-in-der-okp-erklaerung-begriffe-2025.pdf#page=2" }
  },
  "LAMal o SSN: cosa conviene per la famiglia del frontaliere?": {
  en: { q: "LAMal or SSN: which is better for the cross-border worker's family?", a: "For families with children the Italian SSN is almost always the better choice: the right of option covers spouse and dependent children at no extra premium, whereas with LAMal each family member pays their own premium (FOPH 2026 for residents of Italy, without accident cover: CHF 279–487 per month for adults from 26, CHF 41–204 for children). Typical yearly saving for a family of four: CHF 8,000–12,000. The downside is that treatments in Switzerland under SSN require the EHIC and upfront payment (then reimbursed), while LAMal lets you access CH hospitals directly. Use the LAMal vs SSN comparator to estimate your case." },
@@ -4301,9 +4301,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Quelle difference entre nouveaux et anciens frontaliers ?", a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Cos'è il credito d'imposta per frontalieri?": {
- en: { q: "What is the foreign tax credit for cross-border workers?", a: "The foreign tax credit allows a new cross-border worker to deduct from Italian IRPEF the withholding tax already paid in Switzerland. It is claimed in section CE of the 730 / Redditi form, attaching the Swiss withholding certificate (art. 15 Italy-Switzerland tax treaty). It prevents double taxation on the same income." },
- de: { q: "Was ist die Anrechnung der auslaendischen Steuer fuer Grenzgaenger?", a: "Die Anrechnung der auslaendischen Steuer erlaubt es dem neuen Grenzgaenger, die in der Schweiz bereits bezahlte Quellensteuer von der italienischen IRPEF abzuziehen. Sie wird im Abschnitt CE des Modells 730/Redditi geltend gemacht unter Beilage der Schweizer Quellensteuerbescheinigung (Art. 15 Doppelbesteuerungsabkommen Italien-Schweiz) und vermeidet eine Doppelbesteuerung desselben Einkommens." },
- fr: { q: "Qu'est-ce que le credit d'impot etranger pour les frontaliers ?", a: "Le credit d'impot etranger permet au nouveau frontalier de deduire de l'IRPEF italienne l'impot a la source deja verse en Suisse. Il se declare au cadre CE du 730 / Redditi avec l'attestation suisse (art. 15 de la convention fiscale Italie-Suisse). Il evite la double imposition sur le meme revenu." }
+ en: { q: "What is the foreign tax credit for cross-border workers?", a: "The tax credit stops a new cross-border worker from paying twice on the same salary: the tax at source already paid in Switzerland is deducted from IRPEF. In the 730 form the credit goes in section G, line G4; in the Redditi Persone fisiche form it goes in section CE. Keep your Swiss salary certificate: it proves the tax withheld." },
+ de: { q: "Was ist die Steueranrechnung für Grenzgänger?", a: "Die Steueranrechnung verhindert, dass neue Grenzgänger denselben Lohn zweimal versteuern: Die in der Schweiz bezahlte Quellensteuer wird von der IRPEF abgezogen. Im Formular 730 kommt die Anrechnung in Abschnitt G, Zeile G4; im Formular Redditi Persone fisiche in Abschnitt CE. Bewahren Sie den Schweizer Lohnausweis auf: Er belegt die abgezogene Steuer." },
+ fr: { q: "Qu'est-ce que le crédit d'impôt pour les frontaliers ?", a: "Le crédit d'impôt évite qu'un nouveau frontalier paie deux fois sur le même salaire : l'impôt à la source déjà payé en Suisse est déduit de l'IRPEF. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Conservez le certificat de salaire suisse : il prouve l'impôt retenu." }
  },
  "Le tasse svizzere sono più basse di quelle italiane?": {
  en: { q: "Are Swiss taxes lower than Italian ones?", a: "Yes, on average Swiss rates are lower especially on middle-to-upper incomes. A CHF 80,000 gross yields about CHF 65,000 net in Ticino (around 18% total deduction), while an equivalent euro gross in Italy would face 35–38% IRPEF plus INPS contributions. The tax advantage is the main reason for becoming a cross-border worker." },
@@ -4351,9 +4351,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qui est considere comme nouveau frontalier selon le nouvel accord ?", a: "Un nouveau frontalier fiscal répond à la définition de l’accord sans bénéficier de l’article 9 grâce à une activité admissible entre le 31 décembre 2018 et le 17 juillet 2023. Il faut résider dans une commune de la liste officielle des 20 km, travailler au Tessin, dans les Grisons ou en Valais et rentrer en principe chaque jour. Le seul changement d’employeur ne détermine pas le régime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "La franchigia di €10.000 è cumulabile con altre deduzioni?": {
- en: { q: "Is the EUR 10,000 allowance cumulative with other deductions?", a: "Yes, the EUR 10,000 allowance on Swiss income for new cross-border workers is cumulative with standard Italian IRPEF deductions (medical expenses, mortgage interest, restructuring bonuses) and with the foreign tax credit. However, it does not reduce INPS contributions owed in Italy and is not deductible from regional or municipal IRPEF surcharges." },
- de: { q: "Ist der Freibetrag von EUR 10'000 mit anderen Abzuegen kumulierbar?", a: "Ja, der Freibetrag von EUR 10'000 auf das Schweizer Einkommen fuer neue Grenzgaenger ist mit den ueblichen italienischen IRPEF-Abzuegen (Gesundheitskosten, Hypothekarzinsen, Sanierungsbonus) und der Anrechnung der auslaendischen Steuer kumulierbar. Er mindert jedoch nicht die INPS-Beitraege in Italien und ist nicht von den regionalen oder kommunalen IRPEF-Zuschlaegen abziehbar." },
- fr: { q: "La franchise de 10 000 EUR est-elle cumulable avec d'autres deductions ?", a: "Oui, la franchise de 10 000 EUR sur le revenu suisse pour les nouveaux frontaliers est cumulable avec les deductions IRPEF italiennes classiques (frais medicaux, interets hypothecaires, bonus renovation) et avec le credit d'impot etranger. Elle ne reduit toutefois pas les cotisations INPS dues en Italie et n'est pas deductible des additionnels regionaux ou communaux a l'IRPEF." }
+ en: { q: "Is the EUR 10,000 allowance cumulative with other deductions?", a: "Yes. The €10,000 is taken off your income before Italian income tax (IRPEF) is calculated; other deductions, tax reliefs and the credit for Swiss tax apply separately. In the 730 form you enter the full salary in section C: whoever calculates the tax deducts the allowance." },
+ de: { q: "Lässt sich der Freibetrag von 10'000 Euro mit anderen Abzügen kombinieren?", a: "Ja. Die 10'000 Euro werden vom Einkommen abgezogen, bevor die italienische IRPEF berechnet wird; andere Abzüge, Steuerermässigungen und die Anrechnung der Schweizer Steuer gelten zusätzlich. Im Formular 730 tragen Sie den ganzen Lohn in Abschnitt C ein: Den Freibetrag zieht ab, wer die Steuer berechnet." },
+ fr: { q: "La franchise de 10 000 euros est-elle cumulable avec d'autres déductions ?", a: "Oui. Les 10 000 euros sont déduits du revenu avant le calcul de l'IRPEF ; les autres déductions, les réductions d'impôt et le crédit pour l'impôt suisse s'appliquent à part. Dans le formulaire 730, vous inscrivez le salaire entier dans le cadre C : c'est la personne qui calcule l'impôt qui déduit l'abattement." }
  },
  "Quanto pagherò in più rispetto al vecchio regime?": {
  en: { q: "How much more will I pay compared to the old regime?", a: "For a new cross-border worker earning CHF 70,000 gross, the extra tax vs the old regime is typically EUR 1,500–3,000 per year (2–4% of gross). The gap narrows for low incomes thanks to the EUR 10,000 allowance and widens for high Italian municipal IRPEF rates. Use the simulator 'simulazione-tasse-nuovi-frontalieri' on frontaliereticino.ch for an individual figure." },

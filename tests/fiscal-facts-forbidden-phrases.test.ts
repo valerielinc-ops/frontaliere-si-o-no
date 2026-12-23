@@ -133,6 +133,38 @@ describe('frasi fiscali vietate', () => {
   }
 });
 
+describe('risposte SEO sulla dichiarazione italiana e sul permesso G', () => {
+  // Istruzioni 730/2026: stipendio nel quadro C, credito nel rigo G4, cambio del giorno
+  // («Conversione delle valute estere»). Accordo sulla libera circolazione, allegato I:
+  // per i cittadini UE/AELS il permesso G non ha un limite di distanza dal confine.
+  const FILES = ['services/seo/seo-pages.ts', 'services/seo/faq-translations.ts', 'build-plugins/editorialContent.ts', 'build-plugins/staticPagesPlugin.ts'];
+  const WRONG: ReadonlyArray<{ name: string; pattern: RegExp; example: string }> = [
+    {
+      name: 'credito nel quadro CE del 730',
+      pattern: /quadro CE del (?:modello )?730|section CE of the 730|Abschnitt CE des (?:Modells|Formulars) 730|cadre CE du 730/gi,
+      example: 'It is claimed in section CE of the 730 / Redditi form',
+    },
+    {
+      name: 'stipendio convertito al cambio medio annuo',
+      pattern: /cambio medio annuo|annual average (?:exchange )?rate|Jahresdurchschnittskurs|jaehrlichen SNB-Durchschnittskurs|taux (?:de change )?moyen annuel/gi,
+      example: 'Use the annual average exchange rate published by the Agenzia delle Entrate',
+    },
+    {
+      name: '20 km come requisito per lavorare in Svizzera',
+      pattern: /residence in an? (?:Italian )?municipality (?:\(preferably )?within 20 km|Wohnsitz in einer (?:italienischen )?Gemeinde (?:\(vorzugsweise )?innerhalb von 20 km|commune (?:italienne )?(?:\(de preference |situee )dans un rayon de 20 km/gi,
+      example: 'You need: a Swiss employment contract, residence in a municipality within 20 km of the border',
+    },
+  ];
+
+  for (const { name, pattern, example } of WRONG) {
+    it(`assente: ${name}`, () => {
+      expect(example.match(pattern), 'il controllo riconosce la frase vecchia').not.toBeNull();
+      const hits = FILES.flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(pattern)?.map((hit) => `${file}: ${hit}`) ?? []);
+      expect(hits).toEqual([]);
+    });
+  }
+});
+
 describe('citazioni valide anche dal 1/1/2027', () => {
   // D.Lgs. 117/2026 art. 376-377: artt. 4-6 e 8 L. 83/2023 e art. 165 TUIR sono abrogati dal 1/1/2027.
   const CITES_ABROGATED = /(?:L\.|Law|Gesetz|loi) 83\/2023,? (?:art\.|Art\.) ?[456]\b|art\. 165 TUIR|TUIR art\. 165|TUIR-Art\. 165/;
