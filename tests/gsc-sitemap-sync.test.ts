@@ -204,16 +204,19 @@ describe('the command', () => {
     expect(resolveGithubIssue).toHaveBeenCalledOnce();
   });
 
-  it('a failed submission opens the issue, even when Google already lists the sitemap', async () => {
+  it('a failed submission opens the issue and fails the job, even when Google already lists the sitemap', async () => {
     const { error, writes } = await run({ listed: registeredAt(iso(3)), answer: (method) => (method === 'PUT' ? 503 : 200) });
-    expect(error).toBeNull();
+    expect(error?.message).toMatch(/not completed \(submit-failed/);
     expect(new Set(writes).size).toBeGreaterThan(1);
     expect(resolveGithubIssue).not.toHaveBeenCalled();
     expect(issue()).toMatch(/\*\*submit-failed\*\* `\/sitemap-pages\.xml`: .*HTTP 503/u);
   });
 
-  it('five failures in a row stop the run, and the issue says so', async () => {
-    const { writes } = await run({ listed: [], answer: (method) => (method === 'PUT' ? 503 : 200) });
+  it('five failures in a row stop the run, removals included, and the issue says so', async () => {
+    const gone = registeredAt(iso(45), ['sitemap-old.xml']);
+    const { error, writes } = await run({ listed: gone, answer: (method) => (method === 'PUT' ? 503 : 200) });
+    expect(error?.message).toContain('stopped');
+    expect(writes.some((write) => write.startsWith('DELETE'))).toBe(false);
     expect(new Set(writes).size).toBe(5);
     expect(resolveGithubIssue).not.toHaveBeenCalled();
     expect(issue()).toMatch(/\*\*stopped\*\* .*consecutive-failures.*2 sitemap rimandate/u);
@@ -227,11 +230,18 @@ describe('the command', () => {
     expect(resolveGithubIssue).not.toHaveBeenCalled();
   });
 
+  it('an index that does not answer fails the job: the list is incomplete', async () => {
+    const { error } = await run({ listed: registeredAt(iso(0)), live: { '/sitemap-cantons.xml': 500 } });
+    expect(error?.message).toContain('(unreadable): /sitemap-cantons.xml');
+    expect(issue()).toContain('**unreadable** `/sitemap-cantons.xml`: HTTP 500');
+  });
+
   it('does not submit a declared sitemap that does not answer, or answers with a page', async () => {
-    const { writes } = await run({
+    const { error, writes } = await run({
       listed: registeredAt(iso(0), LIVE.slice(0, 3)),
       live: { '/sitemap-new-jobs.xml': 500, '/sitemap-articles-canton-ti.xml': '<!doctype html><html><body></body></html>' },
     });
+    expect(error).toBeNull();
     expect(writes.sort()).toEqual(['PUT /sitemap-cantons.xml', 'PUT /sitemap-standalone.xml']);
     expect(issue()).toContain('**unreachable** `/sitemap-new-jobs.xml`: HTTP 500');
     expect(issue()).toContain('**unreachable** `/sitemap-articles-canton-ti.xml`: not a sitemap');
@@ -244,7 +254,7 @@ describe('the command', () => {
     expect(resolveGithubIssue).toHaveBeenCalledOnce();
     vi.clearAllMocks();
     const refused = await run({ listed, answer: (method) => (method === 'DELETE' ? 500 : 200) });
-    expect(refused.error).toBeNull();
+    expect(refused.error?.message).toContain('(delete-failed): /sitemap-old.xml');
     expect(resolveGithubIssue).not.toHaveBeenCalled();
     expect(issue()).toContain('**delete-failed** `/sitemap-old.xml`');
   });
@@ -267,6 +277,7 @@ describe('wiring', () => {
     expect(job.if).toBeUndefined();
     expect(workflow.on.schedule).toHaveLength(1);
     expect(JSON.stringify(job.steps)).toContain('node scripts/sync-gsc-sitemaps.mjs');
+    expect(job.permissions).toEqual({ contents: 'read', issues: 'write' });
   });
 
   it('is the only place that keeps a list: the post-deploy script sends no sitemap', () => {

@@ -12,9 +12,10 @@
  * its own sitemap-new-jobs.xml between two publishes; the submission date it
  * leaves in Search Console keeps this script from sending it again.
  *
- * Exit 1 when Search Console or robots.txt cannot be read, or Search Console
- * denies the submission. A problem with one sitemap, a failed request included,
- * goes into the summary and into one issue, closed by the first run without any.
+ * Exit 1 when the run could not do its job: Search Console, robots.txt or an
+ * index not read, a request refused or failed. What Google or the site report
+ * about a sitemap (errors, never read, gone) is not a failure of the run. Both
+ * go into the summary and into one issue, closed by the first run without any.
  */
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
@@ -34,6 +35,8 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const WEBMASTERS_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomparse';
+/** Kinds of problem that mean this run left something undone. */
+const RUN_FAILURES = new Set(['unreadable', 'submit-failed', 'stopped', 'delete-failed']);
 const PROBE_INTERVAL_MS = 500;
 const name = (loc) => new URL(loc).pathname;
 const pause = () => new Promise((resolve) => setTimeout(resolve, PROBE_INTERVAL_MS));
@@ -57,7 +60,8 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   const before = await listRegisteredSitemaps(token);
   const problems = failures.map(({ loc, reason }) => ({ loc, kind: 'unreadable', detail: reason }));
 
-  // A sitemap that does not answer is not sent: Google would only record an error.
+  // A new sitemap that does not answer is not registered: Google would only record
+  // an error. One it already lists is sent anyway: it has its own read of it.
   const plan = [];
   for (const item of planSubmissions(published, before)) {
     const state = item.reason === 'missing' ? await probe(item.loc) : { status: 200 };
@@ -82,7 +86,7 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   if (failures.length === 0) {
     for (const entry of before.filter(({ path }) => !published.has(path))) {
       const item = classifyUndeclared(entry, (await probe(entry.path)).status);
-      if (item.removable && !dryRun) {
+      if (item.removable && !dryRun && !result.stopped) {
         try {
           await writeSitemap(token, item.loc, 'DELETE');
           item.removed = true;
@@ -117,8 +121,15 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
     const context = { exactTitle: true, workflow: process.env.GITHUB_WORKFLOW };
     if (problems.length > 0) await createGithubIssue({ title: ISSUE_TITLE, description: lines.join('\n'), priority: 3, ...context });
     else resolveGithubIssue(ISSUE_TITLE, context);
+    // The issue above tells the cause: the workflow need not open a generic one.
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'reported=true\n');
   }
   if (result.stopped === 'access-denied') throw new Error('Search Console denies sitemaps.submit');
+  const lost = problems.filter(({ kind }) => RUN_FAILURES.has(kind));
+  if (lost.length > 0) {
+    const kinds = [...new Set(lost.map(({ kind }) => kind))];
+    throw new Error(`${lost.length} request(s) not completed (${kinds.join(', ')}): ${lost.slice(0, 5).map(({ loc }) => name(loc)).join(', ')}`);
+  }
 }
 
 if (isInvokedDirectly(import.meta.url)) {
