@@ -632,8 +632,8 @@ export async function settleRefreshedDeadlines(
 }
 
 /**
- * One-time migration of `published` entries to the content and the paths that the
- * current lane computes for the same offer. Discovery cannot do it: from a stored
+ * One-time migration of `published` entries to the content that the current lane
+ * computes for the same offer. Discovery cannot do it: from a stored
  * hash alone it cannot tell which fields changed. Each version is an offer of a
  * past dataset in two forms:
  * - `published`: as the lane saw it then. The entry must have exactly this
@@ -645,10 +645,12 @@ export async function settleRefreshedDeadlines(
  *
  * Skipped, so that discovery queues them if they differ:
  * - entries without a matching version;
- * - entries published from `deployedBeforeMs` on: no full deploy has published
- *   their prepared form yet.
+ * - entries whose prepared paths are not the published ones: the new addresses are
+ *   not proven to be online, so the lane has to publish them;
+ * - entries published from `deployedBeforeMs` on, or without a publish time: no
+ *   full deploy is known to have published their prepared form.
  *
- * @param {Iterable<{ id: string, published: { job: Record<string, any>, paths: string[] }, prepared: { job: Record<string, any>, paths: string[] } }>} versions
+ * @param {Iterable<{ id: string, published: { job: Record<string, any> }, prepared: { job: Record<string, any>, paths: string[] } }>} versions
  * @param {{ deployedBeforeMs: number, write?: boolean, db?: import('firebase-admin/firestore').Firestore }} options
  */
 export async function backfillPublishedContent(versions, { deployedBeforeMs, write = false, db } = {}) {
@@ -663,7 +665,7 @@ export async function backfillPublishedContent(versions, { deployedBeforeMs, wri
   }
   const seen = new Set();
   const proofs = new Map();
-  const counts = { published: state.size, proven: 0, afterDeploy: 0, contentChanged: 0, pathsChanged: 0 };
+  const counts = { published: state.size, proven: 0, pathsChanged: 0, withoutPublishTime: 0, afterDeploy: 0 };
   for (const { id, published, prepared } of versions) {
     const entry = state.get(stateKey(id));
     if (!entry || seen.has(id)) continue;
@@ -672,7 +674,15 @@ export async function backfillPublishedContent(versions, { deployedBeforeMs, wri
       continue;
     seen.add(id);
     counts.proven += 1;
-    if (!(entry.publishedAtMs < deployedBeforeMs)) {
+    if (!samePaths(entry.paths, prepared.paths)) {
+      counts.pathsChanged += 1;
+      continue;
+    }
+    if (!Number.isFinite(entry.publishedAtMs)) {
+      counts.withoutPublishTime += 1;
+      continue;
+    }
+    if (entry.publishedAtMs >= deployedBeforeMs) {
       counts.afterDeploy += 1;
       continue;
     }
@@ -680,13 +690,7 @@ export async function backfillPublishedContent(versions, { deployedBeforeMs, wri
       job: published.job,
       contentHash: fastPublishContentFingerprint(prepared.job),
     });
-    // Other paths than the lane computed then: something else moved them.
-    if (samePaths(entry.paths, published.paths)) migrated.paths = prepared.paths;
-    const pathsChanged = !samePaths(entry.paths, migrated.paths);
-    if (entry.contentHash === migrated.contentHash && !pathsChanged) continue;
-    if (migrated.contentHash !== contentHash) counts.contentChanged += 1;
-    if (pathsChanged) counts.pathsChanged += 1;
-    proofs.set(id, { entry, migrated });
+    if (entry.contentHash !== migrated.contentHash) proofs.set(id, { entry, migrated });
   }
   if (write)
     await updateBuckets([...proofs.keys()], (published, _pending, key, id) => {
