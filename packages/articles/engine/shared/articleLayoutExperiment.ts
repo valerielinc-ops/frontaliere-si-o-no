@@ -1,12 +1,17 @@
 export const ARTICLE_DETAIL_LAYOUT_ENABLED = 'ARTICLE_DETAIL_LAYOUT_ENABLED';
 // v2 carries the assigned arm. Pages rendered before the split only know v1 and
-// would put every visitor in the treatment, so v1 must never be written again.
+// would put every visitor in the treatment, so v1 is never written again and any
+// leftover is deleted on each refresh.
+export const ARTICLE_LAYOUT_LEGACY_CACHE_KEY = 'frontaliere.article-layout-preview.v1';
 export const ARTICLE_LAYOUT_PREVIEW_CACHE_KEY = 'frontaliere.article-layout-preview.v2';
 export const ARTICLE_LAYOUT_ARM_KEY = 'frontaliere.article-layout-arm.v1';
+/** Written by services/consentService.ts; the inline bootstrap cannot import it. */
+const CONSENT_STORAGE_KEY = 'frontaliere_consent';
 export const ARTICLE_LAYOUT_EXPOSURE_KEY = 'frontaliere.article-layout-exposure.v1';
 export const ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE = 'data-ft-article-layout-preview';
 const ARTICLE_LAYOUT_APPLIED_ATTRIBUTE = 'data-ft-article-layout-applied';
-const ARTICLE_LAYOUT_CONTROL_ATTRIBUTE = 'data-ft-article-layout-control';
+/** The arm a document counts in. Only the bootstrap with the split writes it. */
+export const ARTICLE_LAYOUT_ARM_ATTRIBUTE = 'data-ft-article-layout-arm';
 const ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE = 'data-ft-article-layout-deadline';
 const ARTICLE_LAYOUT_PREFIX_BUDGET_MS = 60;
 export const ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE = 'data-ft-layout-summary-origin';
@@ -42,16 +47,17 @@ export function assignArticleLayoutVariant(
 }
 
 /**
- * The arm this document can be counted in. Null covers everything that is not
- * a fair comparison: flag off, desktop, old HTML, SPA entry without a marker,
- * and a page that missed the prefix deadline in either arm.
+ * The arm this document can be counted in, for GA4 and for any ad channel.
+ * Null covers everything that is not a fair comparison: flag off, no analytics
+ * consent, desktop, old HTML, SPA entry without a marker, and a page that
+ * missed the prefix deadline in either arm.
  */
 export function resolveArticleLayoutExposure(
  root: Pick<HTMLElement, 'getAttribute'> | undefined,
 ): ArticleLayoutVariant | null {
- if (isArticleLayoutTreatment(root)) return 'treatment';
- return root?.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE) === 'control'
-  && root.getAttribute(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE) === ARTICLE_LAYOUT_VERSION ? 'control' : null;
+ const arm = root?.getAttribute(ARTICLE_LAYOUT_ARM_ATTRIBUTE);
+ if (arm === 'treatment') return isArticleLayoutTreatment(root) ? arm : null;
+ return arm === 'control' && root?.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE) === 'control' ? arm : null;
 }
 
 /**
@@ -137,9 +143,11 @@ export function renderArticleLayoutPreviewBootstrap(mode: 'direct' | 'prefix' | 
  if (root.hasAttribute(attribute)) return;
  let arm = null;
  try {
+  // The consent may have been withdrawn after the decision was stored.
+  const consented = JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)}) ?? 'null')?.analytics === true;
   const cached = JSON.parse(sessionStorage.getItem(${JSON.stringify(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY)}) ?? 'null');
   const now = Date.now();
-  if (mode !== 'control' && cached?.enabled === true && Number.isFinite(cached.fetchedAt) && Number.isFinite(cached.expiresAt)
+  if (consented && mode !== 'control' && cached?.enabled === true && Number.isFinite(cached.fetchedAt) && Number.isFinite(cached.expiresAt)
       && cached.fetchedAt <= now && now < cached.expiresAt && matchMedia('(width < 640px)').matches) {
    if (cached.variant === 'treatment' || cached.variant === 'control') arm = cached.variant;
   }
@@ -156,7 +164,8 @@ export function renderArticleLayoutPreviewBootstrap(mode: 'direct' | 'prefix' | 
   return;
  }
  if (arm) {
-  root.setAttribute(arm === 'treatment' ? ${JSON.stringify(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE)} : ${JSON.stringify(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
+  if (arm === 'treatment') root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
+  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_ARM_ATTRIBUTE)}, arm);
  }
  root.setAttribute(attribute, arm === 'treatment' ? 'eligible' : 'control');
 })();
@@ -183,7 +192,7 @@ export function renderArticleLayoutPrefixCommit(): string {
   return;
  }
  if (assignedControl) {
-  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
+  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_ARM_ATTRIBUTE)}, 'control');
   root.removeAttribute(deadline);
   return;
  }
@@ -207,6 +216,7 @@ export function renderArticleLayoutPrefixCommit(): string {
  source.removeAttribute('data-ft-layout-summary-source');
  source.setAttribute('data-ft-layout-summary', '');
  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
+ root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_ARM_ATTRIBUTE)}, 'treatment');
  root.setAttribute(attribute, 'eligible');
  root.removeAttribute(deadline);
 })();

@@ -273,6 +273,7 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
 
     root.setAttribute('data-ft-article-layout-preview', 'eligible');
     root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
+    root.setAttribute('data-ft-article-layout-arm', 'treatment');
     const page = renderArticle(fixture.treatmentId);
     await waitFor(() => expect(page.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
     const article = page.querySelector('article[data-ft-layout-live]')!;
@@ -317,6 +318,7 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     clearExposures();
     root.removeAttribute('data-ft-article-layout-preview');
     root.removeAttribute('data-ft-article-layout-applied');
+    root.removeAttribute('data-ft-article-layout-arm');
     delete root.dataset.ftArticleLayoutExposure;
     if (originalConsent === null) localStorage.removeItem(consentKey);
     else localStorage.setItem(consentKey, originalConsent);
@@ -332,11 +334,22 @@ it('renders the assigned control like the flag-off page and counts it once', asy
   const settled = async () => {
     const page = renderArticle(fixture.treatmentId);
     await waitFor(() => expect(adSequence(page).length).toBeGreaterThan(2), WAIT);
-    await act(async () => {});
-    return page.innerHTML;
+    // The lazy blocks mount one by one: compare only a DOM that stopped changing.
+    // The reading progress bar is scroll state, not layout.
+    let last = '';
+    await waitFor(() => {
+      const previous = last;
+      const copy = page.cloneNode(true) as HTMLElement;
+      copy.querySelector('[role="progressbar"]')?.remove();
+      last = copy.innerHTML;
+      expect(last).toBe(previous);
+    }, { ...WAIT, interval: 150 });
+    return last;
   };
   try {
     act(() => { updateConsent({ analytics: true, advertising: false }); });
+    await settled(); // loads the lazy modules once
+    cleanup();
     const before = await settled();
     cleanup();
     root.setAttribute('data-ft-article-layout-preview', 'control');
@@ -346,7 +359,7 @@ it('renders the assigned control like the flag-off page and counts it once', asy
     expect(flagOff).not.toContain('data-ft-layout');
     expect(log).not.toHaveBeenCalled();
 
-    root.setAttribute('data-ft-article-layout-control', 'article-detail-layout-v1');
+    root.setAttribute('data-ft-article-layout-arm', 'control');
     expect(await settled()).toBe(flagOff);
     cleanup();
     await settled();
@@ -357,7 +370,7 @@ it('renders the assigned control like the flag-off page and counts it once', asy
     log.mockClear();
     clearExposures();
     root.removeAttribute('data-ft-article-layout-preview');
-    root.removeAttribute('data-ft-article-layout-control');
+    root.removeAttribute('data-ft-article-layout-arm');
     delete root.dataset.ftArticleLayoutExposure;
     if (originalConsent === null) localStorage.removeItem('frontaliere_consent');
     else localStorage.setItem('frontaliere_consent', originalConsent);

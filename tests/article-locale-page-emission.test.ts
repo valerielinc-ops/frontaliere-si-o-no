@@ -168,10 +168,10 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
 
     // Assigned control: same article and same deadline as the treatment, only counted.
     const assign = new dom.window.Function(
-      'document', 'sessionStorage', 'matchMedia', 'performance', 'setTimeout', bootstrap.textContent!);
+      'document', 'localStorage', 'sessionStorage', 'matchMedia', 'performance', 'setTimeout', bootstrap.textContent!);
     const openControl = (commitAt: number) => {
       root.removeAttribute('data-ft-article-layout-preview');
-      assign(doc, { getItem: () => JSON.stringify({
+      assign(doc, { getItem: () => JSON.stringify({ analytics: true }) }, { getItem: () => JSON.stringify({
         enabled: true, variant: 'control', fetchedAt: Date.now() - 1000, expiresAt: Date.now() + 60_000,
       }) }, () => ({ matches: true }), { now: () => 0 }, () => 0);
       expect(root.getAttribute('data-ft-article-layout-preview')).toBe('control');
@@ -185,7 +185,7 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     expect(resolveArticleLayoutExposure(root)).toBeNull();
     openControl(59);
     expect(resolveArticleLayoutExposure(root)).toBe('control');
-    root.removeAttribute('data-ft-article-layout-control');
+    root.removeAttribute('data-ft-article-layout-arm');
 
     root.setAttribute('data-ft-article-layout-preview', 'pending');
     root.setAttribute('data-ft-article-layout-deadline', '60');
@@ -197,6 +197,7 @@ function assertSummaryBodyRecovery(html: string, locale: Locale) {
     root.setAttribute('data-ft-article-layout-deadline', '60');
     execute(doc, { now: () => 59 });
     expect(root.getAttribute('data-ft-article-layout-preview')).toBe('eligible');
+    expect(resolveArticleLayoutExposure(root)).toBe('treatment');
     expect(article.querySelector('[data-ft-layout-header] > h1 + [data-ft-layout-summary]')).toBe(source);
     expect(Array.from(source.querySelectorAll('h2, h3, h4'), h => h.tagName)).toEqual(['H2', 'H3', 'H4']);
     expect(article.querySelectorAll('[data-ft-layout-summary], [data-ft-layout-summary-source]')).toHaveLength(1);

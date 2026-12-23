@@ -2330,7 +2330,7 @@ function BlogArticlesContent({
   const variant = resolveArticleLayoutExposure(root);
   if (!variant) return;
   const emitExposure = () => {
-   if (!articleRef.current || !isAnalyticsGranted()) return;
+   if (!articleRef.current || !isAnalyticsGranted() || resolveArticleLayoutExposure(root) !== variant) return;
    // Count only the arm that is really on screen.
    if (articleRef.current.hasAttribute('data-ft-layout-live') !== (variant === 'treatment')) return;
    if (!claimArticleLayoutExposure(root, variant, () => window.sessionStorage)) return;

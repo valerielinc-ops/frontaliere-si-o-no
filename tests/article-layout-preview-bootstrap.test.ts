@@ -18,7 +18,9 @@ const now = 100_000;
 const cacheFor = (variant?: string) => JSON.stringify({ enabled: true, variant, fetchedAt: now - 1, expiresAt: now + 1 });
 const fresh = cacheFor('treatment');
 
-function fixture(cache: () => string | null, mobile = true) {
+const granted = JSON.stringify({ analytics: true, advertising: false, timestamp: 1 });
+
+function fixture(cache: () => string | null, mobile = true, consent: string | null = granted) {
  const attributes = new Map<string, string>();
  const root = {
   hasAttribute: (name: string) => attributes.has(name),
@@ -29,6 +31,7 @@ function fixture(cache: () => string | null, mobile = true) {
   document: { documentElement: root },
   Date: { now: () => now },
   sessionStorage: { getItem: cache },
+  localStorage: { getItem: (key: string) => key === 'frontaliere_consent' ? consent : null },
   matchMedia: () => ({ matches: mobile }),
  });
  return { root, execute };
@@ -81,6 +84,28 @@ describe('article layout prepaint candidate', () => {
   freshDocument.execute();
   expect(isArticleLayoutTreatment(freshDocument.root)).toBe(true);
   expect(resolveArticleLayoutExposure(freshDocument.root)).toBe('treatment');
+ });
+
+ it.each([
+  ['missing', null],
+  ['refused', JSON.stringify({ analytics: false, advertising: false, timestamp: 1 })],
+  ['corrupt', '{'],
+ ])('keeps both arms out of the layout and of the count when consent is %s', (_, consent) => {
+  for (const arm of ['treatment', 'control']) {
+   const { root, execute } = fixture(() => cacheFor(arm), true, consent);
+   execute();
+   expect(root.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)).toBe('control');
+   expect(isArticleLayoutTreatment(root)).toBe(false);
+   expect(resolveArticleLayoutExposure(root)).toBeNull();
+  }
+ });
+
+ it('does not count a treatment applied by HTML older than the split', () => {
+  const { root } = fixture(() => null);
+  root.setAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE, 'eligible');
+  root.setAttribute('data-ft-article-layout-applied', 'article-detail-layout-v1');
+  expect(isArticleLayoutTreatment(root)).toBe(true);
+  expect(resolveArticleLayoutExposure(root)).toBeNull();
  });
 
  it('marks the assigned control as countable without changing its layout', () => {
