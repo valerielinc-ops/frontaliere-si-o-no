@@ -1,7 +1,7 @@
 {
   "key": "dionea",
   "label": "Dionea",
-  "generatedAt": "2026-12-22T23:07:38.481Z",
+  "generatedAt": "2026-12-23T10:09:01.087Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 15221,
-  "avgDurationMs": 15221,
+  "durationMs": 15385,
+  "avgDurationMs": 15385,
   "durationHistory": [
-    15221
+    15385
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://dionea.ch/lavora-con-noi/?jobid=ab8c989317bd46a6#:~:text=Ingegnere%20progettista%20ambiente%20%2F%20fonica%2080%25%20%E2%80%93%20100%25%20(f%2Fm)",
       "source": "dionea-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T23:07:32.841Z",
+      "crawledAt": "2026-12-23T10:08:55.326Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T23:07:32.841Z",
+      "validThrough": "2027-03-20T10:08:55.326Z",
       "firstSeenAt": "2026-12-20T09:28:33.226Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }
