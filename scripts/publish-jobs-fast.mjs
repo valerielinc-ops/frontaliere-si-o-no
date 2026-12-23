@@ -1811,14 +1811,14 @@ export function selectFastLaneRetryHubs(
   return pendingHubs.slice(0, maxCount);
 }
 
-export async function renderFastBatchWithinCap(candidates, render, paritySampleId, { routesForId, onDefect } = {}) {
+export async function renderFastBatchWithinCap(candidates, render, paritySampleId, { routesForId, onDefect, onUnproven } = {}) {
   // Halving the queue-priority prefix bounds the number of renders by the
   // logarithm of the original batch size, including a final singleton attempt.
   let batch = candidates;
   const deadline = Date.now() + MAX_DEFECT_RENDER_MS;
   for (;;) {
     const rendered = await renderWithoutDefects(batch, render, {
-      routesForId, onDefect, deadline, protectedId: paritySampleId,
+      routesForId, onDefect, onUnproven, deadline, protectedId: paritySampleId,
     });
     batch = rendered.batch;
     const { receipt } = rendered;
@@ -2458,6 +2458,15 @@ export async function runJobsFastPublish({
         remove: offerHolds.map(({ id }) => id).filter((id) => !discoveredIds.has(id)),
       });
     },
+    // The workflow runs one publisher at a time, so the holds read at the start
+    // are still the ones to go back to.
+    undo: async (ids) => {
+      if (dryRun) return;
+      await updateFastPublishOfferHolds({
+        remove: ids,
+        restore: offerHolds.filter(({ id }) => ids.includes(id)),
+      });
+    },
   });
   const batchIds = candidates.map((candidate) => candidate.id);
   const expectedPagePlan = buildFastLaneExpectedPagePlan(
@@ -2540,6 +2549,7 @@ export async function runJobsFastPublish({
     }, paritySample?.id, {
       routesForId: (id) => (expectedPagePlan.pagesById.get(id) || []).map((page) => page.path),
       onDefect: (failed) => defects.defer(failed, "render-failed"),
+      onUnproven: () => defects.undoSaved(),
     });
     candidates = result.batch;
     let receipt = result.receipt;

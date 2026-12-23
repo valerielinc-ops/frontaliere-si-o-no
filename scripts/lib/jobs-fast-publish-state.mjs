@@ -495,18 +495,22 @@ export async function readFastPublishOfferHolds({ db } = {}) {
   return snapshot.exists ? Object.values(snapshot.data()?.offers || {}) : [];
 }
 
-/** `failed` entries count one more attempt; `remove` drops the holds of settled offers. */
+/**
+ * `failed` entries count one more attempt; `remove` drops the holds of settled
+ * offers; `restore` puts back holds exactly as they were read before the run.
+ */
 export async function updateFastPublishOfferHolds(
-  { failed = [], remove = [] },
+  { failed = [], remove = [], restore = [] },
   { db, now = Date.now() } = {},
 ) {
-  if (failed.length === 0 && remove.length === 0) return;
+  if (failed.length + remove.length + restore.length === 0) return;
   const firestore = db || (await getFirestoreDb());
   const ref = firestore.collection(COLLECTION).doc(OFFER_HOLDS_DOC);
   await firestore.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(ref);
     const offers = { ...(snapshot.data()?.offers || {}) };
     for (const id of remove) delete offers[stateKey(id)];
+    for (const hold of restore) offers[stateKey(hold.id)] = hold;
     for (const entry of failed)
       offers[stateKey(entry.id)] = nextOfferHold(offers[stateKey(entry.id)], entry, now);
     transaction.set(ref, { offers, updatedAtMs: now });

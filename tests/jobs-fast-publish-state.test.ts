@@ -87,6 +87,13 @@ describe("jobs-fast durable state", () => {
     expect(await readFastPublishOfferHolds({ db })).toEqual([
       { ...failed[0], attempts: 2, nextAttemptAtMs: now + 3 * 3_600_000 },
     ]);
+    // A systemic run goes back to the holds it read at the start.
+    const before = await readFastPublishOfferHolds({ db });
+    await updateFastPublishOfferHolds(
+      { failed: [...failed, { id: "healthy", hash: "h2", reason: "asset-unavailable: logo 404" }] }, { db, now },
+    );
+    await updateFastPublishOfferHolds({ remove: ["bad", "healthy"], restore: before }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual(before);
     await updateFastPublishOfferHolds({ remove: ["bad"] }, { db, now });
     expect(await readFastPublishOfferHolds({ db })).toEqual([]);
   });

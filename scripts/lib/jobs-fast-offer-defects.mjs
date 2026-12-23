@@ -54,32 +54,49 @@ export function splitHeldOffers(candidates, holds, now, hashFor) {
 }
 
 /**
- * Collects the defects of one run. Each one is saved as soon as it is found, also
- * when the run then fails: otherwise the next run would pick the same batch and
- * fail the same way.
+ * Collects the defects of one run. A defect is saved as soon as it is found, also
+ * if the run fails later: otherwise the next run would pick the same batch and
+ * fail the same way. A systemic run saves nothing and undoes what it saved: a
+ * missing logo folder must not put healthy offers on hold.
  */
-export function createOfferDefects({ employerForId, save }) {
+export function createOfferDefects({ employerForId, save, undo }) {
   const reasons = new Map();
+  let saved = [];
+  const quietly = async (action) => {
+    try {
+      await action();
+    } catch (error) {
+      console.error(`[jobs-fast] defective offer holds NOT updated: ${error?.message || error}`);
+    }
+  };
+  const undoSaved = async () => {
+    const ids = saved;
+    saved = [];
+    if (ids.length === 0) return;
+    await quietly(() => undo(ids));
+    console.warn(`[jobs-fast] systemic failure: undone holds=${ids.length}`);
+  };
   return {
+    undoSaved,
     async defer(defects, stage, errorProps = {}) {
       const entries = [];
       for (const [id, detail] of defects) {
         if (reasons.has(id)) continue;
         reasons.set(id, detail);
         entries.push({ id, reason: `${stage}: ${detail}` });
-        console.warn(`[jobs-fast] deferred defective offer id=${id} reason=${stage} detail=${detail}`);
+        console.warn(`[jobs-fast] defective offer id=${id} reason=${stage} detail=${detail}`);
       }
       if (entries.length === 0) return;
-      try {
-        await save(entries);
-      } catch (error) {
-        console.error(`[jobs-fast] defective offers NOT held, the next run retries them: ${error?.message || error}`);
-      }
       const employers = new Set([...reasons.keys()].map((id) => employerForId(id)));
-      if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN)
+      if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN) {
+        await undoSaved();
         throw Object.assign(new Error(
           `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
         ), errorProps);
+      }
+      // Counted before the write: a failed write may still have been applied.
+      saved.push(...entries.map(({ id }) => id));
+      await quietly(() => save(entries));
     },
   };
 }
@@ -107,7 +124,9 @@ function namedCulprits(error, batch, routesForId) {
  * one found by bisection. Any number of culprits can be found one after another:
  * `onDefect` stops the search when the failure is systemic, `deadline` when it
  * takes too long. The original error is rethrown when it is marked `failClosed`,
- * when no healthy offer is left, or after the deadline.
+ * when no healthy offer is left, or after the deadline. If no render ever passed,
+ * the culprits are unproven (the template itself may be broken): `onUnproven` runs
+ * before the error is rethrown.
  */
 export async function renderWithoutDefects(batch, render, {
   routesForId = () => [],
@@ -115,8 +134,14 @@ export async function renderWithoutDefects(batch, render, {
   now = Date.now,
   deadline = now() + MAX_DEFECT_RENDER_MS,
   onDefect = async () => {},
+  onUnproven = async () => {},
 } = {}) {
   let failure = null;
+  let anyPassed = false;
+  const giveUp = async (error) => {
+    if (!anyPassed) await onUnproven();
+    throw error;
+  };
   const renderAgain = (offers) => {
     if (now() >= deadline) throw Object.assign(failure, { failClosed: true });
     return render(offers);
@@ -125,7 +150,7 @@ export async function renderWithoutDefects(batch, render, {
     try {
       return { batch, receipt: failure ? await renderAgain(batch) : await render(batch) };
     } catch (error) {
-      if (error?.failClosed || batch.length <= 1) throw error;
+      if (error?.failClosed || batch.length <= 1) return giveUp(error);
       failure = error;
     }
     let culprits = namedCulprits(failure, batch, routesForId);
@@ -137,15 +162,16 @@ export async function renderWithoutDefects(batch, render, {
         try {
           await renderAgain(batch.slice(0, size));
           passing = size;
+          anyPassed = true;
         } catch (error) {
-          if (error?.failClosed) throw error;
+          if (error?.failClosed) return giveUp(error);
           failing = size;
         }
       }
       culprits = [batch[failing - 1]];
     }
     if (culprits.length >= batch.length || culprits.some(({ id }) => id === protectedId))
-      throw failure;
+      return giveUp(failure);
     const detail = String(failure?.message || failure).slice(0, 200);
     await onDefect(new Map(culprits.map(({ id }) => [id, detail])));
     batch = batch.filter((offer) => !culprits.includes(offer));
