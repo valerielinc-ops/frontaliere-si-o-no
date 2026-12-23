@@ -41160,17 +41160,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ristorni-frontalieri-udc-ticino': {
-    title: 'Ristorni frontalieri: l\'UDC Ticino propone una soluzione concreta',
-    description: 'L\'UDC Ticino chiede di portare all\'ordine del giorno del Gran Consiglio l\'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.',
+    title: 'Iniziativa 507: il Ticino taglia la deduzione figli dal 2027',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.',
     keywords: 'frontalieri, ticino, svizzera, italia, ristorni, propone, soluzione, concreta',
-    ogTitle: 'Ristorni frontalieri: l\'UDC Ticino propone una soluzione concreta',
-    ogDescription: 'L\'UDC Ticino chiede di portare all\'ordine del giorno del Gran Consiglio l\'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.',
+    ogTitle: 'Iniziativa 507: il Ticino taglia la deduzione figli dal 2027',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.',
     canonicalPath: '/articoli-frontaliere/ristorni-frontalieri-udc-ticino/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ristorni frontalieri: l'UDC Ticino propone una soluzione concreta",
-      "description": "L'UDC Ticino chiede di portare all'ordine del giorno del Gran Consiglio l'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.",
+      "headline": "Iniziativa 507: il Ticino taglia la deduzione figli dal 2027",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -41184,7 +41184,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista aerea di Bellinzona con le Alpi sullo sfondo"
       },
       "datePublished": "2026-05-26T09:42:50+00:00",
-      "dateModified": "2026-05-26T09:42:50+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -42110,17 +42110,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-detrazioni-figli-frontalieri-ticino': {
-    title: 'Detrazioni fiscali sui figli solo per residenti in Svizzera',
-    description: 'L\'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l\'impatto sui frontalieri e le possibili conseguenze.',
+    title: 'Detrazioni figli in Ticino: dal 2027 conta dove risiedi',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, fiscali, figli, solo',
-    ogTitle: 'Detrazioni fiscali figli: novità per i frontalieri',
-    ogDescription: 'L\'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l\'impatto sui frontalieri e le possibili conseguenze.',
+    ogTitle: 'Detrazioni figli in Ticino: dal 2027 conta dove risiedi',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.',
     canonicalPath: '/articoli-frontaliere/detrazioni-figli-frontalieri-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Detrazioni fiscali sui figli solo per residenti in Svizzera",
-      "description": "L'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l'impatto sui frontalieri e le possibili conseguenze.",
+      "headline": "Detrazioni figli in Ticino: dal 2027 conta dove risiedi",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -42134,7 +42134,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Famiglia con bambini davanti al Monte Brè, Ticino"
       },
       "datePublished": "2026-05-29T11:44:47+00:00",
-      "dateModified": "2026-05-29T11:44:47+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -44654,17 +44654,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-caos-applicazione-decreto-omnibus': {
-    title: 'Frontalieri: caos sull\'applicazione del decreto Omnibus',
-    description: 'Caos sull\'applicazione del decreto Omnibus per i frontalieri: appello a governo e Regione per chiarezza immediata. Scopri le implicazioni. Dati aggiornati 2026.',
+    title: 'Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino',
+    description: 'Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, caos, sull, applicazione, decreto',
-    ogTitle: 'Frontalieri: caos sull\'applicazione del decreto Omnibus',
-    ogDescription: 'Incertezza sull\'applicazione del decreto Omnibus: appello a governo e Regione per i frontalieri.',
+    ogTitle: 'Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino',
+    ogDescription: 'Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
     canonicalPath: '/articoli-frontaliere/caos-applicazione-decreto-omnibus',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri: caos sull'applicazione del decreto Omnibus",
-      "description": "Caos sull'applicazione del decreto Omnibus per i frontalieri: appello a governo e Regione per chiarezza immediata. Scopri le implicazioni. Dati aggiornati 2026.",
+      "headline": "Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino",
+      "description": "Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -44678,7 +44678,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Valico di frontiera tra Ticino e Italia"
       },
       "datePublished": "2026-06-14T02:19:18+00:00",
-      "dateModified": "2026-06-14T02:19:18+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -46723,17 +46723,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-deduzione-figli-frontalieri-2026': {
-    title: 'Frontalieri: possibile rimozione deduzione fiscale per figli',
-    description: 'Un\'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all\'estero.',
+    title: 'Deduzione figli per frontalieri: che cosa cambia dal 2027',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
     keywords: 'frontalieri, ticino, svizzera, italia, possibile, rimozione, deduzione, fiscale',
-    ogTitle: 'Frontalieri: possibile rimozione deduzione fiscale per figli',
-    ogDescription: 'Un\'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all\'estero.',
+    ogTitle: 'Deduzione figli per frontalieri: che cosa cambia dal 2027',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
     canonicalPath: '/articoli-frontaliere/deduzione-figli-frontalieri-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri: possibile rimozione deduzione fiscale per figli",
-"description": "Un'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all'estero.",
+      "headline": "Deduzione figli per frontalieri: che cosa cambia dal 2027",
+"description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -46747,7 +46747,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista aerea del lungolago di Lugano con documenti fiscali in primo piano"
       },
       "datePublished": "2026-07-02T15:01:54+00:00",
-      "dateModified": "2026-07-02T15:01:54+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -50812,17 +50812,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-la-flat-tax-entra-nel-tuir-dal-2027-imposta-sostitutiva-pari-al-25-d': {
-    title: 'Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera',
-    description: 'La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.',
+    title: 'Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%',
+    description: 'L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.',
     keywords: 'frontalieri, ticino, svizzera, italia, flat, entra, tuir, 2027',
-    ogTitle: 'Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera',
-    ogDescription: 'La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.',
+    ogTitle: 'Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%',
+    ogDescription: 'L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.',
     canonicalPath: '/articoli-frontaliere/frontalieri-la-flat-tax-entra-nel-tuir-dal-2027-imposta-sostitutiva-pari-al-25-d',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera",
-      "description": "La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.",
+      "headline": "Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%",
+      "description": "L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -50836,7 +50836,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine editoriale relativa a: Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera"
       },
       "datePublished": "2026-07-16T18:09:55+00:00",
-      "dateModified": "2026-07-16T18:09:55+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -57462,16 +57462,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-altre-tasse-2026': {
     title: 'Nuove regole per i \'vecchi\' frontalieri del Canton Ticino: tasse in aumento',
-    description: 'Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai \'vecchi\' frontalieri che opteranno per il Decreto Omnibus.',
+    description: 'Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.',
     keywords: 'frontalieri, ticino, svizzera, italia, nuove, regole, vecchi, canton',
     ogTitle: 'Nuove regole per i \'vecchi\' frontalieri del Canton Ticino: tasse in aumento',
-    ogDescription: 'Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai \'vecchi\' frontalieri che opteranno per il Decreto Omnibus.',
+    ogDescription: 'Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.',
     canonicalPath: '/articoli-frontaliere/frontalieri-altre-tasse-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Nuove regole per i 'vecchi' frontalieri del Canton Ticino: tasse in aumento",
-"description": "Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai 'vecchi' frontalieri che opteranno per il Decreto Omnibus.",
+"description": "Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -57485,7 +57485,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Due frontaliere ticinesi a passeggio lungo il lago"
       },
       "datePublished": "2026-07-28T10:44:56+00:00",
-      "dateModified": "2026-07-28T10:44:56+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -115513,17 +115513,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ticino-deduzioni-figli-gennaio': {
-    title: 'Ticino cancella le deduzioni per i figli da gennaio',
-    description: 'Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.',
+    title: 'Ticino, via le deduzioni figli da gennaio 2027: chi le perde',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.',
     keywords: 'frontalieri, ticino, svizzera, italia, cancella, deduzioni, figli, gennaio',
-    ogTitle: 'Ticino cancella le deduzioni per i figli da gennaio',
-    ogDescription: 'Il titolo del Giorno annuncia che il Canton Ticino cancella da gennaio le deduzioni per i figli e presenta la misura come una stangata per i frontalieri. Non indica però anno, importi o criteri per identificare i lavoratori interessati.',
+    ogTitle: 'Ticino, via le deduzioni figli da gennaio 2027: chi le perde',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.',
     canonicalPath: '/articoli-frontaliere/ticino-deduzioni-figli-gennaio/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ticino cancella le deduzioni per i figli da gennaio",
-      "description": "Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.",
+      "headline": "Ticino, via le deduzioni figli da gennaio 2027: chi le perde",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
@@ -115537,7 +115537,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine illustrativa pertinente al tema dell’articolo"
       },
       "datePublished": "2026-12-06T08:40:57+00:00",
-      "dateModified": "2026-12-06T08:40:57+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
