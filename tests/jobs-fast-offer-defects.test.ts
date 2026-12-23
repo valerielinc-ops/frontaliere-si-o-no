@@ -48,9 +48,9 @@ describe("jobs fast lane: one defective offer does not stop the batch", () => {
       }
       const fetchAsset = async (url: URL) =>
         new Response(null, { status: url.pathname === "/images/brands/no-logo.jpg" ? 404 : 200 });
-      const { deferredIds } = await prepareFastJobAssets(root, receipt, [], dist, join(root, "scratch"), true, fetchAsset);
-      expect([...deferredIds.keys()]).toEqual(["no-logo"]);
-      expect(deferredIds.get("no-logo")).toMatch(/\/images\/brands\/no-logo\.jpg HTTP 404$/u);
+      const { deferredIds, deferredReasons } = await prepareFastJobAssets(root, receipt, [], dist, join(root, "scratch"), true, fetchAsset);
+      expect([...deferredIds]).toEqual(["no-logo"]);
+      expect(deferredReasons.get("no-logo")).toMatch(/\/images\/brands\/no-logo\.jpg HTTP 404$/u);
       expect(filterAssetDeferredOffers(receipt, deferredIds).pages).toEqual([receipt.pages[1]]);
     } finally {
       rmSync(root, { recursive: true, force: true });

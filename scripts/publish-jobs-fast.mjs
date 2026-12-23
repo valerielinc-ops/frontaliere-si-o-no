@@ -938,10 +938,10 @@ export async function prepareFastJobAssets(rootDir, receipt, candidates, distDir
     failures = await validateFirstPartyAssets(receipt, offloadedDist, fetchAsset);
   }
   // Offer ID -> the image that is missing.
-  const deferredIds = new Map(
+  const deferredReasons = new Map(
     failures.flatMap(({ ids, detail }) => [...ids].map((id) => [id, `unavailable image ${detail}`])),
   );
-  return { offloadedDist, fallbackFile, deferredIds };
+  return { offloadedDist, fallbackFile, deferredIds: new Set(deferredReasons.keys()), deferredReasons };
 }
 
 export function writeDryRunParityDiff(live, rendered, directory) {
@@ -2555,9 +2555,9 @@ export async function runJobsFastPublish({
     console.log(
       `[jobs-fast] rendered offers=${new Set(receipt.pages.map((page) => page.id)).size} detail_pages=${receipt.pages.length} hub_pages=${(receipt.hubUpdates || []).length} estimated_pages=${estimatedPageCount} total_pages=${renderedPageCount} latency_ms=${Date.now() - renderStartedAt}`,
     );
-    const { offloadedDist, fallbackFile, deferredIds } =
+    const { offloadedDist, fallbackFile, deferredIds, deferredReasons } =
       await prepareFastJobAssets(rootDir, receipt, candidates, distDir, tempDir, dryRun);
-    defects.defer(deferredIds, "asset-unavailable", { code: ASSET_FAILURE_CODE });
+    defects.defer(deferredReasons, "asset-unavailable", { code: ASSET_FAILURE_CODE });
     await defects.flush();
     let sitemapLocsForPublish = fullBuildSitemapLocs;
     const retainSitemapPathsAndPruneLinks = (nextReceipt, skippedIds, { prune = true } = {}) => {
