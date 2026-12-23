@@ -58,6 +58,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
+import { stablePostingIdentities } from '../lib/job-identity.mjs';
 import { isHeldFromPublication } from '../lib/translation-publication-hold.mjs';
 import { isSliceFile } from '../lib/crawler-slice-files.mjs';
 import { expiredSliceKeyOf } from '../lib/expired-slice-names.mjs';
@@ -292,28 +293,58 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
 
   // A row whose canton nobody recorded has an unresolved route in both
   // revisions: it was not lost between them, so only its disappearance counts.
-  const headUnresolved = new Set();
+  // An unresolved key is a language and a slug, which two postings can share:
+  // it clears a row only when the row at head is the same posting (same source
+  // identity). Older archive rows declare none: for those, and only those, the same
+  // employer, place and title have to do.
+  const contentKey = (row) => JSON.stringify([row.company, row.location, row.title || row.titleByLocale?.it]
+    .map((value) => String(value ?? '').trim().toLowerCase()));
+  // Rows are indexed by posting, never by key: head has more unresolved keys
+  // than one Set can hold.
+  const headRows = new Map();
   for (const [revision, expired] of [[headActive, false], [headExpired, true]]) {
     for (const rows of revision.values()) {
       for (const row of rows) {
         if (expired && !hasArchivedTitle(row)) continue;
-        for (const key of routeOwnershipFor(row, expired).unresolved) headUnresolved.add(key);
+        for (const posting of new Set([...stablePostingIdentities(row), contentKey(row)])) {
+          const same = headRows.get(posting);
+          if (same) same.push({ row, expired });
+          else headRows.set(posting, [{ row, expired }]);
+        }
       }
     }
   }
+  /** The routes that no row of the same posting still carries at head. */
+  const lostRoutesOf = (entry, routes) => {
+    const identities = [...stablePostingIdentities(entry)];
+    let lost = routes;
+    for (const posting of identities.length > 0 ? identities : [contentKey(entry)]) {
+      const same = headRows.get(posting) ?? [];
+      // The unchanged row nearly always answers first.
+      for (const sameSlug of [true, false]) {
+        for (const { row, expired } of same) {
+          if ((row.slug === entry.slug) !== sameSlug) continue;
+          const { unresolved } = routeOwnershipFor(row, expired);
+          lost = lost.filter((routePath) => !unresolved.has(routePath));
+          if (lost.length === 0) return lost;
+        }
+      }
+    }
+    return lost;
+  };
   const archiveLost = [];
   const seenLost = new Set();
   for (const [crawlerKey, rows] of baseExpired) {
     for (const entry of rows) {
       if (!nonblank(entry?.slug) || !hasArchivedTitle(entry)) continue;
-      const slug = entry.slug.trim();
-      const missingRoutes = [...new Set(routeClaimKeysFor(entry, true))]
-        .filter((routePath) => !served.has(routePath) && !headUnresolved.has(routePath));
+      const routes = [...new Set(routeClaimKeysFor(entry, true))].filter((routePath) => !served.has(routePath));
+      if (routes.length === 0) continue;
+      const missingRoutes = lostRoutesOf(entry, routes);
       if (missingRoutes.length === 0) continue;
       const routeSignature = missingRoutes.sort().join('\u0000');
       if (seenLost.has(routeSignature)) continue;
       seenLost.add(routeSignature);
-      archiveLost.push({ crawlerKey, slug, title: entry.title || '' });
+      archiveLost.push({ crawlerKey, slug: entry.slug.trim(), title: entry.title || '' });
     }
   }
 
@@ -461,6 +492,10 @@ export function slim(row) {
     title: typeof row.title === 'string' ? row.title : undefined,
     titleByLocale: row.titleByLocale,
     id: row.id,
+    url: row.url,
+    // What an archived row keeps of the source id and URL.
+    sourceIdentity: row.sourceIdentity,
+    sourceIdentityHistory: row.sourceIdentityHistory,
     company: row.company,
     location: row.location,
     canton: row.canton,
@@ -595,11 +630,13 @@ export async function main(argv = process.argv.slice(2)) {
     } else if (active) {
       const report = {
         deferred: true,
+        notMeasured: 'the history backfill is active and moving',
         reason: 'history-backfill-active',
         backfillProgress: progress,
       };
       writeReport(args.json, report);
-      console.log(`⏸️ Retired-job archive coverage deferred: history backfill is active after ${progress.lastCompletedKey}.`);
+      console.log(`⏸️ Retired-job archive coverage deferred: history backfill is active after ${progress.lastCompletedKey}, checkpoint ${idleHours.toFixed(1)} hours old (over ${STALLED_BACKFILL_HOURS} the run measures and fails).`);
+      console.log(`   ${notMeasuredFinding(report.notMeasured)}`);
       return 0;
     }
   }

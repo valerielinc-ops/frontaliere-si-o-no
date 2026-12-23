@@ -112,7 +112,7 @@ describe('measureRetiredArchiveCoverage()', () => {
   });
 
   it('does not report an archive row that is the same in both revisions, even without a canton', () => {
-    const unplaced = job('gestore-bim-massagno', { canton: undefined, location: 'Massagno' });
+    const unplaced = job('gestore-bim-massagno', { id: 'bim-1', url: 'https://ats.example/bim-1', canton: undefined, location: 'Massagno' });
     const measure = (head: Row[]) => measureRetiredArchiveCoverage({
       baseActive: map({}),
       baseExpired: map({ 'a-group': [unplaced] }),
@@ -122,6 +122,43 @@ describe('measureRetiredArchiveCoverage()', () => {
     expect(measure([unplaced])).toEqual([]);
     expect(measure([])).toEqual(['gestore-bim-massagno']);
     expect(measure([{ ...unplaced, title: '', titleByLocale: undefined }])).toEqual(['gestore-bim-massagno']);
+    // Either proof of identity is enough: boards renumber ads, or rewrite their links.
+    expect(measure([{ ...unplaced, id: 'bim-renumbered' }])).toEqual([]);
+    expect(measure([{ ...unplaced, url: 'https://ats.example/moved' }])).toEqual([]);
+  });
+
+  it('recognises an archive row by its source identity, or by its content when it declares none', () => {
+    const lost = (base: Row, active: Row[], expired: Row[]) => measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ 'a-group': [slim(base)!] }),
+      headActive: map({ 'a-group': active.map((row) => slim(row)!) }),
+      headExpired: map({ 'a-group': expired.map((row) => slim(row)!) }),
+    }).archiveLost.length;
+    const row = { canton: undefined, company: 'A++ Group', location: 'Massagno' };
+    // The archive drops id and url, and keeps both as one identity.
+    const archived = job('gestore-bim-massagno', { ...row, sourceIdentity: 'url:https://ats.example/bim-1' });
+    expect(lost(archived, [], [archived])).toBe(0);
+    expect(lost(archived, [job('gestore-bim-massagno', { ...row, id: '7', url: 'https://ats.example/bim-1/' })], [])).toBe(0);
+    expect(lost(archived, [job('gestore-bim-massagno', { ...row, id: '8', url: 'https://ats.example/bim-2' })], [])).toBe(1);
+    const anonymous = job('gestore-bim-massagno', row);
+    expect(lost(anonymous, [], [anonymous])).toBe(0);
+    expect(lost(anonymous, [], [{ ...anonymous, location: 'Lugano' }])).toBe(1);
+    expect(lost(anonymous, [], [{ ...anonymous, title: 'Altro annuncio' }])).toBe(1);
+  });
+
+  it('reports a lost archive row when another posting without a canton has the same slug', () => {
+    const slug = 'gestore-bim-massagno';
+    const lost = job(slug, { id: 'bim-1', url: 'https://ats.example/bim-1', canton: undefined, location: 'Massagno' });
+    const namesake = job(slug, { id: 'bim-2', url: 'https://ats.example/bim-2', title: 'Altro annuncio', canton: undefined, location: 'Lugano' });
+    const measure = (baseExpired: Row[], headActive: Row[], headExpired: Row[]) => measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ 'a-group': baseExpired.map((row) => slim(row)!) }),
+      headActive: map({ other: headActive.map((row) => slim(row)!) }),
+      headExpired: map({ 'a-group': headExpired.map((row) => slim(row)!) }),
+    }).archiveLost.map(({ title }) => title);
+    expect(measure([lost], [namesake], [])).toEqual([`T ${slug}`]);
+    expect(measure([lost, namesake], [], [namesake])).toEqual([`T ${slug}`]);
+    expect(measure([lost, namesake], [], [lost, namesake])).toEqual([]);
   });
 
   it('reads the recorded route owners of an archived posting through the slim copy', () => {
@@ -592,6 +629,8 @@ describe('check-retired-jobs-archived CLI', () => {
 
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain('deferred: history backfill is active');
+    // The step summary prints this output: a deferral must not read as a clean measurement.
+    expect(result.stdout).toContain('Not measured: the history backfill is active and moving');
     expect(JSON.parse(fs.readFileSync(reportPath, 'utf8'))).toMatchObject({
       deferred: true,
       reason: 'history-backfill-active',
