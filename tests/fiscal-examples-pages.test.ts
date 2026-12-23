@@ -18,7 +18,7 @@ import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
 import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExamplesTable';
-import { calculatorLocaleForPath, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
+import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
@@ -75,11 +75,15 @@ describe('tabella degli otto esempi', () => {
     expect(html).not.toMatch(/#[0-9a-f]{6}/i);
   });
 
-  it.each(LOCALES)('/calcola-stipendio/ (%s) mostra la tabella e non parla piu di tabella F', (locale) => {
+  it.each(LOCALES)('/calcola-stipendio/ (%s): la tabella sta nel main dopo l introduzione, una volta sola', (locale) => {
+    const main = calculatorMainBlocks(locale);
+    expect(main[0]).toContain('<form method="get"');
+    expect(main[1]).toBe(renderFiscalExamplesTable(locale));
+    expect(main[1]).toMatch(/^<section id="fiscal-examples-2026">/);
+    expect(main.join('')).not.toMatch(/<(?:aside|details)\b/);
     const out = injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
     expect(out).toContain('id="calc-seo-block"');
-    expect(out).toContain('R0');
-    expect(out).toContain('T2');
+    expect(out).not.toContain(renderFiscalExamplesTable(locale, { bare: true }));
     expect(out).not.toMatch(/A\/B\/C\/F/);
     expect(out).not.toMatch(/\bF \((?:frontaliere italiano|Italian cross-border|italienischer Grenzgänger|frontalier italien)/);
     expect(out).not.toMatch(/(?:tabella ridotta|reduced table|reduzierten Tabelle|barème réduit)/);

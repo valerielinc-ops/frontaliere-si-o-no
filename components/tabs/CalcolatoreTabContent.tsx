@@ -29,6 +29,7 @@ const MobileCalcLayout = lazyRetry(() => import('@/components/calculator/MobileC
 const ResultsView = lazyRetry(() => import('@/components/calculator/ResultsView').then(m => ({ default: m.ResultsView })));
 const NewFrontierOver20KmHub = lazyRetry(() => import('@/components/calculator/NewFrontierOver20KmHub'));
 const SeasonalNaspiSimulator = lazyRetry(() => import('@/components/calculator/SeasonalNaspiSimulator'));
+const FiscalExamplesSection = lazyRetry(() => import('@/components/calculator/FiscalExamplesSection'));
 const PayslipSimulator = lazyRetry(() => import('@/components/calculator/PayslipSimulator'));
 const WhatIfSimulator = lazyRetry(() => import('@/components/calculator/WhatIfSimulator'));
 const RalComparator = lazyRetry(() => import('@/components/calculator/RalComparator'));
@@ -150,6 +151,12 @@ export default function CalcolatoreTabContent() {
  ) : (
  <>
  {onCalculatorIndex && calculatorControls}
+
+ {onCalculatorIndex && (
+ <Suspense fallback={<div aria-hidden="true" className="min-h-[640px]" />}>
+ <FiscalExamplesSection />
+ </Suspense>
+ )}
 
  {/* Above-the-fold job-board onward-nav CTA (follow-up #2814; same intent as
      the static data pages' renderAboveFoldJobCta shipped in #2798). Rendered at
