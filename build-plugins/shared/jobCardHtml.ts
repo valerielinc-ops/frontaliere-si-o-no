@@ -1,5 +1,6 @@
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
+import { PART_TIME_MAX_WORKLOAD } from '../../scripts/lib/employment-workload.mjs';
 import { firstParsableDateStr } from './firstParsableDate';
 import { postingCalendarDay, renderPostedDateTime } from './jobPostedDate';
 /**
@@ -55,6 +56,9 @@ export interface JobCardJob {
   addressLocality?: string;
   canton?: string;
   contract?: string;
+  /** Workload percentages the source declares. */
+  pensumMin?: number | string | null;
+  pensumMax?: number | string | null;
   postingDateSource?: string;
   postedDate?: string;
   datePosted?: string;
@@ -95,6 +99,8 @@ const CONTRACT_LABEL: Record<JobCardLocale, Record<string, string>> = {
     'full-time': 'Tempo pieno',
     'part-time': 'Part-time',
     temporary: 'Temporaneo',
+    'fixed-term': 'Tempo determinato',
+    permanent: 'Tempo indeterminato',
     internship: 'Stage',
     contract: 'Contratto',
     other: 'Altro',
@@ -103,6 +109,8 @@ const CONTRACT_LABEL: Record<JobCardLocale, Record<string, string>> = {
     'full-time': 'Full-time',
     'part-time': 'Part-time',
     temporary: 'Temporary',
+    'fixed-term': 'Fixed-term',
+    permanent: 'Permanent',
     internship: 'Internship',
     contract: 'Contract',
     other: 'Other',
@@ -111,6 +119,8 @@ const CONTRACT_LABEL: Record<JobCardLocale, Record<string, string>> = {
     'full-time': 'Vollzeit',
     'part-time': 'Teilzeit',
     temporary: 'Befristet',
+    'fixed-term': 'Befristet',
+    permanent: 'Unbefristet',
     internship: 'Praktikum',
     contract: 'Vertrag',
     other: 'Sonstige',
@@ -119,6 +129,8 @@ const CONTRACT_LABEL: Record<JobCardLocale, Record<string, string>> = {
     'full-time': 'Temps plein',
     'part-time': 'Temps partiel',
     temporary: 'Temporaire',
+    'fixed-term': 'Durée déterminée',
+    permanent: 'Durée indéterminée',
     internship: 'Stage',
     contract: 'Contrat',
     other: 'Autre',
@@ -324,7 +336,18 @@ export function renderJobCardHtml(
   const salary = formatSalary(job.salaryMin, job.salaryMax, job.currency);
   const suffix = salaryProvenanceSuffix(job.salarySource, locale);
   const salaryLabel = salary && suffix ? `${salary} ${suffix}` : salary;
-  const contractLbl = localizedContract(job.contract, locale);
+  const pensumMin = Number(job.pensumMin);
+  const pensumMax = Number(job.pensumMax);
+  const pensum = pensumMin > 0 && pensumMin <= pensumMax && pensumMax <= 100
+    ? (pensumMin === pensumMax ? `${pensumMax}%` : `${pensumMin}–${pensumMax}%`)
+    : '';
+  // A declared degree outranks a "full-time" guess.
+  const contract = pensum && pensumMax < PART_TIME_MAX_WORKLOAD && job.contract === 'full-time'
+    ? 'part-time'
+    : job.contract;
+  // «Other» tells a reader nothing: the row goes without the chip.
+  const contractName = localizedContract(contract, locale);
+  const contractLbl = contractName === CONTRACT_LABEL[locale].other ? '' : contractName;
   // First PARSEABLE date string, not first truthy: a malformed postedDate must
   // not shadow a valid datePosted and feed "Invalid Date" into the posted-date
   // label / "new" freshness badge on indexed job cards.
@@ -369,6 +392,9 @@ export function renderJobCardHtml(
   const contractChip = contractLbl
     ? `<span class="jc-chip-pill">${escHtml(contractLbl)}</span>`
     : '';
+  const pensumChip = pensum && !/\d\s*%/.test(title)
+    ? `<span class="jc-chip-pill">${pensum}</span>`
+    : '';
   const postedChip = postedIso && postedTimeHtml
     ? `<span class="jc-chip" data-posted="${escHtml(postedIso)}">${ICON_CLOCK}${postedTimeHtml}</span>`
     : '';
@@ -390,7 +416,7 @@ export function renderJobCardHtml(
  // landings. Use h2 so a card title never skips from the page h1 to h3 when
  // the listing has no separate section heading; the class keeps the visual
  // treatment unchanged wherever the card is reused.
- return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${postedChip}</div></a>${renderSaveIsland(job, company)}</article>`;
+ return `<article class="${articleClasses}"><a href="${escHtml(relativeHref)}" class="jc-link"><div class="jc-row">${renderLogoSlot(job, logoSrc)}<div class="jc-meta"><h2 class="jc-title">${escHtml(title)}${featuredBadge}${newBadge}</h2><p class="jc-sub">${companyAndLocation}</p>${salaryHtml}</div></div><div class="jc-chips">${locChip}${contractChip}${pensumChip}${postedChip}</div></a>${renderSaveIsland(job, company)}</article>`;
 }
 
 // ── List renderer ────────────────────────────────────────────────────

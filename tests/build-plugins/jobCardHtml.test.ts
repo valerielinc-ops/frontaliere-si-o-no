@@ -420,3 +420,44 @@ describe('jobCardHtml — renderJobCardListHtml in-feed ads', () => {
     expect(adItems).toBe(12);
   });
 });
+
+describe('jobCardHtml — declared workload', () => {
+  const opts = { href: '/cerca-lavoro-ticino/esempio/', locale: 'it' as const };
+  const job: JobCardJob = { ...baseJob, title: 'Contabile' };
+  const chip = (text: string) => `<span class="jc-chip-pill">${text}</span>`;
+
+  it('shows the range next to the contract type', () => {
+    const html = renderJobCardHtml({ ...job, contract: 'part-time', pensumMin: 60, pensumMax: 80 }, opts);
+    expect(html).toContain(`${chip('Part-time')}${chip('60–80%')}`);
+  });
+
+  it('shows a single value once', () => {
+    expect(renderJobCardHtml({ ...job, pensumMin: 100, pensumMax: 100 }, opts)).toContain(chip('100%'));
+  });
+
+  it('lets the declared degree outrank a full-time guess', () => {
+    const html = renderJobCardHtml({ ...job, contract: 'full-time', pensumMin: 40, pensumMax: 60 }, opts);
+    expect(html).toContain(`${chip('Part-time')}${chip('40–60%')}`);
+    expect(html).not.toContain('Tempo pieno');
+  });
+
+  it('names a permanent or fixed-term contract, and shows no chip for one it cannot name', () => {
+    expect(renderJobCardHtml({ ...job, contract: 'permanent' }, opts)).toContain(chip('Tempo indeterminato'));
+    expect(renderJobCardHtml({ ...job, contract: 'fixed-term' }, opts)).toContain(chip('Tempo determinato'));
+    for (const contract of ['other', 'seasonal', undefined]) {
+      expect(renderJobCardHtml({ ...job, contract }, opts)).not.toContain('jc-chip-pill');
+    }
+  });
+
+  it('does not repeat a percentage the title already states', () => {
+    const titled = { ...job, title: 'Contabile 60-80%' };
+    expect(renderJobCardHtml({ ...titled, pensumMin: 60, pensumMax: 80 }, opts)).not.toContain(chip('60–80%'));
+  });
+
+  it('leaves the card byte-identical without usable bounds', () => {
+    const plain = renderJobCardHtml(job, opts);
+    for (const bounds of [{ pensumMin: null, pensumMax: null }, { pensumMax: 80 }, { pensumMin: 110, pensumMax: 110 }]) {
+      expect(renderJobCardHtml({ ...job, ...bounds }, opts)).toBe(plain);
+    }
+  });
+});
