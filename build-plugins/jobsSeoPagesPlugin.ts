@@ -14651,6 +14651,11 @@ ${staticAnalyticsHtml}
   }
   }
  }
+ // No sort needed for these sources, unlike the offensive ones below: the rule
+ // takes only slugs the record never used in that language, which the sweep
+ // refuses to render. The later passes write their stub, after every destination.
+ const crossLocaleAliasStartedAt = performance.now();
+ const crossLocaleAliasCandidates = crossLocaleAliasSlugs.size;
  for (const oldSlug of crossLocaleAliasSlugs) {
   // An active posting, or several archived ones, answer for this slug.
   if (bridgeSlugSet.has(oldSlug) || RESERVED_HUB_SLUGS.has(oldSlug)
@@ -14667,7 +14672,7 @@ ${staticAnalyticsHtml}
   }
  }
  crossLocaleAliasSlugs.clear();
- console.log(`[jobs-seo-pages] cross-locale aliases waiting for the localized archive page: ${crossLocaleAliasKeys.size}`);
+ console.log(`[jobs-seo-pages] cross-locale aliases waiting for the localized archive page: ${crossLocaleAliasKeys.size} (${crossLocaleAliasCandidates} slugs checked in ${Math.round(performance.now() - crossLocaleAliasStartedAt)} ms)`);
  bridgeSlugSet.clear();
  const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecordWithIdentity | undefined): void => {
   const fullPath = withSlash(path);

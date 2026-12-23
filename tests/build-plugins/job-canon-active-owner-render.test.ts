@@ -171,7 +171,11 @@ it('emits an archived translation repair when the registry points the clean slug
   }
 }, 300_000);
 
-it('sends a slug of another language to the localized archive page instead of a stub in the wrong canton', async () => {
+it.each([
+  // The sweep breaks recency ties by slug: `en-…` comes before its French destination, `fr-…` after its English one.
+  { shard: 'fr', source: 'en-recycling-bern', destination: 'fr-recycling-bern', order: 'source first' },
+  { shard: 'en', source: 'fr-recycling-bern', destination: 'en-recycling-bern', order: 'destination first' },
+] as const)('sends a slug of another language to the localized archive page instead of a stub in the wrong canton ($shard, $order)', async ({ shard, source, destination }) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-cross-locale-alias-render-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -206,12 +210,16 @@ it('sends a slug of another language to the localized archive page instead of a 
     ]));
     writeAllKnownJobSlugs({
       'en-recycling-bern': registered('en-recycling-bern'),
-      'fr-recycling-bern': { fr: buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern') },
+      // Both a destination (French) and a source (English): no slug order puts every source last.
+      'fr-recycling-bern': {
+        fr: buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern'),
+        en: buildCanonicalJobDetailPath('en', 'TI', 'fr-recycling-bern'),
+      },
       'en-contradictory-bern': registered('en-contradictory-bern'),
       'fr-contradictory-bern': { fr: buildCanonicalJobDetailPath('fr', 'SG', 'fr-contradictory-bern') },
     }, root);
     vi.resetModules();
-    vi.stubEnv('BUILD_LOCALE', 'fr');
+    vi.stubEnv('BUILD_LOCALE', shard);
     vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
     const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
@@ -222,16 +230,20 @@ it('sends a slug of another language to the localized archive page instead of a 
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
     const aliases = getExpiredOffensiveAliases();
-    const target = buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern');
+    const target = buildCanonicalJobDetailPath(shard, 'BE', destination);
     const page = (route: string) => path.join(dist, route, 'index.html');
-    expect(aliases?.get(expiredRouteLedgerKey('fr', 'en-recycling-bern'))).toBe(target);
+    // Every shard registers both redirects, the one of its own language and the other.
+    expect(aliases?.get(expiredRouteLedgerKey('fr', 'en-recycling-bern')))
+      .toBe(buildCanonicalJobDetailPath('fr', 'BE', 'fr-recycling-bern'));
+    expect(aliases?.get(expiredRouteLedgerKey('en', 'fr-recycling-bern')))
+      .toBe(buildCanonicalJobDetailPath('en', 'BE', 'en-recycling-bern'));
     expect(fs.readFileSync(page(target), 'utf8')).toContain('Rolle recycling');
     // The origin must answer 404 on both sections, or the Worker never redirects.
-    expect(fs.existsSync(page(registered('en-recycling-bern').fr))).toBe(false);
-    expect(fs.existsSync(page(buildCanonicalJobDetailPath('fr', 'BE', 'en-recycling-bern')))).toBe(false);
+    expect(fs.existsSync(page(buildCanonicalJobDetailPath(shard, 'TI', source)))).toBe(false);
+    expect(fs.existsSync(page(buildCanonicalJobDetailPath(shard, 'BE', source)))).toBe(false);
     expect(aliases?.has(expiredRouteLedgerKey('en', 'en-recycling-bern'))).toBe(false);
     expect(aliases?.has(expiredRouteLedgerKey('fr', 'en-contradictory-bern'))).toBe(false);
-    expect(fs.existsSync(page(registered('en-contradictory-bern').fr))).toBe(true);
+    if (shard === 'fr') expect(fs.existsSync(page(registered('en-contradictory-bern').fr))).toBe(true);
   } finally {
     vi.unstubAllEnvs();
     fs.rmSync(root, { recursive: true, force: true });
