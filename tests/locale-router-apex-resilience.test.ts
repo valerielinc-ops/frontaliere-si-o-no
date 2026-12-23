@@ -50,6 +50,22 @@ describe('locale-router apex resilience', () => {
     expect(await stale.text()).toBe('<html>ok</html>');
   });
 
+  it('never stores the copy under the public URL, where the origin fetch would read it back', async () => {
+    const pending: Promise<unknown>[] = [];
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('<html>ok</html>', { status: 200 }));
+    await worker.fetch(new Request(page), {}, collect(pending));
+    await Promise.all(pending);
+
+    expect([...cacheStore.keys()]).toEqual([`${APEX}/__last-good/calcola-stipendio/`]);
+  });
+
+  it('does not serve the synthetic last-good path', async () => {
+    const origin = vi.spyOn(globalThis, 'fetch');
+    const res = await worker.fetch(new Request(`${APEX}/__last-good/calcola-stipendio/`), {}, ctx);
+    expect(res.status).toBe(404);
+    expect(origin).not.toHaveBeenCalled();
+  });
+
   it('does not store version files or query-string URLs', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('x', { status: 200 }));
     const pending: Promise<unknown>[] = [];
