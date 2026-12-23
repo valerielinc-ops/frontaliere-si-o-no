@@ -270,6 +270,7 @@ import { resolveHouseAdImageSector, sanitizeHouseAdContextLabel, type HouseAdCre
 import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
 import { StaticPageView } from '@/components/shared/StaticPageFrame';
+import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
@@ -9399,6 +9400,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [selectedJob, authResolved, assistedApplicationVariantReady]);
 
+ // The apply link of the served page was tapped while the session was being checked: answer that tap, once.
+ useHeldApplyTap({
+  decided: Boolean(selectedJob) && authResolved && !newsletterAutologinInFlight,
+  hasAccess,
+  applyReady: assistedApplicationVariantReady,
+  // The cases in which handleApply goes straight to the employer.
+  opensNewTab: Boolean(selectedJob) && isExternalApplicationJob(selectedJob!) && !conciergeAction.active
+   && assistedApplicationVariant !== 'assisted_application'
+   && !(assistedApplicationVariant === 'rewarded_ad' && !killSwitches.rewardedApplicationAd && getRewardedApplicationAccessExpiresAt() === null),
+  apply: () => { if (selectedJob) handleApply(selectedJob); },
+ });
+
  // After «Accedi e paga» the board comes back with the account (remounted by App's key, or reloaded by the
  // mobile redirect): reopen the offer the candidate was on, once. Its own automatic start, or the effect
  // below, then opens the order.
@@ -12321,7 +12334,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  ) : (
  <>
- <button
+ <button data-apply-command
   type="button"
  className="hybrid-ab-cta"
  onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
@@ -12720,7 +12733,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  aria-label={t('jobBoard.snapshotTitle')}
  className="lg:hidden rounded-2xl border border-edge bg-surface p-4 space-y-3"
  >
- <button
+ <button data-apply-command
  onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-base font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors"
  >

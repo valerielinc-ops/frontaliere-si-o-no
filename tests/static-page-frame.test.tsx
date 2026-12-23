@@ -11,14 +11,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, Suspense, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import FrontierGuide from '@/components/guide/FrontierGuide';
 import {
   StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageView,
-  TitledSection, ToolSuspense, ToolTitle,
+  TitledSection, ToolSuspense, ToolTitle, useServedPageFrame,
 } from '@/components/shared/StaticPageFrame';
 import {
-  captureStaticPageFrame, keepReadingPosition, releaseStaticMainFromRoot, resetStaticPageFrame,
+  captureStaticPageFrame, isReleasedStaticPage, keepReadingPosition, measureStaticAds, releaseStaticMainFromRoot,
   staticPageFrameFor, staticPageFrameKind, type StaticPageFrame,
 } from '@/services/staticPageFrame';
 import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
@@ -36,7 +36,7 @@ const toolPage = `<div id="root"><main id="main-content"><div class="s-wWmcGm">$
 const hubPage = `<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content"><div class="s-wWmcGm"><article><h1 class="s-lHdmvf">Articoli Frontaliere 2026</h1><p class="s-zvDmuv">Guide pratiche.</p>${FAQ}</article><h2 class="s-sXAwQz">Articoli</h2><div class="ssg-article-grid"><a href="/articoli-frontaliere/a/">A</a><a href="/articoli-frontaliere/b/">B</a></div>${SITE_NAV}</div></main></div>`;
 const dossierPage = `<div id="root"><main id="main-content"><div class="guide-dossier-page guide-dossier-static"><header class="guide-dossier-hero"><h1>Mappa dei comuni di confine</h1><img src="/x.webp" alt="" width="10" height="10"></header><nav class="guide-dossier-index"><a href="#faq">FAQ</a></nav><script>window.x=1</script><article class="guide-dossier-copy"><p>Testo.</p>${FAQ}</article>${SITE_NAV}</div>${VARIANTS}</main></div>`;
 const landingPage = `<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content"><div class="s-mgGJ2k"><nav aria-label="breadcrumb"><a href="/">Home</a></nav><header><p>Simulatore</p><h1>Cambio residenza</h1><p>Conviene?</p></header><div class="tiles">12 mesi</div>${FAQ}</div></main></div>`;
-const jobPage = '<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content static-job-page"><section class="hero"><h1>Custode</h1></section><a class="mab-cta" href="https://example.org/apply">Vai alla candidatura</a><section data-job-description-full><p>Compiti e requisiti.</p></section><ul><li><a href="/cerca-lavoro-ticino/altro/">Altro</a></li><li class="ft-infeed-ad"><ins class="adsbygoogle"></ins></li></ul></main></div>';
+const jobPage = '<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content static-job-page"><section class="hero"><h1>Custode</h1></section><a class="mab-cta" href="https://example.org/apply">Vai alla candidatura</a><section data-job-description-full><p>Compiti e requisiti.</p></section><ul><li><a href="/cerca-lavoro-ticino/altro/">Altro</a></li><li class="ft-infeed-ad"><ins class="adsbygoogle"></ins></li><li><ins data-ft-static-ad-pending></ins></li></ul></main></div>';
 
 const tool = { activeTab: 'fisco', fiscoSubTab: 'calendar' } as const;
 const hub = { activeTab: 'blog' } as const;
@@ -74,7 +74,6 @@ function takeOver(frame: StaticPageFrame | null, view: ReactNode) {
   return () => act(async () => { release(); await chunk; });
 }
 
-beforeEach(() => resetStaticPageFrame());
 afterEach(() => {
   act(() => mounted?.unmount());
   mounted = null;
@@ -241,25 +240,22 @@ describe('static page frame — active job detail', () => {
   it('keeps H1, text and related offers while the session is being checked', () => {
     seedJob({ slug: 'custode' });
     document.body.innerHTML = jobPage;
-    waiting(captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/'));
+    const frame = captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/');
+    // Until the takeover the units of the served page stay where the visitor sees them.
+    const unit = document.querySelector<HTMLElement>('ins.adsbygoogle')!;
+    Object.defineProperty(unit, 'offsetHeight', { value: 280 });
+    measureStaticAds();
+    expect(unit.isConnected).toBe(true);
+    waiting(frame);
     expect(h1s()).toEqual(['Custode']);
     expect(document.querySelector('[data-job-description-full]')?.textContent).toContain('Compiti e requisiti.');
     expect(links('a[href="/cerca-lavoro-ticino/altro/"]')).toBe(1);
     expect(document.querySelector('[data-skeleton]')).toBeNull();
-    // The unit of the static page is gone at the takeover, as it has always been.
-    expect(document.querySelector('ins.adsbygoogle')).toBeNull();
+    // The takeover destroys them, as it has always done, and keeps their space.
+    expect(document.querySelector('ins')).toBeNull();
+    expect(document.querySelector<HTMLElement>('.ft-infeed-ad > div')?.style.minHeight).toBe('280px');
   });
 
-  it('holds the direct link to the employer until the view decides what it does', () => {
-    seedJob({ slug: 'custode' });
-    document.body.innerHTML = jobPage;
-    waiting(captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/'));
-    const link = document.querySelector<HTMLAnchorElement>('a.mab-cta')!;
-    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
-    act(() => { link.dispatchEvent(click); });
-    expect(click.defaultPrevented).toBe(true);
-    expect(link.getAttribute('aria-busy')).toBe('true');
-  });
 
   it('keeps the skeleton on a page that seeds no active offer (expired, removed)', () => {
     document.body.innerHTML = jobPage;
@@ -298,12 +294,54 @@ describe('static page frame — guide welcome banner', () => {
   });
 });
 
+describe('static page frame — ad units', () => {
+  it('leaves the units Auto Ads placed in the served copy until the takeover, and no hole after it', async () => {
+    document.body.innerHTML = toolPage;
+    const auto = document.createElement('div');
+    auto.className = 'google-auto-placed';
+    auto.innerHTML = '<ins class="adsbygoogle"></ins>';
+    document.querySelector('.s-body h2')!.after(auto);
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/');
+    measureStaticAds();
+    expect(auto.isConnected).toBe(true);
+    const finish = takeOver(frame, <p>Strumento</p>);
+    await finish();
+    expect(document.querySelector('.google-auto-placed, ins.adsbygoogle')).toBeNull();
+    expect(document.querySelector('.s-body h2')!.nextElementSibling?.textContent).toContain('Testo con');
+  });
+});
+
 describe('static page frame — ownership', () => {
   it('belongs to the page it was served with', () => {
     document.body.innerHTML = toolPage;
     captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali');
     expect(staticPageFrameFor('/tasse-e-pensione/scadenze-fiscali/')).not.toBeNull();
     expect(staticPageFrameFor('/tasse-e-pensione/')).toBeNull();
+  });
+
+  it('leaves with the view, before the URL follows, and comes back with it', () => {
+    document.body.innerHTML = toolPage;
+    const path = '/tasse-e-pensione/scadenze-fiscali/';
+    captureStaticPageFrame(rootElement(), tool, path);
+    const Page = ({ view, url }: { view: string; url: string }) => (
+      <StaticPageFrameProvider value={useServedPageFrame(url, view)}>
+        <StaticPageHeading />
+        <TitledSection title={<h1>Fisco</h1>}><p>{view}</p></TitledSection>
+        <StaticPageBody />
+      </StaticPageFrameProvider>
+    );
+    mounted = createRoot(rootElement());
+    const show = (view: string, url: string) => act(() => mounted!.render(<Page view={view} url={url} />));
+    show('calendar', path);
+    expect(h1s()).toEqual(['Scadenze fiscali 2026']);
+    show('withholding', path); // the click: state first, the URL still the old one
+    expect(h1s()).toEqual(['Fisco']);
+    expect(faqs()).toBe(0);
+    show('withholding', '/tasse-e-pensione/aliquote/');
+    expect(h1s()).toEqual(['Fisco']);
+    show('calendar', path); // back
+    expect(h1s()).toEqual(['Scadenze fiscali 2026']);
+    expect(faqs()).toBe(2);
   });
 
   it('drops from the copy the blocks the view prints from the same records', () => {
@@ -363,6 +401,11 @@ describe('static page frame — ownership', () => {
     expect(main?.matches('main.seo-static-content')).toBe(true);
     expect(rootElement().nextElementSibling).toBe(main);
     expect(main?.nextElementSibling?.id).toBe('footer-root');
+    // The box reserved for the tool under the article: no tool comes on an overlay page.
+    expect(main?.querySelector('article + div:empty')).toBeNull();
+    // App.tsx puts the section menu after that copy, on this page only.
+    expect(isReleasedStaticPage(window.location.pathname)).toBe(true);
+    expect(isReleasedStaticPage('/altra-pagina/')).toBe(false);
   });
 
   it('gives the tools a title that yields to the H1 of the page', () => {

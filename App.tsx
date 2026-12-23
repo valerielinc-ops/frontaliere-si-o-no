@@ -327,8 +327,8 @@ import { FOOTER_LINK_GROUP_CLASS } from '@/components/footer/footerLinkGroup';
 import type { FuelStationMapPayload } from '@/components/pages/FuelStationMap';
 
 import StaticPrefooterSlot from '@/components/shared/StaticPrefooterSlot';
-import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, ToolSuspense } from '@/components/shared/StaticPageFrame';
-import { staticPageFrameFor } from '@/services/staticPageFrame';
+import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, ToolSuspense, useServedPageFrame } from '@/components/shared/StaticPageFrame';
+import { isReleasedStaticPage } from '@/services/staticPageFrame';
 import SkeletonFallback, { SkeletonPageShell, SkeletonComparator, SkeletonGuide, SkeletonDashboard, SkeletonFisco, SkeletonStats, SkeletonBlog, SkeletonVita, SkeletonNewsTicker, SkeletonWeeklyFact, SkeletonInputCard, SkeletonFooterSlot } from '@/components/shared/Skeletons';
 
 const LazyFallback = () => <SkeletonFallback />;
@@ -432,7 +432,17 @@ const App: React.FC = () => {
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
  // What the served HTML of this very page already showed (H1, copy, FAQ, cards).
- const staticPageFrame = notFoundPath ? null : staticPageFrameFor(contextualPath);
+ const servedPageFrame = useServedPageFrame(contextualPath, JSON.stringify([
+  activeTab,
+  ({ calculator: calcolatoreSubTab, confronti: confrontiSubTab, fisco: fiscoSubTab, guida: guidaSubTab, vita: vitaSubTab, stats: statsSubTab } as Partial<Record<ActiveTab, string>>)[activeTab],
+  activeTab === 'blog'
+   ? [blogSection, blogArticle, swissArticle, cantonArticle, cantonTopic, blogPage]
+   : [borderCrossing, taxReturnCountry, pharmacyPath, glossaryTerm],
+ ]));
+ const staticPageFrame = notFoundPath ? null : servedPageFrame;
+ // Above that copy the section menu moved the whole page down by its 70px.
+ const sectionMenuHost = staticOverlay && isReleasedStaticPage(contextualPath) ? document.getElementById('footer-root') : null;
+ const placeSectionMenu = (menu: React.ReactNode) => (sectionMenuHost ? createPortal(menu, sectionMenuHost) : menu);
  const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'
   || activeTab === 'job-board'
   || shouldWaitForJobBoardLcp(window.innerWidth);
@@ -3039,7 +3049,7 @@ const App: React.FC = () => {
   * remains visible underneath; nav + sub-tab nav + footer give the user a
   * working SPA shell on top. See CLAUDE.md rule #14.
   */}
- {(<>
+ {placeSectionMenu(<>
  {/* Sub-navigation for Calcolatore */}
  {activeTab === 'calculator' && (
  <SubTabNav

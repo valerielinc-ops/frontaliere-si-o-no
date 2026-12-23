@@ -902,6 +902,8 @@ export function extractHeadings(bodySegments: string[]): TocHeading[] {
 
 // Same count as the served hub: hydration must not take cards (and links) away.
 const ARTICLES_PER_PAGE = ARTICLE_HUB_CARD_LIMIT; // 1 hero + 15 grid cards
+/** Each probe is a request for a whole article page: the newest few, not the page of cards. */
+const PUBLICATION_PROBE_LIMIT = 7;
 
 type ResponsiveImageSet = {
  thumbWebp: string;
@@ -1653,9 +1655,9 @@ function BlogArticlesContent({
 
    setArticles(admitted(merged));
    if (publication) {
-    const prefix = [...merged].sort(compareArticleSourceDates).slice(0, ARTICLES_PER_PAGE);
+    const prefix = [...merged].sort(compareArticleSourceDates).slice(0, PUBLICATION_PROBE_LIMIT);
     const unverifiedPaths = [...new Set(prefix.filter((article) => !established(article)).map(swissArticlePath))];
-    // Verify at most the initial visible cards, two requests at a time.
+    // Verify at most the newest cards, two requests at a time.
     for (let offset = 0; offset < unverifiedPaths.length && !cancelled; offset += 2) {
      await Promise.all(unverifiedPaths.slice(offset, offset + 2).map(async (path) => {
       if (await hasVerifiedPublishedArticleDocument(path, 'it', publicationAbort.signal) && !cancelled) {

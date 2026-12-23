@@ -419,7 +419,10 @@ const bootstrapApp = async () => {
  if (!homeCritical && (!staticPage || hasStaticFrame)) {
  await waitForAsyncStylesheet();
  }
- if (hasStaticFrame) await Promise.all([bodyFont, toolTexts]);
+ if (hasStaticFrame) {
+ await Promise.all([bodyFont, toolTexts]);
+ (await import('./services/staticPageFrame')).measureStaticAds();
+ }
 
  root.render(React.createElement(
    React.StrictMode,

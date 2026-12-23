@@ -118,6 +118,27 @@ for (const path of ['/', '/en/', '/de/', '/fr/']) {
 }
 
 /**
+ * The served title and copy belong to their page only: the next section must not
+ * open under them, and going back must find them again.
+ */
+test('the served copy leaves with its page and comes back with it', async ({ page }) => {
+  test.setTimeout(60_000);
+  const start = '/tasse-e-pensione/festivita-ticino/';
+  await page.goto(`${LIVE_BASE_URL}${start}`, { waitUntil: 'domcontentloaded', timeout: 25_000 });
+  const tabs = page.locator('.seo-hub-subnav a[aria-selected="false"]');
+  await tabs.first().waitFor({ timeout: 20_000 });
+  const { h1 } = await readContent(page);
+
+  await tabs.first().click();
+  await expect(page).not.toHaveURL(new RegExp(`${start}$`));
+  await expect.poll(async () => (await readContent(page)).h1, 'H1 of the next section').not.toEqual(h1);
+  expect(await page.locator('[data-static-page]').count(), 'served parts on the next section').toBe(0);
+
+  await page.goBack();
+  await expect.poll(async () => (await readContent(page)).h1, 'H1 after going back').toEqual(h1);
+});
+
+/**
  * An offer page showed a skeleton with no H1 for as long as the session check
  * took (between 6 and 12 s on a phone). What a signed-out visitor reads after
  * that check is the contract of docs/JOB-DETAIL-RENDERING-CONTRACT.md; the

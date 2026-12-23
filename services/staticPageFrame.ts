@@ -112,7 +112,8 @@ const isElement = (node: Node): node is HTMLElement => node.nodeType === 1;
 /** Page-wide link dump under the static copy: the footer already carries it. */
 const STATIC_SITE_NAV_SELECTOR = 'nav.s-eazYqN';
 const ARTICLE_GRID_SELECTOR = '.ssg-article-grid';
-const AD_SELECTOR = '.google-auto-placed, ins.adsbygoogle';
+/** The last one is a unit the static loader parks, class off, until it nears the screen. */
+const AD_SELECTOR = '.google-auto-placed, ins.adsbygoogle, ins[data-ft-static-ad-pending]';
 const MEDIA_SELECTOR = 'img, picture, svg, video, iframe, canvas, input, button';
 
 /** Empty boxes the build emits to reserve the space of the interactive tool. */
@@ -201,11 +202,11 @@ function captureJobDetail(main: HTMLElement): CapturedParts | null {
 }
 
 let current: StaticPageFrame | null = null;
+let releasedPath: string | null = null;
 
 /**
- * Read the frame of the served page. The nodes stay where they are painted
- * until App.tsx mounts them; only their ad containers are released here, while
- * their height can still be measured.
+ * Read the frame of the served page. Nothing on the page changes: the nodes,
+ * ad units included, stay where they are painted until App.tsx mounts them.
  */
 export function captureStaticPageFrame(
   root: HTMLElement,
@@ -225,10 +226,6 @@ export function captureStaticPageFrame(
       ? captureDossier(main, dossier)
       : captureArticlePage(main, h1);
   if (!parts || !(parts.view || parts.body)) return null;
-  // `view` is replaced as a whole in a moment: keep its geometry until then.
-  // Heading and copy stay for good, where an empty box would be a hole.
-  parts.view?.nodes.forEach((node) => releaseStaticAds(node, true));
-  for (const kept of [parts.heading, parts.body]) kept?.nodes.forEach((node) => releaseStaticAds(node, false));
   current = {
     kind,
     paths: paths.map(normalizePath),
@@ -243,34 +240,45 @@ export function staticPageFrameFor(pathname: string): StaticPageFrame | null {
   return current?.paths.includes(normalizePath(pathname)) ? current : null;
 }
 
-export function resetStaticPageFrame(): void {
-  current = null;
-}
+/** Height each ad unit of the `view` part had on the served page. */
+const viewAdHeights = new WeakMap<Element, number>();
 
 /**
- * Drop ad containers from nodes about to be re-attached. Re-attaching an ad
- * iframe reloads it, and an unfilled `<ins>` would take the request of the
- * unit the React view mounts. The takeover has always destroyed these units:
- * the page's ads are the ones Auto Ads and the React view place afterwards.
+ * Call right before the first render, the last moment the served page is laid
+ * out: `view` is replaced as a whole in a moment and keeps its geometry until
+ * then. Heading and copy stay for good, where an empty box would be a hole.
  */
-function releaseStaticAds(node: Node, keepSpace: boolean): void {
-  if (!isElement(node)) return;
-  for (const ad of Array.from(node.querySelectorAll<HTMLElement>(AD_SELECTOR))) {
-    const height = keepSpace ? ad.offsetHeight : 0;
-    if (height > 0) {
-      const reserve = node.ownerDocument.createElement('div');
-      reserve.setAttribute('aria-hidden', 'true');
-      reserve.style.minHeight = `${height}px`;
-      ad.replaceWith(reserve);
-    } else {
-      ad.remove();
-    }
+export function measureStaticAds(): void {
+  for (const node of current?.view?.nodes ?? []) {
+    if (!isElement(node)) continue;
+    const ads = node.matches(AD_SELECTOR) ? [node] : node.querySelectorAll<HTMLElement>(AD_SELECTOR);
+    for (const ad of ads) viewAdHeights.set(ad, ad.offsetHeight);
   }
 }
 
-/** Move the captured nodes into a container React renders empty. */
+/**
+ * Move the captured nodes into a container React renders empty, without the ad
+ * units of the served page. They leave here, in the commit that clears `#root`
+ * and not a moment earlier: that commit has always destroyed them, and they
+ * cannot be moved, because re-attaching an ad iframe reloads it and an unfilled
+ * `<ins>` would take the request of the unit the React view mounts. The page's
+ * ads are the ones Auto Ads and the React view place from here on.
+ */
 export function mountStaticPagePart(container: HTMLElement, staticPart: StaticPagePart): void {
-  container.replaceChildren(...staticPart.nodes);
+  const fragment = container.ownerDocument.createDocumentFragment();
+  fragment.append(...staticPart.nodes);
+  for (const ad of fragment.querySelectorAll<HTMLElement>(AD_SELECTOR)) {
+    const height = viewAdHeights.get(ad);
+    if (!height) {
+      ad.remove();
+      continue;
+    }
+    const reserve = container.ownerDocument.createElement('div');
+    reserve.setAttribute('aria-hidden', 'true');
+    reserve.style.minHeight = `${height}px`;
+    ad.replaceWith(reserve);
+  }
+  container.replaceChildren(fragment);
 }
 
 /**
@@ -294,14 +302,35 @@ export function keepReadingPosition(body: HTMLElement, heading: Element | null):
  * main next to `#root`, where App.tsx expects the body of an overlay page.
  */
 export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null {
+  releasedPath = null;
   const main = root.querySelector<HTMLElement>(':scope > main#main-content');
   if (!main || !main.textContent?.trim()) return null;
   main.removeAttribute('id');
   main.classList.add('seo-static-content');
+  // The space kept for a tool these pages do not have: a blank card 38rem tall.
+  for (const box of main.querySelectorAll<HTMLElement>('article + div:empty')) {
+    if (box.style.height) box.remove();
+  }
   const reserve = root.ownerDocument.createElement('div');
   reserve.className = 'ft-hdr-reserve';
   reserve.setAttribute('aria-hidden', 'true');
   root.prepend(reserve);
-  root.after(main);
+  // `moveBefore` keeps the ad iframes alive; a plain move reloads them empty.
+  const parent = root.parentNode as (ParentNode & Node & { moveBefore?: (node: Node, child: Node | null) => void }) | null;
+  if (parent?.moveBefore) {
+    parent.moveBefore(main, root.nextSibling);
+  } else {
+    for (const ad of main.querySelectorAll(AD_SELECTOR)) ad.remove();
+    root.after(main);
+  }
+  releasedPath = normalizePath(root.ownerDocument.location.pathname);
   return main;
+}
+
+/**
+ * The page `releaseStaticMainFromRoot` moved the copy of: it is on screen right
+ * under the header, so whatever React adds between the two pushes it down.
+ */
+export function isReleasedStaticPage(pathname: string): boolean {
+  return releasedPath === normalizePath(pathname);
 }

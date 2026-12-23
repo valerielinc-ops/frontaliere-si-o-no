@@ -1,9 +1,10 @@
 import {
-  createContext, Suspense, useCallback, useContext, useLayoutEffect, useRef,
+  createContext, Suspense, useCallback, useContext, useLayoutEffect, useRef, useState,
   type HTMLAttributes, type MouseEvent, type ReactNode,
 } from 'react';
+import { holdApplyTap } from '@/services/heldApplyTap';
 import {
-  keepReadingPosition, mountStaticPagePart,
+  keepReadingPosition, mountStaticPagePart, staticPageFrameFor,
   type StaticPageFrame, type StaticPagePart,
 } from '@/services/staticPageFrame';
 
@@ -15,6 +16,17 @@ export const StaticPageFrameProvider = StaticPageFrameContext.Provider;
 /** The static frame of the page on screen, or `null` after a client navigation. */
 export function useStaticPageFrame(): StaticPageFrame | null {
   return useContext(StaticPageFrameContext);
+}
+
+/**
+ * The frame of the page on screen. `viewKey` identifies the view being drawn:
+ * a view changes first and its URL follows in an effect, with no render after
+ * it, so by the path alone the next section opened under the title and copy of
+ * the one the visitor landed on.
+ */
+export function useServedPageFrame(pathname: string, viewKey: string): StaticPageFrame | null {
+  const [servedViewKey] = useState(viewKey);
+  return viewKey === servedViewKey ? staticPageFrameFor(pathname) : null;
 }
 
 /**
@@ -54,13 +66,11 @@ export function StaticPageHeading() {
 /**
  * The apply link of the served offer goes straight to the employer; the view
  * that is about to replace it decides what that button does for this visitor.
- * Until then a tap waits instead of leaving the page past that decision.
+ * Until then a tap waits, and JobBoard repeats it on its own command.
  */
 function holdApplyLink(event: MouseEvent<HTMLElement>) {
-  const link = (event.target as Element).closest?.('a.mab-cta');
-  if (!link) return;
-  event.preventDefault();
-  link.setAttribute('aria-busy', 'true');
+  const link = (event.target as Element).closest?.<HTMLElement>('a.mab-cta');
+  if (link && holdApplyTap(link)) event.preventDefault();
 }
 
 /** Served counterpart of a view that is waiting for its data or for the session. */
