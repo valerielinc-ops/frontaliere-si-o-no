@@ -78,11 +78,23 @@ const EXTRA_SYNONYMS = new Map([
 ]);
 
 /**
- * Sector words, not professions. "sanità" shares a prefix with
+ * Words of a trade, not professions, with the spellings listings use. "sanità" shares a prefix with
  * "Sanitärinstallateur", so the typing tolerance of the taxonomy would read it
  * as plumber. "sanitario" (the plumber's word) is left alone.
  */
-const SECTOR_WORDS = new Map([['sanita', ['sanità']]]);
+const SECTOR_WORDS = new Map([
+  ['sanita', ['sanità']],
+  // A word this short is matched whole, and German writes the building trades
+  // as one word. "Aufbau" and "Ausbau" stay out.
+  ['bau', [
+    'bauarbeit', 'bauführ', 'bauherr', 'bauingenieur', 'baukran', 'bauleit', 'baumanagement', 'baumaschin',
+    'baupraktiker', 'bauprojekt', 'bauspengler', 'baustelle', 'bauunternehm', 'bauzeichn', 'fassadenbau',
+    'fensterbau', 'gartenbau', 'gerüstbau', 'gleisbau', 'hochbau', 'holzbau', 'ingenieurbau', 'innenausbau',
+    'landschaftsbau', 'metallbau', 'neubau', 'rohbau', 'rohrleitungsbau', 'stahlbau', 'strassenbau', 'tiefbau',
+    'trockenbau', 'umbau',
+  ]],
+  ['cad', ['autocad']],
+]);
 
 /** The keyword without stop words, places, numbers and gender markers. */
 function professionName(keyword) {

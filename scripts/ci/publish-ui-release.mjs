@@ -1,19 +1,26 @@
 #!/usr/bin/env node
 /**
- * publish-ui-release.mjs: puts one SPA release on the CDN without a full deploy.
+ * publish-ui-release.mjs: puts one SPA release on the CDN without a full deploy,
+ * and, only when asked, makes it the live one.
  *
- * Used only by .github/workflows/ui-fast-publish.yml (step 1 of the fast UI
- * publish). It uploads `assets/releases/<id>/` plus the content-addressed files
- * next to it, and nothing else. No page loads the release until something
- * rewrites the bootstrap `assets/index-entry.js`, and this script cannot do
- * that: every key goes through `isAdditiveKey`, which refuses stable names,
- * markers and other releases, and rclone runs with `--ignore-existing`.
+ * Used by .github/workflows/ui-fast-publish.yml. `publish` uploads
+ * `assets/releases/<id>/` plus the content-addressed files next to it, and
+ * nothing else: every key goes through `isAdditiveKey`, which refuses stable
+ * names, markers and other releases, and rclone runs with `--ignore-existing`.
+ * No page loads the release until `activate` replaces the bootstrap
+ * `assets/index-entry.js` and `assets/index.css` under the rules of
+ * ui-release-swap.mjs. `cdn-build-id.txt` is never written: it belongs to the
+ * full deploy, whose shards wait for it.
  *
  * Commands, in workflow order:
  *   resolve-snapshot   find the newest `prepared-snapshot` artifact of deploy.yml on main
  *   overlay-sources    bring data/ files that changed after that snapshot back to HEAD
  *   queue-release      write the manifest read by scripts/publish-versioned-cdn-assets.mjs
  *   publish            upload, verify every import, prove the shared keys did not move
+ *   activate           make the uploaded release live, keeping a rollback copy
+ *   rollback           put back the pair that ROLLBACK_RELEASE replaced
+ * Command of the full deploy (scripts/lib/deploy-it-pages-prep.sh):
+ *   guard-deploy       keep a newer fast release live instead of this deploy's pair
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -22,20 +29,24 @@ import os from 'node:os';
 import path from 'node:path';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import {
-  BROWSER_ORIGIN_HEADER, CDN_ASSETS_BASE, linkCheck, observe, parseModuleLinks, STRONG_REF_KINDS,
+  BROWSER_ORIGIN_HEADER, CDN_ASSETS_BASE, CHUNK_GRAPH_ENTRY_PAGES, extractSitePaths, linkCheck, observe,
+  parseModuleLinks, SITE_ORIGIN, STRONG_REF_KINDS,
 } from './cdn-chunk-graph.mjs';
+import {
+  BOOTSTRAP_KEY, commitRelation, COMPLETE_MARKER_KEY, FAST_PUBLISHER, guardDeployStage, lostPageClasses,
+  parseBootstrap, previousKeys, recordKey, resolveRouteChunks, stableLeafImports, START_MARKER_KEY,
+  STYLESHEET_KEY, SWAP_PUT_TIMEOUT_MS, swapUi,
+} from './ui-release-swap.mjs';
 
 const LOG = '[ui-release]';
 export const DEPLOY_WORKFLOW_PATH = '.github/workflows/deploy.yml';
 export const SNAPSHOT_ARTIFACT = 'prepared-snapshot';
 export const IMMUTABLE_CACHE_CONTROL = 'public,max-age=31536000,immutable';
+/** Cache policy of the live pair, the same the full deploy gives it. */
+export const LIVE_CACHE_CONTROL = 'public,max-age=600,must-revalidate';
 
-const BOOTSTRAP_KEY = 'assets/index-entry.js';
-const STYLESHEET_KEY = 'assets/index.css';
 const BUILD_MARKER_KEY = 'cdn-build-id.txt';
-const START_MARKER_KEY = 'cdn-publish-start-id.txt';
-const COMPLETE_MARKER_KEY = 'cdn-publish-complete-id.txt';
-/** Keys shared by every visitor or by the deploy handshake. Read before and after, never written. */
+/** Keys shared by every visitor or by the deploy handshake. `publish` reads them before and after, and never writes them. */
 export const PROTECTED_KEYS = Object.freeze([
   BOOTSTRAP_KEY, STYLESHEET_KEY, BUILD_MARKER_KEY, START_MARKER_KEY, COMPLETE_MARKER_KEY,
 ]);
@@ -52,7 +63,7 @@ const HASHED_MEDIA_RX = /^[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:png|jpe?g|gif|web
 // (versionedCdnAssetsPlugin.ts, isStableBlogBodyAsset).
 const BODY_LEAF_RX = /^[^/]+\.(?:it|en|de|fr)\.js$/;
 
-/** The only gate between this script and the bucket: true for keys that can be added, never replaced. */
+/** The only gate between `publish` and the bucket: true for keys that can be added, never replaced. */
 export function isAdditiveKey(key, buildId) {
   if (!BUILD_ID_RX.test(String(buildId)) || typeof key !== 'string') return false;
   const prefix = `assets/releases/${buildId}/`;
@@ -109,7 +120,7 @@ export function planRelease({ assetsDir, buildId }) {
   return { buildId, keys: assertAdditiveKeys(keys, buildId), sources, hashed };
 }
 
-/** Arguments of the single write this script performs. `copy` never deletes, `--ignore-existing` never replaces. */
+/** Arguments of the single write `publish` performs. `copy` never deletes, `--ignore-existing` never replaces. */
 export function uploadArgs({ assetsDir, bucket, listFile }) {
   return [
     'copy', assetsDir, `:s3:${bucket}/assets`,
@@ -287,24 +298,237 @@ function overlaySourcesCommand() {
 
 async function queueReleaseCommand() {
   const { VERSIONED_CDN_POST_BUILD_MANIFEST } = await import('../../build-plugins/versionedCdnAssetsPlugin.ts');
-  // The plugin that writes this manifest runs in the SSG stage, which also
-  // collects routeChunks. They only feed the bootstrap, which is not published.
-  const manifest = { cdnOrigin: requireEnv('ASSET_CDN'), buildId: requireEnv('DEPLOY_BUILD_ID'), routeChunks: [] };
+  const { getRegisteredRouteChunks } = await import('../../build-plugins/shared/modulePreloads.ts');
+  const buildId = requireEnv('DEPLOY_BUILD_ID');
+  // The plugin that writes this manifest runs in the SSG stage, which collects
+  // the route chunks of the static pages. Those pages are the live ones here, so
+  // the list comes from the live bootstrap, plus what the bundle stage handed off.
+  const response = await observe(`${CDN_ASSETS_BASE}index-entry.js?ui_release=${buildId}`, { origin: BROWSER_ORIGIN_HEADER });
+  const live = response.ok ? parseBootstrap(response.body) : null;
+  if (!live) throw new Error(`could not read the live bootstrap (${response.status || response.error})`);
+  const routeChunks = resolveRouteChunks({
+    live: live.routeChunks,
+    bundle: getRegisteredRouteChunks(),
+    hasAsset: (name) => fs.existsSync(path.join('dist/assets', name)),
+  });
+  const manifest = {
+    cdnOrigin: requireEnv('ASSET_CDN'), buildId, routeChunks, sourceSha: requireEnv('GITHUB_SHA'), publisher: FAST_PUBLISHER,
+  };
   fs.writeFileSync(path.join('dist', VERSIONED_CDN_POST_BUILD_MANIFEST), JSON.stringify(manifest));
+  if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, `UI_BASE_RELEASE_ID=${live.releaseId}\n`);
+  console.log(`${LOG} ${routeChunks.length} route chunk(s) allowed, from live release ${live.releaseId}`);
+}
+
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const logLine = (line) => console.log(`${LOG} ${line}`);
+
+/** The bucket, as ui-release-swap.mjs sees it. An absent key reads as ''. */
+function bucketStore(bucket) {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-swap-'));
+  return {
+    // Two of these fit between the last write of a swap and its restore deadline.
+    read: (key) => rcloneRead(['cat', `:s3:${bucket}/${key}`], 25_000),
+    // A file, not `rcat`: rclone streams stdin in parts, and a multipart object
+    // has no plain MD5 ETag for the deploy's --checksum copy to compare.
+    write: (key, content) => {
+      const file = path.join(scratch, 'object');
+      fs.writeFileSync(file, content);
+      const live = key === BOOTSTRAP_KEY || key === STYLESHEET_KEY;
+      const type = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' }[path.extname(key)];
+      run('rclone', [
+        'copyto', file, `:s3:${bucket}/${key}`, '--ignore-times', '--retries=1',
+        '--header-upload', `Cache-Control: ${live ? LIVE_CACHE_CONTROL : 'no-store, max-age=0'}`,
+        '--header-upload', `Content-Type: ${type}; charset=utf-8`,
+      ], { timeoutMs: SWAP_PUT_TIMEOUT_MS });
+    },
+    remove: (key) => { run('rclone', ['deletefile', `:s3:${bucket}/${key}`, '--retries=1'], { timeoutMs: 30_000, okStatus: [0, 3, 4] }); },
+  };
+}
+
+/**
+ * Ancestry from a commits-only fetch in a scratch repository: the checkouts of
+ * both workflows are shallow, and the repository is public, so this needs no
+ * token. 3000 commits are about two weeks of main (2 MB, 5 s on 2026-12-23).
+ */
+function ancestryProbe() {
+  let repo = null;
+  return (base, head) => {
+    if (!repo) {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-ancestry-'));
+      process.env.GIT_TERMINAL_PROMPT = '0';
+      run('git', ['init', '-q', '--bare', dir]);
+      run('git', ['-C', dir, 'fetch', '-q', '--no-tags', '--filter=tree:0', '--depth=3000',
+        `https://github.com/${requireEnv('GITHUB_REPOSITORY')}.git`, base, head], { timeoutMs: 90_000 });
+      repo = dir;
+    }
+    const { status } = spawnSync('git', ['-C', repo, 'merge-base', '--is-ancestor', base, head], { timeout: 30_000 });
+    if (status !== 0 && status !== 1) throw new Error('git merge-base failed');
+    return status === 0;
+  };
+}
+
+/** The live pages the new stylesheet must still cover: the entry pages of the chunk graph check, in every locale. */
+async function readEntryPages() {
+  const pages = [];
+  await mapLimit(CHUNK_GRAPH_ENTRY_PAGES, 4, async (page) => {
+    const parent = await observe(`${SITE_ORIGIN}${page.path}`);
+    if (!parent.ok) throw new Error(`could not read ${page.path} (${parent.status || parent.error}): its classes cannot be checked`);
+    pages.push(parent.body);
+    const child = page.derive && extractSitePaths(parent.body).find((candidate) => page.derive.pattern.test(candidate));
+    const detail = child ? await observe(`${SITE_ORIGIN}${child}`) : null;
+    if (detail?.ok) pages.push(detail.body);
+  });
+  return pages;
+}
+
+/** Purge the two fixed names, then prove that both cache variants serve the new bytes. */
+async function refreshEdge(pair) {
+  const expected = new Map([
+    [`${CDN_ASSETS_BASE}index-entry.js`, pair.bootstrap],
+    [`${CDN_ASSETS_BASE}index.css`, pair.stylesheet],
+  ]);
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      run(process.execPath, ['scripts/cf-purge-cache.mjs', `--files=${[...expected.keys()].join(',')}`], { inherit: true });
+    } catch (error) {
+      logLine(`purge attempt ${attempt} failed: ${error.message}`);
+    }
+    for (let probe = 0; probe < 15; probe += 1) {
+      await sleep(2_000);
+      const stale = [];
+      for (const [url, content] of expected) {
+        for (const origin of [null, BROWSER_ORIGIN_HEADER]) {
+          if ((await observe(url, { origin })).body !== content) stale.push(url);
+        }
+      }
+      if (!stale.length) return;
+    }
+  }
+  throw new Error('the bucket holds the new pair but the edge still serves the old one: it expires within 10 minutes');
+}
+
+/** Main only, and never without the token: cf-purge-cache.mjs would skip the purge and exit 0. */
+function requireSwapContext() {
+  if (process.env.GITHUB_REF !== 'refs/heads/main') throw new Error('the live interface changes from main only');
+  requireEnv('CF_API_TOKEN');
+  return bucketStore(exportRcloneEnv());
+}
+
+const rollbackCommandLine = (releaseId) => `gh workflow run ui-fast-publish.yml --repo ${process.env.GITHUB_REPOSITORY} --ref main -f rollback_release=${releaseId}`;
+
+function reportSwap(lines) {
+  const text = `${lines.join('\n')}\n`;
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
+  console.log(text);
+}
+
+async function activateCommand() {
+  const store = requireSwapContext();
+  const buildId = requireEnv('DEPLOY_BUILD_ID');
+  const sourceSha = requireEnv('GITHUB_SHA');
+  const assetsDir = path.resolve('dist/assets');
+  const { sources } = planRelease({ assetsDir, buildId });
+  const next = {
+    bootstrap: fs.readFileSync(path.join(assetsDir, 'index-entry.js'), 'utf8'),
+    stylesheet: fs.readFileSync(path.join(assetsDir, 'index.css'), 'utf8'),
+  };
+  const built = parseBootstrap(next.bootstrap);
+  if (built?.releaseId !== buildId || built.sourceSha !== sourceSha || !built.fast || !built.routeChunks?.length || !next.stylesheet) {
+    throw new Error('the bootstrap or stylesheet in dist/assets is not the one of this release');
+  }
+
+  // Everything slow happens before the swap window opens.
+  const live = { bootstrap: store.read(BOOTSTRAP_KEY), stylesheet: store.read(STYLESHEET_KEY) };
+  const current = parseBootstrap(live.bootstrap);
+  if (!current || current.releaseId !== requireEnv('UI_BASE_RELEASE_ID')) {
+    throw new Error('the live release changed while this one was being built: run the workflow again');
+  }
+  if (!current.sourceSha) {
+    throw new Error(`live release ${current.releaseId} does not name its commit: activation works after the first full deploy that includes this check`);
+  }
+  if (commitRelation(current.sourceSha, sourceSha, ancestryProbe()) !== 'contains') {
+    throw new Error(`cannot show that ${sourceSha} contains the live release ${current.releaseId} (${current.sourceSha}): the live interface may be newer`);
+  }
+  const lost = lostPageClasses({ liveCss: live.stylesheet, nextCss: next.stylesheet, pages: await readEntryPages() });
+  if (lost.length) {
+    throw new Error(`published pages use ${lost.length} class(es) the new stylesheet lost: ${lost.slice(0, 10).join(' ')}. Use the full deploy`);
+  }
+  store.write(recordKey(buildId), JSON.stringify({ releaseId: buildId, sourceSha, leaves: stableLeafImports(sources, buildId) }));
+
+  await swapUi({
+    store, releaseId: buildId, next, savePrevious: true, now: Date.now, sleep, log: logLine,
+    check: (found) => {
+      if (found.bootstrap !== live.bootstrap || found.stylesheet !== live.stylesheet) {
+        throw new Error('the live interface changed during the checks: run the workflow again');
+      }
+    },
+  });
+  reportSwap([
+    `## UI release ${buildId} is live`, '',
+    `- Replaced release: \`${current.releaseId}\``,
+    `- Rollback: \`${rollbackCommandLine(buildId)}\``,
+  ]);
+  await refreshEdge(next);
+}
+
+async function rollbackCommand() {
+  const store = requireSwapContext();
+  const releaseId = requireEnv('ROLLBACK_RELEASE');
+  if (!BUILD_ID_RX.test(releaseId)) throw new Error('ROLLBACK_RELEASE is not a release id');
+  const keys = previousKeys(releaseId);
+  const next = { bootstrap: store.read(keys.bootstrap), stylesheet: store.read(keys.stylesheet) };
+  const target = parseBootstrap(next.bootstrap);
+  if (!target || !next.stylesheet) throw new Error(`no rollback copy for release ${releaseId}`);
+  if (!store.read(`assets/releases/${target.releaseId}/index-entry.js`)) {
+    throw new Error(`release ${target.releaseId} is no longer in the bucket`);
+  }
+  await swapUi({
+    store, releaseId, next, windowWaitMs: 30 * 60_000, now: Date.now, sleep, log: logLine,
+    check: (found) => {
+      const live = parseBootstrap(found.bootstrap)?.releaseId;
+      if (live !== releaseId) throw new Error(`the live release is ${live}, not ${releaseId}: there is nothing to roll back`);
+    },
+  });
+  reportSwap([
+    `## UI release ${releaseId} rolled back to ${target.releaseId}`, '',
+    '- The next full deploy publishes main again: revert the faulty commit before it runs.',
+  ]);
+  await refreshEdge(next);
+}
+
+/** Never fails: whatever goes wrong here, the deploy publishes its own complete pair. */
+async function guardDeployCommand() {
+  let result;
+  try {
+    const assetsDir = process.argv[3];
+    if (!assetsDir) throw new Error('usage: guard-deploy <assets dir>');
+    result = await guardDeployStage({
+      store: bucketStore(exportRcloneEnv()), assetsDir, fallbackSha: process.env.EXPECTED_SOURCE_SHA,
+      isAncestor: ancestryProbe(), now: Date.now, sleep, log: logLine,
+    });
+  } catch (error) {
+    console.log(`::warning title=Fast UI check failed::${LOG} publishing this deploy's interface: ${error.message}`);
+    return;
+  }
+  if (result.action === 'hold') {
+    console.log(`::warning title=Fast UI release kept live::${LOG} bootstrap and index.css stay as they are: ${result.reason}`);
+  } else {
+    logLine(`the deploy publishes its own bootstrap and index.css: ${result.reason}`);
+  }
 }
 
 function writeSummary({ buildId, plan, verification, failures }) {
   const started = Number(process.env.UI_RELEASE_STARTED_AT);
   const seconds = started > 0 ? Math.round(Date.now() / 1000 - started) : null;
   const text = [
-    `## UI release ${buildId}: ${failures.length ? 'FAILED' : 'uploaded, not active'}`,
+    `## UI release ${buildId}: ${failures.length ? 'FAILED' : 'uploaded'}`,
     '',
     `- Release id: \`${buildId}\``,
     `- Duration: ${seconds === null ? 'unknown' : `${Math.floor(seconds / 60)} min ${seconds % 60} s`}`,
     `- URL: ${new URL(`releases/${buildId}/index-entry.js`, CDN_ASSETS_BASE).href}`,
     `- Files: ${plan ? `${plan.sources.size} in the release, ${plan.hashed.length} content-addressed` : 'none planned'}`,
     `- Checked: ${verification ? `${verification.checkedUrls} URL(s) over HTTP, ${verification.checkedBodies} article bodies in the bucket` : 'not reached'}`,
-    '- Visitors keep the current release: the bootstrap was not written.',
+    '- Visitors keep the current release: this step does not write the bootstrap.',
     ...(failures.length ? ['', '### Failures', '', ...failures.slice(0, 30).map((line) => `- ${line}`)] : []),
     '',
   ].join('\n');
@@ -360,6 +584,9 @@ const COMMANDS = {
   'overlay-sources': overlaySourcesCommand,
   'queue-release': queueReleaseCommand,
   publish: publishCommand,
+  activate: activateCommand,
+  rollback: rollbackCommand,
+  'guard-deploy': guardDeployCommand,
 };
 
 if (isInvokedDirectly(import.meta.url)) {

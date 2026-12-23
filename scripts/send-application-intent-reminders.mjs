@@ -19,6 +19,7 @@ import { createHmac } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
 import { isCrossChannelStop } from '../services/emailSuppression.mjs';
+import { signAutologinHrefs } from '../services/newsletterUrls.mjs';
 import { SLUG_TABLES } from '../services/routeSlugs.data.ts';
 import { localePathPrefix } from './lib/articleContent.mjs';
 import { verifiedEmailForUid } from './lib/verifiedAccountEmail.mjs';
@@ -346,18 +347,20 @@ async function getFirestoreAdmin() {
   return _db;
 }
 
-async function sendReminder({ db, uid, email, locale, entries, recommendations, campaignId }) {
+async function sendReminder({ db, uid, email, locale, entries, recommendations, campaignId, autologin = true }) {
   const manageUrl = profileUrl(locale);
   const unsubUrl = makeUnsubscribeUrl(uid, email, locale);
   const strings = getApplicationIntentReminderStrings(locale);
-  const html = buildApplicationIntentReminderEmailHtml({
+  // Job cards, «manage» button and concierge banner: signed and attributed. The
+  // unsubscribe link is outside the perimeter and stays as built.
+  const html = signAutologinHrefs(buildApplicationIntentReminderEmailHtml({
     locale,
     applicationIntentEntries: entries,
     recommendations,
     manageUrl,
     unsubUrl,
     email,
-  });
+  }), email, { autologin, utmSource: 'application_intent_reminder', utmCampaign: campaignId });
   const text = buildApplicationIntentReminderEmailText({ html });
   const subject = strings.subject(entries.length);
   if (DRY_RUN) {
@@ -646,6 +649,7 @@ export async function main() {
       entries: selectedEntries,
       recommendations,
       campaignId,
+      autologin: subscriberData?.autologin_enabled !== false,
     });
     if (result.sent) sentCount++;
     else skip('provider_not_accepted');

@@ -116,7 +116,7 @@
       "slugByLocale": {
         "it": "linea-operativa-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "operational-line-80-100-privatklinik-siloah-muri-bei-bern",
-        "de": "op-leitung-80-100-klinik-siloah",
+        "de": "op-leitung-80-100-privatklinik-siloah-muri-bei-bern",
         "fr": "ligne-operationnelle-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -162,24 +162,23 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "op-leitung-80-100-klinik-siloah",
-        "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "op-leitung-80-100-klinik-siloah"
+        ],
         "it": [
           "op-leitung-80-100-klinik-siloah"
         ],
         "en": [
           "op-leitung-80-100-klinik-siloah"
         ],
-        "de": [
-          "op-leitung-80-100-privatklinik-siloah-muri-bei-bern"
-        ],
         "fr": [
           "op-leitung-80-100-klinik-siloah"
         ]
       },
+      "previousSlugs": [
+        "op-leitung-80-100-klinik-siloah"
+      ],
       "firstSeenAt": "2026-12-07T21:30:56.380Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -204,7 +203,7 @@
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-sss-sup-con-funzione-di-formatore-trice-professionale-80-100-privatklinik-siloah-muri-bei-bern",
         "en": "dipl-nursing-professional-hf-fh-with-vocational-trainer-function-80-100-privatklinik-siloah-muri-bei-bern",
-        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
+        "de": "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
         "fr": "dipl-infirmiere-professionnelle-hf-fh-avec-fonction-de-formateur-professionnel-80-100-privatklinik-siloah-muri-bei-bern"
       },
       "company": "Privatklinik Siloah",
@@ -250,11 +249,10 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
-        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
@@ -263,14 +261,15 @@
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
         ],
-        "de": [
-          "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
-        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern",
           "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-klinik-siloah",
+        "dipl-pflegefachperson-hf-fh-mit-berufsbildnerfunktion-80-100-privatklinik-siloah-muri-bei-bern"
+      ],
       "firstSeenAt": "2026-09-30T21:17:08.487Z",
       "salaryMin": 85000,
       "salaryMax": 119000,

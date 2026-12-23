@@ -17,7 +17,7 @@ import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs'
  * aggregation on top). Read-only, no side effects.
  */
 
-import { loadJobsJson } from './shared/loadJobsJson';
+import { loadJobsJson, releaseJobsJson } from './shared/loadJobsJson';
 import { reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { classifyHealthcareRole, type HealthcareRole } from './healthFacilitiesMatch';
@@ -249,6 +249,10 @@ export function aggregateHealthFacilityJobs(
   for (const facility of HEALTH_FACILITIES) {
     out.set(facility.slug, buildSnapshot(facility, jobsByKey, now));
   }
+  // The snapshots keep only the facilities' own jobs. The next reader is
+  // legacy-redirects, over half an hour and many plugins later: holding the
+  // whole corpus until then cost 0.8 GB of heap (run 51275876283).
+  releaseJobsJson(rootDir);
 
   _cache = out;
   _cacheRootDir = rootDir;

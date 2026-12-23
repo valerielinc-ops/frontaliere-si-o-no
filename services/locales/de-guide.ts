@@ -454,7 +454,7 @@ const deGuide: Record<string, string> = {
  'guide.livingIT.subtitle': 'Das Grenzgängerleben: Was es bedeutet, in Italien zu wohnen',
  'guide.livingIT.documentsTitle': 'Einzureichende Dokumente',
  'guide.livingIT.doc1Title': 'Bewilligung G',
- 'guide.livingIT.doc1': 'Von der CH-Gemeinde innerhalb von 8 Tagen nach Einstellung ausgestellt',
+ 'guide.livingIT.doc1': 'Vom Kanton ausgestellt; der Arbeitgeber beantragt ihn',
  'guide.livingIT.doc2Title': 'Wohnsitzbescheinigung',
  'guide.livingIT.doc2': 'Auszug aus der italienischen Gemeinde',
  'guide.livingIT.doc3Title': 'Arbeitsvertrag',

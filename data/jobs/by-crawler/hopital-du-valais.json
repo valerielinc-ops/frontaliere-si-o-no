@@ -3883,12 +3883,12 @@
     },
     {
       "id": "hopital-du-valais-954dcba8839c",
-      "slug": "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais",
+      "slug": "100-infermiera-per-il-suo-servizio-di-psichiatria-ospedaliera-per-adulti-hopital-du-valais-monthey",
       "slugByLocale": {
         "fr": "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais",
-        "it": "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais",
-        "en": "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais",
-        "de": "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais"
+        "it": "100-infermiera-per-il-suo-servizio-di-psichiatria-ospedaliera-per-adulti-hopital-du-valais-monthey",
+        "en": "100-nurse-for-her-adult-hospital-psychiatry-service-hopital-du-valais-monthey",
+        "de": "100-krankenschwester-fur-ihren-erwachsenen-krankenhauspsychiatriedienst-hopital-du-valais-monthey"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3953,16 +3953,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:06:44.484Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T10:06:44.484Z"
+      "firstSeenAt": "2026-12-23T10:06:44.484Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais"
+        ],
+        "en": [
+          "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais"
+        ],
+        "de": [
+          "infirmier-ere-a-100-pour-son-service-de-psychiatrie-hospitaliere-adulte-hopital-du-valais"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-6c640306a379",
-      "slug": "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig",
+      "slug": "ricercatore-associato-in-ricerca-infermieristica-e-analisi-dei-dati-10-hopital-du-valais-brig",
       "slugByLocale": {
         "de": "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais",
-        "it": "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig",
-        "en": "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais"
+        "it": "ricercatore-associato-in-ricerca-infermieristica-e-analisi-dei-dati-10-hopital-du-valais-brig",
+        "en": "research-associate-in-nursing-research-and-data-analysis-10-hopital-du-valais-brig",
+        "fr": "chercheur-associe-en-recherche-infirmiere-et-analyse-de-donnees-10-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -4007,14 +4018,26 @@
         "famille": "Soins",
         "site": "BRIG"
       },
-      "needsRetranslation": true,
       "experienceLevel": "junior",
       "previousSlugsByLocale": {
         "it": [
+          "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais",
+          "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig"
+        ],
+        "en": [
+          "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig",
           "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais"
+        ],
+        "fr": [
+          "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig",
+          "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais"
+        ],
+        "de": [
+          "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig"
         ]
       },
       "previousSlugs": [
+        "wissenschaftliche-r-collaboratore-trice-pflegeforschung-e-datenanalyse-10-hopital-du-valais-brig",
         "wissenschaftliche-r-mitarbeiter-in-pflegeforschung-und-datenanalyse-10-hopital-du-valais"
       ],
       "salaryMin": 8700,
@@ -4040,12 +4063,12 @@
     },
     {
       "id": "hopital-du-valais-2434ed1515cc",
-      "slug": "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du",
+      "slug": "parametro-del-sistema-informativo-clinico-agenda-istituzionale-del-60-80-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du",
-        "it": "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du",
-        "en": "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du",
-        "de": "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du"
+        "it": "parametro-del-sistema-informativo-clinico-agenda-istituzionale-del-60-80-hopital-du-valais-sion",
+        "en": "clinical-information-system-parameter-60-80-institutional-agenda-hopital-du-valais-sion",
+        "de": "parameter-klinisches-informationssystem-60-80-institutionelle-agenda-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -4110,7 +4133,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:06:43.986Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T10:06:43.986Z"
+      "firstSeenAt": "2026-12-23T10:06:43.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du"
+        ],
+        "en": [
+          "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du"
+        ],
+        "de": [
+          "parametreur-du-systeme-d-information-clinique-agenda-institutionnel-a-60-a-80-hopital-du"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-a4a3199ebc31",

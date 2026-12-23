@@ -155,9 +155,9 @@
     },
     {
       "id": "imerys-8bece5eaa342",
-      "slug": "capo-reparto-imerys-ch",
+      "slug": "capo-reparto-imerys-bodio",
       "slugByLocale": {
-        "it": "capo-reparto-imerys-ch",
+        "it": "capo-reparto-imerys-bodio",
         "en": "chapter-imerys-bodio",
         "de": "kapitel-imerys-bodio",
         "fr": "chapitre-imerys-bodio"
@@ -205,19 +205,23 @@
       "requirementsByLocale": {},
       "jobReqId": "REQ - 12213",
       "previousSlugs": [
+        "capo-reparto-imerys-ch",
         "capo-reparto-imerys-bodio"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "capo-reparto-imerys-bodio"
+          "capo-reparto-imerys-ch"
         ],
         "en": [
+          "capo-reparto-imerys-ch",
           "capo-reparto-imerys-bodio"
         ],
         "de": [
+          "capo-reparto-imerys-ch",
           "capo-reparto-imerys-bodio"
         ],
         "fr": [
+          "capo-reparto-imerys-ch",
           "capo-reparto-imerys-bodio"
         ]
       },
@@ -331,7 +335,7 @@
       "slug": "assistente-alla-gestione-imerys-bironico",
       "slugByLocale": {
         "it": "assistente-alla-gestione-imerys-bironico",
-        "en": "management-assistant-imerys-ch",
+        "en": "management-assistant-imerys-bironico",
         "de": "management-assistent-imerys-bironico",
         "fr": "assistant-de-direction-imerys-bironico"
       },
@@ -378,15 +382,14 @@
       "requirementsByLocale": {},
       "jobReqId": "REQ - 12292",
       "previousSlugs": [
-        "management-assistant-imerys-ch",
-        "management-assistant-imerys-bironico"
+        "management-assistant-imerys-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "management-assistant-imerys-ch"
         ],
         "en": [
-          "management-assistant-imerys-bironico"
+          "management-assistant-imerys-ch"
         ],
         "de": [
           "management-assistant-imerys-ch"

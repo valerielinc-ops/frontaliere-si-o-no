@@ -9,6 +9,10 @@
  * truncated or oversized archive while the expensive full gate is still
  * pending. Keep this gate independent from assemble-jobs-dataset.mjs so it is
  * cheap enough to run after every bounded batch.
+ *
+ * Exit codes: 0 valid, INVALID_SLICES_EXIT_CODE the slices break the contract.
+ * Anything else means the validator itself did not finish (Node exits 1 on an
+ * uncaught error, a missing module included) and says nothing about the slices.
  */
 
 import fs from 'node:fs';
@@ -20,6 +24,7 @@ import { parseExpiredSliceFileName } from '../lib/expired-slice-names.mjs';
 import { EXPIRED_SLICE_SIZE_LIMIT_BYTES } from '../lib/related-search-output-limit.mjs';
 import { hasPublishedRouteIdentity } from '../lib/job-identity.mjs';
 
+const INVALID_SLICES_EXIT_CODE = 3;
 const ROOT = process.cwd();
 const ACTIVE_DIR = path.join(ROOT, 'data', 'jobs', 'by-crawler');
 const EXPIRED_DIR = path.join(ROOT, 'data', 'jobs', 'expired', 'by-crawler');
@@ -55,6 +60,8 @@ function readFile(filePath, label) {
   try {
     return readJsonFile(filePath);
   } catch (error) {
+    // A failed system call (EIO, EMFILE, ENOMEM) is not a broken slice.
+    if (error?.syscall) throw error;
     fail(`${label}: unreadable JSON (${error.message})`);
     return UNREADABLE;
   }
@@ -172,7 +179,7 @@ if (failures.length > 0) {
       failures.slice(0, 20).map((failure) => `  - ${failure}`).join('\n') +
       (failures.length > 20 ? `\n  … ${failures.length - 20} more` : ''),
   );
-  process.exit(1);
+  process.exit(INVALID_SLICES_EXIT_CODE);
 }
 
 console.log(

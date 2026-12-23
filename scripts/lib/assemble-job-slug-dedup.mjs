@@ -1,15 +1,11 @@
 import { buildStableJobIdentity } from './job-identity.mjs';
 import { carryForwardMarks } from './job-mark-persistence.mjs';
-import { deduplicateJobsBySlug, deterministicDisambiguatedSlugs } from './job-slug-dedup.mjs';
+import { MINTED_SUFFIX_TAIL, deduplicateJobsBySlug, deterministicDisambiguatedSlugs } from './job-slug-dedup.mjs';
 import { jobDetailPathsFor, loadServedSlugLedger, slugWasServed } from './published-slug-stability.mjs';
 
 function text(value) {
   return String(value ?? '').trim();
 }
-
-// The tail `disambiguateActiveSlug` appends: 10 hex digits of a sha256. Requiring
-// a digit and a letter keeps a plain 10-digit number (a vendor id) or a word out.
-const MINTED_SUFFIX_TAIL = /-(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{10}$/;
 
 /**
  * The suffixed Italian slug `job` has already served, or null.

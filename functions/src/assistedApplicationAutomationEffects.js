@@ -145,7 +145,7 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
   // The profile is not a full match: said in the review e-mail too, worded as the page words it
   // (no list without gaps, no answers without questions).
   const fit = effect.kind === 'candidate_review' ? fitNoticeWording(fitNoticeOf(draft), { questions: candidateQuestions.length > 0 }) : null;
-  const build = (order) => {
+  const build = (order, { autologin = null } = {}) => {
     const locale = resolveOrderLocale(order);
     const common = {
       job: draft.job?.title || order.jobTitle,
@@ -179,6 +179,7 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
       name: order.applicantName,
       jobUrl: order.jobUrl,
       orderPageUrl: order.orderPageUrl,
+      autologin,
       reviewUrl,
       deadlineAt: flow.deadlineAt,
       held: Boolean(effect.held),

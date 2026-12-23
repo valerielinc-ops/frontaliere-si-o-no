@@ -791,6 +791,107 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     expect(reused.pagesDeferred).toBeLessThanOrEqual(reused.pagesWithHreflang - settled);
   });
 
+  /**
+   * The two halves of a non-IT locale: the build leg reads its tree and packs
+   * it, then another run unpacks the same tree and finalizes it. `change` runs
+   * on the unpacked tree, i.e. after everything the build could check.
+   */
+  async function publishAfterBuild(leg: string, change: (dist: string, sidecar: string) => void = () => {}, prepassRunId = 'build') {
+    const source = path.join(tmp, 'source');
+    emitEquivalenceCorpus(source);
+    const foreignDir = path.join(tmp, 'foreign');
+    await runHreflangIndexManifest({ distDir: source, manifestDir: foreignDir, runId: 'build', dryRun: true, manifestOnly: true, log: quiet });
+    fs.rmSync(path.join(foreignDir, `${leg}.json`));
+
+    const built = path.join(tmp, 'built');
+    splitByLocale(source, built, leg);
+    const sidecar = path.join(tmp, 'sidecar');
+    const cache = path.join(sidecar, `${leg}.pages.jsonl`);
+    await runHreflangIndexManifest({
+      distDir: built, manifestDir: sidecar, ownedLocales: [leg], runId: 'build', dryRun: true, manifestOnly: true, prepassCachePath: cache, log: quiet,
+    });
+    change(built, sidecar);
+
+    const finalize = async (name: string, reuse: object) => {
+      const distDir = path.join(tmp, name);
+      const manifestDir = path.join(tmp, `m-${name}`);
+      fs.cpSync(built, distDir, { recursive: true });
+      fs.cpSync(foreignDir, manifestDir, { recursive: true });
+      if (Object.keys(reuse).length > 0) fs.copyFileSync(path.join(sidecar, `${leg}.json`), path.join(manifestDir, `${leg}.json`));
+      const warnings: string[] = [];
+      const summary = await runHreflangIndexManifest({
+        distDir, manifestDir, ownedLocales: [leg], runId: 'publish', requireForeignManifests: true, ...reuse,
+        log: (line: string) => { if (line.startsWith('::warning')) warnings.push(line); },
+      });
+      return { summary, warnings, files: snapshot(distDir), manifest: manifestBody(path.join(manifestDir, `${leg}.json`)) };
+    };
+    const scanned = await finalize('scanned', {});
+    const reused = await finalize('reused', { reusePrepassCachePath: cache, prepassRunId });
+    return { scanned, reused };
+  }
+
+  type Published = Awaited<ReturnType<typeof publishAfterBuild>>;
+  const expectSameOutput = ({ scanned, reused }: Published) => {
+    expect(scanned.summary.prepassCache).toBe('unused');
+    expect(scanned.summary.filesRewritten).toBeGreaterThan(0);
+    expect(reused.files).toEqual(scanned.files);
+    expect(reused.manifest).toBe(scanned.manifest);
+    for (const key of ['blocksByDecision', 'unknownMembers', 'pagesScanned', 'pagesByReason', 'pagesWithHreflang', 'manifestCounts', 'filesRewritten'] as const) {
+      expect(reused.summary[key], key).toEqual(scanned.summary[key]);
+    }
+  };
+
+  it.each(['en', 'de', 'fr', 'it'])('publish leg %s publishes the same bytes with the build pre-pass as with a scan', async (leg) => {
+    const result = await publishAfterBuild(leg);
+    expect(result.reused.summary.prepassCache).toBe('reused');
+    expect(result.reused.warnings).toEqual([]);
+    expect(result.reused.summary.phaseMs).not.toHaveProperty('walk');
+    expectSameOutput(result);
+  });
+
+  const editPage = (rel: string, edit: (html: string) => string) => (dist: string) => {
+    const file = path.join(dist, rel);
+    const html = fs.readFileSync(file, 'utf-8');
+    expect(edit(html)).not.toBe(html);
+    fs.writeFileSync(file, edit(html));
+  };
+  const OK_DE = path.join('de', 'ok-de', 'index.html');
+  it.each([
+    ['became noindex', editPage(OK_DE, (html) => html.replace('</head>', '<meta name="robots" content="noindex"></head>'))],
+    ['lost its hreflang block', editPage(OK_DE, (html) => html.replace(/<link rel="alternate"[^>]*>/g, ''))],
+    ['points to another cluster', editPage(OK_DE, (html) => html.replaceAll('/ok-en', '/nox-en'))],
+    ['changed canonical', editPage(OK_DE, (html) => html.replace(/(<link rel="canonical" href=")[^"]*/, '$1https://frontaliereticino.ch/de/x/'))],
+    ['was removed', (dist: string) => fs.rmSync(path.join(dist, OK_DE))],
+    ['was noindex and no longer is', editPage(path.join('de', 'bulk-0-de', 'index.html'), (html) => html.replace(/noindex/g, 'index'))],
+  ])('a listed page that %s after the pre-pass makes the publish leg scan again', async (_name, change) => {
+    const result = await publishAfterBuild('de', change);
+    expect(result.reused.summary.prepassCache).toBe('fallback');
+    expect(result.reused.warnings.join()).toContain('hreflang prepass cache is stale');
+    expectSameOutput(result);
+  });
+
+  it.each([
+    ['a cache of another run', () => {}, 'another-run'],
+    ['a manifest of another attempt of the same run', (_dist: string, sidecar: string) => {
+      const file = path.join(sidecar, 'de.json');
+      const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
+      data.entries[Object.keys(data.entries)[0]] = 'feedfeedfeedfeed';
+      fs.writeFileSync(file, JSON.stringify(data));
+    }, 'build'],
+    ['a truncated page list', (_dist: string, sidecar: string) => {
+      const file = path.join(sidecar, 'de.pages.jsonl');
+      fs.writeFileSync(file, fs.readFileSync(file, 'utf-8').split('\n').slice(0, -2).join('\n'));
+    }, 'build'],
+    ['a page list that is not JSON', (_dist: string, sidecar: string) => {
+      fs.appendFileSync(path.join(sidecar, 'de.pages.jsonl'), '{"file":');
+    }, 'build'],
+  ])('%s is refused and the publish leg scans', async (_name, change, runId) => {
+    const result = await publishAfterBuild('de', change, runId);
+    expect(result.reused.summary.prepassCache).toBe('fallback');
+    expect(result.reused.warnings.join()).toContain('hreflang prepass cache unavailable');
+    expectSameOutput(result);
+  });
+
   it('falls back to a full scan when the cache carries an unknown strip reason', async () => {
     const dist = path.join(tmp, 'dist');
     emitEquivalenceCorpus(dist);

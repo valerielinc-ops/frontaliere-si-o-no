@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "gim-architekten-1000e4391ccd",
-      "slug": "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
+      "slug": "responsabile-lavori-progetto-80-100-gim-architekten-ag-bern",
       "slugByLocale": {
         "de": "bau-projektleiter-in-80-100-gim-architekten-bern",
-        "it": "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
-        "en": "bau-projektleiter-in-80-100-gim-architekten-bern",
-        "fr": "bau-projektleiter-in-80-100-gim-architekten-bern"
+        "it": "responsabile-lavori-progetto-80-100-gim-architekten-ag-bern",
+        "en": "construction-project-manager-80-100-gim-architekten-ag-bern-159770",
+        "fr": "chef-de-projet-construction-en-80-100-gim-architekten-ag-bern"
       },
       "company": "GIM Architekten AG",
       "companyKey": "gim-architekten",
@@ -57,10 +57,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "bau-projektleiter-in-80-100-gim-architekten-bern",
+          "bau-projektleiter-in-80-100-gim-architekten-ag-bern"
+        ],
+        "en": [
+          "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
           "bau-projektleiter-in-80-100-gim-architekten-bern"
+        ],
+        "fr": [
+          "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
+          "bau-projektleiter-in-80-100-gim-architekten-bern"
+        ],
+        "de": [
+          "bau-projektleiter-in-80-100-gim-architekten-ag-bern"
         ]
       },
       "previousSlugs": [
+        "bau-projektleiter-in-80-100-gim-architekten-ag-bern",
         "bau-projektleiter-in-80-100-gim-architekten-bern"
       ],
       "salaryMin": 105500,

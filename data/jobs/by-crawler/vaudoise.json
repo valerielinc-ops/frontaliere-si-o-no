@@ -2763,10 +2763,10 @@
       "id": "vaudoise-aa6ac5b66815",
       "slug": "consigliere-consigliere-brokers-m-f-x-100-vaudoise-assurances-lausanne",
       "slugByLocale": {
+        "fr": "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch",
         "it": "consigliere-consigliere-brokers-m-f-x-100-vaudoise-assurances-lausanne",
         "en": "counsellor-counsellor-brokers-m-f-x-100-vaudoise-assurances-lausanne",
-        "de": "berater-berater-broker-m-w-x-100-vaudoise-assurances-lausanne",
-        "fr": "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        "de": "berater-berater-broker-m-w-x-100-vaudoise-assurances-lausanne"
       },
       "company": "Vaudoise Assurances",
       "companyKey": "vaudoise",
@@ -2808,21 +2808,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobCategory": "Vendita, commercio e servizio alla clientela",
-      "firstSeenAt": "2026-12-22T21:39:44.114Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ],
-        "en": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ],
-        "de": [
-          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-        ]
-      },
-      "previousSlugs": [
-        "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
-      ],
       "salaryMin": 104500,
       "salaryMax": 183500,
       "salarySource": "estimated",
@@ -2841,7 +2826,22 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:28:48.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:39:44.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ],
+        "en": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ],
+        "de": [
+          "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+        ]
+      },
+      "previousSlugs": [
+        "conseiller-conseillere-courtiers-h-f-x-100-vaudoise-ch"
+      ]
     },
     {
       "id": "vaudoise-eb27d4796bf5",

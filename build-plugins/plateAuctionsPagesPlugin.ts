@@ -22,6 +22,17 @@ import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.
 import { buildPlateAuctionPath, allPlateAuctionCantonCodes, PLATE_AUCTION_INDEX_PAGE_SIZE } from '../services/plateAuctions/paths';
 import { paginationRobots } from './shared/paginationIndexPolicy';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from './shared/plateAuctionNoindexTargetMarker.mjs';
+import {
+  PLATE_HUB_HEADING,
+  plateCantonRows,
+  plateCantonHeading,
+  plateCantonDescription,
+  plateCantonPagedTitle,
+  plateCantonTitle,
+  platePriceSummary,
+  TICINO_PLATE_COPY,
+} from '../services/plateAuctions/cantonPage';
+import { isPublishedPlateSource, plateSourceStates, publishedSourceRows } from '../services/plateAuctions/sourceStatus';
 import { readPlateAuctionArchive, publicArchivedPlateAuction } from '../scripts/lib/plate-auction-archive.mjs';
 import { isRecoveredPlateObservation, recoveredPlateObservationNotice, PLATE_AUCTION_DETAIL_SEED_ID } from '../scripts/lib/plateAuctionSections.mjs';
 import { validatePlateAuctionSourcesRegistry } from '../services/plateAuctions/types';
@@ -48,10 +59,10 @@ const CANTON_NAMES: Record<string, Record<PlateLocale, string>> = {
   AG: { it: 'Argovia', en: 'Aargau', de: 'Aargau', fr: 'Argovie' }, AI: { it: 'Appenzello Interno', en: 'Appenzell Innerrhoden', de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures' }, AR: { it: 'Appenzello Esterno', en: 'Appenzell Ausserrhoden', de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures' }, BE: { it: 'Berna', en: 'Bern', de: 'Bern', fr: 'Berne' }, BL: { it: 'Basilea Campagna', en: 'Basel-Landschaft', de: 'Basel-Landschaft', fr: 'Bâle-Campagne' }, BS: { it: 'Basilea Città', en: 'Basel-Stadt', de: 'Basel-Stadt', fr: 'Bâle-Ville' }, FR: { it: 'Friburgo', en: 'Fribourg', de: 'Freiburg', fr: 'Fribourg' }, GE: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' }, GL: { it: 'Glarona', en: 'Glarus', de: 'Glarus', fr: 'Glaris' }, GR: { it: 'Grigioni', en: 'Graubünden', de: 'Graubünden', fr: 'Grisons' }, JU: { it: 'Giura', en: 'Jura', de: 'Jura', fr: 'Jura' }, LU: { it: 'Lucerna', en: 'Lucerne', de: 'Luzern', fr: 'Lucerne' }, NE: { it: 'Neuchâtel', en: 'Neuchâtel', de: 'Neuenburg', fr: 'Neuchâtel' }, NW: { it: 'Nidvaldo', en: 'Nidwalden', de: 'Nidwalden', fr: 'Nidwald' }, OW: { it: 'Obvaldo', en: 'Obwalden', de: 'Obwalden', fr: 'Obwald' }, SG: { it: 'San Gallo', en: 'St. Gallen', de: 'St. Gallen', fr: 'Saint-Gall' }, SH: { it: 'Sciaffusa', en: 'Schaffhausen', de: 'Schaffhausen', fr: 'Schaffhouse' }, SO: { it: 'Soletta', en: 'Solothurn', de: 'Solothurn', fr: 'Soleure' }, SZ: { it: 'Svitto', en: 'Schwyz', de: 'Schwyz', fr: 'Schwytz' }, TG: { it: 'Turgovia', en: 'Thurgau', de: 'Thurgau', fr: 'Thurgovie' }, TI: { it: 'Ticino', en: 'Ticino', de: 'Tessin', fr: 'Tessin' }, UR: { it: 'Uri', en: 'Uri', de: 'Uri', fr: 'Uri' }, VD: { it: 'Vaud', en: 'Vaud', de: 'Waadt', fr: 'Vaud' }, VS: { it: 'Vallese', en: 'Valais', de: 'Wallis', fr: 'Valais' }, ZG: { it: 'Zugo', en: 'Zug', de: 'Zug', fr: 'Zoug' }, ZH: { it: 'Zurigo', en: 'Zurich', de: 'Zürich', fr: 'Zurich' },
 };
 const COPY: Record<PlateLocale, { title: string; shortTitle: string; directoryTitle: (canton: string) => string; intro: string; context: string; sources: string; current: string; rankings: string; allListings: string; page: string; noData: string; notDiscovered: string; method: string; detail: string; coverage: string; coverageInProgress: string; coverageIntro: string; coverageInProgressIntro: string; status: string; lastUpdated: string; official: string; registryUpdated: string; coverageUnavailable: string }> = {
-  it: { title: 'Aste targhe svizzere', shortTitle: 'Aste targhe', directoryTitle: (canton) => `Catalogo targhe svizzere: ${canton}`, intro: 'Aste pubbliche di targhe svizzere: prezzi correnti, scadenze e risultati finali verificati.', context: 'Questa pagina raccoglie i cataloghi cantonali esposti pubblicamente. Un prezzo corrente indica l’ultima offerta visibile, non una vendita conclusa. I risultati finali entrano nello storico soltanto quando una fonte ufficiale li rende verificabili. I nomi degli offerenti non vengono raccolti né pubblicati.', sources: 'Fonti cantonali', current: 'Aste in corso', rankings: 'Classifiche', allListings: 'Altre aste pubblicate', page: 'Pagina', noData: 'Nessuna riga pubblica disponibile in questo momento.', notDiscovered: 'La fonte d’asta pubblica di questo cantone non è ancora stata verificata: la pagina resta visibile per documentare la copertura, senza inventare valori.', method: 'Metodo e limiti dei dati', detail: 'Dettaglio', coverage: 'Copertura per cantone', coverageInProgress: 'Copertura in corso', coverageIntro: 'Il registro mostra, cantone per cantone, quale fonte ufficiale è stata verificata e quale stato ha il connettore. Le aste vengono mostrate solo per le fonti con stato attivo.', coverageInProgressIntro: 'Nessun cantone ha ancora una fonte con stato attivo. Mostriamo quindi soltanto lo stato di verifica e i link ufficiali: non pubblichiamo prezzi, offerte o nuove aste non verificati.', status: 'Stato', lastUpdated: 'Ultimo aggiornamento', official: 'Sito ufficiale', registryUpdated: 'Registro aggiornato', coverageUnavailable: 'Il registro delle fonti cantonali non è disponibile: la copertura resta esplicitamente non verificata e i dati d’asta non vengono mostrati.', },
-  en: { title: 'Swiss plate auctions', shortTitle: 'Swiss plate auctions', directoryTitle: (canton) => `Swiss plate catalogue: ${canton}`, intro: 'Public Swiss plate auctions: current prices, closing times and verified final results.', context: 'This page collects cantonal catalogues that are publicly exposed. A current price is the latest visible bid, not a completed sale. Final results enter the history only when an official source makes them verifiable. Bidder names are not collected or published.', sources: 'Cantonal sources', current: 'Live auctions', rankings: 'Rankings', allListings: 'More published auctions', page: 'Page', noData: 'No public row is available right now.', notDiscovered: 'The public auction source for this canton has not been verified yet. We keep the coverage page visible without inventing values.', method: 'Data method and limits', detail: 'Details', coverage: 'Coverage by canton', coverageInProgress: 'Coverage in progress', coverageIntro: 'The registry shows which official source is verified for each canton and the current connector status. Auction rows are shown only for sources marked active.', coverageInProgressIntro: 'No canton has an active source yet. We therefore show only verification status and official links, without publishing unverified prices, bids or new auctions.', status: 'Status', lastUpdated: 'Last updated', official: 'Official website', registryUpdated: 'Registry updated', coverageUnavailable: 'The cantonal source registry is unavailable: coverage remains explicitly unverified and auction data is hidden.', },
-  de: { title: 'Schweizer Kontrollschildauktionen', shortTitle: 'Kontrollschildauktionen', directoryTitle: (canton) => `Schweizer Kontrollschildkatalog: ${canton}`, intro: 'Öffentliche Schweizer Kontrollschildauktionen: aktuelle Preise und verifizierte Ergebnisse.', context: 'Diese Seite sammelt öffentlich zugängliche kantonale Kataloge. Ein aktueller Preis ist das letzte sichtbare Gebot und kein abgeschlossener Verkauf. Ergebnisse werden erst in die Historie übernommen, wenn eine offizielle Quelle sie überprüfbar macht. Bieternamen werden weder gesammelt noch veröffentlicht.', sources: 'Kantonale Quellen', current: 'Laufende Auktionen', rankings: 'Ranglisten', allListings: 'Weitere veröffentlichte Auktionen', page: 'Seite', noData: 'Zurzeit ist keine öffentliche Zeile verfügbar.', notDiscovered: 'Die öffentliche Auktionsquelle dieses Kantons ist noch nicht verifiziert. Die Abdeckungsseite bleibt sichtbar, ohne Werte zu erfinden.', method: 'Methode und Grenzen', detail: 'Details', coverage: 'Abdeckung nach Kanton', coverageInProgress: 'Abdeckung im Aufbau', coverageIntro: 'Das Register zeigt für jeden Kanton die geprüfte offizielle Quelle und den Status des Konnektors. Auktionen werden nur für Quellen mit aktivem Status angezeigt.', coverageInProgressIntro: 'Noch kein Kanton hat eine aktive Quelle. Deshalb zeigen wir nur Prüfstatus und offizielle Links und veröffentlichen keine ungeprüften Preise, Gebote oder neuen Auktionen.', status: 'Status', lastUpdated: 'Letzte Aktualisierung', official: 'Offizielle Website', registryUpdated: 'Register aktualisiert', coverageUnavailable: 'Das Register der kantonalen Quellen ist nicht verfügbar: Die Abdeckung bleibt ausdrücklich ungeprüft und Auktionsdaten werden ausgeblendet.', },
-  fr: { title: 'Ventes aux enchères de plaques suisses', shortTitle: 'Enchères de plaques', directoryTitle: (canton) => `Catalogue de plaques suisses : ${canton}`, intro: 'Enchères publiques de plaques suisses: prix actuels et résultats finaux vérifiés.', context: 'Cette page rassemble les catalogues cantonaux publics. Un prix actuel est la dernière offre visible, pas une vente conclue. Les résultats finaux ne sont ajoutés à l’historique que lorsqu’une source officielle les rend vérifiables. Les noms des enchérisseurs ne sont ni collectés ni publiés.', sources: 'Sources cantonales', current: 'Enchères en cours', rankings: 'Classements', allListings: 'Autres enchères publiées', page: 'Page', noData: 'Aucune ligne publique n’est disponible pour le moment.', notDiscovered: 'La source publique d’enchères de ce canton n’est pas encore vérifiée. La page de couverture reste visible sans inventer de valeurs.', method: 'Méthode et limites', detail: 'Détails', coverage: 'Couverture par canton', coverageInProgress: 'Couverture en cours', coverageIntro: 'Le registre indique, pour chaque canton, la source officielle vérifiée et le statut du connecteur. Les enchères ne sont affichées que pour les sources actives.', coverageInProgressIntro: 'Aucun canton ne dispose encore d’une source active. Nous affichons donc uniquement le statut de vérification et les liens officiels, sans publier de prix, d’offres ou de nouvelles enchères non vérifiés.', status: 'Statut', lastUpdated: 'Dernière mise à jour', official: 'Site officiel', registryUpdated: 'Registre mis à jour', coverageUnavailable: 'Le registre des sources cantonales est indisponible : la couverture reste explicitement non vérifiée et les données d’enchères sont masquées.', },
+  it: { title: 'Aste targhe svizzere', shortTitle: 'Aste targhe', directoryTitle: (canton) => `Catalogo targhe svizzere: ${canton}`, intro: 'Aste pubbliche di targhe svizzere: prezzi correnti, scadenze e risultati finali verificati.', context: 'Questa pagina raccoglie i cataloghi cantonali esposti pubblicamente. Un prezzo corrente indica l’ultima offerta visibile, non una vendita conclusa. I risultati finali entrano nello storico soltanto quando una fonte ufficiale li rende verificabili. I nomi degli offerenti non vengono raccolti né pubblicati.', sources: 'Fonti cantonali', current: 'Aste in corso', rankings: 'Classifiche', allListings: 'Altre aste pubblicate', page: 'Pagina', noData: 'Nessuna riga pubblica disponibile in questo momento.', notDiscovered: 'La fonte d’asta pubblica di questo cantone non è ancora stata verificata: la pagina resta visibile per documentare la copertura, senza inventare valori.', method: 'Metodo e limiti dei dati', detail: 'Dettaglio', coverage: 'Copertura per cantone', coverageInProgress: 'Copertura in corso', coverageIntro: 'Il registro mostra, cantone per cantone, quale fonte ufficiale è stata verificata e quale stato ha il connettore. Le aste vengono mostrate solo per le fonti attive o degradate (ultima lettura non riuscita).', coverageInProgressIntro: 'Nessun cantone ha ancora una fonte con stato attivo. Mostriamo quindi soltanto lo stato di verifica e i link ufficiali: non pubblichiamo prezzi, offerte o nuove aste non verificati.', status: 'Stato', lastUpdated: 'Ultimo aggiornamento', official: 'Sito ufficiale', registryUpdated: 'Registro aggiornato', coverageUnavailable: 'Il registro delle fonti cantonali non è disponibile: la copertura resta esplicitamente non verificata e i dati d’asta non vengono mostrati.', },
+  en: { title: 'Swiss plate auctions', shortTitle: 'Swiss plate auctions', directoryTitle: (canton) => `Swiss plate catalogue: ${canton}`, intro: 'Public Swiss plate auctions: current prices, closing times and verified final results.', context: 'This page collects cantonal catalogues that are publicly exposed. A current price is the latest visible bid, not a completed sale. Final results enter the history only when an official source makes them verifiable. Bidder names are not collected or published.', sources: 'Cantonal sources', current: 'Live auctions', rankings: 'Rankings', allListings: 'More published auctions', page: 'Page', noData: 'No public row is available right now.', notDiscovered: 'The public auction source for this canton has not been verified yet. We keep the coverage page visible without inventing values.', method: 'Data method and limits', detail: 'Details', coverage: 'Coverage by canton', coverageInProgress: 'Coverage in progress', coverageIntro: 'The registry shows which official source is verified for each canton and the current connector status. Auction rows are shown only for active or degraded sources (last reading failed).', coverageInProgressIntro: 'No canton has an active source yet. We therefore show only verification status and official links, without publishing unverified prices, bids or new auctions.', status: 'Status', lastUpdated: 'Last updated', official: 'Official website', registryUpdated: 'Registry updated', coverageUnavailable: 'The cantonal source registry is unavailable: coverage remains explicitly unverified and auction data is hidden.', },
+  de: { title: 'Schweizer Kontrollschildauktionen', shortTitle: 'Kontrollschildauktionen', directoryTitle: (canton) => `Schweizer Kontrollschildkatalog: ${canton}`, intro: 'Öffentliche Schweizer Kontrollschildauktionen: aktuelle Preise und verifizierte Ergebnisse.', context: 'Diese Seite sammelt öffentlich zugängliche kantonale Kataloge. Ein aktueller Preis ist das letzte sichtbare Gebot und kein abgeschlossener Verkauf. Ergebnisse werden erst in die Historie übernommen, wenn eine offizielle Quelle sie überprüfbar macht. Bieternamen werden weder gesammelt noch veröffentlicht.', sources: 'Kantonale Quellen', current: 'Laufende Auktionen', rankings: 'Ranglisten', allListings: 'Weitere veröffentlichte Auktionen', page: 'Seite', noData: 'Zurzeit ist keine öffentliche Zeile verfügbar.', notDiscovered: 'Die öffentliche Auktionsquelle dieses Kantons ist noch nicht verifiziert. Die Abdeckungsseite bleibt sichtbar, ohne Werte zu erfinden.', method: 'Methode und Grenzen', detail: 'Details', coverage: 'Abdeckung nach Kanton', coverageInProgress: 'Abdeckung im Aufbau', coverageIntro: 'Das Register zeigt für jeden Kanton die geprüfte offizielle Quelle und den Status des Konnektors. Auktionen werden nur für aktive oder eingeschränkte Quellen (letzter Abruf fehlgeschlagen) angezeigt.', coverageInProgressIntro: 'Noch kein Kanton hat eine aktive Quelle. Deshalb zeigen wir nur Prüfstatus und offizielle Links und veröffentlichen keine ungeprüften Preise, Gebote oder neuen Auktionen.', status: 'Status', lastUpdated: 'Letzte Aktualisierung', official: 'Offizielle Website', registryUpdated: 'Register aktualisiert', coverageUnavailable: 'Das Register der kantonalen Quellen ist nicht verfügbar: Die Abdeckung bleibt ausdrücklich ungeprüft und Auktionsdaten werden ausgeblendet.', },
+  fr: { title: 'Ventes aux enchères de plaques suisses', shortTitle: 'Enchères de plaques', directoryTitle: (canton) => `Catalogue de plaques suisses : ${canton}`, intro: 'Enchères publiques de plaques suisses: prix actuels et résultats finaux vérifiés.', context: 'Cette page rassemble les catalogues cantonaux publics. Un prix actuel est la dernière offre visible, pas une vente conclue. Les résultats finaux ne sont ajoutés à l’historique que lorsqu’une source officielle les rend vérifiables. Les noms des enchérisseurs ne sont ni collectés ni publiés.', sources: 'Sources cantonales', current: 'Enchères en cours', rankings: 'Classements', allListings: 'Autres enchères publiées', page: 'Page', noData: 'Aucune ligne publique n’est disponible pour le moment.', notDiscovered: 'La source publique d’enchères de ce canton n’est pas encore vérifiée. La page de couverture reste visible sans inventer de valeurs.', method: 'Méthode et limites', detail: 'Détails', coverage: 'Couverture par canton', coverageInProgress: 'Couverture en cours', coverageIntro: 'Le registre indique, pour chaque canton, la source officielle vérifiée et le statut du connecteur. Les enchères ne sont affichées que pour les sources actives ou dégradées (dernière lecture échouée).', coverageInProgressIntro: 'Aucun canton ne dispose encore d’une source active. Nous affichons donc uniquement le statut de vérification et les liens officiels, sans publier de prix, d’offres ou de nouvelles enchères non vérifiés.', status: 'Statut', lastUpdated: 'Dernière mise à jour', official: 'Site officiel', registryUpdated: 'Registre mis à jour', coverageUnavailable: 'Le registre des sources cantonales est indisponible : la couverture reste explicitement non vérifiée et les données d’enchères sont masquées.', },
 };
 
 // Index pages need enough factual context to remain useful when the data
@@ -72,13 +83,15 @@ const STATUS_LABELS: Record<PlateLocale, Record<PlateAuctionSourceStatus, string
 };
 
 interface SnapshotRow { id: string; sourceKey?: string; canton?: string; platePrefix: string; normalizedPlate: string; listingType?: string; vehicleType?: PlateVehicleType; currentBidChf?: number; startingPriceChf?: number; finalPriceChf?: number; finalPriceVerifiedAt?: string; bidCount?: number; endsAt?: string; closedAt?: string; sourceFetchedAt?: string; auctionStatus: string; dataConfidence: string; officialDetailUrl?: string; officialAuctionUrl: string; }
-interface Snapshot { generatedAt?: string; sources?: Record<string, { canton: string; plateCode: string; officialUrl: string; status: string; rowCount?: number; lastFetchedAt?: string }>; auctions?: SnapshotRow[]; history?: SnapshotRow[]; }
+interface Snapshot { generatedAt?: string; sources?: Record<string, { canton: string; plateCode: string; officialUrl: string; status: string; rowCount?: number; lastFetchedAt?: string; lastSuccessAt?: string }>; auctions?: SnapshotRow[]; history?: SnapshotRow[]; }
 interface SourceCoverageEntry {
   canton: string;
   plateCode: string;
   officialUrl: string;
+  /** State of registry and snapshot together (services/plateAuctions/sourceStatus.ts). */
   status: PlateAuctionSourceStatus;
   lastUpdatedAt?: string;
+  lastSuccessAt?: string;
 }
 
 function readSnapshot(rootDir: string): Snapshot {
@@ -102,7 +115,7 @@ function readSourceCoverage(rootDir: string, snapshot: Snapshot): { registry: Pl
   const registry = readSourceRegistry(rootDir);
   if (!registry) return { registry: null, entries: [] };
   const snapshotSources = Object.values(snapshot.sources || {});
-  const entries = Object.values(registry.sources)
+  const entries = plateSourceStates(Object.values(registry.sources), snapshotSources)
     .map((entry) => {
       const snapshotSource = snapshotSources.find((source) => source.plateCode.toUpperCase() === entry.plateCode.toUpperCase());
       return {
@@ -110,6 +123,7 @@ function readSourceCoverage(rootDir: string, snapshot: Snapshot): { registry: Pl
         plateCode: entry.plateCode,
         officialUrl: entry.officialUrl,
         status: entry.status,
+        lastSuccessAt: entry.lastSuccessAt,
         lastUpdatedAt: entry.lastVerifiedAt || entry.sourceFetchedAt || snapshotSource?.lastFetchedAt,
       };
     })
@@ -120,7 +134,7 @@ function formatMoney(value: number | undefined, locale: PlateLocale): string { r
 function formatDate(value: string | undefined, locale: PlateLocale): string { if (!value) return '—'; const date = new Date(value); return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(locale === 'it' ? 'it-CH' : locale === 'de' ? 'de-CH' : locale === 'fr' ? 'fr-CH' : 'en-CH', { dateStyle: 'medium', timeZone: 'Europe/Zurich' }).format(date); }
 function sourceStatusLabel(status: PlateAuctionSourceStatus, locale: PlateLocale): string { return STATUS_LABELS[locale][status] || status; }
 function renderCoverageSection(registry: PlateAuctionSourcesRegistry | null, entries: SourceCoverageEntry[], locale: PlateLocale, copy: typeof COPY.it): string {
-  const hasActiveSource = entries.some((entry) => entry.status === 'active');
+  const hasActiveSource = entries.some((entry) => isPublishedPlateSource(entry.status));
   const title = hasActiveSource ? copy.coverage : copy.coverageInProgress;
   const intro = hasActiveSource ? copy.coverageIntro : copy.coverageInProgressIntro;
   const registryStamp = registry?.generatedAt ? `<p>${esc(copy.registryUpdated)}: ${esc(formatDate(registry.generatedAt, locale))}</p>` : '';
@@ -231,7 +245,8 @@ function cantonPaginationLinks(locale: PlateLocale, canton: string, currentPage:
       }
       return [...selectedPages].filter((page) => page >= 2 && page <= pageCount).sort((a, b) => a - b);
     })();
-  const links: string[] = [];
+  const cantonName = CANTON_NAMES[canton.toUpperCase()]?.[locale] || canton;
+  const links: string[] = [`<li><a href="${esc(pathFor(locale, 'canton', canton))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, cantonName))}</a></li>`];
   let previousPage: number | undefined;
   for (const page of pages) {
     if (!includeAllPages && previousPage !== undefined && page > previousPage + 1) links.push('<li aria-hidden="true">…</li>');
@@ -263,12 +278,8 @@ export type PlateAuctionContext = {
 export function loadPlateAuctionContext(rootDir: string): PlateAuctionContext {
   const snapshot = readSnapshot(rootDir);
   const coverage = readSourceCoverage(rootDir, snapshot);
-  const activeSourceCodes = new Set(coverage.entries.filter((entry) => entry.status === 'active').map((entry) => entry.plateCode.toUpperCase()));
-  const auctionRows = (snapshot.auctions || [])
-    .map(normalizeExpiredRow)
-    .filter((row) => activeSourceCodes.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
-  const activeHistoryRows = (snapshot.history || [])
-    .filter((row) => activeSourceCodes.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
+  const auctionRows = publishedSourceRows((snapshot.auctions || []).map(normalizeExpiredRow), coverage.entries);
+  const activeHistoryRows = publishedSourceRows(snapshot.history || [], coverage.entries);
   const detailRows = detailRowsForSnapshot({ ...snapshot, history: activeHistoryRows }, auctionRows);
   const detailRowsByPlate = new Map<string, SnapshotRow[]>();
   const detailRowsByCanton = new Map<string, SnapshotRow[]>();
@@ -338,7 +349,7 @@ const DETAIL_GUIDE: Record<PlateLocale, { heading: string; fields: string; verif
 
 export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehicleType, rootDir, distDir, context, detailIndexable = true }: { locale: PlateLocale; view: 'hub' | 'rankings' | 'canton' | 'directory' | 'detail'; canton?: string; page?: number; plate?: string; vehicleType?: PlateVehicleType; rootDir: string; distDir?: string; context?: PlateAuctionContext; /** P1 noindex plan: false ships a single-plate page as `noindex,follow` (200, links unchanged). Ignored for every other view. */ detailIndexable?: boolean }): { urlPath: string; html: string } {
   const copy = COPY[locale];
-  const { snapshot, coverage, auctionRows, detailRows, detailRowsByPlate, publishedDetailRowsByLocaleAndCanton, rankingRows } = context ?? loadPlateAuctionContext(rootDir);
+  const { snapshot, coverage, auctionRows, activeHistoryRows, detailRows, detailRowsByPlate, publishedDetailRowsByLocaleAndCanton, rankingRows } = context ?? loadPlateAuctionContext(rootDir);
   const pageNumber = Number.isSafeInteger(page) && page >= 2 ? page : undefined;
   const publishedRowsByCanton = publishedDetailRowsByLocaleAndCanton.get(locale) || new Map<string, SnapshotRow[]>();
   const publishedCantonDetailRows = canton ? (publishedRowsByCanton.get(canton.toUpperCase()) || []) : [];
@@ -367,7 +378,6 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const name = canton ? (CANTON_NAMES[canton]?.[locale] || canton) : undefined;
   const directoryRows = view === 'directory' ? publishedCantonDetailRows : [];
   const directoryPageRows = directoryRows.slice(0, DIRECTORY_PAGE_LINK_LIMIT);
-  const pageSuffix = pageNumber ? ` — ${copy.page} ${pageNumber}` : '';
   const title = (() => {
     const titleForCanton = name || canton || copy.title;
     const detailIdentity = detailRow?.normalizedPlate || plate || copy.detail;
@@ -398,17 +408,13 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
       ]);
     }
     if (name) {
-      return bounded([
-        `${copy.title}: ${name}${pageSuffix}`,
-        `${copy.shortTitle}: ${name}${pageSuffix}`,
-        `${copy.shortTitle}: ${name}`,
-        `${copy.shortTitle} — ${name}`,
-        name,
-      ]);
+      return bounded(pageNumber
+        ? [plateCantonPagedTitle(locale, name, pageNumber), plateCantonTitle(locale, name), name]
+        : [plateCantonTitle(locale, name), name]);
     }
     return bounded([copy.title, copy.shortTitle]);
   })();
-  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : name ? `${copy.intro} ${name}${pageSuffix}.` : copy.intro;
+  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, Object.values(plateCantonRows(auctionRows, activeHistoryRows, canton!.toUpperCase())).some((list) => list.length > 0), pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
   const urlPath = pathFor(locale, view, canton, detailRow?.normalizedPlate || plate, detailRow?.vehicleType || vehicleType, pageNumber);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const links = allPlateAuctionCantonCodes().map((code) => {
@@ -433,8 +439,6 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const directoryIndexLink = view === 'canton' && canton && publishedCantonDetailRows.length > 0
     ? `<p><a href="${esc(pathFor(locale, 'directory', canton))}" style="${LINK_ACCENT_STYLE}">${esc(copy.allListings)}</a></p>`
     : '';
-  const parentPath = canton ? pathFor(locale, 'canton', canton) : view === 'rankings' ? pathFor(locale, 'rankings') : pathFor(locale, 'hub');
-  const parentLabel = canton ? name : view === 'rankings' ? copy.rankings : copy.current;
   // Keep the visible heading distinct from the shell title. The audit compares
   // the emitted `<title>` with the first `<h1>` after removing the optional
   // brand suffix; using the shared helper here fixes every generated auction
@@ -442,14 +446,40 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   // directory keeps its fuller descriptive heading even though its SERP title
   // is intentionally compact: this preserves visible context for large
   // catalogues without putting the redundant listing suffix back in `<title>`.
+  // Hub and canton pages take their heading from the module the app renders
+  // from, so it does not change when the feed arrives.
   const h1Source = view === 'directory'
     ? `${copy.title}: ${name || canton || copy.title} — ${copy.allListings}`
-    : title;
+    : view === 'hub'
+      ? PLATE_HUB_HEADING[locale]
+      : view === 'canton' && name
+        ? plateCantonHeading(locale, name, pageNumber)
+        : title;
   const h1 = differentiateH1FromTitle(h1Source, title, locale);
-  const breadcrumbParent = view === 'hub' ? '' : ` / <a href="${esc(parentPath)}" style="${LINK_ACCENT_STYLE}">${esc(parentLabel || copy.current)}</a>`;
+  // Home is the site home, not the auction hub. Every level above the current
+  // page is listed once, in the visible trail and in the BreadcrumbList.
+  const homePath = locale === 'it' ? '/' : `/${locale}/`;
+  const crumbParents: Array<{ name: string; path: string }> = [];
+  if (view !== 'hub') crumbParents.push({ name: copy.title, path: pathFor(locale, 'hub') });
+  if (canton && (view === 'detail' || view === 'directory' || pageNumber)) {
+    crumbParents.push({ name: plateCantonTitle(locale, name || canton), path: pathFor(locale, 'canton', canton) });
+  }
+  const breadcrumbTrail = [{ name: 'Home', path: homePath }, ...crumbParents]
+    .map((crumb) => `<a href="${esc(crumb.path)}" style="${LINK_ACCENT_STYLE}">${esc(crumb.name)}</a>`)
+    .join(' / ');
   const topAdHtml = `<section class="ft-plate-auction-top-ad" aria-label="advertisement">${adSlotHtml('JOBDETAIL_TOP_BANNER')}</section>`;
   const coverageSection = view === 'hub' ? renderCoverageSection(coverage.registry, coverage.entries, locale, copy) : '';
-  const hasActiveSource = coverage.entries.some((entry) => entry.status === 'active');
+  const summaryFor = (code: string): string => {
+    const source = coverage.entries.find((entry) => entry.plateCode.toUpperCase() === code.toUpperCase());
+    const sentences = platePriceSummary({ locale, ...plateCantonRows(auctionRows, activeHistoryRows, code.toUpperCase()), source });
+    return sentences.length > 0 ? `<p data-plate-price-summary>${esc(sentences.join(' '))}</p>` : '';
+  };
+  const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton) : '';
+  const ticinoEntry = view === 'hub' ? coverage.entries.find((entry) => entry.plateCode.toUpperCase() === 'TI') : undefined;
+  const ticinoSection = ticinoEntry
+    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI')}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
+    : '';
+  const hasActiveSource = coverage.entries.some((entry) => isPublishedPlateSource(entry.status));
   const listingHeading = view === 'rankings' ? copy.rankings : view === 'detail' ? copy.detail : pageNumber ? copy.allListings : copy.current;
   const listingSection = view === 'hub' && !hasActiveSource
     ? ''
@@ -457,7 +487,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
       ? `<section><h2 style="${H2_STYLE}">${esc(copy.allListings)}</h2><ul>${directoryLinks || `<li>${esc(copy.noData)}</li>`}</ul>${directoryPaginationLinks}<p>${esc(copy.context)}</p>${catalogueGuide}</section>`
       : `<section><h2 style="${H2_STYLE}">${esc(listingHeading)}</h2>${tableRows(rows, locale, copy)}${directoryIndexLink}${detailLinks ? `<h3 style="${H2_STYLE}">${esc(copy.allListings)}</h3><ul>${detailLinks}</ul>` : ''}${paginationLinks}${catalogueGuide}</section>`;
   const coverageSource = coverage.entries.find((source) => source.plateCode.toUpperCase() === String(canton || '').toUpperCase());
-  const sourceSection = `<section><h2 style="${H2_STYLE}">${esc(canton ? copy.method : copy.sources)}</h2><p>${esc(canton && coverageSource?.status !== 'active' ? copy.notDiscovered : copy.context)}</p>${canton || view === 'detail' ? '' : `<ul>${links}</ul>`}</section>`;
+  const sourceSection = `<section><h2 style="${H2_STYLE}">${esc(canton ? copy.method : copy.sources)}</h2><p>${esc(canton && !isPublishedPlateSource(coverageSource?.status) ? copy.notDiscovered : copy.context)}</p>${canton || view === 'detail' ? '' : `<ul>${links}</ul>`}</section>`;
   // Detail pages only: index pages already carry a table of many rows plus the
   // coverage registry, and are not thin.
   const detailGuide = DETAIL_GUIDE[locale];
@@ -466,7 +496,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     : '';
   const editorialContext = `<p>${esc(copy.context)}</p>`;
   const primaryLinks = `<nav class="plate-auction-static-nav" aria-label="${esc(copy.title)}"><a href="${esc(pathFor(locale, 'hub'))}">${esc(copy.current)}</a><a href="${esc(pathFor(locale, 'rankings'))}">${esc(copy.rankings)}</a></nav>`;
-  const body = `<main><nav aria-label="breadcrumb"><a href="${esc(pathFor(locale, 'hub'))}" style="${LINK_ACCENT_STYLE}">Home</a>${breadcrumbParent} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${primaryLinks}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
+  const body = `<main><nav aria-label="breadcrumb">${breadcrumbTrail} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${cantonSummary}${primaryLinks}${ticinoSection}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
   // buildSeoPageHtml owns the single outer <main> in outside-root mode. Keep
   // this page-specific string as inner content so React mounts only its lite
   // chrome in #root and cannot replace the crawler-facing table.
@@ -480,18 +510,10 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const itemList = itemListRows.map((row, index) => ({ '@type': 'ListItem', position: index + 1, name: row.normalizedPlate, url: `${BASE_URL}${detailPathForRow(row, locale)}` }));
   const itemListTotal = view === 'directory' ? directoryRows.length : rows.length;
   const jsonLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': view === 'detail' ? 'WebPage' : 'CollectionPage', name: title, url: canonicalUrl, description, inLanguage: locale, ...(snapshot.generatedAt ? { dateModified: snapshot.generatedAt } : {}), ...(view === 'detail' ? { about: { '@type': 'Thing', name: detailRow?.normalizedPlate || plate } } : { mainEntity: { '@type': 'ItemList', numberOfItems: itemListTotal, itemListElement: itemList } }) });
-  const breadcrumbItems: Array<Record<string, unknown>> = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` }];
-  if (view !== 'hub') {
-    breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: copy.title, item: `${BASE_URL}${pathFor(locale, 'hub')}` });
-  }
-  // The ranking/canton page is the current page, so it belongs only in the
-  // final item below. A canton crumb is a parent only for a detail page;
-  // otherwise adding it here would repeat the canonical URL and invalidate
-  // the breadcrumb chain for every index page.
-  if ((view === 'detail' || view === 'directory') && canton) {
-    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: name || canton, item: `${BASE_URL}${pathFor(locale, 'canton', canton)}` });
-  }
-  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: title, item: canonicalUrl });
+  const breadcrumbItems = [{ name: 'Home', path: homePath }, ...crumbParents]
+    .map((crumb) => ({ name: crumb.name, item: `${BASE_URL}${crumb.path}` }))
+    .concat({ name: title, item: canonicalUrl })
+    .map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb }));
   const breadcrumbJsonLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbItems });
   // P1 noindex plan (2026-10-24): a single plate shares ~100% of its text
   // with its locale siblings and with every other plate of the canton. The

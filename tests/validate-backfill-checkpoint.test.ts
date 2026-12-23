@@ -80,7 +80,7 @@ describe('validate-backfill-checkpoint', () => {
     });
     try {
       const result = run(root);
-      expect(result.status).not.toBe(0);
+      expect(result.status).toBe(3);
       expect(result.stderr).toContain('missing published job identity or documented quarantine metadata');
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -94,7 +94,7 @@ describe('validate-backfill-checkpoint', () => {
     });
     try {
       const result = run(root);
-      expect(result.status).not.toBe(0);
+      expect(result.status).toBe(3);
       expect(result.stderr).toContain('active/alpha.json: expected an object with a jobs array');
       expect(result.stderr).toContain('expired/alpha.json[0]: requires a non-empty slug route identity');
     } finally {
@@ -108,7 +108,7 @@ describe('validate-backfill-checkpoint', () => {
     });
     try {
       const result = run(root);
-      expect(result.status).not.toBe(0);
+      expect(result.status).toBe(3);
       expect(result.stderr).toContain("active/alpha.json: crawlerKey must equal 'alpha'");
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -122,7 +122,7 @@ describe('validate-backfill-checkpoint', () => {
     });
     try {
       const result = run(root);
-      expect(result.status).not.toBe(0);
+      expect(result.status).toBe(3);
       expect(result.stderr).toContain('active/alpha.json.jobs[0]: expected an object');
       expect(result.stderr).toContain('expired/alpha.json[0]: expected an object');
     } finally {
@@ -138,7 +138,7 @@ describe('validate-backfill-checkpoint', () => {
     );
     try {
       const result = run(root);
-      expect(result.status).not.toBe(0);
+      expect(result.status).toBe(3);
       expect(result.stderr).toContain('not a recognised crawler slice or shard');
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -155,6 +155,21 @@ describe('validate-backfill-checkpoint', () => {
       const result = run(root, 'alpha');
       expect(result.status, result.stderr).toBe(0);
       expect(result.stdout).toContain('0 active rows');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('does not call a slice invalid when the validator itself could not read it', () => {
+    const root = fixture();
+    const slice = path.join(root, 'data/jobs/expired/by-crawler/alpha.json');
+    fs.rmSync(slice);
+    fs.mkdirSync(slice);
+    try {
+      const result = run(root, 'alpha');
+      expect([0, 3]).not.toContain(result.status);
+      expect(result.stderr).toContain('EISDIR');
+      expect(result.stderr).not.toContain('raw slice invariant');
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

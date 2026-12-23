@@ -16,7 +16,12 @@
  * HTML for email-client compatibility.
  */
 import { renderEmailPreview } from '../functions/src/lib/emailPreview.js';
-import { makeOneClickUnsubscribeUrl, makePreferencesUrl } from './newsletterUrls.mjs';
+import {
+  makeOneClickUnsubscribeUrl,
+  makePreferencesUrl,
+  signAutologinHrefs,
+  signAutologinTextLinks,
+} from './newsletterUrls.mjs';
 import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIdentity.js';
 import { emailEngagementBannersText, renderEmailEngagementBanners } from '../functions/src/lib/emailEngagementBanners.js';
 
@@ -98,14 +103,15 @@ function escapeHtml(s) {
 }
 
 /**
- * @param {{ email: string, locale?: string, articles: Array<{title:string, excerpt?:string, url:string}> }} args
+ * @param {{ email: string, locale?: string, autologin?: boolean,
+ *   articles: Array<{title:string, excerpt?:string, url:string}> }} args
  *   `articles` — 1-3 localized article objects (title/url REQUIRED), already
  *   resolved by the caller (see scripts/lib/articleContent.mjs's localizeArticle
  *   + services/newsletter-segments.mjs's selectWinnerCandidates). `url` is the
  *   relative, locale-prefixed, trailing-slash path — this builds the absolute link.
  * @returns {{ subject: string, html: string, text: string, unsubscribeUrl: string }}
  */
-export function buildDormantWinbackStage1Email({ email, locale = 'it', articles = [] }) {
+export function buildDormantWinbackStage1Email({ email, locale = 'it', articles = [], autologin = true }) {
   const l = norm(locale);
   const s = COPY[l];
   // Use the same scoped-token endpoint for the body footer and the
@@ -171,5 +177,12 @@ ${renderEmailPreview(s.preheader)}
 
   const text = `${s.heading}\n\n${s.body}\n\n${cardsText}\n\n${s.footNote}\n\n${emailEngagementBannersText({ locale: l })}\n\n${s.unsub}: ${footerUnsubUrl}\n${s.prefs}: ${preferencesUrl}\n\nFrontaliere Ticino · frontaliereticino.ch\n${dataControllerFooterLine(l)}\n`;
 
-  return { subject: s.subject, html, text, unsubscribeUrl };
+  // Preference centre and concierge banner; articles are public and stay as they are.
+  const signing = { autologin, utmSource: 'newsletter', utmCampaign: 'winback_stage1' };
+  return {
+    subject: s.subject,
+    html: signAutologinHrefs(html, email, signing),
+    text: signAutologinTextLinks(text, email, signing),
+    unsubscribeUrl,
+  };
 }

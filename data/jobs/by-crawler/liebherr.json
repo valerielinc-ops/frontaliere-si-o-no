@@ -1224,7 +1224,6 @@
           "young-talent-project-purchasing-support-defense-application-f-h-x-liebherr-bulle"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-21T09:10:59.249Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1243,8 +1242,7 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T13:19:22.812Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-6b67210584f0",
@@ -4537,7 +4535,7 @@
         "it": "Abbiamo risvegliato il vostro interesse? Allora non vediamo l'ora di ricevere la vostra applicazione online. Se avete domande, si prega di contattare Susanne Sulzer. Una passione. Molte opportunità. L'azienda Liebherr-Baumaschinen AG con sede a Reiden (Svizzera) è responsabile per la vendita e il servizio di macchine movimento terra, tecnologia di movimentazione materiali, gru a torre, tecnologie per calcestruzzo, macchine per fondazione profonda e gru mobili e cingolati in Svizzera. Ubicazione Liebherr-Baumaschinen AG Industriestrasse 18 6260 Reiden Svizzera (CH) Contatto Susanne Sulzer 062 785 82 00",
         "en": "Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Susanne Sulzer. One Passion. Many Opportunities. The company Liebherr-Baumaschinen AG based in Reiden (Switzerland) is responsible for the sales and service of earthmoving machines, material handling technology, tower cranes, concrete technology, deep foundation machines as well as mobile- and crawler cranes in Switzerland.​ Location Liebherr-Baumaschinen AG Industriestrasse 18 6260 Reiden Switzerland (CH) Contact Susanne Sulzer 062 785 82 00",
         "de": "Haben wir Ihr Interesse geweckt? Dann freuen wir uns über Ihre Online-Bewerbung. Bei Fragen kontaktieren Sie bitte Susanne Sulzer. One Passion. Many Opportunities. Das Unternehmen ​Die Liebherr-Baumaschinen AG mit Sitz in Reiden (Schweiz) ist verantwortlich für den Vertrieb und Service von Erdbewegungs- und Materialumschlagmaschinen, Turmdrehkranen, Betontechnik, Spezialtiefbaumaschinen sowie Mobil- und Raupenkranen in der Schweiz. Standort Liebherr-Baumaschinen AG Industriestrasse 18 6260 Reiden Schweiz (CH) Kontakt Susanne Sulzer 062 785 82 00",
-        "fr": "Nous avons suscité votre intérêt? Nous avons hâte de recevoir votre candidature en ligne. Si vous avez des questions, veuillez contacter Susanne Sulzer. Une passion. De nombreuses opportunités. La société Liebherr-Baumaschinen AG basée à Reiden (Suisse) est responsable des ventes et du service des machines de terrassement, de la technologie de manutention des matériaux, des grues à tour, de la technologie du béton, des machines à fondation profonde ainsi que des grues mobiles et rampeuses en Suisse."
+        "fr": "Nous avons suscité votre intérêt? Nous avons hâte de recevoir votre demande en ligne. Si vous avez des questions, veuillez contacter Susanne Sulzer. Une passion. De nombreuses opportunités. La société Liebherr-Baumaschinen AG basée à Reiden (Suisse) est responsable des ventes et du service des machines de terrassement, de la technologie de manutention des matériaux, des grues à tour, de la technologie du béton, des machines à fondation profonde ainsi que des grues mobiles et rampantes en Suisse."
       },
       "location": "Reiden",
       "canton": "LU",
@@ -4611,7 +4609,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T13:19:02.536Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1,
+      "retranslationAttempts": 2,
       "liebherrSourceJobReqIds": [
         "1399715833",
         "1399715933"
@@ -6063,7 +6061,6 @@
         "young-talent-hr-business-partnering-f-h-x-liebherr-bulle",
         "young-talent-hr-business-partnering-m-f-x-liebherr-bulle"
       ],
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-30T21:53:47.639Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -6082,8 +6079,7 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T13:19:10.668Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "liebherr-a2ee910fd683-rf0ce2f61",
@@ -7106,12 +7102,12 @@
     },
     {
       "id": "liebherr-62c98f13abcc",
-      "slug": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
+      "slug": "consulente-tecnico-per-elettrodomestici-svizzera-m-f-d-liebherr-nussbaumen",
       "slugByLocale": {
         "de": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "it": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "en": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "fr": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        "it": "consulente-tecnico-per-elettrodomestici-svizzera-m-f-d-liebherr-nussbaumen",
+        "en": "technical-consultant-for-domestic-appliances-switzerland-m-f-d-liebherr-nussbaumen",
+        "fr": "consultant-technique-pour-les-appareils-domestiques-suisse-h-f-d-liebherr-nussbaumen"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7175,7 +7171,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:19:29.208Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:19:29.208Z"
+      "firstSeenAt": "2026-12-23T13:19:29.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ],
+        "en": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ],
+        "fr": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ]
+      }
     },
     {
       "id": "liebherr-1fc42ca70609",
@@ -7311,12 +7318,12 @@
     },
     {
       "id": "liebherr-2da5ef00b321",
-      "slug": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
+      "slug": "personalnel-ricambi-servizio-terra-movimento-m-f-liebherr-reiden",
       "slugByLocale": {
         "de": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "it": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "en": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "fr": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        "it": "personalnel-ricambi-servizio-terra-movimento-m-f-liebherr-reiden",
+        "en": "personnel-spare-parts-service-earth-movement-m-f-liebherr-reiden",
+        "fr": "personnel-service-des-pieces-detachees-mouvement-terrestre-h-f-liebherr-reiden"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7381,7 +7388,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:19:13.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:19:13.363Z"
+      "firstSeenAt": "2026-12-23T13:19:13.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ],
+        "en": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ],
+        "fr": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ]
+      }
     },
     {
       "id": "liebherr-d78ad81bacb8",
@@ -7389,8 +7407,8 @@
       "slugByLocale": {
         "de": "leiter-it-m-w-liebherr-reiden",
         "it": "leiter-it-m-w-d-liebherr-reiden",
-        "en": "leiter-it-m-w-liebherr-reiden",
-        "fr": "leiter-it-m-w-liebherr-reiden"
+        "en": "head-of-it-m-f-liebherr-reiden",
+        "fr": "responsable-de-l-it-h-f-liebherr-reiden"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7439,6 +7457,12 @@
       "liebherrSourceJobId": "86193",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-it-m-w-liebherr-reiden"
+        ],
+        "en": [
+          "leiter-it-m-w-liebherr-reiden"
+        ],
+        "fr": [
           "leiter-it-m-w-liebherr-reiden"
         ]
       },
@@ -7536,7 +7560,6 @@
           "giovani-talenti-qualita-di-produzione-m-f-x-liebherr-bulle-oxptzk"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-03T09:46:03.743Z",
       "salaryMin": 71000,
       "salaryMax": 95500,

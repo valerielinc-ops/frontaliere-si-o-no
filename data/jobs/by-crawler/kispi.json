@@ -4404,12 +4404,12 @@
     },
     {
       "id": "kispi-b808237821b7",
-      "slug": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich",
+      "slug": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-pedaudiology-universitats-kinderspital-zurich-zurich",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich",
-        "it": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich",
-        "en": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich",
-        "fr": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich"
+        "it": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-pedaudiology-universitats-kinderspital-zurich-zurich",
+        "en": "senior-physician-orl-focus-on-pedaudiology-50-70-m-f-d-pedaudiology-universitats-kinderspital-zurich-zurich",
+        "fr": "medecin-principal-orl-centre-sur-la-pedaudiologie-50-70-h-f-d-pedaudiologie-universitats-kinderspital-zurich-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich",
       "companyKey": "kispi",
@@ -4471,7 +4471,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:42:43.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:42:43.266Z"
+      "firstSeenAt": "2026-12-23T13:42:43.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich"
+        ],
+        "en": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-padaudiologie-kispi-zurich"
+        ]
+      }
     }
   ]
 }

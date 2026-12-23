@@ -5800,9 +5800,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -5856,7 +5856,7 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
@@ -14281,9 +14281,9 @@
     },
     {
       "id": "anker-swiss-3024003b5138",
-      "slug": "avor-projektleiter-100-anker-swiss-ticino-ag-bern",
+      "slug": "avor-project-manager-100-anker-swiss-ticino-ag-bern-3024003b",
       "slugByLocale": {
-        "it": "avor-projektleiter-100-anker-swiss-ticino-ag-bern",
+        "it": "avor-project-manager-100-anker-swiss-ticino-ag-bern-3024003b",
         "en": "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b",
         "de": "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b",
         "fr": "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b"
@@ -14332,11 +14332,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "avor-projektleiter-100-anker-swiss-ticino-ag-bern",
         "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b"
+          "avor-projektleiter-100-anker-swiss-ticino-ag-bern-3024003b",
+          "avor-projektleiter-100-anker-swiss-ticino-ag-bern"
+        ],
+        "en": [
+          "avor-projektleiter-100-anker-swiss-ticino-ag-bern"
+        ],
+        "de": [
+          "avor-projektleiter-100-anker-swiss-ticino-ag-bern"
+        ],
+        "fr": [
+          "avor-projektleiter-100-anker-swiss-ticino-ag-bern"
         ]
       },
       "firstSeenAt": "2026-10-23T21:28:36.410Z",
@@ -14865,9 +14876,9 @@
       "id": "anker-swiss-4d0a3503b89b",
       "slug": "operatore-di-gru-100-anker-swiss-ticino-ag-bern-4d0a3503",
       "slugByLocale": {
+        "de": "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503",
         "it": "operatore-di-gru-100-anker-swiss-ticino-ag-bern-4d0a3503",
         "en": "crane-operator-100-anker-swiss-ticino-ag-bern-4d0a3503",
-        "de": "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503",
         "fr": "operateur-de-grue-100-anker-swiss-ticino-ag-bern-4d0a3503"
       },
       "slugDisambiguator": "4d0a3503",
@@ -14913,21 +14924,6 @@
       "applyUrl": "https://anker-swiss.ch/stellen/kranfuehrer-m-w-d-1732021/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T21:46:01.455Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
-        ],
-        "en": [
-          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
-        ],
-        "fr": [
-          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
-        ]
-      },
-      "previousSlugs": [
-        "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -14943,15 +14939,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:35:49.226Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:46:01.455Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
+        ],
+        "en": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
+        ],
+        "fr": [
+          "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
+        ]
+      },
+      "previousSlugs": [
+        "kranfuhrer-100-anker-swiss-ticino-ag-bern-4d0a3503"
+      ]
     },
     {
       "id": "anker-swiss-4c1d218d327e",
       "slug": "pavimento-parquet-posa-100-anker-swiss-ticino-ag-nohl-4c1d218d",
       "slugByLocale": {
+        "de": "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d",
         "it": "pavimento-parquet-posa-100-anker-swiss-ticino-ag-nohl-4c1d218d",
         "en": "floor-parquet-laying-100-anker-swiss-ticino-ag-nohl-4c1d218d",
-        "de": "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d",
         "fr": "parquet-au-sol-100-anker-swiss-ticino-ag-nohl-4c1d218d"
       },
       "slugDisambiguator": "4c1d218d",
@@ -14997,21 +15008,6 @@
       "applyUrl": "https://anker-swiss.ch/stellen/boden-parkettleger-m-w-d-1739148/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T21:46:01.454Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
-        ],
-        "en": [
-          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
-        ],
-        "fr": [
-          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
-        ]
-      },
-      "previousSlugs": [
-        "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
-      ],
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -15027,7 +15023,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:35:49.225Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:46:01.454Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
+        ],
+        "en": [
+          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
+        ],
+        "fr": [
+          "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
+        ]
+      },
+      "previousSlugs": [
+        "boden-parkettleger-100-anker-swiss-ticino-ag-nohl-4c1d218d"
+      ]
     },
     {
       "id": "anker-swiss-869e71ff289f",
@@ -15103,9 +15114,9 @@
       "id": "anker-swiss-7c73d106964c",
       "slug": "specialista-di-pulizia-della-costruzione-100-anker-swiss-ticino-ag-buron-7c73d106",
       "slugByLocale": {
+        "de": "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106",
         "it": "specialista-di-pulizia-della-costruzione-100-anker-swiss-ticino-ag-buron-7c73d106",
         "en": "building-cleaning-specialist-100-anker-swiss-ticino-ag-buron-7c73d106",
-        "de": "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106",
         "fr": "specialiste-du-nettoyage-des-batiments-100-anker-swiss-ticino-ag-buron-7c73d106"
       },
       "slugDisambiguator": "7c73d106",
@@ -15151,21 +15162,6 @@
       "applyUrl": "https://anker-swiss.ch/stellen/gebaeudereinigungs-fachmann-m-w-d-1739387/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T21:46:01.453Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
-        ],
-        "en": [
-          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
-        ],
-        "fr": [
-          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
-        ]
-      },
-      "previousSlugs": [
-        "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
-      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -15181,15 +15177,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:35:49.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:46:01.453Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
+        ],
+        "en": [
+          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
+        ],
+        "fr": [
+          "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
+        ]
+      },
+      "previousSlugs": [
+        "gebaudereinigungs-fachmann-100-anker-swiss-ticino-ag-buron-7c73d106"
+      ]
     },
     {
       "id": "anker-swiss-9162084a61bd",
       "slug": "lavoratore-concreto-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a",
       "slugByLocale": {
+        "de": "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a",
         "it": "lavoratore-concreto-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a",
         "en": "concrete-worker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a",
-        "de": "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a",
         "fr": "ouvrier-en-beton-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
       },
       "slugDisambiguator": "9162084a",
@@ -15235,21 +15246,6 @@
       "applyUrl": "https://anker-swiss.ch/stellen/betonwerker-m-w-d-1739411/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T21:46:01.451Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
-        ],
-        "en": [
-          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
-        ],
-        "fr": [
-          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
-        ]
-      },
-      "previousSlugs": [
-        "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
-      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -15265,15 +15261,30 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:35:49.222Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:46:01.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
+        ],
+        "en": [
+          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
+        ],
+        "fr": [
+          "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
+        ]
+      },
+      "previousSlugs": [
+        "betonwerker-100-anker-swiss-ticino-ag-rickenbach-lu-9162084a"
+      ]
     },
     {
       "id": "anker-swiss-a846344ce269",
       "slug": "asciugamani-100-anker-swiss-ticino-ag-giswil-a846344c",
       "slugByLocale": {
+        "de": "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c",
         "it": "asciugamani-100-anker-swiss-ticino-ag-giswil-a846344c",
         "en": "plaster-dryers-100-anker-swiss-ticino-ag-giswil-a846344c",
-        "de": "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c",
         "fr": "sechoirs-a-plat-100-anker-swiss-ticino-ag-giswil-a846344c"
       },
       "slugDisambiguator": "a846344c",
@@ -15319,21 +15330,6 @@
       "applyUrl": "https://anker-swiss.ch/stellen/gipser-trockenbauer-m-w-d-1739773/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T21:46:01.445Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
-        ],
-        "en": [
-          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
-        ],
-        "fr": [
-          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
-        ]
-      },
-      "previousSlugs": [
-        "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
-      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -15349,7 +15345,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:35:49.217Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T21:46:01.445Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
+        ],
+        "en": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
+        ],
+        "fr": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
+        ]
+      },
+      "previousSlugs": [
+        "gipser-trockenbauer-100-anker-swiss-ticino-ag-giswil-a846344c"
+      ]
     },
     {
       "id": "anker-swiss-1bd1fb6dca7b",

@@ -100,6 +100,7 @@ import { hasClusterStopwordLead, isEmptySearchLabel } from './shared/searchSlugS
 import { buildClusterThinHtml } from './shared/clusterThinShell';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
 import { buildCareerLandingPath } from './careerLandingsData';
+import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { isPublicSectorJobInCity } from './careerJobsAggregate';
 import {
   renderJobBoardCommuterContext,
@@ -499,6 +500,7 @@ const CACHE_KEY_INPUTS = [
   'build-plugins/careerJobsAggregate.ts',
   'build-plugins/shared/cantonResolvers.mjs',
   'build-plugins/careerLandingsData.ts',
+  'build-plugins/shared/publicCompetitionsLink.ts',
   'build-plugins/orphanQueryData.ts',
   'scripts/lib/query-tokenizer.mjs',
   'services/jobSearchIntent.ts',
@@ -4058,7 +4060,7 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   const salaryAnswerHtml = salaryIntent
     ? `<p>${esc(buildSalaryAnswer(locale, salaryMedian > 0 ? `CHF ${salaryMedian.toLocaleString('de-CH')}` : ''))}</p>` : '';
   const aiIntroHtml = publicTenderIntent
-    ? `<p class="s-XHYGOJ">${esc(copy.publicTender.intro(publicTenderCity, clusterMatchingJobCount(ctx)))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(copy.publicTender.portalLabel)}</a></p>`
+    ? `<p class="s-XHYGOJ">${esc(copy.publicTender.intro(publicTenderCity, clusterMatchingJobCount(ctx)))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(copy.publicTender.portalLabel)}</a> · <a href="${publicCompetitionsLink(locale as Locale).href}">${esc(publicCompetitionsLink(locale as Locale).label)}</a></p>`
     : !salaryIntent && enriched?.intro
       ? `<p class="s-XHYGOJ">${esc(enriched.intro)}</p>`
       : renderSearchQueryIntro(

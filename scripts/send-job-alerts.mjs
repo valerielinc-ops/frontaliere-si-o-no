@@ -167,7 +167,7 @@ import { buildRankingJobsManifest, recordJobEmailImpressions, resolveRankingImpr
 import { RANKING_PERSONALIZATION_OPT_OUT_FIELD, affinityRankingContext } from '../functions/src/lib/jobEmailAffinity.js';
 import { loadJobEmailAffinityProfiles } from '../functions/src/lib/jobEmailAffinityStore.js';
 import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIdentity.js';
-import { makePreferencesUrl, generateAutologinCode, makeAuthenticatedUrl as makeAuthenticatedUrlShared } from '../services/newsletterUrls.mjs';
+import { makePreferencesUrl, generateAutologinCode, makeAuthenticatedUrl as makeAuthenticatedUrlShared, signAutologinHrefs } from '../services/newsletterUrls.mjs';
 import { makeAlertUnsubscribeUrl, makeAllAlertsUnsubscribeUrl } from './lib/job-alert-unsub-urls.mjs';
 import {
   JOB_ALERT_SUBJECT_EXPERIMENT_ID,
@@ -1475,6 +1475,9 @@ function buildAlertEmail(
       'job detail page — components/community/JobBoard.tsx renders the sign-in gate '
       + 'instead of the listing when hasAccess is false',
   });
+  // The shared closing blocks build their own links (the concierge page among
+  // them, which differs for a signed-in reader); sign those in the perimeter.
+  const signExtras = (block) => signAutologinHrefs(block, alert.email, { autologinCode, ...alertUtm });
   // "Manage alerts" points to the user's preferences page (which has alert controls),
   // NOT the job board landing — the job board has no alert-management UI.
   // Inside the perimeter by destination (`newsletter-preferences`), so it needs
@@ -1608,12 +1611,12 @@ function buildAlertEmail(
              (#4450/#4449 "every email carries a revenue block"). Job-alert
              recipients are jobs-interested by definition. Renders only when a
              partner/sponsor is active (never an empty box). -->
-        ${renderRecommendedBlock({
+        ${signExtras(renderRecommendedBlock({
           locale,
           interest: 'jobs',
           acquisitionSource: alert.acquisitionSource || alert.source || null,
           campaign: 'jobalert',
-        })}
+        }))}
 
         <!-- Closer (aligned with newsletter) -->
         <tr><td class="section-pad" style="background:${WHITE};padding:0 28px 20px;">
@@ -1623,7 +1626,7 @@ function buildAlertEmail(
           </div>
         </td></tr>
 
-        ${renderEmailEngagementBanners({ locale, includeAutomation: !recommendationOwnsAutomation })}
+        ${signExtras(renderEmailEngagementBanners({ locale, includeAutomation: !recommendationOwnsAutomation }))}
 
         <!-- Footer (dark, aligned with newsletter) -->
         <tr><td style="background:${BRAND_DARK};padding:28px;text-align:center;">

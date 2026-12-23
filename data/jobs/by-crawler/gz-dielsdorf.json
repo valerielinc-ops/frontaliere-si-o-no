@@ -1256,12 +1256,12 @@
     },
     {
       "id": "gz-dielsdorf-4fcb60ce98c9",
-      "slug": "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
+      "slug": "responsabile-del-team-assistenza-e-cura-gesundheitszentrum-dielsdorf-regensdorf",
       "slugByLocale": {
         "de": "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf",
-        "it": "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
-        "en": "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf",
-        "fr": "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf"
+        "it": "responsabile-del-team-assistenza-e-cura-gesundheitszentrum-dielsdorf-regensdorf",
+        "en": "team-management-care-and-care-gesundheitszentrum-dielsdorf-regensdorf",
+        "fr": "gestion-d-equipe-soins-gesundheitszentrum-dielsdorf-regensdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
@@ -1308,10 +1308,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf",
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf"
+        ],
+        "en": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
           "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf"
+        ],
+        "fr": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
+          "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf"
+        ],
+        "de": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf"
         ]
       },
       "previousSlugs": [
+        "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
         "teamleitung-pflege-und-betreuung-gz-dielsdorf-regensdorf"
       ],
       "salaryMin": 124000,

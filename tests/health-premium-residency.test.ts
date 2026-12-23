@@ -109,7 +109,7 @@ describe('translated health FAQs', () => {
         expect(answer).toContain('3–6');
         expect(answer).toContain('30–200');
         expect(answer).toMatch(/voluntary|freiwilligen|volontaire/);
-        expect(answer).toMatch(/regional/);
+        expect(answer).toMatch(/r[eé]gional/);
       }
     }
   });

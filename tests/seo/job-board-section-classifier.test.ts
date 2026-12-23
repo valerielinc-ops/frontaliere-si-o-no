@@ -65,8 +65,10 @@ describe('job-board section matcher', () => {
   const professionCityPaths = [
     '/lavoro-lugano-saldatore/',
     '/en/jobs-lugano-welder/',
-    '/de/arbeit-zurich-pflegefachperson/index.html',
+    '/de/arbeit-zurich-krankenpfleger/index.html',
     '/fr/travail-lausanne-infirmier/',
+    '/de/arbeit-dietikon-krankenpfleger/',
+    '/lavoro-wil-sg-assistente-sociale/',
   ];
 
   it.each(professionCityPaths)('treats %s as a job-payload path for content audits', (p) => {
@@ -74,10 +76,10 @@ describe('job-board section matcher', () => {
     expect(JOB_BOARD_PROFESSION_CITY_RX.test(p)).toBe(true);
   });
 
-  it('does not broaden the profession-city matcher to unknown or nested editorial paths', () => {
+  it('does not broaden the profession-city matcher to non-role or nested editorial paths', () => {
     expect(isJobBoardContentPath('/en/jobs-lugano/')).toBe(false);
     expect(isJobBoardContentPath('/en/jobs-lugano-welder/methodology/')).toBe(false);
-    expect(isJobBoardContentPath('/en/jobs-rome-welder/')).toBe(false);
+    expect(isJobBoardContentPath('/en/jobs-rome-welder-guide/')).toBe(false);
   });
 
   const professionCantonPaths = [

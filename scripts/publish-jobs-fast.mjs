@@ -43,6 +43,7 @@ import {
   selectJobVariantShardFilename,
   stalePublishedActiveJobDetailLocs,
   staleActiveJobDetailLocs,
+  indexActiveJobReplacements,
 } from "./lib/jobs-fast-sitemap.mjs";
 import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
 import {
@@ -71,6 +72,7 @@ import {
   getEmittedJobCategoryHubLocs,
   getJobSitemapAllowlist,
 } from "../build-plugins/shared/buildSignals.ts";
+import { resolveEditorialJobLandingDescriptor } from "../build-plugins/jobEditorialLanding.ts";
 import {
   isListingInventoryJob,
   normalizeListingIdentity,
@@ -1071,6 +1073,12 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
   );
 }
 
+// Runs without a fault removed 14 to 524 URLs; runs that computed other
+// addresses than the full deploy removed 4169 to 5449 (22-23 December 2026).
+// Above the cap nothing is removed: the next full deploy rewrites the sitemaps,
+// so a real mass closure waits for it at no risk.
+export const MAX_SITEMAP_REMOVALS_PER_RUN = 1000;
+
 export function assertFastJobSitemapTargets(paths) {
   for (const pathname of paths) {
     if (resolveEdgePushedFileEntry(pathname)?.producer !== "jobs-fast") {
@@ -1089,6 +1097,7 @@ export async function prepareSitemapUpdates(
   fullBuildActiveJobDetailLocs,
   liveJobsSitemapXml,
   fetchText = fetchLiveText,
+  { replacementLocsFor = () => [] } = {},
 ) {
   const sitemapDir = path.join(tempDir, "sitemap-payload");
   fs.mkdirSync(sitemapDir, { recursive: true });
@@ -1193,12 +1202,62 @@ export async function prepareSitemapUpdates(
     activeSitemapSources,
     fullBuildSitemapLocs,
     getEmittedJobCategoryHubLocs(),
+    { isEditorialLandingSlug: (slug) => resolveEditorialJobLandingDescriptor(slug) !== null },
   );
+  // An active job that changed slug or canton keeps its old URL until the new
+  // one is in a sitemap, live or written by this run: otherwise the job is in no
+  // sitemap until its turn in the queue. The current URL of an active job that
+  // the full build refuses is not an old address, and is removed.
+  const pendingReplacements = new Map();
+  for (const loc of new Set([
+    ...allRemovals.map((item) => item.loc),
+    ...[...stalePublishedRemovals.values()].flatMap((locs) => [...locs]),
+  ])) {
+    if (fullBuildActiveJobDetailLocs.has(loc)) continue;
+    const replacements = replacementLocsFor(loc).filter((next) => fullBuildSitemapLocs.has(next));
+    if (replacements.length > 0) pendingReplacements.set(loc, replacements);
+  }
+  if (pendingReplacements.size > 0) {
+    const publishedLocs = new Set();
+    for (const xml of activeSitemapSources.values())
+      for (const loc of extractXmlLocs(xml)) publishedLocs.add(loc);
+    for (const filename of legacyPagesFiles)
+      for (const loc of extractXmlLocs(await loadFile(filename))) publishedLocs.add(loc);
+    for (const { loc } of entries)
+      if (localeForRoute(new URL(loc).pathname) === "it") publishedLocs.add(loc);
+    for (const [key, { entries: added }] of variants) {
+      const filename = selectJobVariantShardFilename(indexXml, ...key.split(":"));
+      const live = activeSitemapSources.get(`/${filename}`);
+      // A shard that is not indexed or is full waits for the full deploy.
+      if (!live || new Set([...extractXmlLocs(live), ...added.map(({ loc }) => loc)]).size > SITEMAP_SHARD_CAP)
+        continue;
+      for (const { loc } of added) publishedLocs.add(loc);
+    }
+    for (const [loc, replacements] of pendingReplacements) {
+      if (replacements.every((next) => publishedLocs.has(next))) pendingReplacements.delete(loc);
+    }
+    if (pendingReplacements.size > 0) {
+      console.log(`[jobs-fast] old addresses kept until the new one is in a sitemap=${pendingReplacements.size}`);
+    }
+    for (const locs of stalePublishedRemovals.values())
+      for (const loc of pendingReplacements.keys()) locs.delete(loc);
+    for (const changes of variants.values())
+      changes.removals = changes.removals.filter((loc) => !pendingReplacements.has(loc));
+  }
   const stalePublishedCount = [...stalePublishedRemovals.values()].reduce(
     (count, locs) => count + locs.size,
     0,
   );
-  if (stalePublishedCount > 0) {
+  const removalsBlocked = stalePublishedCount > MAX_SITEMAP_REMOVALS_PER_RUN;
+  if (removalsBlocked) {
+    const sample = [...stalePublishedRemovals.values()].flatMap((locs) => [...locs]).slice(0, 5);
+    console.log(
+      `::error title=Job sitemap removals blocked::[jobs-fast] ${stalePublishedCount} removals are over the cap of ${MAX_SITEMAP_REMOVALS_PER_RUN}: none was made. Compare the lane addresses with the full deploy. Examples: ${sample.join(" ")}`,
+    );
+    stalePublishedRemovals.clear();
+    itRemovals.length = 0;
+    for (const changes of variants.values()) changes.removals = [];
+  } else if (stalePublishedCount > 0) {
     console.log(
       `[jobs-fast] live-sitemap stale detail cleanup=${stalePublishedCount}`,
     );
@@ -1213,7 +1272,7 @@ export async function prepareSitemapUpdates(
   }
 
   const rootRemovalPlan = routeActiveJobSitemapRemovals(
-    itRemovals,
+    itRemovals.filter((loc) => !pendingReplacements.has(loc)),
     new Map([["/sitemap-jobs.xml", jobsXml]]),
   );
   const rootRemovals = new Set(
@@ -1298,7 +1357,11 @@ export async function prepareSitemapUpdates(
     updates.set(`/${filename}`, xml);
   }
   assertFastJobSitemapTargets(updates.keys());
-  return { ...writeSitemapPayloads(updates, sitemapDir), removalsByPath };
+  return {
+    ...writeSitemapPayloads(updates, sitemapDir),
+    removalsByPath,
+    blockedRemovals: removalsBlocked ? stalePublishedCount : 0,
+  };
 }
 
 function writeSitemapPayloads(updates, sitemapDir) {
@@ -2307,6 +2370,7 @@ export async function runJobsFastPublish({
     write: !dryRun,
     pathsForJob,
   });
+  const replacementLocsFor = indexActiveJobReplacements(validJobs, pathsForJob, discovered);
   const discoveredCount = discovered.length;
   const discoveredIds = new Set(discovered.map((record) => record.id));
   const pendingIds = new Set(discoveredIds);
@@ -2621,6 +2685,7 @@ export async function runJobsFastPublish({
     const prepareSitemaps = (liveXml) => prepareSitemapUpdates(
       receipt, tempDir, candidates.flatMap((candidate) => candidate.previousPaths || []),
       slugToSection, sectionSlugs, sitemapLocsForPublish, fullBuildActiveJobDetailLocs, liveXml,
+      fetchLiveText, { replacementLocsFor },
     );
     const prepareHubUpdates = async (heartbeat = null) => {
       for (const update of receipt.hubUpdates || []) {
@@ -2676,7 +2741,7 @@ export async function runJobsFastPublish({
     };
 
     if (dryRun) {
-      await prepareSitemaps(liveJobsSitemapBeforeRender);
+      const { blockedRemovals } = await prepareSitemaps(liveJobsSitemapBeforeRender);
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
       stampScopePages();
@@ -2686,6 +2751,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "dry-run-clean",
+        blockedRemovals,
         offers: candidates.length,
         pages: outputPageCount,
       };
@@ -2867,6 +2933,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "published",
+        blockedRemovals: sitemapPayload.blockedRemovals,
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
@@ -2900,7 +2967,7 @@ if (
       if (process.env.GITHUB_OUTPUT)
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
-          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\n`,
+          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\nblocked_sitemap_removals=${result.blockedRemovals ?? ''}\n`,
         );
       process.stdout.write(`[jobs-fast] result=${JSON.stringify(result)}\n`);
     })

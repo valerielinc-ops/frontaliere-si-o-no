@@ -6646,12 +6646,12 @@
     },
     {
       "id": "epfl-baf8bd61d5dd",
-      "slug": "sb-industrial-internship-coordinator-30-epfl-lausanne",
+      "slug": "sb-industrial-internship-coordinatore-30-epfl-lausanne",
       "slugByLocale": {
         "en": "sb-industrial-internship-coordinator-30-epfl-lausanne",
-        "it": "sb-industrial-internship-coordinator-30-epfl-lausanne",
-        "de": "sb-industrial-internship-coordinator-30-epfl-lausanne",
-        "fr": "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        "it": "sb-industrial-internship-coordinatore-30-epfl-lausanne",
+        "de": "sb-industrial-internship-koordinator-30-epfl-lausanne",
+        "fr": "sb-industrial-internship-coordinateur-30-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -6714,7 +6714,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T09:55:42.454Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ],
+        "de": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ],
+        "fr": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-3c18d21ee25b",
@@ -7337,12 +7348,12 @@
     },
     {
       "id": "epfl-4392993ce661",
-      "slug": "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected",
+      "slug": "posizione-post-dottorale-nell-apprendimento-delle-macchine-scientifiche-per-la-meccanica-solida-e-i-materiali-architetti",
       "slugByLocale": {
         "en": "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected",
-        "it": "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected",
-        "de": "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected",
-        "fr": "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        "it": "posizione-post-dottorale-nell-apprendimento-delle-macchine-scientifiche-per-la-meccanica-solida-e-i-materiali-architetti",
+        "de": "postdoc-position-im-wissenschaftlichen-maschinellen-lernen-fur-festkorpermechanik-und-architektonische-materialien-epfl",
+        "fr": "position-postdoctorale-en-apprentissage-de-la-machine-scientifique-pour-la-mecanique-solide-et-les-materiaux-d"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7405,7 +7416,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:55:37.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ],
+        "de": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ],
+        "fr": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ]
+      }
     },
     {
       "id": "epfl-120bf78eb1d3",
