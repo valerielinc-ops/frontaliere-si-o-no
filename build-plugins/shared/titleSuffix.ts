@@ -637,6 +637,44 @@ export const JOB_TITLE_CITY_CONNECTOR: Record<string, string> = {
   fr: 'à',
 };
 
+const LEGAL_FORM_TAIL = /[,\s]+(?:S\.?A\.?|SAGL|Sagl|S\u00c0RL|S\u00e0rl|Sarl|AG|GmbH|KG|Ltd\.?|LLC|Inc\.?)$/;
+
+/**
+ * The name people use for an employer, for titles that cannot hold the full
+ * one: the leading acronym («LIS – Lugano Istituti Sociali» → «LIS»), otherwise
+ * the name without brackets and legal form («Swisscom (Schweiz) AG» → «Swisscom»).
+ */
+export function shortEmployerName(company: string): string {
+  const name = String(company || '').replace(/\s+/g, ' ').trim();
+  const acronym = /^(\p{Lu}[\p{Lu}\d&]{1,7}) [–—-] \S/u.exec(name)?.[1];
+  if (acronym) return acronym;
+  const bare = name.replace(/\s*\([^()]*\)/g, '').replace(LEGAL_FORM_TAIL, '').trim();
+  return bare.length >= 2 ? bare : name;
+}
+
+/**
+ * The role without what the page repeats elsewhere: brackets («(m/w/d)»,
+ * «(a tempo parziale)») and the workload («80-100%»).
+ */
+function leanRole(role: string): string {
+  const lean = role
+    .replace(/\s*\([^()]*\)/g, '')
+    .replace(/\s*\[[^[\]]*\]/g, '')
+    .replace(/[\s,]*(?:\b\d{2,3}\s*%?\s*[-–]\s*)?\b\d{2,3}\s*%/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[\s,;:–—-]+$/, '')
+    .trim();
+  return lean.length >= MIN_PEELED_TITLE_CHARS ? lean : role;
+}
+
+const ROLE_HEAD_MIN_CHARS = 15;
+/** The role up to where its office, unit or second sentence starts, or ''. */
+function roleHead(role: string): string {
+  const at = role.slice(ROLE_HEAD_MIN_CHARS)
+    .search(/,\s|\s[–—|-]\s|(?<!\d)\.\s+\p{Lu}|\s(?:presso|bei|beim|chez|auprès|at)\s/u);
+  return at < 0 ? '' : role.slice(0, ROLE_HEAD_MIN_CHARS + at).trim();
+}
+
 /** Options for {@link composeSerpJobTitle}. */
 export interface SerpJobTitleOptions {
   /**
@@ -648,22 +686,13 @@ export interface SerpJobTitleOptions {
   brand?: string;
   maxChars?: number;
   /**
-   * When `true`, the city is treated as DROPPABLE: it is included only when the
-   * full "{role} — {company} {conn} {city}" headline fits the budget verbatim;
-   * the moment that candidate would overflow (forcing the cascade to drop the
-   * company or truncate the role) the city is omitted so the role can occupy the
-   * whole budget without a mid-word `…`.
+   * When `true`, a role too long for the title keeps the whole budget instead
+   * of leaving room for the city. The city still wins whenever it fits.
    *
-   * Default `false` — city is mandatory (the standard cascade keeps it while it
-   * fits because it carries local-query intent AND guarantees multi-sede title
-   * uniqueness). Callers may opt in ONLY when they have proven, at the corpus
-   * level, that "{role} — {company}" (no city) is unique in the locale, so
-   * dropping the city cannot collapse two pages into a duplicate <title>
-   * (audit:title-uniqueness is a hard deploy gate). See the SSG plugin's
-   * `noCityTitleCollisionByLocale` guard (build-plugins/jobsSeoPagesPlugin.ts).
-   *
-   * Closes the #1931 follow-up #1932: cuts the residual mid-`…` titles
-   * (17.8 % active / 22.8 % expired) on non-colliding role+company pages.
+   * Callers may opt in ONLY when they have proven, at the corpus level, that
+   * the title without its city is unique in the locale (audit:title-uniqueness
+   * is a hard deploy gate). See `noCityTitleCollisionByLocale` in
+   * build-plugins/jobsSeoPagesPlugin.ts (#1932).
    */
   cityOptional?: boolean;
   /**
@@ -681,40 +710,27 @@ export interface SerpJobTitleOptions {
 }
 
 /**
- * Compose a job-page SERP <title> with a CTR-first token-priority cascade.
+ * Compose the SERP <title> of a job page: role, employer, city.
  *
- * SERP real estate is ~60 chars; every token must earn its place. Priority
- * (validated against Indeed / LinkedIn / Jobagent SERP patterns, which
- * front-load role + location and treat the company as expendable):
+ * About 60 characters show in the results, so what does not fit gives way in
+ * this order: brand, full employer name, employer, brackets and workload of the
+ * role, office or unit after the role, city. The FIRST candidate that fits wins:
  *
- *   role > city > company > brand
+ *   1. "{role} — {company} {conn} {city}"
+ *   2. "{role} — {short company} {conn} {city}"
+ *   3. "{role} {conn} {city}"
+ *      … then 1-3 again with the lean role, then with the head of the role
+ *   4. "{role} — {company}", "{role} — {short company}", "{role}"  (no city)
+ *   5. role cut at the last whole word + " {conn} {city}"
  *
- * Candidate cascade — the FIRST one that fits the budget wins:
- *   1. "{role} — {company} {conn} {city}"   (everything fits)
- *   2. "{role} {conn} {city}"               (drop company, keep location)
- *   3. "{role} — {company}"                 (no city available)
- *   4. "{role}"                             (only the role fits)
- *   5. word-truncated role + " {conn} {city}" (city tail preserved)
- *   6. word-truncated role                  (no city to preserve)
+ * The city goes last: it carries the local query ("<role> <città>") and keeps a
+ * role open in N towns from collapsing into N equal titles.
  *
- * The city is NEVER dropped while it fits: it carries the local search
- * intent ("<role> <città>" queries) AND it is the disambiguator that keeps
- * multi-sede roles (same title × N cities) from collapsing into duplicate
- * titles (audit:title-uniqueness is a hard deploy gate). The company is the
- * first token sacrificed: it already appears in the H1, meta description
- * and JSON-LD `hiringOrganization`.
- *
- * EXCEPTION — `options.cityOptional` (#1932): for pages the caller has proven
- * non-colliding without the city, the city is droppable. WHEN a company exists,
- * the city survives only inside the full "role — company a city" candidate; the
- * moment that overflows the cascade skips the "role a city" and city-tail-
- * truncation steps and falls to the city-less "role — company" / "role" path so
- * the role fills the budget without a mid-`…`. WHEN there is no company,
- * "role a city" is the sole city-bearing candidate and is KEPT — so the city is
- * dropped only on OVERFLOW (via the empty `cityTail` in the truncation branch),
- * never when it would otherwise fit. This eliminates the residual mid-`…` titles
- * (17.8 % active / 22.8 % expired) where role+city blew the 66-char cap without
- * stripping the geo keyword from titles that had room for it.
+ * Never an ellipsis: a cut title ends on a whole word. Never the exact heading
+ * of the page, which is "{role} — {company}" (audit:h1-title-duplicates): the
+ * next candidate is used. That case used to be patched with a hash, and it was
+ * the most seen one: the title of every job whose city did not fit after a long
+ * employer name.
  *
  * The brand suffix is appended only when the final headline still fits
  * (buildTitleWithBrand policy). The optional disambiguator is budgeted
@@ -735,59 +751,44 @@ export function composeSerpJobTitle(
   const maxChars = options.maxChars ?? TITLE_MAX_CHARS;
   const role = String(jobTitle || '').trim().replace(/\s+/g, ' ');
   const cleanCompany = String(company || '').trim();
+  const shortCompany = shortEmployerName(cleanCompany);
   const cleanCity = String(city || '').trim();
   const connector = JOB_TITLE_CITY_CONNECTOR[locale] || JOB_TITLE_CITY_CONNECTOR.it;
   const disambToken = String(options.disambiguator || '').trim().replace(/\s+/g, ' ');
   const disamb = disambToken ? ` · ${disambToken}` : '';
-  const budget = Math.max(1, maxChars - disamb.length);
   const measureLength = options.measureLength || ((value: string) => value.length);
-  const fitsWithDisambiguator = (headline: string): boolean =>
-    measureLength(`${headline}${disamb}`) <= maxChars;
-  const cityOptional = options.cityOptional === true;
-
-  // When the city is droppable, it survives ONLY in the full
-  // "role — company a city" candidate: once that overflows we fall straight to
-  // the city-less "role — company" path so the role takes the whole budget
-  // without a mid-word `…`. Otherwise the city is mandatory and stays while it
-  // fits (the standard cascade below).
-  //
-  // The "role a city" candidate is skipped only when the city is droppable AND
-  // a company exists to carry the city-less fallback — for a no-company job
-  // "role a city" is the ONLY candidate bearing the city, so keeping it ensures
-  // the city is dropped on OVERFLOW (via the `cityTail` logic below), never when
-  // it would otherwise fit. (#1932 reviewer 🔴.)
+  // The disambiguator is part of the emitted title, so candidates are measured
+  // with it, and with the caller's escaping: checking raw length alone lets an
+  // `&`/`<` expansion consume the reserved suffix budget.
+  const fits = (headline: string): boolean => measureLength(`${headline}${disamb}`) <= maxChars;
+  const finish = (headline: string): string => buildTitleWithBrand(headline + disamb, brand, maxChars, measureLength);
+  const heading = cleanCompany ? `${role} — ${cleanCompany}`.toLowerCase() : '';
+  const lean = leanRole(role);
+  const cityTail = cleanCity ? ` ${connector} ${cleanCity}` : '';
+  const withCity = (name: string): string[] => (name && cityTail ? [
+    cleanCompany ? `${name} — ${cleanCompany}${cityTail}` : '',
+    cleanCompany ? `${name} — ${shortCompany}${cityTail}` : '',
+    `${name}${cityTail}`,
+  ] : []);
   const candidates = [
-    cleanCompany && cleanCity ? `${role} — ${cleanCompany} ${connector} ${cleanCity}` : '',
-    (!cityOptional || !cleanCompany) && cleanCity ? `${role} ${connector} ${cleanCity}` : '',
-    cleanCompany ? `${role} — ${cleanCompany}` : '',
+    ...[...new Set([role, lean, roleHead(lean)])].flatMap(withCity),
+    ...(cleanCompany ? [`${role} — ${cleanCompany}`, `${role} — ${shortCompany}`] : []),
     role,
+    lean,
   ].filter(Boolean);
-  // The disambiguator is part of the emitted title, so fit candidates against
-  // the same escaped (or otherwise caller-supplied) measurement used by the
-  // emitter. Checking raw length alone lets an `&`/`<` expansion consume the
-  // reserved suffix budget; the final 66-char pass then truncates the suffix
-  // and collapses two otherwise distinct titles back together.
-  let headline = candidates.find(fitsWithDisambiguator);
-  if (!headline) {
-    // The city tail is preserved during truncation only when the city is
-    // mandatory; a droppable city is sacrificed before the role is truncated.
-    const cityTail = !cityOptional && cleanCity ? ` ${connector} ${cleanCity}` : '';
-    const roleBudget = budget - cityTail.length;
-    // Preserve the city tail while a meaningful role fragment (≥12 chars)
-    // still fits; a malformed/oversized `city` (crawler body-text leak)
-    // falls through to role-only truncation so the cap always holds.
-    const fallbackHeadline = cityTail && roleBudget >= 12
-      ? truncateHeadline(role, roleBudget) + cityTail
-      : truncateHeadline(role, budget);
-    headline = fitsWithDisambiguator(fallbackHeadline)
-      ? fallbackHeadline
-      : truncateHeadlineToMeasuredBudget(
-        fallbackHeadline,
-        maxChars,
-        (candidate) => measureLength(`${candidate}${disamb}`),
-      );
+  const chosen = candidates.find((candidate) => fits(candidate) && finish(candidate).toLowerCase() !== heading);
+  if (chosen) return finish(chosen);
+
+  // The role alone is too long. The city keeps its place unless it is droppable
+  // or malformed (crawler body text leaked into the field), that is when it
+  // leaves less than 12 characters to the role.
+  const keepsCity = !options.cityOptional && fits(`${lean.slice(0, 12)}${cityTail}`);
+  const tail = keepsCity ? cityTail : '';
+  for (let budget = Math.min(lean.length, maxChars); budget >= 1; budget -= 1) {
+    const cut = truncateClauseAware(lean, budget, budget, true);
+    if (cut && fits(`${cut}${tail}`)) return finish(`${cut}${tail}`);
   }
-  return buildTitleWithBrand(headline + disamb, brand, maxChars, measureLength);
+  return finish(truncateHeadlineToMeasuredBudget(role, maxChars, (value) => measureLength(`${value}${disamb}`)));
 }
 
 /**
