@@ -1925,6 +1925,8 @@ describe('the page the formula points at cannot change without saying so (#5765)
     '2026-10-04.1': '3fbfaa874cf97511',
     // 2026-11-27 — the job-alerts cadence sentence (05:00 UTC + 12:07 UTC safety pass).
     '2026-11-27.1': '843ea1418bd18a89',
+    // 2026-12-23 — the application reminder: 3 hours after the click, two daily runs.
+    '2026-12-23.1': '8aa57b530a2b52da',
   };
 
   it('matches the current page against the fingerprint of the current version', () => {
