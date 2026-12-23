@@ -4,6 +4,7 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { iterateJsonArrayFile, parseLargeJsonArray, readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { readJsonArrayFile } from '../scripts/lib/streaming-json-array.mjs';
 
 describe('large JSON reader', () => {
   it('parses nested records when chunks split strings and objects', () => {
@@ -340,6 +341,17 @@ describe('large JSON reader against JSON.parse', () => {
     fs.writeFileSync(target, JSON.stringify([{ a: 1 }, { a: 'x'.repeat(100) }]));
     expect(() => [...iterateJsonArrayFile(target, { maxItemBytes: 64 })]).toThrow(/exceeds the inline parser limit/);
     expect([...iterateJsonArrayFile(target, { maxItemBytes: 256 })]).toHaveLength(2);
+  });
+
+  it('gives cleanup-jobs the same scan, for a top-level array only', () => {
+    const target = path.join(dir, 'case.json');
+    fs.writeFileSync(target, ' [{"a":"é"},{"b":[1]}]\n');
+    expect(readJsonArrayFile(target)).toEqual([{ a: 'é' }, { b: [1] }]);
+    expect(readJsonArrayFile(target, { collect: false })).toBe(2);
+    for (const text of ['', '{"jobs":[]}', '[{"a":1},', '[{"a":1},]', '[{}]x', '\ufeff[]']) {
+      fs.writeFileSync(target, text);
+      expect(() => readJsonArrayFile(target, { collect: false }), text).toThrow(SyntaxError);
+    }
   });
 
   it('joins text chunks split inside a surrogate pair and refuses a lone surrogate', () => {
