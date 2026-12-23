@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-schoenberg",
-  "assembledAt": "2026-12-23T09:14:49.710Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:10:48.612Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "klinik-schoenberg-ce0c4d120a1f",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/a16ce66f550cacf4f12a8e90df158121/berufswahl-schnupperpraktikant-in-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:36.880Z",
+      "crawledAt": "2026-12-23T21:10:44.852Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -102,16 +102,16 @@
         ]
       },
       "firstSeenAt": "2026-05-20T06:08:36.255Z",
-      "salaryMin": 76000,
-      "salaryMax": 106000,
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 106000,
+          "minValue": 9000,
+          "maxValue": 16500,
           "unitText": "YEAR"
         }
       },
@@ -128,7 +128,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:36.880Z",
+      "validThrough": "2027-01-22T21:10:44.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -163,7 +163,7 @@
       "url": "https://my.jobalino.ch/job/ad9827b92dcdcf1fdd96bf6bb8cc6c02/lehrstelle-2027-praktiker-in-hotellerie-hauswirtschaft-eba",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:36.578Z",
+      "crawledAt": "2026-12-23T21:10:44.556Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -218,16 +218,16 @@
         ]
       },
       "firstSeenAt": "2026-06-09T22:38:31.386Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 12200,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 12200,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
@@ -244,7 +244,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:36.578Z",
+      "validThrough": "2027-01-22T21:10:44.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://my.jobalino.ch/job/73659d11d66726d34baa1203b951e13a/lehrstelle-2027-fachfrau-mann-hotellerie-hauswirtschaft-efz",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:36.247Z",
+      "crawledAt": "2026-12-23T21:10:44.250Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -333,16 +333,16 @@
         ]
       },
       "firstSeenAt": "2026-06-09T22:38:31.937Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
@@ -359,7 +359,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:36.247Z",
+      "validThrough": "2027-01-22T21:10:44.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -394,7 +394,7 @@
       "url": "https://my.jobalino.ch/job/e7485250903f75718f577817aa1a483a/fachperson-gesundheit-fage-w-m-d_227",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:35.931Z",
+      "crawledAt": "2026-12-23T21:10:43.946Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -458,7 +458,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:35.931Z",
+      "validThrough": "2027-01-22T21:10:43.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -492,7 +492,7 @@
       "url": "https://my.jobalino.ch/job/80e424e55beb9566fa7b9d166549929e/dipl-pflegefachperson-hf-fh-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:35.580Z",
+      "crawledAt": "2026-12-23T21:10:43.648Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -591,7 +591,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:35.580Z",
+      "validThrough": "2027-01-22T21:10:43.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -625,7 +625,7 @@
       "url": "https://my.jobalino.ch/job/d377ec5e3dcd50e041dee7135160a127/medizinische-r-masseur-in-w-m-d_316",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:35.252Z",
+      "crawledAt": "2026-12-23T21:10:43.351Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -693,14 +693,14 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T09:14:35.252Z",
+      "validThrough": "2027-01-22T21:10:43.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-schoenberg-39330e8c4fd6",
-      "slug": "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+      "slug": "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
       "slugByLocale": {
-        "de": "stv-leitung-therapiekoordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+        "de": "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
         "it": "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
         "en": "stv-head-of-therapy-coordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
         "fr": "stv-responsable-de-la-coordination-therapeutique-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
@@ -727,7 +727,7 @@
       "url": "https://my.jobalino.ch/job/3f66235529d03d74b963b722b286e802/lehrstelle-2027-koch-koechin-efz_3782",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:14:34.821Z",
+      "crawledAt": "2026-12-23T21:10:43.034Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -777,12 +777,13 @@
       "externalId": "3f66235529d03d74b963b722b286e802",
       "previousSlugsByLocale": {
         "de": [
-          "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
           "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
-          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
+          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
+          "stv-leitung-therapiekoordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
         ],
         "it": [
-          "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten"
+          "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
+          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
         ],
         "en": [
           "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
@@ -797,19 +798,21 @@
       },
       "previousSlugs": [
         "lehrstelle-2027-koch-kochin-efz-100-klinik-schoenberg-gunten",
-        "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
+        "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+        "stv-leitung-therapiekoordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+        "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
       ],
       "firstSeenAt": "2026-12-15T08:01:25.091Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
@@ -826,7 +829,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T09:14:34.821Z",
+      "validThrough": "2027-03-14T21:10:43.034Z",
       "validThroughSource": "last-observed-window"
     }
   ]
