@@ -743,6 +743,20 @@ describe('a live run queues one video on both platforms', () => {
     expect(pending[0].ledgerEntries.map((e) => e.id)).not.toContain(repeated.id);
   });
 
+  it('never builds a second, different video when one channel already has the slot', async () => {
+    const world = makeWorld();
+    await run(world, { only: 'job' });
+    const first = loadQueue(world.files.instagram).pending[0] as { ledgerEntries: { id: string; kind: string }[] };
+    const repeated = first.ledgerEntries[1];
+    // TikTok keeps its queued video; only Instagram would refuse it
+    world.ledgers.instagram.posted.push({ id: repeated.id, kind: repeated.kind, day: '2026-11-01', ts: '2026-11-01T10:00:00Z' });
+    const builds = world.buildExplainer.mock.calls.length;
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['skipped']);
+    expect(world.buildExplainer.mock.calls.length).toBe(builds);
+    expect(loadQueue(world.files.tiktok).pending).toHaveLength(1);
+  });
+
   it('a published slot is not rebuilt either', async () => {
     const world = makeWorld();
     for (const channel of ['instagram', 'tiktok']) world.ledgers[channel].posted.push({ id: 'job-1', kind: 'job', day: '2026-12-16', queueId: 'job-2026-12-16' });

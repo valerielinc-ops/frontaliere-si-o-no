@@ -225,10 +225,17 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   // article, possibly a different article.
   const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
   const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
-  // A saved video that carries something already posted would be refused again: build a new one.
-  const refused = reusable && missing.some((channel) => alreadyPosted(deps.ledger(channel), (manifest.ledgerItems ?? []).map((item) => ({ kind, id: item.id }))));
-  if (live && manifest && reusable && !refused) {
-    return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
+  if (live && manifest && reusable) {
+    // The robot refuses a channel whose ledger already holds one of these rows. A new video is built only when NO
+    // channel has the slot: next to a video that is out or queued elsewhere it would be a second, different one.
+    const rows = (manifest.ledgerItems ?? []).map((item) => ({ kind, id: item.id }));
+    const open = missing.filter((channel) => !alreadyPosted(deps.ledger(channel), rows));
+    if (open.length) return { reuse: { base, kind, slotDay, manifest, reusable, missing: open, deps, now, log } };
+    if (missing.length < CHANNELS.length) {
+      const why = `${missing.join(' e ')}: il video dello slot contiene contenuti già pubblicati lì`;
+      log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+      return stop({ ...base, status: 'skipped', reason: why });
+    }
   }
 
   // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
