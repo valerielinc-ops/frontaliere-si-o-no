@@ -94,7 +94,8 @@
         "directeur-magasin-h-f-nb-kiabi-aigle-kiabi-aigle-2095e7e4",
         "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-69c84638",
         "directeur-magasin-h-f-nb-kiabi-aigle-kiabi-aigle",
-        "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle"
+        "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle",
+        "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d"
       ],
       "en": [
         "directeur-magasin-h-f-nb-kiabi-aigle-kiabi-aigle",
@@ -123,7 +124,8 @@
       "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-69c84638",
       "directeur-magasin-h-f-nb-kiabi-aigle-kiabi-aigle",
       "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle",
-      "director-store-h-f-nb-kiabi-aigle-kiabi-suisse-aigle"
+      "director-store-h-f-nb-kiabi-aigle-kiabi-suisse-aigle",
+      "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d"
     ],
     "sourceIdentityHistory": [
       {
@@ -154,7 +156,33 @@
       "fr": {
         "directeur-magasin-h-f-nb-kiabi-aigle-kiabi-aigle": "VD"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "path": "/cerca-lavoro-ticino/direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "path": "/en/find-jobs-vaud/direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "path": "/de/jobs-in-der-waadt/direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "path": "/fr/trouver-emploi-vaud/direttore-h-f-nb-kiabi-aigle-kiabi-suisse-aigle-1beb980b4d",
+        "canton": "VD"
+      }
+    ]
   },
   {
     "slug": "consulente-di-vendita-contratto-on-time-cdi-studente-part-time-m-f-nb-kiabi-friburgo-kiabi-suisse-fribourg",

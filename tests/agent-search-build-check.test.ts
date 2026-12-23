@@ -7,24 +7,27 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkAgentSearchBuild, itemsBySection } from '../scripts/agent-search-build-check.mjs';
 
-const index = (partial = false) => ({
-  indexedArticles: 4,
-  docs: [[0, 0], [1, 0], [2, 0], [3, 0]],
-  articles: [['blog', 'a'], ['canton-ti', 'b'], ['canton-zh', 'c'], ['glossary', 'd']],
+const PAGES = ['tool', 'border', 'premiums', 'faq', 'jobs'];
+const index = (partial = false, pages = PAGES) => ({
+  indexedArticles: 4 + pages.length,
+  docs: Array.from({ length: 4 + pages.length }, (_, i) => [i, 0]),
+  articles: [['blog', 'a'], ['canton-ti', 'b'], ['canton-zh', 'c'], ['glossary', 'd'], ...pages.map((kind) => [kind, kind])],
   ...(partial ? { partial: true } : {}),
 });
 
+const COUNTS = { blog: 1, 'canton-*': 2, glossary: 1, tool: 1, border: 1, premiums: 1, faq: 1, jobs: 1 };
+
 describe('agent-search-build-check', () => {
   it('counts the items per section, the canton sections as one', () => {
-    expect(itemsBySection(index())).toEqual({ blog: 1, 'canton-*': 2, glossary: 1 });
+    expect(itemsBySection(index())).toEqual(COUNTS);
     expect(itemsBySection(undefined)).toEqual({});
   });
 
   it('passes a complete build and logs its counts', async () => {
     const lines: string[] = [];
     const counts = await checkAgentSearchBuild({ build: async () => index(), log: (line: string) => lines.push(line) });
-    expect(counts).toEqual({ blog: 1, 'canton-*': 2, glossary: 1 });
-    expect(lines[0]).toMatch(/4 items, 4 documents in/);
+    expect(counts).toEqual(COUNTS);
+    expect(lines[0]).toMatch(/9 items, 9 documents in/);
   });
 
   it('fails a build that throws, like the 403 of deploy 50816351127', async () => {
@@ -40,6 +43,11 @@ describe('agent-search-build-check', () => {
       return index(true);
     };
     await expect(checkAgentSearchBuild({ build, log: () => {} })).rejects.toThrow(/partial .*answered 403/);
+  });
+
+  it('fails a build without the calculators and job hubs, not filled before the deploy', async () => {
+    const build = async () => index(false, ['tool']);
+    await expect(checkAgentSearchBuild({ build, log: () => {} })).rejects.toThrow(/no page of kind border, premiums, faq, jobs/);
   });
 
   it('runs in the deploy workflow before wrangler deploy', () => {

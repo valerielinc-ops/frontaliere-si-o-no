@@ -1,0 +1,24 @@
+{
+  "companyKey": "h-och-ch",
+  "companyName": "Kantonsspital St. Gallen",
+  "companyHost": "h-och.ch",
+  "verifiedEmployerDomain": "h-och.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.h-och.ch/job-karriere/arbeiten-bei-hoch/"
+  ],
+  "detailTemplate": "/job-karriere/arbeiten-bei-hoch/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Vereinbarkeit von Beruf und Privatleben Erfahre, welche Lösungen wir zur Förderung deiner Work-Life-Balance anbieten. Mehr erfahren",
+    "Einblicke unserer Mitarbeitenden Unsere Mitarbeitenden erzählen, wie es ist, Teil unseres Teams zu sein. Mehr erfahren"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-23T12:56:31.176Z",
+  "candidateKey": "kantonsspital-st-gallen"
+}

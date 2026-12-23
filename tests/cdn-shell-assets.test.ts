@@ -635,7 +635,7 @@ describe('shellAssetsFromStaticScripts', () => {
 
     expect(assets.map((asset) => asset.key)).toEqual(files.map(([name]) => `assets/${name}`));
     expect(assets.map((asset) => asset.key)).toContain(`assets/${GTAG_INIT_VERSIONED_FILENAME}`);
-    for (const name of ['gtag-init', 'site-support', 'adsense-loader', 'partnerize-tag', 'meta-pixel-base-code']) {
+    for (const name of ['gtag-init', 'site-support', 'adsense-loader', 'meta-pixel-base-code']) {
       const stableFilename = `${name}.js`;
       const versionedFilename = assets.find((asset) => new RegExp(`^assets/${name}-[a-f0-9]{12}\\.js$`).test(asset.key))?.key.slice('assets/'.length);
       expect(contents.get(stableFilename), `${stableFilename} must be emitted`).toBeTruthy();

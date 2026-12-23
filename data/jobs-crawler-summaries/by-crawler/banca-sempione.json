@@ -1,16 +1,16 @@
 {
   "key": "banca-sempione",
   "label": "Banca del Sempione",
-  "generatedAt": "2026-12-22T21:08:18.275Z",
+  "generatedAt": "2026-12-23T13:11:31.905Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 8683,
-  "avgDurationMs": 8683,
+  "durationMs": 14465,
+  "avgDurationMs": 14465,
   "durationHistory": [
-    8683
+    14465
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -29,7 +29,7 @@
       "datePosted": "2026-04-24T08:00:41Z",
       "postedDate": "2026-04-24T08:00:41Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-22T21:08:17.067Z",
+      "crawledAt": "2026-12-23T13:11:29.994Z",
       "source": "company-website",
       "slug": "banca-del-sempione-global-wealth-management-private-banker-zurich-2",
       "sourceLang": "it",
@@ -47,7 +47,7 @@
       "applyUrl": "https://www.bancasempione.ch/job/global-wealth-management-private-banker-zurich-2/",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:08:17.067Z",
+      "validThrough": "2027-01-22T13:11:29.994Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -70,7 +70,7 @@
       "datePosted": "2026-04-23T08:30:00Z",
       "postedDate": "2026-04-23T08:30:00Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-22T21:08:17.067Z",
+      "crawledAt": "2026-12-23T13:11:29.994Z",
       "source": "company-website",
       "slug": "banca-del-sempione-global-wealth-management-consulente-alla-clientela-private-banker",
       "sourceLang": "it",
@@ -88,7 +88,7 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://www.bancasempione.ch/job/global-wealth-management-consulente-alla-clientela-private-banker/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:08:17.067Z",
+      "validThrough": "2027-01-22T13:11:29.994Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 94,
       "_qualityBreakdown": {
@@ -99,5 +99,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sfs-group",
-  "assembledAt": "2026-12-22T23:22:20.799Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:05:48.501Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "sfs-group-f0d4e07ab393",
@@ -34,7 +34,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-innendienst-bau-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.454Z",
+      "crawledAt": "2026-12-23T13:05:33.547Z",
       "addressLocality": "Buchs ZH",
       "addressRegion": "ZH",
       "streetAddress": "Buchs ZH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:22:14.454Z",
+      "validThrough": "2027-01-22T13:05:33.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/verkaufsberater-in-im-handwerkercenter-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.433Z",
+      "crawledAt": "2026-12-23T13:05:33.496Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:22:14.433Z",
+      "validThrough": "2027-01-22T13:05:33.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/steuerungstechniker-in-anlagentechniker-in-support-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.412Z",
+      "crawledAt": "2026-12-23T13:05:33.434Z",
       "addressLocality": "Hallau",
       "addressRegion": "SH",
       "streetAddress": "Hallau",
@@ -262,7 +262,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:22:14.412Z",
+      "validThrough": "2027-01-22T13:05:33.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/specialist-learning-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.389Z",
+      "crawledAt": "2026-12-23T13:05:33.396Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -373,8 +373,82 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:22:14.389Z",
+      "validThrough": "2027-03-15T13:05:33.396Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sfs-group-f8db7dea400b",
+      "slug": "senior-site-reliability-engineer-sre-m-f-d-sfs-group-heerbrugg",
+      "slugByLocale": {
+        "de": "senior-site-reliability-engineer-sre-m-f-d-sfs-group-heerbrugg",
+        "it": "senior-site-reliability-engineer-sre-m-f-d-sfs-group-heerbrugg",
+        "en": "senior-site-reliability-engineer-sre-m-f-d-sfs-group-heerbrugg",
+        "fr": "senior-site-reliability-engineer-sre-m-f-d-sfs-group-heerbrugg"
+      },
+      "company": "SFS Group",
+      "companyKey": "sfs-group",
+      "companyDomain": "sfs.com",
+      "title": "Senior Site Reliability Engineer (SRE) (m/f/d)",
+      "titleByLocale": {
+        "de": "Senior Site Reliability Engineer (SRE) (m/f/d)",
+        "it": "Senior Site Reliability Ingegnere (SRE) (m/f/d)",
+        "en": "Senior Site Reliability Engineer (SRE) (m/f/d)",
+        "fr": "Senior Site Reliability Ingénieur (SRE) (m/f/d)"
+      },
+      "description": "Bei uns treffen Cloud und Werkhalle aufeinander. Wir bauen ein Ökosystem, das den ganzen Weg abdeckt: An der Maschine werden Daten in Echtzeit erfasst, in unseren Shopfloor-Anwendungen verarbeitet und über eine zentrale Datenplattform bereitgestellt. Darauf bauen Cockpits für Operator und Führung, Analytics, Simulation und AI Agents auf. Damit unsere Entwickler das bauen können, braucht es eine Plattform, die in der Cloud genauso zuverlässig läuft wie direkt an der Maschine. Diese Plattform baust und betreibst du. Zusammen mit den Teams gestaltest du die Lösungen mit, von der Architektur bis zum Betrieb. Your Tasks:\n• Aufbau und Betrieb unserer Kubernetes-Plattform über Cloud, On-Premise und Edge\n• Automatisierung mit Infrastructure as Code, GitOps und CI/CD\n• Betrieb von Message Brokern, Streaming-Plattformen und Datenbanken, mit Monitoring, Alerting und getesteten Backups für hohe Verfügbarkeit und Wiederherstellbarkeit\n• Bereitstellung und Betrieb der Infrastruktur für AI-Anwendungen, z.B. GPU-Ressourcen, Model Serving, LLM-Plattformen und die Anbindung von AI Agents\n• Cyber Security mit Identity-, Access- und Secret-Management sowie Security by Design\n• Mitgestaltung der globalen OT-Architektur und des Operating Models, inklusive Netzwerk, Security, Remote Access und Betrieb in den Werken\n• Provisionierung und Lifecycle-Management von Edge-Geräten in der Fertigung, inklusive Echtzeit-Datenverarbeitung direkt an der Maschine\n• Mitgestaltung von Architektur und Deployment zusammen mit den Entwicklungsteams sowie Root-Cause-Analyse bei Störungen Your profile:\n• Erfahrung mit Kubernetes- und Linux-Plattformen\n• Fundiertes Know-how in Netzwerk und Security\n• Erfahrung mit IaC, GitOps, CI/CD sowie Messaging und Streaming\n• Freude an Platform Engineering und an der Zusammenarbeit mit Entwicklern\n• Kenntnisse in industriellen bzw. OT-Umgebungen von Vorteil\n• Erfahrung mit dem Betrieb von AI- oder ML-Workloads von Vorteil We offer:\n• Sechs Wochen Ferien & zusätzlicher Ferienkauf möglich\n• Jährliche Erfolgsbeteiligung\n• Eigene gesunde Pensionskasse mit individuellen Sparplänen\n• Zahlreiche Sportangebote & Mitarbeiterevents\n• Weitere Benefits: https://join.sfs.com/ch/de/benefits/ Have we sparked your interest?: Bewerbe dich noch heute über unsere Homepage www.sfs.com/jobs",
+      "descriptionByLocale": {
+        "de": "Bei uns treffen Cloud und Werkhalle aufeinander. Wir bauen ein Ökosystem, das den ganzen Weg abdeckt: An der Maschine werden Daten in Echtzeit erfasst, in unseren Shopfloor-Anwendungen verarbeitet und über eine zentrale Datenplattform bereitgestellt. Darauf bauen Cockpits für Operator und Führung, Analytics, Simulation und AI Agents auf. Damit unsere Entwickler das bauen können, braucht es eine Plattform, die in der Cloud genauso zuverlässig läuft wie direkt an der Maschine. Diese Plattform baust und betreibst du. Zusammen mit den Teams gestaltest du die Lösungen mit, von der Architektur bis zum Betrieb. Your Tasks:\n• Aufbau und Betrieb unserer Kubernetes-Plattform über Cloud, On-Premise und Edge\n• Automatisierung mit Infrastructure as Code, GitOps und CI/CD\n• Betrieb von Message Brokern, Streaming-Plattformen und Datenbanken, mit Monitoring, Alerting und getesteten Backups für hohe Verfügbarkeit und Wiederherstellbarkeit\n• Bereitstellung und Betrieb der Infrastruktur für AI-Anwendungen, z.B. GPU-Ressourcen, Model Serving, LLM-Plattformen und die Anbindung von AI Agents\n• Cyber Security mit Identity-, Access- und Secret-Management sowie Security by Design\n• Mitgestaltung der globalen OT-Architektur und des Operating Models, inklusive Netzwerk, Security, Remote Access und Betrieb in den Werken\n• Provisionierung und Lifecycle-Management von Edge-Geräten in der Fertigung, inklusive Echtzeit-Datenverarbeitung direkt an der Maschine\n• Mitgestaltung von Architektur und Deployment zusammen mit den Entwicklungsteams sowie Root-Cause-Analyse bei Störungen Your profile:\n• Erfahrung mit Kubernetes- und Linux-Plattformen\n• Fundiertes Know-how in Netzwerk und Security\n• Erfahrung mit IaC, GitOps, CI/CD sowie Messaging und Streaming\n• Freude an Platform Engineering und an der Zusammenarbeit mit Entwicklern\n• Kenntnisse in industriellen bzw. OT-Umgebungen von Vorteil\n• Erfahrung mit dem Betrieb von AI- oder ML-Workloads von Vorteil We offer:\n• Sechs Wochen Ferien & zusätzlicher Ferienkauf möglich\n• Jährliche Erfolgsbeteiligung\n• Eigene gesunde Pensionskasse mit individuellen Sparplänen\n• Zahlreiche Sportangebote & Mitarbeiterevents\n• Weitere Benefits: https://join.sfs.com/ch/de/benefits/ Have we sparked your interest?: Bewerbe dich noch heute über unsere Homepage www.sfs.com/jobs",
+        "it": "Con noi, cloud e workshop si incontrano. Stiamo costruendo un ecosistema che copre tutto il percorso: i dati vengono registrati sulla macchina in tempo reale, elaborati nelle nostre applicazioni di piano negozio e resi disponibili tramite una piattaforma dati centrale. Questo è basato su cockpits per l'operatore e la leadership, analisi, simulazione e agenti AI. Affinché i nostri sviluppatori siano in grado di costruire questo, abbiamo bisogno di una piattaforma che funziona in modo affidabile nel cloud come direttamente sulla macchina. Costruisci e gestisci questa piattaforma. Insieme ai team, si modellano le soluzioni, dall'architettura alle operazioni. I vostri compiti:\n• Costruire e gestire la nostra piattaforma Kubernetes tramite cloud, on-premise e edge\n• Automazione con Infrastructure come Codice, GitOps e CI/CD\n• Funzionamento di broker di messaggi, piattaforme di streaming e database, con monitoraggio, avvisi e backup testati per alta disponibilità e recuperabilità\n• Fornitura e funzionamento dell'infrastruttura per applicazioni AI, ad esempio risorse GPU, servizio modelli, piattaforme LLM e il collegamento di agenti AI\n• Sicurezza informatica con identità, accesso e gestione segreta e sicurezza da disegno\n• Co-design dell'architettura globale OT e del modello operativo, tra cui rete, sicurezza, accesso remoto e funzionamento negli impianti\n• Fornitura e gestione del ciclo di vita dei dispositivi di bordo in produzione, tra cui elaborazione dati in tempo reale direttamente sulla macchina\n• Co-creazione di architettura e distribuzione insieme con i team di sviluppo e l'analisi della causa radice per le interruzioni Il tuo profilo:\n• Esperienza con Kubernetes e piattaforme Linux\n• Competenze sonore in rete e sicurezza\n• Esperienza con IaC, GitOps, CI/CD e messaggistica e streaming\n• Godere di ingegneria della piattaforma e lavorare con gli sviluppatori\n• La conoscenza degli ambienti industriali o OT è utile\n• Esperienza in esecuzione AI o ML workload di vantaggio Offriamo:\n• Sei settimane di vacanze e possibilità di acquisto di vacanze aggiuntive\n• Partecipazione annuale al successo\n• fondi pensione sani propri con piani di risparmio individuali\n• Numerose offerte sportive & eventi dei dipendenti\n• Altri vantaggi: https://join.sfs.com/ch/en/benefits/ Abbiamo suscitato il vostro interesse?: Applicare oggi tramite la nostra homepage www.sfs.com/jobs",
+        "en": "With us, cloud and workshop meet. We are building an ecosystem that covers all the way: Data is recorded on the machine in real time, processed in our shop floor applications and made available via a central data platform. This is based on cockpits for operator and leadership, analytics, simulation and AI agents. In order for our developers to be able to build this, we need a platform that runs just as reliably in the cloud as directly on the machine. You build and operate this platform. Together with the teams, you shape the solutions, from architecture to operations. Your Tasks:\n• Building and operating our Kubernetes platform via cloud, on-premise and edge\n• Automation with Infrastructure as Code, GitOps and CI/CD\n• Operation of message brokers, streaming platforms and databases, with monitoring, alerting and tested backups for high availability and recoverability\n• Provision and operation of the infrastructure for AI applications, e.g. GPU resources, model serving, LLM platforms and the connection of AI agents\n• Cyber Security with Identity, Access and Secret Management and Security by Design\n• Co-design of the global OT architecture and operating model, including network, security, remote access and operation in the plants\n• Provisioning and lifecycle management of edge devices in production, including real-time data processing directly on the machine\n• Co-creation of architecture and deployment together with the development teams as well as root cause analysis for disruptions Your profile:\n• Experience with Kubernetes and Linux platforms\n• Sound expertise in network and security\n• Experience with IaC, GitOps, CI/CD as well as messaging and streaming\n• Enjoying platform engineering and working with developers\n• Knowledge of industrial or OT environments are beneficial\n• Experience running AI or ML workloads of advantage We offer:\n• Six weeks of holidays & additional holiday purchase possible\n• Annual participation in success\n• Own healthy pension fund with individual savings plans\n• Numerous sports offers & employee events\n• Other benefits: https://join.sfs.com/ch/en/benefits/ Have we sparked your interest?: Apply today via our homepage www.sfs.com/jobs",
+        "fr": "Avec nous, le nuage et l'atelier se rencontrent. Nous construisons un écosystème qui couvre tout le chemin: Les données sont enregistrées sur la machine en temps réel, traitées dans nos applications d'atelier et rendues disponibles via une plate-forme de données centrale. Il est basé sur des cockpits pour l'opérateur et le leadership, l'analyse, la simulation et les agents d'IA. Pour que nos développeurs puissent construire cela, nous avons besoin d'une plate-forme qui fonctionne tout aussi fiable dans le cloud que directement sur la machine. Vous construisez et exploitez cette plateforme. Avec les équipes, vous façonnez les solutions, de l'architecture aux opérations. Vos tâches :\n• Construction et exploitation de notre plateforme Kubernetes via cloud, sur site et bord\n• Automatisation avec l'infrastructure comme code, GitOps et CI/CD\n• Fonctionnement des courtiers de messages, des plateformes de streaming et des bases de données, avec surveillance, alerte et sauvegardes testées pour une disponibilité et une récupération élevées\n• Fourniture et exploitation de l'infrastructure pour les applications d'IA, par exemple ressources GPU, service modèle, plates-formes LLM et connexion des agents d'IA\n• Cybersécurité avec identité, accès et gestion secrète et sécurité par conception\n• Co-conception de l'architecture globale OT et du modèle d'exploitation, y compris le réseau, la sécurité, l'accès à distance et l'exploitation dans les usines\n• Fourniture et gestion du cycle de vie des dispositifs de bord en production, y compris le traitement des données en temps réel directement sur la machine\n• Co-création de l'architecture et déploiement avec les équipes de développement ainsi que l'analyse des causes profondes des perturbations Votre profil:\n• Expérience avec Kubernetes et les plateformes Linux\n• Une bonne expertise en réseau et sécurité\n• Expérience avec IaC, GitOps, CI/CD ainsi que messagerie et streaming\n• Profitez de l'ingénierie de plateforme et de travailler avec les développeurs\n• La connaissance des environnements industriels ou OT est bénéfique\n• Expérience de gestion des charges de travail en AI ou en ML d'avantage Nous offrons:\n• Six semaines de vacances et achat de vacances supplémentaires possible\n• Participation annuelle au succès\n• Un fonds de pension sain avec des régimes d'épargne individuels\n• Nombreuses offres sportives et événements pour les employés\n• Autres avantages: https://join.sfs.com/ch/fr/bénéfices/ Avons-nous suscité votre intérêt?: Postuler aujourd'hui via notre page d'accueil www.sfs.com/jobs"
+      },
+      "location": "Heerbrugg",
+      "canton": "SG",
+      "url": "https://join.sfs.com/ch/en/vacancies/senior-site-reliability-engineer-(sre)-(m-f-d).html",
+      "source": "SFS Group Dedicated Parser (Umantis/AEM)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T13:05:33.338Z",
+      "addressLocality": "Heerbrugg",
+      "addressRegion": "SG",
+      "streetAddress": "Rosenbergsaustrasse 8",
+      "postalCode": "9435",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Industria / Meccanica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobapplication.sfs.com/Vacancies/3115/Application/CheckLogin/1?lang=eng",
+      "jobReqId": "3115",
+      "legalEntity": "SFS Group Schweiz AG",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 92000,
+      "salaryMax": 140000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 92000,
+          "maxValue": 140000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T13:05:33.338Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T13:05:33.338Z"
     },
     {
       "id": "sfs-group-dbc5dad02930",
@@ -407,7 +481,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sap-modulbetreuer-pp-qm-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.360Z",
+      "crawledAt": "2026-12-23T13:05:33.278Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -458,7 +532,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:14.360Z",
+      "validThrough": "2027-01-22T13:05:33.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -492,7 +566,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/sachbearbeiter-debitorenbuchhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.314Z",
+      "crawledAt": "2026-12-23T13:05:33.233Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -543,7 +617,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:22:14.314Z",
+      "validThrough": "2027-02-04T13:05:33.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +651,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/projektleiter-in-research-development-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.285Z",
+      "crawledAt": "2026-12-23T13:05:33.178Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -622,7 +696,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:22:14.285Z",
+      "validThrough": "2027-02-26T13:05:33.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +730,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/project-manager-building-components-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.256Z",
+      "crawledAt": "2026-12-23T13:05:33.129Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -733,7 +807,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:14.256Z",
+      "validThrough": "2027-01-22T13:05:33.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +841,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/product-manager-rainscreen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.228Z",
+      "crawledAt": "2026-12-23T13:05:33.088Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -839,7 +913,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:14.228Z",
+      "validThrough": "2027-01-22T13:05:33.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -873,7 +947,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-walzen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.196Z",
+      "crawledAt": "2026-12-23T13:05:33.040Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -924,7 +998,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:14.196Z",
+      "validThrough": "2027-01-22T13:05:33.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -958,7 +1032,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/mechaniker-in-schleiftechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.163Z",
+      "crawledAt": "2026-12-23T13:05:32.977Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1009,7 +1083,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T23:22:14.163Z",
+      "validThrough": "2027-02-17T13:05:32.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1117,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/koordinator-in-spritzgiessen-prozessoptimierung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.129Z",
+      "crawledAt": "2026-12-23T13:05:32.913Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "streetAddress": "Altstätten",
@@ -1105,7 +1179,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:22:14.129Z",
+      "validThrough": "2027-03-15T13:05:32.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1139,7 +1213,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/konstrukteur-in-umformwerkzeuge-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.102Z",
+      "crawledAt": "2026-12-23T13:05:32.873Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1190,7 +1264,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:22:14.102Z",
+      "validThrough": "2027-03-03T13:05:32.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1224,7 +1298,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-vocational-training-manager-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.078Z",
+      "crawledAt": "2026-12-23T13:05:32.826Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1282,7 +1356,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:22:14.078Z",
+      "validThrough": "2027-03-15T13:05:32.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1390,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/hr-business-partner-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:22:14.055Z",
+      "crawledAt": "2026-12-23T13:05:32.776Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1353,7 +1427,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T23:22:14.055Z",
+      "validThrough": "2027-02-02T13:05:32.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1387,7 +1461,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/head-of-approval-and-testing-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.028Z",
+      "crawledAt": "2026-12-23T13:05:32.735Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1424,7 +1498,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T23:22:14.028Z",
+      "validThrough": "2027-02-20T13:05:32.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1458,7 +1532,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/gebietsverkaufsleiter-in-befestigungstechnik-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:14.006Z",
+      "crawledAt": "2026-12-23T13:05:32.691Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "SG",
       "streetAddress": "Rotkreuz",
@@ -1509,7 +1583,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:22:14.006Z",
+      "validThrough": "2027-02-24T13:05:32.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1617,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/filialleiter-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.977Z",
+      "crawledAt": "2026-12-23T13:05:32.644Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bern",
@@ -1588,7 +1662,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:22:13.977Z",
+      "validThrough": "2027-02-22T13:05:32.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1622,7 +1696,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/fachverkäufer-in-handwerkstadt-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.951Z",
+      "crawledAt": "2026-12-23T13:05:32.598Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
@@ -1687,7 +1761,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:22:13.951Z",
+      "validThrough": "2027-03-15T13:05:32.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1721,7 +1795,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/business-management-system-specialist-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.924Z",
+      "crawledAt": "2026-12-23T13:05:32.542Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1766,7 +1840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:22:13.924Z",
+      "validThrough": "2027-03-08T13:05:32.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1800,7 +1874,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.890Z",
+      "crawledAt": "2026-12-23T13:05:32.464Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1851,7 +1925,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:13.890Z",
+      "validThrough": "2027-01-22T13:05:32.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1885,7 +1959,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-oder-betriebselektriker-in-–-instandhaltung-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.859Z",
+      "crawledAt": "2026-12-23T13:05:32.398Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -1938,7 +2012,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:13.859Z",
+      "validThrough": "2027-01-22T13:05:32.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1972,7 +2046,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-instandhaltung-im-schichtmodell-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.833Z",
+      "crawledAt": "2026-12-23T13:05:32.317Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2023,7 +2097,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:22:13.833Z",
+      "validThrough": "2027-01-22T13:05:32.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2057,7 +2131,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/automatiker-in-inbetriebsetzungstechniker-in-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.800Z",
+      "crawledAt": "2026-12-23T13:05:32.233Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2108,7 +2182,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T23:22:13.800Z",
+      "validThrough": "2027-02-03T13:05:32.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2142,7 +2216,7 @@
       "url": "https://join.sfs.com/ch/en/vacancies/anwendungstechniker-in-zerspanen-und-spannen-(m-f-d).html",
       "source": "SFS Group Dedicated Parser (Umantis/AEM)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:22:13.719Z",
+      "crawledAt": "2026-12-23T13:05:31.945Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "streetAddress": "Rosenbergsaustrasse 8",
@@ -2195,7 +2269,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:22:13.719Z",
+      "validThrough": "2027-01-27T13:05:31.945Z",
       "validThroughSource": "last-observed-window"
     },
     {

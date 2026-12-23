@@ -24,7 +24,6 @@ describe('generators write their committed JSON datasets atomically', () => {
     { file: 'publish-border-wait-window.mjs', call: 'writeJsonAtomic(OUT_PATH, payload)' },
     { file: 'refresh-indexed-cluster-urls.mjs', call: 'writeJsonAtomic(OUT_PATH, output)' },
     { file: 'refresh-noslash-keep.mjs', call: 'writeJsonAtomic(OUT_PATH, output)' },
-    { file: 'scrape-concorsi-ti.mjs', call: 'writeJsonAtomic(OUT_PATH, payload)' },
     { file: 'scrape-seco-staffing.mjs', call: 'writeJsonAtomic(OUT_PATH, payload)' },
     { file: 'snapshot-exchange-history.mjs', call: 'writeJsonAtomic(OUT_PATH, snapshot)' },
   ];

@@ -1,0 +1,27 @@
+{
+  "companyKey": "acces-personnel-ch-8",
+  "companyName": "Accès Personnel SA",
+  "companyHost": "acces-personnel.ch",
+  "verifiedEmployerDomain": "acces-personnel.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.acces-personnel.ch/offre-emploi/302365-15436/"
+  ],
+  "detailTemplate": "/offre-emploi/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 16,
+  "sampleTitles": [
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite",
+    "Lire la suite"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-23T13:00:15.373Z",
+  "candidateKey": "acces-personnel@chailly-montreux"
+}

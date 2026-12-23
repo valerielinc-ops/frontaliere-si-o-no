@@ -10,7 +10,7 @@
  *                                   + version-skew self-heal)
  *   POSTHOG_SNIPPET               → /assets/posthog-init.js
  *   FUEL_CHART_SCRIPT             → /assets/fuel-chart.js
- *   PARTNERIZE_TAG_CONTENT        → /assets/partnerize-tag.js (PARTNERIZE_TAG_SNIPPET)
+ *   RETIRED_VENDOR_TAG_CONTENT    → /assets/partnerize-tag*.js (no page asks for it any more)
  *   META_PIXEL_LOADER_CONTENT     → /assets/meta-pixel-base-code.js
  *   OFFERWALL_FC_SCRIPT_CONTENT   → /assets/job-board-fc-loader.js
  *   CRITICAL_CSS                  → /assets/critical.css (CRITICAL_CSS_LINK)
@@ -71,10 +71,9 @@ import {
   POSTHOG_INIT_FILENAME,
   FUEL_CHART_SCRIPT_CONTENT,
   FUEL_CHART_SCRIPT_FILENAME,
-  PARTNERIZE_TAG_CONTENT,
-  PARTNERIZE_TAG_FILENAME,
-  PARTNERIZE_TAG_VERSIONED_FILENAME,
-  PARTNERIZE_TAG_SNIPPET,
+  RETIRED_VENDOR_TAG_CONTENT,
+  RETIRED_VENDOR_TAG_FILENAMES,
+  THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   META_PIXEL_LOADER_CONTENT,
   META_PIXEL_LOADER_FILENAME,
   META_PIXEL_LOADER_VERSIONED_FILENAME,
@@ -106,14 +105,21 @@ export function listStaticScriptFiles(): Array<readonly [string, string]> {
     [EARLY_BOOT_FILENAME, EARLY_BOOT_CONTENT],
     [POSTHOG_INIT_FILENAME, POSTHOG_INIT_CONTENT],
     [FUEL_CHART_SCRIPT_FILENAME, FUEL_CHART_SCRIPT_CONTENT],
-    [PARTNERIZE_TAG_FILENAME, PARTNERIZE_TAG_CONTENT],
-    [PARTNERIZE_TAG_VERSIONED_FILENAME, PARTNERIZE_TAG_CONTENT],
     [META_PIXEL_LOADER_FILENAME, META_PIXEL_LOADER_CONTENT],
     [META_PIXEL_LOADER_VERSIONED_FILENAME, META_PIXEL_LOADER_CONTENT],
     [GPT_LOADER_FILENAME, GPT_LOADER_CONTENT],
     [JOB_BOARD_FC_LOADER_FILENAME, OFFERWALL_FC_SCRIPT_CONTENT],
     [CRITICAL_CSS_FILENAME, CRITICAL_CSS],
   ];
+}
+
+/**
+ * Inert overwrites of scripts no new page references. Only the full build writes
+ * them, outside listStaticScriptFiles(): fast emitters have nothing to check for
+ * them, and their hashed names deliberately do not match the bytes.
+ */
+export function listRetiredScriptFiles(): Array<readonly [string, string]> {
+  return RETIRED_VENDOR_TAG_FILENAMES.map((name) => [name, RETIRED_VENDOR_TAG_CONTENT] as const);
 }
 
 export function staticScriptsPlugin(rootDir: string): Plugin {
@@ -123,10 +129,8 @@ export function staticScriptsPlugin(rootDir: string): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        // Root SPA and generated pages consume the same protected producer.
-        // The stable alias is short-lived; its hashed copy remains available
-        // to already-published HTML during cache convergence.
-        return html.replace('<script src="/assets/partnerize-tag.js"></script>', PARTNERIZE_TAG_SNIPPET)
+        // The root page gets the same inline guard as every generated page.
+        return html.replace('<!-- third-party-document-guard -->', THIRD_PARTY_DOCUMENT_GUARD_SNIPPET)
           .replace('<script defer data-cfasync="false" src="/assets/site-support.js"></script>', AD_RECOVERY_SNIPPET);
       },
     },
@@ -134,7 +138,7 @@ export function staticScriptsPlugin(rootDir: string): Plugin {
       const outDir = path.resolve(rootDir, 'dist', 'assets');
       fs.mkdirSync(outDir, { recursive: true });
 
-      const files = listStaticScriptFiles();
+      const files = [...listStaticScriptFiles(), ...listRetiredScriptFiles()];
 
       let totalBytes = 0;
       for (const [name, content] of files) {

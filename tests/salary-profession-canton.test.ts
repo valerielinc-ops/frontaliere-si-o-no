@@ -20,6 +20,7 @@ import { PROFESSION_LOCALES } from '../build-plugins/professionLandingsData';
 import {
   renderSalaryProfessionCantonPage,
   emitSalaryProfessionCantonPages,
+  salaryReferenceSource,
 } from '../build-plugins/salaryProfessionCantonPages';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { renderProfessionCantonPage } from '../build-plugins/professionCantonLandings';
@@ -314,5 +315,26 @@ describe('searchConsoleCompat — salary-intent self-map', () => {
     expect(res).toBeTruthy();
     expect(res!.canonicalPath).toBe(p);
     expect(res!.kind).toBe('legacy');
+  });
+});
+
+describe('salary page: source and method sentence', () => {
+  it('names the source and the month, and admits possible estimates on files without provenance', () => {
+    const legacy = salaryReferenceSource('it', { measuredAt: '2026-07-16T23:05:07.079Z' });
+    expect(legacy).toContain('luglio 2026');
+    expect(legacy).toContain('può essere stimata');
+    const reported = salaryReferenceSource('de', { salarySource: 'reported', salarySamples: 7, measuredAt: '2026-12-01T00:00:00Z' });
+    expect(reported).toContain('7 Tessiner Stelleninseraten');
+    expect(reported).not.toContain('Schätzungen');
+    expect(salaryReferenceSource('en', {})).not.toContain('(');
+    expect(salaryReferenceSource('fr', {})).toContain('Frontaliere Ticino');
+  });
+
+  it('describes the net as the ESTV tax burden it uses, not as a withholding tariff', () => {
+    const source = fs.readFileSync(np.resolve(process.cwd(), 'build-plugins/salaryProfessionCantonPages.ts'), 'utf-8');
+    expect(source).not.toMatch(/tariffe ESTV|ESTV 2024 tariffs|ESTV-Tarife|barèmes ESTV/);
+    for (const words of ["carico fiscale 2024 pubblicato dall'ESTV", '2024 tax burden published by the ESTV', 'veröffentlichte Steuerbelastung 2024', 'charge fiscale 2024 publiée par l’ESTV']) {
+      expect(source).toContain(words);
+    }
   });
 });

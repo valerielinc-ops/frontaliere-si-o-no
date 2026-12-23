@@ -6,6 +6,11 @@ import { realpathSync } from 'node:fs';
  * The updater must fail closed if the producer wrote an empty, malformed, or
  * divergent snapshot. This script only reads files; it never repairs or
  * invents premium values.
+ *
+ * It also compares the new snapshot with the previous year: a change out of
+ * scale means the two files measure different tariffs (2026-12: the archive
+ * held the third-child discount, the current year the ordinary child premium,
+ * and the pages published +41 % for Ticino children). The commit stops here.
  */
 
 import assert from 'node:assert/strict';
@@ -13,6 +18,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assertHealthPremiumsSnapshot } from './fetch-health-premiums.mjs';
+import { assertHealthPremiumYoyScale } from './lib/health-premium-yoy-scale.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CURRENT_YEAR = new Date().getUTCFullYear();
@@ -45,6 +51,19 @@ async function readSnapshot(filePath) {
   return snapshot;
 }
 
+/** Snapshot dell'anno precedente, `null` solo se il file non esiste. */
+async function readPriorSnapshot() {
+  const filePath = path.join(ROOT, 'data', 'health-premiums', `${CURRENT_YEAR - 1}.json`);
+  let raw;
+  try {
+    raw = await fs.readFile(filePath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+  return JSON.parse(raw);
+}
+
 export async function validateHealthPremiumsSnapshots() {
   const snapshots = await Promise.all(SNAPSHOT_PATHS.map(readSnapshot));
   for (let index = 1; index < snapshots.length; index++) {
@@ -54,6 +73,9 @@ export async function validateHealthPremiumsSnapshots() {
       `health-premiums mirrors diverge: ${SNAPSHOT_PATHS[index]} differs from ${SNAPSHOT_PATHS[0]}`,
     );
   }
+  const prior = await readPriorSnapshot();
+  // Senza l'anno precedente le pagine non mostrano variazioni: nulla da confrontare.
+  if (prior) assertHealthPremiumYoyScale(snapshots[0], prior);
   return { year: CURRENT_YEAR, paths: SNAPSHOT_PATHS };
 }
 

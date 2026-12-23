@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-aadorf",
-  "assembledAt": "2026-12-21T22:54:33.964Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-23T13:44:51.956Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "klinik-aadorf-f490a0e8048e",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/e87a9272-ac13-437b-8576-83adaf8e4ccc/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:26.675Z",
+      "crawledAt": "2026-12-23T13:44:45.091Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -97,7 +97,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T22:54:26.675Z",
+      "validThrough": "2027-03-04T13:44:45.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/8216cfc3-8d7e-4f66-9b5b-979dd7655622/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:26.227Z",
+      "crawledAt": "2026-12-23T13:44:44.709Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-20T22:54:26.227Z",
+      "validThrough": "2027-01-22T13:44:44.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -227,7 +227,7 @@
       "url": "https://jobs.dualoo.com/portal/3ibnwlo9/15caf996-97f7-49a6-a33d-2d226f7f0f7c/detail?lang=DE",
       "source": "Klinik Aadorf Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:25.874Z",
+      "crawledAt": "2026-12-23T13:44:44.340Z",
       "addressLocality": "Aadorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       },
       "streetAddress": "Fohrenbergstrasse 23",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:54:25.874Z",
+      "validThrough": "2027-03-19T13:44:44.340Z",
       "validThroughSource": "last-observed-window"
     }
   ]

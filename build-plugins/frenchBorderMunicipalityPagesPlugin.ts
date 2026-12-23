@@ -30,6 +30,7 @@
  * hubChrome, no bespoke locale-rewrite in services/router.ts.
  */
 
+import { frenchCantonNoun } from '../services/cantonList';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
@@ -509,7 +510,7 @@ const COPY: Record<FrenchLocale, Copy> = {
       hasPeers ? `Le passage ${crossing} dessert aussi ${peers}.` : `Le passage ${crossing} est le passage de référence pour cette page.`,
     profileNearbyCrossings: (crossings) => `Les six communes les plus proches utilisent ces passages de référence : ${crossings}.`,
     profileRoute: (department, canton, crossing) =>
-      `Le jeu de données relie le département ${department} au canton ${canton} par le passage ${crossing} ; le régime fiscal dépend du canton de travail, pas de cet itinéraire.`,
+      `Le jeu de données relie le département ${department} au ${frenchCantonNoun(canton)} par le passage ${crossing} ; le régime fiscal dépend du canton de travail, pas de cet itinéraire.`,
     faqTitle: 'Questions fréquentes',
     faqQ1: (n) => `Quel régime fiscal s'applique à ${n} ?`,
     faqA1: (n, r) =>

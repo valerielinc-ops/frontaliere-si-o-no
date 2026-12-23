@@ -1,7 +1,7 @@
 {
   "crawlerKey": "arosa-lenzerheide",
-  "assembledAt": "2026-12-21T23:01:17.356Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-23T13:51:22.935Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "arosa-lenzerheide-726881d50d40",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:01:12.007Z",
+      "crawledAt": "2026-12-23T13:51:14.856Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T23:01:12.007Z",
+      "validThrough": "2027-02-03T13:51:14.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://app.reflinejobs.io/3316/0012/pub/37/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:01:11.553Z",
+      "crawledAt": "2026-12-23T13:51:14.400Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -169,7 +169,7 @@
       },
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:01:11.553Z",
+      "validThrough": "2027-02-24T13:51:14.400Z",
       "validThroughSource": "last-observed-window"
     }
   ]

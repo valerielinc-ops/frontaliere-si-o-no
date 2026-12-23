@@ -2474,6 +2474,12 @@ export const EDGE_RETIRED_PATHS = {
   '/de/grenzgaenger-artikel/sette-cantieri-mendrisio-slug-de/': '/de/grenzgaenger-artikel/kontrolle-baustellen-mendrisiotto/',
   '/fr/articles-frontalier/slug-gaggiolo-traffic/': '/fr/articles-frontalier/gaggiolo-traffic/',
   '/fr/articles-frontalier/appels-shock-arrestations/': '/fr/articles-frontalier/appels-chocs-arrestations-locarnese-2024/',
+  // Slug FR con «ticino» al posto di «tessin»: 404 misurati il 2026-12-23, destinazioni 200 con canonical su se stesse.
+  '/fr/articles-frontalier/frontalier-saldaire-ticino-salaire-exigences/': '/fr/articles-frontalier/frontalier-saldaire-tessin-salaire-exigences/',
+  '/fr/articles-frontalier/loisur-salaire-minimum-ticino/': '/fr/articles-frontalier/loisur-salaire-minimum-tessin/',
+  '/fr/articles-frontalier/educateur-ticino-salaire/': '/fr/articles-frontalier/frontalier-educateur-tessin-salaire-requis/',
+  '/fr/articles-frontalier/frontalier-coiffeurs-ticino-permis-salaire/': '/fr/articles-frontalier/frontalier-coiffeurs-tessin-permis-salaire/',
+  '/fr/articles-suisse/podologue-frontalier-ticino-salaire-requis/': '/fr/articles-suisse/podologue-frontalier-tessin-salaire-requis/',
   '/en/swiss-articles/slug-terzo-pilastro-3a-vantaggi-2026-basel/': '/en/swiss-articles/terzo-pilastro-3a-vantaggi-2026-basel/',
   '/de/schweiz-artikel/slug-terzo-pilastro-3a-vantaggi-2026-basel/': '/de/schweiz-artikel/terzo-pilastro-3a-vantaggi-2026-basel/',
   '/fr/articles-suisse/slug-terzo-pilastro-3a-vantaggi-2026-bale/': '/fr/articles-suisse/terzo-pilastro-3a-vantaggi-2026-bale/',

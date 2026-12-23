@@ -1,1032 +1,336 @@
 {
   "_meta": {
-    "purpose": "Per-sector multilingual prose blob for sector landing pages (Phase 3B). Used by build-plugins/jobSectorLanding.ts -> buildSectorProse(). Each sector has 4 locales (it/en/de/fr) with intro, salaryRange, requirements, trend and topCities. The body plugin renders these into 200-400 word section.sector-intro blocks above the job list to fix Semrush text/HTML ratio (issue 112) and word-count gates (issue 117).",
-    "schemaVersion": 1
+    "schemaVersion": 2,
+    "purpose": "Sector landing prose, rendered by build-plugins/jobSectorLanding.ts -> buildSectorProse(). Each sector has intro, salaryRange and requirements in it/en/de/fr. No employer names and no head counts or growth rates: employers, towns and ad counts are computed from today's listing. A figure in intro or requirements needs its source and year in the same sentence; salary bands are estimates and say so."
   },
   "case-anziani": {
     "it": {
-      "intro": "Il settore Case Anziani in Ticino comprende oltre 70 strutture residenziali tra case per anziani medicalizzate (CAM), case anziani non medicalizzate e residenze sanitarie pubbliche. Insieme impiegano circa 6.500 collaboratori, di cui una quota significativa frontalieri italiani con permesso G. La domanda di personale e in costante crescita per l'invecchiamento demografico e la trasformazione delle strutture in residenze a vocazione sanitaria.",
-      "salaryRange": "Le retribuzioni lorde annue per il personale delle case anziani in Ticino vanno da CHF 52.000 per operatori socio-assistenziali (OSA) di primo impiego a CHF 78.000 per infermieri SSS con esperienza, fino a CHF 95.000-110.000 per ruoli di coordinamento o direzione di struttura. Le tredicesime mensilita e gli scatti di anzianita seguono il contratto collettivo cantonale CCL OSC.",
-      "requirements": "I requisiti tipici includono diploma di operatore socio-assistenziale (OSA), operatore socio-sanitario (OSS), o titolo SSS per il personale infermieristico. Per le posizioni di responsabile reparto o direzione e richiesta una formazione superiore (CRS, master in management socio-sanitario). E indispensabile una buona padronanza dell'italiano; tedesco e francese sono valorizzati ma non sempre richiesti per posizioni operative in Ticino.",
-      "trend": "Le assunzioni nel settore sono in netta crescita (+8% anno su anno), trainate dall'apertura di nuovi reparti specializzati per persone affette da demenza e dall'estensione di servizi domiciliari. Il fabbisogno di personale infermieristico qualificato resta strutturalmente non coperto, con bandi aperti tutto l'anno presso quasi tutte le strutture cantonali.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Chiasso"
-      ]
+      "intro": "Nelle case per anziani del Ticino lavorano persone con ruoli diversi: infermieri, operatori sociosanitari, assistenti di cura, animatori, cuochi, addetti alle pulizie e personale amministrativo. Il lavoro si svolge accanto ai residenti e spesso su turni, anche di notte e nei fine settimana.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 52'000 per chi inizia come assistente di cura a CHF 78'000 per un infermiere con esperienza, fino a CHF 95'000-110'000 per chi coordina un reparto o dirige la struttura. Le indennità per notti, festivi e fine settimana dipendono dal contratto applicato dalla struttura.",
+      "requirements": "Per i ruoli di cura l'annuncio indica il diploma richiesto. Chi ha studiato all'estero da infermiere o da operatore sociosanitario si rivolge alla Croce Rossa Svizzera per il riconoscimento del titolo. Di solito servono un buon italiano, disponibilità ai turni ed esperienza con persone fragili; per cucina, pulizie e animazione contano soprattutto la formazione specifica e la pratica."
     },
     "en": {
-      "intro": "The elderly care sector in Ticino comprises over 70 residential facilities including medicalized nursing homes (CAM), non-medicalized care homes, and public health residences. Together they employ around 6,500 staff, a significant share of whom are Italian cross-border workers with G permits. Demand for personnel is steadily growing due to demographic aging and the conversion of facilities into health-oriented residences.",
-      "salaryRange": "Gross annual salaries for elderly care staff in Ticino range from CHF 52,000 for entry-level social-care assistants (OSA) to CHF 78,000 for experienced SSS-qualified nurses, and CHF 95,000-110,000 for coordination or facility-director roles. 13th-month bonuses and seniority increments follow the cantonal CCL OSC collective agreement.",
-      "requirements": "Typical requirements include a social-care assistant diploma (OSA), social-health worker diploma (OSS), or SSS-level nursing qualification. Department heads and directors need higher-level training (Swiss Red Cross recognition, masters in healthcare management). Strong Italian is essential; German and French are appreciated but not always required for frontline roles in Ticino.",
-      "trend": "Hiring in the sector is clearly on the rise (+8% year over year), driven by the opening of specialized dementia-care wards and the expansion of home-care services. The shortage of qualified nursing staff is structural, with open postings year-round at nearly every cantonal facility.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Chiasso"
-      ]
+      "intro": "Care homes in Ticino employ people in different roles: nurses, healthcare assistants, care aides, activity coordinators, cooks, cleaners and office staff. The work happens alongside the residents and often in shifts, including nights and weekends.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 52,000 for people starting as care aides to CHF 78,000 for an experienced nurse, up to CHF 95,000-110,000 for people who coordinate a ward or run the home. Allowances for nights, public holidays and weekends depend on the contract the home applies.",
+      "requirements": "For care roles the ad states the diploma required. If you trained abroad as a nurse or healthcare assistant, you apply to the Swiss Red Cross to have the qualification recognised. Good Italian, availability for shifts and experience with frail people are usually needed; for kitchen, cleaning and activities, specific training and practice matter most."
     },
     "de": {
-      "intro": "Der Sektor Altenpflege im Tessin umfasst ueber 70 Wohneinrichtungen, darunter medizinisch betreute Altersheime (CAM), nicht-medizinische Pflegeheime und oeffentliche Gesundheitsresidenzen. Zusammen beschaeftigen sie rund 6.500 Mitarbeitende, davon ein bedeutender Anteil italienischer Grenzgaenger mit G-Bewilligung. Die Nachfrage nach Personal waechst stetig wegen der demografischen Alterung und der Umwandlung der Einrichtungen in Gesundheitsresidenzen.",
-      "salaryRange": "Die jaehrlichen Bruttogehaelter fuer Altenpflegepersonal im Tessin reichen von CHF 52.000 fuer Berufseinsteiger (OSA) bis CHF 78.000 fuer erfahrene SSS-diplomierte Pflegefachpersonen und CHF 95.000-110.000 fuer Koordinations- und Leitungsfunktionen. 13. Monatsgehalt und Dienstaltersstufen richten sich nach dem kantonalen GAV OSC.",
-      "requirements": "Typische Anforderungen sind ein OSA- oder OSS-Diplom oder eine SSS-Pflegeausbildung. Fuer Abteilungsleitung und Direktion ist eine hoehere Qualifikation erforderlich (SRK-Anerkennung, Master Pflegemanagement). Sehr gute Italienischkenntnisse sind unverzichtbar; Deutsch und Franzoesisch sind willkommen, aber fuer operative Tessiner Rollen nicht immer Voraussetzung.",
-      "trend": "Die Einstellungen im Sektor wachsen deutlich (+8% gegenueber Vorjahr), getrieben von der Eroeffnung spezialisierter Demenzabteilungen und dem Ausbau ambulanter Dienste. Der Fachkraeftemangel in der Pflege ist strukturell, mit ganzjaehrig offenen Stellen in fast allen kantonalen Einrichtungen.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Chiasso"
-      ]
+      "intro": "In den Altersheimen im Tessin arbeiten Menschen in verschiedenen Funktionen: Pflegefachpersonen, Fachpersonen Gesundheit, Pflegehelfende, Mitarbeitende der Aktivierung, Köchinnen und Köche, Reinigungspersonal und Verwaltung. Gearbeitet wird nahe bei den Bewohnerinnen und Bewohnern, oft im Schichtdienst, auch nachts und am Wochenende.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 52'000 für Einsteigerinnen und Einsteiger in der Pflegehilfe bis CHF 78'000 für erfahrene Pflegefachpersonen, bis zu CHF 95'000-110'000 für die Leitung einer Abteilung oder des Heims. Zulagen für Nacht-, Feiertags- und Wochenenddienst hängen vom Vertrag ab, den das Heim anwendet.",
+      "requirements": "Bei Pflegestellen nennt das Inserat das verlangte Diplom. Wer im Ausland eine Ausbildung in Pflege oder als Fachperson Gesundheit gemacht hat, beantragt die Anerkennung beim Schweizerischen Roten Kreuz. Meist braucht es gutes Italienisch, Bereitschaft zum Schichtdienst und Erfahrung mit gebrechlichen Menschen; für Küche, Reinigung und Aktivierung zählen vor allem Fachausbildung und Praxis."
     },
     "fr": {
-      "intro": "Le secteur des maisons de retraite au Tessin compte plus de 70 etablissements residentiels dont des maisons medicalisees (CAM), des maisons non medicalisees et des residences sanitaires publiques. Ensemble ils emploient environ 6.500 collaborateurs, dont une part significative de frontaliers italiens avec permis G. La demande de personnel croit continuellement en raison du vieillissement demographique et de la transformation des etablissements en residences a vocation sanitaire.",
-      "salaryRange": "Les salaires bruts annuels du personnel des maisons de retraite au Tessin vont de CHF 52.000 pour les auxiliaires socio-soignants (OSA) debutants a CHF 78.000 pour des infirmiers SSS experimentes, jusqu'a CHF 95.000-110.000 pour les postes de coordination ou de direction. Le 13e salaire et les paliers d'anciennete suivent la convention collective cantonale CCT OSC.",
-      "requirements": "Les exigences typiques comprennent un diplome d'auxiliaire socio-soignant (OSA), d'agent socio-sanitaire (OSS) ou un titre SSS pour le personnel infirmier. Pour les chefs de service et la direction, une formation superieure est requise (reconnaissance CRS, master en management sanitaire). La maitrise de l'italien est indispensable ; l'allemand et le francais sont apprecies sans etre toujours requis sur le terrain au Tessin.",
-      "trend": "Les recrutements du secteur sont en nette progression (+8% sur un an), portes par l'ouverture de services specialises pour personnes atteintes de demence et l'extension des prestations a domicile. Le manque de personnel infirmier qualifie est structurel, avec des postes ouverts toute l'annee dans presque tous les etablissements cantonaux.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Chiasso"
-      ]
+      "intro": "Dans les maisons de retraite du Tessin travaillent des personnes aux fonctions variées : infirmiers, assistants en soins, aides-soignants, animateurs, cuisiniers, agents d'entretien et personnel administratif. Le travail se fait auprès des résidents et souvent en équipes, y compris la nuit et le week-end.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 52 000 pour une personne qui débute comme aide-soignante à CHF 78 000 pour un infirmier expérimenté, jusqu'à CHF 95 000-110 000 pour la responsabilité d'un service ou de la structure. Les indemnités de nuit, de jours fériés et de week-end dépendent du contrat appliqué par la structure.",
+      "requirements": "Pour les postes de soins, l'annonce indique le diplôme demandé. Qui a étudié à l'étranger comme infirmier ou assistant en soins s'adresse à la Croix-Rouge suisse pour faire reconnaître son titre. Il faut en général un bon italien, de la disponibilité pour les horaires en équipes et de l'expérience avec des personnes fragiles ; en cuisine, à l'entretien et à l'animation, la formation spécifique et la pratique comptent le plus."
     }
   },
   "infermieri": {
     "it": {
-      "intro": "Il comparto infermieristico in Ticino conta oltre 4.800 infermieri attivi tra Ente Ospedaliero Cantonale (EOC), cliniche private, case anziani e servizi di cure a domicilio (SACD). Una quota rilevante (circa il 35%) e composta da frontalieri italiani con permesso G, formati in Italia o riconosciuti dalla Croce Rossa Svizzera (CRS). Il settore e considerato strategico dal Cantone, con piani di assunzione pluriennali finanziati anche dal Fondo OPCA.",
-      "salaryRange": "Le retribuzioni lorde annue per infermieri in Ticino vanno da CHF 68.000 nel primo anno a CHF 92.000 a fine carriera per ruoli ospedalieri standard, fino a CHF 110.000-130.000 per infermieri specializzati (cure intense, anestesia, sala operatoria). Sono previste indennita di turno notturno, festivi e weekend, oltre alla 13a mensilita.",
-      "requirements": "E richiesto il diploma SUPSI in cure infermieristiche o un titolo italiano riconosciuto dalla CRS. Per posizioni specializzate occorrono master CAS/DAS in cure intense, oncologia, salute mentale o cure pediatriche. La padronanza dell'italiano e essenziale; per cliniche internazionali e ospedali turistici sono valorizzati tedesco e inglese.",
-      "trend": "La domanda e fortemente in crescita (+12% anno su anno) per il pensionamento progressivo dei baby boomer e l'ampliamento dei reparti di cure intense post-Covid. Il Cantone sta finanziando programmi di riqualificazione e percorsi accelerati per portare in Ticino infermieri italiani gia attivi sul territorio frontaliero.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Mendrisio"
-      ]
+      "intro": "Gli infermieri in Ticino lavorano in ospedali, cliniche, case per anziani, studi medici e servizi di cure a domicilio. Gli annunci possono riguardare reparti generali oppure aree specialistiche come cure intense, anestesia, sala operatoria, oncologia, pediatria e salute mentale.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 68'000 per il primo anno di lavoro a CHF 92'000 per chi ha molti anni di esperienza, fino a CHF 110'000-130'000 per chi è specializzato in cure intense, anestesia o sala operatoria. Turni di notte, festivi e fine settimana si pagano a parte, secondo il contratto.",
+      "requirements": "Serve un diploma in cure infermieristiche. Se lo hai ottenuto in Italia deve riconoscerlo la Croce Rossa Svizzera: si comincia dal PreCheck, il controllo preliminare gratuito online. Per i reparti specialistici l'annuncio indica la formazione successiva richiesta. Si lavora in italiano; tedesco, francese o inglese possono essere un vantaggio con pazienti di altre regioni."
     },
     "en": {
-      "intro": "The nursing sector in Ticino comprises over 4,800 active nurses across the Cantonal Hospital Authority (EOC), private clinics, elderly care homes and home-care services (SACD). A significant share (around 35%) are Italian cross-border workers with G permits, trained in Italy or recognized by the Swiss Red Cross (CRS). The Canton considers the sector strategic, with multi-year hiring plans co-funded by the OPCA training fund.",
-      "salaryRange": "Gross annual salaries for nurses in Ticino range from CHF 68,000 in year one to CHF 92,000 at end of career for standard hospital roles, up to CHF 110,000-130,000 for specialized nurses (intensive care, anaesthesia, surgery). Night, weekend and holiday allowances apply on top of the 13th month.",
-      "requirements": "A SUPSI nursing diploma or an Italian degree recognized by CRS is required. Specialized roles need a CAS/DAS in intensive care, oncology, mental health or paediatrics. Italian fluency is essential; German and English are valued in international clinics and tourist-area hospitals.",
-      "trend": "Demand is rising sharply (+12% year over year) due to baby-boomer retirements and the post-Covid expansion of intensive-care wards. The Canton is funding upskilling programmes and fast-track pathways to bring Italian nurses already active across the border into Ticino payrolls.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Nurses in Ticino work in hospitals, clinics, care homes, medical practices and home care services. Ads may concern general wards or specialist areas such as intensive care, anaesthesia, operating theatre, oncology, paediatrics and mental health.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 68,000 for the first year of work to CHF 92,000 for people with many years of experience, up to CHF 110,000-130,000 for specialists in intensive care, anaesthesia or operating theatre. Nights, public holidays and weekends are paid separately, according to the contract.",
+      "requirements": "A nursing diploma is required. If you obtained it in Italy, the Swiss Red Cross must recognise it: you start with the PreCheck, a free online preliminary check. For specialist wards the ad states the further training required. The working language is Italian; German, French or English can help with patients from other regions."
     },
     "de": {
-      "intro": "Der Pflegebereich im Tessin umfasst ueber 4.800 aktive Pflegefachpersonen in der Kantonsspitalbehoerde (EOC), Privatkliniken, Altenheimen und ambulanten Diensten (SACD). Ein bedeutender Anteil (ca. 35%) sind italienische Grenzgaenger mit G-Bewilligung, die in Italien ausgebildet oder vom Schweizerischen Roten Kreuz (SRK) anerkannt sind. Der Kanton stuft den Sektor als strategisch ein, mit mehrjaehrigen Einstellungsplaenen.",
-      "salaryRange": "Die jaehrlichen Bruttogehaelter fuer Pflegefachpersonen im Tessin reichen von CHF 68.000 im ersten Jahr bis CHF 92.000 am Karriereende fuer Standard-Krankenhausstellen, und CHF 110.000-130.000 fuer Spezialisten (Intensivpflege, Anaesthesie, OP). Nacht-, Wochenend- und Feiertagszulagen kommen zum 13. Monatsgehalt hinzu.",
-      "requirements": "Verlangt wird ein SUPSI-Pflegediplom oder ein vom SRK anerkannter italienischer Abschluss. Fuer Spezialfunktionen braucht es CAS/DAS-Master in Intensivpflege, Onkologie, Psychiatrie oder Paediatrie. Italienisch fliessend ist Voraussetzung; Deutsch und Englisch werden in internationalen Kliniken geschaetzt.",
-      "trend": "Die Nachfrage waechst stark (+12% gegenueber Vorjahr) aufgrund des Pensionierungsschubs der Babyboomer und des Ausbaus der Intensivstationen nach Covid. Der Kanton finanziert Weiterbildungsprogramme, um italienische Pflegekraefte ins Tessiner System zu integrieren.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Pflegefachpersonen arbeiten im Tessin in Spitälern, Kliniken, Altersheimen, Arztpraxen und in der Pflege zu Hause. Die Inserate betreffen allgemeine Abteilungen oder Fachbereiche wie Intensivpflege, Anästhesie, Operationssaal, Onkologie, Pädiatrie und psychische Gesundheit.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 68'000 für das erste Berufsjahr bis CHF 92'000 für langjährige Berufserfahrung, bis zu CHF 110'000-130'000 für Spezialisierte in Intensivpflege, Anästhesie oder Operationssaal. Nacht-, Feiertags- und Wochenenddienste werden gemäss Vertrag separat vergütet.",
+      "requirements": "Verlangt wird ein Diplom in Pflege. Wurde es in Italien erworben, muss es das Schweizerische Rote Kreuz anerkennen: Der erste Schritt ist der PreCheck, eine kostenlose Vorprüfung im Internet. Für Fachabteilungen nennt das Inserat die nötige Weiterbildung. Gearbeitet wird auf Italienisch; Deutsch, Französisch oder Englisch können bei Patientinnen und Patienten aus anderen Regionen ein Vorteil sein."
     },
     "fr": {
-      "intro": "Le secteur infirmier au Tessin compte plus de 4.800 infirmiers actifs entre l'Autorite hospitaliere cantonale (EOC), les cliniques privees, les maisons de retraite et les services d'aide et soins a domicile (SACD). Une part significative (environ 35%) sont des frontaliers italiens avec permis G, formes en Italie ou reconnus par la Croix-Rouge suisse (CRS). Le Canton considere le secteur comme strategique avec des plans pluriannuels de recrutement.",
-      "salaryRange": "Les salaires bruts annuels des infirmiers au Tessin vont de CHF 68.000 la premiere annee a CHF 92.000 en fin de carriere pour des postes hospitaliers standards, jusqu'a CHF 110.000-130.000 pour les specialises (soins intensifs, anesthesie, bloc). Les indemnites de nuit, week-end et jours feries s'ajoutent au 13e salaire.",
-      "requirements": "Un diplome SUPSI en soins infirmiers ou un titre italien reconnu par la CRS est requis. Les postes specialises exigent un CAS/DAS en soins intensifs, oncologie, sante mentale ou pediatrie. L'italien courant est indispensable ; l'allemand et l'anglais sont apprecies dans les cliniques internationales.",
-      "trend": "La demande est en forte hausse (+12% sur un an) en raison des departs a la retraite des baby-boomers et de l'extension des soins intensifs post-Covid. Le Canton finance des programmes de qualification pour integrer dans ses effectifs des infirmiers italiens deja actifs cote frontalier.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Au Tessin, les infirmiers travaillent dans les hôpitaux, les cliniques, les maisons de retraite, les cabinets médicaux et les services de soins à domicile. Les annonces peuvent concerner des services généraux ou des domaines spécialisés comme les soins intensifs, l'anesthésie, le bloc opératoire, l'oncologie, la pédiatrie et la santé mentale.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 68 000 pour la première année de travail à CHF 92 000 pour une longue expérience, jusqu'à CHF 110 000-130 000 pour les spécialistes en soins intensifs, anesthésie ou bloc opératoire. Les nuits, jours fériés et week-ends sont payés à part, selon le contrat.",
+      "requirements": "Il faut un diplôme en soins infirmiers. S'il a été obtenu en Italie, la Croix-Rouge suisse doit le reconnaître : on commence par le PreCheck, un contrôle préliminaire gratuit en ligne. Pour les services spécialisés, l'annonce indique la formation complémentaire demandée. On travaille en italien ; l'allemand, le français ou l'anglais peuvent être un atout avec des patients d'autres régions."
     }
   },
   "educatori": {
     "it": {
-      "intro": "Il settore educatori in Ticino raccoglie oltre 2.300 professionisti attivi tra strutture per l'infanzia (asili nido, nidi familiari), centri socio-pedagogici, foyer per minori e servizi di sostegno scolastico. Le strutture sono gestite da fondazioni private, cooperative e dal Cantone tramite la Divisione dell'azione sociale e delle famiglie (DASF). Una quota di circa il 20% di educatori e composta da frontalieri italiani con qualifiche pedagogiche riconosciute.",
-      "salaryRange": "Le retribuzioni lorde annue per educatori in Ticino vanno da CHF 58.000 per educatori dell'infanzia di prima nomina a CHF 82.000 per educatori sociali con esperienza pluriennale, fino a CHF 95.000 per coordinatori di equipe pedagogica. Il 13o, gli scatti di anzianita e le indennita per turno serale o weekend seguono i contratti collettivi del settore socio-educativo.",
-      "requirements": "Per gli educatori dell'infanzia e richiesto il diploma SSPSS oppure il titolo SUPSI in lavoro sociale (curriculum educatore). Per gli educatori sociali e necessario un bachelor SUPSI in lavoro sociale o titolo equivalente riconosciuto dalla SEFRI. La conoscenza dell'italiano e essenziale; tedesco e francese sono valorizzati per strutture multilingue.",
-      "trend": "Le assunzioni nel settore crescono moderatamente (+5% anno su anno), spinte dall'apertura di nuovi nidi e dal potenziamento dei servizi territoriali per minori in difficolta. Diverse fondazioni hanno avviato programmi di formazione duale per integrare educatori italiani gia attivi nella regione transfrontaliera.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Biasca"
-      ]
+      "intro": "In questo settore rientrano gli educatori dell'infanzia, che lavorano in asili nido e strutture diurne, e gli educatori sociali, che seguono minori, persone con disabilità o adulti in difficoltà in foyer, centri e servizi sul territorio. Compiti, orari e responsabilità cambiano molto da una struttura all'altra.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 58'000 per chi inizia come educatore dell'infanzia a CHF 82'000 per un educatore sociale con esperienza, fino a CHF 95'000 per chi coordina una équipe. Indennità per la sera e il fine settimana dipendono dal contratto della struttura.",
+      "requirements": "L'annuncio indica il titolo richiesto: una formazione per l'infanzia nel primo caso, una formazione in lavoro sociale o pedagogia nel secondo. Con un titolo italiano chiedi alla struttura se serve il riconoscimento svizzero e quale autorità lo rilascia. Contano la conoscenza dell'italiano, l'esperienza con il gruppo di persone seguito e la disponibilità a lavorare la sera o su turni."
     },
     "en": {
-      "intro": "The educators sector in Ticino employs over 2,300 active professionals across early-years facilities (nurseries, family daycare), socio-pedagogical centres, residential homes for minors and school-support services. Facilities are run by private foundations, cooperatives and the Canton via the Division of Social Action and Families (DASF). Around 20% are Italian cross-border workers with recognized pedagogical qualifications.",
-      "salaryRange": "Gross annual salaries for educators in Ticino range from CHF 58,000 for entry-level early-childhood educators to CHF 82,000 for experienced social educators, up to CHF 95,000 for pedagogical-team coordinators. 13th month, seniority increments and evening/weekend allowances follow socio-educational sector collective agreements.",
-      "requirements": "Early-childhood educators need an SSPSS diploma or a SUPSI degree in social work (educator track). Social educators need a SUPSI bachelor in social work or an equivalent SEFRI-recognized title. Italian fluency is essential; German and French are valued in multilingual facilities.",
-      "trend": "Hiring in the sector grows moderately (+5% year over year), driven by new nursery openings and the strengthening of community services for at-risk minors. Several foundations run dual-training programmes to integrate Italian educators already active across the border.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Biasca"
-      ]
+      "intro": "This sector covers early childhood educators, who work in nurseries and day centres, and social educators, who support minors, people with disabilities or adults in difficulty in residential homes, centres and local services. Duties, hours and responsibilities vary widely from one employer to another.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 58,000 for people starting as early childhood educators to CHF 82,000 for an experienced social educator, up to CHF 95,000 for people who coordinate a team. Evening and weekend allowances depend on the employer's contract.",
+      "requirements": "The ad states the qualification required: early childhood training in the first case, social work or education training in the second. With an Italian qualification, ask the employer whether Swiss recognition is needed and which authority issues it. Italian, experience with the group you will support and availability for evening or shift work all count."
     },
     "de": {
-      "intro": "Der Sektor Erzieher im Tessin beschaeftigt ueber 2.300 aktive Fachpersonen in Kleinkindereinrichtungen (Krippen, Tagesfamilien), sozialpaedagogischen Zentren, Heimen fuer Minderjaehrige und schulischen Unterstuetzungsdiensten. Die Einrichtungen werden von privaten Stiftungen, Genossenschaften und dem Kanton ueber die Abteilung Sozialarbeit und Familien (DASF) gefuehrt. Etwa 20% sind italienische Grenzgaenger mit anerkannten paedagogischen Qualifikationen.",
-      "salaryRange": "Die jaehrlichen Bruttogehaelter fuer Erzieher im Tessin reichen von CHF 58.000 fuer Berufseinsteiger im Fruehbereich bis CHF 82.000 fuer erfahrene Sozialpaedagogen, und CHF 95.000 fuer Team-Koordinatoren. 13. Monatsgehalt, Dienstaltersstufen und Abend-/Wochenendzulagen folgen den GAV des sozialpaedagogischen Sektors.",
-      "requirements": "Frueherzieher benoetigen ein SSPSS-Diplom oder einen SUPSI-Abschluss in Sozialer Arbeit (Erzieher-Zweig). Sozialpaedagogen benoetigen einen SUPSI-Bachelor in Sozialer Arbeit oder einen vom SBFI anerkannten gleichwertigen Titel. Italienisch ist Voraussetzung; Deutsch und Franzoesisch werden in mehrsprachigen Einrichtungen geschaetzt.",
-      "trend": "Die Einstellungen wachsen moderat (+5% gegenueber Vorjahr), getrieben von neuen Krippen und der Staerkung gemeindeorientierter Dienste fuer gefaehrdete Minderjaehrige. Mehrere Stiftungen fuehren duale Ausbildungsprogramme, um italienische Erzieher aus der Grenzregion zu integrieren.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Biasca"
-      ]
+      "intro": "Zu diesem Bereich gehören Fachpersonen für Kinderbetreuung in Krippen und Tagesstätten sowie Sozialpädagoginnen und Sozialpädagogen, die Minderjährige, Menschen mit Behinderungen oder Erwachsene in schwierigen Situationen in Wohnheimen, Zentren und ambulanten Diensten begleiten. Aufgaben, Arbeitszeiten und Verantwortung unterscheiden sich je nach Einrichtung stark.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 58'000 für Berufseinsteigende in der Kinderbetreuung bis CHF 82'000 für erfahrene Sozialpädagoginnen und Sozialpädagogen, bis zu CHF 95'000 für die Leitung eines Teams. Zulagen für Abend- und Wochenendarbeit hängen vom Vertrag der Einrichtung ab.",
+      "requirements": "Das Inserat nennt den verlangten Abschluss: im ersten Fall eine Ausbildung in Kinderbetreuung, im zweiten eine in Sozialer Arbeit oder Pädagogik. Mit einem italienischen Abschluss fragen Sie die Einrichtung, ob eine Schweizer Anerkennung nötig ist und welche Behörde sie ausstellt. Wichtig sind Italienischkenntnisse, Erfahrung mit der betreuten Gruppe und die Bereitschaft zu Abend- oder Schichtarbeit."
     },
     "fr": {
-      "intro": "Le secteur des educateurs au Tessin emploie plus de 2.300 professionnels actifs dans les structures d'accueil de la petite enfance (creches, accueil familial), les centres socio-pedagogiques, les foyers pour mineurs et les services de soutien scolaire. Les etablissements sont geres par des fondations privees, des cooperatives et le Canton via la Division de l'action sociale et des familles (DASF). Environ 20% sont des frontaliers italiens avec des qualifications pedagogiques reconnues.",
-      "salaryRange": "Les salaires bruts annuels des educateurs au Tessin vont de CHF 58.000 pour les debutants en petite enfance a CHF 82.000 pour les educateurs sociaux experimentes, jusqu'a CHF 95.000 pour les coordinateurs d'equipe pedagogique. Le 13e salaire, les paliers d'anciennete et les indemnites soir/week-end suivent les conventions collectives du secteur socio-educatif.",
-      "requirements": "Les educateurs de la petite enfance ont besoin d'un diplome SSPSS ou d'un titre SUPSI en travail social (filiere educateur). Les educateurs sociaux ont besoin d'un bachelor SUPSI en travail social ou d'un titre equivalent reconnu par le SEFRI. La maitrise de l'italien est indispensable ; l'allemand et le francais sont apprecies en milieu multilingue.",
-      "trend": "Les recrutements progressent moderement (+5% sur un an), portes par l'ouverture de nouvelles creches et le renforcement des services aux mineurs en difficulte. Plusieurs fondations menent des programmes de formation duale pour integrer des educateurs italiens actifs cote frontalier.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Mendrisio",
-        "Biasca"
-      ]
+      "intro": "Ce secteur comprend les éducateurs de l'enfance, qui travaillent en crèche et dans des structures de jour, et les éducateurs sociaux, qui accompagnent des mineurs, des personnes handicapées ou des adultes en difficulté dans des foyers, des centres et des services locaux. Les tâches, les horaires et les responsabilités varient beaucoup d'une structure à l'autre.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 58 000 pour une personne qui débute comme éducatrice de l'enfance à CHF 82 000 pour un éducateur social expérimenté, jusqu'à CHF 95 000 pour la coordination d'une équipe. Les indemnités du soir et du week-end dépendent du contrat de la structure.",
+      "requirements": "L'annonce indique le diplôme demandé : une formation pour l'enfance dans le premier cas, une formation en travail social ou en pédagogie dans le second. Avec un titre italien, demandez à la structure si une reconnaissance suisse est nécessaire et quelle autorité la délivre. La maîtrise de l'italien, l'expérience avec le public accompagné et la disponibilité le soir ou en équipes comptent aussi."
     }
   },
   "ingegneri": {
     "it": {
-      "intro": "Il comparto ingegneri in Ticino occupa oltre 3.200 professionisti tra studi di ingegneria, imprese di costruzione, industria meccanica e tecnologica e amministrazioni pubbliche cantonali. Le specializzazioni piu richieste sono ingegneria civile, elettrica, meccanica e gestionale.",
-      "salaryRange": "Le retribuzioni lorde annue vanno da CHF 78.000 per neolaureati a CHF 130.000 per ingegneri senior con responsabilita di progetto, fino a CHF 160.000 per ruoli di direzione tecnica.",
-      "requirements": "Bachelor o master in ingegneria SUPSI o ETH equivalente, abilitazione OTIA per esercizio della professione. Italiano essenziale; inglese e tedesco fortemente valorizzati.",
-      "trend": "Domanda stabile in crescita moderata (+4% annuo), trainata da grandi opere infrastrutturali (AlpTransit, San Giottardo) e dal nearshoring di aziende industriali in Ticino.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Manno",
-        "Mendrisio",
-        "Locarno"
-      ]
+      "intro": "Gli annunci per ingegneri in Ticino riguardano studi tecnici, imprese di costruzione, industria, aziende di servizi pubblici e amministrazioni. Le specializzazioni più comuni sono civile, elettrica, meccanica, gestionale e ambientale. Alcuni ruoli si svolgono soprattutto in ufficio, altri in cantiere o in produzione.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 78'000 per chi ha appena finito gli studi a CHF 130'000 per chi è responsabile di progetto, fino a CHF 160'000 per la direzione tecnica. La cifra dipende da specializzazione, esperienza e responsabilità.",
+      "requirements": "Di regola serve una laurea in ingegneria. In Ticino l'esercizio della professione di ingegnere è soggetto all'autorizzazione dell'Ordine degli ingegneri e degli architetti (OTIA): per un impiego da dipendente controlla se l'annuncio la richiede. Oltre all'italiano, inglese e tedesco servono spesso per clienti, norme e colleghi di altre regioni."
     },
     "en": {
-      "intro": "The engineering sector in Ticino employs over 3,200 professionals across engineering firms, construction companies, mechanical and tech industries, and cantonal public administrations. The most in-demand specializations are civil, electrical, mechanical and industrial engineering.",
-      "salaryRange": "Gross annual salaries range from CHF 78,000 for graduates to CHF 130,000 for senior engineers with project responsibilities, up to CHF 160,000 for technical-director roles.",
-      "requirements": "SUPSI or ETH-equivalent engineering bachelor or master degree, OTIA registration for practice. Italian is essential; English and German are strongly valued.",
-      "trend": "Demand is stable with moderate growth (+4% year over year), driven by large infrastructure projects (AlpTransit, San Gottardo) and the nearshoring of industrial companies in Ticino.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Manno",
-        "Mendrisio",
-        "Locarno"
-      ]
+      "intro": "Engineering ads in Ticino come from design offices, construction companies, industry, utilities and public administrations. The most common specialisations are civil, electrical, mechanical, industrial and environmental engineering. Some roles are mainly office based, others take place on site or in production.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 78,000 for recent graduates to CHF 130,000 for project leaders, up to CHF 160,000 for technical directors. The figure depends on specialisation, experience and responsibility.",
+      "requirements": "An engineering degree is normally required. In Ticino, practising as an engineer requires authorisation from the cantonal order of engineers and architects (OTIA): for a salaried job, check whether the ad asks for it. Besides Italian, English and German are often needed for clients, standards and colleagues in other regions."
     },
     "de": {
-      "intro": "Der Ingenieursektor im Tessin beschaeftigt ueber 3.200 Fachleute in Ingenieurbueros, Bauunternehmen, Maschinen- und Technologieindustrie sowie kantonalen Verwaltungen. Die gefragtesten Spezialisierungen sind Bau-, Elektro-, Maschinenbau- und Wirtschaftsingenieurwesen.",
-      "salaryRange": "Die jaehrlichen Bruttogehaelter reichen von CHF 78.000 fuer Hochschulabgaenger bis CHF 130.000 fuer Senior-Ingenieure mit Projektverantwortung, bis CHF 160.000 fuer technische Leitungsfunktionen.",
-      "requirements": "SUPSI- oder ETH-gleichwertiger Bachelor/Master in Ingenieurwesen, OTIA-Registrierung fuer die Berufsausuebung. Italienisch ist Voraussetzung; Englisch und Deutsch sind sehr geschaetzt.",
-      "trend": "Die Nachfrage ist stabil mit moderatem Wachstum (+4% jaehrlich), getrieben von Grossinfrastruktur (AlpTransit, San Gottardo) und dem Nearshoring industrieller Unternehmen.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Manno",
-        "Mendrisio",
-        "Locarno"
-      ]
+      "intro": "Die Stelleninserate für Ingenieurinnen und Ingenieure im Tessin stammen aus Planungsbüros, Bauunternehmen, Industrie, Versorgungsbetrieben und Verwaltungen. Die häufigsten Fachrichtungen sind Bau-, Elektro-, Maschinen-, Wirtschafts- und Umweltingenieurwesen. Manche Stellen sind vor allem im Büro angesiedelt, andere auf der Baustelle oder in der Produktion.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 78'000 für Hochschulabgängerinnen und Hochschulabgänger bis CHF 130'000 für die Projektleitung, bis zu CHF 160'000 für die technische Leitung. Der Betrag hängt von Fachrichtung, Erfahrung und Verantwortung ab.",
+      "requirements": "In der Regel braucht es ein Ingenieurstudium. Die Ausübung des Ingenieurberufs ist im Tessin bewilligungspflichtig; zuständig ist die kantonale Kammer der Ingenieure und Architekten (OTIA). Prüfen Sie bei einer Anstellung, ob das Inserat diese Bewilligung verlangt. Neben Italienisch sind Englisch und Deutsch oft nötig, für Kundschaft, Normen und den Austausch mit anderen Landesteilen."
     },
     "fr": {
-      "intro": "Le secteur ingenieurs au Tessin emploie plus de 3.200 professionnels dans des bureaux d'ingenierie, des entreprises de construction, l'industrie mecanique et technologique et les administrations cantonales. Les specialisations les plus demandees sont le genie civil, electrique, mecanique et industriel.",
-      "salaryRange": "Les salaires bruts annuels vont de CHF 78.000 pour les jeunes diplomes a CHF 130.000 pour les ingenieurs seniors charges de projets, jusqu'a CHF 160.000 pour les directions techniques.",
-      "requirements": "Bachelor ou master en ingenierie SUPSI ou equivalent ETH, inscription OTIA pour exercer. L'italien est indispensable ; l'anglais et l'allemand sont fortement apprecies.",
-      "trend": "La demande est stable avec une croissance moderee (+4% par an), portee par les grands chantiers (AlpTransit, San Gottardo) et le nearshoring industriel.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Manno",
-        "Mendrisio",
-        "Locarno"
-      ]
+      "intro": "Les annonces pour ingénieurs au Tessin viennent de bureaux d'études, d'entreprises de construction, de l'industrie, de services publics et d'administrations. Les spécialisations les plus courantes sont le génie civil, l'électricité, la mécanique, la gestion et l'environnement. Certains postes se déroulent surtout au bureau, d'autres sur les chantiers ou en production.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 78 000 pour les jeunes diplômés à CHF 130 000 pour les responsables de projet, jusqu'à CHF 160 000 pour la direction technique. Le montant dépend de la spécialisation, de l'expérience et des responsabilités.",
+      "requirements": "Un diplôme d'ingénieur est en principe nécessaire. Au Tessin, l'exercice de la profession d'ingénieur est soumis à l'autorisation de l'ordre cantonal des ingénieurs et des architectes (OTIA) : pour un poste salarié, vérifiez si l'annonce la demande. En plus de l'italien, l'anglais et l'allemand servent souvent avec les clients, les normes et les collègues d'autres régions."
     }
   },
   "medici": {
     "it": {
-      "intro": "Il settore medico in Ticino comprende oltre 1.900 medici attivi tra l'Ente Ospedaliero Cantonale (EOC), cliniche private, ambulatori specialistici e medicina generale. Il fabbisogno e particolarmente alto per medici di base, geriatria, oncologia e cure intense.",
-      "salaryRange": "Le retribuzioni lorde annue vanno da CHF 110.000 per medici assistenti a CHF 240.000 per primari ospedalieri, con punte oltre CHF 300.000 per chirurghi specialisti senior.",
-      "requirements": "Diploma in medicina riconosciuto dalla CRS, titolo di specialista FMH o italiano equivalente, abilitazione cantonale ticinese. Italiano fluente indispensabile.",
-      "trend": "Forte carenza strutturale (+10% di posti vacanti rispetto al 2023). Il Cantone finanzia programmi di reclutamento internazionale e percorsi di equipollenza accelerati.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "I medici in Ticino lavorano in ospedali, cliniche, studi privati, ambulatori e servizi pubblici. Gli annunci distinguono di solito tra medici assistenti in formazione, capiclinica, medici specialisti e posizioni di primario o di responsabile di servizio, con carichi di guardia e picchetto diversi.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 110'000 per un medico assistente a CHF 240'000 per un primario ospedaliero, fino a CHF 300'000 per alcune specialità chirurgiche. Guardie, picchetti e attività privata sono regolati dal singolo contratto.",
+      "requirements": "Il diploma di medico e il titolo di specialista ottenuti all'estero vanno riconosciuti dalla commissione federale delle professioni mediche (MEBEKO). Serve poi l'iscrizione nel registro federale MedReg. Per lavorare sotto la propria responsabilità occorre anche l'autorizzazione del Cantone. L'annuncio indica specializzazione, anni di pratica e lingue richieste."
     },
     "en": {
-      "intro": "The medical sector in Ticino includes over 1,900 active doctors across the Cantonal Hospital Authority (EOC), private clinics, specialty practices and general medicine. Needs are especially high for GPs, geriatrics, oncology and intensive care.",
-      "salaryRange": "Gross annual salaries range from CHF 110,000 for medical assistants to CHF 240,000 for hospital chiefs, peaking above CHF 300,000 for senior specialist surgeons.",
-      "requirements": "A medical degree recognized by CRS, FMH specialty (or Italian equivalent), and cantonal Ticino license. Fluent Italian is mandatory.",
-      "trend": "Severe structural shortage (+10% open positions vs 2023). The Canton funds international recruitment programs and fast-track equivalence pathways.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Doctors in Ticino work in hospitals, clinics, private practices, outpatient centres and public services. Ads usually distinguish between assistant doctors in training, senior registrars, specialists and head physician or service manager posts, with different on-call duties.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 110,000 for an assistant doctor to CHF 240,000 for a hospital head physician, up to CHF 300,000 for some surgical specialties. On-call duties and private practice are governed by the individual contract.",
+      "requirements": "A medical degree and a specialist title obtained abroad must be recognised by the federal commission for the medical professions (MEBEKO). You then need to be entered in the federal MedReg register. To work under your own responsibility you also need a cantonal licence. The ad states the specialisation, years of practice and languages required."
     },
     "de": {
-      "intro": "Der medizinische Sektor im Tessin umfasst ueber 1.900 aktive Aerzte in der Kantonsspitalbehoerde (EOC), Privatkliniken, Facharztpraxen und Allgemeinmedizin. Besonders hoch ist der Bedarf bei Hausaerzten, Geriatrie, Onkologie und Intensivmedizin.",
-      "salaryRange": "Jahresbruttogehaelter reichen von CHF 110.000 fuer Assistenzaerzte bis CHF 240.000 fuer Chefaerzte, mit Spitzen ueber CHF 300.000 fuer Senior-Chirurgen.",
-      "requirements": "SRK-anerkanntes Medizindiplom, FMH-Facharzttitel oder italienisches Aequivalent, kantonale Tessiner Bewilligung. Fliessendes Italienisch ist Pflicht.",
-      "trend": "Strukturelle Knappheit (+10% offene Stellen gegenueber 2023). Der Kanton finanziert internationale Rekrutierungsprogramme und beschleunigte Anerkennungsverfahren.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Ärztinnen und Ärzte arbeiten im Tessin in Spitälern, Kliniken, Privatpraxen, Ambulatorien und öffentlichen Diensten. Die Inserate unterscheiden meist zwischen Assistenzärzten in Weiterbildung, Oberärztinnen und Oberärzten, Fachärzten sowie Chefarzt- oder Leitungsstellen, mit unterschiedlichem Pikett- und Bereitschaftsdienst.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 110'000 für Assistenzärztinnen und Assistenzärzte bis CHF 240'000 für Chefärztinnen und Chefärzte, bis zu CHF 300'000 für einzelne chirurgische Fachgebiete. Bereitschaftsdienst, Pikett und privatärztliche Tätigkeit regelt der einzelne Vertrag.",
+      "requirements": "Im Ausland erworbene Arztdiplome und Facharzttitel muss die eidgenössische Medizinalberufekommission (MEBEKO) anerkennen. Danach braucht es den Eintrag im Bundesregister MedReg. Wer in eigener fachlicher Verantwortung arbeitet, benötigt zudem eine Bewilligung des Kantons. Das Inserat nennt Fachgebiet, verlangte Praxisjahre und Sprachen."
     },
     "fr": {
-      "intro": "Le secteur medical au Tessin compte plus de 1.900 medecins actifs entre l'Autorite hospitaliere cantonale (EOC), les cliniques privees, les cabinets specialises et la medecine generale. Les besoins sont particulierement eleves en medecine generale, geriatrie, oncologie et soins intensifs.",
-      "salaryRange": "Les salaires bruts annuels vont de CHF 110.000 pour les medecins assistants a CHF 240.000 pour les chefs de service, avec des pointes au-dela de CHF 300.000 pour les chirurgiens specialistes seniors.",
-      "requirements": "Diplome de medecine reconnu par la CRS, titre de specialiste FMH ou italien equivalent, autorisation cantonale tessinoise. Italien courant indispensable.",
-      "trend": "Penurie structurelle marquee (+10% de postes ouverts vs 2023). Le Canton finance des programmes de recrutement international et des equivalences accelerees.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Faido"
-      ]
+      "intro": "Au Tessin, les médecins travaillent dans les hôpitaux, les cliniques, les cabinets privés, les centres ambulatoires et les services publics. Les annonces distinguent en général les médecins assistants en formation, les chefs de clinique, les spécialistes et les postes de médecin-chef ou de responsable de service, avec des gardes et des piquets différents.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 110 000 pour un médecin assistant à CHF 240 000 pour un médecin-chef hospitalier, jusqu'à CHF 300 000 pour certaines spécialités chirurgicales. Les gardes, les piquets et l'activité privée sont réglés par chaque contrat.",
+      "requirements": "Le diplôme de médecin et le titre de spécialiste obtenus à l'étranger doivent être reconnus par la commission fédérale des professions médicales (MEBEKO). Il faut ensuite être inscrit au registre fédéral MedReg. Pour travailler sous sa propre responsabilité, une autorisation du canton est aussi nécessaire. L'annonce indique la spécialisation, les années de pratique et les langues demandées."
     }
   },
   "ristorazione": {
     "it": {
-      "intro": "Il settore della ristorazione in Ticino occupa oltre 8.500 lavoratori tra ristoranti, hotel, bar, mense aziendali e catering. Una quota molto alta di personale (oltre il 45%) e composta da frontalieri italiani, soprattutto in ruoli di sala, cucina e servizio. La stagionalita turistica del Cantone genera picchi di domanda primavera-estate.",
-      "salaryRange": "Le retribuzioni lorde mensili vanno da CHF 3.700 per personale di sala junior a CHF 6.500 per chef di partita esperti, fino a CHF 8.500-12.000 per chef executive in alta ristorazione.",
-      "requirements": "Per ruoli operativi e richiesta esperienza nel settore; per posizioni qualificate diploma alberghiero o titolo CFC svizzero. Italiano essenziale, tedesco e inglese valorizzati per la clientela turistica internazionale.",
-      "trend": "Domanda strutturalmente alta tutto l'anno con picchi stagionali (+15% in estate). La carenza di personale qualificato spinge molti datori ad aumentare salari e benefit.",
-      "topCities": [
-        "Lugano",
-        "Locarno",
-        "Ascona",
-        "Bellinzona",
-        "Mendrisio"
-      ]
+      "intro": "La ristorazione comprende ristoranti, bar, alberghi, mense e servizi di catering. Gli annunci cercano cuochi, camerieri, baristi, aiuti di cucina, pizzaioli e responsabili di sala. Nelle località turistiche una parte dei posti è stagionale: l'annuncio indica se il contratto è a tempo determinato.",
+      "salaryRange": "Stima indicativa dello stipendio lordo mensile: da CHF 3'700 per chi inizia in sala a CHF 6'500 per un capopartita esperto, fino a CHF 8'500-12'000 per uno chef dell'alta ristorazione. Vitto, alloggio e mance, quando previsti, sono indicati a parte.",
+      "requirements": "Per molti ruoli conta soprattutto l'esperienza; per le posizioni qualificate l'annuncio può chiedere una formazione di cuoco, di sala o alberghiera. Aspettati orari serali, turni spezzati e lavoro nei fine settimana. In sala servono l'italiano e spesso il tedesco o l'inglese, perché una parte della clientela arriva da altre regioni."
     },
     "en": {
-      "intro": "The hospitality sector in Ticino employs over 8,500 workers across restaurants, hotels, bars, corporate canteens and catering. A very high share of staff (over 45%) are Italian cross-border workers, especially in front-of-house, kitchen and service roles. The Canton's tourist seasonality creates spring-summer demand spikes.",
-      "salaryRange": "Gross monthly salaries range from CHF 3,700 for junior front-of-house staff to CHF 6,500 for experienced station chefs, up to CHF 8,500-12,000 for executive chefs in fine dining.",
-      "requirements": "Operational roles need sector experience; qualified positions require a hospitality diploma or Swiss CFC title. Italian is essential; German and English are valued for the international tourist clientele.",
-      "trend": "Structurally high demand year-round with seasonal peaks (+15% in summer). The shortage of qualified staff pushes many employers to raise salaries and benefits.",
-      "topCities": [
-        "Lugano",
-        "Locarno",
-        "Ascona",
-        "Bellinzona",
-        "Mendrisio"
-      ]
+      "intro": "Hospitality covers restaurants, bars, hotels, canteens and catering services. Ads look for cooks, waiting staff, bartenders, kitchen assistants, pizza chefs and restaurant managers. In tourist areas some jobs are seasonal: the ad states whether the contract is fixed-term.",
+      "salaryRange": "Indicative estimate of gross monthly pay: from CHF 3,700 for people starting in table service to CHF 6,500 for an experienced chef de partie, up to CHF 8,500-12,000 for a head chef in fine dining. Meals, lodging and tips, where provided, are stated separately.",
+      "requirements": "For many roles experience matters most; for skilled positions the ad may ask for training as a cook, in table service or in hotel management. Expect evening hours, split shifts and weekend work. Front-of-house roles need Italian and often German or English, because some guests come from other regions."
     },
     "de": {
-      "intro": "Das Gastgewerbe im Tessin beschaeftigt ueber 8.500 Mitarbeitende in Restaurants, Hotels, Bars, Betriebskantinen und Catering. Ein sehr hoher Anteil (ueber 45%) sind italienische Grenzgaenger, vor allem in Service, Kueche und Bedienung. Die touristische Saisonalitaet erzeugt Spitzen im Fruehjahr und Sommer.",
-      "salaryRange": "Bruttomonatsgehaelter reichen von CHF 3.700 fuer Junior-Service bis CHF 6.500 fuer erfahrene Posten-Koeche, bis CHF 8.500-12.000 fuer Executive-Koeche in der Spitzengastronomie.",
-      "requirements": "Operative Stellen erfordern Branchenerfahrung; qualifizierte Positionen ein Gastgewerbediplom oder einen Schweizer EFZ-Titel. Italienisch ist Pflicht; Deutsch und Englisch sind fuer die internationale Touristenkundschaft wertvoll.",
-      "trend": "Strukturell hohe Nachfrage ganzjaehrig mit saisonalen Spitzen (+15% im Sommer). Der Fachkraeftemangel zwingt viele Arbeitgeber zu hoeheren Loehnen und Zusatzleistungen.",
-      "topCities": [
-        "Lugano",
-        "Locarno",
-        "Ascona",
-        "Bellinzona",
-        "Mendrisio"
-      ]
+      "intro": "Zur Gastronomie gehören Restaurants, Bars, Hotels, Kantinen und Cateringdienste. Gesucht werden Köchinnen und Köche, Servicepersonal, Barkeeper, Küchenhilfen, Pizzaioli und Verantwortliche für den Service. In Tourismusorten ist ein Teil der Stellen saisonal: Das Inserat gibt an, ob der Vertrag befristet ist.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttomonatslohn: von CHF 3'700 für den Einstieg im Service bis CHF 6'500 für erfahrene Chefs de Partie, bis zu CHF 8'500-12'000 für Küchenchefs der gehobenen Gastronomie. Verpflegung, Unterkunft und Trinkgelder sind, falls vorgesehen, separat aufgeführt.",
+      "requirements": "Bei vielen Stellen zählt vor allem die Erfahrung; für qualifizierte Positionen kann das Inserat eine Ausbildung in Küche, Service oder Hotellerie verlangen. Rechnen Sie mit Abendarbeit, geteilten Diensten und Einsätzen am Wochenende. Im Service braucht es Italienisch und oft Deutsch oder Englisch, weil ein Teil der Gäste aus anderen Regionen kommt."
     },
     "fr": {
-      "intro": "Le secteur de la restauration au Tessin emploie plus de 8.500 collaborateurs dans les restaurants, hotels, bars, cantines d'entreprise et traiteurs. Une part tres elevee (plus de 45%) sont des frontaliers italiens, surtout en salle, en cuisine et au service. La saisonnalite touristique du Canton genere des pics au printemps-ete.",
-      "salaryRange": "Les salaires bruts mensuels vont de CHF 3.700 pour le personnel de salle junior a CHF 6.500 pour des chefs de partie experimentes, jusqu'a CHF 8.500-12.000 pour les chefs executifs en haute gastronomie.",
-      "requirements": "Les postes operationnels demandent de l'experience ; les postes qualifies un diplome hotelier ou un titre suisse CFC. L'italien est indispensable ; l'allemand et l'anglais sont apprecies pour la clientele touristique internationale.",
-      "trend": "Demande structurellement forte toute l'annee avec des pics saisonniers (+15% en ete). La penurie de personnel qualifie pousse de nombreux employeurs a augmenter salaires et avantages.",
-      "topCities": [
-        "Lugano",
-        "Locarno",
-        "Ascona",
-        "Bellinzona",
-        "Mendrisio"
-      ]
+      "intro": "La restauration comprend les restaurants, les bars, les hôtels, les cantines et les services traiteur. Les annonces recherchent des cuisiniers, des serveurs, des barmans, des aides de cuisine, des pizzaïolos et des responsables de salle. Dans les lieux touristiques, une partie des postes est saisonnière : l'annonce précise si le contrat est à durée déterminée.",
+      "salaryRange": "Estimation indicative du salaire brut mensuel : de CHF 3 700 pour une personne qui débute en salle à CHF 6 500 pour un chef de partie expérimenté, jusqu'à CHF 8 500-12 000 pour un chef de la haute gastronomie. Les repas, le logement et les pourboires, lorsqu'ils sont prévus, sont indiqués à part.",
+      "requirements": "Pour beaucoup de postes, l'expérience compte le plus ; pour les fonctions qualifiées, l'annonce peut demander une formation de cuisinier, de salle ou hôtelière. Attendez-vous à des horaires du soir, à des services coupés et à du travail le week-end. En salle, il faut l'italien et souvent l'allemand ou l'anglais, car une partie de la clientèle vient d'autres régions."
     }
   },
   "autisti": {
     "it": {
-      "intro": "Il settore autisti in Ticino occupa oltre 2.700 conducenti tra trasporto pubblico (FART, AutoPostale, TPL), aziende di trasporto merci, taxi/NCC e logistica. Una quota significativa e composta da frontalieri italiani con patente C/CE e CQC.",
-      "salaryRange": "Le retribuzioni lorde mensili vanno da CHF 4.500 per autisti junior a CHF 6.800 per autisti senior con CE+ADR, fino a CHF 7.500 per autisti di linea ferroviaria o tram.",
-      "requirements": "Patente C o CE per merci, D per persone; CQC obbligatorio. Per linee internazionali ADR per merci pericolose. Italiano fluente, conoscenze base di tedesco apprezzate.",
-      "trend": "Forte richiesta (+9% annuo) per pensionamenti del personale baby-boomer e nuove linee TPL/Cardada. Diversi operatori offrono bonus di assunzione.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Gli annunci per autisti riguardano il trasporto di merci, gli autobus, le consegne, i servizi taxi e i mezzi di cantiere. Cambiano molto gli orari e i tragitti: alcune linee restano in Ticino, altre attraversano la Svizzera o la frontiera. Controlla sempre il tipo di veicolo e il luogo di partenza.",
+      "salaryRange": "Stima indicativa dello stipendio lordo mensile: da CHF 4'500 per un autista alle prime esperienze a CHF 6'800 per chi guida autotreni o trasporta merci pericolose, fino a CHF 7'500 per un macchinista ferroviario. Notti, trasferte e ore supplementari dipendono dal contratto.",
+      "requirements": "Per i camion serve la patente C, con la E per i rimorchi; per gli autobus la D. Chi trasporta merci o persone per lavoro ha bisogno anche del certificato di capacità, valido cinque anni, che in Italia si chiama CQC. Per le merci pericolose occorre la formazione ADR. Per le consegne con furgone di solito basta la patente B."
     },
     "en": {
-      "intro": "The drivers sector in Ticino employs over 2,700 drivers across public transport (FART, AutoPostale, TPL), freight companies, taxi/private hire and logistics. A significant share are Italian cross-border workers with C/CE licences and CQC.",
-      "salaryRange": "Gross monthly salaries range from CHF 4,500 for junior drivers to CHF 6,800 for senior CE+ADR drivers, up to CHF 7,500 for rail-line or tram drivers.",
-      "requirements": "C or CE licence for freight, D for passengers; CQC mandatory. ADR for hazardous goods on international routes. Fluent Italian; basic German appreciated.",
-      "trend": "Strong demand (+9% per year) due to baby-boomer retirements and new TPL/Cardada lines. Several operators offer signing bonuses.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Driver ads cover freight, buses, deliveries, taxi services and construction vehicles. Hours and routes differ widely: some lines stay in Ticino, others cross Switzerland or the border. Always check the type of vehicle and where the shift starts.",
+      "salaryRange": "Indicative estimate of gross monthly pay: from CHF 4,500 for a driver with little experience to CHF 6,800 for people who drive articulated lorries or carry dangerous goods, up to CHF 7,500 for a train driver. Nights, trips away and overtime depend on the contract.",
+      "requirements": "Lorries require a C licence, with E for trailers; buses require a D licence. People who transport goods or passengers for a living also need the certificate of competence, valid for five years, known in Italy as CQC. Dangerous goods require ADR training. For van deliveries a B licence is usually enough."
     },
     "de": {
-      "intro": "Der Sektor Fahrer im Tessin beschaeftigt ueber 2.700 Lenker im oeffentlichen Verkehr (FART, AutoPostale, TPL), bei Frachtunternehmen, Taxis/NCC und in der Logistik. Ein bedeutender Anteil sind italienische Grenzgaenger mit Fuehrerschein C/CE und CZV.",
-      "salaryRange": "Bruttomonatsgehaelter reichen von CHF 4.500 fuer Junior-Fahrer bis CHF 6.800 fuer Senior-Fahrer mit CE+ADR, bis CHF 7.500 fuer Linien-Bahn- oder Tramfahrer.",
-      "requirements": "Fuehrerschein C oder CE fuer Gueter, D fuer Personen; CZV obligatorisch. ADR fuer Gefahrgut auf internationalen Strecken. Fliessend Italienisch, Grundkenntnisse Deutsch erwuenscht.",
-      "trend": "Hohe Nachfrage (+9% jaehrlich) wegen Pensionierungen und neuer TPL/Cardada-Linien. Mehrere Betreiber bieten Antrittspraemien.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Die Inserate für Fahrerinnen und Fahrer betreffen Gütertransport, Busse, Lieferungen, Taxidienste und Baustellenfahrzeuge. Arbeitszeiten und Strecken unterscheiden sich stark: Manche Linien bleiben im Tessin, andere führen durch die Schweiz oder über die Grenze. Prüfen Sie immer die Art des Fahrzeugs und den Abfahrtsort.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttomonatslohn: von CHF 4'500 für Fahrerinnen und Fahrer mit wenig Erfahrung bis CHF 6'800 für das Fahren von Lastenzügen oder den Transport gefährlicher Güter, bis zu CHF 7'500 für Lokführerinnen und Lokführer. Nachtarbeit, Auswärtseinsätze und Überstunden hängen vom Vertrag ab.",
+      "requirements": "Für Lastwagen braucht es den Führerausweis C, mit E für Anhänger; für Busse die Kategorie D. Wer beruflich Güter oder Personen transportiert, benötigt zudem den Fähigkeitsausweis, der fünf Jahre gilt und in Italien CQC heisst. Für Gefahrgut ist eine ADR-Ausbildung nötig. Für Lieferungen mit dem Lieferwagen genügt meist die Kategorie B."
     },
     "fr": {
-      "intro": "Le secteur chauffeurs au Tessin emploie plus de 2.700 conducteurs dans les transports publics (FART, AutoPostale, TPL), les entreprises de fret, taxis/VTC et la logistique. Une part significative sont des frontaliers italiens avec permis C/CE et CCAP.",
-      "salaryRange": "Les salaires bruts mensuels vont de CHF 4.500 pour les chauffeurs juniors a CHF 6.800 pour les seniors avec CE+ADR, jusqu'a CHF 7.500 pour les conducteurs de lignes ferroviaires ou de tram.",
-      "requirements": "Permis C ou CE pour marchandises, D pour personnes ; CCAP obligatoire. ADR pour matieres dangereuses sur les liaisons internationales. Italien courant ; allemand de base apprecie.",
-      "trend": "Forte demande (+9% par an) en raison des departs a la retraite et de nouvelles lignes TPL/Cardada. Plusieurs operateurs offrent des primes d'embauche.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
-    }
-  },
-  "magazzinieri": {
-    "it": {
-      "intro": "Il settore magazzino e logistica in Ticino impiega oltre 4.100 lavoratori tra centri di distribuzione (Migros, Coop, Lidl), aziende di spedizione, terminal merci ferroviari e magazzini industriali. Forte presenza di frontalieri (oltre 50%) per la prossimita ai poli logistici di Stabio, Mendrisio e Chiasso.",
-      "salaryRange": "Retribuzioni lorde mensili da CHF 4.200 per magazzinieri junior a CHF 5.800 per operatori carrelli con esperienza, fino a CHF 6.500 per responsabili turno.",
-      "requirements": "Per ruoli operativi conoscenza base degli strumenti gestionali e patentino del muletto. Per posizioni di responsabilita CFC magazziniere o equivalente. Italiano essenziale.",
-      "trend": "Domanda in crescita moderata (+6% annuo) per l'espansione dell'e-commerce e nuovi hub logistici trans-frontalieri.",
-      "topCities": [
-        "Stabio",
-        "Mendrisio",
-        "Chiasso",
-        "Bioggio",
-        "Bellinzona"
-      ]
-    },
-    "en": {
-      "intro": "The warehouse and logistics sector in Ticino employs over 4,100 workers across distribution centres (Migros, Coop, Lidl), shipping companies, rail freight terminals and industrial warehouses. Strong cross-border presence (over 50%) due to proximity to the Stabio, Mendrisio and Chiasso logistics hubs.",
-      "salaryRange": "Gross monthly salaries from CHF 4,200 for junior warehouse staff to CHF 5,800 for experienced forklift operators, up to CHF 6,500 for shift supervisors.",
-      "requirements": "Operational roles need basic management-system skills and a forklift licence. Supervisory positions need a CFC warehouse-clerk certificate or equivalent. Italian essential.",
-      "trend": "Moderate growth (+6% per year) driven by e-commerce expansion and new cross-border logistics hubs.",
-      "topCities": [
-        "Stabio",
-        "Mendrisio",
-        "Chiasso",
-        "Bioggio",
-        "Bellinzona"
-      ]
-    },
-    "de": {
-      "intro": "Der Lager- und Logistiksektor im Tessin beschaeftigt ueber 4.100 Mitarbeitende in Distributionszentren (Migros, Coop, Lidl), Speditionen, Bahnfrachtterminals und Industrielagern. Starke Grenzgaenger-Praesenz (ueber 50%) wegen der Naehe zu den Logistikknoten Stabio, Mendrisio und Chiasso.",
-      "salaryRange": "Bruttomonatsgehaelter von CHF 4.200 fuer Junior-Lageristen bis CHF 5.800 fuer erfahrene Staplerfahrer, bis CHF 6.500 fuer Schichtleiter.",
-      "requirements": "Operative Stellen benoetigen Grundkenntnisse in Verwaltungstools und einen Staplerschein. Fuehrungspositionen ein EFZ als Logistiker oder gleichwertig. Italienisch unverzichtbar.",
-      "trend": "Moderates Wachstum (+6% jaehrlich) durch E-Commerce-Ausbau und neue grenzueberschreitende Logistik-Hubs.",
-      "topCities": [
-        "Stabio",
-        "Mendrisio",
-        "Chiasso",
-        "Bioggio",
-        "Bellinzona"
-      ]
-    },
-    "fr": {
-      "intro": "Le secteur entrepots et logistique au Tessin emploie plus de 4.100 collaborateurs dans des centres de distribution (Migros, Coop, Lidl), des transitaires, des terminaux ferroviaires et des entrepots industriels. Forte presence frontaliere (plus de 50%) en raison de la proximite des poles logistiques de Stabio, Mendrisio et Chiasso.",
-      "salaryRange": "Salaires bruts mensuels de CHF 4.200 pour les magasiniers juniors a CHF 5.800 pour les caristes experimentes, jusqu'a CHF 6.500 pour les chefs d'equipe.",
-      "requirements": "Les postes operationnels demandent des bases en outils de gestion et un permis cariste. Les postes d'encadrement un CFC logisticien ou equivalent. L'italien est indispensable.",
-      "trend": "Croissance moderee (+6% par an) portee par l'expansion du e-commerce et de nouveaux poles logistiques transfrontaliers.",
-      "topCities": [
-        "Stabio",
-        "Mendrisio",
-        "Chiasso",
-        "Bioggio",
-        "Bellinzona"
-      ]
-    }
-  },
-  "edili": {
-    "it": {
-      "intro": "Il settore edile in Ticino conta oltre 9.200 lavoratori tra imprese di costruzione, studi tecnici e operatori specializzati (carpentieri, muratori, gessatori, piastrellisti). Una quota molto alta (oltre 60%) e composta da frontalieri italiani.",
-      "salaryRange": "Retribuzioni lorde mensili da CHF 4.700 per operai junior a CHF 6.500 per capisquadra esperti, fino a CHF 7.800 per direttori di cantiere.",
-      "requirements": "CFC edile o equivalente; per ruoli di responsabilita esperienza pluriennale e patente di guida B. Italiano essenziale.",
-      "trend": "Forte richiesta (+7% annuo) per AlpTransit, ristrutturazioni edilizie e nuove costruzioni residenziali in Mendrisiotto e Lugano.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "en": {
-      "intro": "The construction sector in Ticino has over 9,200 workers across construction firms, technical offices and specialized trades (carpenters, masons, plasterers, tilers). A very high share (over 60%) are Italian cross-border workers.",
-      "salaryRange": "Gross monthly salaries from CHF 4,700 for junior labourers to CHF 6,500 for experienced foremen, up to CHF 7,800 for site managers.",
-      "requirements": "Construction CFC or equivalent; supervisory roles need years of experience and a class-B driving licence. Italian essential.",
-      "trend": "Strong demand (+7% per year) driven by AlpTransit, building renovations and new residential construction in the Mendrisiotto and Lugano regions.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "de": {
-      "intro": "Der Bausektor im Tessin zaehlt ueber 9.200 Mitarbeitende in Bauunternehmen, technischen Bueros und Spezialgewerken (Zimmerleute, Maurer, Gipser, Plattenleger). Ein sehr hoher Anteil (ueber 60%) sind italienische Grenzgaenger.",
-      "salaryRange": "Bruttomonatsgehaelter von CHF 4.700 fuer Junior-Arbeiter bis CHF 6.500 fuer erfahrene Vorarbeiter, bis CHF 7.800 fuer Bauleiter.",
-      "requirements": "Bau-EFZ oder gleichwertig; Fuehrungsrollen benoetigen langjaehrige Erfahrung und Fuehrerschein B. Italienisch unverzichtbar.",
-      "trend": "Hohe Nachfrage (+7% jaehrlich) durch AlpTransit, Sanierungen und neue Wohnbauten im Mendrisiotto und Luganese.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "fr": {
-      "intro": "Le secteur du batiment au Tessin compte plus de 9.200 collaborateurs dans des entreprises de construction, des bureaux techniques et des metiers specialises (charpentiers, macons, platriers, carreleurs). Une part tres elevee (plus de 60%) sont des frontaliers italiens.",
-      "salaryRange": "Salaires bruts mensuels de CHF 4.700 pour les manoeuvres juniors a CHF 6.500 pour les chefs d'equipe experimentes, jusqu'a CHF 7.800 pour les directeurs de chantier.",
-      "requirements": "CFC du batiment ou equivalent ; les postes d'encadrement demandent une experience pluriannuelle et le permis B. L'italien est indispensable.",
-      "trend": "Forte demande (+7% par an) portee par AlpTransit, les renovations et les nouvelles constructions residentielles dans le Mendrisiotto et le Luganais.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Les annonces pour chauffeurs concernent le transport de marchandises, les bus, les livraisons, les taxis et les véhicules de chantier. Les horaires et les trajets varient beaucoup : certaines lignes restent au Tessin, d'autres traversent la Suisse ou la frontière. Vérifiez toujours le type de véhicule et le lieu de départ.",
+      "salaryRange": "Estimation indicative du salaire brut mensuel : de CHF 4 500 pour un chauffeur débutant à CHF 6 800 pour la conduite de trains routiers ou le transport de marchandises dangereuses, jusqu'à CHF 7 500 pour un conducteur de train. Les nuits, les déplacements et les heures supplémentaires dépendent du contrat.",
+      "requirements": "Pour les camions, il faut le permis C, avec le E pour les remorques ; pour les bus, le permis D. Qui transporte des marchandises ou des personnes à titre professionnel a aussi besoin du certificat de capacité, valable cinq ans, appelé CQC en Italie. Les marchandises dangereuses exigent une formation ADR. Pour les livraisons en fourgonnette, le permis B suffit en général."
     }
   },
   "vendite": {
     "it": {
-      "intro": "Il settore vendite in Ticino occupa oltre 6.800 professionisti tra commercio al dettaglio (Migros, Coop, Manor), boutique di lusso, B2B industriale e farmaceutico. Lugano e i centri commerciali del Mendrisiotto sono i principali poli occupazionali.",
-      "salaryRange": "Retribuzioni lorde mensili da CHF 4.300 per addetti vendita junior a CHF 7.000 per account manager B2B con portfolio. Provvigioni e bonus possono raddoppiare la base nei ruoli senior.",
-      "requirements": "Per il dettaglio diploma di scuola superiore; per ruoli B2B bachelor in economia o esperienza commerciale equivalente. Italiano essenziale, tedesco e inglese molto apprezzati.",
-      "trend": "Domanda stabile con crescita moderata (+5% annuo). Forte ricambio generazionale per pensionamenti.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Il settore vendite unisce due mondi: il commercio al dettaglio, con addetti alla vendita, cassieri e responsabili di negozio, e la vendita tra aziende, con consulenti, rappresentanti e account manager. Nel primo caso si lavora a contatto con i clienti in negozio, nel secondo spesso in viaggio o al telefono.",
+      "salaryRange": "Stima indicativa dello stipendio lordo mensile: da CHF 4'300 per un addetto alla vendita alle prime esperienze a CHF 7'000 per chi segue un portafoglio di clienti aziendali. Nella vendita tra aziende una parte dello stipendio può essere variabile: chiedi quanto è garantito e come si calcolano provvigioni e bonus.",
+      "requirements": "In negozio contano esperienza a contatto con il pubblico, uso della cassa e disponibilità il sabato e nei giorni di apertura straordinaria. Per la vendita tra aziende gli annunci chiedono spesso una formazione commerciale, la conoscenza del settore e la patente. Oltre all'italiano, tedesco, francese o inglese aumentano le possibilità."
     },
     "en": {
-      "intro": "The sales sector in Ticino employs over 6,800 professionals across retail (Migros, Coop, Manor), luxury boutiques, industrial B2B and pharmaceutical sales. Lugano and the Mendrisiotto malls are the main employment hubs.",
-      "salaryRange": "Gross monthly salaries from CHF 4,300 for junior sales associates to CHF 7,000 for B2B account managers with a portfolio. Commissions and bonuses can double the base for senior roles.",
-      "requirements": "Retail roles need a high-school diploma; B2B roles need a business bachelor or equivalent commercial experience. Italian essential; German and English highly valued.",
-      "trend": "Stable demand with moderate growth (+5% per year). Strong generational turnover due to retirements.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "The sales sector joins two worlds: retail, with sales assistants, cashiers and store managers, and business-to-business sales, with consultants, representatives and account managers. In the first you deal with customers in a shop, in the second you are often travelling or on the phone.",
+      "salaryRange": "Indicative estimate of gross monthly pay: from CHF 4,300 for a sales assistant with little experience to CHF 7,000 for people who manage a portfolio of business clients. In business-to-business sales part of the pay can be variable: ask how much is guaranteed and how commissions and bonuses are calculated.",
+      "requirements": "In shops, experience with the public, till skills and availability on Saturdays and special opening days count. For business-to-business sales, ads often ask for commercial training, knowledge of the industry and a driving licence. Besides Italian, German, French or English widen your options."
     },
     "de": {
-      "intro": "Der Verkaufssektor im Tessin beschaeftigt ueber 6.800 Fachleute im Detailhandel (Migros, Coop, Manor), in Luxusboutiquen, im industriellen B2B und im Pharmavertrieb. Lugano und die Einkaufszentren des Mendrisiotto sind die wichtigsten Beschaeftigungspole.",
-      "salaryRange": "Bruttomonatsgehaelter von CHF 4.300 fuer Junior-Verkaeufer bis CHF 7.000 fuer B2B-Account-Manager mit Kundenportfolio. Provisionen und Boni koennen die Basis im Senior-Bereich verdoppeln.",
-      "requirements": "Detailhandel: Maturitaet oder gleichwertig; B2B: Bachelor in Wirtschaft oder gleichwertige Vertriebserfahrung. Italienisch unverzichtbar; Deutsch und Englisch sehr geschaetzt.",
-      "trend": "Stabile Nachfrage mit moderatem Wachstum (+5% jaehrlich). Starker Generationenwechsel durch Pensionierungen.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Der Verkauf vereint zwei Welten: den Detailhandel mit Verkaufspersonal, Kassierinnen und Kassierern sowie Filialleitungen und den Verkauf zwischen Unternehmen mit Beratung, Aussendienst und Account Management. Im ersten Fall arbeiten Sie im Laden mit der Kundschaft, im zweiten oft unterwegs oder am Telefon.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttomonatslohn: von CHF 4'300 für Verkaufspersonal mit wenig Erfahrung bis CHF 7'000 für die Betreuung von Firmenkunden. Im Verkauf zwischen Unternehmen kann ein Teil des Lohns variabel sein: Fragen Sie nach dem garantierten Betrag und nach der Berechnung von Provisionen und Boni.",
+      "requirements": "Im Laden zählen Erfahrung mit Kundschaft, Kassenkenntnisse und Verfügbarkeit am Samstag und an Sonderverkaufstagen. Für den Verkauf zwischen Unternehmen verlangen die Inserate oft eine kaufmännische Ausbildung, Branchenkenntnisse und den Führerausweis. Neben Italienisch verbessern Deutsch, Französisch oder Englisch die Chancen."
     },
     "fr": {
-      "intro": "Le secteur ventes au Tessin emploie plus de 6.800 professionnels dans le commerce de detail (Migros, Coop, Manor), les boutiques de luxe, le B2B industriel et la vente pharmaceutique. Lugano et les centres commerciaux du Mendrisiotto sont les principaux poles d'emploi.",
-      "salaryRange": "Salaires bruts mensuels de CHF 4.300 pour les vendeurs juniors a CHF 7.000 pour les account managers B2B avec portefeuille. Commissions et bonus peuvent doubler la base pour les seniors.",
-      "requirements": "Les postes en detail demandent un diplome du secondaire ; les postes B2B un bachelor en economie ou une experience commerciale equivalente. L'italien est indispensable ; l'allemand et l'anglais sont tres apprecies.",
-      "trend": "Demande stable avec une croissance moderee (+5% par an). Fort renouvellement generationnel du au depart en retraite.",
-      "topCities": [
-        "Lugano",
-        "Mendrisio",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
-    }
-  },
-  "segreteria": {
-    "it": {
-      "intro": "Il settore segreteria e amministrazione in Ticino impiega oltre 7.500 professionisti tra studi legali, fiduciarie, banche, amministrazioni pubbliche e PMI. Forte presenza di frontalieri (circa 40%) in ruoli amministrativi e contabili.",
-      "salaryRange": "Retribuzioni lorde mensili da CHF 4.000 per segretari junior a CHF 6.500 per executive assistant senior, fino a CHF 7.500 per office manager.",
-      "requirements": "CFC impiegato di commercio o titolo equivalente; conoscenza pacchetto Office indispensabile. Italiano essenziale, tedesco e inglese molto valorizzati per banche e fiduciarie internazionali.",
-      "trend": "Domanda stabile (+3% annuo). Crescita di ruoli ibridi assistant + project management.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "en": {
-      "intro": "The secretarial and admin sector in Ticino employs over 7,500 professionals across law firms, fiduciary offices, banks, public administrations and SMEs. Strong cross-border presence (around 40%) in admin and accounting roles.",
-      "salaryRange": "Gross monthly salaries from CHF 4,000 for junior secretaries to CHF 6,500 for senior executive assistants, up to CHF 7,500 for office managers.",
-      "requirements": "Commercial CFC or equivalent; Office suite mastery essential. Italian essential; German and English highly valued for international banks and fiduciaries.",
-      "trend": "Stable demand (+3% per year). Hybrid assistant + project-management roles are growing.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "de": {
-      "intro": "Der Sektor Sekretariat und Administration im Tessin beschaeftigt ueber 7.500 Fachleute in Anwaltskanzleien, Treuhandbueros, Banken, oeffentlichen Verwaltungen und KMU. Starke Grenzgaenger-Praesenz (ca. 40%) in administrativen und buchhalterischen Funktionen.",
-      "salaryRange": "Bruttomonatsgehaelter von CHF 4.000 fuer Junior-Sekretaere bis CHF 6.500 fuer Senior Executive Assistants, bis CHF 7.500 fuer Office Manager.",
-      "requirements": "EFZ Kaufmann/Kauffrau oder gleichwertig; Office-Suite-Kenntnisse unerlaesslich. Italienisch unverzichtbar; Deutsch und Englisch sehr geschaetzt fuer internationale Banken und Treuhandbueros.",
-      "trend": "Stabile Nachfrage (+3% jaehrlich). Wachsende hybride Assistant- + Projektmanagement-Rollen.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
-    },
-    "fr": {
-      "intro": "Le secteur secretariat et administration au Tessin emploie plus de 7.500 professionnels dans des cabinets d'avocats, fiduciaires, banques, administrations publiques et PME. Forte presence frontaliere (environ 40%) dans les fonctions administratives et comptables.",
-      "salaryRange": "Salaires bruts mensuels de CHF 4.000 pour les secretaires juniors a CHF 6.500 pour les executive assistants seniors, jusqu'a CHF 7.500 pour les office managers.",
-      "requirements": "CFC employe de commerce ou equivalent ; maitrise du pack Office indispensable. L'italien est indispensable ; l'allemand et l'anglais sont tres apprecies pour les banques et fiduciaires internationales.",
-      "trend": "Demande stable (+3% par an). Croissance des roles hybrides assistant + gestion de projet.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "La vente réunit deux mondes : le commerce de détail, avec des vendeurs, des caissiers et des responsables de magasin, et la vente entre entreprises, avec des conseillers, des représentants et des responsables de comptes. Dans le premier cas, on travaille en magasin avec les clients ; dans le second, souvent en déplacement ou au téléphone.",
+      "salaryRange": "Estimation indicative du salaire brut mensuel : de CHF 4 300 pour un vendeur débutant à CHF 7 000 pour la gestion d'un portefeuille de clients professionnels. Dans la vente entre entreprises, une partie du salaire peut être variable : demandez quel montant est garanti et comment se calculent les commissions et les primes.",
+      "requirements": "En magasin, l'expérience avec le public, la tenue de caisse et la disponibilité le samedi et les jours d'ouverture spéciale comptent. Pour la vente entre entreprises, les annonces demandent souvent une formation commerciale, la connaissance du secteur et le permis de conduire. En plus de l'italien, l'allemand, le français ou l'anglais augmentent les possibilités."
     }
   },
   "marketing": {
     "it": {
-      "intro": "Il settore marketing in Ticino occupa oltre 2.100 professionisti tra agenzie di comunicazione, brand del lusso, banche e aziende industriali. Lugano e il principale polo creativo, con presenza di agenzie internazionali.",
-      "salaryRange": "Retribuzioni lorde annue da CHF 65.000 per junior a CHF 110.000 per senior con specializzazione digital o brand, fino a CHF 140.000 per marketing director.",
-      "requirements": "Bachelor in marketing/comunicazione o titolo equivalente; competenze digital (SEO, SEA, social, analytics) molto richieste. Italiano e inglese fluenti, tedesco apprezzato.",
-      "trend": "Crescita sostenuta (+9% annuo) per la digitalizzazione delle PMI e l'espansione dei brand del lusso.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Manno"
-      ]
+      "intro": "Gli annunci di marketing in Ticino arrivano da aziende industriali, commercio, turismo, finanza e agenzie di comunicazione. I ruoli vanno dalla gestione dei social e delle campagne online alla comunicazione aziendale, all'organizzazione di eventi, al prodotto e all'analisi dei dati di vendita.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 65'000 per chi è alle prime esperienze a CHF 110'000 per chi ha esperienza in digitale o gestione del marchio, fino a CHF 140'000 per la direzione marketing. Le differenze dipendono da responsabilità, dimensione del budget e lingue usate.",
+      "requirements": "Gli annunci chiedono di solito una formazione in marketing, comunicazione o economia, oppure un'esperienza equivalente. Per i ruoli digitali prepara esempi di campagne, testi o siti seguiti e indica gli strumenti che usi davvero. L'italiano serve quasi sempre; tedesco, francese e inglese contano molto quando il mercato è tutta la Svizzera."
     },
     "en": {
-      "intro": "The marketing sector in Ticino employs over 2,100 professionals across communication agencies, luxury brands, banks and industrial firms. Lugano is the main creative hub with a strong presence of international agencies.",
-      "salaryRange": "Gross annual salaries from CHF 65,000 for juniors to CHF 110,000 for seniors specialized in digital or brand, up to CHF 140,000 for marketing directors.",
-      "requirements": "Marketing/communication bachelor or equivalent; digital skills (SEO, SEA, social, analytics) highly valued. Fluent Italian and English; German appreciated.",
-      "trend": "Sustained growth (+9% per year) driven by SME digitalization and the expansion of luxury brands.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Manno"
-      ]
+      "intro": "Marketing ads in Ticino come from industrial companies, retail, tourism, finance and communication agencies. Roles range from social media and online campaigns to corporate communication, events, product marketing and sales data analysis.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 65,000 for people with little experience to CHF 110,000 for people experienced in digital or brand management, up to CHF 140,000 for marketing directors. Differences depend on responsibility, size of the budget and languages used.",
+      "requirements": "Ads usually ask for training in marketing, communication or business, or equivalent experience. For digital roles, prepare examples of campaigns, copy or websites you have worked on and list the tools you really use. Italian is almost always needed; German, French and English matter a lot when the market is the whole of Switzerland."
     },
     "de": {
-      "intro": "Der Marketing-Sektor im Tessin beschaeftigt ueber 2.100 Fachleute in Kommunikationsagenturen, Luxusmarken, Banken und Industrieunternehmen. Lugano ist der wichtigste Kreativpol mit Praesenz internationaler Agenturen.",
-      "salaryRange": "Jahresbruttogehaelter von CHF 65.000 fuer Junior-Profile bis CHF 110.000 fuer Senior-Profile mit Digital- oder Brand-Spezialisierung, bis CHF 140.000 fuer Marketing Directors.",
-      "requirements": "Bachelor in Marketing/Kommunikation oder gleichwertig; Digital-Skills (SEO, SEA, Social, Analytics) sehr gefragt. Fliessend Italienisch und Englisch; Deutsch geschaetzt.",
-      "trend": "Anhaltendes Wachstum (+9% jaehrlich) durch KMU-Digitalisierung und Expansion der Luxusmarken.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Manno"
-      ]
+      "intro": "Marketingstellen im Tessin schreiben Industrieunternehmen, Handel, Tourismus, Finanzbranche und Kommunikationsagenturen aus. Die Aufgaben reichen von Social Media und Onlinekampagnen über Unternehmenskommunikation und Veranstaltungen bis zu Produktmarketing und Auswertung von Verkaufsdaten.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 65'000 für den Berufseinstieg bis CHF 110'000 für Erfahrene in Digitalmarketing oder Markenführung, bis zu CHF 140'000 für die Marketingleitung. Unterschiede ergeben sich aus Verantwortung, Budgetgrösse und verwendeten Sprachen.",
+      "requirements": "Verlangt wird meist eine Ausbildung in Marketing, Kommunikation oder Wirtschaft oder gleichwertige Erfahrung. Bereiten Sie für digitale Stellen Beispiele von Kampagnen, Texten oder Websites vor und nennen Sie die Werkzeuge, die Sie wirklich nutzen. Italienisch braucht es fast immer; Deutsch, Französisch und Englisch zählen viel, wenn der Markt die ganze Schweiz ist."
     },
     "fr": {
-      "intro": "Le secteur marketing au Tessin emploie plus de 2.100 professionnels dans des agences de communication, marques de luxe, banques et entreprises industrielles. Lugano est le principal pole creatif avec une forte presence d'agences internationales.",
-      "salaryRange": "Salaires bruts annuels de CHF 65.000 pour les juniors a CHF 110.000 pour les seniors specialises en digital ou en marque, jusqu'a CHF 140.000 pour les marketing directors.",
-      "requirements": "Bachelor en marketing/communication ou equivalent ; competences digitales (SEO, SEA, social, analytics) tres recherchees. Italien et anglais courants ; allemand apprecie.",
-      "trend": "Croissance soutenue (+9% par an) portee par la digitalisation des PME et l'expansion des marques de luxe.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Manno"
-      ]
+      "intro": "Les annonces de marketing au Tessin viennent d'entreprises industrielles, du commerce, du tourisme, de la finance et d'agences de communication. Les fonctions vont de la gestion des réseaux sociaux et des campagnes en ligne à la communication d'entreprise, à l'événementiel, au produit et à l'analyse des données de vente.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 65 000 pour une personne débutante à CHF 110 000 pour une expérience en numérique ou en gestion de marque, jusqu'à CHF 140 000 pour la direction du marketing. Les écarts dépendent des responsabilités, de la taille du budget et des langues utilisées.",
+      "requirements": "Les annonces demandent en général une formation en marketing, communication ou économie, ou une expérience équivalente. Pour les fonctions numériques, préparez des exemples de campagnes, de textes ou de sites et indiquez les outils que vous utilisez vraiment. L'italien est presque toujours nécessaire ; l'allemand, le français et l'anglais comptent beaucoup quand le marché est toute la Suisse."
     }
   },
   "tecnici": {
     "it": {
-      "intro": "Il settore tecnici in Ticino occupa oltre 4.600 professionisti tra industria meccanica, elettronica, manutenzione, settore farmaceutico e medical-device. Le aree di Mendrisiotto e Bellinzona ospitano i principali poli industriali.",
-      "salaryRange": "Retribuzioni lorde mensili da CHF 4.800 per tecnici junior a CHF 7.500 per tecnici senior con specializzazione, fino a CHF 9.000 per responsabili tecnici di reparto.",
-      "requirements": "CFC tecnico (elettricista, meccanico, automatico) o titolo SUP equivalente; per ruoli senior anni di esperienza in industria. Italiano essenziale, tedesco e inglese valorizzati per multinazionali.",
-      "trend": "Forte richiesta (+8% annuo) per il nearshoring industriale e la transizione tecnologica delle aziende ticinesi.",
-      "topCities": [
-        "Mendrisio",
-        "Stabio",
-        "Bellinzona",
-        "Bioggio",
-        "Manno"
-      ]
+      "intro": "Sotto la voce tecnici rientrano manutentori, tecnici di laboratorio, installatori, disegnatori, addetti al controllo qualità e tecnici di assistenza. Lavorano in officine, reparti di produzione, laboratori o presso i clienti. Leggi bene le mansioni: lo stesso titolo può indicare compiti molto diversi.",
+      "salaryRange": "Stima indicativa dello stipendio lordo mensile: da CHF 4'800 per un tecnico alle prime esperienze a CHF 7'500 per un tecnico specializzato con esperienza, fino a CHF 9'000 per chi è responsabile di un reparto. Turni, picchetto e trasferte possono aggiungersi, se il contratto li prevede.",
+      "requirements": "Per molti posti serve un attestato federale di capacità o una formazione tecnica equivalente nel proprio campo. Gli annunci precisano macchine, programmi di disegno o norme da conoscere. La patente è spesso richiesta per l'assistenza presso i clienti. L'italiano serve in quasi tutte le aziende; tedesco e inglese aiutano con manuali e casa madre."
     },
     "en": {
-      "intro": "The technicians sector in Ticino employs over 4,600 professionals across mechanical, electronics, maintenance, pharmaceutical and medical-device industries. The Mendrisiotto and Bellinzona areas host the main industrial clusters.",
-      "salaryRange": "Gross monthly salaries from CHF 4,800 for junior technicians to CHF 7,500 for senior specialists, up to CHF 9,000 for department technical managers.",
-      "requirements": "Technical CFC (electrician, mechanic, automation) or SUP-equivalent degree; senior roles need years of industry experience. Italian essential; German and English valued at multinationals.",
-      "trend": "Strong demand (+8% per year) driven by industrial nearshoring and the technological transition of Ticino companies.",
-      "topCities": [
-        "Mendrisio",
-        "Stabio",
-        "Bellinzona",
-        "Bioggio",
-        "Manno"
-      ]
+      "intro": "Technicians include maintenance staff, laboratory technicians, installers, draughtspeople, quality controllers and service technicians. They work in workshops, production departments, laboratories or at customers' sites. Read the duties carefully: the same job title can mean very different tasks.",
+      "salaryRange": "Indicative estimate of gross monthly pay: from CHF 4,800 for a technician with little experience to CHF 7,500 for an experienced specialist technician, up to CHF 9,000 for people in charge of a department. Shifts, on-call duty and travel can add to this if the contract provides for them.",
+      "requirements": "Many jobs require a federal vocational certificate or equivalent technical training in the field. Ads specify the machines, drawing software or standards you should know. A driving licence is often required for on-site service. Italian is needed in almost every company; German and English help with manuals and the parent company."
     },
     "de": {
-      "intro": "Der Sektor Techniker im Tessin beschaeftigt ueber 4.600 Fachleute in der Mechanik-, Elektronik-, Instandhaltungs-, Pharma- und Medizingeraeteindustrie. Die Regionen Mendrisiotto und Bellinzona beherbergen die wichtigsten Industriecluster.",
-      "salaryRange": "Bruttomonatsgehaelter von CHF 4.800 fuer Junior-Techniker bis CHF 7.500 fuer Senior-Spezialisten, bis CHF 9.000 fuer technische Abteilungsleiter.",
-      "requirements": "Technisches EFZ (Elektriker, Mechaniker, Automation) oder FH-gleichwertig; Senior-Positionen erfordern jahrelange Industrieerfahrung. Italienisch unverzichtbar; Deutsch und Englisch in Multis gefragt.",
-      "trend": "Hohe Nachfrage (+8% jaehrlich) durch industrielles Nearshoring und Technologiewandel der Tessiner Unternehmen.",
-      "topCities": [
-        "Mendrisio",
-        "Stabio",
-        "Bellinzona",
-        "Bioggio",
-        "Manno"
-      ]
+      "intro": "Zu den Technikerstellen gehören Instandhaltung, Labor, Installation, technisches Zeichnen, Qualitätskontrolle und Kundendienst. Gearbeitet wird in Werkstätten, Produktionsabteilungen, Labors oder direkt bei der Kundschaft. Lesen Sie die Aufgaben genau: Dieselbe Berufsbezeichnung kann sehr unterschiedliche Tätigkeiten meinen.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttomonatslohn: von CHF 4'800 für Technikerinnen und Techniker mit wenig Erfahrung bis CHF 7'500 für erfahrene Spezialistinnen und Spezialisten, bis zu CHF 9'000 für die Leitung einer Abteilung. Schicht-, Pikett- und Reisezulagen können dazukommen, wenn der Vertrag sie vorsieht.",
+      "requirements": "Für viele Stellen braucht es ein eidgenössisches Fähigkeitszeugnis oder eine gleichwertige technische Ausbildung im Fachgebiet. Die Inserate nennen Maschinen, Zeichenprogramme oder Normen, die Sie kennen sollten. Für den Kundendienst ist der Führerausweis oft Voraussetzung. Italienisch braucht es in fast allen Betrieben; Deutsch und Englisch helfen bei Handbüchern und im Austausch mit dem Mutterhaus."
     },
     "fr": {
-      "intro": "Le secteur techniciens au Tessin emploie plus de 4.600 professionnels dans l'industrie mecanique, l'electronique, la maintenance, le pharmaceutique et les dispositifs medicaux. Les regions du Mendrisiotto et de Bellinzona accueillent les principaux clusters industriels.",
-      "salaryRange": "Salaires bruts mensuels de CHF 4.800 pour les techniciens juniors a CHF 7.500 pour les seniors specialises, jusqu'a CHF 9.000 pour les responsables techniques de departement.",
-      "requirements": "CFC technique (electricien, mecanicien, automatisation) ou titre HES equivalent ; les postes seniors demandent des annees d'experience industrielle. L'italien est indispensable ; l'allemand et l'anglais sont apprecies dans les multinationales.",
-      "trend": "Forte demande (+8% par an) portee par le nearshoring industriel et la transition technologique des entreprises tessinoises.",
-      "topCities": [
-        "Mendrisio",
-        "Stabio",
-        "Bellinzona",
-        "Bioggio",
-        "Manno"
-      ]
-    }
-  },
-  "dirigenti": {
-    "it": {
-      "intro": "Il settore dirigenti in Ticino conta oltre 1.800 manager tra banche, fiduciarie, multinazionali del lusso, industria e settore pubblico cantonale. Lugano concentra la maggior parte dei ruoli executive del Cantone.",
-      "salaryRange": "Retribuzioni lorde annue da CHF 130.000 per middle manager a CHF 220.000 per direttori di funzione, fino a CHF 380.000+ per CEO/CFO di banche o multinazionali.",
-      "requirements": "Master MBA o equivalente, esperienza pluriennale di gestione team e conto economico. Italiano e inglese fluenti indispensabili; tedesco e francese asset competitivo.",
-      "trend": "Domanda selettiva ma stabile (+3% annuo). Forte enfasi su profili con esperienza M&A, trasformazione digitale e governance.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Manno",
-        "Locarno"
-      ]
-    },
-    "en": {
-      "intro": "The executive sector in Ticino has over 1,800 managers across banks, fiduciary firms, luxury multinationals, industry and the cantonal public sector. Lugano concentrates most of the Canton's executive roles.",
-      "salaryRange": "Gross annual salaries from CHF 130,000 for middle managers to CHF 220,000 for function directors, up to CHF 380,000+ for bank or multinational CEOs/CFOs.",
-      "requirements": "MBA or equivalent, multi-year experience leading teams and P&L. Fluent Italian and English mandatory; German and French a competitive edge.",
-      "trend": "Selective but stable demand (+3% per year). Strong emphasis on profiles with M&A, digital transformation and governance experience.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Manno",
-        "Locarno"
-      ]
-    },
-    "de": {
-      "intro": "Der Sektor Fuehrungskraefte im Tessin zaehlt ueber 1.800 Manager in Banken, Treuhandbueros, Luxus-Multis, Industrie und kantonalem oeffentlichen Sektor. Lugano konzentriert die meisten Executive-Rollen des Kantons.",
-      "salaryRange": "Jahresbruttogehaelter von CHF 130.000 fuer Middle Manager bis CHF 220.000 fuer Funktionsdirektoren, bis CHF 380.000+ fuer CEOs/CFOs von Banken oder Multis.",
-      "requirements": "MBA oder gleichwertig, mehrjaehrige Erfahrung in Teamfuehrung und Ergebnisverantwortung. Fliessend Italienisch und Englisch zwingend; Deutsch und Franzoesisch Wettbewerbsvorteil.",
-      "trend": "Selektive aber stabile Nachfrage (+3% jaehrlich). Starker Fokus auf M&A-, Digital-Transformation- und Governance-Erfahrung.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Manno",
-        "Locarno"
-      ]
-    },
-    "fr": {
-      "intro": "Le secteur cadres dirigeants au Tessin compte plus de 1.800 managers dans les banques, fiduciaires, multinationales du luxe, l'industrie et le secteur public cantonal. Lugano concentre la majorite des roles executifs du Canton.",
-      "salaryRange": "Salaires bruts annuels de CHF 130.000 pour les middle managers a CHF 220.000 pour les directeurs de fonction, jusqu'a CHF 380.000+ pour les CEO/CFO de banques ou multinationales.",
-      "requirements": "MBA ou equivalent, plusieurs annees d'experience en gestion d'equipes et de P&L. Italien et anglais courants indispensables ; allemand et francais constituent un avantage competitif.",
-      "trend": "Demande selective mais stable (+3% par an). Forte attention aux profils avec experience M&A, transformation digitale et gouvernance.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Manno",
-        "Locarno"
-      ]
+      "intro": "Les techniciens regroupent la maintenance, le laboratoire, l'installation, le dessin technique, le contrôle qualité et le service après-vente. Ils travaillent en atelier, en production, en laboratoire ou chez les clients. Lisez bien les tâches : un même intitulé peut désigner des missions très différentes.",
+      "salaryRange": "Estimation indicative du salaire brut mensuel : de CHF 4 800 pour un technicien débutant à CHF 7 500 pour un technicien spécialisé expérimenté, jusqu'à CHF 9 000 pour la responsabilité d'un service. Les équipes, le piquet et les déplacements peuvent s'y ajouter si le contrat les prévoit.",
+      "requirements": "Beaucoup de postes demandent un certificat fédéral de capacité ou une formation technique équivalente dans le domaine. Les annonces précisent les machines, les logiciels de dessin ou les normes à connaître. Le permis de conduire est souvent demandé pour le service chez les clients. L'italien est nécessaire dans presque toutes les entreprises ; l'allemand et l'anglais aident avec les manuels et la maison mère."
     }
   },
   "informatica": {
     "it": {
       "intro": "Il settore informatico in Ticino comprende attività di sviluppo software, infrastrutture, reti, cloud, sistemi, basi di dati, sicurezza digitale, analisi e assistenza agli utenti. Le opportunità compaiono in aziende specializzate, banche, assicurazioni, industria, sanità e presso organizzazioni che gestiscono piattaforme interne. Le mansioni cambiano molto: dall'assistenza di primo livello alla progettazione di architetture e servizi. Questa raccolta riguarda gli annunci attivi classificati per il settore; controlla titolo, sede, attività e requisiti di ciascuna offerta prima di candidarti.",
       "salaryRange": "Non esiste una fascia salariale unica affidabile per ruoli informatici così diversi. Retribuzione, bonus, indennità e tredicesima dipendono da responsabilità, esperienza, contratto e datore. Quando un annuncio indica un importo, controlla se è lordo o netto e se è mensile o annuale; in assenza di una cifra, puoi chiedere chiarimenti al datore durante la selezione. Considera anche orario e condizioni di lavoro, se specificati.",
-      "requirements": "Le competenze richieste variano secondo la posizione. Gli annunci di sviluppo possono indicare linguaggi, framework e pratiche di qualità; i ruoli di sistemi, reti e cloud specificano piattaforme, strumenti e certificazioni; data e sicurezza richiedono capacità di analisi, protezione e gestione dei dati. Per assistenza e supporto applicativo contano comunicazione e metodo nel risolvere problemi. L'italiano è utile in molti contesti ticinesi; inglese, tedesco o francese possono essere richiesti in base al team e ai clienti.",
-      "trend": "Il numero di offerte cambia con le pubblicazioni dei datori e con l'aggiornamento del catalogo. Questa pagina descrive gli annunci disponibili al momento, non una previsione della domanda: verifica la data di ogni scheda e consulta la candidatura ufficiale per confermare che il posto sia ancora aperto. Le località elencate sono indicative; nuove offerte possono riguardare altri comuni del Cantone e modalità di lavoro differenti.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "requirements": "Le competenze richieste variano secondo la posizione. Gli annunci di sviluppo possono indicare linguaggi, framework e pratiche di qualità; i ruoli di sistemi, reti e cloud specificano piattaforme, strumenti e certificazioni; data e sicurezza richiedono capacità di analisi, protezione e gestione dei dati. Per assistenza e supporto applicativo contano comunicazione e metodo nel risolvere problemi. L'italiano è utile in molti contesti ticinesi; inglese, tedesco o francese possono essere richiesti in base al team e ai clienti."
     },
     "en": {
       "intro": "IT work in Ticino covers software development, infrastructure, networks, cloud services, systems, databases, digital security, data analysis and user support. Employers may include technology firms, banks, insurers, industrial companies, healthcare providers and organisations running internal platforms. Responsibilities range from first-line assistance to architecture and service design. This page collects active postings classified under IT; review each listing's title, location, duties and requirements before applying.",
       "salaryRange": "There is no single reliable salary range for such varied IT roles. Pay, bonuses, allowances and a thirteenth-month salary depend on responsibilities, experience, contract and employer. When a listing includes an amount, check whether it is gross or net and whether it is monthly or annual. If no figure is shown, ask the employer during the selection process. Also review the stated working hours and conditions.",
-      "requirements": "Required skills vary by position. Development listings may specify languages, frameworks and quality practices; systems, network and cloud roles may name platforms, tools and certifications; data and security positions call for relevant analysis, protection or information-management skills. Communication and structured problem solving matter in user support. Italian is useful in many Ticino workplaces, while English, German or French may be required depending on the team and its customers.",
-      "trend": "The number of listings changes as employers publish roles and the catalogue is updated. This page describes current postings rather than forecasting demand. Check the date on each listing and follow the official application page to confirm that a position is still open. The locations below are indicative; new roles may appear in other Ticino municipalities and may offer different working arrangements.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "requirements": "Required skills vary by position. Development listings may specify languages, frameworks and quality practices; systems, network and cloud roles may name platforms, tools and certifications; data and security positions call for relevant analysis, protection or information-management skills. Communication and structured problem solving matter in user support. Italian is useful in many Ticino workplaces, while English, German or French may be required depending on the team and its customers."
     },
     "de": {
       "intro": "IT-Stellen im Tessin umfassen Softwareentwicklung, Infrastruktur, Netzwerke, Cloud-Dienste, Systeme, Datenbanken, digitale Sicherheit, Datenanalyse und Anwendersupport. Arbeitgeber können IT-Firmen, Banken, Versicherungen, Industrieunternehmen, Gesundheitsanbieter und Organisationen mit eigenen Plattformen sein. Die Aufgaben reichen vom Support erster Stufe bis zur Planung von Architekturen und Diensten. Diese Seite sammelt aktive, dem IT-Bereich zugeordnete Anzeigen. Prüfen Sie vor der Bewerbung Titel, Arbeitsort, Aufgaben und Anforderungen jeder Stelle.",
       "salaryRange": "Für die vielfältigen IT-Berufe gibt es keine einheitliche, verlässliche Gehaltsspanne. Lohn, Bonus, Zulagen und ein dreizehnter Monatslohn hängen von Verantwortung, Erfahrung, Vertrag und Arbeitgeber ab. Prüfen Sie bei einer Gehaltsangabe, ob sie brutto oder netto sowie monatlich oder jährlich gemeint ist. Fehlt eine Zahl, können Sie den Arbeitgeber im Auswahlverfahren danach fragen. Beachten Sie auch angegebene Arbeitszeiten und Bedingungen.",
-      "requirements": "Die Anforderungen unterscheiden sich je nach Stelle. Anzeigen in der Entwicklung nennen möglicherweise Programmiersprachen, Frameworks und Qualitätsmethoden; bei Systemen, Netzwerken und Cloud können Plattformen, Werkzeuge und Zertifikate wichtig sein. Daten- und Sicherheitsstellen verlangen passende Analyse-, Schutz- oder Informationsmanagementkenntnisse. Im Anwendersupport zählen Kommunikation und strukturiertes Problemlösen. Italienisch ist an vielen Tessiner Arbeitsplätzen hilfreich; Englisch, Deutsch oder Französisch können je nach Team und Kundschaft verlangt werden.",
-      "trend": "Die Zahl der Anzeigen verändert sich mit den Veröffentlichungen der Arbeitgeber und der Aktualisierung des Angebots. Diese Seite zeigt aktuelle Ausschreibungen und ist keine Prognose der Nachfrage. Prüfen Sie das Datum jeder Anzeige und öffnen Sie die offizielle Bewerbungsseite, um die Verfügbarkeit zu bestätigen. Die genannten Orte sind eine Orientierung; neue Stellen können auch in anderen Tessiner Gemeinden und mit unterschiedlichen Arbeitsmodellen erscheinen.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "requirements": "Die Anforderungen unterscheiden sich je nach Stelle. Anzeigen in der Entwicklung nennen möglicherweise Programmiersprachen, Frameworks und Qualitätsmethoden; bei Systemen, Netzwerken und Cloud können Plattformen, Werkzeuge und Zertifikate wichtig sein. Daten- und Sicherheitsstellen verlangen passende Analyse-, Schutz- oder Informationsmanagementkenntnisse. Im Anwendersupport zählen Kommunikation und strukturiertes Problemlösen. Italienisch ist an vielen Tessiner Arbeitsplätzen hilfreich; Englisch, Deutsch oder Französisch können je nach Team und Kundschaft verlangt werden."
     },
     "fr": {
       "intro": "Les emplois informatiques au Tessin couvrent le développement logiciel, les infrastructures, les réseaux, le cloud, les systèmes, les bases de données, la sécurité numérique, l'analyse de données et l'assistance aux utilisateurs. Les employeurs peuvent être des entreprises IT, des banques, des assurances, des sociétés industrielles, des prestataires de santé ou des organisations disposant de plateformes internes. Les responsabilités vont du support de premier niveau à la conception d'architectures et de services. Cette page rassemble les annonces actives classées en informatique ; vérifiez le titre, le lieu, les tâches et les exigences avant de postuler.",
       "salaryRange": "Il n'existe pas de fourchette salariale unique et fiable pour des métiers IT aussi variés. Le salaire, les primes, les indemnités et le treizième mois dépendent des responsabilités, de l'expérience, du contrat et de l'employeur. Lorsqu'une annonce indique un montant, vérifiez s'il est brut ou net et mensuel ou annuel. En l'absence de chiffre, vous pouvez demander des précisions pendant le recrutement. Consultez également les horaires et conditions indiqués.",
-      "requirements": "Les compétences demandées dépendent du poste. Les annonces de développement peuvent citer des langages, des frameworks et des pratiques qualité ; les fonctions systèmes, réseaux et cloud précisent parfois les plateformes, outils et certifications. Les postes liés aux données et à la sécurité demandent des compétences adaptées en analyse, protection ou gestion de l'information. La communication et la résolution méthodique de problèmes sont utiles en assistance. L'italien est apprécié dans de nombreux contextes tessinois ; l'anglais, l'allemand ou le français peuvent être requis selon l'équipe et sa clientèle.",
-      "trend": "Le volume d'annonces évolue au rythme des publications des employeurs et des mises à jour du catalogue. Cette page décrit les offres visibles actuellement et ne constitue pas une prévision de la demande. Vérifiez la date de chaque annonce et consultez la page officielle de candidature pour confirmer qu'un poste est toujours ouvert. Les lieux ci-dessous sont indicatifs ; de nouvelles offres peuvent concerner d'autres communes tessinoises et proposer des modalités de travail différentes.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "requirements": "Les compétences demandées dépendent du poste. Les annonces de développement peuvent citer des langages, des frameworks et des pratiques qualité ; les fonctions systèmes, réseaux et cloud précisent parfois les plateformes, outils et certifications. Les postes liés aux données et à la sécurité demandent des compétences adaptées en analyse, protection ou gestion de l'information. La communication et la résolution méthodique de problèmes sont utiles en assistance. L'italien est apprécié dans de nombreux contextes tessinois ; l'anglais, l'allemand ou le français peuvent être requis selon l'équipe et sa clientèle."
     }
   },
   "sviluppatori": {
     "it": {
-      "intro": "Il settore IT in Ticino conta oltre 5.400 professionisti tra software house, banche, aziende industriali, finanza e fintech. Il polo di Lugano-Manno e il principale hub tecnologico del Cantone, con presenza forte anche di startup e centri R&D di multinazionali.",
-      "salaryRange": "Retribuzioni lorde annue da CHF 75.000 per junior developer a CHF 130.000 per senior con esperienza in cloud, security o data engineering, fino a CHF 170.000 per architect o head of engineering.",
-      "requirements": "Bachelor SUPSI o titolo equivalente in informatica; certificazioni cloud (AWS/Azure/GCP) molto richieste. Inglese fluente indispensabile, italiano necessario per la maggior parte dei team locali.",
-      "trend": "Forte crescita (+11% annuo) per la digitalizzazione bancaria, fintech e nearshoring di team IT da multinazionali europee.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "intro": "Gli annunci per sviluppatori in Ticino vengono da software house, banche, assicurazioni, industria e servizi interni di aziende più grandi. Si cercano profili per applicazioni web e mobili, sistemi gestionali, integrazione di dati, test e automazione. Molti annunci precisano se una parte del lavoro si può fare da casa.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 75'000 per uno sviluppatore alle prime esperienze a CHF 130'000 per chi ha esperienza in cloud, sicurezza o dati, fino a CHF 170'000 per chi progetta l'architettura o guida il reparto. Bonus e quota di telelavoro si concordano nel contratto.",
+      "requirements": "L'annuncio elenca linguaggi, framework e strumenti usati dal gruppo: concentra il curriculum su quelli. Una laurea in informatica aiuta, ma molti datori accettano esperienza e progetti dimostrabili. L'inglese serve per la documentazione, l'italiano nella maggior parte dei gruppi locali. Se abiti in Italia, prima di accettare il telelavoro controlla le regole su imposte e contributi."
     },
     "en": {
-      "intro": "The IT sector in Ticino has over 5,400 professionals across software houses, banks, industrial companies, finance and fintech. The Lugano-Manno cluster is the Canton's main tech hub, with a strong presence of startups and multinational R&D centres.",
-      "salaryRange": "Gross annual salaries from CHF 75,000 for junior developers to CHF 130,000 for seniors with cloud, security or data engineering experience, up to CHF 170,000 for architects or heads of engineering.",
-      "requirements": "SUPSI bachelor or equivalent in computer science; cloud certifications (AWS/Azure/GCP) highly valued. Fluent English mandatory; Italian needed for most local teams.",
-      "trend": "Strong growth (+11% per year) driven by banking digitalization, fintech and the nearshoring of IT teams from European multinationals.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "intro": "Developer ads in Ticino come from software companies, banks, insurers, industry and the in-house teams of larger firms. They look for people to build web and mobile applications, business systems, data integration, testing and automation. Many ads state whether part of the work can be done from home.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 75,000 for a junior developer to CHF 130,000 for people experienced in cloud, security or data, up to CHF 170,000 for architects or heads of engineering. Bonuses and the share of remote work are agreed in the contract.",
+      "requirements": "The ad lists the languages, frameworks and tools the team uses: focus your CV on those. A computer science degree helps, but many employers accept proven experience and projects. English is needed for documentation, Italian in most local teams. If you live in Italy, check the tax and social security rules before you accept remote work."
     },
     "de": {
-      "intro": "Der IT-Sektor im Tessin zaehlt ueber 5.400 Fachleute in Software-Haeusern, Banken, Industrieunternehmen, Finanz und Fintech. Der Cluster Lugano-Manno ist der wichtigste Tech-Hub des Kantons mit starker Praesenz von Startups und multinationalen F&E-Zentren.",
-      "salaryRange": "Jahresbruttogehaelter von CHF 75.000 fuer Junior-Entwickler bis CHF 130.000 fuer Senior-Profile mit Cloud-, Security- oder Data-Engineering-Erfahrung, bis CHF 170.000 fuer Architects oder Head of Engineering.",
-      "requirements": "SUPSI-Bachelor oder gleichwertig in Informatik; Cloud-Zertifizierungen (AWS/Azure/GCP) sehr gefragt. Fliessendes Englisch ist Pflicht; Italienisch fuer die meisten lokalen Teams erforderlich.",
-      "trend": "Starkes Wachstum (+11% jaehrlich) durch Digitalisierung der Banken, Fintech und Nearshoring von IT-Teams europaeischer Multis.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "intro": "Entwicklerstellen im Tessin schreiben Softwarefirmen, Banken, Versicherungen, Industrie und interne Abteilungen grösserer Unternehmen aus. Gesucht werden Profile für Web- und Mobilanwendungen, Geschäftssysteme, Datenintegration, Tests und Automatisierung. Viele Inserate geben an, ob ein Teil der Arbeit von zu Hause aus möglich ist.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 75'000 für den Berufseinstieg bis CHF 130'000 für Erfahrene in Cloud, Sicherheit oder Daten, bis zu CHF 170'000 für Architektur oder Leitung der Entwicklung. Bonus und Anteil an Telearbeit werden im Vertrag vereinbart.",
+      "requirements": "Das Inserat nennt Sprachen, Frameworks und Werkzeuge des Teams: Richten Sie den Lebenslauf darauf aus. Ein Informatikstudium hilft, viele Arbeitgeber akzeptieren aber auch nachweisbare Erfahrung und Projekte. Englisch braucht es für die Dokumentation, Italienisch in den meisten lokalen Teams. Wenn Sie in Italien wohnen, prüfen Sie vor der Zusage zu Telearbeit die Regeln für Steuern und Sozialabgaben."
     },
     "fr": {
-      "intro": "Le secteur IT au Tessin compte plus de 5.400 professionnels dans des SSII, banques, entreprises industrielles, finance et fintech. Le pole Lugano-Manno est le principal hub technologique du Canton, avec une forte presence de startups et de centres R&D de multinationales.",
-      "salaryRange": "Salaires bruts annuels de CHF 75.000 pour les developpeurs juniors a CHF 130.000 pour les seniors experimentes en cloud, securite ou data engineering, jusqu'a CHF 170.000 pour les architectes ou head of engineering.",
-      "requirements": "Bachelor SUPSI ou equivalent en informatique ; certifications cloud (AWS/Azure/GCP) tres recherchees. Anglais courant indispensable ; italien necessaire pour la plupart des equipes locales.",
-      "trend": "Forte croissance (+11% par an) portee par la digitalisation bancaire, la fintech et le nearshoring d'equipes IT de multinationales europeennes.",
-      "topCities": [
-        "Lugano",
-        "Manno",
-        "Bellinzona",
-        "Mendrisio",
-        "Bioggio"
-      ]
+      "intro": "Les annonces pour développeurs au Tessin viennent d'éditeurs de logiciels, de banques, d'assurances, de l'industrie et des services internes de grandes entreprises. On recherche des profils pour les applications web et mobiles, les systèmes de gestion, l'intégration de données, les tests et l'automatisation. Beaucoup d'annonces précisent si une partie du travail peut se faire à domicile.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 75 000 pour un développeur débutant à CHF 130 000 pour une expérience en cloud, sécurité ou données, jusqu'à CHF 170 000 pour l'architecture ou la direction du développement. Les primes et la part de télétravail se fixent dans le contrat.",
+      "requirements": "L'annonce énumère les langages, les frameworks et les outils de l'équipe : concentrez votre CV sur ceux-ci. Un diplôme en informatique aide, mais beaucoup d'employeurs acceptent une expérience et des projets démontrables. L'anglais sert pour la documentation, l'italien dans la plupart des équipes locales. Si vous habitez en Italie, vérifiez les règles fiscales et sociales avant d'accepter le télétravail."
     }
   },
   "oss": {
     "it": {
-      "intro": "Il settore degli operatori socio-sanitari (OSS) in Ticino conta oltre 4.200 professionisti distribuiti fra ospedali (EOC), case anziani, servizi di cure a domicilio (SACD/Spitex), strutture per disabili e cliniche private. La domanda e in costante crescita per via dell'invecchiamento della popolazione e dell'estensione dei servizi domiciliari, con una forte presenza di frontalieri italiani titolari di permesso G.",
-      "salaryRange": "Le retribuzioni lorde annue per gli OSS in Ticino partono da CHF 54.000 al primo impiego e raggiungono CHF 72.000 con esperienza pluriennale e specializzazione (cure intense, geriatria, salute mentale). Le tredicesime e gli scatti di anzianita seguono il CCL OSC cantonale; turni notturni e festivi sono indennizzati separatamente.",
-      "requirements": "Indispensabile il diploma di operatore socio-sanitario (formazione AFC triennale) o riconoscimento CRS per titoli esteri equipollenti (es. OSS italiano). Italiano fluente; tedesco e francese valorizzati ma non obbligatori. Aggiornamento BLS-DAE annuale richiesto, patente B utile per i ruoli SACD.",
-      "trend": "Forte crescita strutturale (+9% anno su anno), sostenuta dal piano cantonale di potenziamento dei servizi domiciliari e dal turn-over fisiologico delle case anziani. Le offerte aperte tutto l'anno presso EOC e nelle principali strutture di Lugano, Mendrisio e Bellinzona; tempi di assunzione compressi (2-4 settimane).",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Gli operatori sociosanitari assistono le persone nelle cure di base, nell'igiene, nei pasti e nella mobilità, insieme al personale infermieristico. In Ticino lavorano in ospedali, case per anziani, istituti per persone con disabilità e servizi di cure a domicilio. Quasi tutti i posti prevedono turni.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 54'000 per il primo impiego a CHF 72'000 per chi ha molti anni di esperienza o una specializzazione. Notti, festivi e fine settimana si pagano a parte, secondo il contratto della struttura.",
+      "requirements": "In Svizzera l'operatore sociosanitario ha un attestato federale di capacità, cioè un tirocinio completo. L'OSS italiano non è equiparato in automatico: la Croce Rossa Svizzera valuta i titoli esteri e offre il PreCheck, un controllo preliminare gratuito online. Per i posti di assistente di cura il riconoscimento non è obbligatorio: decide il datore. Per le cure a domicilio serve quasi sempre la patente."
     },
     "en": {
-      "intro": "The healthcare-assistant (OSS) sector in Ticino employs over 4,200 professionals across hospitals (EOC), nursing homes, home-care services (SACD/Spitex), facilities for the disabled and private clinics. Demand is growing steadily due to demographic aging and the expansion of home-care services, with a significant share of Italian cross-border workers holding G permits.",
-      "salaryRange": "Gross annual salaries for OSS staff in Ticino start at CHF 54,000 in entry-level roles and reach CHF 72,000 with multi-year experience and specialisation (intensive care, geriatrics, mental health). Thirteenth-month bonuses and seniority increments follow the cantonal CCL OSC. Night and holiday shifts are paid separately.",
-      "requirements": "Healthcare assistant diploma (3-year AFC training) or Swiss Red Cross recognition for equivalent foreign credentials (e.g., Italian OSS) is required. Fluent Italian; German and French valued but not mandatory. Annual BLS-AED refresher required; a B driving licence is useful for SACD roles.",
-      "trend": "Strong structural growth (+9% year over year), driven by the cantonal plan to expand home-care services and the natural turnover in nursing homes. Open postings year-round at EOC and the major facilities in Lugano, Mendrisio and Bellinzona; hiring lead times are short (2-4 weeks).",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Healthcare assistants support people with basic care, hygiene, meals and mobility, working alongside nurses. In Ticino they work in hospitals, care homes, institutions for people with disabilities and home care services. Almost all jobs involve shifts.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 54,000 for the first job to CHF 72,000 for people with many years of experience or a specialisation. Nights, public holidays and weekends are paid separately, according to the employer's contract.",
+      "requirements": "In Switzerland this profession has a federal vocational certificate, that is, a full apprenticeship. The Italian OSS qualification is not automatically equivalent: the Swiss Red Cross assesses foreign qualifications and offers the PreCheck, a free online preliminary check. For care aide jobs recognition is not compulsory: the employer decides. Home care almost always requires a driving licence."
     },
     "de": {
-      "intro": "Der Sektor Gesundheits- und Sozialassistenten (OSS) im Tessin beschaeftigt ueber 4.200 Fachkraefte in Spitaelern (EOC), Altersheimen, ambulanten Pflegediensten (SACD/Spitex), Behinderteneinrichtungen und Privatkliniken. Die Nachfrage waechst kontinuierlich aufgrund der demografischen Alterung und des Ausbaus der Heimpflege; ein bedeutender Anteil sind italienische Grenzgaenger mit G-Bewilligung.",
-      "salaryRange": "Die Bruttojahresloehne fuer OSS im Tessin beginnen bei CHF 54.000 im Einstieg und erreichen mit mehrjaehriger Erfahrung und Spezialisierung (Intensivpflege, Geriatrie, Psychiatrie) CHF 72.000. 13. Monatslohn und Dienstaltersstufen folgen dem kantonalen CCL OSC. Nacht- und Feiertagsschichten werden separat entschaedigt.",
-      "requirements": "Erforderlich ist das Diplom als Gesundheits- und Sozialassistent (3-jaehrige EFZ-Ausbildung) oder die SRK-Anerkennung gleichwertiger auslaendischer Abschluesse (z. B. italienischer OSS). Fliessendes Italienisch; Deutsch und Franzoesisch geschaetzt, aber nicht zwingend. Jaehrliche BLS-AED-Auffrischung erforderlich; Fuehrerschein B vorteilhaft fuer SACD-Stellen.",
-      "trend": "Starker struktureller Anstieg (+9% pro Jahr), getragen vom kantonalen Plan zum Ausbau der ambulanten Dienste und der natuerlichen Fluktuation in Altersheimen. Offene Stellen ganzjaehrig beim EOC sowie in den groessten Einrichtungen in Lugano, Mendrisio und Bellinzona; Einstellungszeiten verkuerzen sich auf 2-4 Wochen.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Pflegeassistenz und Fachpersonen Gesundheit unterstützen Menschen bei Grundpflege, Körperpflege, Mahlzeiten und Mobilität, gemeinsam mit den Pflegefachpersonen. Im Tessin arbeiten sie in Spitälern, Altersheimen, Einrichtungen für Menschen mit Behinderungen und in der Pflege zu Hause. Fast alle Stellen sind mit Schichtdienst verbunden.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 54'000 für die erste Stelle bis CHF 72'000 für langjährige Erfahrung oder eine Spezialisierung. Nacht-, Feiertags- und Wochenenddienste werden gemäss Vertrag der Einrichtung separat vergütet.",
+      "requirements": "In der Schweiz haben Fachpersonen Gesundheit ein eidgenössisches Fähigkeitszeugnis, also eine vollständige Lehre. Der italienische OSS-Abschluss ist nicht automatisch gleichgestellt: Das Schweizerische Rote Kreuz prüft ausländische Abschlüsse und bietet mit dem PreCheck eine kostenlose Vorprüfung im Internet an. Für Stellen als Pflegehelferin oder Pflegehelfer ist die Anerkennung nicht vorgeschrieben: Es entscheidet der Arbeitgeber. Für die Pflege zu Hause braucht es fast immer den Führerausweis."
     },
     "fr": {
-      "intro": "Le secteur des assistants socio-sanitaires (OSS) au Tessin emploie plus de 4 200 professionnels repartis entre hopitaux (EOC), maisons de retraite, services de soins a domicile (SACD/Spitex), structures pour personnes handicapees et cliniques privees. La demande croit continuellement en raison du vieillissement demographique et de l'extension des soins a domicile, avec une part importante de frontaliers italiens detenteurs d'un permis G.",
-      "salaryRange": "Les salaires bruts annuels pour les OSS au Tessin debutent a CHF 54 000 en entree de carriere et atteignent CHF 72 000 avec plusieurs annees d'experience et une specialisation (soins intensifs, geriatrie, sante mentale). 13e salaire et echelons d'anciennete suivent la CCT OSC cantonale; les services de nuit et feries sont indemnises separement.",
-      "requirements": "Le diplome d'assistant socio-sanitaire (formation CFC de 3 ans) ou la reconnaissance Croix-Rouge suisse pour les titres etrangers equivalents (ex. OSS italien) est requis. Italien courant exige; allemand et francais apprecies mais non obligatoires. Recyclage BLS-DAE annuel requis; permis B utile pour les postes SACD.",
-      "trend": "Forte croissance structurelle (+9% par an), portee par le plan cantonal de renforcement des soins a domicile et la rotation naturelle dans les maisons de retraite. Postes ouverts toute l'annee a l'EOC et dans les principaux etablissements de Lugano, Mendrisio et Bellinzona; delais d'embauche reduits a 2-4 semaines.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Les aides-soignants et assistants en soins aident les personnes pour les soins de base, l'hygiène, les repas et la mobilité, avec le personnel infirmier. Au Tessin, ils travaillent dans les hôpitaux, les maisons de retraite, les institutions pour personnes handicapées et les services de soins à domicile. Presque tous les postes prévoient des horaires en équipes.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 54 000 pour le premier emploi à CHF 72 000 pour une longue expérience ou une spécialisation. Les nuits, les jours fériés et les week-ends sont payés à part, selon le contrat de la structure.",
+      "requirements": "En Suisse, l'assistant en soins et santé communautaire possède un certificat fédéral de capacité, donc un apprentissage complet. Le titre italien d'OSS n'est pas équivalent d'office : la Croix-Rouge suisse évalue les titres étrangers et propose le PreCheck, un contrôle préliminaire gratuit en ligne. Pour les postes d'aide-soignant, la reconnaissance n'est pas obligatoire : l'employeur décide. Pour les soins à domicile, le permis de conduire est presque toujours nécessaire."
     }
   },
   "logistica": {
     "it": {
-      "intro": "Il settore della logistica in Ticino conta oltre 6.500 lavoratori distribuiti fra grande distribuzione (Migros, Coop, Lidl), corrieri internazionali (DHL, FedEx, UPS), poli intermodali (Cadenazzo, Mendrisio Stabio), spedizionieri doganali e operatori di magazzino. Il Ticino e un nodo strategico per il flusso merci nord-sud lungo l'asse Gottardo, con forte presenza di frontalieri italiani.",
-      "salaryRange": "Le retribuzioni lorde annue per il personale logistico in Ticino vanno da CHF 52.000 per addetti al magazzino di primo impiego a CHF 78.000 per logisti AFC con qualifica e CHF 95.000-115.000 per responsabili di magazzino o pianificazione supply chain. Le tredicesime sono standard; turni serali e di notte sono indennizzati a parte.",
-      "requirements": "Per ruoli operativi e richiesto il diploma di logistico AFC (formazione triennale) o esperienza equivalente; per i conducenti di carrelli elevatori e obbligatoria la patente F1/F2. Italiano essenziale; tedesco utile per spedizionieri verso la Svizzera interna. Conoscenza degli applicativi WMS (SAP, Manhattan) molto valorizzata.",
-      "trend": "Crescita stabile (+5% annuo) sostenuta dall'e-commerce e dal potenziamento del polo doganale di Stabio. Domanda alta per addetti notturni e operatori di smistamento; carenza strutturale di logistici qualificati e responsabili di reparto, con offerte aperte tutto l'anno presso i principali poli di Cadenazzo, Mendrisio e Bioggio.",
-      "topCities": [
-        "Mendrisio",
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "La logistica in Ticino comprende magazzini, centri di distribuzione, spedizionieri, dogana e trasporto su strada e ferrovia. Gli annunci cercano magazzinieri, carrellisti, addetti alla preparazione degli ordini, impiegati di spedizione e responsabili di magazzino. Molti posti prevedono turni al mattino presto, la sera o la notte.",
+      "salaryRange": "Stima indicativa dello stipendio lordo annuo: da CHF 52'000 per chi inizia in magazzino a CHF 78'000 per un impiegato in logistica qualificato, fino a CHF 95'000-115'000 per chi dirige un magazzino o pianifica la catena di fornitura. Turni serali e notturni si pagano secondo il contratto.",
+      "requirements": "Per i posti qualificati gli annunci chiedono l'attestato federale di capacità in logistica o un'esperienza equivalente. Per guidare un carrello elevatore della categoria R servono 18 anni compiuti e una formazione con attestato (Fonte: Suva, direttiva CFSL 6518, stato 2026). Utili la pratica con lettori e programmi di magazzino e, negli uffici di spedizione, il tedesco."
     },
     "en": {
-      "intro": "The logistics sector in Ticino employs over 6,500 workers across major retailers (Migros, Coop, Lidl), international couriers (DHL, FedEx, UPS), intermodal hubs (Cadenazzo, Mendrisio Stabio), customs brokers and warehouse operators. Ticino is a strategic node for north-south freight flow along the Gotthard axis, with a strong presence of Italian cross-border workers.",
-      "salaryRange": "Gross annual salaries for logistics staff in Ticino range from CHF 52,000 for entry-level warehouse workers to CHF 78,000 for qualified AFC logisticians, and CHF 95,000-115,000 for warehouse managers or supply-chain planners. Thirteenth-month bonuses are standard; evening and night shifts are paid separately.",
-      "requirements": "Operational roles require an AFC logistics diploma (3-year training) or equivalent experience; forklift operators need an F1/F2 licence. Italian is essential; German is useful for shippers serving inner Switzerland. Familiarity with WMS systems (SAP, Manhattan) is highly valued.",
-      "trend": "Steady growth (+5% per year) driven by e-commerce and the expansion of the Stabio customs hub. Strong demand for night-shift workers and sorting operators; structural shortage of qualified logisticians and department managers, with year-round openings at the main hubs in Cadenazzo, Mendrisio and Bioggio.",
-      "topCities": [
-        "Mendrisio",
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Logistics in Ticino covers warehouses, distribution centres, freight forwarders, customs and road and rail transport. Ads look for warehouse staff, forklift drivers, order pickers, shipping clerks and warehouse managers. Many jobs involve early morning, evening or night shifts.",
+      "salaryRange": "Indicative estimate of gross annual pay: from CHF 52,000 for people starting in a warehouse to CHF 78,000 for a qualified logistics employee, up to CHF 95,000-115,000 for people who run a warehouse or plan the supply chain. Evening and night shifts are paid according to the contract.",
+      "requirements": "For skilled jobs, ads ask for the federal vocational certificate in logistics or equivalent experience. To drive a category R forklift you must be at least 18 and hold a training certificate (Source: Suva, FCOS directive 6518, as of 2026). Practice with scanners and warehouse software is useful, and so is German in shipping offices."
     },
     "de": {
-      "intro": "Der Logistiksektor im Tessin beschaeftigt ueber 6.500 Mitarbeitende bei Grossverteilern (Migros, Coop, Lidl), internationalen Kurierdiensten (DHL, FedEx, UPS), intermodalen Knotenpunkten (Cadenazzo, Mendrisio Stabio), Zollspediteuren und Lageristen. Das Tessin ist ein strategischer Knoten fuer den Nord-Sued-Gueterfluss entlang der Gotthardachse, mit einer starken Praesenz italienischer Grenzgaenger.",
-      "salaryRange": "Die Bruttojahresloehne fuer Logistikpersonal im Tessin reichen von CHF 52.000 fuer Einsteiger-Lagermitarbeitende bis CHF 78.000 fuer qualifizierte EFZ-Logistiker und CHF 95.000-115.000 fuer Lagerleiter oder Supply-Chain-Planer. 13. Monatslohn ist Standard; Abend- und Nachtschichten werden separat entschaedigt.",
-      "requirements": "Fuer operative Rollen wird das EFZ Logistiker-Diplom (3-jaehrige Ausbildung) oder gleichwertige Erfahrung verlangt; Staplerfahrer benoetigen den Ausweis F1/F2. Italienisch unerlaesslich; Deutschkenntnisse von Vorteil fuer Spediteure in die Innerschweiz. Kenntnisse in WMS-Systemen (SAP, Manhattan) sehr geschaetzt.",
-      "trend": "Stetiges Wachstum (+5% pro Jahr), getragen von E-Commerce und dem Ausbau des Zollknotens Stabio. Hohe Nachfrage nach Nachtschichtmitarbeitenden und Sortieroperatoren; struktureller Mangel an qualifizierten Logistikern und Abteilungsleitern, ganzjaehrig offene Stellen an den Hauptstandorten Cadenazzo, Mendrisio und Bioggio.",
-      "topCities": [
-        "Mendrisio",
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Zur Logistik im Tessin gehören Lager, Verteilzentren, Speditionen, Zoll sowie Transporte auf Strasse und Schiene. Gesucht werden Lagerpersonal, Staplerfahrerinnen und Staplerfahrer, Mitarbeitende für die Kommissionierung, Speditionskaufleute und Lagerleitungen. Viele Stellen sind mit Früh-, Abend- oder Nachtschichten verbunden.",
+      "salaryRange": "Unverbindliche Schätzung, Bruttojahreslohn: von CHF 52'000 für den Einstieg im Lager bis CHF 78'000 für gelernte Logistikerinnen und Logistiker, bis zu CHF 95'000-115'000 für die Lagerleitung oder Planung der Lieferkette. Abend- und Nachtschichten werden gemäss Vertrag vergütet.",
+      "requirements": "Für qualifizierte Stellen verlangen die Inserate das eidgenössische Fähigkeitszeugnis in Logistik oder gleichwertige Erfahrung. Wer einen Stapler der Kategorie R fährt, muss mindestens 18 Jahre alt sein und einen Ausbildungsnachweis haben (Quelle: Suva, EKAS-Richtlinie 6518, Stand 2026). Nützlich sind Erfahrung mit Scannern und Lagersoftware sowie Deutsch in den Speditionsbüros."
     },
     "fr": {
-      "intro": "Le secteur de la logistique au Tessin emploie plus de 6 500 travailleurs repartis entre la grande distribution (Migros, Coop, Lidl), les transporteurs internationaux (DHL, FedEx, UPS), les hubs intermodaux (Cadenazzo, Mendrisio Stabio), les transitaires en douane et les operateurs d'entrepot. Le Tessin est un noeud strategique pour le flux marchandises nord-sud le long de l'axe du Saint-Gothard, avec une forte presence de frontaliers italiens.",
-      "salaryRange": "Les salaires bruts annuels pour le personnel logistique au Tessin vont de CHF 52 000 pour les manutentionnaires en debut de carriere a CHF 78 000 pour les logisticiens CFC qualifies et CHF 95 000-115 000 pour les responsables d'entrepot ou planificateurs supply chain. 13e salaire standard; les services du soir et de nuit sont indemnises separement.",
-      "requirements": "Les postes operationnels exigent un diplome de logisticien CFC (formation de 3 ans) ou une experience equivalente; les caristes ont besoin du permis F1/F2. Italien indispensable; l'allemand est utile pour les expediteurs vers la Suisse alemanique. La maitrise des systemes WMS (SAP, Manhattan) est tres appreciee.",
-      "trend": "Croissance stable (+5% par an) portee par l'e-commerce et l'expansion du hub douanier de Stabio. Forte demande pour les operateurs de nuit et de tri; penurie structurelle de logisticiens qualifies et de responsables de service, avec des postes ouverts toute l'annee dans les principaux hubs de Cadenazzo, Mendrisio et Bioggio.",
-      "topCities": [
-        "Mendrisio",
-        "Lugano",
-        "Bellinzona",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "La logistique au Tessin comprend les entrepôts, les centres de distribution, les transitaires, la douane et le transport par route et par rail. Les annonces recherchent des magasiniers, des caristes, des préparateurs de commandes, des employés d'expédition et des responsables d'entrepôt. Beaucoup de postes prévoient des équipes tôt le matin, le soir ou la nuit.",
+      "salaryRange": "Estimation indicative du salaire brut annuel : de CHF 52 000 pour une personne qui débute en entrepôt à CHF 78 000 pour un logisticien qualifié, jusqu'à CHF 95 000-115 000 pour la direction d'un entrepôt ou la planification de la chaîne logistique. Les équipes du soir et de nuit sont payées selon le contrat.",
+      "requirements": "Pour les postes qualifiés, les annonces demandent le certificat fédéral de capacité en logistique ou une expérience équivalente. Pour conduire un chariot élévateur de la catégorie R, il faut avoir 18 ans et une attestation de formation (Source : Suva, directive CFST 6518, état 2026). La pratique des lecteurs et des logiciels d'entrepôt est utile, tout comme l'allemand dans les bureaux d'expédition."
     }
   },
   "apprendistato": {
     "it": {
-      "intro": "Il sistema di apprendistato (Lehre / formazione duale) e una colonna portante del mercato del lavoro ticinese. Ogni anno oltre 2.800 nuovi contratti di apprendistato sono firmati nel cantone in oltre 200 professioni AFC e CFP. Per i frontalieri italiani residenti nei comuni di confine entro 20 km e possibile accedere all'apprendistato a partire dai 15 anni, alternando 1-2 giorni a scuola e 3-4 giorni in azienda.",
-      "salaryRange": "Le retribuzioni mensili dell'apprendista in Ticino vanno da CHF 600-800 al primo anno di formazione AFC a CHF 1.300-1.700 al quarto e ultimo anno (cifre lorde, 13 mensilita incluse). Le tredicesime sono standard; le retribuzioni piu alte si trovano nei settori IT (Swisscom, Banca Stato), bancario (UBS Lugano, Cornèr Banca) e farmaceutico.",
-      "requirements": "Necessario diploma di scuola media (Sekundarschule / III media). I frontalieri devono ottenere il permesso G valido per l'apprendistato (rilasciato dall'ufficio della migrazione cantonale, gratuito per minorenni). Italiano buono richiesto; tedesco utile ma non obbligatorio. Le iscrizioni al primo anno aprono fra dicembre e marzo per inizio agosto.",
-      "trend": "Forte crescita strutturale (+12% di contratti firmati negli ultimi 3 anni), trainata dalle politiche cantonali di promozione della formazione duale e dalla domanda di apprendisti qualificati in IT, sanita e logistica. Posti aperti tutto l'anno per inizio agosto; alcune aziende (es. EOC, Swisscom) garantiscono assunzione post-AFC nel 75% dei casi.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "L'apprendistato alterna il lavoro in azienda e la scuola professionale. Dura due anni per il certificato federale di formazione pratica e tre o quattro per l'attestato federale di capacità. Gli annunci indicano la professione, l'azienda formatrice e l'inizio del tirocinio, di solito a fine estate.",
+      "salaryRange": "Lo stipendio è mensile e lordo e sale ogni anno di tirocinio. In Ticino i minimi vanno per esempio da CHF 650 a CHF 1'100 per l'impiegato del commercio al dettaglio, da CHF 800-900 a CHF 1'300-1'450 per l'impiegato in logistica, da CHF 1'020 a CHF 1'550 per il cuoco e da CHF 1'372 a CHF 1'572 per l'operatore sociosanitario. (Fonte: Cantone Ticino, Divisione della formazione professionale, ottobre 2026)",
+      "requirements": "Serve aver finito la scuola dell'obbligo; alcune professioni chiedono anche una prova pratica o uno stage di orientamento. Il contratto di tirocinio è scritto e deve approvarlo l'autorità cantonale. Chi abita in Italia ha bisogno del permesso G anche come apprendista. Per seguire le lezioni serve un buon italiano."
     },
     "en": {
-      "intro": "Apprenticeships (Lehre / dual training) are a backbone of the Ticino labour market. Over 2,800 new apprenticeship contracts are signed yearly in the canton across more than 200 AFC and CFP professions. Italian cross-border workers residing in border municipalities within 20 km can apply from age 15, splitting their time between 1-2 days at school and 3-4 days on the job.",
-      "salaryRange": "Monthly apprentice salaries in Ticino range from CHF 600-800 in the first AFC year to CHF 1,300-1,700 in the fourth and final year (gross, 13 months included). Thirteenth-month bonuses are standard; the highest pay is found in IT (Swisscom, Banca Stato), banking (UBS Lugano, Cornèr Banca) and pharmaceuticals.",
-      "requirements": "Lower-secondary diploma (middle school / Sekundarschule) is required. Cross-border workers must obtain a G permit valid for apprenticeship (issued free of charge to minors by the cantonal migration office). Good Italian required; German is useful but not mandatory. First-year enrolments open between December and March for an August start.",
-      "trend": "Strong structural growth (+12% in signed contracts over the last 3 years), driven by cantonal policies promoting dual training and demand for qualified apprentices in IT, healthcare and logistics. Openings posted year-round for an August start; major employers (EOC, Swisscom) guarantee post-AFC hiring in 75% of cases.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "An apprenticeship alternates work in a company with vocational school. It lasts two years for the federal certificate of practical training and three or four for the federal vocational certificate. Ads state the profession, the training company and the start date, usually at the end of summer.",
+      "salaryRange": "Pay is monthly and gross and rises with every year of training. In Ticino the minimums range, for example, from CHF 650 to CHF 1,100 for retail employees, from CHF 800-900 to CHF 1,300-1,450 for logistics employees, from CHF 1,020 to CHF 1,550 for cooks and from CHF 1,372 to CHF 1,572 for healthcare assistants. (Source: Canton Ticino, vocational training division, October 2026)",
+      "requirements": "You need to have completed compulsory schooling; some professions also ask for a practical test or a taster placement. The apprenticeship contract is in writing and must be approved by the cantonal authority. If you live in Italy you need a G permit as an apprentice too. Good Italian is needed to follow the lessons."
     },
     "de": {
-      "intro": "Die Berufslehre (duale Ausbildung) ist eine tragende Saeule des Tessiner Arbeitsmarktes. Jaehrlich werden im Kanton ueber 2.800 neue Lehrvertraege in mehr als 200 EFZ- und EBA-Berufen unterzeichnet. Italienische Grenzgaenger aus Grenzgemeinden innerhalb 20 km koennen sich ab 15 Jahren bewerben und teilen ihre Zeit zwischen 1-2 Schultagen und 3-4 Arbeitstagen pro Woche auf.",
-      "salaryRange": "Die monatlichen Lehrlingsloehne im Tessin reichen von CHF 600-800 im ersten EFZ-Jahr bis CHF 1.300-1.700 im vierten und letzten Jahr (brutto, inkl. 13. Monatslohn). 13. Monatslohn ist Standard; die hoechsten Loehne finden sich in IT (Swisscom, Banca Stato), im Bankwesen (UBS Lugano, Cornèr Banca) und in der Pharmaindustrie.",
-      "requirements": "Sekundarschulabschluss erforderlich. Grenzgaenger benoetigen die G-Bewilligung fuer die Lehre (kostenlos fuer Minderjaehrige beim kantonalen Migrationsamt). Gute Italienischkenntnisse erforderlich; Deutsch nuetzlich, aber nicht zwingend. Anmeldungen fuer das erste Jahr oeffnen zwischen Dezember und Maerz fuer den Lehrbeginn im August.",
-      "trend": "Starkes strukturelles Wachstum (+12% Lehrvertraege in den letzten 3 Jahren), getragen von kantonalen Programmen zur Foerderung der dualen Ausbildung und der Nachfrage nach qualifizierten Lehrlingen in IT, Gesundheit und Logistik. Stellen ganzjaehrig fuer Lehrbeginn August; grosse Arbeitgeber (EOC, Swisscom) garantieren in 75% der Faelle eine Anstellung nach dem EFZ.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "Eine Lehre verbindet die Arbeit im Betrieb mit der Berufsfachschule. Sie dauert zwei Jahre für das eidgenössische Berufsattest und drei oder vier für das eidgenössische Fähigkeitszeugnis. Die Inserate nennen Beruf, Lehrbetrieb und Lehrbeginn, meist im Spätsommer.",
+      "salaryRange": "Der Lohn ist ein Bruttomonatslohn und steigt mit jedem Lehrjahr. Die Mindestlöhne im Tessin reichen zum Beispiel von CHF 650 bis CHF 1'100 im Detailhandel, von CHF 800-900 bis CHF 1'300-1'450 in der Logistik, von CHF 1'020 bis CHF 1'550 in der Küche und von CHF 1'372 bis CHF 1'572 für Fachpersonen Gesundheit. (Quelle: Kanton Tessin, Abteilung für Berufsbildung, Oktober 2026)",
+      "requirements": "Voraussetzung ist die abgeschlossene obligatorische Schule; einige Berufe verlangen auch eine praktische Prüfung oder eine Schnupperlehre. Der Lehrvertrag ist schriftlich und muss von der kantonalen Behörde genehmigt werden. Wer in Italien wohnt, braucht auch als Lernende oder Lernender eine G-Bewilligung. Für den Unterricht ist gutes Italienisch nötig."
     },
     "fr": {
-      "intro": "L'apprentissage (formation duale) est une colonne vertebrale du marche du travail tessinois. Plus de 2 800 nouveaux contrats d'apprentissage sont signes chaque annee dans le canton dans plus de 200 metiers CFC et AFP. Les frontaliers italiens residant dans les communes frontalieres dans un rayon de 20 km peuvent y acceder des 15 ans, en alternant 1-2 jours d'ecole et 3-4 jours en entreprise par semaine.",
-      "salaryRange": "Les salaires mensuels d'apprenti au Tessin vont de CHF 600-800 lors de la premiere annee CFC a CHF 1 300-1 700 lors de la quatrieme et derniere annee (bruts, 13e mois inclus). Le 13e mois est standard; les salaires les plus eleves se trouvent dans l'IT (Swisscom, Banca Stato), la banque (UBS Lugano, Cornèr Banca) et la pharmaceutique.",
-      "requirements": "Diplome de l'ecole secondaire I requis. Les frontaliers doivent obtenir le permis G valable pour l'apprentissage (delivre gratuitement aux mineurs par l'office cantonal de la migration). Italien correct exige; l'allemand est utile mais pas obligatoire. Les inscriptions de premiere annee ouvrent entre decembre et mars pour un debut en aout.",
-      "trend": "Forte croissance structurelle (+12% de contrats signes au cours des 3 dernieres annees), portee par les politiques cantonales de promotion de la formation duale et la demande d'apprentis qualifies dans l'IT, la sante et la logistique. Postes ouverts toute l'annee pour un debut en aout; les grands employeurs (EOC, Swisscom) garantissent une embauche post-CFC dans 75% des cas.",
-      "topCities": [
-        "Lugano",
-        "Bellinzona",
-        "Mendrisio",
-        "Locarno",
-        "Chiasso"
-      ]
+      "intro": "L'apprentissage alterne le travail en entreprise et l'école professionnelle. Il dure deux ans pour l'attestation fédérale de formation professionnelle et trois ou quatre pour le certificat fédéral de capacité. Les annonces indiquent la profession, l'entreprise formatrice et le début de l'apprentissage, en général à la fin de l'été.",
+      "salaryRange": "Le salaire est mensuel et brut et augmente chaque année d'apprentissage. Au Tessin, les minimums vont par exemple de CHF 650 à CHF 1 100 dans le commerce de détail, de CHF 800-900 à CHF 1 300-1 450 en logistique, de CHF 1 020 à CHF 1 550 en cuisine et de CHF 1 372 à CHF 1 572 pour les assistants en soins. (Source : canton du Tessin, division de la formation professionnelle, octobre 2026)",
+      "requirements": "Il faut avoir terminé l'école obligatoire ; certaines professions demandent aussi un test pratique ou un stage de découverte. Le contrat d'apprentissage est écrit et doit être approuvé par l'autorité cantonale. Qui habite en Italie a besoin du permis G aussi comme apprenti. Un bon italien est nécessaire pour suivre les cours."
     }
   }
 }

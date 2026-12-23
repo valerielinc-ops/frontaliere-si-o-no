@@ -16,8 +16,7 @@ import { readJobsArrayStrict } from './shared/readJobsDatasetStrict';
  * cards + employer grid). When a topic has no jobs in `data/jobs.json` (e.g.
  * staffing agencies aren't crawled), the aggregator returns a snapshot with
  * empty featured/employer fields — the renderer then either suppresses the
- * section or falls back to a curated authority list (SECO registry,
- * concorsi-ti snapshot).
+ * section or falls back to a curated authority list (SECO registry).
  *
  * Module-level cache keyed by `rootDir`. Read-only by design.
  */
@@ -35,6 +34,13 @@ import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { normalizeCitySlug } from './shared/cantonResolvers.mjs';
 import { selectLiveListingInventory } from '../scripts/lib/active-job-liveness.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
+import {
+  isPublicSectorEmployerJob,
+  selectPublicSectorListings,
+  type PublicListing,
+} from './shared/publicSectorListings';
+
+export { isPublicSectorEmployerJob };
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -69,6 +75,9 @@ interface JobRecord {
   sourceUrl?: string;
   sourceIdentity?: string;
   deadline?: string;
+  description?: string;
+  validThrough?: string;
+  validThroughSource?: string;
   crawledAt?: string;
 }
 
@@ -118,9 +127,10 @@ export interface CareerJobsSnapshot {
   readonly topEmployers: readonly CareerEmployer[];
   /** Number of top cities (used by the contracts landing). */
   readonly topCities: readonly string[];
-  /** Original competition notices; never inferred from a generated validThrough. */
-  readonly competitionNotices?: readonly ConcorsiEntry[];
-  readonly competitionFetchedAt?: string | null;
+  /** Open public-body listings, one table row each; `liveCount` counts exactly these. */
+  readonly competitionNotices?: readonly CompetitionNotice[];
+  /** Last known listings of sources not read recently: shown with their date, not counted. */
+  readonly unverifiedNotices?: readonly CompetitionNotice[];
   readonly dataCollectedAt?: string | null;
 }
 
@@ -135,17 +145,6 @@ const DAY_MS = 86_400_000;
  */
 const LUGANO_AREA_REGEX =
   /\b(lugano|paradiso|massagno|breganzona|viganello|pregassona|sorengo|savosa|porza|cureggia|cassarate|pambio|carona|gandria)\b/i;
-
-/** Public-sector employer matcher — covers cantonal, communal, parastatal entities. */
-const PUBLIC_SECTOR_COMPANY_REGEX =
-  /\b(comune di|cantone|amministrazione cantonale|cancelleria|repubblica e cantone|eoc|ente ospedaliero|supsi|usi\b|università della svizzera|aet|ses(?:\s|$)|polizia|polcantonale|polizia cantonale|ffs|tilo|tpl|trasporti pubblici luganesi|aziende industriali|cardiocentro|istituto cantonale|fondazione cantonale|swissmedic|confederazione svizzera)\b/i;
-
-/** Shared authority check for public-sector job matches across career landings. */
-export function isPublicSectorEmployerJob(
-  job: Pick<JobRecord, 'company' | 'companyKey'>,
-): boolean {
-  return PUBLIC_SECTOR_COMPANY_REGEX.test(`${job.company ?? ''} ${job.companyKey ?? ''}`);
-}
 
 /**
  * Match an employer-classified public-sector job to its structured locality.
@@ -230,31 +229,17 @@ function loadSecoRegistry(rootDir: string): SecoRegistry | null {
   }
 }
 
-export interface ConcorsiEntry {
-  ref?: string;
-  title?: string;
-  organization?: string | null;
-  location?: string | null;
-  deadline?: string | null;
-  url?: string;
-}
-
-interface ConcorsiSnapshot {
-  source?: string;
-  fetchedAt?: string;
-  count?: number;
-  concorsi: readonly ConcorsiEntry[];
-}
-
-function loadConcorsi(rootDir: string): ConcorsiSnapshot | null {
-  const p = np.join(rootDir, 'data', 'seo', 'concorsi-ti.json');
-  if (!fs.existsSync(p)) return null;
-  try {
-    return JSON.parse(fs.readFileSync(p, 'utf-8')) as ConcorsiSnapshot;
-  } catch (err) {
-    console.warn('[career-aggregate] failed to read concorsi-ti.json:', err);
-    return null;
-  }
+export interface CompetitionNotice {
+  readonly title: string;
+  readonly titleByLocale?: Partial<Record<CareerLocale, string>>;
+  readonly organization?: string | null;
+  /** `YYYY-MM-DD` as stated by the source; empty when it states none. */
+  readonly deadline?: string | null;
+  readonly url?: string;
+  readonly slug?: string;
+  readonly slugByLocale?: Partial<Record<CareerLocale, string>>;
+  /** `YYYY-MM-DD` of the last crawl that saw the listing on its source. */
+  readonly verifiedOn?: string;
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -445,52 +430,39 @@ function buildStaffingSnapshot(
   };
 }
 
+function toCompetitionNotice({ job, deadline }: PublicListing<JobRecord>): CompetitionNotice {
+  return {
+    title: job.title ?? '',
+    titleByLocale: job.titleByLocale,
+    organization: job.company ?? null,
+    deadline,
+    url: job.url,
+    slug: job.slug,
+    slugByLocale: job.slugByLocale,
+    verifiedOn: job.crawledAt?.slice(0, 10),
+  };
+}
+
 /**
- * Concorsi pubblici / public-sector jobs — Lugano area.
+ * Concorsi pubblici / public-sector jobs.
  *
- * Combines two sources:
- *   - `data/seo/concorsi-ti.json` snapshot — cantonal concorsi (the canonical
- *     count for the headline tile).
- *   - `data/jobs.json` filtered by company regex matching cantonal/communal/
- *     parastatal entities + Lugano-area locality — for featured cards and
- *     a richer employer grid.
+ * One population drives the headline count, the table, the cards and the
+ * employer grid: the crawled listings of public bodies that are still open
+ * (see `selectPublicSectorListings`).
  */
 function buildPublicSectorSnapshot(
-  rootDir: string,
   jobs: readonly JobRecord[],
   now: number,
 ): CareerJobsSnapshot {
-  const concorsi = loadConcorsi(rootDir);
-  const competitionNotices = (concorsi?.concorsi ?? []).filter((entry) => {
-    const deadline = entry.deadline ? Date.parse(`${entry.deadline}T23:59:59Z`) : NaN;
-    return !Number.isFinite(deadline) || deadline >= now;
-  });
-
-  const matches: JobRecord[] = [];
-  for (const job of jobs) {
-    if (!isPublicSectorEmployerJob(job)) continue;
-    if (job.deadline && Date.parse(`${job.deadline.slice(0, 10)}T23:59:59Z`) < now) continue;
-    const city = jobCityString(job);
-    if (city && !LUGANO_AREA_REGEX.test(city)) {
-      // Also accept jobs that don't have city info but DO match canton TI —
-      // the company regex is strict enough that EOC/Cantone TI is on-topic.
-      const isTicino = (job.canton ?? '').toLowerCase() === 'ti';
-      if (!isTicino) continue;
-    }
-    matches.push(job);
-  }
-
-  // The old max(snapshot notices, jobs) mixed two populations and implied a
-  // count that matched neither list. Count only the displayed job population.
-  const liveCount = matches.length;
-  const crawledDates = matches.map((job) => job.crawledAt).filter((value): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value)));
-  const dataCollectedAt = crawledDates.length ? new Date(Math.max(...crawledDates.map(Date.parse))).toISOString() : null;
+  const { current, unverified } = selectPublicSectorListings(jobs, { canton: 'TI', now });
+  const matches = current.map((listing) => listing.job);
+  const crawledDates = matches.map((job) => Date.parse(job.crawledAt ?? '')).filter(Number.isFinite);
 
   return {
-    liveCount,
-    competitionNotices,
-    competitionFetchedAt: concorsi?.fetchedAt ?? null,
-    dataCollectedAt,
+    liveCount: matches.length,
+    competitionNotices: current.map(toCompetitionNotice),
+    unverifiedNotices: unverified.map(toCompetitionNotice),
+    dataCollectedAt: crawledDates.length ? new Date(Math.max(...crawledDates)).toISOString() : null,
     fresh30Count: fresh30Count(matches, now),
     // Public-sector tiles display vacancy counts, not a salary statistic.
     medianSalaryChf: null,
@@ -588,7 +560,7 @@ export function aggregateCareerLandings(
   // mirrors the fix in `aggregateProfessionJobs` / `aggregateNursingJobs`.
   const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const staffing = buildStaffingSnapshot(rootDir, jobs, now);
-  const publicSector = buildPublicSectorSnapshot(rootDir, jobs, now);
+  const publicSector = buildPublicSectorSnapshot(jobs, now);
   const internship = buildInternshipSnapshot(jobs, now);
   const frontaliereContract = buildFrontaliereContractSnapshot(jobs, now);
 
@@ -618,7 +590,7 @@ export function _resetCareerJobsAggregateCache(): void {
 const JOB_BOARD_BASE_PATH: Record<CareerLocale, string> = SECTION_LEGACY_TI_ROOT;
 
 export function buildCareerFeaturedJobUrl(
-  job: CareerFeaturedJob,
+  job: Pick<CareerFeaturedJob, 'slug' | 'slugByLocale'>,
   locale: CareerLocale,
 ): string {
   const slug = activeJobPersistedSlugForLocale(job, locale);

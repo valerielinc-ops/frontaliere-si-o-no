@@ -30,44 +30,51 @@
     "expiredAt": "2026-12-18T23:12:20.508Z",
     "previousSlugs": [
       "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-      "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
       "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
       "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern",
       "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad",
       "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
       "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
-      "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern"
+      "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
+      "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+      "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662"
     ],
     "previousSlugsByLocale": {
       "it": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662",
         "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648",
         "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern",
         "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
         "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern"
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
       ],
       "en": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
       ],
       "fr": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+      ],
+      "de": [
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern": "BE",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern": "BE",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern": "BE",
         "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-3db99cb648": "BE",
         "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad": "BE",
         "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1": "BE",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern": "BE"
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern": "BE",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE"
       },
       "en": {
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE",
@@ -1108,6 +1115,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-brig-357c83db",
+        "postauto-driver-postauto-ag-brig-2cf6b0e3",
         "postauto-driver-postauto-ag-brig"
       ],
       "fr": [
@@ -1436,6 +1444,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-uznach-73222946",
+        "postauto-driver-postauto-ag-uznach-1aa8271f",
         "postauto-driver-postauto-ag-uznach"
       ],
       "fr": [
@@ -2072,6 +2081,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-schiers",
+        "postauto-driver-postauto-ag-schiers-8cad46e8",
         "postauto-driver-postauto-ag-schiers"
       ],
       "fr": [

@@ -1,0 +1,27 @@
+{
+  "companyKey": "pflegeleben-ch",
+  "companyName": "PflegeLeben AG",
+  "companyHost": "pflegeleben.ch",
+  "verifiedEmployerDomain": "pflegeleben.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://pflegeleben.ch/de/karriere"
+  ],
+  "detailTemplate": "/de/karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Fachspezialist/in Wiedererwägungen und Einforderungen KVG – Krankenversicherungen & Spitex 80-100% Zürich Wer wir sind Die PflegeLeben AG ist ein dynamisch wach",
+    "Senior Pflegeexpert/in – Fachentwicklung, Schulungen & Qualitätsmanagement 80-100% Zürich Wer wir sind Die PflegeLeben AG ist eine dynamisch wachsende Spitex-Or",
+    "Senior Klienten- und Beschwerdemanager/in 80-100% Zürich Wer wir sind PflegeLeben AG ist ein wachsendes Schweizer Spitex-Unternehmen mit Schwerpunkt auf profess",
+    "Pflegedienstleitung (PDL) 80-100% Zürich Wer wir sind PflegeLeben AG ist eine wachsende Spitex-Organisation. Diplomierte Pflegefachpersonen, Teamleitungen, Betr",
+    "Dipl. Pflegefachperson HF/FH für die Fallführung und Koordination – ohne klassische direkte Pflegetätigkeit 80-100% Bern Wer wir sind PflegeLeben AG ist eine wa"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-23T13:23:20.306Z",
+  "candidateKey": "pflegeleben@bachenbulach"
+}

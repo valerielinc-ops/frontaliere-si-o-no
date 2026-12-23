@@ -28343,7 +28343,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-solari-tutti-bkw-beringen",
         "en": "solar-installer-all-genders-bkw-beringen",
-        "de": "solarmonteur-in-alle-bkw-ch",
+        "de": "solarmonteur-in-alle-bkw-beringen",
         "fr": "monteur-euse-solaire-tous-genres-bkw-beringen"
       },
       "company": "BKW",
@@ -28399,6 +28399,9 @@
           "solarmonteur-in-alle-bkw-ch"
         ],
         "fr": [
+          "solarmonteur-in-alle-bkw-ch"
+        ],
+        "de": [
           "solarmonteur-in-alle-bkw-ch"
         ]
       },
@@ -28507,9 +28510,9 @@
     },
     {
       "id": "bkw-023673733f28",
-      "slug": "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf",
+      "slug": "apprendistato-come-elettricista-di-rete-afc-bkw-uetendorf",
       "slugByLocale": {
-        "it": "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf",
+        "it": "apprendistato-come-elettricista-di-rete-afc-bkw-uetendorf",
         "en": "apprenticeship-as-a-network-electrician-with-an-efz-swiss-federal-certificate-of-proficiency-bkw-uetendorf",
         "de": "lehrstelle-als-netzelektriker-in-efz-bkw-ch",
         "fr": "apprentissage-d-electricien-electricienne-de-reseau-cfc-bkw-uetendorf"
@@ -28557,17 +28560,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf",
         "lehrstelle-als-netzelektriker-in-efz-bkw-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-als-netzelektriker-in-efz-bkw-ch"
+          "lehrstelle-als-netzelektriker-in-efz-bkw-ch",
+          "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf"
         ],
         "en": [
+          "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf",
           "lehrstelle-als-netzelektriker-in-efz-bkw-ch"
         ],
         "fr": [
+          "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf",
           "lehrstelle-als-netzelektriker-in-efz-bkw-ch"
+        ],
+        "de": [
+          "apprendistato-come-netzelektriker-in-cfc-bkw-uetendorf"
         ]
       },
       "firstSeenAt": "2026-07-31T22:34:45.976Z",
@@ -28590,9 +28600,9 @@
     },
     {
       "id": "bkw-3fb83fd2a57a",
-      "slug": "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf",
+      "slug": "inserimento-professionale-secondo-apprendistato-come-elettricista-di-rete-afc-bkw-uetendorf",
       "slugByLocale": {
-        "it": "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf",
+        "it": "inserimento-professionale-secondo-apprendistato-come-elettricista-di-rete-afc-bkw-uetendorf",
         "en": "career-change-second-apprenticeship-as-a-network-electrician-with-an-efz-swiss-federal-vet-diploma-bkw-uetendorf",
         "de": "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch",
         "fr": "reconversion-professionnelle-deuxieme-apprentissage-en-tant-qu-electricien-ne-de-reseau-cfc-bkw-uetendorf"
@@ -28640,17 +28650,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf",
         "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch"
+          "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch",
+          "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf"
         ],
         "en": [
+          "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf",
           "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch"
         ],
         "fr": [
+          "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf",
           "quereinstieg-zweitlehre-als-netzelektriker-in-efz-bkw-ch"
+        ],
+        "de": [
+          "cambio-carriera-zweitlehre-come-netzelektriker-in-cfc-bkw-uetendorf"
         ]
       },
       "firstSeenAt": "2026-08-14T21:34:46.828Z",
@@ -28673,12 +28690,12 @@
     },
     {
       "id": "bkw-12388501aec5",
-      "slug": "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch",
+      "slug": "marketing-dei-dipendenti-event-management-tutti-bkw-biel-benken",
       "slugByLocale": {
         "de": "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch",
-        "it": "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch",
-        "en": "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch",
-        "fr": "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch"
+        "it": "marketing-dei-dipendenti-event-management-tutti-bkw-biel-benken",
+        "en": "employee-marketing-event-management-all-bkw-biel-benken",
+        "fr": "marketing-des-employes-gestion-des-evenements-tous-bkw-biel-benken"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -28740,7 +28757,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T21:32:12.210Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:32:12.210Z"
+      "firstSeenAt": "2026-12-22T21:32:12.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch"
+        ],
+        "en": [
+          "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch"
+        ],
+        "fr": [
+          "mitarbeiterin-marketing-eventmanagement-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-f8a6b204893c",

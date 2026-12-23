@@ -289,7 +289,7 @@ describe('locale-root SPA shells — internal links (#5428)', () => {
       'Fisco e pensione',
       'Guida frontaliere',
       'Vivere in Ticino',
-      'Statistiche',
+      'Lavoro',
     ]) {
       expect(nav).toContain(`<span class="sr-only">${label}</span>`);
     }

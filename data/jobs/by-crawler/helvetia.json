@@ -12641,12 +12641,12 @@
     },
     {
       "id": "helvetia-08eec6518996",
-      "slug": "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne",
+      "slug": "key-account-manager-tutti-i-tipi-cooperazione-bancaria-helvetia-versicherungen-lausanne",
       "slugByLocale": {
         "fr": "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne",
-        "it": "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne",
-        "en": "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne",
-        "de": "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne"
+        "it": "key-account-manager-tutti-i-tipi-cooperazione-bancaria-helvetia-versicherungen-lausanne",
+        "en": "key-account-manager-all-kinds-banking-cooperation-helvetia-versicherungen-lausanne",
+        "de": "key-account-manager-alle-arten-bankenkooperation-helvetia-versicherungen-lausanne"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12708,7 +12708,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:26:39.004Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:26:39.004Z"
+      "firstSeenAt": "2026-12-22T21:26:39.004Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne"
+        ],
+        "en": [
+          "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne"
+        ],
+        "de": [
+          "key-account-manager-tous-genres-cooperation-bancaire-helvetia-lausanne"
+        ]
+      }
     },
     {
       "id": "helvetia-0eb0d48a6576",
@@ -12717,7 +12728,7 @@
         "de": "key-account-manager-w-m-d-bankenkooperation-helvetia-lausanne",
         "it": "key-account-manager-w-m-d-bankenkooperation-helvetia-lausanne",
         "en": "key-account-manager-w-m-d-bankenkooperation-helvetia-lausanne",
-        "fr": "key-account-manager-w-m-d-bankenkooperation-helvetia-lausanne"
+        "fr": "gestionnaire-de-comptes-cles-h-f-d-cooperation-bancaire-helvetia-versicherungen-lausanne"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -12779,7 +12790,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:26:38.960Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:26:38.960Z"
+      "firstSeenAt": "2026-12-22T21:26:38.960Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "key-account-manager-w-m-d-bankenkooperation-helvetia-lausanne"
+        ]
+      }
     },
     {
       "id": "helvetia-188a56545304",
