@@ -329,4 +329,12 @@ describe('salary page: source and method sentence', () => {
     expect(salaryReferenceSource('en', {})).not.toContain('(');
     expect(salaryReferenceSource('fr', {})).toContain('Frontaliere Ticino');
   });
+
+  it('describes the net as the ESTV tax burden it uses, not as a withholding tariff', () => {
+    const source = fs.readFileSync(np.resolve(process.cwd(), 'build-plugins/salaryProfessionCantonPages.ts'), 'utf-8');
+    expect(source).not.toMatch(/tariffe ESTV|ESTV 2024 tariffs|ESTV-Tarife|barèmes ESTV/);
+    for (const words of ["carico fiscale 2024 pubblicato dall'ESTV", '2024 tax burden published by the ESTV', 'veröffentlichte Steuerbelastung 2024', 'charge fiscale 2024 publiée par l’ESTV']) {
+      expect(source).toContain(words);
+    }
+  });
 });
