@@ -104,6 +104,9 @@ const JOBS = [
   listing('nurse', 'Krankenpfleger HF'),
   listing('audit', 'Audit Specialist', 'Credit and audit.'),
   listing('support', 'IT Supporter', '', { sector: 'it' }),
+  listing('site', 'Bauleiter Tiefbau (m/w)'),
+  listing('setup', 'Projektleiterin', 'Ausbau und Aufbau der Abteilung.'),
+  listing('drawing', 'Disegnatrice AutoCAD'),
 ];
 const EXPECTED: Array<[string, string[]]> = [
   ['oss', ['oss']],
@@ -112,6 +115,8 @@ const EXPECTED: Array<[string, string[]]> = [
   ['it', ['clerk', 'support']],
   ['pfleger', ['nurse']],
   ['koch', ['cook']],
+  ['bau', ['builder', 'site']],
+  ['cad', ['drawing']],
 ];
 
 describe('the word rule through the matcher', () => {
