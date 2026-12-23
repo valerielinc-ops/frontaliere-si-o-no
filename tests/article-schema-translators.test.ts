@@ -42,7 +42,7 @@ describe('ARTICLE_TRANSLATIONS coverage', () => {
  // Blog-specific NewsArticle entries are localized by the seoService OG pass
  // and intentionally have no entries here.
  const expected = [
- 'Calendario Scadenze Fiscali 2026 per Frontalieri CH-IT',
+ 'Calendario Scadenze Fiscali 2026 e 2027 per Frontalieri CH-IT',
  'Permessi Lavoro Svizzera G, B, C, L - Guida Completa 2026',
  'Vivere in Svizzera: Guida Completa per Frontalieri e Residenti',
  'Vivere in Italia come Frontaliere: Vantaggi e Svantaggi',

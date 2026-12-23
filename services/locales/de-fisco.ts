@@ -69,7 +69,7 @@ const deFisco: Record<string, string> = {
  'pension.dataPrivacy': 'Ihre Rentendaten werden weder gespeichert noch übertragen. Alle Berechnungen erfolgen vollständig in Ihrem Browser.',
  'pension.methodology.title': 'Quellen und Methodik:',
  'pension.methodology.description': 'Berechnet mit offiziellen AHV/IV-Parametern (Quelle: BSV), BVG-Mindestumwandlungssatz von 6.8% (Quelle: BVG Art. 14), und INPS-Beiträgen gemäss aktuellen Tabellen. Prognosen basieren auf historischen Renditen Schweizer Pensionskassen (Quelle: Swisscanto, BVG-Index 2024).',
- 'calendar.title': 'Steuerterminkalender {year}',
+ 'calendar.title': 'Steuerterminkalender 2026 und 2027',
  'calendar.subtitle': 'Wichtige Termine für Grenzgänger: 730, Redditi, IRPEF, Quellensteuer und Krankenkasse',
  'calendar.tabFiscal': 'Steuertermine',
  'calendar.tabHolidays': 'Feiertage Tessin 2026',

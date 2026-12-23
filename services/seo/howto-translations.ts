@@ -140,8 +140,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Overview and tax regime", text: "Understand the applicable tax regime: 2026 new agreement with EUR 10,000 exemption for new cross-border workers, or old agreement for pre-2024 cross-border workers. Check if you need to use the Modello Redditi PF." },
  { name: "Gather documents", text: "Gather all required documents: Lohnausweis (salary certificate), LPP certificate, pillar 3a certificate, medical expense receipts, transport pass, health insurance certificate, CU." },
  { name: "Calculate deductions", text: "Calculate applicable deductions: transport expenses (max CHF 3,200), meals, LPP contributions, pillar 3a (max CHF 7,258), health insurance, child expenses, donations." },
- { name: "2026 tax deadlines", text: "Meet the deadlines: salary certificate (31/01), pre-filled CU (31/03), online pre-filled return (30/04), submit 730 (30/06), submit Redditi PF (30/09), IRPEF advance (30/11)." },
- { name: "Complete and submit", text: "Complete the Modello Redditi PF with section RC for employment income, section CE for tax credit on Swiss taxes, and section RW for monitoring the Swiss bank account." }
+ { name: "2026 tax deadlines", text: "Deadlines in 2026: Certificazione Unica by 16 March, pre-filled return online from 30 April, 730 form by 30 September, Redditi Persone fisiche form by 2 November, second IRPEF advance by 30 November." },
+ { name: "Complete and submit", text: "In the 730 form, enter the salary in section C with code 4 and the credit for Swiss tax in line G4. In the Redditi Persone fisiche form, use section RC, section CE and, if you have to declare the Swiss account, section RW." }
  ]
  },
  de: {
@@ -151,8 +151,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Ueberblick und Steuerregime", text: "Verstehen Sie das geltende Steuerregime: Neues Abkommen 2026 mit Freibetrag von 10.000 EUR fuer neue Grenzgaenger oder altes Abkommen fuer Grenzgaenger vor 2024. Pruefen Sie, ob Sie das Modello Redditi PF verwenden muessen." },
  { name: "Dokumente sammeln", text: "Sammeln Sie alle erforderlichen Dokumente: Lohnausweis, BVG-Bescheinigung, Saeulen-3a-Bescheinigung, Arztkosten-Belege, Transportabonnement, Krankenversicherungsbescheinigung, CU." },
  { name: "Abzuege berechnen", text: "Berechnen Sie die anwendbaren Abzuege: Transportkosten (max. CHF 3.200), Verpflegung, BVG-Beitraege, Saeule 3a (max. CHF 7.258), Krankenversicherung, Kinderkosten, Spenden." },
- { name: "Steuerfristen 2026", text: "Halten Sie die Fristen ein: Lohnausweis (31.01.), vorausgefuellte CU (31.03.), Online-Vorausfuellung (30.04.), 730 einreichen (30.06.), Redditi PF einreichen (30.09.), IRPEF-Vorauszahlung (30.11.)." },
- { name: "Ausfuellen und einreichen", text: "Fuellen Sie das Modello Redditi PF aus: Abschnitt RC fuer Arbeitseinkommen, Abschnitt CE fuer die Steuergutschrift auf Schweizer Steuern und Abschnitt RW fuer die Ueberwachung des Schweizer Bankkontos." }
+ { name: "Steuerfristen 2026", text: "Die Fristen 2026: Certificazione Unica bis 16. März, vorausgefüllte Erklärung online ab 30. April, Formular 730 bis 30. September, Formular Redditi Persone fisiche bis 2. November, zweite IRPEF-Vorauszahlung bis 30. November." },
+ { name: "Ausfuellen und einreichen", text: "Im Formular 730 tragen Sie den Lohn in den Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in die Zeile G4 ein. Im Formular Redditi Persone fisiche verwenden Sie den Abschnitt RC, den Abschnitt CE und, falls Sie das Schweizer Konto deklarieren müssen, den Abschnitt RW." }
  ]
  },
  fr: {
@@ -162,8 +162,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Apercu et regime fiscal", text: "Comprenez le regime fiscal applicable : nouvel accord 2026 avec franchise de 10 000 EUR pour les nouveaux frontaliers, ou ancien accord pour les frontaliers d'avant 2024. Verifiez si vous devez utiliser le Modello Redditi PF." },
  { name: "Rassembler les documents", text: "Rassemblez tous les documents necessaires : Lohnausweis (certificat de salaire), attestation LPP, attestation pilier 3a, justificatifs de frais medicaux, abonnement transports, attestation assurance maladie, CU." },
  { name: "Calculer les deductions", text: "Calculez les deductions applicables : frais de transport (max CHF 3 200), repas, cotisations LPP, pilier 3a (max CHF 7 258), assurance maladie, frais pour enfants, dons." },
- { name: "Delais fiscaux 2026", text: "Respectez les delais : certificat de salaire (31/01), CU pre-rempli (31/03), declaration pre-remplie en ligne (30/04), envoi 730 (30/06), envoi Redditi PF (30/09), acompte IRPEF (30/11)." },
- { name: "Remplir et envoyer", text: "Remplissez le Modello Redditi PF avec la section RC pour les revenus d'emploi, la section CE pour le credit d'impot sur les taxes suisses et la section RW pour la surveillance du compte bancaire suisse." }
+ { name: "Delais fiscaux 2026", text: "Les délais de 2026 : Certificazione Unica au plus tard le 16 mars, déclaration préremplie en ligne dès le 30 avril, formulaire 730 jusqu'au 30 septembre, formulaire Redditi Persone fisiche jusqu'au 2 novembre, second acompte IRPEF jusqu'au 30 novembre." },
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, inscrivez le salaire dans le cadre C avec le code 4 et le crédit pour l'impôt suisse à la ligne G4. Dans le formulaire Redditi Persone fisiche, utilisez le cadre RC, le cadre CE et, si vous devez déclarer le compte suisse, le cadre RW." }
  ]
  }
  },
@@ -176,8 +176,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Verify tax regime", text: "2026 new agreement with EUR 10,000 exemption or old agreement. Use the Modello Redditi PF." },
  { name: "Gather documents", text: "Lohnausweis, CU, LPP certificate, medical expense receipts and transport receipts." },
- { name: "Calculate deductions", text: "Transport (max EUR 3,200), LPP contributions, pillar 3a, health insurance, children." },
- { name: "Complete and submit", text: "Section RC for income, section CE for tax credit, section RW for Swiss account. Deadline 730: 30/06, Redditi PF: 30/09." }
+ { name: "Calculate deductions", text: "Check in the instructions of the Italian form which contributions and expenses are deductible. Do not carry the Swiss deduction limits over to the Italian return." },
+ { name: "Complete and submit", text: "In the 730 form use section C and line G4; in the Redditi Persone fisiche form use sections RC, CE and, if needed, RW. In 2026 the 730 was due by 30 September and the Redditi form by 2 November." }
  ]
  },
  de: {
@@ -186,8 +186,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Steuerregime pruefen", text: "Neues Abkommen 2026 mit Freibetrag 10.000 EUR oder altes Abkommen. Verwenden Sie das Modello Redditi PF." },
  { name: "Dokumente sammeln", text: "Lohnausweis, CU, BVG-Bescheinigung, Arztkosten-Belege und Transportbelege." },
- { name: "Abzuege berechnen", text: "Transport (max. 3.200 EUR), BVG-Beitraege, Saeule 3a, Krankenversicherung, Kinder." },
- { name: "Ausfuellen und einreichen", text: "Abschnitt RC fuer Einkommen, Abschnitt CE fuer Steuergutschrift, Abschnitt RW fuer Schweizer Konto. Frist 730: 30.06., Redditi PF: 30.09." }
+ { name: "Abzuege berechnen", text: "Prüfen Sie in der Anleitung des italienischen Formulars, welche Beiträge und Ausgaben abziehbar sind. Übertragen Sie die Schweizer Abzugsgrenzen nicht in die italienische Erklärung." },
+ { name: "Ausfuellen und einreichen", text: "Im Formular 730 verwenden Sie den Abschnitt C und die Zeile G4; im Formular Redditi Persone fisiche die Abschnitte RC, CE und, falls nötig, RW. 2026 war das Formular 730 bis 30. September einzureichen, das Formular Redditi bis 2. November." }
  ]
  },
  fr: {
@@ -196,8 +196,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Verifier le regime fiscal", text: "Nouvel accord 2026 avec franchise 10 000 EUR ou ancien accord. Utilisez le Modello Redditi PF." },
  { name: "Rassembler les documents", text: "Lohnausweis, CU, attestation LPP, justificatifs de frais medicaux et de transports." },
- { name: "Calculer les deductions", text: "Transport (max 3 200 EUR), cotisations LPP, pilier 3a, assurance maladie, enfants." },
- { name: "Remplir et envoyer", text: "Section RC pour les revenus, section CE pour le credit d'impot, section RW pour le compte suisse. Delai 730 : 30/06, Redditi PF : 30/09." }
+ { name: "Calculer les deductions", text: "Vérifiez dans les instructions du formulaire italien quelles cotisations et dépenses sont déductibles. Ne reportez pas les limites de déduction suisses dans la déclaration italienne." },
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, utilisez le cadre C et la ligne G4 ; dans le formulaire Redditi Persone fisiche, les cadres RC, CE et, si nécessaire, RW. En 2026, le 730 était à envoyer jusqu'au 30 septembre, le formulaire Redditi jusqu'au 2 novembre." }
  ]
  }
  },

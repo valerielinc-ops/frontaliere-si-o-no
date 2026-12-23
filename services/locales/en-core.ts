@@ -3481,7 +3481,7 @@ Rules:
  'seo.schools.description': 'Guide to schools in Canton Ticino for cross-border families: nursery, kindergarten, primary, middle and high school, with costs, hours and border proximity.',
  'seo.places.description': 'What to visit in Canton Ticino: mountains, lakes, cities, culture, family activities and shopping, with tips for cross-border workers living nearby.',
  'seo.municipalities.description': 'The {borderMunicipalityCount} Italian municipalities on the official list, wholly or partly within 20 km of the Swiss border: map with distances and IRPEF surtax.',
- 'seo.calendar.description': 'Cross-border workers\' 2026 tax deadlines: withholding tax, IRPEF, Form 730 and Redditi, AVS. With a countdown, required documents and late-filing penalties.',
+ 'seo.calendar.description': 'Cross-border workers\' tax deadlines for 2026 and 2027: tax at source, IRPEF, Form 730 and Redditi, AVS. With required documents and late penalties.',
  'seo.morning.description': 'Morning dashboard for cross-border workers: live weather between Lugano and Como, traffic at the border crossings and an always-updated CHF-EUR exchange rate.',
  'seo.ristorni.description': 'How the ristorni for cross-border workers work: 40% of the tax paid by the cantons to Italy, through tax year 2033, with an estimate on your salary.',
  'seo.trafficHistory.description': 'Waits at the border crossings between Switzerland and Italy by day of the week and Swiss time: averages of the readings, to choose when to leave.',

@@ -74,7 +74,7 @@ const translations: Record<string, string> = {
  'pension.methodology.description': 'Calcolo basato sui parametri ufficiali AVS/AI (fonte: UFAS/BSV), tasso di conversione LPP minimo del 6.8% (fonte: LPP Art. 14), e contributi INPS secondo le tabelle vigenti. Le proiezioni utilizzano rendimenti storici dei fondi pensione svizzeri (fonte: Swisscanto, indice LPP 2024).',
  
  // Common
- 'calendar.title': 'Calendario Scadenze Fiscali {year}',
+ 'calendar.title': 'Calendario Scadenze Fiscali 2026 e 2027',
  'calendar.subtitle': 'Date chiave per frontalieri: 730, Redditi, IRPEF, imposta alla fonte e cassa malati',
  'calendar.tabFiscal': 'Scadenze Fiscali',
  'calendar.tabHolidays': 'Festività Ticino',

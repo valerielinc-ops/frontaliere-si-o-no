@@ -1540,19 +1540,19 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  calendar: {
- title: 'Scadenze Fiscali Frontalieri 2026 | Tasse Canton Ticino',
- description: 'Scadenze fiscali frontalieri 2026: tasse canton Ticino, imposta alla fonte, IRPEF, 730, Modello Redditi, AVS. Countdown, documenti necessari e sanzioni.',
- keywords: 'scadenze fiscali frontalieri 2026, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
- ogTitle: 'Scadenze Tasse Frontalieri 2026 | Canton Ticino e Italia',
- ogDescription: '📅 Scadenze tasse frontaliero canton Ticino 2026: IRPEF, 730, imposta alla fonte, AVS. Countdown e documenti necessari!',
+ title: 'Scadenze Fiscali Frontalieri 2026 e 2027 | Canton Ticino',
+ description: 'Scadenze fiscali frontalieri 2026 e 2027: tasse canton Ticino, imposta alla fonte, IRPEF, 730, Modello Redditi, AVS. Date, documenti e sanzioni.',
+ keywords: 'scadenze fiscali frontalieri 2026, scadenze fiscali frontalieri 2027, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
+ ogTitle: 'Scadenze Tasse Frontalieri 2026 e 2027 | Ticino e Italia',
+ ogDescription: '📅 Scadenze tasse frontaliero canton Ticino 2026 e 2027: IRPEF, 730, imposta alla fonte, AVS. Date e documenti necessari.',
  canonicalPath: '/tasse-e-pensione/scadenze-fiscali/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Calendario Scadenze Fiscali 2026 per Frontalieri CH-IT",
+ "headline": "Calendario Scadenze Fiscali 2026 e 2027 per Frontalieri CH-IT",
  "url": `${BASE_URL}/tasse-e-pensione/scadenze-fiscali/`,
- "description": "Tutte le scadenze fiscali 2026 per frontalieri: IRPEF, 730, imposta alla fonte, AVS con countdown e documenti necessari",
+ "description": "Scadenze fiscali 2026 e 2027 per frontalieri: IRPEF, 730, imposta alla fonte e AVS, con i documenti necessari",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
@@ -3923,7 +3923,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo dichiarare il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, tutti i redditi esteri vanno dichiarati nel quadro RW e nel quadro RC/RL della dichiarazione."
+ "text": "Un nuovo frontaliere sì. Nel modello 730 indica lo stipendio svizzero per intero nel quadro C con il codice 4 e il credito per l'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi Persone fisiche usa invece i quadri RC e CE. Un vecchio frontaliere non dichiara in Italia lo stipendio tassato solo in Svizzera, ma deve dichiarare gli altri redditi."
  }
  },
  {

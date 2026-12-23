@@ -1316,15 +1316,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo dichiarare il reddito svizzero in Italia?": {
  en: {
  q: "Do I have to declare Swiss income in Italy?",
- a: "Yes, all foreign income must be declared in Section RW and in Section RC/RL of the tax return."
+ a: "A new cross-border worker does. In the 730 form you enter the Swiss salary in full in section C with code 4, and the credit for Swiss tax in section G, line G4. In the Redditi Persone fisiche form you use sections RC and CE instead. An old cross-border worker does not declare in Italy a salary that is taxed only in Switzerland, but must declare any other income."
  },
  de: {
  q: "Muss ich Schweizer Einkommen in Italien deklarieren?",
- a: "Ja, alle ausländischen Einkünfte müssen im Abschnitt RW und im Abschnitt RC/RL der Steuererklärung deklariert werden."
+ a: "Neue Grenzgänger ja. Im Formular 730 tragen sie den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi Persone fisiche verwenden sie stattdessen die Abschnitte RC und CE. Alte Grenzgänger deklarieren einen nur in der Schweiz besteuerten Lohn nicht in Italien, andere Einkünfte aber schon."
  },
  fr: {
  q: "Dois-je déclarer le revenu suisse en Italie ?",
- a: "Oui, tous les revenus étrangers doivent être déclarés dans la section RW et dans la section RC/RL de la déclaration fiscale."
+ a: "Un nouveau frontalier, oui. Dans le formulaire 730, il inscrit le salaire suisse en entier dans le cadre C avec le code 4 et le crédit pour l'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi Persone fisiche, il utilise les cadres RC et CE. Un ancien frontalier ne déclare pas en Italie un salaire imposé uniquement en Suisse, mais il doit déclarer ses autres revenus."
  }
  },
 
