@@ -10,7 +10,7 @@ describe('Fox Town page: hours first, as published by Fox Town', () => {
     const entry = SECTION_EDITORIAL[PATH];
     for (const locale of ['it', 'en', 'de', 'fr'] as const) {
       const blocks = entry[locale];
-      expect(blocks[0], locale).toMatch(/2026-2027/);
+      expect(blocks[0], locale).toMatch(/Fox Town.*2027/);
       expect(blocks[1], locale).toMatch(/11[:h]00.*19[:h]00/);
       expect(blocks[1], locale).toMatch(/24.*31/);
       expect(blocks[2], locale).toContain('https://www.foxtown.com/it/orari-di-apertura');
