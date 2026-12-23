@@ -9,7 +9,11 @@ import { ADS_CONSENT_STORAGE_KEY, ADS_CONSENT_CHANGE_EVENT } from '@/services/ad
 
 const eventSpy = vi.hoisted(() => vi.fn());
 const wasAutologin = vi.hoisted(() => vi.fn(() => false));
-vi.mock('@/services/newsletterAutologinSignal', () => ({ wasNewsletterAutologinAttempted: wasAutologin }));
+const autologinSettled = vi.hoisted(() => new Set<() => void>());
+vi.mock('@/services/newsletterAutologinSignal', () => ({
+ wasNewsletterAutologinAttempted: wasAutologin,
+ subscribeNewsletterAutologin: (cb: () => void) => { autologinSettled.add(cb); return () => { autologinSettled.delete(cb); }; },
+}));
 vi.mock('@/services/adAnalytics', () => ({ isLikelyBot: () => false, trackAdEvent: eventSpy }));
 let observers: Array<{ cb: IntersectionObserverCallback; options?: IntersectionObserverInit; targets: Element[]; disconnected: boolean }>;
 let position = 100;
@@ -46,6 +50,18 @@ function exit() {
 async function mount() { const { default: Banner } = await import('@/components/shared/AdSenseBanner'); return { Banner, ...render(<Banner adSlot={AD_SLOTS.JOBLIST_INFEED_MOBILE.slot} placement="joblist-infeed-main-4" />) }; }
 
 describe('SPA lifecycle and layout owner', () => {
+ it('holds the slot while an email link is in the URL, then starts it once the link is cleaned', async () => {
+  wasAutologin.mockReturnValue(true);
+  window.history.replaceState(null, '', '/cerca-lavoro-ticino/?ac=synthetic-code&ne=candidate%40example.test');
+  await mount();
+  await act(async () => { near(); vi.advanceTimersByTime(10_000); });
+  expect(adScript()).toBeNull();
+  window.history.replaceState(null, '', '/cerca-lavoro-ticino/');
+  await act(async () => { autologinSettled.forEach((cb) => cb()); });
+  await act(async () => { near(); });
+  expect(adScript()).not.toBeNull();
+ });
+
  it('denies residual signed URLs through retries, then restores once on a clean SPA route', async () => {
   wasAutologin.mockReturnValue(true);
   window.history.replaceState(null, '', '/?ac=synthetic-code&ne=candidate%40example.test&utm_source=email');

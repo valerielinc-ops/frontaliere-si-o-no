@@ -1,17 +1,14 @@
 import { SECTION_TREE_FANOUT_SECTIONS } from './ticino-tree-bucket.js';
 import {
   parseSectionTreeLayoutRegistry,
+  SECTION_TREE_LAYOUT_CACHE_TTL_MS,
+  SECTION_TREE_LAYOUT_EDGE_TTL_SECONDS,
   SECTION_TREE_LAYOUT_REGISTRY_KEY,
 } from './section-tree-layout-schema.js';
 
-export { SECTION_TREE_LAYOUT_REGISTRY_KEY };
-export const SECTION_TREE_LAYOUT_CACHE_TTL_MS = 5 * 60 * 1000;
+export { SECTION_TREE_LAYOUT_CACHE_TTL_MS, SECTION_TREE_LAYOUT_REGISTRY_KEY };
 const SECTION_TREE_LAYOUT_RETRY_MS = 30 * 1000;
 const SECTION_TREE_LAYOUT_MAX_BYTES = 64 * 1024;
-// Cloudflare edge cache for the registry subrequest. The registry changes when a
-// publisher run promotes a section (days apart), so a minute at the edge is
-// invisible next to the 5 minute isolate TTL above.
-const SECTION_TREE_LAYOUT_EDGE_TTL_SECONDS = 60;
 // A background refresh that has not settled after this long is presumed lost
 // (its request was cancelled) and may be started again. Above the 3 s timeout.
 const SECTION_TREE_LAYOUT_REFRESH_GUARD_MS = 5 * 1000;
@@ -24,6 +21,7 @@ export function createSectionTreeLayoutReader({
   retryMs = SECTION_TREE_LAYOUT_RETRY_MS,
 } = {}) {
   if (typeof url !== 'string' || !url) throw new Error('section tree layout registry URL is required');
+  const staticSections = new Set(SECTION_TREE_FANOUT_SECTIONS);
   let lastGood = null;
   let cachedSections = null;
   let cacheUntil = 0;
@@ -123,6 +121,12 @@ export function createSectionTreeLayoutReader({
     })();
   }
 
+  // The sections this isolate already knows, with no request: an ordering hint
+  // for the callers, never a proof that a section is not promoted.
+  function knownSections() {
+    return lastGood ?? staticSections;
+  }
+
   function reset() {
     lastGood = null;
     cachedSections = null;
@@ -131,5 +135,5 @@ export function createSectionTreeLayoutReader({
     publishedRefreshSequence = refreshSequence;
   }
 
-  return { sections, reset };
+  return { sections, knownSections, reset };
 }

@@ -87,8 +87,8 @@ export async function inspectLinkedInMember(token, { clientId, clientSecret, mem
   const data = await response.json();
   const scope = typeof data.scope === 'string' ? data.scope.split(/[ ,]+/).filter(Boolean) : data.scope;
   const scopeSet = new Set(Array.isArray(scope) ? scope : []);
-  const verifiedMemberScopes = scope?.length === 2
-    && scopeSet.has('openid') && scopeSet.has('w_member_social');
+  const verifiedMemberScopes = scope?.length === 3
+    && ['openid', 'profile', 'w_member_social'].every((value) => scopeSet.has(value));
   const legacySocialScopes = scope?.length === 1 && scopeSet.has('w_member_social');
   const expiry = new Date(Number(data.expires_at) * 1_000);
   if (data.active !== true || data.client_id !== clientId

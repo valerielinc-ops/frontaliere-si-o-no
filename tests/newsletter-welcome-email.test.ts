@@ -225,6 +225,26 @@ describe('sendNewsletterWelcomeEmail', () => {
     expect(call.payload.headers['List-Unsubscribe']).toContain('disiscrivi-newsletter');
   });
 
+  it.each([[true, true], [false, false]])('signs the job links when autologin_enabled is %s', async (enabled, signed) => {
+    const { sendNewsletterWelcomeEmail } = await import('../functions/src/newsletterWelcomeEmail.js');
+    const db = createFakeDb({
+      newsletter_subscribers: {
+        'jobseeker@example.com': recentDoc({ source_route_family: 'job_detail', autologin_enabled: enabled }),
+      },
+    });
+
+    await sendNewsletterWelcomeEmail({ email: 'jobseeker@example.com', locale: 'it', db, trigger: 'confirm' });
+
+    const html = String((sendEmailCascadeMock.mock.calls[0][0][0] as any).payload.html);
+    const jobLinks = [...html.matchAll(/href="(https:\/\/frontaliereticino\.ch\/cerca-lavoro-[^"]+)"/g)]
+      .map((m) => new URL(m[1].replace(/&amp;/g, '&')));
+    expect(jobLinks.length).toBeGreaterThan(0);
+    for (const url of jobLinks) {
+      expect(url.searchParams.has('ac')).toBe(signed);
+      expect(url.searchParams.has('ne')).toBe(signed);
+    }
+  });
+
   it('derives jobs-first drip segment when acquisition signals point to jobs', async () => {
     const { sendNewsletterWelcomeEmail } = await import('../functions/src/newsletterWelcomeEmail.js');
     const db = createFakeDb({

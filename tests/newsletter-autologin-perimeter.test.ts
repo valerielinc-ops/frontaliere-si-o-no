@@ -57,6 +57,13 @@ import {
   makeAllAlertsUnsubscribeUrl,
 } from '../scripts/lib/job-alert-unsub-urls.mjs';
 import { SLUG_TABLES } from '../services/routeSlugs.data';
+import {
+  AGGREGATE_KEY,
+  ALL_CANTON_CODES,
+  resolveCantonSection,
+  SECTION_LEGACY_TI,
+} from '../build-plugins/shared/cantonSection';
+import { isJobBoardSectionPathname } from '../scripts/lib/jobBoardSections.mjs';
 
 const SECRET = 'test-newsletter-secret-key-2026';
 const EMAIL = 'user@example.com';
@@ -84,8 +91,13 @@ describe('fail-closed: a destination the allowlist has never seen', () => {
     `${BASE}/`,
     `${BASE}/en/`,
     `${BASE}/blog/come-funziona-il-frontalierato/`,
-    `${BASE}/cerca-lavoro-ticino/`,
     `${BASE}/ricerca-lavoro-infermiere-ticino/`,
+    `${BASE}/aziende/acme-sa/`,
+    // Lookalikes of a job-board section: unknown canton, wrong locale, nested.
+    `${BASE}/cerca-lavoro-inventato/`,
+    `${BASE}/en/cerca-lavoro-ticino/`,
+    `${BASE}/find-jobs-ticino/`,
+    `${BASE}/blog/cerca-lavoro-ticino/`,
     `${BASE}/calcola-stipendio/`,
   ];
 
@@ -127,6 +139,7 @@ describe('fail-closed: a destination the allowlist has never seen', () => {
     }
     expect(AUTOLOGIN_DESTINATIONS.map((d) => d.id).sort()).toEqual([
       'followed-companies',
+      'job-board',
       'newsletter-preferences',
       'spa-action',
     ]);
@@ -144,6 +157,7 @@ describe('an absolute URL to somebody else’s host never receives it', () => {
     'https://evil.example/?action=unsubscribe&email=x',
     'https://evil.example/preferenze-newsletter/?email=x',
     'https://evil.example/aziende-seguite/',
+    'https://evil.example/cerca-lavoro-ticino/infermiere/',
     // A host that merely ENDS with ours.
     'https://frontaliereticino.ch.evil.example/preferenze-newsletter/',
     // …and one that contains it as a subdomain label.
@@ -200,6 +214,31 @@ describe('inside the perimeter — built with the real builders, never by hand',
       expect(autologinDestination(url)?.id).toBe('followed-companies');
       expect(hasAc(wrap(url))).toBe(true);
     }
+  });
+
+  it('every job-board section the site serves, listing and job page, in all four locales', () => {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const prefix = locale === 'it' ? '' : `/${locale}`;
+      const sections = [
+        ...[...ALL_CANTON_CODES, AGGREGATE_KEY].map((code) => resolveCantonSection(locale, code)),
+        SECTION_LEGACY_TI[locale],
+      ];
+      for (const section of sections) {
+        for (const url of [`${BASE}${prefix}/${section}/`, `${BASE}${prefix}/${section}/infermiere-lugano/`]) {
+          expect(autologinDestination(url)?.id, url).toBe('job-board');
+          // The app keeps another person's session on the same population.
+          expect(isJobBoardSectionPathname(new URL(url).pathname), url).toBe(true);
+          expect(hasAc(wrap(url))).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('a recipient who turned autologin off gets neither code nor address on them', () => {
+    const out = wrap(`${BASE}/cerca-lavoro-ticino/`, { autologinCode: null });
+    expect(hasAc(out)).toBe(false);
+    expect(hasNe(out)).toBe(false);
+    expect(new URL(out).searchParams.get('utm_medium')).toBe('newsletter');
   });
 
   it('the one-click unsubscribe endpoint stays OUT — it is a Cloud Function, not the SPA', () => {
@@ -298,24 +337,19 @@ describe('URL shapes that arrive in a real message', () => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 describe('the call-site opt-out is an argument, not a switch', () => {
-  const JOB = `${BASE}/cerca-lavoro-ticino/infermiere-lugano-abc123`;
-  const REASON = 'job detail page — JobBoard.tsx renders the sign-in gate when hasAccess is false';
+  const OUTSIDE = `${BASE}/aziende/acme-sa/`;
+  const REASON = 'primary button of this email — the page it opens needs the reader signed in';
 
   it('a stated reason lets ONE call site through', () => {
-    // Job detail pages are the destination the path allowlist cannot recognise:
-    // their URL is `<locale>/<canton board section>/<slug>` and the 26x4 section
-    // table lives in data/canton-url-slugs.json, which functions/ cannot read.
-    // They genuinely need the session — components/community/JobBoard.tsx gates
-    // the detail view on `hasAccess` — so the sender that knows says so.
-    expect(hasAc(wrap(JOB))).toBe(false);
-    expect(hasAc(wrap(JOB, { sessionGated: REASON }))).toBe(true);
+    expect(hasAc(wrap(OUTSIDE))).toBe(false);
+    expect(hasAc(wrap(OUTSIDE, { sessionGated: REASON }))).toBe(true);
   });
 
   it('a boolean, an empty string or whitespace does NOT', () => {
     // `sessionGated: true` would be a switch someone flips; a reason is
     // something someone writes, and a reviewer reads.
     for (const bad of [true, 1, {}, [], '', '   ', null, undefined]) {
-      expect(hasAc(wrap(JOB, { sessionGated: bad as never }))).toBe(false);
+      expect(hasAc(wrap(OUTSIDE, { sessionGated: bad as never }))).toBe(false);
     }
   });
 
@@ -379,13 +413,15 @@ describe('a whole message body, rewritten', () => {
     const out = hrefsOf(wrapAuthenticatedHrefs(html, EMAIL, { secret: SECRET }));
     const carrying = out.filter((h) => /[?&]ac=/.test(h));
 
-    // Three of twelve, and each one identifies the reader: the SPA action link,
-    // the preference centre, the followed-companies page. Everything else — the
-    // job board, the job listing, the article, the home page, the asset, the
-    // external host, the mailto, both HMAC unsubscribe endpoints — is out.
-    expect(carrying).toHaveLength(3);
+    // Five of twelve: the SPA action link, the preference centre, the
+    // followed-companies page, the job listing page and the job ad. The article,
+    // the home page, the asset, the external host, the mailto and both HMAC
+    // unsubscribe endpoints are out.
+    expect(carrying).toHaveLength(5);
     expect(carrying.map((h) => autologinDestination(h)!.id).sort()).toEqual([
       'followed-companies',
+      'job-board',
+      'job-board',
       'newsletter-preferences',
       'spa-action',
     ]);
@@ -428,7 +464,7 @@ describe('a whole message body, rewritten', () => {
 describe('the senders agree with the perimeter', () => {
   const read = (rel: string) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
 
-  it('send-job-alerts wraps the job board WITHOUT a credential and the cards WITH one', () => {
+  it('send-job-alerts routes every link through the shared perimeter', () => {
     // A grep, deliberately: the alternative is importing send-job-alerts.mjs,
     // which does top-level fs.readFileSync of data/jobs.json and a Firebase
     // lazy-init — the reason services/companyAlertEmail.mjs refuses to import it
@@ -443,7 +479,7 @@ describe('the senders agree with the perimeter', () => {
     expect(src).not.toMatch(/\bwrapUrl\(/);
   });
 
-  it('send-company-alerts hands the template two decorators, only one of them credentialed', () => {
+  it('send-company-alerts hands the template two decorators, only the card one declaring a reason', () => {
     const src = read('scripts/send-company-alerts.mjs');
     expect(src).toMatch(/const wrapJobUrl = \(raw\) =>/);
     expect(src).toMatch(/sessionGated:/);

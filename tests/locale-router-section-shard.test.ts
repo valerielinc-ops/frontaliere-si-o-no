@@ -24,14 +24,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, {
-  CORPUS_PAGES_OWNER,
+  resetExpiredJobEdgeManifestMemoForTests,
+  resetJobRecoveryMemosForTests,
   resetSectionTreeLayoutCacheForTests,
   SECTION_ROUTES,
   SECTION_TREE_FANOUT_SECTIONS,
 } from '../infra/cloudflare-worker/locale-router.js';
-import { useShardMirrorOff } from './helpers/shardMirrorOff';
-
-useShardMirrorOff();
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral Worker helper has no separate declarations.
 import {
@@ -39,6 +37,9 @@ import {
   sectionTreeBucket,
   ticinoTreeBucket,
 } from '../infra/cloudflare-worker/ticino-tree-bucket.js';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error — executable CI helpers have no separate declarations.
+import { runSectionTreeLayoutPreflight } from '../scripts/ci/section-tree-layout-preflight.mjs';
 
 const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
@@ -118,6 +119,8 @@ function aliasCacheKeys(): string[] {
 
 beforeEach(() => {
   resetSectionTreeLayoutCacheForTests();
+  resetJobRecoveryMemosForTests();
+  resetExpiredJobEdgeManifestMemoForTests();
   lastUpstreamHost = null;
   lastUpstreamPath = null;
   upstreamPathHistory = [];
@@ -286,7 +289,7 @@ describe('locale-router Ticino-section shard routing', () => {
     ]);
   });
 
-  it.each(['GET', 'HEAD'])('keeps the flat path when the registry is unavailable (%s)', async (method) => {
+  it.each(['GET', 'HEAD'])('serves the flat Lucerna page after a _tree miss when the registry is unavailable (%s)', async (method) => {
     const slug = 'frische-stelle-lucerna';
     const sourcePath = `/fr/trouver-emploi-lucerne/${slug}/`;
     const hashPath = `/fr/trouver-emploi-lucerne/_tree/${sectionTreeBucket(slug)}/${slug}/`;
@@ -310,7 +313,10 @@ describe('locale-router Ticino-section shard routing', () => {
     expect(cacheMatchCount).toBe(0);
     expect(cacheAliasWriteCount).toBe(0);
     expect(jobCanonFetchCount).toBe(0);
+    // Lucerna in the Worker is an order hint: without a registry that confirms
+    // the promotion, its canonical path is still asked.
     expect(upstreamPathHistory.filter((path) => path === sourcePath || path === hashPath)).toEqual([
+      hashPath,
       sourcePath,
     ]);
     if (method === 'GET') expect(await response.text()).toBe('flat page');
@@ -378,9 +384,9 @@ describe('locale-router Ticino-section shard routing', () => {
   });
 
   it.each(['GET', 'HEAD'])('does not negative-cache an intermediate miss when the registry falls back to its static floor (%s)', async (method) => {
-    const slug = 'lucerna-migration-job';
-    const sourcePath = `/fr/trouver-emploi-lucerne/${slug}/`;
-    const hashPath = `/fr/trouver-emploi-lucerne/_tree/${sectionTreeBucket(slug)}/${slug}/`;
+    const slug = 'grisons-migration-job';
+    const sourcePath = `/fr/trouver-emploi-grisons/${slug}/`;
+    const hashPath = `/fr/trouver-emploi-grisons/_tree/${sectionTreeBucket(slug)}/${slug}/`;
     sectionTreeLayoutResponse = () => new Response('temporarily unavailable', { status: 503 });
     upstreamHandler = (url) => {
       if (url.pathname === sourcePath) return new Response('flat miss', { status: 404 });
@@ -468,17 +474,19 @@ describe('locale-router Zurigo-section shard routing', () => {
     );
   });
 
-  it('retains the canonical Zurich fallback if the registry is unavailable', async () => {
+  it('drops the canonical Zurich path of a job detail without reading the registry', async () => {
+    // Zurich is in the static floor: the registry has nothing to add, so not
+    // even its outage brings the legacy probe back.
     sectionTreeLayoutResponse = () => new Response('unavailable', { status: 503 });
     const slug = 'irgendein-job';
-    const hashed = `/de/jobs-in-zurich/_tree/${sectionTreeBucket(slug)}/${slug}/`;
-    upstreamHandler = (url) => url.pathname === hashed
-      ? new Response(null, { status: 404 })
-      : new Response('<html>canonical</html>', { status: 200 });
+    upstreamHandler = () => new Response(null, { status: 404 });
 
     const response = await worker.fetch(new Request(`${APEX}/de/jobs-in-zurich/${slug}/`), {}, ctx);
-    expect(response.status).toBe(200);
-    expect(upstreamPathHistory).toEqual([hashed, `/de/jobs-in-zurich/${slug}/`]);
+    expect(response.status).toBe(404);
+    expect(upstreamPathHistory.filter((path) => path.includes(slug))).toEqual([
+      `/de/jobs-in-zurich/_tree/${sectionTreeBucket(slug)}/${slug}/`,
+    ]);
+    expect(sectionTreeLayoutFetches).toBe(0);
   });
 
   it('routes /fr/trouver-emploi-zurich to origin-zurigo-fr', async () => {
@@ -553,36 +561,139 @@ describe('locale-router Berna-section shard routing', () => {
     expect(upstreamPathHistory).toEqual([]);
   });
 
-  it('serves a newly fanned tree through a stale isolate registry after the canonical path misses', async () => {
-    const route = SECTION_ROUTES.find((entry: { section: string; locale: string }) => entry.section === 'lucerna' && entry.locale === 'de');
-    expect(route).toBeDefined();
-    let registered = false;
-    sectionTreeLayoutResponse = () => new Response(JSON.stringify({
-      version: 1,
-      sections: registered
-        ? { lucerna: { layout: 'hash-v1', since: '2026-11-12T00:00:00.000Z', reason: { locale: 'de', pct: 44.2 } } }
-        : {},
-    }), { status: 200, headers: { 'content-type': 'application/json' } });
-    upstreamHandler = (url) => new Response('<html>canonical</html>', { status: 200 });
+  describe('a section outside the static floor (Grisons)', () => {
+    const prefix = '/de/jobs-in-graubunden';
+    const canonical = (slug: string) => `${prefix}/${slug}/`;
+    const hashed = (slug: string) => `${prefix}/_tree/${sectionTreeBucket(slug)}/${slug}/`;
+    const asked = () => upstreamPathHistory.filter((path) => path.startsWith(prefix));
+    const send = (slug: string) => worker.fetch(new Request(`${APEX}${canonical(slug)}`), {}, ctx);
+    const promote = () => {
+      sectionTreeLayoutResponse = () => Response.json({
+        version: 1,
+        sections: { grigioni: { layout: 'hash-v1', since: '2026-11-12T00:00:00.000Z', reason: { locale: 'de', pct: 44.2 } } },
+      });
+    };
 
-    const root = await worker.fetch(new Request(`${APEX}${route.prefix}/`), {}, ctx);
-    expect(root.status).toBe(200);
-    expect(sectionTreeLayoutFetches).toBe(1);
+    it('never reads the registry for a page answered at its canonical path', async () => {
+      for (const slug of ['job-a', 'job-b']) expect((await send(slug)).status).toBe(200);
+      expect(asked()).toEqual([canonical('job-a'), canonical('job-b')]);
+      expect(sectionTreeLayoutFetches).toBe(0);
+    });
 
-    registered = true;
-    upstreamPathHistory = [];
-    upstreamHandler = (url) => url.pathname.includes('/_tree/')
-      ? new Response('<html>hash-v1</html>', { status: 200 })
-      : new Response(null, { status: 404 });
-    const page = await worker.fetch(new Request(`${APEX}${route.prefix}/after-registry-write/`), {}, ctx);
+    it('does not ask _tree after a 404 while the section is not promoted', async () => {
+      upstreamHandler = () => new Response(null, { status: 404 });
+      expect((await send('gone-a')).status).toBe(404);
+      expect((await send('gone-b')).status).toBe(404);
+      expect(asked()).toEqual([canonical('gone-a'), canonical('gone-b')]);
+      // One read serves every 404 of the isolate for the registry TTL.
+      expect(sectionTreeLayoutFetches).toBe(1);
+    });
 
-    expect(page.status).toBe(200);
-    expect(await page.text()).toContain('hash-v1');
-    expect(upstreamPathHistory).toEqual([
-      route.prefix + '/after-registry-write/',
-      route.prefix + `/_tree/${sectionTreeBucket('after-registry-write')}/after-registry-write/`,
-    ]);
-    expect(sectionTreeLayoutFetches).toBe(1);
+    it('serves the tree of a promoted section, then asks it first', async () => {
+      promote();
+      upstreamHandler = (url) => new Response(url.pathname.includes('/_tree/') ? 'tree' : null, {
+        status: url.pathname.includes('/_tree/') ? 200 : 404,
+      });
+      expect(await (await send('job-a')).text()).toBe('tree');
+      expect(await (await send('job-b')).text()).toBe('tree');
+      expect(asked()).toEqual([canonical('job-a'), hashed('job-a'), hashed('job-b')]);
+      expect(sectionTreeLayoutFetches).toBe(1);
+    });
+
+    it('sees a promotion as soon as its copy of the registry is five minutes old', async () => {
+      const realNow = Date.now;
+      const start = realNow();
+      try {
+        Date.now = () => start;
+        upstreamHandler = () => new Response(null, { status: 404 });
+        expect((await send('job-a')).status).toBe(404);
+        promote();
+        upstreamHandler = (url) => new Response(url.pathname.includes('/_tree/') ? 'tree' : null, {
+          status: url.pathname.includes('/_tree/') ? 200 : 404,
+        });
+        // The copy is read again inside the request, not served stale while a
+        // background refresh runs: this page is found at the first attempt.
+        Date.now = () => start + 5 * 60_000;
+        upstreamPathHistory = [];
+        expect(await (await send('job-b')).text()).toBe('tree');
+        expect(asked()).toEqual([canonical('job-b'), hashed('job-b')]);
+        expect(sectionTreeLayoutFetches).toBe(2);
+      } finally {
+        Date.now = realNow;
+      }
+    });
+
+    // The page moves to `_tree` only when the preflight lets the publishers go.
+    // The isolate is the unluckiest one: it read the registry through an edge
+    // copy a minute old, taken just before the registration.
+    it.each([
+      ['registers the section', false],
+      ['is a rerun after the registration', true],
+      ['has a source without metrics', null],
+    ])('no isolate hides a page of a section promoted by a preflight that %s', async (_label, registered) => {
+      vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+      try {
+        const since = Date.parse('2026-12-23T08:00:00.000Z');
+        const sourceRunId = '4321';
+        const sourceSha = 'a'.repeat(40);
+        const promoted = {
+          version: 1,
+          sections: { grigioni: { layout: 'hash-v1', since: new Date(since).toISOString(), reason: { locale: 'de', pct: 44 } } },
+        };
+        vi.setSystemTime(since + 60_000);
+        upstreamHandler = () => new Response(null, { status: 404 });
+        expect((await send('unknown')).status).toBe(404);
+        expect(sectionTreeLayoutFetches).toBe(1);
+        sectionTreeLayoutResponse = () => Response.json(promoted);
+
+        vi.setSystemTime(since);
+        let ready = false;
+        const preflight = runSectionTreeLayoutPreflight({
+          metricsByLocale: registered === null ? null : Object.fromEntries(['it', 'en', 'de', 'fr'].map((locale) => [locale, {
+            version: 1, locale, sourceRunId, sourceRunAttempt: 1, sourceSha, treeLimitBytes: 1000,
+            sections: { grigioni: { bytes: 440, pct: 44 } },
+          }])),
+          sourceRunId,
+          sourceSha,
+          treeLimitBytes: 1000,
+          threshold: 40,
+          slugs: Object.fromEntries(['grigioni', ...SECTION_TREE_FANOUT_SECTIONS]
+            .filter((name) => registered === null || name === 'grigioni')
+            .map((name) => [name, { it: name, en: name, de: name, fr: name }])),
+          readRegistry: async () => (registered === false ? { version: 1, sections: {} } : promoted),
+          register: async () => ({ added: true, registry: promoted }),
+          probeWorker: async () => {},
+          stderr: () => {},
+        }).then(() => { ready = true; });
+        while (!ready) await vi.advanceTimersToNextTimerAsync();
+        await preflight;
+
+        upstreamHandler = (url) => new Response(url.pathname.includes('/_tree/') ? 'tree' : null, {
+          status: url.pathname.includes('/_tree/') ? 200 : 404,
+        });
+        const response = await send('job-new');
+        expect(response.status).toBe(200);
+        expect(await response.text()).toBe('tree');
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it.each([404, 503])('asks _tree when the registry cannot say (HTTP %i)', async (status) => {
+      sectionTreeLayoutResponse = () => new Response('no', { status });
+      upstreamHandler = (url) => new Response(url.pathname.includes('/_tree/') ? 'tree' : null, {
+        status: url.pathname.includes('/_tree/') ? 200 : 404,
+      });
+      expect(await (await send('job-a')).text()).toBe('tree');
+      expect(asked()).toEqual([canonical('job-a'), hashed('job-a')]);
+    });
+  });
+
+  it('asks the Lucerna tree first without reading the registry', async () => {
+    const response = await worker.fetch(new Request(`${APEX}/de/jobs-in-luzern/sample-job/`), {}, ctx);
+    expect(response.status).toBe(200);
+    expect(upstreamPathHistory).toEqual([`/de/jobs-in-luzern/_tree/${sectionTreeBucket('sample-job')}/sample-job/`]);
+    expect(sectionTreeLayoutFetches).toBe(0);
   });
 
   it('rewrites a registry-fanned physical redirect back to its public URL', async () => {
@@ -610,8 +721,8 @@ describe('locale-router Berna-section shard routing', () => {
 // name above. Iterated straight from the real table (named-exported solely
 // for this) instead of a hand-copied list, so a future section addition
 // can't silently go untested.
-// The two editorial sections have no origin host any more: they are rendered
-// from the corpus project pages and are covered by the article-shard block.
+// The two editorial sections have no origin host: they are rendered from their
+// R2 mirror and covered by tests/locale-router-shard-mirror.test.ts.
 const EDITORIAL_SECTION_NAMES = ['articolifrontaliere', 'articolisvizzera'];
 const REMAINING_SECTION_ROUTES = SECTION_ROUTES.filter(
   (r: { section: string }) => !['ticino', 'svizzera', 'zurigo', ...EDITORIAL_SECTION_NAMES].includes(r.section),
@@ -621,31 +732,6 @@ describe('locale-router remaining-section shard routing (all cantons + article h
   it.each(REMAINING_SECTION_ROUTES)('routes $locale $prefix to origin-$section-$locale', async ({ section, prefix, locale }: { section: string; prefix: string; locale: string }) => {
     await worker.fetch(new Request(`${APEX}${prefix}/some-page/`), {}, ctx);
     expect(lastUpstreamHost).toBe(`origin-${section}-${locale}.frontaliereticino.ch`);
-  });
-});
-
-const ARTICLE_SECTION_ROUTES = SECTION_ROUTES.filter(
-  (route: { section: string }) => ['articolifrontaliere', 'articolisvizzera'].includes(route.section),
-);
-
-describe.each(ARTICLE_SECTION_ROUTES)('article shard $prefix', ({ prefix, section, locale }: { prefix: string; section: string; locale: string }) => {
-  it('is rendered from the corpus project pages, never from an origin-* host', async () => {
-    await worker.fetch(new Request(`${APEX}${prefix}/some-page/`), {}, ctx);
-    expect(lastUpstreamHost).toBe(`${CORPUS_PAGES_OWNER}.github.io`);
-    expect(lastUpstreamPath).toBe(`/frontaliere-${section}-${locale}${prefix}/some-page/`);
-  });
-
-  it.each(['GET', 'HEAD'])('caches a missing article for at most one minute (%s)', async (method) => {
-    upstreamHandler = () => new Response(null, { status: 404 });
-    const response = await worker.fetch(new Request(`${APEX}${prefix}/pending-article/`, { method }), {}, ctx);
-
-    expect(response.status).toBe(404);
-    expect(response.headers.get('Cache-Control')).toBe('public, max-age=60, s-maxage=60');
-    const originRequest = vi.mocked(fetch).mock.calls.find(([input]) =>
-      input instanceof Request && input.url.includes('/pending-article/'));
-    // The corpus project pages are read uncached at the edge (cache: no-store),
-    // so the one-minute negative lifetime above is what the apex stamps.
-    expect(originRequest?.[1]).toMatchObject({ cache: 'no-store' });
   });
 });
 

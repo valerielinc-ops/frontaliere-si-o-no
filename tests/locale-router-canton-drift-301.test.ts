@@ -640,9 +640,9 @@ describe('locale-router canton-drift 301', () => {
         });
       }
       if (url.pathname === '/cdn-build-id.txt') return new Response('1001');
-      return new Response(url.pathname === canonical ? 'canonical' : 'origin-404', {
-        status: url.pathname === canonical ? 200 : 404,
-      });
+      // As in the published Zurich shard, the page exists only below `_tree`.
+      const live = url.pathname.includes('/_tree/') && url.pathname.replace(/\/_tree\/[^/]+\//, '/') === canonical;
+      return new Response(live ? 'canonical' : 'origin-404', { status: live ? 200 : 404 });
     });
 
     for (const sourcePath of sourcePaths) {

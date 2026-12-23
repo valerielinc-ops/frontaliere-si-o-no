@@ -68,6 +68,9 @@ let inFlight = ((): boolean => {
 // traffic, without emitting telemetry for every anonymous page view.
 const attemptedAtLoad = inFlight;
 
+/** Credential and recipient params an email link leaves in the address bar. */
+export const NEWSLETTER_LINK_PARAMS = ['ac', 'at', 'ne', 'authToken', 'newsletter_email', 'newsletter_autologin', 'newsletter_source', 'subscriber_key'];
+
 type NewsletterAutologinAttempt = {
  key: string;
  promise: Promise<unknown>;
@@ -148,8 +151,23 @@ export function settleNewsletterAutologin(): void {
  subscribers.clear();
 }
 
+/** Drop the link params, only while the URL still is the claimed attempt's. */
+function removeClaimedLinkParams(key: string): void {
+ try {
+  const url = new URL(window.location.href);
+  if (newsletterAutologinAttemptKey(url.searchParams) !== key) return;
+  for (const param of NEWSLETTER_LINK_PARAMS) url.searchParams.delete(param);
+  window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+ } catch { /* replaceState unavailable */ }
+}
+
 // Safety backstop: never suppress sign-in affordances indefinitely if the
 // exchange hangs or the owning handler never settles.
 if (inFlight && typeof window !== 'undefined') {
- window.setTimeout(settleNewsletterAutologin, 8000);
+ window.setTimeout(() => {
+  // A hung exchange must not keep the address in the URL (ads stay held while
+  // it is there). Only once claimed: before that App has not read the params.
+  if (inFlight && activeAutologinAttempt) removeClaimedLinkParams(activeAutologinAttempt.key);
+  settleNewsletterAutologin();
+ }, 8000);
 }

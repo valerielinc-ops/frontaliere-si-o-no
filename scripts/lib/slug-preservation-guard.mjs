@@ -58,6 +58,7 @@
  *   - slugs on the decontamination denylist (data/prev-slug-restore-denylist.json)
  *     — those were removed on purpose (#4055/#4056) and restoring them would
  *     re-inject the exact poison the decontamination deleted;
+ *   - flat routes evicted past GUARD_LEGACY_HARD_CAP, each with a warning;
  *   - cap-evicted slugs with no current GSC evidence — those remain ordinary
  *     LRU history. A slug in `data/gsc-job-urls.json` or
  *     `data/gsc-orphan-job-slugs.json` outranks an unindexed history entry.
@@ -84,6 +85,28 @@ export const GUARD_PER_LOCALE_CAP = 20;
  *  collapsed the flat array the instant any per-locale capture fired). */
 export const GUARD_LEGACY_CAP = GUARD_PER_LOCALE_CAP * LOCALES.length;
 
+/**
+ * Hard ceiling of the flat `previousSlugs`. Past GUARD_LEGACY_CAP the list may
+ * still grow, because an entry no bucket holds is the only record of its route
+ * (#20768); this is where the growth ends. Up to here no flat-only route is
+ * evicted for space; beyond it the oldest leaves, with a `::warning`. Measured
+ * on 2026-12-23: 34,445 jobs, 2 above 80, longest list 81.
+ */
+export const GUARD_LEGACY_HARD_CAP = 200;
+
+/** Routes that left a list above GUARD_LEGACY_HARD_CAP in this process. */
+const _hardCapEvictions = [];
+
+/** @returns {{ jobId: string, file: string, slug: string }[]} */
+export function flatHardCapEvictions() {
+  return _hardCapEvictions.map((eviction) => ({ ...eviction }));
+}
+
+/** Test seam: forget the evictions of previous writes. */
+export function _resetFlatHardCapEvictions() {
+  _hardCapEvictions.length = 0;
+}
+
 /** Only slices under this directory are guarded — the same surface
  *  `scripts/scan-prev-slug-losses.mjs` monitors, so the guard and the
  *  tripwire can never disagree about what counts as a loss. */
@@ -97,7 +120,7 @@ function normalize(value) {
 }
 
 /** Same key shape as backfill-prev-slugs-from-loss-events.mjs's denylistKey. */
-function denylistKey(file, slug) {
+export function denylistKey(file, slug) {
   return `${file}\u0000${slug}`;
 }
 
@@ -314,14 +337,18 @@ export function reachableSlugs(job) {
   return out;
 }
 
+/** Slugs held by a bucket of a supported locale; a stray key serves no route. */
+function bucketedSlugs(job) {
+  return new Set(LOCALES.flatMap((locale) => priorBucket(job, locale)));
+}
+
 /**
  * Flat `previousSlugs` entries with no locale bucket. Each one is served under
  * all four locales (getPreviousSlugsForLocale), so it already covers every
  * localized route for that slug; bucketing it would narrow it to one.
  */
 function flatOnlySlugs(job) {
-  // Only a supported locale attributes a slug; a stray key serves no route.
-  const bucketed = new Set(LOCALES.flatMap((locale) => priorBucket(job, locale)));
+  const bucketed = bucketedSlugs(job);
   const flat = Array.isArray(job?.previousSlugs) ? job.previousSlugs.map(normalize) : [];
   return new Set(flat.filter((slug) => slug && !bucketed.has(slug)));
 }
@@ -372,9 +399,12 @@ function activeSlugRoutes(job) {
  *
  * @param {Set<string>} [protectedActiveRoutes] active routes that must survive this write
  * @param {string|null} [bucketLocale] locale of the history bucket; null for the flat legacy mirror
+ * @param {Set<string>|null} [bucketedSlugs] flat mirror only: slugs a locale bucket of the job also
+ *   holds. Any other flat entry is the only record of its route, so it is never the victim of a full
+ *   mirror: the mirror overflows its soft cap instead (issue #20768), up to GUARD_LEGACY_HARD_CAP.
  * @returns {{ next: string[], outcome: 'present'|'restored'|'cap-trim' }}
  */
-function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedActiveRoutes = new Set(), bucketLocale = null) {
+function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedActiveRoutes = new Set(), bucketLocale = null, bucketedSlugs = null) {
   const isGscIndexed = (value) => !gscEvidence.complete
     || gscEvidence.slugs.has(normalize(value).normalize('NFC'));
   const isProtectedActive = (value) => {
@@ -398,7 +428,8 @@ function bankPreservingHistory(slug, bucket, prior, cap, gscEvidence, protectedA
   // already moved into history, so later recaptures cannot evict it.
   if (prior.length >= cap) {
     if (!mustPreserve && !isGscIndexed(slug)) return { next: bucket, outcome: 'cap-trim' };
-    const victimIndex = bucket.findIndex((candidate) => !isGscIndexed(candidate) && !isProtectedActive(candidate));
+    const victimIndex = bucket.findIndex((candidate) => !isGscIndexed(candidate) && !isProtectedActive(candidate)
+      && (bucketedSlugs === null || bucketedSlugs.has(normalize(candidate))));
     if (victimIndex < 0) return { next: [slug, ...bucket], outcome: 'restored' };
     const next = bucket.slice();
     next.splice(victimIndex, 1);
@@ -437,6 +468,7 @@ function recapture(job, slug, locale, beforeJob, gscEvidence, protectedActiveRou
     if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
     const { next, outcome } = bankPreservingHistory(
       norm, job.previousSlugs, priorBucket(beforeJob, null), GUARD_LEGACY_CAP, gscEvidence, protectedActiveRoutes, null,
+      bucketedSlugs(job),
     );
     job.previousSlugs = next;
     if (outcome === 'cap-trim') {
@@ -475,9 +507,43 @@ function recapture(job, slug, locale, beforeJob, gscEvidence, protectedActiveRou
   if (!Array.isArray(job.previousSlugs)) job.previousSlugs = [];
   const mirrored = bankPreservingHistory(
     norm, job.previousSlugs, priorBucket(beforeJob, null), GUARD_LEGACY_CAP, gscEvidence, protectedActiveRoutes, null,
+    bucketedSlugs(job),
   );
   job.previousSlugs = mirrored.next;
   return 'restored';
+}
+
+/**
+ * Bring a flat list back to GUARD_LEGACY_HARD_CAP, oldest entry first. Entries a
+ * locale bucket also holds go before any other: their route stays served. The
+ * next to go are the only record of a route, so each one is reported. A route
+ * that was active before this write is never chosen.
+ */
+function enforceFlatHardCap(job, file, protectedActiveRoutes = new Set()) {
+  if (!Array.isArray(job?.previousSlugs)) return;
+  let excess = job.previousSlugs.length - GUARD_LEGACY_HARD_CAP;
+  if (excess <= 0) return;
+  const bucketed = bucketedSlugs(job);
+  const drop = new Set();
+  for (const soleRecord of [false, true]) {
+    for (let i = 0; i < job.previousSlugs.length && excess > 0; i++) {
+      const slug = normalize(job.previousSlugs[i]);
+      if (drop.has(i) || bucketed.has(slug) === soleRecord) continue;
+      if (LOCALES.some((locale) => protectedActiveRoutes.has(slugRouteKey(locale, slug)))) continue;
+      drop.add(i);
+      excess--;
+      if (!soleRecord) continue;
+      const jobId = job.id || '<unkeyed>';
+      _hardCapEvictions.push({ jobId, file, slug });
+      recordSlugMutation({
+        jobId, locale: null, slug, action: 'cap-trim',
+        source: 'slug-preservation-guard/flat-hard-cap',
+        reason: `hard-cap=${GUARD_LEGACY_HARD_CAP}`,
+      });
+      console.warn(`::warning title=previousSlugs hard cap::${file} ${jobId}: evicted ${slug} (hard cap ${GUARD_LEGACY_HARD_CAP})`);
+    }
+  }
+  job.previousSlugs = job.previousSlugs.filter((_, index) => !drop.has(index));
 }
 
 /**
@@ -525,6 +591,7 @@ export function preserveSlugHistory(filePath, nextValue, opts = {}) {
   let capTrimmed = 0;
   const touched = new Set();
   const restoredSlugs = [];
+  const protectedRoutesByJob = new Map();
   let gscEvidence = null;
 
   for (const job of nextValue.jobs) {
@@ -549,6 +616,7 @@ export function preserveSlugHistory(filePath, nextValue, opts = {}) {
       if (route.locale !== null && !afterRoutes.has(routeKey) && servedFlatOnly.has(route.slug)
         && !denylist.has(denylistKey(base, route.slug))) protectedActiveRoutes.add(routeKey);
     }
+    protectedRoutesByJob.set(job, protectedActiveRoutes);
 
     for (const [routeKey, route] of beforeRoutes) {
       const { slug, locale } = route;
@@ -603,6 +671,8 @@ export function preserveSlugHistory(filePath, nextValue, opts = {}) {
       }
     }
   }
+
+  for (const job of nextValue.jobs) enforceFlatHardCap(job, base, protectedRoutesByJob.get(job));
 
   return { restored, capTrimmed, jobsTouched: touched.size, slugs: restoredSlugs };
 }
