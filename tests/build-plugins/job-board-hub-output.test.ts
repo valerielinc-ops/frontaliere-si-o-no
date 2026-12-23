@@ -328,6 +328,13 @@ describe('job-board emitted output', () => {
       expect(itemList.numberOfItems).toBe(itemList.itemListElement.length);
       expect(itemList.itemListElement).toHaveLength(0);
       expect(lastPage.querySelector('link[rel="next"]')).toBeNull();
+      // Whatever the order, a structured list names indexable pages only.
+      for (let page = 2; page <= 7; page++) {
+        const items = structured(htmlDoc(`${hub}${pageWord[locale]}-${page}/`)).find((entry) => entry['@type'] === 'ItemList').itemListElement;
+        for (const { url } of items) {
+          expect(htmlDoc(new URL(url).pathname).querySelector('meta[name="robots"]')?.getAttribute('content'), url).not.toContain('noindex');
+        }
+      }
       expect(fs.existsSync(path.join(root, 'dist', hub, `${pageWord[locale]}-8/index.html`))).toBe(false);
       expect(htmlDoc(hub).querySelector(`[data-explore-pagination] a[href$="/${pageWord[locale]}-7/"]`)).toBeTruthy();
       const detail = htmlDoc(`${hub}listing-only-0/`);

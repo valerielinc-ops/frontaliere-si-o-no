@@ -16,12 +16,13 @@ describe('compareNewestJobs', () => {
     expect(ids(jobs)[0]).toBe('new');
   });
 
-  it('falls back to the posting date, then to the crawl', () => {
+  it('falls back to the posting date; a job with no known arrival is last, however recent its crawl', () => {
     expect(ids([
-      { id: 'crawl', crawledAt: daysAgo(3) },
+      { id: 'unknown-stale', crawledAt: daysAgo(5) },
+      { id: 'unknown', crawledAt: daysAgo(0) },
       { id: 'posted', datePosted: daysAgo(2), crawledAt: daysAgo(9) },
       { id: 'seen', firstSeenAt: daysAgo(1), datePosted: daysAgo(20) },
-    ])).toEqual(['seen', 'posted', 'crawl']);
+    ])).toEqual(['seen', 'posted', 'unknown', 'unknown-stale']);
   });
 
   it('inside one run: posting date, quality, then id, so the order is the same at every build', () => {
