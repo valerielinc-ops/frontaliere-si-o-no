@@ -97,14 +97,25 @@ it('the build publishes a location filter as a job list, not as an archived job'
     fs.writeFileSync(path.join(dist, 'index.html'),
       '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
     const slug = 'contabile-esempio-lugano';
-    const text = 'Gestisci la contabilità generale, prepari le chiusure mensili e segui i rapporti con i fornitori. Lavori con il team amministrativo e contribuisci al miglioramento dei processi interni della sede.';
-    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([{
-      id: 'active-1', slug, slugByLocale: { it: slug, en: slug, de: slug, fr: slug },
-      url: 'https://ats.example/job/1/', title: 'Contabile Esempio', company: 'Esempio SA', companyKey: 'esempio',
+    // Only postings with a real job description get a link (the sitemap rule):
+    // the full one is the oldest, behind more thin ones than the list has room for.
+    const text = [
+      'Gestisci la contabilità generale della sede, registri le fatture dei fornitori e controlli i pagamenti in scadenza.',
+      'Prepari le chiusure mensili, riconcili i conti bancari e segui la dichiarazione periodica dell\'imposta sul valore aggiunto.',
+      'Collabori con il team amministrativo, raccogli i dati per il bilancio annuale e rispondi alle domande dei revisori esterni.',
+      'Cerchiamo una persona con diploma commerciale, almeno tre anni di esperienza in un ruolo simile e buona conoscenza dei fogli di calcolo.',
+      'Offriamo un contratto a tempo indeterminato, orario flessibile, formazione continua e un ufficio vicino alla stazione.',
+      'Completano il profilo precisione, autonomia, riservatezza e la capacità di spiegare i numeri ai colleghi degli altri reparti.',
+    ].join(' ');
+    const job = (id: string, title: string, jobSlug: string, description: string, crawled: number) => ({
+      id, slug: jobSlug, slugByLocale: { it: jobSlug, en: jobSlug, de: jobSlug, fr: jobSlug },
+      url: `https://ats.example/job/${id}/`, title, company: 'Esempio SA', companyKey: 'esempio',
       location: 'Lugano', addressLocality: 'Lugano', canton: 'TI', sourceLang: 'it',
-      description: text, descriptionByLocale: { it: text },
-      datePosted: daysAgo(2), crawledAt: daysAgo(1), postingDateSource: 'reported',
-    }]));
+      description, descriptionByLocale: { it: description },
+      datePosted: daysAgo(crawled + 1), crawledAt: daysAgo(crawled), postingDateSource: 'reported',
+    });
+    const thin = Array.from({ length: 12 }, (_, i) => job(`thin-${i}`, `Impiegato Prova ${i}`, `impiegato-prova-${i}-lugano`, 'Candidati online.', 1));
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([...thin, job('active-1', 'Contabile Esempio', slug, text, 5)]));
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     // The GSC import wrote all of them, places and real postings alike.
     fs.writeFileSync(path.join(data, 'orphan-indexed-job-slugs.json'), JSON.stringify(['localita-lugano', 'localita-zurich', lostJob]));
@@ -122,6 +133,7 @@ it('the build publishes a location filter as a job list, not as an archived job'
     const lugano = read(`${section}/localita-lugano`);
     expect(lugano).toContain('Offerte di lavoro a Lugano');
     expect(lugano).toContain(`/${slug}/`);
+    expect(lugano).not.toContain('/impiegato-prova-');
     expect(lugano).toMatch(/rel="?canonical"? href="?https:\/\/frontaliereticino\.ch\/cerca-lavoro-ticino\/lugano\//);
     expect(lugano).not.toContain('noindex');
     // The SPA opens the archived-job view, not the filter, when this seed exists.

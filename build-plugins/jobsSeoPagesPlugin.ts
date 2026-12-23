@@ -14089,7 +14089,8 @@ ${staticAnalyticsHtml}
  if (!shouldEmitLocale(route.locale)) continue;
  const targets = getSafeDistPageTargets(distDir, canonicalGermanRoutePath(route.locale, normalizedRoutePath(route.path)));
  if (!targets || pathIsClaimedOrReserved(targets.indexPath)) continue;
- const jobs = listedHubs.get(`${route.canton}/${route.citySlug}`) ?? [];
+ // Linkable first: ten thin postings on top must not empty the list of a city that has others.
+ const jobs = (listedHubs.get(`${route.canton}/${route.citySlug}`) ?? []).filter((job) => activeCanonicalJobHref(job, route.locale) !== null);
  const html = renderLocationFilterPage(route, { distDir, jobListHtml: route.ownSection ? jobCardListBody(jobs.slice(0, 10), route.locale) : '' });
  _qw(targets.indexPath, html);
  if (targets.flatPath) _qwFlat(targets.flatPath, html);
