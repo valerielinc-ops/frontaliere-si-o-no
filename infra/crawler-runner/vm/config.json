@@ -1,7 +1,7 @@
 {
   "image": "europe-west6-docker.pkg.dev/frontaliere-ticino/crawler/crawler-runner@sha256:e194456b41c0d99df9da73a13d292fafc6cb8c43e93ff7495164d700e9e56362",
   "mode": "commit",
-  "groupConcurrency": 5,
+  "groupConcurrency": 7,
   "memory": "9g",
   "groupTimeoutSeconds": 21000,
   "maxVmSeconds": 50400,

@@ -79,6 +79,7 @@ log "avvio dell'orchestratore"
 timeout --signal=TERM --kill-after=120 54000 docker run --rm --name crawler-orchestrator --network host --init \
   -v /var/run/docker.sock:/var/run/docker.sock -v "$STATE:/state" -v "$WORK:/work-root" \
   -e HOST_STATE="$STATE" -e STATE_DIR=/state -e HOST_WORK="$WORK" -e WORK_ROOT=/work-root -e CRAWLER_BUCKET="$BUCKET" \
+  -e VM_ZONE="$(meta instance/zone | sed 's#.*/##')" \
   --entrypoint node "$IMAGE" /state/vm/run-wave.mjs
 code=$?
 log "orchestratore uscito con $code"

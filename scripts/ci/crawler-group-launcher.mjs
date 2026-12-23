@@ -34,6 +34,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
+import { egressSuspects, egressSuspectsLine } from '../lib/crawler-egress-suspects.mjs';
 import { SOURCE_RELAY_URL } from '../../functions/src/sourceRelayConfig.js';
 import { reportGroupOutcome } from './crawler-wave-report.mjs';
 import { crawlerGateWindows } from './crawler-gate-window.mjs';
@@ -576,6 +577,11 @@ export async function runGroup({
   if (lptEnabled) log(`crawler group ${groupId}: ordine di lancio LPT (${launchedWindow.launched.slice(0, 5).join(', ')}${launchedWindow.launched.length > 5 ? ', ...' : ''}), finestra ${Number.isInteger(windowSize) ? windowSize : 'assente'}, attesa ${Math.round(launchedWindow.waitedMs / 1000)} s${launchedWindow.timedOut ? `, ${launchedWindow.timedOut} timeout` : ''}`);
   for (const member of activeMembers) {
     await execute(member.result, { id: `crawler-${member.slug}` });
+  }
+  // VM fuori dalla Svizzera (run-wave.mjs): segnala i membri respinti dalla rete, da rilanciare da li'.
+  if (env.CRAWLER_EGRESS_FALLBACK === '1') {
+    const suspects = egressSuspects({ members: activeMembers, memberStateDir, workDir });
+    if (suspects.length) log(egressSuspectsLine(groupId, suspects));
   }
   const aggregateRun = filterAggregateBody(resolved.aggregate.run, effectiveDue ? activeMembers.map((m) => m.slug) : null, allSlugs);
   const aggregateCode = await execute(resolved.aggregate, { id: STEP.aggregate, run: aggregateRun });
