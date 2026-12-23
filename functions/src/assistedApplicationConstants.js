@@ -100,12 +100,16 @@ export function canStartAssistedApplicationWork(order) {
 }
 
 /**
- * «Paga dopo» (pay when the application is sent). The fee at checkout becomes 5.99 € charged once, on the
- * saved card, after the application went out. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`,
+ * «Paga dopo» (pay when the application is sent). The fee is charged once, on the saved card, after the
+ * application went out, at the amount the order's authorization recorded when the card was registered. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`,
  * anything else is off) only gates NEW card registrations: orders already authorized are charged either way.
  */
 export const ASSISTED_APPLICATION_PAY_ON_SUBMISSION_RC_KEY = 'ASSISTED_APPLICATION_PAY_ON_SUBMISSION';
-export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
+export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 799;
+/** A card registration without `quotedPriceEurCents` comes from a page built before 2026-12-23, which shows 5,99 €. */
+export const ASSISTED_APPLICATION_UNQUOTED_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
+/** 599 is transitional, with the same end as 299 (ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS). */
+export const ASSISTED_APPLICATION_QUOTED_ON_SUBMISSION_PRICES_EUR_CENTS = Object.freeze([599, ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS]);
 /** Orders a candidate may hold authorized and not yet sent at the same time. */
 export const ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN = 2;
 /** Card token and SumUp customer of an authorized order: Admin SDK only (`allow read, write: if false`). */
@@ -119,11 +123,21 @@ export function assistedApplicationExpectedAmountCents(order) {
     : ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS;
 }
 
+function quotedAmountCents(body, unquoted, offered) {
+  const quoted = body?.quotedPriceEurCents;
+  if (quoted === undefined) return unquoted;
+  return offered.includes(quoted) ? quoted : null;
+}
+
 /** The price the browser says it showed before this request; `null` when it is not one we ever offered. */
 export function assistedApplicationQuotedAmountCents(body) {
-  const quoted = body?.quotedPriceEurCents;
-  if (quoted === undefined) return ASSISTED_APPLICATION_UNQUOTED_PRICE_EUR_CENTS;
-  return ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS.includes(quoted) ? quoted : null;
+  return quotedAmountCents(body, ASSISTED_APPLICATION_UNQUOTED_PRICE_EUR_CENTS, ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS);
+}
+
+/** The same for the «paga dopo» price, declared when the card is registered. */
+export function assistedApplicationQuotedOnSubmissionAmountCents(body) {
+  return quotedAmountCents(body, ASSISTED_APPLICATION_UNQUOTED_ON_SUBMISSION_PRICE_EUR_CENTS,
+    ASSISTED_APPLICATION_QUOTED_ON_SUBMISSION_PRICES_EUR_CENTS);
 }
 
 /** The amount to name for an order: what was collected, else what its checkout quoted (never today's price). */

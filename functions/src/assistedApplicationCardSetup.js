@@ -1,7 +1,8 @@
 import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
- * «Paga dopo»: the candidate registers a card instead of paying now; 5.99 € is charged once, after the
- * application was sent (assistedApplicationSubmissionCharge.js).
+ * «Paga dopo»: the candidate registers a card instead of paying now; the fee is charged once, after the
+ * application was sent (assistedApplicationSubmissionCharge.js). Its amount is fixed here, in
+ * `paymentAuthorization.amountCents`, from the price the page showed, and never raised for that registration.
  *
  * `createAssistedApplicationCardSetup` (this file) opens a 0 € SumUp checkout (`SETUP_RECURRING_PAYMENT`) that
  * the payment widget completes with 3DS. Only a checkout that SumUp itself reports `PAID`, with an `active`
@@ -20,11 +21,11 @@ import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN,
-  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   ASSISTED_APPLICATION_ORDER_ID_RE,
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_SECRETS_COLLECTION,
   ASSISTED_APPLICATION_PAY_ON_SUBMISSION_RC_KEY,
+  assistedApplicationQuotedOnSubmissionAmountCents,
 } from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import {
@@ -34,7 +35,7 @@ import {
 } from './sumupCheckoutReference.js';
 import { isAutomationAgent, isCrawlerVisitorAgent } from './lib/returnVisit.js';
 import * as sumupCore from './sumupAssistedApplicationCore.js';
-import { defaultSumUpClient } from './assistedApplicationSubmissionCharge.js';
+import { authorizedAmountCents, defaultSumUpClient } from './assistedApplicationSubmissionCharge.js';
 
 const { ON_SUBMISSION } = ASSISTED_APPLICATION_PAYMENT_OPTIONS;
 const VALID_LOCALES = new Set(['it', 'en', 'de', 'fr']);
@@ -102,10 +103,34 @@ function providerAmountCents(checkout) {
   return Number.isFinite(amount) ? Math.round(amount * 100) : null;
 }
 
+function authorizationFor(amountCents, textVersion, locale) {
+  return { amountCents, currency: 'EUR', textVersion, locale, acceptedAt: FieldValue.serverTimestamp() };
+}
+
 /**
- * Open (or resume) the card registration of an order. POST `{ orderId, acceptedTextVersion, locale }` with the
- * candidate's Firebase token. Replies `{ ok, checkoutId, orderId, status: 'pending' }`, or `status: 'authorized'`
- * when the card is already registered.
+ * The amount the open registration authorizes, lowered first to what this page shows: the 0 € checkout carries
+ * no amount, so the authorization is what the card will be charged, whichever tab completes the form.
+ */
+async function capOpenAuthorization(firestore, orderRef, checkoutId, quoted, textVersion, locale) {
+  return firestore.runTransaction(async (transaction) => {
+    const current = await transaction.get(orderRef);
+    const data = current.exists ? current.data() || {} : {};
+    const amount = authorizedAmountCents(data);
+    if (data.cardSetup?.checkoutId !== checkoutId || data.cardSetup?.status !== 'pending') return amount;
+    if (amount !== null && amount <= quoted) return amount;
+    transaction.set(orderRef, {
+      paymentAuthorization: authorizationFor(quoted, textVersion, locale),
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    return quoted;
+  });
+}
+
+/**
+ * Open (or resume) the card registration of an order. POST `{ orderId, acceptedTextVersion, locale,
+ * quotedPriceEurCents }` with the candidate's Firebase token. Replies `{ ok, checkoutId, orderId, status:
+ * 'pending', amountCents }`, or `status: 'authorized'` when the card is already registered. `amountCents` is
+ * what the card will be charged.
  */
 export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
   const {
@@ -133,13 +158,15 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
 
   const firestore = db();
   const orderRef = firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+  const quoted = assistedApplicationQuotedOnSubmissionAmountCents(body);
+  if (quoted === null) return reply(400, { ok: false, error: 'invalid_quoted_price' });
   const snapshot = await orderRef.get();
   if (!snapshot.exists) return reply(404, { ok: false, error: 'order_not_found' });
   const order = snapshot.data() || {};
   if (String(order.userId || '') !== userId) return reply(403, { ok: false, error: 'forbidden' });
   // A repeat after the card was registered is not a new registration: it answers whatever the switch says.
   if (order.paymentOption === ON_SUBMISSION && order.cardSetup?.status === 'authorized') {
-    return reply(200, { ok: true, orderId, status: 'authorized' });
+    return reply(200, { ok: true, orderId, status: 'authorized', amountCents: authorizedAmountCents(order) });
   }
   const unavailable = reply(409, { ok: false, error: 'pay_on_submission_unavailable' });
   if (!await readFlag()) return unavailable;
@@ -178,12 +205,15 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
       logSetupFailure('checkout reference check', orderId, { name: 'ReferenceMismatch' });
       return reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
-    if (status === 'PENDING') return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId, status: 'pending' });
+    if (status === 'PENDING') {
+      const amountCents = await capOpenAuthorization(firestore, orderRef, existing.checkoutId, quoted, textVersion, locale);
+      return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId, status: 'pending', amountCents });
+    }
     if (status === 'PAID') {
       await applyCardSetupCheckout(checkout, { db: () => firestore, sumup });
       const fresh = (await orderRef.get()).data() || {};
       return fresh.cardSetup?.status === 'authorized'
-        ? reply(200, { ok: true, orderId, status: 'authorized' })
+        ? reply(200, { ok: true, orderId, status: 'authorized', amountCents: authorizedAmountCents(fresh) })
         : unavailable;
     }
     attempt = Number(existing.attempt) + 1;
@@ -199,15 +229,11 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     const stillRetryable = data.paymentStatus === 'pending'
       || (data.paymentStatus === 'failed' && RETRYABLE_FAILURES.has(String(data.paymentFailureReason || '')));
     if (!stillRetryable || (Number(data.cardSetup?.attempt) || 0) > attempt) return false;
+    // A concurrent request of the same attempt may have promised less: that promise stands.
+    const promised = Number(data.cardSetup?.attempt) === attempt ? authorizedAmountCents(data) : null;
     transaction.set(orderRef, {
       cardSetup: { checkoutId: null, attempt, status: 'creating', startedAt: Date.now() },
-      paymentAuthorization: {
-        amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
-        currency: 'EUR',
-        textVersion,
-        locale,
-        acceptedAt: FieldValue.serverTimestamp(),
-      },
+      ...(promised !== null && promised < quoted ? {} : { paymentAuthorization: authorizationFor(quoted, textVersion, locale) }),
       updatedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
     return true;
@@ -234,11 +260,13 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     return reply(502, { ok: false, error: 'card_setup_unavailable' });
   }
 
+  let amountCents = null;
   const published = await firestore.runTransaction(async (transaction) => {
     const current = await transaction.get(orderRef);
     const data = current.exists ? current.data() || {} : null;
     if (!data || data.userId !== userId || Number(data.cardSetup?.attempt) !== attempt
       || !['creating', 'pending'].includes(data.cardSetup?.status)) return false;
+    amountCents = authorizedAmountCents(data);
     transaction.set(orderRef, {
       cardSetup: { checkoutId, attempt, status: 'pending' },
       updatedAt: FieldValue.serverTimestamp(),
@@ -246,7 +274,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     return true;
   });
   if (!published) return reply(409, { ok: false, error: 'pay_on_submission_unavailable' });
-  return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId, orderId, status: 'pending' });
+  return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId, orderId, status: 'pending', amountCents });
 }
 
 /** The verdict on a card-registration checkout: only a PAID one with an active mandate and a token authorizes. */
@@ -332,7 +360,7 @@ export async function applyCardSetupCheckout(checkout, { db: dbOption = defaultD
     }, { merge: true });
     transaction.set(orderRef.collection('events').doc(`payment-authorized-${parsed.attempt}`), buildAssistedApplicationEvent('payment_authorized', {
       actorEmail: 'sumup_webhook',
-      amountCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+      amountCents: authorizedAmountCents(order),
       textVersion: order.paymentAuthorization?.textVersion || null,
     }));
     outcome = 'authorized';
