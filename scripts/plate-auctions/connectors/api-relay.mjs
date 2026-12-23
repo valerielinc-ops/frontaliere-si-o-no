@@ -41,6 +41,8 @@ export const PLATE_AUCTION_API_RELAY_MAX_AGE_MS = 8 * 60 * 60 * 1000;
 export const PLATE_AUCTION_API_RELAY_READ_ATTEMPTS = 3;
 const PLATE_AUCTION_API_RELAY_RETRY_DELAY_MS = 2000;
 
+const ENDED_AUCTION_STATUSES = new Set(["closed", "sold", "unsold"]);
+
 function errorMessage(error) {
   return error instanceof Error ? error.message : String(error);
 }
@@ -112,8 +114,11 @@ export function rowsFromPublicApiRelay(payload, {
   // questo ramo FR, TI e SZ andavano `fetch_failed` a ogni giro fra due aste,
   // mentre una fonte raggiunta direttamente registra lo stesso stato come
   // risposto. Il collector statico lo tratta come la fetch diretta: chiude le
-  // righe scadute e conserva le altre.
-  if (rows.length === 0 && Number(source.rowCount) === 0 && !source.errorCode) {
+  // righe scadute e conserva le altre. La function pubblica anche le righe delle
+  // aste finite: accanto a `rowCount` 0 non sono un catalogo in contraddizione,
+  // ma lo storico (dal 2026-12-16 TI era `fetch_failed` a ogni giro per questo).
+  const onlyEndedRows = rows.every((row) => ENDED_AUCTION_STATUSES.has(row?.auctionStatus));
+  if (onlyEndedRows && Number(source.rowCount) === 0 && !source.errorCode) {
     return explicitlyEmptyCatalogue();
   }
   if (rows.length === 0 || Number(source.rowCount) < 1) {
