@@ -28,10 +28,12 @@ import {
   readPublishedSitemaps,
   readSitemapHead,
   registrationProblems,
+  siteAnswers,
   submissionProblems,
   submitPlan,
   writeSitemap,
 } from './lib/gsc-sitemap-sync.mjs';
+import { GSC_SITE_URL } from './lib/gsc-property.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const WEBMASTERS_SCOPE = 'https://www.googleapis.com/auth/webmasters';
@@ -39,9 +41,16 @@ const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomp
 /** Kinds of problem that mean this run left something undone. */
 const RUN_FAILURES = new Set(['unreadable', 'unreachable', 'submit-failed', 'stopped', 'delete-failed']);
 const PROBE_INTERVAL_MS = 500;
-/** The job has 15 minutes: the checks before sending get 6, then the run stops and says so. */
+/**
+ * The job has 15 minutes. After 6 of checks the rest is sent unchecked: held
+ * back, the last ones in the plan would wait for ever behind a slow file. After
+ * 11 the run stops sending and removing, and says how much is left; what was
+ * sent is no longer due, so the next run gets further.
+ */
 const PROBE_BUDGET_MS = 6 * 60_000;
-const PROBE_FAILURES_IN_A_ROW = 3;
+const RUN_BUDGET_MS = 11 * 60_000;
+/** An HTTP error is about one file. This many silences in a row may be the whole site: robots.txt tells. */
+const SILENCES_IN_A_ROW = 3;
 const name = (loc) => new URL(loc).pathname;
 const pause = () => new Promise((resolve) => setTimeout(resolve, PROBE_INTERVAL_MS));
 
@@ -51,7 +60,8 @@ async function probe(loc) {
     await readSitemapHead(loc);
     return { status: 200 };
   } catch (error) {
-    return { status: Number(error.message.match(/^HTTP (\d+)$/)?.[1]) || null, reason: error.message };
+    const status = Number(error.message.match(/^HTTP (\d+)$/)?.[1]) || null;
+    return { status, reason: error.message, silent: status === null && error.message !== 'not a sitemap' };
   }
 }
 
@@ -68,35 +78,45 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   // error. It stays due, and the next run tries again.
   const plan = [];
   const due = planSubmissions(published, before);
-  const deadline = Date.now() + PROBE_BUDGET_MS;
-  let failedInARow = 0;
+  const started = Date.now();
+  let silences = 0;
+  let siteDown = false;
   for (const [index, item] of due.entries()) {
-    if (failedInARow >= PROBE_FAILURES_IN_A_ROW || Date.now() > deadline) {
-      problems.push({ loc: item.loc, kind: 'stopped', detail: `il sito risponde male o troppo piano: ${due.length - index} sitemap rimandate al prossimo giro` });
+    if (Date.now() > started + PROBE_BUDGET_MS) {
+      plan.push(...due.slice(index));
+      console.warn(`::warning::[gsc-sitemaps] slow site: ${due.length - index} sitemap(s) sent without checking them`);
       break;
     }
     const state = await probe(item.loc);
-    failedInARow = state.status === 200 ? 0 : failedInARow + 1;
     if (state.status === 200) plan.push(item);
     else {
       problems.push({ loc: item.loc, kind: 'unreachable', detail: state.reason });
       if (item.reason === 'missing') published.delete(item.loc);
     }
+    silences = state.silent ? silences + 1 : 0;
+    if (silences < SILENCES_IN_A_ROW) continue;
+    silences = 0;
+    if (await siteAnswers()) continue;
+    siteDown = true;
+    problems.push({ loc: `${GSC_SITE_URL}/sitemap.xml`, kind: 'stopped', detail: `il sito non risponde: ${due.length - index - 1} sitemap rimandate al prossimo giro` });
+    break;
   }
   const count = (reason) => plan.filter((item) => item.reason === reason).length;
   console.log(`[gsc-sitemaps] published ${published.size}, registered ${before.length}; to send: ${count('missing')} missing, ${count('changed')} changed, ${count('stale-read')} not read lately`);
 
   const result = dryRun
     ? { submitted: [], failed: [], stopped: null, deferred: plan.length }
-    : await submitPlan(plan, (loc) => writeSitemap(token, loc));
+    : await submitPlan(plan, (loc) => writeSitemap(token, loc), { deadline: started + RUN_BUDGET_MS });
   for (const { loc, reason } of result.submitted) console.log(`[gsc-sitemaps] sent ${name(loc)} (${reason})`);
   for (const { loc, error } of result.failed) console.warn(`::warning::[gsc-sitemaps] ${name(loc)}: ${error}`);
   problems.push(...submissionProblems(result));
 
-  // With an unread index the list is incomplete: nothing may be called gone.
+  // With an unread index the list is incomplete, with a silent site no file can
+  // be read: nothing may be called gone.
   const undeclared = [];
-  if (failures.length === 0) {
+  if (failures.length === 0 && !siteDown) {
     for (const entry of before.filter(({ path }) => !published.has(path))) {
+      if (Date.now() > started + RUN_BUDGET_MS) break;
       const item = classifyUndeclared(entry, (await probe(entry.path)).status);
       if (item.removable && !dryRun && !result.stopped) {
         try {

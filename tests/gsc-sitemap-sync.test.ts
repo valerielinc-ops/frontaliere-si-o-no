@@ -32,6 +32,9 @@ const index = (entries: Array<[string, string?]>) =>
     .join('\n')}\n</sitemapindex>\n`;
 const URLSET = '<?xml version="1.0"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';
 
+/** In place of a status: the request gets no answer. */
+const SILENT = -1;
+
 /** The live site as the script reads it: robots.txt declares, the indexes expand. */
 function site(overrides: Record<string, string | number> = {}) {
   const files: Record<string, string | number> = {
@@ -44,6 +47,7 @@ function site(overrides: Record<string, string | number> = {}) {
   };
   return vi.fn(async (url: string) => {
     const body = files[new URL(url).pathname];
+    if (body === SILENT) throw new Error('fetch failed');
     return typeof body === 'string' ? new Response(body) : new Response(null, { status: body ?? 404 });
   });
 }
@@ -141,6 +145,8 @@ describe('what is sent', () => {
     expect(outage).toMatchObject({ stopped: 'consecutive-failures', deferred: 4 });
     const capped = await submitPlan(plan, async () => {}, { intervalMs: 0, max: 6 });
     expect(capped).toMatchObject({ stopped: null, deferred: 3 });
+    const late = await submitPlan(plan, async () => {}, { intervalMs: 0, deadline: Date.now() - 1 });
+    expect(late).toMatchObject({ stopped: 'out-of-time', submitted: [], deferred: 9 });
   });
 });
 
@@ -186,8 +192,8 @@ describe('the command', () => {
   const registeredAt = (submitted: string, files = LIVE) => files.map((file) => ({ path: `${BASE}/${file}`, lastSubmitted: submitted, lastDownloaded: submitted, errors: '0' }));
 
   /** Search Console with a memory, in front of the live site: what it lists is what it accepted. */
-  async function run({ listed, live = {}, answer = () => 204, readMs = 0 }: {
-    listed: ReturnType<typeof registeredAt>; live?: Record<string, string | number>; answer?: (method: string, file: string) => number; readMs?: number;
+  async function run({ listed, live = {}, answer = () => 204, readMs = 0, robots = () => 200 }: {
+    listed: ReturnType<typeof registeredAt>; live?: Record<string, string | number>; answer?: (method: string, file: string) => number; readMs?: number; robots?: () => number;
   }) {
     const rows = new Map(listed.map((row) => [row.path, row]));
     const writes: string[] = [];
@@ -195,6 +201,7 @@ describe('the command', () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
       if (!url.startsWith(API)) {
         if (readMs) await new Promise((done) => setTimeout(done, readMs));
+        if (url.endsWith('/robots.txt') && robots() === SILENT) throw new Error('fetch failed');
         return pages(url);
       }
       const method = init.method ?? 'GET';
@@ -271,22 +278,42 @@ describe('the command', () => {
     expect(writes).toContain('PUT /sitemap-new-jobs.xml');
   });
 
-  it('stops checking after three failures in a row, and says how many are left', async () => {
+  const THREE = ['/sitemap-articles-canton-ti.xml', '/sitemap-new-jobs.xml', '/sitemap-pages.xml'];
+  const three = (state: number) => Object.fromEntries(THREE.map((file) => [file, state]));
+
+  it.each([['an HTTP error', 500], ['silence', SILENT]])('three broken files in a row (%s) never hold back the ones after them', async (_, state) => {
     const { error, writes } = await run({
       listed: registeredAt(iso(0), ['sitemap.xml', 'sitemap-cantons.xml', 'sitemap-news.xml']),
-      live: { '/sitemap-articles-canton-ti.xml': 500, '/sitemap-new-jobs.xml': 500, '/sitemap-pages.xml': 500 },
+      live: three(state),
+    });
+    expect(error?.message).toContain('3 request(s) not completed (unreachable)');
+    expect(writes).toEqual(['PUT /sitemap-standalone.xml']);
+  });
+
+  it('a silent site stops the run: nothing sent, nothing removed, and the issue says how many are left', async () => {
+    let asked = 0;
+    const { error, writes } = await run({
+      listed: [...registeredAt(iso(0), ['sitemap.xml', 'sitemap-cantons.xml', 'sitemap-news.xml']), ...registeredAt(iso(45), ['sitemap-old.xml'])],
+      live: three(SILENT),
+      // robots.txt answers when the list is read and not after the third silence.
+      robots: () => (asked++ === 0 ? 200 : SILENT),
     });
     expect(error?.message).toContain('unreachable, stopped');
     expect(writes).toEqual([]);
-    expect(issue()).toContain('**stopped** `/sitemap-standalone.xml`: il sito risponde male o troppo piano: 1 sitemap rimandate al prossimo giro');
+    expect(issue()).toContain('**stopped** `/sitemap.xml`: il sito non risponde: 1 sitemap rimandate al prossimo giro');
   });
 
-  it('stops checking a slow site before the job runs out of time, and sends what it checked', async () => {
+  it('on a slow site the last ones are sent unchecked, up to the time of the job', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
-    const { error, writes } = await run({ listed: [], readMs: 200_000 });
-    expect(error?.message).toContain('(stopped)');
-    expect(writes).toHaveLength(2);
-    expect(issue()).toContain('5 sitemap rimandate al prossimo giro');
+    const slow = await run({ listed: [], readMs: 200_000 });
+    expect(slow.error).toBeNull();
+    expect(slow.writes).toHaveLength(7);
+    const slower = await run({ listed: [], readMs: 400_000 });
+    expect(slower.writes).toHaveLength(7);
+    const slowest = await run({ listed: [], readMs: 700_000 });
+    expect(slowest.error?.message).toContain('stopped');
+    expect(slowest.writes).toEqual([]);
+    expect(issue()).toContain('out-of-time');
   });
 
   it('takes off the list a sitemap gone for a month; a failed removal opens the issue', async () => {

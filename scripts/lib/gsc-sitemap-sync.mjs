@@ -239,13 +239,22 @@ export async function writeSitemap(accessToken, loc, method = 'PUT') {
   if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
 }
 
-/** Send the plan one by one; stops on 401/403 and after a run of failures. */
-export async function submitPlan(plan, submit, { intervalMs = SUBMIT_INTERVAL_MS, max = MAX_SUBMISSIONS_PER_RUN } = {}) {
+/** False when the site gives no answer at all: then no sitemap can be blamed for being silent. */
+export async function siteAnswers(fetchImpl = fetch) {
+  return getText(`${GSC_SITE_URL}/robots.txt`, fetchImpl).then(() => true, () => false);
+}
+
+/** Send the plan one by one; stops on 401/403, after a run of failures and at `deadline`. */
+export async function submitPlan(plan, submit, { intervalMs = SUBMIT_INTERVAL_MS, max = MAX_SUBMISSIONS_PER_RUN, deadline = Infinity } = {}) {
   const submitted = [];
   const failed = [];
   let consecutive = 0;
   let stopped = null;
   for (const item of plan.slice(0, max)) {
+    if (Date.now() > deadline) {
+      stopped = 'out-of-time';
+      break;
+    }
     try {
       await submit(item.loc);
       submitted.push(item);
