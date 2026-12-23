@@ -23,6 +23,7 @@ import {
   buildRootHubPath,
 } from '../../build-plugins/borderWaitData.ts';
 import { fmtMinutes, fmtSignedMinutesDelta } from '../../services/borderWaitFormat.ts';
+import { BORDER_WAIT_CADENCE } from './border-wait-cadence.mjs';
 
 /**
  * Stable, evergreen identity of the Ticino ranking — never changes (no date in
@@ -206,7 +207,7 @@ const T = {
       `Ogni dogana ${p.of}, classificata per tempo medio di attesa: qual è la più veloce, qual è la più lenta, e quanti minuti di vita si guadagnano (o si perdono) a sceglierne una piuttosto che un’altra.`,
     imageAlt: (p) => `Traffico in coda a una dogana ${p.ofCanton}`,
     h1: (p) => `Le dogane ${p.of}, dalla più veloce alla più lenta`,
-    weekOf: (rangeLabel) => `📅 Settimana del **${rangeLabel}** — dati aggiornati ogni 15 minuti su tutti i valichi.`,
+    weekOf: (rangeLabel) => `📅 Settimana del **${rangeLabel}**. ${BORDER_WAIT_CADENCE.it}`,
     intro: (p) =>
       `Ecco chi vince e chi perde questa settimana. La classifica confronta il tempo medio totale (avvicinamento + attesa al varco) di ${p.eachCrossing}, così sai in anticipo dove rischi di perdere tempo e dove invece puoi risparmiarlo.`,
     noData:
@@ -219,7 +220,7 @@ const T = {
       `🟢 **Chi è migliorata di più:** ${crossingLink('it', slug)} ha guadagnato **${deltaLabel}** rispetto alla settimana scorsa — se la eviti di solito, potrebbe valere la pena riprovarla.`,
     moverWorsened: (slug, deltaLabel) =>
       `🔴 **Chi è peggiorata di più:** ${crossingLink('it', slug)} ha perso **${deltaLabel}** rispetto alla settimana scorsa — se la usi abitualmente, meglio tenere d'occhio un'alternativa.`,
-    tip: '💡 Prima di partire, controlla il traffico live del tuo valico abituale: a volte basta uno scarto di 10-15 minuti per evitare la coda peggiore.',
+    tip: '💡 Prima di partire, controlla l’ultima attesa misurata al tuo valico abituale e l’ora della misura: se la coda è lunga, confronta un valico vicino o sposta la partenza.',
     tableH: 'Classifica completa',
     tableIntro:
       'Tempo medio totale (avvicinamento + attesa al varco) calcolato sugli ultimi 7 giorni. La colonna "Δ" mostra la variazione in minuti rispetto alla settimana precedente; la freccia ne indica la direzione.',
@@ -230,10 +231,10 @@ const T = {
     colDelta: 'Δ 7gg',
     colTrend: 'Tendenza',
     howH: 'Come leggere questi dati',
-    how: `I tempi arrivano dal monitoraggio in tempo reale delle code ai valichi, campionato ogni 15 minuti nelle ore di punta. La classifica usa una **media pesata** sugli ultimi 7 giorni — le ore con più rilevazioni contano di più, così un singolo picco isolato non falsa il quadro. Le dogane con poche rilevazioni non vengono classificate, per lo stesso motivo. La colonna "Δ 7gg" confronta la media di questa settimana con quella della settimana precedente (stessa finestra di 7 giorni, spostata indietro): un valore positivo (▲) significa che il valico è diventato più lento, uno negativo (▼) che è migliorato. Per il traffico live di ogni singolo valico vedi la [pagina traffico dogane](${buildRootHubPath('it')}).`,
+    how: `I tempi arrivano dalle misure del traffico sulle strade che portano ai valichi. ${BORDER_WAIT_CADENCE.it} La classifica usa una **media pesata** sugli ultimi 7 giorni — le ore con più rilevazioni contano di più, così un singolo picco isolato non falsa il quadro. Le dogane con poche rilevazioni non vengono classificate, per lo stesso motivo. La colonna "Δ 7gg" confronta la media di questa settimana con quella della settimana precedente (stessa finestra di 7 giorni, spostata indietro): un valore positivo (▲) significa che il valico è diventato più lento, uno negativo (▼) che è migliorato. Per il traffico live di ogni singolo valico vedi la [pagina traffico dogane](${buildRootHubPath('it')}).`,
     adviceH: 'Cosa fare con questi dati',
     adviceIntro:
-      "Una classifica settimanale serve solo se la usi *prima* di partire, non dopo. Tre modi pratici di sfruttarla: scegli il valico più veloce della tua zona per gli spostamenti flessibili; se il tuo valico abituale è peggiorato molto rispetto alla settimana scorsa (vedi sopra), prova un'alternativa nella stessa zona per qualche giorno; e se sei tra chi può scegliere l'orario, ricorda che la media qui è calcolata sulle ore di punta — un piccolo scarto d'orario spesso pesa più della scelta del valico.",
+      "Una classifica settimanale serve solo se la usi *prima* di partire, non dopo. Tre modi pratici di sfruttarla: scegli il valico più veloce della tua zona per gli spostamenti flessibili; se il tuo valico abituale è peggiorato molto rispetto alla settimana scorsa (vedi sopra), prova un'alternativa nella stessa zona per qualche giorno; e se puoi scegliere l'orario, ricorda che una media settimanale non distingue un'ora dall'altra — guarda le attese per ora sulla pagina del tuo valico.",
     regionH: 'Il confronto zona per zona',
     regionIntro: (label, fastLink, fastMin, slowLink, slowMin) =>
       `**${label}**: ${fastLink} è la più rapida (${fastMin}), ${slowLink} la più lenta (${slowMin}).`,
@@ -250,7 +251,7 @@ const T = {
       },
       {
         q: 'Con che frequenza vengono aggiornati i tempi di attesa?',
-        a: 'I dati vengono raccolti ogni 15 minuti nelle ore di punta da un servizio di monitoraggio del traffico; la classifica di questo articolo viene ricalcolata una volta a settimana su una media mobile di 7 giorni.',
+        a: `${BORDER_WAIT_CADENCE.it} La classifica di questo articolo si ricalcola una volta a settimana sulla media degli ultimi 7 giorni.`,
       },
       {
         q: 'Quanti minuti si perdono davvero scegliendo la dogana sbagliata?',
@@ -266,7 +267,7 @@ const T = {
       `Every border crossing ${p.in}, ranked by average wait time: which one is fastest, which is slowest, and how many minutes of your life you gain (or lose) picking one over another.`,
     imageAlt: (p) => `Queuing traffic at ${p.cantonCrossing}`,
     h1: (p) => `${p.name} border crossings, from fastest to slowest`,
-    weekOf: (rangeLabel) => `📅 Week of **${rangeLabel}** — data refreshed every 15 minutes at every crossing.`,
+    weekOf: (rangeLabel) => `📅 Week of **${rangeLabel}**. ${BORDER_WAIT_CADENCE.en}`,
     intro: (p) =>
       `Here's who wins and who loses this week. The ranking compares the average total time (approach + checkpoint queue) at ${p.everyCrossing}, so you know in advance where you're likely to lose time — and where you can save it.`,
     noData:
@@ -279,7 +280,7 @@ const T = {
       `🟢 **Biggest improvement:** ${crossingLink('en', slug)} gained **${deltaLabel}** versus last week — if you usually avoid it, it might be worth another try.`,
     moverWorsened: (slug, deltaLabel) =>
       `🔴 **Biggest worsening:** ${crossingLink('en', slug)} lost **${deltaLabel}** versus last week — if it's your usual crossing, keep an alternative in mind.`,
-    tip: "💡 Before you leave, check the live traffic on your usual crossing — sometimes a 10-15 minute shift avoids the worst of the queue.",
+    tip: "💡 Before you leave, check the latest wait measured at your usual crossing and when it was taken: if the queue is long, compare a nearby crossing or shift your departure.",
     tableH: 'Full ranking',
     tableIntro:
       'Average total time (approach + checkpoint queue) over the last 7 days. The "Δ" column shows the change in minutes versus the previous week; the arrow shows its direction.',
@@ -290,10 +291,10 @@ const T = {
     colDelta: 'Δ 7d',
     colTrend: 'Trend',
     howH: 'How to read this data',
-    how: `Wait times come from real-time queue monitoring, sampled every 15 minutes during peak hours. The ranking uses a **weighted average** over the last 7 days — hours with more readings count more, so a single isolated spike doesn't skew the picture. Crossings with too few readings are excluded for the same reason. The "Δ 7d" column compares this week's average with the previous week's (same 7-day window, shifted back): a positive value (▲) means the crossing got slower, a negative one (▼) means it improved. For live traffic at any single crossing, see the [border-wait hub](${buildRootHubPath('en')}).`,
+    how: `Wait times come from traffic measurements on the roads leading to each crossing. ${BORDER_WAIT_CADENCE.en} The ranking uses a **weighted average** over the last 7 days — hours with more readings count more, so a single isolated spike doesn't skew the picture. Crossings with too few readings are excluded for the same reason. The "Δ 7d" column compares this week's average with the previous week's (same 7-day window, shifted back): a positive value (▲) means the crossing got slower, a negative one (▼) means it improved. For live traffic at any single crossing, see the [border-wait hub](${buildRootHubPath('en')}).`,
     adviceH: 'What to actually do with this data',
     adviceIntro:
-      "A weekly ranking is only useful if you act on it *before* you leave, not after. Three practical ways to use it: pick the fastest crossing in your area when your schedule is flexible; if your usual crossing got a lot worse this week (see above), try an alternative in the same area for a few days; and if you can choose your departure time, remember this average is built from peak hours — a small time shift often matters more than which crossing you pick.",
+      "A weekly ranking is only useful if you act on it *before* you leave, not after. Three practical ways to use it: pick the fastest crossing in your area when your schedule is flexible; if your usual crossing got a lot worse this week (see above), try an alternative in the same area for a few days; and if you can choose your departure time, remember that a weekly average does not tell one hour from another — look at the waits by hour on the page of your crossing.",
     regionH: 'Area by area',
     regionIntro: (label, fastLink, fastMin, slowLink, slowMin) =>
       `**${label}**: ${fastLink} is the fastest (${fastMin}), ${slowLink} the slowest (${slowMin}).`,
@@ -310,7 +311,7 @@ const T = {
       },
       {
         q: 'How often are wait times updated?',
-        a: 'Data is collected every 15 minutes during peak hours by a traffic-monitoring service; this article recalculates its ranking once a week on a rolling 7-day average.',
+        a: `${BORDER_WAIT_CADENCE.en} This article recalculates its ranking once a week on the average of the last 7 days.`,
       },
       {
         q: 'How many minutes do you really lose picking the wrong crossing?',
@@ -326,7 +327,7 @@ const T = {
       `Jeder Grenzübergang ${p.in}, nach durchschnittlicher Wartezeit sortiert: welcher ist am schnellsten, welcher am langsamsten — und wie viele Minuten Lebenszeit man gewinnt (oder verliert), wenn man den einen statt den anderen wählt.`,
     imageAlt: (p) => `Stau an einem Grenzübergang ${p.inCanton}`,
     h1: (p) => `Die Grenzübergänge ${p.in}, vom schnellsten zum langsamsten`,
-    weekOf: (rangeLabel) => `📅 Woche vom **${rangeLabel}** — Daten alle 15 Minuten an jedem Übergang aktualisiert.`,
+    weekOf: (rangeLabel) => `📅 Woche vom **${rangeLabel}**. ${BORDER_WAIT_CADENCE.de}`,
     intro: (p) =>
       `Wer gewinnt diese Woche, wer verliert? Die Rangliste vergleicht die durchschnittliche Gesamtzeit (Anfahrt + Wartezeit am Übergang) ${p.everyCrossing} — so weisst du im Voraus, wo du Zeit verlierst und wo du sie sparen kannst.`,
     noData:
@@ -339,7 +340,7 @@ const T = {
       `🟢 **Grösste Verbesserung:** ${crossingLink('de', slug)} hat gegenüber letzter Woche **${deltaLabel}** gewonnen — wer den Übergang sonst meidet, kann ihn wieder versuchen.`,
     moverWorsened: (slug, deltaLabel) =>
       `🔴 **Grösste Verschlechterung:** ${crossingLink('de', slug)} hat gegenüber letzter Woche **${deltaLabel}** verloren — wer ihn regelmässig nutzt, sollte eine Alternative im Blick behalten.`,
-    tip: '💡 Prüfe vor der Abfahrt den Live-Verkehr an deinem gewohnten Übergang — manchmal reicht eine Verschiebung von 10-15 Minuten, um den schlimmsten Stau zu umgehen.',
+    tip: '💡 Prüfe vor der Abfahrt die letzte gemessene Wartezeit an deinem gewohnten Übergang und den Zeitpunkt der Messung: Ist die Schlange lang, vergleiche einen Übergang in der Nähe oder verschiebe die Abfahrt.',
     tableH: 'Vollständige Rangliste',
     tableIntro:
       'Durchschnittliche Gesamtzeit (Anfahrt + Wartezeit am Übergang) der letzten 7 Tage. Die Spalte "Δ" zeigt die Veränderung in Minuten gegenüber der Vorwoche; der Pfeil zeigt die Richtung.',
@@ -350,10 +351,10 @@ const T = {
     colDelta: 'Δ 7T',
     colTrend: 'Trend',
     howH: 'So liest du diese Daten',
-    how: `Die Wartezeiten stammen aus der Echtzeit-Überwachung der Warteschlangen, alle 15 Minuten während der Stosszeiten erhoben. Die Rangliste nutzt einen **gewichteten Durchschnitt** über die letzten 7 Tage — Stunden mit mehr Messungen zählen stärker, damit ein einzelner Ausreisser das Bild nicht verzerrt. Aus demselben Grund werden Übergänge mit zu wenigen Messungen ausgeschlossen. Die Spalte "Δ 7T" vergleicht den Durchschnitt dieser Woche mit dem der Vorwoche (gleiches 7-Tage-Fenster, zurückversetzt): ein positiver Wert (▲) bedeutet, der Übergang wurde langsamer, ein negativer (▼), er wurde besser. Live-Verkehr für einen einzelnen Übergang siehe [Übersicht Grenzwartezeiten](${buildRootHubPath('de')}).`,
+    how: `Die Werte stammen aus Verkehrsmessungen auf den Strassen, die zu den Übergängen führen. ${BORDER_WAIT_CADENCE.de} Die Rangliste nutzt einen **gewichteten Durchschnitt** über die letzten 7 Tage — Stunden mit mehr Messungen zählen stärker, damit ein einzelner Ausreisser das Bild nicht verzerrt. Aus demselben Grund werden Übergänge mit zu wenigen Messungen ausgeschlossen. Die Spalte "Δ 7T" vergleicht den Durchschnitt dieser Woche mit dem der Vorwoche (gleiches 7-Tage-Fenster, zurückversetzt): ein positiver Wert (▲) bedeutet, der Übergang wurde langsamer, ein negativer (▼), er wurde besser. Live-Verkehr für einen einzelnen Übergang siehe [Übersicht Grenzwartezeiten](${buildRootHubPath('de')}).`,
     adviceH: 'Was du mit diesen Daten machen kannst',
     adviceIntro:
-      'Eine wöchentliche Rangliste bringt nur etwas, wenn du sie *vor* der Abfahrt nutzt, nicht danach. Drei praktische Anwendungen: Bei flexiblem Zeitplan den schnellsten Übergang deiner Zone wählen; ist dein gewohnter Übergang diese Woche deutlich schlechter geworden (siehe oben), ein paar Tage eine Alternative in derselben Zone testen; und wenn du deine Abfahrtszeit wählen kannst: Der Durchschnitt hier basiert auf den Stosszeiten — eine kleine zeitliche Verschiebung wiegt oft mehr als die Wahl des Übergangs.',
+      'Eine wöchentliche Rangliste bringt nur etwas, wenn du sie *vor* der Abfahrt nutzt, nicht danach. Drei praktische Anwendungen: Bei flexiblem Zeitplan den schnellsten Übergang deiner Zone wählen; ist dein gewohnter Übergang diese Woche deutlich schlechter geworden (siehe oben), ein paar Tage eine Alternative in derselben Zone testen; und wenn du deine Abfahrtszeit wählen kannst: Ein Wochendurchschnitt unterscheidet nicht zwischen den Stunden — sieh dir die Wartezeiten nach Uhrzeit auf der Seite deines Übergangs an.',
     regionH: 'Der Vergleich nach Zone',
     regionIntro: (label, fastLink, fastMin, slowLink, slowMin) =>
       `**${label}**: ${fastLink} ist am schnellsten (${fastMin}), ${slowLink} am langsamsten (${slowMin}).`,
@@ -370,7 +371,7 @@ const T = {
       },
       {
         q: 'Wie oft werden die Wartezeiten aktualisiert?',
-        a: 'Die Daten werden alle 15 Minuten während der Stosszeiten von einem Verkehrsüberwachungsdienst erhoben; dieser Artikel berechnet seine Rangliste einmal pro Woche auf Basis eines gleitenden 7-Tage-Durchschnitts neu.',
+        a: `${BORDER_WAIT_CADENCE.de} Die Rangliste dieses Artikels wird einmal pro Woche aus dem Durchschnitt der letzten 7 Tage neu berechnet.`,
       },
       {
         q: 'Wie viele Minuten verliert man wirklich beim falschen Übergang?',
@@ -386,7 +387,7 @@ const T = {
       `Chaque douane ${p.of}, classée selon son temps d'attente moyen : laquelle est la plus rapide, laquelle est la plus lente, et combien de minutes de vie on gagne (ou on perd) en choisissant l'une plutôt que l'autre.`,
     imageAlt: (p) => `File de voitures à une douane ${p.ofCanton}`,
     h1: (p) => `Les douanes ${p.of}, de la plus rapide à la plus lente`,
-    weekOf: (rangeLabel) => `📅 Semaine du **${rangeLabel}** — données actualisées toutes les 15 minutes à chaque douane.`,
+    weekOf: (rangeLabel) => `📅 Semaine du **${rangeLabel}**. ${BORDER_WAIT_CADENCE.fr}`,
     intro: (p) =>
       `Voici qui gagne et qui perd cette semaine. Le classement compare le temps total moyen (approche + attente au poste) de ${p.eachCrossing}, pour savoir à l'avance où vous risquez de perdre du temps — et où vous pouvez en gagner.`,
     noData:
@@ -399,7 +400,7 @@ const T = {
       `🟢 **Meilleure progression :** ${crossingLink('fr', slug)} a gagné **${deltaLabel}** par rapport à la semaine dernière — si vous l'évitez d'habitude, ça vaut peut-être le coup de réessayer.`,
     moverWorsened: (slug, deltaLabel) =>
       `🔴 **Plus forte dégradation :** ${crossingLink('fr', slug)} a perdu **${deltaLabel}** par rapport à la semaine dernière — si c'est votre douane habituelle, gardez une alternative en tête.`,
-    tip: "💡 Avant de partir, vérifiez le trafic en direct de votre douane habituelle : parfois 10 à 15 minutes de décalage suffisent à éviter le pire de la file.",
+    tip: "💡 Avant de partir, vérifiez la dernière attente mesurée à votre douane habituelle et l’heure de la mesure : si la file est longue, comparez une douane voisine ou décalez votre départ.",
     tableH: 'Classement complet',
     tableIntro:
       'Temps total moyen (approche + attente au poste) sur les 7 derniers jours. La colonne « Δ » indique la variation en minutes par rapport à la semaine précédente ; la flèche en montre le sens.',
@@ -410,10 +411,10 @@ const T = {
     colDelta: 'Δ 7j',
     colTrend: 'Tendance',
     howH: 'Comment lire ces données',
-    how: `Les temps d'attente proviennent d'une surveillance en temps réel des files, échantillonnée toutes les 15 minutes aux heures de pointe. Le classement utilise une **moyenne pondérée** sur 7 jours — les heures avec le plus de mesures comptent davantage, pour qu'un pic isolé ne fausse pas le résultat. Les douanes avec trop peu de mesures sont exclues pour la même raison. La colonne « Δ 7j » compare la moyenne de cette semaine à celle de la semaine précédente (même fenêtre de 7 jours, décalée en arrière) : une valeur positive (▲) signifie que la douane est devenue plus lente, une valeur négative (▼) qu'elle s'est améliorée. Pour le trafic en direct d'une douane en particulier, voir le [hub trafic douanes](${buildRootHubPath('fr')}).`,
+    how: `Les temps proviennent de mesures du trafic sur les routes qui mènent aux douanes. ${BORDER_WAIT_CADENCE.fr} Le classement utilise une **moyenne pondérée** sur 7 jours — les heures avec le plus de mesures comptent davantage, pour qu'un pic isolé ne fausse pas le résultat. Les douanes avec trop peu de mesures sont exclues pour la même raison. La colonne « Δ 7j » compare la moyenne de cette semaine à celle de la semaine précédente (même fenêtre de 7 jours, décalée en arrière) : une valeur positive (▲) signifie que la douane est devenue plus lente, une valeur négative (▼) qu'elle s'est améliorée. Pour le trafic en direct d'une douane en particulier, voir le [hub trafic douanes](${buildRootHubPath('fr')}).`,
     adviceH: 'Que faire concrètement de ces données',
     adviceIntro:
-      "Un classement hebdomadaire n'est utile que si vous vous en servez *avant* de partir, pas après. Trois façons concrètes de l'utiliser : choisissez la douane la plus rapide de votre zone quand votre horaire est flexible ; si votre douane habituelle s'est nettement dégradée cette semaine (voir ci-dessus), testez une alternative dans la même zone pendant quelques jours ; et si vous pouvez choisir votre heure de départ, rappelez-vous que cette moyenne est calculée sur les heures de pointe — un petit décalage horaire pèse souvent plus que le choix de la douane.",
+      "Un classement hebdomadaire n'est utile que si vous vous en servez *avant* de partir, pas après. Trois façons concrètes de l'utiliser : choisissez la douane la plus rapide de votre zone quand votre horaire est flexible ; si votre douane habituelle s'est nettement dégradée cette semaine (voir ci-dessus), testez une alternative dans la même zone pendant quelques jours ; et si vous pouvez choisir votre heure de départ, rappelez-vous qu'une moyenne hebdomadaire ne distingue pas une heure d'une autre — regardez les attentes par heure sur la page de votre douane.",
     regionH: 'La comparaison zone par zone',
     regionIntro: (label, fastLink, fastMin, slowLink, slowMin) =>
       `**${label}** : ${fastLink} est la plus rapide (${fastMin}), ${slowLink} la plus lente (${slowMin}).`,
@@ -430,7 +431,7 @@ const T = {
       },
       {
         q: "À quelle fréquence les temps d'attente sont-ils mis à jour ?",
-        a: "Les données sont collectées toutes les 15 minutes aux heures de pointe par un service de surveillance du trafic ; cet article recalcule son classement une fois par semaine sur une moyenne glissante de 7 jours.",
+        a: `${BORDER_WAIT_CADENCE.fr} Cet article recalcule son classement une fois par semaine sur la moyenne des 7 derniers jours.`,
       },
       {
         q: "Combien de minutes perd-on vraiment en choisissant la mauvaise douane ?",

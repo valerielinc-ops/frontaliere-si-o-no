@@ -67,6 +67,7 @@ scripts/lib/article-locale-lexicon.mjs
 scripts/lib/article-sanitizers.mjs
 scripts/lib/article-topic-selector.mjs
 scripts/lib/atomic-write-json.mjs
+scripts/lib/border-wait-cadence.mjs
 scripts/lib/border-wait-ranking-content.mjs
 scripts/lib/border-wait-ranking.mjs
 scripts/lib/cluster-classifier-prompt.mjs
