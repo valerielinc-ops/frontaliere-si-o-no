@@ -29,7 +29,7 @@ export function useHeldApplyTap({ decided, hasAccess, applyReady, opensNewTab, a
       apply();
       return;
     }
-    const command = Array.from(document.querySelectorAll<HTMLElement>('[data-apply-command]'))
+    const command = Array.from(document.querySelectorAll<HTMLElement>('.hybrid-ab-cta, [data-apply-command]'))
       .find((button) => button.getClientRects().length > 0);
     command?.scrollIntoView({ block: 'center' });
     command?.focus({ preventScroll: true });

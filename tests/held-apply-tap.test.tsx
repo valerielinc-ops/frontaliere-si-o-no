@@ -21,7 +21,7 @@ function Offer({ frame, ...state }: State & { frame: StaticPageFrame }) {
   useHeldApplyTap({ opensNewTab: false, ...state, apply });
   if (!state.decided) return <Provider value={frame}><View fallback={null} /></Provider>;
   return state.hasAccess
-    ? <button type="button" data-apply-command>Candidati</button>
+    ? <button type="button" className="hybrid-ab-cta">Candidati</button>
     : <div id="job-auth-gate">Accedi</div>;
 }
 

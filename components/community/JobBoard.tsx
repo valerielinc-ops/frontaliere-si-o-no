@@ -12334,7 +12334,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  ) : (
  <>
- <button data-apply-command
+ <button
   type="button"
  className="hybrid-ab-cta"
  onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
