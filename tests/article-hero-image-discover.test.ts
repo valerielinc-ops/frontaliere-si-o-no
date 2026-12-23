@@ -53,7 +53,7 @@ describe('article pages emit a real hero image element (#5005)', () => {
     // alt="" would be a decorative-image assertion — it would tell Discover
     // this image is not about the article, which is the opposite of the point.
     expect(SOURCE).toMatch(/heroFigureHtml\s*=\s*[\s\S]{0,400}?alt="\$\{esc\(heroAlt\)\}"/);
-    expect(SOURCE).toContain('const heroAlt = localizedMeta?.imageAlt || socialTitle');
+    expect(SOURCE).toMatch(/const heroAlt = [^;\n]*\?\.imageAlt \|\| socialTitle;/);
   });
 
   it('renders the hero in BOTH emit branches, not just the rich one', () => {
@@ -77,7 +77,8 @@ describe('article NewsArticle JSON-LD carries image dimensions (#5001)', () => {
   it('builds `image` as an ImageObject when the rights are known, in every branch', () => {
     // The object gives Google the measured size without a fetch. A cover with no
     // credit record is a bare URL instead: the object would claim it for the site.
-    expect(SOURCE).not.toMatch(/^\s*image: imgU,\s*$/m);
+    // The one bare `image: imgU` left feeds the Twitter card tags.
+    expect(SOURCE.match(/^\s*image: imgU,\s*$/gm) ?? []).toHaveLength(1);
     expect(SOURCE.match(/^\s*image: heroImageLd\(imgU/gm) ?? []).toHaveLength(3);
     expect(SOURCE).toMatch(/imageCredit \|\| en\.img === DEFAULT_IMG\s*\? imageObjectLd\(\{\s*url: imgU,/);
   });
@@ -152,13 +153,13 @@ describe('Tailwind scans the source that emits article HTML', () => {
  */
 describe('the cover credit closes the article (P14)', () => {
   it('sits after the FAQ and before the related articles in the rich branch', () => {
-    expect(SOURCE).toContain(
-      '${articleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildRelatedArticlesHtml(en.articleId,',
+    expect(SOURCE).toMatch(
+      /ArticleBodyHtml\}\$\{visibleFaqHtml\}\$\{imageCreditHtml\}(?:\$\{buildArticleTransparencyAside\([^}]*\)\})?\$\{buildRelatedArticlesHtml\(en\.articleId,/,
     );
   });
 
   it('is kept in parity in the bundle-less branch, and only there besides', () => {
-    expect(SOURCE).toContain('${heroFigureHtml}<p>${esc(localizedDesc)}</p>${imageCreditHtml}<nav>');
+    expect(SOURCE).toMatch(/\$\{heroFigureHtml\}<p>\$\{esc\(localized\w+\)\}<\/p>\$\{imageCreditHtml\}\$\{articleLocaleNav\}/);
     expect(SOURCE.match(/\$\{imageCreditHtml\}/g) ?? []).toHaveLength(2);
     // The hero itself carries no caption: the credit is not under the photo.
     expect(SOURCE).not.toMatch(/heroFigureHtml\s*=\s*[\s\S]{0,400}?<figcaption/);
