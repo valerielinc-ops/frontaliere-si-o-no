@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
-  buildClusterSignalsParagraph,
+  buildClusterOpeningsParagraph,
 } from '../../build-plugins/orphanQueryLandingPlugin';
 import type {
   OrphanQueryCluster,
@@ -41,7 +41,7 @@ function hashOf(text: string): string {
   return createHash('sha256').update(normalize(text), 'utf-8').digest('hex');
 }
 
-describe('Orphan-query cluster signals paragraph', () => {
+describe('Search landing openings paragraph', () => {
   const baseCluster = (overrides: Partial<OrphanQueryCluster>): OrphanQueryCluster => ({
     clusterId: 'c',
     locale: 'it',
@@ -69,7 +69,7 @@ describe('Orphan-query cluster signals paragraph', () => {
       baseCluster({ canonicalQuery: 'panettiere mendrisio', canonicalSlug: 'panettiere-mendrisio', roleTokens: ['panettiere'], regionTokens: ['mendrisio'] }),
     ];
 
-    const paragraphs = clusters.map((c) => buildClusterSignalsParagraph(c, 'it'));
+    const paragraphs = clusters.map((c) => buildClusterOpeningsParagraph(c, 'it', []));
     const hashes = new Set(paragraphs.map(hashOf));
     expect(hashes.size).toBe(10);
   });
@@ -82,7 +82,7 @@ describe('Orphan-query cluster signals paragraph', () => {
       baseCluster({ canonicalQuery: 'query delta ticino', canonicalSlug: 'query-delta', queries: [{ query: 'query delta ticino', clicks: 0, impressions: 40 }] }),
       baseCluster({ canonicalQuery: 'query epsilon ticino', canonicalSlug: 'query-epsilon', queries: [{ query: 'query epsilon ticino', clicks: 0, impressions: 20 }] }),
     ];
-    const paragraphs = clusters.map((c) => buildClusterSignalsParagraph(c, 'it'));
+    const paragraphs = clusters.map((c) => buildClusterOpeningsParagraph(c, 'it', []));
     const hashes = new Set(paragraphs.map(hashOf));
     expect(hashes.size).toBe(clusters.length);
   });
@@ -95,7 +95,7 @@ describe('Orphan-query cluster signals paragraph', () => {
       regionTokens: ['mendrisio'],
     });
     const locales: OrphanLandingLocale[] = ['it', 'en', 'de', 'fr'];
-    const paragraphs = locales.map((l) => buildClusterSignalsParagraph(cluster, l));
+    const paragraphs = locales.map((l) => buildClusterOpeningsParagraph(cluster, l, []));
     const hashes = new Set(paragraphs.map(hashOf));
     // Different locale = different natural-language text.
     expect(hashes.size).toBe(4);
@@ -104,7 +104,7 @@ describe('Orphan-query cluster signals paragraph', () => {
   it('every paragraph contains the canonical query (capitalised)', () => {
     const cluster = baseCluster({ canonicalQuery: 'operatore socio sanitario', canonicalSlug: 'oss' });
     for (const loc of ['it', 'en', 'de', 'fr'] as OrphanLandingLocale[]) {
-      const p = buildClusterSignalsParagraph(cluster, loc);
+      const p = buildClusterOpeningsParagraph(cluster, loc, []);
       expect(p).toContain('Operatore socio sanitario');
       expect(p.length).toBeGreaterThan(40);
     }

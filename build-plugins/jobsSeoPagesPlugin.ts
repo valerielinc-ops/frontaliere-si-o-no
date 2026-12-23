@@ -583,6 +583,7 @@ function buildSeoPageHtml(opts: Parameters<typeof buildSeoPageHtmlBase>[0]): str
  return buildSeoPageHtmlBase({
   ...opts,
   seoMainClass,
+  containsEmployerText: true,
   title: finalizeJobBoardTitle(opts.title),
  });
 }
