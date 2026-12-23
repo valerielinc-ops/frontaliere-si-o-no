@@ -328,9 +328,9 @@ export function installHouseAds(
       const blocked = blockerConfirmed();
       const decision = w.__ftAdsConsentDecision || read(config.consentKey, true);
       const consentDenied = decision === 'denied';
-      // An explicit denial means Google cannot fill this slot. The first-party
-      // creative does not load Google ads or wait for a request that must not run.
-      const eligible = blockerOnly ? blocked : blocked || stalled || consentDenied || (!pending && (terminal || failed || (cmpFailed && !decision)));
+      // A refusal is not a reason by itself: Google still fills these slots with
+      // Limited Ads, so the same rules apply. `consentDenied` only labels why.
+      const eligible = blockerOnly ? blocked : blocked || stalled || (!pending && (terminal || failed || (cmpFailed && !decision)));
       if (!eligible) { if (readerSubscriptionTarget === frame) readerSubscriptionTarget = null; eligibleSince.delete(frame); remove(frame); continue; }
       // Resolve the experiment arm while the no-fill grace is running so a
       // slow assignment request does not add its full latency afterwards.

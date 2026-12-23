@@ -23,7 +23,7 @@ import { trackAdEvent } from '@/services/adAnalytics';
 import { isAdSenseProductionHost } from '@/components/shared/AdSenseBanner';
 import { isLikelyBot } from '@/services/adAnalytics';
 import { prebidActiveFor, requestHeaderBids } from '@/services/headerBidding';
-import { getAdsConsent, isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
+import { getAdsConsent, isAdSenseAllowed, isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
 import { createAdScriptLoader } from '@/services/adScriptLoader';
 import { emitAdDiagnostic } from '@/services/adDiagnostics';
 import { hasActiveReaderNoAdsEntitlement } from '@/services/readerEntitlement';
@@ -48,6 +48,10 @@ export const GPT_ENABLED = true;
 export const GPT_REWARDED_ENABLED = false;
 
 const GPT_SCRIPT_SRC = 'https://securepubads.g.doubleclick.net/tag/js/gpt.js';
+// Limited Ads, for a visitor who refused. The standard library does not mark
+// those requests as limited (no `ltd=1`, with or without a TCF string), and only
+// a library loaded from this URL lets `limitedAds` be set by code.
+const GPT_LIMITED_SCRIPT_SRC = 'https://pagead2.googlesyndication.com/tag/js/gpt.js';
 
 const IS_PROD = typeof window !== 'undefined' && isAdSenseProductionHost(window.location.hostname);
 const SKIP_FOR_BOT = typeof window !== 'undefined' && isLikelyBot();
@@ -72,9 +76,32 @@ const gtag = (): any => {
   return gt;
 };
 
+type GptWindow = Window & { __ftGptSrc?: string };
+
+/** One gpt.js per document: whichever is chosen first serves the whole page view. */
+function gptScriptSrc(): string {
+  // The job-page bootstrap (build-plugins/jobBoardGpt.ts) adds the standard one.
+  if (document.querySelector(`script[src="${GPT_SCRIPT_SRC}"]`)) return GPT_SCRIPT_SRC;
+  return (window as GptWindow).__ftGptSrc ?? (isAdsConsentGranted() ? GPT_SCRIPT_SRC : GPT_LIMITED_SCRIPT_SRC);
+}
+
 function canUseGpt(): boolean {
-  return isAdsConsentGranted() && !hasActiveReaderNoAdsEntitlement() &&
+  // A visitor who answered, either way. The standard library cannot be switched
+  // to Limited Ads, so once it is there a later refusal stops further requests.
+  return isAdSenseAllowed() && (isAdsConsentGranted() || gptScriptSrc() === GPT_LIMITED_SCRIPT_SRC) &&
+    !hasActiveReaderNoAdsEntitlement() &&
     !isSensitiveThirdPartyDocument(sanitizeTelemetryProperties, window, document, wasNewsletterAutologinAttempted());
+}
+
+function gptLoader() {
+  const src = ((window as GptWindow).__ftGptSrc = gptScriptSrc());
+  return createAdScriptLoader('gpt', src, canUseGpt, emitAdDiagnostic);
+}
+
+/** Run inside `gt.cmd`, right before a request: the answer can change between two slots. */
+function applyGptPrivacy(gt: any): void {
+  if (gptScriptSrc() !== GPT_LIMITED_SCRIPT_SRC) return;
+  gt.pubads().setPrivacySettings({ limitedAds: !isAdsConsentGranted() });
 }
 
 /** Shared GPT access for out-of-page formats (for example rewarded ads). */
@@ -88,7 +115,7 @@ function ensureGptScript(): void {
   if (!canUseGpt()) return;
   if (typeof document === 'undefined') return;
   gtag();
-  createAdScriptLoader('gpt', GPT_SCRIPT_SRC, canUseGpt, emitAdDiagnostic).load();
+  gptLoader().load();
 }
 
 /** Initialise the GPT framework once (post-load idle, not on scroll): the GAM
@@ -194,7 +221,12 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
   // Re-arms the define/display effect when the visitor answers the ads-consent
   // banner (#5842), so accepting fills the rail in the same page view.
   const [adsConsentTick, setAdsConsentTick] = useState(0);
-  useEffect(() => onAdsConsentChange(() => setAdsConsentTick((t) => t + 1)), []);
+  // Re-arm only when the answer opens or closes GPT: a visitor who goes from one
+  // answer to the other keeps the slot and its single request.
+  const gptOpenRef = useRef(false);
+  useEffect(() => onAdsConsentChange(() => {
+    if (canUseGpt() !== gptOpenRef.current) setAdsConsentTick((t) => t + 1);
+  }), []);
 
   useEffect(() => {
     const frame = houseFrameRef.current;
@@ -212,9 +244,11 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
     // that terminal state to the parent so ad-only gutters do not remain as
     // empty 160/300px columns. A later consent decision re-enters this effect
     // and reports `false`, restoring the reserve before requesting GPT.
-    if (!active || !canUseGpt()) {
-      // An explicit refusal makes GPT unavailable, while an unanswered CMP
-      // remains idle. The first-party layer never treats idle as no-fill.
+    const gptOpen = (gptOpenRef.current = canUseGpt());
+    if (!active || !gptOpen) {
+      // A refusal that cannot be served (standard library already loaded) makes
+      // GPT unavailable, while an unanswered CMP remains idle. The first-party
+      // layer never treats idle as no-fill.
       setAdState(active && getAdsConsent() === 'denied' ? 'unavailable' : 'idle');
       if (collapseOnEmpty) {
         setCollapsed(true);
@@ -255,7 +289,7 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
       if (event === 'ad_viewable' || (event === 'ad_collapsed' && !collapseOnEmpty)) return;
       trackAdEvent(event, { slot: adUnitPath, format: 'gpt', network: 'gpt', ...metrics });
     });
-    const loader = createAdScriptLoader('gpt', GPT_SCRIPT_SRC, canUseGpt, emitAdDiagnostic);
+    const loader = gptLoader();
     const unsubscribeLoader = loader.subscribe((state) => { if (state === 'failed') lifecycle.fail('gpt_script_error'); });
     let defined = false;
     let queued = false;
@@ -332,11 +366,13 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
           // Ads are unaffected. requestHeaderBids() is a no-op when disabled /
           // unconfigured and always resolves (fail-soft + hard timeout), so GPT
           // display is never blocked by the auction.
-          if (!headerBiddingKilled && prebidActiveFor(adUnitPath)) {
+          // Without consent no other partner is called, and GPT does not wait.
+          if (!headerBiddingKilled && isAdsConsentGranted() && prebidActiveFor(adUnitPath)) {
             void requestHeaderBids({ code: divId, adUnitPath, sizes: fitting }).finally(() => {
               gt.cmd.push(() => {
                 if (disposed || !canUseGpt()) return;
                 try {
+                  applyGptPrivacy(gt);
                   gt.display(divId);
                 } catch {
                   lifecycle.fail('gpt_display_failed');
@@ -345,6 +381,7 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
               });
             });
           } else {
+            applyGptPrivacy(gt);
             gt.display(divId);
           }
           setRendered(true);
