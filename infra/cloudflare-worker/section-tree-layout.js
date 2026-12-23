@@ -24,6 +24,7 @@ export function createSectionTreeLayoutReader({
   retryMs = SECTION_TREE_LAYOUT_RETRY_MS,
 } = {}) {
   if (typeof url !== 'string' || !url) throw new Error('section tree layout registry URL is required');
+  const staticSections = new Set(SECTION_TREE_FANOUT_SECTIONS);
   let lastGood = null;
   let cachedSections = null;
   let cacheUntil = 0;
@@ -123,6 +124,12 @@ export function createSectionTreeLayoutReader({
     })();
   }
 
+  // The sections this isolate already knows, with no request: an ordering hint
+  // for the callers, never a proof that a section is not promoted.
+  function knownSections() {
+    return lastGood ?? staticSections;
+  }
+
   function reset() {
     lastGood = null;
     cachedSections = null;
@@ -131,5 +138,5 @@ export function createSectionTreeLayoutReader({
     publishedRefreshSequence = refreshSequence;
   }
 
-  return { sections, reset };
+  return { sections, knownSections, reset };
 }

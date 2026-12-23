@@ -1,12 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error — standalone JavaScript Worker.
-import worker, { articleAliasTarget, __resetCorpusRegistryForTests, corpusSectionCdnKey, CDN_BASE } from '../infra/cloudflare-worker/locale-router.js';
+import worker, { articleAliasTarget, __resetCorpusRegistryForTests, corpusSectionCdnKey, CDN_BASE, resetShardMirrorForTests } from '../infra/cloudflare-worker/locale-router.js';
+import { mirrorControlResponse, mirroredPublicPath } from './helpers/shardMirrorFixture';
 
 const APEX = 'https://frontaliereticino.ch';
-// An editorial section is rendered and probed from the corpus project pages:
-// https://<owner>.github.io/frontaliere-<section>-<locale>/<public path>.
-const publicPathOf = (url: URL) => url.pathname
-  .replace(/^\/frontaliere-articoli(?:frontaliere|svizzera)-(?:it|en|de|fr)(?=\/)/, '');
+// An editorial section is rendered and probed from its R2 mirror.
+const publicPathOf = (url: URL) => mirroredPublicPath(url) ?? url.pathname;
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
 const registry = {
   blog: { 'article-id': { it: 'articolo', en: 'article', de: 'artikel', fr: 'article-fr' } },
@@ -47,6 +46,7 @@ const reportedNestedArticleCases = [
 
 beforeEach(() => {
   __resetCorpusRegistryForTests();
+  resetShardMirrorForTests();
   vi.stubGlobal('caches', { default: { match: async () => undefined, put: async () => {} } });
 });
 afterEach(() => { __resetCorpusRegistryForTests(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -57,6 +57,8 @@ function mockOrigin({ current = 404, target = 200, api = 200, payload = JSON.str
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     if (url.pathname.endsWith('/slugs.json')) return new Response(payload, { status: api });
+    const control = mirrorControlResponse(url);
+    if (control) return control;
     return new Response('page', { status: verifiedTargets.has(publicPathOf(url)) ? target : current });
   });
 }
@@ -99,9 +101,8 @@ describe('article aliases from the public corpus registry', () => {
     }
   });
 
-  it.each([[404, 'GET'], [404, 'HEAD'], [410, 'GET'], [410, 'HEAD']] as const)
-  ('returns a real 301 only after origin %s and a verified destination: %s', async (current, method) => {
-    mockOrigin({ current });
+  it.each(['GET', 'HEAD'])('returns a real 301 only after a mirror miss and a verified destination: %s', async (method) => {
+    mockOrigin();
     const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/?utm_source=gsc`, { method }), {}, ctx);
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/?utm_source=gsc');
@@ -121,22 +122,8 @@ describe('article aliases from the public corpus registry', () => {
     expect((await worker.fetch(new Request(`${APEX}${from}`), {}, ctx)).status).toBe(404);
   });
 
-  it.each(['GET', 'HEAD'])('preserves an unknown national 410: %s', async (method) => {
-    mockOrigin({ current: 410 });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/unknown/`, { method }), {}, ctx);
-    expect(response.status).toBe(410);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it.each([404, 410])('preserves the original 410 when an alias destination is missing: %s', async (target) => {
-    mockOrigin({ current: 410, target });
-    const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
-    expect(response.status).toBe(410);
-    expect(response.headers.get('Location')).toBeNull();
-  });
-
-  it.each([404, 410])('keeps 404 when the registered destination is actually missing: %s', async (target) => {
-    mockOrigin({ target });
+  it('keeps 404 when the registered destination is actually missing', async () => {
+    mockOrigin({ target: 404 });
     expect((await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx)).status).toBe(404);
   });
 
@@ -163,6 +150,8 @@ describe('article aliases from the public corpus registry', () => {
         if (phase === 'registry') throw new TypeError('Network unavailable');
         return Response.json(registry);
       }
+      const control = mirrorControlResponse(url);
+      if (control) return control;
       if (publicPathOf(url) === '/de/grenzgaenger-artikel/artikel/') throw new TypeError('Network unavailable');
       return new Response('missing', { status: 404 });
     });
@@ -177,6 +166,8 @@ describe('article aliases from the public corpus registry', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
       if (url.pathname.endsWith('/slugs.json')) return Response.json(registry);
+      const control = mirrorControlResponse(url);
+      if (control) return control;
       if (publicPathOf(url) === '/de/grenzgaenger-artikel/artikel/') {
         return new Promise<Response>((_resolve, reject) => {
           init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
