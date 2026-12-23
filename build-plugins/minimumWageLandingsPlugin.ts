@@ -18,6 +18,7 @@
  * only. Env gate: SKIP_MINWAGE=1 fast-exits (local builds only; CI always runs).
  */
 
+import { frenchCantonNoun } from '../services/cantonList';
 import fs from 'node:fs';
 import np from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -586,7 +587,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       eyebrow: 'Salaire minimum cantonal',
       h1: (name, y) => `Salaire minimum ${name} ${y}`,
       lede: (name, hourly, y) =>
-        `En ${y}, le salaire minimum légal du canton de ${name} est de ${hourly} brut : voici le montant mensuel estimé, la base légale et ce que cela implique pour les frontaliers.`,
+        `En ${y}, le salaire minimum légal du ${frenchCantonNoun(name)} est de ${hourly} brut : voici le montant mensuel estimé, la base légale et ce que cela implique pour les frontaliers.`,
       statHourlyLabel: 'Salaire minimum horaire',
       statMonthlyLabel: 'Estimation brute/mois',
       statSinceLabel: 'Instauré en',
@@ -597,7 +598,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       faqs: (name, hourly, y) => [
         {
           q: `Quel est le salaire minimum à ${name} en ${y} ?`,
-          a: `En ${y}, le salaire minimum légal du canton de ${name} est de ${hourly} brut. La valeur est indexée chaque année sur le coût de la vie.`,
+          a: `En ${y}, le salaire minimum légal du ${frenchCantonNoun(name)} est de ${hourly} brut. La valeur est indexée chaque année sur le coût de la vie.`,
         },
         {
           q: `Le salaire minimum de ${name} s’applique-t-il aussi aux frontaliers ?`,

@@ -192,6 +192,78 @@ export function frenchCantonOfPhrase(name: string): string {
   return `dans le canton ${/^[aeiou]/i.test(name) ? "d'" : 'de '}${name}`;
 }
 
+/** The French rule without «dans le», for «le …» and «du …»: «canton d'Argovie». */
+export function frenchCantonNoun(name: string): string {
+  return frenchCantonOfPhrase(name).replace(/^dans le /, '');
+}
+
+/** The canton as a French subject or object: «le canton de Vaud», «la Suisse». */
+export function frenchTheCanton(name: string): string {
+  return name === 'Suisse' ? 'la Suisse' : `le ${frenchCantonNoun(name)}`;
+}
+
+/** For a phrase that opens a sentence: «le canton…» → «Le canton…». */
+export function capitalizeFirst(phrase: string): string {
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
+/** Cantons that French names like their main town: «à Genève» is right for them. */
+const FRENCH_TOWN_CANTONS = new Set([
+  'Genève', 'Zurich', 'Berne', 'Lucerne', 'Fribourg', 'Neuchâtel', 'Zoug',
+  'Schaffhouse', 'Soleure', 'Saint-Gall', 'Bâle', 'Schwytz', 'Glaris',
+]);
+
+/**
+ * The short form, for copy that reads «à <name>» in French: it keeps «à» for
+ * the town cantons and falls back to {@link cantonPlacePhrase} for the others
+ * («à Argovie» and «en Schaffhouse» are wrong). Other languages are unchanged.
+ */
+export function cantonAtPhrase(name: string, locale: CantonLocale): string {
+  if (locale === 'fr' && FRENCH_TOWN_CANTONS.has(name)) return `à ${name}`;
+  return cantonPlacePhrase(name, locale);
+}
+
+/** Cantons named after their main town take «a» in Italian («a Ginevra»). */
+const ITALIAN_TOWN_CANTONS = new Set([
+  'Ginevra', 'Zurigo', 'Berna', 'Lucerna', 'Basilea', 'Basilea Città', 'Friburgo', 'Neuchâtel',
+  'Zugo', 'Sciaffusa', 'Soletta', 'San Gallo', 'Svitto', 'Glarona',
+]);
+const ITALIAN_CANTON_PHRASES: Readonly<Record<string, string>> = {
+  Grigioni: 'nei Grigioni',
+  Giura: 'nel Giura',
+  Vaud: 'nel Canton Vaud',
+  Uri: 'nel Canton Uri',
+  Obvaldo: 'nel Canton Obvaldo',
+  Nidvaldo: 'nel Canton Nidvaldo',
+  'Basilea Campagna': 'nel Canton Basilea Campagna',
+};
+
+/**
+ * «In <canton>» in the language of the page, from the canton's display name in
+ * that language. The one home of the prepositions used by titles, descriptions
+ * and hub copy: «a Ginevra», «im Tessin», «in der Schweiz», «au Tessin»,
+ * «dans le canton d'Uri».
+ */
+export function cantonPlacePhrase(name: string, locale: CantonLocale): string {
+  switch (locale) {
+    case 'it':
+      return ITALIAN_CANTON_PHRASES[name] ?? `${ITALIAN_TOWN_CANTONS.has(name) ? 'a' : 'in'} ${name}`;
+    case 'de':
+      if (['Tessin', 'Wallis', 'Jura', 'Aargau', 'Thurgau'].includes(name)) return `im ${name}`;
+      if (name === 'Waadt') return `in der ${name}`;
+      return name === 'Schweiz' ? 'in der Schweiz' : `in ${name}`;
+    case 'fr':
+      if (name === 'Suisse') return 'en Suisse';
+      if (name === 'Tessin' || name === 'Jura') return `au ${name}`;
+      if (name === 'Grisons') return `aux ${name}`;
+      if (name === 'Valais') return `en ${name}`;
+      return frenchCantonOfPhrase(name);
+    case 'en':
+    default:
+      return `in ${name}`;
+  }
+}
+
 const SEARCH_TOKEN_LOCALES: ReadonlyArray<CantonLocale> = ['it', 'en', 'de', 'fr'];
 
 /**

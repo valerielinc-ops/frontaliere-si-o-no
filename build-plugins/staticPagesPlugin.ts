@@ -93,6 +93,7 @@ import { ARTICLE_HUB_CARD_LIMIT, renderArticleHubCards, renderArticleHubGridBloc
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries.ts';
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
+import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderTransportComparison } from './comparisons/transportComparison';
@@ -261,7 +262,7 @@ import { getJobTodayLandingSlug, getJobNursesHubSlug, getJobPartTimeLandingSlug,
 import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, type SectorHubKey } from './jobSectorLanding';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { CITY_HUB_KEYS, CITY_HUB_DISPLAY_NAME, buildCityHubPath } from './cityJobsHub';
-import { CAREER_LANDING_ROUTES } from './careerLandingsData';
+import { careerDiscoveryLinks, localizeHomeShell } from './shared/localeHomeShell';
 
 // ── SPA shell <title> handling ────────────────────────────────────────
 // Universal rule: keep the source headline in page content; the SERP title is
@@ -1544,6 +1545,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
 const REPORTED_ORPHAN_LINKS: Record<HpSeoLocale, ReadonlyArray<{ href: string; label: string }>> = {
  it: [],
  en: [
+  ...careerDiscoveryLinks('en'),
   { href: '/en/taxes-and-pension/calculate-retirement/', label: 'Calculate retirement benefits' },
   { href: '/en/cross-border-guide/work-permits-guide/', label: 'Work permits guide' },
   { href: '/en/living-in-ticino/', label: 'Living in Ticino' },
@@ -1561,6 +1563,7 @@ const REPORTED_ORPHAN_LINKS: Record<HpSeoLocale, ReadonlyArray<{ href: string; l
   { href: '/en/taxes-and-pension/tax-quiz/', label: 'Cross-border tax quiz' },
  ],
  de: [
+  ...careerDiscoveryLinks('de'),
   { href: '/de/steuern-und-vorsorge/', label: 'Steuern und Vorsorge' },
   { href: '/de/steuern-und-vorsorge/rente-berechnen/', label: 'Rente berechnen' },
   { href: '/de/grenzgaenger-ratgeber/arbeitsbewilligungen/', label: 'Arbeitsbewilligungen' },
@@ -1579,6 +1582,7 @@ const REPORTED_ORPHAN_LINKS: Record<HpSeoLocale, ReadonlyArray<{ href: string; l
   { href: '/de/steuern-und-vorsorge/steuer-quiz/', label: 'Steuer-Quiz für Grenzgänger' },
  ],
  fr: [
+  ...careerDiscoveryLinks('fr'),
   { href: '/fr/impots-et-retraite/calculer-pension/', label: 'Calculer la pension' },
   { href: '/fr/guide-frontalier/permis-de-travail/', label: 'Permis de travail' },
   { href: '/fr/vivre-au-tessin/', label: 'Vivre au Tessin' },
@@ -1586,7 +1590,7 @@ const REPORTED_ORPHAN_LINKS: Record<HpSeoLocale, ReadonlyArray<{ href: string; l
   { href: '/fr/impots-et-retraite/declaration-revenus/', label: 'Guide de déclaration fiscale' },
   { href: '/fr/impots-et-retraite/echeances-fiscales/', label: 'Échéances fiscales' },
   { href: '/fr/impots-et-retraite/simuler-troisieme-pilier/', label: 'Simulateur du troisième pilier' },
-  { href: '/fr/impots-et-retraite/ristornes-fiscaux/', label: 'Ristournes fiscales' },
+  { href: '/fr/impots-et-retraite/ristornes-fiscaux/', label: 'Rétrocessions fiscales' },
   { href: '/fr/vivre-au-tessin/transports-frontaliers/', label: 'Transports frontaliers' },
   { href: '/fr/calculer-salaire/salaire-net-60000-chf/', label: 'Salaire net CHF 60 000' },
   { href: '/fr/calculer-salaire/salaire-net-80000-chf/', label: 'Salaire net CHF 80 000' },
@@ -1783,10 +1787,9 @@ const HOMEPAGE_DIRECTORY_LINKS: ReadonlyArray<{ href: string; label: string }> =
  { href: '/en/search/', label: 'Related searches' },
  { href: '/de/suche/', label: 'Verwandte Suchen' },
  { href: '/fr/recherche/', label: 'Recherches associées' },
- ...CAREER_LANDING_ROUTES.map((href) => ({
-   href,
-   label: href.split('/').filter(Boolean).join(' ').replace(/-/g, ' '),
- })),
+ // Italian only, with readable names: the other three languages link theirs
+ // from their own home (REPORTED_ORPHAN_LINKS).
+ ...careerDiscoveryLinks('it'),
 ];
 
 function buildHomepageDirectoryHubsBlock(locale: HpSeoLocale): string {
@@ -1875,10 +1878,10 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/de/grenzgaenger-artikel/', label: 'Artikel' },
  { href: '/de/schweiz-artikel/', label: 'Schweiz-Artikel' },
  { href: '/de/seitenplan/', label: 'Seitenplan' },
- { href: '/en/about-us/', label: 'About' },
- { href: '/en/contact-us/', label: 'Contact' },
+ { href: '/de/ueber-uns/', label: 'Über uns' },
+ { href: '/de/kontakt/', label: 'Kontakt' },
  { href: COMMUNICATIONS_PAGE_PATH.de, label: 'Mitteilungen' },
- { href: '/en/privacy/', label: 'Privacy Policy' },
+ { href: '/de/datenschutz/', label: 'Datenschutz' },
  ]),
  fr: Object.freeze([
  { href: SECTION_LEGACY_TI_PATH.fr, label: 'Emploi' },
@@ -1895,10 +1898,10 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/fr/articles-frontalier/', label: 'Articles' },
  { href: '/fr/articles-suisse/', label: 'Articles Suisse' },
  { href: '/fr/plan-du-site/', label: 'Plan du Site' },
- { href: '/en/about-us/', label: 'About' },
- { href: '/en/contact-us/', label: 'Contact' },
+ { href: '/fr/a-propos/', label: 'À propos' },
+ { href: '/fr/contactez-nous/', label: 'Contactez-nous' },
  { href: COMMUNICATIONS_PAGE_PATH.fr, label: 'Communications' },
- { href: '/en/privacy/', label: 'Privacy Policy' },
+ { href: '/fr/confidentialite/', label: 'Confidentialité' },
  ]),
 };
 Object.freeze(NAV_LABELS);
@@ -1972,6 +1975,9 @@ export function renderLocaleRootShell(html: string, locale: 'en' | 'de' | 'fr'):
    `<noscript id="homepage-nojs"><p>${noJsCopy[0]} <a href="/${SITE_MAP_PAGE_DIR[locale]}/">${noJsCopy[1]}</a></p></noscript>`);
  out = out.replace(/<section\b[^>]*\bid="homepage-discovery"[^>]*>[\s\S]*?<\/section>\s*/i, '');
  out = out.replace(/<aside id="hp-seo-block"[\s\S]*?<\/aside>\s*/i, '');
+ // The calculator steps and the FAQ are siblings of the SEO block: left in place
+ // they keep the root's Italian text and links, and block the localized ones.
+ out = out.replace(/<section\b[^>]*\bid="(?:hp-calculator-steps|hp-faq-visible)"[^>]*>[\s\S]*?<\/section>\s*/gi, '');
  out = out.replace(/<aside\b[^>]*\bid="hp-directory-hubs"[^>]*>[\s\S]*?<\/aside>\s*/i, '');
  out = out.replace(/<script[^>]*\bid="hp-breadcrumb-ld"[^>]*>[\s\S]*?<\/script>\s*/i, '');
   out = localizeHomepageStaticH1(out, locale);
@@ -1987,7 +1993,8 @@ export function renderLocaleRootShell(html: string, locale: 'en' | 'de' | 'fr'):
   // get 16 duplicate anchors with different link text (Squirrel a11y
   // identical-links-same-purpose). See issue #5428.
   out = injectLocaleMainNav(out, locale);
-  return out;
+  // Loading shell and comparisons call-out arrive in Italian from the mirrored root.
+  return localizeHomeShell(out, locale);
 }
 
 // ── Calculator landing SEO block ─────────────────────────────────────
@@ -4502,14 +4509,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.bsv.admin.ch" rel="noopener">Ufficio federale delle assicurazioni sociali (UFAS)</a></p>`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/scadenze-fiscali')) {
- editorialBlocks.push(
- `<h2 class="s-o3IET6">Scadenze fiscali frontalieri 2026</h2>`,
- `Il calendario fiscale mostra tutte le scadenze che un frontaliere deve rispettare in Svizzera e in Italia: dichiarazione dei redditi (730/Modello Redditi PF), conguaglio imposta alla fonte, versamento IMU e addizionali regionali/comunali.`,
- `<h2 class="s-o3IET6">Franchigia 10.000 EUR per nuovi frontalieri</h2>`,
- `Per i nuovi frontalieri (regime dal 2024), la franchigia di 10.000 EUR si applica al reddito da lavoro dipendente in Svizzera ai fini IRPEF: la dichiarazione italiana tiene conto di questo abbattimento nella base imponibile.`,
- `Rispettare ogni scadenza evita sanzioni e interessi di mora. Lo strumento ti invia promemoria personalizzati e mostra il calendario completo con le date italiane e svizzere sovrapposte.`,
- `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${estvHomeUrl}" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a></p>`,
- );
+ editorialBlocks.push(...renderTaxDeadlinesEditorial('it'));
  } else if (canonicalPath.startsWith('/tasse-e-pensione/simula-terzo-pilastro')) {
  editorialBlocks.push(
  `Il simulatore del terzo pilastro 3a calcola il capitale accumulato e la rendita futura in base a versamento annuo, durata, rendimento atteso e imposta di riscatto, mostrando il vantaggio fiscale rispetto a investimenti non agevolati.`,

@@ -9,6 +9,7 @@
  * keeps thin/empty pages from being emitted (CLAUDE.md non-negotiable #4), so
  * only profession×canton pairs with genuine local demand ship.
  */
+import { frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -194,24 +195,24 @@ const COPY: Record<ProfessionLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Emplois par profession',
-    h1: (r, c) => `Emploi ${r} dans le canton ${c}`,
-    lede: (n, r, c) => `${n} offres actives pour ${r} dans le canton ${c}, d'employeurs suisses réels.`,
+    h1: (r, c) => `Emploi ${r} – ${c}`,
+    lede: (n, r, c) => `${n} offres actives pour ${r} dans ${frenchTheCanton(c)}, d'employeurs suisses réels.`,
     tileLive: 'Offres actives',
     tileFresh: 'Publiées (30 j)',
-    employersHeading: (c) => `Qui recrute dans le canton ${c}`,
-    cta: (c) => `Voir toutes les offres dans le canton ${c}`,
+    employersHeading: (c) => `Qui recrute dans ${frenchTheCanton(c)}`,
+    cta: (c) => `Voir toutes les offres dans ${frenchTheCanton(c)}`,
     breadcrumbHome: 'Accueil',
     breadcrumbCh: 'Suisse',
     metaTitle: (r, c) => `Emploi ${r} canton ${c} — offres et salaire`,
-    metaDesc: (n, r, c) => `${n} offres ${r} dans le canton ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
-    salaryLink: (r, c) => `Salaire ${r} dans le canton ${c} : brut, net et comparaison`,
-    peerHeading: (c) => `Face aux professions du canton ${c}`,
+    metaDesc: (n, r, c) => `${n} offres ${r} dans ${frenchTheCanton(c)} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
+    salaryLink: (r, c) => `Salaire ${r} dans ${frenchTheCanton(c)} : brut, net et comparaison`,
+    peerHeading: (c) => `Face aux professions du ${frenchCantonNoun(c)}`,
     peerMetric: 'offres actives',
     peerNoun: 'professions',
     peerSource: 'Comptages issus des offres actives, recalculés à chaque build.',
     crossCantonHeading: (r) => `${r} : la comparaison avec les autres cantons`,
     cantonNoun: 'cantons',
-    employersLead: (r, c, list) => `Employeurs avec le plus d'offres actives pour ${r} dans le canton ${c} : ${list}.`,
+    employersLead: (r, c, list) => `Employeurs avec le plus d'offres actives pour ${r} dans ${frenchTheCanton(c)} : ${list}.`,
   },
 };
 
