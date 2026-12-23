@@ -38,6 +38,7 @@ import AdSenseUnit from '@/components/shared/AdSenseUnit';
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { formatJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
+import { jobCantonListing } from '@/services/jobCantonListing';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { JOB_COPY_SITE_ORIGIN } from '@/services/jobCopyAttribution';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
@@ -68,6 +69,7 @@ interface BridgeJobData {
  titleByLocale?: Record<string, string>;
  company?: string;
  location?: string;
+ canton?: string;
 }
 
 interface JobBridgeViewProps {
@@ -148,12 +150,6 @@ const RELATED_COPY: Record<string, string> = {
  de: 'Ähnliche offene Stellen',
  fr: 'Postes similaires ouverts',
 };
-const CTA_COPY: Record<string, string> = {
- it: 'Tutte le offerte di lavoro in Ticino',
- en: 'All job openings in Ticino',
- de: 'Alle offenen Stellen im Tessin',
- fr:"Toutes les offres d'emploi au Tessin",
-};
 
 const EMAIL_OR_COPY: Record<string, string> = {
  it: 'oppure con email',
@@ -199,6 +195,7 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
  const sectionSlug = SECTION_BY_LOCALE[locale] ?? SECTION_BY_LOCALE.it;
  const targetPath = `${prefix}/${sectionSlug}/${targetSlug}/`.replace(/\/+/g, '/');
  const listingPath = `${prefix}/${sectionSlug}/`.replace(/\/+/g, '/');
+ const allJobs = jobCantonListing({ canton: jobData?.canton, location: jobData?.location }, locale);
  const localizedTitle = localizedJobDisplayTitle(jobData, locale) || undefined;
  const newsletterJobContext = {
  slug: targetSlug || null,
@@ -741,11 +738,11 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
 
  {/* CTA */}
  <a
- href={listingPath}
+ href={allJobs.href}
  className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline text-sm"
  >
  <ArrowRight size={14} />
- {CTA_COPY[locale] ?? CTA_COPY.it}
+ {allJobs.label}
  </a>
  </div>
  );

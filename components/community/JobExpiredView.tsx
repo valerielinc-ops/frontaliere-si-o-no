@@ -30,6 +30,7 @@ import { cdnImageUrl } from '@/services/cdnImageBase';
 import { AD_SLOTS, shouldPlaceInfeedAd } from '@/services/adsenseSlots';
 import { getJobLocationSnapshot } from '@/services/jobLocationSnapshot';
 import { buildPath } from '@/services/router';
+import { jobCantonListing } from '@/services/jobCantonListing';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useCaptureImpression } from '@/hooks/useCaptureImpression';
 import EmailInput, { validateEmailStrict } from '@/components/shared/EmailInput';
@@ -84,11 +85,15 @@ interface RelatedJob {
  currency?: string;
  salaryCurrency?: string;
  featured?: boolean;
+ /** Canonical page of the job; falls back to the TI section. */
+ href?: string;
 }
 
 interface JobExpiredViewProps {
  job: ExpiredJob;
  relatedJobs?: RelatedJob[];
+ /** The job pool is still loading: keep the room of the similar jobs. */
+ relatedJobsPending?: boolean;
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
@@ -99,7 +104,7 @@ interface JobExpiredViewProps {
  /** SPA navigation: navigate to location filter page. */
  onNavigateToLocation?: (locationSlug: string) => void;
  /** SPA navigation: navigate to a job detail or listing (empty string = listing root). */
- onNavigateToJob?: (jobSlug: string) => void;
+ onNavigateToJob?: (jobSlug: string, canton?: string) => void;
  /** SPA navigation: open the "publish a job" flow. If omitted, the publish callout is hidden. */
  onPostJob?: () => void;
  /** SPA navigation: jump to a job-board search term (populates listing search). */
@@ -132,12 +137,6 @@ const RELATED_COPY: Record<string, string> = {
  de: 'Ähnliche offene Stellen',
  fr: 'Postes similaires ouverts',
 };
-const CTA_COPY: Record<string, string> = {
- it: 'Tutte le offerte di lavoro in Ticino',
- en: 'All job openings in Ticino',
- de: 'Alle offenen Stellen im Tessin',
- fr: 'Toutes les offres d\'emploi au Tessin',
-};
 const EXPIRED_AT_COPY: Record<string, string> = {
  it: 'Scaduta il',
  en: 'Expired on',
@@ -161,8 +160,9 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 }
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
+const TOP_SIMILAR_ROW_CLASS = 'flex w-full items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2 hover:border-accent-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
+export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPending = false, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
@@ -219,6 +219,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  const logoUrl = cdnImageUrl(resolveCompanyLogoUrl({ company: job.company, companyKey: job.companyKey }));
  const jobLocation = job.addressLocality ?? job.location ?? '';
+ const allJobs = jobCantonListing({ canton: job.canton, location: jobLocation }, locale);
  const newsletterJobContext = {
  slug: job.slug || null,
  company: job.company || null,
@@ -446,17 +447,19 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  onNavigateToLocation(locationSlug);
  };
 
- const handleRelatedJobClick = (e: { preventDefault(): void }, rjSlug: string) => {
+ const relatedJobPath = (rj: RelatedJob) => rj.href ?? `${prefix}/${sectionSlug}/${rj.slug}/`.replace(/\/+/g, '/');
+
+ const handleRelatedJobClick = (e: { preventDefault(): void }, rj: RelatedJob) => {
  if (!onNavigateToJob) return;
  e.preventDefault();
- Analytics.trackSelectContent('job_expired_related_click', rjSlug);
- onNavigateToJob(rjSlug);
+ Analytics.trackSelectContent('job_expired_related_click', rj.slug);
+ onNavigateToJob(rj.slug, rj.canton);
  };
 
  const handleCtaClick = (e: { preventDefault(): void }) => {
  if (!onNavigateToJob) return;
  e.preventDefault();
- onNavigateToJob('');
+ onNavigateToJob('', allJobs.canton);
  };
 
  // ── Shared elements ──
@@ -532,6 +535,48 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  <EmployerHubCta company={job.company} companyKey={job.companyKey} locale={locale as Locale} />
  );
 
+ // Logged-out visitors get up to three live alternatives right under the job
+ // identity, above the gate. The gate and the ad under it follow, so no ad unit
+ // sits next to these links. That the offer is closed stays behind sign-in
+ // (#2148). The height is reserved while the pool loads and the rows fill it
+ // whatever arrives, so the gate and the ad never jump: with fewer than three
+ // matches the last row is the listing of the ad's canton.
+ const topSimilarJobs = relatedJobs.slice(0, 3);
+ const topSimilarSection = !alreadySignedIn && (
+ <section className="mt-3 flex min-h-60 flex-col" data-expired-similar-top aria-busy={relatedJobsPending && topSimilarJobs.length === 0}>
+ {(topSimilarJobs.length > 0 || relatedJobsPending) && (
+ <h2 className="mb-2 text-sm font-bold font-display text-heading">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
+ )}
+ <ul className="flex flex-1 flex-col gap-2">
+ {topSimilarJobs.length === 0 && relatedJobsPending ? [0, 1, 2].map((row) => (
+ <li key={row} className="min-h-16 flex-1 rounded-xl border border-edge bg-surface-alt animate-pulse" aria-hidden="true" />
+ )) : (
+ <>
+ {topSimilarJobs.map((rj) => (
+ <li key={rj.slug} className="flex min-h-16 flex-1">
+ <a href={relatedJobPath(rj)} onClick={(e) => handleRelatedJobClick(e, rj)} className={TOP_SIMILAR_ROW_CLASS}>
+ <span className="min-w-0 flex-1">
+ <span className="line-clamp-2 text-sm font-bold text-heading leading-tight">{localizedJobDisplayTitle(rj, locale) || rj.slug}</span>
+ <span className="block truncate text-xs text-subtle">{[rj.company, formatJobLocation(rj.location, rj.canton)].filter(Boolean).join(' · ')}</span>
+ </span>
+ <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
+ </a>
+ </li>
+ ))}
+ {topSimilarJobs.length < 3 && (
+ <li className="flex min-h-16 flex-1">
+ <a href={allJobs.href} onClick={handleCtaClick} className={TOP_SIMILAR_ROW_CLASS}>
+ <span className="min-w-0 flex-1 text-sm font-bold text-accent">{allJobs.label}</span>
+ <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
+ </a>
+ </li>
+ )}
+ </>
+ )}
+ </ul>
+ </section>
+ );
+
  const jobHeader = (
  <JobDetailHeaderCard data-no-auto-ads="inside">
  <div className={JOB_DETAIL_HEADER_CONTENT_CLASS}>
@@ -591,6 +636,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
+ {topSimilarSection}
  {employerHubCta}
  {/* And the follow CTA right under it: same employer, same question, and the
      one ask on this page that needs no account. It used to hang off the
@@ -638,15 +684,18 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </>
  );
 
- const relatedJobsSection = relatedJobs.length > 0 && (
+ // Logged out, the first three are already on top: the lower grid takes the
+ // others when there are enough of them to keep its in-feed ad.
+ const gridJobs = !alreadySignedIn && relatedJobs.length > 6 ? relatedJobs.slice(3) : relatedJobs;
+ const relatedJobsSection = gridJobs.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" data-job-related-grid>
- {relatedJobs.slice(0, 6).flatMap((rj, rjIdx, rjArr) => {
+ {gridJobs.slice(0, 6).flatMap((rj, rjIdx, rjArr) => {
  const rjSlug = rj.slug;
  const rjTitle = localizedJobDisplayTitle(rj, locale) || rjSlug;
  const rjLocation = formatJobLocation(rj.location, rj.canton);
- const rjPath = `${prefix}/${sectionSlug}/${rjSlug}/`.replace(/\/+/g, '/');
+ const rjPath = relatedJobPath(rj);
  const rjLogo = cdnImageUrl(resolveCompanyLogoUrl({ company: rj.company, companyKey: rj.companyKey, companyDomain: rj.companyDomain, url: rj.url }));
  const rjSalary = formatJobSalary(rj, locale);
  const rjContract = formatJobContractLabel(rj.contract, locale);
@@ -659,7 +708,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  }`}
  >
  {rj.id && <JobSaveButton job={toSaveableJob({ ...rj, id: rj.id, title: rj.title || rjTitle, company: rj.company || '' })} surface="card_related" />}
- <a href={rjPath} onClick={(e) => handleRelatedJobClick(e, rjSlug)} className="block pr-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
+ <a href={rjPath} onClick={(e) => handleRelatedJobClick(e, rj)} className="block pr-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
  <div className="flex items-start gap-3">
  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0">
  {rjLogo ? (
@@ -714,12 +763,12 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  const ctaLink = (
  <a
- href={listingPath}
+ href={allJobs.href}
  onClick={handleCtaClick}
  className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline text-sm"
  >
  <ArrowRight size={14} />
- {CTA_COPY[locale] ?? CTA_COPY.it}
+ {allJobs.label}
  </a>
  );
 
@@ -798,7 +847,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  )}
  </dl>
  <a
-  href={listingPath}
+  href={allJobs.href}
   onClick={handleCtaClick}
   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-base font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg"
  >
