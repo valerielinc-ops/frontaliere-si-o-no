@@ -115,7 +115,7 @@ const criticalTranslations: Record<string, string> = {
  'guide.tabs.salarySurvey': 'Salaries',
  'guide.tabs.glossary': 'Glossary',
  'guide.tabs.faq': 'FAQ',
- 'guide.tabs.ristorni': 'Tax Refunds',
+ 'guide.tabs.ristorni': 'Ristorni',
  // comparators/simulator (from en-core.ts — duplicated here for sync availability)
  'comparators.exchange': 'Currency Exchange',
  'comparators.mobile': 'Mobile Plans',
