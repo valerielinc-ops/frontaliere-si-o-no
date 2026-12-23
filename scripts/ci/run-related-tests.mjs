@@ -1430,7 +1430,9 @@ function primeSourceDiffs(files) {
     } catch {
       continue; // quei file si chiedono uno per uno in sourceDiffFor
     }
-    for (const section of patch.split(/^(?=diff --git )/mu)) {
+    // Solo LF chiude una riga di git: con il flag `m`, `^` spezzerebbe la sezione
+    // anche dopo CR, U+2028 o U+2029 dentro una riga di codice, perdendo gli hunk.
+    for (const section of patch.split(/(?<=\n)(?=diff --git )/u)) {
       const header = section.slice('diff --git '.length, section.indexOf('\n'));
       // Senza rinomine l'intestazione è `a/P b/P`.
       const file = header.slice(2, 2 + (header.length - 5) / 2);
@@ -1442,6 +1444,7 @@ function primeSourceDiffs(files) {
 function sourceDiffFor(file, base) {
   const batched = sourceDiffs.get(file);
   if (batched !== undefined) {
+    sourceDiffs.delete(file); // letto una volta: il risultato resta in sourceImpactCache
     if (Buffer.byteLength(batched) > SOURCE_DIFF_MAX_BYTES) throw new Error('diff too large');
     return batched;
   }
