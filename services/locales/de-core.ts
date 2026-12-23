@@ -962,6 +962,8 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.noResponseGuarantee': 'Eine Antwort oder Einstellung durch das Unternehmen ist nicht garantiert.',
  'jobBoard.assisted.checkoutRetry': 'Zahlung erneut versuchen',
  'jobBoard.assisted.checkoutContinue': 'Weiter zur sicheren Zahlung',
+ 'jobBoard.assisted.signInAndPay': 'Anmelden und {price} bezahlen',
+ 'jobBoard.assisted.signInAndContinue': 'Anmelden und fortfahren',
  'jobBoard.concierge.eyebrow': 'Automatisierte Jobsuche',
  'jobBoard.concierge.title': 'Automatisiere deine Jobsuche in der Schweiz',
  'jobBoard.concierge.description': '30 Tage lang sucht der Service nach Stellen, die zu deinem Profil passen, erstellt passende Lebensläufe, Anschreiben und Antworten und organisiert deine Bewerbungen. Eine gezielte, rechtzeitige Bewerbung kann deine Chancen auf ein Vorstellungsgespräch verbessern; Antworten und Einstellungen sind nicht garantiert.',

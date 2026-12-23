@@ -48,7 +48,7 @@ it('stays on the listing through sign-in and opens payment for the owned proposa
   fireEvent.click(await screen.findByRole('button', { name: 'profile.cv.proposal.assistedApply' }));
   expect(await screen.findByRole('dialog', { name: 'SumUp' })).toBeTruthy();
   expect(mocks.checkout).toHaveBeenCalledWith(expect.objectContaining({
-    proposalId, requestKey: proposalId, jobId, cancelUrl: window.location.href,
+    proposalId, requestKey: proposalId, jobId, cancelUrl: window.location.href, checkoutInitiation: 'explicit',
   }), user);
 });
 

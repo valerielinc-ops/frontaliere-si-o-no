@@ -3,7 +3,7 @@ import {
   ASSISTED_CHECKOUT_WARM_INTERVAL_MS,
   checkAssistedApplicationFit,
   createAssistedApplicationCheckout,
-  ensureAssistedApplicationAuth,
+  restoreAssistedApplicationSession,
   getAssistedApplicationCheckoutErrorCode,
   isAssistedPaymentStartedResponse,
   preloadAssistedApplicationAuth,
@@ -46,7 +46,7 @@ const input = {
 
 function requestBodyAt(index: number) {
   const init = fetchMock.mock.calls[index]?.[1] as RequestInit;
-  return JSON.parse(String(init?.body || '{}')) as { requestKey?: string };
+  return JSON.parse(String(init?.body || '{}')) as { requestKey?: string; checkoutInitiation?: string };
 }
 
 beforeEach(() => {
@@ -55,6 +55,17 @@ beforeEach(() => {
 });
 
 describe('assisted application checkout client idempotency', () => {
+  it('sends who started the checkout without making it part of its identity', async () => {
+    const user = { uid: 'user-client-initiation', getIdToken: vi.fn(async () => 'good-token') };
+
+    await createAssistedApplicationCheckout({ ...input, checkoutInitiation: 'auto' }, user);
+    await createAssistedApplicationCheckout({ ...input, checkoutInitiation: 'explicit' }, user);
+
+    expect(requestBodyAt(0)).toMatchObject({ checkoutInitiation: 'auto' });
+    expect(requestBodyAt(1)).toMatchObject({ checkoutInitiation: 'explicit' });
+    expect(requestBodyAt(1).requestKey).toBe(requestBodyAt(0).requestKey);
+  });
+
   it('persists one request key per user and job across retries', async () => {
     const user = { uid: 'user-client-1', getIdToken: vi.fn(async () => 'good-token') };
 
@@ -255,19 +266,23 @@ describe('assisted application checkout warm-up', () => {
 });
 
 describe('assisted application auth warm-up', () => {
-  it('restores the session without signing in anonymously or creating a checkout', async () => {
+  it('restores the existing session and never signs in anonymously', async () => {
     vi.stubGlobal('window', {});
-    const auth = { currentUser: null, authStateReady: vi.fn(async () => undefined) };
-    const anonymousUser = { uid: 'anonymous-fixture' };
+    const auth: { currentUser: unknown; authStateReady: () => Promise<void> } = { currentUser: null, authStateReady: vi.fn(async () => undefined) };
     firebaseAuth.getAuth.mockReturnValue(auth);
-    firebaseAuth.signInAnonymously.mockResolvedValue({ user: anonymousUser });
 
     await preloadAssistedApplicationAuth();
     expect(auth.authStateReady).toHaveBeenCalledOnce();
+    await expect(restoreAssistedApplicationSession()).resolves.toBeNull();
+
+    // A session still loading is waited for; an anonymous one is not an account.
+    const account = { uid: 'account-fixture' };
+    auth.authStateReady = vi.fn(async () => { auth.currentUser = account; });
+    await expect(restoreAssistedApplicationSession()).resolves.toBe(account);
+    auth.currentUser = { uid: 'anonymous-fixture', isAnonymous: true };
+    await expect(restoreAssistedApplicationSession()).resolves.toBeNull();
+
     expect(firebaseAuth.signInAnonymously).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
-
-    await expect(ensureAssistedApplicationAuth()).resolves.toBe(anonymousUser);
-    expect(firebaseAuth.signInAnonymously).toHaveBeenCalledExactlyOnceWith(auth);
   });
 });

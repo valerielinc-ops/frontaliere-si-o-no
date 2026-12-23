@@ -7,7 +7,7 @@ import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-const { previewMock, checkoutMock } = vi.hoisted(() => ({ previewMock: vi.fn(), checkoutMock: vi.fn() }));
+const { previewMock, checkoutMock, trackMock } = vi.hoisted(() => ({ previewMock: vi.fn(), checkoutMock: vi.fn(), trackMock: vi.fn() }));
 
 vi.mock('@/services/firebase', () => ({ getPublicConfigValue: vi.fn(async () => 'on') }));
 vi.mock('@/services/i18n', () => ({
@@ -23,7 +23,7 @@ vi.mock('@/services/assistedApplicationCheckout', () => ({
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
-  trackAssistedApplicationEvent: vi.fn(),
+  trackAssistedApplicationEvent: trackMock,
 }));
 vi.mock('@/components/community/preloadSumUpPaymentWidget', () => ({ preloadSumUpPaymentWidget: vi.fn() }));
 vi.mock('@/components/community/AssistedApplicationLegalLinks', () => ({ AssistedApplicationLegalLinks: () => null }));
@@ -48,6 +48,7 @@ async function settle() {
 beforeEach(() => {
   sessionStorage.clear();
   previewMock.mockReset();
+  trackMock.mockClear();
   checkoutMock.mockReset();
   checkoutMock.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1' });
 });
@@ -210,7 +211,8 @@ describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
     render(<PasteLinkApplicationPage authUser={user} />);
     await settle();
     expect(checkoutMock).toHaveBeenCalledTimes(1);
-    expect(checkoutMock.mock.calls[0][0]).toMatchObject({ jobId: 'ext-aaaaaaaaaaaaaaaaaaaaaaaa' });
+    expect(checkoutMock.mock.calls[0][0]).toMatchObject({ jobId: 'ext-aaaaaaaaaaaaaaaaaaaaaaaa', checkoutInitiation: 'explicit' });
+    expect(trackMock).toHaveBeenCalledWith('checkout_started', expect.objectContaining({ details: 'tap' }));
 
     fireEvent.click(screen.getByTestId('paste-link-change'));
     await settle();

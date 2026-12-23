@@ -184,9 +184,9 @@ export function useOfferwallPaidFallback(enabled = true): boolean {
 }
 export const OFFERWALL_FIRST_UNIFIED_TRIGGER = 'offerwall_first_unified';
 
-/** Only the public Remote Config opt-in enables checkout within the board choice. */
-export function useAssistedApplicationBoardSingleScreen(): boolean {
-  const [active, setActive] = useState(false);
+/** Only the public Remote Config opt-in enables checkout within the board choice; null while it is read. */
+export function useAssistedApplicationBoardSingleScreen(): boolean | null {
+  const [active, setActive] = useState<boolean | null>(null);
   useEffect(() => {
     let cancelled = false;
     getPublicConfigValue('ASSISTED_APPLICATION_BOARD_SINGLE_SCREEN')
@@ -690,11 +690,12 @@ export function trackAssistedApplicationEvent(
   context: AssistedApplicationEventContext,
 ): void {
   if (shouldSuppressAssistedApplicationEvent()) return;
-  // `details` is the registered GA4 dimension: error_code alone is not queryable.
-  const details = context.details || context.error_code;
+  // `details` is the registered GA4 dimension: error_code alone is not queryable, and the server's code
+  // must not disappear behind the shape of its answer.
+  const details = [...new Set([context.error_code, context.details].filter(Boolean).map(String))].join(';');
   Analytics.trackExperimentEvent(eventName, {
     ...context,
-    ...(details ? { details: String(details).slice(0, 100) } : {}),
+    ...(details ? { details: details.slice(0, 100) } : {}),
     ...(context.copy_variant ? { copy_experiment_id: ASSISTED_APPLICATION_COPY_EXPERIMENT_ID } : {}),
     ...(context.layout_variant ? { layout_experiment_id: ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID } : {}),
     ...(context.price_variant ? { price_experiment_id: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID } : {}),
@@ -703,6 +704,8 @@ export function trackAssistedApplicationEvent(
     job_id: String(context.jobId),
     company_id: String(context.companyId),
   });
+  // An order the offer opened by itself is not a choice: the arm mirrors count only the ones asked for.
+  if (eventName === 'checkout_started' && context.details === 'auto') return;
   // Keep the existing funnel event intact and emit a second, low-cardinality
   // event only for copy-test measurement. Its event name carries the copy arm,
   // so attribution cannot race across asynchronous user-property updates and

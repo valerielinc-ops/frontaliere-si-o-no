@@ -231,7 +231,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(
-      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy \|\| assistedCheckoutInFlightRef\.current\) return;\s*const requestVersion = \+\+assistedCheckoutRequestVersionRef\.current;/,
+      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}, initiation: AssistedCheckoutInitiation = 'explicit'\) => \{\s*if \(assistedCheckoutBusy \|\| assistedCheckoutInFlightRef\.current\) return;\s*const requestVersion = \+\+assistedCheckoutRequestVersionRef\.current;/,
     );
     expect(jobBoardSource).toMatch(
       /assistedCheckoutInFlightRef\.current = true;\s*void preloadSumUpPaymentWidget\(\s*assistedApplicationPaymentProviderReady && assistedApplicationPaymentProvider === 'sumup' \? 'sumup' : undefined,\s*\);\s*setAssistedCheckoutBusy\(true\);/,
@@ -247,11 +247,11 @@ describe('assisted application JobBoard handoff', () => {
     const fitEffect = jobBoardSource.slice(start, end);
     expect(start).toBeGreaterThan(-1);
     // Fit check and checkout start from the same open offer, in parallel.
-    expect(jobBoardSource).toContain("void startAssistedCheckout(assistedApplicationJob, { trigger: 'unified_checkout_open' });");
+    expect(jobBoardSource).toContain("void startAssistedCheckout(assistedApplicationJob, { trigger: 'unified_checkout_open' }, 'auto');");
     expect(fitEffect).toMatch(/shouldReplacePaymentWithFitVerdict\(verdict\.status, assistedPaymentStartedRef\.current\)\) return;/);
     expect(fitEffect).toMatch(/setSumUpPayment\(null\);[\s\S]*setAssistedCheckoutError\([\s\S]*jobBoard\.assisted\.fitBlocked/);
     // Any SumUp response that shows the payment was sent protects it from the late verdict.
-    expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) assistedPaymentStartedRef\.current = true;/);
+    expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) \{\s*assistedPaymentStartedRef\.current = true;/);
     expect(jobBoardSource).toContain("trackAssistedApplicationEvent('assisted_application_checkout_ready'");
     // The classic widget, the unified one, and the two-option card panel.
     expect(jobBoardSource.match(/onReady=\{handleSumUpReady\}/g)).toHaveLength(3);
@@ -350,19 +350,22 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain('layoutExperimentActive={assistedApplicationLayoutExperimentActive}');
   });
 
-  it('keeps checkout auth failures distinct from session failures and records the auth resume', () => {
+  it('restores only an existing session, signs in on a tap and records the auth resume', () => {
     const start = jobBoardSource.indexOf('const startAssistedCheckout = ');
     const end = jobBoardSource.indexOf('// A treatment click can happen', start);
     const checkout = jobBoardSource.slice(start, end);
 
-    expect(checkout).toContain("reason: 'auth_failed'");
-    expect(checkout).toContain("reason: 'auth_required'");
-    expect(checkout).toContain("error_code: 'assisted_application_auth_required'");
+    // Behaviour in tests/assisted-application-signin-to-pay.test.tsx.
+    expect(checkout).toContain('restoreAssistedApplicationSession()');
+    expect(checkout).not.toContain("reason: 'auth_failed'");
+    expect(checkout).toContain("if (initiation === 'explicit') await signInForAssistedCheckout(job, extra);");
     expect(checkout).toContain("const failureReason = errorCode === 'assisted_application_auth_required'");
     expect(checkout).toContain("'session_creation_failed'");
     expect(checkout).toContain('error_code: getAssistedApplicationCheckoutErrorCode(error)');
     expect(checkout).toContain("'checkout_resumed'");
-    expect(checkout).toContain('saveAssistedCheckoutAuthResume(String(job.id))');
+    // The sign-in page is pushed only after a tap, on the server's refusal too.
+    expect(checkout).toMatch(/if \(failureReason === 'auth_required' && startedBy === 'explicit'\) \{\s*saveAssistedCheckoutAuthResume\(String\(job\.id\)/);
+    expect(checkout.match(/onRequireAuth\?\.\(\)/g)).toHaveLength(1);
     expect(checkout).not.toContain('error.message');
   });
 });

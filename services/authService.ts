@@ -430,7 +430,11 @@ function setAuthRedirectState(provider: 'google' | 'facebook'): void {
  * - Mobile: signInWithRedirect (popups are often blocked on mobile browsers)
  * - Popup fallback: if popup is blocked or closed, silently fall back to redirect
  */
-export async function signInWithGoogle(attribution?: AuthAttributionContext | null): Promise<any | null> {
+export async function signInWithGoogle(
+ attribution?: AuthAttributionContext | null,
+ /** Google could not sign in or refused to (not the candidate closing it): the caller may offer another way. */
+ onError?: () => void,
+): Promise<any | null> {
  try {
  // Saved before any await: the redirect branch leaves the page, and the
  // popup branch consumes it in saveUserProfileToFirestore on success.
@@ -438,7 +442,10 @@ export async function signInWithGoogle(attribution?: AuthAttributionContext | nu
  if (surface) setAuthAttributionContext(surface);
  await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
- if (!authInstance || !_authModule) return null;
+ if (!authInstance || !_authModule) {
+  onError?.();
+  return null;
+ }
 
  cancelOneTap();
 
@@ -497,6 +504,7 @@ export async function signInWithGoogle(attribution?: AuthAttributionContext | nu
  }
  } catch (error: any) {
  if (error?.code !== 'auth/popup-closed-by-user') {
+ onError?.();
  console.warn('Google sign-in error:', error);
  logAuthDebug('google:error', {
  code: error?.code || null,
@@ -1627,7 +1635,7 @@ function scheduleAuthObserver() {
 }
 
 export function useAuth(): AuthState & {
- signIn: (attribution?: AuthAttributionContext | null) => Promise<any | null>;
+ signIn: (attribution?: AuthAttributionContext | null, onError?: () => void) => Promise<any | null>;
  signInFacebook: () => Promise<any | null>;
  signInEmail: (email: string, password: string) => Promise<any | null>;
  logout: () => Promise<void>;
@@ -1660,11 +1668,11 @@ export function useAuth(): AuthState & {
  return () => { authSubscribers.delete(update); };
  }, []);
 
- const signIn = useCallback(async (attribution?: AuthAttributionContext | null) => {
+ const signIn = useCallback(async (attribution?: AuthAttributionContext | null, onError?: () => void) => {
  // Desktop: signInWithGoogle uses popup — returns user immediately.
  // Mobile/fallback: uses redirect — returns null (page navigates away),
  // user is set by getRedirectResult + onAuthStateChanged on return.
- const googleUser = await signInWithGoogle(attribution);
+ const googleUser = await signInWithGoogle(attribution, onError);
  if (googleUser) publishAuthState(Object.create(googleUser), false);
  return googleUser;
  }, []);

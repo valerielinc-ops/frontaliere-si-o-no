@@ -1,11 +1,31 @@
+import { Analytics } from './analytics';
 import {
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   shouldSuppressAssistedApplicationEvent,
   trackAssistedApplicationEvent,
   type AssistedApplicationEventContext,
 } from './assistedApplicationExperiment';
+import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from './assistedApplicationPaymentOptions';
 
 const STORAGE_PREFIX = 'frontaliere_assisted_completion_v1:';
 const completedInThisPage = new Set<string>();
+
+/**
+ * GA4 ecommerce `purchase`. `value` is the public price of the way the order was paid, not a revenue
+ * figure; the order id is a random document id and names nobody.
+ */
+function trackPurchaseOnce(orderId: string, context: AssistedApplicationEventContext): void {
+  const cents = context.price_eur_cents === ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS
+    ? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS
+    : ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+  const value = cents / 100;
+  Analytics.trackExperimentEvent('purchase', {
+    transaction_id: orderId,
+    value,
+    currency: 'EUR',
+    items: [{ item_id: 'assisted_application', item_name: 'Assisted application', price: value, quantity: 1 }],
+  });
+}
 
 /**
  * Best-effort browser deduplication of the paid-order funnel signal. This is
@@ -29,6 +49,7 @@ export function trackAssistedApplicationCompletionOnce(
   }
 
   trackAssistedApplicationEvent('checkout_completed', context);
+  trackPurchaseOnce(normalizedOrderId, context);
   completedInThisPage.add(normalizedOrderId);
   try {
     window.localStorage.setItem(storageKey, '1');

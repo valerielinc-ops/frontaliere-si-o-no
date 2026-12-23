@@ -32,11 +32,11 @@ describe('JobBoard, two ways to pay', () => {
   });
 
   it('starts the board checkout once per open choice and keeps it inside the offer', () => {
-    expect(source).toContain('boardSingleScreenEnabled && sumUpSheetCheckout && offerwallPaidFallbackEnabled');
+    expect(source).toContain('boardSingleScreenEnabled === true && sumUpSheetCheckout && offerwallPaidFallbackEnabled');
     const checkout = between('const startBoardCheckout = ', 'if (!assistedApplicationJob) {');
-    expect(checkout).toContain('startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER })');
+    expect(checkout).toContain('startAssistedCheckout(job, { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER }, initiation)');
     expect(checkout).toMatch(/const key = [^\n]+authUser\?\.uid[^\n]+;\s*if \(boardCheckoutAutoStartRef\.current === key\) return;\s*boardCheckoutAutoStartRef\.current = key;/);
-    expect(checkout).toContain('void startBoardCheckout(job)');
+    expect(checkout).toContain("void startBoardCheckout(job, 'auto')");
     expect(source).toContain('...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {})');
     expect(source).toContain('activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob)');
     const offer = between('const rewardedApplicationOfferJsx', 'const authGateModalJsx');
@@ -64,7 +64,7 @@ describe('JobBoard, two ways to pay', () => {
     const pay = between('const handleAssistedPaid', 'const startAssistedCheckout');
     expect(pay).toMatch(/if \(!job \|\| !assistedOfferAvailable\) return;\s*return startAssistedCheckout\(job\);/);
     const checkout = between('const startAssistedCheckout', 'const startBoardCheckout');
-    expect(checkout).toMatch(/createAssistedApplicationCheckout\(\{[^]*?\.\.\.spontaneousCheckoutFields\(job\)/);
+    expect(checkout).toMatch(/const checkoutInput: AssistedApplicationCheckoutInput = \{[^]*?\.\.\.spontaneousCheckoutFields\(job\)[^]*?createAssistedApplicationCheckout\(\s*\{ \.\.\.checkoutInput, checkoutInitiation: startedBy \}/);
     expect(checkout).toContain("isSpontaneousJob(job) ? { source: 'spontaneous' }");
     expect(source).toContain("trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}");
   });
