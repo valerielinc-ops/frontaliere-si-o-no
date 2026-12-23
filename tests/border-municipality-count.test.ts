@@ -43,7 +43,7 @@ describe('numero dei comuni di frontiera', () => {
   });
 
   it('la FAQ della mappa cita lo stesso numero nelle quattro lingue', () => {
-    const question = 'Dove trovo una mappa del confine Italia-Svizzera aggiornata 2026?';
+    const question = 'Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?';
     const italian = JSON.stringify(SEO_PAGES_METADATA).split(question)[1].slice(0, 1200);
     const answers = [italian, ...(['en', 'de', 'fr'] as const).map((locale) => getFaqTranslation(question, locale)!.a)];
     for (const answer of answers) expect(answer).toContain(` ${COUNT} `);
