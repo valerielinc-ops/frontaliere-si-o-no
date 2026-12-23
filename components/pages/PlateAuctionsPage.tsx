@@ -29,6 +29,9 @@ import {
   plateCantonPagedTitle,
   plateCantonTitle,
   plateCantonHeading,
+  plateDetailHeading,
+  plateDirectoryHeading,
+  plateRankingsHeading,
   plateCantonRows,
   plateDocumentTitle,
   PLATE_HUB_HEADING,
@@ -199,7 +202,7 @@ export function PlateAuctionsPage(): React.ReactElement {
     }
     Analytics.trackUIInteraction('plate_auctions', 'results', 'csv', 'download', mode);
   }, [copy, locale, mode, ranking]);
-  const pageTitle = detail ? detail.normalizedPlate : route?.view === 'rankings' ? `${copy.title} — ${copy.final}` : directoryRequested ? `${copy.title}: ${cantonLabel(routeCanton, locale)} — ${copy.directory}` : route?.view === 'canton' && routeCanton ? plateCantonHeading(locale, cantonLabel(routeCanton, locale), route.page) : routeCanton ? metadataTitle : !route || route.view === 'hub' ? PLATE_HUB_HEADING[locale] : copy.title; const detailRequested = route?.view === 'detail'; const liveReady = Boolean(snapshot);
+  const pageTitle = route?.view === 'detail' && route.plate ? plateDetailHeading(locale, detail?.normalizedPlate || route.plate.toUpperCase(), cantonLabel(routeCanton, locale)) : route?.view === 'rankings' ? plateRankingsHeading(locale) : directoryRequested ? plateDirectoryHeading(locale, cantonLabel(routeCanton, locale)) : route?.view === 'canton' && routeCanton ? plateCantonHeading(locale, cantonLabel(routeCanton, locale), route.page) : routeCanton ? metadataTitle : !route || route.view === 'hub' ? PLATE_HUB_HEADING[locale] : copy.title; const detailRequested = route?.view === 'detail'; const liveReady = Boolean(snapshot);
 
   const historicalNotice = detail ? recoveredPlateObservationNotice(detail, locale) : '';
   const mobileRows = useMemo(() => ranking.map((row) => (
