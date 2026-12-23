@@ -56,6 +56,10 @@ describe('figures of the day', () => {
     ['Koch in Zürich: 12 offene Stellen', 'Koch in Zürich'],
     // Only the count goes: what it counts, a year or another figure are the title.
     ['Lavoro: 2 offerte per Cuoco', 'Lavoro: offerte per Cuoco'],
+    ['Offerte per Cuoco: 22', 'Offerte per Cuoco'],
+    ['Offerte di lavoro a Lugano — 2026', 'Offerte di lavoro a Lugano — 2026'],
+    ['Stipendi Ticino — 2 aprile 2026', 'Stipendi Ticino'],
+    ['Lavoro a Zurigo: aggiornato il 23.12.2026 alle 09:00', 'Lavoro a Zurigo'],
     ['Scadenze dichiarazione — 2027 e termini', 'Scadenze dichiarazione — 2027 e termini'],
     ['Salario minimo — 20 cantoni a confronto', 'Salario minimo — 20 cantoni a confronto'],
   ])('title %s', (title, expected) => {
@@ -68,6 +72,8 @@ describe('figures of the day', () => {
     ['7 Apotheker-Stellen im Kanton Graubünden: echte Arbeitgeber. Täglich aktualisiert.', 'Apotheker-Stellen im Kanton Graubünden: echte Arbeitgeber. Täglich aktualisiert.'],
     ['Aggiornato il 23 dicembre 2026. Più di 60 aziende. Turni e contratti.', 'Turni e contratti.'],
     ['Stipendio medio a Lugano: 6.200 CHF lordi nel 2026. Contratto di 3 anni.', 'Stipendio medio a Lugano: 6.200 CHF lordi nel 2026. Contratto di 3 anni.'],
+    ['Posti liberi: 4. Turni e contratti.', 'Turni e contratti.'],
+    ['Offerte e stipendi: 6.200 CHF al mese.', 'Offerte e stipendi: 6.200 CHF al mese.'],
     // A clock time on a job page is the moment of the build, not a border reading.
     ['Turni e contratti. Ultimo aggiornamento alle 09:00.', 'Turni e contratti.'],
   ])('job description «%s»', (excerpt, expected) => {
@@ -143,6 +149,11 @@ describe('collecting the pages', () => {
     expect(rows.find((r) => r[1][0] === `${S}/cerca-lavoro-ticino/`)?.[1]).toEqual([`${S}/cerca-lavoro-ticino/`, `${S}/en/find-jobs-ticino/`, '', '']);
   });
 
+  it('refuses to go on without the Ticino hub', async () => {
+    const { fetchImpl } = site({ '/cerca-lavoro-ticino/': 404 });
+    await expect(collectSitePages({ fetchImpl, log: () => {} })).rejects.toThrow(/no job hub in sitemap-jobs-ticino/);
+  });
+
   it('refuses a canton without its hub', async () => {
     const { fetchImpl } = site({ '/sitemap-jobs-zurigo-de.xml': xml([`${S}/de/jobs-in-zurich/koch-zurich/`]) });
     await expect(collectSitePages({ fetchImpl, log: () => {} })).rejects.toThrow(/no job hub in sitemap-jobs-zurigo/);
@@ -155,6 +166,7 @@ describe('collecting the pages', () => {
     const gone = (count: number) => Object.fromEntries(urls.slice(0, count).map((url) => [url, 410]));
     const rows = (await collectSitePages({ fetchImpl: site({ ...listed, ...gone(1) }).fetchImpl, log: () => {} })) as Row[];
     expect(rows.filter((r) => r[0] === 'border')).toHaveLength(29);
+    await expect(collectSitePages({ fetchImpl: site({ ...listed, ...gone(2) }).fetchImpl, log: () => {} })).rejects.toThrow(/2 of 30 pages/);
     await expect(collectSitePages({ fetchImpl: site({ ...listed, ...gone(6) }).fetchImpl, log: () => {} }))
       .rejects.toThrow(/6 of 30 pages of kind border are missing/);
   });

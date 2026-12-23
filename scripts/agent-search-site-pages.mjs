@@ -33,7 +33,7 @@ const CONCURRENCY = 4;
 /** Above this share of missing pages of one kind the site is not well: keep the deployed Worker. */
 const MAX_LOST_SHARE = 0.05;
 /** A page removed since the last sitemap must not stop a small family. */
-const LOST_ALWAYS_ALLOWED = 2;
+const LOST_ALWAYS_ALLOWED = 1;
 
 /** Account, legal and editorial pages: nothing an agent should be sent to for an answer. */
 const NOT_A_TOOL_RX = /^\/(?:autori|benvenuto-frontaliere|buongiorno-frontaliere|chi-siamo|community|contattaci|correzioni|digest-settimanale|eliminazione-dati|gamificazione|mappa-del-sito|metodologia|petizione-[^/]+|privacy|profilo|stato-api|strumento-della-settimana|supporto|termini-di-servizio)\//;
@@ -72,6 +72,10 @@ const COUNTED = 'posti|offert[ae]|annunci|annuncio|lavori|posizioni|aziende|dato
 /** «7426 posti», «26 offene Stellen», «7 Apotheker-Stellen»: one word may stand between the number and the noun. */
 const COUNT_RX = new RegExp(`(?<![\\p{L}\\d])${NUMBER}(?:[\\p{L}-]+[\\s-])?(?:${COUNTED})(?![\\p{L}])`, 'iu');
 const TITLE_COUNT_RX = new RegExp(`(\\s*(?:\\s[—–-]|:))\\s*${NUMBER}((?:[\\p{L}-]+[\\s-])?(?:${COUNTED}))(?![\\p{L}])(\\s(?:per|for|as|für|als|pour|comme)\\s.+)?.*$`, 'iu');
+/** «Posti liberi: 4», «Offerte per Cuoco: 22»: the number closes the sentence or the title; a year is not a count. */
+const TRAILING_COUNT_RX = new RegExp(`((?<![\\p{L}])(?:${COUNTED})(?![\\p{L}])[^:.!?]*?)\\s*(?:\\s[—–-]|:)\\s*(?!20\\d{2}[.!?…]?$)\\d[\\d.,'’]*[.!?…]?$`, 'iu');
+/** What follows the last separator of a title. */
+const TITLE_TAIL_RX = /\s*(?:\s[—–-]|:)\s((?:(?!\s[—–-]\s|:\s).)+)$/u;
 /** A clock time or a full date: when the page was built. */
 const BUILD_MOMENT_RX = /\b\d{1,2}:\d{2}\b|\b\d{1,2}(?:\.|er)?\s\p{L}+\s20\d{2}\b|\b\p{L}+\s\d{1,2},\s20\d{2}\b|\b\d{1,2}[./]\d{1,2}[./]20\d{2}\b/u;
 /** In place of a crossing's timestamped reading: what the page shows whenever it is opened. */
@@ -85,20 +89,22 @@ const LIVE_READING = {
 /**
  * Leaves out what the build counted that day, and nothing else: «Lavoro in Zurigo 2026 — 7426 posti oggi» →
  * «Lavoro in Zurigo 2026»; «22 offerte per Cuoco: …» → «Offerte per Cuoco: …»; a sentence with a count
- * further on, or with the moment of the build, goes. Salaries, years and durations stay.
+ * further on, or with the moment of the build, goes, and so does the end of a title that dates it. Salaries,
+ * years and durations stay.
  */
 export function withoutDailyFigures({ title, excerpt }, kind, lang = 'it') {
   const sentences = excerpt.split(/(?<=[.!?…])\s+/).map((sentence) => {
     const rest = COUNT_RX.exec(sentence)?.index === 0
       ? sentence.replace(new RegExp(`^${NUMBER}(?=\\p{L})`, 'u'), '')
       : sentence;
-    if (COUNT_RX.test(rest) || BUILD_MOMENT_RX.test(rest)) return '';
+    if (COUNT_RX.test(rest) || TRAILING_COUNT_RX.test(rest) || BUILD_MOMENT_RX.test(rest)) return '';
     return rest.charAt(0).toUpperCase() + rest.slice(1);
   });
   // A crossing's description is one timestamped reading, whatever its sentences.
   const reading = kind === 'border' && /\b\d{1,2}:\d{2}\b/.test(excerpt);
+  const undated = title.replace(TITLE_TAIL_RX, (all, tail) => (BUILD_MOMENT_RX.test(tail) ? '' : all)) || title;
   return {
-    title: title.replace(TITLE_COUNT_RX, (_, separator, noun, rest) => (rest ? `${separator} ${noun}${rest}` : '')) || title,
+    title: undated.replace(TRAILING_COUNT_RX, '$1').replace(TITLE_COUNT_RX, (_, separator, noun, rest) => (rest ? `${separator} ${noun}${rest}` : '')) || title,
     excerpt: reading ? LIVE_READING[lang] : sentences.filter(Boolean).join(' '),
   };
 }
@@ -178,7 +184,7 @@ export async function collectSitePages({ fetchImpl = fetch, log = console.log } 
   const index = await readText(fetchImpl, `${SITE_ORIGIN}/sitemap.xml`);
   const cantonSitemaps = [...index.matchAll(/<loc>\s*[^<\s]*\/([^/<\s]+\.xml)\s*<\/loc>/g)].map((m) => m[1]).filter((f) => CANTON_JOBS_SITEMAP_RX.test(f));
   if (!cantonSitemaps.length) throw new Error('sitemap.xml names no canton job sitemap');
-  const cantonsWithHub = new Set([TICINO_HUB.sitemap]);
+  const cantonsWithHub = new Set();
   add('jobs', [TICINO_HUB.url]);
   for (const file of cantonSitemaps) {
     // `/<section>/` or `/<locale>/<section>/`: the hub, never a job ad.
@@ -187,7 +193,7 @@ export async function collectSitePages({ fetchImpl = fetch, log = console.log } 
     if (hubs.length) cantonsWithHub.add(CANTON_JOBS_SITEMAP_RX.exec(file)[1]);
     add('jobs', hubs);
   }
-  const hubless = [...new Set(cantonSitemaps.map((file) => CANTON_JOBS_SITEMAP_RX.exec(file)[1]))].filter((canton) => !cantonsWithHub.has(canton));
+  const hubless = [...new Set(cantonSitemaps.map((file) => CANTON_JOBS_SITEMAP_RX.exec(file)[1]))].filter((canton) => canton !== TICINO_HUB.sitemap && !cantonsWithHub.has(canton));
   if (hubless.length) throw new Error(`no job hub in ${hubless.join(', ')}`);
 
   const queue = [...wanted];
@@ -216,6 +222,8 @@ export async function collectSitePages({ fetchImpl = fetch, log = console.log } 
       }
     }
   }));
+  // Its other languages come from this page alone: one lost request would drop the whole canton.
+  if (!answers.some(({ url, texts }) => url === TICINO_HUB.url && texts)) throw new Error(`no job hub in ${TICINO_HUB.sitemap}: ${TICINO_HUB.url} did not answer`);
   // Per kind: thirty calculators missing are lost in four thousand pages, not among the calculators.
   for (const [kind, reasons] of lost) {
     const total = [...wanted.values()].filter((other) => other === kind).length;
