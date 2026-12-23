@@ -2160,8 +2160,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  unemployment: {
- title: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1 2026',
- description: 'Disoccupazione frontalieri: cosa fare dopo il licenziamento in Svizzera, PD U1, NASpI in Italia, importi 2026 e tempi.',
+ title: 'Disoccupazione frontalieri 2026: NASpI o cassa svizzera',
+ description: 'Disoccupazione frontalieri: chi paga e quanto. NASpI dopo il licenziamento, cassa svizzera per il lavoro ridotto, importi 2026, durata e PD U1.',
  keywords: 'disoccupazione frontalieri, naspi frontalieri svizzera, disoccupazione svizzera ALV, PD U1 formulario, indennità disoccupazione frontaliere, naspi italia procedura, assicurazione disoccupazione svizzera, URC ticino, cassa disoccupazione',
  ogTitle: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1',
  ogDescription: 'Licenziamento in Svizzera? PD U1, NASpI Italia, importi e passaggi pratici per i frontalieri.',
@@ -2176,7 +2176,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00"
+ "dateModified": "2026-12-23T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -2187,7 +2187,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Un frontaliere licenziato in Svizzera prende la disoccupazione in Italia o in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. Il frontaliere deve richiedere immediatamente il formulario PD U1 in Svizzera per non perdere il diritto alla NASpI."
+ "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. La domanda va presentata all'INPS entro 68 giorni dalla cessazione, allegando il formulario PD U1."
  }
  },
  {
@@ -2195,7 +2195,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il formulario PD U1 e come si ottiene?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede alla cassa di disoccupazione svizzera (es. URC Bellinzona) e serve per aprire la NASpI in Italia. Senza PD U1 l'INPS non può totalizzare i contributi svizzeri."
+ "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede per iscritto a una cassa di disoccupazione svizzera e si allega alla domanda di NASpI. Se manca, l'INPS chiede i dati direttamente all'istituzione svizzera."
  }
  },
  {
@@ -2234,7 +2234,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Disoccupazione Svizzera per frontalieri: importi e durata 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera AD/ALV pari al 70-80% dello stipendio con tetto CHF 12.350/mese per massimo 18 mesi (fonte: SECO, art. 8 LADI). La residenza fiscale italiana non cambia la durata.` }
+ "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera per lavoro ridotto, pari all'80% del guadagno perso, per 12 periodi di conteggio in due anni, portati a 24 fino al 31 gennaio 2027 (fonte: SECO, LADI art. 31 e seguenti). La residenza fiscale italiana non cambia la durata.` }
  },
  {
  "@type": "Question",

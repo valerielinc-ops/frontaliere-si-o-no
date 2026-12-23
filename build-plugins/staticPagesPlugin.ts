@@ -93,6 +93,7 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
@@ -4273,6 +4274,10 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  const italianPath = sourcePathForContent; // e.g. '/tasse-e-pensione/credito-imposta'
  const isHealthComparison = italianPath.replace(/\/+$/, '') === HEALTH_HREF.it.slice(0, -1);
+ // Confronti con verdetto e tabella: aprono il testo della pagina nelle quattro lingue.
+ if (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') {
+ editorialBlocks.push(...(renderUnemploymentComparison(italianPath, locale) ?? []));
+ }
  // Check SECTION_EDITORIAL for ALL locales (including Italian).
  // If the entry has an 'it' key, use it instead of the inline chain below.
  const sectionKey = findSectionEditorialKey(italianPath, locale);

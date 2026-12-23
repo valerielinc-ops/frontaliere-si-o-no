@@ -756,15 +756,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Un frontaliere licenziato in Svizzera prende la disoccupazione in Italia o in Svizzera?": {
  en: {
  q: "Does a cross-border worker laid off in Switzerland receive unemployment in Italy or Switzerland?",
- a: "A G-permit cross-border worker who loses their job in Switzerland receives unemployment benefits in Italy (NASpI), not in Switzerland. EU Regulation 883/2004 provides that cross-border workers in total unemployment are the responsibility of the country of residence. The cross-border worker must immediately request the PD U1 form in Switzerland to avoid losing the right to NASpI."
+ a: "A G-permit cross-border worker who loses their job in Switzerland receives unemployment benefits in Italy (NASpI), not in Switzerland. EU Regulation 883/2004 provides that cross-border workers in total unemployment are the responsibility of the country of residence. The claim must reach INPS within 68 days of the end of the job, with the PD U1 form attached."
  },
  de: {
  q: "Erhält ein in der Schweiz entlassener Grenzgänger Arbeitslosengeld in Italien oder der Schweiz?",
- a: "Ein Grenzgänger mit G-Bewilligung, der in der Schweiz seine Arbeit verliert, erhält Arbeitslosengeld in Italien (NASpI), nicht in der Schweiz. Die EU-Verordnung 883/2004 sieht vor, dass Grenzgänger bei Vollarbeitslosigkeit vom Wohnsitzstaat betreut werden. Der Grenzgänger muss das Formular PD U1 sofort in der Schweiz beantragen, um den NASpI-Anspruch nicht zu verlieren."
+ a: "Ein Grenzgänger mit G-Bewilligung, der in der Schweiz seine Arbeit verliert, erhält Arbeitslosengeld in Italien (NASpI), nicht in der Schweiz. Die EU-Verordnung 883/2004 sieht vor, dass Grenzgänger bei Vollarbeitslosigkeit vom Wohnsitzstaat betreut werden. Der Antrag ist innert 68 Tagen nach Ende der Stelle bei der INPS zu stellen, mit dem Formular PD U1 als Beilage."
  },
  fr: {
  q: "Un frontalier licencié en Suisse perçoit-il le chômage en Italie ou en Suisse ?",
- a: "Un frontalier titulaire d'un permis G qui perd son emploi en Suisse perçoit les allocations chômage en Italie (NASpI), et non en Suisse. Le règlement UE 883/2004 prévoit que les travailleurs frontaliers en chômage complet relèvent du pays de résidence. Le frontalier doit immédiatement demander le formulaire PD U1 en Suisse pour ne pas perdre son droit à la NASpI."
+ a: "Un frontalier titulaire d'un permis G qui perd son emploi en Suisse perçoit les allocations chômage en Italie (NASpI), et non en Suisse. Le règlement UE 883/2004 prévoit que les travailleurs frontaliers en chômage complet relèvent du pays de résidence. La demande doit parvenir à l'INPS dans les 68 jours suivant la fin de l'emploi, avec le formulaire PD U1."
  }
  },
 
@@ -772,15 +772,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è il formulario PD U1 e come si ottiene?": {
  en: {
  q: "What is the PD U1 form and how do you obtain it?",
- a: "The PD U1 is the European form certifying insurance and contribution periods in Switzerland. It is requested from the Swiss unemployment fund (e.g., URC Bellinzona) and is needed to open the NASpI claim in Italy. Without the PD U1, INPS cannot totalize Swiss contributions."
+ a: "The PD U1 is the European form certifying insurance and contribution periods in Switzerland. You request it in writing from a Swiss unemployment fund and attach it to the NASpI claim. If it is missing, INPS asks the Swiss institution for the data directly."
  },
  de: {
  q: "Was ist das Formular PD U1 und wie erhält man es?",
- a: "Das PD U1 ist das europäische Formular, das die Versicherungs- und Beitragszeiten in der Schweiz bescheinigt. Es wird bei der Schweizer Arbeitslosenkasse (z. B. RAV Bellinzona) beantragt und ist nötig, um in Italien den NASpI-Antrag zu stellen. Ohne PD U1 kann das INPS die Schweizer Beiträge nicht zusammenrechnen."
+ a: "Das PD U1 ist das europäische Formular, das die Versicherungs- und Beitragszeiten in der Schweiz bescheinigt. Es wird schriftlich bei einer Schweizer Arbeitslosenkasse verlangt und dem NASpI-Antrag beigelegt. Fehlt es, holt die INPS die Angaben direkt beim Schweizer Träger ein."
  },
  fr: {
  q: "Qu'est-ce que le formulaire PD U1 et comment l'obtenir ?",
- a: "Le PD U1 est le formulaire européen certifiant les périodes d'assurance et de cotisation en Suisse. Il se demande auprès de la caisse de chômage suisse (p. ex. ORP Bellinzone) et est nécessaire pour ouvrir la demande NASpI en Italie. Sans le PD U1, l'INPS ne peut pas totaliser les cotisations suisses."
+ a: "Le PD U1 est le formulaire européen certifiant les périodes d'assurance et de cotisation en Suisse. Il se demande par écrit à une caisse de chômage suisse et se joint à la demande de NASpI. S'il manque, l'INPS demande directement les données à l'institution suisse."
  }
  },
 
@@ -4527,9 +4527,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  "Disoccupazione Svizzera per frontalieri: importi e durata 2026?": {
- en: { q: "Swiss unemployment benefits for cross-border workers: amounts and duration in 2026?", a: `In 2026, Swiss unemployment for totally unemployed cross-border workers is paid in Italy as NASpI: 75% of the average monthly salary up to EUR ${NASPI_TEXT.en.referenceWage} plus 25% of the excess, capped at EUR ${NASPI_TEXT.en.maxMonthly} gross per month (INPS circular 4/2026). Duration equals half the contribution weeks in the last 4 years (up to 24 months with PD U1). A cross-border worker in partial unemployment (e.g. short-time work agreed with the Swiss employer) receives instead the Swiss AD/ALV benefit at 70-80% of the salary, capped at CHF 12,350/month for up to 18 months (source: SECO, art. 8 AVIG/LADI). Italian tax residence does not change the duration.` },
- de: { q: "Arbeitslosigkeit Schweiz fuer Grenzgaenger: Betraege und Dauer 2026?", a: `2026 wird die Schweizer Arbeitslosigkeit fuer voll arbeitslose Grenzgaenger in Italien als NASpI ausgezahlt: 75 % des mittleren Monatslohns bis ${NASPI_TEXT.de.referenceWage} EUR plus 25 % des uebersteigenden Betrags, Obergrenze ${NASPI_TEXT.de.maxMonthly} EUR brutto pro Monat (INPS-Rundschreiben 4/2026). Die Dauer entspricht der Haelfte der Beitragswochen der letzten 4 Jahre (bis zu 24 Monate mit PD U1). Bei Kurzarbeit (Kurzarbeitsentschaedigung mit dem Schweizer Arbeitgeber) erhaelt der Grenzgaenger stattdessen die Schweizer AD/ALV-Leistung mit 70-80 % des Lohns, Obergrenze CHF 12'350/Monat fuer bis zu 18 Monate (Quelle: SECO, Art. 8 AVIG). Der italienische Steuerwohnsitz aendert die Dauer nicht.` },
- fr: { q: "Chomage suisse pour frontaliers : montants et duree en 2026 ?", a: `En 2026, le chomage suisse pour les frontaliers totalement au chomage est verse en Italie sous forme de NASpI : 75 % du salaire mensuel moyen jusqu'a ${NASPI_TEXT.fr.referenceWage} EUR plus 25 % de la part excedentaire, plafond mensuel de ${NASPI_TEXT.fr.maxMonthly} EUR bruts (circulaire INPS 4/2026). La duree correspond a la moitie des semaines de cotisation des 4 dernieres annees (jusqu'a 24 mois avec PD U1). En chomage partiel (reduction d'horaire negociee avec l'employeur suisse), le frontalier percoit au contraire l'indemnite suisse AD/ALV a 70-80 % du salaire, plafond CHF 12 350/mois pour 18 mois au maximum (source : SECO, art. 8 LACI). La residence fiscale italienne ne modifie pas la duree.` }
+ en: { q: "Swiss unemployment benefits for cross-border workers: amounts and duration in 2026?", a: `In 2026, Swiss unemployment for totally unemployed cross-border workers is paid in Italy as NASpI: 75% of the average monthly salary up to EUR ${NASPI_TEXT.en.referenceWage} plus 25% of the excess, capped at EUR ${NASPI_TEXT.en.maxMonthly} gross per month (INPS circular 4/2026). Duration equals half the contribution weeks in the last 4 years (up to 24 months with PD U1). A cross-border worker in partial unemployment (e.g. short-time work agreed with the Swiss employer) receives instead the Swiss short-time work compensation: 80% of the lost earnings, for 12 accounting periods within two years, raised to 24 until 31 January 2027 (source: SECO, AVIG/LADI art. 31 ff.). Italian tax residence does not change the duration.` },
+ de: { q: "Arbeitslosigkeit Schweiz fuer Grenzgaenger: Betraege und Dauer 2026?", a: `2026 wird die Schweizer Arbeitslosigkeit fuer voll arbeitslose Grenzgaenger in Italien als NASpI ausgezahlt: 75 % des mittleren Monatslohns bis ${NASPI_TEXT.de.referenceWage} EUR plus 25 % des uebersteigenden Betrags, Obergrenze ${NASPI_TEXT.de.maxMonthly} EUR brutto pro Monat (INPS-Rundschreiben 4/2026). Die Dauer entspricht der Haelfte der Beitragswochen der letzten 4 Jahre (bis zu 24 Monate mit PD U1). Bei Kurzarbeit (Kurzarbeitsentschaedigung mit dem Schweizer Arbeitgeber) erhält der Grenzgänger stattdessen 80 % des Verdienstausfalls von der Schweizer Arbeitslosenversicherung, für 12 Abrechnungsperioden in zwei Jahren, bis 31. Januar 2027 auf 24 erhöht (Quelle: SECO, AVIG Art. 31 ff.). Der italienische Steuerwohnsitz aendert die Dauer nicht.` },
+ fr: { q: "Chomage suisse pour frontaliers : montants et duree en 2026 ?", a: `En 2026, le chomage suisse pour les frontaliers totalement au chomage est verse en Italie sous forme de NASpI : 75 % du salaire mensuel moyen jusqu'a ${NASPI_TEXT.fr.referenceWage} EUR plus 25 % de la part excedentaire, plafond mensuel de ${NASPI_TEXT.fr.maxMonthly} EUR bruts (circulaire INPS 4/2026). La duree correspond a la moitie des semaines de cotisation des 4 dernieres annees (jusqu'a 24 mois avec PD U1). En chomage partiel (reduction d'horaire negociee avec l'employeur suisse), le frontalier perçoit au contraire l'indemnité suisse de réduction de l'horaire de travail : 80 % du gain perdu, pour 12 périodes de décompte en deux ans, portées à 24 jusqu'au 31 janvier 2027 (source : SECO, LACI art. 31 et suivants). La residence fiscale italienne ne modifie pas la duree.` }
  },
 
  "Quali documenti servono per la disoccupazione frontalieri Svizzera-Italia?": {
