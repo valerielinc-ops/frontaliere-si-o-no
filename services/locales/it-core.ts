@@ -3545,7 +3545,7 @@ Regole:
  'seo.shopping.description': 'Calcolatore spesa transfrontaliera: confronto prezzi, franchigia doganale e consigli per risparmiare tra Italia e Svizzera.',
  'seo.guide.description': 'Guida completa per frontalieri: tutto quello che serve sapere per lavorare in Svizzera dall\'Italia nel 2027.',
  'seo.fisco.description': 'Sezione fiscale per frontalieri: imposta alla fonte, IRPEF, nuovo accordo 2026, simulatore fiscale e pianificazione previdenziale.',
- 'seo.stats.description': 'Statistiche frontalieri in tempo reale: stipendi, occupazione, traffico, prezzi benzina e osservatorio mercato del lavoro.',
+ 'seo.stats.description': 'Statistiche sui frontalieri in Ticino: stipendi, occupazione, traffico ai valichi, prezzi della benzina e osservatorio del mercato del lavoro.',
  'seo.vita.description': 'Vivere da frontaliere: comuni migliori, scuole, aziende ticinesi, eventi e qualità della vita in Canton Ticino.',
  'seo.blog.description': 'Articoli e guide per frontalieri: tassazione, previdenza, mercato del lavoro, assicurazioni e novità normative 2027.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)
