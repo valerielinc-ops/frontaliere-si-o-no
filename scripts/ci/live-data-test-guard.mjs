@@ -533,6 +533,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
+    file: 'tests/build-plugins/visible-copy-jargon.test.ts',
+    roots: ['services/locales/'],
+    since: '2026-12-24',
+    evidence: 'review',
+    reason: 'it reads only the hand-written UI copy modules *-seo-links.ts and *-job-market.ts (and page generator sources), which no crawler or publisher writes; those sentences are the subject of the test, so a fixture would not check them. It never opens blog-meta or blog-body',
+  },
+  {
     file: 'tests/hub-demand-links.test.ts',
     roots: ['data/evidence-index.json'],
     since: '2026-12-23',

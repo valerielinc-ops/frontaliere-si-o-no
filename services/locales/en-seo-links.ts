@@ -44,7 +44,7 @@ const enSeoLinks: Record<string, string> = {
   'seoLinks.stats.fuelBannerCta': 'Open today\'s page',
   'seoLinks.stats.healthBanner': 'Compare 2026 health-insurance premiums by canton and age bracket.',
   'seoLinks.stats.healthBannerCta': 'Open per-canton pages',
-  'seoLinks.stats.jobsBanner': 'Weekly snapshot of the Ticino job market — new openings, most active employers, most in-demand roles.',
+  'seoLinks.stats.jobsBanner': 'A weekly look at the Ticino job market — new openings, most active employers, most in-demand roles.',
   'seoLinks.stats.jobsBannerCta': 'Open the weekly report',
 
   // JobBoard sidebar

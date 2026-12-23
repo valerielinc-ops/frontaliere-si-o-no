@@ -680,10 +680,10 @@ function renderHubWebcamLink(slug: BorderCrossingSlug, copy: Copy): string {
 }
 
 const BORDER_FRESHNESS_COPY = {
-  it: { observed: 'Ultima osservazione', generated: 'Pagina generata', snapshot: 'Snapshot osservato', stale: 'Dato scaduto: non descrive il traffico attuale', missing: 'Data osservazione non disponibile', status: 'Ultima lettura disponibile' },
-  en: { observed: 'Last observation', generated: 'Page generated', snapshot: 'Observed snapshot', stale: 'Outdated reading: not current traffic', missing: 'Observation date unavailable', status: 'Last available reading' },
+  it: { observed: 'Ultima osservazione', generated: 'Pagina generata', snapshot: 'Rilevazione', stale: 'Dato scaduto: non descrive il traffico attuale', missing: 'Data osservazione non disponibile', status: 'Ultima lettura disponibile' },
+  en: { observed: 'Last observation', generated: 'Page generated', snapshot: 'Reading taken', stale: 'Outdated reading: not current traffic', missing: 'Observation date unavailable', status: 'Last available reading' },
   de: { observed: 'Letzte Beobachtung', generated: 'Seite erstellt', snapshot: 'Beobachteter Stand', stale: 'Veraltete Messung: kein aktueller Verkehr', missing: 'Beobachtungsdatum nicht verfügbar', status: 'Letzte verfügbare Messung' },
-  fr: { observed: 'Dernière observation', generated: 'Page générée', snapshot: 'Instantané observé', stale: 'Mesure périmée : trafic actuel inconnu', missing: 'Date d’observation indisponible', status: 'Dernière mesure disponible' },
+  fr: { observed: 'Dernière observation', generated: 'Page générée', snapshot: 'Relevé', stale: 'Mesure périmée : trafic actuel inconnu', missing: 'Date d’observation indisponible', status: 'Dernière mesure disponible' },
 };
 
 function observationBadge(value: string | null | undefined, locale: BorderWaitLocale, today: Date): string {
@@ -873,7 +873,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Stima percorso live (HERE)',
     sourceTomtom: 'Stima TomTom (flusso veicolare)',
     sourceGoogle: 'Stima Google Maps',
-    sourceRouting: 'Stima percorso live (provider a rotazione)',
+    sourceRouting: 'Stima del percorso in diretta (servizi di navigazione a turno)',
     sourceOfficial: 'Segnale ufficiale viabilità',
     sourceOfficialWebcam: 'Segnale ufficiale + webcam live',
     sourceWebcam: 'Stima da webcam (analisi immagine live)',
@@ -988,7 +988,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Live route estimate (HERE)',
     sourceTomtom: 'TomTom estimate (traffic flow)',
     sourceGoogle: 'Google Maps estimate',
-    sourceRouting: 'Live route estimate (rotating provider)',
+    sourceRouting: 'Live route estimate (navigation services in rotation)',
     sourceOfficial: 'Official traffic signal',
     sourceOfficialWebcam: 'Official signal + live webcam',
     sourceWebcam: 'Webcam estimate (live image analysis)',
@@ -1103,7 +1103,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Live-Routenschätzung (HERE)',
     sourceTomtom: 'TomTom-Schätzung (Verkehrsfluss)',
     sourceGoogle: 'Google-Maps-Schätzung',
-    sourceRouting: 'Live-Routenschätzung (rotierender Provider)',
+    sourceRouting: 'Live-Routenschätzung (abwechselnde Navigationsdienste)',
     sourceOfficial: 'Offizielles Verkehrssignal',
     sourceOfficialWebcam: 'Offizielles Signal + Live-Webcam',
     sourceWebcam: 'Webcam-Schätzung (Live-Bildanalyse)',
@@ -1218,7 +1218,7 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Estimation d\'itinéraire en direct (HERE)',
     sourceTomtom: 'Estimation TomTom (flux de trafic)',
     sourceGoogle: 'Estimation Google Maps',
-    sourceRouting: 'Estimation d\'itinéraire en direct (provider rotatif)',
+    sourceRouting: 'Estimation d\'itinéraire en direct (services de navigation en alternance)',
     sourceOfficial: 'Signal officiel de trafic',
     sourceOfficialWebcam: 'Signal officiel + webcam en direct',
     sourceWebcam: 'Estimation par webcam (analyse d\'image en direct)',
@@ -1579,7 +1579,7 @@ function renderHubPlanningProse(
   const faqLabels = locale === 'it'
     ? {
         title: 'Domande sulla tabella',
-        q1: 'Cosa significa "snapshot" rispetto a "live" nella pillola?',
+        q1: 'Nella pillola, che differenza c’è tra "rilevazione" e "live"?',
         a1: "Controlla la data e l’ora accanto alla lettura. La pagina prova a mostrare l’ultimo dato disponibile; se non arriva un aggiornamento, resta la lettura precedente. Non considerare attuale un dato segnalato come scaduto.",
         q2: 'Perché alcune righe restano a "—" dopo l’aggiornamento?',
         a2: 'Un trattino indica che per quel valico non c’è una misura recente: non vuol dire che non ci sia coda. Alcuni valichi non sono coperti dalla rilevazione, altri restano senza misura quando le letture del mese sono esaurite. La pagina del valico riporta l’ultima osservazione con la sua ora, la webcam dove esiste e i valichi vicini.',
@@ -1587,7 +1587,7 @@ function renderHubPlanningProse(
     : locale === 'en'
     ? {
         title: 'Table FAQ',
-        q1: 'What does "snapshot" vs "live" mean in the pill?',
+        q1: 'In the pill, what is the difference between "reading taken" and "live"?',
         a1: "Check the date and time beside the reading. The page attempts to show the latest available observation; if no update arrives, the previous reading remains. Do not treat an expired reading as current.",
         q2: 'Why do some rows stay at "—" after updating?',
         a2: 'A dash means there is no recent measurement for that crossing, not that there is no queue. Some crossings are not covered, and others go without a reading when the month’s measurements run out. The crossing page shows the last observation with its time, the webcam where there is one and the nearby crossings.',
@@ -1595,14 +1595,14 @@ function renderHubPlanningProse(
     : locale === 'de'
     ? {
         title: 'FAQ zur Tabelle',
-        q1: 'Was bedeutet „Snapshot" vs „live" in der Pille?',
+        q1: 'Was ist in der Pille der Unterschied zwischen „Messung" und „live"?',
         a1: "Prüfe Datum und Uhrzeit neben dem Messwert. Die Seite versucht, die neueste Beobachtung anzuzeigen. Ohne Aktualisierung bleibt der vorherige Wert sichtbar. Veraltete Werte beschreiben nicht die aktuelle Lage.",
         q2: 'Warum bleiben manche Zeilen nach der Aktualisierung auf „—"?',
         a2: 'Ein Strich bedeutet, dass für diesen Übergang keine aktuelle Messung vorliegt, nicht, dass es keine Warteschlange gibt. Einige Übergänge werden nicht erfasst, bei anderen fehlt die Messung, wenn das monatliche Kontingent aufgebraucht ist. Die Seite des Übergangs zeigt die letzte Beobachtung mit Uhrzeit, die Webcam, sofern vorhanden, und die nahen Übergänge.',
       }
     : {
         title: 'FAQ tableau',
-        q1: 'Que signifie « instantané » vs « live » dans la pastille ?',
+        q1: 'Dans la pastille, quelle différence entre « relevé » et « live » ?',
         a1: "Vérifiez la date et l’heure près de la mesure. La page essaie de montrer la dernière observation disponible. Sans actualisation, la valeur précédente reste visible. Une valeur périmée ne décrit pas la situation actuelle.",
         q2: 'Pourquoi certaines lignes restent à « — » après l’actualisation ?',
         a2: 'Un tiret signifie qu’il n’y a pas de mesure récente pour ce passage, et non qu’il n’y a pas de file. Certains passages ne sont pas couverts, d’autres restent sans mesure quand le quota du mois est épuisé. La page du passage indique la dernière observation avec son heure, la webcam lorsqu’elle existe et les passages voisins.',
