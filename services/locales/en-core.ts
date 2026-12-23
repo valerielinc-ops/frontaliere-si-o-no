@@ -24,7 +24,7 @@ const enCore: Record<string, string> = {
  'consent.essential': 'Essential cookies',
  'consent.alwaysOn': 'Always on',
  'consent.analytics': 'Analytics cookies (Google Analytics)',
- 'consent.advertising': 'Advertising cookies (Google AdSense)',
+ 'consent.advertising': 'Advertising cookies (Google AdSense and Google Ad Manager)',
  'consent.acceptAll': 'Accept all',
  'consent.rejectAll': 'Reject non-essential',
  'consent.customize': 'Customize',

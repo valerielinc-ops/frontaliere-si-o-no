@@ -9,7 +9,8 @@ import municipalitiesFile from '../../data/canton-municipalities.json';
  * Regression for follow-up 6418 items 3-4: expired-job "similar jobs"
  * copy used to hardcode the Ticino hub and a dead DE slug
  * `/de/job-suche-tessin/`. The shipped renderer now builds
- * `listingPath` from `buildCantonAwareSection(locale, jobCanton)`.
+ * `listingPath` from `buildCantonAwareSection(locale, pageCanton)`: the canton of
+ * the recorded posting, or of the vacancies listed when no record exists.
  *
  * The plugin cannot be imported in a sparse worktree (it pulls `data/jobs`
  * at module scope). This test drives the same resolver the plugin calls
@@ -47,10 +48,11 @@ describe('expired-job similar-jobs listing path', () => {
     }
   });
 
-  it('the expired-job renderer assigns listingPath from buildCantonAwareSection(locale, jobCanton)', () => {
+  it('the expired-job renderer assigns listingPath from the canton of the posting', () => {
     expect(PLUGIN_SRC).toMatch(
-      /const listingPath = `\$\{localePrefix\[locale\]\}\/\$\{buildCantonAwareSection\(locale, jobCanton\)\}\/`/,
+      /const listingPath = `\$\{localePrefix\[locale\]\}\/\$\{buildCantonAwareSection\(locale, pageCanton\)\}\/`/,
     );
+    expect(PLUGIN_SRC).toContain('const pageCanton = landing ? landing.canton ?? AGGREGATE_KEY : jobCanton;');
     expect(PLUGIN_SRC).toMatch(/href="\$\{listingPath\}"/);
   });
 });

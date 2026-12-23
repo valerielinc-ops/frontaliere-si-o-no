@@ -84,6 +84,24 @@ import {
   renderDiscoverMore,
 } from './shared/seoContentTokens';
 import { PARTNERS, buildAffiliateLinkHref } from '../services/affiliateService';
+import {
+  euMonthlyPremium,
+  isCurrentEuPremiumSnapshot,
+  type EuHealthPremiums,
+  type HealthPremiumAgeGroup,
+} from '../services/healthPremiumResidency';
+import {
+  HEALTH_PREMIUM_ADVICE_COPY,
+  HEALTH_PREMIUM_GUIDE_COPY,
+  HEALTH_PREMIUM_GUIDE_SOURCES,
+  computePremiumLevers,
+  type CantonGuideInput,
+  type ItalyPremiumRange,
+  type PremiumQuotes,
+  type PremiumTier,
+  type RootGuideInput,
+} from './shared/healthPremiumGuides';
+import { officialMeanNote } from './shared/officialPremiumChange';
 
 // ── Feature-specific "Scopri di più" CTAs ─────────────────────
 // Three contextually relevant links per locale for the F2 health-premiums feature.
@@ -259,6 +277,8 @@ export interface HealthPremiumsDataset {
   year?: number;
   insurers?: InsurerEntry[];
   premiums?: Record<string, CantonPremiumBlock>;
+  /** Quotazioni per franchigia e modello; assenti negli archivi storici. */
+  quotes?: PremiumQuotes;
 }
 
 // ── Helpers ────────────────────────────────────────────────────
@@ -589,12 +609,51 @@ function resolveInsurerName(dataset: HealthPremiumsDataset, id: string): string 
   return match?.name ?? `Cassa #${id}`;
 }
 
+/** Distanza fra il premio più alto e il più basso, `null` se non c'è scelta. */
+function premiumGap(min: number | null, max: number | null, locale: HealthPremiumLocale): string | null {
+  return min !== null && max !== null && max > min ? formatCHF(max - min, locale) : null;
+}
+
+const EU_AGE_GROUP: Record<HealthPremiumRiskClass, HealthPremiumAgeGroup> = { KIN: '0-18', JUG: '19-25', ERW: '26+' };
+
+/** Forchetta dei premi per chi abita in Italia (fonte UFSP, premi UE), senza infortuni. */
+function italyPremiumRange(
+  snapshot: EuHealthPremiums | null | undefined,
+  riskClass: HealthPremiumRiskClass,
+  locale: HealthPremiumLocale,
+): ItalyPremiumRange | null {
+  if (!snapshot) return null;
+  const amounts = Object.values(snapshot.countries.IT.insurers)
+    .map((insurer) => euMonthlyPremium(insurer, EU_AGE_GROUP[riskClass], false))
+    .filter((amount): amount is number => amount !== null);
+  if (amounts.length === 0) return null;
+  return {
+    year: snapshot.year,
+    min: formatCHF(Math.min(...amounts), locale),
+    max: formatCHF(Math.max(...amounts), locale),
+  };
+}
+
+const GUIDE_SOURCE_LABELS: Record<keyof typeof HEALTH_PREMIUM_GUIDE_SOURCES, string> = {
+  residencePremium: 'UFSP / BAG / FOPH / OFSP — UE / EU',
+  crossBorder: 'UFSP / BAG / FOPH / OFSP — permesso G / Ausweis G / permit G / permis G',
+  choiceLeaflet: 'Istituzione comune LAMal / Gemeinsame Einrichtung KVG / Institution commune LAMal',
+  switching: 'Priminfo',
+};
+
+function renderGuideSources(locale: HealthPremiumLocale): string {
+  const links = (Object.keys(HEALTH_PREMIUM_GUIDE_SOURCES) as Array<keyof typeof HEALTH_PREMIUM_GUIDE_SOURCES>)
+    .map((key) => `<a href="${esc(HEALTH_PREMIUM_GUIDE_SOURCES[key])}" class="underline">${esc(GUIDE_SOURCE_LABELS[key])}</a>`)
+    .join(' · ');
+  return `<p class="s-E7ZJqo">${esc(HEALTH_PREMIUM_GUIDE_COPY[locale].sourcesLabel)}: ${links}</p>`;
+}
+
 // ── Localised copy ─────────────────────────────────────────────
 
 interface LeafCopy {
   breadcrumbHome: string;
   breadcrumbRoot: string;
-  h1: (canton: string, age: string) => string;
+  h1: (canton: string, age: string, year: number) => string;
   intro: (canton: string, age: string, median: string, min: string, max: string, year: number) => string;
   /**
    * 1-line tagline (≤120 chars) used as the lede on per-age leaf pages.
@@ -605,8 +664,6 @@ interface LeafCopy {
    * text-to-HTML ratio) is preserved.
    */
   introShort: (canton: string, age: string, year: number) => string;
-  /** Action-oriented "Consiglio" banner copy. See HubCopy.advice. */
-  advice: HpAdviceCopy;
   tableHeaders: { rank: string; insurer: string; premium: string };
   top20Title: (canton: string, age: string) => string;
   editorialTitle: string;
@@ -616,7 +673,6 @@ interface LeafCopy {
   comparatorCTAText: string;
   statsLabels: { median: string; min: string; max: string; insurers: string };
   faqTitle: string;
-  faq: Array<{ q: (canton: string, age: string) => string; a: (canton: string, age: string, median: string, min: string, max: string) => string }>;
   priceUnit: string;
   /**
    * Anchor text for the link out to the national table. The 26-canton ranking
@@ -625,6 +681,8 @@ interface LeafCopy {
    * affordance as one link instead of the whole block.
    */
   fullRankingLink: string;
+  /** Unità del riquadro «Δ»: «32 casse». */
+  fundsUnit: string;
   /** Localised copy for the "Variazione vs {priorYear}" section (F2 A3). */
   yoy: {
     sectionTitle: (priorYear: number) => string;
@@ -669,13 +727,6 @@ interface HubCopy {
    * is preserved.
    */
   introCantonShort: (canton: string, year: number) => string;
-  /**
-   * Action-oriented "Consiglio" banner copy used directly under the H1.
-   * The `cheap`/`mid`/`expensive` variants are picked based on the
-   * canton's national ranking tertile; the `yoy*` add-ons are appended
-   * when prior-year data is available.
-   */
-  advice: HpAdviceCopy;
   ageGridTitle: (canton: string) => string;
   cantonGridTitle: string;
   cantonGridHeaders: { canton: string; median: string; min: string; max: string };
@@ -687,8 +738,6 @@ interface HubCopy {
   rootBackgroundTitle: string;
   rootBackground: string;
   faqTitle: string;
-  rootFaq: Array<{ q: string; a: (year: number) => string }>;
-  cantonFaq: Array<{ q: (canton: string) => string; a: (canton: string, median: string, year: number) => string }>;
   priceUnit: string;
   updatedLabel: string;
   /** Canton-hub YoY summary copy (F2 A3). */
@@ -708,140 +757,36 @@ interface HubCopy {
       cumulative: string,
     ) => string;
   };
-  /**
-   * Canton-hub contextual prose ("Cosa significa questo dato per te").
-   * Rendered between the lede header and the stats tiles to give the page
-   * substantive frontaliere-relevant content — fixing the Semrush
-   * text-to-HTML ratio gate while staying coherent with the page topic.
-   */
-  cantonContext: {
-    title: string;
-    body: (canton: string, median: string, year: number) => string;
-  };
-  /**
-   * Root-hub methodology prose. Explains how cross-canton comparison works,
-   * BAG premium regions, and what cross-border workers should look at first.
-   */
-  rootMethodology: {
-    title: string;
-    body: (year: number) => string;
-  };
-  /**
-   * Root-hub frontaliere deep dive — opt-out, CMU/SSN trade-off, family
-   * coverage, and the formal "right of option" deadline. Adds substantial
-   * topic-relevant prose to the root landing so the EN/DE/FR root pages
-   * (which had the leanest ratios pre-fix at 9.8-10.5%) clear the 10% gate
-   * with margin and the IT root mirrors the lift.
-   */
-  rootFrontalierGuide: {
-    title: string;
-    intro: string;
-    bullets: ReadonlyArray<{ heading: string; body: string }>;
-  };
-  /**
-   * Root-hub deductible / model trade-off methodology block.  Explains how
-   * the four LAMal models (standard, family-doctor, telmed, HMO) and the
-   * five deductible tiers compose monthly cost so readers understand why
-   * the median number on each canton page is just the starting point.
-   */
-  rootDeductibleAndModelGuide: {
-    title: string;
-    body: string;
-    bullets: ReadonlyArray<{ heading: string; body: string }>;
-  };
-  /**
-   * Per-canton supplementary methodology block. Discusses the four cost
-   * levers (region, model, deductible, fund) with a concrete monthly-saving
-   * scenario that uses the canton's median premium as the anchor. Pushes
-   * sparse-data canton hubs (Uri / Zug at ~11% pre-fix) safely above the
-   * 10% Semrush gate while staying coherent with the page topic.
-   */
-  cantonDeductibleGuide: {
-    title: string;
-    body: (canton: string, median: string) => string;
-    bullets: ReadonlyArray<{ heading: string; body: string }>;
-  };
-  /**
-   * Per-canton frontaliere-only block — the formal opt-out form, the
-   * 3-month exercise window, the CMU/SSN comparison, dependants, and what
-   * the median premium implies for a cross-border household budget. Anchored
-   * with locale-aware copy so DE/FR canton hubs (which were leanest) inherit
-   * the same lift as IT/EN.
-   */
-  cantonFrontalierGuide: {
-    title: string;
-    body: (canton: string) => string;
-    bullets: ReadonlyArray<{ heading: string; body: string }>;
-  };
+
 }
 
 const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
   it: {
     breadcrumbHome: 'Home',
     breadcrumbRoot: 'Premi Cassa Malati',
-    h1: (c, a) => `Premi Cassa Malati ${c} 2026 — fascia ${a}`,
+    h1: (c, a, y) => `Premi Cassa Malati ${c} ${y} — fascia ${a}`,
     intro: (c, a, median, min, max, year) =>
       `Premi LAMal ${year} in ${c} per ${a}: mediana ${median} CHF/mese, range da ${min} a ${max} CHF. Dati ufficiali UFSP/BAG con franchigia minima (CHF 300 adulti, CHF 0 bambini), senza copertura infortuni. Confronta le principali casse malati e trova l'assicurazione più conveniente per la tua situazione familiare.`,
     introShort: (c, a, year) =>
       `Premi LAMal ${year} in ${c} — fascia ${a}. Ranking delle casse e delta sull'anno scorso.`,
-    advice: {
-      eyebrow: 'Consiglio',
-      cheap: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: tra i più economici. Cambiando cassa puoi risparmiare ulteriori CHF 80–180/mese.`,
-      mid: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: nella fascia centrale. Risparmio tipico cambiando cassa: CHF 100–200/mese.`,
-      expensive: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: tra i più cari. Il risparmio annuo cambiando cassa può superare CHF 1 800.`,
-      yoyPositive: (delta) => `Premi in aumento del ${delta} sul 2025: il confronto è più importante che mai.`,
-      yoyStable: 'Premi sostanzialmente stabili rispetto al 2025.',
-      yoyNegative: (delta) => `Premi in calo del ${delta} sul 2025 — buona finestra per rinegoziare.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} è ${pos}° su ${total} cantoni · più economico di ${cheaper}, più caro di ${total - pos}.`,
-    },
     tableHeaders: { rank: 'Posizione', insurer: 'Cassa Malati', premium: 'Premio mensile' },
     top20Title: (c, a) => `Top 20 casse malati in ${c} — ${a}`,
     editorialTitle: 'Come funziona il premio LAMal in questa fascia',
     editorial: (c, a, median, year) =>
-      `Sotto la legge LAMal svizzera, tutti i residenti devono stipulare un'assicurazione malattia di base. Il premio varia per cantone, regione premi e cassa, ma è uniforme tra tutti gli adulti dai 26 anni in su: non esistono aumenti legati all'età in senso stretto come nelle assicurazioni complementari. Per ${c} nel ${year}, la mediana della fascia ${a} si attesta su ${median} CHF/mese. I frontalieri residenti in Italia che lavorano in Svizzera possono scegliere il regime sanitario tra LAMal svizzera o SSN italiano (diritto di opzione), un passaggio che va valutato con un consulente autorizzato. Chi opta per la LAMal paga il premio indicato e riceve le prestazioni di base in Svizzera; chi sceglie il SSN italiano resta coperto in Italia ma perde la rete di fornitori svizzeri. La scelta dipende dall'età, dallo stato di salute, dal luogo di residenza e dalla famiglia. Le casse più economiche nella fascia di età che ti interessa variano ogni anno: usa la tabella sopra per identificarle e confrontale con il nostro strumento.`,
+      `Sotto la legge LAMal svizzera, tutti i residenti devono stipulare un'assicurazione malattia di base. Il premio varia per cantone, regione di premio, cassa, franchigia e modello, ma dai 26 anni in su non cambia con l’età, a differenza di quanto può succedere nelle assicurazioni complementari. Per ${c} nel ${year}, la mediana della fascia ${a} si attesta su ${median} CHF/mese. I premi di questa pagina sono quelli di chi abita nel cantone. Chi abita in Italia e lavora in Svizzera ha un’altra scelta: chiedere l’esenzione entro tre mesi e restare nel SSN, oppure assicurarsi con la LAMal e pagare il premio che la cassa fissa per chi abita in Italia. La cassa più economica può cambiare ogni anno: la tabella qui sopra le ordina per prezzo e il comparatore permette di impostare residenza, età, franchigia e copertura infortuni.`,
     derivationNote:
-      "Nota: i premi per bambini (0-18) e giovani adulti (19-25) sono stimati applicando i massimali statutari BAG 2026 (25% e 80% del premio adulto); per valori esatti per singola cassa consulta il comparatore.",
+      'Nota: per una parte delle casse manca il premio ufficiale di questa fascia; qui è stimato in proporzione al premio adulto (25% fino a 18 anni, 80% da 19 a 25). Per i valori esatti usa il comparatore o Priminfo.',
     comparatorCTA: 'Vai al comparatore',
     comparatorCTAText: 'Apri il comparatore pre-filtrato su questo cantone e fascia d\'età per vedere tutte le casse con preventivi personalizzati.',
     statsLabels: { median: 'Mediana', min: 'Premio minimo', max: 'Premio massimo', insurers: 'Casse considerate' },
     faqTitle: 'Domande frequenti',
-    faq: [
-      {
-        q: (c, a) => `Quanto costa la cassa malati in ${c} per la fascia ${a}?`,
-        a: (c, a, m, min, max) =>
-          `Nel ${c} la fascia ${a} paga in media ${m} CHF al mese di premio LAMal di base (franchigia 300, senza infortuni). Il range tra le casse va da ${min} a ${max} CHF/mese. Le differenze dipendono dal modello assicurativo (standard, medico di base, telmed, HMO).`,
-      },
-      {
-        q: () => 'Quale cassa malati è più economica?',
-        a: (_, __, ___, min) =>
-          `La cassa più economica varia ogni anno — nel 2026 il premio minimo mensile per la fascia indicata è di ${min} CHF. Consulta la tabella completa per vedere il ranking aggiornato di tutte le casse nel cantone selezionato.`,
-      },
-      {
-        q: () => 'Come risparmio sul premio?',
-        a: () =>
-          "Tre leve principali: (1) scegli un modello alternativo — medico di base, HMO o telemedicina risparmia tipicamente 10-20% rispetto allo standard; (2) alza la franchigia fino a CHF 2 500 se sei in salute (risparmio fino al 50%); (3) confronta ogni ottobre le nuove tariffe dell'anno seguente e cambia cassa entro il 30 novembre se trovi un'offerta migliore.",
-      },
-      {
-        q: () => 'I frontalieri pagano la LAMal?',
-        a: () =>
-          'I frontalieri che lavorano in Svizzera hanno il diritto di opzione tra LAMal svizzera e SSN italiano (o assicurazione privata in Francia/Germania/Austria). Chi sceglie la LAMal paga il premio pieno come un residente svizzero; chi opta per il SSN italiano resta coperto in Italia. La scelta va esercitata entro 3 mesi dall\'inizio dell\'attività e va valutata caso per caso.',
-      },
-      {
-        q: () => 'Il premio cambia con l\'età?',
-        a: () =>
-          "Sotto la LAMal il premio è uniforme per tutti gli adulti dai 26 anni in su: non aumenta con l'età. Bambini (0-18) e giovani adulti (19-25) pagano meno per legge. Nelle assicurazioni complementari (LCA), invece, il premio cresce progressivamente con l'età.",
-      },
-    ],
     priceUnit: 'CHF/mese',
     fullRankingLink: 'Classifica completa dei 26 cantoni',
+    fundsUnit: 'casse',
     yoy: {
       sectionTitle: (py) => `Variazione rispetto al ${py}`,
       summary: (c, a, medPct, py, n) =>
-        `Rispetto al ${py}, il premio mediano in ${c} per la fascia ${a} è variato di ${medPct} (${n} casse confrontate). Questa variazione riflette la revisione annuale delle tariffe approvata dal Consiglio federale e pubblicata a fine settembre. Nelle tabelle qui sotto confrontiamo, per ogni cassa con dati in entrambi gli anni, il premio attuale con quello dell'anno precedente per evidenziare gli aumenti e le riduzioni più significative.`,
+        `In ${c}, per la fascia ${a}, la variazione mediana dei premi rispetto al ${py} è di ${medPct}: è il valore centrale fra le ${n} casse che hanno una tariffa in entrambi gli anni. I due anni si confrontano a parità di regione di premio, franchigia ordinaria, modello standard e senza infortuni, e per bambini e ragazzi senza gli sconti dal terzo figlio. Le tariffe nuove sono approvate dall’Ufficio federale della sanità pubblica e pubblicate a fine settembre. La tabella mostra la variazione di ogni cassa.`,
       tableCaption: (py) => `Top 20 casse per variazione percentuale rispetto al ${py}, dalla riduzione più marcata all'aumento più alto`,
       tableHeaders: { rank: 'Posizione', insurer: 'Cassa malati', delta: `Δ vs anno prec.` },
       emptyPriorNote: (py) =>
@@ -850,76 +795,36 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     triYear: {
       sectionTitle: (oy, cy) => `Trend triennale ${oy} → ${cy}`,
       summary: (c, a, oy, py, cy, yoyOlder, yoyRecent, cum) =>
-        `Andamento dei premi LAMal in ${c} per la fascia ${a} negli ultimi tre anni: ${oy} → ${py} → ${cy}, con variazioni ${yoyOlder} e ${yoyRecent}, per un totale cumulato di ${cum} sul biennio. La traiettoria mostra come la revisione tariffaria annuale del Consiglio federale si sia stratificata: un singolo aumento può sembrare contenuto, ma la somma su due esercizi è la lettura corretta per pianificare il budget familiare.`,
+        `Premi LAMal in ${c} per la fascia ${a}, ${oy} → ${py} → ${cy}: la variazione mediana per cassa è stata di ${yoyOlder} il primo anno e di ${yoyRecent} il secondo, ${cum} in totale. Il grafico mostra invece la mediana di tutte le casse attive in ciascun anno.`,
       sparklineLabel: (c, a) => `Mediana dei premi mensili in ${c} per la fascia ${a} negli ultimi tre anni (CHF/mese)`,
     },
   },
   en: {
     breadcrumbHome: 'Home',
     breadcrumbRoot: 'Health Insurance Premiums',
-    h1: (c, a) => `Health insurance premiums ${c} 2026 — ${a}`,
+    h1: (c, a, y) => `Health insurance premiums ${c} ${y} — ${a}`,
     intro: (c, a, m, min, max, year) =>
       `LAMal health insurance premiums ${year} in ${c} for ${a}: median ${m} CHF/month, range from ${min} to ${max} CHF. Official FOPH/BAG data with the minimum deductible (CHF 300 for adults, CHF 0 for children) and no accident cover. Compare the main health funds and find the most affordable insurer for your situation.`,
     introShort: (c, a, year) =>
       `LAMal premiums ${year} in ${c} — bracket ${a}. Fund ranking and YoY delta vs last year.`,
-    advice: {
-      eyebrow: 'Recommendation',
-      cheap: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — among the cheapest. Switching fund saves an additional CHF 80–180/month.`,
-      mid: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — middle tier. Switching fund typically saves CHF 100–200/month.`,
-      expensive: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — among the most expensive. The annual saving from switching can exceed CHF 1,800.`,
-      yoyPositive: (delta) => `Premiums up ${delta} vs 2025 — comparing has never mattered more.`,
-      yoyStable: 'Premiums broadly stable vs 2025.',
-      yoyNegative: (delta) => `Premiums down ${delta} vs 2025 — a good window to renegotiate.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} ranks ${pos} of ${total} cantons · cheaper than ${cheaper}, more expensive than ${total - pos}.`,
-    },
     tableHeaders: { rank: 'Rank', insurer: 'Health fund', premium: 'Monthly premium' },
     top20Title: (c, a) => `Top 20 health funds in ${c} — ${a}`,
     editorialTitle: 'How the LAMal premium works in this bracket',
     editorial: (c, a, m, year) =>
-      `Under Swiss LAMal law, every resident must hold a basic health insurance. The premium varies by canton, premium region and health fund, but it is flat across all adults aged 26 and over — there is no age-based increase inside LAMal itself (unlike supplementary LCA cover). In ${c} for ${year}, the median for bracket ${a} is ${m} CHF/month. Cross-border workers living in Italy can elect either the Swiss LAMal or the Italian SSN under the "right of option" — this choice depends on age, health status, residence and family situation and should be evaluated with a licensed adviser. Use the table above to identify the cheapest funds in the age bracket and compare them using our interactive comparator below.`,
+      `Under Swiss LAMal law, every resident must hold a basic health insurance. The premium varies by canton, premium region and health fund, but it is flat across all adults aged 26 and over — there is no age-based increase inside LAMal itself (unlike supplementary LCA cover). In ${c} for ${year}, the median for bracket ${a} is ${m} CHF/month. The premiums on this page are for people who live in the canton. People who live in Italy and work in Switzerland have a different choice: request an exemption within three months and stay in the SSN, or insure themselves under LAMal and pay the premium their fund sets for residents of Italy. The cheapest fund can change every year: the table above lists them by price, and in the comparator you can set residence, age, deductible and accident cover.`,
     derivationNote:
-      "Note: premiums for children (0-18) and young adults (19-25) are estimated by applying BAG 2026 statutory caps (25% and 80% of the adult premium); for exact per-insurer figures use the comparator.",
+      'Note: the official premium for this bracket is missing for some funds; here it is estimated as a share of the adult premium (25% up to age 18, 80% from 19 to 25). For exact figures use the comparator or Priminfo.',
     comparatorCTA: 'Open the comparator',
     comparatorCTAText: 'Pre-filtered on this canton and age bracket — see every fund with a personalised quote.',
     statsLabels: { median: 'Median', min: 'Lowest premium', max: 'Highest premium', insurers: 'Funds surveyed' },
     faqTitle: 'Frequently asked questions',
-    faq: [
-      {
-        q: (c, a) => `How much does health insurance cost in ${c} for ${a}?`,
-        a: (c, a, m, min, max) =>
-          `In ${c}, bracket ${a} pays ${m} CHF per month on average for basic LAMal cover (CHF 300 deductible, no accident cover). The range across health funds goes from ${min} to ${max} CHF/month. Differences depend on the insurance model (standard, family doctor, telmed, HMO).`,
-      },
-      {
-        q: () => 'Which health fund is cheapest?',
-        a: (_, __, ___, min) =>
-          `The cheapest fund changes every year — in 2026 the lowest monthly premium for this bracket is ${min} CHF. Check the full table for the live ranking of all funds in the selected canton.`,
-      },
-      {
-        q: () => 'How can I save on my premium?',
-        a: () =>
-          'Three main levers: (1) pick an alternative model — family doctor, HMO or telemedicine typically saves 10-20% vs standard; (2) raise the annual deductible up to CHF 2,500 if you are healthy (savings up to ~50%); (3) compare rates every October for the following year and switch by 30 November if a better offer appears.',
-      },
-      {
-        q: () => 'Do cross-border workers pay LAMal?',
-        a: () =>
-          'Cross-border workers in Switzerland have the "right of option" — they can choose Swiss LAMal or stay on the Italian SSN (or the German/French/Austrian system). LAMal choosers pay the same premium as a Swiss resident; SSN choosers stay covered in Italy. The option must be exercised within 3 months of starting work.',
-      },
-      {
-        q: () => 'Does the premium change with age?',
-        a: () =>
-          'Under LAMal the premium is flat for all adults from 26 onwards — it does not rise with age. Children (0-18) and young adults (19-25) pay less by law. Supplementary LCA cover, on the other hand, does rise with age.',
-      },
-    ],
     priceUnit: 'CHF/month',
     fullRankingLink: 'Full ranking of all 26 cantons',
+    fundsUnit: 'funds',
     yoy: {
       sectionTitle: (py) => `Change vs ${py}`,
       summary: (c, a, medPct, py, n) =>
-        `Compared with ${py}, the median premium in ${c} for bracket ${a} moved by ${medPct} (${n} funds compared). This change reflects the annual tariff review approved by the Federal Council and published in late September. The tables below compare every fund with data in both years to highlight the largest rises and falls.`,
+        `In ${c}, for bracket ${a}, the median premium change from ${py} is ${medPct}: it is the middle value among the ${n} funds with a tariff in both years. The two years are compared for the same premium region, ordinary deductible, standard model and no accident cover, and for children without the discounts from the third child on. New tariffs are approved by the Federal Office of Public Health and published in late September. The table shows the change for each fund.`,
       tableCaption: (py) => `Top 20 funds by percentage change vs ${py}, from biggest drop to biggest rise`,
       tableHeaders: { rank: 'Rank', insurer: 'Health fund', delta: `Δ vs prior year` },
       emptyPriorNote: (py) =>
@@ -928,76 +833,36 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     triYear: {
       sectionTitle: (oy, cy) => `Three-year trend ${oy} → ${cy}`,
       summary: (c, a, oy, py, cy, yoyOlder, yoyRecent, cum) =>
-        `LAMal premium trajectory in ${c} for ${a} over the last three years: ${oy} → ${py} → ${cy}, with consecutive year-over-year changes of ${yoyOlder} and ${yoyRecent} for a cumulative ${cum} over the two-year window. Looking at a single annual revision can mask the picture — the two-step compound is the right reading for planning a household budget.`,
+        `LAMal premiums in ${c} for ${a}, ${oy} → ${py} → ${cy}: the median change per fund was ${yoyOlder} in the first year and ${yoyRecent} in the second, ${cum} overall. The chart shows the median of all funds active in each year.`,
       sparklineLabel: (c, a) => `Median monthly premium in ${c} for ${a} over the last three years (CHF/month)`,
     },
   },
   de: {
     breadcrumbHome: 'Startseite',
     breadcrumbRoot: 'Krankenkassenprämien',
-    h1: (c, a) => `Krankenkassenprämien ${c} 2026 — ${a}`,
+    h1: (c, a, y) => `Krankenkassenprämien ${c} ${y} — ${a}`,
     intro: (c, a, m, min, max, year) =>
       `KVG-Prämien ${year} in ${c} für ${a}: Median ${m} CHF/Monat, Spannweite von ${min} bis ${max} CHF. Offizielle BAG/UFSP-Daten mit Mindestfranchise (CHF 300 Erwachsene, CHF 0 Kinder) und ohne Unfalldeckung. Vergleichen Sie die wichtigsten Krankenkassen und finden Sie den günstigsten Versicherer für Ihre Situation.`,
     introShort: (c, a, year) =>
       `KVG-Prämien ${year} in ${c} — Altersgruppe ${a}. Kassen-Ranking und Vorjahresveränderung.`,
-    advice: {
-      eyebrow: 'Empfehlung',
-      cheap: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — zu den günstigsten. Ein Kassenwechsel spart zusätzlich CHF 80–180/Monat.`,
-      mid: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — Mittelfeld. Ein Kassenwechsel spart CHF 100–200/Monat.`,
-      expensive: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — zu den teuersten. Die jährliche Ersparnis durch Wechsel kann CHF 1 800 übersteigen.`,
-      yoyPositive: (delta) => `Prämien um ${delta} höher als 2025 — Vergleichen war noch nie wichtiger.`,
-      yoyStable: 'Prämien gegenüber 2025 weitgehend stabil.',
-      yoyNegative: (delta) => `Prämien um ${delta} tiefer als 2025 — gutes Zeitfenster zum Verhandeln.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c}: Platz ${pos} von ${total} Kantonen · günstiger als ${cheaper}, teurer als ${total - pos}.`,
-    },
     tableHeaders: { rank: 'Rang', insurer: 'Krankenkasse', premium: 'Monatsprämie' },
     top20Title: (c, a) => `Top 20 Krankenkassen in ${c} — ${a}`,
     editorialTitle: 'Wie die KVG-Prämie in dieser Gruppe funktioniert',
     editorial: (c, a, m, year) =>
-      `Nach dem Schweizer KVG müssen alle Einwohner eine Grundversicherung abschliessen. Die Prämie variiert nach Kanton, Prämienregion und Krankenkasse, ist aber für alle Erwachsenen ab 26 Jahren einheitlich — innerhalb des KVG selbst gibt es keinen altersbedingten Prämienanstieg (im Gegensatz zur Zusatzversicherung VVG). In ${c} beträgt der Median für die Kategorie ${a} im Jahr ${year} ${m} CHF/Monat. Grenzgänger mit Wohnsitz in Italien können zwischen Schweizer KVG und italienischem SSN wählen (Optionsrecht). Nutzen Sie die Tabelle oben, um die günstigsten Kassen für Ihre Altersgruppe zu identifizieren, und vergleichen Sie sie über unser interaktives Tool.`,
+      `Nach dem Schweizer KVG müssen alle Einwohner eine Grundversicherung abschliessen. Die Prämie variiert nach Kanton, Prämienregion und Krankenkasse, ist aber für alle Erwachsenen ab 26 Jahren einheitlich — innerhalb des KVG selbst gibt es keinen altersbedingten Prämienanstieg (im Gegensatz zur Zusatzversicherung VVG). In ${c} beträgt der Median für die Kategorie ${a} im Jahr ${year} ${m} CHF/Monat. Die Prämien auf dieser Seite gelten für Personen, die im Kanton wohnen. Wer in Italien wohnt und in der Schweiz arbeitet, hat eine andere Wahl: innerhalb von drei Monaten die Befreiung beantragen und im SSN bleiben oder sich nach KVG versichern und die Prämie zahlen, die die Kasse für Personen mit Wohnsitz in Italien festlegt. Die günstigste Kasse kann jedes Jahr wechseln: Die Tabelle oben ordnet sie nach Preis, im Vergleich lassen sich Wohnsitz, Alter, Franchise und Unfalldeckung einstellen.`,
     derivationNote:
-      'Hinweis: Prämien für Kinder (0-18) und junge Erwachsene (19-25) werden durch Anwendung der gesetzlichen BAG-Maxima 2026 geschätzt (25% bzw. 80% der Erwachsenenprämie); genaue Werte pro Versicherer liefert der Vergleich.',
+      'Hinweis: Für einen Teil der Kassen fehlt die offizielle Prämie dieser Altersgruppe; hier ist sie als Anteil der Erwachsenenprämie geschätzt (25% bis 18 Jahre, 80% von 19 bis 25). Genaue Werte liefern der Vergleich und Priminfo.',
     comparatorCTA: 'Zum Prämienvergleich',
     comparatorCTAText: 'Vorgefiltert auf diesen Kanton und Altersbereich — sehen Sie alle Kassen mit personalisiertem Angebot.',
     statsLabels: { median: 'Median', min: 'Tiefste Prämie', max: 'Höchste Prämie', insurers: 'Berücksichtigte Kassen' },
     faqTitle: 'Häufige Fragen',
-    faq: [
-      {
-        q: (c, a) => `Was kostet die Krankenkasse in ${c} für ${a}?`,
-        a: (c, a, m, min, max) =>
-          `In ${c} zahlt die Gruppe ${a} im Durchschnitt ${m} CHF pro Monat für die KVG-Grundversicherung (Franchise 300, ohne Unfall). Die Spanne zwischen den Kassen reicht von ${min} bis ${max} CHF/Monat. Unterschiede kommen vom gewählten Modell (Standard, Hausarzt, Telmed, HMO).`,
-      },
-      {
-        q: () => 'Welche Krankenkasse ist am günstigsten?',
-        a: (_, __, ___, min) =>
-          `Die günstigste Kasse wechselt jährlich — 2026 liegt die Mindestprämie für diese Gruppe bei ${min} CHF/Monat. Die vollständige Tabelle zeigt das aktuelle Ranking aller Kassen im gewählten Kanton.`,
-      },
-      {
-        q: () => 'Wie kann ich Prämie sparen?',
-        a: () =>
-          'Drei Hebel: (1) Alternativmodell — Hausarzt, HMO oder Telmed sparen typisch 10-20% gegenüber Standard; (2) Jahresfranchise bis CHF 2 500 erhöhen, wenn Sie gesund sind (bis ~50% Ersparnis); (3) im Oktober die Tarife fürs Folgejahr vergleichen und bis 30. November wechseln.',
-      },
-      {
-        q: () => 'Zahlen Grenzgänger KVG?',
-        a: () =>
-          'Grenzgänger haben das Optionsrecht zwischen Schweizer KVG und dem SSN im Wohnsitzstaat (IT/FR/DE/AT). Wer KVG wählt, zahlt dieselbe Prämie wie ein Schweizer Einwohner. Die Entscheidung muss innerhalb von 3 Monaten ab Arbeitsbeginn getroffen werden.',
-      },
-      {
-        q: () => 'Ändert sich die Prämie mit dem Alter?',
-        a: () =>
-          'Unter KVG ist die Prämie für alle Erwachsenen ab 26 einheitlich — sie steigt nicht mit dem Alter. Kinder (0-18) und junge Erwachsene (19-25) zahlen gesetzlich weniger. Zusatzversicherungen (VVG) hingegen werden mit dem Alter teurer.',
-      },
-    ],
     priceUnit: 'CHF/Monat',
     fullRankingLink: 'Vollständiges Ranking aller 26 Kantone',
+    fundsUnit: 'Kassen',
     yoy: {
       sectionTitle: (py) => `Veränderung gegenüber ${py}`,
       summary: (c, a, medPct, py, n) =>
-        `Im Vergleich zu ${py} hat sich die Medianprämie in ${c} für die Gruppe ${a} um ${medPct} verändert (${n} Kassen verglichen). Diese Veränderung spiegelt die jährliche Tarifrevision wider, die der Bundesrat Ende September genehmigt. Die Tabellen unten vergleichen für jede Kasse mit Daten in beiden Jahren die aktuelle und die Vorjahresprämie und heben so die grössten Zunahmen und Abnahmen hervor.`,
+        `In ${c} liegt der Median der Prämienveränderungen für die Gruppe ${a} gegenüber ${py} bei ${medPct}: Das ist der mittlere Wert in der Rangfolge der ${n} Kassen mit einem Tarif in beiden Jahren. Verglichen wird bei gleicher Prämienregion, ordentlicher Franchise, Standardmodell und ohne Unfall, bei Kindern ohne die Rabatte ab dem dritten Kind. Die neuen Tarife genehmigt das Bundesamt für Gesundheit, veröffentlicht werden sie Ende September. Die Tabelle zeigt die Veränderung jeder Kasse.`,
       tableCaption: (py) => `Top 20 Kassen nach prozentualer Veränderung vs ${py}, vom grössten Rückgang bis zur grössten Erhöhung`,
       tableHeaders: { rank: 'Rang', insurer: 'Krankenkasse', delta: `Δ vs Vorjahr` },
       emptyPriorNote: (py) =>
@@ -1006,76 +871,36 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     triYear: {
       sectionTitle: (oy, cy) => `Dreijahres-Trend ${oy} → ${cy}`,
       summary: (c, a, oy, py, cy, yoyOlder, yoyRecent, cum) =>
-        `KVG-Prämienverlauf in ${c} für ${a} in den letzten drei Jahren: ${oy} → ${py} → ${cy}, mit Veränderungen ${yoyOlder} und ${yoyRecent}, kumuliert ${cum} über das Zweijahresfenster. Die jährliche Revision allein vermittelt nicht das Gesamtbild — die zweistufige Summation ist die richtige Grösse für die Budgetplanung eines Haushalts.`,
+        `KVG-Prämien in ${c} für ${a}, ${oy} → ${py} → ${cy}: Der Median der Veränderungen pro Kasse betrug ${yoyOlder} im ersten und ${yoyRecent} im zweiten Jahr, insgesamt ${cum}. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
       sparklineLabel: (c, a) => `Medianprämie pro Monat in ${c} für ${a} in den letzten drei Jahren (CHF/Monat)`,
     },
   },
   fr: {
     breadcrumbHome: 'Accueil',
     breadcrumbRoot: 'Primes assurance maladie',
-    h1: (c, a) => `Primes assurance maladie ${c} 2026 — ${a}`,
+    h1: (c, a, y) => `Primes assurance maladie ${c} ${y} — ${a}`,
     intro: (c, a, m, min, max, year) =>
       `Primes LAMal ${year} à ${c} pour ${a} : médiane ${m} CHF/mois, plage de ${min} à ${max} CHF. Données officielles OFSP/BAG avec franchise minimale (CHF 300 adultes, CHF 0 enfants) et sans couverture accident. Comparez les principales caisses maladie et trouvez l'assureur le plus avantageux pour votre situation.`,
     introShort: (c, a, year) =>
-      `Primes LAMal ${year} à ${c} — tranche ${a}. Classement des caisses et variation sur 2025.`,
-    advice: {
-      eyebrow: 'Conseil',
-      cheap: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — parmi les moins chers. Changer de caisse permet d'économiser CHF 80–180/mois en plus.`,
-      mid: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — milieu de tableau. Changer de caisse permet d'économiser CHF 100–200/mois.`,
-      expensive: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — parmi les plus chers. L'économie annuelle d'un changement peut dépasser CHF 1 800.`,
-      yoyPositive: (delta) => `Primes en hausse de ${delta} sur 2025 — comparer n'a jamais été aussi important.`,
-      yoyStable: 'Primes globalement stables par rapport à 2025.',
-      yoyNegative: (delta) => `Primes en baisse de ${delta} sur 2025 — bonne fenêtre pour renégocier.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons · moins cher que ${cheaper}, plus cher que ${total - pos}.`,
-    },
+      `Primes LAMal ${year} à ${c} — tranche ${a}. Classement des caisses et variation sur un an.`,
     tableHeaders: { rank: 'Rang', insurer: 'Caisse maladie', premium: 'Prime mensuelle' },
     top20Title: (c, a) => `Top 20 caisses maladie à ${c} — ${a}`,
     editorialTitle: 'Comment la prime LAMal fonctionne dans cette tranche',
     editorial: (c, a, m, year) =>
-      `Selon la loi suisse LAMal, tout résident doit souscrire une assurance maladie de base. La prime varie selon le canton, la région de prime et la caisse, mais elle est forfaitaire pour tous les adultes dès 26 ans — aucune hausse liée à l'âge dans la LAMal elle-même (contrairement à la LCA complémentaire). À ${c} en ${year}, la médiane pour la tranche ${a} s'établit à ${m} CHF/mois. Les frontaliers résidant en Italie peuvent choisir entre la LAMal suisse et le SSN italien (droit d'option). Utilisez le tableau ci-dessus pour repérer les caisses les moins chères dans votre tranche d'âge, puis comparez-les avec notre outil interactif.`,
+      `Selon la loi suisse LAMal, tout résident doit souscrire une assurance maladie de base. La prime varie selon le canton, la région de prime et la caisse, mais elle est la même pour tous les adultes dès 26 ans — aucune hausse liée à l'âge dans la LAMal elle-même (contrairement à la LCA complémentaire). À ${c} en ${year}, la médiane pour la tranche ${a} s'établit à ${m} CHF/mois. Les primes de cette page concernent les personnes qui habitent dans le canton. Celles qui habitent en Italie et travaillent en Suisse ont un autre choix : demander l’exemption dans les trois mois et rester au SSN, ou s’assurer selon la LAMal et payer la prime que la caisse fixe pour les habitants de l’Italie. La caisse la moins chère peut changer chaque année : le tableau ci-dessus les classe par prix et le comparateur permet de régler domicile, âge, franchise et couverture accident.`,
     derivationNote:
-      "Note : les primes pour enfants (0-18) et jeunes adultes (19-25) sont estimées en appliquant les maxima statutaires BAG 2026 (25 % et 80 % de la prime adulte) ; pour les valeurs exactes par caisse, consultez le comparateur.",
+      'Note : pour certaines caisses, la prime officielle de cette tranche manque ; elle est estimée ici en proportion de la prime adulte (25 % jusqu’à 18 ans, 80 % de 19 à 25 ans). Pour les valeurs exactes, utilisez le comparateur ou Priminfo.',
     comparatorCTA: 'Ouvrir le comparateur',
     comparatorCTAText: 'Pré-filtré sur ce canton et cette tranche d\'âge — voir toutes les caisses avec devis personnalisé.',
     statsLabels: { median: 'Médiane', min: 'Prime la plus basse', max: 'Prime la plus élevée', insurers: 'Caisses analysées' },
     faqTitle: 'Questions fréquentes',
-    faq: [
-      {
-        q: (c, a) => `Combien coûte l'assurance maladie à ${c} pour ${a} ?`,
-        a: (c, a, m, min, max) =>
-          `À ${c}, la tranche ${a} paie en moyenne ${m} CHF par mois pour la LAMal de base (franchise 300, sans accident). La plage entre les caisses va de ${min} à ${max} CHF/mois. Les différences dépendent du modèle (standard, médecin de famille, telmed, HMO).`,
-      },
-      {
-        q: () => 'Quelle caisse maladie est la moins chère ?',
-        a: (_, __, ___, min) =>
-          `La caisse la moins chère change chaque année — en 2026 la prime mensuelle minimum pour cette tranche est de ${min} CHF. Consultez le tableau complet pour le classement à jour de toutes les caisses dans le canton sélectionné.`,
-      },
-      {
-        q: () => 'Comment économiser sur la prime ?',
-        a: () =>
-          "Trois leviers : (1) choisir un modèle alternatif — médecin de famille, HMO ou télémédecine économise typiquement 10-20 % par rapport au standard ; (2) augmenter la franchise annuelle jusqu'à CHF 2 500 si vous êtes en bonne santé (économie jusqu'à ~50 %) ; (3) comparer les tarifs chaque octobre pour l'année suivante et changer de caisse d'ici le 30 novembre.",
-      },
-      {
-        q: () => 'Les frontaliers paient-ils la LAMal ?',
-        a: () =>
-          "Les frontaliers qui travaillent en Suisse bénéficient du droit d'option entre LAMal suisse et système de l'État de résidence (SSN italien, CPAM français, etc.). Ceux qui choisissent la LAMal paient la prime complète comme un résident suisse. Le choix doit être exercé dans les 3 mois suivant le début de l'activité.",
-      },
-      {
-        q: () => "La prime change-t-elle avec l'âge ?",
-        a: () =>
-          "Sous LAMal la prime est forfaitaire pour tous les adultes à partir de 26 ans — elle n'augmente pas avec l'âge. Enfants (0-18) et jeunes adultes (19-25) paient moins par la loi. La LCA complémentaire, elle, augmente avec l'âge.",
-      },
-    ],
     priceUnit: 'CHF/mois',
     fullRankingLink: 'Classement complet des 26 cantons',
+    fundsUnit: 'caisses',
     yoy: {
       sectionTitle: (py) => `Variation par rapport à ${py}`,
       summary: (c, a, medPct, py, n) =>
-        `Par rapport à ${py}, la prime médiane à ${c} pour la tranche ${a} a varié de ${medPct} (${n} caisses comparées). Cette évolution reflète la révision tarifaire annuelle approuvée par le Conseil fédéral et publiée fin septembre. Les tableaux ci-dessous comparent, pour chaque caisse disposant de données dans les deux années, la prime actuelle avec celle de l'année précédente afin de mettre en évidence les hausses et les baisses les plus significatives.`,
+        `Pour ${c}, tranche ${a}, la variation médiane des primes par rapport à ${py} est de ${medPct} : c’est la valeur centrale parmi les ${n} caisses qui ont un tarif les deux années. Les deux années sont comparées à région de prime, franchise ordinaire et modèle standard identiques, sans accident, et pour les enfants sans les rabais accordés dès le troisième enfant. Les nouveaux tarifs sont approuvés par l’Office fédéral de la santé publique et publiés fin septembre. Le tableau montre la variation de chaque caisse.`,
       tableCaption: (py) => `Top 20 caisses par variation en pourcentage vs ${py}, de la plus forte baisse à la plus forte hausse`,
       tableHeaders: { rank: 'Rang', insurer: 'Caisse maladie', delta: `Δ vs année préc.` },
       emptyPriorNote: (py) =>
@@ -1084,7 +909,7 @@ const LEAF_COPY: Record<HealthPremiumLocale, LeafCopy> = {
     triYear: {
       sectionTitle: (oy, cy) => `Tendance triennale ${oy} → ${cy}`,
       summary: (c, a, oy, py, cy, yoyOlder, yoyRecent, cum) =>
-        `Trajectoire des primes LAMal à ${c} pour la tranche ${a} sur les trois dernières années : ${oy} → ${py} → ${cy}, avec des variations consécutives ${yoyOlder} puis ${yoyRecent}, soit un total cumulé de ${cum} sur la fenêtre biennale. Une seule révision annuelle peut paraître modeste, mais la somme composée sur deux exercices reste la lecture pertinente pour planifier le budget familial.`,
+        `Primes LAMal, ${c}, tranche ${a}, ${oy} → ${py} → ${cy} : la variation médiane par caisse a été de ${yoyOlder} la première année et de ${yoyRecent} la seconde, soit ${cum} au total. Le graphique montre la médiane de toutes les caisses actives chaque année.`,
       sparklineLabel: (c, a) => `Prime mensuelle médiane à ${c} pour ${a} sur les trois dernières années (CHF/mois)`,
     },
   },
@@ -1096,25 +921,11 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     h1Root: (y) => `Premi Cassa Malati ${y} per cantone e fascia d'età`,
     h1Canton: (c, y) => `${c} — Premi Cassa Malati ${y}`,
     introRoot: (y) =>
-      `Il sistema LAMal svizzero impone a ogni residente un'assicurazione malattia di base. I premi ${y} variano in modo significativo fra cantoni, regioni premio e fasce d'età: questa è la pagina hub del nostro monitor dei premi, con dati ufficiali UFSP/BAG aggiornati ogni anno. Per ogni cantone target (Ticino, Grigioni, Uri, Vallese, Zurigo come benchmark) forniamo una vista dettagliata della mediana, del minimo e del massimo premio mensile, suddivisi in 6 fasce d'età. I frontalieri che lavorano in Svizzera possono scegliere tra LAMal svizzera e SSN italiano grazie al diritto d'opzione: la pagina del cantone che abiti (o del cantone della tua sede di lavoro) è il punto di partenza per confrontare le casse. Ogni landing si collega al comparatore pre-filtrato dove puoi ottenere un preventivo personalizzato.`,
+      `Il sistema LAMal svizzero impone a ogni residente un'assicurazione malattia di base. I premi ${y} variano in modo significativo fra cantoni, regioni premio e fasce d'età: questa è la pagina hub del nostro monitor dei premi, con dati ufficiali UFSP/BAG aggiornati ogni anno. Per ognuno dei 26 cantoni trovi mediana, minimo e massimo del premio mensile in 6 fasce d'età. I premi cantonali riguardano chi abita in Svizzera: chi abita in Italia e lavora in Svizzera può restare nel SSN grazie al diritto di opzione, oppure assicurarsi con la LAMal pagando il premio fissato per chi abita in Italia. Ogni pagina porta al comparatore, dove puoi impostare la residenza in Svizzera o in Italia.`,
     introCanton: (c, m, min, max, y) =>
-      `Panoramica dei premi LAMal ${y} nel ${c} per tutte le fasce d'età: mediana ${m} CHF/mese, range da ${min} a ${max} CHF fra le casse ufficialmente attive. I valori provengono da UFSP/BAG (franchigia 300 adulti, senza infortuni). Usa la griglia sotto per aprire la pagina della fascia d'età che ti interessa e vedere il ranking completo delle casse e le offerte alternative (medico di famiglia, telmed, HMO).`,
+      `Panoramica dei premi LAMal ${y} nel ${c} per tutte le fasce d'età: mediana ${m} CHF/mese, range da ${min} a ${max} CHF fra le casse attive. I valori provengono da UFSP/BAG (franchigia 300 adulti, senza infortuni). Usa la griglia sotto per aprire la pagina della fascia d'età che ti interessa e vedere la classifica completa delle casse.`,
     introCantonShort: (c, y) =>
       `Premi LAMal ${y} nel ${c}: mediana, range e ranking nazionale per scegliere la cassa più conveniente.`,
-    advice: {
-      eyebrow: 'Consiglio',
-      cheap: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: tra i più economici della Svizzera. Margine di risparmio aggiuntivo cambiando cassa: tipicamente CHF 80–180/mese.`,
-      mid: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: nella fascia centrale. Cambiando cassa puoi risparmiare CHF 100–200/mese senza perdere copertura.`,
-      expensive: (c, pos, total) =>
-        `${c} è ${pos}° su ${total} cantoni: tra i più cari della Svizzera. Confronta le casse — il risparmio annuo può superare CHF 1 800.`,
-      yoyPositive: (delta) => `Premi in aumento del ${delta} sul 2025: il confronto è più importante che mai.`,
-      yoyStable: 'Premi sostanzialmente stabili rispetto al 2025.',
-      yoyNegative: (delta) => `Premi in calo del ${delta} sul 2025 — buona finestra per rinegoziare.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} è ${pos}° su ${total} cantoni · più economico di ${cheaper}, più caro di ${total - pos}.`,
-    },
     ageGridTitle: (c) => `Mediane per fascia di età in ${c}`,
     cantonGridTitle: 'Mediane per cantone — fascia adulti (26+)',
     cantonGridHeaders: { canton: 'Cantone', median: 'Mediana', min: 'Minimo', max: 'Massimo' },
@@ -1127,162 +938,19 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     rootBackground:
       "La legge federale sull'assicurazione malattia (LAMal) garantisce a tutti i residenti in Svizzera — e ai frontalieri che scelgono il sistema svizzero — le prestazioni mediche di base: visite mediche, ricoveri in reparto comune, farmaci della lista positiva, maternità, psichiatria di base, fisioterapia prescritta. Non copre cure dentali di routine, stanze private, medicina alternativa non riconosciuta, lenti a contatto: per questi serve una complementare (LCA).",
     faqTitle: 'Domande frequenti',
-    rootFaq: [
-      {
-        q: 'Come sono stabiliti i premi LAMal?',
-        a: (y) =>
-          `Ogni cassa presenta le proprie tariffe al Consiglio federale, che le approva a fine settembre. Entro il 31 ottobre ${y - 1} gli assicurati ricevono la comunicazione per l'anno successivo e hanno tempo fino al 30 novembre per cambiare cassa.`,
-      },
-      {
-        q: 'Quali cantoni hanno i premi più bassi?',
-        a: () =>
-          'In generale Svizzera interna e orientale hanno premi più bassi; Ginevra, Basilea Città e Ticino hanno premi più alti. La variazione è significativa anche all\'interno dello stesso cantone (3 regioni premio in molti cantoni).',
-      },
-      {
-        q: 'Posso cambiare cassa durante l\'anno?',
-        a: () =>
-          'Solo in casi particolari (aumento straordinario di premio, cambio di cantone). Il momento standard per cambiare cassa è entro il 30 novembre per la polizza dell\'anno successivo.',
-      },
-    ],
-    cantonFaq: [
-      {
-        q: (c) => `Quanto costa la cassa malati in ${c} nel 2026?`,
-        a: (c, m, y) =>
-          `Il premio mediano per adulti nel ${c} nel ${y} è di ${m} CHF/mese (franchigia 300, senza infortuni). La variazione tra casse è significativa: apri la fascia d'età che ti interessa per il ranking completo.`,
-      },
-      {
-        q: () => 'Le regioni premio fanno differenza?',
-        a: () =>
-          "Sì. Molti cantoni sono divisi in 2-3 regioni premio con differenze di 20-30 CHF/mese. Il Ticino ha una sola regione premio; Grigioni e Vallese ne hanno tre, con premi più bassi nelle zone periferiche.",
-      },
-    ],
     priceUnit: 'CHF/mese',
     updatedLabel: 'Aggiornato',
     yoy: {
       sectionTitle: (py) => `Variazione rispetto al ${py}`,
       cantonSummary: (c, adultPct, py) =>
-        `La mediana dei premi adulti (26+) in ${c} è variata di ${adultPct} rispetto al ${py}. Nella tabella sotto vedi la variazione per ogni fascia di età, basata sulle casse con dati pubblicati in entrambi gli anni (fonte: archivio storico BAG/UFSP).`,
+        `Per gli adulti dai 26 anni in ${c} la variazione mediana dei premi rispetto al ${py} è di ${adultPct}. La tabella mostra la stessa misura per ogni fascia d’età, calcolata sulle casse con una tariffa in entrambi gli anni (fonte: archivio premi UFSP/BAG).`,
       gridCaption: (py) => `Variazione mediana per fascia di età (${py} → anno corrente)`,
       gridHeaders: { age: 'Fascia', delta: 'Δ vs anno precedente' },
     },
     triYear: {
       sectionTitle: (oy, cy) => `Trend triennale ${oy} → ${cy}`,
       cantonSummary: (c, oy, cy, cum) =>
-        `Sul biennio ${oy} → ${cy} la mediana adulti (26+) in ${c} è cresciuta complessivamente di ${cum}. Il dato cumulato è il riferimento corretto per stimare l'impatto sul budget familiare a 24 mesi, perché smorza la volatilità della singola revisione tariffaria annuale.`,
-    },
-    cantonContext: {
-      title: 'Cosa significa questo dato per te',
-      body: (c, m, y) =>
-        `La mediana di ${m} CHF/mese nel ${c} riflette il prezzo del modello standard (libera scelta del medico) per un adulto residente nel cantone con franchigia minima di 300 CHF. Il valore reale che pagherai dipende da quattro variabili: la regione premio dentro al cantone (in molti cantoni le zone urbane hanno premi più alti delle zone periferiche di 15-30 CHF/mese), il modello assicurativo scelto (medico di famiglia o telmed riducono il premio del 10-18 %, HMO fino al 22 %), la franchigia annua (alzandola da 300 a 2.500 CHF il premio cala fra il 7 % e il 14 %), e la cassa malati selezionata: la differenza fra la più cara e la più economica nel ${c} per la stessa fascia di età supera quasi sempre i 100 CHF al mese, motivo per cui il confronto annuale conviene sempre. I frontalieri che lavorano in ${c} possono optare per il sistema italiano (SSN) entro 3 mesi dall'inizio del rapporto di lavoro tramite il modulo formale di esercizio del diritto d'opzione: la scelta è di solito fiscalmente vantaggiosa per chi ha meno di 35 anni e in buona salute, mentre la LAMal svizzera resta competitiva per chi ha figli o patologie croniche grazie alla rete sanitaria locale e alla rapidità di accesso. La pagina sotto elenca tutte le casse attive nel ${c} per il ${y} con il prezzo aggiornato; usa il comparatore per filtrare per franchigia e modello e ottenere il preventivo personalizzato.`,
-    },
-    rootMethodology: {
-      title: 'Come confrontare i premi tra cantoni',
-      body: (y) =>
-        `I premi LAMal sono fissati a livello cantonale, non federale: il Consiglio federale approva ogni autunno le tariffe presentate dalle casse, che variano per cantone e per regione premio interna al cantone. Per il ${y} la differenza fra il cantone più caro (Ginevra) e quelli più economici della Svizzera centrale supera spesso i 100 CHF/mese per un adulto. Quando confronti due cantoni controlla sempre tre cose: il numero di regioni premio (Ticino e Sciaffusa hanno una sola regione, Grigioni e Vallese ne hanno tre con prezzi che differiscono fino a 25 CHF/mese), il mix di modelli disponibili (Hausarzt o telmed sono più diffusi nei cantoni germanofoni e tagliano il premio del 10-22 %), e la qualità della rete ospedaliera del cantone, perché un ricovero fuori cantone richiede l'autorizzazione preventiva della cassa o del cantone di domicilio. Per chi è frontaliere conta anche la presenza di centri sanitari vicini al confine: chi sceglie la LAMal si appoggia agli ospedali svizzeri del cantone di lavoro, mentre chi opta per il SSN italiano resta coperto dal proprio servizio regionale di residenza, con accesso ai medici svizzeri solo a tariffa privata. Le pagine cantonali in basso forniscono mediana, minimo, massimo e ranking completo delle casse per ogni fascia d'età, aggiornati annualmente con i dati ufficiali UFSP/BAG.`,
-    },
-    rootFrontalierGuide: {
-      title: 'Frontalieri: LAMal, SSN o CMU? Come scegliere',
-      intro:
-        "Il frontaliere italiano che lavora in Svizzera è soggetto a un obbligo assicurativo svizzero ma può rinunciarvi attraverso il diritto di opzione, formalizzato con il modulo cantonale dell'autorità sanitaria di vigilanza entro tre mesi dall'inizio dell'attività. La scelta non è solo finanziaria: incide sulla rete dei fornitori, sulle franchigie disponibili, sulla copertura familiare e sulla deducibilità fiscale dei premi. Le quattro variabili di seguito riassumono le differenze più rilevanti per chi sta valutando se confermare o meno l'opzione SSN.",
-      bullets: [
-        {
-          heading: 'Costo lordo annuale',
-          body: 'La LAMal svizzera ha un costo annuo fisso pari a 12 mensilità del premio cantonale (esempio in Ticino 31-45 anni: circa 4.300-5.200 CHF/anno). Il SSN italiano costa il 7,5 % del reddito imponibile fino a un massimale annuo aggiornato annualmente dal Ministero della Salute. Per chi guadagna meno di 80.000 CHF lordi, l\'opzione SSN è quasi sempre la scelta meno cara; sopra i 100.000 CHF il calcolo si inverte.',
-        },
-        {
-          heading: 'Rete dei fornitori',
-          body: 'Con la LAMal accedi all\'intera rete ospedaliera svizzera del cantone di lavoro (a Bellinzona EOC, a Lugano Civico, a Mendrisio OBV) con franchigia minima 300 CHF/anno. Con il SSN italiano resti coperto dal servizio sanitario regionale e accedi al sistema svizzero solo a tariffa privata: la visita specialistica può costare 200-400 CHF se non passi attraverso una struttura convenzionata transfrontaliera.',
-        },
-        {
-          heading: 'Copertura familiare',
-          body: 'In Svizzera ogni componente del nucleo è assicurato individualmente: il coniuge non lavoratore e i figli pagano premi separati (sconti per minori e giovani adulti previsti dalla legge). In Italia la copertura SSN è familiare e i figli minorenni risultano automaticamente assistiti senza contributi addizionali — vantaggio significativo per famiglie con 2-3 figli.',
-        },
-        {
-          heading: 'Deducibilità fiscale',
-          body: 'I premi LAMal sono integralmente deducibili dall\'imponibile cantonale e federale svizzero (con tetto cantonale variabile). Il contributo SSN del frontaliere non è deducibile dal 730 italiano (è un onere obbligatorio non opzionale) ma riduce la base imponibile per via dell\'accordo bilaterale. Per chi paga in fascia IRPEF 38-43 % la LAMal recupera 1.500-2.500 CHF/anno netti — un parametro che cambia il confronto puro CHF.',
-        },
-        {
-          heading: 'Scadenze e revoca',
-          body: "Il diritto di opzione va esercitato entro 90 giorni dall'inizio del rapporto di lavoro o dal trasferimento di residenza in Italia. La revoca è ammessa solo in casi tassativi: nascita di un figlio, matrimonio con persona iscritta a regime diverso, perdita del posto di lavoro, trasferimento del datore di lavoro in altro cantone. Pianifica la scelta entro le prime 8 settimane di attività per non lasciar scattare la copertura LAMal d'ufficio: il premio retroattivo è dovuto integralmente.",
-        },
-      ],
-    },
-    rootDeductibleAndModelGuide: {
-      title: 'Modelli LAMal, franchigie e leve di risparmio',
-      body:
-        'Sotto l\'etichetta unica "premio LAMal" si nascondono otto combinazioni di prodotto che la stessa cassa offre per la stessa persona: quattro modelli (standard, Hausarzt, telmed, HMO) e cinque franchigie annue per gli adulti (300, 500, 1.000, 1.500, 2.500 CHF). La mediana che pubblichiamo per ogni cantone si riferisce al modello standard con franchigia minima — il caso più caro. Selezionando le combinazioni alternative si può ridurre il premio fino al 50 % senza cambiare cassa, a patto di accettare il vincolo del medico di porta o di alzare la franchigia.',
-      bullets: [
-        {
-          heading: 'Modello Hausarzt / medico di famiglia',
-          body: 'Riduzione tipica 10-15 %. Devi designare un medico di base che funge da gatekeeper: senza la sua segnalazione la cassa non rimborsa visite specialistiche. Conviene se hai già un medico di fiducia nel cantone di lavoro e se prevedi pochi episodi acuti annuali.',
-        },
-        {
-          heading: 'Modello telmed / consulto telefonico',
-          body: 'Riduzione tipica 12-18 %. Prima di ogni visita devi chiamare un servizio di teleconsulto attivo 24/7 (Medi24, Medgate). L\'operatore decide se autorizzare la visita o suggerire un\'auto-cura. Il risparmio è massimo se sei giovane e in salute.',
-        },
-        {
-          heading: 'Modello HMO / centro medico convenzionato',
-          body: 'Riduzione tipica 18-22 %. Devi rivolgerti esclusivamente a un centro medico contrattualizzato dalla cassa (poliambulatorio); le specialistiche dentro il centro sono coperte senza segnalazione. Funziona bene nelle aree urbane (Lugano, Bellinzona, Locarno) dove la copertura HMO è densa.',
-        },
-        {
-          heading: 'Franchigia annua opzionale',
-          body: 'Da 300 a 2.500 CHF in cinque scaglioni. Ogni 500 CHF di franchigia in più riduce il premio di circa 7-10 %. Conviene quando il costo medio annuale di prestazioni LAMal è inferiore a 1.000 CHF: il break-even è a 5-6 visite mediche/anno con una piccola prescrizione.',
-        },
-        {
-          heading: 'Quota retributiva (10 %) e cap annuo',
-          body: 'Sopra la franchigia paghi il 10 % delle prestazioni fino a un massimo annuo di 700 CHF (adulti) o 350 CHF (minori). Sommando franchigia 300 + cap 700 il rischio massimo annuo è 1.000 CHF — una cifra utile per confrontare il modello più conveniente in base al numero di prestazioni mediche attese.',
-        },
-      ],
-    },
-    cantonDeductibleGuide: {
-      title: 'Quattro leve per ridurre il premio in questo cantone',
-      body: (c, m) =>
-        `La mediana di ${m} CHF/mese in ${c} corrisponde al modello standard con franchigia 300 CHF — il caso più caro fra le combinazioni disponibili. Cambiando una sola leva il premio cala fra il 7 e il 22 %; combinando modello + franchigia il risparmio annuo arriva fino a 1.200-1.800 CHF. La scelta migliore dipende dalla tua frequenza di utilizzo del sistema sanitario, non solo dal prezzo lordo.`,
-      bullets: [
-        {
-          heading: 'Regione premio interna al cantone',
-          body: 'Verifica nella documentazione della cassa o sul portale priminfo.admin.ch a quale regione premio appartiene il tuo comune di residenza/lavoro. In molti cantoni c\'è una differenza di 15-30 CHF/mese fra zona urbana e zona periferica per la stessa cassa e lo stesso modello.',
-        },
-        {
-          heading: 'Modello assicurativo',
-          body: 'Hausarzt e telmed sono ormai disponibili in quasi tutti i cantoni; HMO è denso solo nelle aree urbane. Se sei in salute e fai meno di 4 visite specialistiche/anno, telmed o HMO recuperano 30-50 CHF/mese senza compromettere la qualità delle cure.',
-        },
-        {
-          heading: 'Franchigia annua',
-          body: 'Una franchigia 2.500 CHF taglia il premio di circa 35-50 CHF/mese (420-600 CHF/anno) — conveniente se il costo annuo medio dei tuoi farmaci e visite è sotto i 1.000 CHF. Sopra i 50 anni e con patologie ricorrenti la franchigia minima 300 CHF resta la scelta razionale.',
-        },
-        {
-          heading: 'Cambio cassa annuale',
-          body: 'Le tariffe vengono pubblicate dal Consiglio federale fine settembre per il 1° gennaio successivo. Hai tempo fino al 30 novembre per disdire la polizza in corso. La differenza fra la cassa più cara e la più economica nello stesso cantone supera quasi sempre i 100 CHF/mese: il confronto annuale è la leva di risparmio più sottoutilizzata.',
-        },
-      ],
-    },
-    cantonFrontalierGuide: {
-      title: 'Frontalieri in questo cantone: cosa fare nei primi 90 giorni',
-      body: (c) =>
-        `Se inizi un lavoro in ${c}, hai 90 giorni di tempo per scegliere fra LAMal svizzera e SSN italiano (diritto di opzione). La scelta è formalizzata davanti all'autorità sanitaria cantonale — in Ticino l'Ufficio del medico cantonale, negli altri cantoni le rispettive direzioni della sanità — con un modulo dedicato. Senza esercizio attivo dell'opzione scatta automaticamente l'iscrizione LAMal con effetto retroattivo dal primo giorno di lavoro: il premio è dovuto integralmente. La checklist sotto raccoglie i passaggi tipici di un nuovo frontaliere nel cantone.`,
-      bullets: [
-        {
-          heading: 'Modulo di opzione SSN',
-          body: 'Compila il modulo "Diritto di opzione" rilasciato dal cantone, allega contratto di lavoro e attestato di residenza italiana. Il documento va presentato all\'autorità cantonale di vigilanza sulle assicurazioni malattia entro 90 giorni dall\'inizio dell\'attività.',
-        },
-        {
-          heading: 'Iscrizione ASL italiana',
-          body: 'Una volta optato per il SSN, registra il rapporto di lavoro frontaliere presso la tua ASL di residenza. Riceverai una tessera sanitaria modello UE-S2/E106 valida sia in Italia sia per cure programmate in Svizzera presso strutture convenzionate.',
-        },
-        {
-          heading: 'Confronto LAMal personalizzato',
-          body: 'Se opti per la LAMal, usa il nostro comparatore pre-filtrato per il tuo cantone di lavoro per ottenere preventivi da tutte le casse autorizzate. Confronta sempre 3 modelli (standard, Hausarzt, telmed) e 2 franchigie (300 e 1.500 CHF) prima di firmare.',
-        },
-        {
-          heading: 'Coniuge e figli',
-          body: 'In LAMal ogni componente è assicurato individualmente. Verifica i premi per la fascia 0-18 e 19-25 prima di optare per la LAMal di nucleo: con due o più figli il SSN italiano è quasi sempre più conveniente perché copre tutti senza contributi addizionali per i minori.',
-        },
-        {
-          heading: 'Riserve e patologie pregresse',
-          body: 'La LAMal non può rifiutare l\'iscrizione né applicare riserve sulle prestazioni di base. Le casse devono accettarti indipendentemente da età, sesso e stato di salute. Le riserve si applicano solo alle complementari LCA (camera privata, dentista, medicina alternativa) — verifica le clausole prima di sottoscriverle.',
-        },
-      ],
+        `Fra il ${oy} e il ${cy} i premi per adulti (26+) in ${c} sono cambiati complessivamente di ${cum}: è la somma composta delle variazioni mediane per cassa dei due anni. Il grafico mostra la mediana di tutte le casse attive in ciascun anno.`,
     },
   },
   en: {
@@ -1290,25 +958,11 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     h1Root: (y) => `Swiss health insurance premiums ${y} by canton and age`,
     h1Canton: (c, y) => `${c} — Health insurance premiums ${y}`,
     introRoot: (y) =>
-      `The Swiss LAMal system requires every resident to hold basic health insurance. ${y} premiums vary substantially by canton, premium region and age bracket: this hub is the entry point to our premium tracker, with official FOPH/BAG data refreshed annually. For each target canton (Ticino, Graubünden, Uri, Valais, Zurich as benchmark) we expose median, minimum and maximum monthly premium across 6 age brackets. Cross-border workers employed in Switzerland can choose between the Swiss LAMal and their home-country system under the "right of option" — the canton of your employer (or your residence canton) is the right starting point. Every landing links to the pre-filtered comparator where you can obtain a personalised quote.`,
+      `The Swiss LAMal system requires every resident to hold basic health insurance. ${y} premiums vary substantially by canton, premium region and age bracket: this hub is the entry point to our premium tracker, with official FOPH/BAG data refreshed annually. For each of the 26 cantons you will find the median, minimum and maximum monthly premium across 6 age brackets. Cantonal premiums are for people who live in Switzerland: those who live in Italy and work in Switzerland can stay in the Italian SSN under the right of option, or insure themselves under LAMal and pay the premium set for residents of Italy. Every page links to the comparator, where you can set Switzerland or Italy as your residence.`,
     introCanton: (c, m, min, max, y) =>
-      `${y} LAMal premium overview in ${c} across all age brackets: median ${m} CHF/month, range from ${min} to ${max} CHF across active health funds. Data from FOPH/BAG (CHF 300 deductible for adults, no accident cover). Use the grid below to open the age bracket you need and see the full ranking of funds with alternative models (family doctor, telmed, HMO).`,
+      `${y} LAMal premium overview in ${c} across all age brackets: median ${m} CHF/month, range from ${min} to ${max} CHF across active health funds. Data from FOPH/BAG (CHF 300 deductible for adults, no accident cover). Use the grid below to open the age bracket you need and see the full ranking of funds.`,
     introCantonShort: (c, y) =>
       `${y} LAMal premiums in ${c}: median, range and national ranking to pick the cheapest fund.`,
-    advice: {
-      eyebrow: 'Recommendation',
-      cheap: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — among the cheapest in Switzerland. Switching fund typically saves CHF 80–180/month on top.`,
-      mid: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — middle tier. Switching fund can save CHF 100–200/month with no coverage loss.`,
-      expensive: (c, pos, total) =>
-        `${c} ranks ${pos} of ${total} cantons — among the most expensive in Switzerland. The annual saving from switching can exceed CHF 1,800.`,
-      yoyPositive: (delta) => `Premiums up ${delta} vs 2025 — comparing has never mattered more.`,
-      yoyStable: 'Premiums broadly stable vs 2025.',
-      yoyNegative: (delta) => `Premiums down ${delta} vs 2025 — a good window to renegotiate.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} ranks ${pos} of ${total} cantons · cheaper than ${cheaper}, more expensive than ${total - pos}.`,
-    },
     ageGridTitle: (c) => `Median by age bracket in ${c}`,
     cantonGridTitle: 'Median by canton — adult bracket (26+)',
     cantonGridHeaders: { canton: 'Canton', median: 'Median', min: 'Min', max: 'Max' },
@@ -1321,162 +975,19 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     rootBackground:
       'The Swiss Federal Health Insurance Act (LAMal) guarantees every resident — and cross-border workers electing the Swiss system — basic medical care: doctor visits, ward-level hospital stays, prescription drugs on the positive list, maternity, basic psychiatry, prescribed physiotherapy. It does not cover routine dental care, private rooms, non-recognised alternative medicine, contact lenses: for these you need supplementary cover (LCA/VVG).',
     faqTitle: 'Frequently asked questions',
-    rootFaq: [
-      {
-        q: 'How are LAMal premiums set?',
-        a: (y) =>
-          `Each fund submits its tariffs to the Federal Council, which approves them by late September. By 31 October ${y - 1} insured members receive the next-year quote and have until 30 November to switch funds.`,
-      },
-      {
-        q: 'Which cantons have the lowest premiums?',
-        a: () =>
-          "Central and eastern Switzerland usually have the lowest premiums; Geneva, Basel-City and Ticino are at the high end. Variation within a single canton is also significant (many cantons have 2-3 premium regions).",
-      },
-      {
-        q: 'Can I switch funds during the year?',
-        a: () =>
-          "Only in special cases (extraordinary premium increase, change of canton). The standard switching window is by 30 November for the following year's cover.",
-      },
-    ],
-    cantonFaq: [
-      {
-        q: (c) => `How much does health insurance cost in ${c} in 2026?`,
-        a: (c, m, y) =>
-          `The ${y} adult median in ${c} is ${m} CHF/month (CHF 300 deductible, no accident cover). Variation between funds is substantial: open the age bracket that matches you for the full ranking.`,
-      },
-      {
-        q: () => 'Do premium regions matter?',
-        a: () =>
-          'Yes. Many cantons are split into 2-3 premium regions with 20-30 CHF/month differences. Ticino has one region; Graubünden and Valais have three, with lower premiums in peripheral zones.',
-      },
-    ],
     priceUnit: 'CHF/month',
     updatedLabel: 'Updated',
     yoy: {
       sectionTitle: (py) => `Change vs ${py}`,
       cantonSummary: (c, adultPct, py) =>
-        `The adult (26+) median premium in ${c} moved by ${adultPct} vs ${py}. The table below breaks the change down by age bracket, using only funds that published data in both years (source: BAG/FOPH historical archive).`,
+        `For adults aged 26 and over in ${c}, the median premium change from ${py} is ${adultPct}. The table shows the same measure for every age bracket, based on funds with a tariff in both years (source: FOPH/BAG premium archive).`,
       gridCaption: (py) => `Median change by age bracket (${py} → current year)`,
       gridHeaders: { age: 'Bracket', delta: 'Δ vs prior year' },
     },
     triYear: {
       sectionTitle: (oy, cy) => `Three-year trend ${oy} → ${cy}`,
       cantonSummary: (c, oy, cy, cum) =>
-        `Across the ${oy} → ${cy} window the adult (26+) median in ${c} compounded by ${cum}. The two-year cumulative is the right reference to size the budget impact, because it smooths the noise of a single annual tariff revision.`,
-    },
-    cantonContext: {
-      title: 'What this number means for you',
-      body: (c, m, y) =>
-        `The ${m} CHF/month median in ${c} reflects the price of the standard model (free choice of doctor) for an adult resident with the minimum CHF 300 deductible. The actual amount you pay depends on four levers: the premium region inside the canton (urban zones are typically 15-30 CHF/month dearer than peripheral ones in cantons with multiple regions), the insurance model you pick (family-doctor or telmed plans cut the premium by 10-18 %, an HMO by up to 22 %), the annual deductible (raising it from 300 to 2,500 CHF lowers the premium by 7-14 %), and the fund itself: between the cheapest and the most expensive fund in ${c} for the same age bracket the gap nearly always exceeds 100 CHF/month, which is why a yearly comparison pays off. Cross-border workers employed in ${c} can opt out into the Italian SSN system within three months of taking up the job by filing the formal "right of option" — usually a fiscal win for under-35s in good health, while the Swiss LAMal stays competitive for families and people with chronic conditions thanks to the local provider network and faster access. The table below lists every active fund in ${c} for ${y} with the live price; use the comparator to filter by deductible and model and obtain a personalised quote.`,
-    },
-    rootMethodology: {
-      title: 'How to compare premiums between cantons',
-      body: (y) =>
-        `LAMal premiums are set at the cantonal level, not federally: each autumn the Federal Council ratifies the tariffs proposed by the funds, which vary by canton and by premium region inside the canton. For ${y} the gap between the most expensive canton (Geneva) and the cheapest in central Switzerland often tops 100 CHF/month for an adult. When you compare two cantons, check three things: the number of premium regions (Ticino and Schaffhausen run a single region, Graubünden and Valais have three with up to 25 CHF/month spread), the mix of available models (Hausarzt and telmed plans are widespread in German-speaking cantons and trim the premium by 10-22 %), and the quality of the cantonal hospital network, since out-of-canton inpatient care needs prior authorisation from the fund or the canton of residence. For cross-border workers the proximity of clinics to the border also matters: those who pick LAMal rely on the Swiss hospitals of the canton of work, while those who opt into the Italian SSN remain covered by their region of residence and can only use Swiss doctors at private rates. The cantonal pages below give the median, minimum, maximum and full ranking of funds for every age bracket, refreshed yearly with official FOPH/BAG data.`,
-    },
-    rootFrontalierGuide: {
-      title: 'Cross-border workers: LAMal, SSN or CMU? How to choose',
-      intro:
-        'Italian frontalieri working in Switzerland are subject to mandatory Swiss health insurance but may opt out under the bilateral "right of option" by filing a cantonal form within three months of starting employment. The choice is not purely financial: it changes the provider network, the deductible options, the family-coverage rules, and the tax deductibility of the premium. The four variables below summarise the differences that matter most when deciding whether to confirm or waive the SSN option.',
-      bullets: [
-        {
-          heading: 'Annual gross cost',
-          body: 'Swiss LAMal is a fixed twelve-month premium based on the cantonal tariff (example in Ticino, 31-45 bracket: roughly CHF 4,300-5,200/year). The Italian SSN is 7.5 % of taxable income up to an annual cap reviewed yearly by the Italian Ministry of Health. Below CHF 80,000 gross the SSN option is almost always cheaper; above CHF 100,000 the maths flips.',
-        },
-        {
-          heading: 'Provider network',
-          body: 'LAMal gives you the full Swiss hospital network in the canton of work (in Ticino: EOC Bellinzona, Civico Lugano, OBV Mendrisio) at the minimum CHF 300 deductible. With the Italian SSN you stay covered by your regional health service and access Swiss specialists only at private tariff: a routine specialist visit can cost CHF 200-400 unless you go through a cross-border partner facility.',
-        },
-        {
-          heading: 'Family coverage',
-          body: 'In Switzerland every household member is insured individually: the non-working spouse and the children pay separate premiums (with statutory discounts for minors and young adults). In Italy SSN coverage is family-based and minor children are automatically insured at no additional contribution — a meaningful saving for households with two or three children.',
-        },
-        {
-          heading: 'Tax deductibility',
-          body: 'LAMal premiums are fully deductible from the Swiss federal and cantonal taxable base (with cantonal caps). The frontaliere SSN contribution is not directly deductible from the Italian 730 (it is a mandatory levy, not a discretionary deduction) but reduces the taxable base under the bilateral framework. For workers in the 38-43 % IRPEF bracket, LAMal recovers CHF 1,500-2,500/year net — a parameter that flips the pure-CHF comparison.',
-        },
-        {
-          heading: 'Deadlines and revocation',
-          body: 'The right of option must be exercised within 90 days of starting employment or moving residence to Italy. Revocation is allowed only in narrow cases: birth of a child, marriage to a person under a different regime, job loss, employer relocation to a different canton. Plan the choice within the first 8 weeks of activity to avoid an automatic LAMal enrolment with retroactive premium charges.',
-        },
-      ],
-    },
-    rootDeductibleAndModelGuide: {
-      title: 'LAMal models, deductibles and saving levers',
-      body:
-        'Behind the single label "LAMal premium" there are eight product combinations the same fund offers the same person: four models (standard, Hausarzt, telmed, HMO) and five adult deductible tiers (300, 500, 1,000, 1,500, 2,500 CHF). The median we publish for each canton refers to the standard model with the minimum deductible — the most expensive case. Picking alternative combinations cuts the premium by up to 50 % without changing fund, provided you accept the gatekeeper-doctor constraint or a higher deductible.',
-      bullets: [
-        {
-          heading: 'Hausarzt / family-doctor model',
-          body: 'Typical reduction 10-15 %. You designate a family doctor as gatekeeper: without their referral the fund will not reimburse specialist visits. Worth it if you already have a trusted doctor in the canton of work and expect few acute episodes per year.',
-        },
-        {
-          heading: 'Telmed / phone consult model',
-          body: 'Typical reduction 12-18 %. Before any visit you must call a 24/7 telehealth service (Medi24, Medgate). The agent decides whether to authorise a visit or recommend self-care. Maximum saving for young, healthy adults.',
-        },
-        {
-          heading: 'HMO / managed-care centre model',
-          body: 'Typical reduction 18-22 %. You must use a contracted medical centre (polyclinic) for primary care; in-centre specialist appointments require no referral. Works well in urban areas (Lugano, Bellinzona, Locarno) where HMO coverage is dense.',
-        },
-        {
-          heading: 'Optional annual deductible',
-          body: 'Five tiers from 300 to 2,500 CHF. Every additional 500 CHF of deductible cuts the premium by roughly 7-10 %. Worth it when expected yearly LAMal costs stay below 1,000 CHF: break-even is around 5-6 medical visits per year with a small prescription.',
-        },
-        {
-          heading: 'Co-pay (10 %) and annual cap',
-          body: 'Above the deductible you pay 10 % of services up to an annual cap of 700 CHF (adults) or 350 CHF (minors). Adding deductible 300 + cap 700, your maximum yearly out-of-pocket is 1,000 CHF — a useful number to compare which model is the best fit for your expected utilisation.',
-        },
-      ],
-    },
-    cantonDeductibleGuide: {
-      title: 'Four levers to lower the premium in this canton',
-      body: (c, m) =>
-        `The CHF ${m}/month median in ${c} matches the standard model with the CHF 300 deductible — the most expensive of the available combinations. Changing a single lever drops the premium by 7-22 %; combining model and deductible saves CHF 1,200-1,800 per year. The right pick depends on how often you actually use the health system, not just on the headline price.`,
-      bullets: [
-        {
-          heading: 'Premium region inside the canton',
-          body: 'Check the fund documentation or priminfo.admin.ch to see which premium region your residence/workplace municipality falls into. In multi-region cantons the urban/peripheral spread is typically CHF 15-30/month for the same fund and model.',
-        },
-        {
-          heading: 'Insurance model',
-          body: 'Hausarzt and telmed are now available in nearly every canton; HMO density is concentrated in urban areas. If you are healthy and make fewer than 4 specialist visits/year, telmed or HMO save CHF 30-50/month with no quality compromise.',
-        },
-        {
-          heading: 'Annual deductible',
-          body: 'A CHF 2,500 deductible cuts the premium by roughly CHF 35-50/month (CHF 420-600/year) — worth it when your annual prescription and visit costs stay below CHF 1,000. Above 50 with chronic conditions the minimum CHF 300 deductible remains the rational pick.',
-        },
-        {
-          heading: 'Annual fund switch',
-          body: 'Tariffs are ratified by the Federal Council in late September for the following 1 January. You have until 30 November to terminate your existing policy. The cheapest-vs-most-expensive fund spread inside a canton routinely tops CHF 100/month: the yearly comparison is the most under-used saving lever.',
-        },
-      ],
-    },
-    cantonFrontalierGuide: {
-      title: 'Cross-border workers in this canton: what to do in the first 90 days',
-      body: (c) =>
-        `If you start a job in ${c}, you have 90 days to choose between Swiss LAMal and the Italian SSN (right of option). The choice is filed with the cantonal health-supervision authority — Ufficio del medico cantonale in Ticino, the corresponding cantonal health departments elsewhere — using a dedicated form. Without an active election Swiss LAMal kicks in automatically with retroactive effect from day one of employment, and the premium is fully due. The checklist below covers the typical onboarding steps for a new cross-border worker in the canton.`,
-      bullets: [
-        {
-          heading: 'SSN option form',
-          body: 'Fill in the "Right of option" form issued by the canton, attach your employment contract and proof of Italian residence. The document must reach the cantonal supervisory authority within 90 days of taking up the job.',
-        },
-        {
-          heading: 'Italian ASL registration',
-          body: 'Once you opt for SSN, register the cross-border employment relationship with your residence ASL. You will receive a UE-S2/E106 health card valid both in Italy and for scheduled care in Switzerland through partner facilities.',
-        },
-        {
-          heading: 'Personalised LAMal comparison',
-          body: 'If you choose LAMal, use our comparator pre-filtered on your canton of work to obtain quotes from every authorised fund. Always compare three models (standard, Hausarzt, telmed) and two deductibles (300 and 1,500 CHF) before signing.',
-        },
-        {
-          heading: 'Spouse and children',
-          body: 'Under LAMal each household member is insured individually. Check the 0-18 and 19-25 brackets before opting into LAMal for the whole family: with two or more children the Italian SSN is almost always cheaper because it covers minors at no extra cost.',
-        },
-        {
-          heading: 'Reservations and pre-existing conditions',
-          body: 'LAMal cannot deny enrolment or apply reservations on basic services. Funds must accept you regardless of age, sex or health status. Reservations apply only to supplementary LCA cover (private room, dental, alternative medicine) — review the clauses before signing.',
-        },
-      ],
+        `Between ${oy} and ${cy} adult (26+) premiums in ${c} changed by ${cum} overall, compounding the two yearly median changes per fund. The chart shows the median of all funds active in each year.`,
     },
   },
   de: {
@@ -1484,25 +995,11 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     h1Root: (y) => `Krankenkassenprämien ${y} nach Kanton und Altersgruppe`,
     h1Canton: (c, y) => `${c} — Krankenkassenprämien ${y}`,
     introRoot: (y) =>
-      `Das Schweizer KVG verpflichtet jeden Einwohner zu einer Grundversicherung. Die Prämien ${y} variieren deutlich nach Kanton, Prämienregion und Altersgruppe: Diese Hub-Seite ist der Einstieg zu unserem Prämienmonitor mit amtlichen BAG/UFSP-Daten, jährlich aktualisiert. Für jeden Zielkanton (Tessin, Graubünden, Uri, Wallis, Zürich als Benchmark) zeigen wir Median, Minimum und Maximum der Monatsprämie in 6 Altersgruppen. Grenzgänger in der Schweiz können dank Optionsrecht zwischen Schweizer KVG und dem System ihres Wohnlandes wählen — der Kanton des Arbeitgebers (oder Ihr Wohnkanton) ist der beste Einstiegspunkt. Jede Seite verlinkt den vorgefilterten Vergleich für ein persönliches Angebot.`,
+      `Das Schweizer KVG verpflichtet jeden Einwohner zu einer Grundversicherung. Die Prämien ${y} variieren deutlich nach Kanton, Prämienregion und Altersgruppe: Diese Hub-Seite ist der Einstieg zu unserem Prämienmonitor mit amtlichen BAG/UFSP-Daten, jährlich aktualisiert. Für jeden der 26 Kantone finden Sie Median, Minimum und Maximum der Monatsprämie in 6 Altersgruppen. Kantonale Prämien gelten für Personen mit Wohnsitz in der Schweiz: Wer in Italien wohnt und in der Schweiz arbeitet, kann dank Optionsrecht im italienischen SSN bleiben oder sich nach KVG versichern und die für Italien festgelegte Prämie zahlen. Jede Seite führt zum Vergleich, in dem Sie Wohnsitz Schweiz oder Italien wählen können.`,
     introCanton: (c, m, min, max, y) =>
-      `Übersicht der KVG-Prämien ${y} in ${c} für alle Altersgruppen: Median ${m} CHF/Monat, Spanne von ${min} bis ${max} CHF bei den aktiven Krankenkassen. Daten aus BAG/UFSP (Franchise 300 Erwachsene, ohne Unfall). Wählen Sie in der Tabelle die gewünschte Altersgruppe, um das vollständige Ranking mit alternativen Modellen (Hausarzt, Telmed, HMO) zu sehen.`,
+      `Übersicht der KVG-Prämien ${y} in ${c} für alle Altersgruppen: Median ${m} CHF/Monat, Spanne von ${min} bis ${max} CHF bei den aktiven Krankenkassen. Daten aus BAG/UFSP (Franchise 300 Erwachsene, ohne Unfall). Wählen Sie in der Tabelle die gewünschte Altersgruppe, um das vollständige Kassen-Ranking zu sehen.`,
     introCantonShort: (c, y) =>
       `KVG-Prämien ${y} in ${c}: Median, Spanne und nationales Ranking, um die günstigste Kasse zu wählen.`,
-    advice: {
-      eyebrow: 'Empfehlung',
-      cheap: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — zu den günstigsten der Schweiz. Ein Kassenwechsel spart typischerweise zusätzlich CHF 80–180/Monat.`,
-      mid: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — Mittelfeld. Ein Kassenwechsel spart CHF 100–200/Monat ohne Leistungseinbussen.`,
-      expensive: (c, pos, total) =>
-        `${c} liegt auf Platz ${pos} von ${total} Kantonen — zu den teuersten der Schweiz. Die jährliche Ersparnis durch Wechsel kann CHF 1 800 übersteigen.`,
-      yoyPositive: (delta) => `Prämien um ${delta} höher als 2025 — Vergleichen war noch nie wichtiger.`,
-      yoyStable: 'Prämien gegenüber 2025 weitgehend stabil.',
-      yoyNegative: (delta) => `Prämien um ${delta} tiefer als 2025 — gutes Zeitfenster zum Verhandeln.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c}: Platz ${pos} von ${total} Kantonen · günstiger als ${cheaper}, teurer als ${total - pos}.`,
-    },
     ageGridTitle: (c) => `Median nach Altersgruppe in ${c}`,
     cantonGridTitle: 'Median nach Kanton — Erwachsene (26+)',
     cantonGridHeaders: { canton: 'Kanton', median: 'Median', min: 'Min', max: 'Max' },
@@ -1515,162 +1012,19 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     rootBackground:
       'Das Bundesgesetz über die Krankenversicherung (KVG) garantiert allen Einwohnern — und Grenzgängern, die sich für das Schweizer System entscheiden — die medizinische Grundversorgung: Arztbesuche, Spitalaufenthalte in allgemeiner Abteilung, Medikamente auf der Spezialitätenliste, Mutterschaft, psychiatrische Grundversorgung, ärztlich verordnete Physiotherapie. Nicht abgedeckt sind Routinezahnbehandlungen, Privatzimmer, nicht anerkannte Alternativmedizin, Kontaktlinsen: dafür braucht es eine Zusatzversicherung (VVG).',
     faqTitle: 'Häufige Fragen',
-    rootFaq: [
-      {
-        q: 'Wie werden KVG-Prämien festgelegt?',
-        a: (y) =>
-          `Jede Kasse reicht ihre Tarife dem Bundesrat ein, der sie Ende September genehmigt. Bis 31. Oktober ${y - 1} erhalten die Versicherten die Mitteilung fürs Folgejahr und können bis 30. November die Kasse wechseln.`,
-      },
-      {
-        q: 'Welche Kantone haben die tiefsten Prämien?',
-        a: () =>
-          'Zentral- und Ostschweiz haben meist die tiefsten Prämien; Genf, Basel-Stadt und Tessin liegen am oberen Rand. Auch innerhalb eines Kantons ist die Variation gross (viele Kantone haben 2-3 Prämienregionen).',
-      },
-      {
-        q: 'Kann ich die Kasse unterjährig wechseln?',
-        a: () =>
-          'Nur in Sonderfällen (ausserordentliche Prämienerhöhung, Kantonswechsel). Der Standard-Wechseltermin ist der 30. November für das Folgejahr.',
-      },
-    ],
-    cantonFaq: [
-      {
-        q: (c) => `Was kostet die Krankenkasse in ${c} 2026?`,
-        a: (c, m, y) =>
-          `Der Erwachsenen-Median in ${c} ${y} liegt bei ${m} CHF/Monat (Franchise 300, ohne Unfall). Die Variation zwischen Kassen ist erheblich — öffnen Sie Ihre Altersgruppe für das vollständige Ranking.`,
-      },
-      {
-        q: () => 'Spielen Prämienregionen eine Rolle?',
-        a: () =>
-          'Ja. Viele Kantone sind in 2-3 Prämienregionen unterteilt mit Unterschieden von 20-30 CHF/Monat. Tessin hat eine Region; Graubünden und Wallis haben drei, mit tieferen Prämien in Randregionen.',
-      },
-    ],
     priceUnit: 'CHF/Monat',
     updatedLabel: 'Aktualisiert',
     yoy: {
       sectionTitle: (py) => `Veränderung gegenüber ${py}`,
       cantonSummary: (c, adultPct, py) =>
-        `Die Erwachsenen-Medianprämie (26+) in ${c} hat sich gegenüber ${py} um ${adultPct} verändert. Die Tabelle unten schlüsselt die Veränderung nach Altersgruppe auf, basierend nur auf Kassen mit Daten in beiden Jahren (Quelle: historisches BAG/UFSP-Archiv).`,
+        `Für Erwachsene ab 26 Jahren liegt der Median der Prämienveränderungen in ${c} gegenüber ${py} bei ${adultPct}. Die Tabelle zeigt dieselbe Grösse für jede Altersgruppe, berechnet aus den Kassen mit einem Tarif in beiden Jahren (Quelle: Prämienarchiv des BAG).`,
       gridCaption: (py) => `Mediane Veränderung nach Altersgruppe (${py} → laufendes Jahr)`,
       gridHeaders: { age: 'Gruppe', delta: 'Δ vs Vorjahr' },
     },
     triYear: {
       sectionTitle: (oy, cy) => `Dreijahres-Trend ${oy} → ${cy}`,
       cantonSummary: (c, oy, cy, cum) =>
-        `Im Zeitraum ${oy} → ${cy} hat sich der Erwachsenen-Median (26+) in ${c} kumuliert um ${cum} verändert. Der Zweijahres-Saldo ist der richtige Massstab für die Budgetplanung, weil er die Schwankung einer einzelnen jährlichen Tarifrevision glättet.`,
-    },
-    cantonContext: {
-      title: 'Was diese Zahl für Sie bedeutet',
-      body: (c, m, y) =>
-        `Der Median von ${m} CHF/Monat in ${c} entspricht dem Standardmodell (freie Arztwahl) für eine erwachsene versicherte Person mit der Mindestfranchise von 300 CHF. Was Sie effektiv bezahlen, hängt von vier Hebeln ab: der Prämienregion innerhalb des Kantons (städtische Zonen sind typischerweise 15-30 CHF/Monat teurer als periphere Zonen in Kantonen mit mehreren Regionen), dem gewählten Versicherungsmodell (Hausarzt oder Telmed senken die Prämie um 10-18 %, HMO bis 22 %), der Jahresfranchise (von 300 auf 2.500 CHF angehoben spart 7-14 % der Prämie), und der Krankenkasse selbst: zwischen der günstigsten und der teuersten Kasse im ${c} liegt für dieselbe Altersgruppe fast immer mehr als 100 CHF/Monat, weshalb sich der jährliche Vergleich lohnt. Grenzgänger, die in ${c} arbeiten, können innerhalb von drei Monaten nach Stellenantritt mit dem formalen Optionsrecht-Formular ins italienische SSN-System wechseln — fiskalisch meist vorteilhaft für Unter-35-Jährige bei guter Gesundheit, während die Schweizer KVG dank des lokalen Versorgungsnetzes und schnellem Zugang für Familien und Personen mit chronischen Erkrankungen weiterhin interessant bleibt. Die untenstehende Tabelle listet alle aktiven Kassen im ${c} für ${y} mit dem aktuellen Preis; nutzen Sie den Vergleicher, um nach Franchise und Modell zu filtern und ein personalisiertes Angebot zu erhalten.`,
-    },
-    rootMethodology: {
-      title: 'Wie man Prämien zwischen Kantonen vergleicht',
-      body: (y) =>
-        `KVG-Prämien werden auf kantonaler Ebene festgelegt, nicht eidgenössisch: Der Bundesrat genehmigt jeden Herbst die von den Kassen vorgeschlagenen Tarife, die je nach Kanton und Prämienregion innerhalb des Kantons variieren. Für ${y} überschreitet die Differenz zwischen dem teuersten Kanton (Genf) und den günstigsten in der Zentralschweiz oft 100 CHF/Monat für einen Erwachsenen. Beim Vergleich zweier Kantone prüfen Sie drei Dinge: die Anzahl Prämienregionen (Tessin und Schaffhausen haben eine einzige Region, Graubünden und Wallis drei mit Spreizungen bis 25 CHF/Monat), den Mix verfügbarer Modelle (Hausarzt und Telmed sind in der Deutschschweiz weit verbreitet und senken die Prämie um 10-22 %) und die Qualität des kantonalen Spitalnetzes, da ausserkantonale stationäre Behandlungen die Vorbewilligung der Kasse oder des Wohnkantons erfordern. Für Grenzgänger zählt zusätzlich die Nähe von Kliniken zur Grenze: Wer KVG wählt, ist auf die Spitäler des Arbeitskantons angewiesen, wer ins italienische SSN optiert, bleibt durch seine Wohnregion abgesichert und kann Schweizer Ärzte nur zum Privattarif konsultieren. Die kantonalen Seiten unten zeigen Median, Minimum, Maximum und das vollständige Kassenranking pro Altersgruppe, jährlich aktualisiert mit offiziellen BAG/UFSP-Daten.`,
-    },
-    rootFrontalierGuide: {
-      title: 'Grenzgänger: KVG, SSN oder CMU? So entscheiden Sie',
-      intro:
-        'Italienische Grenzgänger, die in der Schweiz arbeiten, unterliegen der obligatorischen Schweizer Krankenversicherung, können sich aber im Rahmen des bilateralen Optionsrechts dagegen entscheiden, indem sie innerhalb von drei Monaten nach Stellenantritt ein kantonales Formular einreichen. Die Wahl ist nicht nur finanziell: Sie verändert das Leistungserbringernetz, die verfügbaren Franchisen, die Familienabdeckung und die steuerliche Abzugsfähigkeit der Prämie. Die folgenden vier Variablen fassen die wichtigsten Unterschiede zusammen, wenn Sie überlegen, ob Sie die SSN-Option bestätigen oder verwerfen.',
-      bullets: [
-        {
-          heading: 'Brutto-Jahreskosten',
-          body: 'Die Schweizer KVG ist eine fixe 12-monatige Prämie nach Kantonstarif (Beispiel Tessin, Gruppe 31-45: rund 4.300-5.200 CHF/Jahr). Der italienische SSN beträgt 7,5 % des steuerpflichtigen Einkommens bis zu einer jährlich vom italienischen Gesundheitsministerium festgelegten Obergrenze. Unter 80.000 CHF brutto ist die SSN-Option fast immer günstiger; über 100.000 CHF kippt die Rechnung.',
-        },
-        {
-          heading: 'Leistungserbringernetz',
-          body: 'Mit der KVG erhalten Sie das vollständige Spitalnetz im Arbeitskanton (im Tessin: EOC Bellinzona, Civico Lugano, OBV Mendrisio) bei Mindestfranchise CHF 300/Jahr. Mit dem italienischen SSN bleiben Sie durch Ihren regionalen Gesundheitsdienst gedeckt und können Schweizer Spezialisten nur zum Privattarif konsultieren: eine Routinevisite kostet ohne grenzüberschreitende Partnerinstitution 200-400 CHF.',
-        },
-        {
-          heading: 'Familienabdeckung',
-          body: 'In der Schweiz ist jedes Haushaltsmitglied einzeln versichert: nicht erwerbstätige Ehepartner und Kinder zahlen separate Prämien (gesetzliche Rabatte für Minderjährige und junge Erwachsene). In Italien ist die SSN-Deckung familiär — minderjährige Kinder sind ohne zusätzliche Beiträge automatisch versichert. Bedeutender Vorteil für Familien mit zwei oder drei Kindern.',
-        },
-        {
-          heading: 'Steuerliche Abzugsfähigkeit',
-          body: 'KVG-Prämien sind vollständig vom kantonalen und eidgenössischen Steuerbaren abziehbar (mit kantonalen Höchstgrenzen). Der SSN-Beitrag des Grenzgängers ist vom italienischen 730 nicht direkt abzugsfähig (er ist eine obligatorische Abgabe), reduziert aber die Bemessungsgrundlage gemäss bilateralem Abkommen. In der italienischen IRPEF-Stufe 38-43 % erstattet die KVG netto 1.500-2.500 CHF/Jahr — ein Parameter, der den reinen CHF-Vergleich verändert.',
-        },
-        {
-          heading: 'Fristen und Widerruf',
-          body: 'Das Optionsrecht muss innerhalb von 90 Tagen nach Stellenantritt oder Wohnsitzwechsel nach Italien ausgeübt werden. Ein Widerruf ist nur in eng umgrenzten Fällen möglich: Geburt eines Kindes, Heirat einer Person unter anderem Regime, Stellenverlust, Verlegung des Arbeitgebers in einen anderen Kanton. Planen Sie die Wahl innerhalb der ersten 8 Wochen der Tätigkeit, um eine automatische KVG-Anmeldung mit rückwirkender Prämienpflicht zu vermeiden.',
-        },
-      ],
-    },
-    rootDeductibleAndModelGuide: {
-      title: 'KVG-Modelle, Franchisen und Sparhebel',
-      body:
-        'Hinter der Etikette "KVG-Prämie" verbergen sich acht Produktkombinationen, die dieselbe Kasse derselben Person anbietet: vier Modelle (Standard, Hausarzt, Telmed, HMO) und fünf Franchisestufen für Erwachsene (300, 500, 1.000, 1.500, 2.500 CHF). Der Median, den wir pro Kanton publizieren, bezieht sich auf das Standardmodell mit der Mindestfranchise — den teuersten Fall. Mit alternativen Kombinationen sinkt die Prämie um bis zu 50 % ohne Kassenwechsel, sofern Sie den Hausarzt-Filter oder eine höhere Franchise akzeptieren.',
-      bullets: [
-        {
-          heading: 'Hausarzt-Modell',
-          body: 'Typische Reduktion 10-15 %. Sie bestimmen einen Hausarzt als Gatekeeper: ohne dessen Überweisung erstattet die Kasse keine Spezialistenbesuche. Lohnt sich, wenn Sie bereits einen vertrauten Arzt im Arbeitskanton haben und wenige akute Episoden pro Jahr erwarten.',
-        },
-        {
-          heading: 'Telmed-Modell',
-          body: 'Typische Reduktion 12-18 %. Vor jeder Konsultation rufen Sie einen 24/7-Teledienst an (Medi24, Medgate). Der Berater entscheidet, ob ein Arztbesuch autorisiert wird oder eine Selbstbehandlung empfohlen wird. Maximaler Spareffekt für junge, gesunde Erwachsene.',
-        },
-        {
-          heading: 'HMO-Modell',
-          body: 'Typische Reduktion 18-22 %. Sie nutzen ausschliesslich ein vertraglich gebundenes Gesundheitszentrum (Polyklinik); Spezialisten innerhalb des Zentrums brauchen keine Überweisung. Funktioniert gut in Stadtgebieten (Lugano, Bellinzona, Locarno), wo die HMO-Dichte hoch ist.',
-        },
-        {
-          heading: 'Wahlfranchise',
-          body: 'Fünf Stufen von 300 bis 2.500 CHF. Jede zusätzlichen 500 CHF Franchise senken die Prämie um etwa 7-10 %. Lohnt sich, wenn die erwarteten KVG-Jahreskosten unter 1.000 CHF bleiben: Break-even bei 5-6 Arztbesuchen pro Jahr mit kleiner Verschreibung.',
-        },
-        {
-          heading: 'Selbstbehalt (10 %) und Jahresplafond',
-          body: 'Über der Franchise zahlen Sie 10 % der Leistungen bis zu einem Jahresplafond von 700 CHF (Erwachsene) oder 350 CHF (Minderjährige). Franchise 300 + Plafond 700 ergibt ein maximales Risiko von 1.000 CHF/Jahr — eine nützliche Zahl, um zu vergleichen, welches Modell zur erwarteten Inanspruchnahme passt.',
-        },
-      ],
-    },
-    cantonDeductibleGuide: {
-      title: 'Vier Hebel zur Prämiensenkung in diesem Kanton',
-      body: (c, m) =>
-        `Der Median von ${m} CHF/Monat im ${c} entspricht dem Standardmodell mit der Mindestfranchise von 300 CHF — dem teuersten der verfügbaren Kombinationen. Wird ein einzelner Hebel verändert, sinkt die Prämie um 7-22 %; die Kombination aus Modell und Franchise spart 1.200-1.800 CHF pro Jahr. Die richtige Wahl hängt davon ab, wie häufig Sie das Gesundheitssystem tatsächlich nutzen, nicht nur vom Listenpreis.`,
-      bullets: [
-        {
-          heading: 'Prämienregion innerhalb des Kantons',
-          body: 'Prüfen Sie in den Kassenunterlagen oder auf priminfo.admin.ch, in welcher Prämienregion Ihre Wohn- bzw. Arbeitsgemeinde liegt. In Mehrregionen-Kantonen liegt die Spreizung zwischen Stadt und Peripherie typisch bei 15-30 CHF/Monat für dieselbe Kasse und dasselbe Modell.',
-        },
-        {
-          heading: 'Versicherungsmodell',
-          body: 'Hausarzt und Telmed sind heute in fast jedem Kanton verfügbar; HMO-Dichte konzentriert sich auf Stadtgebiete. Wenn Sie gesund sind und weniger als 4 Spezialistenbesuche/Jahr machen, sparen Telmed oder HMO 30-50 CHF/Monat ohne Qualitätsverlust.',
-        },
-        {
-          heading: 'Wahlfranchise',
-          body: 'Eine Franchise von 2.500 CHF senkt die Prämie um etwa 35-50 CHF/Monat (420-600 CHF/Jahr) — lohnt sich, wenn Ihre jährlichen Rezepte und Arztkosten unter 1.000 CHF bleiben. Über 50 mit chronischen Erkrankungen bleibt die Mindestfranchise von 300 CHF die rationale Wahl.',
-        },
-        {
-          heading: 'Jährlicher Kassenwechsel',
-          body: 'Tarife werden vom Bundesrat Ende September für den 1. Januar des Folgejahrs genehmigt. Sie haben bis 30. November Zeit, die laufende Police zu kündigen. Der Spread zwischen der günstigsten und der teuersten Kasse innerhalb eines Kantons übersteigt regelmässig 100 CHF/Monat: Der jährliche Vergleich ist der am meisten unterschätzte Sparhebel.',
-        },
-      ],
-    },
-    cantonFrontalierGuide: {
-      title: 'Grenzgänger in diesem Kanton: was in den ersten 90 Tagen zu tun ist',
-      body: (c) =>
-        `Wenn Sie eine Stelle im ${c} antreten, haben Sie 90 Tage Zeit, zwischen Schweizer KVG und italienischem SSN (Optionsrecht) zu wählen. Die Wahl wird bei der kantonalen Aufsichtsbehörde für Krankenversicherungen eingereicht — im Tessin beim Ufficio del medico cantonale, in den anderen Kantonen bei den jeweiligen Gesundheitsdirektionen — mit einem dedizierten Formular. Ohne aktive Wahl tritt die Schweizer KVG automatisch mit Wirkung ab dem ersten Arbeitstag in Kraft und die Prämie ist vollständig geschuldet. Die Checkliste unten fasst die typischen Onboarding-Schritte für einen neuen Grenzgänger im Kanton zusammen.`,
-      bullets: [
-        {
-          heading: 'SSN-Optionsformular',
-          body: 'Füllen Sie das vom Kanton ausgegebene Formular "Optionsrecht" aus, fügen Sie Arbeitsvertrag und Wohnsitznachweis Italien bei. Das Dokument muss die kantonale Aufsichtsbehörde innerhalb von 90 Tagen nach Stellenantritt erreichen.',
-        },
-        {
-          heading: 'Anmeldung bei der italienischen ASL',
-          body: 'Sobald Sie für den SSN optiert haben, registrieren Sie das Grenzgänger-Arbeitsverhältnis bei Ihrer Wohnsitz-ASL. Sie erhalten eine UE-S2/E106-Gesundheitskarte, gültig sowohl in Italien als auch für geplante Behandlungen in der Schweiz bei Partnerinstitutionen.',
-        },
-        {
-          heading: 'Personalisierter KVG-Vergleich',
-          body: 'Wenn Sie KVG wählen, nutzen Sie unseren auf Ihren Arbeitskanton vorgefilterten Vergleicher, um Offerten von allen zugelassenen Kassen zu erhalten. Vergleichen Sie immer drei Modelle (Standard, Hausarzt, Telmed) und zwei Franchisen (300 und 1.500 CHF) bevor Sie unterschreiben.',
-        },
-        {
-          heading: 'Ehepartner und Kinder',
-          body: 'Unter der KVG ist jedes Haushaltsmitglied einzeln versichert. Prüfen Sie die Prämien in den Gruppen 0-18 und 19-25 vor einer KVG-Familienoption: Bei zwei oder mehr Kindern ist der italienische SSN fast immer günstiger, weil er Minderjährige ohne Zusatzbeitrag deckt.',
-        },
-        {
-          heading: 'Vorbehalte und Vorerkrankungen',
-          body: 'Die KVG kann den Beitritt nicht verweigern und keine Vorbehalte auf Grundleistungen anbringen. Die Kassen müssen Sie unabhängig von Alter, Geschlecht und Gesundheitszustand annehmen. Vorbehalte gelten nur für Zusatzversicherungen VVG (Privatzimmer, Zahn, Alternativmedizin) — prüfen Sie die Klauseln vor der Unterschrift.',
-        },
-      ],
+        `Zwischen ${oy} und ${cy} haben sich die Prämien für Erwachsene (26+) in ${c} insgesamt um ${cum} verändert: Das ist die Verkettung der Medianveränderungen beider Jahre. Die Grafik zeigt den Median aller im jeweiligen Jahr aktiven Kassen.`,
     },
   },
   fr: {
@@ -1678,25 +1032,11 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     h1Root: (y) => `Primes d'assurance maladie ${y} par canton et tranche d'âge`,
     h1Canton: (c, y) => `${c} — Primes assurance maladie ${y}`,
     introRoot: (y) =>
-      `Le système LAMal suisse oblige tout résident à souscrire une assurance maladie de base. Les primes ${y} varient sensiblement selon le canton, la région de prime et la tranche d'âge : cette page hub est le point d'entrée de notre moniteur des primes, avec des données officielles OFSP/BAG mises à jour chaque année. Pour chaque canton cible (Tessin, Grisons, Uri, Valais, Zurich comme référence) nous affichons la médiane, le minimum et le maximum de prime mensuelle pour 6 tranches d'âge. Les frontaliers travaillant en Suisse peuvent choisir entre la LAMal suisse et le système de leur État de résidence grâce au droit d'option — le canton de l'employeur (ou votre canton de résidence) est le bon point de départ. Chaque page renvoie au comparateur pré-filtré pour obtenir un devis personnalisé.`,
+      `Le système LAMal suisse oblige tout résident à souscrire une assurance maladie de base. Les primes ${y} varient sensiblement selon le canton, la région de prime et la tranche d'âge : cette page hub est le point d'entrée de notre moniteur des primes, avec des données officielles OFSP/BAG mises à jour chaque année. Pour chacun des 26 cantons, vous trouvez la médiane, le minimum et le maximum de la prime mensuelle pour 6 tranches d'âge. Les primes cantonales concernent les personnes domiciliées en Suisse : celles qui habitent en Italie et travaillent en Suisse peuvent rester au SSN italien grâce au droit d’option, ou s’assurer selon la LAMal et payer la prime fixée pour les habitants de l’Italie. Chaque page renvoie au comparateur, où vous pouvez choisir la Suisse ou l’Italie comme domicile.`,
     introCanton: (c, m, min, max, y) =>
-      `Aperçu des primes LAMal ${y} à ${c} pour toutes les tranches d'âge : médiane ${m} CHF/mois, plage de ${min} à ${max} CHF entre les caisses actives. Données OFSP/BAG (franchise 300 adultes, sans accident). Utilisez la grille ci-dessous pour ouvrir la tranche d'âge souhaitée et voir le classement complet des caisses avec modèles alternatifs (médecin de famille, telmed, HMO).`,
+      `Aperçu des primes LAMal ${y} à ${c} pour toutes les tranches d'âge : médiane ${m} CHF/mois, plage de ${min} à ${max} CHF entre les caisses actives. Données OFSP/BAG (franchise 300 adultes, sans accident). Utilisez la grille ci-dessous pour ouvrir la tranche d'âge souhaitée et voir le classement complet des caisses.`,
     introCantonShort: (c, y) =>
       `Primes LAMal ${y} à ${c} : médiane, plage et classement national pour choisir la caisse la moins chère.`,
-    advice: {
-      eyebrow: 'Conseil',
-      cheap: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — parmi les moins chers de Suisse. Changer de caisse permet d'économiser typiquement CHF 80–180/mois en plus.`,
-      mid: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — milieu de tableau. Changer de caisse permet d'économiser CHF 100–200/mois sans perte de couverture.`,
-      expensive: (c, pos, total) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons — parmi les plus chers de Suisse. L'économie annuelle d'un changement peut dépasser CHF 1 800.`,
-      yoyPositive: (delta) => `Primes en hausse de ${delta} sur 2025 — comparer n'a jamais été aussi important.`,
-      yoyStable: 'Primes globalement stables par rapport à 2025.',
-      yoyNegative: (delta) => `Primes en baisse de ${delta} sur 2025 — bonne fenêtre pour renégocier.`,
-      rankingLine: (c, pos, total, cheaper) =>
-        `${c} est ${pos}ᵉ sur ${total} cantons · moins cher que ${cheaper}, plus cher que ${total - pos}.`,
-    },
     ageGridTitle: (c) => `Médiane par tranche d'âge à ${c}`,
     cantonGridTitle: 'Médiane par canton — adultes (26+)',
     cantonGridHeaders: { canton: 'Canton', median: 'Médiane', min: 'Min', max: 'Max' },
@@ -1709,162 +1049,19 @@ const HUB_COPY: Record<HealthPremiumLocale, HubCopy> = {
     rootBackground:
       "La loi fédérale sur l'assurance maladie (LAMal) garantit à tout résident — et aux frontaliers ayant choisi le système suisse — les soins médicaux de base : consultations, hospitalisation en division commune, médicaments de la liste des spécialités, maternité, psychiatrie de base, physiothérapie prescrite. Elle ne couvre pas les soins dentaires de routine, la chambre privée, les médecines alternatives non reconnues, les lentilles de contact : il faut pour cela une complémentaire (LCA).",
     faqTitle: 'Questions fréquentes',
-    rootFaq: [
-      {
-        q: 'Comment les primes LAMal sont-elles fixées ?',
-        a: (y) =>
-          `Chaque caisse soumet ses tarifs au Conseil fédéral qui les approuve fin septembre. Jusqu'au 31 octobre ${y - 1} les assurés reçoivent la notification pour l'année suivante et ont jusqu'au 30 novembre pour changer de caisse.`,
-      },
-      {
-        q: 'Quels cantons ont les primes les plus basses ?',
-        a: () =>
-          'La Suisse centrale et orientale a généralement les primes les plus basses ; Genève, Bâle-Ville et le Tessin sont en haut de fourchette. La variation au sein même d\'un canton est aussi importante (2-3 régions de prime dans beaucoup de cantons).',
-      },
-      {
-        q: 'Puis-je changer de caisse en cours d\'année ?',
-        a: () =>
-          "Seulement dans des cas particuliers (hausse extraordinaire, changement de canton). La fenêtre standard de changement est avant le 30 novembre pour la couverture de l'année suivante.",
-      },
-    ],
-    cantonFaq: [
-      {
-        q: (c) => `Combien coûte l'assurance maladie à ${c} en 2026 ?`,
-        a: (c, m, y) =>
-          `La médiane adulte à ${c} en ${y} est de ${m} CHF/mois (franchise 300, sans accident). La variation entre caisses est importante : ouvrez la tranche d'âge qui vous concerne pour le classement complet.`,
-      },
-      {
-        q: () => 'Les régions de prime font-elles une différence ?',
-        a: () =>
-          "Oui. Beaucoup de cantons sont divisés en 2-3 régions de prime avec 20-30 CHF/mois de différence. Le Tessin n'a qu'une région ; Grisons et Valais en ont trois, avec des primes plus basses en périphérie.",
-      },
-    ],
     priceUnit: 'CHF/mois',
     updatedLabel: 'Mis à jour',
     yoy: {
       sectionTitle: (py) => `Variation par rapport à ${py}`,
       cantonSummary: (c, adultPct, py) =>
-        `La prime médiane adulte (26+) à ${c} a varié de ${adultPct} par rapport à ${py}. Le tableau ci-dessous détaille la variation par tranche d'âge, en ne retenant que les caisses avec des données publiées dans les deux années (source : archive historique BAG/OFSP).`,
+        `Pour les adultes dès 26 ans, ${c} : la variation médiane des primes par rapport à ${py} est de ${adultPct}. Le tableau montre la même mesure pour chaque tranche d’âge, calculée sur les caisses qui ont un tarif les deux années (source : archives des primes OFSP/BAG).`,
       gridCaption: (py) => `Variation médiane par tranche d'âge (${py} → année courante)`,
       gridHeaders: { age: 'Tranche', delta: 'Δ vs année préc.' },
     },
     triYear: {
       sectionTitle: (oy, cy) => `Tendance triennale ${oy} → ${cy}`,
       cantonSummary: (c, oy, cy, cum) =>
-        `Sur la fenêtre ${oy} → ${cy}, la prime médiane adulte (26+) à ${c} a évolué cumulativement de ${cum}. Le cumul biennal est la bonne référence pour anticiper l'impact sur le budget familial : il lisse la volatilité d'une révision tarifaire annuelle isolée.`,
-    },
-    cantonContext: {
-      title: 'Ce que ce chiffre signifie pour vous',
-      body: (c, m, y) =>
-        `La médiane de ${m} CHF/mois à ${c} reflète le prix du modèle standard (libre choix du médecin) pour une personne adulte assurée avec la franchise minimale de 300 CHF. Le montant que vous paierez réellement dépend de quatre leviers : la région de prime à l'intérieur du canton (les zones urbaines sont typiquement 15-30 CHF/mois plus chères que les zones périphériques dans les cantons à plusieurs régions), le modèle d'assurance choisi (médecin de famille ou telmed réduisent la prime de 10-18 %, HMO jusqu'à 22 %), la franchise annuelle (la porter de 300 à 2.500 CHF fait baisser la prime de 7 à 14 %) et la caisse maladie elle-même : entre la moins chère et la plus chère à ${c} pour la même tranche d'âge l'écart dépasse presque toujours 100 CHF/mois, raison pour laquelle la comparaison annuelle vaut la peine. Les frontaliers qui travaillent à ${c} peuvent opter pour le système italien (SSN) dans les trois mois suivant la prise de fonction au moyen du formulaire formel de droit d'option : un choix généralement avantageux fiscalement pour les moins de 35 ans en bonne santé, alors que la LAMal suisse reste compétitive pour les familles et les personnes atteintes de pathologies chroniques grâce au réseau de soins local et à la rapidité d'accès. Le tableau ci-dessous liste toutes les caisses actives à ${c} pour ${y} avec le tarif à jour ; utilisez le comparateur pour filtrer par franchise et par modèle et obtenir un devis personnalisé.`,
-    },
-    rootMethodology: {
-      title: 'Comment comparer les primes entre cantons',
-      body: (y) =>
-        `Les primes LAMal sont fixées au niveau cantonal, pas fédéral : chaque automne le Conseil fédéral approuve les tarifs proposés par les caisses, qui varient selon le canton et selon la région de prime à l'intérieur du canton. Pour ${y} l'écart entre le canton le plus cher (Genève) et les moins chers de Suisse centrale dépasse souvent 100 CHF/mois pour un adulte. Lorsque vous comparez deux cantons, vérifiez trois éléments : le nombre de régions de prime (Tessin et Schaffhouse n'en ont qu'une, Grisons et Valais en ont trois avec un écart pouvant atteindre 25 CHF/mois), l'éventail des modèles disponibles (Hausarzt et telmed sont fréquents en Suisse alémanique et abaissent la prime de 10 à 22 %) et la qualité du réseau hospitalier cantonal, parce qu'un séjour stationnaire hors canton requiert l'accord préalable de la caisse ou du canton de domicile. Pour les frontaliers, la proximité de cliniques près de la frontière compte aussi : ceux qui choisissent la LAMal dépendent des hôpitaux suisses du canton de travail, ceux qui optent pour le SSN italien restent couverts par leur région de résidence et n'accèdent aux médecins suisses qu'au tarif privé. Les pages cantonales ci-dessous fournissent la médiane, le minimum, le maximum et le classement complet des caisses pour chaque tranche d'âge, mises à jour annuellement avec les données officielles OFSP/BAG.`,
-    },
-    rootFrontalierGuide: {
-      title: 'Frontaliers : LAMal, SSN ou CMU ? Comment choisir',
-      intro:
-        'Le frontalier italien employé en Suisse est soumis à l\'obligation d\'assurance suisse mais peut y renoncer via le droit d\'option, formalisé sur un formulaire cantonal de l\'autorité de surveillance de l\'assurance-maladie dans les trois mois suivant la prise d\'emploi. Ce choix n\'est pas que financier : il modifie le réseau de prestataires, les franchises disponibles, la couverture familiale et la déductibilité fiscale de la prime. Les quatre variables ci-dessous résument les différences les plus importantes pour qui hésite à confirmer ou abandonner l\'option SSN.',
-      bullets: [
-        {
-          heading: 'Coût brut annuel',
-          body: 'La LAMal suisse est une prime fixe sur 12 mois selon le tarif cantonal (exemple Tessin, tranche 31-45 : environ 4 300-5 200 CHF/an). Le SSN italien représente 7,5 % du revenu imposable jusqu\'à un plafond annuel mis à jour chaque année par le Ministère italien de la Santé. En dessous de 80 000 CHF brut, l\'option SSN est presque toujours moins chère ; au-dessus de 100 000 CHF la balance s\'inverse.',
-        },
-        {
-          heading: 'Réseau de prestataires',
-          body: 'Avec la LAMal vous accédez à l\'ensemble du réseau hospitalier suisse du canton de travail (au Tessin : EOC Bellinzona, Civico Lugano, OBV Mendrisio) avec la franchise minimale de 300 CHF/an. Avec le SSN italien vous restez couvert par votre service de santé régional et n\'accédez aux spécialistes suisses qu\'au tarif privé : une consultation de routine peut coûter 200-400 CHF en dehors d\'une structure transfrontalière conventionnée.',
-        },
-        {
-          heading: 'Couverture familiale',
-          body: 'En Suisse chaque membre du foyer est assuré individuellement : le conjoint sans activité et les enfants paient des primes séparées (rabais légaux pour mineurs et jeunes adultes). En Italie la couverture SSN est familiale et les enfants mineurs sont automatiquement assistés sans contribution supplémentaire — un avantage significatif pour les familles de deux ou trois enfants.',
-        },
-        {
-          heading: 'Déductibilité fiscale',
-          body: 'Les primes LAMal sont intégralement déductibles du revenu imposable cantonal et fédéral suisse (avec plafonds cantonaux). La cotisation SSN du frontalier n\'est pas directement déductible du 730 italien (charge obligatoire et non discrétionnaire) mais réduit la base imposable selon l\'accord bilatéral. Pour les contribuables en tranche IRPEF 38-43 %, la LAMal récupère 1 500-2 500 CHF/an net — paramètre qui modifie la comparaison purement en CHF.',
-        },
-        {
-          heading: 'Délais et révocation',
-          body: "Le droit d'option doit être exercé dans les 90 jours suivant la prise de fonction ou le transfert de résidence en Italie. La révocation n'est admise que dans des cas restreints : naissance d'un enfant, mariage avec une personne sous régime différent, perte d'emploi, transfert de l'employeur dans un autre canton. Planifiez la décision dans les 8 premières semaines d'activité pour éviter une affiliation LAMal automatique avec prime rétroactive.",
-        },
-      ],
-    },
-    rootDeductibleAndModelGuide: {
-      title: 'Modèles LAMal, franchises et leviers d\'économie',
-      body:
-        'Derrière l\'étiquette unique "prime LAMal" se cachent huit combinaisons de produit que la même caisse propose à la même personne : quatre modèles (standard, médecin de famille, telmed, HMO) et cinq franchises annuelles pour adultes (300, 500, 1 000, 1 500, 2 500 CHF). La médiane que nous publions pour chaque canton se réfère au modèle standard avec franchise minimale — le cas le plus cher. En choisissant des combinaisons alternatives on réduit la prime jusqu\'à 50 % sans changer de caisse, à condition d\'accepter le médecin filtre ou une franchise plus élevée.',
-      bullets: [
-        {
-          heading: 'Modèle Hausarzt / médecin de famille',
-          body: 'Réduction typique 10-15 %. Vous désignez un médecin de famille comme filtre : sans son orientation la caisse ne rembourse pas les visites de spécialiste. Intéressant si vous avez déjà un médecin de confiance dans le canton de travail et anticipez peu d\'épisodes aigus par an.',
-        },
-        {
-          heading: 'Modèle telmed / consultation téléphonique',
-          body: 'Réduction typique 12-18 %. Avant chaque consultation vous devez appeler un service de téléconsultation 24/7 (Medi24, Medgate). L\'opérateur décide d\'autoriser la visite ou de suggérer une auto-soin. Économie maximale pour les jeunes adultes en bonne santé.',
-        },
-        {
-          heading: 'Modèle HMO / centre médical conventionné',
-          body: 'Réduction typique 18-22 %. Vous devez vous adresser exclusivement à un centre médical contracté par la caisse (polyclinique) ; les spécialistes au sein du centre sont couverts sans orientation. Fonctionne bien dans les zones urbaines (Lugano, Bellinzona, Locarno) où la couverture HMO est dense.',
-        },
-        {
-          heading: 'Franchise annuelle optionnelle',
-          body: 'Cinq paliers de 300 à 2 500 CHF. Chaque tranche additionnelle de 500 CHF de franchise réduit la prime d\'environ 7-10 %. Intéressant si le coût annuel attendu de prestations LAMal reste sous 1 000 CHF : seuil de rentabilité à 5-6 visites médicales/an avec une petite prescription.',
-        },
-        {
-          heading: 'Quote-part (10 %) et plafond annuel',
-          body: 'Au-dessus de la franchise vous payez 10 % des prestations jusqu\'à un plafond annuel de 700 CHF (adultes) ou 350 CHF (mineurs). En cumulant franchise 300 + plafond 700, le risque maximal annuel est de 1 000 CHF — chiffre utile pour comparer le modèle le mieux adapté à votre utilisation prévue.',
-        },
-      ],
-    },
-    cantonDeductibleGuide: {
-      title: 'Quatre leviers pour réduire la prime dans ce canton',
-      body: (c, m) =>
-        `La médiane de ${m} CHF/mois à ${c} correspond au modèle standard avec franchise 300 CHF — le cas le plus cher des combinaisons disponibles. Modifier un seul levier abaisse la prime de 7 à 22 % ; combiner modèle et franchise économise 1 200-1 800 CHF par an. Le bon choix dépend de la fréquence à laquelle vous utilisez réellement le système de santé, pas seulement du prix affiché.`,
-      bullets: [
-        {
-          heading: 'Région de prime à l\'intérieur du canton',
-          body: 'Vérifiez dans la documentation de la caisse ou sur priminfo.admin.ch à quelle région de prime appartient votre commune de résidence/travail. Dans les cantons à plusieurs régions, l\'écart urbain/périphérique est typiquement de 15-30 CHF/mois pour la même caisse et le même modèle.',
-        },
-        {
-          heading: 'Modèle d\'assurance',
-          body: 'Hausarzt et telmed sont désormais disponibles dans presque tous les cantons ; HMO est dense uniquement dans les zones urbaines. Si vous êtes en bonne santé et faites moins de 4 consultations spécialisées par an, telmed ou HMO permettent d\'économiser 30-50 CHF/mois sans compromettre la qualité des soins.',
-        },
-        {
-          heading: 'Franchise annuelle',
-          body: 'Une franchise de 2 500 CHF abaisse la prime d\'environ 35-50 CHF/mois (420-600 CHF/an) — intéressant si le coût annuel de vos prescriptions et consultations reste sous 1 000 CHF. Au-delà de 50 ans avec des pathologies récurrentes, la franchise minimale 300 CHF reste le choix rationnel.',
-        },
-        {
-          heading: 'Changement de caisse annuel',
-          body: 'Les tarifs sont approuvés par le Conseil fédéral fin septembre pour le 1er janvier suivant. Vous avez jusqu\'au 30 novembre pour résilier votre police en cours. L\'écart entre la caisse la moins chère et la plus chère au sein du même canton dépasse régulièrement 100 CHF/mois : la comparaison annuelle est le levier d\'économie le plus sous-utilisé.',
-        },
-      ],
-    },
-    cantonFrontalierGuide: {
-      title: 'Frontaliers dans ce canton : que faire dans les 90 premiers jours',
-      body: (c) =>
-        `Si vous prenez un emploi à ${c}, vous avez 90 jours pour choisir entre la LAMal suisse et le SSN italien (droit d'option). Le choix est déposé auprès de l'autorité cantonale de surveillance de la santé — Ufficio del medico cantonale au Tessin, services cantonaux de la santé dans les autres cantons — au moyen d'un formulaire dédié. Sans exercice actif de l'option, la LAMal suisse s'applique automatiquement avec effet rétroactif au premier jour d'emploi et la prime est intégralement due. La check-list ci-dessous résume les étapes typiques d'onboarding pour un nouveau frontalier dans le canton.`,
-      bullets: [
-        {
-          heading: 'Formulaire d\'option SSN',
-          body: 'Remplissez le formulaire « Droit d\'option » émis par le canton, joignez votre contrat de travail et votre attestation de résidence italienne. Le document doit parvenir à l\'autorité de surveillance cantonale dans les 90 jours suivant la prise de fonction.',
-        },
-        {
-          heading: 'Inscription à l\'ASL italienne',
-          body: 'Une fois l\'option SSN choisie, enregistrez la relation d\'emploi frontalier auprès de votre ASL de résidence. Vous recevrez une carte sanitaire UE-S2/E106 valable à la fois en Italie et pour des soins programmés en Suisse via des structures partenaires.',
-        },
-        {
-          heading: 'Comparaison LAMal personnalisée',
-          body: 'Si vous optez pour la LAMal, utilisez notre comparateur pré-filtré sur votre canton de travail pour obtenir des devis de toutes les caisses autorisées. Comparez toujours trois modèles (standard, médecin de famille, telmed) et deux franchises (300 et 1 500 CHF) avant de signer.',
-        },
-        {
-          heading: 'Conjoint et enfants',
-          body: 'Sous LAMal chaque membre du foyer est assuré individuellement. Vérifiez les primes pour les tranches 0-18 et 19-25 avant d\'opter pour la LAMal pour toute la famille : avec deux enfants ou plus, le SSN italien est presque toujours plus avantageux car il couvre les mineurs sans contribution supplémentaire.',
-        },
-        {
-          heading: 'Réserves et antécédents médicaux',
-          body: 'La LAMal ne peut refuser l\'affiliation ni appliquer de réserves sur les prestations de base. Les caisses doivent vous accepter quel que soit l\'âge, le sexe ou l\'état de santé. Les réserves ne s\'appliquent qu\'aux complémentaires LCA (chambre privée, dentaire, médecines alternatives) — vérifiez les clauses avant signature.',
-        },
-      ],
+        `Entre ${oy} et ${cy}, les primes des adultes (26+), ${c}, ont changé de ${cum} au total : c’est le cumul des variations médianes par caisse des deux années. Le graphique montre la médiane de toutes les caisses actives chaque année.`,
     },
   },
 };
@@ -1885,6 +1082,8 @@ interface LeafInputs {
   yoy: YoyCantonDelta | null;
   /** Tri-year trend (oldest→prior→current); null when no archive available. */
   triYear: TriYearCantonDelta | null;
+  /** Premi UFSP per chi abita in Italia; `null` se lo snapshot dell'anno manca. */
+  italianPremiums?: EuHealthPremiums | null;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
 }
@@ -1956,7 +1155,7 @@ function computeCantonRanking(
   allCantonStats: Record<HealthPremiumCanton, CantonPremiumStats | null>,
   currentCanton: HealthPremiumCanton,
   age: HealthPremiumAgeBracket | null,
-): { position: number; total: number; cheaperCount: number; expensiveCount: number } | null {
+): { position: number; total: number } | null {
   const prices: Array<{ canton: HealthPremiumCanton; price: number }> = [];
   for (const c of HEALTH_PREMIUM_CANTONS) {
     const s = allCantonStats[c];
@@ -1982,8 +1181,6 @@ function computeCantonRanking(
   return {
     position: idx + 1,
     total: prices.length,
-    cheaperCount: idx,
-    expensiveCount: prices.length - idx - 1,
   };
 }
 
@@ -1992,7 +1189,7 @@ function computeCantonRanking(
  * Switzerland. Splits on tertiles of `total` cantons:
  * `cheap` ≤ ⌈total/3⌉ ; `mid` middle third ; `expensive` ≥ ⌈2·total/3⌉ + 1.
  */
-function rankingTier(position: number, total: number): 'cheap' | 'mid' | 'expensive' {
+function rankingTier(position: number, total: number): PremiumTier {
   if (total <= 0) return 'mid';
   const lower = Math.ceil(total / 3);
   const upper = Math.ceil((2 * total) / 3);
@@ -2012,17 +1209,6 @@ function yoyTier(deltaPct: number | null): 'positive' | 'stable' | 'negative' | 
   return 'stable';
 }
 
-interface HpAdviceCopy {
-  eyebrow: string;
-  cheap: (canton: string, position: number, total: number) => string;
-  mid: (canton: string, position: number, total: number) => string;
-  expensive: (canton: string, position: number, total: number) => string;
-  yoyPositive: (deltaPct: string) => string;
-  yoyStable: string;
-  yoyNegative: (deltaPct: string) => string;
-  rankingLine: (canton: string, position: number, total: number, cheaperCount: number) => string;
-}
-
 /**
  * Render the actionable "Consiglio" banner that sits directly under the H1.
  *
@@ -2031,49 +1217,43 @@ interface HpAdviceCopy {
  * accent neutral, expensive → warning) and follows the user's dark-mode
  * preference automatically. No new colour values are introduced.
  *
- * The banner combines the canton tier with the YoY signal so the visitor
- * gets a single sentence telling them whether the canton is good news
- * (cheap + falling) or bad news (expensive + rising) — replacing the
- * previous raw "median CHF X" tile-only output with an opinionated read.
+ * The banner combines the canton tier, the real distance between the dearest
+ * and the cheapest fund for this profile, and the YoY median. The savings used
+ * to be a fixed range («CHF 100–200/mese») printed even on the 0-18 pages,
+ * where the whole premium costs less than that.
  */
-function renderHpAdviceBanner(
-  rankingTierValue: 'cheap' | 'mid' | 'expensive',
-  position: number,
-  total: number,
-  yoyTierValue: 'positive' | 'stable' | 'negative' | null,
-  yoyDeltaPct: number | null,
-  cantonLabel: string,
-  copy: HpAdviceCopy,
-  locale: HealthPremiumLocale,
-): string {
+function renderHpAdviceBanner(input: {
+  tier: PremiumTier;
+  position: number;
+  total: number;
+  /** Cassa più cara meno più economica per questo profilo, già formattata. */
+  gap: string | null;
+  yoyDeltaPct: number | null;
+  priorYear: number | null;
+  cantonLabel: string;
+  locale: HealthPremiumLocale;
+}): string {
+  const { tier, position, total, gap, yoyDeltaPct, priorYear, cantonLabel, locale } = input;
+  const copy = HEALTH_PREMIUM_ADVICE_COPY[locale];
   const tile =
-    rankingTierValue === 'cheap'
+    tier === 'cheap'
       ? STAT_TILE_SUCCESS
-      : rankingTierValue === 'expensive'
+      : tier === 'expensive'
         ? STAT_TILE_WARNING
         : STAT_TILE_ACCENT;
-  const head =
-    rankingTierValue === 'cheap'
-      ? copy.cheap(cantonLabel, position, total)
-      : rankingTierValue === 'expensive'
-        ? copy.expensive(cantonLabel, position, total)
-        : copy.mid(cantonLabel, position, total);
-  const yoyLine =
-    yoyTierValue === 'positive' && yoyDeltaPct !== null
-      ? copy.yoyPositive(formatPct(yoyDeltaPct, locale))
-      : yoyTierValue === 'negative' && yoyDeltaPct !== null
-        ? copy.yoyNegative(formatPct(yoyDeltaPct, locale))
-        : yoyTierValue === 'stable'
-          ? copy.yoyStable
-          : '';
-  return `<aside data-hp-advice data-hp-advice-tier="${esc(rankingTierValue)}" aria-label="${esc(copy.eyebrow)}" style="${tile};margin:0 0 18px">
+  const head = copy.head({ canton: cantonLabel, tier, position, total, gap });
+  const yoyTierValue = yoyTier(yoyDeltaPct);
+  const yoyLine = yoyTierValue !== null && yoyDeltaPct !== null && priorYear !== null
+    ? copy.yoy({ delta: formatPct(yoyDeltaPct, locale), priorYear, stable: yoyTierValue === 'stable' })
+    : '';
+  return `<aside data-hp-advice data-hp-advice-tier="${esc(tier)}" aria-label="${esc(copy.eyebrow)}" style="${tile};margin:0 0 18px">
     <div class="s-a8IQOM">${esc(copy.eyebrow)}</div>
     <p class="s-lEdUfz">${esc(head)}${yoyLine ? ` ${esc(yoyLine)}` : ''}</p>
   </aside>`;
 }
 
 function renderLeafPage(inp: LeafInputs): string {
-  const { locale, canton, age, dataset, stats, allCantonStats, canonicalPath, alternates, today, yoy, triYear, distDir } = inp;
+  const { locale, canton, age, dataset, stats, allCantonStats, canonicalPath, alternates, today, yoy, triYear, italianPremiums, distDir } = inp;
   const copy = LEAF_COPY[locale];
   const cantonLabel = HEALTH_PREMIUM_CANTON_DISPLAY[locale][canton];
   const ageLabel = HEALTH_PREMIUM_AGE_LABEL[locale][age];
@@ -2085,7 +1265,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const ranking = computeCantonRanking(allCantonStats, canton, age);
   const tier = ranking ? rankingTier(ranking.position, ranking.total) : 'mid';
   const bracketYoyDelta = yoy?.byBracket[age]?.medianPct ?? null;
-  const yoyTierVal = yoyTier(bracketYoyDelta);
 
   // Prefer real BAG KIN/JUG/ERW per-insurer premiums when the dataset
   // publishes them; otherwise fall back to multiplier-derived values so
@@ -2148,14 +1327,23 @@ function renderLeafPage(inp: LeafInputs): string {
     : locale === 'en' ? `${ageShort} — ${cantonLabel}: LAMal premiums ${year}`
     : locale === 'de' ? `${ageShort} — ${cantonLabel}: KVG-Prämien ${year}`
     : `${ageShort} — ${cantonLabel}: primes LAMal ${year}`;
-  const h1 = copy.h1(cantonLabel, ageLabel);
+  const h1 = copy.h1(cantonLabel, ageLabel, year);
   const introShort = copy.introShort(cantonLabel, ageLabel, year);
   const introLong = copy.intro(cantonLabel, ageLabel, medFmt, minFmt, maxFmt, year);
   const adviceBannerHtml = ranking
-    ? renderHpAdviceBanner(tier, ranking.position, ranking.total, yoyTierVal, bracketYoyDelta, cantonLabel, copy.advice, locale)
+    ? renderHpAdviceBanner({
+        tier,
+        position: ranking.position,
+        total: ranking.total,
+        gap: premiumGap(min, max, locale),
+        yoyDeltaPct: bracketYoyDelta,
+        priorYear: yoy?.priorYear ?? null,
+        cantonLabel,
+        locale,
+      })
     : '';
   const rankingLineHtml = ranking
-    ? `<p class="s-5kS4rj">${esc(copy.advice.rankingLine(cantonLabel, ranking.position, ranking.total, ranking.cheaperCount))}</p>`
+    ? `<p class="s-5kS4rj">${esc(HEALTH_PREMIUM_ADVICE_COPY[locale].rankingLine(cantonLabel, ranking.position, ranking.total))}</p>`
     : '';
 
   // Top-20 table
@@ -2263,7 +1451,7 @@ function renderLeafPage(inp: LeafInputs): string {
     ? `<div class="s-tdng">
       <div class="s-tlbl">Δ vs ${yoy?.priorYear ?? ''}</div>
       <div class="s-tval" style="font-size:24px;color:${(bracketYoy.medianPct ?? 0) >= 0 ? 'var(--color-danger)' : 'var(--color-success)'}">${esc(formatPct(bracketYoy.medianPct, locale))}</div>
-      <div class="s-iydat0">${bracketYoy.sourceInsurers} casse</div>
+      <div class="s-iydat0">${bracketYoy.sourceInsurers} ${esc(copy.fundsUnit)}</div>
     </div>`
     : '';
   const statsHtml = `<section class="s-XENO3U">
@@ -2326,7 +1514,7 @@ function renderLeafPage(inp: LeafInputs): string {
     </table>`;
     return `<section class="s-ziawP1" aria-labelledby="yoy">
       <h2 id="yoy" style="${H2_STYLE}">${esc(copy.yoy.sectionTitle(yoy.priorYear))}</h2>
-      <p class="s-1j3K91">${esc(copy.yoy.summary(cantonLabel, ageLabel, medPctFmt, yoy.priorYear, bracketYoy.sourceInsurers))}</p>
+      <p class="s-1j3K91">${esc(copy.yoy.summary(cantonLabel, ageLabel, medPctFmt, yoy.priorYear, bracketYoy.sourceInsurers))} ${esc(officialMeanNote(locale, year, stats.cantonBagCode, HEALTH_PREMIUM_BRACKET_RISK_CLASS[age]))}</p>
       <p class="s-ubTE3b">${esc(copy.yoy.tableCaption(yoy.priorYear))}</p>
       ${table}
     </section>`;
@@ -2365,14 +1553,26 @@ function renderLeafPage(inp: LeafInputs): string {
   })();
 
   // FAQ
-  const faqItems = copy.faq;
+  const riskClass = HEALTH_PREMIUM_BRACKET_RISK_CLASS[age];
+  const faqItems = HEALTH_PREMIUM_GUIDE_COPY[locale].leafFaq({
+    canton: cantonLabel,
+    age: ageLabel,
+    riskClass,
+    year,
+    median: medFmt,
+    min: minFmt,
+    max: maxFmt,
+    levers: computePremiumLevers(dataset.quotes, stats.cantonBagCode, riskClass),
+    italy: italyPremiumRange(italianPremiums, riskClass, locale),
+    fmt: (value) => formatCHF(value, locale),
+  });
   const faqHtml = `<section class="s-ZqtBbL" aria-labelledby="hpFaq">
     <h2 id="hpFaq" style="${H2_STYLE}">${esc(copy.faqTitle)}</h2>
     ${faqItems
       .map(
         (f) => `<details class="s-card" style="margin-bottom:8px">
-        <summary class="s-HBR0NM">${esc(f.q(cantonLabel, ageLabel))}</summary>
-        <p class="s-OCic8j">${esc(f.a(cantonLabel, ageLabel, medFmt, minFmt, maxFmt))}</p>
+        <summary class="s-HBR0NM">${esc(f.q)}</summary>
+        <p class="s-OCic8j">${esc(f.a)}</p>
       </details>`,
       )
       .join('')}
@@ -2415,8 +1615,8 @@ function renderLeafPage(inp: LeafInputs): string {
     inLanguage: locale,
     mainEntity: faqItems.map((f) => ({
       '@type': 'Question',
-      name: f.q(cantonLabel, ageLabel),
-      acceptedAnswer: { '@type': 'Answer', text: f.a(cantonLabel, ageLabel, medFmt, minFmt, maxFmt) },
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   });
 
@@ -2674,7 +1874,6 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   const ranking = computeCantonRanking(allCantonStats, canton, null);
   const tier = ranking ? rankingTier(ranking.position, ranking.total) : 'mid';
   const yoyAdult = yoy?.adultMedianPct ?? null;
-  const yoyTierVal = yoyTier(yoyAdult);
 
   const adultMed = stats.adultMedian ?? 0;
   const adultMin = stats.adultMin ?? 0;
@@ -2776,7 +1975,7 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
     </table>`;
     return `<section class="s-ziawP1" aria-labelledby="yoy">
       <h2 id="yoy" style="${H2_STYLE}">${esc(copy.yoy.sectionTitle(yoy.priorYear))}</h2>
-      <p class="s-1j3K91">${esc(copy.yoy.cantonSummary(cantonLabel, adultPctFmt, yoy.priorYear))}</p>
+      <p class="s-1j3K91">${esc(copy.yoy.cantonSummary(cantonLabel, adultPctFmt, yoy.priorYear))} ${esc(officialMeanNote(locale, year, stats.cantonBagCode, 'ERW'))}</p>
       <p class="s-ubTE3b">${esc(copy.yoy.gridCaption(yoy.priorYear))}</p>
       ${gridTable}
     </section>`;
@@ -2812,15 +2011,28 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
     priceUnit: copy.priceUnit,
   });
 
+  // Testi esplicativi: cifre calcolate dal dataset, regole dalle fonti ufficiali
+  // (build-plugins/shared/healthPremiumGuides.ts).
+  const guides = HEALTH_PREMIUM_GUIDE_COPY[locale];
+  const guideInput: CantonGuideInput = {
+    canton: cantonLabel,
+    year,
+    median: medFmt,
+    gap: premiumGap(stats.adultMin, stats.adultMax, locale),
+    levers: computePremiumLevers(dataset.quotes, stats.cantonBagCode, 'ERW'),
+    fmt: (value) => formatCHF(value, locale),
+  };
+  const cantonContext = guides.cantonContext(guideInput);
+
   // Canton FAQ
-  const faqItems = copy.cantonFaq;
+  const faqItems = guides.cantonFaq(guideInput);
   const faqHtml = `<section class="s-ZqtBbL" aria-labelledby="hpFaq">
     <h2 id="hpFaq" style="${H2_STYLE}">${esc(copy.faqTitle)}</h2>
     ${faqItems
       .map(
         (f) => `<details class="s-card" style="margin-bottom:8px">
-        <summary class="s-HBR0NM">${esc(f.q(cantonLabel))}</summary>
-        <p class="s-OCic8j">${esc(f.a(cantonLabel, medFmt, year))}</p>
+        <summary class="s-HBR0NM">${esc(f.q)}</summary>
+        <p class="s-OCic8j">${esc(f.a)}</p>
       </details>`,
       )
       .join('')}
@@ -2830,13 +2042,14 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   const alternatesHtml = renderHreflangTags(alternates);
 
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
-  // SEO title (keyword-first) vs narrative H1 — Semrush W3.
+  // SEO title (keyword-first) vs narrative H1 — Semrush W3. The H1 does not
+  // inflect by canton: the information-gain gate groups a family by it.
   const titleBase = copy.h1Canton(cantonLabel, year);
   const h1 =
-    locale === 'it' ? `Confronto premi LAMal ${year} nel ${cantonLabel}`
+    locale === 'it' ? `Confronto premi LAMal ${year} nel Canton ${cantonLabel}`
     : locale === 'en' ? `LAMal premium comparison ${year} in ${cantonLabel}`
     : locale === 'de' ? `KVG-Prämienvergleich ${year} im Kanton ${cantonLabel}`
-    : `Comparatif des primes LAMal ${year} à ${cantonLabel}`;
+    : `Comparatif des primes LAMal ${year} – ${cantonLabel}`;
   // Two intros now coexist: the SHORT one (tagline) sits in the page
   // header above the fold; the LONG figures-laden one is moved to the
   // bottom `cantonContext` section so the page text content (and Semrush
@@ -2846,10 +2059,19 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   const introShort = copy.introCantonShort(cantonLabel, year);
   const introLong = copy.introCanton(cantonLabel, medFmt, minFmt, maxFmt, year);
   const adviceBannerHtml = ranking
-    ? renderHpAdviceBanner(tier, ranking.position, ranking.total, yoyTierVal, yoyAdult, cantonLabel, copy.advice, locale)
+    ? renderHpAdviceBanner({
+        tier,
+        position: ranking.position,
+        total: ranking.total,
+        gap: guideInput.gap,
+        yoyDeltaPct: yoyAdult,
+        priorYear: yoy?.priorYear ?? null,
+        cantonLabel,
+        locale,
+      })
     : '';
   const rankingLineHtml = ranking
-    ? `<p class="s-5kS4rj">${esc(copy.advice.rankingLine(cantonLabel, ranking.position, ranking.total, ranking.cheaperCount))}</p>`
+    ? `<p class="s-5kS4rj">${esc(HEALTH_PREMIUM_ADVICE_COPY[locale].rankingLine(cantonLabel, ranking.position, ranking.total))}</p>`
     : '';
   const comparatorHref = `${HEALTH_PREMIUM_COMPARATOR_PATH[locale]}#canton=${stats.cantonBagCode}`;
 
@@ -2879,8 +2101,8 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
     inLanguage: locale,
     mainEntity: faqItems.map((f) => ({
       '@type': 'Question',
-      name: f.q(cantonLabel),
-      acceptedAnswer: { '@type': 'Answer', text: f.a(cantonLabel, medFmt, year) },
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   });
 
@@ -2922,22 +2144,13 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   ${yoyHubHtml}
   ${triYearHubHtml}
   <section class="s-ziawP1" aria-labelledby="cantonContext">
-    <h2 id="cantonContext" style="${H2_STYLE}">${esc(copy.cantonContext.title)}</h2>
-    <p class="s-KwuhOL">${esc(copy.cantonContext.body(cantonLabel, medFmt, year))}</p>
+    <h2 id="cantonContext" style="${H2_STYLE}">${esc(cantonContext.title)}</h2>
+    <p class="s-KwuhOL">${esc(cantonContext.body)}</p>
     <p class="s-E7ZJqo">${esc(introLong)}</p>
   </section>
-  ${renderMethodologyBulletList({
-    id: 'cantonDeductibleGuide',
-    title: copy.cantonDeductibleGuide.title,
-    intro: copy.cantonDeductibleGuide.body(cantonLabel, medFmt),
-    bullets: copy.cantonDeductibleGuide.bullets,
-  })}
-  ${renderMethodologyBulletList({
-    id: 'cantonFrontalierGuide',
-    title: copy.cantonFrontalierGuide.title,
-    intro: copy.cantonFrontalierGuide.body(cantonLabel),
-    bullets: copy.cantonFrontalierGuide.bullets,
-  })}
+  ${renderMethodologyBulletList({ id: 'cantonDeductibleGuide', ...guides.cantonLevers(guideInput) })}
+  ${renderMethodologyBulletList({ id: 'cantonFrontalierGuide', ...guides.cantonFrontalier({ canton: cantonLabel }) })}
+  ${renderGuideSources(locale)}
   ${faqHtml}
   ${renderHealthPartnerBlock(locale)}
   ${renderDiscoverMore(locale, HEALTH_PREMIUMS_DISCOVER_MORE_CTAS[locale])}
@@ -2971,6 +2184,8 @@ interface RootHubInputs {
   canonicalPath: string;
   alternates: Record<HealthPremiumLocale, string>;
   today: Date;
+  /** Premi UFSP per chi abita in Italia; `null` se lo snapshot dell'anno manca. */
+  italianPremiums?: EuHealthPremiums | null;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
 }
@@ -3001,7 +2216,7 @@ function renderMethodologyBulletList(args: {
 }
 
 function renderRootHubPage(inp: RootHubInputs): string {
-  const { locale, dataset, cantonStats, canonicalPath, alternates, today, distDir } = inp;
+  const { locale, dataset, cantonStats, canonicalPath, alternates, today, italianPremiums, distDir } = inp;
   const copy = HUB_COPY[locale];
   const leafCopy = LEAF_COPY[locale];
   const year = dataset.year ?? today.getUTCFullYear();
@@ -3059,14 +2274,30 @@ function renderRootHubPage(inp: RootHubInputs): string {
       .join('')}</tbody>
   </table>`;
 
-  const faqItems = copy.rootFaq;
+  const guides = HEALTH_PREMIUM_GUIDE_COPY[locale];
+  const guideInput: RootGuideInput = {
+    year,
+    ranking: HEALTH_PREMIUM_CANTONS
+      .flatMap((c) => {
+        const median = cantonStats[c]?.adultMedian;
+        return typeof median === 'number' ? [{ name: HEALTH_PREMIUM_CANTON_DISPLAY[locale][c], value: median }] : [];
+      })
+      .sort((a, b) => a.value - b.value)
+      .map(({ name, value }) => ({ name, median: formatCHF(value, locale) })),
+    levers: computePremiumLevers(dataset.quotes, null, 'ERW'),
+    italy: italyPremiumRange(italianPremiums, 'ERW', locale),
+    fmt: (value) => formatCHF(value, locale),
+  };
+  const rootMethodology = guides.rootMethodology(guideInput);
+
+  const faqItems = guides.rootFaq(guideInput);
   const faqHtml = `<section class="s-ZqtBbL" aria-labelledby="hpFaq">
     <h2 id="hpFaq" style="${H2_STYLE}">${esc(copy.faqTitle)}</h2>
     ${faqItems
       .map(
         (f) => `<details class="s-card" style="margin-bottom:8px">
         <summary class="s-HBR0NM">${esc(f.q)}</summary>
-        <p class="s-OCic8j">${esc(f.a(year))}</p>
+        <p class="s-OCic8j">${esc(f.a)}</p>
       </details>`,
       )
       .join('')}
@@ -3111,7 +2342,7 @@ function renderRootHubPage(inp: RootHubInputs): string {
     mainEntity: faqItems.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a(year) },
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   });
 
@@ -3192,21 +2423,12 @@ function renderRootHubPage(inp: RootHubInputs): string {
     <p class="s-E7ZJqo">${esc(copy.rootBackground)}</p>
   </section>
   <section class="s-ziawP1" aria-labelledby="rootMethodology">
-    <h2 id="rootMethodology" style="${H2_STYLE}">${esc(copy.rootMethodology.title)}</h2>
-    <p class="s-E7ZJqo">${esc(copy.rootMethodology.body(year))}</p>
+    <h2 id="rootMethodology" style="${H2_STYLE}">${esc(rootMethodology.title)}</h2>
+    <p class="s-E7ZJqo">${esc(rootMethodology.body)}</p>
   </section>
-  ${renderMethodologyBulletList({
-    id: 'rootDeductibleAndModelGuide',
-    title: copy.rootDeductibleAndModelGuide.title,
-    intro: copy.rootDeductibleAndModelGuide.body,
-    bullets: copy.rootDeductibleAndModelGuide.bullets,
-  })}
-  ${renderMethodologyBulletList({
-    id: 'rootFrontalierGuide',
-    title: copy.rootFrontalierGuide.title,
-    intro: copy.rootFrontalierGuide.intro,
-    bullets: copy.rootFrontalierGuide.bullets,
-  })}
+  ${renderMethodologyBulletList({ id: 'rootDeductibleAndModelGuide', ...guides.rootLevers(guideInput) })}
+  ${renderMethodologyBulletList({ id: 'rootFrontalierGuide', ...guides.rootFrontalier(guideInput) })}
+  ${renderGuideSources(locale)}
   ${faqHtml}
   ${renderHealthPartnerBlock(locale)}
   ${renderDiscoverMore(locale, HEALTH_PREMIUMS_DISCOVER_MORE_CTAS[locale])}
@@ -3288,6 +2510,8 @@ export function generateHealthPremiumsPages(opts: {
    */
   oldestDataset?: HealthPremiumsDataset | null;
   today?: Date;
+  /** Premi UFSP per chi abita in Italia (data/health-premiums-eu/{anno}.json). */
+  italianPremiums?: EuHealthPremiums | null;
   /** dist directory for entry-asset resolution (omit in tests). */
   distDir?: string;
 }): GenerateHealthPremiumsResult {
@@ -3362,6 +2586,7 @@ export function generateHealthPremiumsPages(opts: {
       canonicalPath: rootPath,
       alternates: rootAlternates,
       today,
+      italianPremiums: opts.italianPremiums,
       distDir,
     });
 
@@ -3411,6 +2636,7 @@ export function generateHealthPremiumsPages(opts: {
           today,
           yoy: yoyByCanton[canton],
           triYear: triYearByCanton[canton],
+          italianPremiums: opts.italianPremiums,
           distDir,
         });
       }
@@ -3505,6 +2731,18 @@ function healthPremiumsRuntimeFiles(rootDir: string): string[] {
   return list;
 }
 
+/** Snapshot ufficiale dei premi UE dello stesso anno, `null` se manca o non è valido. */
+export function loadItalianPremiums(rootDir: string, year: number): EuHealthPremiums | null {
+  const file = np.resolve(rootDir, 'data', 'health-premiums-eu', `${year}.json`);
+  if (!fs.existsSync(file)) return null;
+  try {
+    const value: unknown = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    return isCurrentEuPremiumSnapshot(value, year) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export function healthPremiumsLandingPlugin(rootDir: string): Plugin {
   return {
     name: 'health-premiums-landing',
@@ -3592,10 +2830,16 @@ export function healthPremiumsLandingPlugin(rootDir: string): Plugin {
         );
       }
 
+      const italianPremiums = loadItalianPremiums(rootDir, currentYear);
+      if (!italianPremiums) {
+        console.warn(`[health-premiums] no valid data/health-premiums-eu/${currentYear}.json — pages omit the Italy-resident range`);
+      }
+
       const generation = generateHealthPremiumsPages({
         dataset,
         priorDataset,
         oldestDataset,
+        italianPremiums,
         today,
         distDir,
       });

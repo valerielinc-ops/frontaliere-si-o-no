@@ -13,7 +13,7 @@
  *
  *   node scripts/agent-search-build-check.mjs
  */
-import { fetchSourcesAndBuild } from '../infra/cloudflare-agent-search/agent-search.js';
+import { SITE_PAGE_KINDS, fetchSourcesAndBuild } from '../infra/cloudflare-agent-search/agent-search.js';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const TAG = '[agent-search-build-check]';
@@ -30,8 +30,9 @@ export function itemsBySection(index) {
 
 /**
  * Builds the index and returns its per-section counts. Throws when the build
- * fails, and when it comes out partial (the glossary and guides pages left
- * out), with the Worker's own warning as the cause.
+ * fails, when it comes out partial (the glossary and guides pages left out),
+ * with the Worker's own warning as the cause, and when it has no calculator,
+ * border crossing or job page: site-pages.js was not filled before the deploy.
  */
 export async function checkAgentSearchBuild({
   build = fetchSourcesAndBuild,
@@ -52,6 +53,10 @@ export async function checkAgentSearchBuild({
     log(`${TAG} ${index.indexedArticles} items, ${index.docs.length} documents in ${((Date.now() - started) / 1000).toFixed(1)}s: ${JSON.stringify(counts)}`);
     if (index.partial) {
       throw new Error(`the index came out partial (glossary and guides left out): ${warnings.join(' | ') || 'no cause logged'}`);
+    }
+    const absent = Object.keys(SITE_PAGE_KINDS).filter((kind) => !counts[kind]);
+    if (absent.length) {
+      throw new Error(`no page of kind ${absent.join(', ')}: run scripts/agent-search-site-pages.mjs first`);
     }
     return counts;
   } finally {

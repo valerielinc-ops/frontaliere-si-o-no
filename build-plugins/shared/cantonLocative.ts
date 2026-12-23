@@ -10,10 +10,10 @@ import { AGGREGATE_KEY, resolveCantonGroup } from './cantonSection';
 const PHRASES: Record<string, Record<CantonDisplayLocale, string>> = {
   [AGGREGATE_KEY]: { it: 'in Svizzera', en: 'in Switzerland', de: 'in der Schweiz', fr: 'en Suisse' },
   TI: { it: 'in Ticino', en: 'in Ticino', de: 'im Tessin', fr: 'au Tessin' },
-  GR: { it: 'nei Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'dans les Grisons' },
+  GR: { it: 'nei Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'aux Grisons' },
   VS: { it: 'in Vallese', en: 'in Valais', de: 'im Wallis', fr: 'en Valais' },
   BASILEA: { it: 'a Basilea', en: 'in Basel', de: 'in Basel', fr: 'à Bâle' },
-  APPENZELLO: { it: 'in Appenzello', en: 'in Appenzell', de: 'im Appenzellerland', fr: 'en Appenzell' },
+  APPENZELLO: { it: 'in Appenzello', en: 'in Appenzell', de: 'im Appenzellerland', fr: "dans le canton d'Appenzell" },
 };
 
 /** «nel Canton Zurigo», «im Kanton Zürich», «dans le canton de Zurich», «in Ticino». */

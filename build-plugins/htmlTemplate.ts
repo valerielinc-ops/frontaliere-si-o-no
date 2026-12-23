@@ -7,7 +7,7 @@
  *
  * Phase 3 optimization: reduces string concatenation overhead for 55k+ pages.
  */
-import { FAVICON_LINKS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, PARTNERIZE_TAG_SNIPPET, BASE_URL, SPA_ACTION_REDIRECT_SCRIPT, SEO_STATIC_CSS_FILENAME, CDN_PRECONNECT_HINT, normalizeRobotsDirective, STATIC_BUILD_ID_META_TAG } from './constants';
+import { FAVICON_LINKS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, BASE_URL, SPA_ACTION_REDIRECT_SCRIPT, SEO_STATIC_CSS_FILENAME, CDN_PRECONNECT_HINT, normalizeRobotsDirective, STATIC_BUILD_ID_META_TAG } from './constants';
 import { escapeInlineScript } from './shared/inlineJsonScript';
 import { clampMetaDescription } from './shared/titleSuffix';
 import { CRITICAL_CSS_LINK } from './shared/criticalCss';
@@ -141,7 +141,7 @@ export const HEAD_SUFFIX_WITH_SPA = ` ${SPA_ACTION_REDIRECT_SCRIPT}
  ${GTAG_SNIPPET}
  ${META_PIXEL_BASE_CODE}
  ${ADSENSE_SNIPPET}
- ${PARTNERIZE_TAG_SNIPPET}`;
+ ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}`;
 
 /**
  * Common <head> suffix: GTAG snippet only (no SPA redirect).
@@ -150,7 +150,7 @@ export const HEAD_SUFFIX_WITH_SPA = ` ${SPA_ACTION_REDIRECT_SCRIPT}
 export const HEAD_SUFFIX_GTAG = ` ${GTAG_SNIPPET}
  ${META_PIXEL_BASE_CODE}
  ${ADSENSE_SNIPPET}
- ${PARTNERIZE_TAG_SNIPPET}`;
+ ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}`;
 
 /**
  * Empty `#root` for SPA-shell SEO pages, with a first-paint header-height
@@ -567,11 +567,8 @@ export function buildSimplePage(opts: SimplePageOpts): string {
  // the static loader (ADSENSE_LOADER_CONTENT) and AdSenseBanner guard on an
  // existing `script[src*=".../adsbygoogle.js"]` before injecting, and both
  // only push `<ins>` elements lacking `data-adsbygoogle-status`.
- // Il tag Partnerize esce SEMPRE, anche quando gtag e' saltato perche' la pagina
- // carica il bundle SPA: la doc Partnerize lo vuole su OGNI pagina tracciabile.
- // Nessun rischio di doppia esecuzione — una pagina statica ha il proprio <head>,
- // non eredita quello di index.html, e il bundle SPA non include il tag.
- const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${entryJs && !hasStaticAdSlot ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${PARTNERIZE_TAG_SNIPPET}`;
+ // The document guard stays outside the ternary: every page needs it.
+ const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${entryJs && !hasStaticAdSlot ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}`;
 
  // Body composition — three modes:
  //

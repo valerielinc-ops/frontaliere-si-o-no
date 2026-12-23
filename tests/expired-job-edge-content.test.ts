@@ -12,7 +12,7 @@ const TEMPLATE = '<!DOCTYPE html><html><head><title>__FT_EDGE_TITLE__</title>'
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const DESCRIPTION = 'Cerchiamo un magazziniere. Bonus di $& e $$ al mese, turni su tre fasce.';
 const core = composeExpiredJobCoreParts({
-  locale: 'it', esc, hasRealTitle: true, unknownDetailsHeading: 'Dettagli',
+  locale: 'it', esc,
   jobTitle: 'Magazziniere', jobCompany: 'Esempio SA', jobLocation: 'Bellinzona', displayCanton: 'Ticino',
   jobDescription: DESCRIPTION, jobRequirements: ['Patente del carrello'], salaryText: 'CHF 52.000',
   jobContract: 'Fisso', jobSector: 'Logistica', jobDatePosted: '2026-02-01', jobExpiredAt: '2026-03-01',

@@ -28,6 +28,7 @@
  * requirements instead of applying Italian-specific tax or permit claims.
  */
 
+import { cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
 import {
   PAGINATION_INDEX_THRESHOLD,
   paginationIndexCount,
@@ -160,8 +161,8 @@ function buildLocalizedCantonHubEditorial(opts: CantonHubEditorialOpts): string[
       ],
     },
     fr: {
-      heading: isAggregate ? 'Offres d’emploi en Suisse' : `Offres d’emploi dans le canton de ${name}`,
-      intro: `L’archive ${isAggregate ? 'de la Suisse' : `du canton de ${name}`} regroupe ${countLabel} annonces recueillies. Ce nombre décrit les contenus recueillis par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité, les exigences et les modalités de candidature.`,
+      heading: isAggregate ? 'Offres d’emploi en Suisse' : `Offres d’emploi ${cantonPlacePhrase(name, 'fr')}`,
+      intro: `L’archive ${isAggregate ? 'de la Suisse' : `du ${frenchCantonNoun(name)}`} regroupe ${countLabel} annonces recueillies. Ce nombre décrit les contenus recueillis par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité, les exigences et les modalités de candidature.`,
       summary: 'Questions fréquentes sur la recherche d’emploi',
       questions: [
         ['Les annonces sont-elles encore disponibles ?', 'Les offres peuvent évoluer : consultez la page d’origine avant de postuler.'],

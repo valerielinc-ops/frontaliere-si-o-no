@@ -44,7 +44,7 @@ const BUILD_ID_RX = /^\d{13}$/;
 const SAFE_RELATIVE_RX = /^(?!.*(?:^|\/)\.)[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/;
 // staticScriptsPlugin loaders: the name carries the first 12 hex digits of the
 // file's own SHA-256, so the claim can be checked against the bytes.
-const HASHED_LOADER_RX = /^(?:gtag-init|site-support|adsense-loader|partnerize-tag|meta-pixel-base-code)-([a-f0-9]{12})\.js$/;
+const HASHED_LOADER_RX = /^(?:gtag-init|site-support|adsense-loader|meta-pixel-base-code)-([a-f0-9]{12})\.js$/;
 // Rollup `assets/[name]-[hash][extname]` (vite.config.ts assetFileNames). Never
 // JS or CSS: those names are stable, and `vendor-calendar.js` would look hashed.
 const HASHED_MEDIA_RX = /^[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|wasm)$/;
