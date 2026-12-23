@@ -37,10 +37,22 @@ export function isFuelPriceStale(iso: string | null | undefined, now: Date): boo
 }
 
 /**
+ * True when TCS itself dates the price inside the freshness window. The day we
+ * READ a price never makes it recent: it may be weeks old.
+ */
+export function isFuelPriceRecent(
+  date: { iso: string; kind: 'reported' | 'collected' } | null | undefined,
+  now: Date,
+): boolean {
+  return date?.kind === 'reported' && !isFuelPriceStale(date.iso, now);
+}
+
+/**
  * Summary of the priced stations of a page. `collectedAt` is when we read the
  * prices (it aligns the page with the daily history); `priceAt` is the date the
  * page may print: the newest price reported to TCS, or the reading when TCS
- * dates none of them. Reading the same price again must not make it look new.
+ * dates none of them (`reported` is null: the page must call it a reading, and
+ * never today's price).
  */
 export function fuelObservation(
   stations: ReadonlyArray<DatedStation>,
@@ -84,6 +96,13 @@ const SWISS_DAY = new Intl.DateTimeFormat('de-CH', {
 /** Swiss civil day, `DD.MM.YYYY`. */
 export function formatFuelDay(iso: string): string {
   return SWISS_DAY.format(new Date(iso));
+}
+
+const SWISS_ISO_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' });
+
+/** Swiss civil day, `YYYY-MM-DD`: just after midnight the UTC day is still yesterday. */
+export function swissIsoDay(iso: string): string {
+  return SWISS_ISO_DAY.format(new Date(iso));
 }
 
 /** «prezzo segnalato il 21.12.2026»: whose day it is, never just a date. */

@@ -74,9 +74,9 @@ export function unchangedPriceHours(history) {
   return since === null ? null : (Date.parse(latest.date) - Date.parse(since)) / 3_600_000;
 }
 
-/** Newest price date given by TCS itself, or null when the dataset has none. */
-function newestReportedPrice(fuel) {
-  const dates = (fuel?.national?.stations ?? [])
+/** Newest price date given by TCS itself, or null when no price has one. */
+function newestReportedPrice(stations) {
+  const dates = stations
     .flatMap((station) => [station?.updatedAt, station?.dieselUpdatedAt])
     .filter((value) => typeof value === 'string' && Number.isFinite(Date.parse(value)));
   return dates.length > 0 ? new Date(Math.max(...dates.map((value) => Date.parse(value)))).toISOString() : null;
@@ -111,10 +111,11 @@ export function evaluateFuelFreshness({ fuel, cantons, history, now = new Date()
     checks.push({ source: 'fuel-prices-cantons.json generatedAt', key: 'cantons', age: ageHours(now, cantons?.generatedAt) });
   }
   for (const check of checks) check.stale = check.age === null || check.age > maxAgeHours;
-  const reportedAt = newestReportedPrice(fuel);
-  if (reportedAt) {
-    const age = ageHours(now, reportedAt);
-    checks.push({ source: 'TCS (prezzo segnalato più di recente)', key: 'tcsReported', age, stale: age > maxAgeHours });
+  // Without a single dated price every /oggi/ page loses its day: as bad as an old one.
+  const swissStations = fuel?.national?.stations ?? [];
+  if (swissStations.length > 0) {
+    const age = ageHours(now, newestReportedPrice(swissStations));
+    checks.push({ source: 'TCS (prezzo segnalato più di recente)', key: 'tcsReported', age, stale: age === null || age > maxAgeHours });
   }
   const unchanged = unchangedPriceHours(history);
   if (unchanged !== null) {

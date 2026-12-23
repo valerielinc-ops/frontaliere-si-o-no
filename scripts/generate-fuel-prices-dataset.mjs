@@ -24,6 +24,7 @@ import {
 } from './lib/fuel-openstreetmap.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { assignItalianStationSlugs } from './lib/fuel-italian-station-routes.mjs';
+import { recordSwissStationRoutes } from './lib/fuel-swiss-station-routes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1414,10 +1415,18 @@ export function buildDataset({
   swissInventory = null,
   italyByMunicipality,
   italyRouteMemory = new Map(),
+  previousNational = null,
   exchangeRate,
   italyStatus = null,
 }) {
   const nationalStations = sortStationsStable(nationalSwissStations || []);
+  // A published address stays with its station. A snapshot written before
+  // `stationRoutes` existed gives the assignment the build made from it, i.e.
+  // the addresses online today.
+  const stationRoutes = recordSwissStationRoutes(
+    nationalStations,
+    recordSwissStationRoutes(previousNational?.stations ?? [], previousNational?.stationRoutes),
+  );
   const nationalObservedAtValues = nationalStations.map(collectionTimestamp).filter(Boolean).sort();
   const nationalCoverage = {
     ...(swissCoverage || buildSwissCoverageDiagnostics(nationalStations, {
@@ -1630,6 +1639,7 @@ export function buildDataset({
       inventoryCompleteness: swissInventory?.inventoryCompleteness ?? 'not-verified',
       anchorFuel: 'SP95',
       stationCount: nationalStations.length,
+      stationRoutes,
       observedAt: nationalLatestObservedAt,
       source: {
         provider: nationalProvider,
@@ -2000,6 +2010,7 @@ async function main() {
       },
       italyByMunicipality,
       italyRouteMemory: italyRouteMemoryByMunicipality(previousDataset, italyByMunicipality),
+      previousNational: previousDataset?.national,
       exchangeRate,
       italyStatus: italySource.status === 'live' ? null : { status: italySource.status, reason: italySource.reason },
     });

@@ -93,6 +93,8 @@ export interface FuelNationalDataset {
  inventoryCompleteness: 'not-verified';
  anchorFuel: 'SP95';
  stationCount: number;
+  /** Published `zone/slug` → station holding it. Static JSON only: the build reads it. */
+  stationRoutes?: Record<string, { id: string; identity: string }>;
   /** Firestore manifest fields; static JSON keeps the full `stations` array inline. */
   chunkCount?: number;
   chunkSize?: number;

@@ -17,7 +17,7 @@ import {
 } from '../scripts/generate-fuel-prices-dataset.mjs';
 import { dedupStations } from '../scripts/lib/fuel-station-dedup.mjs';
 import { evaluateFuelFreshness, unchangedPriceHours } from '../scripts/check-fuel-freshness.mjs';
-import { formatFuelDay, fuelObservation, fuelPriceDate, isFuelPriceStale } from '../build-plugins/shared/fuelObservation';
+import { formatFuelDay, fuelObservation, fuelPriceDate, isFuelPriceStale, swissIsoDay } from '../build-plugins/shared/fuelObservation';
 import {
   collectSwissStationContexts,
   generateFuelDailyPages,
@@ -155,6 +155,11 @@ describe('date printed next to a price', () => {
     expect(fuelPriceDate({}, 'benzina')).toBeNull();
   });
 
+  it('files a price reported just after midnight under the Swiss day, not the UTC one', () => {
+    expect(swissIsoDay('2026-07-14T22:20:00.000Z')).toBe('2026-07-15');
+    expect(swissIsoDay('2026-01-14T22:20:00.000Z')).toBe('2026-01-14');
+  });
+
   it('separates the reading from the newest price of the page', () => {
     const observation = fuelObservation([
       { sp95PriceChf: 1.7, updatedAt: hoursAgo(300), observedAt: hoursAgo(3) },
@@ -184,6 +189,47 @@ describe('zone pages', () => {
     expect(html).toMatch(/role="?note/);
   });
 
+  // The data published before TCS dates were read, or a run whose detail calls
+  // all failed: the prices are there, their day is not.
+  it.each(LOCALES)('keeps the prices but never says today when TCS dates none of them (%s)', (locale) => {
+    const dataset = datasetOf([1.7, 1.71, 1.72].map((price, i) =>
+      station(String(i), `Via Prova ${i}`, '6850 Mendrisio', price, { updatedAt: null })));
+    const pages = generateFuelDailyPages({ rootDir: ROOT_DIR, dataset, history: [], today: NOW });
+    for (const zone of ['mendrisio', undefined] as const) {
+      const html = pages[buildFuelTodayPath(locale, 'benzina', zone)]!;
+      const h1 = text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]);
+      const lead = text(html.match(/<header[\s\S]*?<\/header>/)![0]);
+      expect(`${titleOf(html)} ${h1} ${lead}`).not.toMatch(/\b(oggi|odierno|today|heute|heutigen|aujourd'hui|jour des prix)\b/i);
+      expect(titleOf(html)).toMatch(/1[.,]710/);
+      expect(titleOf(html).length).toBeLessThanOrEqual(66);
+      expect(titleOf(html)).not.toMatch(/\(\d/); // a bare date would be read as the day of the price
+      expect(lead).toContain({
+        it: 'Il giorno di questi prezzi non è noto', en: 'The day of these prices is not known',
+        de: 'Der Tag dieser Preise ist nicht bekannt', fr: 'Le jour de ces prix n’est pas connu',
+      }[locale]);
+      expect(titleOf(html)).toMatch(/letto il |read |abgerufen |lu le |CHF\/l( \||$)/);
+      expect(html).not.toMatch(/noindex/);
+      for (const price of [1.7, 1.71, 1.72]) expect(text(html)).toMatch(new RegExp(price.toFixed(3).replace('.', '[.,]')));
+    }
+  });
+
+  it.each(LOCALES)('labels as a reading the day of an undated station price (%s)', (locale) => {
+    const pageOf = (updatedAt: string | null) => {
+      const dataset = datasetOf([station('0', 'Via Prova 0', '6850 Mendrisio', 1.7, { updatedAt })]);
+      const contexts = collectSwissStationContexts(dataset);
+      const html = generateFuelStationPages({ dataset, today: NOW, contexts })[
+        buildFuelStationPath(locale, 'benzina', contexts[0].zone, contexts[0].slug)];
+      return { title: titleOf(html), lead: text(html.match(/<header class="?s-S1RSUf[\s\S]*?<\/header>/)![0]) };
+    };
+    const undated = pageOf(null);
+    expect(undated.title).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(undated.lead).toContain(`${{ it: 'Prezzo letto il', en: 'Price read on', de: 'Preis abgerufen am', fr: 'Prix lu le' }[locale]} ${swissIsoDay(hoursAgo(3))}`);
+    const reported = pageOf(hoursAgo(20));
+    expect(reported.lead).toContain(swissIsoDay(hoursAgo(20)));
+    expect(reported.lead).not.toMatch(/letto il|read on|abgerufen am|lu le/);
+    if (locale === 'it') expect(reported.title).toContain(swissIsoDay(hoursAgo(20)));
+  });
+
   it('says today when at least one price was reported in the last 48 hours, with that day', () => {
     const html = pageFor([hoursAgo(200), hoursAgo(20)]);
     expect(titleOf(html)).toContain('oggi');
@@ -206,6 +252,20 @@ describe('zone pages', () => {
     }] as unknown as Parameters<typeof generateFuelDailyPages>[0]['history'];
     const page = text(generateFuelDailyPages({ rootDir: ROOT_DIR, dataset, history, today: NOW, contexts })[buildFuelTodayPath('it', 'benzina', 'mendrisio')]!);
     expect(page).toContain('stabile vs');
+    expect(page).not.toMatch(/\+0,1\d\d CHF/);
+  });
+
+  it('gives no comparison when the snapshot of that day has no prices of single stations', () => {
+    const dataset = datasetOf([0, 1].map((i) =>
+      station(String(i), `Via Prova ${i}`, '6850 Mendrisio', 1.7 + i / 10, { updatedAt: hoursAgo(5) })));
+    const history = [{
+      date: new Date(Date.parse(hoursAgo(3)) - 86_400_000).toISOString().slice(0, 10),
+      zones: { mendrisio: { benzina: 1.6, diesel: null } }, regional: { benzina: 1.6, diesel: null }, stations: {},
+    }] as unknown as Parameters<typeof generateFuelDailyPages>[0]['history'];
+    const page = text(generateFuelDailyPages({
+      rootDir: ROOT_DIR, dataset, history, today: NOW, contexts: collectSwissStationContexts(dataset),
+    })[buildFuelTodayPath('it', 'benzina', 'mendrisio')]!);
+    expect(page).toContain('servono i prezzi delle stesse stazioni nei due giorni');
     expect(page).not.toMatch(/\+0,1\d\d CHF/);
   });
 
@@ -317,7 +377,7 @@ describe('freshness gate: a source that repeats itself is not fresh', () => {
   it('fails when every price has been identical for 48 hours, although read an hour ago', () => {
     const history = [snapshotOf(3, 0.01), snapshotOf(2), snapshotOf(1), snapshotOf(0)];
     expect(unchangedPriceHours(history)).toBe(48);
-    const verdict = evaluateFuelFreshness({ fuel: fuel(null), history, now: NOW });
+    const verdict = evaluateFuelFreshness({ fuel: fuel(hoursAgo(5)), history, now: NOW });
     expect(verdict.checks.filter((c) => c.stale).map((c) => c.key)).toEqual(['tcsUnchanged']);
   });
 
@@ -331,5 +391,11 @@ describe('freshness gate: a source that repeats itself is not fresh', () => {
   it('fails when the newest price reported to TCS is older than 48 hours', () => {
     expect(evaluateFuelFreshness({ fuel: fuel(hoursAgo(60)), now: NOW }).checks.filter((c) => c.stale).map((c) => c.key)).toEqual(['tcsReported']);
     expect(evaluateFuelFreshness({ fuel: fuel(hoursAgo(10)), now: NOW }).ok).toBe(true);
+  });
+
+  it('fails when no price has a day of its own, although read an hour ago', () => {
+    const { ok, checks } = evaluateFuelFreshness({ fuel: fuel(null), now: NOW });
+    expect(ok).toBe(false);
+    expect(checks.filter((c) => c.stale)).toEqual([expect.objectContaining({ key: 'tcsReported', age: null })]);
   });
 });
