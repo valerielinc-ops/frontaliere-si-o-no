@@ -1105,16 +1105,16 @@ main.seo-static-content.static-job-page {
    it would push the snapshot off screen and then swap it (CLS 0.93). Out of
    flow, not `display: none`: the page stays mounted. If the feed fails, the
    message and its retry take their own height only, above the snapshot. */
-body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready])) {
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) {
   min-height: 0;
 }
-body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready])) > footer {
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) > footer {
   display: none;
 }
-body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready])) #main-content.plate-auctions-main {
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"])) #main-content.plate-auctions-main {
   min-height: 0;
 }
-body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready], #main-content [role="alert"])) #main-content.plate-auctions-main {
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"], #main-content [role="alert"])) #main-content.plate-auctions-main {
   position: absolute;
   visibility: hidden;
   height: 0;
@@ -1122,8 +1122,9 @@ body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-
 }
 
 /* Once the live page is in, the emptied snapshot column leaves too: on a wide
-   screen its frame would otherwise travel from the top to under the live page. */
-body:has(#main-content.plate-auctions-main [data-dynamic-ready]) > .ft-rail-grid:has(> main.plate-auction-static) {
+   screen its frame would otherwise travel from the top to under the live page.
+   Never while a side rail holds anything: an ad unit is not ours to hide. */
+body:has(#main-content.plate-auctions-main [data-dynamic-ready="true"]) > .ft-rail-grid:has(> main.plate-auction-static):not(:has(> aside > *)) {
   display: none;
 }
 

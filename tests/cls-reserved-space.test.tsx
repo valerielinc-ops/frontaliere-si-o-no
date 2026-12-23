@@ -51,13 +51,26 @@ describe('«Buongiorno» while its data is on the way', () => {
 });
 
 describe('served pages that keep their place', () => {
-  it('keeps the plate snapshot on screen until the live page has something to show', () => {
-    const css = source('index.css');
-    const waiting = ':not(:has(#main-content [data-dynamic-ready], #main-content [role="alert"])) #main-content.plate-auctions-main {';
-    expect(css).toContain(`body:has(main.plate-auction-static) .app-shell-col${waiting}`);
-    expect(css).toContain('body:has(#main-content.plate-auctions-main [data-dynamic-ready]) > .ft-rail-grid:has(> main.plate-auction-static)');
-    expect(source('components/pages/PlateAuctionsPage.tsx')).toContain('data-dynamic-ready');
+  /** The selectors of the plate hand-off that key on the live page being there. */
+  const plateSelectors = () => source('index.css').split('\n')
+    .filter((line) => line.startsWith('body:has(') && /plate-auction/.test(line))
+    .map((line) => line.replace(/\s*\{$/, ''));
+
+  it('lets go of the plate snapshot only when the live page says it is ready', () => {
+    const selectors = plateSelectors();
+    expect(selectors).toHaveLength(5);
+    for (const selector of selectors) {
+      // The page writes the attribute with either value: its presence says nothing.
+      expect(selector).toContain('[data-dynamic-ready="true"]');
+      expect(selector).not.toContain('[data-dynamic-ready]');
+    }
+    expect(source('components/pages/PlateAuctionsPage.tsx')).toContain("data-dynamic-ready={liveReady ? 'true' : 'false'}");
     expect(source('App.tsx')).toContain("' plate-auctions-main'");
+  });
+
+  it('never hides a side rail that holds something', () => {
+    const hiding = plateSelectors().find((selector) => selector.includes('> .ft-rail-grid'));
+    expect(hiding).toContain(':not(:has(> aside > *))');
   });
 
   it('gives the live badge of the border map a row of its own, whatever its text', () => {
