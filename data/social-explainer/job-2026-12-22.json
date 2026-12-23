@@ -2,7 +2,7 @@
   "version": 1,
   "kind": "job",
   "slotDay": "2026-12-22",
-  "builtAt": "2026-12-23T19:32:22.159Z",
+  "builtAt": "2026-12-23T21:12:20.089Z",
   "script": {
     "version": 1,
     "id": "job-2026-12-22",
@@ -21,7 +21,7 @@
       },
       {
         "type": "ranking",
-        "say": "Partiamo dal quinto posto. Quinto: assicurazione qualità e farmacovigilanza, a Bellinzona. Quarto: il/la responsabile contenuti e campagne, a Lugano. Terzo: Accademia SRG SSR: Praticantato giornalistico Informazione, a Lugano. Secondo: Warehouse Operatore, a Mendrisio. Primo: portierato, a Lugano.",
+        "say": "Partiamo dal quinto posto. Quinto: cuoco, a Locarno. Quarto: assicurazione qualità e farmacovigilanza, a Bellinzona. Terzo: il/la responsabile contenuti e campagne, a Lugano. Secondo: Accademia SRG SSR: Praticantato giornalistico Informazione, a Lugano. Primo: portierato, a Lugano.",
         "show": {
           "title": "Le più viste di ieri",
           "items": [
@@ -32,23 +32,23 @@
             },
             {
               "rank": 2,
-              "title": "Warehouse Operatore",
-              "subtitle": "Delvitech · Mendrisio"
-            },
-            {
-              "rank": 3,
               "title": "Accademia SRG SSR: Praticantato",
               "subtitle": "SRG SSR · Lugano"
             },
             {
-              "rank": 4,
+              "rank": 3,
               "title": "Il/la responsabile contenuti",
               "subtitle": "Città di Lugano · Lugano"
             },
             {
-              "rank": 5,
+              "rank": 4,
               "title": "Assicurazione qualità",
               "subtitle": "MADDOX Pharma Swiss · Bellinzona"
+            },
+            {
+              "rank": 5,
+              "title": "Cuoco",
+              "subtitle": "Ostello per la Gioventu · Locarno"
             }
           ]
         }
@@ -93,11 +93,11 @@
             },
             {
               "badge": "2",
-              "text": "Warehouse Operatore"
+              "text": "Accademia SRG SSR: Praticantato"
             },
             {
               "badge": "3",
-              "text": "Accademia SRG SSR: Praticantato"
+              "text": "Il/la responsabile contenuti"
             }
           ]
         }
@@ -128,11 +128,6 @@
       "views": 35
     },
     {
-      "id": "warehouse-operatore-delvitech-sa-mendrisio-ticino-switzerland",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/warehouse-operatore-delvitech-sa-mendrisio-ticino-switzerland/",
-      "views": 28
-    },
-    {
       "id": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
       "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp/",
       "views": 22
@@ -146,19 +141,24 @@
       "id": "assicurazione-qualita-e-farmacovigilanza-maddox-pharma-swiss-gmbh-bellinzona-2f79e264",
       "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/assicurazione-qualita-e-farmacovigilanza-maddox-pharma-swiss-gmbh-bellinzona-2f79e264/",
       "views": 20
+    },
+    {
+      "id": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0/",
+      "views": 19
     }
   ],
   "lines": [
     "1. Portierato — Arbeit.Swiss",
-    "2. Warehouse Operatore — Delvitech",
-    "3. Accademia SRG SSR: Praticantato — SRG SSR",
-    "4. Il/la responsabile contenuti — Città di Lugano",
-    "5. Assicurazione qualità — MADDOX Pharma Swiss"
+    "2. Accademia SRG SSR: Praticantato — SRG SSR",
+    "3. Il/la responsabile contenuti — Città di Lugano",
+    "4. Assicurazione qualità — MADDOX Pharma Swiss",
+    "5. Cuoco — Ostello per la Gioventu"
   ],
   "video": {
-    "bytes": 11667151,
-    "sha256": "4b4bfa29988cce3a526c055501c463657c339cda450b54f449b30dc81022e37c",
-    "durationMs": 55566,
+    "bytes": 11653656,
+    "sha256": "6f16c70f2c5076a4028c49c6a3271d7879ae7c99d50f132c182752e40d61bf13",
+    "durationMs": 55466,
     "width": 1080,
     "height": 1920
   },
