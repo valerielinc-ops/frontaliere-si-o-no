@@ -4,6 +4,7 @@ import { isRetryableTraceStatus, traceCareers as defaultTraceCareers, traceFromC
 import { isCovered, normalizeCompanyName } from './coverage.mjs';
 import { checkEmployerIdentity } from './employer-identity.mjs';
 import { probeTenant } from './tenant-enum.mjs';
+import { isUnnamedDiscoveryTenant, verifyDiscoveryTenant } from './discovery-tenants.mjs';
 import { listingPathHints } from './platform-registry.mjs';
 import { evaluateSourceBackedSwissGeography, isExplicitlyForeign, locationEvidenceCandidates } from './location-evidence.mjs';
 import { isKnownSwissMunicipalityInCanton, normalizeSwissCantonCode, normalizeSwissTargetLocationText } from '../target-swiss-locations.mjs';
@@ -196,6 +197,9 @@ export async function verifyApplicationTenant(candidate, tenant, registry, cover
 }
 
 export async function traceWithApplicationTenant(candidate, deps = {}) {
+  if (isUnnamedDiscoveryTenant(candidate)) {
+    return verifyDiscoveryTenant(candidate, deps.registry, deps.coverage, deps.probeDiscoveryTenant);
+  }
   const tenantPatch = await verifyApplicationTenant(
     candidate, deps.applicationTenant, deps.registry, deps.coverage, deps.probeApplicationTenant,
     { inherited: deps.inheritedApplicationTenant },

@@ -245,8 +245,11 @@ export function tenantIdsAreNameLike(platform) {
  * 0 live tenants from 135 Umantis candidate hosts, because an Umantis tenant
  * root serves a login form and the vacancies live at /Vacancies.
  *
+ * `listingExtractor` is a reviewed family parser: the vacancy links it returns are
+ * direct evidence of a listing, for vendors the generic score cannot read.
+ *
  * @param {string} host
- * @param {{ minScore?: number, paths?: string[], fetcher?: typeof politeFetch, includeVacancies?: boolean }} [opts]
+ * @param {{ minScore?: number, paths?: string[], fetcher?: typeof politeFetch, includeVacancies?: boolean, listingExtractor?: ((html: string, url: string) => any[])|null }} [opts]
  * @returns {Promise<{ host: string, live: boolean, score: number, vacancyCount: number, company: string, url: string, signals: string[], retryable: boolean, blocked: boolean, failureStatuses: number[], vacancies?: ReturnType<typeof scoreVacancyPage>['vacancies'] }>}
  */
 export async function probeTenant(host, opts = {}) {
@@ -262,7 +265,13 @@ export async function probeTenant(host, opts = {}) {
   let res = null;
   let scored = null;
   let links = [];
-  const consider = (r, l, sc) => {
+  const consider = (r, l) => {
+    const generic = scoreVacancyPage(r.body, r.url, l);
+    const rows = opts.listingExtractor?.(r.body, r.url) || [];
+    const sc = rows.length ? {
+      ...generic, score: Math.max(generic.score, minScore + 2), vacancies: rows,
+      signals: [...generic.signals, 'platform-listing'],
+    } : generic;
     if (!scored || sc.score > scored.score) { res = r; scored = sc; links = l; }
   };
   for (const u of urls.slice(0, 4)) {
@@ -275,7 +284,7 @@ export async function probeTenant(host, opts = {}) {
     }
     if (r.body.length < 300) continue;
     const l = extractLinks(r.body, r.url);
-    consider(r, l, scoreVacancyPage(r.body, r.url, l));
+    consider(r, l);
     if (scored.score >= minScore + 2) break; // decisive, stop paying
   }
 
@@ -299,7 +308,7 @@ export async function probeTenant(host, opts = {}) {
       }
       if (r.body.length < 300) continue;
       const ll = extractLinks(r.body, r.url);
-      consider(r, ll, scoreVacancyPage(r.body, r.url, ll));
+      consider(r, ll);
       if (scored.score >= minScore) break;
     }
   }

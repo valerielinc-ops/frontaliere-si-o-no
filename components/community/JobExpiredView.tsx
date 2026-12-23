@@ -92,8 +92,6 @@ interface RelatedJob {
 interface JobExpiredViewProps {
  job: ExpiredJob;
  relatedJobs?: RelatedJob[];
- /** The job pool is still loading: keep the room of the similar jobs. */
- relatedJobsPending?: boolean;
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
@@ -151,9 +149,8 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
 const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
-const TOP_SIMILAR_ROW_CLASS = 'flex w-full items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2 hover:border-accent-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPending = false, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
+export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
@@ -532,48 +529,6 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  <EmployerHubCta company={job.company} companyKey={job.companyKey} locale={locale as Locale} />
  );
 
- // Logged-out visitors get up to three live alternatives right under the job
- // identity, above the gate. The gate and the ad under it follow, so no ad unit
- // sits next to these links. That the offer is closed stays behind sign-in
- // (#2148). The height is reserved while the pool loads and the rows fill it
- // whatever arrives, so the gate and the ad never jump: with fewer than three
- // matches the last row is the listing of the ad's canton.
- const topSimilarJobs = relatedJobs.slice(0, 3);
- const topSimilarSection = !alreadySignedIn && (
- <section className="mt-3 flex min-h-60 flex-col" data-expired-similar-top aria-busy={relatedJobsPending && topSimilarJobs.length === 0}>
- {(topSimilarJobs.length > 0 || relatedJobsPending) && (
- <h2 className="mb-2 text-sm font-bold font-display text-heading">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
- )}
- <ul className="flex flex-1 flex-col gap-2">
- {topSimilarJobs.length === 0 && relatedJobsPending ? [0, 1, 2].map((row) => (
- <li key={row} className="min-h-16 flex-1 rounded-xl border border-edge bg-surface-alt animate-pulse" aria-hidden="true" />
- )) : (
- <>
- {topSimilarJobs.map((rj) => (
- <li key={rj.slug} className="flex min-h-16 flex-1">
- <a href={relatedJobPath(rj)} onClick={(e) => handleRelatedJobClick(e, rj)} className={TOP_SIMILAR_ROW_CLASS}>
- <span className="min-w-0 flex-1">
- <span className="line-clamp-2 text-sm font-bold text-heading leading-tight">{localizedJobDisplayTitle(rj, locale) || rj.slug}</span>
- <span className="block truncate text-xs text-subtle">{[rj.company, formatJobLocation(rj.location, rj.canton)].filter(Boolean).join(' · ')}</span>
- </span>
- <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
- </a>
- </li>
- ))}
- {topSimilarJobs.length < 3 && (
- <li className="flex min-h-16 flex-1">
- <a href={allJobs.href} onClick={handleCtaClick} className={TOP_SIMILAR_ROW_CLASS}>
- <span className="min-w-0 flex-1 text-sm font-bold text-accent">{allJobs.label}</span>
- <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
- </a>
- </li>
- )}
- </>
- )}
- </ul>
- </section>
- );
-
  const jobHeader = (
  <JobDetailHeaderCard data-no-auto-ads="inside">
  <div className={JOB_DETAIL_HEADER_CONTENT_CLASS}>
@@ -633,7 +588,9 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
- {topSimilarSection}
+ {/* Logged out, this view is there to make people sign up (owner's decision,
+     2026-12-23): no other jobs or listings above the gate, and no hint that the
+     offer is closed. Similar jobs come after it. */}
  {employerHubCta}
  {/* And the follow CTA right under it: same employer, same question, and the
      one ask on this page that needs no account. It used to hang off the
@@ -681,14 +638,11 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  </>
  );
 
- // Logged out, the first three are already on top: the lower grid takes the
- // others when there are enough of them to keep its in-feed ad.
- const gridJobs = !alreadySignedIn && relatedJobs.length > 6 ? relatedJobs.slice(3) : relatedJobs;
- const relatedJobsSection = gridJobs.length > 0 && (
+ const relatedJobsSection = relatedJobs.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" data-job-related-grid>
- {gridJobs.slice(0, 6).flatMap((rj, rjIdx, rjArr) => {
+ {relatedJobs.slice(0, 6).flatMap((rj, rjIdx, rjArr) => {
  const rjSlug = rj.slug;
  const rjTitle = localizedJobDisplayTitle(rj, locale) || rjSlug;
  const rjLocation = formatJobLocation(rj.location, rj.canton);

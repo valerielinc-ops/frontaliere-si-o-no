@@ -280,6 +280,14 @@ export function observePlatform(registry, { tenantHost, employerDomain, markers 
 }
 
 /**
+ * Listing paths for vendors whose first URL segment is always a tenant id, where
+ * `pathHits` can only offer another employer's id.
+ */
+const PATH_TENANT_LISTING_PATHS = Object.freeze({
+  'refline.ch': Object.freeze(['/search.html', '/positions.html']),
+});
+
+/**
  * Listing paths worth probing on this platform's tenants, commonest first.
  *
  * A path seen for MANY employers is a fixed part of the vendor's URL scheme
@@ -293,6 +301,8 @@ export function listingPathHints(platform) {
   // Listing paths learned from our own adapters outrank anything inferred from
   // detail URLs: they are the page a crawler actually starts from.
   const learned = platform?.listingPaths || [];
+  const pathTenantListing = PATH_TENANT_LISTING_PATHS[platform?.domain];
+  if (pathTenantListing) return [...new Set([...learned, ...pathTenantListing])].slice(0, 3);
   const hits = Object.entries(platform?.pathHits || {});
   if (!hits.length) return learned.slice(0, 3);
   const shared = hits.filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);

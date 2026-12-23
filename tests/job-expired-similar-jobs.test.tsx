@@ -1,7 +1,8 @@
 /**
- * Expired ad, logged out: three live alternatives, then the gate.
- * Similar jobs: same trade first, never an expired or unrelated one. «All jobs»
- * stays in the ad's canton.
+ * Expired ad, logged out: it is bait for sign-up, so nothing above the gate says
+ * it is closed or offers a way out; similar jobs come after it (owner,
+ * 2026-12-23). Similar jobs: same trade first, never an expired or unrelated
+ * one. «All jobs» stays in the ad's canton.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -168,45 +169,34 @@ describe('expired ad, logged out', () => {
     canton: 'ZH',
   }));
 
-  it('shows three linked jobs above the gate, without revealing that the offer is closed', () => {
-    const { container } = render(<JobExpiredView job={zurichJob} relatedJobs={related} />);
-    expect(screen.queryByText(/non è più attiva/i)).toBeNull();
-    const top = container.querySelector('[data-expired-similar-top]') as HTMLElement;
-    const gate = container.querySelector('#job-auth-gate') as HTMLElement;
-    expect([...top.querySelectorAll('a')].map((a) => a.getAttribute('href')))
-      .toEqual(related.slice(0, 3).map((r) => r.href));
-    expect(top.compareDocumentPosition(gate) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(top.querySelector('ins, [data-job-related-ad]')).toBeNull();
-    // The lower grid does not repeat them and keeps its in-feed ad.
-    const grid = container.querySelector('[data-job-related-grid]') as HTMLElement;
-    expect(grid.querySelectorAll('article')).toHaveLength(6);
-    expect(grid.textContent).not.toContain('Ruolo simile 2');
-    expect(grid.querySelectorAll('[data-job-related-ad]')).toHaveLength(1);
+  it.each(['it', 'en', 'de', 'fr'] as const)('offers no way out and no status above the gate (%s)', (locale) => {
+    setLocale(locale);
+    for (const relatedJobs of [related, []]) {
+      const { container, unmount } = render(<JobExpiredView job={zurichJob} relatedJobs={relatedJobs} />);
+      const gate = container.querySelector('#job-auth-gate') as HTMLElement;
+      const above = [...container.querySelectorAll('a')]
+        .filter((a) => gate.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING)
+        .map((a) => a.getAttribute('href'))
+        // Consent notice of the follow-employer box, mounted once its chunk loads.
+        .filter((href) => href !== '/comunicazioni/');
+      // The place of the job in the subtitle is the only link left up there:
+      // no other ad and not the listing of the canton.
+      expect(above).toEqual([expect.stringMatching(/\/(cerca-lavoro-zurigo|find-jobs-zurich|jobs-in-zurich|trouver-emploi-zurich)\/zurich\/$/)]);
+      expect(container.textContent).not.toMatch(
+        /non è più|no longer|nicht mehr|n'est plus|scadut|expired|abgelaufen|expirée/i,
+      );
+      unmount();
+    }
   });
 
-  it('keeps the same reserved block while the pool loads and whatever arrives', () => {
-    const block = (props: { relatedJobs?: typeof related; relatedJobsPending?: boolean }) => {
-      const { container, unmount } = render(<JobExpiredView job={zurichJob} {...props} />);
-      const top = container.querySelector('[data-expired-similar-top]') as HTMLElement;
-      const seen = {
-        reserved: top.className,
-        rows: top.querySelectorAll('li').length,
-        links: [...top.querySelectorAll('a')].map((a) => a.getAttribute('href')),
-        heading: top.querySelector('h2') !== null,
-      };
-      unmount();
-      return seen;
-    };
-    const pending = block({ relatedJobsPending: true });
-    expect(pending).toMatchObject({ rows: 3, links: [], heading: true });
-    expect(pending.reserved).toContain('min-h-60');
-
-    const listing = '/cerca-lavoro-zurigo/';
-    const [first, second, third] = related.map((r) => r.href);
-    expect(block({ relatedJobs: [] })).toEqual({ ...pending, rows: 1, links: [listing], heading: false });
-    expect(block({ relatedJobs: related.slice(0, 1) })).toEqual({ ...pending, rows: 2, links: [first, listing] });
-    expect(block({ relatedJobs: related.slice(0, 2) })).toEqual({ ...pending, links: [first, second, listing] });
-    expect(block({ relatedJobs: related })).toEqual({ ...pending, links: [first, second, third] });
+  it('lists the similar jobs after the gate, with their in-feed ad', () => {
+    const { container } = render(<JobExpiredView job={zurichJob} relatedJobs={related} />);
+    const gate = container.querySelector('#job-auth-gate') as HTMLElement;
+    const grid = container.querySelector('[data-job-related-grid]') as HTMLElement;
+    expect(gate.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect([...grid.querySelectorAll('article a')].map((a) => a.getAttribute('href')))
+      .toEqual(related.slice(0, 6).map((r) => r.href));
+    expect(grid.querySelectorAll('[data-job-related-ad]')).toHaveLength(1);
   });
 
   it('keeps «all jobs» and the similar jobs in the canton of the ad', () => {
@@ -218,13 +208,12 @@ describe('expired ad, logged out', () => {
     expect(all).toHaveAttribute('href', '/cerca-lavoro-zurigo/');
     fireEvent.click(all);
     expect(onNavigateToJob).toHaveBeenLastCalledWith('', 'ZH');
-    fireEvent.click(container.querySelector('[data-expired-similar-top] a') as HTMLElement);
+    fireEvent.click(container.querySelector('[data-job-related-grid] article a') as HTMLElement);
     expect(onNavigateToJob).toHaveBeenLastCalledWith('simile-0', 'ZH');
   });
 
-  it('does not add the block for signed-in visitors', () => {
+  it('gives signed-in visitors the same similar jobs and canton listing', () => {
     const { container } = render(<JobExpiredView job={zurichJob} relatedJobs={related} hasAccess />);
-    expect(container.querySelector('[data-expired-similar-top]')).toBeNull();
     expect(container.querySelectorAll('[data-job-related-grid] article')).toHaveLength(6);
     expect(container.querySelector('[data-job-related-grid]')?.textContent).toContain('Ruolo simile 0');
     expect(container.querySelector('[data-job-detail-mobile-sidebar] a'))
@@ -236,7 +225,6 @@ describe('wiring', () => {
   it('offers jobs only from the complete pool and navigates with the job canton', () => {
     const board = readFileSync(resolve(__dirname, '..', 'components/community/JobBoard.tsx'), 'utf8');
     expect(board).toContain('relatedJobs={fullLoadPending ? [] : relatedJobsForNotFound}');
-    expect(board).toContain('relatedJobsPending={fullLoadPending}');
     expect(board).toContain('canton || getJobMetaForSlug(slug)?.canton');
   });
 

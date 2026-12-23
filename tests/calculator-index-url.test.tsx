@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isCalculatorIndexPath, pushRoute, replaceRoute, updatePathForLocale } from '@/services/router';
 import { readStructuredFaq } from '@/components/calculator/StructuredFaqList';
+import { EXCHANGE_METADATA } from '@/services/seo/exchangeMetadata.mjs';
 
 afterEach(() => {
   history.replaceState(null, '', '/');
@@ -54,9 +55,14 @@ describe('H1 uguali prima e dopo idratazione', () => {
 
   it('comparatore e guida permessi usano gli stessi H1 dei metadati', () => {
     const seo = read('services/seo/seo-pages.ts');
-    const currency = read('services/locales/it-comparatori.ts').match(/'currency\.title': '([^']+)'/)?.[1];
+    // The exchange page reads one table for title and H1 in every language.
+    expect(seo).toContain('h1: EXCHANGE_METADATA.it.title');
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const currency = read(`services/locales/${locale}-comparatori.ts`).match(/'currency\.title': (["'])(.+?)\1,/)?.[2];
+      expect(currency).toBe(EXCHANGE_METADATA[locale].title);
+    }
     const permits = read('services/locales/it-guide.ts').match(/'permits\.pageTitle': '([^']+)'/)?.[1];
-    expect(seo).toContain(`h1: '${currency}'`);
+    expect(permits).toBeTruthy();
     expect(seo).toContain(`h1: '${permits}'`);
   });
 });

@@ -27,7 +27,8 @@ export function attemptFetchOutcome(response) {
 
 export function traceAttemptOutcome(result) {
   const trail = result?.trail;
-  if (result?.verdict === 'traced' || result?.verdict === 'application_tenant') {
+  if (result?.verdict === 'traced' || result?.verdict === 'application_tenant'
+    || result?.verdict === 'discovery_tenant') {
     const status = trail?.failureStatuses?.findLast((value) => Number.isInteger(value) && value >= 200 && value < 300);
     return { category: 'success', httpStatus: status ?? null };
   }

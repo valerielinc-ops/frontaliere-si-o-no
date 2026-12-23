@@ -47,6 +47,7 @@ import {
   finishLedgerPhase,
 } from './lib/prospector/candidate-store.mjs';
 import { loadRegistry, saveRegistry, observePlatform } from './lib/prospector/platform-registry.mjs';
+import { claimedTenantCoordinates } from './lib/prospector/discovery-tenants.mjs';
 import { registrableDomain, sameOrg } from './lib/prospector/registrable.mjs';
 import { CANTONS } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
@@ -327,6 +328,12 @@ if (sources.includes('web')) {
   }
   console.log(`WEB : ${sweep.collection} · ${sweep.pagesRead.length}/${sweep.totalPages} pagine d'indice → ${sweep.employers.length} datori con pagina carriere${sweep.outcome && sweep.outcome !== 'complete' ? ` · ${sweep.outcome}${sweep.errorCode ? ` (${sweep.errorCode})` : ''}` : ''}`);
   overtureWebOutcome = sweep.outcome || 'unavailable';
+  if (sweep.tenantArchive) {
+    console.log(`WEB : tenant su host condiviso → ${sweep.tenantArchive.tenants} · ${sweep.tenantArchive.outcome}${sweep.tenantArchive.errorCode ? ` (${sweep.tenantArchive.errorCode})` : ''}`);
+  }
+  const claimedTenants = sweep.employers.some((e) => e.tenantHost)
+    ? claimedTenantCoordinates(Object.values(store.candidates), registry) : new Map();
+  let claimedTenantsSkipped = 0;
   const filedBefore = perSource.web || 0;
   for (const e of sweep.employers) {
     // The careers URL is already known, so these skip domain resolution
@@ -341,12 +348,17 @@ if (sources.includes('web')) {
       const source = `tenant:${e.host}`;
       const tenant = { tenantHost: e.tenantHost, platform: e.host, careersUrl: e.url };
       const key = verifiedDiscoveryTenantKey(tenant, source);
+      // The coverage index stops at the shared host. Another candidate, or a
+      // crawler we run, may already read this exact tenant.
+      const claims = claimedTenants.get(e.tenantHost.toLowerCase());
+      if (claims && [...claims].some((claim) => claim !== key)) { claimedTenantsSkipped++; continue; }
       if (key) file({ ...tenant, key }, source, hints);
     } else {
       if (overturePath) overtureWebDomains.add(e.host);
       file({ name: e.host.split('.')[0], domain: e.host, careersUrl: e.url, country: 'CH' }, 'web', hints);
     }
   }
+  if (claimedTenantsSkipped) console.log(`WEB : ${claimedTenantsSkipped} tenant già assegnati a un datore`);
   if (sweep.outcome) recordSourceOutcome('web', {
     outcome: sweep.outcome,
     errorCode: sweep.errorCode,
