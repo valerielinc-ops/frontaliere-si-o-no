@@ -159,6 +159,7 @@ export const AI_MODELS = Object.freeze({
   // GEMINI_2_FLASH_LITE removed — Gemini API HTTP 404 "no longer available" (2026-08-14; ancora
   //                       404 il 2026-09-24, run 35995800618). Stessa nota di GEMINI_2_FLASH sopra.
   GEMINI_31_FLASH_LITE_GA:    'gemini-3.1-flash-lite',
+  GEMINI_35_FLASH_LITE:       'gemini-3.5-flash-lite',
 
   // ── Groq (OpenAI-compatible, ultra-fast inference) ──
   // Each model: 1000 req/day (free tier)
@@ -1686,10 +1687,13 @@ export function getGhModelsPats() {
   }
   return pats;
 }
-// Google Gemini is retired from the production roster after the Banana Pro
-// incident. Keep the provider parser for historical score records, but never
-// expose a Google credential to the runtime chain.
-function getGeminiApiKey()      { return ''; }
+// Gemini left the production roster with the Banana Pro incident. Since 23-12 it
+// is back only as an opt-in reserve for when Codex cannot answer: the workflow
+// must set GEMINI_FALLBACK_ENABLED=1 and load a key of a project without
+// billing. Enable it only where the prompt is public content: the free tier
+// must never receive personal data (candidates, subscribers, mail).
+function isGeminiFallbackOn() { return (process.env.GEMINI_FALLBACK_ENABLED || '').trim() === '1'; }
+function getGeminiApiKey()      { return isGeminiFallbackOn() ? (process.env.SERVER_GEMINI_API_KEY || '').trim() : ''; }
 function getGroqApiKey()        { return (process.env.GROQ_API_KEY || '').trim(); }
 function getOpenRouterApiKey()  { return (process.env.OPENROUTER_API_KEY || '').trim(); }
 function getCerebrasApiKey()    { return (process.env.CEREBRAS_API_KEY || '').trim(); }
@@ -4357,6 +4361,13 @@ function _routeCodexPrimaryFirst(chain) {
   return [primary, ...chain.filter((model) => model !== primary)];
 }
 
+/** The reserve goes right after Codex, which `_routeCodexPrimaryFirst` keeps in front of it. */
+function _withGeminiReserve(chain) {
+  if (!getGeminiApiKey()) return chain;
+  const reserve = [AI_MODELS.GEMINI_31_FLASH_LITE_GA, AI_MODELS.GEMINI_35_FLASH_LITE, AI_MODELS.GEMMA_4_31B];
+  return [...reserve, ...chain.filter((model) => !reserve.includes(model))];
+}
+
 /**
  * Il cap di token di INPUT dichiarato per un modello, o `undefined` se nessuna
  * delle tre fonti ne dichiara uno. Stesso `Math.min` che usa il pre-flight di
@@ -4536,7 +4547,7 @@ export function getPreferredModel({ model: startModel, chain: chainOverride, pre
   // legacy Claude usage-limit -> Codex fallback). Only the default chain is
   // globally promoted; purpose-specific production chains put Codex first at
   // their declaration site.
-  if (usesDefaultChain) chain = _routeCodexPrimaryFirst(chain);
+  if (usesDefaultChain) chain = _routeCodexPrimaryFirst(_withGeminiReserve(chain));
   for (const m of chain) {
     if (_shouldSkipExhausted(m)) continue;
     if (isProviderCoolingDown(getProvider(m))) continue;
@@ -7884,7 +7895,7 @@ export async function callLLM(messages, opts = {}) {
     // legacy Claude usage-limit -> Codex fallback rely on that contract).
     // Apply the promotion before excludeModels so the independent second
     // opinion can explicitly remove Codex.
-    if (usesDefaultChain) chain = _routeCodexPrimaryFirst(chain);
+    if (usesDefaultChain) chain = _routeCodexPrimaryFirst(_withGeminiReserve(chain));
     // Esclusione per-chiamata, DOPO sort e preferenza: un chiamante che ha
     // appena rigettato la risposta HTTP 200 di un modello (selezione headline:
     // prosa di ragionamento invece del JSON) ritenta sugli altri, invece di
