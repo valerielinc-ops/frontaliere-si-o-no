@@ -2406,6 +2406,7 @@ export async function runJobsFastPublish({
   });
   // Without the deployed addresses an active job whose slug or canton changed
   // looks retired, so a map that cannot be read stops the run.
+  const retainedIds = retainedDuplicateIds(dataPath);
   const deployedAddresses = deployedJobAddressRecords(
     JSON.parse(await fetchLiveTextWithRetry(DATASET_SLUG_MAP_URL)),
     (row) => LOCALES.flatMap((locale) => {
@@ -2414,7 +2415,10 @@ export async function runJobsFastPublish({
         ? [jobDetailPath.buildCanonicalJobDetailPath(locale, row, slug, canton.resolveJobCanton(row))]
         : [];
     }),
-    retainedDuplicateIds(dataPath),
+    retainedIds,
+  );
+  console.log(
+    `[jobs-fast] deployed jobs with known addresses=${deployedAddresses.length} duplicates_handed_over=${retainedIds.size}`,
   );
   const replacementLocsFor = indexActiveJobReplacements(
     validJobs, pathsForJob, [...discovered, ...deployedAddresses],
