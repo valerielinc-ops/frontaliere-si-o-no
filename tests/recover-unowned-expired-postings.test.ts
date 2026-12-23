@@ -209,12 +209,17 @@ it('gives lost postings their page back from the git history, and changes nothin
   runApply(root, out, false);
   expect([archive, open].map((file) => fs.readFileSync(file, 'utf8'))).toEqual(before);
 
-  // A row that claims the slug of a posting the site serves: that page would change.
+  // A row that claims the slug of a posting the site serves is left out: that page would change.
   const chosen = path.join(out, 'chosen.jsonl');
   const good = fs.readFileSync(chosen, 'utf8');
   const [line] = good.trim().split('\n').map((text) => JSON.parse(text));
   fs.writeFileSync(chosen, `${JSON.stringify({ ...line, entry: { ...line.entry, slugByLocale: { ...line.entry.slugByLocale, de: kept.slug } } })}\n`);
-  expect(() => runApply(root, out, true)).toThrow(/nothing was written: 1 other pages change \(kassierer-acme-bern\)/u);
+  runApply(root, out, false);
+  expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, leftOut: 1 }, otherPagesChanged: 0 });
+  // So is one that would not get its page.
+  fs.writeFileSync(chosen, `${JSON.stringify({ ...line, entry: { ...line.entry, company: '', companyKey: '', title: '', titleByLocale: {}, canton: 'GR', location: 'Chur', addressLocality: 'Chur' } })}\n`);
+  runApply(root, out, false);
+  expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, leftOut: 1 } });
   expect([archive, open].map((file) => fs.readFileSync(file, 'utf8'))).toEqual(before);
   fs.writeFileSync(chosen, good);
 

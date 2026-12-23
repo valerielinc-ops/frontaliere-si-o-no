@@ -81,7 +81,9 @@ type Locale = (typeof LOCALES)[number];
 type Row = Record<string, any>;
 type Registry = Record<string, Partial<Record<Locale, string>>>;
 
-export const DEFAULT_MAX_MB = 25;
+export /** How many times the last check may leave additions out and judge again. */
+const MAX_ROUNDS = 4;
+const DEFAULT_MAX_MB = 25;
 const MIN_TEXT_CHARS = 200;
 const ACTIVE = 'data/jobs/by-crawler';
 const EXPIRED = 'data/jobs/expired/by-crawler';
@@ -829,40 +831,53 @@ export function runApply(root: string, out: string, write: boolean): void {
   const before = evaluate(root, registry, active, NOTHING, new Set(), changing);
   const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   // The crawlers may have run since the plan: a posting that came back, or a slug someone owns by now, needs nothing.
-  const rows = allRows.filter(({ crawler, slugs, entry }) => free(slugs) && known.find(entry, crawler).length === 0);
+  let rows = allRows.filter(({ crawler, slugs, entry }) => free(slugs) && known.find(entry, crawler).length === 0);
   const still = new Map([...rowsWithRoutes(root, allAliases.filter(({ slugs }) => free(slugs)))]
     .filter(({ after }) => after).map(({ alias, after }) => [alias, after!]));
-  const aliases = [...still.keys()];
-  const redirected = redirectedToOpen(root, aliases.filter(({ state }) => state === 'active').map((alias) => still.get(alias)!));
-
-  const moved = new Set([...rows, ...aliases].flatMap(({ slugs }) => slugs));
-  const after = evaluate(root, registry, active, additionsOf(rows, aliases), moved, changing);
-  const result: Record<string, number> = {};
-  const failures: string[] = [];
-  let pages = 0;
-  for (const slug of rows.flatMap(({ slugs }) => slugs)) {
-    const outcome = after.outcomes.get(slug);
-    pages += outcome?.byAdded ? outcome.byAdded.split(' ').length : 0;
-    tally(result, !outcome?.byAdded ? 'no page' : /[XN]/u.test(outcome.state) ? 'own page in some languages' : 'own page in every language');
-    if (!outcome?.byAdded) failures.push(slug);
-  }
-  for (const alias of aliases) {
-    for (const slug of alias.slugs) {
-      const reason = aliasRefusal(alias, slug, after.outcomes.get(slug), redirected);
-      tally(result, reason || (alias.state === 'active' ? 'redirected to the open posting' : 'page of its archived posting'));
-      if (reason) failures.push(slug);
+  let aliases = [...still.keys()];
+  const noLongerNeeded = { rows: allRows.length - rows.length, aliases: allAliases.length - aliases.length };
+  const leftOut = { rows: 0, aliases: 0 };
+  for (let round = 1; ; round++) {
+    const redirected = redirectedToOpen(root, aliases.filter(({ state }) => state === 'active').map((alias) => still.get(alias)!));
+    const moved = new Set([...rows, ...aliases].flatMap(({ slugs }) => slugs));
+    const after = evaluate(root, registry, active, additionsOf(rows, aliases), moved, changing);
+    const result: Record<string, number> = {};
+    const failures: string[] = [];
+    let pages = 0;
+    for (const slug of rows.flatMap(({ slugs }) => slugs)) {
+      const outcome = after.outcomes.get(slug);
+      pages += outcome?.byAdded ? outcome.byAdded.split(' ').length : 0;
+      tally(result, !outcome?.byAdded ? 'no page' : /[XN]/u.test(outcome.state) ? 'own page in some languages' : 'own page in every language');
+      if (!outcome?.byAdded) failures.push(slug);
     }
-  }
-  const changed = [...before.pages].filter(([slug, page]) => !moved.has(slug) && after.pages.get(slug) !== page).map(([slug]) => slug);
-  const report = {
-    rows: { rows: rows.length, slugs: rows.flatMap(({ slugs }) => slugs).length, pages, mb: megabytes(rows), noLongerNeeded: allRows.length - rows.length },
-    aliases: { rows: aliases.length, slugs: aliases.flatMap(({ slugs }) => slugs).length, addresses: aliases.flatMap(({ routes }) => routes).length, mb: megabytes(aliases), noLongerNeeded: allAliases.length - aliases.length },
-    result, slugsChecked: before.pages.size, otherPagesChanged: changed.length,
-  };
-  fs.writeFileSync(path.join(out, 'applied.json'), JSON.stringify(report, null, 2));
-  console.log(`APPLIED ${JSON.stringify(report)}`);
-  if (changed.length > 0 || failures.length > 0) {
-    throw new Error(`[recover-unowned] nothing was written: ${changed.length} other pages change (${changed.slice(0, 5)}), ${failures.length} slugs without their page (${failures.slice(0, 5)})`);
+    for (const alias of aliases) {
+      for (const slug of alias.slugs) {
+        const reason = aliasRefusal(alias, slug, after.outcomes.get(slug), redirected);
+        tally(result, reason || (alias.state === 'active' ? 'redirected to the open posting' : 'page of its archived posting'));
+        if (reason) failures.push(slug);
+      }
+    }
+    const changed = [...before.pages].filter(([slug, page]) => !moved.has(slug) && after.pages.get(slug) !== page).map(([slug]) => slug);
+    const report = {
+      rows: { rows: rows.length, slugs: rows.flatMap(({ slugs }) => slugs).length, pages, mb: megabytes(rows), noLongerNeeded: noLongerNeeded.rows, leftOut: leftOut.rows },
+      aliases: { rows: aliases.length, slugs: aliases.flatMap(({ slugs }) => slugs).length, addresses: aliases.flatMap(({ routes }) => routes).length, mb: megabytes(aliases), noLongerNeeded: noLongerNeeded.aliases, leftOut: leftOut.aliases },
+      result, slugsChecked: before.pages.size, otherPagesChanged: changed.length,
+    };
+    fs.writeFileSync(path.join(out, 'applied.json'), JSON.stringify(report, null, 2));
+    console.log(`APPLIED ${JSON.stringify(report)}`);
+    if (changed.length === 0 && failures.length === 0) break;
+
+    // Leave out every addition that names one of those slugs, and judge the others again.
+    const wrong = new Set([...changed, ...failures]);
+    const harmless = (row: Row, slugs: readonly string[]): boolean => ![...slugs, ...expiredJobSlugVariants(row as never)].some((slug) => wrong.has(slug));
+    const [keptRows, keptAliases] = [rows.filter(({ entry, slugs }) => harmless(entry, slugs)), aliases.filter((alias) => harmless(still.get(alias)!, alias.slugs))];
+    if (round === MAX_ROUNDS || keptRows.length + keptAliases.length === rows.length + aliases.length) {
+      throw new Error(`[recover-unowned] nothing was written: ${changed.length} other pages change (${changed.slice(0, 5)}), ${failures.length} slugs without their page (${failures.slice(0, 5)})`);
+    }
+    leftOut.rows += rows.length - keptRows.length;
+    leftOut.aliases += aliases.length - keptAliases.length;
+    log('round', round, 'left out rows', leftOut.rows, 'and slugs of rows', leftOut.aliases, 'for', [...wrong].slice(0, 20).join(' '));
+    [rows, aliases] = [keptRows, keptAliases];
   }
   if (!write) return;
 
