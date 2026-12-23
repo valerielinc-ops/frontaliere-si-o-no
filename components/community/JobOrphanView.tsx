@@ -1066,6 +1066,9 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  adSlot={AD_SLOTS.JOBDETAIL_AUTH_GATE.slot}
  adFormat={AD_SLOTS.JOBDETAIL_AUTH_GATE.format}
  fullWidthResponsive={AD_SLOTS.JOBDETAIL_AUTH_GATE.fullWidthResponsive}
+ // 32px to what follows. Below xl this margin collapses with the 20px of the
+ // parent's space-y-5; from xl the column is a grid item and the two add up.
+ className="mt-8 mb-8 xl:mb-3"
  />
  )}
  </div>
@@ -1077,15 +1080,6 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
 
  </div>
 
- {/* AdSense — end multiplex below 3-column layout */}
- {AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.AUTHGATE_END_MULTIPLEX.format}
- className="mt-2"
- />
- )}
-
  {/* The complete static source is rendered only in the unlocked branch. */}
 
  {/* Job alert opt-in */}
@@ -1093,6 +1087,15 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
 
  {/* CTA */}
  {ctaLink}
+
+ {/* AdSense — end multiplex, after the alert form and CTA so the two units never stack */}
+ {AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot && (
+ <AdSenseBanner
+ adSlot={AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot}
+ adFormat={AD_SLOTS.AUTHGATE_END_MULTIPLEX.format}
+ className="mt-8"
+ />
+ )}
  </div>
  );
 }

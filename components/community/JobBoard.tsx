@@ -11753,6 +11753,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  adSlot={AD_SLOTS.JOBDETAIL_AUTH_GATE.slot}
  adFormat={AD_SLOTS.JOBDETAIL_AUTH_GATE.format}
  fullWidthResponsive={AD_SLOTS.JOBDETAIL_AUTH_GATE.fullWidthResponsive}
+ // 32px to what follows. Below xl this margin collapses with the 20px of the
+ // parent's space-y-5; from xl the column is a grid item and the two add up.
+ className="mt-8 mb-8 xl:mb-3"
  />
  )}
  </div>
@@ -11763,15 +11766,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </aside>
 
  </div>
-
- {/* AdSense — end multiplex below gate */}
- {AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.AUTHGATE_END_MULTIPLEX.format}
- className="mt-2"
- />
- )}
 
  {companyFollowCta(selectedJob, 'company_follow_gate')}
  {/* Company banner — gate view */}
@@ -11908,6 +11902,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
  })}
  </div>
  </section>
+ )}
+ {/* AdSense — end multiplex, after the page content so the two units never stack */}
+ {AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot && (
+ <AdSenseBanner
+ adSlot={AD_SLOTS.AUTHGATE_END_MULTIPLEX.slot}
+ adFormat={AD_SLOTS.AUTHGATE_END_MULTIPLEX.format}
+ className="mt-8"
+ />
  )}
  {/* Anonymous visitors return from the gated detail branch before the
      unlocked-detail prompt mount, so keep this surface reachable here too. */}

@@ -22,6 +22,7 @@ import { jobCantonListing } from '@/services/jobCantonListing';
 import { setLocale, getCantonI18nParams, type Locale } from '@/services/i18n';
 import { JOB_BOARD_CANTON_AGGREGATE } from '@/services/jobBoardSlugs';
 import type { ExpiredJob } from '@/hooks/useExpiredJob';
+import { muteLateActWarnings } from './helpers/muteLateActWarnings';
 
 vi.mock(import('@/services/authService'), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -30,6 +31,8 @@ vi.mock(import('@/services/authService'), async (importOriginal) => ({
   signInWithLinkedIn: vi.fn().mockResolvedValue(undefined),
   saveAuthJobContext: vi.fn(),
 }));
+
+muteLateActWarnings();
 
 const DAY = 86_400_000;
 const daysAgo = (n: number) => new Date(Date.now() - n * DAY).toISOString();
