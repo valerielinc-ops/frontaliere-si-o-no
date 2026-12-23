@@ -713,7 +713,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
     file: 'tests/check-border-data-health.test.ts',
     roots: ['data/border-wait-averages.json'],
-    reason: 'le medie vive entrano da data/borderCrossings.ts e sovrascrivono solo avgWaitMorning/avgWaitEvening, che nessun test asserisce: i casi guardano webcam e minBytes, campi curati a mano',
+    reason: 'le medie vive entrano da data/borderCrossings.ts e danno solo avgWaitMorning/avgWaitEvening, che nessun test asserisce: i casi guardano webcam e minBytes, campi curati a mano',
     // La lettura non e' nel testo del file (arriva da un import), quindi lo
     // scanner testuale non la vede e senza questo la voce risulterebbe morta.
     runtime: true,
