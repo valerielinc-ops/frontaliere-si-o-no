@@ -229,6 +229,8 @@ export interface SeoTitleParts {
   readonly qualifier?: string;
   /** Target maximum length, defaults to 60. */
   readonly maxLength?: number;
+  /** Language of the word after the count, defaults to Italian. */
+  readonly locale?: 'it' | 'en' | 'de' | 'fr';
 }
 
 const DEFAULT_TITLE_BUDGET = 60;
@@ -237,17 +239,26 @@ function squashSpaces(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
 }
 
+/** «1 offerta», «66 openings»: [singular, plural] after the count in a title. */
+const TITLE_COUNT_NOUNS = {
+  it: ['offerta', 'offerte'],
+  en: ['opening', 'openings'],
+  de: ['Stelle', 'Stellen'],
+  fr: ['offre', 'offres'],
+} as const;
+
 function joinTitleParts(
   keyword: string,
   location: string | undefined,
   year: string | undefined,
   count: number | undefined,
   qualifier: string | undefined,
+  nouns: readonly [string, string],
 ): string {
   const head = [keyword, location, year].filter((p): p is string => Boolean(p && p.trim().length > 0)).join(' ');
   const tailParts: string[] = [];
   if (typeof count === 'number' && Number.isFinite(count) && count > 0) {
-    tailParts.push(`${count} offerte`);
+    tailParts.push(`${count} ${nouns[count === 1 ? 0 : 1]}`);
   }
   if (qualifier && qualifier.trim().length > 0) {
     tailParts.push(qualifier.trim());
@@ -276,12 +287,13 @@ export function formatSeoTitle(parts: SeoTitleParts): string {
   );
   if (!keyword) return '';
 
+  const nouns = TITLE_COUNT_NOUNS[parts.locale ?? 'it'];
   const candidates: Array<() => string> = [
-    () => joinTitleParts(keyword, parts.location, parts.year, parts.count, parts.qualifier),
-    () => joinTitleParts(keyword, parts.location, parts.year, parts.count, undefined),
-    () => joinTitleParts(keyword, parts.location, undefined, parts.count, undefined),
-    () => joinTitleParts(keyword, parts.location, undefined, undefined, undefined),
-    () => joinTitleParts(keyword, undefined, undefined, undefined, undefined),
+    () => joinTitleParts(keyword, parts.location, parts.year, parts.count, parts.qualifier, nouns),
+    () => joinTitleParts(keyword, parts.location, parts.year, parts.count, undefined, nouns),
+    () => joinTitleParts(keyword, parts.location, undefined, parts.count, undefined, nouns),
+    () => joinTitleParts(keyword, parts.location, undefined, undefined, undefined, nouns),
+    () => joinTitleParts(keyword, undefined, undefined, undefined, undefined, nouns),
   ];
 
   for (const build of candidates) {

@@ -1297,6 +1297,7 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
+        locale,
         keyword: `${noun} Jobs`,
         location: 'Ticino',
         year: yearStr,
@@ -1332,6 +1333,7 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
+        locale,
         keyword: `Jobs ${noun}`,
         location: 'Tessin',
         year: yearStr,
@@ -1367,6 +1369,7 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
+        locale,
         keyword: `Emploi ${noun}`,
         location: 'Tessin',
         year: yearStr,
