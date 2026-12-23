@@ -48,7 +48,12 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
-import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
+import {
+  EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobCurrentLocales,
+  expiredJobListableLocales,
+  expiredJobSitemapLocales,
+} from './shared/expiredJobSitemapPolicy';
 import {
   EXPIRED_ARCHIVE_LOCALES,
   expiredArchiveCantonKey,
@@ -92,7 +97,7 @@ import path from 'path';
 import os from 'node:os';
 import { Worker } from 'node:worker_threads';
 import type { Plugin } from 'vite';
-import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, PARTNERIZE_TAG_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
+import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
@@ -104,6 +109,7 @@ import {
  CATEGORY_LISTING_PAGE_SIZE,
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
+import { sortNewestJobs } from './shared/newestJobOrder';
 import { buildSlimSeed } from './shared/slimJobIndex';
 import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
@@ -2865,11 +2871,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // loader (ADSENSE_LOADER_CONTENT) and AdSenseBanner guard on an existing
  // `script[src*=".../adsbygoogle.js"]` before injecting, and both only push
  // `<ins>` elements lacking `data-adsbygoogle-status`.
- // Partnerize: fuori dal ternario perche' la doc chiede il tag su OGNI pagina,
- // anche su quelle che caricano il bundle SPA e saltano gtag. Tutti gli
- // emitter di questo plugin sono job-board paths: keep GPT and Funding
- // Choices together or live consent reports fc_not_requested.
- const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${hasSpaBundle ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${PARTNERIZE_TAG_SNIPPET}${JOB_BOARD_HEAD_TAGS}`;
+ // The document guard stays outside the ternary: every page needs it. All the
+ // emitters in this plugin are job-board paths: keep GPT and Funding Choices
+ // together or live consent reports fc_not_requested.
+ const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${hasSpaBundle ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}${JOB_BOARD_HEAD_TAGS}`;
 
  /* ── Per-closeBundle memoization caches ──────────────────────────────
   * Scoped to a single closeBundle invocation so watch-mode rebuilds do not
@@ -9239,13 +9244,7 @@ ${staticAnalyticsHtml}
  for (const arr of byCity.values()) {
    for (const j of arr) flat.push(j);
  }
- flat.sort((a: any, b: any) => {
-   const da = firstParsableMs(b.crawledAt, b.datePosted);
-   const db = firstParsableMs(a.crawledAt, a.datePosted);
-   if (da !== db) return da - db;
-   return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
- cantonLatestJobs.set(canton, flat);
+ cantonLatestJobs.set(canton, sortNewestJobs(flat));
  }
  const cantonDisplayLocalCity = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
@@ -9300,12 +9299,7 @@ ${staticAnalyticsHtml}
  // expand the search to canton scope: show the latest canton-wide jobs
  // as a "0 results" fallback so the page is never a dead end.
  const sortedCityJobs = cityJobs.length > 0
-   ? [...cityJobs].sort((a: any, b: any) => {
-     const da = firstParsableMs(b.crawledAt, b.datePosted);
-     const db = firstParsableMs(a.crawledAt, a.datePosted);
-     if (da !== db) return da - db;
-     return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
-   })
+   ? sortNewestJobs(cityJobs)
    : allCantonLatest;
  const cappedJobs = sortedCityJobs.slice(0, CITY_HUB_JOB_LIST_CAP);
  const isCityEmpty = cityJobs.length === 0;
@@ -9639,12 +9633,7 @@ ${staticAnalyticsHtml}
  if (canton === 'TI') continue; // TI handled by legacy block above
  const cJobs = selectJobBoardInventory(validJobs, canton);
  if (cJobs.length < 2 * JOBS_PER_LISTING_PAGE) continue;
- const cSorted = [...cJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const cSorted = sortNewestJobs(cJobs);
  const cTotalPages = Math.min(MAX_LISTING_PAGES, Math.ceil(cSorted.length / JOBS_PER_LISTING_PAGE));
  for (let pageNum = 2; pageNum <= cTotalPages; pageNum++) {
  const paginationIndexableLocales = indexableLocalePageSet(
@@ -10172,12 +10161,7 @@ ${staticAnalyticsHtml}
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
        .filter((job) => activeCanonicalJobHref(job, locale) !== null))
    : undefined;
- const sortSectorJobs = (jobs: typeof validJobs) => [...jobs].sort((a, b) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0);
- });
+ const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
  const __tSectorCanton = startTimer();
  const sectionSlug = sharedResolveCantonSection(locale, canton);
@@ -10712,12 +10696,7 @@ ${staticAnalyticsHtml}
  const byCompany = cantonCompanyBuckets.get(canton);
  if (!byCompany) continue;
  for (const [cSlug, { name: companyName, jobs: companyJobs }] of byCompany) {
- const sortedJobs = [...companyJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(companyJobs);
  const companyCantonPageLocales = indexableLocalePageSet(
   localeList,
   () => companyJobs.length >= MIN_JOBS_PER_CANTON_COMPANY,
@@ -11052,12 +11031,7 @@ ${staticAnalyticsHtml}
  }
  continue;
  }
- const sortedJobs = [...ccJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(ccJobs);
  const cappedJobs = sortedJobs.slice(0, COMPANY_CITY_JOB_CAP);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCityPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
@@ -16515,6 +16489,7 @@ ${staticAnalyticsHtml}
     gscDemand,
     p1TodayMs,
    ).has(archiveLocale));
+ const expiredCurrentLocales = expiredJobCurrentLocales(ejData, paths);
 
  for (const locale of localeList) {
  const relPath = paths[locale];
@@ -16557,8 +16532,9 @@ ${staticAnalyticsHtml}
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
  // verdict, so an IT build renders only the sibling's static body for that
- // decision after the IT page qualifies the group. It skips shell, JSON-LD,
- // reuse, and all writes below.
+ // decision after the IT page qualifies the group, or when the path is the
+ // job's current address there and the sitemap rule keeps the language. It
+ // skips shell, JSON-LD, reuse, and all writes below.
  const localeOwned = shouldEmitLocale(locale);
  const canRecordOffensiveAliasTarget = offensiveAliasesAwaitingTarget.has(withSlash(relPath))
   && expiredOffensiveAliasTargetStaysStatic(
@@ -16575,7 +16551,15 @@ ${staticAnalyticsHtml}
   && expiredSitemapCandidateLocales.has(locale)
   && hasRealTitle
   && expiredDemandIndexable
-  && itBodyWordCount >= MIN_INDEXABLE_WORDS;
+  && (itBodyWordCount >= MIN_INDEXABLE_WORDS
+   || (expiredCurrentLocales.has(locale)
+    && expiredJobSitemapLocales(
+     { expiredAt: __slExpiredAt },
+     new Set([locale]),
+     __slSitemapDemandPathsFor,
+     gscDemand,
+     p1TodayMs,
+    ).has(locale)));
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
@@ -17374,22 +17358,29 @@ ${staticAnalyticsHtml}
  // Only add expired slugs to sitemap when:
  // 1. The IT page has enough content (>= MIN_INDEXABLE_WORDS) -- thin content wastes crawl budget
  // 2. The IT page was actually written (not overwritten by an active page)
- // Group inclusion stays IT-anchored. Each locale must also pass the exact
+ // Group inclusion stays IT-anchored, except for the job's current address in
+ // another language (expiredJobListableLocales). Each locale must also pass the exact
  // robots/content-floor decision used by its page emitter; in a split IT build
  // `expiredIndexableLocales` is filled by decision-only sibling body renders.
  // Each eligible locale then gets its OWN <url> entry (#3499), so reciprocal
  // hreflang survives sanitizeSitemapHreflangReciprocity().
  const itPath = paths.it ? withSlash(paths.it) : '';
- if (itPath && expiredDemandIndexable && itBodyWordCount >= MIN_INDEXABLE_WORDS
-     && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it)) {
+ const expiredListableLocales = expiredJobListableLocales({
+  itAnchored: Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
+   && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it),
+  indexable: expiredIndexableLocales,
+  candidates: expiredSitemapCandidateLocales,
+  current: expiredCurrentLocales,
+ });
+ const expiredIndexableSitemapLocales = indexableLocalePageSet(
+  localeList,
+  (locale) => expiredListableLocales.has(locale),
+ );
+ if (expiredDemandIndexable && expiredIndexableSitemapLocales.size > 0) {
  // The same cluster decision that governs HTML also governs sitemap
  // alternates. `unclaimedLocales` is captured BEFORE this cluster claims its
  // own paths, so an active path (or an earlier expired winner) can never leak
  // back into an expired `<loc>` after the render loop mutates claimedJobPaths.
- const expiredIndexableSitemapLocales = indexableLocalePageSet(
-  localeList,
-  (locale) => expiredIndexableLocales.has(locale),
- );
  // Sitemap membership only (HTML, robots, hreflang and publication stay as
  // P1 decided): a language is listed while the job is inside the 7-day sitemap
  // window (P1 keeps its own 30-day indexability window) or that language's own

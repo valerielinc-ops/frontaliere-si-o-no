@@ -2553,19 +2553,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Guide: G vs B permit comparison ──────────────────────
  '/guida-frontaliere/confronta-permesso-g-vs-b': {
  en: [
- 'This guide compares the practical differences between the G permit (cross-border worker, residence in Italy) and the B permit (residence in Switzerland). Key distinctions include taxation method, healthcare access, pension accrual, family member rights, and implications for daily life quality.',
- 'The G permit requires returning to Italy at least weekly and limits access to Swiss social services, but allows the cost-of-living advantage of Italian residence. The B permit grants full Swiss residency with ordinary taxation, access to Swiss healthcare and education, but at significantly higher living costs.',
- 'Decision factors covered: salary threshold where B permit becomes advantageous, family configuration impact, commute time savings, children\'s education options, and the long-term pension implications of each permit type under the bilateral social security agreement.',
+ 'The G permit is for people who work in Switzerland and return to their home abroad, normally at least once a week. The B permit is for people who live in Switzerland. The permit alone does not decide how your salary is taxed: where you live, whether your municipality is on the border list and the date you started cross-border work also count.',
+ 'No salary level makes one permit better for everyone. Compare rent for similar homes, health premiums for every family member, travel costs for your actual office days and the tax that applies to your household.',
+ 'Before moving, check schooling, commuting time and pension records. Contributions paid in Switzerland stay on your record under either permit.',
  ],
  de: [
- 'Dieser Leitfaden vergleicht die praktischen Unterschiede zwischen dem Ausweis G (Grenzgänger, Wohnsitz in Italien) und dem Ausweis B (Wohnsitz in der Schweiz). Hauptunterschiede: Besteuerungsmethode, Zugang zur Gesundheitsversorgung, Vorsorgeaufbau, Rechte der Familienangehörigen und Auswirkungen auf die Lebensqualität.',
- 'Der Ausweis G erfordert die wöchentliche Rückkehr nach Italien und schränkt den Zugang zu Schweizer Sozialdiensten ein, ermöglicht aber den Lebenshaltungskostenvorteil des italienischen Wohnsitzes. Der Ausweis B gewährt vollständigen Schweizer Wohnsitz mit ordentlicher Besteuerung, aber zu erheblich höheren Lebenshaltungskosten.',
- 'Behandelte Entscheidungsfaktoren: Gehaltsschwelle, ab der Ausweis B vorteilhaft wird, Einfluss der Familienkonstellation, eingesparte Pendelzeit, Bildungsoptionen für Kinder und langfristige Vorsorgeauswirkungen jedes Bewilligungstyps.',
+ 'Die Bewilligung G gilt für Personen, die in der Schweiz arbeiten und in der Regel mindestens einmal pro Woche an ihren Wohnort im Ausland zurückkehren. Die Bewilligung B gilt für Personen, die in der Schweiz wohnen. Die Bewilligung allein bestimmt die Besteuerung nicht: Auch der Wohnsitz, die Aufnahme Ihrer Gemeinde in die Liste der Grenzgemeinden und der Beginn der Grenzgängertätigkeit zählen.',
+ 'Es gibt keinen Lohn, ab dem eine Bewilligung für alle besser ist. Vergleichen Sie Mieten ähnlicher Wohnungen, Krankenkassenprämien für jedes Familienmitglied, Fahrkosten für Ihre Arbeitstage vor Ort und die Steuern Ihres Haushalts.',
+ 'Prüfen Sie vor einem Umzug auch Schule, Arbeitsweg und Vorsorgeunterlagen. In der Schweiz bezahlte Beiträge bleiben mit beiden Bewilligungen angerechnet.',
  ],
  fr: [
- 'Ce guide compare les différences pratiques entre le permis G (frontalier, résidence en Italie) et le permis B (résidence en Suisse). Les distinctions clés incluent la méthode de taxation, l\'accès aux soins de santé, l\'accumulation de la prévoyance, les droits des membres de la famille et les implications sur la qualité de vie.',
- 'Le permis G exige un retour en Italie au moins hebdomadaire et limite l\'accès aux services sociaux suisses, mais permet l\'avantage du coût de la vie italien. Le permis B accorde la pleine résidence suisse avec taxation ordinaire, mais à des coûts de vie nettement plus élevés.',
- 'Facteurs de décision couverts : seuil salarial où le permis B devient avantageux, impact de la configuration familiale, économies de temps de trajet, options éducatives pour les enfants et implications de prévoyance à long terme de chaque type de permis.',
+ 'Le permis G concerne les personnes qui travaillent en Suisse et rentrent à leur domicile à l’étranger, en principe au moins une fois par semaine. Le permis B concerne les personnes qui vivent en Suisse. Le permis ne détermine pas à lui seul l’imposition : la résidence, la présence de votre commune dans la liste des communes frontalières et la date de début du travail frontalier comptent aussi.',
+ 'Aucun niveau de salaire ne rend un permis préférable pour tout le monde. Comparez les loyers de logements similaires, les primes d’assurance maladie de chaque membre de la famille, les trajets selon vos jours sur site et les impôts de votre ménage.',
+ 'Avant de déménager, vérifiez aussi l’école, la durée du trajet et votre dossier de prévoyance. Les cotisations versées en Suisse restent acquises avec l’un ou l’autre permis.',
  ],
  },
 
@@ -2719,17 +2719,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/vivere-in-ticino/trasporti-frontalieri': {
  en: [
  'The cross-border transport guide covers all commuting options between Italy and Swiss Canton Ticino: car via major border crossings, TILO regional trains (Lombardy-Ticino integration), FlixBus and regional bus services, car-sharing platforms, and cycling routes for border-adjacent municipalities.',
- 'For daily commuters, the cost comparison is critical: a monthly TILO Arcobaleno pass costs CHF 150-280 depending on zones, while driving costs EUR 300-500/month including fuel, tolls, parking, and vehicle wear. The guide breaks down each option with realistic monthly costs.',
+ 'Before choosing, count the days you actually travel each month. With few office days, compare the monthly pass with single tickets. For the car, add parking, wear, insurance and the vignette to the fuel, and ask your employer whether a parking space is available and at what price.',
  'Time-saving strategies include staggered departure times (avoiding the 7:00-8:00 peak at Chiasso), alternative border crossings for different Ticino destinations, and the combination of Italian park-and-ride facilities with Swiss regional transit for the final leg.',
  ],
  de: [
  'Der Grenzgänger-Transportführer deckt alle Pendleroptionen zwischen Italien und dem Schweizer Kanton Tessin ab: Auto über die Hauptgrenzübergänge, TILO-Regionalzüge (Lombardei-Tessin-Integration), FlixBus und regionale Busdienste, Fahrgemeinschaftsplattformen und Fahrradrouten für grenznahe Gemeinden.',
- 'Für tägliche Pendler ist der Kostenvergleich entscheidend: Ein TILO-Arcobaleno-Monatsabonnement kostet CHF 150-280 je nach Zone, während Autofahren EUR 300-500/Monat kostet inkl. Kraftstoff, Maut, Parkplatz und Fahrzeugverschleiss. Der Leitfaden schlüsselt jede Option mit realistischen Monatskosten auf.',
+ 'Zählen Sie vor der Wahl die Tage, an denen Sie wirklich pendeln. Bei wenigen Tagen vor Ort lohnt sich der Vergleich zwischen Monatsabo und Einzelbilletten. Beim Auto kommen zum Treibstoff Parkplatz, Abnützung, Versicherung und Vignette dazu. Fragen Sie den Arbeitgeber, ob es einen Parkplatz gibt und was er kostet.',
  'Zeitspartipps umfassen gestaffelte Abfahrtszeiten (Vermeidung der Spitze 7:00-8:00 bei Chiasso), alternative Grenzübergänge für verschiedene Tessiner Ziele und die Kombination italienischer Park-and-Ride-Anlagen mit dem Schweizer Regionalverkehr.',
  ],
  fr: [
  'Le guide des transports transfrontaliers couvre toutes les options de pendularité entre l\'Italie et le Canton du Tessin : voiture via les principaux postes frontières, trains régionaux TILO (intégration Lombardie-Tessin), FlixBus et services de bus régionaux, plateformes de covoiturage et itinéraires cyclables pour les communes proches de la frontière.',
- 'Pour les pendulaires quotidiens, la comparaison des coûts est critique : un abonnement mensuel TILO Arcobaleno coûte CHF 150-280 selon les zones, tandis que la voiture coûte EUR 300-500/mois incluant carburant, péages, parking et usure du véhicule.',
+ 'Avant de choisir, comptez les jours où vous faites réellement le trajet. Avec peu de jours sur site, comparez l’abonnement mensuel et les billets à l’unité. Pour la voiture, ajoutez au carburant le stationnement, l’usure, l’assurance et la vignette, et demandez à l’employeur si une place est disponible et à quel prix.',
  'Les stratégies de gain de temps incluent des départs décalés (éviter le pic 7h00-8h00 à Chiasso), des postes frontières alternatifs selon la destination au Tessin, et la combinaison de parkings relais italiens avec le transport régional suisse pour le dernier tronçon.',
  ],
  },

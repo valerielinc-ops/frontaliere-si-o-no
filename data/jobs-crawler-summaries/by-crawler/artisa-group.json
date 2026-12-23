@@ -1,7 +1,7 @@
 {
   "key": "artisa-group",
   "label": "Artisa Group",
-  "generatedAt": "2026-12-22T22:47:38.270Z",
+  "generatedAt": "2026-12-23T14:48:05.269Z",
   "total": 2,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4932,
-  "avgDurationMs": 4932,
+  "durationMs": 5861,
+  "avgDurationMs": 5861,
   "durationHistory": [
-    4932
+    5861
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-21T22:47:37.844Z",
+      "validThrough": "2027-01-22T14:48:04.760Z",
       "id": "artisa-group-602dc2ab62a9",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -53,7 +53,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-22T22:47:37.844Z",
+      "crawledAt": "2026-12-23T14:48:04.760Z",
       "crawledAtSource": "slice-writer",
       "needsRetranslation": true,
       "_qualityScore": 95,
@@ -87,7 +87,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-21T22:47:37.844Z",
+      "validThrough": "2027-01-22T14:48:04.760Z",
       "id": "artisa-group-ce53cb93ea60",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -98,7 +98,7 @@
       "firstSeenAt": "2026-10-07T21:40:39.703Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-22T22:47:37.844Z",
+      "crawledAt": "2026-12-23T14:48:04.760Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://artisagroup.com/carriera",
       "needsRetranslation": true,
@@ -111,5 +111,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

@@ -17,6 +17,8 @@ import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs'
  * logistics, education and other job families.
  */
 
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { JobBoardLocale } from './jobBoardSeoPure';
 import { clampSiteSuffix, formatSeoH1, formatSeoTitle } from './shared/seoContentTokensPure';
 import { firstParsableMs } from './shared/firstParsableDate';
@@ -43,6 +45,7 @@ import {
   buildSectorHubPath,
   type SectorHubKey,
 } from './shared/jobSectorPaths';
+import { sectorEvidenceSentence, type SectorHubEvidence } from './shared/sectorHubEvidence';
 
 
 /** Display name per locale (used in H1, breadcrumbs). */
@@ -1150,6 +1153,8 @@ export function buildSectorHubSeo(
   sector: SectorHubKey,
   count: number,
   year: number,
+  /** Computed from the listing (`sectorHubEvidence`); omitted only where no listing exists. */
+  evidence?: SectorHubEvidence,
 ): SectorHubSeoEntry {
   const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
   // `useFire`, the legacy emoji prefix, and the display label are no longer
@@ -1158,6 +1163,19 @@ export function buildSectorHubSeo(
   void SECTOR_HUB_DISPLAY;
   void SECTOR_HUB_FIRE_THRESHOLD;
   const yearStr = String(year);
+  // "9 offerte" used to appear in the English, German and French titles too.
+  const countNoun = {
+    it: safeCount === 1 ? 'offerta' : 'offerte',
+    en: safeCount === 1 ? 'opening' : 'openings',
+    de: safeCount === 1 ? 'Stelle' : 'Stellen',
+    fr: safeCount === 1 ? 'offre' : 'offres',
+  }[locale];
+  const live = evidence ? sectorEvidenceSentence(evidence, locale) : {
+    it: 'Contiene solo annunci attivi.',
+    en: 'It lists active ads only.',
+    de: 'Sie enthält nur aktive Inserate.',
+    fr: 'Elle contient uniquement des annonces actives.',
+  }[locale];
 
   if (locale === 'it' && sector === 'informatica') {
     const titleBase = formatSeoTitle({
@@ -1165,6 +1183,7 @@ export function buildSectorHubSeo(
       location: 'Ticino',
       year: yearStr,
       count: safeCount > 0 ? safeCount : undefined,
+      countNoun,
     });
     const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 60);
     const desc = safeCount > 0
@@ -1173,7 +1192,7 @@ export function buildSectorHubSeo(
     const h1 = safeCount > 0
       ? 'Offerte di lavoro nel settore informatico in Ticino (' + safeCount + ' posizioni)'
       : 'Offerte di lavoro nel settore informatico in Ticino';
-    const intro = 'Questa pagina raccoglie annunci attivi nel settore informatico in Ticino: sviluppo software, cloud e infrastrutture, sistemi e database, dati, sicurezza informatica e supporto applicativo. Le offerte possono provenire da aziende tecnologiche, banche, industria e datori con team IT interni. Ogni scheda riporta le informazioni disponibili su sede, datore e requisiti. Gli annunci sono leggibili senza accesso; per aprire la candidatura ufficiale è richiesto un accesso gratuito a Frontaliere Ticino.';
+    const intro = 'Questa pagina raccoglie annunci attivi nel settore informatico in Ticino: sviluppo software, cloud e infrastrutture, sistemi e database, dati, sicurezza informatica e supporto applicativo. ' + live + ' Ogni scheda riporta le informazioni disponibili su sede, datore e requisiti. Gli annunci sono leggibili senza accesso; per aprire la candidatura ufficiale è richiesto un accesso gratuito a Frontaliere Ticino.';
     const faq = [
       {
         question: 'Quante offerte di lavoro informatico ci sono in Ticino?',
@@ -1231,14 +1250,15 @@ export function buildSectorHubSeo(
           location: 'Ticino',
           year: yearStr,
           count: safeCount > 0 ? safeCount : undefined,
+          countNoun,
         });
       }
       const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 60);
       const desc = (() => {
         if (sector === 'case-anziani') {
           return safeCount > 0
-            ? `Case anziani Ticino offerte di lavoro: ${safeCount} posizioni aperte oggi in residenze e RSA ticinesi (Lugano, Bellinzona, Mendrisio, Locarno). Aggiornate ogni giorno, candidatura diretta.`
-            : `Case anziani Ticino offerte di lavoro: posizioni aperte in residenze e RSA ticinesi (Lugano, Bellinzona, Mendrisio, Locarno). Aggiornate ogni giorno, candidatura diretta.`;
+            ? `Case anziani Ticino offerte di lavoro: ${safeCount} posizioni aperte oggi in case di cura e residenze per anziani. Aggiornate ogni giorno, candidatura diretta.`
+            : `Case anziani Ticino offerte di lavoro: posizioni aperte in case di cura e residenze per anziani. Aggiornate ogni giorno, candidatura diretta.`;
         }
         if (sector === 'infermieri') {
           return safeCount > 0
@@ -1268,12 +1288,12 @@ export function buildSectorHubSeo(
       })();
       const intro = (() => {
         if (sector === 'case-anziani') {
-          return `Case anziani Ticino offerte di lavoro: questa pagina raccoglie tutte le posizioni aperte in case di cura, residenze per anziani (RSA), istituti geriatrici e cooperative socio-assistenziali del Canton Ticino — tra cui Pregassona, OSCAM, RIS Lugano, Mendrisio, Bellinzona, Locarno, Chiasso, Massagno e Paradiso. Puoi leggere gli annunci senza accesso; per proseguire alla candidatura ufficiale del datore di lavoro è richiesto un accesso gratuito. Profili più richiesti: infermieri, operatori socio-sanitari (OSS), animatori, ausiliari, cuochi e personale di pulizia.`;
+          return `Case anziani Ticino offerte di lavoro: questa pagina raccoglie le posizioni aperte in case di cura e residenze per anziani del Canton Ticino. ${live} Puoi leggere gli annunci senza accesso; per proseguire alla candidatura ufficiale del datore di lavoro è richiesto un accesso gratuito. Fra i profili del settore: infermieri, operatori socio-sanitari (OSS), animatori, ausiliari, cuochi e personale di pulizia.`;
         }
         if (sector === 'infermieri') {
-          return `Offerte lavoro infermieri Svizzera Canton Ticino: in questa pagina raccogliamo tutte le posizioni aperte oggi per infermieri diplomati e specialisti negli ospedali pubblici (rete EOC), cliniche private, case anziani e servizi di cure a domicilio (Spitex/SACD) ticinesi. Le offerte includono ruoli a tempo pieno e parziale, contratti a tempo indeterminato e mandati per supplenze. Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale. Per i frontalieri italiani il riconoscimento del titolo passa dalla Croce Rossa Svizzera (SRC); il nostro elenco indica sede, datore di lavoro e profilo richiesto in modo trasparente.`;
+          return `Offerte lavoro infermieri Svizzera Canton Ticino: in questa pagina raccogliamo tutte le posizioni aperte oggi per infermieri diplomati e specialisti in ospedali, cliniche, case anziani e servizi di cure a domicilio (Spitex/SACD) ticinesi. ${live} Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale. Per i frontalieri italiani il riconoscimento del titolo passa dalla Croce Rossa Svizzera (CRS); il nostro elenco indica sede, datore di lavoro e profilo richiesto in modo trasparente.`;
         }
-        return `Pagina dedicata alle opportunità di lavoro ${noun.toLowerCase()} in Ticino. Contiene solo annunci attivi, pubblicati da ospedali, case anziani, scuole e cooperative ticinesi. Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale dell'azienda.`;
+        return `Pagina dedicata alle offerte di lavoro in Ticino nel settore ${noun.toLowerCase()}. ${live} Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale dell'azienda.`;
       })();
       const faq = [
         {
@@ -1284,7 +1304,7 @@ export function buildSectorHubSeo(
         },
         {
           question: 'Posso candidarmi come frontaliere?',
-          answer: 'Sì, la maggior parte dei datori di lavoro in Ticino accetta candidature da lavoratori frontalieri con permesso G. Ogni annuncio indica i dettagli specifici.',
+          answer: 'La possibilità di candidarsi dipende dai requisiti del datore e dal singolo annuncio. Controlla le condizioni indicate, incluse eventuali autorizzazioni di lavoro.',
         },
         {
           question: 'Come avviene la candidatura?',
@@ -1297,11 +1317,11 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
-        locale,
         keyword: `${noun} Jobs`,
         location: 'Ticino',
         year: yearStr,
         count: safeCount > 0 ? safeCount : undefined,
+        countNoun,
       });
       const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 60);
       const desc = safeCount > 0
@@ -1310,7 +1330,7 @@ export function buildSectorHubSeo(
       const h1 = safeCount > 0
         ? `${safeCount} open positions for ${noun} in Ticino`
         : `Career opportunities for ${noun} in Ticino`;
-      const intro = `A dedicated hub for ${noun.toLowerCase()} job opportunities in Ticino, Switzerland. Read full listings without signing in. Free sign-in is required to continue to the employer's official application page.`;
+      const intro = `A dedicated hub for ${noun.toLowerCase()} job opportunities in Ticino, Switzerland. ${live} Read full listings without signing in. Free sign-in is required to continue to the employer's official application page.`;
       const faq = [
         {
           question: `How many ${noun.toLowerCase()} jobs are there in Ticino?`,
@@ -1320,7 +1340,7 @@ export function buildSectorHubSeo(
         },
         {
           question: 'Can I apply as a cross-border worker?',
-          answer: 'Yes. Most Ticino employers accept applications from EU cross-border workers with a G permit. Each listing specifies requirements.',
+          answer: 'It depends on the employer and on the single ad. Check the conditions stated in the listing, including any work-permit requirement.',
         },
         {
           question: 'How do I apply?',
@@ -1333,11 +1353,11 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
-        locale,
         keyword: `Jobs ${noun}`,
         location: 'Tessin',
         year: yearStr,
         count: safeCount > 0 ? safeCount : undefined,
+        countNoun,
       });
       const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 60);
       const desc = safeCount > 0
@@ -1346,7 +1366,7 @@ export function buildSectorHubSeo(
       const h1 = safeCount > 0
         ? `${safeCount} offene Stellen für ${noun} im Tessin`
         : `Karrierechancen für ${noun} im Tessin`;
-      const intro = `Spezielle Seite für ${noun}-Stellenangebote im Tessin. Anzeigen sind ohne Anmeldung lesbar. Um zur offiziellen Bewerbungsseite zu gelangen, ist eine kostenlose Anmeldung erforderlich.`;
+      const intro = `Spezielle Seite für ${noun}-Stellenangebote im Tessin. ${live} Anzeigen sind ohne Anmeldung lesbar. Um zur offiziellen Bewerbungsseite zu gelangen, ist eine kostenlose Anmeldung erforderlich.`;
       const faq = [
         {
           question: `Wie viele Stellen für ${noun} gibt es im Tessin?`,
@@ -1356,7 +1376,7 @@ export function buildSectorHubSeo(
         },
         {
           question: 'Kann ich mich als Grenzgänger bewerben?',
-          answer: 'Ja, die meisten Tessiner Arbeitgeber akzeptieren Bewerbungen von Grenzgängern mit G-Bewilligung. Details stehen in jeder Anzeige.',
+          answer: 'Das hängt vom Arbeitgeber und vom einzelnen Inserat ab. Prüfen Sie die genannten Bedingungen, auch eine allfällige Arbeitsbewilligung.',
         },
         {
           question: 'Wie bewerbe ich mich?',
@@ -1369,11 +1389,11 @@ export function buildSectorHubSeo(
       const nounMap = SECTOR_HUB_DISPLAY[locale];
       const noun = nounMap[sector];
       const titleBase = formatSeoTitle({
-        locale,
         keyword: `Emploi ${noun}`,
         location: 'Tessin',
         year: yearStr,
         count: safeCount > 0 ? safeCount : undefined,
+        countNoun,
       });
       const title = clampSiteSuffix(titleBase, 'Frontaliere Ticino', 60);
       const desc = safeCount > 0
@@ -1382,7 +1402,7 @@ export function buildSectorHubSeo(
       const h1 = safeCount > 0
         ? `${safeCount} postes ouverts pour ${noun} au Tessin`
         : `Opportunités de carrière pour ${noun} au Tessin`;
-      const intro = `Page dédiée aux offres d'emploi pour ${noun.toLowerCase()} au Tessin. Les annonces sont lisibles sans connexion. Une connexion gratuite est nécessaire pour accéder à la candidature officielle de l'employeur.`;
+      const intro = `Page dédiée aux offres d'emploi pour ${noun.toLowerCase()} au Tessin. ${live} Les annonces sont lisibles sans connexion. Une connexion gratuite est nécessaire pour accéder à la candidature officielle de l'employeur.`;
       const faq = [
         {
           question: `Combien d'offres pour ${noun.toLowerCase()} au Tessin ?`,
@@ -1392,7 +1412,7 @@ export function buildSectorHubSeo(
         },
         {
           question: 'Puis-je postuler comme frontalier ?',
-          answer: 'Oui, la plupart des employeurs du Tessin acceptent les candidatures de frontaliers avec permis G. Chaque annonce précise les conditions.',
+          answer: 'Cela dépend de l’employeur et de chaque annonce. Vérifiez les conditions indiquées, y compris une éventuelle autorisation de travail.',
         },
         {
           question: 'Comment postuler ?',
@@ -1426,8 +1446,6 @@ export interface SectorProseLocale {
   intro: string;
   salaryRange: string;
   requirements: string;
-  trend: string;
-  topCities: readonly string[];
 }
 
 export interface SectorProseBlock {
@@ -1440,35 +1458,39 @@ export interface SectorProseBlock {
 }
 
 const SECTOR_PROSE_HEADINGS: Record<JobBoardLocale, {
-  overview: string; salary: string; requirements: string; trend: string; topCities: string;
+  overview: string; salary: string; requirements: string; updates: string; topCities: string; crossBorder: string;
 }> = {
   it: {
     overview: 'Panoramica del settore in Ticino',
-    salary: 'Range salariale',
+    salary: 'Stipendi',
     requirements: 'Requisiti tipici',
-    trend: 'Trend del mercato',
-    topCities: 'Citta principali',
+    updates: 'Come si aggiorna la lista',
+    topCities: 'Località più frequenti',
+    crossBorder: 'Se abiti in Italia',
   },
   en: {
     overview: 'Sector overview in Ticino',
     salary: 'Salary range',
     requirements: 'Typical requirements',
-    trend: 'Market trend',
-    topCities: 'Top cities',
+    updates: 'How the list is updated',
+    topCities: 'Most frequent locations',
+    crossBorder: 'If you live in Italy',
   },
   de: {
-    overview: 'Sektoruebersicht im Tessin',
-    salary: 'Gehaltsspanne',
+    overview: 'Sektorübersicht im Tessin',
+    salary: 'Löhne',
     requirements: 'Typische Anforderungen',
-    trend: 'Markttrend',
-    topCities: 'Wichtigste Staedte',
+    updates: 'So wird die Liste aktualisiert',
+    topCities: 'Häufigste Arbeitsorte',
+    crossBorder: 'Wenn Sie in Italien wohnen',
   },
   fr: {
-    overview: 'Apercu du secteur au Tessin',
-    salary: 'Fourchette salariale',
+    overview: 'Aperçu du secteur au Tessin',
+    salary: 'Salaires',
     requirements: 'Exigences typiques',
-    trend: 'Tendances du marche',
-    topCities: 'Villes principales',
+    updates: 'Comment la liste est mise à jour',
+    topCities: 'Lieux les plus fréquents',
+    crossBorder: 'Si vous habitez en Italie',
   },
 };
 
@@ -1487,91 +1509,61 @@ function countWords(s: string): number {
 /**
  * Build the prose block for a (sector, locale) pair using the supplied data
  * map (typically loaded from `data/sector-descriptions.json`). If no entry
- * exists, falls back to a generic parametrized blob whose word count still
- * lands in the 200-300 range. When a curated entry is present but shorter
- * than 200 words for a given locale, a standard frontaliere "context" tail
- * is appended so every emitted page clears the Semrush gate without
- * relying on per-locale hand-tuning.
+ * exists, falls back to a generic parametrized blob. The cross-border context
+ * closes every block once and keeps it above the 200-word floor asserted by
+ * `tests/sector-landing-content.test.ts`; it is never repeated as padding.
  */
 export function buildSectorProse(
   sectorKey: string,
   locale: JobBoardLocale,
   displayName: string,
-  data: Record<string, Partial<Record<JobBoardLocale, SectorProseLocale>>> | null | undefined,
+  data: SectorProseDataMap | null | undefined,
+  /** Today's listing of this sector: it gives the most frequent locations. */
+  evidence?: SectorHubEvidence,
 ): SectorProseBlock {
   const entry = data && typeof data === 'object' ? data[sectorKey]?.[locale] : undefined;
-  const headings = SECTOR_PROSE_HEADINGS[locale];
-
-  if (entry && entry.intro && entry.salaryRange && entry.requirements && entry.trend) {
-    const cities = (entry.topCities || []).slice(0, 5);
-    const padded = padToMinWords(
-      {
-        intro: entry.intro,
-        salaryRange: entry.salaryRange,
-        requirements: entry.requirements,
-        trend: entry.trend,
-        topCities: cities,
-      },
-      locale,
-      displayName,
-      210,
-    );
-    const text = `${padded.intro} ${padded.salaryRange} ${padded.requirements} ${padded.trend} ${padded.topCities.join(', ')}`;
-    const wordCount = countWords(text);
-    const html = renderProseHtml({ headings, ...padded });
-    return { html, wordCount, curated: true };
-  }
-
-  // Fallback — keep above 200 words by combining standard frontaliere talking points.
-  const fallback = buildFallbackProse(displayName, locale);
-  const padded = padToMinWords(fallback, locale, displayName, 210);
-  const text = `${padded.intro} ${padded.salaryRange} ${padded.requirements} ${padded.trend} ${padded.topCities.join(', ')}`;
-  const wordCount = countWords(text);
-  const html = renderProseHtml({
-    headings,
-    intro: padded.intro,
-    salaryRange: padded.salaryRange,
-    requirements: padded.requirements,
-    trend: padded.trend,
-    topCities: padded.topCities,
-  });
-  return { html, wordCount, curated: false };
+  const curated = entry && entry.intro && entry.salaryRange && entry.requirements ? entry : null;
+  const { intro, salaryRange, requirements } = curated ?? buildFallbackProse(displayName, locale);
+  const updates = LIST_UPDATES[locale];
+  const topCities = evidence?.topCities ?? [];
+  const crossBorder = FRONTALIERE_CONTEXT_TAIL[locale];
+  return {
+    html: renderProseHtml({
+      headings: SECTOR_PROSE_HEADINGS[locale], intro, salaryRange, requirements, updates, topCities, crossBorder,
+    }),
+    wordCount: countWords([intro, salaryRange, requirements, updates, topCities.join(', '), crossBorder].join(' ')),
+    curated: curated !== null,
+  };
 }
 
+/**
+ * Closing context of every sector block. Permit and tax statements restate
+ * `services/crossBorderEmploymentFacts.ts` (SPOP and ESTV sources); no head
+ * counts or pay gaps that the page cannot source.
+ */
 const FRONTALIERE_CONTEXT_TAIL: Record<JobBoardLocale, string> = {
-  it: "I lavoratori frontalieri italiani con permesso G possono accedere a queste opportunita applicando le regole del Nuovo Accordo fiscale 2026 tra Italia e Svizzera, con imposta alla fonte ridotta sui salari maturati nel Cantone e contribuzione AVS/LPP a carico del datore di lavoro elvetico. Il Cantone Ticino conta circa 79.000 frontalieri attivi con permesso G provenienti soprattutto da Como, Varese, Lecco e Verbano-Cusio-Ossola, e il bacino di reclutamento per questo settore comprende anche piazze italiane confinanti come Luino, Porto Ceresio, Stabio confine, Chiasso e Brogeda.",
-  en: "Italian cross-border workers with a G permit can take these jobs under the 2026 New Italy-Switzerland Tax Agreement: reduced withholding tax on Ticino-earned wages, with mandatory AVS/LPP social-security contributions paid by the Swiss employer. Ticino counts about 79,000 active G-permit cross-border workers, mostly from Como, Varese, Lecco and Verbano-Cusio-Ossola, and the recruiting catchment for this sector also includes nearby Italian towns such as Luino, Porto Ceresio, Stabio confine, Chiasso and Brogeda.",
-  de: "Italienische Grenzgaenger mit G-Bewilligung koennen diese Stellen im Rahmen des Neuen Steuerabkommens Italien-Schweiz 2026 antreten: ermaessigte Quellensteuer auf im Tessin verdiente Loehne und obligatorische AHV/BVG-Beitraege durch den Schweizer Arbeitgeber. Der Kanton Tessin zaehlt rund 79.000 aktive G-Grenzgaenger, vor allem aus Como, Varese, Lecco und Verbano-Cusio-Ossola; das Rekrutierungsgebiet fuer diesen Sektor umfasst auch grenznahe italienische Orte wie Luino, Porto Ceresio, Stabio confine, Chiasso und Brogeda.",
-  fr: "Les frontaliers italiens avec permis G peuvent occuper ces postes dans le cadre du Nouvel Accord fiscal 2026 entre l'Italie et la Suisse: impot a la source reduit sur les salaires gagnes au Tessin et cotisations AVS/LPP obligatoires a la charge de l'employeur suisse. Le Canton du Tessin compte environ 79 000 frontaliers G actifs, principalement venus de Como, Varese, Lecco et Verbano-Cusio-Ossola; le bassin de recrutement de ce secteur comprend aussi des localites italiennes proches comme Luino, Porto Ceresio, Stabio confine, Chiasso et Brogeda.",
+  it: "Chi abita in Italia e lavora in Ticino mantenendo la residenza principale all'estero ha bisogno del permesso G e rientra almeno una volta alla settimana. Il Cantone trattiene l'imposta alla fonte sul salario: per i nuovi frontalieri fiscali la trattenuta è l'80% dell'aliquota ordinaria e lo stesso reddito si dichiara anche in Italia, con il credito per l'imposta già pagata in Svizzera. Prima di accettare un'offerta confronta il netto stimato, la percentuale di lavoro, le mensilità previste dal contratto, il luogo di lavoro effettivo e il tempo di viaggio da casa.",
+  en: "People who live in Italy and work in Ticino while keeping their main residence abroad need a G permit and return home at least once a week. The canton withholds tax at source from the salary: for new fiscal cross-border workers the withholding is 80% of the ordinary rate, and the same income is also declared in Italy with a credit for the tax already paid in Switzerland. Before accepting an offer, compare the estimated net pay, the working percentage, the number of salary instalments in the contract, the actual workplace and the travel time from home.",
+  de: "Wer in Italien wohnt und im Tessin arbeitet und den Hauptwohnsitz im Ausland behält, braucht eine G-Bewilligung und kehrt mindestens einmal pro Woche zurück. Der Kanton zieht die Quellensteuer vom Lohn ab: Für neue steuerliche Grenzgänger beträgt sie 80% des ordentlichen Tarifs, und dasselbe Einkommen wird auch in Italien deklariert, mit Anrechnung der in der Schweiz bezahlten Steuer. Vergleichen Sie vor der Zusage den geschätzten Nettolohn, das Pensum, die Anzahl Monatslöhne im Vertrag, den tatsächlichen Arbeitsort und die Fahrzeit von zu Hause.",
+  fr: "Les personnes qui habitent en Italie et travaillent au Tessin en gardant leur résidence principale à l'étranger ont besoin d'un permis G et rentrent au moins une fois par semaine. Le canton prélève l'impôt à la source sur le salaire : pour les nouveaux frontaliers fiscaux, il correspond à 80% du taux ordinaire, et le même revenu est aussi déclaré en Italie avec un crédit pour l'impôt déjà payé en Suisse. Avant d'accepter une offre, comparez le net estimé, le taux d'activité, le nombre de salaires mensuels prévus au contrat, le lieu de travail effectif et le temps de trajet depuis votre domicile.",
 };
 
-function padToMinWords(
-  block: { intro: string; salaryRange: string; requirements: string; trend: string; topCities: readonly string[] },
-  locale: JobBoardLocale,
-  displayName: string,
-  minWords: number,
-): { intro: string; salaryRange: string; requirements: string; trend: string; topCities: string[] } {
-  void displayName;
-  const intro = block.intro;
-  const salaryRange = block.salaryRange;
-  const requirements = block.requirements;
-  const cities = [...block.topCities];
-  let trend = block.trend;
-  const fullText = () => `${intro} ${salaryRange} ${requirements} ${trend} ${cities.join(', ')}`;
-  const tail = FRONTALIERE_CONTEXT_TAIL[locale];
-  while (countWords(fullText()) < minWords) {
-    trend = `${trend} ${tail}`.trim();
-  }
-  return { intro, salaryRange, requirements, trend, topCities: cities };
-}
+/** How the listing changes. Its size and its employers are said once, in the intro (`sectorEvidenceSentence`). */
+const LIST_UPDATES: Record<JobBoardLocale, string> = {
+  it: 'Questa pagina riguarda solo il Canton Ticino. La lista si aggiorna ogni giorno: gli annunci ritirati dal datore di lavoro escono, quelli nuovi entrano con la loro data di pubblicazione.',
+  en: 'This page covers the canton of Ticino only. The list is updated every day: ads withdrawn by the employer leave it, new ones enter with their publication date.',
+  de: 'Diese Seite betrifft nur den Kanton Tessin. Die Liste wird täglich aktualisiert: Vom Arbeitgeber zurückgezogene Inserate verschwinden, neue kommen mit ihrem Publikationsdatum hinzu.',
+  fr: "Cette page concerne uniquement le canton du Tessin. La liste est mise à jour chaque jour : les annonces retirées par l'employeur en sortent, les nouvelles y entrent avec leur date de publication.",
+};
 
 function renderProseHtml(p: {
-  headings: { overview: string; salary: string; requirements: string; trend: string; topCities: string };
+  headings: (typeof SECTOR_PROSE_HEADINGS)[JobBoardLocale];
   intro: string;
   salaryRange: string;
   requirements: string;
-  trend: string;
+  updates: string;
   topCities: readonly string[];
+  crossBorder: string;
 }): string {
   const cityChips = p.topCities.length > 0
     ? `<p class="s-18sTcS"><strong>${escSectorProse(p.headings.topCities)}:</strong> ${escSectorProse(p.topCities.join(', '))}</p>`
@@ -1581,73 +1573,63 @@ function renderProseHtml(p: {
     `  <div><h2 class="s-IXVzs6">${escSectorProse(p.headings.overview)}</h2><p class="s-WKULvz">${escSectorProse(p.intro)}</p></div>`,
     `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.salary)}</h3><p class="s-WKULvz">${escSectorProse(p.salaryRange)}</p></div>`,
     `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.requirements)}</h3><p class="s-WKULvz">${escSectorProse(p.requirements)}</p></div>`,
-    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.trend)}</h3><p class="s-WKULvz">${escSectorProse(p.trend)}</p>${cityChips}</div>`,
+    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.updates)}</h3><p class="s-WKULvz">${escSectorProse(p.updates)}</p>${cityChips}</div>`,
+    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.crossBorder)}</h3><p class="s-WKULvz">${escSectorProse(p.crossBorder)}</p></div>`,
     `</section>`,
   ].join('\n');
 }
 
-function buildFallbackProse(displayName: string, locale: JobBoardLocale): SectorProseLocale {
-  const cities = ['Lugano', 'Bellinzona', 'Mendrisio', 'Locarno', 'Chiasso'];
+/**
+ * Sectors without curated copy. The previous text promised "30-50% higher"
+ * pay, growing demand and a statutory 13th salary, none of which had a source;
+ * this one says what the page contains and what to check in each ad.
+ */
+function buildFallbackProse(
+  displayName: string,
+  locale: JobBoardLocale,
+): SectorProseLocale {
   const lname = displayName.toLowerCase();
   switch (locale) {
     case 'it':
       return {
-        intro: `Il settore ${lname} in Ticino offre opportunita di lavoro stabili a frontalieri italiani con permesso G. Le aziende del Cantone assumono regolarmente per ruoli operativi, qualificati e di responsabilita, sia nel settore pubblico che privato. La domanda e alimentata dalla prossimita geografica con il bacino di manodopera lombardo, dalla qualita delle infrastrutture cantonali e dal contesto economico stabile della Confederazione.`,
-        salaryRange: `Le retribuzioni nel settore ${lname} in Ticino sono mediamente piu alte del 30-50% rispetto all'Italia per profili equivalenti, con range che variano in base a esperienza, qualifica e responsabilita. Le condizioni contrattuali svizzere prevedono 13a mensilita, contributi obbligatori AVS/LPP e un sistema di imposta alla fonte agevolato per i frontalieri.`,
-        requirements: `I requisiti tipici nel settore ${lname} includono titolo di studio coerente con la qualifica, esperienza pregressa di settore (variabile a seconda del ruolo) e ottima padronanza dell'italiano. La conoscenza di tedesco, francese o inglese e spesso valorizzata, in particolare per ruoli con clienti internazionali. Il riconoscimento dei titoli italiani e gestito dalle autorita cantonali competenti.`,
-        trend: `Le assunzioni nel settore ${lname} in Ticino sono in crescita moderata o sostenuta a seconda della domanda di mercato. Il Cantone supporta l'integrazione dei lavoratori frontalieri tramite servizi di orientamento e accordi bilaterali Svizzera-UE che disciplinano la mobilita transfrontaliera.`,
-        topCities: cities,
+        intro: `Questa pagina raccoglie gli annunci attivi in Ticino per il settore ${lname}, letti ogni giorno dalle pagine lavoro dei datori e dai portali che seguiamo. Ogni scheda riporta datore di lavoro, sede, mansioni e requisiti come sono indicati nella fonte, con il collegamento all'annuncio originale.`,
+        salaryRange: `Nel settore ${lname} lo stipendio dipende da mansione, esperienza, percentuale di lavoro ed eventuale contratto collettivo. Quando l'annuncio indica una fascia la riportiamo nella scheda; quando manca mostriamo una stima e la segnaliamo come tale. Per passare dal lordo al netto usa il calcolatore, che applica le tariffe dell'imposta alla fonte del Cantone.`,
+        requirements: `I requisiti cambiano da un annuncio all'altro: controlla il titolo di studio, gli anni di esperienza, le lingue e la disponibilità richiesta per turni o fine settimana. Per le professioni regolamentate il titolo italiano va riconosciuto in Svizzera: l'annuncio o il datore di lavoro indicano l'autorità competente.`,
       };
     case 'en':
       return {
-        intro: `The ${lname} sector in Ticino offers stable job opportunities for Italian cross-border workers with G permits. Local employers regularly hire for operational, qualified and supervisory roles in both public and private sectors. Demand is driven by geographic proximity to the Lombardy labour pool, the quality of cantonal infrastructure, and Switzerland's stable economic environment.`,
-        salaryRange: `Salaries in the Ticino ${lname} sector are typically 30-50% higher than equivalent roles in Italy, with ranges varying by experience, qualification and responsibility. Swiss employment terms include a 13th-month bonus, mandatory AVS/LPP contributions and a favourable withholding-tax regime for cross-border workers.`,
-        requirements: `Typical requirements in the ${lname} sector include sector-relevant qualifications, prior experience (varying by role), and strong Italian fluency. Knowledge of German, French or English is often valued, especially for client-facing positions. Italian credentials are recognized by competent cantonal authorities through standard equivalence procedures.`,
-        trend: `Hiring in the Ticino ${lname} sector is growing moderately to strongly depending on market demand. The Canton supports cross-border-worker integration through orientation services and the Switzerland-EU bilateral agreements governing labour mobility.`,
-        topCities: cities,
+        intro: `This page collects the active ads in Ticino for the ${lname} sector, read every day from employers' careers pages and from the job portals we follow. Each ad shows employer, workplace, duties and requirements as stated by the source, with the link to the original listing.`,
+        salaryRange: `Pay in the ${lname} sector depends on the role, experience, working percentage and any collective labour agreement. When an ad states a salary range we show it; when it does not, we show an estimate and label it as such. To move from gross to net pay use the calculator, which applies the canton's tax-at-source rates.`,
+        requirements: `Requirements change from one ad to the next: check the qualification, years of experience, languages and availability for shifts or weekends. For regulated professions the Italian qualification must be recognised in Switzerland: the ad or the employer names the competent authority.`,
       };
     case 'de':
       return {
-        intro: `Der Sektor ${lname} im Tessin bietet stabile Arbeitsmoeglichkeiten fuer italienische Grenzgaenger mit G-Bewilligung. Lokale Arbeitgeber stellen regelmaessig fuer operative, qualifizierte und Fuehrungspositionen ein, sowohl im oeffentlichen als auch im privaten Sektor. Die Nachfrage wird durch die geografische Naehe zum lombardischen Arbeitsmarkt, die Qualitaet der kantonalen Infrastruktur und das stabile wirtschaftliche Umfeld der Schweiz gestuetzt.`,
-        salaryRange: `Die Gehaelter im Tessiner ${lname}-Sektor sind in der Regel 30-50% hoeher als bei vergleichbaren italienischen Stellen, mit Spannen je nach Erfahrung, Qualifikation und Verantwortung. Die Schweizer Anstellungsbedingungen umfassen 13. Monatsgehalt, obligatorische AHV/BVG-Beitraege und ein guenstiges Quellensteuerregime fuer Grenzgaenger.`,
-        requirements: `Typische Anforderungen im Sektor ${lname} sind sektor-relevante Qualifikationen, bisherige Berufserfahrung (je nach Rolle) und gute Italienischkenntnisse. Deutsch-, Franzoesisch- oder Englischkenntnisse sind oft willkommen, besonders bei kundenorientierten Funktionen. Italienische Diplome werden ueber Standard-Anerkennungsverfahren der zustaendigen kantonalen Behoerden anerkannt.`,
-        trend: `Die Einstellungen im Tessiner Sektor ${lname} wachsen je nach Nachfrage moderat bis stark. Der Kanton unterstuetzt die Integration von Grenzgaengern durch Beratungsdienste und die Schweiz-EU-Bilateralen, die die grenzueberschreitende Arbeitsmobilitaet regeln.`,
-        topCities: cities,
+        intro: `Diese Seite sammelt die aktiven Inserate im Tessin für den Bereich ${displayName}, täglich eingelesen von den Karriereseiten der Arbeitgeber und den Stellenportalen, die wir verfolgen. Jedes Inserat zeigt Arbeitgeber, Arbeitsort, Aufgaben und Anforderungen gemäss Quelle, mit dem Link zur Originalanzeige.`,
+        salaryRange: `Der Lohn im Bereich ${displayName} hängt von Funktion, Erfahrung, Pensum und einem allfälligen Gesamtarbeitsvertrag ab. Nennt das Inserat eine Lohnspanne, zeigen wir sie; fehlt sie, zeigen wir eine Schätzung und kennzeichnen sie als solche. Für den Schritt vom Brutto- zum Nettolohn nutzen Sie den Rechner, der die Quellensteuertarife des Kantons anwendet.`,
+        requirements: `Die Anforderungen unterscheiden sich von Inserat zu Inserat: Prüfen Sie Abschluss, Berufserfahrung, Sprachen und die verlangte Verfügbarkeit für Schichten oder Wochenenden. Bei reglementierten Berufen muss der italienische Abschluss in der Schweiz anerkannt werden: Das Inserat oder der Arbeitgeber nennt die zuständige Behörde.`,
       };
     case 'fr':
     default:
       return {
-        intro: `Le secteur ${lname} au Tessin offre des emplois stables aux frontaliers italiens avec permis G. Les employeurs locaux recrutent regulierement pour des postes operationnels, qualifies et d'encadrement, dans le secteur public comme prive. La demande est alimentee par la proximite geographique avec le bassin de main-d'oeuvre lombard, la qualite des infrastructures cantonales et un environnement economique stable.`,
-        salaryRange: `Les salaires du secteur ${lname} au Tessin sont en moyenne 30-50% plus eleves que pour des postes equivalents en Italie, avec des fourchettes variant selon l'experience, la qualification et le niveau de responsabilite. Les conditions suisses incluent un 13e salaire, des cotisations obligatoires AVS/LPP et un regime d'impot a la source avantageux pour les frontaliers.`,
-        requirements: `Les exigences typiques dans le secteur ${lname} comprennent un titre adapte a la qualification, une experience prealable du secteur (variable selon le poste) et une excellente maitrise de l'italien. L'allemand, le francais ou l'anglais sont souvent apprecies, en particulier pour les fonctions tournees vers la clientele. Les diplomes italiens sont reconnus par les autorites cantonales competentes via des procedures d'equivalence standard.`,
-        trend: `Les recrutements dans le secteur ${lname} au Tessin progressent moderement ou fortement selon la demande du marche. Le Canton soutient l'integration des frontaliers via des services d'orientation et les accords bilateraux Suisse-UE qui regissent la mobilite transfrontaliere.`,
-        topCities: cities,
+        intro: `Cette page rassemble les annonces actives au Tessin pour le secteur ${lname}, lues chaque jour sur les pages carrières des employeurs et sur les portails d'emploi que nous suivons. Chaque annonce indique l'employeur, le lieu, les missions et les exigences tels qu'ils figurent dans la source, avec le lien vers l'annonce originale.`,
+        salaryRange: `Dans le secteur ${lname}, le salaire dépend de la fonction, de l'expérience, du taux d'activité et d'une éventuelle convention collective. Lorsque l'annonce indique une fourchette, nous l'affichons ; sinon, nous affichons une estimation signalée comme telle. Pour passer du brut au net, utilisez le calculateur, qui applique les barèmes de l'impôt à la source du canton.`,
+        requirements: `Les exigences varient d'une annonce à l'autre : vérifiez le diplôme, les années d'expérience, les langues et la disponibilité demandée pour le travail en équipe ou le week-end. Pour les professions réglementées, le diplôme italien doit être reconnu en Suisse : l'annonce ou l'employeur indique l'autorité compétente.`,
       };
   }
 }
 
 export type SectorProseDataMap = Record<string, Partial<Record<JobBoardLocale, SectorProseLocale>>>;
 
-/** Synchronously load `data/sector-descriptions.json`. Returns `{}` on failure. */
+/**
+ * Load `data/sector-descriptions.json`. A sparse checkout without the file gets
+ * `{}` (generic prose); a file that cannot be parsed fails the build. The old
+ * version called `require` inside this ES module and swallowed the error, so
+ * production never showed the per-sector prose while the tests did.
+ */
 export function loadSectorProseData(rootDir: string): SectorProseDataMap {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const fs: typeof import('node:fs') = require('node:fs');
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const path: typeof import('node:path') = require('node:path');
-    const filePath = path.resolve(rootDir, 'data/sector-descriptions.json');
-    if (!fs.existsSync(filePath)) return {};
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return {};
-    // Drop the `_meta` key — never a sector entry.
-    const out: SectorProseDataMap = {};
-    for (const [k, v] of Object.entries(parsed)) {
-      if (k === '_meta') continue;
-      if (v && typeof v === 'object') out[k] = v as SectorProseDataMap[string];
-    }
-    return out;
-  } catch {
-    return {};
-  }
+  const filePath = resolve(rootDir, 'data/sector-descriptions.json');
+  if (!existsSync(filePath)) return {};
+  const sectors = JSON.parse(readFileSync(filePath, 'utf-8')) as SectorProseDataMap;
+  delete sectors._meta;
+  return sectors;
 }

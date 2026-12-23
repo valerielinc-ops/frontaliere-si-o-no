@@ -29,7 +29,7 @@ import { railGutters } from './shared/railGutters';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import type npT from 'node:path';
 import { MID_PLUGINS_FAST } from '../scripts/lib/mid-plugins-flag.mjs';
-import { ADSENSE_SNIPPET, BASE_URL, CDN_PRECONNECT_HINT, FAVICON_LINKS, META_PIXEL_BASE_CODE, PARTNERIZE_TAG_SNIPPET, ROBOTS_INDEX_ENHANCED_CONTENT } from './constants';
+import { ADSENSE_SNIPPET, BASE_URL, CDN_PRECONNECT_HINT, FAVICON_LINKS, META_PIXEL_BASE_CODE, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, ROBOTS_INDEX_ENHANCED_CONTENT } from './constants';
 import { WEBSITE_ID } from '../services/seo/organizationLd';
 import { asyncCssHeadBlock, rootShell } from './htmlTemplate';
 import { buildSeoPageHtml, renderLocaleVariantNavHtml } from './shared/seoPageShell';
@@ -1399,7 +1399,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}${jobBoardHeadTag}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}${jobBoardHeadTag}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
     ${rootShell(hasSpaBundle)}
@@ -2342,7 +2342,7 @@ export function buildThinCantonHubHtml(args: {
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}
     ${jobBoardHeadTag}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
