@@ -13,12 +13,14 @@ import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
  * content/sidebar grid, and full-width related jobs.
  */
 
-import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield } from 'lucide-react';
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
 import { Analytics } from '@/services/analytics';
+import { useNavExperiment } from '@/hooks/useNavExperiment';
+import { followsPublishedPage } from '@/services/navExperiment';
 import { renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import { AUTHGATE_HEADLINE_EXPERIMENT_ID, useAuthGateHeadlineVariant } from '@/services/authGateExperiment';
@@ -304,6 +306,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
 
 export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
+ const jobLinkRef = useNavExperiment();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopXl = useMediaQuery('(min-width: 1280px)');
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
@@ -484,12 +487,13 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
 
  // ── Handlers ──
 
- const handleRelatedJobClick = (e: { preventDefault(): void }, linkHref: string) => {
+ const handleRelatedJobClick = (e: MouseEvent<HTMLAnchorElement>, linkHref: string) => {
  if (!onNavigateToJob) return;
- e.preventDefault();
+ const follows = followsPublishedPage(e.currentTarget);
+ if (!follows) e.preventDefault();
  const jobSlug = linkHref.split('/').filter(Boolean).pop() || '';
  Analytics.trackSelectContent('job_orphan_related_click', jobSlug);
- onNavigateToJob(jobSlug);
+ if (!follows) onNavigateToJob(jobSlug);
  };
 
  const handleCtaClick = (e: { preventDefault(): void }) => {
@@ -688,6 +692,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  <article key={link.href} className="relative rounded-xl border border-edge bg-surface/50 p-3 sm:p-4 transition-colors min-h-[72px] hover:border-accent-border">
  {saveJob && <JobSaveButton job={saveJob} surface="card_related" />}
  <a
+  ref={jobLinkRef}
   href={link.href}
   onClick={(e) => handleRelatedJobClick(e, link.href)}
   className="block pr-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
