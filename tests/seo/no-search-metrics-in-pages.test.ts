@@ -71,7 +71,7 @@ function render(locale: OrphanLandingLocale, count: number, over: Partial<Orphan
 
 describe('search landings — nothing about our own search statistics', () => {
   for (const locale of LOCALES) {
-    it.each([0, 1, 4, 15])(`${locale}: %i openings, no metric in any spelling`, (count) => {
+    it.each([0, 1, 2, 7, 15])(`${locale}: %i openings, no metric in any spelling`, (count) => {
       const html = render(locale, count);
       const digits = html.replace(/(\d)[.,'’\s\u00a0\u202f](?=\d{3})/g, '$1');
       for (const value of Object.values(SENTINEL)) expect(digits).not.toContain(String(value));
@@ -138,36 +138,49 @@ describe('gate — no public page prints search statistics', () => {
     'the cluster delivered 1,240 impressions and 12 clicks in the latest snapshot',
     "generierte dieses Cluster im letzten Snapshot 1’240 Impressions und 12 Klicks",
     'le cluster a enregistré 1 240 impressions et 12 clics',
+    '16 IMPRESSIONI E 0 CLIC',
+    '0 clic e 16 impression',
   ])('rejects: %s', (sentence) => {
     expect(findSearchMetrics(`<p>${sentence}</p>`)).not.toBeNull();
     expect(() => assertNoSearchMetrics(`<p>${sentence}</p>`, 'https://example.test/')).toThrow(/search statistics/);
+  });
+
+  it.each(LOCALES)('%s: accepts our own count of openings, towns and employers', (locale) => {
+    expect(findSearchMetrics(`<p>${buildClusterOpeningsParagraph(cluster(locale), locale, jobs(12))}</p>`)).toBeNull();
+    expect(findSearchMetrics('<p>12 annunci attivi a Lugano da 5 datori</p>')).toBeNull();
   });
 
   it('accepts a vacancy that names the tools of the trade', () => {
     expect(findSearchMetrics('<p>Esperienza con Google Search Console, analisi di impression e clic, 3 anni di SEO.</p>')).toBeNull();
   });
 
-  it('runs on every page built with the shared shell', () => {
-    expect(() => buildSeoPageHtml({
-      locale: 'it',
-      title: 'Prova',
-      description: 'Prova',
-      canonicalUrl: 'https://frontaliereticino.ch/ricerca/prova/',
-      bodyHtml: '<p>Il cluster ha generato 16 impression e 0 clic.</p>',
-      jsonLdScripts: [],
-    } as Parameters<typeof buildSeoPageHtml>[0])).toThrow(/search statistics/);
+  const METRIC = 'Il cluster ha generato 16 impression e 0 clic.';
+  const shell = (over: Partial<Parameters<typeof buildSeoPageHtml>[0]>) => buildSeoPageHtml({
+    locale: 'it',
+    title: 'Prova',
+    description: 'Prova',
+    canonicalUrl: 'https://frontaliereticino.ch/ricerca/prova/',
+    bodyHtml: '<p>Prova</p>',
+    jsonLdScripts: [],
+    ...over,
+  } as Parameters<typeof buildSeoPageHtml>[0]);
+
+  it.each([
+    ['title', { title: METRIC }],
+    ['description', { description: METRIC }],
+    ['body', { bodyHtml: `<p>${METRIC}</p>` }],
+    ['JSON-LD', { jsonLdScripts: [JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Prova', description: METRIC })] }],
+    ['extra head', { extraHeadHtml: `<meta name="twitter:description" content="${METRIC}">` }],
+  ])('runs on the %s of every page built with the shared shell', (_part, over) => {
+    expect(() => shell({})).not.toThrow();
+    expect(() => shell(over)).toThrow(/search statistics/);
   });
 
   it('never lets an employer\'s own ad text stop the build', () => {
-    expect(() => buildSeoPageHtml({
-      locale: 'it',
-      title: 'Prova',
-      description: 'Prova',
-      canonicalUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/prova/',
+    expect(() => shell({
       bodyHtml: '<p>Gestirai campagne da 200000 impression e 5000 clic.</p>',
-      jsonLdScripts: [],
       containsEmployerText: true,
-    } as Parameters<typeof buildSeoPageHtml>[0])).not.toThrow();
+    })).not.toThrow();
   });
 
   it('no build plugin interpolates impressions or clicks into markup', () => {

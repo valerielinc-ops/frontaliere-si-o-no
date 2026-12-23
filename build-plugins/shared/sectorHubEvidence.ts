@@ -33,7 +33,7 @@ export interface SectorHubEvidence {
 function rank(values: ReadonlyArray<string | undefined>): Array<{ name: string; count: number }> {
   const groups = new Map<string, { count: number; spellings: Map<string, number> }>();
   for (const value of values) {
-    const name = String(value ?? '').trim();
+    const name = String(value ?? '').replace(/\s+/g, ' ').trim();
     if (!name) continue;
     const key = name.toLowerCase();
     const group = groups.get(key) ?? { count: 0, spellings: new Map<string, number>() };
@@ -70,10 +70,10 @@ export function sectorEvidenceSentence(evidence: SectorHubEvidence, locale: Evid
   const { jobCount, employerCount, topEmployers, latestDay } = evidence;
   if (jobCount === 0) {
     return {
-      it: 'Oggi non ci sono annunci attivi: la lista si aggiorna ogni giorno.',
-      en: 'There are no active ads today: the list is updated every day.',
-      de: 'Heute gibt es keine aktiven Inserate: Die Liste wird täglich aktualisiert.',
-      fr: "Aucune annonce active aujourd'hui : la liste est mise à jour chaque jour.",
+      it: 'Oggi non ci sono annunci attivi.',
+      en: 'There are no active ads today.',
+      de: 'Heute gibt es keine aktiven Inserate.',
+      fr: "Aucune annonce active aujourd'hui.",
     }[locale];
   }
   const conjunction = { it: 'e', en: 'and', de: 'und', fr: 'et' }[locale];

@@ -17,6 +17,8 @@ import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs'
  * logistics, education and other job families.
  */
 
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { JobBoardLocale } from './jobBoardSeoPure';
 import { clampSiteSuffix, formatSeoH1, formatSeoTitle } from './shared/seoContentTokensPure';
 import { firstParsableMs } from './shared/firstParsableDate';
@@ -1255,8 +1257,8 @@ export function buildSectorHubSeo(
       const desc = (() => {
         if (sector === 'case-anziani') {
           return safeCount > 0
-            ? `Case anziani Ticino offerte di lavoro: ${safeCount} posizioni aperte oggi in residenze e RSA ticinesi (Lugano, Bellinzona, Mendrisio, Locarno). Aggiornate ogni giorno, candidatura diretta.`
-            : `Case anziani Ticino offerte di lavoro: posizioni aperte in residenze e RSA ticinesi (Lugano, Bellinzona, Mendrisio, Locarno). Aggiornate ogni giorno, candidatura diretta.`;
+            ? `Case anziani Ticino offerte di lavoro: ${safeCount} posizioni aperte oggi in case di cura e residenze per anziani. Aggiornate ogni giorno, candidatura diretta.`
+            : `Case anziani Ticino offerte di lavoro: posizioni aperte in case di cura e residenze per anziani. Aggiornate ogni giorno, candidatura diretta.`;
         }
         if (sector === 'infermieri') {
           return safeCount > 0
@@ -1286,10 +1288,10 @@ export function buildSectorHubSeo(
       })();
       const intro = (() => {
         if (sector === 'case-anziani') {
-          return `Case anziani Ticino offerte di lavoro: questa pagina raccoglie tutte le posizioni aperte in case di cura, residenze per anziani (RSA), istituti geriatrici e cooperative socio-assistenziali del Canton Ticino. ${live} Puoi leggere gli annunci senza accesso; per proseguire alla candidatura ufficiale del datore di lavoro è richiesto un accesso gratuito. Fra i profili del settore: infermieri, operatori socio-sanitari (OSS), animatori, ausiliari, cuochi e personale di pulizia.`;
+          return `Case anziani Ticino offerte di lavoro: questa pagina raccoglie le posizioni aperte in case di cura e residenze per anziani del Canton Ticino. ${live} Puoi leggere gli annunci senza accesso; per proseguire alla candidatura ufficiale del datore di lavoro è richiesto un accesso gratuito. Fra i profili del settore: infermieri, operatori socio-sanitari (OSS), animatori, ausiliari, cuochi e personale di pulizia.`;
         }
         if (sector === 'infermieri') {
-          return `Offerte lavoro infermieri Svizzera Canton Ticino: in questa pagina raccogliamo tutte le posizioni aperte oggi per infermieri diplomati e specialisti in ospedali, cliniche, case anziani e servizi di cure a domicilio (Spitex/SACD) ticinesi. ${live} Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale. Per i frontalieri italiani il riconoscimento del titolo passa dalla Croce Rossa Svizzera (SRC); il nostro elenco indica sede, datore di lavoro e profilo richiesto in modo trasparente.`;
+          return `Offerte lavoro infermieri Svizzera Canton Ticino: in questa pagina raccogliamo tutte le posizioni aperte oggi per infermieri diplomati e specialisti in ospedali, cliniche, case anziani e servizi di cure a domicilio (Spitex/SACD) ticinesi. ${live} Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale. Per i frontalieri italiani il riconoscimento del titolo passa dalla Croce Rossa Svizzera (CRS); il nostro elenco indica sede, datore di lavoro e profilo richiesto in modo trasparente.`;
         }
         return `Pagina dedicata alle offerte di lavoro in Ticino nel settore ${noun.toLowerCase()}. ${live} Gli annunci sono leggibili senza accesso; un accesso gratuito permette di proseguire alla candidatura ufficiale dell'azienda.`;
       })();
@@ -1444,8 +1446,6 @@ export interface SectorProseLocale {
   intro: string;
   salaryRange: string;
   requirements: string;
-  trend: string;
-  topCities: readonly string[];
 }
 
 export interface SectorProseBlock {
@@ -1458,35 +1458,39 @@ export interface SectorProseBlock {
 }
 
 const SECTOR_PROSE_HEADINGS: Record<JobBoardLocale, {
-  overview: string; salary: string; requirements: string; trend: string; topCities: string;
+  overview: string; salary: string; requirements: string; updates: string; topCities: string; crossBorder: string;
 }> = {
   it: {
     overview: 'Panoramica del settore in Ticino',
     salary: 'Stipendi',
     requirements: 'Requisiti tipici',
-    trend: 'Gli annunci di oggi',
+    updates: 'Come si aggiorna la lista',
     topCities: 'Località più frequenti',
+    crossBorder: 'Se abiti in Italia',
   },
   en: {
     overview: 'Sector overview in Ticino',
     salary: 'Salary range',
     requirements: 'Typical requirements',
-    trend: 'Ads online today',
+    updates: 'How the list is updated',
     topCities: 'Most frequent locations',
+    crossBorder: 'If you live in Italy',
   },
   de: {
     overview: 'Sektorübersicht im Tessin',
     salary: 'Löhne',
     requirements: 'Typische Anforderungen',
-    trend: 'Die Inserate von heute',
+    updates: 'So wird die Liste aktualisiert',
     topCities: 'Häufigste Arbeitsorte',
+    crossBorder: 'Wenn Sie in Italien wohnen',
   },
   fr: {
     overview: 'Aperçu du secteur au Tessin',
     salary: 'Salaires',
     requirements: 'Exigences typiques',
-    trend: 'Les annonces du jour',
+    updates: 'Comment la liste est mise à jour',
     topCities: 'Lieux les plus fréquents',
+    crossBorder: 'Si vous habitez en Italie',
   },
 };
 
@@ -1505,58 +1509,31 @@ function countWords(s: string): number {
 /**
  * Build the prose block for a (sector, locale) pair using the supplied data
  * map (typically loaded from `data/sector-descriptions.json`). If no entry
- * exists, falls back to a generic parametrized blob whose word count still
- * lands in the 200-300 range. When a curated entry is present but shorter
- * than 200 words for a given locale, a standard frontaliere "context" tail
- * is appended so every emitted page clears the Semrush gate without
- * relying on per-locale hand-tuning.
+ * exists, falls back to a generic parametrized blob. The cross-border context
+ * closes every block once and keeps it above the 200-word floor asserted by
+ * `tests/sector-landing-content.test.ts`; it is never repeated as padding.
  */
 export function buildSectorProse(
   sectorKey: string,
   locale: JobBoardLocale,
   displayName: string,
-  data: Record<string, Partial<Record<JobBoardLocale, SectorProseLocale>>> | null | undefined,
-  /** Today's listing of this sector; it writes the "ads online today" paragraph and the locations. */
+  data: SectorProseDataMap | null | undefined,
+  /** Today's listing of this sector: it gives the most frequent locations. */
   evidence?: SectorHubEvidence,
 ): SectorProseBlock {
-  const listing = listingParagraph(locale, evidence);
-  const listingCities = evidence?.topCities ?? [];
   const entry = data && typeof data === 'object' ? data[sectorKey]?.[locale] : undefined;
-  const headings = SECTOR_PROSE_HEADINGS[locale];
-
-  if (entry && entry.intro && entry.salaryRange && entry.requirements && entry.trend) {
-    const padded = padToMinWords(
-      {
-        intro: entry.intro,
-        salaryRange: entry.salaryRange,
-        requirements: entry.requirements,
-        trend: listing,
-        topCities: listingCities,
-      },
-      locale,
-      displayName,
-      210,
-    );
-    const text = `${padded.intro} ${padded.salaryRange} ${padded.requirements} ${padded.trend} ${padded.topCities.join(', ')}`;
-    const wordCount = countWords(text);
-    const html = renderProseHtml({ headings, ...padded });
-    return { html, wordCount, curated: true };
-  }
-
-  // Fallback — keep above 200 words by combining standard frontaliere talking points.
-  const fallback = { ...buildFallbackProse(displayName, locale), trend: listing, topCities: listingCities };
-  const padded = padToMinWords(fallback, locale, displayName, 210);
-  const text = `${padded.intro} ${padded.salaryRange} ${padded.requirements} ${padded.trend} ${padded.topCities.join(', ')}`;
-  const wordCount = countWords(text);
-  const html = renderProseHtml({
-    headings,
-    intro: padded.intro,
-    salaryRange: padded.salaryRange,
-    requirements: padded.requirements,
-    trend: padded.trend,
-    topCities: padded.topCities,
-  });
-  return { html, wordCount, curated: false };
+  const curated = entry && entry.intro && entry.salaryRange && entry.requirements ? entry : null;
+  const { intro, salaryRange, requirements } = curated ?? buildFallbackProse(displayName, locale);
+  const updates = LIST_UPDATES[locale];
+  const topCities = evidence?.topCities ?? [];
+  const crossBorder = FRONTALIERE_CONTEXT_TAIL[locale];
+  return {
+    html: renderProseHtml({
+      headings: SECTOR_PROSE_HEADINGS[locale], intro, salaryRange, requirements, updates, topCities, crossBorder,
+    }),
+    wordCount: countWords([intro, salaryRange, requirements, updates, topCities.join(', '), crossBorder].join(' ')),
+    curated: curated !== null,
+  };
 }
 
 /**
@@ -1571,50 +1548,22 @@ const FRONTALIERE_CONTEXT_TAIL: Record<JobBoardLocale, string> = {
   fr: "Les personnes qui habitent en Italie et travaillent au Tessin en gardant leur résidence principale à l'étranger ont besoin d'un permis G et rentrent au moins une fois par semaine. Le canton prélève l'impôt à la source sur le salaire : pour les nouveaux frontaliers fiscaux, il correspond à 80% du taux ordinaire, et le même revenu est aussi déclaré en Italie avec un crédit pour l'impôt déjà payé en Suisse. Avant d'accepter une offre, comparez le net estimé, le taux d'activité, le nombre de salaires mensuels prévus au contrat, le lieu de travail effectif et le temps de trajet depuis votre domicile.",
 };
 
-/** "Ads online today": the listing itself, then how it changes. */
-function listingParagraph(locale: JobBoardLocale, evidence: SectorHubEvidence | undefined): string {
-  const update: Record<JobBoardLocale, string> = {
-    it: "La lista si aggiorna ogni giorno: gli annunci ritirati dal datore di lavoro escono, quelli nuovi entrano con la loro data di pubblicazione.",
-    en: 'The list is updated every day: ads withdrawn by the employer leave it, new ones enter with their publication date.',
-    de: 'Die Liste wird täglich aktualisiert: Vom Arbeitgeber zurückgezogene Inserate verschwinden, neue kommen mit ihrem Publikationsdatum hinzu.',
-    fr: "La liste est mise à jour chaque jour : les annonces retirées par l'employeur en sortent, les nouvelles y entrent avec leur date de publication.",
-  };
-  const subject: Record<JobBoardLocale, string> = {
-    it: 'Questa pagina riguarda solo il Canton Ticino.',
-    en: 'This page covers the canton of Ticino only.',
-    de: 'Diese Seite betrifft nur den Kanton Tessin.',
-    fr: 'Cette page concerne uniquement le canton du Tessin.',
-  };
-  return [subject[locale], evidence ? sectorEvidenceSentence(evidence, locale) : '', update[locale]].filter(Boolean).join(' ');
-}
-
-function padToMinWords(
-  block: { intro: string; salaryRange: string; requirements: string; trend: string; topCities: readonly string[] },
-  locale: JobBoardLocale,
-  displayName: string,
-  minWords: number,
-): { intro: string; salaryRange: string; requirements: string; trend: string; topCities: string[] } {
-  void displayName;
-  const intro = block.intro;
-  const salaryRange = block.salaryRange;
-  const requirements = block.requirements;
-  const cities = [...block.topCities];
-  let trend = block.trend;
-  const fullText = () => `${intro} ${salaryRange} ${requirements} ${trend} ${cities.join(', ')}`;
-  const tail = FRONTALIERE_CONTEXT_TAIL[locale];
-  while (countWords(fullText()) < minWords) {
-    trend = `${trend} ${tail}`.trim();
-  }
-  return { intro, salaryRange, requirements, trend, topCities: cities };
-}
+/** How the listing changes. Its size and its employers are said once, in the intro (`sectorEvidenceSentence`). */
+const LIST_UPDATES: Record<JobBoardLocale, string> = {
+  it: 'Questa pagina riguarda solo il Canton Ticino. La lista si aggiorna ogni giorno: gli annunci ritirati dal datore di lavoro escono, quelli nuovi entrano con la loro data di pubblicazione.',
+  en: 'This page covers the canton of Ticino only. The list is updated every day: ads withdrawn by the employer leave it, new ones enter with their publication date.',
+  de: 'Diese Seite betrifft nur den Kanton Tessin. Die Liste wird täglich aktualisiert: Vom Arbeitgeber zurückgezogene Inserate verschwinden, neue kommen mit ihrem Publikationsdatum hinzu.',
+  fr: "Cette page concerne uniquement le canton du Tessin. La liste est mise à jour chaque jour : les annonces retirées par l'employeur en sortent, les nouvelles y entrent avec leur date de publication.",
+};
 
 function renderProseHtml(p: {
-  headings: { overview: string; salary: string; requirements: string; trend: string; topCities: string };
+  headings: (typeof SECTOR_PROSE_HEADINGS)[JobBoardLocale];
   intro: string;
   salaryRange: string;
   requirements: string;
-  trend: string;
+  updates: string;
   topCities: readonly string[];
+  crossBorder: string;
 }): string {
   const cityChips = p.topCities.length > 0
     ? `<p class="s-18sTcS"><strong>${escSectorProse(p.headings.topCities)}:</strong> ${escSectorProse(p.topCities.join(', '))}</p>`
@@ -1624,7 +1573,8 @@ function renderProseHtml(p: {
     `  <div><h2 class="s-IXVzs6">${escSectorProse(p.headings.overview)}</h2><p class="s-WKULvz">${escSectorProse(p.intro)}</p></div>`,
     `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.salary)}</h3><p class="s-WKULvz">${escSectorProse(p.salaryRange)}</p></div>`,
     `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.requirements)}</h3><p class="s-WKULvz">${escSectorProse(p.requirements)}</p></div>`,
-    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.trend)}</h3><p class="s-WKULvz">${escSectorProse(p.trend)}</p>${cityChips}</div>`,
+    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.updates)}</h3><p class="s-WKULvz">${escSectorProse(p.updates)}</p>${cityChips}</div>`,
+    `  <div><h3 class="s-pzE1PP">${escSectorProse(p.headings.crossBorder)}</h3><p class="s-WKULvz">${escSectorProse(p.crossBorder)}</p></div>`,
     `</section>`,
   ].join('\n');
 }
@@ -1637,7 +1587,7 @@ function renderProseHtml(p: {
 function buildFallbackProse(
   displayName: string,
   locale: JobBoardLocale,
-): Pick<SectorProseLocale, 'intro' | 'salaryRange' | 'requirements'> {
+): SectorProseLocale {
   const lname = displayName.toLowerCase();
   switch (locale) {
     case 'it':
@@ -1670,26 +1620,16 @@ function buildFallbackProse(
 
 export type SectorProseDataMap = Record<string, Partial<Record<JobBoardLocale, SectorProseLocale>>>;
 
-/** Synchronously load `data/sector-descriptions.json`. Returns `{}` on failure. */
+/**
+ * Load `data/sector-descriptions.json`. A sparse checkout without the file gets
+ * `{}` (generic prose); a file that cannot be parsed fails the build. The old
+ * version called `require` inside this ES module and swallowed the error, so
+ * production never showed the per-sector prose while the tests did.
+ */
 export function loadSectorProseData(rootDir: string): SectorProseDataMap {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const fs: typeof import('node:fs') = require('node:fs');
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const path: typeof import('node:path') = require('node:path');
-    const filePath = path.resolve(rootDir, 'data/sector-descriptions.json');
-    if (!fs.existsSync(filePath)) return {};
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return {};
-    // Drop the `_meta` key — never a sector entry.
-    const out: SectorProseDataMap = {};
-    for (const [k, v] of Object.entries(parsed)) {
-      if (k === '_meta') continue;
-      if (v && typeof v === 'object') out[k] = v as SectorProseDataMap[string];
-    }
-    return out;
-  } catch {
-    return {};
-  }
+  const filePath = resolve(rootDir, 'data/sector-descriptions.json');
+  if (!existsSync(filePath)) return {};
+  const sectors = JSON.parse(readFileSync(filePath, 'utf-8')) as SectorProseDataMap;
+  delete sectors._meta;
+  return sectors;
 }

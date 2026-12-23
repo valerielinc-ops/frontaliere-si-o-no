@@ -354,10 +354,11 @@ export interface SeoPageShellOpts {
   seoMainClass?: string;
 
   /**
-   * The body carries text written by an employer (a job ad). An ad for a
-   * marketing role may legitimately say "200,000 impressions and 5,000 clicks",
-   * so `assertNoSearchMetrics` does not run: third-party text must never be
-   * able to stop a deploy.
+   * The page prints the full text of an employer's ad. An ad for a marketing
+   * role may legitimately say "200,000 impressions and 5,000 clicks", so
+   * `assertNoSearchMetrics` does not run: third-party text must never be able
+   * to stop a deploy. Listings that show only title, employer and town do not
+   * need it.
    */
   containsEmployerText?: boolean;
 }
@@ -427,7 +428,12 @@ export function buildSeoPageHtml(opts: SeoPageShellOpts): string {
     ? `${bodyWithChrome}\n${localeVariantNav}`
     : bodyWithChrome;
   // Search Console numbers are ours, not the reader's: a page that prints them fails the build.
-  if (!containsEmployerText) assertNoSearchMetrics(`${description} ${bodyWithLocaleNav}`, canonicalUrl);
+  if (!containsEmployerText) {
+    assertNoSearchMetrics(
+      [title, description, bodyWithLocaleNav, extraHeadHtml ?? '', ...(jsonLdScripts ?? [])].join('\n'),
+      canonicalUrl,
+    );
+  }
   const wrappedBody = pruneStaticInfeedAdsToContentRatio(bodyWithLocaleNav);
   const suppliedExtraHeadHtml = String(extraHeadHtml || '');
 
