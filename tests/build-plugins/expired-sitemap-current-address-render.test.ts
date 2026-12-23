@@ -19,7 +19,7 @@ const TEXT = {
   fr: 'Dans la succursale vous accueillez la clientèle au comptoir, préparez les commandes et veillez au respect des règles d’hygiène. Vous travaillez en étroite collaboration avec l’équipe, gérez les commandes de marchandise et suivez la formation des apprentis pendant tout leur parcours.',
 };
 
-it('lists a recently closed job once per language, at its current address', async () => {
+it('lists a recently closed job once per language, at its current address, and never a noindex page', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sitemap-address-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -27,8 +27,12 @@ it('lists a recently closed job once per language, at its current address', asyn
     it: 'macellaio-esempio-sion', en: 'butcher-example-sion', de: 'metzgerin-beispiel-sion', fr: 'boucher-exemple-sion',
   };
   const former = 'fleischfachperson-beispiel-sion';
+  // Two pages that must stay noindex: a job closed long ago that nobody searches
+  // for, and a registry address whose job is unknown (no title, no closing date).
+  const dormant = 'panettiere-esempio-sion';
+  const unknown = 'indirizzo-senza-annuncio-sion';
   const impressed = buildCanonicalJobDetailPath('de', 'VS', former);
-  const rows = Object.fromEntries([...Object.values(current), former].map((slug) => [
+  const rows = Object.fromEntries([...Object.values(current), former, dormant, unknown].map((slug) => [
     slug, Object.fromEntries(LOCALES.map((locale) => [locale, buildCanonicalJobDetailPath(locale, 'VS', slug)])),
   ]));
   const job = {
@@ -40,33 +44,50 @@ it('lists a recently closed job once per language, at its current address', asyn
     description: TEXT.de, descriptionByLocale: TEXT,
     datePosted: daysAgo(18), crawledAt: daysAgo(3), expiredAt: daysAgo(2), postingDateSource: 'reported',
   };
-  try {
-    fs.mkdirSync(path.join(data, 'jobs', 'expired', 'by-crawler'), { recursive: true });
+  const build = async (locale: typeof LOCALES[number]): Promise<Map<string, string>> => {
+    fs.rmSync(dist, { recursive: true, force: true });
     fs.mkdirSync(dist);
-    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
-    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
     fs.writeFileSync(path.join(dist, 'index.html'),
       '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
-    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([{
-      ...job, id: 'active-1', slug: 'contabile-esempio-berna', slugByLocale: undefined, previousSlugs: undefined, previousSlugsByLocale: undefined,
-      url: 'https://ats.example/job/2/', location: 'Bern', addressLocality: 'Bern', canton: 'BE', expiredAt: undefined, crawledAt: daysAgo(1),
-    }]));
-    fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([job]));
-    // Enough impressed paths for the demand gate to be active; only one is ours.
-    const pages = Object.fromEntries(Array.from({ length: 12_000 }, (_, n) => [`/altro/${n}/`, 1]));
-    fs.writeFileSync(path.join(data, 'evidence-index.json'), JSON.stringify({
-      windowDays: 90, gsc: { pages: { ...pages, [impressed]: 3 } },
-    }));
     writeAllKnownJobSlugs(rows, root);
     vi.resetModules();
-    vi.stubEnv('BUILD_LOCALE', 'it');
+    vi.stubEnv('BUILD_LOCALE', locale);
     const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
     const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
     await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    // The robots directive of every page of ours this language build wrote.
+    return new Map(Object.keys(rows).flatMap((slug) => {
+      const address = buildCanonicalJobDetailPath(locale, 'VS', slug);
+      const file = path.join(dist, address, 'index.html');
+      if (!fs.existsSync(file)) return [];
+      const robots = /<meta name="?robots"? content="([^"]+)"/u.exec(fs.readFileSync(file, 'utf8'));
+      return [[address, robots?.[1] ?? 'missing'] as const];
+    }));
+  };
+  try {
+    fs.mkdirSync(path.join(data, 'jobs', 'expired', 'by-crawler'), { recursive: true });
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([{
+      ...job, id: 'active-1', slug: 'contabile-esempio-berna', slugByLocale: undefined, previousSlugs: undefined, previousSlugsByLocale: undefined,
+      url: 'https://ats.example/job/2/', location: 'Bern', addressLocality: 'Bern', canton: 'BE', expiredAt: undefined, crawledAt: daysAgo(1),
+    }]));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([job, {
+      ...job, id: 'archive-2', slug: dormant, slugByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, dormant])),
+      previousSlugs: undefined, previousSlugsByLocale: undefined, url: 'https://ats.example/job/3/',
+      datePosted: daysAgo(90), crawledAt: daysAgo(46), expiredAt: daysAgo(45),
+    }]));
+    // Enough impressed paths for the demand gate to be active; only one is ours.
+    const pages = Object.fromEntries(Array.from({ length: 12_000 }, (_, n) => [`/altro/${n}/`, 1]));
+    fs.writeFileSync(path.join(data, 'evidence-index.json'), JSON.stringify({
+      windowDays: 90, gsc: { pages: { ...pages, [impressed]: 3 } },
+    }));
 
+    const robots = await build('it');
+    // The Italian build writes the expired sitemap for all four languages.
     const listed = fs.readdirSync(dist)
       .filter((file) => /^sitemap-jobs-expired.*\.xml$/u.test(file))
       .flatMap((file) => [...fs.readFileSync(path.join(dist, file), 'utf8').matchAll(/<loc>https:\/\/[^/]+([^<]+)<\/loc>/gu)].map((m) => m[1]));
@@ -75,7 +96,16 @@ it('lists a recently closed job once per language, at its current address', asyn
       impressed,
     ].sort());
     // Membership only: the page of a former slug is still written.
-    expect(fs.existsSync(path.join(dist, buildCanonicalJobDetailPath('it', 'VS', former), 'index.html'))).toBe(true);
+    expect(robots.has(buildCanonicalJobDetailPath('it', 'VS', former))).toBe(true);
+
+    // Each language writes its own pages: what the sitemap lists is indexable there.
+    for (const locale of ['en', 'de', 'fr'] as const) for (const [address, value] of await build(locale)) robots.set(address, value);
+    for (const address of listed) expect(robots.get(address), address).toMatch(/^index\b/u);
+    const noindex = [...robots].filter(([, value]) => value.includes('noindex')).map(([address]) => address);
+    for (const locale of LOCALES) for (const slug of [dormant, unknown]) {
+      expect(noindex).toContain(buildCanonicalJobDetailPath(locale, 'VS', slug));
+    }
+    expect(noindex.filter((address) => listed.includes(address))).toEqual([]);
   } finally {
     vi.unstubAllEnvs();
     fs.rmSync(root, { recursive: true, force: true });
