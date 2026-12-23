@@ -6,7 +6,8 @@ import { inspectLinkedInMember, persistLinkedInMemberAuthorization } from '../..
 
 const AUTH = 'https://www.linkedin.com/oauth/v2/authorization';
 const REDIRECT = 'http://localhost:8080/callback';
-const SCOPE = 'openid w_member_social';
+// LinkedIn rifiuta `openid` senza `profile` o `email` (openid_insufficient_scope_error).
+const SCOPE = 'openid profile w_member_social';
 const RENEWAL_WINDOW = 14 * 86_400_000;
 
 export function memberAuthorizationUrl(clientId, state) {
@@ -39,6 +40,9 @@ export async function getMemberAuthorizationCode(page, clientId, state, waitMs =
       return { status: pending ? 'navigation-failed' : 'owner-required' };
     }
   }
+  // With consent already granted LinkedIn redirects from script, after the document has loaded.
+  const deadline = Date.now() + waitMs;
+  while (!callback && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 100));
   if (callback?.kind === 'success') return { status: 'authorized', code: callback.code };
   if (callback) return { status: 'callback-rejected' };
   // A remaining prompt can be a consent page, login or a security challenge.

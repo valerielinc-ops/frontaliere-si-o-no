@@ -54,7 +54,7 @@ describe('LinkedIn reauthorization', () => {
   it('pins callback origin and requested scope', () => {
     const url = new URL(memberAuthorizationUrl('client', 'state'));
     expect(url.origin).toBe('https://www.linkedin.com');
-    expect(url.searchParams.get('scope')).toBe('openid w_member_social');
+    expect(url.searchParams.get('scope')).toBe('openid profile w_member_social');
     expect(url.searchParams.get('redirect_uri')).toBe('http://localhost:8080/callback');
   });
 
@@ -129,6 +129,29 @@ describe('LinkedIn reauthorization', () => {
     expect(legacyMemberFetch).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ['openid profile w_member_social', expiry],
+    ['openid profile', null],
+    ['openid profile w_member_social email', null],
+  ])('checks the member grant %s', async (scope, expected) => {
+    const fetchImpl = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({
+        client_id: env.LINKEDIN_MEMBER_CLIENT_ID, active: true, scope,
+        expires_at: Date.parse(expiry) / 1000,
+      })).mockResolvedValueOnce(Response.json({ sub: 'member-test' }));
+    expect(await inspectLinkedInMember('token-test', {
+      clientId: env.LINKEDIN_MEMBER_CLIENT_ID, clientSecret: env.LINKEDIN_MEMBER_CLIENT_SECRET,
+      memberUrn: env.LINKEDIN_MEMBER_URN, requireMember: true, fetchImpl,
+    })).toBe(expected);
+  });
+
+  it('waits for a callback that arrives after the document has loaded', async () => {
+    const page = fakePage('code');
+    const immediate = page.goto.getMockImplementation()!;
+    page.goto.mockImplementation(async (url: string) => { setTimeout(() => { void immediate(url); }, 20); });
+    expect((await getMemberAuthorizationCode(page, 'client', 'state', 500)).status).toBe('authorized');
+  });
+
   it.each([403, 200])('rejects unavailable or wrong userinfo identity (%s)', async (status) => {
     const fetchImpl = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(Response.json({
@@ -151,7 +174,7 @@ describe('LinkedIn reauthorization', () => {
     const fetchImpl = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(introspection('w_member_social', expiry))
       .mockResolvedValueOnce(Response.json({ access_token: 'token-renewed' }))
-      .mockResolvedValueOnce(introspection('openid w_member_social', nextExpiry))
+      .mockResolvedValueOnce(introspection('openid,profile,w_member_social', nextExpiry))
       .mockResolvedValueOnce(Response.json({ sub: 'member-test' }));
     const persist = vi.fn(async () => 'renewed');
 

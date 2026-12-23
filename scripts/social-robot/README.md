@@ -314,7 +314,8 @@ bash scripts/social-robot/launchd.sh uninstall
 assente o `off` lascia il flusso spento; `dry` verifica il token esistente e la
 finestra di rinnovo senza aprire il browser o scrivere Remote Config; `live`
 avvia il consenso nel profilo del proprietario quando il token scade entro 14
-giorni. Il nuovo grant deve contenere esattamente `openid w_member_social` e il
+giorni. Il nuovo grant deve contenere `openid profile w_member_social` (LinkedIn rifiuta
+`openid` da solo) e nessun altro scope, e il
 `sub` di `/v2/userinfo` deve corrispondere a `LINKEDIN_MEMBER_URN` prima che il
 token e la scadenza vengano salvati con ETag. Il rinnovo ha un tentativo al
 giorno.
