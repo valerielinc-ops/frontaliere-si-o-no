@@ -12,7 +12,10 @@
 # existing Workers Paid plan. Index sources are ~220 public files and pages of
 # this zone (article sitemaps and meta, 24 canton sitemaps, the glossary and
 # guides pages' <head>), fetched at most once per isolate every 6 hours; each is
-# one request to the zone's Workers, priced by the cost monitor.
+# one request to the zone's Workers, priced by the cost monitor. The ~3,900
+# calculators, border crossings, premium pages, FAQ and job hubs are NOT fetched
+# at runtime: scripts/agent-search-site-pages.mjs reads them once per deploy into
+# site-pages.js (~650 KB).
 
 name = "frontaliere-agent-search"
 main = "agent-search.js"

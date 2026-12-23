@@ -19,7 +19,10 @@
  *     slugs.json `cantons`), canton-articles.json and meta-canton-<locale>.json;
  *   - glossary and guides: sitemap-glossario.xml and sitemap-guides.xml list
  *     the pages and their language versions; title and meta description are
- *     read from each page's own <head>, the text visitors and crawlers get.
+ *     read from each page's own <head>, the text visitors and crawlers get;
+ *   - the pages that DO something (calculators, border crossings, comparators,
+ *     premiums, FAQ, job hubs): site-pages.js, read from the live site once per
+ *     deploy by scripts/agent-search-site-pages.mjs, so a build fetches none.
  *
  * The index is BM25 over title + excerpt, built in this isolate at most once
  * per INDEX_MAX_AGE_MS and shared through the Cache API, so a cold isolate
@@ -32,6 +35,8 @@
  * and gives clean per-script usage numbers for the cost monitor
  * (scripts/agent-search-usage-check.mjs).
  */
+
+import { SITE_PAGES } from './site-pages.js';
 
 export const SITE_ORIGIN = 'https://frontaliereticino.ch';
 export const SEARCH_PATH = '/.well-known/search';
@@ -69,6 +74,17 @@ export const PAGE_SOURCES = Object.freeze([
   Object.freeze({ key: 'glossary', label: 'glossary term', sitemap: `${SITE_ORIGIN}/sitemap-glossario.xml` }),
   Object.freeze({ key: 'guides', label: 'guide', sitemap: `${SITE_ORIGIN}/sitemap-guides.xml` }),
 ]);
+/**
+ * Kinds of page in site-pages.js. `boost`: on equal words the page that does
+ * the thing comes before the article that talks about it.
+ */
+export const SITE_PAGE_KINDS = Object.freeze({
+  tool: Object.freeze({ label: 'calculator or tool', boost: 1.35 }),
+  border: Object.freeze({ label: 'live border wait times', boost: 1.35 }),
+  premiums: Object.freeze({ label: 'health insurance premiums', boost: 1.2 }),
+  faq: Object.freeze({ label: 'answer', boost: 1 }),
+  jobs: Object.freeze({ label: 'job listings', boost: 1.35 }),
+});
 /** Page fetches run alone (no other download open), so they may use all six connections of an invocation. */
 export const PAGE_FETCH_CONCURRENCY = 6;
 export const PAGE_HEAD_MAX_BYTES = 64 * 1024;
@@ -90,7 +106,7 @@ export const SOURCE_TIMEOUT_MS = 15_000;
 export const MIN_INDEXED_ARTICLES = 1000;
 export const RATE_LIMIT_WINDOW_MS = 60_000;
 export const RATE_LIMIT_MAX = 60;
-export const INDEX_FORMAT_VERSION = 2;
+export const INDEX_FORMAT_VERSION = 3;
 /** Cache API key of the serialized index. Under the search path, so only this Worker ever sees it. */
 export const INDEX_CACHE_KEY = `${SITE_ORIGIN}${SEARCH_PATH}/__index-v${INDEX_FORMAT_VERSION}`;
 
@@ -283,6 +299,14 @@ export function createIndexBuilder() {
       articles.push([key, id, '', '', ...LOCALES.map((l) => (texts?.[l]?.title && urls?.[l]) || '')]);
       for (const [l, i] of present) addDoc(articleIdx, i, texts[l].title, texts[l].excerpt || '');
     },
+    /** Rows of site-pages.js: kind, then URL, title and description per language. */
+    addSitePages(rows) {
+      for (const [kind, urls, titles, excerpts] of rows) {
+        const byLocale = (values) => Object.fromEntries(LOCALES.map((l, i) => [l, values[i]]).filter(([, value]) => value));
+        const texts = Object.fromEntries(LOCALES.map((l, i) => [l, { title: titles[i], excerpt: excerpts[i] }]));
+        this.addPage(kind, lastPathSegment(urls.find(Boolean)) || 'home', byLocale(urls), texts);
+      }
+    },
     finish({ builtAt, minArticles = MIN_INDEXED_ARTICLES, partial = false }) {
       const indexed = new Set(docs.map((d) => d[0])).size;
       if (indexed < minArticles) {
@@ -346,12 +370,20 @@ const decodeHtml = (value) => String(value ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a
 const SITE_TITLE_SUFFIX_RX = /\s*[|·–—-]\s*Frontaliere Ticino\s*$/i;
 const sameUrl = (a, b) => String(a || '').replace(/\/+$/, '') === String(b || '').replace(/\/+$/, '');
 
+/**
+ * An attribute of a tag, quoted or not: the job pages are minified and write
+ * `<meta name=robots content="noindex">`. Null when the tag does not carry it.
+ */
+export function tagAttribute(tag, name) {
+  const match = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i').exec(tag);
+  return match ? decodeHtml(match[1] ?? match[2] ?? match[3]) : null;
+}
+
 function metaContent(head, attr, value) {
-  for (const tag of head.matchAll(/<meta\b[^>]*>/gi)) {
-    const name = new RegExp(`\\b${attr}\\s*=\\s*["']${value}["']`, 'i');
-    if (!name.test(tag[0])) continue;
-    const content = /\bcontent\s*=\s*"([^"]*)"|\bcontent\s*=\s*'([^']*)'/i.exec(tag[0]);
-    if (content) return decodeHtml(content[1] ?? content[2] ?? '').trim();
+  for (const [tag] of head.matchAll(/<meta\b[^>]*>/gi)) {
+    if (tagAttribute(tag, attr)?.toLowerCase() !== value) continue;
+    const content = tagAttribute(tag, 'content');
+    if (content !== null) return content.trim();
   }
   return '';
 }
@@ -365,10 +397,10 @@ export function parsePageHead(head, url) {
   const html = String(head || '');
   const robots = metaContent(html, 'name', 'robots');
   if (/\bnoindex\b/i.test(robots)) return null;
-  for (const link of html.matchAll(/<link\b[^>]*>/gi)) {
-    if (!/\brel\s*=\s*["']canonical["']/i.test(link[0])) continue;
-    const href = /\bhref\s*=\s*["']([^"']+)["']/i.exec(link[0])?.[1];
-    if (href && !sameUrl(decodeHtml(href), url)) return null;
+  for (const [link] of html.matchAll(/<link\b[^>]*>/gi)) {
+    if (tagAttribute(link, 'rel')?.toLowerCase() !== 'canonical') continue;
+    const href = tagAttribute(link, 'href');
+    if (href && !sameUrl(href, url)) return null;
   }
   const rawTitle = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1];
   const title = decodeHtml(rawTitle || '').replace(/\s+/g, ' ').trim().replace(SITE_TITLE_SUFFIX_RX, '');
@@ -505,8 +537,9 @@ export function searchIndex(index, query, { lang = '', limit = DEFAULT_LIMIT } =
   }
   const bestByArticle = new Map();
   for (const [docIdx, raw] of scores) {
-    const score = raw * (0.5 + 0.5 * (matched.get(docIdx) / terms.length));
     const articleIdx = index.docs[docIdx][0];
+    const boost = SITE_PAGE_KINDS[index.articles[articleIdx][0]]?.boost ?? 1;
+    const score = raw * boost * (0.5 + 0.5 * (matched.get(docIdx) / terms.length));
     const best = bestByArticle.get(articleIdx);
     if (!best || score > best.score) bestByArticle.set(articleIdx, { docIdx, score });
   }
@@ -529,7 +562,7 @@ const oneLine = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 
 /** What a result is, for the reader: the article's section, or the kind of page. */
 export function sectionLabel(section) {
-  const page = PAGE_SOURCES.find((def) => def.key === section);
+  const page = PAGE_SOURCES.find((def) => def.key === section) ?? SITE_PAGE_KINDS[section];
   if (page) return page.label;
   const def = SECTIONS.find((s) => s.key === section);
   if (def) return `article (${def.label})`;
@@ -541,7 +574,7 @@ export function renderMarkdown({ query, lang, results, builtAt }) {
   const lines = [
     `# Search results: ${oneLine(query)}`,
     '',
-    `Source: Frontaliere Ticino (${SITE_ORIGIN}), articles, canton news, glossary and guides for Swiss-Italian cross-border workers in Italian, English, German and French.` +
+    `Source: Frontaliere Ticino (${SITE_ORIGIN}), calculators, live border waits, health premiums, job listings, articles, canton news, glossary and guides for Swiss-Italian cross-border workers in Italian, English, German and French.` +
       `${lang ? ` Language filter: ${lang}.` : ''} ${results.length} result${results.length === 1 ? '' : 's'}` +
       `${builtAt ? `, index built ${new Date(builtAt).toISOString()}` : ''}.`,
   ];
@@ -577,17 +610,18 @@ export function renderJson({ query, lang, results, builtAt }) {
 
 export const USAGE_MARKDOWN = `# Frontaliere Ticino — search for agents
 
-Keyword or natural-language search over the site's articles for Swiss-Italian
-cross-border workers (taxes, pensions, health insurance, permits, work and
-life in Switzerland), the canton news, the glossary and the guides, in
-Italian, English, German and French.
+Keyword or natural-language search over the site for Swiss-Italian cross-border
+workers: calculators and comparators, live border waits, health insurance
+premiums, job listings by canton, sector and city, and the articles on taxes,
+pensions, permits, work and life in Switzerland, with the canton news, the
+glossary and the guides, in Italian, English, German and French.
 
 - \`GET ${SITE_ORIGIN}${SEARCH_PATH}?q={query}\`
 - \`QUERY ${SITE_ORIGIN}${SEARCH_PATH}\` with a \`text/plain\` body (the query) or a JSON body \`{"q": "..."}\`
 - Optional: \`lang=it|en|de|fr\` (filter), \`limit=1..${MAX_LIMIT}\` (default ${DEFAULT_LIMIT}), \`format=json\` (or \`Accept: application/json\`)
 
-Results are Markdown: title, URL, language, type (article, glossary term,
-guide), dates, relevance score, the page in the other languages and its
+Results are Markdown: title, URL, language, type (${Object.values(SITE_PAGE_KINDS).map((kind) => kind.label).join(', ')},
+article, glossary term, guide), dates, relevance score, the page in the other languages and its
 excerpt. Open the URL for the full text.
 Example: ${SITE_ORIGIN}${SEARCH_PATH}?q=permesso+G+imposta+alla+fonte
 `;
@@ -595,7 +629,7 @@ Example: ${SITE_ORIGIN}${SEARCH_PATH}?q=permesso+G+imposta+alla+fonte
 export const OPENSEARCH_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>Frontaliere Ticino</ShortName>
-  <Description>Articles, glossary and guides for Swiss-Italian cross-border workers (IT, EN, DE, FR)</Description>
+  <Description>Calculators, border waits, jobs, articles and guides for Swiss-Italian cross-border workers (IT, EN, DE, FR)</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Url type="text/markdown" template="${SITE_ORIGIN}${SEARCH_PATH}?q={searchTerms}"/>
   <Url type="application/json" template="${SITE_ORIGIN}${SEARCH_PATH}?q={searchTerms}&amp;format=json"/>
@@ -694,7 +728,7 @@ export function createSourceFetcher(fetchImpl, limit = MAX_OPEN_SOURCES) {
  *   3. the title/excerpt files: 4 blog, 4 swiss, 4 canton
  *   4. the glossary and guides sitemaps, then each listed page's <head>
  */
-export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now(), minArticles } = {}) {
+export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now(), minArticles, sitePages = SITE_PAGES } = {}) {
   const builder = createIndexBuilder();
   const sources = createSourceFetcher(fetchImpl);
 
@@ -755,6 +789,7 @@ export async function fetchSourcesAndBuild({ fetchImpl = fetch, now = Date.now()
     console.warn(`agent-search: glossary and guides left out of this build: ${error?.message || error}`);
   }
   for (const page of pages) builder.addPage(page.key, page.id, page.urls, page.texts);
+  builder.addSitePages(sitePages);
 
   return builder.finish({ builtAt: now, minArticles, partial });
 }
