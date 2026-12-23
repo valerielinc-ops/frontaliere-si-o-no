@@ -5453,9 +5453,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // For TI these are byte-identical to the previous inline strings.
  for (const block of tiHubBlocks.slice(leadingCount)) editorialBlocks.push(block);
  } else if (calculatorLocale) {
- // Submit the existing URL-state contract before the interactive controls hydrate.
- // Salary and household details are entered directly in the calculator.
- editorialBlocks.push(...calculatorMainBlocks(calculatorLocale));
  // Curated-scenario navigator — closes the orphan-graph for every
  // hand-curated calcola-stipendio landing page in seo-landing.ts
  // (stipendio-netto-40000-chf, confronto-permesso-g-vs-b-entro-20km,
@@ -5925,6 +5922,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  if (italianPath.replace(/\/+$/, '') === '/compara-servizi/cambio-franco-euro') {
   editorialBlocks.unshift(renderRevenueNoteHtml(locale as 'it' | 'en' | 'de' | 'fr'));
  }
+
+ // Calculator index, all four locales: the start of the calculation and the
+ // examples table head the <main>. Added here because en/de/fr are filled by
+ // the SECTION_EDITORIAL branch above and never reach the Italian one.
+ if (calculatorLocale) editorialBlocks.unshift(...calculatorMainBlocks(calculatorLocale));
 
  // Treat a block as raw HTML when it starts with a block-level tag OR when it
  // contains any HTML tag at all (e.g. paragraphs that begin with text but
