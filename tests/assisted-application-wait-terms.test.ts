@@ -333,15 +333,19 @@ describe('Terms 6.5.1: the price of paying once the application is sent', () => 
     expect(clause).not.toMatch(/5[.,]99|2[.,]99/);
   });
 
-  // A card saved at an earlier price is charged that price: the clause must not contradict it.
+  // A card saved at an earlier price is charged that price: neither clause may contradict it.
   it.each([
-    ['it', 'Se il prezzo cambia, per un ordine già aperto o una carta già registrata vale l’importo indicato nella pagina dell’ordine.'],
-    ['en', 'If the price changes, an order you have already opened or a card you have already saved keeps the amount shown on the order page.'],
-    ['de', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung oder eine bereits hinterlegte Karte der Betrag, der auf der Bestellseite steht.'],
-    ['fr', 'Si le prix change, une commande déjà ouverte ou une carte déjà enregistrée garde le montant indiqué sur la page de commande.'],
-  ])('%s: keeps the amount of an open order or a saved card', (locale, sentence) => {
+    ['it', '6.5.1', 'Se il prezzo cambia, per un ordine già aperto o una carta già registrata vale l’importo indicato nella pagina dell’ordine.'],
+    ['en', '6.5.1', 'If the price changes, an order you have already opened or a card you have already saved keeps the amount shown on the order page.'],
+    ['de', '6.5.1', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung oder eine bereits hinterlegte Karte der Betrag, der auf der Bestellseite steht.'],
+    ['fr', '6.5.1', 'Si le prix change, une commande déjà ouverte ou une carte déjà enregistrée garde le montant indiqué sur la page de commande.'],
+    ['it', '6.5.2', 'Se il prezzo cambia, per un ordine già aperto vale l’importo indicato nella pagina dell’ordine.'],
+    ['en', '6.5.2', 'If the price changes, an order you have already opened keeps the amount shown on the order page.'],
+    ['de', '6.5.2', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung der Betrag, der auf der Bestellseite steht.'],
+    ['fr', '6.5.2', 'Si le prix change, une commande déjà ouverte garde le montant indiqué sur la page de commande.'],
+  ])('%s %s: keeps the amount of an order already opened', (locale, number, sentence) => {
     const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');
-    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes('6.5.1')) || '';
+    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes(`<strong>${number}`)) || '';
     expect(clause).toContain(sentence);
   });
 });
