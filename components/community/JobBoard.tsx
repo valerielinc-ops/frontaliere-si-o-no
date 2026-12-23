@@ -7900,24 +7900,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  setAuthError(null);
  setAuthGateOpen(false);
  releaseSlot('job-auth-gate');
- Analytics.trackJobAuthGate('success', {
-  surface: 'inline',
-  method: 'google',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
- Analytics.trackJobAuthFunnel('auth_success', {
-  method: 'google',
-  emailDomain,
-  ...jobContext,
-  surface: 'inline',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
+ // auth_success is not emitted here: services/authService counts the Google
+ // sign-in, which this effect misses when App remounts the board on the uid.
  Analytics.trackSelectContent('job_board_open_detail', `${unlockedJob.company}_${unlockedJob.title}`);
 
  const nextSlug = deriveLocalizedJobSlug(unlockedJob, locale);
