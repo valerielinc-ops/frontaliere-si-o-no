@@ -170,7 +170,7 @@ jobs:
   # leave a new sitemap unregistered. Node built-ins only, no npm install.
   sitemaps:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: write

@@ -305,15 +305,24 @@ describe('the command', () => {
 
   it('on a slow site the last ones are sent unchecked, up to the time of the job', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
-    const slow = await run({ listed: [], readMs: 200_000 });
+    // The readings of robots.txt and of the indexes count too.
+    const slow = await run({ listed: [], readMs: 60_000 });
     expect(slow.error).toBeNull();
     expect(slow.writes).toHaveLength(7);
-    const slower = await run({ listed: [], readMs: 400_000 });
-    expect(slower.writes).toHaveLength(7);
-    const slowest = await run({ listed: [], readMs: 700_000 });
+    const slowest = await run({ listed: [], readMs: 300_000 });
     expect(slowest.error?.message).toContain('stopped');
     expect(slowest.writes).toEqual([]);
     expect(issue()).toContain('out-of-time');
+  });
+
+  it('out of time it removes nothing and says how many are left', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { error, writes } = await run({ listed: [...registeredAt(iso(0)), ...registeredAt(iso(45), ['sitemap-old.xml'])], readMs: 300_000 });
+    expect(error).toBeNull();
+    expect(writes).toEqual([]);
+    expect(warn.mock.calls.flat().join('\n')).toContain('out of time: 1 undeclared sitemap(s) left to the next run');
+    warn.mockRestore();
   });
 
   it('takes off the list a sitemap gone for a month; a failed removal opens the issue', async () => {

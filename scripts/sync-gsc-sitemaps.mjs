@@ -42,10 +42,11 @@ const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomp
 const RUN_FAILURES = new Set(['unreadable', 'unreachable', 'submit-failed', 'stopped', 'delete-failed']);
 const PROBE_INTERVAL_MS = 500;
 /**
- * The job has 15 minutes. After 6 of checks the rest is sent unchecked: held
- * back, the last ones in the plan would wait for ever behind a slow file. After
- * 11 the run stops sending and removing, and says how much is left; what was
- * sent is no longer due, so the next run gets further.
+ * Counted from the start of the run; the job has 20 minutes. After 6 of checks
+ * the rest is sent unchecked: held back, the last ones in the plan would wait
+ * for ever behind a slow file. After 11 the run stops sending and removing, and
+ * says how much is left; what was sent is no longer due, so the next run gets
+ * further. The last request and the final list can still take 3 minutes.
  */
 const PROBE_BUDGET_MS = 6 * 60_000;
 const RUN_BUDGET_MS = 11 * 60_000;
@@ -66,6 +67,7 @@ async function probe(loc) {
 }
 
 export async function main({ dryRun = process.argv.includes('--dry-run') } = {}) {
+  const started = Date.now();
   const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
   if (!credentialsPath) throw new Error('GOOGLE_APPLICATION_CREDENTIALS not set');
   const token = await getServiceAccountAccessToken(JSON.parse(readFileSync(credentialsPath, 'utf8')), WEBMASTERS_SCOPE);
@@ -78,7 +80,6 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   // error. It stays due, and the next run tries again.
   const plan = [];
   const due = planSubmissions(published, before);
-  const started = Date.now();
   let silences = 0;
   let siteDown = false;
   for (const [index, item] of due.entries()) {
@@ -115,8 +116,12 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   // be read: nothing may be called gone.
   const undeclared = [];
   if (failures.length === 0 && !siteDown) {
-    for (const entry of before.filter(({ path }) => !published.has(path))) {
-      if (Date.now() > started + RUN_BUDGET_MS) break;
+    const candidates = before.filter(({ path }) => !published.has(path));
+    for (const [index, entry] of candidates.entries()) {
+      if (Date.now() > started + RUN_BUDGET_MS) {
+        console.warn(`::warning::[gsc-sitemaps] out of time: ${candidates.length - index} undeclared sitemap(s) left to the next run`);
+        break;
+      }
       const item = classifyUndeclared(entry, (await probe(entry.path)).status);
       if (item.removable && !dryRun && !result.stopped) {
         try {
