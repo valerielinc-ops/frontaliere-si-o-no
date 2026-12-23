@@ -7,9 +7,12 @@ import {
   isUnnamedDiscoveryTenant,
   verifyDiscoveryTenant,
 } from '../scripts/lib/prospector/discovery-tenants.mjs';
-import { extractReflineListingCandidates } from '../scripts/lib/prospector/platform-extractors.mjs';
+import { extractReflineListingCandidates, specListingExtractorFor } from '../scripts/lib/prospector/platform-extractors.mjs';
 import { listingPathHints } from '../scripts/lib/prospector/platform-registry.mjs';
+import { createSpecUrlPolicy } from '../scripts/lib/prospector/public-fetch-policy.mjs';
+import { productionRuntimeOptionsFor } from '../scripts/lib/prospector/source-adapters.mjs';
 import { loadCursor, sweepSwissCareerPages } from '../scripts/lib/prospector/sources/commoncrawl-careers.mjs';
+import { collectSpecListingRows } from '../scripts/lib/prospector/spec-crawler.mjs';
 import { synthesizeSpec } from '../scripts/lib/prospector/synthesize.mjs';
 import { probeTenant } from '../scripts/lib/prospector/tenant-enum.mjs';
 import { traceWithApplicationTenant } from '../scripts/lib/prospector/trace-candidate.mjs';
@@ -114,6 +117,17 @@ describe('Refline tenants in the Common Crawl sweep', () => {
     expect((await sweep()).tenantArchive).toMatchObject({ outcome: 'complete', tenants: 2 });
   });
 
+  it('announces a truncated list once instead of rereading it on every run', async () => {
+    const warn = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      archive = () => new Response(Array.from({ length: 15000 }, () => (
+        '{"url":"https://apply.refline.ch/123456/search.html"}')).join('\n'));
+      expect((await sweep()).tenantArchive).toEqual({ outcome: 'partial', errorCode: 'result_limit_reached', tenants: 1 });
+      expect(warn.mock.calls.flat().join('\n')).toMatch(/::warning::.*troncato a 15000 righe, 1 tenant/);
+      expect((await sweep()).tenantArchive).toBeNull();
+    } finally { warn.mockRestore(); }
+  });
+
   it('leaves the budget alone when the vendor is not confirmed or a single page is asked', async () => {
     expect((await sweep({ platforms: {} })).tenantArchive).toBeNull();
     expect((await sweep({ pages: 1 })).tenantArchive).toBeNull();
@@ -143,6 +157,9 @@ describe('TRACE on an unnamed discovery tenant', () => {
     expect(isUnnamedDiscoveryTenant({ ...candidate, name: 'Acme' })).toBe(false);
     expect(isUnnamedDiscoveryTenant({ ...candidate, sources: ['seco'] })).toBe(false);
     expect(isUnnamedDiscoveryTenant({ ...candidate, status: 'traced' })).toBe(false);
+    expect(isUnnamedDiscoveryTenant({
+      ...candidate, platform: 'personio.com', tenantHost: 'acme.jobs.personio.com', sources: ['tenant:personio.com'],
+    })).toBe(false);
   });
 
   it('names the employer from the live listing without resolving a domain', async () => {
@@ -172,6 +189,12 @@ describe('TRACE on an unnamed discovery tenant', () => {
   ])('does not trace %s', async (_label, probe, verdict, reason) => {
     expect(await verifyDiscoveryTenant(candidate, registry, coverage, probe as any)).toMatchObject({ verdict, reason });
   });
+
+  it.each(['Refline', 'Refline AG', 'REFLINE AG | Stellen', 'Powered by Refline', 'apply.refline.ch', 'Apply'])(
+    'never takes the vendor for the employer: %s', async (title) => {
+      expect(await verifyDiscoveryTenant(candidate, registry, coverage, probeWith(listing('123456', title)) as any))
+        .toMatchObject({ verdict: 'dead', reason: 'tenant ATS senza nome del datore' });
+    });
 
   it('stops at an employer we already crawl', async () => {
     const covered = { ...coverage, names: new Set(['gemeinde musterwil']) };
@@ -208,6 +231,37 @@ describe('Refline listings in the synthesis', () => {
       mode: 'known-template', seedUrls: [page], detailEnrichment: true,
       detailTemplate: ['/*/*/pub/*/index.html', '/*/*/pub/*'],
     });
+  });
+
+  it.each([
+    ['jsonld', '/123456/0154/pub/5/index.html', '/123456/0154/pub/*/index.html', ['1', '2', '5']],
+    ['template', '/123456/jobmail.html', '/123456/*/pub/*/index.html', ['1', '2']],
+  ])('leaves an older %s spec on the generic cascade', async (mode, seedPath, detailTemplate, revisions) => {
+    const seed = `https://apply.refline.ch${seedPath}`;
+    const vacancy = (revision: string) => `https://apply.refline.ch/123456/0154/pub/${revision}/index.html`;
+    const jsonLd = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'JobPosting', title: 'Reinigungsfachperson', url: seed,
+      hiringOrganization: { '@type': 'Organization', name: 'Gemeinde Musterwil' },
+    });
+    const html = `<html><head><title>Reinigungsfachperson</title></head><body>
+      ${mode === 'jsonld' ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
+      <a href="${vacancy('1')}">Reinigungsfachperson Schulhaus</a>
+      <a href="${vacancy('2')}">Reinigungsfachperson Hallenbad</a></body></html>`;
+    const spec = {
+      companyKey: 'older-refline', companyName: 'Gemeinde Musterwil', companyHost: 'apply.refline.ch',
+      platform: 'refline.ch', mode, seedUrls: [seed], detailTemplate,
+    } as any;
+    expect(specListingExtractorFor(spec)).toBeNull();
+    expect(productionRuntimeOptionsFor(spec)).toBeNull();
+    expect(specListingExtractorFor({ ...spec, mode: 'known-template' })).toBe(extractReflineListingCandidates);
+    const lookupImpl = async () => [{ address: '93.184.216.34', family: 4 }];
+    const policy = createSpecUrlPolicy(spec, { lookupImpl } as any);
+    try {
+      const rows = await collectSpecListingRows(spec, {
+        lookupImpl, sleepImpl: async () => {}, disableWafProxy: true, fetchImpl: async () => new Response(html),
+      } as any, policy);
+      expect(rows.map((item: any) => item.url).sort()).toEqual(revisions.map(vacancy));
+    } finally { await policy.dispatcher.close(); }
   });
 
   it('probes the listing documents instead of the ids of other tenants', () => {

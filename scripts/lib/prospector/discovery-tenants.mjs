@@ -12,7 +12,8 @@ import { listingPathHints } from './platform-registry.mjs';
 import { normalizeHost, registrableDomain, tenantLabel } from './registrable.mjs';
 import { probeTenant } from './tenant-enum.mjs';
 
-const SHARED_REFLINE_HOST = 'apply.refline.ch';
+const REFLINE_DOMAIN = 'refline.ch';
+const SHARED_REFLINE_HOST = `apply.${REFLINE_DOMAIN}`;
 
 /** `host`, or `host/<id>` on the shared host whose tenant sits in the path. */
 function tenantCoordinate(raw) {
@@ -47,17 +48,28 @@ export function claimedTenantCoordinates(candidates, registry) {
       ...(candidate.careersUrls || []), ...(candidate.applyTenantPaths || []),
     ]) claim(raw, candidate.key);
   }
-  for (const segment of Object.keys(registry?.platforms?.['refline.ch']?.pathHits || {})) {
+  for (const segment of Object.keys(registry?.platforms?.[REFLINE_DOMAIN]?.pathHits || {})) {
     claim(`${SHARED_REFLINE_HOST}${segment}`, '');
   }
   return claims;
 }
 
-/** A tenant filed by DISCOVER that nobody has named yet. */
+/** A Refline tenant filed by DISCOVER that nobody has named yet. */
 export function isUnnamedDiscoveryTenant(candidate) {
-  return candidate?.status === 'new' && Boolean(candidate.tenantHost)
+  return candidate?.status === 'new' && candidate.platform === REFLINE_DOMAIN
+    && String(candidate.tenantHost || '').startsWith(`${SHARED_REFLINE_HOST}/`)
     && !candidate.name && !candidate.domain
-    && Boolean(candidate.sources?.includes(`tenant:${candidate.platform}`));
+    && Boolean(candidate.sources?.includes(`tenant:${REFLINE_DOMAIN}`));
+}
+
+/**
+ * The page names the vendor, or falls back to the label of the vendor's host:
+ * `Refline AG`, `Powered by Refline`, `apply`. None of them is the employer.
+ */
+function isVendorName(name, host) {
+  const words = name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return words.includes(registrableDomain(host).split('.')[0])
+    || words.join(' ') === tenantLabel(host);
 }
 
 /**
@@ -94,8 +106,7 @@ export async function verifyDiscoveryTenant(candidate, registry, coverage, probe
     return result('dead', { reason: 'tenant ATS rediretto altrove' });
   }
   const name = String(report.company || '').trim();
-  // On a shared host the fallback label names the vendor's own host.
-  if (!name || (path && name.toLowerCase() === tenantLabel(host))) {
+  if (!name || isVendorName(name, host)) {
     return result('dead', { reason: 'tenant ATS senza nome del datore' });
   }
   if (isCovered(coverage, { name, sourceHost: path ? '' : host }).covered) {

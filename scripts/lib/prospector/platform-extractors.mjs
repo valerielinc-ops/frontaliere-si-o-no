@@ -149,8 +149,11 @@ export const PLATFORM_FAMILY_ADAPTERS = Object.freeze({
     listingExtractor: extractAltamirawebListingCandidates,
   }),
   // Some tenants link `/pub/<revision>` without the trailing document.
+  // Older Refline specs start from a vacancy or a job-mail page and live on the
+  // generic cascade, which a family extractor would switch off.
   [REFLINE_DOMAIN]: Object.freeze({
     version: 'refline-family-v1',
+    specModes: Object.freeze(['known-template']),
     detailTemplate: Object.freeze(['/*/*/pub/*/index.html', '/*/*/pub/*']),
     listingExtractor: extractReflineListingCandidates,
   }),
@@ -164,6 +167,19 @@ export function platformFamilyAdapterFor(platform) {
 /** @param {unknown} platform @returns {((html: string, effectiveUrl: string) => any[])|null} */
 export function platformListingExtractorFor(platform) {
   return platformFamilyAdapterFor(platform)?.listingExtractor || null;
+}
+
+/**
+ * The extractor an existing spec runs with. `specModes` keeps an adapter away
+ * from the specs written before it existed.
+ *
+ * @param {{ platform?: string, mode?: string } | null | undefined} spec
+ * @returns {((html: string, effectiveUrl: string) => any)|null}
+ */
+export function specListingExtractorFor(spec) {
+  const adapter = platformFamilyAdapterFor(spec?.platform);
+  if (!adapter || (adapter.specModes && !adapter.specModes.includes(spec?.mode))) return null;
+  return adapter.listingExtractor;
 }
 
 /** @param {unknown} platform @returns {string|null} */

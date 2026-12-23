@@ -546,6 +546,15 @@ export async function sweepSwissCareerPages(opts = {}) {
   }
 
   const archiveFailed = Boolean(archive) && archive.outcome !== 'complete';
+  // The same query would be cut at the same row on every run, so a truncated
+  // list is final for its collection. Any other failure is worth another try.
+  const archiveTruncated = archive?.errorCode === 'result_limit_reached';
+  const archiveRead = archive?.outcome === 'complete' || archiveTruncated;
+  if (archiveFailed) {
+    console.error(`::warning::Tenant di ${PATH_TENANT_ARCHIVE.host} in ${collection}: ${archiveTruncated
+      ? `elenco troncato a ${PATH_TENANT_ROW_LIMIT} righe, ${archive.employers.length} tenant letti; gli altri mancano e la raccolta non verrà riletta`
+      : `${archive.outcome} (${archive.errorCode}), ${archive.employers.length} tenant letti; nuovo tentativo al prossimo giro`}.`);
+  }
   const sweepOutcome = failedPages.length === 0
     ? (archiveFailed ? 'partial' : 'complete')
     : pagesRead.length > 0 || archive?.outcome === 'complete' || failedPages.some((failure) => failure.outcome === 'partial')
@@ -566,7 +575,7 @@ export async function sweepSwissCareerPages(opts = {}) {
     // tail, so a persistently malformed page cannot pin the front of the queue.
     cursor.pendingPages = [...pendingPages];
     cursor.nextPage = plan.nextPage;
-    if (archive?.outcome === 'complete') cursor.tenantArchive = collection;
+    if (archiveRead) cursor.tenantArchive = collection;
     try { saveCursor(cursor, cursorFile); } catch {
       console.error('::warning::Common Crawl cursor non aggiornato; le pagine lette verranno ripetute al prossimo run.');
     }
