@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { DIALECT_ENTRIES, type DialectCategory, type DialectEntry, getDialectPhraseOfDay } from '@/services/dialectService';
 import { SLUG_TABLES } from '@/services/routeSlugs.data';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 
@@ -323,7 +324,7 @@ const TicineseDialect: React.FC = () => {
  <div className="bg-warning rounded-2xl p-4 sm:p-6 text-on-accent">
  <div className="flex items-center gap-3 mb-2">
  <Languages size={28} />
- <h1 className="text-2xl font-bold font-display">{tt('dialect.title', 'Dialetto Ticinese')}</h1>
+ <ToolTitle className="text-2xl font-bold font-display">{tt('dialect.title', 'Dialetto Ticinese')}</ToolTitle>
  </div>
  <p className="text-on-accent text-sm">{tt('dialect.subtitle', 'Scopri il dialetto del territorio di frontiera')}</p>
  </div>

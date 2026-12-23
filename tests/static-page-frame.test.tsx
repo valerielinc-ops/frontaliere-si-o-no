@@ -1,0 +1,341 @@
+/**
+ * What the served HTML shows must still be there after the SPA takes over.
+ *
+ * Measured on production, 2026-12-23, phone viewport, HTML → 6 s later:
+ *   /articoli-frontaliere/              68 article links → 7, H1 «Guida Frontaliere»
+ *   /guida-frontaliere/mappa-confine/   44 links → 7, five FAQ → none, another H1
+ *   /tasse-e-pensione/festivita-ticino/ 1960 words → 321, two H1
+ *   active job detail                   no H1 while the session check was pending
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { act, Suspense, type ReactNode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageView,
+  TitledSection, ToolSuspense, ToolTitle,
+} from '@/components/shared/StaticPageFrame';
+import {
+  captureStaticPageFrame, keepReadingPosition, releaseStaticMainFromRoot, resetStaticPageFrame,
+  staticPageFrameFor, staticPageFrameKind, type StaticPageFrame,
+} from '@/services/staticPageFrame';
+import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
+import { buildPath, parsePath } from '@/services/router';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const SITE_NAV = '<nav class="s-eazYqN"><a href="/">Simulatore Fiscale</a> | <a href="/faq/">FAQ</a></nav>';
+const VARIANTS = '<nav class="seo-locale-variants"><a href="/en/x/">English</a></nav>';
+const RESERVED = '<div style="height:38rem"></div>';
+const FAQ = '<section><h2>Domande frequenti</h2><dl><dt>Chi paga?</dt><dd>Il lavoratore. <a href="/fonte/">Fonte</a></dd><dt>Quando?</dt><dd>A giugno.</dd></dl></section>';
+
+const toolPage = `<div id="root"><main id="main-content"><div class="s-wWmcGm">${RESERVED}<article><h1 class="s-lHdmvf">Scadenze fiscali 2026</h1><p class="s-zvDmuv">Date utili in una riga.</p><div class="s-body"><h2>Calendario</h2><p>Testo con <a href="/guida/">un link</a>.</p>${FAQ}</div></article>${RESERVED}${SITE_NAV}</div>${VARIANTS}</main></div>`;
+const hubPage = `<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content"><div class="s-wWmcGm"><article><h1 class="s-lHdmvf">Articoli Frontaliere 2026</h1><p class="s-zvDmuv">Guide pratiche.</p>${FAQ}</article><h2 class="s-sXAwQz">Articoli</h2><div class="ssg-article-grid"><a href="/articoli-frontaliere/a/">A</a><a href="/articoli-frontaliere/b/">B</a></div>${SITE_NAV}</div></main></div>`;
+const dossierPage = `<div id="root"><main id="main-content"><div class="guide-dossier-page guide-dossier-static"><header class="guide-dossier-hero"><h1>Mappa dei comuni di confine</h1><img src="/x.webp" alt="" width="10" height="10"></header><nav class="guide-dossier-index"><a href="#faq">FAQ</a></nav><script>window.x=1</script><article class="guide-dossier-copy"><p>Testo.</p>${FAQ}</article>${SITE_NAV}</div>${VARIANTS}</main></div>`;
+const landingPage = `<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content"><div class="s-mgGJ2k"><nav aria-label="breadcrumb"><a href="/">Home</a></nav><header><p>Simulatore</p><h1>Cambio residenza</h1><p>Conviene?</p></header><div class="tiles">12 mesi</div>${FAQ}</div></main></div>`;
+const jobPage = '<div id="root"><div class="ft-hdr-reserve"></div><main class="seo-static-content static-job-page"><section class="hero"><h1>Custode</h1></section><a class="mab-cta" href="https://example.org/apply">Vai alla candidatura</a><section data-job-description-full><p>Compiti e requisiti.</p></section><ul><li><a href="/cerca-lavoro-ticino/altro/">Altro</a></li><li class="ft-infeed-ad"><ins class="adsbygoogle"></ins></li></ul></main></div>';
+
+const tool = { activeTab: 'fisco', fiscoSubTab: 'calendar' } as const;
+const hub = { activeTab: 'blog' } as const;
+const job = { activeTab: 'job-board', jobSlug: 'custode' } as const;
+
+const rootElement = () => document.getElementById('root') as HTMLElement;
+const h1s = () => Array.from(document.querySelectorAll('h1'), (node) => node.textContent);
+const links = (selector = 'a[href]') => document.querySelectorAll(`#root ${selector}`).length;
+const faqs = () => document.querySelectorAll('#root dt').length;
+
+let mounted: Root | null = null;
+const seedJob = (value: unknown) => {
+  (window as unknown as { __JOB_SEED__?: unknown }).__JOB_SEED__ = value;
+};
+
+/** The takeover as App.tsx composes it, with a view that resolves on demand. */
+function takeOver(frame: StaticPageFrame | null, view: ReactNode) {
+  let ready = false;
+  let release: () => void = () => {};
+  const chunk = new Promise<void>((done) => { release = () => { ready = true; done(); }; });
+  const LazyView = () => {
+    if (!ready) throw chunk;
+    return <>{view}</>;
+  };
+  mounted = createRoot(rootElement());
+  act(() => mounted!.render(
+    <StaticPageFrameProvider value={frame}>
+      <StaticPageHeading />
+      <Suspense fallback={<StaticPagePending fallback={<p data-skeleton>…</p>} />}>
+        <LazyView />
+        <StaticPageBody />
+      </Suspense>
+    </StaticPageFrameProvider>,
+  ));
+  return () => act(async () => { release(); await chunk; });
+}
+
+beforeEach(() => resetStaticPageFrame());
+afterEach(() => {
+  act(() => mounted?.unmount());
+  mounted = null;
+  seedJob(undefined);
+  document.body.innerHTML = '';
+});
+
+describe('static page frame — tool pages', () => {
+  it('keeps the served H1, FAQ and links while the tool loads and after it', async () => {
+    document.body.innerHTML = toolPage;
+    const servedH1 = document.querySelector('h1');
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/');
+
+    const ready = takeOver(frame, (
+      <TitledSection title={<h1>Fisco e Tasse</h1>}>
+        <ToolSuspense fallback={<p data-skeleton>…</p>}>
+          <ToolTitle className="t">Il calendario</ToolTitle>
+        </ToolSuspense>
+      </TitledSection>
+    ));
+    expect(h1s()).toEqual(['Scadenze fiscali 2026']);
+    expect(faqs()).toBe(2);
+    expect(document.querySelector('[data-skeleton]')).toBeNull();
+
+    await ready();
+    expect(h1s()).toEqual(['Scadenze fiscali 2026']);
+    expect(document.querySelector('h1')).toBe(servedH1);
+    expect(document.querySelector('h2.t')?.textContent).toBe('Il calendario');
+    expect(faqs()).toBe(2);
+    expect(links()).toBe(3); // in-text link, FAQ source, locale variant
+    expect(document.querySelectorAll('.s-body')).toHaveLength(1);
+    // Heading, then the tool, then the copy.
+    const order = Array.from(document.querySelectorAll('h1, h2.t, .s-body'), (node) => node.className);
+    expect(order).toEqual(['s-lHdmvf', 't', 's-body']);
+  });
+
+  it('drops the space reserved for the tool and the page-wide link dump', () => {
+    document.body.innerHTML = toolPage;
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/');
+    takeOver(frame, null);
+    expect(document.querySelector('.s-eazYqN')).toBeNull();
+    expect(document.querySelector('[style*="38rem"]')).toBeNull();
+  });
+
+  it('keeps the whole guide cover on top and its copy below', async () => {
+    document.body.innerHTML = dossierPage;
+    const frame = captureStaticPageFrame(
+      rootElement(), { activeTab: 'guida', guidaSubTab: 'border-map' }, '/guida-frontaliere/mappa-confine/',
+    );
+    await takeOver(frame, <TitledSection title={<h1>Scegli il valico</h1>}><p>mappa</p></TitledSection>)();
+    expect(h1s()).toEqual(['Mappa dei comuni di confine']);
+    expect(faqs()).toBe(2);
+    expect(document.querySelector('[data-static-page="heading"] .guide-dossier-index')).not.toBeNull();
+    expect(document.querySelector('[data-static-page="body"] .guide-dossier-copy')).not.toBeNull();
+  });
+
+  it('keeps breadcrumb and header of a landing on top, its data and FAQ below', async () => {
+    document.body.innerHTML = landingPage;
+    const frame = captureStaticPageFrame(
+      rootElement(), { activeTab: 'calculator', calcolatoreSubTab: 'residency' }, '/calcola-stipendio/simula-cambio-residenza/',
+    );
+    await takeOver(frame, <p data-tool>tool</p>)();
+    expect(h1s()).toEqual(['Cambio residenza']);
+    const order = Array.from(document.querySelectorAll('[aria-label], h1, [data-tool], .tiles, dl'), (node) => node.tagName);
+    expect(order).toEqual(['NAV', 'H1', 'P', 'DIV', 'DL']);
+  });
+
+  it('survives a second loading state of the same page', async () => {
+    document.body.innerHTML = toolPage;
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/')!;
+    let pending: Promise<void> | null = null;
+    const View = () => {
+      if (pending) throw pending;
+      return <p>tool</p>;
+    };
+    const tree = () => (
+      <StaticPageFrameProvider value={frame}>
+        <StaticPageHeading />
+        <Suspense fallback={<StaticPagePending fallback={null} />}><View /><StaticPageBody /></Suspense>
+      </StaticPageFrameProvider>
+    );
+    mounted = createRoot(rootElement());
+    act(() => mounted!.render(tree()));
+    let done: () => void = () => {};
+    pending = new Promise((ok) => { done = ok; });
+    act(() => mounted!.render(tree()));
+    expect(document.querySelector('[data-static-page="pending-body"] dt')).not.toBeNull();
+    await act(async () => { const chunk = pending; pending = null; done(); await chunk; });
+    expect(document.querySelector('[data-static-page="body"] dt')).not.toBeNull();
+    expect(faqs()).toBe(2);
+  });
+
+  it('leaves the views as they were on a page without a frame', async () => {
+    document.body.innerHTML = '<div id="root"></div>';
+    await takeOver(null, (
+      <TitledSection title={<h1>Fisco e Tasse</h1>}><ToolTitle>Il calendario</ToolTitle></TitledSection>
+    ))();
+    expect(h1s()).toEqual(['Fisco e Tasse']);
+    act(() => mounted!.render(<ToolTitle>Confronto banche</ToolTitle>));
+    expect(h1s()).toEqual(['Confronto banche']);
+  });
+
+  it('keeps the line being read when the tool appears above it', () => {
+    document.body.innerHTML = '<div id="h"></div><div id="b"></div>';
+    const heading = document.getElementById('h')!;
+    const body = document.getElementById('b')!;
+    const rect = (top: number, bottom: number) => () => ({ top, bottom }) as DOMRect;
+    const scrolled: number[] = [];
+    window.scrollBy = ((options: ScrollToOptions) => { scrolled.push(options.top ?? 0); }) as typeof window.scrollBy;
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 900 });
+    heading.getBoundingClientRect = rect(-900, -700);
+    body.getBoundingClientRect = rect(-100, 2000);
+    expect(keepReadingPosition(body, heading)).toBe(600);
+    // Still at the top of the page: the tool is what the reader came for.
+    heading.getBoundingClientRect = rect(0, 200);
+    expect(keepReadingPosition(body, heading)).toBe(0);
+    expect(scrolled).toEqual([600]);
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+  });
+});
+
+describe('static page frame — article hubs', () => {
+  it('shows the served cards until the live list replaces them, never a skeleton', async () => {
+    document.body.innerHTML = hubPage;
+    const frame = captureStaticPageFrame(rootElement(), hub, '/articoli-frontaliere/');
+    const ready = takeOver(frame, <StaticPageView fallback={<p data-skeleton>…</p>} />);
+    expect(links('a[href^="/articoli-frontaliere/"]')).toBe(2);
+    await ready();
+    expect(h1s()).toEqual(['Articoli Frontaliere 2026']);
+    expect(links('a[href^="/articoli-frontaliere/"]')).toBe(2);
+    expect(document.querySelector('[data-skeleton]')).toBeNull();
+    expect(faqs()).toBe(2);
+
+    act(() => mounted!.render(
+      <StaticPageFrameProvider value={frame}>
+        <StaticPageHeading />
+        <div>{['a', 'b'].map((id) => <a key={id} href={`/articoli-frontaliere/${id}/`}>{id}</a>)}</div>
+        <StaticPageBody />
+      </StaticPageFrameProvider>,
+    ));
+    expect(document.querySelector('.ssg-article-grid')).toBeNull();
+    expect(links('a[href^="/articoli-frontaliere/"]')).toBe(2);
+    expect(faqs()).toBe(2);
+  });
+
+  it('lists as many articles as the served hub', () => {
+    const source = readFileSync(resolve(__dirname, '../components/community/BlogArticles.tsx'), 'utf8');
+    expect(source).toMatch(/const ARTICLES_PER_PAGE = ARTICLE_HUB_CARD_LIMIT;/);
+    expect(source).not.toContain('gridRevealCount');
+    expect(ARTICLE_HUB_CARD_LIMIT).toBeGreaterThanOrEqual(16);
+  });
+});
+
+describe('static page frame — active job detail', () => {
+  const waiting = (frame: StaticPageFrame | null) => {
+    mounted = createRoot(rootElement());
+    act(() => mounted!.render(
+      <StaticPageFrameProvider value={frame}>
+        <StaticPageView fallback={<p data-skeleton>…</p>} />
+      </StaticPageFrameProvider>,
+    ));
+  };
+
+  it('keeps H1, text and related offers while the session is being checked', () => {
+    seedJob({ slug: 'custode' });
+    document.body.innerHTML = jobPage;
+    waiting(captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/'));
+    expect(h1s()).toEqual(['Custode']);
+    expect(document.querySelector('[data-job-description-full]')?.textContent).toContain('Compiti e requisiti.');
+    expect(links('a[href="/cerca-lavoro-ticino/altro/"]')).toBe(1);
+    expect(document.querySelector('[data-skeleton]')).toBeNull();
+    // The unit of the static page is gone at the takeover, as it has always been.
+    expect(document.querySelector('ins.adsbygoogle')).toBeNull();
+  });
+
+  it('holds the direct link to the employer until the view decides what it does', () => {
+    seedJob({ slug: 'custode' });
+    document.body.innerHTML = jobPage;
+    waiting(captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/'));
+    const link = document.querySelector<HTMLAnchorElement>('a.mab-cta')!;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    act(() => { link.dispatchEvent(click); });
+    expect(click.defaultPrevented).toBe(true);
+    expect(link.getAttribute('aria-busy')).toBe('true');
+  });
+
+  it('keeps the skeleton on a page that seeds no active offer (expired, removed)', () => {
+    document.body.innerHTML = jobPage;
+    const frame = captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/');
+    expect(frame).toBeNull();
+    waiting(frame);
+    expect(document.querySelector('[data-skeleton]')).not.toBeNull();
+  });
+});
+
+describe('static page frame — ownership', () => {
+  it('belongs to the page it was served with', () => {
+    document.body.innerHTML = toolPage;
+    captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali');
+    expect(staticPageFrameFor('/tasse-e-pensione/scadenze-fiscali/')).not.toBeNull();
+    expect(staticPageFrameFor('/tasse-e-pensione/')).toBeNull();
+  });
+
+  it('follows the router when a section index takes the URL of its default tool', () => {
+    document.body.innerHTML = toolPage;
+    const { route, locale } = parsePath('/compara-servizi/');
+    captureStaticPageFrame(rootElement(), route, '/compara-servizi/', buildPath(route, locale));
+    expect(buildPath(route, locale)).not.toBe('/compara-servizi/');
+    expect(staticPageFrameFor('/compara-servizi/')).not.toBeNull();
+    expect(staticPageFrameFor(buildPath(route, locale))).not.toBeNull();
+  });
+
+  it.each([
+    ['/tasse-e-pensione/scadenze-fiscali/', 'tool'],
+    ['/tasse-e-pensione/festivita-ticino/', 'tool'],
+    ['/guida-frontaliere/', 'tool'],
+    ['/guida-frontaliere/mappa-confine/', 'tool'],
+    ['/vivere-in-ticino/comuni-di-frontiera/', 'tool'],
+    ['/calcola-stipendio/simula-cambio-residenza/', 'tool'],
+    ['/compara-servizi/cambio-franco-euro/', 'tool'],
+    ['/statistiche/disoccupazione-svizzera/', 'tool'],
+    ['/calcolo-tredicesima-frontaliere/', 'tool'],
+    ['/buongiorno-frontaliere/', 'tool'],
+    ['/glossario-frontaliere/', 'tool'],
+    ['/articoli-frontaliere/', 'article-hub'],
+    ['/articoli-svizzera/', 'article-hub'],
+    // No frame: own handoff, own copy in React, or nothing served to keep.
+    ['/', null],
+    ['/calcola-stipendio/', null],
+    ['/privacy/', null],
+    ['/chi-siamo/', null],
+    ['/cerca-lavoro-ticino/', null],
+    ['/guida-tassazione-frontalieri-2026/', null],
+  ])('%s → %s', (path, kind) => {
+    const parsed = parsePath(path);
+    expect(parsed.notFoundPath).toBeUndefined();
+    expect(staticPageFrameKind(parsed.route)).toBe(kind);
+  });
+
+  it('moves the copy of an overlay page out of #root before React clears it', () => {
+    document.body.innerHTML = `${toolPage}<div id="footer-root"></div>`;
+    const main = releaseStaticMainFromRoot(rootElement());
+    mounted = createRoot(rootElement());
+    act(() => mounted!.render(<header>menu</header>));
+    expect(h1s()).toEqual(['Scadenze fiscali 2026']);
+    expect(main?.matches('main.seo-static-content')).toBe(true);
+    expect(rootElement().nextElementSibling).toBe(main);
+    expect(main?.nextElementSibling?.id).toBe('footer-root');
+  });
+
+  it('gives the tools a title that yields to the H1 of the page', () => {
+    // A raw <h1> in one of these views is a second H1 on its own page.
+    const views = [
+      'calculator/PayslipSimulator', 'calculator/TfrCalculator', 'calculator/WhatIfSimulator',
+      'comparators/BankComparison', 'comparators/CurrencyExchange', 'comparators/HealthInsurance',
+      'comparators/JobComparator', 'comparators/MortgageComparison', 'community/CommunityForum',
+      'fisco/NewFrontierTaxSimHub', 'fisco/PensionPlanner', 'fisco/Pillar3Simulator', 'fisco/TaxCalendar',
+      'fisco/WithholdingRatesHub', 'guide/ContractsGuide', 'pages/FuelPriceStats', 'pages/Glossary', 'pages/Sindacati',
+      'pages/SiteMapPage', 'vita/MorningDashboard', 'vita/TicineseDialect', 'vita/TicinoCompanies',
+    ];
+    const raw = views.filter((view) => /<h1\s+className/.test(
+      readFileSync(resolve(__dirname, `../components/${view}.tsx`), 'utf8'),
+    ));
+    expect(raw).toEqual([]);
+  });
+});

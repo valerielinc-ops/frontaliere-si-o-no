@@ -15,6 +15,7 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 import { buildReferenceNetScenario } from '@/services/referenceNetScenario';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 const EXAMPLE = buildReferenceNetScenario();
 const hundreds = (value: number) => Math.round(value / 100) * 100;
@@ -423,7 +424,7 @@ export default function NewFrontierTaxSimHub() {
  <span className="inline-block rounded-full bg-success-subtle text-success text-xs font-bold px-3 py-1 uppercase tracking-wide">
  {c.badge}
  </span>
- <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-heading leading-tight">{c.title}</h1>
+ <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-heading leading-tight">{c.title}</ToolTitle>
  <p className="text-base sm:text-lg text-subtle leading-relaxed max-w-3xl">{c.intro}</p>
  <p className="text-xs text-muted italic">{c.disclaimer}</p>
  </header>

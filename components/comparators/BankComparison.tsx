@@ -10,6 +10,7 @@ import { getBankComparisonContent } from '@/services/bankComparisonData';
 import { WISE_REFERRAL_URL, FINECO_REFERRAL_URL } from '@/services/exchangePartners';
 import { useTranslation } from '@/services/i18n';
 import { lazyRetry } from '@/services/lazyRetry';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 const LeadMagnetCTA = lazyRetry(() => import('@/components/shared/LeadMagnetCTA'));
@@ -64,7 +65,7 @@ const BankComparison: React.FC = () => {
   return (
     <div className="space-y-6 pb-8">
       <Callout status="warning" icon={<Building2 size={32} />} className="p-5 sm:p-8">
-        <h1 className="mb-1 text-2xl font-bold font-display text-heading sm:text-3xl">{comparison.copy.title}</h1>
+        <ToolTitle className="mb-1 text-2xl font-bold font-display text-heading sm:text-3xl">{comparison.copy.title}</ToolTitle>
         <p className="text-muted">{comparison.verdict}</p>
       </Callout>
       <p className="text-sm text-subtle">{comparison.copy.compare}</p>

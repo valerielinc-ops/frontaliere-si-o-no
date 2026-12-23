@@ -215,6 +215,7 @@ const bootstrapApp = async () => {
 
  let staticPage = hasStaticContent();
  let keepStaticRootVisible = false;
+ let hasStaticFrame = false;
  // Let the browser present the static HTML once before anything below can
  // hide it (adoption into #root + opacity crossfade). Started now so the wait
  // overlaps the App chunk download; awaited right before the first hide.
@@ -275,8 +276,11 @@ const bootstrapApp = async () => {
  try {
    const fallback = document.querySelector<HTMLElement>('main.seo-static-content, main.cluster-seo-prose');
    keepStaticRootVisible = staticHandoff.shouldKeepStaticRootVisible(fallback);
-   const { parsePath } = await import('./services/router');
-   const parsedRoute = parsePath(window.location.pathname).route;
+   const [{ parsePath, buildPath }, staticPageFrame] = await Promise.all([
+     import('./services/router'),
+     import('./services/staticPageFrame'),
+   ]);
+   const { route: parsedRoute, locale, notFoundPath } = parsePath(window.location.pathname);
    const keepJobBoardSnapshotOutsideRoot = parsedRoute.activeTab === 'job-board'
      || shouldWaitForJobBoardLcp(window.innerWidth);
    const fallbackKind: StaticFallbackKind = fallback?.querySelector('article.ft-blog-article')
@@ -326,6 +330,21 @@ const bootstrapApp = async () => {
          }
        }
      }
+
+   // Read what the served page shows before React clears #root: App.tsx mounts
+   // the same H1, copy and lists back in its first commit, so nothing has to
+   // fade out and nothing disappears.
+   if (!notFoundPath) {
+     // Section indexes open their default tool, whose own URL replaces theirs.
+     if (staticPageFrame.captureStaticPageFrame(
+       rootElement, parsedRoute, window.location.pathname, buildPath(parsedRoute, locale),
+     )) {
+       hasStaticFrame = true;
+       keepStaticRootVisible = true;
+     } else if (parsedRoute.staticOverlay && staticPageFrame.releaseStaticMainFromRoot(rootElement)) {
+       staticPage = false;
+     }
+   }
  } catch {
   /* router/DOM edge case — fall through to existing handling */
  }
@@ -371,8 +390,9 @@ const bootstrapApp = async () => {
  // for the async entry CSS to flip BEFORE React renders so the header/footer
  // shell never paints without its stylesheet. On static pages (job detail)
  // the 80ms fade-out already covers the gap — wait after render instead so
- // the fade-in reveals fully-styled React content.
- if (!homeCritical && !staticPage) {
+ // the fade-in reveals fully-styled React content. A page that keeps its
+ // static frame has no fade: it waits here, with the served content on screen.
+ if (!homeCritical && (!staticPage || hasStaticFrame)) {
  await waitForAsyncStylesheet();
  }
 
@@ -382,7 +402,7 @@ const bootstrapApp = async () => {
    React.createElement(ChunkLoadErrorBoundary, null, React.createElement(RootPage)),
  ));
 
- if (!homeCritical && staticPage) {
+ if (!homeCritical && staticPage && !hasStaticFrame) {
  await waitForAsyncStylesheet();
  }
 

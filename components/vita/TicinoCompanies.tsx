@@ -15,6 +15,7 @@ import extraCompaniesData from '@/data/ticino-companies-extra.json';
 import crawlerCompaniesData from '@/data/crawler-companies-auto.json';
 import ProviderLogo from '@/components/shared/ProviderLogo';
 import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface Company {
  name: string;
@@ -751,7 +752,7 @@ const TicinoCompanies: React.FC = () => {
  <Building2 size={28} className="sm:w-8 sm:h-8" />
  </div>
  <div className="min-w-0">
- <h1 className="text-xl sm:text-3xl font-extrabold font-display">{t('companies.title', getCantonI18nParams()) || 'Aziende in Ticino'}</h1>
+ <ToolTitle className="text-xl sm:text-3xl font-extrabold font-display">{t('companies.title', getCantonI18nParams()) || 'Aziende in Ticino'}</ToolTitle>
  <p className="text-on-accent/80 mt-1 text-sm sm:text-base">{t('companies.subtitle') || 'Mappa interattiva delle principali società con filtri per settore e dimensione'}</p>
  </div>
  </div>

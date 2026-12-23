@@ -269,6 +269,7 @@ import AdSenseBanner from '@/components/shared/AdSenseBanner';
 import { resolveHouseAdImageSector, sanitizeHouseAdContextLabel, type HouseAdCreativeContext } from '@/services/houseAdContext';
 import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
+import { StaticPageView } from '@/components/shared/StaticPageFrame';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
@@ -11357,9 +11358,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Use a layout-matching skeleton instead of a tiny spinner to prevent CLS:
  // the spinner occupies ~80px but the full detail layout is 800-1200px,
  // causing a large measurable layout shift when auth resolves.
- // Also hold the skeleton while a newsletter autologin is exchanging so the
- // gate never flashes before the imminent sign-in lands.
- return <SkeletonJobDetail />;
+ // Also hold it while a newsletter autologin is exchanging so the gate never
+ // flashes before the imminent sign-in lands.
+ // On the page the visitor landed on, the offer in the served HTML (H1, text,
+ // related offers) stays instead: the session check can take seconds.
+ return <StaticPageView fallback={<SkeletonJobDetail />} />;
  }
  if (!hasAccess) {
  const localizedTitle = sanitizeJobTitle(localizedJobDisplayTitle(selectedJob, locale));

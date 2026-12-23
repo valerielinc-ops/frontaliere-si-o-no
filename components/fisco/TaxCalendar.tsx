@@ -19,6 +19,7 @@ import {
  parseTaxChecklistPreferences,
  type TaxChecklistProfile,
 } from '@/services/taxCalendarState';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface TaxDeadline {
  id: string;
@@ -841,7 +842,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  {/* Header */}
  <Callout status="warning" icon={activeTab === 'fiscal' ? <Calendar size={32} /> : <Star size={32} />} className="p-5 sm:p-8">
  <div>
- <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{activeTab === 'fiscal' ? t('calendar.title') : t('calendar.holidaysTitle')}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{activeTab === 'fiscal' ? t('calendar.title') : t('calendar.holidaysTitle')}</ToolTitle>
  <p className="text-muted mt-1">{activeTab === 'fiscal' ? t('calendar.subtitle') : t('calendar.holidaysSubtitle')}</p>
  </div>
 

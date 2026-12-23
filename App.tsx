@@ -327,6 +327,8 @@ import { FOOTER_LINK_GROUP_CLASS } from '@/components/footer/footerLinkGroup';
 import type { FuelStationMapPayload } from '@/components/pages/FuelStationMap';
 
 import StaticPrefooterSlot from '@/components/shared/StaticPrefooterSlot';
+import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, ToolSuspense } from '@/components/shared/StaticPageFrame';
+import { staticPageFrameFor } from '@/services/staticPageFrame';
 import SkeletonFallback, { SkeletonPageShell, SkeletonComparator, SkeletonGuide, SkeletonDashboard, SkeletonFisco, SkeletonStats, SkeletonBlog, SkeletonVita, SkeletonNewsTicker, SkeletonWeeklyFact, SkeletonInputCard, SkeletonFooterSlot } from '@/components/shared/Skeletons';
 
 const LazyFallback = () => <SkeletonFallback />;
@@ -429,6 +431,8 @@ const App: React.FC = () => {
   ? parsePath(window.location.pathname).route
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+ // What the served HTML of this very page already showed (H1, copy, FAQ, cards).
+ const staticPageFrame = notFoundPath ? null : staticPageFrameFor(contextualPath);
  const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'
   || activeTab === 'job-board'
   || shouldWaitForJobBoardLcp(window.innerWidth);
@@ -3229,7 +3233,9 @@ const App: React.FC = () => {
  <main id="main-content" tabIndex={-1} className={`flex-grow min-h-dvh mx-auto py-4 lg:py-8 scroll-mt-20 focus:outline-none transition-[max-width,padding] duration-300 ease-out relative z-10${activeTab === 'plate-auctions' ? ' plate-auctions-main' : ''} ${
  activeTab === 'admin' ? 'w-full px-3 sm:px-6' : activeTab === 'job-board' ? '!max-w-[2400px] w-full min-w-0 px-3 sm:px-4' : `!max-w-[2400px] !w-[95%] px-3 sm:px-4${(sideRailEligible || activeTab === 'plate-auctions') ? ' xlw:!w-full' : ''}`
  }`}>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <StaticPageFrameProvider value={staticPageFrame}>
+ <StaticPageHeading />
+ <Suspense fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}>
  {notFoundPath ? (
  <div className="max-w-2xl mx-auto">
  <NotFoundSuggestions
@@ -3253,7 +3259,7 @@ const App: React.FC = () => {
    ? 'mt-8'
    : ''
  }>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <ToolSuspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
  <CalcolatoreTabContent />
  {calcolatoreSubTab === 'calculator' && !seoLanding && (
  <>
@@ -3268,7 +3274,7 @@ const App: React.FC = () => {
  </SafeLazy>
  </>
  )}
- </Suspense>
+ </ToolSuspense>
  </div>
  </>
  ) : activeTab === 'confronti' ? (
@@ -3581,6 +3587,7 @@ const App: React.FC = () => {
  <FeedbackSection />
  </div>
  )}
+ <StaticPageBody />
 
  {!staticOverlay && contextualConversion && (
   <SafeLazy boundary="contextual-conversion">
@@ -3617,6 +3624,7 @@ const App: React.FC = () => {
  </div>
  )}
  </Suspense>
+ </StaticPageFrameProvider>
 
  {/* Visible"last updated" date — AI freshness signal + user trust */}
  {!(['admin', 'profile', 'email-confirmed', 'newsletter-preferences', 'followed-companies', 'privacy', 'terms', 'data-deletion'] as string[]).includes(activeTab) && (
