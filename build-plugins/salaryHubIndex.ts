@@ -131,7 +131,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     faqs: [
       {
         q: 'Come scegliere lo scenario giusto?',
-        a: 'Parti dal tuo reddito lordo annuo CHF effettivo (cerca il tier pi\u00f9 vicino), poi filtra per stato civile, numero di figli, tipo di frontaliere (vecchio = ha lavorato come frontaliere in Ticino, Grigioni o Vallese fra il 31 dicembre 2018 e il 17 luglio 2023, con residenza entro 20 km; nuovo = tutti gli altri) e zona di distanza. Ogni pagina riporta tabella fiscale, aliquota effettiva e confronto CH-IT.',
+        a: 'Parti dal tuo reddito lordo annuo CHF effettivo (cerca il tier pi\u00f9 vicino), poi filtra per stato civile, numero di figli, tipo di frontaliere (vecchio = ha lavorato come frontaliere in Ticino, Grigioni o Vallese fra il 31 dicembre 2018 e il 17 luglio 2023, abitando in un comune che il Cantone di lavoro riconosceva allora come di confine; nuovo = tutti gli altri) e zona di distanza. Ogni pagina riporta tabella fiscale, aliquota effettiva e confronto CH-IT.',
       },
       {
         q: 'Perché non ci sono scenari per vecchi frontalieri oltre 20 km?',
@@ -185,7 +185,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     faqs: [
       {
         q: 'How do I pick the right scenario?',
-        a: 'Start from your effective gross annual income (pick the closest tier), then filter by marital status, number of children, worker type (old = worked as a cross-border worker in Ticino, Graub\u00fcnden or Valais between 31 December 2018 and 17 July 2023, living within 20 km; new = everyone else) and distance zone. Each page reports the tax table, effective rate and CH vs IT comparison.',
+        a: 'Start from your effective gross annual income (pick the closest tier), then filter by marital status, number of children, worker type (old = worked as a cross-border worker in Ticino, Graub\u00fcnden or Valais between 31 December 2018 and 17 July 2023 while living in a municipality that the canton of work recognised as a border municipality at the time; new = everyone else) and distance zone. Each page reports the tax table, effective rate and CH vs IT comparison.',
       },
       {
         q: 'Why are there no old cross-border worker scenarios beyond 20 km?',
@@ -239,7 +239,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     faqs: [
       {
         q: 'Wie w\u00e4hle ich das richtige Szenario aus?',
-        a: 'Starten Sie mit Ihrem effektiven Bruttojahreseinkommen in CHF (n\u00e4chstgelegene Stufe), filtern Sie dann nach Zivilstand, Kinderzahl, Grenzg\u00e4ngertyp (alt = zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzg\u00e4nger im Tessin, in Graub\u00fcnden oder im Wallis t\u00e4tig, Wohnsitz innerhalb 20 km; neu = alle anderen) und Distanzzone. Jede Seite zeigt Steuertabelle, effektiven Satz und CH-IT-Vergleich.',
+        a: 'Starten Sie mit Ihrem effektiven Bruttojahreseinkommen in CHF (n\u00e4chstgelegene Stufe), filtern Sie dann nach Zivilstand, Kinderzahl, Grenzg\u00e4ngertyp (alt = zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzg\u00e4nger im Tessin, in Graub\u00fcnden oder im Wallis t\u00e4tig, Wohnsitz in einer Gemeinde, die der Arbeitskanton damals als Grenzgemeinde anerkannte; neu = alle anderen) und Distanzzone. Jede Seite zeigt Steuertabelle, effektiven Satz und CH-IT-Vergleich.',
       },
       {
         q: 'Warum gibt es keine Szenarien für alte Grenzgänger über 20 km?',
@@ -293,7 +293,7 @@ const LABELS: Record<Locale, IndexLabels> = {
     faqs: [
       {
         q: 'Comment choisir le bon sc\u00e9nario ?',
-        a: 'Commencez par votre revenu brut annuel CHF effectif (choisissez le palier le plus proche), puis filtrez par \u00e9tat civil, nombre d\u2019enfants, type de frontalier (ancien = a travaill\u00e9 comme frontalier au Tessin, dans les Grisons ou en Valais entre le 31 d\u00e9cembre 2018 et le 17 juillet 2023, avec r\u00e9sidence dans les 20 km ; nouveau = tous les autres) et zone de distance. Chaque page indique le bar\u00e8me, le taux effectif et la comparaison CH-IT.',
+        a: 'Commencez par votre revenu brut annuel CHF effectif (choisissez le palier le plus proche), puis filtrez par \u00e9tat civil, nombre d\u2019enfants, type de frontalier (ancien = a travaill\u00e9 comme frontalier au Tessin, dans les Grisons ou en Valais entre le 31 d\u00e9cembre 2018 et le 17 juillet 2023, en habitant dans une commune que le canton de travail reconnaissait alors comme frontali\u00e8re ; nouveau = tous les autres) et zone de distance. Chaque page indique le bar\u00e8me, le taux effectif et la comparaison CH-IT.',
       },
       {
         q: 'Pourquoi n’y a-t-il pas de scénario d’ancien frontalier à plus de 20 km ?',
