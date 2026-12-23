@@ -73,6 +73,15 @@ describe('anno della tariffa ticinese', () => {
     expect(withheld(after)).toEqual({ code: 'X2', chf: 5450 });
   });
 
+  it('l\'esempio delle note sui figli torna inserendo 59\'840 franchi nel simulatore', () => {
+    const amounts = (distanceZone: 'WITHIN_20KM' | 'OVER_20KM') =>
+      both(() => withheld(calculateSimulation({ ...family, ...year(), annualIncomeCHF: 59_840, frontierWorkerType: 'NEW', distanceZone })).chf);
+    expect(amounts('WITHIN_20KM')).toEqual([520, 2145]);
+    expect(amounts('OVER_20KM')).toEqual([715, 2730]);
+    const notes = fs.readFileSync(path.resolve('build-plugins/salaryHubContent.ts'), 'utf8');
+    expect(notes.match(/59['’, ]840/g)).toHaveLength(8);
+  });
+
   it('il vecchio frontaliere entro 20 km resta sulla tabella ordinaria', () => {
     const [before, after] = both(() => calculateSimulation({ ...family, ...year(), frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' }));
     expect([withheld(before).chf, withheld(after).chf]).toEqual([912, 912]);
@@ -180,5 +189,25 @@ describe('testi e cifre dello stesso anno', () => {
     expect(before.index).toContain('imposta alla fonte ticinese 2026');
     expect(after.index).toContain('imposta alla fonte ticinese 2027');
     expect(after.index).not.toMatch(/indice 2026|Simulazione 2026|\{year\}/);
+  });
+
+  it('busta paga e «cosa cambia se» scrivono l\'anno della tariffa con cui sono calcolate', async () => {
+    for (const [instant, year, tax] of [[LAST_OF_2026, 2026, 606], [FIRST_OF_2027, 2027, 612]] as const) {
+      vi.setSystemTime(new Date(instant));
+      vi.resetModules();
+      const { _internal, buildSalaryLandingBody } = await import('../build-plugins/shared/salaryLandingShell');
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        const row = _internal.payslipRows(locale)[4].cells;
+        expect(row[0]).toContain(`A0N ${year}`);
+        expect(row[2]).toBe(`-${tax}`);
+        expect(_internal.whatIfRows(locale)[1].cells[2]).toMatch(year === 2026 ? /^\+CHF 2[., ]650$/ : /^\+CHF 2[., ]370$/);
+      }
+      const other = year === 2026 ? 2027 : 2026;
+      for (const slug of ['calcola-stipendio/simula-busta-paga', 'calcola-stipendio/cosa-cambia-se', 'en/calculate-salary/what-if-scenarios', 'de/gehalt-berechnen/was-waere-wenn']) {
+        const body = buildSalaryLandingBody({ canonicalPath: `/${slug}`, h1Text: 'x', seoDesc: 'x', editorialHtml: '', navHtml: '' });
+        expect(body, slug).toMatch(new RegExp(`(Ticino|Tarifen) ${year}`));
+        expect(body, slug).not.toMatch(new RegExp(`(Ticino|Tarifen) ${other}`));
+      }
+    }
   });
 });

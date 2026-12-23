@@ -29,13 +29,14 @@ import {
 } from './seoContentTokens';
 import { calculateSimulation, calculateSeasonalScenario } from '../../services/calculationService';
 import { DEFAULT_INPUTS, DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '../../constants';
+import type { SimulationInputs } from '../../types';
 import { MUNICIPALITIES } from '../../data/municipalities';
 import { buildReferenceNetScenario } from '../../services/referenceNetScenario';
 import { HEALTH_HREF, JOBS_HREF } from './comparatorHref';
 import { OVER20_FAQ } from '../../services/seo/over20Faq';
 import { permitBreakEvenCopy } from './permitBreakEven';
 import { BUILD_TARIFF_YEAR } from './buildTariffYear';
-import { TI_WITHHOLDING_TARIFF_YEAR } from '../../services/ticinoTariffYear';
+import { ticinoTariffRateForMonthly } from '../../services/withholdingTariffTi';
 
 export type SalaryLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -184,7 +185,7 @@ const OVER20_RALS = [60000, 80000, 100000] as const;
 const OVER20_FMT: Record<SalaryLocale, string> = { it: 'it-IT', en: 'en-US', de: 'de-DE', fr: 'fr-FR' };
 
 // Annual IT-resident net in EUR for an A0N new frontaliere at the given RAL/zone.
-function over20NetEUR(ral: number, zone: 'WITHIN_20KM' | 'OVER_20KM', ticinoWithholdingTaxYear = BUILD_TARIFF_YEAR): number {
+function over20NetEUR(ral: number, zone: 'WITHIN_20KM' | 'OVER_20KM'): number {
   const r = calculateSimulation({
     ...DEFAULT_INPUTS,
     annualIncomeCHF: ral,
@@ -193,7 +194,7 @@ function over20NetEUR(ral: number, zone: 'WITHIN_20KM' | 'OVER_20KM', ticinoWith
     maritalStatus: 'SINGLE',
     frontierWorkerType: 'NEW',
     distanceZone: zone,
-    ticinoWithholdingTaxYear,
+    ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
     expensesIT: [],
   });
   // itResident.netIncomeAnnual is in CHF; convert to EUR at the same fixed rate.
@@ -321,14 +322,108 @@ function over20Table(locale: SalaryLocale): SalaryTable {
   };
 }
 
-// "Trasloco oltre 20 km" delta cell for the `cosa-cambia-se` what-if table.
-// Same scenario as the over-20km hub at RAL 80.000 (single A0) — reuse the
-// calculator-derived 80k delta so the two indexed pages can't contradict.
-function over20Move80kCell(locale: SalaryLocale): string {
-  // La tabella che ospita la cella e' scritta a mano per il 2026: stessa tariffa.
-  const [within, over] = (['WITHIN_20KM', 'OVER_20KM'] as const).map((zone) => round100(over20NetEUR(80000, zone, TI_WITHHOLDING_TARIFF_YEAR)));
-  const magnitude = Math.abs(over - within).toLocaleString(OVER20_FMT[locale]);
-  return `-EUR ${magnitude}`;
+type WhatIfProfile = Partial<Pick<SimulationInputs, 'annualIncomeCHF' | 'children' | 'familyMembers' | 'maritalStatus' | 'spouseWorks' | 'distanceZone'>>;
+
+/** Netto annuo in CHF di un nuovo frontaliere, con la tariffa dell'anno di build. */
+function whatIfNetCHF(profile: WhatIfProfile): number {
+  return calculateSimulation({
+    ...DEFAULT_INPUTS,
+    annualIncomeCHF: 80000,
+    children: 0,
+    familyMembers: 1,
+    maritalStatus: 'SINGLE',
+    spouseWorks: false,
+    frontierWorkerType: 'NEW',
+    distanceZone: 'WITHIN_20KM',
+    ...profile,
+    ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
+    expensesIT: [],
+  }).itResident.netIncomeAnnual;
+}
+
+const WHAT_IF_COUPLE = { maritalStatus: 'MARRIED', spouseWorks: true } as const;
+
+function signedAmount(value: number, currency: 'CHF' | 'EUR', locale: SalaryLocale): string {
+  const rounded = round10(value);
+  const sign = rounded < 0 ? '-' : rounded > 0 ? '+' : '';
+  return `${sign}${currency} ${landingInteger(Math.abs(rounded), locale)}`;
+}
+
+/** Intero col separatore delle migliaia anche sotto 10.000, che it-IT ometterebbe. */
+function landingInteger(value: number, locale: SalaryLocale): string {
+  const separator = { it: '.', en: ',', de: '.', fr: ' ' }[locale];
+  return String(Math.round(value)).replace(/\B(?=(\d{3})+$)/g, separator);
+}
+
+function whatIfFamilyDelta(locale: SalaryLocale): string {
+  return signedAmount(whatIfNetCHF({ ...WHAT_IF_COUPLE, children: 2, familyMembers: 4 }) - whatIfNetCHF({}), 'CHF', locale);
+}
+
+/**
+ * Righe di `cosa-cambia-se` dal motore: prima erano scritte a mano e non
+ * tornavano con il calcolatore. Il trasloco usa lo stesso scenario dell'hub
+ * oltre 20 km, cosi' le due pagine non si contraddicono.
+ */
+function whatIfRows(locale: SalaryLocale): SalaryTableRow[] {
+  const text = {
+    it: { single: 'Single R0', marriage: 'Matrimonio → T0', couple: 'Sposato T0', child: 'Nascita figlio → T1', within: 'Entro 20 km', move: 'Trasloco oltre 20 km', full: '100% lavoro', part: 'Passaggio 80%', gross: 'lordi', net: 'netti' },
+    en: { single: 'Single R0', marriage: 'Marriage → T0', couple: 'Married T0', child: 'Child → T1', within: 'Within 20 km', move: 'Move over 20 km', full: '100% workload', part: 'Drop to 80%', gross: 'gross', net: 'net' },
+    de: { single: 'Ledig R0', marriage: 'Heirat → T0', couple: 'Verheiratet T0', child: 'Kind → T1', within: 'Bis 20 km', move: 'Umzug über 20 km', full: '100% Pensum', part: 'Reduktion 80%', gross: 'brutto', net: 'netto' },
+    fr: { single: 'Célibataire R0', marriage: 'Mariage → T0', couple: 'Marié T0', child: 'Naissance enfant → T1', within: 'Moins 20 km', move: 'Déménagement plus 20 km', full: '100% travail', part: 'Passage 80%', gross: 'brut', net: 'net' },
+  }[locale];
+  const single = whatIfNetCHF({});
+  const couple = whatIfNetCHF({ ...WHAT_IF_COUPLE, familyMembers: 2 });
+  const child = whatIfNetCHF({ ...WHAT_IF_COUPLE, children: 1, familyMembers: 3 });
+  const moveEUR = round100(over20NetEUR(80000, 'OVER_20KM')) - round100(over20NetEUR(80000, 'WITHIN_20KM'));
+  return [
+    { cells: [text.single, text.marriage, signedAmount(couple - single, 'CHF', locale)] },
+    { cells: [text.couple, text.child, signedAmount(child - couple, 'CHF', locale)] },
+    { cells: [text.within, text.move, signedAmount(moveEUR, 'EUR', locale)], emphasized: true },
+    { cells: [text.full, text.part, `${signedAmount(-16000, 'CHF', locale)} ${text.gross} · ${signedAmount(whatIfNetCHF({ annualIncomeCHF: 64000 }) - single, 'CHF', locale)} ${text.net}`] },
+  ];
+}
+
+/** Busta paga d'esempio dal motore: vecchio frontaliere A0, 35 anni, 6.000 franchi al mese. */
+function payslipRows(locale: SalaryLocale): SalaryTableRow[] {
+  const text = {
+    it: { gross: 'Lordo', avs: 'AVS/AI/IPG', unemployment: 'Disoccupazione', other: 'LPP, infortuni e malattia (35 anni)', tax: 'Fonte A0N', net: 'Netto stimato' },
+    en: { gross: 'Gross', avs: 'AVS/AI/IPG', unemployment: 'Unemployment', other: 'LPP, accident and sickness (age 35)', tax: 'Source A0N', net: 'Estimated net' },
+    de: { gross: 'Brutto', avs: 'AHV/IV/EO', unemployment: 'Arbeitslosen', other: 'BVG, Unfall und Krankheit (Alter 35)', tax: 'Quelle A0N', net: 'Geschätztes Netto' },
+    fr: { gross: 'Brut', avs: 'AVS/AI/APG', unemployment: 'Chômage', other: 'LPP, accidents et maladie (35 ans)', tax: 'Source A0N', net: 'Net estimé' },
+  }[locale];
+  const gross = 6000;
+  const r = calculateSimulation({
+    ...DEFAULT_INPUTS,
+    annualIncomeCHF: gross * 12,
+    age: 35,
+    children: 0,
+    familyMembers: 1,
+    maritalStatus: 'SINGLE',
+    spouseWorks: false,
+    frontierWorkerType: 'OLD',
+    distanceZone: 'WITHIN_20KM',
+    ticinoWithholdingTaxYear: BUILD_TARIFF_YEAR,
+    expensesIT: [],
+  });
+  const avs = gross * 0.053;
+  const unemployment = gross * 0.011;
+  const other = r.itResident.socialContributions / 12 - avs - unemployment;
+  const tax = gross * ticinoTariffRateForMonthly('A0', gross, BUILD_TARIFF_YEAR);
+  const percent = (amount: number) => {
+    const value = ((amount / gross) * 100).toFixed(1);
+    return `${locale === 'en' ? value : value.replace('.', ',')}%`;
+  };
+  const n = (value: number) => landingInteger(value, locale);
+  const deduction = (label: string, amount: number) => ({ cells: [label, percent(amount), `-${n(amount)}`, `-${n(amount * r.exchangeRate)}`] });
+  const net = gross - avs - unemployment - other - tax;
+  return [
+    { cells: [text.gross, '—', n(gross), `~${n(gross * r.exchangeRate)}`] },
+    deduction(text.avs, avs),
+    deduction(text.unemployment, unemployment),
+    deduction(text.other, other),
+    deduction(`${text.tax} ${BUILD_TARIFF_YEAR}`, tax),
+    { cells: [text.net, '—', `~${n(net)}`, `~${n(net * r.exchangeRate)}`], emphasized: true },
+  ];
 }
 
 // Mirrors the live tool's own defaults (components/calculator/
@@ -484,7 +579,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
 
   'simula-busta-paga': {
     it: {
-      eyebrow: 'Busta paga frontaliere · Ticino 2026',
+      eyebrow: `Busta paga frontaliere · Ticino ${BUILD_TARIFF_YEAR}`,
       tagline: 'Cosa trattengono davvero dalla tua busta paga: voce per voce, dal lordo al netto in CHF e EUR.',
       tiles: [
         { label: 'AVS / AI / IPG', value: '5,3%', tone: 'accent' },
@@ -498,14 +593,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       table: {
         caption: 'Esempio busta paga: lordo CHF 6.000/mese (A0N, Lugano)',
         headers: ['Voce', 'Aliquota', 'CHF/mese', 'EUR/mese'],
-        rows: [
-          { cells: ['Lordo', '—', '6.000', '~6.300'] },
-          { cells: ['AVS/AI/IPG', '5,3%', '-318', '-334'] },
-          { cells: ['Disoccupazione', '1,1%', '-66', '-69'] },
-          { cells: ['LPP (età 35)', '10%', '-300', '-315'] },
-          { cells: ['Fonte A0N', '~13%', '-700', '-735'] },
-          { cells: ['Netto stimato', '—', '~4.616', '~4.847'], emphasized: true },
-        ],
+        rows: payslipRows('it'),
         footnote: 'Stima per scopi illustrativi. Il netto reale dipende da tabella fonte, comune, contratto LPP e benefit.',
       },
       faqs: [
@@ -515,7 +603,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     en: {
-      eyebrow: 'Cross-border payslip · Ticino 2026',
+      eyebrow: `Cross-border payslip · Ticino ${BUILD_TARIFF_YEAR}`,
       tagline: 'See exactly what gets withheld from your paycheck: line by line, from gross to net in CHF and EUR.',
       tiles: [
         { label: 'AVS / AI / IPG', value: '5.3%', tone: 'accent' },
@@ -529,14 +617,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       table: {
         caption: 'Sample payslip: CHF 6,000/month gross (A0N, Lugano)',
         headers: ['Line', 'Rate', 'CHF/month', 'EUR/month'],
-        rows: [
-          { cells: ['Gross', '—', '6,000', '~6,300'] },
-          { cells: ['AVS/AI/IPG', '5.3%', '-318', '-334'] },
-          { cells: ['Unemployment', '1.1%', '-66', '-69'] },
-          { cells: ['LPP (age 35)', '10%', '-300', '-315'] },
-          { cells: ['Source A0N', '~13%', '-700', '-735'] },
-          { cells: ['Estimated net', '—', '~4,616', '~4,847'], emphasized: true },
-        ],
+        rows: payslipRows('en'),
         footnote: 'Illustrative only. Actual net depends on source-tax table, municipality, LPP plan and benefits.',
       },
       faqs: [
@@ -546,7 +627,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     de: {
-      eyebrow: 'Grenzgänger-Lohnabrechnung · Tessin 2026',
+      eyebrow: `Grenzgänger-Lohnabrechnung · Tessin ${BUILD_TARIFF_YEAR}`,
       tagline: 'Was wirklich vom Lohn abgezogen wird: jede Position einzeln, vom Brutto bis zum Netto in CHF und EUR.',
       tiles: [
         { label: 'AHV / IV / EO', value: '5,3%', tone: 'accent' },
@@ -560,14 +641,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       table: {
         caption: 'Beispiel-Lohnabrechnung: CHF 6.000/Monat brutto (A0N, Lugano)',
         headers: ['Position', 'Satz', 'CHF/Monat', 'EUR/Monat'],
-        rows: [
-          { cells: ['Brutto', '—', '6.000', '~6.300'] },
-          { cells: ['AHV/IV/EO', '5,3%', '-318', '-334'] },
-          { cells: ['Arbeitslosen', '1,1%', '-66', '-69'] },
-          { cells: ['BVG (Alter 35)', '10%', '-300', '-315'] },
-          { cells: ['Quelle A0N', '~13%', '-700', '-735'] },
-          { cells: ['Geschätztes Netto', '—', '~4.616', '~4.847'], emphasized: true },
-        ],
+        rows: payslipRows('de'),
         footnote: 'Nur illustrativ. Das tatsächliche Netto hängt von Quellensteuer-Tabelle, Gemeinde, BVG-Plan und Zusatzleistungen ab.',
       },
       faqs: [
@@ -577,7 +651,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     fr: {
-      eyebrow: 'Fiche de paie frontalier · Tessin 2026',
+      eyebrow: `Fiche de paie frontalier · Tessin ${BUILD_TARIFF_YEAR}`,
       tagline: 'Ce qui est vraiment retenu sur votre fiche de paie : poste par poste, du brut au net en CHF et EUR.',
       tiles: [
         { label: 'AVS / AI / APG', value: '5,3%', tone: 'accent' },
@@ -591,14 +665,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       table: {
         caption: 'Exemple fiche de paie : CHF 6 000/mois brut (A0N, Lugano)',
         headers: ['Poste', 'Taux', 'CHF/mois', 'EUR/mois'],
-        rows: [
-          { cells: ['Brut', '—', '6 000', '~6 300'] },
-          { cells: ['AVS/AI/APG', '5,3%', '-318', '-334'] },
-          { cells: ['Chômage', '1,1%', '-66', '-69'] },
-          { cells: ['LPP (35 ans)', '10%', '-300', '-315'] },
-          { cells: ['Source A0N', '~13%', '-700', '-735'] },
-          { cells: ['Net estimé', '—', '~4 616', '~4 847'], emphasized: true },
-        ],
+        rows: payslipRows('fr'),
         footnote: 'Illustration uniquement. Le net réel dépend du barème source, de la commune, du plan LPP et des avantages.',
       },
       faqs: [
@@ -615,23 +682,18 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'Vari un parametro alla volta — stato civile, distanza, figli, % lavoro — e vedi l\'impatto sul netto.',
       tiles: [
         { label: 'Parametri variabili', value: '6+', tone: 'accent' },
-        { label: 'Fonte tabella', value: 'A → C', tone: 'warning' },
+        { label: 'Fonte tabella', value: 'R → T', tone: 'warning' },
         { label: 'Distanza confine', value: '≤20 vs >20 km', tone: 'danger' },
         { label: 'Output', value: 'Δ in CHF + EUR', tone: 'success' },
       ],
-      advice: 'Passare da A0 (single) a C2 (sposato, 2 figli) può cambiare il netto annuo di CHF 4.000–6.000 a parità di lordo: simula prima di firmare un contratto o cambiare residenza.',
+      advice: `Passare da single a sposato con due figli cambia il netto annuo di circa ${whatIfFamilyDelta('it')} con 80.000 franchi lordi, assegni familiari compresi: simula prima di firmare un contratto o cambiare residenza.`,
       ctaPrimary: { label: 'Apri il what-if', href: '/calcola-stipendio/cosa-cambia-se/' },
       ctaSecondary: { label: 'Vai al simulatore base', href: '/calcola-stipendio/' },
       table: {
         caption: 'Esempi delta netto annuo a parità di lordo CHF 80.000',
         headers: ['Scenario base', 'Variazione', 'Delta netto/anno'],
-        rows: [
-          { cells: ['Single A0', 'Matrimonio → C0', '+CHF 2.800'] },
-          { cells: ['Sposato C0', 'Nascita figlio → C1', '+CHF 1.500'] },
-          { cells: ['Entro 20 km', 'Trasloco oltre 20 km', over20Move80kCell('it')], emphasized: true },
-          { cells: ['100% lavoro', 'Passaggio 80%', '-CHF 14.000 lordi · -CHF 9.500 netti'] },
-        ],
-        footnote: 'Stime in tabella Ticino 2026; il simulatore calcola il tuo caso esatto.',
+        rows: whatIfRows('it'),
+        footnote: `Stime del calcolatore con le tabelle Ticino ${BUILD_TARIFF_YEAR}: nuovo frontaliere, coniuge che lavora, assegni familiari compresi. Il simulatore calcola il tuo caso.`,
       },
       faqs: [
         { q: 'Quali parametri posso variare?', a: 'Stato civile, figli a carico, distanza dal confine, percentuale di lavoro, cantone, fascia d\'età LPP, comune di residenza.' },
@@ -644,23 +706,18 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'Tweak one parameter at a time — marital status, distance, kids, work share — and see the net impact.',
       tiles: [
         { label: 'Variable parameters', value: '6+', tone: 'accent' },
-        { label: 'Source table', value: 'A → C', tone: 'warning' },
+        { label: 'Source table', value: 'R → T', tone: 'warning' },
         { label: 'Border distance', value: '≤20 vs >20 km', tone: 'danger' },
         { label: 'Output', value: 'Δ in CHF + EUR', tone: 'success' },
       ],
-      advice: 'Going from A0 (single) to C2 (married, 2 kids) can shift annual net by CHF 4,000–6,000 at the same gross: simulate before signing a contract or moving home.',
+      advice: `Going from single to married with two children changes annual net by about ${whatIfFamilyDelta('en')} on CHF 80,000 gross, family allowances included: simulate before signing a contract or moving home.`,
       ctaPrimary: { label: 'Open what-if', href: '/en/calculate-salary/what-if-scenarios/' },
       ctaSecondary: { label: 'Go to base simulator', href: '/en/calculate-salary/' },
       table: {
         caption: 'Annual net delta examples at CHF 80,000 gross',
         headers: ['Base scenario', 'Change', 'Net delta/year'],
-        rows: [
-          { cells: ['Single A0', 'Marriage → C0', '+CHF 2,800'] },
-          { cells: ['Married C0', 'Child → C1', '+CHF 1,500'] },
-          { cells: ['Within 20 km', 'Move over 20 km', over20Move80kCell('en')], emphasized: true },
-          { cells: ['100% workload', 'Drop to 80%', '-CHF 14,000 gross · -CHF 9,500 net'] },
-        ],
-        footnote: 'Estimates on Ticino 2026 tables; the simulator computes your exact case.',
+        rows: whatIfRows('en'),
+        footnote: `Calculator estimates on Ticino ${BUILD_TARIFF_YEAR} tables: new cross-border worker, working spouse, family allowances included. The simulator computes your own case.`,
       },
       faqs: [
         { q: 'Which parameters can I change?', a: 'Marital status, dependent children, distance from the border, work share, canton, LPP age bracket, municipality.' },
@@ -673,23 +730,18 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'Einen Parameter ändern — Familienstand, Distanz, Kinder, Pensum — und die Netto-Wirkung sehen.',
       tiles: [
         { label: 'Variable Parameter', value: '6+', tone: 'accent' },
-        { label: 'Quellentabelle', value: 'A → C', tone: 'warning' },
+        { label: 'Quellentabelle', value: 'R → T', tone: 'warning' },
         { label: 'Grenzdistanz', value: '≤20 vs >20 km', tone: 'danger' },
         { label: 'Ergebnis', value: 'Δ in CHF + EUR', tone: 'success' },
       ],
-      advice: 'Von A0 (ledig) zu C2 (verheiratet, 2 Kinder) kann das Jahresnetto bei gleichem Brutto um CHF 4.000–6.000 schwanken — vor Vertragsunterschrift simulieren.',
+      advice: `Von ledig zu verheiratet mit zwei Kindern ändert sich das Jahresnetto bei 80.000 Franken brutto um rund ${whatIfFamilyDelta('de')}, Familienzulagen inbegriffen: vor Vertragsunterschrift simulieren.`,
       ctaPrimary: { label: 'Was-wäre-wenn öffnen', href: '/de/gehalt-berechnen/was-waere-wenn/' },
       ctaSecondary: { label: 'Zum Basis-Simulator', href: '/de/gehalt-berechnen/' },
       table: {
         caption: 'Jahresnetto-Differenz bei Brutto CHF 80.000',
         headers: ['Basis', 'Änderung', 'Netto-Differenz/Jahr'],
-        rows: [
-          { cells: ['Ledig A0', 'Heirat → C0', '+CHF 2.800'] },
-          { cells: ['Verheiratet C0', 'Kind → C1', '+CHF 1.500'] },
-          { cells: ['Bis 20 km', 'Umzug über 20 km', over20Move80kCell('de')], emphasized: true },
-          { cells: ['100% Pensum', 'Reduktion 80%', '-CHF 14.000 brutto · -CHF 9.500 netto'] },
-        ],
-        footnote: 'Richtwerte auf Tessin-Tabellen 2026; der Simulator rechnet Ihren konkreten Fall.',
+        rows: whatIfRows('de'),
+        footnote: `Schätzung des Rechners mit den Tessiner Tarifen ${BUILD_TARIFF_YEAR}: neuer Grenzgänger, erwerbstätiger Ehepartner, Familienzulagen inbegriffen. Der Simulator rechnet Ihren konkreten Fall.`,
       },
       faqs: [
         { q: 'Welche Parameter kann ich ändern?', a: 'Familienstand, unterhaltsberechtigte Kinder, Grenzdistanz, Pensum, Kanton, BVG-Altersband, Wohngemeinde.' },
@@ -702,23 +754,18 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       tagline: 'Modifiez un paramètre à la fois — état civil, distance, enfants, taux — et voyez l\'impact net.',
       tiles: [
         { label: 'Paramètres variables', value: '6+', tone: 'accent' },
-        { label: 'Barème source', value: 'A → C', tone: 'warning' },
+        { label: 'Barème source', value: 'R → T', tone: 'warning' },
         { label: 'Distance frontière', value: '≤20 vs >20 km', tone: 'danger' },
         { label: 'Sortie', value: 'Δ en CHF + EUR', tone: 'success' },
       ],
-      advice: 'Passer de A0 (célibataire) à C2 (marié, 2 enfants) peut faire varier le net annuel de CHF 4 000 à 6 000 à brut égal — simulez avant de signer.',
+      advice: `Passer de célibataire à marié avec deux enfants change le net annuel d'environ ${whatIfFamilyDelta('fr')} avec 80 000 francs bruts, allocations familiales comprises : simulez avant de signer.`,
       ctaPrimary: { label: 'Ouvrir et-si', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Aller au simulateur de base', href: '/fr/calculer-salaire/' },
       table: {
         caption: 'Exemples de delta net annuel à brut CHF 80 000',
         headers: ['Scénario de base', 'Changement', 'Delta net/an'],
-        rows: [
-          { cells: ['Célibataire A0', 'Mariage → C0', '+CHF 2 800'] },
-          { cells: ['Marié C0', 'Naissance enfant → C1', '+CHF 1 500'] },
-          { cells: ['Moins 20 km', 'Déménagement plus 20 km', over20Move80kCell('fr')], emphasized: true },
-          { cells: ['100% travail', 'Passage 80%', '-CHF 14 000 brut · -CHF 9 500 net'] },
-        ],
-        footnote: 'Estimations sur barèmes Tessin 2026 ; le simulateur calcule votre cas exact.',
+        rows: whatIfRows('fr'),
+        footnote: `Estimations du calculateur avec les barèmes Tessin ${BUILD_TARIFF_YEAR} : nouveau frontalier, conjoint qui travaille, allocations familiales comprises. Le simulateur calcule votre cas.`,
       },
       faqs: [
         { q: 'Quels paramètres puis-je modifier ?', a: 'État civil, enfants à charge, distance frontière, taux d\'activité, canton, tranche d\'âge LPP, commune.' },
@@ -2209,6 +2256,8 @@ export const _internal = {
   buildSalaryTierData,
   tierDecomposition,
   ralNetRows,
+  payslipRows,
+  whatIfRows,
   OVER20_ROWS,
   HUB_PATH_TO_KEY,
 };
