@@ -108,6 +108,7 @@ import {
  CATEGORY_LISTING_PAGE_SIZE,
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
+import { sortNewestJobs } from './shared/newestJobOrder';
 import { buildSlimSeed } from './shared/slimJobIndex';
 import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
@@ -9258,13 +9259,7 @@ ${staticAnalyticsHtml}
  for (const arr of byCity.values()) {
    for (const j of arr) flat.push(j);
  }
- flat.sort((a: any, b: any) => {
-   const da = firstParsableMs(b.crawledAt, b.datePosted);
-   const db = firstParsableMs(a.crawledAt, a.datePosted);
-   if (da !== db) return da - db;
-   return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
- cantonLatestJobs.set(canton, flat);
+ cantonLatestJobs.set(canton, sortNewestJobs(flat));
  }
  const cantonDisplayLocalCity = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
@@ -9319,12 +9314,7 @@ ${staticAnalyticsHtml}
  // expand the search to canton scope: show the latest canton-wide jobs
  // as a "0 results" fallback so the page is never a dead end.
  const sortedCityJobs = cityJobs.length > 0
-   ? [...cityJobs].sort((a: any, b: any) => {
-     const da = firstParsableMs(b.crawledAt, b.datePosted);
-     const db = firstParsableMs(a.crawledAt, a.datePosted);
-     if (da !== db) return da - db;
-     return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
-   })
+   ? sortNewestJobs(cityJobs)
    : allCantonLatest;
  const cappedJobs = sortedCityJobs.slice(0, CITY_HUB_JOB_LIST_CAP);
  const isCityEmpty = cityJobs.length === 0;
@@ -9658,12 +9648,7 @@ ${staticAnalyticsHtml}
  if (canton === 'TI') continue; // TI handled by legacy block above
  const cJobs = selectJobBoardInventory(validJobs, canton);
  if (cJobs.length < 2 * JOBS_PER_LISTING_PAGE) continue;
- const cSorted = [...cJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const cSorted = sortNewestJobs(cJobs);
  const cTotalPages = Math.min(MAX_LISTING_PAGES, Math.ceil(cSorted.length / JOBS_PER_LISTING_PAGE));
  for (let pageNum = 2; pageNum <= cTotalPages; pageNum++) {
  const paginationIndexableLocales = indexableLocalePageSet(
@@ -10191,12 +10176,7 @@ ${staticAnalyticsHtml}
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
        .filter((job) => activeCanonicalJobHref(job, locale) !== null))
    : undefined;
- const sortSectorJobs = (jobs: typeof validJobs) => [...jobs].sort((a, b) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0);
- });
+ const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
  const __tSectorCanton = startTimer();
  const sectionSlug = sharedResolveCantonSection(locale, canton);
@@ -10730,12 +10710,7 @@ ${staticAnalyticsHtml}
  const byCompany = cantonCompanyBuckets.get(canton);
  if (!byCompany) continue;
  for (const [cSlug, { name: companyName, jobs: companyJobs }] of byCompany) {
- const sortedJobs = [...companyJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(companyJobs);
  const companyCantonPageLocales = indexableLocalePageSet(
   localeList,
   () => companyJobs.length >= MIN_JOBS_PER_CANTON_COMPANY,
@@ -11069,12 +11044,7 @@ ${staticAnalyticsHtml}
  }
  continue;
  }
- const sortedJobs = [...ccJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(ccJobs);
  const cappedJobs = sortedJobs.slice(0, COMPANY_CITY_JOB_CAP);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCityPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
