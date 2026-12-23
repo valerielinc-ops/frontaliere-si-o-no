@@ -789,6 +789,8 @@ function dropsObject(kept: readonly string[], next: string): boolean {
   let at = kept.length - 1;
   while (at > 0 && !leavesOpen(kept[at])) at -= 1;
   while (at > 0 && leavesOpen(kept[at - 1])) at -= 1;
+  // «is looking for a teacher | for …»: the object is there.
+  if (/^looking$/i.test(kept[at - 1] ?? '')) return false;
   return NEEDS_OBJECT.test(kept[at] ?? '');
 }
 
@@ -861,10 +863,14 @@ function says(text: string, word: string): boolean {
   return at >= 0 && !/[\p{L}\p{N}]/u.test(`${text[at - 1] ?? ' '}${text[at + word.length] ?? ' '}`);
 }
 
-/** The role as the employer wrote it, without codes, zero-width break hints and loose separators at the ends. */
+/** «Wir suchen Sie: Eine Klassenhilfe …»: the role starts after the invitation. */
+const LEAD_IN = /^(?:[^:!?]{0,40}\b(?:looking for you|such(?:en|t) (?:dich|sie|euch)|cerc(?:hiamo|a) (?:te|lei|voi)(?:\/voi)?|(?:la|ti|vi) cerc(?:hiamo|a)|(?:vous|te) (?:re)?cherch(?:ons|e))|nous recherchons|(?:dringend )?gesucht)\s*[!:]\s*([\p{L}\d])(?=.{7})/iu;
+
+/** The role as the employer wrote it, without codes, an invitation in front, zero-width break hints and loose separators at the ends. */
 export function cleanRole(title: string): string {
   const role = closedPhrase(stripReferenceCodes(String(title || '').replace(/[\u00AD\u200B\u2060\uFEFF]/g, '').replace(/<[^<>]*>|\\?u(?:00a0|202f)/gi, ' ').replace(/\s+/g, ' ').trim()))
-    .replace(/^[\s,;:–—|/-]+/, '');
+    .replace(/^[\s,;:–—|/-]+/, '')
+    .replace(LEAD_IN, (_, first: string) => first.toUpperCase());
   return /\p{L}{2}/u.test(role.replace(/[([][^()[\]]*[)\]]/g, '')) ? role : '';
 }
 

@@ -98,6 +98,13 @@ describe('composeSerpJobTitle', () => {
     // Years, grades, contract names and qualifications are not codes.
     ['de', 'Sachbearbeiter/in Abt. III, Lehrstelle 2027', 'Amt Alfa', 'Zug', 'Sachbearbeiter/in Abt. III, Lehrstelle 2027 — Amt Alfa in Zug'],
     ['it', 'Auditor ISO 9001', 'Alfa SA', 'Chiasso', 'Auditor ISO 9001 — Alfa SA a Chiasso'],
+    // The invitation in front of the role is not the role.
+    ['de', 'Wir suchen Sie: Eine Klassenhilfe für die 4. Klasse (ca. 5 Stunden/Woche)', 'Schule Alfa', 'Biel/Bienne', 'Eine Klassenhilfe für die 4. Klasse — Schule Alfa in Biel/Bienne'],
+    ['en', 'We are looking for you: A class help for the 4th grade (about 5 hours / week)', 'Schule Alfa', 'Biel/Bienne', 'A class help for the 4th grade — Schule Alfa in Biel/Bienne'],
+    ['it', 'La cerchiamo: un’assistente di classe per la 4ª classe', 'Scuola Alfa', 'Bienne', 'Un’assistente di classe per la 4ª classe — Scuola Alfa a Bienne'],
+    ['fr', 'Nous vous recherchons: Une aide en classe pour la 4ème année', 'École Alfa', 'Bienne', 'Une aide en classe pour la 4ème année — École Alfa à Bienne'],
+    ['de', 'Schreiner/in Maschinist gesucht!', 'Holz Alfa AG', 'Uster', 'Schreiner/in Maschinist gesucht — Holz Alfa AG in Uster'],
+    ['en', 'The primary school Alfa is looking for a teacher for school curative education IF in cycle 2', 'Schule Alfa', 'Alfa', 'The primary school Alfa is looking for a teacher — Schule Alfa'],
     // Qualification, grade and part time outlive the employer's name; full time goes first.
     ['it', 'Installatore di impianti sanitari e di riscaldamento AFC (m/f/d) 80-100%', 'Alfa Sagl', 'Zugo', 'Installatore di impianti sanitari e di riscaldamento AFC a Zugo'],
     ['de', 'Dipl. Pflegefachfrau / Dipl. Pflegefachmann HF/FH (a) 40 - 60 %', 'Klinik Alfa', 'Zürich', 'Dipl. Pflegefachfrau HF/FH 40-60% — Klinik Alfa in Zürich'],
