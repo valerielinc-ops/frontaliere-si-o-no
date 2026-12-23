@@ -30,6 +30,7 @@ import {
  type ClaimOutcome,
 } from './sharedWriteRegistry';
 import { shouldEmitPath, EMIT_ALL_LOCALES } from './shared/localeEmitFilter';
+import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import {
  preservePostWalkDerivedOutput,
  type PostWalkDerivedKind,
@@ -442,6 +443,7 @@ export class WriteCollector {
  this._skippedByLocale++;
  return;
  }
+ if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
  // Cross-plugin/intra-plugin write collision check runs BEFORE any
  // physical-write short-circuit below (skipExisting, content-hash manifest).
  // Those short-circuits decide whether bytes hit disk, not whether the path

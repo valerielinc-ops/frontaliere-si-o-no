@@ -10,7 +10,7 @@ import {
   syncAuthoritativeJobSitemapIndex,
 } from '../scripts/lib/sitemap-shard.mjs';
 import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer } from './shared/archivedJobPosting';
-import { renderExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
+import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
@@ -140,7 +140,9 @@ import {
  type ExpiredArchiveRecordWithIdentity,
 } from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
-import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
+import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
+import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
+import { UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
 import { withInferredCanton } from './shared/archivedRecordCanton';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
@@ -2421,24 +2423,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * collapse AI/AR/BL/BS onto APPENZELLO/BASILEA via {@link resolveCantonGroup}.
   */
  type CantonLocale = 'it' | 'en' | 'de' | 'fr';
- const UNVERIFIED_JOB_SOCIAL_PREVIEW: Record<CantonLocale, { title: string; description: string }> = {
-  it: {
-   title: 'Annuncio archiviato | Cerca offerte attive',
-   description: 'Questo annuncio storico non è verificabile e potrebbe non essere più disponibile. Consulta le offerte attive su Frontaliere Ticino.',
-  },
-  en: {
-   title: 'Archived listing | Browse active jobs',
-   description: 'This historical listing could not be verified and may no longer be available. Browse current jobs on Frontaliere Ticino.',
-  },
-  de: {
-   title: 'Archiviertes Inserat | Aktuelle Stellen ansehen',
-   description: 'Dieses historische Inserat konnte nicht bestätigt werden und ist möglicherweise nicht mehr verfügbar. Entdecken Sie aktuelle Stellen bei Frontaliere Ticino.',
-  },
-  fr: {
-   title: 'Annonce archivée | Voir les offres actives',
-   description: 'Cette annonce historique n’a pas pu être confirmée et n’est peut-être plus disponible. Consultez les offres actuelles sur Frontaliere Ticino.',
-  },
- };
  type CantonSlugRecord = Record<CantonLocale, string> & { dePrefix?: string };
  type CantonSlugFile = {
    cantons: Record<string, CantonSlugRecord>;
@@ -14732,7 +14716,6 @@ ${staticAnalyticsHtml}
  type HistoricalArchiveFallback = JobInput & ArchivedEmployer & {
   displayTitle?: string;
   requirements?: string[];
-  recordedIdentity?: boolean;
   title?: string;
   company?: string;
   location?: string;
@@ -15756,6 +15739,33 @@ ${staticAnalyticsHtml}
   }
   return cache;
  };
+ // A job URL whose posting no record proves lists open vacancies instead. Built
+ // here because the active rows are released before the self-healing pass reads
+ // it: it keeps rendered links, never a row.
+ const jobLandingsStartedAt = performance.now();
+ const jobLandings = new UnresolvedJobLandings<any>({
+  locales: localeList.filter((locale) => shouldEmitLocale(locale)),
+  jobs: activeBridgeJobs,
+  titleFor: (job, locale) => stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale)),
+  hrefFor: (job, locale) => activeCanonicalJobHref(job, locale),
+  linkAttrsFor: jobSaveLinkAttrs,
+  cantonFor: (job) => resolveKnownJobCanton(job),
+  boardPathFor: (locale, canton) => `/${localePrefix[locale]}/${buildCantonAwareSection(locale, canton ?? AGGREGATE_KEY)}/`.replace(/\/+/g, '/'),
+  esc,
+ });
+ console.log(`[jobs-seo-pages] open-vacancy pages for unproven job URLs: index ready in ${Math.round(performance.now() - jobLandingsStartedAt)} ms`);
+ const landingForRoute = (locale: JobSeoLocale, relPath: string, employer?: string): UnresolvedJobLanding => {
+  const [section, leaf] = relPath.split('/').filter(Boolean).slice(-2);
+  // The Ticino section once held every canton, so it proves none.
+  const sectionCanton = resolveCantonFromSection(locale, section);
+  return jobLandings.page(locale, leaf, {
+   routeCanton: sectionCanton === 'TI' || sectionCanton === AGGREGATE_KEY ? null : sectionCanton,
+   employer,
+   hasDemand: trafficFilter.hasTrafficEvidence([relPath]),
+  });
+ };
+ const landingBodyHtml = (landing: UnresolvedJobLanding): string =>
+  `<div class="ft-expired-shell"><header class="ft-expired-intro"><h1 data-job-landing>${esc(landing.heading)}</h1></header>\n${landing.sectionsHtml}</div>`;
  // No late archive reader needs the full active records after this projection.
  // Clearing the shared array also severs the reference held by the memory
  // context; the compact bridge records remain bounded to route/title fields.
@@ -16483,10 +16493,10 @@ ${staticAnalyticsHtml}
  const recordedEmployer = employerAttribution === 'verified' || employerAttribution === 'unverified';
  const unverifiedEmployer = employerAttribution === 'unverified';
  const { company: jobCompany, companyKey: expiredCompanyKey } = resolveArchivedEmployer(ejData, {
-  company: hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company : slugInfo?.company,
-  companyKey: hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey : slugInfo?.companyKey,
+  company: hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company : undefined,
+  companyKey: hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey : undefined,
  });
- const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : slugInfo?.location || '');
+ const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
  const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
  const jobSector = String(ejData?.sector || '');
@@ -16627,19 +16637,23 @@ ${staticAnalyticsHtml}
  // Canton-aware: was hardcoded to the TI hub (sectionByLocale[locale]) for
  // every job, so a non-TI job's "Lavoro in <canton>" links and breadcrumb
  // targeted the Ticino hub instead of the job's own canton hub (#6418).
- const listingPath = `${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}/`.replace(/\/+/g, '/');
- const unknownCopy = unverifiedJobCopy[locale as keyof typeof unverifiedJobCopy] || unverifiedJobCopy.it;
- const copy = hasRealTitle ? (expiredBannerCopy[locale] ?? expiredBannerCopy.it) : unknownCopy;
+ // Null for every recorded posting: only a URL without one becomes a list of
+ // open vacancies for the role and the place it names.
+ const landing = hasRealTitle ? null : landingForRoute(locale, relPath, slugInfo?.company);
+ const pageCanton = landing ? landing.canton ?? AGGREGATE_KEY : jobCanton;
+ const listingPath = `${localePrefix[locale]}/${buildCantonAwareSection(locale, pageCanton)}/`.replace(/\/+/g, '/');
+ const copy = expiredBannerCopy[locale] ?? expiredBannerCopy.it;
  // Canton display name resolved per-locale (see hoisting note above).
- const displayCanton = getCantonDisplayLabel(jobCanton, locale);
+ const displayCanton = getCantonDisplayLabel(pageCanton, locale);
  const escDisplayCanton = esc(displayCanton);
 
- // Rich content fallback chain: expired-jobs.json → orphan enriched data → slug extraction
+ // Rich content fallback chain: expired-jobs.json → orphan enriched data
  // jobCompany/jobLocation/jobCanton/etc. are hoisted above the for-locale
  // loop (per-slug invariants); displayCanton/escDisplayCanton
  // are NOT (they vary by locale — see note above the loop).
- const candidateTitle = hasRealTitle ? recordedTitleForLocale(locale) : slugInfo?.title;
- const jobTitle = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(candidateTitle, locale, hasRealTitle ? ejData ?? gscInfo : undefined, copy.title));
+ const jobTitle = landing
+  ? landing.heading
+  : stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title));
  const jobDescription = hasRealTitle ? stripLeadingSectionLabel(String(ejData?.descriptionByLocale?.[locale] || ejData?.descriptionByLocale?.it || ejData?.description || gscInfo?.descriptionByLocale?.[locale] || gscInfo?.descriptionByLocale?.it || '')) : '';
  // SERP title via the shared role>city>company>brand cascade — same
  // composer as ACTIVE job pages, so an expired listing reads like a job
@@ -16668,16 +16682,14 @@ ${staticAnalyticsHtml}
  // never break audit:title-uniqueness, it only avoids the mid-`…` truncation
  // on the non-colliding majority (22.8 % of expired titles overflowed at
  // role+city > 66 char).
- const __expiredNoCityProbe = hasRealTitle
-  ? composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { cityOptional: true, measureLength: (s) => esc(s).length })
-  : composeSerpJobTitle(copy.title, '', jobLocation, locale, { cityOptional: true, measureLength: (s) => esc(s).length });
- const __expiredCityDroppable = hasRealTitle
-  && (noCityTitleCollisionByLocale[locale].get(__expiredNoCityProbe) || 0) <= 1;
+ const __expiredNoCityProbe = composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { cityOptional: true, measureLength: (s) => esc(s).length });
+ const __expiredCityDroppable = (noCityTitleCollisionByLocale[locale].get(__expiredNoCityProbe) || 0) <= 1;
  const __expiredCompose = (disambiguator?: string): string =>
-  hasRealTitle
-   ? composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator), cityOptional: __expiredCityDroppable, measureLength: (s) => esc(s).length })
-   : composeSerpJobTitle(copy.title, '', jobLocation, locale, { disambiguator, measureLength: (s) => esc(s).length });
- let pageTitleRaw = __expiredCompose();
+  composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator), cityOptional: __expiredCityDroppable, measureLength: (s) => esc(s).length });
+ // A list of vacancies is noindex and shared by many URLs: its heading is the
+ // title, without a reference that would only pretend to tell them apart.
+ let pageTitleRaw = landing ? landing.heading : __expiredCompose();
+ if (!landing) {
  // <h1> equality guard (audit:h1-title-duplicates): the static H1 below is
  // "role — company"; when the cascade lands on that exact string and the
  // brand didn't fit, force a metadata token to keep title ≠ h1.
@@ -16690,6 +16702,7 @@ ${staticAnalyticsHtml}
  // so a re-posted twin (active page + expired soft-landing, same role +
  // company + city) can never emit a duplicate <title> within the locale.
  pageTitleRaw = claimUniqueTitle(locale, pageTitleRaw, `${slug}::${locale}`, __expiredCompose);
+ }
  const pageTitle = esc(finalizeJobBoardTitle(pageTitleRaw));
 
  // Meta description: lead with role + company + place (city when known,
@@ -16706,7 +16719,9 @@ ${staticAnalyticsHtml}
  const __descPlace = __descCity
   ? ` ${__descConnector} ${__descCity}${displayCanton && !__descSplit.conflict && displayCanton !== __descCity ? ` (${displayCanton})` : ''}`
   : '';
- const pageDesc = `${jobTitle}${jobCompany ? ` — ${jobCompany}` : ''}${__descPlace}. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
+ const pageDesc = landing
+  ? landing.description
+  : `${jobTitle}${jobCompany ? ` — ${jobCompany}` : ''}${__descPlace}. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
 
  // Seed expired job data as window global so the SPA can render
  // rich content (title, company, description) without depending on
@@ -16747,6 +16762,7 @@ ${staticAnalyticsHtml}
  const rawJobRequirements = hasRealTitle ? ejData?.requirementsByLocale?.[locale] || ejData?.requirements || gscInfo?.requirementsByLocale?.[locale] || gscInfo?.requirements : [];
  const jobRequirements: string[] = Array.isArray(rawJobRequirements) ? rawJobRequirements.map((item: unknown) => String(item ?? '').trim()).filter(Boolean) : [];
  const expiredDataObj: Record<string, unknown> = { slug: hasRealTitle ? slug : routeSlug };
+ if (landing) expiredDataObj.landing = true;
  if (jobRequirements.length) expiredDataObj.requirements = jobRequirements;
  if (hasRealTitle && ejData?.description) expiredDataObj.description = ejData.description;
  if (expiredTitle) expiredDataObj.title = expiredTitle;
@@ -16814,10 +16830,10 @@ ${staticAnalyticsHtml}
  : [...__slCandidatePaths, __slItLegacyMirror];
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Description and facts of this job, the same for the static page and the edge record.
- const composeExpiredCore = (): string[] => composeExpiredJobCoreParts({
-  locale, esc, hasRealTitle, unknownDetailsHeading: unknownCopy.details,
+ const composeExpiredCore = (): string[] => landing ? [landing.sectionsHtml] : composeExpiredJobCoreParts({
+  locale, esc,
   jobTitle, jobCompany, jobLocation, displayCanton, jobDescription, jobRequirements,
-  salaryText: hasRealTitle && jobSalaryMin !== undefined
+  salaryText: jobSalaryMin !== undefined
    ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
    : '',
   jobContract, jobSector, jobDatePosted, jobExpiredAt,
@@ -16842,9 +16858,12 @@ ${staticAnalyticsHtml}
   if (section && writer && !writeSoftLandingPage(relPath.slice(1), '', false, locale, true)) {
    expiredJobEdgeOccupiedPathCount++;
   } else if (section && writer) {
-   const similarSource = sameCompanyActiveJobs.length > 0
-    ? sameCompanyActiveJobs
-    : selectRecentJobs(slug, slug, jobCanton);
+   // The landing carries its own lists in `contentHtml`.
+   const similarSource = landing && expiredJobEdgeRequestedSections.includes(section)
+    ? []
+    : sameCompanyActiveJobs.length > 0
+     ? sameCompanyActiveJobs
+     : selectRecentJobs(slug, slug, pageCanton);
    const similarActiveJobs = similarSource.flatMap((job: any) => {
     const href = activeCanonicalJobHref(job, locale, !localeOwned);
     const title = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale));
@@ -16872,24 +16891,21 @@ ${staticAnalyticsHtml}
     }).map((entry) => ({ locale: entry.hreflang, href: entry.href }))
     : [];
    const selfUrl = `${BASE_URL}${withSlash(relPath)}`;
+   assertNoRetiredJobTitle(`<title>${pageTitleRaw}</title><h1>${jobTitle}</h1>`, relPath);
    const added = writer.addPage(relPath, section, {
     canonicalPath: relPath,
     section,
     slug,
     title: jobTitle,
     pageTitle: finalizeJobBoardTitle(pageTitleRaw),
-    socialTitle: hasRealTitle
-     ? finalizeJobBoardTitle(pageTitleRaw)
-     : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale].title,
+    socialTitle: finalizeJobBoardTitle(pageTitleRaw),
     metaDescription: softLandingMetaDescription(locale, pageDesc),
-    socialDescription: hasRealTitle
-     ? softLandingMetaDescription(locale, pageDesc)
-     : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale].description,
+    socialDescription: softLandingMetaDescription(locale, pageDesc),
     employer: jobCompany,
     place: jobLocation,
-    canton: jobCanton,
+    canton: pageCanton,
     expiredAt: jobExpiredAt,
-    expiredMessage: copy.banner,
+    expiredMessage: landing ? '' : copy.banner,
     boardUrl: `${BASE_URL}${listingPath}`,
     similarHeading,
     similarActiveJobs,
@@ -16955,7 +16971,8 @@ ${staticAnalyticsHtml}
  // Up to 5 jobs of the same employer, else 5 recent ones of the canton
  // (deterministic by slug hash, O(1) via pre-computed pool), so every archived
  // page keeps links to live listings.
- const expiredRelatedJobs = renderExpiredRelatedJobsHtml<any>({
+ // A landing prints its own lists: the same field carries them into the digest.
+ const expiredRelatedJobs: ExpiredRelatedJobsHtml = landing ? { source: 'recent', linkCount: 0, html: landing.sectionsHtml } : renderExpiredRelatedJobsHtml<any>({
   locale,
   company: jobCompany,
   displayCanton,
@@ -16985,7 +17002,7 @@ ${staticAnalyticsHtml}
    trackingPaths: paths,
    company: jobCompany,
    location: jobLocation,
-   canton: jobCanton,
+   canton: pageCanton,
    sector: jobSector,
    contract: jobContract,
    datePosted: jobDatePosted,
@@ -17024,7 +17041,8 @@ ${staticAnalyticsHtml}
   // a past validThrough, and a noindex page cannot use it in Search anyway;
   // the WebPage + BreadcrumbList blocks stay. The verdict is per job and part
   // of the reuse manifest (`demandIndexable`), so a reused page flips with it.
-  if (!expiredDemandIndexable || unverifiedEmployer) {
+  // A list of open vacancies is not a posting either.
+  if (landing || !expiredDemandIndexable || unverifiedEmployer) {
    currentJobPostingLd = '';
    return currentJobPostingLd;
   }
@@ -17124,6 +17142,9 @@ ${staticAnalyticsHtml}
  // JobExpiredView: one readable column, a clear identity block, then the
  // full description and the supporting facts. The class names are intentionally
  // stable hooks for seo-static.css; the text contract stays unchanged.
+ if (landing) {
+ staticBodyParts.push(landingBodyHtml(landing));
+ } else {
  staticBodyParts.push('<div class="ft-expired-shell">');
  staticBodyParts.push('<header class="ft-expired-intro">');
 
@@ -17235,6 +17256,7 @@ ${staticAnalyticsHtml}
 
  staticBodyParts.push(`<p class="ft-expired-cta"><a href="${listingPath}">${esc(archiveRelatedLabel[locale] || archiveRelatedLabel.it)} \u2192</a></p>`);
  staticBodyParts.push('</div>');
+ }
  // Audit opt-out marker: text-html-ratio (and other content-quality gates)
  // skip pages carrying this marker, since prose has been deliberately stripped.
  if (STRIP_EXPIRED_JOB_PROSE) staticBodyParts.push(EJP_STRIPPED_MARKER);
@@ -17321,11 +17343,10 @@ ${staticAnalyticsHtml}
  // bot-gated, so it coexists with the SPA banner and never inflates AD_REQUESTS.
  // Gated to has-traffic so the ~250 B snippet only lands on pages with users.
  const __slAdSnippet = __slKeepProse ? ADSENSE_SNIPPET : '';
- const __slSocialPreview = hasRealTitle ? undefined : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale];
  const __slFullHtml = buildSoftLandingHtml(
  locale, pageTitle, pageDesc, expiredRobotsTag,
  selfUrl, hreflangLinks, jsonLdScripts, expiredWindowData,
- staticBody, __slAdSnippet, __slSocialPreview
+ staticBody, __slAdSnippet
  );
  recordPhase('ejp:shell', __tEjpShell);
 
@@ -18675,73 +18696,101 @@ ${staticAnalyticsHtml}
    ].join('\n');
   };
 
+  // No record proves which posting stood at this URL: list open vacancies for
+  // the role and the place the URL names, and claim nothing about the posting.
+  const buildOpenVacanciesHtml = (
+   slugKey: string,
+   relPath: string,
+   locale: CantonLocale,
+   hreflangLinks = '',
+  ): string => {
+   const employer = hasOffensiveTerm(slugKey) ? undefined : extractInfoFromSlug(slugKey)?.company;
+   const landing = landingForRoute(locale, relPath, employer);
+   const url = `${BASE_URL}${withSlash(relPath)}`;
+   const breadcrumb = inlineScriptJson({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+     { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: `${BASE_URL}/` },
+     { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(landing.canton ?? AGGREGATE_KEY, locale)), item: `${BASE_URL}${withSlash(landing.boardPath)}` },
+     { '@type': 'ListItem', position: 3, name: landing.heading },
+    ],
+   });
+   const pageLd = inlineScriptJson({
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: landing.heading, description: landing.description, url, inLanguage: locale,
+   });
+   return buildSoftLandingHtml(
+    locale,
+    esc(finalizeJobBoardTitle(landing.heading)),
+    landing.description,
+    ROBOTS_NOINDEX_FOLLOW,
+    url,
+    hreflangLinks,
+    `<script type="application/ld+json">${breadcrumb}</script><script type="application/ld+json">${pageLd}</script>`,
+    inlineScriptJson({ slug: demandRouteSlug(relPath), landing: true }),
+    landingBodyHtml(landing),
+    '',
+   );
+  };
+
   const buildHistoricalArchiveHtml = (
   slugKey: string,
   relPath: string,
   locale: CantonLocale,
-  archive?: HistoricalArchiveFallback,
+  archive: HistoricalArchiveFallback,
   hreflangLinks = '',
  ): string => {
   const copy = historicalArchiveCopy[locale] || historicalArchiveCopy.it;
-  const unknownCopy = unverifiedJobCopy[locale] || unverifiedJobCopy.it;
-  const recordedIdentity = archive?.recordedIdentity === true;
-  const notice = recordedIdentity ? copy.notice : unknownCopy.banner;
+  const notice = copy.notice;
   const slugInfo = hasOffensiveTerm(slugKey) ? null : extractInfoFromSlug(slugKey);
-  const titleRaw = recordedIdentity
-   ? stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive?.displayTitle || archive?.title, locale, archive, copy.original))
-   : unknownCopy.title;
-  const employerAttribution = archive?.employerAttribution;
-  const { company } = resolveArchivedEmployer(archive, {
-   company: recordedIdentity ? archive?.company || slugInfo?.company : slugInfo?.company,
-  });
-  const location = String(recordedIdentity ? archive?.location || slugInfo?.location || '' : slugInfo?.location || '');
-  const canton = recordedIdentity ? String(archive?.canton || sharedResolveJobCanton({ location }) || DEFAULT_CANTON) : AGGREGATE_KEY;
+  const titleRaw = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive.displayTitle || archive.title, locale, archive, copy.original));
+  const employerAttribution = archive.employerAttribution;
+  const { company } = resolveArchivedEmployer(archive, { company: archive.company || slugInfo?.company });
+  const location = String(archive.location || slugInfo?.location || '');
+  const canton = String(archive.canton || sharedResolveJobCanton({ location }) || DEFAULT_CANTON);
   const section = buildCantonAwareSection(locale, canton);
   const listingPath = `${localePrefix[locale]}/${section}`.replace(/\/+/g, '/');
   const historicalUrl = `${BASE_URL}${withSlash(relPath)}`;
-  const archiveTitleQualifier = recordedIdentity
-   ? jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale]
-   : undefined;
+  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale];
   const pageTitleRaw = composeSerpJobTitle(titleRaw, company, location, locale, {
    disambiguator: archiveTitleQualifier,
    measureLength: (s) => esc(s).length,
   });
   const pageTitle = esc(finalizeJobBoardTitle(pageTitleRaw));
-  const unverifiedSocialPreview = recordedIdentity ? undefined : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale];
-  const description = stripLeadingSectionLabel(String(archive?.description || ''));
-  const descriptionHtml = description.trim() || archive?.requirements?.length ? renderJobDescriptionContent(description, locale, archive?.requirements || []) : '';
+  const description = stripLeadingSectionLabel(String(archive.description || ''));
+  const descriptionHtml = description.trim() || archive.requirements?.length ? renderJobDescriptionContent(description, locale, archive.requirements || []) : '';
   const detailItems = [
    company ? `<li><strong>${locale === 'it' ? 'Azienda' : locale === 'en' ? 'Company' : locale === 'de' ? 'Arbeitgeber' : 'Employeur'}:</strong> ${esc(company)}</li>` : '',
    `<li><strong>${locale === 'it' ? 'Posizione' : locale === 'en' ? 'Position' : locale === 'de' ? 'Position' : 'Poste'}:</strong> ${esc(titleRaw)}</li>`,
    location ? `<li><strong>${locale === 'it' ? 'Sede' : locale === 'en' ? 'Location' : locale === 'de' ? 'Standort' : 'Lieu'}:</strong> ${esc(location)}</li>` : '',
-   recordedIdentity && archive?.sector ? `<li><strong>${locale === 'it' ? 'Settore' : locale === 'en' ? 'Sector' : locale === 'de' ? 'Branche' : 'Secteur'}:</strong> ${esc(archive.sector)}</li>` : '',
-   recordedIdentity && archive?.contract ? `<li><strong>${locale === 'it' ? 'Contratto' : locale === 'en' ? 'Contract' : locale === 'de' ? 'Vertrag' : 'Contrat'}:</strong> ${esc(archive.contract)}</li>` : '',
-   recordedIdentity && archive?.datePosted ? `<li><strong>${locale === 'it' ? 'Pubblicata' : locale === 'en' ? 'Posted' : locale === 'de' ? 'Veröffentlicht' : 'Publiée'}:</strong> ${esc(archive.datePosted.slice(0, 10))}</li>` : '',
-   recordedIdentity && archive?.expiredAt ? `<li><strong>${locale === 'it' ? 'Archiviata' : locale === 'en' ? 'Archived' : locale === 'de' ? 'Archiviert' : 'Archivée'}:</strong> ${esc(archive.expiredAt.slice(0, 10))}</li>` : '',
+   archive.sector ? `<li><strong>${locale === 'it' ? 'Settore' : locale === 'en' ? 'Sector' : locale === 'de' ? 'Branche' : 'Secteur'}:</strong> ${esc(archive.sector)}</li>` : '',
+   archive.contract ? `<li><strong>${locale === 'it' ? 'Contratto' : locale === 'en' ? 'Contract' : locale === 'de' ? 'Vertrag' : 'Contrat'}:</strong> ${esc(archive.contract)}</li>` : '',
+   archive.datePosted ? `<li><strong>${locale === 'it' ? 'Pubblicata' : locale === 'en' ? 'Posted' : locale === 'de' ? 'Veröffentlicht' : 'Publiée'}:</strong> ${esc(archive.datePosted.slice(0, 10))}</li>` : '',
+   archive.expiredAt ? `<li><strong>${locale === 'it' ? 'Archiviata' : locale === 'en' ? 'Archived' : locale === 'de' ? 'Archiviert' : 'Archivée'}:</strong> ${esc(archive.expiredAt.slice(0, 10))}</li>` : '',
   ].filter(Boolean).join('');
   const staticBody = [
-   // Keep the location in the heading when known. For slug-only historical
-   // records, the truthful translated qualifier prevents the fallback H1
+   // Keep the location in the heading when known; the qualifier keeps the H1
    // from becoming byte-identical to the SERP title.
-   `<h1>${esc(historicalArchiveHeading(titleRaw, company, location, recordedIdentity ? copy.headingQualifier : ''))}</h1>`,
+   `<h1>${esc(historicalArchiveHeading(titleRaw, company, location, copy.headingQualifier))}</h1>`,
    `<p><strong>${esc(notice)}</strong></p>`,
-   !recordedIdentity ? '' : descriptionHtml
+   descriptionHtml
     ? `<section><h2>${copy.original}</h2>${descriptionHtml}</section>`
     : `<section><h2>${copy.original}</h2><p>${copy.noDescription}</p></section>`,
-   `<section><h2>${recordedIdentity ? copy.details : unknownCopy.details}</h2><ul>${detailItems}</ul></section>`,
-   `<section><h2>${copy.next}</h2><p>${recordedIdentity ? `${copy.nextBody} ` : ''}<a href="${withSlash(listingPath)}">${copy.cta}</a>.</p></section>`,
+   `<section><h2>${copy.details}</h2><ul>${detailItems}</ul></section>`,
+   `<section><h2>${copy.next}</h2><p>${copy.nextBody} <a href="${withSlash(listingPath)}">${copy.cta}</a>.</p></section>`,
    introducesOffensiveTerm(slugKey, locale, jobOffensiveSourceTitle(archive)) ? '' : `<p><small>Historical slug: <code>${esc(slugKey)}</code></small></p>`,
   ].join('\n');
   const pageDescription = `${titleRaw}${company ? ` — ${company}` : ''}${location ? `, ${location}` : ''}. ${notice}`;
   const expiredPayload = inlineScriptJson({
-   slug: recordedIdentity ? slugKey : relPath.replace(/\/+$/, '').split('/').pop() || slugKey,
-   title: recordedIdentity ? titleRaw : undefined,
+   slug: slugKey,
+   title: titleRaw,
    company,
    employerAttribution,
    location,
-   descriptionByLocale: recordedIdentity && description ? { [locale]: description } : undefined,
-   requirements: recordedIdentity ? archive?.requirements : undefined,
-   expiredAt: recordedIdentity ? archive?.expiredAt : undefined,
+   descriptionByLocale: description ? { [locale]: description } : undefined,
+   requirements: archive.requirements,
+   expiredAt: archive.expiredAt,
   });
   const breadcrumb = inlineScriptJson({
    '@context': 'https://schema.org',
@@ -18757,23 +18806,22 @@ ${staticAnalyticsHtml}
    name: pageTitleRaw, description: `${titleRaw}${company ? ` — ${company}` : ''}. ${notice}`,
    url: historicalUrl, inLanguage: locale,
   });
-  const archivedPosting = recordedIdentity ? buildArchivedJobPosting({
-   ...archive, slug: slugKey, title: titleRaw, company, description: renderJobPostingDescription(description, locale, archive?.requirements || []),
+  const archivedPosting = buildArchivedJobPosting({
+   ...archive, slug: slugKey, title: titleRaw, company, description: renderJobPostingDescription(description, locale, archive.requirements || []),
    addressLocality: location || undefined, addressRegion: canton,
-  }, notice, { locale, url: historicalUrl, baseUrl: BASE_URL, knownSlugs: knownEmployerProfileSlugs }) : null;
+  }, notice, { locale, url: historicalUrl, baseUrl: BASE_URL, knownSlugs: knownEmployerProfileSlugs });
   const archivePostingLd = archivedPosting ? `<script type="application/ld+json">${inlineScriptJson(archivedPosting)}</script>` : '';
   return buildSoftLandingHtml(
    locale,
    pageTitle,
    pageDescription,
-   recordedIdentity && countHtmlBodyWords(staticBody) >= MIN_INDEXABLE_WORDS ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW,
+   countHtmlBodyWords(staticBody) >= MIN_INDEXABLE_WORDS ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW,
    historicalUrl,
    hreflangLinks,
    `<script type="application/ld+json">${breadcrumb}</script><script type="application/ld+json">${archivePageLd}</script>${archivePostingLd}`,
    expiredPayload,
    staticBody,
    '',
-   unverifiedSocialPreview,
   );
  };
  // Iterate the large registry directly instead of materializing one tuple
@@ -18881,7 +18929,6 @@ ${staticAnalyticsHtml}
  const job = historicalArchivePayloads.take(localePathClaimKey(trackedPath));
  const archive: HistoricalArchiveFallback | undefined = job && {
   ...job,
-  recordedIdentity: true,
   displayTitle: localizedJobDisplayTitle(job, locale) || jobDisplayTitle(job),
   location: job.location || job.addressLocality,
   canton: sharedResolveJobCanton(job),
@@ -18897,7 +18944,9 @@ ${staticAnalyticsHtml}
   verifiedExpiredTermPaths.add(withSlash(relPath));
  }
  const hreflangLinks = buildTrackedHreflangLinks(slug, emissionPaths);
- const html = buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks);
+ const html = archive
+  ? buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks)
+  : buildOpenVacanciesHtml(slug, relPath, locale, hreflangLinks);
  const wroteHistorical = writeSoftLandingPage(relPath.replace(/^\//, ''), html);
  if (!wroteHistorical) continue;
  if (archive) historicalArchiveCount++;
@@ -18910,7 +18959,7 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Relocated ${relocatedActiveCount} active cross-canton drift URLs to their live canonical page (no orphan tombstone)`);
  }
  if (healedCount > 0) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Preserved ${historicalFallbackCount} historical tracking paths with full archive pages (${historicalArchiveCount} reused archived payloads)`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Preserved ${historicalFallbackCount} historical tracking paths (${historicalArchiveCount} archived postings, ${historicalFallbackCount - historicalArchiveCount} open-vacancy pages; by scope, both passes: ${JSON.stringify(jobLandings.pagesByScope)})`);
  }
  console.log(
   `\x1b[36m[jobs-seo-pages]\x1b[0m expired emit policy: ` +

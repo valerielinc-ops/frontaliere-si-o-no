@@ -196,6 +196,19 @@ function getStaticBodyHtml(): string | null {
  return null;
 }
 
+/**
+ * Heading of the open-vacancies page the build writes for a URL whose posting no
+ * record proves (`unresolvedJobLanding.ts`); null on every other page. There the
+ * slug names no posting, so nothing guessed from it may be shown as one.
+ */
+function getLandingHeading(): string | null {
+ try {
+ const html = (window as unknown as Record<string, unknown>).__STATIC_BODY_HTML__;
+ if (typeof html !== 'string') return null;
+ return new DOMParser().parseFromString(html, 'text/html').querySelector('h1[data-job-landing]')?.textContent?.trim() || null;
+ } catch { return null; }
+}
+
 interface ActiveJobLink {
  href: string;
  title: string;
@@ -272,6 +285,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
   const gateSkin = jobGateSkin(jobGate.arm);
 
  const [staticBodyHtml] = useState(() => getStaticBodyHtml());
+ const [landingHeading] = useState(() => getLandingHeading());
  const descriptionPreview = useMemo(() => {
   if (!staticBodyHtml) return '';
   const body = new DOMParser().parseFromString(staticBodyHtml, 'text/html').body;
@@ -644,8 +658,8 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  )}
  </div>
  <div className={JOB_DETAIL_HEADER_COPY_CLASS}>
- <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{slugParts.title}</h1>
- {(slugParts.company || slugParts.location) && (
+ <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{landingHeading ?? slugParts.title}</h1>
+ {!landingHeading && (slugParts.company || slugParts.location) && (
  <p className={JOB_DETAIL_HEADER_SUBTITLE_CLASS}>
  {slugParts.company && (companyTarget ? (
  <button
@@ -670,7 +684,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  )}
  </div>
  </div>
- {alreadySignedIn && (
+ {alreadySignedIn && !landingHeading && (
  <JobDetailMetadataRow>
   <JobDetailMetaPill tone="warning" icon={<Briefcase className="w-3 h-3" aria-hidden="true" />}>
    {BANNER_COPY[locale] ?? BANNER_COPY.it}
@@ -687,7 +701,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  );
 
 
- const companyBanner = slugParts.company && companyTarget && (
+ const companyBanner = !landingHeading && slugParts.company && companyTarget && (
  <>
  <button
  type="button"
@@ -910,9 +924,6 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  {/* Company banner */}
  {companyBanner}
 
- {/* Active jobs */}
- {activeJobsSection}
-
  {/* Sign-in / alert block */}
  <div ref={gateImpressionRef} id="job-auth-gate" role="region" aria-label={t('jobBoard.gate.title')} className={gateSkin.container} data-jobgate-arm={jobGate.enrolled ? jobGate.arm : undefined}>
  <h2 className={gateSkin.heading}>
@@ -1071,6 +1082,9 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  </div>
 
  {/* The complete static source is rendered only in the unlocked branch. */}
+
+ {/* Never above the gate: the owner's rule of 23/12/2026 (same as JobExpiredView). */}
+ {activeJobsSection}
 
  {/* Job alert opt-in */}
  <JobAlertSection initialKeyword={slugParts.title || ''} />
