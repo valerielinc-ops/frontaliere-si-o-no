@@ -1,0 +1,48 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import { fetchAllStadtWinterthurJobs, STADT_WINTERTHUR_LISTING_URL } from '../scripts/lib/stadt-winterthur-job-parser.mjs';
+import { jobPostingPage, pagesReader, place } from './helpers/publicEmployerPages';
+
+const ad = (id: number) => `https://jobs.winterthur.ch/?yid=${id}`;
+const row = (id: number, title: string) => `<tr class="alternative_${id % 2}"><td class="real_table_col1"><a href="${ad(id)}" target="_top">${title}</a></td>
+  <td class="real_table_col4">50 - 79 %, 80 - 100 %</td></tr>`;
+const table = (...rows: string[]) => `<table id="joboffers" class="real_table"><tbody>${rows.join('')}</tbody></table>`;
+
+describe('Stadt Winterthur', () => {
+  it('takes workload from the title, never from the search buckets, and names the seat only without a place', async () => {
+    const jobs = await fetchAllStadtWinterthurJobs({
+      read: pagesReader({
+        [STADT_WINTERTHUR_LISTING_URL]: table(row(1, 'Musterberatung (90 %)'), row(2, 'Musterpraktikum')),
+        [ad(1)]: jobPostingPage({
+          datePosted: '2026-12-01', validThrough: '2027-01-10',
+          jobLocation: place({ addressLocality: 'Winterthur', postalCode: '8406', streetAddress: 'Diverse Standorte' }),
+        }),
+        [ad(2)]: jobPostingPage({ datePosted: '2026-12-02' }),
+      }),
+    });
+
+    expect(jobs[0]).toMatchObject({
+      company: 'Stadt Winterthur', location: 'Winterthur', canton: 'ZH', postalCode: '8406',
+      pensum: '90%', datePosted: '2026-12-01', validThrough: '2027-01-10',
+    });
+    expect(jobs[0]).not.toHaveProperty('streetAddress');
+    expect(jobs[1]).toMatchObject({ location: 'Winterthur', postalCode: '8400' });
+    expect(jobs[1]).not.toHaveProperty('pensum');
+    expect(jobs.locationSources).toEqual({ ad: 1, fallback: 1 });
+  });
+
+  it('drops only a vacancy page that is gone and fails on anything else', async () => {
+    const run = (listing: string | number, second: number) => fetchAllStadtWinterthurJobs({
+      read: pagesReader({ [STADT_WINTERTHUR_LISTING_URL]: listing, [ad(1)]: jobPostingPage({}), [ad(2)]: second }),
+    });
+    const both = table(row(1, 'Muster A'), row(2, 'Muster B'));
+
+    await expect(run(both, 410)).resolves.toHaveLength(1);
+    await expect(run(both, 500)).rejects.toThrow('500');
+    await expect(run(503, 410)).rejects.toThrow('503');
+    await expect(run(table(row(1, 'Muster A'), '<tr class="alternative_0"><td>neu</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
+    const empty = await run('<html>Wartung</html>', 410);
+    expect(empty).toHaveLength(0);
+    expect(empty.discoveredCount).toBe(0);
+  });
+});
