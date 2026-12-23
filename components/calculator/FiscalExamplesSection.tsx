@@ -1,5 +1,7 @@
+import { useLayoutEffect } from 'react';
 import { renderFiscalExamplesTable } from '@/build-plugins/shared/fiscalExamplesTable';
 import { useTranslation } from '@/services/i18n';
+import { releaseHeldStaticNode } from '@/services/staticFallbackHandoff';
 
 /**
  * Gli otto esempi lordo -> netto di /calcola-stipendio/, con lo stesso renderer
@@ -8,6 +10,9 @@ import { useTranslation } from '@/services/i18n';
  */
 export default function FiscalExamplesSection() {
  const { locale } = useTranslation();
+ // Same commit that draws this table drops the parked static one: no frame
+ // without a table and none with two.
+ useLayoutEffect(() => releaseHeldStaticNode('#fiscal-examples-2026'), []);
  return (
   <div className="max-w-none" dangerouslySetInnerHTML={{ __html: renderFiscalExamplesTable(locale) }} />
  );
