@@ -1351,7 +1351,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             ...(eocIdentity ? { attestedEocIdentity: true } : {}),
           });
 
-          if (locale === 'it' && indexable) {
+          // Every indexable locale is its own <url>: an alternate that is never
+          // listed as a <loc> is not discovered from the sitemap, and
+          // sitemapAliasPlugin strips the whole group as non-reciprocal.
+          if (indexable) {
             sitemapEntries.push({ canonical: urlPath, alternates });
           }
           if (locale === 'it') employerJobCounts.set(slug, liveActive);

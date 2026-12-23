@@ -443,6 +443,7 @@ import {
  jobMatchesCity,
  type CityHubKey,
 } from './cityJobsHub';
+import { jobCityCrumb } from './shared/jobBreadcrumbCity';
 import {
  SECTOR_HUB_KEYS,
  SECTOR_HUB_DISPLAY,
@@ -3270,21 +3271,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  };
  return map[locale] || map.it;
  };
- // Canton-aware breadcrumb label. Reflects the JOB'S canton, not the URL
- // canton segment — required for bridge pages where a job moved across
- // cantons and the old URL slug still lives on. Without this, a page
- // served at /cerca-lavoro-ticino/<bridge> for a job now in Appenzell
- // displayed "Tutte le offerte di lavoro in Ticino" while linking to
- // /cerca-lavoro-appenzello/ — a visible inconsistency for the user.
- const allJobsLinkLabel = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
- const map: Record<string, string> = {
- it: `Tutte le offerte di lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
- en: `All job offers ${cantonPlacePhrase(cantonDisplay, locale)}`,
- de: `Alle Stellenangebote ${germanCantonPrep(cantonDisplay)}`,
- fr: `Toutes les offres d'emploi ${frenchCantonPrep(cantonDisplay)}`,
- };
- return map[locale] || map.it;
- };
  const cantonPracticalNote0 = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const dePrep = germanCantonPrep(cantonDisplay);
  const frPrep = frenchCantonPrep(cantonDisplay);
@@ -5449,13 +5435,20 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  ...(canonicalKeywords.length > 0 ? { skills: canonicalKeywords.join(', ') } : {}),
  ...(canonicalRequirements.length > 0 ? { qualifications: canonicalRequirements.join('\n') } : {}),
  });
+  // One trail for the JSON-LD and the visible breadcrumb.
+ const jobSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'));
+ const jobCity = jobCityCrumb(locale, jobCanton, String(job.location || ''), jobSectionPath);
+ const jobTrail = [
+ { name: homeLabel[locale], path: locale === 'it' ? '/' : `/${locale}/` },
+ { name: cantonSectionName(locale, dc), path: jobSectionPath },
+ ...(jobCity ? [jobCity] : []),
+ ];
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
- { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, dc), item: `${BASE_URL}${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'))}` },
- { '@type': 'ListItem', position: 3, name: localizedTitle, item: canonicalUrl },
+ ...jobTrail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.name, item: `${BASE_URL}${crumb.path}` })),
+ { '@type': 'ListItem', position: jobTrail.length + 1, name: localizedTitle, item: canonicalUrl },
  ],
  });
  // Single FAQPage block for this page (audit-faqpage-validity gate rejects
@@ -5560,7 +5553,7 @@ ${staticAnalyticsHtml}
  </head>`;
  const staticJobMainHtml = `<main class="seo-static-content static-job-page">
  <div class="job-detail-top-row">
- <nav class="bn"><a href="${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'))}">&larr; ${esc(allJobsLinkLabel(locale, getCantonDisplayLabel(String(job.canton || DEFAULT_CANTON), locale)))}</a></nav>
+ <nav class="bn s-bcr" aria-label="breadcrumb">${jobTrail.map((crumb) => `<a href="${crumb.path}" class="s-bcl">${esc(crumb.name)}</a><span> / </span>`).join('')}<span aria-current="page">${esc(localizedTitle)}</span></nav>
  <div class="job-detail-top-banner-reserve" aria-hidden="true"></div>
  </div>
  <div class="ft-rail-grid ft-rail-grid-x xl:grid xl:max-xlw:grid-cols-[var(--ft-rail-w-m-l,180px)_minmax(0,1fr)_var(--ft-rail-w-m-r,180px)] xl:gap-4 xlw:grid-cols-[var(--ft-rail-w-l,300px)_minmax(0,1fr)_var(--ft-rail-w-r,300px)] static-job-rail-shell">

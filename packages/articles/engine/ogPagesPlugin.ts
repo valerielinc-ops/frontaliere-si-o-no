@@ -601,8 +601,9 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  // P14: credit records of the Wikimedia Commons covers, one per cover file
  // (shared/imageCredits.mjs). A credited cover gets the photo's own creator and
- // licence in its ImageObject and a credit line at the end of the article; any
- // other cover renders exactly as before. Same two-layout candidate list as
+ // licence in its ImageObject and a credit line at the end of the article; a
+ // cover without a record is named by its address only (see heroImageLd). Same
+ // two-layout candidate list as
  // above: the corpus keeps the records under content/, the site pulls them
  // under packages/articles/content/.
  const imageCredits = createImageCreditReader(fs, [
@@ -1422,6 +1423,21 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // Keyed by the RESOLVED hero, not the SEO literal's candidate: a cover that
  // fell back to /og-image.png is not the photo the record credits.
  const imageCredit = imageCredits.get(en.img);
+ // Without a record nobody has shown whose picture the cover is: an ImageObject
+ // would carry the site defaults of imageObjectLd, «© Frontaliere Ticino» and our
+ // licence page. Such a cover is given as a plain URL, which schema.org and
+ // Google accept for `image`; its measured size stays in og:image:width/height.
+ // The site card (DEFAULT_IMG) is ours.
+ const heroImageLd = (imgU: string, extra: { caption?: string } = {}) =>
+ imageCredit || en.img === DEFAULT_IMG
+ ? imageObjectLd({
+ url: imgU,
+ ...(imageCredit ? imageObjectCreditFields(imageCredit) : {}),
+ width: en.imgW,
+ height: en.imgH,
+ ...extra,
+ })
+ : imgU;
 
  const writtenPaths: Record<string, string> = {};
  const writtenFlatPaths: Record<string, string> = {};
@@ -1778,12 +1794,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // GREZZA dal registro e la scavalcava — la riparazione applicata una volta e
  // poi aggirata da un ramo che torna alla sorgente (issue #5453).
  description: repairSerpSnippet(stripLiteralMarkdown(sdStr('description') || '')) || localizedDesc,
- image: imageObjectLd({
- url: imgU,
- ...(imageCredit ? imageObjectCreditFields(imageCredit) : {}),
- width: en.imgW,
- height: en.imgH,
- }),
+ image: heroImageLd(imgU),
  url: full,
  inLanguage: locale,
  author: authorObj,
@@ -1826,12 +1837,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  '@id': `${full}#webpage`,
  name: localizedTitle,
  description: localizedDesc,
- image: imageObjectLd({
- url: imgU,
- ...(imageCredit ? imageObjectCreditFields(imageCredit) : {}),
- width: en.imgW,
- height: en.imgH,
- }),
+ image: heroImageLd(imgU),
  url: full,
  inLanguage: locale,
  author: authorObj,
@@ -1851,7 +1857,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  name: localizedTitle,
  headline: localizedTitle,
  description: localizedDesc,
- // ImageObject, not the bare URL string this used to be. Google's
+ // ImageObject when the rights are known, not a bare URL string. Google's
  // Article/NewsArticle guidance asks for the image's dimensions so card
  // eligibility can be decided WITHOUT fetching and measuring the file, and
  // Discover's large-image card has a documented 1200px floor — a bare string
@@ -1862,13 +1868,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // A Wikimedia Commons cover with a credit record (P14) carries the photo's
  // creator, credit, copyright notice and licence here instead of the site
  // defaults, which would claim the photo as the site's own.
- image: imageObjectLd({
- url: imgU,
- ...(imageCredit ? imageObjectCreditFields(imageCredit) : {}),
- width: en.imgW,
- height: en.imgH,
- caption: heroAlt,
- }),
+ image: heroImageLd(imgU, { caption: heroAlt }),
  url: full,
  inLanguage: locale,
  // Author matches the visible localized byline ("Di/By/Von/Par {authorName}") below and the

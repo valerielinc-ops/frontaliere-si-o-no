@@ -66,7 +66,7 @@ const MINIMAL_CURRENT: BorderWaitCurrent = {
     },
     // HERE live-routing reading — must render the 'here' source badge, NOT the
     // 'static' historical-data fallback (regression: 'here' was missing from the
-    // WaitSource union/switch and fell through to "Dati statistici").
+    // WaitSource union/switch and fell through to the missing-reading label).
     'chiasso-centro': {
       waitTimeMinutes: 8,
       source: 'here',
@@ -453,15 +453,15 @@ describe('borderWaitPagesPlugin — page generation', () => {
   it('a webcam-sourced reading renders the webcam source badge, not the static fallback', () => {
     const html = pages[buildOggiPath('it', 'san-pietro')];
     // The webcam-derived wait is live, so the snapshot badge must read the
-    // webcam estimate label and NOT degrade to the "Dati statistici" copy.
+    // webcam estimate label and NOT degrade to the missing-reading copy.
     expect(html).toContain('Stima da webcam (analisi immagine live)');
-    expect(html).not.toContain('Dati statistici — tempo reale non disponibile');
+    expect(html).not.toContain('Nessuna misura disponibile');
   });
 
   it('a HERE live-routing reading renders the HERE badge, not the static fallback', () => {
     const html = pages[buildOggiPath('it', 'chiasso-centro')];
     expect(html).toContain('Stima percorso live (HERE)');
-    expect(html).not.toContain('Dati statistici — tempo reale non disponibile');
+    expect(html).not.toContain('Nessuna misura disponibile');
   });
 
   it('the webcam source label is translated in every locale', () => {
@@ -507,10 +507,10 @@ describe('borderWaitPagesPlugin — page generation', () => {
     }
   });
 
-  it('a crossing without live data shows the static fallback banner', () => {
+  it('a crossing without live data says that there is no recent reading', () => {
     // 'crociale-dei-mulini' is not in MINIMAL_CURRENT.perCrossing
     const html = pages[buildOggiPath('it', 'crociale-dei-mulini')];
-    expect(html).toContain('Dati statistici');
+    expect(html).toContain('Per questo valico non c’è una misura recente');
     expect(html).toContain('Tempi di attesa non disponibili');
   });
 

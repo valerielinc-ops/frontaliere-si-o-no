@@ -82,8 +82,8 @@ describe('history aggregation shape', () => {
     // Presence test: the hourly SVG shows up for Brogeda (has history)
     const html = pages[buildOggiPath('it', 'chiasso-brogeda')];
     expect(html).toContain('<svg');
-    // 35-min bar tooltip should appear
-    expect(html).toContain('35 min @ 07:00');
+    // The bar of the 7 o'clock UTC cell stands at 9 in the morning in Ticino.
+    expect(html).toContain('35 min @ 09:00');
   });
 
   it('null buckets (no samples) do not break the renderer', () => {
@@ -117,7 +117,6 @@ describe('history aggregation shape', () => {
       today: new Date('2026-04-21T08:00:00.000Z'),
     });
     const html = pages[buildOggiPath('it', 'chiasso-brogeda')];
-    // Static fallback banner in IT
-    expect(html).toContain('Dati statistici');
+    expect(html).toContain('Per questo valico non c’è una misura recente');
   });
 });
