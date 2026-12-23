@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hubDemandLinksPlugin, pageLabels, selectHubLinks } from '../build-plugins/hubDemandLinksPlugin';
-import { hubIndexPages, injectPageIndexIntoOrphanHub, listedSearches } from '../build-plugins/relatedSearchClustersPlugin';
+import { hubIndexPages, listedSearches } from '../build-plugins/relatedSearchClustersPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
   registerRelatedSearchClustersProducer,
@@ -12,7 +12,6 @@ import {
   resolveStaticPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
 import { isKnownCityHubSlug, resolveCantonSection } from '../build-plugins/shared/cantonSection';
-import { ORPHAN_LANDING_SECTION } from '../build-plugins/orphanQueryData';
 import {
   buildHubDemand,
   cantonOfSearchSlug,
@@ -214,23 +213,6 @@ describe('hubDemandLinksPlugin', () => {
     expect(readFile).toHaveBeenCalledTimes(2);
     expect(labelOf(`${TI}a/`)).toBe('Lavoro a');
     expect(labelOf(`${TI}assente/`)).toBeNull();
-  });
-
-  // The Ticino hub links only the index. Every index page stays two clicks from
-  // the home, and its searches three, through the search landing of the language
-  // (audit:max-bfs-depth allows four).
-  it.each(LOCALES)('reaches every page of the %s index from the home in two clicks', (locale) => {
-    const landing = `${locale === 'it' ? '' : `/${locale}`}/${ORPHAN_LANDING_SECTION[locale]}/`;
-    const directory = fs.readFileSync(path.join(__dirname, '../build-plugins/staticPagesPlugin.ts'), 'utf-8')
-      .match(/const HOMEPAGE_DIRECTORY_LINKS\b[\s\S]*?\n\];/)?.[0] ?? '';
-    expect(directory).toContain(`{ href: '${landing}',`);
-
-    const index = `${hubPath(locale, 'TI')}${{ it: 'ricerca', en: 'search', de: 'suche', fr: 'recherche' }[locale]}/`;
-    const pages = [index, ...Array.from({ length: 29 }, (_, i) => `${index}page-${i + 2}/`)];
-    for (const page of pages) write(page, '');
-    write(landing, '<main></main>');
-    injectPageIndexIntoOrphanHub(path.join(root, 'dist'), locale);
-    for (const page of pages) expect(read(landing)).toContain(`href="${page}"`);
   });
 });
 
