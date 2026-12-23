@@ -243,6 +243,7 @@ const PAID_COMPARISONS: Record<string, { count: number; why: string }> = {
   'functions/src/applicationConciergeMaterialCopy.js': { count: 1, why: CONCIERGE },
   'functions/src/applicationConciergeNotifications.js': { count: 4, why: CONCIERGE },
   'functions/src/applicationConciergePaymentReminders.js': { count: 1, why: CONCIERGE },
+  'functions/src/applicationContactsStore.js': { count: 1, why: 'contatti in azienda dopo un invio manuale (#22899): si cercano solo per una candidatura inviata e già saldata, non per un ordine ancora da incassare' },
   'functions/src/assistedApplicationAdminCore.js': { count: 2, why: 'rimborso del proprietario: si rimborsa solo ciò che è stato addebitato (payment_not_refundable)' },
   'functions/src/assistedApplicationCheckout.js': { count: 17, why: `${PAYMENT_ONLY} (creazione e ripresa del checkout, conferma dell’incasso dopo il ritiro)` },
   'functions/src/assistedApplicationConstants.js': { count: 1, why: 'il helper stesso' },
