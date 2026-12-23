@@ -50,7 +50,7 @@ const translations: Record<string, string> = {
   'seoLinks.stats.fuelBannerCta': 'Apri la pagina aggiornata oggi',
   'seoLinks.stats.healthBanner': 'Confronta i premi cassa malati 2026 per cantone e fascia d\'età.',
   'seoLinks.stats.healthBannerCta': 'Apri le pagine per cantone',
-  'seoLinks.stats.jobsBanner': 'Snapshot settimanale del mercato del lavoro in Ticino — nuove offerte, aziende più attive, ruoli più richiesti.',
+  'seoLinks.stats.jobsBanner': 'Il punto settimanale sul mercato del lavoro in Ticino — nuove offerte, aziende più attive, ruoli più richiesti.',
   'seoLinks.stats.jobsBannerCta': 'Apri il report settimanale',
 
   // JobBoard sidebar
