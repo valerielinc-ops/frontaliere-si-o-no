@@ -46,7 +46,7 @@ const TEL_LABEL = '[Tt](?:el|EL|él)(?:[eé](?:f|ph)on\\p{L}*)?(?!\\p{L})';
 const PHONE_LABEL = `(?:${TEL_LABEL}|(?:[Nn]atel|[Hh]andy|[Cc]ell(?:ulare)?)(?!\\p{L}))`;
 // Dates («01.03.2027») and hours («08.00–12.00», «8-12») have as many digits.
 const DATE_OR_HOURS = '\\d{1,2}(?:\\.\\s?\\d{1,2}\\.\\s?\\d{2,4}(?![\\d.]*\\d)|[.:]\\d{2}\\s*(?:Uhr|h|bis|\\p{Pd})|\\s*(?:bis|\\p{Pd})\\s*\\d{1,2}(?![./\\p{Pd}]?\\d))';
-const PHONE_NUMBER = `(?!${DATE_OR_HOURS})\\+?\\d(?:[\\s./()|·\\p{Pd}]{0,3}\\d){6,}`;
+const PHONE_NUMBER = `(?!${DATE_OR_HOURS})\\+?\\d(?:[\\s./()|·\u2212\\p{Pd}]{0,3}\\d){6,}`;
 // Three to five digits that close the item; a year, a postcode or a share do not.
 const PHONE_EXTENSION = '[.:\\s]{0,3}(?:[Ii]nt(?:ern[oe]?)?\\.?\\s*)?(?!(?:19|20)\\d{2}(?!\\d))\\d{3,5}(?=\\s*[),;/])';
 const PHONE_PAREN = `\\(\\s*(?:${PHONE_LABEL}[^)\\d+]{0,40}${PHONE_NUMBER}|${TEL_LABEL}${PHONE_EXTENSION})[^)]{0,40}\\)`;
