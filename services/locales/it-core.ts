@@ -2323,7 +2323,7 @@ const translations: Record<string, string> = {
  'ral.swissDetails': 'Dettaglio Svizzera',
  'ral.taxableIncome': 'Reddito imponibile',
  'ral.deductions': 'Deduzioni sociali',
- 'ral.disclaimer': 'Calcolo indicativo basato su aliquote 2026. Non sostituisce la consulenza fiscale professionale.',
+ 'ral.disclaimer': 'Calcolo indicativo: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}, IRPEF 2026. Non sostituisce la consulenza fiscale professionale.',
 
  // ── Parental Leave ──
  'comparators.parentalLeave': 'Congedo Genitoriale',
@@ -3252,7 +3252,7 @@ Regole:
  'jobBoard.salaryRangeFilter.active': 'Filtrato per fascia salariale: CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Rimuovi filtro',
  'results.methodology.title': 'Metodologia di calcolo:',
- 'results.methodology.description': 'Secondo le aliquote ufficiali 2026 dell\'Amministrazione Federale delle Contribuzioni (AFC) e dell\'Agenzia delle Entrate. Contributi sociali: AVS 5.3%, AD 1.1%, AINF 0.7%, IGM 0.8% (fonte: UFAS). Imposta alla fonte: tabelle A/B/C/H del Canton Ticino, all\'80% per i nuovi frontalieri. IRPEF: scaglioni 2026 con franchigia €10.000 per nuovi frontalieri (Accordo CH-IT 2023).',
+ 'results.methodology.description': 'Imposta alla fonte: tariffa ufficiale {year} del Canton Ticino (AFC), già all\'80% per i nuovi frontalieri entro 20 km. Contributi sociali {parametersYear}: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% (fonte: UFAS). IRPEF: scaglioni 2026 (Agenzia delle Entrate), con franchigia di 10.000 euro per i nuovi frontalieri.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Crea card condivisibile',

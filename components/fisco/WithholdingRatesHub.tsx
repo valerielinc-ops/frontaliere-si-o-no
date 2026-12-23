@@ -520,10 +520,10 @@ function formatPercent(locale: Locale, value: number): string {
  }).format(value);
 }
 
-function computeRate(code: TableCode, income: number): number {
+function computeRate(code: TableCode, income: number, year: WithholdingTableYear): number {
  const scenario = SCENARIOS.find((item) => item.code === code)!;
  // Tariffa ufficiale AFC: il numero di figli e' gia' nel codice tariffa, nessuna riduzione a mano.
- return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks).rate;
+ return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks, false, year).rate;
 }
 
 export default function WithholdingRatesHub({ year = 2026 }: { year?: WithholdingTableYear }) {
@@ -668,7 +668,7 @@ export default function WithholdingRatesHub({ year = 2026 }: { year?: Withholdin
  <td className="border-t border-edge px-4 py-4 text-sm text-subtle">{copy.cards[scenario.code].who}</td>
  {INCOME_STEPS.map((income) => (
  <td key={income} className="border-t border-edge px-4 py-4 text-sm font-semibold text-strong">
- {formatPercent(locale, computeRate(scenario.code, income))}
+ {formatPercent(locale, computeRate(scenario.code, income, year))}
  </td>
  ))}
  </tr>

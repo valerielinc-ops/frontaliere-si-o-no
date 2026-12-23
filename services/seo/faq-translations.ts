@@ -1978,15 +1978,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come funziona la simulazione tasse per nuovi frontalieri?": {
  en: {
  q: "How does the tax simulation work for new cross-border workers?",
- a: "The simulator calculates net pay from annual gross salary in CHF. It applies Swiss deductions (AVS 5.3%, AC 1.1%, LPP by age), Ticino withholding tax using 2026 tables, and then Italian IRPEF with the €10,000 exemption under the new agreement. The result shows a comparison between Swiss residence (Permit B) and commuting from Italy (Permit G)."
+ a: "The simulator calculates net pay from annual gross salary in CHF. It applies Swiss deductions (AVS 5.3%, AC 1.1%, LPP by age), Ticino withholding tax using the tables in force, and then Italian IRPEF with the €10,000 exemption under the new agreement. The result shows a comparison between Swiss residence (Permit B) and commuting from Italy (Permit G)."
  },
  de: {
  q: "Wie funktioniert die Steuersimulation für neue Grenzgänger?",
- a: "Der Simulator berechnet den Nettolohn ausgehend vom jährlichen Bruttolohn in CHF. Er wendet die Schweizer Abzüge (AHV 5,3 %, ALV 1,1 %, BVG nach Alter), die Tessiner Quellensteuer mit den Tabellen 2026 und dann die italienische IRPEF mit dem Freibetrag von 10.000 € gemäss dem neuen Abkommen an. Das Ergebnis zeigt einen Vergleich zwischen Wohnsitz in der Schweiz (Bewilligung B) und Pendeln aus Italien (Bewilligung G)."
+ a: "Der Simulator berechnet den Nettolohn ausgehend vom jährlichen Bruttolohn in CHF. Er wendet die Schweizer Abzüge (AHV 5,3 %, ALV 1,1 %, BVG nach Alter), die Tessiner Quellensteuer mit den geltenden Tabellen und dann die italienische IRPEF mit dem Freibetrag von 10.000 € gemäss dem neuen Abkommen an. Das Ergebnis zeigt einen Vergleich zwischen Wohnsitz in der Schweiz (Bewilligung B) und Pendeln aus Italien (Bewilligung G)."
  },
  fr: {
  q: "Comment fonctionne la simulation fiscale pour les nouveaux frontaliers ?",
- a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes 2026, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
+ a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes en vigueur, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
  }
  },
  "Cosa cambia con il nuovo accordo frontalieri 2026?": {
@@ -2555,15 +2555,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Il calcolatore è aggiornato al 2026?": {
  en: {
  q: "Is the calculator updated for 2026?",
- a: "Yes, the calculator uses 2026 rates: Ticino withholding tax tables, IRPEF brackets, AVS contributions at 5.3%, LPP by age group, and the real-time CHF/EUR exchange rate. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can also select tax year 2027, with the official tariff; the net pay comparison stays on 2026 rates."
+ a: "Yes. Until 31 December 2026 the calculator uses the Ticino 2026 withholding tax tariff; from 1 January 2027 it switches to the 2027 tariff by itself. Contributions (AVS 5.3%, LPP by age group) and IRPEF brackets are those of 2026, and the CHF/EUR exchange rate is updated in real time. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can choose the tax year yourself, 2026 or 2027, with the official tariff."
  },
  de: {
  q: "Ist der Rechner auf dem Stand von 2026?",
- a: "Ja, der Rechner verwendet die Sätze 2026: Tessiner Quellensteuertabellen, IRPEF-Stufen, AHV-Beiträge von 5,3 %, BVG nach Altersgruppe und den Echtzeit-Wechselkurs CHF/EUR. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» lässt sich auch das Steuerjahr 2027 mit dem offiziellen Tarif auswählen; der Nettovergleich bleibt bei den Tarifen 2026."
+ a: "Ja. Bis zum 31. Dezember 2026 verwendet der Rechner den Tessiner Quellensteuertarif 2026; ab dem 1. Januar 2027 wechselt er von selbst zum Tarif 2027. Beiträge (AHV 5,3 %, BVG nach Altersgruppe) und IRPEF-Stufen sind jene von 2026, der Wechselkurs CHF/EUR wird in Echtzeit aktualisiert. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» können Sie das Steuerjahr selbst wählen, 2026 oder 2027, mit dem offiziellen Tarif."
  },
  fr: {
  q: "Le calculateur est-il mis à jour pour 2026 ?",
- a: "Oui, le calculateur utilise les taux 2026 : barèmes d'imposition à la source du Tessin, tranches IRPEF, cotisations AVS à 5,3 %, LPP par groupe d'âge et le taux de change CHF/EUR en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», l'année fiscale 2027 est aussi sélectionnable, avec le barème officiel ; la comparaison du net reste sur les barèmes 2026."
+ a: "Oui. Jusqu'au 31 décembre 2026, le calculateur utilise le barème tessinois 2026 de l'impôt à la source ; dès le 1er janvier 2027, il passe de lui-même à celui de 2027. Les cotisations (AVS 5,3 %, LPP par groupe d'âge) et les tranches IRPEF sont celles de 2026, le taux de change CHF/EUR est actualisé en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», vous pouvez choisir vous-même l'année fiscale, 2026 ou 2027, avec le barème officiel."
  }
  },
  "Qual è la differenza tra gli strumenti disponibili?": {
@@ -2627,15 +2627,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "La simulazione What-If è affidabile?": {
  en: {
  q: "Is the What-If simulation reliable?",
- a: "The simulation uses the same tax tables as the main calculator: Ticino withholding tax rates 2026, IRPEF brackets, AVS/LPP/AC contributions. Results are indicative estimates, not professional tax advice."
+ a: "The simulation uses the same tax tables as the main calculator: the Ticino withholding tax rates in force, IRPEF brackets, AVS/LPP/AC contributions. Results are indicative estimates, not professional tax advice."
  },
  de: {
  q: "Ist die What-If-Simulation zuverlässig?",
- a: "Die Simulation verwendet dieselben Steuertabellen wie der Hauptrechner: Tessiner Quellensteuersätze 2026, IRPEF-Stufen, AHV/BVG/ALV-Beiträge. Die Ergebnisse sind orientierende Schätzungen, keine professionelle Steuerberatung."
+ a: "Die Simulation verwendet dieselben Steuertabellen wie der Hauptrechner: geltende Tessiner Quellensteuersätze, IRPEF-Stufen, AHV/BVG/ALV-Beiträge. Die Ergebnisse sind orientierende Schätzungen, keine professionelle Steuerberatung."
  },
  fr: {
  q: "La simulation What-If est-elle fiable ?",
- a: "La simulation utilise les mêmes barèmes fiscaux que le calculateur principal : taux d'imposition à la source du Tessin 2026, tranches IRPEF, cotisations AVS/LPP/AC. Les résultats sont des estimations indicatives, pas un conseil fiscal professionnel."
+ a: "La simulation utilise les mêmes barèmes fiscaux que le calculateur principal : taux d'imposition à la source du Tessin en vigueur, tranches IRPEF, cotisations AVS/LPP/AC. Les résultats sont des estimations indicatives, pas un conseil fiscal professionnel."
  }
  },
 
@@ -2826,15 +2826,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come calcolo lo stipendio netto come nuovo frontaliere?": {
  en: {
  q: "How do I calculate my net salary as a new cross-border worker?",
- a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, type of cross-border worker and residence zone. The tool applies the official Ticino 2026 withholding tariff (R, S, T, U for new cross-border workers), social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to estimate your net salary."
+ a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, type of cross-border worker and residence zone. The tool applies the official Ticino withholding tariff in force (R, S, T, U for new cross-border workers), social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to estimate your net salary."
  },
  de: {
  q: "Wie berechne ich mein Nettogehalt als neuer Grenzgänger?",
- a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder, Grenzgängertyp und Wohnzone ein. Das Tool wendet den offiziellen Tessiner Quellensteuertarif 2026 (R, S, T, U für neue Grenzgänger), Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift an und schätzt Ihr Nettogehalt."
+ a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder, Grenzgängertyp und Wohnzone ein. Das Tool wendet den geltenden offiziellen Tessiner Quellensteuertarif (R, S, T, U für neue Grenzgänger), Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift an und schätzt Ihr Nettogehalt."
  },
  fr: {
  q: "Comment calculer mon salaire net en tant que nouveau frontalier ?",
- a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants, le type de frontalier et la zone de résidence. L'outil applique le barème officiel du Tessin 2026 (R, S, T, U pour les nouveaux frontaliers), les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour estimer votre salaire net."
+ a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants, le type de frontalier et la zone de résidence. L'outil applique le barème officiel du Tessin en vigueur (R, S, T, U pour les nouveaux frontaliers), les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour estimer votre salaire net."
  }
  },
 
@@ -3084,15 +3084,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcolano le tasse per i nuovi frontalieri 2026?": {
  en: {
  q: "How are taxes calculated for new cross-border workers in 2026?",
- a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino 2026 tariff (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
+ a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino tariff in force (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
  },
  de: {
  q: "Wie werden die Steuern fuer neue Grenzgaenger 2026 berechnet?",
- a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im offiziellen Tessiner Tarif 2026 abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
+ a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im geltenden offiziellen Tessiner Tarif abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
  },
  fr: {
  q: "Comment sont calculees les impots pour les nouveaux frontaliers en 2026 ?",
- a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin 2026 (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
+ a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin en vigueur (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
  }
  },
 

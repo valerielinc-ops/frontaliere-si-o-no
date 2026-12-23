@@ -16,6 +16,7 @@ import { decodeSimulationParams, hasSimulationParams, cleanSimulationParams } fr
 import { reportCaughtError } from '@/services/errorReporter';
 import { resilientImport } from '@/services/resilientImport';
 import { runAfterNextPaint } from '@/services/afterNextPaint';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import type { SeoLandingId, ActiveTab } from '@/services/router';
 
 // Unlike every other lazily-loaded service module in this codebase
@@ -114,7 +115,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  });
  }
  const { calculateSimulation } = await lazyCalculate();
- const res = calculateSimulation(inputs);
+ const res = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
  setResult(res);
  initialCalcDone.current = true;
  if (userInitiated) {

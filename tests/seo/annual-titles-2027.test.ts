@@ -9,7 +9,7 @@ import en from '../../services/locales/en-core';
 import fr from '../../services/locales/fr-core';
 import pages from '../../services/seo/seo-pages';
 import { getFaqTranslation } from '../../services/seo/faq-translations';
-import { TI_WITHHOLDING_TARIFF_YEAR } from '../../services/withholdingTariffTi';
+import { TI_WITHHOLDING_TARIFF_YEAR } from '../../services/ticinoTariffYear';
 
 const byPath = (path: string) => {
   const entry = Object.values(pages).find((page) => page.canonicalPath === path);
@@ -61,15 +61,15 @@ describe('titoli annuali 2027 (#22629, R1)', () => {
     expect(resolveGuideLocaleSeoByPath('/guida-frontaliere/', locale)?.description).toContain('2027');
   });
 
-  it("il calcolatore nomina l'anno della tariffa che usa e dà il 2027 solo come selezionabile", () => {
+  it("il calcolatore nomina l'anno della tariffa delle pagine generate e dice quando passa al 2027", () => {
     const calculator = byPath('/calcola-stipendio/');
     expect(byPath('/').title).toContain(String(TI_WITHHOLDING_TARIFF_YEAR));
     expect(calculator.title).toBe(`Calcolo stipendio netto Svizzera ${TI_WITHHOLDING_TARIFF_YEAR}`);
     const question = 'Il calcolatore è aggiornato al 2026?';
-    expect(faqs(calculator.structuredData).find(({ q }) => q === question)!.a).toMatch(/selezionabile anche l'anno fiscale 2027/);
-    expect(getFaqTranslation(question, 'en')!.a).toMatch(/can also select tax year 2027/);
-    expect(getFaqTranslation(question, 'de')!.a).toMatch(/Steuerjahr 2027 .*auswählen/);
-    expect(getFaqTranslation(question, 'fr')!.a).toMatch(/année fiscale 2027 est aussi sélectionnable/);
+    expect(faqs(calculator.structuredData).find(({ q }) => q === question)!.a).toMatch(/dal 1° gennaio 2027 passa da solo a quella 2027/);
+    expect(getFaqTranslation(question, 'en')!.a).toMatch(/from 1 January 2027 it switches to the 2027 tariff/);
+    expect(getFaqTranslation(question, 'de')!.a).toMatch(/ab dem 1\. Januar 2027 wechselt er von selbst zum Tarif 2027/);
+    expect(getFaqTranslation(question, 'fr')!.a).toMatch(/dès le 1er janvier 2027, il passe de lui-même à celui de 2027/);
   });
 
   it("l'elenco lavoro non ha un anno scritto a mano", () => {

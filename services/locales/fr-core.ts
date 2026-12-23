@@ -2245,7 +2245,7 @@ const frCore: Record<string, string> = {
  'ral.swissDetails': 'Détails Suisse',
  'ral.taxableIncome': 'Revenu imposable',
  'ral.deductions': 'Déductions sociales',
- 'ral.disclaimer': 'Calcul indicatif basé sur les taux 2026. Ne remplace pas un conseil fiscal professionnel.',
+ 'ral.disclaimer': 'Calcul indicatif : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}, IRPEF 2026. Ne remplace pas un conseil fiscal professionnel.',
  'comparators.parentalLeave': 'Congé Parental',
  'comparators.borderMap': 'Carte Frontière',
  'bordermap.title': 'Carte Interactive des Communes Frontalières',
@@ -3140,7 +3140,7 @@ Règles :
  'jobBoard.salaryRangeFilter.active': 'Filtré par fourchette salariale : CHF {min} – {max}',
  'jobBoard.salaryRangeFilter.clear': 'Supprimer le filtre',
  'results.methodology.title': 'Méthodologie de calcul :',
- 'results.methodology.description': 'Selon les taux officiels 2026 de l\'Administration fédérale des contributions (AFC) et de l\'Agence des revenus italienne (Agenzia delle Entrate). Cotisations sociales : AVS 5.3%, AC 1.1%, LAA 0.7%, IJM 0.8% (source : OFAS). Impôt à la source : barèmes A/B/C/H du Canton du Tessin, à 80 % pour les nouveaux frontaliers. IRPEF : tranches 2026 avec franchise de €10.000 pour les nouveaux frontaliers (Accord CH-IT 2023).',
+ 'results.methodology.description': 'Impôt à la source : barème officiel {year} du Tessin (AFC), déjà à 80 % pour les nouveaux frontaliers à moins de 20 km. Cotisations sociales {parametersYear} : AVS 5,3 %, chômage 1,1 %, accidents 0,7 %, maladie 0,8 % (source : OFAS). IRPEF : tranches 2026 (Agenzia delle Entrate), avec une franchise de 10 000 euros pour les nouveaux frontaliers.',
 
  // ─── Shareable Result Card ──────────────────────────────────────────
  'shareCard.createCard': 'Créer une carte partageable',

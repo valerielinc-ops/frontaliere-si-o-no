@@ -8,6 +8,7 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, irpefMarginalRate, getTicinoTaxRate } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
 import { clampBonusInteger, clampBonusNumber, BONUS_CHILDREN_MAX } from '@/services/bonusCalculatorInput';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { parseProfileChildren } from './bonusProfilePrefill';
@@ -87,8 +88,8 @@ const getIrpefBracketLabel = (annualIncome: number): string => {
 // children); the 80% cap of the Accordo is already inside R/S/T/U. Same profile and
 // franchigia assumptions as the rest of this calculator. The tariff row is looked up on
 // gross + family allowances (the AFC taxable base, same helper as the main engine).
-export const estimateSwissWithholding = (annualGrossCHF: number, isMarried: boolean, children: number): number =>
- getTicinoTaxRate(ticinoSourceTaxableIncomeCHF(annualGrossCHF, children), isMarried ? 'MARRIED' : 'SINGLE', children, false, true).rate;
+export const estimateSwissWithholding = (annualGrossCHF: number, isMarried: boolean, children: number, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number =>
+ getTicinoTaxRate(ticinoSourceTaxableIncomeCHF(annualGrossCHF, children), isMarried ? 'MARRIED' : 'SINGLE', children, false, true, year).rate;
 
 interface BonusCalcProps {
  userProfile?: UserProfileData | null;

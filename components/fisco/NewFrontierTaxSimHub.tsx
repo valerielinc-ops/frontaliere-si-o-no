@@ -15,9 +15,10 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 import { buildReferenceNetScenario } from '@/services/referenceNetScenario';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
-const EXAMPLE = buildReferenceNetScenario();
+const EXAMPLE = buildReferenceNetScenario(undefined, undefined, defaultTicinoCalculatorTaxYear());
 const hundreds = (value: number) => Math.round(value / 100) * 100;
 const exampleRate = EXAMPLE.rate.toFixed(4);
 const exampleRateComma = exampleRate.replace('.', ',');
@@ -51,13 +52,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Nuovo accordo 2024',
  title: 'Simulazione Tasse Nuovi Frontalieri',
  intro: 'Sei un nuovo frontaliere se lavori in Ticino, nei Grigioni o in Vallese, abiti in un comune italiano dell\'elenco, rientri di regola ogni giorno e non sei un vecchio frontaliere: cioè non lavoravi già da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023 abitando in un comune che il Cantone di lavoro riconosceva allora come di confine. Paghi le imposte sia in Svizzera sia in Italia: qui trovi come funzionano e come calcolare lo stipendio netto.',
- disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino 2026. Per casi particolari si consiglia di consultare un professionista fiscale.',
+ disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino ' + EXAMPLE.tariffYear + '. Per casi particolari si consiglia di consultare un professionista fiscale.',
  regimeTitle: 'Come funziona la tassazione dei nuovi frontalieri',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Imposta alla fonte in Svizzera',
- body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i nuovi frontalieri in Ticino si legge la tariffa ufficiale 2026 R, S, T o U, che include già il tetto dell\'80% dell\'aliquota ordinaria, in base a stato civile, figli e reddito lordo annuo.',
+ body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i nuovi frontalieri in Ticino si legge la tariffa ufficiale ' + EXAMPLE.tariffYear + ' R, S, T o U, che include già il tetto dell\'80% dell\'aliquota ordinaria, in base a stato civile, figli e reddito lordo annuo.',
  },
  {
  icon: 'receipt',
@@ -122,7 +123,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simula il tuo netto 2026',
+ title: `Simula il tuo netto ${EXAMPLE.tariffYear}`,
  body: 'Calcola lo stipendio netto con il regime nuovi frontalieri in pochi click.',
  route: { activeTab: 'calculator' },
  },
@@ -142,13 +143,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'New Agreement 2024',
  title: 'Tax Simulation for New Cross-Border Workers',
  intro: 'You are a new cross-border worker if you work in Ticino, Graubünden or Valais, live in an Italian municipality on the list, as a rule return home every day and are not an old cross-border worker: that is, you did not already work as a cross-border worker between 31 December 2018 and 17 July 2023 while living in a municipality that the canton where you worked recognised as a border municipality at the time. You pay tax in both Switzerland and Italy: this page explains how it works and how to calculate your net salary.',
- disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino 2026 tax tables. For complex cases, consult a tax professional.',
+ disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino ' + EXAMPLE.tariffYear + ' tax tables. For complex cases, consult a tax professional.',
  regimeTitle: 'How new cross-border worker taxation works',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Withholding tax in Switzerland',
- body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers are read in the official 2026 tariff R, S, T or U, which already includes the 80% cap on the ordinary rate, based on marital status, children, and gross annual income.',
+ body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers are read in the official ' + EXAMPLE.tariffYear + ' tariff R, S, T or U, which already includes the 80% cap on the ordinary rate, based on marital status, children, and gross annual income.',
  },
  {
  icon: 'receipt',
@@ -213,7 +214,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simulate your 2026 net',
+ title: `Simulate your ${EXAMPLE.tariffYear} net`,
  body: 'Calculate your net salary under the new cross-border worker regime in a few clicks.',
  route: { activeTab: 'calculator' },
  },
@@ -233,13 +234,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Neues Abkommen 2024',
  title: 'Steuerberechnung für neue Grenzgänger',
  intro: 'Sie sind neuer Grenzgänger, wenn Sie im Tessin, in Graubünden oder im Wallis arbeiten, in einer italienischen Gemeinde der Liste wohnen, in der Regel täglich nach Hause zurückkehren und kein alter Grenzgänger sind, also nicht schon zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger arbeiteten und dabei in einer Gemeinde wohnten, die der Arbeitskanton damals als Grenzgemeinde anerkannte. Sie zahlen Steuern in der Schweiz und in Italien: Hier lesen Sie, wie das funktioniert und wie Sie Ihren Nettolohn berechnen.',
- disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen 2026. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
+ disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen ' + EXAMPLE.tariffYear + '. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
  regimeTitle: 'So funktioniert die Besteuerung neuer Grenzgänger',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Quellensteuer in der Schweiz',
- body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin gilt für neue Grenzgänger der offizielle Tarif 2026 R, S, T oder U, der die 80%-Grenze des ordentlichen Satzes bereits enthält, nach Zivilstand, Kindern und Bruttojahreseinkommen.',
+ body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin gilt für neue Grenzgänger der offizielle Tarif ' + EXAMPLE.tariffYear + ' R, S, T oder U, der die 80%-Grenze des ordentlichen Satzes bereits enthält, nach Zivilstand, Kindern und Bruttojahreseinkommen.',
  },
  {
  icon: 'receipt',
@@ -304,7 +305,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Netto 2026 simulieren',
+ title: `Netto ${EXAMPLE.tariffYear} simulieren`,
  body: 'Berechnen Sie Ihr Nettogehalt unter dem neuen Grenzgänger-Regime mit wenigen Klicks.',
  route: { activeTab: 'calculator' },
  },
@@ -324,13 +325,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Nouvel accord 2024',
  title: 'Simulation fiscale pour nouveaux frontaliers',
  intro: 'Vous êtes un nouveau frontalier si vous travaillez au Tessin, dans les Grisons ou en Valais, habitez dans une commune italienne de la liste, rentrez en principe chaque jour et n\'êtes pas un ancien frontalier : c\'est-à-dire que vous ne travailliez pas déjà comme frontalier entre le 31 décembre 2018 et le 17 juillet 2023 en habitant dans une commune que le canton de travail reconnaissait alors comme frontalière. Vous payez des impôts en Suisse et en Italie : cette page explique comment cela fonctionne et comment calculer votre salaire net.',
- disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse 2024 et les barèmes du Tessin 2026. Pour les cas complexes, consultez un professionnel fiscal.',
+ disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse 2024 et les barèmes du Tessin ' + EXAMPLE.tariffYear + '. Pour les cas complexes, consultez un professionnel fiscal.',
  regimeTitle: 'Comment fonctionne la taxation des nouveaux frontaliers',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Impôt à la source en Suisse',
- body: 'Votre employeur suisse prélève l\'impôt à la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers relèvent du barème officiel 2026 R, S, T ou U, qui inclut déjà le plafond de 80% du taux ordinaire, selon l\'état civil, les enfants et le revenu brut annuel.',
+ body: 'Votre employeur suisse prélève l\'impôt à la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers relèvent du barème officiel ' + EXAMPLE.tariffYear + ' R, S, T ou U, qui inclut déjà le plafond de 80% du taux ordinaire, selon l\'état civil, les enfants et le revenu brut annuel.',
  },
  {
  icon: 'receipt',
@@ -395,7 +396,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simuler votre net 2026',
+ title: `Simuler votre net ${EXAMPLE.tariffYear}`,
  body: 'Calculez votre salaire net sous le régime des nouveaux frontaliers en quelques clics.',
  route: { activeTab: 'calculator' },
  },

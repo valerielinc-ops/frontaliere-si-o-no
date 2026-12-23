@@ -41,6 +41,7 @@ import { endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { calculateSimulation } from '../services/calculationService';
 import { scenarioToInputs, type SalaryHubScenario } from './salaryHubScenarios';
+import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
 import { renderNearestComparison } from './shared/nearestMunicipalityComparison';
 import { buildPeerProse, rankPeerRows } from './shared/peerCohortComparison';
 import { resolveFiscalMunicipalitiesFlushed } from './shared/buildSignals';
@@ -253,7 +254,7 @@ const COPY: Record<FiscalLocale, Copy> = {
     tileDiff: 'Differenza netto',
     perMonth: '/mese',
     perYear: "/anno",
-    scenarioTitle: 'Scenario numerico: vecchio vs nuovo regime',
+    scenarioTitle: `Scenario numerico con la tariffa ticinese ${BUILD_TARIFF_YEAR}: vecchio vs nuovo regime`,
     profileNote: (g) =>
       `Profilo tipo: frontaliere single, senza figli, ${g} lordi CHF/anno, residenza entro 20 km dal confine. Cambi fiscali reali applicati al comune.`,
     colOld: 'Vecchio regime',
@@ -332,7 +333,7 @@ const COPY: Record<FiscalLocale, Copy> = {
     tileDiff: 'Net difference',
     perMonth: '/month',
     perYear: '/year',
-    scenarioTitle: 'Numeric scenario: old vs new regime',
+    scenarioTitle: `Numeric scenario with the ${BUILD_TARIFF_YEAR} Ticino tariff: old vs new regime`,
     profileNote: (g) =>
       `Sample profile: single cross-border worker, no children, ${g} gross CHF/year, residence within 20 km of the border. Real municipal figures applied.`,
     colOld: 'Old regime',
@@ -411,7 +412,7 @@ const COPY: Record<FiscalLocale, Copy> = {
     tileDiff: 'Netto-Differenz',
     perMonth: '/Monat',
     perYear: '/Jahr',
-    scenarioTitle: 'Zahlenszenario: altes vs. neues Regime',
+    scenarioTitle: `Zahlenszenario mit dem Tessiner Tarif ${BUILD_TARIFF_YEAR}: altes vs. neues Regime`,
     profileNote: (g) =>
       `Musterprofil: alleinstehender Grenzgänger, keine Kinder, ${g} brutto CHF/Jahr, Wohnsitz innerhalb von 20 km zur Grenze. Reale Gemeindewerte angewendet.`,
     colOld: 'Altes Regime',
@@ -490,7 +491,7 @@ const COPY: Record<FiscalLocale, Copy> = {
     tileDiff: 'Écart de net',
     perMonth: '/mois',
     perYear: '/an',
-    scenarioTitle: 'Scénario chiffré : ancien vs nouveau régime',
+    scenarioTitle: `Scénario chiffré avec le barème tessinois ${BUILD_TARIFF_YEAR} : ancien vs nouveau régime`,
     profileNote: (g) =>
       `Profil type : frontalier célibataire, sans enfant, ${g} bruts CHF/an, résidence à moins de 20 km de la frontière. Valeurs communales réelles appliquées.`,
     colOld: 'Ancien régime',

@@ -46,6 +46,7 @@ const baseResult: SimulationResult = {
   },
   savingsCHF: 200,
   savingsEUR: 190,
+  ticinoWithholdingTaxYear: 2026,
   exchangeRate: 0.95,
   monthsBasis: 12,
 };

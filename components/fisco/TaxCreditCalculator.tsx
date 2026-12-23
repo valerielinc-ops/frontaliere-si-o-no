@@ -21,6 +21,7 @@ import { getTicinoTaxRate, calculateLombardiaRegionale, calculateItalianFrontier
 import { lppEmployeeContributionCHF } from '@/services/pensionParameters';
 import { DEFAULT_TECH_PARAMS, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 // ─── Constants ───────────────────────────────────────────────
 
@@ -119,10 +120,11 @@ const TaxCreditCalculator: React.FC = () => {
 
  // Swiss withholding tax (imposta alla fonte): tariffa ufficiale AFC come nel
  // motore principale. Entro 20 km tariffa R/S/T/U (gia' all'80%, nessun fattore
- // ulteriore); oltre 20 km tariffa ordinaria A/B/C/H. La base soggetta include gli
+ // ulteriore); oltre 20 km, fuori dall'Accordo, A/B/C/H nel 2026 e W/X/Y/Z dal
+ // 2027. La base soggetta include gli
  // assegni familiari (2.580 CHF/figlio), che non sono invece reddito IRPEF.
  const sourceTaxableCHF = ticinoSourceTaxableIncomeCHF(grossSalaryCHF, children);
- const { rate: effectiveSwissRate, tableCode } = getTicinoTaxRate(sourceTaxableCHF, maritalStatus, children, spouseWorks, withinTwentyKm);
+ const { rate: effectiveSwissRate, tableCode } = getTicinoTaxRate(sourceTaxableCHF, maritalStatus, children, spouseWorks, withinTwentyKm, defaultTicinoCalculatorTaxYear(), !withinTwentyKm);
  const swissTaxCHF = sourceTaxableCHF * effectiveSwissRate;
  const paidSourceTaxCHF = swissTaxCHF;
 

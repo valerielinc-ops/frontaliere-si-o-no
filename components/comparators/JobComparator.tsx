@@ -5,6 +5,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import { calculateSimulation } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { Analytics } from '@/services/analytics';
 import { DEFAULT_INPUTS } from '@/constants';
 import { useExchangeRate } from '@/services/exchangeRateService';
@@ -83,6 +84,7 @@ const JobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  ...DEFAULT_INPUTS,
  annualIncomeCHF: offer.grossSalaryCHF,
  frontierWorkerType: 'NEW' as const,
+ ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
  };
  const sim = calculateSimulation(inputs);
  
