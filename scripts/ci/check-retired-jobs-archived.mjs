@@ -43,7 +43,9 @@
  * once its last checkpoint is older than STALLED_BACKFILL_HOURS the coverage
  * is measured as usual and the stall itself fails the run. From 2026-12-02 the
  * backfill stood still on one invalid slice, and this observer stayed green
- * for 21 days without measuring anything.
+ * for 21 days without measuring anything. When nothing says how old the
+ * checkpoint is, or a revision holds no slice to compare, the run fails as
+ * «not measured»: an empty measurement is not a clean one.
  *
  * `--prefetch` backfills the slice blobs of both revisions that a blobless CI
  * checkout does not have yet through Git's promisor-aware backfill command in
@@ -87,6 +89,8 @@ const stalledBackfillFinding = ({ lastCompletedKey, idleHours }) => (
   `The history backfill has not moved for ${idleHours} hours: it stopped after \`${lastCompletedKey}\`, so the crawlers that follow are not recovered. `
   + 'Recovery: fix the cause in its last failed run, then dispatch backfill-expired-from-history.yml with dry_run=false.');
 
+const notMeasuredFinding = (reason) => `Not measured: ${reason}. This run says nothing about the archive.`;
+
 /** Builds category-specific recovery guidance for the observer issue body. */
 export function buildFailureIssueDescription(report = {}, runUrl = '') {
   const count = (value) => {
@@ -108,7 +112,9 @@ export function buildFailureIssueDescription(report = {}, runUrl = '') {
     lines.push(`- ${activeLocaleSlugLost} locale route(s) were lost while the offer remains active. Recovery: preserve or restore the affected locale slugs on the active posting; expired-archive backfill does not repair an offer that remains active.`);
   }
   if (report?.stalledBackfill) lines.push(`- ${stalledBackfillFinding(report.stalledBackfill)}`);
-  if (retiredUnarchived === 0 && archiveLost === 0 && activeLocaleSlugLost === 0 && !report?.stalledBackfill) {
+  if (nonblank(report?.notMeasured)) {
+    lines.push(`- ${notMeasuredFinding(report.notMeasured)}`);
+  } else if (retiredUnarchived === 0 && archiveLost === 0 && activeLocaleSlugLost === 0 && !report?.stalledBackfill) {
     lines.push('The observer failed before it produced category counts. Inspect the run log to identify the cause.');
   }
   if (nonblank(runUrl)) lines.push('', `**Run:** ${runUrl.trim()}`);
@@ -568,15 +574,25 @@ function writeReport(filePath, report) {
   if (filePath) fs.writeFileSync(filePath, `${JSON.stringify(report, null, 2)}\n`);
 }
 
+function failNotMeasured(filePath, reason) {
+  writeReport(filePath, { notMeasured: reason });
+  console.error(`❌ ${notMeasuredFinding(reason)}`);
+  return 1;
+}
+
 export async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   let stalledBackfill = null;
   if (args.deferIfBackfillActive) {
     const progress = readBackfillProgress(args.deferIfBackfillActive);
-    const idleHours = progress.status === 'active' ? hoursSinceCheckpoint(args.deferIfBackfillActive, args.head) : null;
-    if (idleHours !== null && idleHours > STALLED_BACKFILL_HOURS) {
+    const active = progress.status === 'active';
+    const idleHours = active ? hoursSinceCheckpoint(args.deferIfBackfillActive, args.head) : null;
+    if (active && idleHours === null) {
+      return failNotMeasured(args.json, `the history backfill is active after \`${progress.lastCompletedKey}\`, but no commit on ${args.head} dates its checkpoint`);
+    }
+    if (active && idleHours > STALLED_BACKFILL_HOURS) {
       stalledBackfill = { lastCompletedKey: progress.lastCompletedKey, idleHours: Math.round(idleHours) };
-    } else if (progress.status === 'active') {
+    } else if (active) {
       const report = {
         deferred: true,
         reason: 'history-backfill-active',
@@ -596,6 +612,10 @@ export async function main(argv = process.argv.slice(2)) {
     headActive: sliceTree(head, ACTIVE_DIR),
     headExpired: sliceTree(head, EXPIRED_DIR),
   };
+  const empty = Object.keys(trees).filter((name) => trees[name].length === 0);
+  if (empty.length > 0) {
+    return failNotMeasured(args.json, `no slice to compare in ${empty.join(', ')} (${base.slice(0, 12)}..${head.slice(0, 12)})`);
+  }
   if (args.prefetch) {
     prefetchMissing(
       Object.values(trees).flat().map((entry) => entry.oid),

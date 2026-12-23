@@ -582,10 +582,11 @@ describe('readBackfillProgress()', () => {
 
 describe('check-retired-jobs-archived CLI', () => {
   it('defers instead of measuring a checkpointed backfill as a stable revision', () => {
-    const base = commitSlices({ jobs: [job('kept')] }, [], 'stable base');
     const progressPath = path.join(repo, '.github', 'backfill-expired-from-history-progress.tsv');
     fs.mkdirSync(path.dirname(progressPath), { recursive: true });
     fs.writeFileSync(progressPath, '0123456789abcdef0123456789abcdef01234567\tlast-crawler\tactive\n');
+    // Versioned like the real marker: its commit date is what earns the deferral.
+    const base = commitSlices({ jobs: [job('kept')] }, [], 'stable base');
     const reportPath = path.join(reportDir || (reportDir = fs.mkdtempSync(path.join(os.tmpdir(), 'retired-observer-report-'))), 'deferred.json');
     const result = observe(base, base, ['--defer-if-backfill-active', progressPath, '--json', reportPath]);
 
@@ -657,6 +658,42 @@ describe('check-retired-jobs-archived CLI', () => {
     const moving = run();
     expect(moving.status, moving.stderr).toBe(0);
     expect(moving.stdout).toContain('deferred: history backfill is active after next-crawler');
+  });
+
+  it('fails as not measured when no commit dates the active checkpoint', () => {
+    const base = commitSlices({ jobs: [job('kept')] }, [], 'undated checkpoint base');
+    const progressPath = path.join(repo, '.github', 'undated-progress.tsv');
+    const reportPath = path.join(repo, 'undated-report.json');
+    try {
+      fs.writeFileSync(progressPath, progressLine(CANONICAL_FIELDS));
+      const result = observe(base, base, ['--defer-if-backfill-active', progressPath, '--json', reportPath]);
+      expect(result.status).toBe(1);
+      expect(result.stdout).not.toContain('deferred');
+      expect(result.stderr).toContain('Not measured: the history backfill is active after `last-crawler`');
+      const description = buildFailureIssueDescription(JSON.parse(fs.readFileSync(reportPath, 'utf8')));
+      expect(description).toContain('Not measured: the history backfill is active');
+      expect(description).not.toContain('before it produced category counts');
+    } finally {
+      fs.rmSync(progressPath, { force: true });
+      fs.rmSync(reportPath, { force: true });
+    }
+  });
+
+  it('fails as not measured when neither revision holds an archive slice', () => {
+    commitSlices({ jobs: [job('kept')] }, [], 'before the empty archive');
+    const archive = path.join(repo, 'data/jobs/expired/by-crawler');
+    const withoutArchive = (message: string) => {
+      fs.rmSync(path.join(archive, 'acme.json'), { force: true });
+      fs.writeFileSync(path.join(archive, 'README.md'), message);
+      git('add', '-A');
+      git('commit', '-q', '-m', message);
+      return git('rev-parse', 'HEAD');
+    };
+    const base = withoutArchive('empty archive base');
+    const result = observe(base, withoutArchive('empty archive head'));
+    expect(result.status).toBe(1);
+    expect(result.stdout).not.toContain('Retired-job archive coverage');
+    expect(result.stderr).toContain('Not measured: no slice to compare in baseExpired, headExpired');
   });
 
   it('fails closed when the durable backfill cursor is malformed', () => {

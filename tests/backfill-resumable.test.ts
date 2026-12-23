@@ -53,6 +53,8 @@ function runWorkflowHarness(options: {
   interruptCrawler?: string;
   // Slice the raw contract rejects whenever it is among the validated keys.
   invalidSlice?: string;
+  // Crawler whose per-slice validation crashes, and how many times.
+  crashValidation?: { key: string; times: number };
   testGateExit?: number;
   checkpointBatchSize?: number;
   runBudgetSeconds?: number;
@@ -111,8 +113,14 @@ function runWorkflowHarness(options: {
     '  scripts/ci/validate-backfill-checkpoint.mjs)',
     '    printf "%s\\n" validate >> "$EVENT_LOG"',
     '    case ",${CRAWLER_KEYS:-$INVALID_SLICE}," in',
-    '      *",${INVALID_SLICE:-none},"*) printf "%s\\n" "invalid:$CRAWLER_KEYS" >> "$EVENT_LOG"; exit 1 ;;',
+    '      *",${INVALID_SLICE:-none},"*) printf "%s\\n" "invalid:$CRAWLER_KEYS" >> "$EVENT_LOG"; exit 3 ;;',
     '    esac',
+    '    if [ -n "$CRASH_VALIDATION" ] && [ "$CRAWLER_KEYS" = "$CRASH_VALIDATION" ]; then',
+    '      if [ "$(grep -c "^validator-crash:" "$EVENT_LOG" || true)" -lt "$CRASH_VALIDATION_TIMES" ]; then',
+    '        printf "%s\\n" "validator-crash:$CRAWLER_KEYS" >> "$EVENT_LOG"',
+    '        exit 1',
+    '      fi',
+    '    fi',
     '    ;;',
     '  scripts/assemble-jobs-dataset.mjs)',
     '    printf "%s\\n" assemble >> "$EVENT_LOG"',
@@ -200,6 +208,8 @@ function runWorkflowHarness(options: {
       FAIL_CRAWLER: options.failCrawler ?? '',
       INTERRUPT_CRAWLER: options.interruptCrawler ?? '',
       INVALID_SLICE: options.invalidSlice ?? '',
+      CRASH_VALIDATION: options.crashValidation?.key ?? '',
+      CRASH_VALIDATION_TIMES: String(options.crashValidation?.times ?? 0),
       TEST_GATE_EXIT: String(options.testGateExit ?? 0),
       BACKFILL_CHECKPOINT_BATCH_SIZE: String(options.checkpointBatchSize ?? 8),
       BACKFILL_RUN_BUDGET_SECONDS: String(options.runBudgetSeconds ?? 3600),
@@ -727,6 +737,27 @@ describe('backfill-expired-from-history.yml — durable checkpoints', () => {
     // The final gate still judges every slice: the pass is not declared complete.
     expect(result.status).not.toBe(0);
     expect(result.progress.split('\t').slice(0, 3)).toEqual([hashWorkset(keys), 'gamma', 'active']);
+  });
+
+  it('validates a slice again when the validator crashed, and recovers its crawler', () => {
+    const result = runWorkflowHarness({ crawlerKeys: ['alpha', 'beta'], crashValidation: { key: 'beta', times: 1 } });
+
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.events).toContain('crawler:beta:complete');
+    expect(result.stdout).toContain("::warning::Slice validator did not finish for 'beta' (exit 1, attempt 1 of 2).");
+    expect(result.stdout).not.toContain('already invalid on main');
+  });
+
+  it('stops red, with the cursor before the slice, when the validator crashes twice', () => {
+    const keys = ['alpha', 'beta', 'gamma'];
+    const result = runWorkflowHarness({ crawlerKeys: keys, checkpointBatchSize: 1, crashValidation: { key: 'beta', times: 2 } });
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("::error::Slice 'beta' could not be validated");
+    expect(result.stdout).not.toContain('already invalid on main');
+    expect(result.events).not.toContain('crawler:beta:start');
+    expect(result.events).not.toContain('crawler:gamma:start');
+    expect(result.progress.split('\t').slice(0, 3)).toEqual([hashWorkset(keys), 'alpha', 'active']);
   });
 
   it('attempts one active checkpoint on SIGTERM during a crawler batch and exits non-zero', () => {

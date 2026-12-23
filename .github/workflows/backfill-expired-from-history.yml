@@ -565,6 +565,22 @@ jobs:
             exit 0
           fi
 
+          # 0 valid, 1 broken slice. Any other outcome than the validator's own
+          # "invalid" code (3) is a failure of the validator, not a verdict on
+          # the slice: skipping on it would drop a healthy crawler in silence.
+          slice_verdict() {
+            for slice_attempt in 1 2; do
+              slice_exit=0
+              CRAWLER_KEYS="$1" node scripts/ci/validate-backfill-checkpoint.mjs || slice_exit=$?
+              case "$slice_exit" in
+                0) return 0 ;;
+                3) return 1 ;;
+              esac
+              echo "::warning::Slice validator did not finish for '$1' (exit $slice_exit, attempt $slice_attempt of 2)."
+            done
+            return 2
+          }
+
           mapfile -t key_list <<< "$keys"
           key_total="${#key_list[@]}"
           continuation_required=0
@@ -585,11 +601,16 @@ jobs:
             # crawler is skipped, named, and never written.
             valid_keys=()
             for key in "${batch_keys[@]}"; do
-              if CRAWLER_KEYS="$key" node scripts/ci/validate-backfill-checkpoint.mjs; then
-                valid_keys+=("$key")
-              else
-                echo "::warning::Slice '$key' is already invalid on main: skipped, its lost postings are not recovered in this pass."
-              fi
+              slice_state=0
+              slice_verdict "$key" || slice_state=$?
+              case "$slice_state" in
+                0) valid_keys+=("$key") ;;
+                1) echo "::warning::Slice '$key' is already invalid on main: skipped, its lost postings are not recovered in this pass." ;;
+                *)
+                  echo "::error::Slice '$key' could not be validated: the validator failed twice. Stopping before it, so the next run resumes from here."
+                  exit 1
+                  ;;
+              esac
             done
             if [ "${#valid_keys[@]}" -eq 0 ]; then
               last_completed_key="${batch_keys[batch_size-1]}"
