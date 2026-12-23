@@ -2350,9 +2350,10 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
 }
 
 /**
- * "Similar jobs" cluster for one ad: same trade first, then place, then
- * employer. A job sharing none of the three, or already past its
- * `validThrough`, is left out: a shorter list beats an arbitrary one.
+ * "Similar jobs" cluster for one ad: the ad's own canton before any other, as
+ * the static page does (createRelatedJobSelector); inside it same trade first,
+ * then place, then employer. A job sharing none of the three, or already past
+ * its `validThrough`, is left out: a shorter list beats an arbitrary one.
  *
  * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
  * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
@@ -2363,15 +2364,17 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
  */
 export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
  const sourceKey = buildListingDedupKey(source);
+ const sourceCanton = resolveJobCanton(source);
  const now = Date.now();
  const withScore = pool
  .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
   && !(Date.parse(j.validThrough || '') < now))
  .map((j) => {
- // Weights keep the order lexicographic: trade > place > employer.
- const score = similarTradeRank(source, j) * 4
+ // Weights keep the order lexicographic: canton > trade > place > employer.
+ const match = similarTradeRank(source, j) * 4
   + (isSamePlace(source, j) ? 2 : 0)
   + (isSameEmployer(source, j) ? 1 : 0);
+ const score = match > 0 && resolveJobCanton(j) === sourceCanton ? match + 16 : match;
  const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
  return { job: j, score, freshness };
  })

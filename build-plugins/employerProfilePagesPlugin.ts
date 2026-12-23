@@ -62,7 +62,7 @@ import { resolveCantonSection, resolveJobCanton, legacyTiSectionRoot } from './s
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
-import { buildSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
+import { buildCantonSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
 import {
   isEmployerProfileLocaleRouteOwner,
@@ -745,7 +745,7 @@ function exploreLinksHtml(profile: EmployerProfile, locale: Locale): string {
     { href: cantonPath, label: `${ALL_JOBS_IN[locale]} ${primaryCanton}` },
   ];
   if (sectorKey) {
-    links.push({ href: buildSectorHubPath(locale, sectorKey), label: `${SECTOR_JOBS_LABEL[locale]}: ${profile.sector}` });
+    links.push({ href: buildCantonSectorHubPath(locale, primaryCanton, sectorKey), label: `${SECTOR_JOBS_LABEL[locale]}: ${profile.sector}` });
   }
   links.push({ href: `${legacyTiSectionRoot(locale)}/`.replace(/\/+/g, '/'), label: JOB_BOARD_LABEL[locale] });
   const items = links

@@ -121,6 +121,14 @@ describe('computeSimilarJobs — scoring and cap', () => {
     expect(result.map((j) => j.slug)).toEqual(['category-match', 'location-match', 'company-match']);
   });
 
+  it("keeps the ad's own canton ahead of the same trade elsewhere", () => {
+    const zurichSource = makeJob({ id: 'source', slug: 'source', category: 'tech', location: 'Zürich', canton: 'ZH', company: 'Acme' });
+    const elsewhere = makeJob({ id: 'be', slug: 'be', category: 'tech', location: 'Bern', canton: 'BE', company: 'Other', crawledAt: '2026-02-01' });
+    const sameCanton = makeJob({ id: 'zh', slug: 'zh', category: 'tech', location: 'Uster', canton: 'ZH', company: 'Other' });
+    const sameCantonNoMatch = makeJob({ id: 'zh-other', slug: 'zh-other', category: 'sales', location: 'Uster', canton: 'ZH', company: 'Other' });
+    expect(computeSimilarJobs(zurichSource, [elsewhere, sameCantonNoMatch, sameCanton]).map((j) => j.id)).toEqual(['zh', 'be']);
+  });
+
   it('breaks ties by freshness (crawledAt/postedDate) descending', () => {
     const older = makeJob({ id: 'job-2', slug: 'older', category: 'tech', crawledAt: '2026-01-01' });
     const newer = makeJob({ id: 'job-3', slug: 'newer', category: 'tech', crawledAt: '2026-06-01' });

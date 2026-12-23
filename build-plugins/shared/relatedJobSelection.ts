@@ -1,123 +1,98 @@
 export interface RelatedJobCandidate {
-  readonly id?: unknown;
   readonly slug?: unknown;
-  readonly category?: unknown;
   readonly location?: unknown;
 }
 
-type RelatedJobCacheEntry<T extends RelatedJobCandidate> = {
-  readonly category: unknown;
-  readonly location: unknown;
-  readonly ownSlug: unknown;
-  readonly selectionsBySeed: Map<number, T[]>;
-};
+export interface RelatedJobTraits {
+  /** Canton URL group of the page the job lives under. */
+  readonly canton: string;
+  /** Trade of the job, or null when the source does not say it. */
+  readonly sector: string | null;
+}
+
+const RELATED_JOB_LIMIT = 6;
+// Knuth's multiplicative constant: spreads consecutive picks over the pool, so
+// deep listings receive links too instead of the same first jobs every time.
+const PICK_STRIDE = 2654435761;
 
 /**
- * Index the active jobs once, then retain only the six related jobs used by
- * each rendered page. The complete category/location pool is rebuilt as a
- * short-lived array for a cache miss instead of being retained once per job.
+ * Index the active jobs once and pick up to six related jobs per page, nearest
+ * first: same canton and sector, then same canton and place, then same canton.
+ * Another canton is the last resort, only for the same sector and only when the
+ * job's own canton cannot fill the list.
  *
- * The cache key and first-record semantics match the old pool cache: jobs
- * sharing a stable ID use the first job's candidate pool, while each slug's
- * seed still selects its own deterministic six-item result.
+ * Picks probe the shared buckets directly: no per-job candidate array is built,
+ * so the cost is a handful of lookups per page whatever the corpus size.
  */
-export function createRelatedJobSelector<T extends RelatedJobCandidate>(jobs: readonly T[]) {
-  const byCategory = new Map<unknown, T[]>();
-  const byLocation = new Map<unknown, T[]>();
-  const sourceIndex = new WeakMap<object, number>();
+export function createRelatedJobSelector<T extends RelatedJobCandidate>(
+  jobs: readonly T[],
+  traitsOf: (job: T) => RelatedJobTraits,
+) {
+  const byCategory = new Map<string, T[]>();
+  const byLocation = new Map<string, T[]>();
+  const byCanton = new Map<string, T[]>();
+  const bySectorAnywhere = new Map<string, T[]>();
 
-  for (let index = 0; index < jobs.length; index += 1) {
-    const job = jobs[index];
-    sourceIndex.set(job as object, index);
-    const categoryBucket = byCategory.get(job.category);
-    if (categoryBucket) categoryBucket.push(job);
-    else byCategory.set(job.category, [job]);
-
-    const locationBucket = byLocation.get(job.location);
-    if (locationBucket) locationBucket.push(job);
-    else byLocation.set(job.location, [job]);
-  }
-
-  const cacheByStableId = new Map<string, RelatedJobCacheEntry<T>>();
-  const cacheEntryFor = (job: T): RelatedJobCacheEntry<T> | null => {
-    const stableId = String(job?.id ?? job?.slug ?? '');
-    if (!stableId) return null;
-    let entry = cacheByStableId.get(stableId);
-    if (!entry) {
-      entry = {
-        category: job.category,
-        location: job.location,
-        ownSlug: job.slug,
-        selectionsBySeed: new Map(),
-      };
-      cacheByStableId.set(stableId, entry);
-    }
-    return entry;
-  };
-
-  const candidatePoolFor = (job: T, entry = cacheEntryFor(job)): T[] => {
-    const category = entry ? entry.category : job.category;
-    const location = entry ? entry.location : job.location;
-    const ownSlug = entry ? entry.ownSlug : job.slug;
-    const seen = new Set<T>();
-    const candidates: T[] = [];
-    const addCandidates = (bucket?: T[]) => {
-      if (!bucket) return;
-      for (const candidate of bucket) {
-        if (!candidate || candidate.slug === ownSlug || seen.has(candidate)) continue;
-        seen.add(candidate);
-        candidates.push(candidate);
-      }
+  const bucketKeys = (job: T) => {
+    const { canton, sector } = traitsOf(job);
+    const location = String(job.location ?? '').trim().toLowerCase();
+    return {
+      canton,
+      sector,
+      // Jobs without a known trade share one bucket per canton: they are no
+      // trade, but without it nothing would link most of them.
+      category: `${canton}|${sector ?? ''}`,
+      location: location ? `${canton}|${location}` : null,
     };
-    addCandidates(byCategory.get(category));
-    addCandidates(byLocation.get(location));
-    candidates.sort((a, b) =>
-      (sourceIndex.get(a as object) ?? 0) - (sourceIndex.get(b as object) ?? 0),
-    );
-    return candidates;
+  };
+  const add = (index: Map<string, T[]>, key: string | null, job: T): void => {
+    if (key === null) return;
+    const bucket = index.get(key);
+    if (bucket) bucket.push(job);
+    else index.set(key, [job]);
   };
 
-  const selectFromPool = (pool: T[], seed: number): T[] => {
-    if (pool.length === 0) return [];
-    const out: T[] = [];
-    const seen = new Set<unknown>();
-    const limit = Math.min(6, pool.length);
-    for (let index = 0; index < limit; index += 1) {
-      const candidate = pool[(seed + index * 2654435761) % pool.length];
-      if (candidate && !seen.has(candidate.slug)) {
-        seen.add(candidate.slug);
-        out.push(candidate);
-      }
-    }
-    for (let index = 0; out.length < limit && index < pool.length; index += 1) {
-      const candidate = pool[index];
-      if (candidate && !seen.has(candidate.slug)) {
-        seen.add(candidate.slug);
-        out.push(candidate);
-      }
-    }
-    return out;
-  };
+  for (const job of jobs) {
+    const keys = bucketKeys(job);
+    add(byCategory, keys.category, job);
+    add(byLocation, keys.location, job);
+    add(byCanton, keys.canton, job);
+    add(bySectorAnywhere, keys.sector, job);
+  }
 
   return {
     byCategory,
     byLocation,
-    candidatePoolFor,
-    select(job: T, seed: number, candidatePool?: T[]): T[] {
-      const entry = cacheEntryFor(job);
-      const cached = entry?.selectionsBySeed.get(seed);
-      if (cached) return cached;
-      const selected = selectFromPool(candidatePool ?? candidatePoolFor(job, entry), seed);
-      entry?.selectionsBySeed.set(seed, selected);
-      return selected;
-    },
-    get cacheSize(): number {
-      return cacheByStableId.size;
+    byCanton,
+    select(job: T, seed: number): T[] {
+      const keys = bucketKeys(job);
+      const out: T[] = [];
+      const seen = new Set<unknown>([job.slug]);
+      const fillFrom = (pool: readonly T[] | undefined): void => {
+        if (!pool) return;
+        const take = (candidate: T): void => {
+          if (seen.has(candidate.slug)) return;
+          seen.add(candidate.slug);
+          out.push(candidate);
+        };
+        for (let index = 0; index < RELATED_JOB_LIMIT && out.length < RELATED_JOB_LIMIT; index += 1) {
+          take(pool[(seed + index * PICK_STRIDE) % pool.length]);
+        }
+        for (let index = 0; index < pool.length && out.length < RELATED_JOB_LIMIT; index += 1) {
+          take(pool[(seed + index) % pool.length]);
+        }
+      };
+      fillFrom(byCategory.get(keys.category));
+      fillFrom(keys.location === null ? undefined : byLocation.get(keys.location));
+      fillFrom(byCanton.get(keys.canton));
+      fillFrom(keys.sector === null ? undefined : bySectorAnywhere.get(keys.sector));
+      return out;
     },
     clear(): void {
-      cacheByStableId.clear();
       byCategory.clear();
       byLocation.clear();
+      byCanton.clear();
+      bySectorAnywhere.clear();
     },
   };
 }
