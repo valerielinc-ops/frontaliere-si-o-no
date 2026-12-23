@@ -39532,10 +39532,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "implementations-pemsa-lugano",
+        "it": "idraulico-impianti-riscaldamento-pemsa-lugano",
         "en": "implementations-pemsa-lugano",
-        "de": "implementations-pemsa-lugano",
-        "fr": "implementations-pemsa-lugano"
+        "de": "durchfuhrungen-pemsa-lugano",
+        "fr": "mise-en-uvre-pemsa-lugano"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/implementations-pemsa-lugano",
@@ -39543,12 +39543,13 @@
         "de": "/de/jobs-im-tessin/implementations-pemsa-lugano",
         "fr": "/fr/trouver-emploi-tessin/implementations-pemsa-lugano"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.pemsa.ch/it/job/idraulico-impianti-riscaldamento-2709728",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
