@@ -54,7 +54,9 @@ export function finishChoicesForJob(job, offers) {
 
 export function finishEmailRecipientBlock(subscriber) {
   const act = String(subscriber?.consent_act ?? subscriber?.consentAct ?? '').trim().toLowerCase();
-  if (!CONSENT_ACTS.has(act)) return 'no_valid_consent';
+  // An address typed under the notice counts; the older gates never showed it.
+  const typedUnderNotice = act === 'typed_email_submit' && subscriber.consent_text_displayed === true;
+  if (!CONSENT_ACTS.has(act) && !typedUnderNotice) return 'no_valid_consent';
   if (isAdvertisingOptedOut(subscriber)) return 'advertising_opt_out';
   if (isAddressSuppressed(subscriber.status)) return 'address_suppressed';
   return null;

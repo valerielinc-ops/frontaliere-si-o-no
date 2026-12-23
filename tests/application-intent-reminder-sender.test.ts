@@ -685,6 +685,7 @@ describe('application-intent reminder — «half done» email (APPLICATION_INTEN
     it.each([
       ['no central row', null, 'no_valid_consent'],
       ['sign-in only', { status: 'confirmed', consent_act: 'authentication' }, 'no_valid_consent'],
+      ['typed address, notice not shown', { status: 'confirmed', consent_act: 'typed_email_submit' }, 'no_valid_consent'],
       ['advertising opt-out', { ...CONSENTED, advertising_opt_out: true }, 'advertising_opt_out'],
       ['unsubscribed', { ...CONSENTED, status: 'unsubscribed' }, 'cross_channel_stop'],
     ])('writes nothing to %s', async (_name, subscriber, reason) => {
@@ -693,8 +694,11 @@ describe('application-intent reminder — «half done» email (APPLICATION_INTEN
       expect(cascade.calls).toHaveLength(0);
     });
 
-    it('accepts the consent given from the communications banner', async () => {
-      await runSender(seed({ subscriber: { status: 'confirmed', consent_act: 'communications_banner_confirm_click' } }).db);
+    it.each([
+      ['the communications banner', { consent_act: 'communications_banner_confirm_click' }],
+      ['an address typed under the notice', { consent_act: 'typed_email_submit', consent_text_displayed: true }],
+    ])('accepts the consent given from %s', async (_name, consent) => {
+      await runSender(seed({ subscriber: { status: 'confirmed', ...consent } }).db);
       expect(cascade.calls).toHaveLength(1);
     });
 
