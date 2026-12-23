@@ -32,6 +32,7 @@ import {
   buildExplainerLedgerEntries,
   buildExplainerQueueEntry,
   explainerTrace,
+  alreadyPosted,
   recentSourceIds,
   slotStatus,
 } from './social-explainer-publish.mjs';
@@ -140,7 +141,7 @@ async function scriptForJob({ deps, day, now, log }) {
     const described = describeJob(pick, deps.job.record(pick.slug));
     if (described) items.push(described);
   }
-  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
+  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate`);
   if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
   const input = { items, day, viewsSource: deps.job.viewsSource, discovery: deps.discovery === true };
   const built = buildJobScript(input);
@@ -224,7 +225,9 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   // article, possibly a different article.
   const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
   const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
-  if (live && manifest && reusable) {
+  // A saved video that carries something already posted would be refused again: build a new one.
+  const refused = reusable && missing.some((channel) => alreadyPosted(deps.ledger(channel), (manifest.ledgerItems ?? []).map((item) => ({ kind, id: item.id }))));
+  if (live && manifest && reusable && !refused) {
     return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
   }
 
