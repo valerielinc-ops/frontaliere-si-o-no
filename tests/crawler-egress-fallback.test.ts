@@ -137,8 +137,10 @@ describe('sosta di 7 giorni', () => {
       'senza-conteggio': { status: '0', jobs: 7, after: {} },
       'zero-dopo-429': { status: '0', log: 'HTTP 429 on detail page', jobs: 7, after: { parsed: 0 } },
       'zero-dopo-timeout': { status: '0', log: 'page.goto: Timeout 60000ms', jobs: 7, after: { parsed: 0 } },
+      'parziale-dopo-429': { status: '0', log: 'HTTP 429 on page 2', jobs: 40, after: { parsed: 16 } },
+      'parziale-dopo-503': { status: '0', log: 'HTTP 503', jobs: 40, after: { parsed: 16, outcome: 'ok' } },
       'kanton-aargau': { status: '0', jobs: 98, before: 0, after: { parsed: 83 } },
-    }, 'timeout:0,crash:0,limite-429:0,senza-riepilogo:0,senza-conteggio:0,zero-dopo-429:0,zero-dopo-timeout:0,kanton-aargau:0');
+    }, 'timeout:0,crash:0,limite-429:0,senza-riepilogo:0,senza-conteggio:0,zero-dopo-429:0,zero-dopo-timeout:0,parziale-dopo-429:20,parziale-dopo-503:16,kanton-aargau:0');
     expect([...written.keys()]).toEqual([]);
   });
 

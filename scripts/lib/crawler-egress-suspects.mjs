@@ -14,7 +14,7 @@
  * Sosta: il lancio svizzero confronta quanto ha letto con quanto aveva letto Milano. Se termina pulito e non
  * legge di piu', il membro non si rilancia per il solo calo per 7 giorni (un oggetto per membro in
  * `vm/egress/`, cosi' lanci contemporanei non si sovrascrivono). Un lancio svizzero guasto (uscita diversa
- * da 0, esito di guasto, riepilogo non riscritto) non prova niente e non scrive. Il rifiuto di rete ignora
+ * da 0, esito di guasto, riepilogo non riscritto, rete, 429 o 5xx nel log) non prova niente e non scrive. Il rifiuto di rete ignora
  * la sosta.
  *
  * Un membro nuovo, bloccato dal primo giorno e senza annunci, resta fuori: lo coprono le segnalazioni di
@@ -116,21 +116,20 @@ async function putEgressState(object, body, { bucket, fetchImpl = fetch }) {
   if (!response.ok) throw new Error(`GCS put ${object} HTTP ${response.status}`);
 }
 
-/** Limiti di ritmo e guasti del server: accanto a zero annunci, come un rifiuto di rete, non provano nulla. */
+/** Limiti di ritmo e guasti del server: come un rifiuto di rete, la lettura puo' essere parziale. */
 const SOURCE_TROUBLE_RE = /HTTP (?:429|5\d\d)\b/u;
 
 /**
  * Lettura che prova qualcosa: uscita 0, riepilogo riscritto in questo giro, nessun esito di guasto. L'esito e'
- * facoltativo: uno zero con una riga di rete, 429 o 5xx nel log non vale, anche senza esito.
+ * facoltativo: con una riga di rete, 429 o 5xx nel log la lettura non vale, qualunque sia il conteggio.
  */
 function cleanRead(member, { memberStateDir, workDir, before }) {
   if (memberStatus(member, memberStateDir) !== '0') return null;
   const summary = readJson(dataFiles(member, workDir).summary);
   if (summary === null || (summary.generatedAt ?? null) === before?.generatedAt) return null;
   if (CRAWLER_FETCH_FAILURE_OUTCOMES.has(summary.lastFetchOutcome)) return null;
-  const count = observedCount(summary);
-  const log = count === 0 ? readText(path.join(memberStateDir, `${member.slug}.log`)) : '';
-  return NETWORK_REFUSAL_RE.test(log) || SOURCE_TROUBLE_RE.test(log) ? null : count;
+  const log = readText(path.join(memberStateDir, `${member.slug}.log`));
+  return NETWORK_REFUSAL_RE.test(log) || SOURCE_TROUBLE_RE.test(log) ? null : observedCount(summary);
 }
 
 /**

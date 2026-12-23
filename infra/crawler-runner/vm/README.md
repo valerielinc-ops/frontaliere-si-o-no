@@ -19,7 +19,7 @@ La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e j
   stato dell'ondata (`groups.NN.egressFallback`).
   **Sosta**: se il lancio svizzero termina pulito (uscita 0, nessun esito di guasto, riepilogo riscritto) e
   non legge piu' di Milano, scrive `vm/egress/<slug>.json` e per 7 giorni il solo calo non rilancia quel
-  membro. Un lancio svizzero guasto (anche zero annunci con 429, 5xx o timeout nel log) non scrive; il rifiuto di rete
+  membro. Un lancio svizzero guasto (anche solo una riga di 429, 5xx o rete nel log, con qualunque conteggio) non scrive; il rifiuto di rete
   ignora la sosta. `"egressFallback": false` in `config.json` lo spegne.
 - **Costo noto**: un membro bloccato fa comunque il suo tentativo a Milano (per `stadt-zuerich` fino al
   watchdog di 1800 s) e un membro rotto o calato anche dalla Svizzera viene rilanciato lo stesso.
