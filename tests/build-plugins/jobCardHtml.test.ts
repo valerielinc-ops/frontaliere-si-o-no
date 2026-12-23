@@ -447,6 +447,13 @@ describe('jobCardHtml — declared workload', () => {
     for (const contract of ['other', 'seasonal', undefined]) {
       expect(renderJobCardHtml({ ...job, contract }, opts)).not.toContain('jc-chip-pill');
     }
+    expect(renderJobCardHtml({ ...job, contract: 'Unbefristet' }, opts)).toContain(chip('Tempo indeterminato'));
+  });
+
+  it('believes the title when it names a higher degree than the record', () => {
+    const misread = { ...job, title: 'Contabile 80% - 100%', contract: 'full-time', pensumMin: 80, pensumMax: 80 };
+    expect(renderJobCardHtml(misread, opts)).toContain(chip('Tempo pieno'));
+    expect(renderJobCardHtml({ ...misread, title: 'Contabile 60 - 80 %', pensumMin: 60, pensumMax: 60 }, opts)).toContain(chip('Part-time'));
   });
 
   it('does not repeat a percentage the title already states', () => {

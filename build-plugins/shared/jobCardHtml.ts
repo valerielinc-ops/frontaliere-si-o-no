@@ -1,6 +1,6 @@
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
-import { PART_TIME_MAX_WORKLOAD } from '../../scripts/lib/employment-workload.mjs';
+import { PART_TIME_MAX_WORKLOAD, workloadPercent } from '../../scripts/lib/employment-workload.mjs';
 import { firstParsableDateStr } from './firstParsableDate';
 import { postingCalendarDay, renderPostedDateTime } from './jobPostedDate';
 /**
@@ -137,6 +137,9 @@ const CONTRACT_LABEL: Record<JobCardLocale, Record<string, string>> = {
   },
 };
 
+/** Spellings some German portals hand over as they are. */
+const CONTRACT_ALIAS: Readonly<Record<string, string>> = { befristet: 'fixed-term', unbefristet: 'permanent' };
+
 const NEW_BADGE_LABEL: Record<JobCardLocale, string> = {
   it: 'Nuovo',
   en: 'New',
@@ -148,7 +151,8 @@ export function localizedContract(
   contract: string | undefined,
   locale: JobCardLocale,
 ): string {
-  const key = String(contract || '').toLowerCase().trim();
+  const raw = String(contract || '').toLowerCase().trim();
+  const key = CONTRACT_ALIAS[raw] ?? raw;
   if (!key) return '';
   return CONTRACT_LABEL[locale][key] || CONTRACT_LABEL[locale].other;
 }
@@ -341,8 +345,10 @@ export function renderJobCardHtml(
   const pensum = pensumMin > 0 && pensumMin <= pensumMax && pensumMax <= 100
     ? (pensumMin === pensumMax ? `${pensumMax}%` : `${pensumMin}–${pensumMax}%`)
     : '';
-  // A declared degree outranks a "full-time" guess.
-  const contract = pensum && pensumMax < PART_TIME_MAX_WORKLOAD && job.contract === 'full-time'
+  // A declared degree outranks a "full-time" guess, unless the title names a
+  // higher one: some parsers read «80% - 100%» as 80.
+  const contract = pensum && Math.max(pensumMax, workloadPercent(title) || 0) < PART_TIME_MAX_WORKLOAD
+    && job.contract === 'full-time'
     ? 'part-time'
     : job.contract;
   // «Other» tells a reader nothing: the row goes without the chip.
