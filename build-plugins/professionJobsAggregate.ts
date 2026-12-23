@@ -654,9 +654,6 @@ export function aggregateProfessionJobsByCanton(
 /** Per municipality, then per profession; a pair with no listing is absent. */
 export type ProfessionCitySnapshots = Record<string, Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>>>;
 
-let _citySnapshotCache: ProfessionCitySnapshots | null = null;
-let _cityCacheRootDir: string | null = null;
-
 interface CityMatches {
   readonly def: ProfessionCityDef;
   readonly byProfession: Map<AnyProfessionId, JobRecord[]>;
@@ -713,14 +710,12 @@ export function countRecentlyExpiredProfessionJobsByCity(
 /**
  * Per-(city, profession) snapshots for the profession × city landings: every
  * municipality with a listing, every profession of the canton family.
- * Cached per rootDir.
+ * Not cached: one plugin reads it, and the build is short of memory after it.
  */
 export function aggregateProfessionJobsByCity(
   rootDir: string,
   now: number = Date.now(),
 ): ProfessionCitySnapshots {
-  if (_citySnapshotCache && _cityCacheRootDir === rootDir) return _citySnapshotCache;
-
   const out: ProfessionCitySnapshots = {};
   for (const [key, city] of groupByMunicipality(selectLiveListingInventory(loadJobs(rootDir)))) {
     const perProfession: Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>> = {};
@@ -736,8 +731,6 @@ export function aggregateProfessionJobsByCity(
     out[key] = perProfession;
   }
 
-  _citySnapshotCache = out;
-  _cityCacheRootDir = rootDir;
   return out;
 }
 
@@ -747,8 +740,6 @@ export function _resetProfessionJobsAggregateCache(): void {
   _cacheRootDir = null;
   _cantonSnapshotCache = null;
   _cantonCacheRootDir = null;
-  _citySnapshotCache = null;
-  _cityCacheRootDir = null;
 }
 
 // ── Job-board URL builder ────────────────────────────────────────────────────
