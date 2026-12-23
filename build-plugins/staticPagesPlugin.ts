@@ -2038,7 +2038,9 @@ export function calculatorMainBlocks(locale: HpSeoLocale): string[] {
  const copy = calculatorEntryCopy[locale];
  return [
   `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(locale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[locale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
-  '<div aria-hidden="true" data-calculator-reserve class="min-h-screen"></div>',
+  // Inline, not a utility class: the en/de/fr pages load index.css after first
+  // paint, and a reserve that appears late pushes everything below it down.
+  '<div aria-hidden="true" data-calculator-reserve style="min-height:100vh"></div>',
   renderFiscalExamplesTable(locale),
  ];
 }

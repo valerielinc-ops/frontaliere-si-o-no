@@ -80,7 +80,7 @@ describe('tabella degli otto esempi', () => {
     const main = calculatorMainBlocks(locale);
     expect(main[0]).toContain('<form method="get"');
     // Il posto del calcolatore sta prima: la tabella non compare nella prima schermata.
-    expect(main[1]).toMatch(/^<div aria-hidden="true" data-calculator-reserve class="min-h-screen">/);
+    expect(main[1]).toMatch(/^<div aria-hidden="true" data-calculator-reserve style="min-height:100vh">/);
     expect(main[2]).toBe(renderFiscalExamplesTable(locale));
     expect(main[2]).toMatch(/^<section id="fiscal-examples-2026">/);
     expect(main.join('')).not.toMatch(/<(?:aside|details)\b/);
