@@ -11147,6 +11147,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return (
  <JobOrphanView
  slug={initialJobSlug}
+ canton={initialFilterCanton}
  findActiveJob={(slug) => {
  const job = sortedJobs.find((j) => j.slug === slug || Object.values(j.slugByLocale ?? {}).includes(slug));
  return job ?? null;
@@ -11156,7 +11157,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  totalActiveJobs={jobs.length}
  onNavigateToCompany={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  onNavigateToLocation={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
- onNavigateToJob={(slug) => { onJobRouteChange?.(slug, getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />
  );
  }

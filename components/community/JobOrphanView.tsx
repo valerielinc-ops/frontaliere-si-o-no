@@ -42,6 +42,7 @@ import JobAlertSection from '@/components/community/JobAlertSection';
 import { buildPath } from '@/services/router';
 import { useRailGridCollapse, RAIL_GRID_CLASS_X, RAIL_ASIDE_CLASS_X } from '@/components/shared/useRailGridCollapse';
 import { SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
+import { jobCantonListing } from '@/services/jobCantonListing';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { JOB_COPY_SITE_ORIGIN } from '@/services/jobCopyAttribution';
@@ -90,13 +91,15 @@ interface JobOrphanViewProps {
  /** Resolves an active job from a link's slug, so its row can carry the bookmark. */
  findActiveJob?: (slug: string) => ActiveJobCardData | null;
  slug: string;
+ /** Canton of the URL section: the only trace left of where the ad was. */
+ canton?: string;
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
  totalActiveJobs?: number;
  onNavigateToCompany?: (companySlug: string) => void;
  onNavigateToLocation?: (locationSlug: string) => void;
- onNavigateToJob?: (jobSlug: string) => void;
+ onNavigateToJob?: (jobSlug: string, canton?: string) => void;
 }
 
 // Canonical TI legacy section table — imported, never re-declared (issue #7491).
@@ -123,12 +126,6 @@ const SIGNUP_COPY: Record<string, string> = {
  en: 'Receive similar job alerts by email',
  de: 'Ähnliche Stellenangebote per E-Mail erhalten',
  fr: 'Recevez des alertes d\'emplois similaires',
-};
-const CTA_COPY: Record<string, string> = {
- it: 'Cerca tra tutte le offerte attive',
- en: 'Browse all active job openings',
- de: 'Alle aktiven Stellen durchsuchen',
- fr: 'Parcourir toutes les offres actives',
 };
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
@@ -256,7 +253,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
  return links;
 }
 
-export default function JobOrphanView({ slug, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob }: JobOrphanViewProps) {
+export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, onNavigateToLocation, onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopXl = useMediaQuery('(min-width: 1280px)');
@@ -294,6 +291,7 @@ export default function JobOrphanView({ slug, findActiveJob, onBack, hasAccess: 
  const prefix = PREFIX_BY_LOCALE[locale] ?? '';
  const sectionSlug = SECTION_BY_LOCALE[locale] ?? SECTION_BY_LOCALE.it;
  const listingPath = `${prefix}/${sectionSlug}/`.replace(/\/+/g, '/');
+ const allJobs = jobCantonListing({ canton }, locale);
 
  const slugParts = useMemo(() => parseSlug(slug), [slug]);
  const newsletterJobContext = {
@@ -490,7 +488,7 @@ export default function JobOrphanView({ slug, findActiveJob, onBack, hasAccess: 
  const handleCtaClick = (e: { preventDefault(): void }) => {
  if (!onNavigateToJob) return;
  e.preventDefault();
- onNavigateToJob('');
+ onNavigateToJob('', allJobs.canton);
  };
 
  const handleEmailSubmit = async (e: { preventDefault(): void }) => {
@@ -800,12 +798,12 @@ export default function JobOrphanView({ slug, findActiveJob, onBack, hasAccess: 
 
  const ctaLink = (
  <a
- href={listingPath}
+ href={allJobs.href}
  onClick={handleCtaClick}
  className="flex items-center justify-center gap-2 w-full py-3 px-5 rounded-xl bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold transition-colors"
  >
  <Search size={16} />
- {CTA_COPY[locale] ?? CTA_COPY.it}
+ {allJobs.label}
  </a>
  );
 

@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import JobBridgeView from '@/components/community/JobBridgeView';
 import JobExpiredView from '@/components/community/JobExpiredView';
+import JobOrphanView from '@/components/community/JobOrphanView';
 import {
   computeExpiredSimilarJobs,
   computeSimilarJobs,
@@ -209,6 +210,17 @@ describe('wiring', () => {
     expect(board).toContain('relatedJobs={fullLoadPending ? [] : relatedJobsForNotFound}');
     expect(board).toContain('relatedJobsPending={fullLoadPending}');
     expect(board).toContain('canton || getJobMetaForSlug(slug)?.canton');
+  });
+
+  it('keeps «all jobs» of a vanished ad in the canton of its URL', () => {
+    const onNavigateToJob = vi.fn();
+    render(<JobOrphanView slug="infermiera-acme-zurich" canton="ZH" onNavigateToJob={onNavigateToJob} />);
+    const [all] = screen.getAllByRole('link', { name: 'Tutte le offerte di lavoro in Zurigo' });
+    expect(all).toHaveAttribute('href', '/cerca-lavoro-zurigo/');
+    fireEvent.click(all);
+    expect(onNavigateToJob).toHaveBeenLastCalledWith('', 'ZH');
+    const board = readFileSync(resolve(__dirname, '..', 'components/community/JobBoard.tsx'), 'utf8');
+    expect(board).toContain('canton={initialFilterCanton}');
   });
 
   it('keeps «all jobs» of the bridge page in the canton of the job', () => {
