@@ -21,20 +21,28 @@ type Routes = Record<Locale, string>;
 const WORD: Record<Locale, string> = { it: 'macellaia', en: 'butcher', de: 'metzgerin', fr: 'bouchere' };
 const slugOf = (locale: Locale, name: string): string => `${WORD[locale]}-${name}-fleisch-beispiel-biel`;
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
-const description = (marker: string): string => `${marker} In der Filiale beraten Sie die Kundschaft an der Fleischtheke, bereiten Bestellungen vor und sorgen für die Einhaltung der Hygienevorschriften. Sie arbeiten eng mit dem Team zusammen und übernehmen auch die Bewirtschaftung des Sortiments sowie die Ausbildung der Lernenden.`;
-const posting = (slug: string, marker: string, slugByLocale: Partial<Routes>, place = 'Biel') => ({
+const TEXT: Record<Locale, string> = {
+  it: 'In negozio consiglia la clientela al banco della carne, prepara le ordinazioni e cura il rispetto delle norme di igiene. Lavora a stretto contatto con la squadra e si occupa anche della gestione dell’assortimento e della formazione degli apprendisti.',
+  en: 'In the shop you advise customers at the meat counter, prepare their orders and make sure that the hygiene rules are followed. You work closely with the team and also look after the product range and the training of the apprentices.',
+  de: 'In der Filiale beraten Sie die Kundschaft an der Fleischtheke, bereiten Bestellungen vor und sorgen für die Einhaltung der Hygienevorschriften. Sie arbeiten eng mit dem Team zusammen und übernehmen auch die Bewirtschaftung des Sortiments sowie die Ausbildung der Lernenden.',
+  fr: 'En magasin, vous conseillez la clientèle au rayon boucherie, préparez les commandes et veillez au respect des règles d’hygiène. Vous travaillez en étroite collaboration avec l’équipe et vous occupez aussi de la gestion de l’assortiment et de la formation des apprentis.',
+};
+const TITLE: Record<Locale, string> = { it: 'Macellaia', en: 'Butcher', de: 'Metzgerin', fr: 'Bouchère' };
+const byLocale = (value: (locale: Locale) => string): Routes => Object.fromEntries(LOCALES.map((locale) => [locale, value(locale)])) as Routes;
+const posting = (slug: string, marker: string, slugByLocale: Partial<Routes>, place = 'Biel', canton = 'BE') => ({
   id: `archive-${slug}`,
   slug,
   slugByLocale,
   url: `https://ats.example/job/${slug}/`,
-  title: `Metzgerin ${marker}`,
+  title: `${TITLE.de} ${marker}`,
+  titleByLocale: byLocale((locale) => `${TITLE[locale]} ${marker}`),
   company: 'Fleisch Beispiel AG',
   companyKey: 'fleisch-beispiel',
   // «Biel» is not the register's name for the town: only the row's own slug proves it.
-  canton: 'BE', location: place, addressLocality: place,
+  canton, location: place, addressLocality: place,
   sourceLang: 'de',
-  description: description(marker),
-  descriptionByLocale: { de: description(marker) },
+  description: `${marker} ${TEXT.de}`,
+  descriptionByLocale: byLocale((locale) => `${marker} ${TEXT[locale]}`),
   datePosted: daysAgo(18), crawledAt: daysAgo(6), expiredAt: daysAgo(2), postingDateSource: 'reported',
 });
 
@@ -94,7 +102,7 @@ async function buildSite(registry: Record<string, Partial<Routes>>, archive: obj
   return { page, redirect, slash };
 }
 
-it('keeps every translated address of a slug registered in one language only', async () => {
+it('serves the posting in each language whose slug the row carries, and keeps every other address', async () => {
   // The rows carry the German slug alone; the registry serves the other three
   // languages at a translated address, in the same section or in another one.
   const sections: Record<string, Record<Locale, string>> = {
@@ -110,16 +118,36 @@ it('keeps every translated address of a slug registered in one language only', a
     );
     archive.push(posting(slugOf('de', name), `${name.toUpperCase()}TEXT`, { de: slugOf('de', name) }));
   }
+  // This row carries its slug in the four languages, each one a key of the registry.
+  const translated = byLocale((locale) => slugOf(locale, 'vollstaendig'));
+  for (const locale of LOCALES) {
+    registry[translated[locale]] = byLocale((other) => buildCanonicalJobDetailPath(other, 'BE', translated[other]));
+  }
+  archive.push(posting(translated.de, 'VOLLTEXT', translated));
+  // A posting of Lugano whose slug ends in Biel: which of the two towns, nobody knows.
+  const twoTowns = 'metzgerin-fleisch-beispiel-lugano-biel';
+  registry[twoTowns] = byLocale((locale) => buildCanonicalJobDetailPath(locale, 'TI', twoTowns));
+  archive.push(posting(twoTowns, 'ZWEIORTETEXT', byLocale(() => twoTowns), 'Lugano', 'TI'));
   const { page, redirect, slash } = await buildSite(registry, archive);
 
-  for (const name of Object.keys(sections)) {
+  for (const [key, routes] of Object.entries(registry)) {
     for (const locale of LOCALES) {
-      const route = registry[slugOf('de', name)][locale]!;
-      const html = page(route);
-      expect(html, route).not.toBeNull();
+      const route = routes[locale]!;
+      expect(page(route), route).not.toBeNull();
       // Nothing in the map moves a reader away from the page that is there.
-      expect([null, slash(route)], route).toContain(redirect(locale, route));
-      if (locale === 'de') expect(html, route).toContain(`Metzgerin ${name.toUpperCase()}TEXT`);
+      expect([null, slash(route)], `${key} ${route}`).toContain(redirect(locale, route));
+    }
+  }
+  for (const locale of LOCALES) {
+    const html = page(registry[translated.de][locale]!);
+    expect(html, locale).toContain(`${TITLE[locale]} VOLLTEXT`);
+    expect(html, locale).toContain(TEXT[locale].slice(0, 60));
+    expect(page(registry[twoTowns][locale]!), locale).not.toContain('ZWEIORTETEXT');
+    for (const name of Object.keys(sections)) {
+      const served = page(registry[slugOf('de', name)][locale]!);
+      // The row proves its German address alone.
+      if (locale === 'de') expect(served, name).toContain(`${TITLE.de} ${name.toUpperCase()}TEXT`);
+      else expect(served, `${locale} ${name}`).not.toContain(`${name.toUpperCase()}TEXT`);
     }
   }
 }, 300_000);

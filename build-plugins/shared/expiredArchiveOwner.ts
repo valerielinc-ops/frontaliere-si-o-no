@@ -3,7 +3,7 @@ import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
 import { CANTON_CODES, resolveCantonGroup } from '../../services/cantonList';
-import { cantonsOfName } from './archivedRecordCanton';
+import { cantonsOfName, doubleNamesWith } from './archivedRecordCanton';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { getCantonUrlSlug } from '../../scripts/lib/canton-url-slugs.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
@@ -70,25 +70,18 @@ function withoutEmployerSuffix(leaf: string, job: ExpiredArchiveRecord): string 
   return companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
 }
 
-/**
- * «wil-sg»: the canton code a slug writes after a town of that canton. After any
- * other word the letters are something else: a final «-ag» is nearly always a
- * company, and «muster» is a town, but not in Aargau.
- */
-function cantonCodeAfterTown(segments: readonly string[]): string | null {
-  const code = (segments[segments.length - 1] ?? '').toUpperCase();
-  if (!CANTON_CODES.includes(code)) return null;
-  for (let size = Math.min(4, segments.length - 1); size >= 1; size--) {
-    const town = segments.slice(-size - 1, -1).join(' ');
-    if (cantonsOfName(canonicalSwissCityName(town)).has(code)) return code;
-  }
-  return null;
-}
-
 const CONJUNCTIONS = new Set(['e', 'o', 'et', 'ou', 'und', 'oder', 'and', 'or']);
+const spaced = (slug: string): string => slug.replaceAll('-', ' ');
+/** The register lists «Biel/Bienne» and not «Biel»: each half names the town as well. */
 const isMunicipality = (slug: string): boolean => (
-  swissMunicipalityCantons(canonicalSwissCityName(slug.replaceAll('-', ' '))).length > 0
+  swissMunicipalityCantons(canonicalSwissCityName(spaced(slug))).length > 0 || doubleNamesWith(spaced(slug)).size > 0
 );
+/** «biel» and «bienne», «brig» and «glis», «stadel-b» and «niederglatt»: two parts of one name. */
+const isSameTown = (a: string, b: string): boolean => {
+  const names = doubleNamesWith(spaced(b));
+  return isMunicipality(`${a}-${b}`) || isMunicipality(`${b}-${a}`)
+    || [...doubleNamesWith(spaced(a))].some((name) => names.has(name));
+};
 
 /** The longest municipality written right at the start or at the end of `segments`. */
 function municipalityAtEdge(segments: readonly string[], edge: 'start' | 'end'): string | null {
@@ -98,6 +91,22 @@ function municipalityAtEdge(segments: readonly string[], edge: 'start' | 'end'):
     if (name.length > 2 && isMunicipality(name)) return name;
   }
   return null;
+}
+
+/**
+ * «wil-sg», «lugano-zh»: the canton code a slug writes after a town, of that
+ * canton or not. After any other word the letters are something else, and «ag»
+ * after a town outside Aargau is a company («muster-ag»: Mustér is a town).
+ */
+function cantonCodeAfterTown(segments: readonly string[], places: ReadonlySet<string>): string | null {
+  const code = (segments.at(-1) ?? '').toUpperCase();
+  if (!CANTON_CODES.includes(code)) return null;
+  const before = segments.slice(0, -1);
+  for (let size = Math.min(4, before.length); size >= 1; size--) {
+    if (cantonsOfName(canonicalSwissCityName(before.slice(-size).join(' '))).has(code)) return code;
+  }
+  if (code === 'AG') return null;
+  return municipalityAtEdge(before, 'end') || [...places].some((place) => endsWith(before.join('-'), place)) ? code : null;
 }
 
 /**
@@ -115,12 +124,11 @@ function namesSecondTown(
   const isOther = (town: string | null): boolean => town !== null
     && !employer.some((name) => contains(name, town))
     && !cantonNames.includes(normalizeCitySlug(canonicalSwissCityName(town.replaceAll('-', ' '))))
-    // «biel-bienne» is one municipality under its two names.
-    && ![...places].some((place) => (
-      contains(town, place) || contains(place, town) || isMunicipality(`${place}-${town}`) || isMunicipality(`${town}-${place}`)
-    ));
+    && ![...places].some((place) => contains(town, place) || contains(place, town) || isSameTown(place, town));
   if (isOther(municipalityAtEdge(segments, 'end'))) return true;
   for (const place of places) {
+    // Inside a slug «au» is a French preposition.
+    if (place.length <= 3) continue;
     const words = place.split('-');
     for (let at = 0; at + words.length <= segments.length; at++) {
       if (words.some((word, index) => segments[at + index] !== word)) continue;
@@ -151,7 +159,7 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   // Every place the source lists: «Biel/Bienne», «Luzern / hybrid». One that
   // officially lies in another canton contradicts the record itself.
   const named = new Set<string>();
-  const listed = new Set<string>();
+  const places = new Set<string>();
   const towns = new Set<string>();
   for (const part of [location.city, raw, ...raw.split(/[/,()]/), job.addressLocality || '']) {
     const written = part.trim().replace(/^\d{4}\s+/, '');
@@ -162,21 +170,24 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
       if (name.length > 3 && cantonsOfName(canonicalSwissCityName(name)).size > 0) towns.add(normalizeCitySlug(name));
     }
     const place = normalizeCitySlug(written);
+    if (place && !COUNTRY_NAMES.has(place)) places.add(place);
     // «Au» is also a French preposition: three letters prove nothing inside a slug.
-    if (place.length > 3 && !COUNTRY_NAMES.has(place)) {
-      listed.add(place);
-      if (`-${slug}-`.includes(`-${place}-`)) named.add(place);
-    }
+    if (place.length > 3 && places.has(place) && `-${slug}-`.includes(`-${place}-`)) named.add(place);
   }
   const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
-  const code = cantonCodeAfterTown(segments);
+  for (const town of towns) places.add(town);
+  const code = cantonCodeAfterTown(segments, places);
   if (code && resolveCantonGroup(code) !== resolveCantonGroup(location.canton)) return false;
-  if (named.size > 0) return !namesSecondTown(segments, new Set([...listed, ...towns]), job, location.canton);
+  // «nidau-be»: the town is the word before the code.
+  if (code) segments.pop();
+  if (named.size > 0) return !namesSecondTown(segments, places, job, location.canton);
   // The longest official name wins: «st-gallen» before «gallen».
   for (let size = Math.min(4, segments.length); size >= 1; size--) {
     const town = segments.slice(-size).join('-');
-    const cantons = cantonsOfName(canonicalSwissCityName(town.replaceAll('-', ' ')));
-    if (cantons.size > 0) return cantons.has(location.canton) && (towns.size === 0 || towns.has(town));
+    const cantons = cantonsOfName(canonicalSwissCityName(spaced(town)));
+    if (cantons.size === 0) continue;
+    return cantons.has(location.canton) && (towns.size === 0 || towns.has(town))
+      && !namesSecondTown(segments, new Set([...places, town]), job, location.canton);
   }
   return true;
 }

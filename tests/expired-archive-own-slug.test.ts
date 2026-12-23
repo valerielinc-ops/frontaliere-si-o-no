@@ -90,6 +90,11 @@ describe('ownSlugNamesPosting()', () => {
     ['wil-zh', 'Wil', 'SG', false],
     ['buchs-sg', 'Buchs', 'ZH', false],
     ['buchs-zh', 'Buchs', 'ZH', true],
+    ['lugano-zh', 'Lugano', 'TI', false],
+    ['lugano-ti', 'Lugano', 'TI', true],
+    ['bellinzona-zh', 'Lugano', 'TI', false],
+    ['biel-zh', 'Biel', 'BE', false],
+    ['biel-be', 'Biel', 'BE', true],
   ])('reads the canton written after a town: %s for a posting in %s %s', (ending, location, canton, expected) => {
     const slug = `reinigung-putz-beispiel-${ending}`;
     expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(expected);
@@ -110,6 +115,19 @@ describe('ownSlugNamesPosting()', () => {
     ['lugano-und-biel', 'Biel', 'BE'],
     ['biel-lyss', 'Biel', 'BE'],
     ['st-gallen-biel', 'Biel', 'BE'],
+    // The register lists only «Biel/Bienne»: its halves are towns as well.
+    ['lugano-biel', 'Lugano', 'TI'],
+    ['biel-lugano', 'Lugano', 'TI'],
+    ['zurich-biel', 'Zürich', 'ZH'],
+    ['locarno-biel', 'Locarno', 'TI'],
+    ['bienne-lugano', 'Lugano', 'TI'],
+    ['chur-disentis', 'Chur', 'GR'],
+    ['ilanz-chur', 'Chur', 'GR'],
+    // The place is written another way than in the slug.
+    ['nidau-biel', 'Biel Center', 'BE'],
+    ['chiasso-lugano', 'Ticino', 'TI'],
+    // A canton code does not hide the town before it.
+    ['biel-und-umgebung-nidau-be', 'Biel', 'BE'],
   ])('refuses a slug that names two towns: %s for a posting in %s', (ending, location, canton) => {
     const slug = `reinigung-putz-beispiel-${ending}`;
     expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(false);
@@ -117,6 +135,13 @@ describe('ownSlugNamesPosting()', () => {
 
   it.each([
     ['reinigung-putz-beispiel-biel-bienne', 'Biel', 'BE'],
+    ['reinigung-putz-beispiel-bienne-biel', 'Bienne', 'BE'],
+    ['reinigung-putz-beispiel-disentis-muster', 'Disentis', 'GR'],
+    // One municipality whose name has two towns in it, cut short by the source.
+    ['reinigung-putz-beispiel-stadel-b-niederglatt', 'Stadel b', 'ZH'],
+    ['reinigung-putz-beispiel-blatten-b-naters', 'Blatten b', 'VS'],
+    ['reinigung-putz-beispiel-brig-glis-glisergrund', 'Glis (Glisergrund)', 'VS'],
+    ['reinigung-putz-beispiel-ins-bern', 'Ins', 'BE'],
     ['reinigung-putz-beispiel-luzern-kriens', 'Luzern, Kriens', 'LU'],
     // Sales (FR) and Wald (ZH) are municipalities, here they are words of the title.
     ['sales-manager-putz-beispiel-biel', 'Biel', 'BE'],
