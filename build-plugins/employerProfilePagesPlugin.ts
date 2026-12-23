@@ -1050,7 +1050,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           name: facts.name,
           activeJobs: facts.activeJobs,
           sector: facts.sector,
-          canton: facts.cantons[0]?.name ?? null,
+          canton: facts.cantons[0]?.name ?? rec.canton ?? null,
         });
       }
 
@@ -1376,7 +1376,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             name: facts.name,
             activeJobs: facts.activeJobs,
             sector: facts.sector,
-            canton: facts.cantons[0]?.name ?? null,
+            canton: facts.cantons[0]?.name ?? rec.canton,
           };
         }
         belowFloorByLocale.set(rec.slug, localizedRecords);
