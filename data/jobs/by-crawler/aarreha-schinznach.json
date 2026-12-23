@@ -1,7 +1,7 @@
 {
   "crawlerKey": "aarreha-schinznach",
-  "assembledAt": "2026-12-22T23:16:23.263Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:53:09.010Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "aarreha-schinznach-94012d11e1b8",
@@ -35,7 +35,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-psychologin-psychologe-oder-oberpsychologin-oberpsychologe-_546.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:16.616Z",
+      "crawledAt": "2026-12-23T21:53:04.624Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -95,7 +95,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:16.616Z",
+      "validThrough": "2027-01-22T21:53:04.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-lehrstelle-2027-als-restaurantfachfrau-restaurantfachmann-efz_551.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:16.213Z",
+      "crawledAt": "2026-12-23T21:53:04.182Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -165,16 +165,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:52:05.996Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
@@ -191,7 +191,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:16.213Z",
+      "validThrough": "2027-01-22T21:53:04.182Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-dipl-med-masseurin-dipl-med-masseur_531.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:15.781Z",
+      "crawledAt": "2026-12-23T21:53:03.662Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -317,7 +317,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:15.781Z",
+      "validThrough": "2027-01-22T21:53:03.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -352,7 +352,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-dipl-pflegefachfrau-dipl-pflegefachmann_544.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:15.266Z",
+      "crawledAt": "2026-12-23T21:53:03.289Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -412,7 +412,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:15.266Z",
+      "validThrough": "2027-01-22T21:53:03.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +447,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-fachfrau-fachmann-gesundheit_562.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:14.876Z",
+      "crawledAt": "2026-12-23T21:53:02.917Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -507,7 +507,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:14.876Z",
+      "validThrough": "2027-01-22T21:53:02.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -542,7 +542,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-dipl-pflegefachfrau-dipl-pflegefachmann-mit-zusatzfunktion-als-berufsbildner-in-schwerpunkt-int_530.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:14.438Z",
+      "crawledAt": "2026-12-23T21:53:02.560Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -633,7 +633,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:14.438Z",
+      "validThrough": "2027-01-22T21:53:02.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -668,7 +668,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-ernahrungsberaterin-ernahrungsberater-bsc-oder-hf-svde_566.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:14.052Z",
+      "crawledAt": "2026-12-23T21:53:02.180Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -730,7 +730,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T23:16:14.052Z",
+      "validThrough": "2027-01-25T21:53:02.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +765,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-dipl-pflegefachfrau-dipl-pflegefachmann-3-schicht-betrieb-oder-ausschliesslich-nachtdienst-moglich_567.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:13.663Z",
+      "crawledAt": "2026-12-23T21:53:01.785Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -816,7 +816,7 @@
       },
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T23:16:13.663Z",
+      "validThrough": "2027-02-03T21:53:01.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -850,7 +850,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-oberarztin-oberarzt-psychiatrie-und-psychotherapie-_571.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:13.292Z",
+      "crawledAt": "2026-12-23T21:53:01.410Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -919,7 +919,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:16:13.292Z",
+      "validThrough": "2027-03-15T21:53:01.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +954,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-leiterin-leiter-facility-management_573.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:12.764Z",
+      "crawledAt": "2026-12-23T21:53:01.009Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1014,7 +1014,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:16:12.764Z",
+      "validThrough": "2027-03-19T21:53:01.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1049,7 +1049,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-ernahrungsberaterin-ernahrungsberater-bsc-oder-hf-_556.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:12.368Z",
+      "crawledAt": "2026-12-23T21:53:00.637Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1109,7 +1109,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:12.368Z",
+      "validThrough": "2027-01-22T21:53:00.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1143,7 +1143,7 @@
       "url": "https://aarreha-bewerber.talent-soft.com/stelle/stelle-praktikantin-praktikant-pflege_542.aspx",
       "source": "aarReha Schinznach Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:16:11.703Z",
+      "crawledAt": "2026-12-23T21:53:00.248Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1177,16 +1177,16 @@
         ]
       },
       "firstSeenAt": "2026-07-10T10:46:23.504Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
@@ -1203,7 +1203,7 @@
       },
       "streetAddress": "Badstrasse 55",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:16:11.703Z",
+      "validThrough": "2027-01-22T21:53:00.248Z",
       "validThroughSource": "last-observed-window"
     }
   ]

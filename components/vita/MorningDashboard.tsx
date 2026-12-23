@@ -30,6 +30,7 @@ import { unlockAchievement } from '@/services/gamificationService';
 import { useAuth, getUserDisplayName } from '@/services/authService';
 import { findMunicipality } from '@/data/municipalities';
 import { loadStoredUserProfile, userWeatherCacheKey } from '@/services/userProfileStorage';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // ─── Open-Meteo Weather Types ────────────────────────────────
 
@@ -325,9 +326,9 @@ const MorningDashboard: React.FC = () => {
 
  {/* Header — Greeting + Clock */}
  <div className="text-center space-y-2">
- <h1 className="text-3xl sm:text-4xl font-bold font-display text-heading">
+ <ToolTitle className="text-3xl sm:text-4xl font-bold font-display text-heading">
  {timeEmoji} {greeting}
- </h1>
+ </ToolTitle>
  <div className="flex items-center justify-center gap-3 text-muted">
  <Clock className="w-4 h-4" />
  <span className="text-lg font-medium tabular-nums">{timeStr}</span>

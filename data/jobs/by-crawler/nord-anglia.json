@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-23T14:03:50.077Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:20:06.051Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "nord-anglia-d72a0f43e761",
@@ -34,7 +34,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.971Z",
+      "crawledAt": "2026-12-23T22:19:54.255Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:02:36.971Z",
+      "validThrough": "2027-03-02T22:19:54.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Infirmier-%C3%A8re-scolaire-80/1462049933/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.960Z",
+      "crawledAt": "2026-12-23T22:19:54.244Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:02:36.960Z",
+      "validThrough": "2027-03-02T22:19:54.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-Learning-Support-Assistants/1079699301/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.948Z",
+      "crawledAt": "2026-12-23T22:19:54.232Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -246,7 +246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.948Z",
+      "validThrough": "2027-01-22T22:19:54.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.937Z",
+      "crawledAt": "2026-12-23T22:19:54.221Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -327,7 +327,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.937Z",
+      "validThrough": "2027-01-22T22:19:54.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.923Z",
+      "crawledAt": "2026-12-23T22:19:54.211Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -411,7 +411,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:02:36.923Z",
+      "validThrough": "2027-03-21T22:19:54.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +445,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.893Z",
+      "crawledAt": "2026-12-23T22:19:54.193Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -481,21 +481,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:23:55.343Z",
-      "salaryMin": 43500,
-      "salaryMax": 80000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 43500,
-          "maxValue": 80000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:02:36.893Z",
+      "validThrough": "2027-03-03T22:19:54.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.878Z",
+      "crawledAt": "2026-12-23T22:19:54.183Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -582,7 +582,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.878Z",
+      "validThrough": "2027-01-22T22:19:54.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.863Z",
+      "crawledAt": "2026-12-23T22:19:54.175Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -666,7 +666,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.863Z",
+      "validThrough": "2027-01-22T22:19:54.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +676,7 @@
         "it": "coordinatore-tecnico-nord-anglia-education-switzerland-geneve",
         "en": "technical-coordinator-nord-anglia-education-switzerland-geneve",
         "de": "technischer-koordinator-nord-anglia-education-switzerland-geneve",
-        "fr": "coordinateur-technique-nord-anglia-geneva"
+        "fr": "coordinateur-technique-nord-anglia-education-switzerland-geneve"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -700,7 +700,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.848Z",
+      "crawledAt": "2026-12-23T22:19:54.166Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -732,7 +732,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+          "coordinateur-technique-nord-anglia-geneva"
         ],
         "it": [
           "coordinateur-technique-nord-anglia-geneva"
@@ -745,8 +745,7 @@
         ]
       },
       "previousSlugs": [
-        "coordinateur-technique-nord-anglia-geneva",
-        "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+        "coordinateur-technique-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.827Z",
       "salaryMin": 51100,
@@ -763,7 +762,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T14:02:36.848Z",
+      "validThrough": "2027-03-15T22:19:54.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -771,7 +770,7 @@
       "slug": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
-        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
+        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve",
         "de": "aushilfslehrer-fur-geschichte-und-oder-soziologie-nord-anglia-education-switzerland-geneve",
         "fr": "professeur-temporaire-d-histoire-et-ou-de-sociologie-nord-anglia-education-switzerland-geneve"
       },
@@ -797,7 +796,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.843Z",
+      "crawledAt": "2026-12-23T22:19:54.163Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -829,7 +828,7 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
+          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
         ],
         "it": [
           "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
@@ -842,8 +841,7 @@
         ]
       },
       "previousSlugs": [
-        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
-        "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
+        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.836Z",
       "salaryMin": 51100,
@@ -860,7 +858,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T14:02:36.843Z",
+      "validThrough": "2027-03-15T22:19:54.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -894,7 +892,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.837Z",
+      "crawledAt": "2026-12-23T22:19:54.159Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -944,7 +942,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.837Z",
+      "validThrough": "2027-01-22T22:19:54.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -978,7 +976,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.823Z",
+      "crawledAt": "2026-12-23T22:19:54.150Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1026,7 +1024,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:02:36.823Z",
+      "validThrough": "2027-03-21T22:19:54.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1060,7 +1058,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.796Z",
+      "crawledAt": "2026-12-23T22:19:54.134Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1115,7 +1113,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:36.796Z",
+      "validThrough": "2027-03-15T22:19:54.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1149,7 +1147,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:36.759Z",
+      "crawledAt": "2026-12-23T22:19:54.118Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1206,7 +1204,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:36.759Z",
+      "validThrough": "2027-03-15T22:19:54.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1240,7 +1238,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.740Z",
+      "crawledAt": "2026-12-23T22:19:54.110Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1294,7 +1292,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:36.740Z",
+      "validThrough": "2027-03-15T22:19:54.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1302,7 +1300,7 @@
       "slug": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
-        "en": "part-time-house-parent-nord-anglia-geneva",
+        "en": "part-time-house-parent-nord-anglia-education-switzerland-geneve",
         "de": "teilzeit-hauselternteil-nord-anglia-education-switzerland-geneve",
         "fr": "parent-a-domicile-a-temps-partiel-nord-anglia-education-switzerland-geneve"
       },
@@ -1328,7 +1326,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.716Z",
+      "crawledAt": "2026-12-23T22:19:54.094Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1364,7 +1362,7 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+          "part-time-house-parent-nord-anglia-geneva"
         ],
         "it": [
           "part-time-house-parent-nord-anglia-geneva"
@@ -1377,8 +1375,7 @@
         ]
       },
       "previousSlugs": [
-        "part-time-house-parent-nord-anglia-geneva",
-        "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+        "part-time-house-parent-nord-anglia-geneva"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.811Z",
       "salaryMin": 51100,
@@ -1395,7 +1392,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T14:02:36.716Z",
+      "validThrough": "2027-03-15T22:19:54.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1429,7 +1426,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.709Z",
+      "crawledAt": "2026-12-23T22:19:54.091Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1483,7 +1480,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:36.709Z",
+      "validThrough": "2027-03-15T22:19:54.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1491,7 +1488,7 @@
       "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
-        "en": "administrative-assistant-50-nord-anglia-geneva",
+        "en": "administrative-assistant-50-nord-anglia-education-switzerland-geneve",
         "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
         "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
       },
@@ -1517,7 +1514,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.674Z",
+      "crawledAt": "2026-12-23T22:19:54.073Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1540,7 +1537,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
+          "administrative-assistant-50-nord-anglia-geneva"
         ],
         "it": [
           "administrative-assistant-50-nord-anglia-geneva",
@@ -1555,8 +1552,7 @@
       },
       "previousSlugs": [
         "administrative-assistant-50-nord-anglia-geneva",
-        "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
-        "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
+        "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.544Z",
       "salaryMin": 25600,
@@ -1573,7 +1569,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T14:02:36.674Z",
+      "validThrough": "2027-03-18T22:19:54.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1581,7 +1577,7 @@
       "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
-        "en": "activity-leader-on-call-nord-anglia-geneva",
+        "en": "activity-leader-on-call-nord-anglia-education-switzerland-geneve",
         "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
         "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
       },
@@ -1607,7 +1603,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.659Z",
+      "crawledAt": "2026-12-23T22:19:54.065Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1630,7 +1626,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
+          "activity-leader-on-call-nord-anglia-geneva"
         ],
         "it": [
           "activity-leader-on-call-nord-anglia-geneva",
@@ -1645,8 +1641,7 @@
       },
       "previousSlugs": [
         "activity-leader-on-call-nord-anglia-geneva",
-        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
-        "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
+        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.524Z",
       "salaryMin": 77500,
@@ -1663,7 +1658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T14:02:36.659Z",
+      "validThrough": "2027-03-18T22:19:54.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1697,7 +1692,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.645Z",
+      "crawledAt": "2026-12-23T22:19:54.058Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1733,21 +1728,21 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:24:42.299Z",
-      "salaryMin": 43500,
-      "salaryMax": 80000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 43500,
-          "maxValue": 80000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:36.645Z",
+      "validThrough": "2027-01-22T22:19:54.058Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fielmann",
-  "assembledAt": "2026-12-22T22:07:54.889Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:42:13.185Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "fielmann-e4e2c1836909",
@@ -34,7 +34,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Liestal/Hrsystemakustiker-EFZ--w-m-d-_R-28359",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:29.529Z",
+      "crawledAt": "2026-12-23T21:42:08.002Z",
       "addressLocality": "Liestal",
       "addressCountry": "CH",
       "country": "CH",
@@ -72,22 +72,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:10.580Z",
-      "salaryMin": 52500,
-      "salaryMax": 96500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 96500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:29.529Z",
+      "validThrough": "2027-01-22T21:42:08.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Rapperswil/Hrsystemakustiker-EFZ--w-m-d-_R-28358",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:29.222Z",
+      "crawledAt": "2026-12-23T21:42:07.700Z",
       "addressLocality": "Rapperswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -154,22 +154,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:09.738Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:29.222Z",
+      "validThrough": "2027-01-22T21:42:07.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Buchs/Hrsystemakustiker-EFZ--w-m-d-_R-28357",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:28.915Z",
+      "crawledAt": "2026-12-23T21:42:07.397Z",
       "addressLocality": "Buchs",
       "addressCountry": "CH",
       "country": "CH",
@@ -236,22 +236,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:08.963Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:28.915Z",
+      "validThrough": "2027-01-22T21:42:07.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Baden/Hrsystemakustiker-EFZ--w-m-d-_R-28356-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:28.608Z",
+      "crawledAt": "2026-12-23T21:42:07.096Z",
       "addressLocality": "Baden",
       "addressCountry": "CH",
       "country": "CH",
@@ -318,22 +318,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:08.144Z",
-      "salaryMin": 52500,
-      "salaryMax": 96500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 96500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:28.608Z",
+      "validThrough": "2027-01-22T21:42:07.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/St-Gallen/Hrsystemakustiker-EFZ--w-m-d-_R-28355",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:28.303Z",
+      "crawledAt": "2026-12-23T21:42:06.795Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -404,22 +404,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:07.357Z",
-      "salaryMin": 42000,
-      "salaryMax": 77500,
+      "salaryMin": 9100,
+      "salaryMax": 18200,
       "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 42000,
-          "maxValue": 77500,
+          "minValue": 9100,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:28.303Z",
+      "validThrough": "2027-01-22T21:42:06.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -453,7 +453,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Aarau/Hrsystemakustiker-EFZ--w-m-d-_R-28354",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:27.977Z",
+      "crawledAt": "2026-12-23T21:42:06.491Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -486,22 +486,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:06.557Z",
-      "salaryMin": 52500,
-      "salaryMax": 96500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 96500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:27.977Z",
+      "validThrough": "2027-01-22T21:42:06.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +535,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schaffhausen/Hrsystemakustiker-EFZ--w-m-d-_R-28352",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:27.674Z",
+      "crawledAt": "2026-12-23T21:42:06.189Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -568,22 +568,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:05.735Z",
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:27.674Z",
+      "validThrough": "2027-01-22T21:42:06.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -617,7 +617,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Solothurn/Hrsystemakustiker-EFZ--w-m-d-_R-28351",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:27.363Z",
+      "crawledAt": "2026-12-23T21:42:05.887Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -650,22 +650,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:04.899Z",
-      "salaryMin": 59000,
-      "salaryMax": 108500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 108500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:27.363Z",
+      "validThrough": "2027-01-22T21:42:05.887Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -699,7 +699,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Hrsystemakustiker-EFZ--w-m-d-_R-28350",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:27.057Z",
+      "crawledAt": "2026-12-23T21:42:05.585Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -736,22 +736,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:04.075Z",
-      "salaryMin": 63000,
-      "salaryMax": 116500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 116500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:27.057Z",
+      "validThrough": "2027-01-22T21:42:05.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +785,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Bern/Hrsystemakustiker-EFZ--w-m-d-_R-28349",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:26.751Z",
+      "crawledAt": "2026-12-23T21:42:05.284Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -818,22 +818,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:03.298Z",
-      "salaryMin": 59000,
-      "salaryMax": 108500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 108500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:26.751Z",
+      "validThrough": "2027-01-22T21:42:05.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -867,7 +867,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Hrsystemakustiker-EFZ--w-m-d-_R-28347",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:26.442Z",
+      "crawledAt": "2026-12-23T21:42:04.982Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -900,22 +900,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:02.513Z",
-      "salaryMin": 52500,
-      "salaryMax": 96500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 96500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:26.442Z",
+      "validThrough": "2027-01-22T21:42:04.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +949,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zofingen/Ausbildung-Augenotiker-EFZ--w-m-d-_R-28049",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:26.137Z",
+      "crawledAt": "2026-12-23T21:42:04.679Z",
       "addressLocality": "Zofingen",
       "addressCountry": "CH",
       "country": "CH",
@@ -988,22 +988,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:01.676Z",
-      "salaryMin": 52500,
-      "salaryMax": 96500,
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 96500,
+          "minValue": 9000,
+          "maxValue": 16500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:26.137Z",
+      "validThrough": "2027-01-22T21:42:04.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1037,7 +1037,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Uster/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-50576",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:25.818Z",
+      "crawledAt": "2026-12-23T21:42:04.376Z",
       "addressLocality": "Uster",
       "addressCountry": "CH",
       "country": "CH",
@@ -1076,22 +1076,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:00.826Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:07:25.818Z",
+      "validThrough": "2027-01-22T21:42:04.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1125,7 +1125,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Sursee/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28280",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:25.510Z",
+      "crawledAt": "2026-12-23T21:42:04.073Z",
       "addressLocality": "Sursee",
       "addressCountry": "CH",
       "country": "CH",
@@ -1158,22 +1158,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T23:00:00.049Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "LU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:25.510Z",
+      "validThrough": "2027-01-22T21:42:04.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1207,7 +1207,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Blach/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28279",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:25.200Z",
+      "crawledAt": "2026-12-23T21:42:03.771Z",
       "addressLocality": "Bülach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1236,22 +1236,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:59.254Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:25.200Z",
+      "validThrough": "2027-01-22T21:42:03.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1285,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Thalwil/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28278",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:24.877Z",
+      "crawledAt": "2026-12-23T21:42:03.467Z",
       "addressLocality": "Thalwil",
       "addressCountry": "CH",
       "country": "CH",
@@ -1318,22 +1318,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:58.485Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:24.877Z",
+      "validThrough": "2027-01-22T21:42:03.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1367,7 +1367,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Lugano/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28277",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:24.540Z",
+      "crawledAt": "2026-12-23T21:42:03.163Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -1400,22 +1400,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:57.725Z",
-      "salaryMin": 59000,
-      "salaryMax": 90500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:24.540Z",
+      "validThrough": "2027-01-22T21:42:03.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1449,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Liestal/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28276-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:24.215Z",
+      "crawledAt": "2026-12-23T21:42:02.859Z",
       "addressLocality": "Liestal",
       "addressCountry": "CH",
       "country": "CH",
@@ -1482,22 +1482,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:56.965Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:24.215Z",
+      "validThrough": "2027-01-22T21:42:02.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1531,7 +1531,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Brig-Glis/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28274",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:23.909Z",
+      "crawledAt": "2026-12-23T21:42:02.558Z",
       "addressLocality": "Brig-Glis",
       "addressCountry": "CH",
       "country": "CH",
@@ -1564,22 +1564,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:56.195Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:23.909Z",
+      "validThrough": "2027-01-22T21:42:02.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1613,7 +1613,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Spreitenbach/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28273",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:23.605Z",
+      "crawledAt": "2026-12-23T21:42:02.255Z",
       "addressLocality": "Spreitenbach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1646,22 +1646,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:55.402Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:23.605Z",
+      "validThrough": "2027-01-22T21:42:02.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1695,7 +1695,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28272-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:23.296Z",
+      "crawledAt": "2026-12-23T21:42:01.953Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -1728,22 +1728,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:54.569Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:23.296Z",
+      "validThrough": "2027-01-22T21:42:01.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1777,7 +1777,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Rapperswil/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28270",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:22.991Z",
+      "crawledAt": "2026-12-23T21:42:01.652Z",
       "addressLocality": "Rapperswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -1810,22 +1810,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:53.799Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:22.991Z",
+      "validThrough": "2027-01-22T21:42:01.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1859,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28269",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:22.675Z",
+      "crawledAt": "2026-12-23T21:42:01.350Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1892,22 +1892,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:53.012Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:22.675Z",
+      "validThrough": "2027-01-22T21:42:01.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1941,7 +1941,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Olten/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28266",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:22.372Z",
+      "crawledAt": "2026-12-23T21:42:01.048Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -1974,22 +1974,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:52.246Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:22.372Z",
+      "validThrough": "2027-01-22T21:42:01.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2023,7 +2023,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Buchs/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28264",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:22.067Z",
+      "crawledAt": "2026-12-23T21:42:00.747Z",
       "addressLocality": "Buchs",
       "addressCountry": "CH",
       "country": "CH",
@@ -2056,22 +2056,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:51.465Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:22.067Z",
+      "validThrough": "2027-01-22T21:42:00.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2105,7 +2105,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Baden/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28263",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:21.764Z",
+      "crawledAt": "2026-12-23T21:42:00.444Z",
       "addressLocality": "Baden",
       "addressCountry": "CH",
       "country": "CH",
@@ -2138,22 +2138,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:50.676Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:21.764Z",
+      "validThrough": "2027-01-22T21:42:00.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2187,7 +2187,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Chur/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28262-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:21.460Z",
+      "crawledAt": "2026-12-23T21:42:00.141Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -2220,22 +2220,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:49.907Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:21.460Z",
+      "validThrough": "2027-01-22T21:42:00.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2269,7 +2269,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Neuchtel/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28261",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:21.142Z",
+      "crawledAt": "2026-12-23T21:41:59.839Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -2302,22 +2302,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:49.143Z",
-      "salaryMin": 72000,
-      "salaryMax": 110500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 110500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "NE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:21.142Z",
+      "validThrough": "2027-01-22T21:41:59.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2351,7 +2351,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/St-Gallen/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28166",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:20.825Z",
+      "crawledAt": "2026-12-23T21:41:59.536Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2390,22 +2390,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:48.356Z",
-      "salaryMin": 59000,
-      "salaryMax": 90500,
-      "salarySource": "reported",
+      "salaryMin": 8400,
+      "salaryMax": 16800,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:20.825Z",
+      "validThrough": "2027-01-22T21:41:59.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2439,7 +2439,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Wil/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28165",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:20.504Z",
+      "crawledAt": "2026-12-23T21:41:59.231Z",
       "addressLocality": "Wil",
       "addressCountry": "CH",
       "country": "CH",
@@ -2472,22 +2472,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:47.581Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:20.504Z",
+      "validThrough": "2027-01-22T21:41:59.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2521,7 +2521,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Aarau/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28164",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:20.184Z",
+      "crawledAt": "2026-12-23T21:41:58.929Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -2554,22 +2554,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:46.789Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:20.184Z",
+      "validThrough": "2027-01-22T21:41:58.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2603,7 +2603,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Burgdorf/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28163",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:19.878Z",
+      "crawledAt": "2026-12-23T21:41:58.627Z",
       "addressLocality": "Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -2632,22 +2632,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:46.033Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:19.878Z",
+      "validThrough": "2027-01-22T21:41:58.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2681,7 +2681,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Genve/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28162",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:19.569Z",
+      "crawledAt": "2026-12-23T21:41:58.325Z",
       "addressLocality": "Genève",
       "addressCountry": "CH",
       "country": "CH",
@@ -2714,22 +2714,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:45.276Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 87500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:19.569Z",
+      "validThrough": "2027-01-22T21:41:58.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2763,7 +2763,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Lausanne/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28161",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:19.254Z",
+      "crawledAt": "2026-12-23T21:41:58.024Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2796,22 +2796,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:44.521Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:19.254Z",
+      "validThrough": "2027-01-22T21:41:58.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2845,7 +2845,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Thun/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28160",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:18.945Z",
+      "crawledAt": "2026-12-23T21:41:57.722Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -2878,22 +2878,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:43.760Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:18.945Z",
+      "validThrough": "2027-01-22T21:41:57.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2927,7 +2927,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schaffhausen/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28159",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:18.635Z",
+      "crawledAt": "2026-12-23T21:41:57.420Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2960,22 +2960,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:42.997Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:18.635Z",
+      "validThrough": "2027-01-22T21:41:57.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3009,7 +3009,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Fribourg/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28157",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:18.327Z",
+      "crawledAt": "2026-12-23T21:41:57.119Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -3042,22 +3042,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:42.221Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:18.327Z",
+      "validThrough": "2027-01-22T21:41:57.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3091,7 +3091,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Biel/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28156",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:18.017Z",
+      "crawledAt": "2026-12-23T21:41:56.817Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -3124,22 +3124,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:41.452Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:18.017Z",
+      "validThrough": "2027-01-22T21:41:56.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3173,7 +3173,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/La-Chaux-de-Fonds/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28096-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:17.709Z",
+      "crawledAt": "2026-12-23T21:41:56.515Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressCountry": "CH",
       "country": "CH",
@@ -3206,22 +3206,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:40.667Z",
-      "salaryMin": 72000,
-      "salaryMax": 110500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 110500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "NE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:17.709Z",
+      "validThrough": "2027-01-22T21:41:56.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3255,7 +3255,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Frauenfeld/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28095",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:17.407Z",
+      "crawledAt": "2026-12-23T21:41:56.213Z",
       "addressLocality": "Frauenfeld",
       "addressCountry": "CH",
       "country": "CH",
@@ -3288,22 +3288,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:39.894Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:17.407Z",
+      "validThrough": "2027-01-22T21:41:56.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3337,7 +3337,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Winterthur/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28094",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:17.095Z",
+      "crawledAt": "2026-12-23T21:41:55.911Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -3370,22 +3370,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:39.095Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:17.095Z",
+      "validThrough": "2027-01-22T21:41:55.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3419,7 +3419,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Langenthal/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28055",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:16.791Z",
+      "crawledAt": "2026-12-23T21:41:55.610Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -3452,22 +3452,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:38.305Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:16.791Z",
+      "validThrough": "2027-01-22T21:41:55.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3501,7 +3501,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zug/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28054",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:16.481Z",
+      "crawledAt": "2026-12-23T21:41:55.308Z",
       "addressLocality": "Zug",
       "addressCountry": "CH",
       "country": "CH",
@@ -3534,22 +3534,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:37.517Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:16.481Z",
+      "validThrough": "2027-01-22T21:41:55.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3583,7 +3583,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28053",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:16.174Z",
+      "crawledAt": "2026-12-23T21:41:55.006Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3612,22 +3612,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:35.205Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:16.174Z",
+      "validThrough": "2027-01-22T21:41:55.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3661,7 +3661,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/0560-Bern-I-Waisenhausplatz-CHE/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28051",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:15.859Z",
+      "crawledAt": "2026-12-23T21:41:54.705Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3694,22 +3694,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:35.970Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:15.859Z",
+      "validThrough": "2027-01-22T21:41:54.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3743,7 +3743,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Luzern/Ausbildung-Augenoptiker-EFZ--w-m-d-_R-28046",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:15.552Z",
+      "crawledAt": "2026-12-23T21:41:54.402Z",
       "addressLocality": "Luzern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3776,22 +3776,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:35.205Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "LU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:15.552Z",
+      "validThrough": "2027-01-22T21:41:54.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3825,7 +3825,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Solothurn/Ausbildung-Augenoptiker-EFZ--m-w-d-_R-28057",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:15.243Z",
+      "crawledAt": "2026-12-23T21:41:54.101Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -3872,22 +3872,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:34.434Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:15.243Z",
+      "validThrough": "2027-01-22T21:41:54.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3921,7 +3921,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Ausbildung-Augenoptik-EFZ_R-27071",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:14.933Z",
+      "crawledAt": "2026-12-23T21:41:53.798Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -3962,22 +3962,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:33.656Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 8400,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 8400,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:14.933Z",
+      "validThrough": "2027-01-22T21:41:53.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4012,7 +4012,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Olten/Trainee--h-f-d--Store-Manager_R-54488",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:07:14.620Z",
+      "crawledAt": "2026-12-23T21:41:53.497Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -4063,7 +4063,7 @@
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:14.620Z",
+      "validThrough": "2027-01-22T21:41:53.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4098,7 +4098,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Wohlen/Optometrist-Augenoptikermeister--w-m-d-_R-52265",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:14.318Z",
+      "crawledAt": "2026-12-23T21:41:53.195Z",
       "addressLocality": "Wohlen",
       "addressCountry": "CH",
       "country": "CH",
@@ -4150,7 +4150,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:14.318Z",
+      "validThrough": "2027-01-22T21:41:53.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4185,7 +4185,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Emmenbrcke/Optometrist-Augenoptikermeister--w-m-d-_R-52264",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:14.001Z",
+      "crawledAt": "2026-12-23T21:41:52.889Z",
       "addressLocality": "Emmenbrücke",
       "addressCountry": "CH",
       "country": "CH",
@@ -4239,7 +4239,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:14.001Z",
+      "validThrough": "2027-01-22T21:41:52.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4273,7 +4273,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Spreitenbach/Augenoptikermeister--w-m-_R-3499",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:13.670Z",
+      "crawledAt": "2026-12-23T21:41:52.583Z",
       "addressLocality": "Spreitenbach",
       "addressCountry": "CH",
       "country": "CH",
@@ -4333,7 +4333,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:13.670Z",
+      "validThrough": "2027-01-22T21:41:52.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4368,7 +4368,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Winterthur/Augenoptikermeister--w-m-_R-2847",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:13.366Z",
+      "crawledAt": "2026-12-23T21:41:52.281Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -4426,7 +4426,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:13.366Z",
+      "validThrough": "2027-01-22T21:41:52.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4461,7 +4461,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Chur/Augenoptikermeister--w-m-_R-2827",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:13.052Z",
+      "crawledAt": "2026-12-23T21:41:51.979Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -4522,7 +4522,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:13.052Z",
+      "validThrough": "2027-01-22T21:41:51.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4557,7 +4557,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Bern/Augenoptikermeister--w-m-_R-2822",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:12.742Z",
+      "crawledAt": "2026-12-23T21:41:51.677Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -4615,7 +4615,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:12.742Z",
+      "validThrough": "2027-01-22T21:41:51.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4650,7 +4650,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Altdorf/Augenoptikermeister--w-m-_R-28052",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:12.440Z",
+      "crawledAt": "2026-12-23T21:41:51.376Z",
       "addressLocality": "Altdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -4708,7 +4708,7 @@
       },
       "addressRegion": "UR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:12.440Z",
+      "validThrough": "2027-01-22T21:41:51.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4743,7 +4743,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schwyz/Augenoptikermeister--w-m-_R-23110",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:12.131Z",
+      "crawledAt": "2026-12-23T21:41:51.074Z",
       "addressLocality": "Schwyz",
       "addressCountry": "CH",
       "country": "CH",
@@ -4801,7 +4801,7 @@
       },
       "addressRegion": "SZ",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:12.131Z",
+      "validThrough": "2027-01-22T21:41:51.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4836,7 +4836,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Olten/Augenoptikermeister--w-m-_R-23108",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:11.823Z",
+      "crawledAt": "2026-12-23T21:41:50.772Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -4894,7 +4894,7 @@
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:11.823Z",
+      "validThrough": "2027-01-22T21:41:50.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4929,7 +4929,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Aarau/Augenoptikermeister--w-m-_R-23024",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:11.520Z",
+      "crawledAt": "2026-12-23T21:41:50.470Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -4987,7 +4987,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:11.520Z",
+      "validThrough": "2027-01-22T21:41:50.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5022,7 +5022,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Biel/Augenoptikermeister--w-m-_R-22934",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:11.211Z",
+      "crawledAt": "2026-12-23T21:41:50.168Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -5081,7 +5081,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:11.211Z",
+      "validThrough": "2027-01-22T21:41:50.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5116,7 +5116,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Brig-Glis/Augenoptikermeister--w-m-_R-19542",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:10.891Z",
+      "crawledAt": "2026-12-23T21:41:49.866Z",
       "addressLocality": "Brig-Glis",
       "addressCountry": "CH",
       "country": "CH",
@@ -5177,7 +5177,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:10.891Z",
+      "validThrough": "2027-01-22T21:41:49.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5212,7 +5212,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Baden/Augenoptikermeister--w-m-_R-10694",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:10.585Z",
+      "crawledAt": "2026-12-23T21:41:49.563Z",
       "addressLocality": "Baden",
       "addressCountry": "CH",
       "country": "CH",
@@ -5272,7 +5272,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:10.585Z",
+      "validThrough": "2027-01-22T21:41:49.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5306,7 +5306,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Uster/Augenoptikermeister--w-m-_R-10443",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:10.276Z",
+      "crawledAt": "2026-12-23T21:41:49.262Z",
       "addressLocality": "Uster",
       "addressCountry": "CH",
       "country": "CH",
@@ -5369,7 +5369,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:10.276Z",
+      "validThrough": "2027-01-22T21:41:49.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5404,7 +5404,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Augenoptikermeister--w-m-_R-10090-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:09.956Z",
+      "crawledAt": "2026-12-23T21:41:48.960Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -5456,7 +5456,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:09.956Z",
+      "validThrough": "2027-01-22T21:41:48.960Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5491,7 +5491,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Wil/Augenoptikermeister--w-m-_R-10089",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:09.652Z",
+      "crawledAt": "2026-12-23T21:41:48.657Z",
       "addressLocality": "Wil",
       "addressCountry": "CH",
       "country": "CH",
@@ -5550,7 +5550,7 @@
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:09.652Z",
+      "validThrough": "2027-01-22T21:41:48.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5585,7 +5585,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/St-Gallen/Augenoptikermeister--w-m-_R-10088",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:09.341Z",
+      "crawledAt": "2026-12-23T21:41:48.355Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -5628,22 +5628,22 @@
         ]
       },
       "firstSeenAt": "2026-06-15T22:59:18.176Z",
-      "salaryMin": 59000,
-      "salaryMax": 90500,
-      "salarySource": "reported",
+      "salaryMin": 68500,
+      "salaryMax": 105000,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
+          "minValue": 68500,
+          "maxValue": 105000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:09.341Z",
+      "validThrough": "2027-01-22T21:41:48.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5678,7 +5678,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Solothurn/Augenoptikermeister--w-m-_R-10087",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:09.015Z",
+      "crawledAt": "2026-12-23T21:41:48.048Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -5736,7 +5736,7 @@
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:09.015Z",
+      "validThrough": "2027-01-22T21:41:48.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5771,7 +5771,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schaffhausen/Augenoptikermeister--w-m-_R-10086",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:08.698Z",
+      "crawledAt": "2026-12-23T21:41:47.746Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -5829,7 +5829,7 @@
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:08.698Z",
+      "validThrough": "2027-01-22T21:41:47.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5864,7 +5864,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Rapperswil/Augenoptikermeister--w-m-_R-10085",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:08.373Z",
+      "crawledAt": "2026-12-23T21:41:47.444Z",
       "addressLocality": "Rapperswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -5922,7 +5922,7 @@
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:08.373Z",
+      "validThrough": "2027-01-22T21:41:47.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5957,7 +5957,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Frauenfeld/Augenoptikermeister--w-m-_R-10083-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:08.051Z",
+      "crawledAt": "2026-12-23T21:41:47.142Z",
       "addressLocality": "Frauenfeld",
       "addressCountry": "CH",
       "country": "CH",
@@ -6015,7 +6015,7 @@
       },
       "addressRegion": "TG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:08.051Z",
+      "validThrough": "2027-01-22T21:41:47.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6050,7 +6050,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Burgdorf/Augenoptikermeister--w-m-_R-10079",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:07.727Z",
+      "crawledAt": "2026-12-23T21:41:46.840Z",
       "addressLocality": "Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -6112,7 +6112,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:07.727Z",
+      "validThrough": "2027-01-22T21:41:46.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6147,7 +6147,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Augenoptikermeister--w-m-_R-10078",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:07.417Z",
+      "crawledAt": "2026-12-23T21:41:46.539Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -6205,7 +6205,7 @@
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:07.417Z",
+      "validThrough": "2027-01-22T21:41:46.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6239,7 +6239,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Emmenbrcke/Augenoptiker--w-m-d-_R-52262",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:07.105Z",
+      "crawledAt": "2026-12-23T21:41:46.237Z",
       "addressLocality": "Emmenbrücke",
       "addressCountry": "CH",
       "country": "CH",
@@ -6288,7 +6288,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:07.105Z",
+      "validThrough": "2027-01-22T21:41:46.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6322,7 +6322,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/5613-Wohlen-CHE/Augenoptiker--w-m-d-_R-50431-2",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:06.794Z",
+      "crawledAt": "2026-12-23T21:41:45.932Z",
       "addressLocality": "Wohlen",
       "addressCountry": "CH",
       "country": "CH",
@@ -6375,7 +6375,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:06.794Z",
+      "validThrough": "2027-01-22T21:41:45.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6410,7 +6410,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Interlaken/Augenoptiker--w-m-d-_R-37905",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:06.463Z",
+      "crawledAt": "2026-12-23T21:41:45.626Z",
       "addressLocality": "Interlaken",
       "addressCountry": "CH",
       "country": "CH",
@@ -6468,7 +6468,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:06.463Z",
+      "validThrough": "2027-01-22T21:41:45.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6503,7 +6503,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Altdorf/Augenoptiker--w-m-d-_R-37562",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:06.160Z",
+      "crawledAt": "2026-12-23T21:41:45.325Z",
       "addressLocality": "Altdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -6582,7 +6582,7 @@
       },
       "addressRegion": "UR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:06.160Z",
+      "validThrough": "2027-01-22T21:41:45.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6617,7 +6617,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zofingen/Augenoptiker--w-m-_R-5900",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:05.839Z",
+      "crawledAt": "2026-12-23T21:41:45.022Z",
       "addressLocality": "Zofingen",
       "addressCountry": "CH",
       "country": "CH",
@@ -6680,7 +6680,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:05.839Z",
+      "validThrough": "2027-01-22T21:41:45.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6715,7 +6715,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Solothurn/Augenoptiker--w-m-_R-5565",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:05.523Z",
+      "crawledAt": "2026-12-23T21:41:44.720Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -6778,7 +6778,7 @@
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:05.523Z",
+      "validThrough": "2027-01-22T21:41:44.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6813,7 +6813,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Bern/Augenoptiker--w-m-_R-4430",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:05.220Z",
+      "crawledAt": "2026-12-23T21:41:44.417Z",
       "addressLocality": "Bern I",
       "addressCountry": "CH",
       "country": "CH",
@@ -6889,7 +6889,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:05.220Z",
+      "validThrough": "2027-01-22T21:41:44.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6924,7 +6924,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Spreitenbach/Augenoptiker--w-m-_R-3497",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:04.893Z",
+      "crawledAt": "2026-12-23T21:41:44.115Z",
       "addressLocality": "Spreitenbach",
       "addressCountry": "CH",
       "country": "CH",
@@ -6986,7 +6986,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:04.893Z",
+      "validThrough": "2027-01-22T21:41:44.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7021,7 +7021,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Winterthur/Augenoptiker--w-m-_R-2849-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:04.582Z",
+      "crawledAt": "2026-12-23T21:41:43.813Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -7083,7 +7083,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:04.582Z",
+      "validThrough": "2027-01-22T21:41:43.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7118,7 +7118,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schaffhausen/Augenoptiker--w-m-_R-2844",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:04.272Z",
+      "crawledAt": "2026-12-23T21:41:43.511Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -7181,7 +7181,7 @@
       },
       "addressRegion": "SH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:04.272Z",
+      "validThrough": "2027-01-22T21:41:43.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7216,7 +7216,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Baden/Augenoptiker--w-m-_R-2840",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:03.950Z",
+      "crawledAt": "2026-12-23T21:41:43.209Z",
       "addressLocality": "Baden",
       "addressCountry": "CH",
       "country": "CH",
@@ -7279,7 +7279,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:03.950Z",
+      "validThrough": "2027-01-22T21:41:43.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7314,7 +7314,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Augenoptiker--w-m-_R-2837",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:03.645Z",
+      "crawledAt": "2026-12-23T21:41:42.907Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -7377,7 +7377,7 @@
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:03.645Z",
+      "validThrough": "2027-01-22T21:41:42.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7412,7 +7412,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zug/Augenoptiker--w-m-_R-2833",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:03.328Z",
+      "crawledAt": "2026-12-23T21:41:42.605Z",
       "addressLocality": "Zug",
       "addressCountry": "CH",
       "country": "CH",
@@ -7489,7 +7489,7 @@
       },
       "addressRegion": "ZG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:03.328Z",
+      "validThrough": "2027-01-22T21:41:42.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7524,7 +7524,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Wil/Augenoptiker--w-m-_R-2832",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:03.021Z",
+      "crawledAt": "2026-12-23T21:41:42.302Z",
       "addressLocality": "Wil",
       "addressCountry": "CH",
       "country": "CH",
@@ -7590,7 +7590,7 @@
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:03.021Z",
+      "validThrough": "2027-01-22T21:41:42.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7624,7 +7624,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/St-Gallen/Augenoptiker--w-m-_R-2831",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:02.718Z",
+      "crawledAt": "2026-12-23T21:41:42.000Z",
       "addressLocality": "St. Gallen",
       "addressCountry": "CH",
       "country": "CH",
@@ -7678,22 +7678,22 @@
         ]
       },
       "firstSeenAt": "2026-05-17T10:14:16.197Z",
-      "salaryMin": 59000,
-      "salaryMax": 90500,
-      "salarySource": "reported",
+      "salaryMin": 68500,
+      "salaryMax": 105000,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59000,
-          "maxValue": 90500,
+          "minValue": 68500,
+          "maxValue": 105000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:02.718Z",
+      "validThrough": "2027-01-22T21:41:42.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7728,7 +7728,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Frauenfeld/Augenoptiker--w-m-_R-2829",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:02.370Z",
+      "crawledAt": "2026-12-23T21:41:41.673Z",
       "addressLocality": "Frauenfeld",
       "addressCountry": "CH",
       "country": "CH",
@@ -7800,7 +7800,7 @@
       },
       "addressRegion": "TG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:02.370Z",
+      "validThrough": "2027-01-22T21:41:41.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7835,7 +7835,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Burgdorf/Augenoptiker--w-m-_R-2825",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:02.057Z",
+      "crawledAt": "2026-12-23T21:41:41.371Z",
       "addressLocality": "Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -7912,7 +7912,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:02.057Z",
+      "validThrough": "2027-01-22T21:41:41.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7947,7 +7947,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Chur/Augenoptiker--w-m-_R-2814",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:01.749Z",
+      "crawledAt": "2026-12-23T21:41:41.068Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -8015,7 +8015,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:01.749Z",
+      "validThrough": "2027-01-22T21:41:41.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8049,7 +8049,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Altdorf/Augenoptiker--w-m-_R-28050",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:01.434Z",
+      "crawledAt": "2026-12-23T21:41:40.752Z",
       "addressLocality": "Altdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -8099,7 +8099,7 @@
       },
       "addressRegion": "UR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:01.434Z",
+      "validThrough": "2027-01-22T21:41:40.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8134,7 +8134,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Brig-Glis/Augenoptiker--w-m-_R-19541-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:01.131Z",
+      "crawledAt": "2026-12-23T21:41:40.450Z",
       "addressLocality": "Brig-Glis",
       "addressCountry": "CH",
       "country": "CH",
@@ -8211,7 +8211,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:01.131Z",
+      "validThrough": "2027-01-22T21:41:40.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8246,7 +8246,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Luzern/Augenoptiker--w-m-_R-17099",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:00.825Z",
+      "crawledAt": "2026-12-23T21:41:40.149Z",
       "addressLocality": "Luzern",
       "addressCountry": "CH",
       "country": "CH",
@@ -8325,7 +8325,7 @@
       },
       "addressRegion": "LU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:00.825Z",
+      "validThrough": "2027-01-22T21:41:40.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8360,7 +8360,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Liestal/Augenoptiker--w-m-_R-13829",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:00.514Z",
+      "crawledAt": "2026-12-23T21:41:39.847Z",
       "addressLocality": "Liestal",
       "addressCountry": "CH",
       "country": "CH",
@@ -8433,7 +8433,7 @@
       },
       "addressRegion": "BL",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:00.514Z",
+      "validThrough": "2027-01-22T21:41:39.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8467,7 +8467,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Sursee/Augenoptiker--w-m-_R-13742-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:07:00.210Z",
+      "crawledAt": "2026-12-23T21:41:39.545Z",
       "addressLocality": "Sursee",
       "addressCountry": "CH",
       "country": "CH",
@@ -8529,7 +8529,7 @@
       },
       "addressRegion": "LU",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:07:00.210Z",
+      "validThrough": "2027-01-22T21:41:39.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8564,7 +8564,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Schwyz/Augenoptiker--w-m-_R-13286",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:59.893Z",
+      "crawledAt": "2026-12-23T21:41:39.243Z",
       "addressLocality": "Schwyz",
       "addressCountry": "CH",
       "country": "CH",
@@ -8626,7 +8626,7 @@
       },
       "addressRegion": "SZ",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:59.893Z",
+      "validThrough": "2027-01-22T21:41:39.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8661,7 +8661,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Blach/Augenoptiker--w-m-_R-13285-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:59.587Z",
+      "crawledAt": "2026-12-23T21:41:38.941Z",
       "addressLocality": "Bülach",
       "addressCountry": "CH",
       "country": "CH",
@@ -8723,7 +8723,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:59.587Z",
+      "validThrough": "2027-01-22T21:41:38.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8757,7 +8757,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Biel/Augenoptiker--w-m-_R-13283",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:59.258Z",
+      "crawledAt": "2026-12-23T21:41:38.613Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -8819,7 +8819,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:59.258Z",
+      "validThrough": "2027-01-22T21:41:38.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8854,7 +8854,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Thun/Augenoptiker--w-m-_R-13282",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:58.947Z",
+      "crawledAt": "2026-12-23T21:41:38.311Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -8916,7 +8916,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:58.947Z",
+      "validThrough": "2027-01-22T21:41:38.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8951,7 +8951,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Uster/Augenoptiker--w-m-_R-10444",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:58.630Z",
+      "crawledAt": "2026-12-23T21:41:38.009Z",
       "addressLocality": "Uster",
       "addressCountry": "CH",
       "country": "CH",
@@ -9013,7 +9013,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:58.630Z",
+      "validThrough": "2027-01-22T21:41:38.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9048,7 +9048,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Aarau/Augenoptiker--w-m-_R-10393-1",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:58.320Z",
+      "crawledAt": "2026-12-23T21:41:37.707Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -9129,7 +9129,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:58.320Z",
+      "validThrough": "2027-01-22T21:41:37.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9164,7 +9164,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Rapperswil/Augenoptiker--w-m-_R-10092",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:58.003Z",
+      "crawledAt": "2026-12-23T21:41:37.405Z",
       "addressLocality": "Rapperswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -9226,7 +9226,7 @@
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:58.003Z",
+      "validThrough": "2027-01-22T21:41:37.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9261,7 +9261,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Olten/Augenoptiker--w-m-_R-10091",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:57.689Z",
+      "crawledAt": "2026-12-23T21:41:37.103Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -9323,7 +9323,7 @@
       },
       "addressRegion": "SO",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:57.689Z",
+      "validThrough": "2027-01-22T21:41:37.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9358,7 +9358,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Langenthal/Augenoptiker--w-m-_R-10082",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:57.374Z",
+      "crawledAt": "2026-12-23T21:41:36.800Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -9428,7 +9428,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:57.374Z",
+      "validThrough": "2027-01-22T21:41:36.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9463,7 +9463,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Augenoptiker--w-m-_R-10081",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:57.056Z",
+      "crawledAt": "2026-12-23T21:41:36.498Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -9521,7 +9521,7 @@
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:57.056Z",
+      "validThrough": "2027-01-22T21:41:36.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9555,7 +9555,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Bachelor-of-Science-FHNW-en-Optomtrie--h-f-d---dans-tout-la-Suisse_R-60328",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:06:56.746Z",
+      "crawledAt": "2026-12-23T21:41:36.196Z",
       "addressLocality": "Basel Steinenvorstadt",
       "addressCountry": "CH",
       "country": "CH",
@@ -9611,7 +9611,7 @@
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:56.746Z",
+      "validThrough": "2027-01-22T21:41:36.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9646,7 +9646,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Wdenswil/Augenoptiker--w-m-d-_R-60519",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:56.432Z",
+      "crawledAt": "2026-12-23T21:41:35.893Z",
       "addressLocality": "Wädenswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -9722,7 +9722,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:56.432Z",
+      "validThrough": "2027-01-22T21:41:35.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9757,7 +9757,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zofingen/Optometrist-Augenoptikermeister--w-m-d-_R-60947",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:55.946Z",
+      "crawledAt": "2026-12-23T21:41:35.561Z",
       "addressLocality": "Zofingen",
       "addressCountry": "CH",
       "country": "CH",
@@ -9816,7 +9816,7 @@
       },
       "addressRegion": "AG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:55.946Z",
+      "validThrough": "2027-01-22T21:41:35.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9850,7 +9850,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Thalwil/Augenoptiker--w-m-_R-10714",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:55.615Z",
+      "crawledAt": "2026-12-23T21:41:35.257Z",
       "addressLocality": "Thalwil",
       "addressCountry": "CH",
       "country": "CH",
@@ -9912,7 +9912,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:55.615Z",
+      "validThrough": "2027-01-22T21:41:35.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9947,7 +9947,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Buchs/Augenoptiker--w-m-_R-2824",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:55.084Z",
+      "crawledAt": "2026-12-23T21:41:34.928Z",
       "addressLocality": "Buchs",
       "addressCountry": "CH",
       "country": "CH",
@@ -10020,7 +10020,7 @@
       },
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:55.084Z",
+      "validThrough": "2027-01-22T21:41:34.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10055,7 +10055,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Brig-Glis/Leitung-eines-Hrakustikstudios--w-m-d-_R-66122",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:54.770Z",
+      "crawledAt": "2026-12-23T21:41:34.626Z",
       "addressLocality": "Brig-Glis",
       "addressCountry": "CH",
       "country": "CH",
@@ -10105,7 +10105,7 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:54.770Z",
+      "validThrough": "2027-01-22T21:41:34.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10140,7 +10140,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Biel/Hrakustiker--w-m-d-_R-53199",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:54.457Z",
+      "crawledAt": "2026-12-23T21:41:34.324Z",
       "addressLocality": "Biel",
       "addressCountry": "CH",
       "country": "CH",
@@ -10194,7 +10194,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:54.457Z",
+      "validThrough": "2027-01-22T21:41:34.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10228,7 +10228,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Augenoptiker--w-m-_R-2809",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:54.146Z",
+      "crawledAt": "2026-12-23T21:41:34.022Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -10297,7 +10297,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:54.146Z",
+      "validThrough": "2027-01-22T21:41:34.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10332,7 +10332,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Zrich/Augenoptikermeister--w-m-_R-2834",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:53.825Z",
+      "crawledAt": "2026-12-23T21:41:33.720Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -10390,7 +10390,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:53.825Z",
+      "validThrough": "2027-01-22T21:41:33.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10425,7 +10425,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Basel/Bachelor-of-Science-FHNW-in-Optometrie--w-m-d---schweizweit_R-60320",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:53.508Z",
+      "crawledAt": "2026-12-23T21:41:33.416Z",
       "addressLocality": "Basel Steinenvorstadt",
       "addressCountry": "CH",
       "country": "CH",
@@ -10486,7 +10486,7 @@
       },
       "addressRegion": "BS",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:06:53.508Z",
+      "validThrough": "2027-01-22T21:41:33.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10521,7 +10521,7 @@
       "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Frauenfeld/Hrakustiker--w-m-d-_R-53204",
       "source": "Fielmann Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:06:53.173Z",
+      "crawledAt": "2026-12-23T21:41:33.113Z",
       "addressLocality": "Frauenfeld",
       "addressCountry": "CH",
       "country": "CH",
@@ -10574,8 +10574,81 @@
       },
       "addressRegion": "TG",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:06:53.173Z",
+      "validThrough": "2027-03-07T21:41:33.113Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "fielmann-ca8910277352",
+      "slug": "horakustiker-w-m-d-80-100-fielmann-ch",
+      "slugByLocale": {
+        "de": "horakustiker-w-m-d-80-100-fielmann-ch",
+        "it": "horakustiker-w-m-d-80-100-fielmann-ch",
+        "en": "horakustiker-w-m-d-80-100-fielmann-ch",
+        "fr": "horakustiker-w-m-d-80-100-fielmann-ch"
+      },
+      "company": "Fielmann Group",
+      "companyKey": "fielmann",
+      "companyDomain": "jobs.fielmann.com",
+      "title": "Hörakustiker (w/m/d) 80% - 100%",
+      "titleByLocale": {
+        "de": "Hörakustiker (w/m/d) 80% - 100%",
+        "it": "Hörakustiker (w/m/d) 80% - 100%",
+        "en": "Hörakustiker (w/m/d) 80% - 100%",
+        "fr": "Hörakustiker (w/m/d) 80% - 100%"
+      },
+      "description": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Massstäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive, leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche Weiterentwicklungsmöglichkeiten\n\n• Breites Trainingsangebot in unserem Weiterbildungszentrum in Olten\n\n• Familiärer Teamspirit und ein digitales Arbeitsumfeld mit modernsten Technologien\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Massstäbe von morgen – Ihre Aufgaben\n\n• Setzen Sie sich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Beraten Sie individuell mit hörakustischer Kompetenz\n\n• Wählen Sie aus einer sehr breiten Produktpalette bedarfsgerecht das optimale Hörsystem aus\n\nSie begeistern uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der Hörakustik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\n• Sie arbeiten selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätzen Sie eine kooperative Zusammenarbeit\n\nKlingt nach einem Job in der Akustik, in dem Sie Ihre Stärken zeigen können? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen, Zeugnissen und möglichem Eintrittstermin.\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
+      "descriptionByLocale": {
+        "de": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Massstäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive, leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche Weiterentwicklungsmöglichkeiten\n\n• Breites Trainingsangebot in unserem Weiterbildungszentrum in Olten\n\n• Familiärer Teamspirit und ein digitales Arbeitsumfeld mit modernsten Technologien\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Massstäbe von morgen – Ihre Aufgaben\n\n• Setzen Sie sich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Beraten Sie individuell mit hörakustischer Kompetenz\n\n• Wählen Sie aus einer sehr breiten Produktpalette bedarfsgerecht das optimale Hörsystem aus\n\nSie begeistern uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der Hörakustik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\n• Sie arbeiten selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätzen Sie eine kooperative Zusammenarbeit\n\nKlingt nach einem Job in der Akustik, in dem Sie Ihre Stärken zeigen können? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen, Zeugnissen und möglichem Eintrittstermin.\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
+        "it": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Massstäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive, leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche Weiterentwicklungsmöglichkeiten\n\n• Breites Trainingsangebot in unserem Weiterbildungszentrum in Olten\n\n• Familiärer Teamspirit und ein digitales Arbeitsumfeld mit modernsten Technologien\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Massstäbe von morgen – Ihre Aufgaben\n\n• Setzen Sie sich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Beraten Sie individuell mit hörakustischer Kompetenz\n\n• Wählen Sie aus einer sehr breiten Produktpalette bedarfsgerecht das optimale Hörsystem aus\n\nSie begeistern uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der Hörakustik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\n• Sie arbeiten selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätzen Sie eine kooperative Zusammenarbeit\n\nKlingt nach einem Job in der Akustik, in dem Sie Ihre Stärken zeigen können? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen, Zeugnissen und möglichem Eintrittstermin.\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
+        "en": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Massstäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive, leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche Weiterentwicklungsmöglichkeiten\n\n• Breites Trainingsangebot in unserem Weiterbildungszentrum in Olten\n\n• Familiärer Teamspirit und ein digitales Arbeitsumfeld mit modernsten Technologien\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Massstäbe von morgen – Ihre Aufgaben\n\n• Setzen Sie sich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Beraten Sie individuell mit hörakustischer Kompetenz\n\n• Wählen Sie aus einer sehr breiten Produktpalette bedarfsgerecht das optimale Hörsystem aus\n\nSie begeistern uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der Hörakustik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\n• Sie arbeiten selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätzen Sie eine kooperative Zusammenarbeit\n\nKlingt nach einem Job in der Akustik, in dem Sie Ihre Stärken zeigen können? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen, Zeugnissen und möglichem Eintrittstermin.\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche.",
+        "fr": "Wir bei Fielmann sind mehr als Kolleginnen und Kollegen – wir sind ein Team. Unser Zusammenhalt macht uns stark. Durch neue Impulse entwickeln wir uns weiter. Mit Ihrem Einsatz wachsen wir – mal schneller, mal mit Bedacht. Gemeinsam finden wir das richtige Tempo und setzen die Massstäbe von morgen.\n\nWir geben alles – Ihre Vorteile\n\n• Attraktive, leistungsgerechte Vergütung, 13. Gehalt\n\n• Mitarbeiterrabatte für Sie und Ihre Familie, Mitarbeiteraktien sowie zahlreiche weitere Benefits (z.B. Halbtax Schweizerische Bundesbahn SBB, AMAG, Sunrise, UBS etc.​)\n\n• Fachliche und persönliche Weiterentwicklungsmöglichkeiten\n\n• Breites Trainingsangebot in unserem Weiterbildungszentrum in Olten\n\n• Familiärer Teamspirit und ein digitales Arbeitsumfeld mit modernsten Technologien\n\n• Sicherer Arbeitsplatz mit umfangreichen Sozialleistungen\n\nWir setzen gemeinsam die Massstäbe von morgen – Ihre Aufgaben\n\n• Setzen Sie sich für die Zufriedenheit unserer Kundinnen und Kunden ein\n\n• Beraten Sie individuell mit hörakustischer Kompetenz\n\n• Wählen Sie aus einer sehr breiten Produktpalette bedarfsgerecht das optimale Hörsystem aus\n\nSie begeistern uns – Ihr Profil\n\n• Sie haben eine abgeschlossene Ausbildung in der Hörakustik\n\n• Der empathische Umgang mit Menschen bereitet Ihnen Freude\n\n• Neuen Technologien gegenüber sind Sie aufgeschlossen\n\n• Sie arbeiten selbstständig und verantwortungsbewusst\n\n• Als Teamplayer schätzen Sie eine kooperative Zusammenarbeit\n\nKlingt nach einem Job in der Akustik, in dem Sie Ihre Stärken zeigen können? Dann freuen wir uns auf Ihre vollständige Bewerbung inklusive Diplomen, Zeugnissen und möglichem Eintrittstermin.\n\nDie Fielmann-Gruppe ist weltweit das drittgrösste Unternehmen der augenoptischen Branche. Das börsennotierte Familienunternehmen mit Sitz in Hamburg versorgt über ein Omnichannel-Geschäftsmodell seine Kunden mit Brillen, Kontaktlinsen und Hörsystemen. Mehr als 45 Fachgeschäfte befinden sich in der Schweiz und mit rund 180 Lernenden sind wir einer der grössten Ausbildner der Branche."
+      },
+      "needsRetranslation": true,
+      "location": "Luzern",
+      "canton": "LU",
+      "url": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Luzern/Hrakustiker--w-m-d--80----100-_R-53194",
+      "source": "Fielmann Group Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:41:32.806Z",
+      "addressLocality": "Luzern",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6003",
+      "streetAddress": "Weggisgasse 29",
+      "category": "Acustica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Ottica / Acustica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fielmann.wd3.myworkdayjobs.com/en/External/job/Luzern/Hrakustiker--w-m-d--80----100-_R-53194",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "jobReqId": "R-53194",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "LU",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T21:41:32.806Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:41:32.806Z"
     }
   ]
 }

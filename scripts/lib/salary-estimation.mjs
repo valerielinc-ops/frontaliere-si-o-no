@@ -214,6 +214,16 @@ const NORMALIZED_CATEGORY_TO_SECTOR = Object.fromEntries(
   Object.entries(CATEGORY_TO_SECTOR).map(([key, sector]) => [normalizeCategoryKey(key), sector])
 );
 
+/**
+ * Sector a category names on its own, or null when the estimator would only
+ * fall back to a default for it (unknown or «other» category). Published
+ * per-sector figures use this, so a catch-all never counts as a sector.
+ */
+export function namedSalarySector(category) {
+  const key = normalizeCategoryKey(category);
+  return key === 'other' || key === 'altro' ? null : NORMALIZED_CATEGORY_TO_SECTOR[key] ?? null;
+}
+
 // ── CCL/GAV minimum salary floors (annual gross CHF) ───────────────────────
 // Hard floors from collective labor agreements — estimates never go below these.
 // Sources: OCST (edilizia), L-GAV (ristorazione), Canton TI minimum wage.

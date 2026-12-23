@@ -193,9 +193,9 @@
       "slug": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
-        "en": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "en": "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers",
         "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
+        "fr": "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -240,7 +240,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
-        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-lzqwjh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -248,10 +249,14 @@
           "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-lzqwjh"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-lzqwjh"
         ]
       },
       "firstSeenAt": "2026-11-05T21:15:15.819Z",
@@ -831,10 +836,10 @@
     },
     {
       "id": "psgn-34d6f471afa1",
-      "slug": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+      "slug": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers-eeca5e",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers-eeca5e",
         "en": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
       },
@@ -883,12 +888,14 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
         ],
         "de": [
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
         ],
         "fr": [
@@ -896,6 +903,7 @@
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
       ],
       "salaryMin": 81500,

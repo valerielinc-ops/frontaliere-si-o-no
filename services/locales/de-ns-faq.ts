@@ -85,7 +85,7 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.daily.q7': 'Kann ich mein Auto mit der G-Bewilligung in der Schweiz anmelden?',
  'faq.questions.daily.a7': 'Nein, mit einer G-Bewilligung müssen Sie ein Auto mit italienischem Kennzeichen verwenden. Für Firmenfahrzeuge mit Schweizer Kennzeichen sind spezifische Dokumente erforderlich (Formular 15.20). Die private Nutzung eines Schweizer Firmenwagens in Italien erfordert eine Genehmigung der Zollbehörde.',
  'faq.questions.daily.q8': 'Wie viel kostet Treibstoff in der Schweiz im Vergleich zu Italien?',
- 'faq.questions.daily.a8': 'Durchschnittlich kostet Benzin in der Schweiz CHF 1.75-1.85/L (≈ €1.80-1.90), in Italien ca. €1.70-1.80/L. Schweizer Diesel ist teurer: CHF 1.85-1.95/L vs €1.65-1.75/L in Italien. Viele Grenzgänger tanken in Italien vor der Grenze.',
+ 'faq.questions.daily.a8': 'Das hängt vom Tag und von der Tankstelle ab. Auf der Seite mit den Treibstoffpreisen vergleichen wir italienische und Schweizer Tankstellen in Grenznähe mit den neuesten verfügbaren Preisen.',
  'faq.questions.family.q1': 'Können Kinder von Grenzgängern in der Schweiz zur Schule gehen?',
  'faq.questions.family.a1': 'Nur bei Wohnsitz in der Schweiz (Ausweis B). Mit Ausweis G besuchen Kinder die Schule in Italien.',
  'faq.questions.family.q2': 'Habe ich Anspruch auf Schweizer Familienzulagen?',

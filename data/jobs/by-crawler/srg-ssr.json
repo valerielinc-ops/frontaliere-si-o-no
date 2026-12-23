@@ -1,7 +1,7 @@
 {
   "crawlerKey": "srg-ssr",
-  "assembledAt": "2026-12-22T22:01:41.658Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T22:29:14.621Z",
+  "runId": "179806485221234411",
   "jobs": [
     {
       "id": "srg-ssr-25dd75af254b",
@@ -35,7 +35,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-22T21:59:53.702Z",
+      "crawledAt": "2026-12-23T22:28:55.106Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -96,7 +96,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:59:53.702Z",
+      "validThrough": "2027-01-22T22:28:55.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-22T21:59:53.185Z",
+      "crawledAt": "2026-12-23T22:28:54.614Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -208,7 +208,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:59:53.185Z",
+      "validThrough": "2027-01-22T22:28:54.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -242,7 +242,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz/91370784-d240-4500-8efe-5f54893b9dfa",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:52.613Z",
+      "crawledAt": "2026-12-23T22:28:53.806Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -296,22 +296,22 @@
         ]
       },
       "firstSeenAt": "2026-08-17T21:37:03.185Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 9000,
+      "salaryMax": 16100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 9000,
+          "maxValue": 16100,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:59:52.613Z",
+      "validThrough": "2027-01-22T22:28:53.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/product-owner-erp-technologie/91256988-dc3b-43fa-8779-5a8c7f034f08",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:52.146Z",
+      "crawledAt": "2026-12-23T22:28:53.300Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -405,7 +405,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:59:52.146Z",
+      "validThrough": "2027-01-22T22:28:53.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -439,7 +439,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/cdab3202-3570-4d61-98a2-13659a1b7814",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:51.611Z",
+      "crawledAt": "2026-12-23T22:28:52.787Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -527,7 +527,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:59:51.611Z",
+      "validThrough": "2027-02-09T22:28:52.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +561,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-data-engineer-data-hub/9e715710-6b86-4ae5-b2aa-f01b012b1e20",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:51.098Z",
+      "crawledAt": "2026-12-23T22:28:52.306Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -610,7 +610,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:59:51.098Z",
+      "validThrough": "2027-02-10T22:28:52.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +644,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace-f-m-d/3f3f6da2-69ad-476f-b9bd-3fb2ccd5a757",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:50.607Z",
+      "crawledAt": "2026-12-23T22:28:51.789Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -707,7 +707,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:59:50.607Z",
+      "validThrough": "2027-02-21T22:28:51.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -741,7 +741,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-produktmanager-in-digital-workplace/831c3379-8762-48fb-9be4-0549ffd6396f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:50.090Z",
+      "crawledAt": "2026-12-23T22:28:51.340Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -809,7 +809,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:59:50.090Z",
+      "validThrough": "2027-02-21T22:28:51.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace/cd862341-c886-464d-9694-a79deacf5a05",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:49.605Z",
+      "crawledAt": "2026-12-23T22:28:50.816Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -906,7 +906,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:59:49.605Z",
+      "validThrough": "2027-02-21T22:28:50.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +940,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8ea5fe64-0de6-40ce-b87f-0cfef1d878a2",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:49.133Z",
+      "crawledAt": "2026-12-23T22:28:50.305Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1003,7 +1003,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:59:49.133Z",
+      "validThrough": "2027-02-09T22:28:50.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1037,7 +1037,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/993744af-40f7-4f75-835e-2a8938d004f0",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:48.584Z",
+      "crawledAt": "2026-12-23T22:28:49.785Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1105,7 +1105,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:59:48.584Z",
+      "validThrough": "2027-02-09T22:28:49.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1139,7 +1139,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8810aeb1-e256-4d86-8e75-8957b6ad74e8",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:48.100Z",
+      "crawledAt": "2026-12-23T22:28:49.305Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1196,7 +1196,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:59:48.100Z",
+      "validThrough": "2027-02-09T22:28:49.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1230,7 +1230,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-projekte-und-jugendschutz/b6616a03-88b6-4af0-86b3-da897128cb22",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:47.600Z",
+      "crawledAt": "2026-12-23T22:28:48.778Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1301,7 +1301,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:59:47.600Z",
+      "validThrough": "2027-03-03T22:28:48.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1335,7 +1335,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/betriebswirtschafter-in-finance-sap-befristet-bis-31-12-2027/bd5cd1b4-e060-4cdc-bcf7-31c07c142a17",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:47.124Z",
+      "crawledAt": "2026-12-23T22:28:48.301Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1405,7 +1405,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:59:47.124Z",
+      "validThrough": "2027-03-04T22:28:48.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1439,7 +1439,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/creative-producer-projektmanager-in-art-direction/65715f4b-15aa-4552-9b30-876697a2a51d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:46.599Z",
+      "crawledAt": "2026-12-23T22:28:47.820Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1494,7 +1494,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:59:46.599Z",
+      "validThrough": "2027-03-07T22:28:47.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1528,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-kanaele-kommunikation-dialog-srf/54069303-ad15-44b5-9670-8feb1a39844f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:46.103Z",
+      "crawledAt": "2026-12-23T22:28:47.334Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1574,22 +1574,22 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:13:53.561Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:59:46.103Z",
+      "validThrough": "2027-03-07T22:28:47.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1623,7 +1623,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/art-director-digital-design/38b1152f-ef22-495f-86c0-ebd2946f4f4c",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:45.608Z",
+      "crawledAt": "2026-12-23T22:28:46.827Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1671,7 +1671,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:59:45.608Z",
+      "validThrough": "2027-03-08T22:28:46.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1705,7 +1705,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/strategischer-einkaeufer-enterprise-software/697018f8-1f96-4066-8fd0-7e80f570b36e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:45.113Z",
+      "crawledAt": "2026-12-23T22:28:46.339Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1772,7 +1772,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:59:45.113Z",
+      "validThrough": "2027-03-09T22:28:46.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1806,7 +1806,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/acheteureuse-strategique-software-enterprise/b1c51a7d-7eed-45a5-9d52-52e312b5f333",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:44.565Z",
+      "crawledAt": "2026-12-23T22:28:45.840Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1872,7 +1872,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:59:44.565Z",
+      "validThrough": "2027-03-09T22:28:45.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1906,7 +1906,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/portfoliomanager-in-angebot/02aefd12-ce67-44f6-abe6-959292d19d4c",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:44.056Z",
+      "crawledAt": "2026-12-23T22:28:45.320Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1973,7 +1973,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:59:44.056Z",
+      "validThrough": "2027-03-09T22:28:45.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2007,7 +2007,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-tedesco-svizzero-tedesco-italiano/5632a4e5-7f3f-4ceb-b045-96cbd9179180",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:43.576Z",
+      "crawledAt": "2026-12-23T22:28:44.813Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2049,7 +2049,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:43.576Z",
+      "validThrough": "2027-03-18T22:28:44.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2083,7 +2083,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikum-rundschau-recherche-hintergrund/90cc175f-a14b-4474-adfe-d21878f7efc3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:43.031Z",
+      "crawledAt": "2026-12-23T22:28:44.302Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2137,22 +2137,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:05:51.145Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:43.031Z",
+      "validThrough": "2027-03-18T22:28:44.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2186,7 +2186,7 @@
       "url": "https://jobs.srgssr.ch/rsi/offene-stellen/accademia-srg-ssr-praticantato-giornalistico-informazione-rsi-cultura-societa-scienze-rsi/4969ef8b-a851-47e1-8597-bcf64ab9c8a3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:42.594Z",
+      "crawledAt": "2026-12-23T22:28:43.824Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -2268,7 +2268,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:59:42.594Z",
+      "validThrough": "2027-03-18T22:28:43.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2302,7 +2302,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/akademie-srg-ssr-journalistischer-stage-in-der-deutschschweiz/36dd710e-a49f-4679-abe9-9029723e1330",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:42.011Z",
+      "crawledAt": "2026-12-23T22:28:43.285Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2365,22 +2365,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:05:49.940Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:42.011Z",
+      "validThrough": "2027-03-15T22:28:43.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2415,7 +2415,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-22T21:59:41.546Z",
+      "crawledAt": "2026-12-23T22:28:42.843Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -2483,22 +2483,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:05:49.430Z",
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:41.546Z",
+      "validThrough": "2027-03-15T22:28:42.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2532,7 +2532,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/academie-srg-ssr-stage-journalistique-en-suisse-romande-information-rts-sport-ssr/d1453d35-49c5-4ac4-9c76-1e7c11ba13d9",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:41.038Z",
+      "crawledAt": "2026-12-23T22:28:42.031Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2595,22 +2595,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:05:48.734Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:41.038Z",
+      "validThrough": "2027-03-15T22:28:42.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2644,7 +2644,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialiste-en-politique-du-personnel-et-partenariat-social/ef7e7fac-50fe-486e-9cbb-2fbd27a5600a",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:40.550Z",
+      "crawledAt": "2026-12-23T22:28:41.539Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2714,7 +2714,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:40.550Z",
+      "validThrough": "2027-03-15T22:28:41.539Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2748,7 +2748,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-sozialpartnermanagement-und-employment-relations/2d605ced-25a8-4853-9fe9-69db4cfd873d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:40.057Z",
+      "crawledAt": "2026-12-23T22:28:41.060Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2819,7 +2819,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:40.057Z",
+      "validThrough": "2027-03-15T22:28:41.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2853,7 +2853,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialista-in-relazioni-con-le-parti-sociali-e-rapporti-di-lavoro/d688e59a-ce7c-4999-b11d-977d0771fe12",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:39.515Z",
+      "crawledAt": "2026-12-23T22:28:40.584Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2909,7 +2909,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:39.515Z",
+      "validThrough": "2027-03-15T22:28:40.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2943,7 +2943,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-employer-branding-hr-projekte/76f47027-1d0c-4019-81b1-0ebe75e968c7",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:39.031Z",
+      "crawledAt": "2026-12-23T22:28:40.075Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3012,7 +3012,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:39.031Z",
+      "validThrough": "2027-03-18T22:28:40.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3046,7 +3046,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialista-employer-branding-e-progetti-hr/fd1deb2f-03cc-48f5-9935-301121aa494e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T21:59:38.541Z",
+      "crawledAt": "2026-12-23T22:28:39.536Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3095,7 +3095,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:59:38.541Z",
+      "validThrough": "2027-03-15T22:28:39.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3129,7 +3129,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/specialiste-employer-branding-projets-rh/be79f848-105d-4894-9d2d-e2d61770f6d4",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:38.036Z",
+      "crawledAt": "2026-12-23T22:28:39.044Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3192,7 +3192,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:38.036Z",
+      "validThrough": "2027-03-18T22:28:39.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3226,7 +3226,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/redaktor-in-puls/1bc68e21-f43e-48fb-9e4a-cd9d1164cc16",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:37.504Z",
+      "crawledAt": "2026-12-23T22:28:38.503Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3293,7 +3293,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:37.504Z",
+      "validThrough": "2027-03-18T22:28:38.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3327,7 +3327,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-italien-francais/5a6fc06f-2a09-4b9a-8b93-1a778760ae7e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:37.028Z",
+      "crawledAt": "2026-12-23T22:28:38.032Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3397,7 +3397,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:37.028Z",
+      "validThrough": "2027-03-18T22:28:38.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3431,7 +3431,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/dubbing-ia-editor-suisse-allemand-francais/40f023b9-9422-41b7-a512-1e0627af3ef7",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:36.537Z",
+      "crawledAt": "2026-12-23T22:28:37.525Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3501,7 +3501,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:36.537Z",
+      "validThrough": "2027-03-18T22:28:37.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3535,7 +3535,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/journaliste-talk-immersion-tataki-cdd/47b00487-f4e4-4d5e-872b-fc008c27df02",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:35.976Z",
+      "crawledAt": "2026-12-23T22:28:37.017Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3603,7 +3603,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:35.976Z",
+      "validThrough": "2027-03-18T22:28:37.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3637,7 +3637,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/producteur-rice-responsable-formats-courts-tataki/22bad900-d9ff-4e05-b9ad-98869ae3b0f8",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:35.492Z",
+      "crawledAt": "2026-12-23T22:28:36.520Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3706,7 +3706,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:35.492Z",
+      "validThrough": "2027-03-18T22:28:36.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3740,7 +3740,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/producteur-rice-responsable-formats-longs-tataki/a8d0e0f6-e804-4034-ba7c-cc282a044c0e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:34.894Z",
+      "crawledAt": "2026-12-23T22:28:36.009Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3810,7 +3810,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:34.894Z",
+      "validThrough": "2027-03-18T22:28:36.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3844,7 +3844,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/application-engineer-media-production/473ab842-e6d0-4475-b9c9-e89cea78236f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:34.379Z",
+      "crawledAt": "2026-12-23T22:28:35.482Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -3900,7 +3900,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:34.379Z",
+      "validThrough": "2027-03-18T22:28:35.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3934,7 +3934,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/programm-fachsupport-musik-klassik-jazz-srf/7ca344f1-a1b8-4dc6-beb2-abef42910086",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:33.875Z",
+      "crawledAt": "2026-12-23T22:28:35.007Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4000,7 +4000,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:59:33.875Z",
+      "validThrough": "2027-03-18T22:28:35.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4034,7 +4034,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-channelmanagement-video-srf/f4394bfa-2782-4001-90ad-1c8950217e8f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:33.403Z",
+      "crawledAt": "2026-12-23T22:28:34.509Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4087,22 +4087,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T09:45:22.549Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:33.403Z",
+      "validThrough": "2027-03-21T22:28:34.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4136,7 +4136,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/vulnerability-management-engineer/9a44e6ef-1d9d-4555-8298-19af428e5e47",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:32.902Z",
+      "crawledAt": "2026-12-23T22:28:34.010Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -4185,7 +4185,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:32.902Z",
+      "validThrough": "2027-03-21T22:28:34.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4219,7 +4219,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/csirt-engineer-cyber-security-incident-response/7e82ebae-a465-4f7a-b435-5ce5e57a68f3",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:32.421Z",
+      "crawledAt": "2026-12-23T22:28:33.524Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -4269,7 +4269,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:32.421Z",
+      "validThrough": "2027-03-21T22:28:33.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4303,7 +4303,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/crm-manager-remplacement-conge-maternite/7225e36c-7b53-4f16-b089-1e130b60a987",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:59:31.888Z",
+      "crawledAt": "2026-12-23T22:28:33.047Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -4376,7 +4376,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:31.888Z",
+      "validThrough": "2027-03-21T22:28:33.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4410,7 +4410,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/redaktor-in-und-produzent-in-club/713d051b-a472-41a8-b667-a2d28e834a41",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:31.404Z",
+      "crawledAt": "2026-12-23T22:28:32.506Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4471,7 +4471,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:31.404Z",
+      "validThrough": "2027-03-21T22:28:32.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4505,7 +4505,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-redaktion-club/82a09126-0a15-4735-8ca6-d977c2128da1",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:30.924Z",
+      "crawledAt": "2026-12-23T22:28:32.018Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -4558,61 +4558,247 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:23:07.924Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:59:30.924Z",
+      "validThrough": "2027-03-21T22:28:32.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "srg-ssr-d8413dc4ae69",
-      "slug": "assistente-ai-servizi-di-accessibilita-srg-ssr-bern",
+      "id": "srg-ssr-80af97d38fc4",
+      "slug": "responsable-developpement-srg-ssr-zurich",
       "slugByLocale": {
-        "it": "assistente-ai-servizi-di-accessibilita-srg-ssr-bern",
-        "en": "assistent-in-accessibility-services-srg-ssr-bern",
-        "de": "assistent-in-accessibility-services-srg-ssr-bern",
-        "fr": "assistant-e-des-services-d-accessibilite-srg-ssr-bern"
+        "fr": "responsable-developpement-srg-ssr-zurich",
+        "it": "responsable-developpement-srg-ssr-zurich",
+        "en": "responsable-developpement-srg-ssr-zurich",
+        "de": "responsable-developpement-srg-ssr-zurich"
       },
       "company": "SRG SSR",
       "companyKey": "srg-ssr",
       "companyDomain": "srgssr.ch",
-      "title": "Assistent:in Accessibility Services",
+      "title": "Responsable Développement",
       "titleByLocale": {
-        "it": "Assistente ai servizi di accessibilità",
-        "en": "Accessibility Services Assistant",
-        "de": "Assistent:in Accessibility Services",
-        "fr": "Assistant·e des services d’accessibilité"
+        "fr": "Responsable Développement",
+        "it": "Responsable Développement",
+        "en": "Responsable Développement",
+        "de": "Responsable Développement"
       },
-      "description": "Die Abteilung Accessibility Services (AS) trägt dazu bei, dass alle Menschen in der Schweiz Zugang zu den Medienangeboten der SRG haben. Sie verantwortet die barrierefreien Angebote der SRG, darunter Untertitel, Gebärdensprache und Audiodeskription.\n\nDarüber hinaus ist AS für den Kunden- und Marktdialog sowie den nationalen Kundendienst zuständig. Dazu gehören die Betreuung von Angeboten wie Sat-Access, Play+ und Login sowie der Austausch mit Handel und Weiterverbreitern. Damit stellt die Abteilung sicher, dass sowohl die barrierefreien Medienangebote als auch die Kundendienstleistungen auf die Bedürfnisse des Publikums und des Marktes ausgerichtet sind.\n\n## Das ist Ihr Beitrag\n\nDirekt dem Leiter Accessibility Services unterstellt, unterstützen Sie ihn und die Abteilung in administrativen und organisatorischen Belangen. Dabei engagieren Sie sich per sofort oder nach Vereinbarung insbesondere durch:\n\n• Organisation und Koordination von internen und externen Terminen, Meetings, Workshops in allen Sprachregionen sowie Veranstaltungen und Geschäftsreisen\n\n• Vor- und Nachbereitung von Sitzungen sowie Koordination von Einladungen, Traktanden, Unterlagen und Pendenzen\n\n• Erste Anlaufstelle für interne und externe Anfragen sowie professionelle Kommunikation und Korrespondenz\n\n• Erstellung und Aufbereitung von Präsentationen, Unterlagen und Entscheidungsgrundlagen\n\n• Administrative Unterstützung auch bei Personaleintritten und -austritten: Koordination der IT-Accounts und Zugriffe, Schnittstelle zur IT (Ticketeröffnung etc.)\n\n• Ferienvertretung innerhalb des Assistenzpools der Direktion Angebot\n\n## Damit begeistern Sie uns\n\n• Erfahrung in einer Assistenz-, Koordinations- oder vergleichbaren Funktion\n\n• Ausgeprägtes Organisationstalent sowie eine selbstständige, strukturierte und vorausschauende Arbeitsweise\n\n• Dienstleistungsorientierte und proaktive Arbeitshaltung\n\n• Die Fähigkeit, Prioritäten zu setzen und auch bei mehreren parallelen Themen den Überblick zu behalten\n\n• Diskretion und ein zuverlässiger Umgang mit sensiblen und vertraulichen Informationen\n\n• Sehr gute Deutsch- und Französischkenntnisse sowie gute Englischkenntnisse\n\n## Damit begeistern wir Sie\n\n• Eine vielseitige und verantwortungsvolle Funktion in einem SRG-weiten Kompetenzzentrum\n\n• Ein abwechslungsreiches Umfeld an der Schnittstelle von Medien, Accessibility und Technologie\n\n• Zusammenarbeit mit Kolleg:innen und Ansprechpartner:innen aus verschiedenen Sprachregionen\n\n• Ein interdisziplinäres Umfeld mit Eigenverantwortung und Gestaltungsspielraum\n\n• Hybrides Arbeitsmodell mit Home-Office-Möglichkeit\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+      "description": "Le département Audience & Portefeuille Offre regroupe différentes fonctions essentielles pour une SSR moderne, orientée vers les publics et tournée vers l'avenir.\n\nCe département est responsable de l'élaboration et de la mise à disposition de connaissances stratégiques sur les publics et les marchés, grâce à des activités de recherche et d'analyse menées dans toutes les régions. Il pilote également, à l'échelle nationale, les processus de gestion, de développement et d'assurance qualité des offres de la SSR, afin de garantir leur conformité avec la stratégie et la concession, sur l'ensemble des vecteurs de diffusion.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Portefeuille Offre, vous vous engagez dans les domaines suivants :\n\n• Direction et pilotage de projets interdisciplinaires de développement de formats et de leurs équipes, depuis l'attribution du mandat jusqu'à la validation du format et sa transmission pour une mise en œuvre opérationnelle, en passant par la phase d'idéation, de prototypage et des tests utilisateurs\n\n• Garantie de l'alignement stratégique des formats développés ou adaptés, en veillant à ce qu'ils contribuent aux objectifs stratégiques définis et à ce que les processus de développement appropriés soient engagés (assurance qualité)\n\n• Management transversal et coordination d'équipes réunissant des expertises professionnelles variées, sans nécessairement disposer d'une autorité hiérarchique directe\n\n• Rôle d'interlocuteur ou d'interlocutrice de référence pour certains genres, secteurs ou canaux définis\n\n• Coordination des interfaces et des processus d'intégration, y compris entre les différentes régions linguistiques, ainsi que collaboration avec les instances de sélection\n\n• Veille sur les tendances internationales des marchés et des formats, et contribution active à l'exploration de nouveaux domaines d'activité\n\n## Votre profil\n\n• Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels\n\n• Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)\n\n• Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs\n\n• Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes\n\n• Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes\n\n• Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum\n\n## Ce que nous vous offrons\n\n• Une grande liberté de création et d'expérimentation dans le développement de formats médias innovants et tournés vers l'avenir, destinés au public suisse\n\n• Un rôle clé à responsabilités dans la mise en œuvre opérationnelle du processus national de conception et de développement des offres\n\n• Un environnement de travail agile et interdisciplinaire, ancré dans les différentes régions linguistiques\n\n• La possibilité de contribuer activement à l'avenir de la SSR, dans un environnement dynamique\n\n• Une équipe ouverte et favorable à l'innovation, au sein du nouveau département « Audience & Portefeuille Offre », laissant une large place aux idées nouvelles\n\n• Un modèle de travail hybride, avec des possibilités flexibles de télétravail, ainsi que des conditions d'engagement avantageuses au sein de la SSR\n\nNous vous invitons à soumettre votre dossier de candidature (lettre de motivation et CV) en cliquant sur le bouton « Postuler maintenant ». Le délai de candidature est fixé 11 décembre.2026.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
       "descriptionByLocale": {
-        "it": "La divisione raggruppa diverse funzioni che sono di fondamentale importanza per una SRG moderna, orientata al pubblico e a prova di futuro. Combina la conoscenza strategica del pubblico, la piattaforma di streaming digitale Play+, i dati trasversali e la governance dell'AI, offrendo la gestione del portafoglio e generi di contenuti centrali come la fiction e lo sport.\n\nQuesto include anche l'offerta per la Svizzera all'estero, Swissinfo. Questa nuova area crea così la base per un'offerta attraente da SRG che raggiunge le persone in tutte le regioni. Aiutano a plasmare l'organizzazione e la direzione strategica di questa nuova direzione, in una fase caratterizzata da sfide finanziarie, dal cambiamento dell'uso dei media e dalla crescente concorrenza internazionale.\n\n## Questo è il tuo contributo.\n\nSottoordinato direttamente al Capo dei Servizi di Accessibilità, l'utente sostiene lui e il dipartimento in materia amministrativa e organizzativa. Lei è impegnato immediatamente o con accordo in particolare da:\n\n• Organizzazione e coordinamento di appuntamenti interni ed esterni, incontri, workshop in tutte le regioni linguistiche, eventi e viaggi d'affari\n\n• Preparazione e approfondimento delle riunioni e del coordinamento degli inviti, degli ordini del giorno, dei documenti e delle pendenti\n\n• Primo punto di contatto per indagini interne ed esterne e comunicazione professionale e corrispondenza\n\n• Preparazione e preparazione di presentazioni, documenti e basi decisionali\n\n• Supporto amministrativo anche per le voci e le partenze del personale: coordinamento degli account IT e degli accessi, interfaccia all'IT (apertura dei biglietti, ecc.)\n\n• Rappresentanza di vacanza all'interno del pool di assistenza dell'Offerta di Gestione\n\n## Ci ispirano.\n\n• Esperienza di assistenza, coordinamento o funzione comparabile\n\n• Forte talento organizzativo e un metodo di lavoro indipendente, strutturato e previsionale\n\n• Attuazione di lavoro orientata al servizio e proattiva\n\n• La capacità di impostare le priorità e tenere traccia di più argomenti paralleli\n\n• Discreto e una gestione affidabile delle informazioni sensibili e riservate\n\n• Conoscenza molto buona di tedesco e francese e buona conoscenza dell'inglese\n\n## Quindi ti ispiramo.\n\n• Una funzione versatile e responsabile in un centro di competenza SRG\n\n• Un ambiente diverso nell'interfaccia dei media, dell'accessibilità e della tecnologia\n\n• Collaborazione con i colleghi: interno e contatto: a parte le diverse regioni linguistiche\n\n• Un ambiente interdisciplinare con responsabilità personale e ambito di progettazione\n\n• Modello di lavoro ibrido con possibilità di ufficio domestico\n\n## La nostra promessa\nCosa ci vuole per raggiungere le persone in Svizzera con formati di alta qualità? Esperienza, entusiasmo e un ambiente stimolante e stimolante in cui tutti possono contribuire e sviluppare. Per il meglio per ottenere il meglio da soli, hanno bisogno di una casa ispirante: Benvenuti nel mondo di SRG!\n- Fare i media: il giornalismo di qualità è il nostro core business e la nostra passione. Siamo editorialmente liberi, promuoviamo la creatività e offriamo un sacco di spazio di progettazione per prodotti nuovi e di alta qualità.\n- La digitalizzazione dello schermo: il giornalismo di qualità è anche digitale per noi. Ecco perché esploriamo nuove possibilità e sperimentiamo nuove forme e formati: digitale, interattivo e cross-mediale. Progettiamo sul polso del tempo e sul nervo del pubblico.\n- Essere umani: Ci incontriamo collegialmente, lavoriamo in modo indipendente e modellamo la nostra atmosfera di lavoro individualmente. Il nostro successo si basa sui punti di forza personali e sulle qualità professionali di tutti i dipendenti.\n- Creando un significato: raggiungiamo e muoviamo tutta la Svizzera con i nostri programmi. Nel farlo, agiamo con rispetto e indipendentemente; in questo modo promuoviamo la formazione dell'opinione e rafforziamo la diversità. Siamo orgogliosi del nostro lavoro e del nostro contributo alla Svizzera.",
-        "en": "The division bundles various functions that are of central importance for a modern, audience-oriented and future-proof SRG. It combines strategic audience knowledge, the digital streaming platform Play+, transversal data and AI governance, offering portfolio management, and central content genres such as fiction and sports.\n\nThis also includes the offer for the Swiss Abroad, Swissinfo. This new area thus creates the basis for an attractive offer from SRG that reaches people in all regions. They help shape the organisation and strategic direction of this new directorate, in a phase marked by financial challenges, changing media use and growing international competition.\n\n## This is your contribution.\n\nSubordinated directly to the Head of Accessibility Services, you support him and the department in administrative and organizational matters. You are engaged immediately or by agreement in particular by:\n\n• Organization and coordination of internal and external appointments, meetings, workshops in all language regions as well as events and business trips\n\n• Preparation and follow-up of meetings and coordination of invitations, agendas, documents and pendencies\n\n• First point of contact for internal and external inquiries and professional communication and correspondence\n\n• Preparation and preparation of presentations, documents and decision-making basis\n\n• Administrative support also for staff entries and departures: coordination of IT accounts and accesses, interface to IT (ticket opening, etc.)\n\n• Holiday representation within the assistance pool of the Management Offer\n\n## They inspire us.\n\n• Experience in an assistance, coordination or comparable function\n\n• Strong organisational talent as well as an independent, structured and forward-looking working method\n\n• Service-oriented and proactive working attitude\n\n• The ability to set priorities and keep track of multiple parallel topics\n\n• Discretion and a reliable handling of sensitive and confidential information\n\n• Very good knowledge of German and French and good knowledge of English\n\n## So we inspire you.\n\n• A versatile and responsible function in an SRG-wide competence center\n\n• A diverse environment at the interface of media, accessibility and technology\n\n• Collaboration with colleagues:inside and contact:inside from different language regions\n\n• An interdisciplinary environment with personal responsibility and scope for design\n\n• Hybrid working model with home office possibility\n\n## Our promise\nWhat does it take to reach the people in Switzerland with high-quality formats? Expertise, enthusiasm and an inspiring and stimulating environment in which everyone can contribute and develop. For the best to get the best out of themselves, they need an inspiring home: Welcome to the world of SRG!\n- Making media: Quality journalism is our core business and our passion. We are editorially free, promote creativity and offer a lot of design space for new and high-quality products.\n- Shaping digitalization: Quality journalism is also digital for us. That’s why we explore new possibilities and experiment with new forms and formats: digital, interactive and cross-medial. We design on the pulse of time and on the nerve of the audience.\n- Being human: We meet each other collegially, work independently and shape our working atmosphere individually. Our success is based on the personal strengths as well as on the professional qualities of all employees.\n- Creating meaning: We reach and move the whole of Switzerland with our programs. In doing so, we act respectfully and independently; in this way we promote opinion formation and strengthen diversity. We are proud of our work and our contribution to Switzerland.",
-        "de": "Die Abteilung Accessibility Services (AS) trägt dazu bei, dass alle Menschen in der Schweiz Zugang zu den Medienangeboten der SRG haben. Sie verantwortet die barrierefreien Angebote der SRG, darunter Untertitel, Gebärdensprache und Audiodeskription.\n\nDarüber hinaus ist AS für den Kunden- und Marktdialog sowie den nationalen Kundendienst zuständig. Dazu gehören die Betreuung von Angeboten wie Sat-Access, Play+ und Login sowie der Austausch mit Handel und Weiterverbreitern. Damit stellt die Abteilung sicher, dass sowohl die barrierefreien Medienangebote als auch die Kundendienstleistungen auf die Bedürfnisse des Publikums und des Marktes ausgerichtet sind.\n\n## Das ist Ihr Beitrag\n\nDirekt dem Leiter Accessibility Services unterstellt, unterstützen Sie ihn und die Abteilung in administrativen und organisatorischen Belangen. Dabei engagieren Sie sich per sofort oder nach Vereinbarung insbesondere durch:\n\n• Organisation und Koordination von internen und externen Terminen, Meetings, Workshops in allen Sprachregionen sowie Veranstaltungen und Geschäftsreisen\n\n• Vor- und Nachbereitung von Sitzungen sowie Koordination von Einladungen, Traktanden, Unterlagen und Pendenzen\n\n• Erste Anlaufstelle für interne und externe Anfragen sowie professionelle Kommunikation und Korrespondenz\n\n• Erstellung und Aufbereitung von Präsentationen, Unterlagen und Entscheidungsgrundlagen\n\n• Administrative Unterstützung auch bei Personaleintritten und -austritten: Koordination der IT-Accounts und Zugriffe, Schnittstelle zur IT (Ticketeröffnung etc.)\n\n• Ferienvertretung innerhalb des Assistenzpools der Direktion Angebot\n\n## Damit begeistern Sie uns\n\n• Erfahrung in einer Assistenz-, Koordinations- oder vergleichbaren Funktion\n\n• Ausgeprägtes Organisationstalent sowie eine selbstständige, strukturierte und vorausschauende Arbeitsweise\n\n• Dienstleistungsorientierte und proaktive Arbeitshaltung\n\n• Die Fähigkeit, Prioritäten zu setzen und auch bei mehreren parallelen Themen den Überblick zu behalten\n\n• Diskretion und ein zuverlässiger Umgang mit sensiblen und vertraulichen Informationen\n\n• Sehr gute Deutsch- und Französischkenntnisse sowie gute Englischkenntnisse\n\n## Damit begeistern wir Sie\n\n• Eine vielseitige und verantwortungsvolle Funktion in einem SRG-weiten Kompetenzzentrum\n\n• Ein abwechslungsreiches Umfeld an der Schnittstelle von Medien, Accessibility und Technologie\n\n• Zusammenarbeit mit Kolleg:innen und Ansprechpartner:innen aus verschiedenen Sprachregionen\n\n• Ein interdisziplinäres Umfeld mit Eigenverantwortung und Gestaltungsspielraum\n\n• Hybrides Arbeitsmodell mit Home-Office-Möglichkeit\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
-        "fr": "La division regroupe diverses fonctions qui sont d'une importance centrale pour un SRG moderne, orienté vers le public et à l'épreuve du futur. Il combine les connaissances stratégiques du public, la plateforme de streaming numérique Play+, les données transversales et la gouvernance de l'IA, offrant une gestion de portefeuille, et des genres de contenu centraux tels que la fiction et le sport.\n\nCela inclut également l'offre pour les Suisses à l'étranger, Swissinfo. Cette nouvelle zone crée ainsi la base d'une offre attractive de la part du GRS qui touche les habitants de toutes les régions. Ils aident à façonner l'organisation et l'orientation stratégique de cette nouvelle direction, dans une phase marquée par des défis financiers, une utilisation changeante des médias et une concurrence internationale croissante.\n\n## C'est votre contribution.\n\nSubordonné directement au chef des Services d'accessibilité, vous l'aidez ainsi que le ministère en matière administrative et organisationnelle. Vous êtes engagé immédiatement ou par accord notamment par:\n\n• Organisation et coordination de nominations internes et externes, de réunions, d'ateliers dans toutes les régions linguistiques ainsi que de manifestations et de voyages d'affaires\n\n• Préparation et suivi des réunions et coordination des invitations, des ordres du jour, des documents et des séances\n\n• Premier point de contact pour les enquêtes internes et externes et la communication et la correspondance professionnelles\n\n• Préparation et préparation des exposés, des documents et de la base de décision\n\n• Soutien administratif également pour les entrées et les départs du personnel: coordination des comptes et des accès informatiques, interface avec l'informatique (ouverture du billet, etc.)\n\n• Représentation des vacances dans le bassin d'assistance de l'offre de gestion\n\n## Ils nous inspirent.\n\n• Expérience dans une fonction d'assistance, de coordination ou comparable\n\n• Un fort talent organisationnel ainsi qu'une méthode de travail indépendante, structurée et tournée vers l'avenir\n\n• Une attitude de travail proactive et axée sur le service\n\n• La capacité de fixer des priorités et de suivre plusieurs sujets parallèles\n\n• Discrétion et traitement fiable des informations sensibles et confidentielles\n\n• Très bonne connaissance de l'allemand et du français et bonne connaissance de l'anglais\n\n## Nous vous inspirons.\n\n• Une fonction polyvalente et responsable dans un centre de compétences à l'échelle du SRG\n\n• Un environnement diversifié à l'interface des médias, de l'accessibilité et de la technologie\n\n• Collaboration avec des collègues:à l'intérieur et au contact:à l'intérieur de différentes régions linguistiques\n\n• Un environnement interdisciplinaire avec responsabilité personnelle et possibilité de conception\n\n• Modèle de travail hybride avec possibilité bureau à domicile\n\n## Notre promesse\nQue faut-il pour atteindre les Suissens avec des formats de qualité ? Expertise, enthousiasme et environnement inspirant et stimulant dans lequel chacun peut contribuer et se développer. Pour tirer le meilleur parti d'eux-mêmes, ils ont besoin d'une maison inspirante : Bienvenue dans le monde du SRG !\n- Faire des médias : Le journalisme de qualité est notre métier principal et notre passion. Nous sommes éditorialement libres, promouvons la créativité et offrons beaucoup d'espace de design pour des produits nouveaux et de haute qualité.\n- Façonner la numérisation : Le journalisme de qualité est aussi numérique pour nous. C'est pourquoi nous explorons de nouvelles possibilités et expérimenterons de nouveaux formats et formes : numériques, interactifs et multimédiales. Nous concevons sur le pouls du temps et sur le nerf du public.\n- Être humain : Nous nous rencontrons collégialement, travaillons indépendamment et formons notre atmosphère de travail individuellement. Notre succès repose sur les forces personnelles ainsi que sur les qualités professionnelles de tous les employés.\n- Création de sens : Nous atteignons et déplaçons toute la Suisse avec nos programmes. Ce faisant, nous agissons avec respect et indépendance; de cette façon, nous favorisons la formation d'opinions et renforçons la diversité. Nous sommes fiers de notre travail et de notre contribution à la Suisse."
+        "fr": "Le département Audience & Portefeuille Offre regroupe différentes fonctions essentielles pour une SSR moderne, orientée vers les publics et tournée vers l'avenir.\n\nCe département est responsable de l'élaboration et de la mise à disposition de connaissances stratégiques sur les publics et les marchés, grâce à des activités de recherche et d'analyse menées dans toutes les régions. Il pilote également, à l'échelle nationale, les processus de gestion, de développement et d'assurance qualité des offres de la SSR, afin de garantir leur conformité avec la stratégie et la concession, sur l'ensemble des vecteurs de diffusion.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Portefeuille Offre, vous vous engagez dans les domaines suivants :\n\n• Direction et pilotage de projets interdisciplinaires de développement de formats et de leurs équipes, depuis l'attribution du mandat jusqu'à la validation du format et sa transmission pour une mise en œuvre opérationnelle, en passant par la phase d'idéation, de prototypage et des tests utilisateurs\n\n• Garantie de l'alignement stratégique des formats développés ou adaptés, en veillant à ce qu'ils contribuent aux objectifs stratégiques définis et à ce que les processus de développement appropriés soient engagés (assurance qualité)\n\n• Management transversal et coordination d'équipes réunissant des expertises professionnelles variées, sans nécessairement disposer d'une autorité hiérarchique directe\n\n• Rôle d'interlocuteur ou d'interlocutrice de référence pour certains genres, secteurs ou canaux définis\n\n• Coordination des interfaces et des processus d'intégration, y compris entre les différentes régions linguistiques, ainsi que collaboration avec les instances de sélection\n\n• Veille sur les tendances internationales des marchés et des formats, et contribution active à l'exploration de nouveaux domaines d'activité\n\n## Votre profil\n\n• Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels\n\n• Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)\n\n• Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs\n\n• Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes\n\n• Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes\n\n• Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum\n\n## Ce que nous vous offrons\n\n• Une grande liberté de création et d'expérimentation dans le développement de formats médias innovants et tournés vers l'avenir, destinés au public suisse\n\n• Un rôle clé à responsabilités dans la mise en œuvre opérationnelle du processus national de conception et de développement des offres\n\n• Un environnement de travail agile et interdisciplinaire, ancré dans les différentes régions linguistiques\n\n• La possibilité de contribuer activement à l'avenir de la SSR, dans un environnement dynamique\n\n• Une équipe ouverte et favorable à l'innovation, au sein du nouveau département « Audience & Portefeuille Offre », laissant une large place aux idées nouvelles\n\n• Un modèle de travail hybride, avec des possibilités flexibles de télétravail, ainsi que des conditions d'engagement avantageuses au sein de la SSR\n\nNous vous invitons à soumettre votre dossier de candidature (lettre de motivation et CV) en cliquant sur le bouton « Postuler maintenant ». Le délai de candidature est fixé 11 décembre.2026.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "it": "Le département Audience & Portefeuille Offre regroupe différentes fonctions essentielles pour une SSR moderne, orientée vers les publics et tournée vers l'avenir.\n\nCe département est responsable de l'élaboration et de la mise à disposition de connaissances stratégiques sur les publics et les marchés, grâce à des activités de recherche et d'analyse menées dans toutes les régions. Il pilote également, à l'échelle nationale, les processus de gestion, de développement et d'assurance qualité des offres de la SSR, afin de garantir leur conformité avec la stratégie et la concession, sur l'ensemble des vecteurs de diffusion.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Portefeuille Offre, vous vous engagez dans les domaines suivants :\n\n• Direction et pilotage de projets interdisciplinaires de développement de formats et de leurs équipes, depuis l'attribution du mandat jusqu'à la validation du format et sa transmission pour une mise en œuvre opérationnelle, en passant par la phase d'idéation, de prototypage et des tests utilisateurs\n\n• Garantie de l'alignement stratégique des formats développés ou adaptés, en veillant à ce qu'ils contribuent aux objectifs stratégiques définis et à ce que les processus de développement appropriés soient engagés (assurance qualité)\n\n• Management transversal et coordination d'équipes réunissant des expertises professionnelles variées, sans nécessairement disposer d'une autorité hiérarchique directe\n\n• Rôle d'interlocuteur ou d'interlocutrice de référence pour certains genres, secteurs ou canaux définis\n\n• Coordination des interfaces et des processus d'intégration, y compris entre les différentes régions linguistiques, ainsi que collaboration avec les instances de sélection\n\n• Veille sur les tendances internationales des marchés et des formats, et contribution active à l'exploration de nouveaux domaines d'activité\n\n## Votre profil\n\n• Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels\n\n• Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)\n\n• Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs\n\n• Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes\n\n• Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes\n\n• Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum\n\n## Ce que nous vous offrons\n\n• Une grande liberté de création et d'expérimentation dans le développement de formats médias innovants et tournés vers l'avenir, destinés au public suisse\n\n• Un rôle clé à responsabilités dans la mise en œuvre opérationnelle du processus national de conception et de développement des offres\n\n• Un environnement de travail agile et interdisciplinaire, ancré dans les différentes régions linguistiques\n\n• La possibilité de contribuer activement à l'avenir de la SSR, dans un environnement dynamique\n\n• Une équipe ouverte et favorable à l'innovation, au sein du nouveau département « Audience & Portefeuille Offre », laissant une large place aux idées nouvelles\n\n• Un modèle de travail hybride, avec des possibilités flexibles de télétravail, ainsi que des conditions d'engagement avantageuses au sein de la SSR\n\nNous vous invitons à soumettre votre dossier de candidature (lettre de motivation et CV) en cliquant sur le bouton « Postuler maintenant ». Le délai de candidature est fixé 11 décembre.2026.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "en": "Le département Audience & Portefeuille Offre regroupe différentes fonctions essentielles pour une SSR moderne, orientée vers les publics et tournée vers l'avenir.\n\nCe département est responsable de l'élaboration et de la mise à disposition de connaissances stratégiques sur les publics et les marchés, grâce à des activités de recherche et d'analyse menées dans toutes les régions. Il pilote également, à l'échelle nationale, les processus de gestion, de développement et d'assurance qualité des offres de la SSR, afin de garantir leur conformité avec la stratégie et la concession, sur l'ensemble des vecteurs de diffusion.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Portefeuille Offre, vous vous engagez dans les domaines suivants :\n\n• Direction et pilotage de projets interdisciplinaires de développement de formats et de leurs équipes, depuis l'attribution du mandat jusqu'à la validation du format et sa transmission pour une mise en œuvre opérationnelle, en passant par la phase d'idéation, de prototypage et des tests utilisateurs\n\n• Garantie de l'alignement stratégique des formats développés ou adaptés, en veillant à ce qu'ils contribuent aux objectifs stratégiques définis et à ce que les processus de développement appropriés soient engagés (assurance qualité)\n\n• Management transversal et coordination d'équipes réunissant des expertises professionnelles variées, sans nécessairement disposer d'une autorité hiérarchique directe\n\n• Rôle d'interlocuteur ou d'interlocutrice de référence pour certains genres, secteurs ou canaux définis\n\n• Coordination des interfaces et des processus d'intégration, y compris entre les différentes régions linguistiques, ainsi que collaboration avec les instances de sélection\n\n• Veille sur les tendances internationales des marchés et des formats, et contribution active à l'exploration de nouveaux domaines d'activité\n\n## Votre profil\n\n• Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels\n\n• Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)\n\n• Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs\n\n• Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes\n\n• Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes\n\n• Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum\n\n## Ce que nous vous offrons\n\n• Une grande liberté de création et d'expérimentation dans le développement de formats médias innovants et tournés vers l'avenir, destinés au public suisse\n\n• Un rôle clé à responsabilités dans la mise en œuvre opérationnelle du processus national de conception et de développement des offres\n\n• Un environnement de travail agile et interdisciplinaire, ancré dans les différentes régions linguistiques\n\n• La possibilité de contribuer activement à l'avenir de la SSR, dans un environnement dynamique\n\n• Une équipe ouverte et favorable à l'innovation, au sein du nouveau département « Audience & Portefeuille Offre », laissant une large place aux idées nouvelles\n\n• Un modèle de travail hybride, avec des possibilités flexibles de télétravail, ainsi que des conditions d'engagement avantageuses au sein de la SSR\n\nNous vous invitons à soumettre votre dossier de candidature (lettre de motivation et CV) en cliquant sur le bouton « Postuler maintenant ». Le délai de candidature est fixé 11 décembre.2026.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "de": "Le département Audience & Portefeuille Offre regroupe différentes fonctions essentielles pour une SSR moderne, orientée vers les publics et tournée vers l'avenir.\n\nCe département est responsable de l'élaboration et de la mise à disposition de connaissances stratégiques sur les publics et les marchés, grâce à des activités de recherche et d'analyse menées dans toutes les régions. Il pilote également, à l'échelle nationale, les processus de gestion, de développement et d'assurance qualité des offres de la SSR, afin de garantir leur conformité avec la stratégie et la concession, sur l'ensemble des vecteurs de diffusion.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Portefeuille Offre, vous vous engagez dans les domaines suivants :\n\n• Direction et pilotage de projets interdisciplinaires de développement de formats et de leurs équipes, depuis l'attribution du mandat jusqu'à la validation du format et sa transmission pour une mise en œuvre opérationnelle, en passant par la phase d'idéation, de prototypage et des tests utilisateurs\n\n• Garantie de l'alignement stratégique des formats développés ou adaptés, en veillant à ce qu'ils contribuent aux objectifs stratégiques définis et à ce que les processus de développement appropriés soient engagés (assurance qualité)\n\n• Management transversal et coordination d'équipes réunissant des expertises professionnelles variées, sans nécessairement disposer d'une autorité hiérarchique directe\n\n• Rôle d'interlocuteur ou d'interlocutrice de référence pour certains genres, secteurs ou canaux définis\n\n• Coordination des interfaces et des processus d'intégration, y compris entre les différentes régions linguistiques, ainsi que collaboration avec les instances de sélection\n\n• Veille sur les tendances internationales des marchés et des formats, et contribution active à l'exploration de nouveaux domaines d'activité\n\n## Votre profil\n\n• Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels\n\n• Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)\n\n• Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs\n\n• Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes\n\n• Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes\n\n• Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum\n\n## Ce que nous vous offrons\n\n• Une grande liberté de création et d'expérimentation dans le développement de formats médias innovants et tournés vers l'avenir, destinés au public suisse\n\n• Un rôle clé à responsabilités dans la mise en œuvre opérationnelle du processus national de conception et de développement des offres\n\n• Un environnement de travail agile et interdisciplinaire, ancré dans les différentes régions linguistiques\n\n• La possibilité de contribuer activement à l'avenir de la SSR, dans un environnement dynamique\n\n• Une équipe ouverte et favorable à l'innovation, au sein du nouveau département « Audience & Portefeuille Offre », laissant une large place aux idées nouvelles\n\n• Un modèle de travail hybride, avec des possibilités flexibles de télétravail, ainsi que des conditions d'engagement avantageuses au sein de la SSR\n\nNous vous invitons à soumettre votre dossier de candidature (lettre de motivation et CV) en cliquant sur le bouton « Postuler maintenant ». Le délai de candidature est fixé 11 décembre.2026.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse."
       },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.srgssr.ch/srg/offene-stellen/assistent-in-accessibility-services/fe7a7fe9-883b-4e35-94aa-1ea94c9194bb",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/responsable-developpement/3d7b036d-873f-46c3-b7be-b4f85ce9074a",
       "source": "SRG SSR Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:29:36.491Z",
-      "addressLocality": "Bern",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T22:28:31.519Z",
+      "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Giacomettistrasse 1",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1 - 4",
+      "category": "Produzione Media",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Media / Broadcasting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/responsable-developpement/3d7b036d-873f-46c3-b7be-b4f85ce9074a",
+      "requirements": [
+        "Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels",
+        "Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)",
+        "Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs",
+        "Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes",
+        "Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes",
+        "Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum"
+      ],
+      "requirementsByLocale": {
+        "fr": [
+          "Plusieurs années d'expérience confirmée dans le développement de formats, la conception de contenus médias ou la production, dans les domaines numériques, cross médias ou des médias traditionnels",
+          "Très bonnes compétences en facilitation et en animation, ainsi qu'une expérience démontrée dans la conception et la conduite d'ateliers et de sprints reposant sur des approches centrées sur les utilisateurs (par exemple : méthodes de design, prototypage, tests utilisateurs)",
+          "Solides connaissances en storytelling et des marchés audiovisuels, aussi bien pour les formats courts que pour les formats longs",
+          "Excellentes capacités de communication et de conseil, permettant de gérer et de faciliter avec assurance des interfaces et des collaborations complexes",
+          "Esprit systémique et stratégique, ainsi qu'une capacité à traduire des orientations stratégiques en mesures opérationnelles concrètes",
+          "Très bonne maîtrise du français (niveau C2) et connaissances de l'allemand de niveau B1 au minimum"
+        ]
+      },
+      "_srgMeta": {
+        "uuid": "3d7b036d-873f-46c3-b7be-b4f85ce9074a",
+        "org": "srg",
+        "orgLabel": "SRG SSR",
+        "pensumMin": 70,
+        "pensumMax": 90
+      },
+      "needsRetranslation": true,
+      "salaryMin": 77000,
+      "salaryMax": 136000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 136000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T22:28:31.519Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T22:28:31.519Z"
+    },
+    {
+      "id": "srg-ssr-8dfac3d5a85a",
+      "slug": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+      "slugByLocale": {
+        "fr": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+        "it": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+        "en": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+        "de": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich"
+      },
+      "company": "SRG SSR",
+      "companyKey": "srg-ssr",
+      "companyDomain": "srgssr.ch",
+      "title": "Chef·fe de projet Audience & Portefeuille des offres",
+      "titleByLocale": {
+        "fr": "Chef·fe de projet Audience & Portefeuille des offres",
+        "it": "Chef·fe de projet Audience & Portefeuille des offres",
+        "en": "Chef·fe de projet Audience & Portefeuille des offres",
+        "de": "Chef·fe de projet Audience & Portefeuille des offres"
+      },
+      "description": "Le domaine Audience & Développement de l'offre réunit différentes compétences essentielles pour permettre à la SSR de rester proche de ses publics, de répondre à leurs attentes et d'anticiper les évolutions du paysage médiatique.\n\nLe département est chargé d'analyser les publics et les marchés dans les différentes régions linguistiques afin de fournir des bases solides aux décisions stratégiques. Il coordonne également, à l'échelle nationale, le développement de l'offre, son pilotage et son suivi qualité, afin de garantir une offre SSR cohérente avec sa stratégie et son mandat de concession, sur l'ensemble de ses canaux.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Développement de l'offre, vous assumez notamment les responsabilités suivantes :\n\n• Vous pilotez et coordonnez de grands projets de contenus à l'échelle nationale, de leur conception jusqu'à leur intégration dans les activités courantes. Vous assurez le respect des échéances, des étapes clés et des livrables, tout en suivant l'avancement des projets et en anticipant les risques et les besoins en ressources\n\n• Vous travaillez en étroite collaboration avec les équipes régionales, les différents départements et les partenaires concernés afin d'ancrer durablement les projets et les priorités nationales dans l'offre de la SSR\n\n• Vous accompagnez les responsables de l'offre dans leur collaboration entre les régions linguistiques, notamment sur des projets et des thématiques d'envergure nationale\n\n• Vous veillez à la mise en œuvre des orientations stratégiques et à la qualité des résultats. Vous identifiez les possibilités d'amélioration et proposez ou mettez en place les mesures nécessaires pour atteindre les objectifs fixés et optimiser les processus\n\n## Votre profil\n\n• Vous avez une expérience confirmée dans la gestion de projets\n\n• Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques\n\n• Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction\n\n• Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions\n\n• Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres\n\n• Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum\n\n## Ce que nous vous offrons\n\n• Une activité porteuse de sens et à forte portée sociétale, qui vous permettra de contribuer activement à l'avenir du service public audiovisuel en Suisse\n\n• Une fonction stratégique et transversale, au cœur des échanges et des décisions qui façonnent l'évolution éditoriale et stratégique des offres de la SSR\n\n• Un environnement de travail interdisciplinaire et plurilingue, avec des échanges étroits avec les responsables et les cadres spécialisé·es des différentes régions de Suisse\n\n• Un cadre stimulant au sein du département « Audience & Développement de l'offre », récemment réorganisé, qui vous laisse une grande autonomie et de la place pour proposer et concrétiser de nouvelles idées\n\n• Un modèle de travail hybride, offrant des possibilités flexibles de télétravail, ainsi que des conditions d'engagement modernes et attractives au sein de la SSR\n\nVeuillez soumettre votre dossier de candidature (lettre de motivation et CV) via le bouton « Postuler maintenant ». Délai de candidature : 7 décembre 2026\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+      "descriptionByLocale": {
+        "fr": "Le domaine Audience & Développement de l'offre réunit différentes compétences essentielles pour permettre à la SSR de rester proche de ses publics, de répondre à leurs attentes et d'anticiper les évolutions du paysage médiatique.\n\nLe département est chargé d'analyser les publics et les marchés dans les différentes régions linguistiques afin de fournir des bases solides aux décisions stratégiques. Il coordonne également, à l'échelle nationale, le développement de l'offre, son pilotage et son suivi qualité, afin de garantir une offre SSR cohérente avec sa stratégie et son mandat de concession, sur l'ensemble de ses canaux.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Développement de l'offre, vous assumez notamment les responsabilités suivantes :\n\n• Vous pilotez et coordonnez de grands projets de contenus à l'échelle nationale, de leur conception jusqu'à leur intégration dans les activités courantes. Vous assurez le respect des échéances, des étapes clés et des livrables, tout en suivant l'avancement des projets et en anticipant les risques et les besoins en ressources\n\n• Vous travaillez en étroite collaboration avec les équipes régionales, les différents départements et les partenaires concernés afin d'ancrer durablement les projets et les priorités nationales dans l'offre de la SSR\n\n• Vous accompagnez les responsables de l'offre dans leur collaboration entre les régions linguistiques, notamment sur des projets et des thématiques d'envergure nationale\n\n• Vous veillez à la mise en œuvre des orientations stratégiques et à la qualité des résultats. Vous identifiez les possibilités d'amélioration et proposez ou mettez en place les mesures nécessaires pour atteindre les objectifs fixés et optimiser les processus\n\n## Votre profil\n\n• Vous avez une expérience confirmée dans la gestion de projets\n\n• Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques\n\n• Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction\n\n• Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions\n\n• Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres\n\n• Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum\n\n## Ce que nous vous offrons\n\n• Une activité porteuse de sens et à forte portée sociétale, qui vous permettra de contribuer activement à l'avenir du service public audiovisuel en Suisse\n\n• Une fonction stratégique et transversale, au cœur des échanges et des décisions qui façonnent l'évolution éditoriale et stratégique des offres de la SSR\n\n• Un environnement de travail interdisciplinaire et plurilingue, avec des échanges étroits avec les responsables et les cadres spécialisé·es des différentes régions de Suisse\n\n• Un cadre stimulant au sein du département « Audience & Développement de l'offre », récemment réorganisé, qui vous laisse une grande autonomie et de la place pour proposer et concrétiser de nouvelles idées\n\n• Un modèle de travail hybride, offrant des possibilités flexibles de télétravail, ainsi que des conditions d'engagement modernes et attractives au sein de la SSR\n\nVeuillez soumettre votre dossier de candidature (lettre de motivation et CV) via le bouton « Postuler maintenant ». Délai de candidature : 7 décembre 2026\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "it": "Le domaine Audience & Développement de l'offre réunit différentes compétences essentielles pour permettre à la SSR de rester proche de ses publics, de répondre à leurs attentes et d'anticiper les évolutions du paysage médiatique.\n\nLe département est chargé d'analyser les publics et les marchés dans les différentes régions linguistiques afin de fournir des bases solides aux décisions stratégiques. Il coordonne également, à l'échelle nationale, le développement de l'offre, son pilotage et son suivi qualité, afin de garantir une offre SSR cohérente avec sa stratégie et son mandat de concession, sur l'ensemble de ses canaux.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Développement de l'offre, vous assumez notamment les responsabilités suivantes :\n\n• Vous pilotez et coordonnez de grands projets de contenus à l'échelle nationale, de leur conception jusqu'à leur intégration dans les activités courantes. Vous assurez le respect des échéances, des étapes clés et des livrables, tout en suivant l'avancement des projets et en anticipant les risques et les besoins en ressources\n\n• Vous travaillez en étroite collaboration avec les équipes régionales, les différents départements et les partenaires concernés afin d'ancrer durablement les projets et les priorités nationales dans l'offre de la SSR\n\n• Vous accompagnez les responsables de l'offre dans leur collaboration entre les régions linguistiques, notamment sur des projets et des thématiques d'envergure nationale\n\n• Vous veillez à la mise en œuvre des orientations stratégiques et à la qualité des résultats. Vous identifiez les possibilités d'amélioration et proposez ou mettez en place les mesures nécessaires pour atteindre les objectifs fixés et optimiser les processus\n\n## Votre profil\n\n• Vous avez une expérience confirmée dans la gestion de projets\n\n• Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques\n\n• Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction\n\n• Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions\n\n• Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres\n\n• Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum\n\n## Ce que nous vous offrons\n\n• Une activité porteuse de sens et à forte portée sociétale, qui vous permettra de contribuer activement à l'avenir du service public audiovisuel en Suisse\n\n• Une fonction stratégique et transversale, au cœur des échanges et des décisions qui façonnent l'évolution éditoriale et stratégique des offres de la SSR\n\n• Un environnement de travail interdisciplinaire et plurilingue, avec des échanges étroits avec les responsables et les cadres spécialisé·es des différentes régions de Suisse\n\n• Un cadre stimulant au sein du département « Audience & Développement de l'offre », récemment réorganisé, qui vous laisse une grande autonomie et de la place pour proposer et concrétiser de nouvelles idées\n\n• Un modèle de travail hybride, offrant des possibilités flexibles de télétravail, ainsi que des conditions d'engagement modernes et attractives au sein de la SSR\n\nVeuillez soumettre votre dossier de candidature (lettre de motivation et CV) via le bouton « Postuler maintenant ». Délai de candidature : 7 décembre 2026\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "en": "Le domaine Audience & Développement de l'offre réunit différentes compétences essentielles pour permettre à la SSR de rester proche de ses publics, de répondre à leurs attentes et d'anticiper les évolutions du paysage médiatique.\n\nLe département est chargé d'analyser les publics et les marchés dans les différentes régions linguistiques afin de fournir des bases solides aux décisions stratégiques. Il coordonne également, à l'échelle nationale, le développement de l'offre, son pilotage et son suivi qualité, afin de garantir une offre SSR cohérente avec sa stratégie et son mandat de concession, sur l'ensemble de ses canaux.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Développement de l'offre, vous assumez notamment les responsabilités suivantes :\n\n• Vous pilotez et coordonnez de grands projets de contenus à l'échelle nationale, de leur conception jusqu'à leur intégration dans les activités courantes. Vous assurez le respect des échéances, des étapes clés et des livrables, tout en suivant l'avancement des projets et en anticipant les risques et les besoins en ressources\n\n• Vous travaillez en étroite collaboration avec les équipes régionales, les différents départements et les partenaires concernés afin d'ancrer durablement les projets et les priorités nationales dans l'offre de la SSR\n\n• Vous accompagnez les responsables de l'offre dans leur collaboration entre les régions linguistiques, notamment sur des projets et des thématiques d'envergure nationale\n\n• Vous veillez à la mise en œuvre des orientations stratégiques et à la qualité des résultats. Vous identifiez les possibilités d'amélioration et proposez ou mettez en place les mesures nécessaires pour atteindre les objectifs fixés et optimiser les processus\n\n## Votre profil\n\n• Vous avez une expérience confirmée dans la gestion de projets\n\n• Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques\n\n• Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction\n\n• Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions\n\n• Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres\n\n• Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum\n\n## Ce que nous vous offrons\n\n• Une activité porteuse de sens et à forte portée sociétale, qui vous permettra de contribuer activement à l'avenir du service public audiovisuel en Suisse\n\n• Une fonction stratégique et transversale, au cœur des échanges et des décisions qui façonnent l'évolution éditoriale et stratégique des offres de la SSR\n\n• Un environnement de travail interdisciplinaire et plurilingue, avec des échanges étroits avec les responsables et les cadres spécialisé·es des différentes régions de Suisse\n\n• Un cadre stimulant au sein du département « Audience & Développement de l'offre », récemment réorganisé, qui vous laisse une grande autonomie et de la place pour proposer et concrétiser de nouvelles idées\n\n• Un modèle de travail hybride, offrant des possibilités flexibles de télétravail, ainsi que des conditions d'engagement modernes et attractives au sein de la SSR\n\nVeuillez soumettre votre dossier de candidature (lettre de motivation et CV) via le bouton « Postuler maintenant ». Délai de candidature : 7 décembre 2026\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "de": "Le domaine Audience & Développement de l'offre réunit différentes compétences essentielles pour permettre à la SSR de rester proche de ses publics, de répondre à leurs attentes et d'anticiper les évolutions du paysage médiatique.\n\nLe département est chargé d'analyser les publics et les marchés dans les différentes régions linguistiques afin de fournir des bases solides aux décisions stratégiques. Il coordonne également, à l'échelle nationale, le développement de l'offre, son pilotage et son suivi qualité, afin de garantir une offre SSR cohérente avec sa stratégie et son mandat de concession, sur l'ensemble de ses canaux.\n\n## Votre mission\n\nAu sein de l'équipe Audience & Développement de l'offre, vous assumez notamment les responsabilités suivantes :\n\n• Vous pilotez et coordonnez de grands projets de contenus à l'échelle nationale, de leur conception jusqu'à leur intégration dans les activités courantes. Vous assurez le respect des échéances, des étapes clés et des livrables, tout en suivant l'avancement des projets et en anticipant les risques et les besoins en ressources\n\n• Vous travaillez en étroite collaboration avec les équipes régionales, les différents départements et les partenaires concernés afin d'ancrer durablement les projets et les priorités nationales dans l'offre de la SSR\n\n• Vous accompagnez les responsables de l'offre dans leur collaboration entre les régions linguistiques, notamment sur des projets et des thématiques d'envergure nationale\n\n• Vous veillez à la mise en œuvre des orientations stratégiques et à la qualité des résultats. Vous identifiez les possibilités d'amélioration et proposez ou mettez en place les mesures nécessaires pour atteindre les objectifs fixés et optimiser les processus\n\n## Votre profil\n\n• Vous avez une expérience confirmée dans la gestion de projets\n\n• Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques\n\n• Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction\n\n• Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions\n\n• Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres\n\n• Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum\n\n## Ce que nous vous offrons\n\n• Une activité porteuse de sens et à forte portée sociétale, qui vous permettra de contribuer activement à l'avenir du service public audiovisuel en Suisse\n\n• Une fonction stratégique et transversale, au cœur des échanges et des décisions qui façonnent l'évolution éditoriale et stratégique des offres de la SSR\n\n• Un environnement de travail interdisciplinaire et plurilingue, avec des échanges étroits avec les responsables et les cadres spécialisé·es des différentes régions de Suisse\n\n• Un cadre stimulant au sein du département « Audience & Développement de l'offre », récemment réorganisé, qui vous laisse une grande autonomie et de la place pour proposer et concrétiser de nouvelles idées\n\n• Un modèle de travail hybride, offrant des possibilités flexibles de télétravail, ainsi que des conditions d'engagement modernes et attractives au sein de la SSR\n\nVeuillez soumettre votre dossier de candidature (lettre de motivation et CV) via le bouton « Postuler maintenant ». Délai de candidature : 7 décembre 2026\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/cheffe-de-projet-audience-portefeuille-des-offres/a301c90d-0bee-42d0-a3e3-b7e99e684116",
+      "source": "SRG SSR Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T22:28:31.009Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1 - 4",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Media / Broadcasting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/cheffe-de-projet-audience-portefeuille-des-offres/a301c90d-0bee-42d0-a3e3-b7e99e684116",
+      "requirements": [
+        "Vous avez une expérience confirmée dans la gestion de projets",
+        "Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques",
+        "Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction",
+        "Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions",
+        "Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres",
+        "Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum"
+      ],
+      "requirementsByLocale": {
+        "fr": [
+          "Vous avez une expérience confirmée dans la gestion de projets",
+          "Vous avez une bonne vision d'ensemble, savez identifier les liens entre différents enjeux et travaillez de manière structurée. Vous êtes à l'aise dans des environnements impliquant plusieurs départements et régions linguistiques",
+          "Vous disposez d'excellentes capacités de communication et êtes une personnalité ouverte, entreprenante et capable de faire avancer les projets avec conviction",
+          "Vous appréciez le travail au-delà des frontières linguistiques et régionales et êtes motivé·e par la collaboration interdisciplinaire. Vous savez échanger avec des spécialistes de différents domaines, comprendre leurs perspectives et faire émerger ensemble les meilleures solutions",
+          "Vous connaissez très bien le paysage médiatique suisse et êtes capable de faire converger les besoins et les attentes des différentes régions linguistiques (SRF, RTS, RSI, RTR) ainsi que des différents genres",
+          "Vous maîtrisez parfaitement le français (niveau C2) et disposez de très bonnes connaissances de l'allemand (niveau B2 minimum), ou inversement : allemand niveau C2 et français niveau B2 minimum"
+        ]
+      },
+      "_srgMeta": {
+        "uuid": "a301c90d-0bee-42d0-a3e3-b7e99e684116",
+        "org": "srg",
+        "orgLabel": "SRG SSR",
+        "pensumMin": 80,
+        "pensumMax": 100
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T22:28:31.009Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T22:28:31.009Z"
+    },
+    {
+      "id": "srg-ssr-4b0973fb476f",
+      "slug": "responsabile-di-progetto-audience-angebotsportfolio-srg-ssr-zurich",
+      "slugByLocale": {
+        "de": "projektleiter-in-audience-amp-angebotsportfolio-srg-ssr-zurich",
+        "it": "responsabile-di-progetto-audience-angebotsportfolio-srg-ssr-zurich",
+        "en": "projektleiter-in-audience-amp-angebotsportfolio-srg-ssr-zurich",
+        "fr": "projektleiter-in-audience-amp-angebotsportfolio-srg-ssr-zurich"
+      },
+      "company": "SRG SSR",
+      "companyKey": "srg-ssr",
+      "companyDomain": "srgssr.ch",
+      "title": "Projektleiter:in Audience & Angebotsportfolio",
+      "titleByLocale": {
+        "de": "Projektleiter:in Audience & Angebotsportfolio",
+        "it": "Responsabile di progetto Audience & Angebotsportfolio",
+        "en": "Project Manager Audience & Angebotsportfolio",
+        "fr": "Chef de projet Audience & Angebotsportfolio"
+      },
+      "description": "Der Bereich Audience & Angebotsportfolio bündelt unterschiedliche Funktionen, die für eine moderne, publikumsorientierte und zukunftsfähige SRG von zentraler Bedeutung sind. Die Abteilung verantwortet die Erarbeitung und Aufbereitung strategischer Publikums- und Marktkenntnisse über Forschung und Analyse in allen Regionen sowie die national geführten Steuerungs-, Entwicklungs- und Qualitätssicherungsprozesse für ein strategie- und konzessionskonformes SRG-Angebot auf allen Vektoren.\n\n## Das ist Ihr Beitrag\n\nIm Team Audience & Angebotsportfolio engagieren Sie sich für folgende Themen:\n\n• Sie verantworten die überregionale Leitung, Planung und Koordination von grossen Inhaltsprojekten bis zur erfolgreichen Überführung in den Regelbetrieb. Dabei stellen Sie sicher, dass Zeitpläne, Meilensteine und Lieferobjekte eingehalten werden, und betreiben ein kontinuierliches Projekt-Monitoring inklusive Risiko- und Ressourcenmanagement\n\n• Sie arbeiten eng mit regionalen Teams, Fachbereichen und Schnittstellenpartnern zusammen, um die nachhaltige Implementierung von überregionalen Schwerpunkten und Projekten im Angebot der SRG sicherzustellen\n\n• Sie unterstützen die Angebotsverantwortlichen in der Zusammenarbeit über die Sprachregionen hinweg bei grossen Schwerpunktthemen von nationaler Bedeutung.\n\n• Sie stellen die qualitativ hochwertige und nachhaltige Implementierung strategischer Vorgaben sicher, identifizieren Optimierungspotenziale und leiten bei Bedarf geeignete Massnahmen zur Zielerreichung und Prozessverbesserung ein\n\n## Damit begeistern Sie uns\n\n• Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung\n\n• Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen\n\n• Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit\n\n• Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.\n\n• Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen\n\n• Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2\n\n## Damit begeistern wir Sie\n\n• Auf eine Arbeitstätigkeit mit hoher gesellschaftlicher Relevanz, in dem Sie die Zukunft des medialen public-service in der Schweiz mitgestalten\n\n• Verantwortungsvolle Drehscheibenfunktion mit direktem Einblick auf die zukünftige inhaltliche und strategische Ausrichtung der SRG-Angebote\n\n• Interdisziplinäres und sprachregional übergreifendes Umfeld durch die enge Zusammenarbeit mit Verantwortlichen und Fachführungskräften der gesamten Schweiz\n\n• Ein motivierendes Arbeitsumfeld in der neu ausgerichteten Abteilung «Audience & Angebotsportfolio» mit viel Freiraum für Innovation\n\n• Hybrides Arbeitsmodell mit flexiblen Homeoffice-Möglichkeiten und attraktiven, zeitgemässen Anstellungsbedingungen der SRG\n\nBitte reichen Sie Ihre Bewerbungsunterlagen (Motivationsschreiben und CV) über den Button „Jetzt bewerben“ ein. Die Bewerbungsfrist endet am 7. Dezember 2026.\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+      "descriptionByLocale": {
+        "de": "Der Bereich Audience & Angebotsportfolio bündelt unterschiedliche Funktionen, die für eine moderne, publikumsorientierte und zukunftsfähige SRG von zentraler Bedeutung sind. Die Abteilung verantwortet die Erarbeitung und Aufbereitung strategischer Publikums- und Marktkenntnisse über Forschung und Analyse in allen Regionen sowie die national geführten Steuerungs-, Entwicklungs- und Qualitätssicherungsprozesse für ein strategie- und konzessionskonformes SRG-Angebot auf allen Vektoren.\n\n## Das ist Ihr Beitrag\n\nIm Team Audience & Angebotsportfolio engagieren Sie sich für folgende Themen:\n\n• Sie verantworten die überregionale Leitung, Planung und Koordination von grossen Inhaltsprojekten bis zur erfolgreichen Überführung in den Regelbetrieb. Dabei stellen Sie sicher, dass Zeitpläne, Meilensteine und Lieferobjekte eingehalten werden, und betreiben ein kontinuierliches Projekt-Monitoring inklusive Risiko- und Ressourcenmanagement\n\n• Sie arbeiten eng mit regionalen Teams, Fachbereichen und Schnittstellenpartnern zusammen, um die nachhaltige Implementierung von überregionalen Schwerpunkten und Projekten im Angebot der SRG sicherzustellen\n\n• Sie unterstützen die Angebotsverantwortlichen in der Zusammenarbeit über die Sprachregionen hinweg bei grossen Schwerpunktthemen von nationaler Bedeutung.\n\n• Sie stellen die qualitativ hochwertige und nachhaltige Implementierung strategischer Vorgaben sicher, identifizieren Optimierungspotenziale und leiten bei Bedarf geeignete Massnahmen zur Zielerreichung und Prozessverbesserung ein\n\n## Damit begeistern Sie uns\n\n• Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung\n\n• Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen\n\n• Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit\n\n• Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.\n\n• Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen\n\n• Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2\n\n## Damit begeistern wir Sie\n\n• Auf eine Arbeitstätigkeit mit hoher gesellschaftlicher Relevanz, in dem Sie die Zukunft des medialen public-service in der Schweiz mitgestalten\n\n• Verantwortungsvolle Drehscheibenfunktion mit direktem Einblick auf die zukünftige inhaltliche und strategische Ausrichtung der SRG-Angebote\n\n• Interdisziplinäres und sprachregional übergreifendes Umfeld durch die enge Zusammenarbeit mit Verantwortlichen und Fachführungskräften der gesamten Schweiz\n\n• Ein motivierendes Arbeitsumfeld in der neu ausgerichteten Abteilung «Audience & Angebotsportfolio» mit viel Freiraum für Innovation\n\n• Hybrides Arbeitsmodell mit flexiblen Homeoffice-Möglichkeiten und attraktiven, zeitgemässen Anstellungsbedingungen der SRG\n\nBitte reichen Sie Ihre Bewerbungsunterlagen (Motivationsschreiben und CV) über den Button „Jetzt bewerben“ ein. Die Bewerbungsfrist endet am 7. Dezember 2026.\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "it": "Der Bereich Audience & Angebotsportfolio bündelt unterschiedliche Funktionen, die für eine moderne, publikumsorientierte und zukunftsfähige SRG von zentraler Bedeutung sind. Die Abteilung verantwortet die Erarbeitung und Aufbereitung strategischer Publikums- und Marktkenntnisse über Forschung und Analyse in allen Regionen sowie die national geführten Steuerungs-, Entwicklungs- und Qualitätssicherungsprozesse für ein strategie- und konzessionskonformes SRG-Angebot auf allen Vektoren.\n\n## Das ist Ihr Beitrag\n\nIm Team Audience & Angebotsportfolio engagieren Sie sich für folgende Themen:\n\n• Sie verantworten die überregionale Leitung, Planung und Koordination von grossen Inhaltsprojekten bis zur erfolgreichen Überführung in den Regelbetrieb. Dabei stellen Sie sicher, dass Zeitpläne, Meilensteine und Lieferobjekte eingehalten werden, und betreiben ein kontinuierliches Projekt-Monitoring inklusive Risiko- und Ressourcenmanagement\n\n• Sie arbeiten eng mit regionalen Teams, Fachbereichen und Schnittstellenpartnern zusammen, um die nachhaltige Implementierung von überregionalen Schwerpunkten und Projekten im Angebot der SRG sicherzustellen\n\n• Sie unterstützen die Angebotsverantwortlichen in der Zusammenarbeit über die Sprachregionen hinweg bei grossen Schwerpunktthemen von nationaler Bedeutung.\n\n• Sie stellen die qualitativ hochwertige und nachhaltige Implementierung strategischer Vorgaben sicher, identifizieren Optimierungspotenziale und leiten bei Bedarf geeignete Massnahmen zur Zielerreichung und Prozessverbesserung ein\n\n## Damit begeistern Sie uns\n\n• Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung\n\n• Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen\n\n• Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit\n\n• Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.\n\n• Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen\n\n• Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2\n\n## Damit begeistern wir Sie\n\n• Auf eine Arbeitstätigkeit mit hoher gesellschaftlicher Relevanz, in dem Sie die Zukunft des medialen public-service in der Schweiz mitgestalten\n\n• Verantwortungsvolle Drehscheibenfunktion mit direktem Einblick auf die zukünftige inhaltliche und strategische Ausrichtung der SRG-Angebote\n\n• Interdisziplinäres und sprachregional übergreifendes Umfeld durch die enge Zusammenarbeit mit Verantwortlichen und Fachführungskräften der gesamten Schweiz\n\n• Ein motivierendes Arbeitsumfeld in der neu ausgerichteten Abteilung «Audience & Angebotsportfolio» mit viel Freiraum für Innovation\n\n• Hybrides Arbeitsmodell mit flexiblen Homeoffice-Möglichkeiten und attraktiven, zeitgemässen Anstellungsbedingungen der SRG\n\nBitte reichen Sie Ihre Bewerbungsunterlagen (Motivationsschreiben und CV) über den Button „Jetzt bewerben“ ein. Die Bewerbungsfrist endet am 7. Dezember 2026.\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "en": "Der Bereich Audience & Angebotsportfolio bündelt unterschiedliche Funktionen, die für eine moderne, publikumsorientierte und zukunftsfähige SRG von zentraler Bedeutung sind. Die Abteilung verantwortet die Erarbeitung und Aufbereitung strategischer Publikums- und Marktkenntnisse über Forschung und Analyse in allen Regionen sowie die national geführten Steuerungs-, Entwicklungs- und Qualitätssicherungsprozesse für ein strategie- und konzessionskonformes SRG-Angebot auf allen Vektoren.\n\n## Das ist Ihr Beitrag\n\nIm Team Audience & Angebotsportfolio engagieren Sie sich für folgende Themen:\n\n• Sie verantworten die überregionale Leitung, Planung und Koordination von grossen Inhaltsprojekten bis zur erfolgreichen Überführung in den Regelbetrieb. Dabei stellen Sie sicher, dass Zeitpläne, Meilensteine und Lieferobjekte eingehalten werden, und betreiben ein kontinuierliches Projekt-Monitoring inklusive Risiko- und Ressourcenmanagement\n\n• Sie arbeiten eng mit regionalen Teams, Fachbereichen und Schnittstellenpartnern zusammen, um die nachhaltige Implementierung von überregionalen Schwerpunkten und Projekten im Angebot der SRG sicherzustellen\n\n• Sie unterstützen die Angebotsverantwortlichen in der Zusammenarbeit über die Sprachregionen hinweg bei grossen Schwerpunktthemen von nationaler Bedeutung.\n\n• Sie stellen die qualitativ hochwertige und nachhaltige Implementierung strategischer Vorgaben sicher, identifizieren Optimierungspotenziale und leiten bei Bedarf geeignete Massnahmen zur Zielerreichung und Prozessverbesserung ein\n\n## Damit begeistern Sie uns\n\n• Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung\n\n• Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen\n\n• Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit\n\n• Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.\n\n• Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen\n\n• Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2\n\n## Damit begeistern wir Sie\n\n• Auf eine Arbeitstätigkeit mit hoher gesellschaftlicher Relevanz, in dem Sie die Zukunft des medialen public-service in der Schweiz mitgestalten\n\n• Verantwortungsvolle Drehscheibenfunktion mit direktem Einblick auf die zukünftige inhaltliche und strategische Ausrichtung der SRG-Angebote\n\n• Interdisziplinäres und sprachregional übergreifendes Umfeld durch die enge Zusammenarbeit mit Verantwortlichen und Fachführungskräften der gesamten Schweiz\n\n• Ein motivierendes Arbeitsumfeld in der neu ausgerichteten Abteilung «Audience & Angebotsportfolio» mit viel Freiraum für Innovation\n\n• Hybrides Arbeitsmodell mit flexiblen Homeoffice-Möglichkeiten und attraktiven, zeitgemässen Anstellungsbedingungen der SRG\n\nBitte reichen Sie Ihre Bewerbungsunterlagen (Motivationsschreiben und CV) über den Button „Jetzt bewerben“ ein. Die Bewerbungsfrist endet am 7. Dezember 2026.\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "fr": "Der Bereich Audience & Angebotsportfolio bündelt unterschiedliche Funktionen, die für eine moderne, publikumsorientierte und zukunftsfähige SRG von zentraler Bedeutung sind. Die Abteilung verantwortet die Erarbeitung und Aufbereitung strategischer Publikums- und Marktkenntnisse über Forschung und Analyse in allen Regionen sowie die national geführten Steuerungs-, Entwicklungs- und Qualitätssicherungsprozesse für ein strategie- und konzessionskonformes SRG-Angebot auf allen Vektoren.\n\n## Das ist Ihr Beitrag\n\nIm Team Audience & Angebotsportfolio engagieren Sie sich für folgende Themen:\n\n• Sie verantworten die überregionale Leitung, Planung und Koordination von grossen Inhaltsprojekten bis zur erfolgreichen Überführung in den Regelbetrieb. Dabei stellen Sie sicher, dass Zeitpläne, Meilensteine und Lieferobjekte eingehalten werden, und betreiben ein kontinuierliches Projekt-Monitoring inklusive Risiko- und Ressourcenmanagement\n\n• Sie arbeiten eng mit regionalen Teams, Fachbereichen und Schnittstellenpartnern zusammen, um die nachhaltige Implementierung von überregionalen Schwerpunkten und Projekten im Angebot der SRG sicherzustellen\n\n• Sie unterstützen die Angebotsverantwortlichen in der Zusammenarbeit über die Sprachregionen hinweg bei grossen Schwerpunktthemen von nationaler Bedeutung.\n\n• Sie stellen die qualitativ hochwertige und nachhaltige Implementierung strategischer Vorgaben sicher, identifizieren Optimierungspotenziale und leiten bei Bedarf geeignete Massnahmen zur Zielerreichung und Prozessverbesserung ein\n\n## Damit begeistern Sie uns\n\n• Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung\n\n• Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen\n\n• Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit\n\n• Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.\n\n• Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen\n\n• Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2\n\n## Damit begeistern wir Sie\n\n• Auf eine Arbeitstätigkeit mit hoher gesellschaftlicher Relevanz, in dem Sie die Zukunft des medialen public-service in der Schweiz mitgestalten\n\n• Verantwortungsvolle Drehscheibenfunktion mit direktem Einblick auf die zukünftige inhaltliche und strategische Ausrichtung der SRG-Angebote\n\n• Interdisziplinäres und sprachregional übergreifendes Umfeld durch die enge Zusammenarbeit mit Verantwortlichen und Fachführungskräften der gesamten Schweiz\n\n• Ein motivierendes Arbeitsumfeld in der neu ausgerichteten Abteilung «Audience & Angebotsportfolio» mit viel Freiraum für Innovation\n\n• Hybrides Arbeitsmodell mit flexiblen Homeoffice-Möglichkeiten und attraktiven, zeitgemässen Anstellungsbedingungen der SRG\n\nBitte reichen Sie Ihre Bewerbungsunterlagen (Motivationsschreiben und CV) über den Button „Jetzt bewerben“ ein. Die Bewerbungsfrist endet am 7. Dezember 2026.\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/projektleiter-in-audience-angebotsportfolio/9b30eee8-bf77-4db7-acea-7154013ba676",
+      "source": "SRG SSR Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T22:28:30.519Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1 - 4",
       "category": "Media / Giornalismo",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -4620,66 +4806,62 @@
       "sector": "Media / Broadcasting",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-20",
-      "postedDate": "2026-11-20",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/assistent-in-accessibility-services/fe7a7fe9-883b-4e35-94aa-1ea94c9194bb",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/projektleiter-in-audience-angebotsportfolio/9b30eee8-bf77-4db7-acea-7154013ba676",
       "requirements": [
-        "Erfahrung in einer Assistenz-, Koordinations- oder vergleichbaren Funktion",
-        "Ausgeprägtes Organisationstalent sowie eine selbstständige, strukturierte und vorausschauende Arbeitsweise",
-        "Dienstleistungsorientierte und proaktive Arbeitshaltung",
-        "Die Fähigkeit, Prioritäten zu setzen und auch bei mehreren parallelen Themen den Überblick zu behalten",
-        "Diskretion und ein zuverlässiger Umgang mit sensiblen und vertraulichen Informationen",
-        "Sehr gute Deutsch- und Französischkenntnisse sowie gute Englischkenntnisse"
+        "Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung",
+        "Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen",
+        "Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit",
+        "Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.",
+        "Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen",
+        "Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2"
       ],
       "requirementsByLocale": {
         "de": [
-          "Erfahrung in einer Assistenz-, Koordinations- oder vergleichbaren Funktion",
-          "Ausgeprägtes Organisationstalent sowie eine selbstständige, strukturierte und vorausschauende Arbeitsweise",
-          "Dienstleistungsorientierte und proaktive Arbeitshaltung",
-          "Die Fähigkeit, Prioritäten zu setzen und auch bei mehreren parallelen Themen den Überblick zu behalten",
-          "Diskretion und ein zuverlässiger Umgang mit sensiblen und vertraulichen Informationen",
-          "Sehr gute Deutsch- und Französischkenntnisse sowie gute Englischkenntnisse"
+          "Sie verfügen über Erfahrung in der Koordination und/oder in der Projektleitung",
+          "Sie denken vernetzt, gehen strukturiert vor und bewegen sich souverän in bereichs- und sprachübergreifenden Zusammenhängen",
+          "Sie haben eine hohe Kommunikationskompetenz und sind eine offene, initiative und durchsetzungsstarke Persönlichkeit",
+          "Sie arbeiten gerne über Sprach- und Regionalgrenzen hinweg und bringen eine hohe Motivation für die Zusammenarbeit in interdisziplinären Teams mit. Mit unterschiedlichen Spezialist:innen kommunizieren Sie auf Augenhöhe und suchen gemeinsam nach den besten Lösungen.",
+          "Tiefes Verständnis der Schweizer Medienlandschaft sowie die Kompetenz, die unterschiedlichen Anforderungen der Regionen (SRF, RTS, RSI, RTR) und Genres erfolgreich aufeinander abzustimmen und zusammenzuführen",
+          "Sie verfügen über Sprachkenntnisse in Deutsch auf Niveau C2 und in Französisch mindestens auf Niveau B2 – oder umgekehrt: Französisch auf Niveau C2 und Deutsch mindestens auf Niveau B2"
         ]
       },
       "_srgMeta": {
-        "uuid": "fe7a7fe9-883b-4e35-94aa-1ea94c9194bb",
+        "uuid": "9b30eee8-bf77-4db7-acea-7154013ba676",
         "org": "srg",
         "orgLabel": "SRG SSR",
-        "pensumMin": 50,
-        "pensumMax": 60
+        "pensumMin": 80,
+        "pensumMax": 100
       },
-      "previousSlugs": [
-        "assistent-in-accessibility-services-srg-ssr-bern"
-      ],
+      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-accessibility-services-srg-ssr-bern"
-        ],
-        "fr": [
-          "assistent-in-accessibility-services-srg-ssr-bern"
+          "projektleiter-in-audience-amp-angebotsportfolio-srg-ssr-zurich"
         ]
       },
-      "firstSeenAt": "2026-11-20T21:20:29.210Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "previousSlugs": [
+        "projektleiter-in-audience-amp-angebotsportfolio-srg-ssr-zurich"
+      ],
+      "salaryMin": 101500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 101500,
+          "maxValue": 154000,
           "unitText": "YEAR"
         }
       },
-      "addressRegion": "BE",
+      "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T11:29:36.491Z",
+      "validThrough": "2027-02-25T22:28:30.519Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T21:59:54.043Z"
+      "firstSeenAt": "2026-11-27T09:17:19.247Z"
     }
   ]
 }

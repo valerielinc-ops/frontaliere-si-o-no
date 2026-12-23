@@ -22,6 +22,7 @@ import {
  CREDIT_AGRICOLE_IT_REFERRAL_URL,
 } from '@/services/exchangePartners';
 import { resolveGoHref, partnerDisclosureKey, type AffiliateLinkAttribution } from '@/services/affiliateService';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // Lazy-load Recharts to avoid 386KB vendor-charts blocking main thread (TBT fix)
 const LazyExchangeChart = lazyRetry(() =>
@@ -256,7 +257,7 @@ const CurrencyExchange: React.FC = () => {
  <div className="flex items-center gap-3 sm:gap-4">
  <ArrowRightLeft size={28} className="sm:w-8 sm:h-8" />
  <div>
- <h1 className="text-xl sm:text-3xl font-extrabold font-display">{t('currency.title')}</h1>
+ <ToolTitle className="text-xl sm:text-3xl font-extrabold font-display">{t('currency.title')}</ToolTitle>
  <p className="text-on-accent/80 text-sm sm:text-base mt-1">{t('currency.subtitle')}</p>
  </div>
  </div>

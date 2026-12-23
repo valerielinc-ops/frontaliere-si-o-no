@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-23T13:15:29.775Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:54:01.124Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:07.989Z",
+      "crawledAt": "2026-12-23T21:53:55.178Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T13:15:07.989Z",
+      "validThrough": "2027-01-27T21:53:55.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:07.559Z",
+      "crawledAt": "2026-12-23T21:53:54.778Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T13:15:07.559Z",
+      "validThrough": "2027-01-27T21:53:54.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:07.122Z",
+      "crawledAt": "2026-12-23T21:53:54.370Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T13:15:07.122Z",
+      "validThrough": "2027-01-27T21:53:54.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:06.656Z",
+      "crawledAt": "2026-12-23T21:53:53.951Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T13:15:06.656Z",
+      "validThrough": "2027-01-27T21:53:53.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:06.237Z",
+      "crawledAt": "2026-12-23T21:53:53.553Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T13:15:06.237Z",
+      "validThrough": "2027-01-27T21:53:53.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:05.796Z",
+      "crawledAt": "2026-12-23T21:53:53.146Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -577,7 +577,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T13:15:05.796Z",
+      "validThrough": "2027-02-02T21:53:53.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -611,7 +611,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:05.379Z",
+      "crawledAt": "2026-12-23T21:53:52.734Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -662,7 +662,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T13:15:05.379Z",
+      "validThrough": "2027-02-02T21:53:52.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -697,7 +697,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:04.905Z",
+      "crawledAt": "2026-12-23T21:53:52.326Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -748,7 +748,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T13:15:04.905Z",
+      "validThrough": "2027-02-02T21:53:52.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -782,7 +782,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:04.500Z",
+      "crawledAt": "2026-12-23T21:53:51.900Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -830,7 +830,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T13:15:04.500Z",
+      "validThrough": "2027-02-02T21:53:51.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -865,7 +865,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:04.094Z",
+      "crawledAt": "2026-12-23T21:53:51.492Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -916,7 +916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T13:15:04.094Z",
+      "validThrough": "2027-02-03T21:53:51.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:03.676Z",
+      "crawledAt": "2026-12-23T21:53:50.972Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1001,7 +1001,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T13:15:03.676Z",
+      "validThrough": "2027-02-03T21:53:50.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1036,7 +1036,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:03.249Z",
+      "crawledAt": "2026-12-23T21:53:50.533Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1087,7 +1087,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T13:15:03.249Z",
+      "validThrough": "2027-02-08T21:53:50.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1121,7 +1121,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:02.833Z",
+      "crawledAt": "2026-12-23T21:53:50.091Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1180,7 +1180,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T13:15:02.833Z",
+      "validThrough": "2027-02-11T21:53:50.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1215,7 +1215,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:02.408Z",
+      "crawledAt": "2026-12-23T21:53:49.669Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1280,7 +1280,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T13:15:02.408Z",
+      "validThrough": "2027-02-11T21:53:49.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1315,7 +1315,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:01.985Z",
+      "crawledAt": "2026-12-23T21:53:49.251Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1363,7 +1363,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T13:15:01.985Z",
+      "validThrough": "2027-02-15T21:53:49.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1397,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:01.561Z",
+      "crawledAt": "2026-12-23T21:53:48.825Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1457,7 +1457,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T13:15:01.561Z",
+      "validThrough": "2027-02-21T21:53:48.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1492,7 +1492,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:01.111Z",
+      "crawledAt": "2026-12-23T21:53:48.355Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1543,7 +1543,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T13:15:01.111Z",
+      "validThrough": "2027-02-28T21:53:48.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1577,7 +1577,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:00.667Z",
+      "crawledAt": "2026-12-23T21:53:47.945Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1628,7 +1628,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T13:15:00.667Z",
+      "validThrough": "2027-02-28T21:53:47.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1663,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:15:00.228Z",
+      "crawledAt": "2026-12-23T21:53:47.545Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1714,7 +1714,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T13:15:00.228Z",
+      "validThrough": "2027-03-01T21:53:47.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1749,7 +1749,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:59.805Z",
+      "crawledAt": "2026-12-23T21:53:47.140Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1772,21 +1772,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-02T15:10:31.093Z",
-      "salaryMin": 49500,
-      "salaryMax": 91500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 91500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T13:14:59.805Z",
+      "validThrough": "2027-03-02T21:53:47.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:59.386Z",
+      "crawledAt": "2026-12-23T21:53:46.733Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1872,7 +1872,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T13:14:59.386Z",
+      "validThrough": "2027-03-03T21:53:46.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1906,7 +1906,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:58.968Z",
+      "crawledAt": "2026-12-23T21:53:46.336Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1959,7 +1959,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T13:14:58.968Z",
+      "validThrough": "2027-03-07T21:53:46.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1993,7 +1993,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:58.558Z",
+      "crawledAt": "2026-12-23T21:53:45.918Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2081,7 +2081,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T13:14:58.558Z",
+      "validThrough": "2027-03-09T21:53:45.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2116,7 +2116,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:58.154Z",
+      "crawledAt": "2026-12-23T21:53:45.471Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2164,7 +2164,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T13:14:58.154Z",
+      "validThrough": "2027-03-09T21:53:45.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2198,7 +2198,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:57.667Z",
+      "crawledAt": "2026-12-23T21:53:45.061Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2246,7 +2246,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T13:14:57.667Z",
+      "validThrough": "2027-03-11T21:53:45.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2280,7 +2280,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:57.158Z",
+      "crawledAt": "2026-12-23T21:53:44.618Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2362,7 +2362,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T13:14:57.158Z",
+      "validThrough": "2027-03-11T21:53:44.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2396,7 +2396,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:56.738Z",
+      "crawledAt": "2026-12-23T21:53:44.202Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2480,7 +2480,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T13:14:56.738Z",
+      "validThrough": "2027-03-11T21:53:44.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2514,7 +2514,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:56.264Z",
+      "crawledAt": "2026-12-23T21:53:43.787Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2598,7 +2598,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:14:56.264Z",
+      "validThrough": "2027-03-14T21:53:43.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2632,7 +2632,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:55.809Z",
+      "crawledAt": "2026-12-23T21:53:43.377Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2718,7 +2718,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:14:55.809Z",
+      "validThrough": "2027-03-15T21:53:43.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2752,7 +2752,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:55.376Z",
+      "crawledAt": "2026-12-23T21:53:42.949Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2803,7 +2803,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:14:55.376Z",
+      "validThrough": "2027-03-16T21:53:42.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2837,7 +2837,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:54.928Z",
+      "crawledAt": "2026-12-23T21:53:42.460Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2888,7 +2888,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:14:54.928Z",
+      "validThrough": "2027-03-16T21:53:42.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2923,7 +2923,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:54.513Z",
+      "crawledAt": "2026-12-23T21:53:42.021Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2974,7 +2974,93 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:14:54.513Z",
+      "validThrough": "2027-03-17T21:53:42.021Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-c0cd5d94b25a",
+      "slug": "testa-del-preparatore-farmacia-hopital-fribourgeois-hfr-fribourg-switzerland",
+      "slugByLocale": {
+        "it": "testa-del-preparatore-farmacia-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "head-of-the-pharmacy-preparer-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "leiter-des-apothekenherstellers-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "fr": "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Responsable des préparateur-trice-s en pharmacie",
+      "titleByLocale": {
+        "it": "Testa del preparatore farmacia",
+        "en": "Head of the pharmacy preparer",
+        "de": "Leiter des Apothekenherstellers",
+        "fr": "Responsable des préparateur-trice-s en pharmacie"
+      },
+      "description": "La pharmacie de l’HFR assure l’approvisionnement des différents sites du réseau. Elle gère un centre d’information sur les médicaments et offre des prestations de pharmacie clinique. Différentes préparations qui ne sont pas disponibles sur le marché (récepture et petite série) y sont également fabriquées.\n Afin de compléter son équipe, la direction médicale recherche pour le  secteur production de la pharmacie de l’HFR Fribourg – Hôpital cantonal un-e\n\n• Gestion et organisation de l’équipe des préparateurs/-trices\n\n• Fabrication aseptique des médicaments cytostatiques sous isolateur\n\n• Participation aux activités de fabrication aseptique  des médicaments non-cytostatiques et  des préparations non-stériles (récepture et défecture)\n\n• Gestion des stocks de médicaments et du matériel à l’aide du logiciel Opale\n\n• Planification de la mise à disposition des traitements avec les services de soins\n\n• Suivi microbiologique et entretien des zones de production à atmosphère contrôlée\n\n• CFC d’assistant/e en pharmacie ou droguiste avec idéalement un certificat GPHR d’ opératrice en production hospitalière ou équivalent\n\n• Expérience professionnelle dans le domaine de la production, idéalement en milieu hospitalier\n\n• Maîtrise de la langue française et idéalement avec de bonnes connaissances de la langue allemande\n\n• Bonne maîtrise des logiciels Microsoft Office (Word, Excel et Outlook) et idéalement connaissance du logiciel BD Cato™ et Opale\n\n• Bonnes connaissances en gestion d’équipe et management\n\n• Personnalité rigoureuse, bien organisée et autonome avec le sens des responsabilités",
+      "descriptionByLocale": {
+        "it": "La farmacia dell'HFR garantisce la fornitura dei vari siti della rete. Opera un centro di informazione sulla droga e offre servizi di farmacia clinica. Sono anche prodotte varie preparazioni che non sono disponibili sul mercato (recettore e piccole serie).\nAl fine di integrare il suo team, il reparto medico ricerca per il settore produttivo della farmacia dell'HFR Fribourg – ospedale cantonale un-e\n\n• Gestione e organizzazione del team di preparazione\n\n• Produzione asettica di medicinali citostatici in isolante\n\n• Partecipazione alla produzione asettica di farmaci non citostatici e preparati non sterili (recettore e difetti)\n\n• Gestione delle scorte di droga e delle attrezzature utilizzando il software Opale\n\n• Pianificare la fornitura di trattamenti con servizi di assistenza\n\n• Monitoraggio e manutenzione microbiologica delle aree di produzione atmosferica controllate\n\n• CFC in farmacia o farmaci con un certificato GPHR ideale nella produzione ospedaliera o equivalente\n\n• Esperienza professionale nella produzione, idealmente in ospedale\n\n• Masterizzazione della lingua francese e idealmente con buona conoscenza della lingua tedesca\n\n• Buona padronanza del software Microsoft Office (Word, Excel e Outlook) e la conoscenza ideale del software BD CatoTM e Opale\n\n• Buona conoscenza nella gestione e nella gestione del team\n\n• personalità rigorosa, ben organizzata e autonoma con un senso di responsabilità",
+        "en": "The pharmacy of the HFR ensures the supply of the various sites of the network. It operates a drug information centre and offers clinical pharmacy services. Various preparations that are not available on the market (receptor and small series) are also manufactured.\nIn order to complement its team, the medical department researches for the production sector of the pharmacy of the HFR Fribourg – Cantonal hospital un-e\n\n• Management and organization of the preparation team\n\n• Aseptic manufacture of cytostatic medicinal products in insulator\n\n• Participation in aseptic manufacturing of non-cytostatic drugs and non-sterile preparations (receptor and defecture)\n\n• Management of drug stocks and equipment using Opale software\n\n• Planning the provision of treatment with care services\n\n• Microbiological monitoring and maintenance of controlled atmosphere production areas\n\n• CFC in pharmacy or drugs with ideally a GPHR certificate in hospital production or equivalent\n\n• Professional experience in production, ideally in hospital\n\n• Mastery of the French language and ideally with good knowledge of the German language\n\n• Good mastery of Microsoft Office software (Word, Excel and Outlook) and ideally knowledge of BD CatoTM and Opale software\n\n• Good knowledge in team management and management\n\n• Rigorous, well organized and autonomous personality with a sense of responsibility",
+        "de": "Die Apotheke des HFR stellt die Versorgung der verschiedenen Standorte des Netzwerks sicher. Es betreibt ein Drogeninformationszentrum und bietet klinische Apothekendienstleistungen an. Verschiedene Präparate, die auf dem Markt nicht erhältlich sind (Rezeptor und Kleinserien) werden ebenfalls hergestellt.\nUm sein Team zu ergänzen, forscht die medizinische Abteilung für den Produktionsbereich der Apotheke der HFR Fribourg – Kantonales Krankenhaus un-e\n\n• Management und Organisation des Vorbereitungsteams\n\n• Aseptische Herstellung von zytostatischen Arzneimitteln in Isolatoren\n\n• Teilnahme an der aseptischen Herstellung von nicht zytostatischen Arzneimitteln und nicht sterilen Zubereitungen (Rezeptor und Defektur)\n\n• Verwaltung von Medikamentenbeständen und Ausrüstung mit Opale-Software\n\n• Planung der Bereitstellung von Behandlungen mit Pflegediensten\n\n• Mikrobiologische Überwachung und Wartung von Produktionsbereichen mit kontrollierter Atmosphäre\n\n• CFC in Apotheken oder Arzneimitteln mit idealerweise einem GPHR-Zertifikat in Krankenhausproduktion oder gleichwertigen Produkten\n\n• Berufserfahrung in der Produktion, idealerweise im Krankenhaus\n\n• Beherrschung der französischen Sprache und idealerweise mit guten Kenntnissen der deutschen Sprache\n\n• Gute Kenntnisse der Microsoft Office-Software (Word, Excel und Outlook) und idealerweise Kenntnisse der BD CatoTM- und Opale-Software\n\n• Gute Kenntnisse im Teammanagement und Management\n\n• Strenge, gut organisierte und autonome Persönlichkeit mit Verantwortungsbewusstsein",
+        "fr": "La pharmacie de l’HFR assure l’approvisionnement des différents sites du réseau. Elle gère un centre d’information sur les médicaments et offre des prestations de pharmacie clinique. Différentes préparations qui ne sont pas disponibles sur le marché (récepture et petite série) y sont également fabriquées.\n\nAfin de compléter son équipe, la direction médicale recherche pour le secteur production de la pharmacie de l’HFR Fribourg – Hôpital cantonal un-e\n\n• Gestion et organisation de l’équipe des préparateurs/-trices\n\n• Fabrication aseptique des médicaments cytostatiques sous isolateur\n\n• Participation aux activités de fabrication aseptique des médicaments non-cytostatiques et des préparations non-stériles (récepture et défecture)\n\n• Gestion des stocks de médicaments et du matériel à l’aide du logiciel Opale\n\n• Planification de la mise à disposition des traitements avec les services de soins\n\n• Suivi microbiologique et entretien des zones de production à atmosphère contrôlée\n\n• CFC d’assistant/e en pharmacie ou droguiste avec idéalement un certificat GPHR d’ opératrice en production hospitalière ou équivalent\n\n• Expérience professionnelle dans le domaine de la production, idéalement en milieu hospitalier\n\n• Maîtrise de la langue française et idéalement avec de bonnes connaissances de la langue allemande\n\n• Bonne maîtrise des logiciels Microsoft Office (Word, Excel et Outlook) et idéalement connaissance du logiciel BD Cato™ et Opale\n\n• Bonnes connaissances en gestion d’équipe et management\n\n• Personnalité rigoureuse, bien organisée et autonome avec le sens des responsabilités"
+      },
+      "needsRetranslation": false,
+      "location": "Fribourg, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T21:53:41.591Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "streetAddress": "Fribourg",
+      "postalCode": "1700",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T14:27:28+00:00",
+      "postedDate": "2026-12-21T14:27:28+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
+      "jobReqId": "1725",
+      "externalId": "1725",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "en": [
+          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
+        ]
+      },
+      "firstSeenAt": "2026-12-21T23:36:49.708Z",
+      "salaryMin": 115000,
+      "salaryMax": 160000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 115000,
+          "maxValue": 160000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T21:53:41.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3060,92 +3146,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-23T13:15:08.272Z"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-c0cd5d94b25a",
-      "slug": "testa-del-preparatore-farmacia-hopital-fribourgeois-hfr-fribourg-switzerland",
-      "slugByLocale": {
-        "it": "testa-del-preparatore-farmacia-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "head-of-the-pharmacy-preparer-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "de": "leiter-des-apothekenherstellers-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "fr": "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Responsable des préparateur-trice-s en pharmacie",
-      "titleByLocale": {
-        "it": "Testa del preparatore farmacia",
-        "en": "Head of the pharmacy preparer",
-        "de": "Leiter des Apothekenherstellers",
-        "fr": "Responsable des préparateur-trice-s en pharmacie"
-      },
-      "description": "La pharmacie de l’HFR assure l’approvisionnement des différents sites du réseau. Elle gère un centre d’information sur les médicaments et offre des prestations de pharmacie clinique. Différentes préparations qui ne sont pas disponibles sur le marché (récepture et petite série) y sont également fabriquées.\n Afin de compléter son équipe, la direction médicale recherche pour le  secteur production de la pharmacie de l’HFR Fribourg – Hôpital cantonal un-e\n\n• Gestion et organisation de l’équipe des préparateurs/-trices\n\n• Fabrication aseptique des médicaments cytostatiques sous isolateur\n\n• Participation aux activités de fabrication aseptique  des médicaments non-cytostatiques et  des préparations non-stériles (récepture et défecture)\n\n• Gestion des stocks de médicaments et du matériel à l’aide du logiciel Opale\n\n• Planification de la mise à disposition des traitements avec les services de soins\n\n• Suivi microbiologique et entretien des zones de production à atmosphère contrôlée\n\n• CFC d’assistant/e en pharmacie ou droguiste avec idéalement un certificat GPHR d’ opératrice en production hospitalière ou équivalent\n\n• Expérience professionnelle dans le domaine de la production, idéalement en milieu hospitalier\n\n• Maîtrise de la langue française et idéalement avec de bonnes connaissances de la langue allemande\n\n• Bonne maîtrise des logiciels Microsoft Office (Word, Excel et Outlook) et idéalement connaissance du logiciel BD Cato™ et Opale\n\n• Bonnes connaissances en gestion d’équipe et management\n\n• Personnalité rigoureuse, bien organisée et autonome avec le sens des responsabilités",
-      "descriptionByLocale": {
-        "it": "La farmacia dell'HFR garantisce la fornitura dei vari siti della rete. Opera un centro di informazione sulla droga e offre servizi di farmacia clinica. Sono anche prodotte varie preparazioni che non sono disponibili sul mercato (recettore e piccole serie).\nAl fine di integrare il suo team, il reparto medico ricerca per il settore produttivo della farmacia dell'HFR Fribourg – ospedale cantonale un-e\n\n• Gestione e organizzazione del team di preparazione\n\n• Produzione asettica di medicinali citostatici in isolante\n\n• Partecipazione alla produzione asettica di farmaci non citostatici e preparati non sterili (recettore e difetti)\n\n• Gestione delle scorte di droga e delle attrezzature utilizzando il software Opale\n\n• Pianificare la fornitura di trattamenti con servizi di assistenza\n\n• Monitoraggio e manutenzione microbiologica delle aree di produzione atmosferica controllate\n\n• CFC in farmacia o farmaci con un certificato GPHR ideale nella produzione ospedaliera o equivalente\n\n• Esperienza professionale nella produzione, idealmente in ospedale\n\n• Masterizzazione della lingua francese e idealmente con buona conoscenza della lingua tedesca\n\n• Buona padronanza del software Microsoft Office (Word, Excel e Outlook) e la conoscenza ideale del software BD CatoTM e Opale\n\n• Buona conoscenza nella gestione e nella gestione del team\n\n• personalità rigorosa, ben organizzata e autonoma con un senso di responsabilità",
-        "en": "The pharmacy of the HFR ensures the supply of the various sites of the network. It operates a drug information centre and offers clinical pharmacy services. Various preparations that are not available on the market (receptor and small series) are also manufactured.\nIn order to complement its team, the medical department researches for the production sector of the pharmacy of the HFR Fribourg – Cantonal hospital un-e\n\n• Management and organization of the preparation team\n\n• Aseptic manufacture of cytostatic medicinal products in insulator\n\n• Participation in aseptic manufacturing of non-cytostatic drugs and non-sterile preparations (receptor and defecture)\n\n• Management of drug stocks and equipment using Opale software\n\n• Planning the provision of treatment with care services\n\n• Microbiological monitoring and maintenance of controlled atmosphere production areas\n\n• CFC in pharmacy or drugs with ideally a GPHR certificate in hospital production or equivalent\n\n• Professional experience in production, ideally in hospital\n\n• Mastery of the French language and ideally with good knowledge of the German language\n\n• Good mastery of Microsoft Office software (Word, Excel and Outlook) and ideally knowledge of BD CatoTM and Opale software\n\n• Good knowledge in team management and management\n\n• Rigorous, well organized and autonomous personality with a sense of responsibility",
-        "de": "Die Apotheke des HFR stellt die Versorgung der verschiedenen Standorte des Netzwerks sicher. Es betreibt ein Drogeninformationszentrum und bietet klinische Apothekendienstleistungen an. Verschiedene Präparate, die auf dem Markt nicht erhältlich sind (Rezeptor und Kleinserien) werden ebenfalls hergestellt.\nUm sein Team zu ergänzen, forscht die medizinische Abteilung für den Produktionsbereich der Apotheke der HFR Fribourg – Kantonales Krankenhaus un-e\n\n• Management und Organisation des Vorbereitungsteams\n\n• Aseptische Herstellung von zytostatischen Arzneimitteln in Isolatoren\n\n• Teilnahme an der aseptischen Herstellung von nicht zytostatischen Arzneimitteln und nicht sterilen Zubereitungen (Rezeptor und Defektur)\n\n• Verwaltung von Medikamentenbeständen und Ausrüstung mit Opale-Software\n\n• Planung der Bereitstellung von Behandlungen mit Pflegediensten\n\n• Mikrobiologische Überwachung und Wartung von Produktionsbereichen mit kontrollierter Atmosphäre\n\n• CFC in Apotheken oder Arzneimitteln mit idealerweise einem GPHR-Zertifikat in Krankenhausproduktion oder gleichwertigen Produkten\n\n• Berufserfahrung in der Produktion, idealerweise im Krankenhaus\n\n• Beherrschung der französischen Sprache und idealerweise mit guten Kenntnissen der deutschen Sprache\n\n• Gute Kenntnisse der Microsoft Office-Software (Word, Excel und Outlook) und idealerweise Kenntnisse der BD CatoTM- und Opale-Software\n\n• Gute Kenntnisse im Teammanagement und Management\n\n• Strenge, gut organisierte und autonome Persönlichkeit mit Verantwortungsbewusstsein",
-        "fr": "La pharmacie de l’HFR assure l’approvisionnement des différents sites du réseau. Elle gère un centre d’information sur les médicaments et offre des prestations de pharmacie clinique. Différentes préparations qui ne sont pas disponibles sur le marché (récepture et petite série) y sont également fabriquées.\n\nAfin de compléter son équipe, la direction médicale recherche pour le secteur production de la pharmacie de l’HFR Fribourg – Hôpital cantonal un-e\n\n• Gestion et organisation de l’équipe des préparateurs/-trices\n\n• Fabrication aseptique des médicaments cytostatiques sous isolateur\n\n• Participation aux activités de fabrication aseptique des médicaments non-cytostatiques et des préparations non-stériles (récepture et défecture)\n\n• Gestion des stocks de médicaments et du matériel à l’aide du logiciel Opale\n\n• Planification de la mise à disposition des traitements avec les services de soins\n\n• Suivi microbiologique et entretien des zones de production à atmosphère contrôlée\n\n• CFC d’assistant/e en pharmacie ou droguiste avec idéalement un certificat GPHR d’ opératrice en production hospitalière ou équivalent\n\n• Expérience professionnelle dans le domaine de la production, idéalement en milieu hospitalier\n\n• Maîtrise de la langue française et idéalement avec de bonnes connaissances de la langue allemande\n\n• Bonne maîtrise des logiciels Microsoft Office (Word, Excel et Outlook) et idéalement connaissance du logiciel BD Cato™ et Opale\n\n• Bonnes connaissances en gestion d’équipe et management\n\n• Personnalité rigoureuse, bien organisée et autonome avec le sens des responsabilités"
-      },
-      "needsRetranslation": false,
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:14:54.055Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-21T14:27:28+00:00",
-      "postedDate": "2026-12-21T14:27:28+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
-      "jobReqId": "1725",
-      "externalId": "1725",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "en": [
-          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "de": [
-          "responsable-des-preparateur-trice-s-en-pharmacie-hfr-hopital-fribourgeois-fribourg"
-        ]
-      },
-      "firstSeenAt": "2026-12-21T23:36:49.708Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T13:14:54.055Z",
-      "validThroughSource": "last-observed-window"
     }
   ]
 }

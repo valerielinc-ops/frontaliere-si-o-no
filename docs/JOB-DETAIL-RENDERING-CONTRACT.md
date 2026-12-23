@@ -11,6 +11,11 @@ per allinearlo all'anteprima della SPA.
 | SPA idratata, autenticato oppure accesso email valido | Dettagli sbloccati | Nessun gate |
 | SPA idratata, crawler SEO riconosciuto | Testo completo e markup semantico, senza attendere Firebase Auth | Nessun gate |
 
+Mentre la SPA verifica la sessione (fino a una decina di secondi su un
+telefono) resta sullo schermo la pagina statica servita, H1 e testo compresi:
+niente scheletro al suo posto. Il link di candidatura statico in quell'intervallo
+attende l'esito, perché è la vista successiva a decidere che cosa fa.
+
 La regola riguarda offerte attive, scadute, archiviate, fallback storici con
 record verificato, vecchi slug, mirror di cantone/locale e bridge con un
 dettaglio reale. La mancanza di traffico non autorizza a sostituire il corpo

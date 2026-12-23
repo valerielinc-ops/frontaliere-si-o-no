@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pictet",
-  "assembledAt": "2026-12-23T14:03:51.998Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:20:03.547Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "pictet-0b2cedfd1d18",
@@ -34,7 +34,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125533&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:39.776Z",
+      "crawledAt": "2026-12-23T22:19:52.868Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -115,7 +115,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:39.776Z",
+      "validThrough": "2027-03-15T22:19:52.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -149,7 +149,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125539&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:02:39.339Z",
+      "crawledAt": "2026-12-23T22:19:52.505Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -198,23 +198,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:57:59.883Z",
-      "salaryMin": 73000,
-      "salaryMax": 128000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 128000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:02:39.339Z",
+      "validThrough": "2027-03-15T22:19:52.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -248,7 +248,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125195&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:38.509Z",
+      "crawledAt": "2026-12-23T22:19:51.742Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:02:38.509Z",
+      "validThrough": "2027-01-22T22:19:51.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,7 +326,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125308&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:37.503Z",
+      "crawledAt": "2026-12-23T22:19:50.988Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -378,7 +378,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T14:02:37.503Z",
+      "validThrough": "2027-01-26T22:19:50.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125604&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:02:36.618Z",
+      "crawledAt": "2026-12-23T22:19:50.112Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T14:02:36.618Z",
+      "validThrough": "2027-03-21T22:19:50.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -531,16 +531,16 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:28:51.824Z",
-      "salaryMin": 51100,
-      "salaryMax": 74500,
+      "salaryMin": 48200,
+      "salaryMax": 57800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 74500,
+          "minValue": 48200,
+          "maxValue": 57800,
           "unitText": "YEAR"
         }
       },

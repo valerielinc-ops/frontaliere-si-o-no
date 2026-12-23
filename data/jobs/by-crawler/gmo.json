@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gmo",
-  "assembledAt": "2026-12-22T22:09:19.356Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:54:41.247Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "gmo-06d32a1fe66e",
@@ -35,7 +35,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-assistant-en-pediatrie-4",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.426Z",
+      "crawledAt": "2026-12-23T21:54:37.871Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.426Z",
+      "validThrough": "2027-01-22T21:54:37.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-expert-18",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.424Z",
+      "crawledAt": "2026-12-23T21:54:37.870Z",
       "addressLocality": "Petit-Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -170,91 +170,7 @@
       },
       "streetAddress": "Petit-Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.424Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-785f6aa1a91e",
-      "slug": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
-      "slugByLocale": {
-        "it": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
-        "en": "generalist-internist-physician-fmh-gmo-1213-onex-785f6aa1",
-        "de": "generalist-internist-arzt-fmh-gmo-1213-onex-785f6aa1",
-        "fr": "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-      },
-      "slugDisambiguator": "785f6aa1",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Médecin interniste généraliste FMH",
-      "titleByLocale": {
-        "it": "Generalista internista medico FMH",
-        "en": "Generalist internist physician FMH",
-        "de": "Generalist Internist Arzt FMH",
-        "fr": "Médecin interniste généraliste FMH"
-      },
-      "description": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !",
-      "descriptionByLocale": {
-        "it": "Per arricchire la nostra offerta medica e servire meglio la popolazione locale, stiamo cercando un Internist Medical Officer titolare di FMH Generalist, pronto per essere coinvolto nel nostro team dinamico in Cité Generations - Health House in Onex.\nIn qualità di professionista indipendente, avrete l'opportunità di seguire i vostri pazienti nel reparto medicina interna, partecipando alle attività di servizio di emergenza. Questo vi permetterà di diversificare le vostre competenze in un ambiente stimolante.\nIl vostro ambiente di lavoro:\nSe state progettando di passare a una pratica privata, vi offriamo uno spazio multidisciplinare ideale. Vi forniamo tutti gli strumenti necessari per garantire una pratica medica di alta qualità.\n• Flessibilità e autonomia professionale:\n• Scegli il tuo tasso di attività in base alle tue aspirazioni professionali e personali.\n• Richiesto:\n• Diritto di pratica e di autorizzazione ad addebitare AOS\n• Interessante? Inviaci la tua richiesta!",
-        "en": "To enrich our medical offer and better serve the local population, we are looking for an Internist Medical Officer FMH holder Generalist, ready to get involved in our dynamic team in Cité Generations - Health House in Onex.\nAs an independent professional, you will have the opportunity to follow your patients in the internal medicine department while participating in the emergency service activities. This will allow you to diversify your skills in a stimulating environment.\nYour work environment:\nIf you are planning to move to a private practice, we offer you an ideal multidisciplinary space. We provide you with all the necessary tools to guarantee high quality medical practice.\n• Flexibility and professional autonomy:\n• Choose your activity rate according to your professional and personal aspirations.\n• Required:\n• Right of practice and authorisation to charge AOS\n• Interested? Send us your application!",
-        "de": "Um unser medizinisches Angebot zu bereichern und der lokalen Bevölkerung besser zu dienen, suchen wir einen Internist Medical Officer FMH Generalist, der bereit ist, sich in unserem dynamischen Team in Cité Generations - Health House in Onex zu engagieren.\nAls unabhängiger Fachmann haben Sie die Möglichkeit, Ihren Patienten in der internen Medizinabteilung zu folgen, während Sie an den Notfallaktivitäten teilnehmen. Dies ermöglicht es Ihnen, Ihre Fähigkeiten in einer anregenden Umgebung zu diversifizieren.\nIhr Arbeitsumfeld:\nWenn Sie planen, in eine Privatpraxis zu ziehen, bieten wir Ihnen einen idealen multidisziplinären Raum. Wir stellen Ihnen alle notwendigen Werkzeuge zur Verfügung, um eine qualitativ hochwertige medizinische Praxis zu gewährleisten.\n• Flexibilität und berufliche Autonomie:\n• Wählen Sie Ihre Aktivitätsrate nach Ihren beruflichen und persönlichen Ambitionen.\n• Vorgeschrieben:\n• Ausübungsrecht und Ermächtigung zur Erhebung von AOS\n• Interessiert? Schicken Sie uns Ihre Bewerbung!",
-        "fr": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !"
-      },
-      "location": "1213 Onex",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.418Z",
-      "addressLocality": "Onex",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1213",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ],
-        "en": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ],
-        "de": [
-          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
-        ]
-      },
-      "firstSeenAt": "2026-09-29T21:15:39.486Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Onex",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.418Z",
+      "validThrough": "2027-01-22T21:54:37.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +205,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-specialiste-fmh-72",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.416Z",
+      "crawledAt": "2026-12-23T21:54:37.869Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -338,7 +254,91 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.416Z",
+      "validThrough": "2027-01-22T21:54:37.869Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-785f6aa1a91e",
+      "slug": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
+      "slugByLocale": {
+        "it": "generalista-internista-medico-fmh-gmo-1213-onex-785f6aa1",
+        "en": "generalist-internist-physician-fmh-gmo-1213-onex-785f6aa1",
+        "de": "generalist-internist-arzt-fmh-gmo-1213-onex-785f6aa1",
+        "fr": "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+      },
+      "slugDisambiguator": "785f6aa1",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Médecin interniste généraliste FMH",
+      "titleByLocale": {
+        "it": "Generalista internista medico FMH",
+        "en": "Generalist internist physician FMH",
+        "de": "Generalist Internist Arzt FMH",
+        "fr": "Médecin interniste généraliste FMH"
+      },
+      "description": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !",
+      "descriptionByLocale": {
+        "it": "Per arricchire la nostra offerta medica e servire meglio la popolazione locale, stiamo cercando un Internist Medical Officer titolare di FMH Generalist, pronto per essere coinvolto nel nostro team dinamico in Cité Generations - Health House in Onex.\nIn qualità di professionista indipendente, avrete l'opportunità di seguire i vostri pazienti nel reparto medicina interna, partecipando alle attività di servizio di emergenza. Questo vi permetterà di diversificare le vostre competenze in un ambiente stimolante.\nIl vostro ambiente di lavoro:\nSe state progettando di passare a una pratica privata, vi offriamo uno spazio multidisciplinare ideale. Vi forniamo tutti gli strumenti necessari per garantire una pratica medica di alta qualità.\n• Flessibilità e autonomia professionale:\n• Scegli il tuo tasso di attività in base alle tue aspirazioni professionali e personali.\n• Richiesto:\n• Diritto di pratica e di autorizzazione ad addebitare AOS\n• Interessante? Inviaci la tua richiesta!",
+        "en": "To enrich our medical offer and better serve the local population, we are looking for an Internist Medical Officer FMH holder Generalist, ready to get involved in our dynamic team in Cité Generations - Health House in Onex.\nAs an independent professional, you will have the opportunity to follow your patients in the internal medicine department while participating in the emergency service activities. This will allow you to diversify your skills in a stimulating environment.\nYour work environment:\nIf you are planning to move to a private practice, we offer you an ideal multidisciplinary space. We provide you with all the necessary tools to guarantee high quality medical practice.\n• Flexibility and professional autonomy:\n• Choose your activity rate according to your professional and personal aspirations.\n• Required:\n• Right of practice and authorisation to charge AOS\n• Interested? Send us your application!",
+        "de": "Um unser medizinisches Angebot zu bereichern und der lokalen Bevölkerung besser zu dienen, suchen wir einen Internist Medical Officer FMH Generalist, der bereit ist, sich in unserem dynamischen Team in Cité Generations - Health House in Onex zu engagieren.\nAls unabhängiger Fachmann haben Sie die Möglichkeit, Ihren Patienten in der internen Medizinabteilung zu folgen, während Sie an den Notfallaktivitäten teilnehmen. Dies ermöglicht es Ihnen, Ihre Fähigkeiten in einer anregenden Umgebung zu diversifizieren.\nIhr Arbeitsumfeld:\nWenn Sie planen, in eine Privatpraxis zu ziehen, bieten wir Ihnen einen idealen multidisziplinären Raum. Wir stellen Ihnen alle notwendigen Werkzeuge zur Verfügung, um eine qualitativ hochwertige medizinische Praxis zu gewährleisten.\n• Flexibilität und berufliche Autonomie:\n• Wählen Sie Ihre Aktivitätsrate nach Ihren beruflichen und persönlichen Ambitionen.\n• Vorgeschrieben:\n• Ausübungsrecht und Ermächtigung zur Erhebung von AOS\n• Interessiert? Schicken Sie uns Ihre Bewerbung!",
+        "fr": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex.\nEn tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant.\nVotre environnement de travail :\nSi vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité.\n• Flexibilité et Autonomie professionnelle :\n• Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles.\n• Requis :\n• Droit de pratique et autorisation de facturer à la charge de l’AOS\n• Intéressé·e ? Envoyez-nous votre candidature !"
+      },
+      "location": "1213 Onex",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T21:54:37.869Z",
+      "addressLocality": "Onex",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1213",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ],
+        "en": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ],
+        "de": [
+          "medecin-interniste-generaliste-fmh-gmo-1213-onex-785f6aa1"
+        ]
+      },
+      "firstSeenAt": "2026-09-29T21:15:39.486Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Onex",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T21:54:37.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-73",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.401Z",
+      "crawledAt": "2026-12-23T21:54:37.865Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -422,7 +422,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.401Z",
+      "validThrough": "2027-01-22T21:54:37.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -457,7 +457,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-83",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.398Z",
+      "crawledAt": "2026-12-23T21:54:37.864Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -506,7 +506,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.398Z",
+      "validThrough": "2027-01-22T21:54:37.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "url": "https://www.arsante.ch/emploi/experts-medicaux-93",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.391Z",
+      "crawledAt": "2026-12-23T21:54:37.863Z",
       "addressLocality": "Petit-Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -597,7 +597,7 @@
       },
       "streetAddress": "Petit-Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.391Z",
+      "validThrough": "2027-01-22T21:54:37.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +632,7 @@
       "url": "https://www.arsante.ch/emploi/psychologue-psychotherapeute-fsp-94",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.386Z",
+      "crawledAt": "2026-12-23T21:54:37.862Z",
       "addressLocality": "Le Lignon",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -683,7 +683,7 @@
       },
       "streetAddress": "Le Lignon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.386Z",
+      "validThrough": "2027-01-22T21:54:37.862Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -718,7 +718,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pediatrique-95",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.351Z",
+      "crawledAt": "2026-12-23T21:54:37.855Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -774,96 +774,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.351Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-2d73a3ff1c4a",
-      "slug": "assistente-medico-gmo-lugano",
-      "slugByLocale": {
-        "it": "assistente-medico-gmo-lugano",
-        "en": "assistant-e-medical-e-gmo-ch",
-        "de": "assistent-e-medical-e-gmo-lugano",
-        "fr": "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
-      },
-      "slugDisambiguator": "2d73a3ff",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Assistant·e médical·e",
-      "titleByLocale": {
-        "it": "Assistente medico",
-        "en": "Medical Assistant",
-        "de": "Assistent·e médical·e",
-        "fr": "Assistant·e médical·e"
-      },
-      "description": "La Clinique et Permanence d’Onex recrute un·e assistant·e médical·e pour rejoindre son équipe au sein de son service de médecine générale\nVos conditions :\nEntrée en fonction : dès que possible\nContrat à durée indéterminée\nTaux d’activité : 50%, 20 heures hebdomadaire\nDroit aux vacances : 5 semaines\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,\n- Vous maîtrisez les outils informatiques usuels, la connaissance Mediway serait un atout.",
-      "descriptionByLocale": {
-        "it": "La Clinica e Permanenza di Onex recluta un assistente medico per unirsi al suo team nel suo servizio medico generale\nLe vostre condizioni:\nInizio: il prima possibile\nContratto permanente\nTasso di attività: 50%, 20 ore settimanali\nDiritto alle vacanze: 5 settimane\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i professionisti, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai lo spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,\n- Si padroneggiano i soliti strumenti informatici, la conoscenza di Mediway sarebbe un bene.",
-        "en": "The Clinic and Permanence of Onex recruits a medical assistant to join its team in its general medical service\nYour conditions:\nStart: as soon as possible\nPermanent contract\nActivity rate: 50%, 20 hours weekly\nRight to holidays: 5 weeks\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,\n- You master the usual computer tools, Mediway knowledge would be an asset.",
-        "de": "Die Klinik und Permanenz von Onex rekrutiert einen medizinischen Assistenten, der sich seinem Team in seinem allgemeinen medizinischen Dienst anschließt\nIhre Bedingungen:\nStart: so bald wie möglich\nUnbefristeter Vertrag\nAktivitätsrate: 50%, 20 Stunden wöchentlich\nRecht auf Urlaub: 5 Wochen\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,\n- Sie beherrschen die üblichen Computer-Tools, Mediway Wissen wäre ein Gewinn.",
-        "fr": "La Clinique et Permanence d’Onex recrute un·e assistant·e médical·e pour rejoindre son équipe au sein de son service de médecine générale\nVos conditions :\nEntrée en fonction : dès que possible\nContrat à durée indéterminée\nTaux d’activité : 50%, 20 heures hebdomadaire\nDroit aux vacances : 5 semaines\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,\n- Vous maîtrisez les outils informatiques usuels, la connaissance Mediway serait un atout."
-      },
-      "location": "1213 Onex",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.344Z",
-      "addressLocality": "Onex",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1213",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistant-e-medical-e-gmo-ch",
-        "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-medical-e-gmo-ch",
-          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
-        ],
-        "en": [
-          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
-        ],
-        "de": [
-          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
-        ],
-        "fr": [
-          "assistant-e-medical-e-gmo-ch"
-        ]
-      },
-      "firstSeenAt": "2026-08-28T05:19:23.816Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Onex",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.344Z",
+      "validThrough": "2027-01-22T21:54:37.855Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +809,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-102",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.336Z",
+      "crawledAt": "2026-12-23T21:54:37.854Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -955,42 +866,42 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.336Z",
+      "validThrough": "2027-01-22T21:54:37.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "gmo-52c9ee2b27b1",
-      "slug": "farmacista-responsabile-al-100-gmo-1213-onex-52c9ee2b",
+      "id": "gmo-2d73a3ff1c4a",
+      "slug": "assistente-medico-gmo-lugano",
       "slugByLocale": {
-        "it": "farmacista-responsabile-al-100-gmo-1213-onex-52c9ee2b",
-        "en": "100-responsible-pharmacist-gmo-1213-onex-52c9ee2b",
-        "de": "100-verantwortlicher-apotheker-gmo-1213-onex-52c9ee2b",
-        "fr": "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+        "it": "assistente-medico-gmo-lugano",
+        "en": "assistant-e-medical-e-gmo-ch",
+        "de": "assistent-e-medical-e-gmo-lugano",
+        "fr": "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
       },
-      "slugDisambiguator": "52c9ee2b",
+      "slugDisambiguator": "2d73a3ff",
       "company": "gmo",
       "companyKey": "gmo",
       "companyDomain": "arsante.ch",
-      "title": "Pharmacien·ne responsable à 100%",
+      "title": "Assistant·e médical·e",
       "titleByLocale": {
-        "it": "Farmacista responsabile al 100%",
-        "en": "100% responsible pharmacist",
-        "de": "100% verantwortlicher Apotheker",
-        "fr": "Pharmacien·ne responsable à 100%"
+        "it": "Assistente medico",
+        "en": "Medical Assistant",
+        "de": "Assistent·e médical·e",
+        "fr": "Assistant·e médical·e"
       },
-      "description": "Implantée à Onex depuis 15 ans, la pharmacie DeltaPharm est une officine de quartier intégrée à une maison de santé. Elle accompagne une clientèle de proximité et s’inscrit dans un environnement propice aux échanges entre professionnels de santé.\nNous recherchons un·e pharmacien·ne responsable à 100 % pour prendre la responsabilité de l’officine et accompagner son équipe au quotidien.\nVos conditions :\n- Contrat à durée indéterminée\n- Entrée en fonction : dès que possible\n- Taux d’activité : 100 %, sur une base de 40 heures par semaine.\n- Droit aux vacances : 5 semaines par an\nVotre mission :\nVous assurez la responsabilité professionnelle de la pharmacie et veillez à la qualité des prestations, à la sécurité de la dispensation et au respect des exigences applicables à l’officine.\nÀ ce titre, vous :\n- Accueillez et conseillez les patients, contrôlez et validez les ordonnances et contribuez à la qualité de leur prise en charge.\n- Encadrez et accompagnez l’équipe, en favorisant la collaboration et le développement des compétences.\n- Organisez l’activité quotidienne, notamment les plannings et la gestion des absences.\n- Pilotez le système de management de la qualité QMS Pharma et veillez au maintien de la certification ISO 9001, à l’application des procédures et à l’amélioration continue des pratiques.\n- Travaillez avec la direction pour adapter l’organisation et les moyens aux besoins de l’officine et développer ses prestations.\nVos compétences :\n- Vous disposez d’un diplôme de pharmacien·ne reconnu en Suisse et d’une autorisation de pratiquer sous votre propre responsabilité professionnelle.\n- Vous possédez une solide expérience en encadrement d’équipe.\n- Vous appréciez le contact avec les patients et la collaboration entre professionnels de santé.\n- Vous faites preuve de rigueur, d’organisation, de flexibilité et d’initiative.\n- Vous maîtrisez les outils informatiques usuels ; la connaissance de Tactil constitue un atout.",
+      "description": "La Clinique et Permanence d’Onex recrute un·e assistant·e médical·e pour rejoindre son équipe au sein de son service de médecine générale\nVos conditions :\nEntrée en fonction : dès que possible\nContrat à durée indéterminée\nTaux d’activité : 50%, 20 heures hebdomadaire\nDroit aux vacances : 5 semaines\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,\n- Vous maîtrisez les outils informatiques usuels, la connaissance Mediway serait un atout.",
       "descriptionByLocale": {
-        "it": "Situata a Onex per 15 anni, la farmacia DeltaPharm è una clinica di quartiere integrata in una casa di salute. Supporta una clientela locale e fa parte di un ambiente favorevole agli scambi tra professionisti della salute.\nCerchiamo un farmacista responsabile al 100% per assumerci la responsabilità del funzionario e accompagnare il suo team ogni giorno.\nLe vostre condizioni:\n- Contratto permanente\n- Inizio: il prima possibile\n- Tasso di attività: 100%, basato su 40 ore a settimana.\n- Diritto alle vacanze: 5 settimane all'anno\nLa vostra missione:\nAssicura la responsabilità professionale della farmacia e garantisce la qualità dei servizi, la sicurezza della dispensa e il rispetto dei requisiti applicabili al funzionario.\nCome tale, voi:\n- Accogliere e consigliare i pazienti, monitorare e convalidare le prescrizioni e contribuire alla qualità della loro cura.\n- Allena e accompagna il team, promuovendo la collaborazione e lo sviluppo delle competenze.\n- Organizzare attività quotidiane, tra cui pianificazione e gestione delle assenze.\n- Pilotare il sistema di gestione della qualità QMS Pharma e garantire che la certificazione ISO 9001 sia mantenuta, le procedure vengono applicate e le pratiche vengono continuamente migliorate.\n- Lavorare con la gestione per adattare l'organizzazione e i mezzi alle esigenze del funzionario e sviluppare i suoi servizi.\nLe tue capacità:\n- Hai un diploma in farmacisti riconosciuto in Svizzera e un'autorizzazione a praticare sotto la tua responsabilità professionale.\n- Hai una solida esperienza nel team coaching.\n- Apprezzi il contatto con i pazienti e la collaborazione tra i professionisti del settore sanitario.\n- Siete rigorosi, organizzativi, flessibili e proattivi.\n- Si padroneggiano i soliti strumenti informatici; la conoscenza di Tactil è una risorsa.",
-        "en": "Located in Onex for 15 years, the DeltaPharm pharmacy is a neighborhood clinic integrated into a health home. It supports a local clientele and is part of an environment conducive to exchanges between health professionals.\nWe are looking for a 100% responsible pharmacist to take responsibility for the official and accompany his team on a daily basis.\nYour conditions:\n- Permanent contract\n- Start: as soon as possible\n- Activity rate: 100%, based on 40 hours per week.\n- Right to holidays: 5 weeks per year\nYour mission:\nYou ensure the professional responsibility of the pharmacy and ensure the quality of the services, the safety of the dispensation and compliance with the requirements applicable to the official.\nAs such, you:\n- Welcome and advise patients, monitor and validate prescriptions and contribute to the quality of their care.\n- Coach and accompany the team, fostering collaboration and skills development.\n- Organize daily activity, including planning and managing absences.\n- Pilot the QMS Pharma quality management system and ensure that ISO 9001 certification is maintained, procedures are applied and practices are continuously improved.\n- Work with management to adapt the organization and the means to the needs of the official and develop its services.\nYour skills:\n- You have a diploma in pharmacists recognized in Switzerland and an authorisation to practise under your own professional responsibility.\n- You have a solid experience in team coaching.\n- You appreciate the contact with patients and the collaboration between healthcare professionals.\n- You are rigorous, organizational, flexible and proactive.\n- You master the usual computer tools; Tactil's knowledge is an asset.",
-        "de": "Die seit 15 Jahren in Onex ansässige Apotheke DeltaPharm ist eine Nachbarschaftsklinik, die in ein Gesundheitsheim integriert ist. Es unterstützt eine lokale Kundschaft und ist Teil eines Umfelds, das den Austausch zwischen Gesundheitsexperten fördert.\nWir suchen einen 100% verantwortlichen Apotheker, der die Verantwortung für den Beamten übernimmt und sein Team täglich begleitet.\nIhre Bedingungen:\n- Unbefristeter Vertrag\n- Start: so bald wie möglich\n- Aktivitätsrate: 100%, basierend auf 40 Stunden pro Woche.\n- Recht auf Urlaub: 5 Wochen pro Jahr\nIhre Mission:\nSie gewährleisten die professionelle Verantwortung der Apotheke und gewährleisten die Qualität der Dienstleistungen, die Sicherheit der Abgabe und die Einhaltung der für den Beamten geltenden Anforderungen.\nAls solche:\n- Begrüßen und beraten Sie Patienten, überwachen und validieren Sie Rezepte und tragen Sie zur Qualität ihrer Versorgung bei.\n- Coach und begleiten das Team und fördern die Zusammenarbeit und die Entwicklung von Fähigkeiten.\n- Organisieren Sie tägliche Aktivitäten, einschließlich der Planung und Verwaltung von Abwesenheiten.\n- Pilotieren Sie das QMS Pharma Qualitätsmanagementsystem und stellen Sie sicher, dass die ISO 9001-Zertifizierung erhalten bleibt, Verfahren angewendet und Praktiken kontinuierlich verbessert werden.\n- Arbeiten Sie mit dem Management zusammen, um die Organisation und die Mittel an die Bedürfnisse des Beamten anzupassen und seine Dienstleistungen zu entwickeln.\nIhre Fähigkeiten:\n- Sie haben ein in der Schweiz anerkanntes Diplom in Apothekern und eine Zulassung zur Ausübung in eigener beruflicher Verantwortung.\n- Sie haben eine solide Erfahrung im Teamcoaching.\n- Sie schätzen den Kontakt zu Patienten und die Zusammenarbeit zwischen Gesundheitsexperten.\n- Sie sind streng, organisatorisch, flexibel und proaktiv.\n- Sie beherrschen die üblichen Computerwerkzeuge; Tactils Wissen ist ein Gewinn.",
-        "fr": "Implantée à Onex depuis 15 ans, la pharmacie DeltaPharm est une officine de quartier intégrée à une maison de santé. Elle accompagne une clientèle de proximité et s’inscrit dans un environnement propice aux échanges entre professionnels de santé.\nNous recherchons un·e pharmacien·ne responsable à 100 % pour prendre la responsabilité de l’officine et accompagner son équipe au quotidien.\nVos conditions :\n- Contrat à durée indéterminée\n- Entrée en fonction : dès que possible\n- Taux d’activité : 100 %, sur une base de 40 heures par semaine.\n- Droit aux vacances : 5 semaines par an\nVotre mission :\nVous assurez la responsabilité professionnelle de la pharmacie et veillez à la qualité des prestations, à la sécurité de la dispensation et au respect des exigences applicables à l’officine.\nÀ ce titre, vous :\n- Accueillez et conseillez les patients, contrôlez et validez les ordonnances et contribuez à la qualité de leur prise en charge.\n- Encadrez et accompagnez l’équipe, en favorisant la collaboration et le développement des compétences.\n- Organisez l’activité quotidienne, notamment les plannings et la gestion des absences.\n- Pilotez le système de management de la qualité QMS Pharma et veillez au maintien de la certification ISO 9001, à l’application des procédures et à l’amélioration continue des pratiques.\n- Travaillez avec la direction pour adapter l’organisation et les moyens aux besoins de l’officine et développer ses prestations.\nVos compétences :\n- Vous disposez d’un diplôme de pharmacien·ne reconnu en Suisse et d’une autorisation de pratiquer sous votre propre responsabilité professionnelle.\n- Vous possédez une solide expérience en encadrement d’équipe.\n- Vous appréciez le contact avec les patients et la collaboration entre professionnels de santé.\n- Vous faites preuve de rigueur, d’organisation, de flexibilité et d’initiative.\n- Vous maîtrisez les outils informatiques usuels ; la connaissance de Tactil constitue un atout."
+        "it": "La Clinica e Permanenza di Onex recluta un assistente medico per unirsi al suo team nel suo servizio medico generale\nLe vostre condizioni:\nInizio: il prima possibile\nContratto permanente\nTasso di attività: 50%, 20 ore settimanali\nDiritto alle vacanze: 5 settimane\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i professionisti, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai lo spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,\n- Si padroneggiano i soliti strumenti informatici, la conoscenza di Mediway sarebbe un bene.",
+        "en": "The Clinic and Permanence of Onex recruits a medical assistant to join its team in its general medical service\nYour conditions:\nStart: as soon as possible\nPermanent contract\nActivity rate: 50%, 20 hours weekly\nRight to holidays: 5 weeks\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,\n- You master the usual computer tools, Mediway knowledge would be an asset.",
+        "de": "Die Klinik und Permanenz von Onex rekrutiert einen medizinischen Assistenten, der sich seinem Team in seinem allgemeinen medizinischen Dienst anschließt\nIhre Bedingungen:\nStart: so bald wie möglich\nUnbefristeter Vertrag\nAktivitätsrate: 50%, 20 Stunden wöchentlich\nRecht auf Urlaub: 5 Wochen\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,\n- Sie beherrschen die üblichen Computer-Tools, Mediway Wissen wäre ein Gewinn.",
+        "fr": "La Clinique et Permanence d’Onex recrute un·e assistant·e médical·e pour rejoindre son équipe au sein de son service de médecine générale\nVos conditions :\nEntrée en fonction : dès que possible\nContrat à durée indéterminée\nTaux d’activité : 50%, 20 heures hebdomadaire\nDroit aux vacances : 5 semaines\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,\n- Vous maîtrisez les outils informatiques usuels, la connaissance Mediway serait un atout."
       },
       "location": "1213 Onex",
       "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
+      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.324Z",
+      "crawledAt": "2026-12-23T21:54:37.854Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -999,47 +910,52 @@
       "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
+      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+        "assistant-e-medical-e-gmo-ch",
+        "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+          "assistant-e-medical-e-gmo-ch",
+          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
         ],
         "en": [
-          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
         ],
         "de": [
-          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+          "assistant-e-medical-e-gmo-1213-onex-2d73a3ff"
+        ],
+        "fr": [
+          "assistant-e-medical-e-gmo-ch"
         ]
       },
-      "firstSeenAt": "2026-10-09T21:12:38.694Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "firstSeenAt": "2026-08-28T05:19:23.816Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 86500,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.324Z",
+      "validThrough": "2027-01-22T21:54:37.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1074,7 +990,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-105",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.321Z",
+      "crawledAt": "2026-12-23T21:54:37.851Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1123,7 +1039,91 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:09:00.321Z",
+      "validThrough": "2027-01-22T21:54:37.851Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-52c9ee2b27b1",
+      "slug": "farmacista-responsabile-al-100-gmo-1213-onex-52c9ee2b",
+      "slugByLocale": {
+        "it": "farmacista-responsabile-al-100-gmo-1213-onex-52c9ee2b",
+        "en": "100-responsible-pharmacist-gmo-1213-onex-52c9ee2b",
+        "de": "100-verantwortlicher-apotheker-gmo-1213-onex-52c9ee2b",
+        "fr": "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+      },
+      "slugDisambiguator": "52c9ee2b",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Pharmacien·ne responsable à 100%",
+      "titleByLocale": {
+        "it": "Farmacista responsabile al 100%",
+        "en": "100% responsible pharmacist",
+        "de": "100% verantwortlicher Apotheker",
+        "fr": "Pharmacien·ne responsable à 100%"
+      },
+      "description": "Implantée à Onex depuis 15 ans, la pharmacie DeltaPharm est une officine de quartier intégrée à une maison de santé. Elle accompagne une clientèle de proximité et s’inscrit dans un environnement propice aux échanges entre professionnels de santé.\nNous recherchons un·e pharmacien·ne responsable à 100 % pour prendre la responsabilité de l’officine et accompagner son équipe au quotidien.\nVos conditions :\n- Contrat à durée indéterminée\n- Entrée en fonction : dès que possible\n- Taux d’activité : 100 %, sur une base de 40 heures par semaine.\n- Droit aux vacances : 5 semaines par an\nVotre mission :\nVous assurez la responsabilité professionnelle de la pharmacie et veillez à la qualité des prestations, à la sécurité de la dispensation et au respect des exigences applicables à l’officine.\nÀ ce titre, vous :\n- Accueillez et conseillez les patients, contrôlez et validez les ordonnances et contribuez à la qualité de leur prise en charge.\n- Encadrez et accompagnez l’équipe, en favorisant la collaboration et le développement des compétences.\n- Organisez l’activité quotidienne, notamment les plannings et la gestion des absences.\n- Pilotez le système de management de la qualité QMS Pharma et veillez au maintien de la certification ISO 9001, à l’application des procédures et à l’amélioration continue des pratiques.\n- Travaillez avec la direction pour adapter l’organisation et les moyens aux besoins de l’officine et développer ses prestations.\nVos compétences :\n- Vous disposez d’un diplôme de pharmacien·ne reconnu en Suisse et d’une autorisation de pratiquer sous votre propre responsabilité professionnelle.\n- Vous possédez une solide expérience en encadrement d’équipe.\n- Vous appréciez le contact avec les patients et la collaboration entre professionnels de santé.\n- Vous faites preuve de rigueur, d’organisation, de flexibilité et d’initiative.\n- Vous maîtrisez les outils informatiques usuels ; la connaissance de Tactil constitue un atout.",
+      "descriptionByLocale": {
+        "it": "Situata a Onex per 15 anni, la farmacia DeltaPharm è una clinica di quartiere integrata in una casa di salute. Supporta una clientela locale e fa parte di un ambiente favorevole agli scambi tra professionisti della salute.\nCerchiamo un farmacista responsabile al 100% per assumerci la responsabilità del funzionario e accompagnare il suo team ogni giorno.\nLe vostre condizioni:\n- Contratto permanente\n- Inizio: il prima possibile\n- Tasso di attività: 100%, basato su 40 ore a settimana.\n- Diritto alle vacanze: 5 settimane all'anno\nLa vostra missione:\nAssicura la responsabilità professionale della farmacia e garantisce la qualità dei servizi, la sicurezza della dispensa e il rispetto dei requisiti applicabili al funzionario.\nCome tale, voi:\n- Accogliere e consigliare i pazienti, monitorare e convalidare le prescrizioni e contribuire alla qualità della loro cura.\n- Allena e accompagna il team, promuovendo la collaborazione e lo sviluppo delle competenze.\n- Organizzare attività quotidiane, tra cui pianificazione e gestione delle assenze.\n- Pilotare il sistema di gestione della qualità QMS Pharma e garantire che la certificazione ISO 9001 sia mantenuta, le procedure vengono applicate e le pratiche vengono continuamente migliorate.\n- Lavorare con la gestione per adattare l'organizzazione e i mezzi alle esigenze del funzionario e sviluppare i suoi servizi.\nLe tue capacità:\n- Hai un diploma in farmacisti riconosciuto in Svizzera e un'autorizzazione a praticare sotto la tua responsabilità professionale.\n- Hai una solida esperienza nel team coaching.\n- Apprezzi il contatto con i pazienti e la collaborazione tra i professionisti del settore sanitario.\n- Siete rigorosi, organizzativi, flessibili e proattivi.\n- Si padroneggiano i soliti strumenti informatici; la conoscenza di Tactil è una risorsa.",
+        "en": "Located in Onex for 15 years, the DeltaPharm pharmacy is a neighborhood clinic integrated into a health home. It supports a local clientele and is part of an environment conducive to exchanges between health professionals.\nWe are looking for a 100% responsible pharmacist to take responsibility for the official and accompany his team on a daily basis.\nYour conditions:\n- Permanent contract\n- Start: as soon as possible\n- Activity rate: 100%, based on 40 hours per week.\n- Right to holidays: 5 weeks per year\nYour mission:\nYou ensure the professional responsibility of the pharmacy and ensure the quality of the services, the safety of the dispensation and compliance with the requirements applicable to the official.\nAs such, you:\n- Welcome and advise patients, monitor and validate prescriptions and contribute to the quality of their care.\n- Coach and accompany the team, fostering collaboration and skills development.\n- Organize daily activity, including planning and managing absences.\n- Pilot the QMS Pharma quality management system and ensure that ISO 9001 certification is maintained, procedures are applied and practices are continuously improved.\n- Work with management to adapt the organization and the means to the needs of the official and develop its services.\nYour skills:\n- You have a diploma in pharmacists recognized in Switzerland and an authorisation to practise under your own professional responsibility.\n- You have a solid experience in team coaching.\n- You appreciate the contact with patients and the collaboration between healthcare professionals.\n- You are rigorous, organizational, flexible and proactive.\n- You master the usual computer tools; Tactil's knowledge is an asset.",
+        "de": "Die seit 15 Jahren in Onex ansässige Apotheke DeltaPharm ist eine Nachbarschaftsklinik, die in ein Gesundheitsheim integriert ist. Es unterstützt eine lokale Kundschaft und ist Teil eines Umfelds, das den Austausch zwischen Gesundheitsexperten fördert.\nWir suchen einen 100% verantwortlichen Apotheker, der die Verantwortung für den Beamten übernimmt und sein Team täglich begleitet.\nIhre Bedingungen:\n- Unbefristeter Vertrag\n- Start: so bald wie möglich\n- Aktivitätsrate: 100%, basierend auf 40 Stunden pro Woche.\n- Recht auf Urlaub: 5 Wochen pro Jahr\nIhre Mission:\nSie gewährleisten die professionelle Verantwortung der Apotheke und gewährleisten die Qualität der Dienstleistungen, die Sicherheit der Abgabe und die Einhaltung der für den Beamten geltenden Anforderungen.\nAls solche:\n- Begrüßen und beraten Sie Patienten, überwachen und validieren Sie Rezepte und tragen Sie zur Qualität ihrer Versorgung bei.\n- Coach und begleiten das Team und fördern die Zusammenarbeit und die Entwicklung von Fähigkeiten.\n- Organisieren Sie tägliche Aktivitäten, einschließlich der Planung und Verwaltung von Abwesenheiten.\n- Pilotieren Sie das QMS Pharma Qualitätsmanagementsystem und stellen Sie sicher, dass die ISO 9001-Zertifizierung erhalten bleibt, Verfahren angewendet und Praktiken kontinuierlich verbessert werden.\n- Arbeiten Sie mit dem Management zusammen, um die Organisation und die Mittel an die Bedürfnisse des Beamten anzupassen und seine Dienstleistungen zu entwickeln.\nIhre Fähigkeiten:\n- Sie haben ein in der Schweiz anerkanntes Diplom in Apothekern und eine Zulassung zur Ausübung in eigener beruflicher Verantwortung.\n- Sie haben eine solide Erfahrung im Teamcoaching.\n- Sie schätzen den Kontakt zu Patienten und die Zusammenarbeit zwischen Gesundheitsexperten.\n- Sie sind streng, organisatorisch, flexibel und proaktiv.\n- Sie beherrschen die üblichen Computerwerkzeuge; Tactils Wissen ist ein Gewinn.",
+        "fr": "Implantée à Onex depuis 15 ans, la pharmacie DeltaPharm est une officine de quartier intégrée à une maison de santé. Elle accompagne une clientèle de proximité et s’inscrit dans un environnement propice aux échanges entre professionnels de santé.\nNous recherchons un·e pharmacien·ne responsable à 100 % pour prendre la responsabilité de l’officine et accompagner son équipe au quotidien.\nVos conditions :\n- Contrat à durée indéterminée\n- Entrée en fonction : dès que possible\n- Taux d’activité : 100 %, sur une base de 40 heures par semaine.\n- Droit aux vacances : 5 semaines par an\nVotre mission :\nVous assurez la responsabilité professionnelle de la pharmacie et veillez à la qualité des prestations, à la sécurité de la dispensation et au respect des exigences applicables à l’officine.\nÀ ce titre, vous :\n- Accueillez et conseillez les patients, contrôlez et validez les ordonnances et contribuez à la qualité de leur prise en charge.\n- Encadrez et accompagnez l’équipe, en favorisant la collaboration et le développement des compétences.\n- Organisez l’activité quotidienne, notamment les plannings et la gestion des absences.\n- Pilotez le système de management de la qualité QMS Pharma et veillez au maintien de la certification ISO 9001, à l’application des procédures et à l’amélioration continue des pratiques.\n- Travaillez avec la direction pour adapter l’organisation et les moyens aux besoins de l’officine et développer ses prestations.\nVos compétences :\n- Vous disposez d’un diplôme de pharmacien·ne reconnu en Suisse et d’une autorisation de pratiquer sous votre propre responsabilité professionnelle.\n- Vous possédez une solide expérience en encadrement d’équipe.\n- Vous appréciez le contact avec les patients et la collaboration entre professionnels de santé.\n- Vous faites preuve de rigueur, d’organisation, de flexibilité et d’initiative.\n- Vous maîtrisez les outils informatiques usuels ; la connaissance de Tactil constitue un atout."
+      },
+      "location": "1213 Onex",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T21:54:37.851Z",
+      "addressLocality": "Onex",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1213",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+        ],
+        "en": [
+          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+        ],
+        "de": [
+          "pharmacien-ne-responsable-a-100-gmo-1213-onex-52c9ee2b"
+        ]
+      },
+      "firstSeenAt": "2026-10-09T21:12:38.694Z",
+      "salaryMin": 116500,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 116500,
+          "maxValue": 162500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Onex",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T21:54:37.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1158,7 +1158,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-a-70-106",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.314Z",
+      "crawledAt": "2026-12-23T21:54:37.849Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1207,7 +1207,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:09:00.314Z",
+      "validThrough": "2027-01-25T21:54:37.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1242,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-60-107",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.311Z",
+      "crawledAt": "2026-12-23T21:54:37.847Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1288,7 +1288,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:09:00.311Z",
+      "validThrough": "2027-01-31T21:54:37.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medicale-a-50-108",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.301Z",
+      "crawledAt": "2026-12-23T21:54:37.846Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1372,7 +1372,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:09:00.301Z",
+      "validThrough": "2027-01-31T21:54:37.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1407,7 +1407,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.293Z",
+      "crawledAt": "2026-12-23T21:54:37.845Z",
       "addressLocality": "Les Acacias",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1453,7 +1453,7 @@
       },
       "streetAddress": "Les Acacias",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:09:00.293Z",
+      "validThrough": "2027-01-31T21:54:37.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1488,7 +1488,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.203Z",
+      "crawledAt": "2026-12-23T21:54:37.828Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1534,7 +1534,7 @@
       },
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:09:00.203Z",
+      "validThrough": "2027-01-31T21:54:37.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1569,7 +1569,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-en-pharmacie-111",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.158Z",
+      "crawledAt": "2026-12-23T21:54:37.820Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1618,7 +1618,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:09:00.158Z",
+      "validThrough": "2027-01-31T21:54:37.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1653,7 +1653,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.152Z",
+      "crawledAt": "2026-12-23T21:54:37.819Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1702,7 +1702,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:09:00.152Z",
+      "validThrough": "2027-02-01T21:54:37.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1737,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pour-le-service-de-cardiologie-80-113",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.147Z",
+      "crawledAt": "2026-12-23T21:54:37.817Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1786,7 +1786,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:09:00.147Z",
+      "validThrough": "2027-02-21T21:54:37.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "url": "https://www.arsante.ch/emploi/specialiste-en-medecine-interne-generale-fmh-114",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:09:00.132Z",
+      "crawledAt": "2026-12-23T21:54:37.815Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1870,7 +1870,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:09:00.132Z",
+      "validThrough": "2027-02-23T21:54:37.815Z",
       "validThroughSource": "last-observed-window"
     }
   ]

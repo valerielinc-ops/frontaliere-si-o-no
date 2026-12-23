@@ -226,12 +226,12 @@ describe('promptOneTap suppression wiring', () => {
  expect(replayEffect).toMatch(/\[authLoading, authUser, newsletterAutologinInFlight, isArticleDetailForAuth\]/);
  });
 
- it('the job detail holds the layout-matching skeleton instead of flashing its auth gate', () => {
+ it('the job detail holds the served offer, or the layout-matching skeleton, instead of flashing its auth gate', () => {
  expect(jobBoardSource).toMatch(
   /import \{ useNewsletterAutologinInFlight \} from ['"]@\/hooks\/useNewsletterAutologinInFlight['"]/,
  );
  expect(jobBoardSource).toMatch(
-  /if \((?:!isCrawlerVisitor && )?\(!authResolved \|\| newsletterAutologinInFlight\)\) \{[\s\S]*?return <SkeletonJobDetail \/>/,
+  /if \((?:!isCrawlerVisitor && )?\(!authResolved \|\| newsletterAutologinInFlight\)\) \{[\s\S]*?return <StaticPageView fallback=\{<SkeletonJobDetail \/>\} \/>/,
  );
  });
 });

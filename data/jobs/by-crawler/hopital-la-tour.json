@@ -1988,12 +1988,12 @@
     },
     {
       "id": "hopital-la-tour-8d50781dc369",
-      "slug": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin",
+      "slug": "fisioterapista-resident-contratto-di-12-mesi-dal-2027-aprile-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin",
-        "it": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin",
-        "en": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin",
-        "de": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
+        "it": "fisioterapista-resident-contratto-di-12-mesi-dal-2027-aprile-hopital-de-la-tour-meyrin",
+        "en": "physiotherapists-resident-12-month-contract-from-april-2027-hopital-de-la-tour-meyrin",
+        "de": "physiotherapeuten-resident-12-monate-vertrag-ab-april-2027-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2067,16 +2067,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T14:49:01.005Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:49:01.005Z"
+      "firstSeenAt": "2026-12-23T14:49:01.005Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-f85735e06c0e",
-      "slug": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin",
+      "slug": "responsabile-dei-dati-governance-interoperabilita-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin",
-        "it": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin",
-        "en": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin",
-        "de": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
+        "it": "responsabile-dei-dati-governance-interoperabilita-hopital-de-la-tour-meyrin",
+        "en": "data-manager-governance-interoperability-hopital-de-la-tour-meyrin",
+        "de": "datenmanager-governance-interoperabilitat-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2149,7 +2160,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T14:49:00.994Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:49:00.994Z"
+      "firstSeenAt": "2026-12-23T14:49:00.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-882b6ff457f2",

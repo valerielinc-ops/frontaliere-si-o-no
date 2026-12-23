@@ -14523,10 +14523,10 @@
     },
     {
       "id": "anker-swiss-1c27b2a5393f",
-      "slug": "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
+      "slug": "mason-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
       "slugByLocale": {
         "de": "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
-        "it": "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
+        "it": "mason-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
         "en": "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5",
         "fr": "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5"
       },
@@ -14589,7 +14589,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:35:49.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.787Z"
+      "firstSeenAt": "2026-11-06T21:52:19.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maurer-100-anker-swiss-ticino-ag-lyss-1c27b2a5"
+        ]
+      }
     },
     {
       "id": "anker-swiss-6511b31786c6",
@@ -15363,12 +15368,12 @@
     },
     {
       "id": "anker-swiss-1bd1fb6dca7b",
-      "slug": "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
+      "slug": "asciugamani-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
       "slugByLocale": {
         "de": "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
-        "it": "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
-        "en": "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
-        "fr": "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d"
+        "it": "asciugamani-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
+        "en": "plaster-dryers-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d",
+        "fr": "sechoirs-a-plat-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d"
       },
       "slugDisambiguator": "1bd1fb6d",
       "company": "Anker Swiss Ticino AG",
@@ -15431,16 +15436,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:35:49.215Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:35:49.215Z"
+      "firstSeenAt": "2026-12-23T14:35:49.215Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d"
+        ],
+        "en": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d"
+        ],
+        "fr": [
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-wohlen-ag-1bd1fb6d"
+        ]
+      }
     },
     {
       "id": "anker-swiss-2016c4f3a12c",
-      "slug": "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel",
+      "slug": "metal-construction-project-manager-metal-construction-designer-100-anker-swiss-ticino-ag-basel-2016c4f3",
       "slugByLocale": {
         "de": "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3",
-        "it": "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel",
+        "it": "metal-construction-project-manager-metal-construction-designer-100-anker-swiss-ticino-ag-basel-2016c4f3",
         "en": "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3",
-        "fr": "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3"
+        "fr": "chef-de-projet-de-construction-metallique-concepteur-de-construction-metallique-100-anker-swiss-ticino-ag-basel-2016c4f3"
       },
       "slugDisambiguator": "2016c4f3",
       "company": "Anker Swiss Ticino AG",
@@ -15489,10 +15505,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3",
+          "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel"
+        ],
+        "fr": [
+          "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel",
           "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3"
+        ],
+        "en": [
+          "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel"
+        ],
+        "de": [
+          "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel"
         ]
       },
       "previousSlugs": [
+        "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel",
         "metallbau-projektleiter-metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-2016c4f3"
       ],
       "salaryMin": 72500,

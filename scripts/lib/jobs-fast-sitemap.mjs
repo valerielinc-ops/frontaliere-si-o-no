@@ -18,47 +18,6 @@ function assertLocSet(value, label) {
   }
 }
 
-/**
- * Return every current active job-detail URL that the full build no longer
- * admits to the sitemap. The active-detail inventory is intentionally a
- * separate input from the sitemap allowlist: it identifies the URL family,
- * while the allowlist owns the current indexability decision. That keeps
- * hubs and previous-slug bridges out of the subtraction by construction.
- */
-export function staleActiveJobDetailLocs(
-  activeJobDetailLocs,
-  currentReceiptLocs,
-  fullBuildSitemapLocs,
-) {
-  assertLocSet(activeJobDetailLocs, "active job-detail inventory");
-  assertLocSet(currentReceiptLocs, "current receipt locations");
-  assertLocSet(fullBuildSitemapLocs, "full-build sitemap allowlist");
-
-  const stale = [];
-  for (const rawLoc of activeJobDetailLocs) {
-    if (typeof rawLoc !== "string") {
-      throw new Error("[jobs-fast-sitemap] active job-detail inventory contains a non-string URL");
-    }
-    let parsed;
-    try {
-      parsed = new URL(rawLoc);
-    } catch {
-      throw new Error(`[jobs-fast-sitemap] invalid active job-detail URL ${rawLoc}`);
-    }
-    if (
-      parsed.origin !== "https://frontaliereticino.ch" ||
-      parsed.search ||
-      parsed.hash ||
-      !parsed.pathname.endsWith("/")
-    ) {
-      throw new Error(`[jobs-fast-sitemap] invalid active job-detail URL ${rawLoc}`);
-    }
-    const loc = parsed.href;
-    if (!currentReceiptLocs.has(loc) && !fullBuildSitemapLocs.has(loc)) stale.push(loc);
-  }
-  return [...new Set(stale)].sort();
-}
-
 function isActiveJobDetailSitemapPath(pathname) {
   if (pathname === "/sitemap-jobs.xml") return true;
   const filename = String(pathname || "").replace(/^\//u, "");
@@ -81,8 +40,9 @@ export function listActiveJobSitemapFilenames(indexXml) {
 
 /**
  * Find detail URLs left in a live job sitemap after their full-build owner
- * disappeared. Firestore previous-path state cannot see a stable ID that was
- * retired entirely, so the live sitemap is the authoritative cleanup input.
+ * disappeared. This is a count for the log, never a removal list: the fast lane
+ * and the last full deploy read different data, so a URL missing here can still
+ * be the live page of an active job. The next full deploy rewrites the sitemaps.
  * Only the shared positive detail matcher is eligible; hubs and other URLs
  * remain untouched by construction. The editorial landings (nurses, clinics,
  * jobs today...) share the shape of a detail and their registry is TypeScript,
@@ -142,47 +102,6 @@ export function stalePublishedActiveJobDetailLocs(
     }
   }
   return staleByPath;
-}
-
-function localeSlugKey(route) {
-  const segments = route.split("/").filter(Boolean);
-  const locale = ["en", "de", "fr"].includes(segments[0]) ? segments[0] : "it";
-  return { locale, key: `${locale}/${segments.at(-1)}` };
-}
-
-/**
- * Index the current URLs of the active jobs by every address they had: the
- * current slug (the canton may have changed), the previous slugs, and the paths
- * this lane published before. The returned lookup answers "which active job was
- * at this old URL, and where is it now, in the same language?".
- */
-export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords = []) {
-  const currentLocsByKey = new Map();
-  const add = (key, loc) => {
-    const locs = currentLocsByKey.get(key);
-    if (!locs) currentLocsByKey.set(key, [loc]);
-    else if (!locs.includes(loc)) locs.push(loc);
-  };
-  const previousPathsById = new Map(
-    publishedRecords
-      .filter(({ previousPaths }) => previousPaths?.length > 0)
-      .map(({ id, previousPaths }) => [id, previousPaths.map(localeSlugKey)]),
-  );
-  for (const job of jobs) {
-    for (const route of pathsForJob(job)) {
-      const { locale, key } = localeSlugKey(route);
-      const loc = `https://frontaliereticino.ch${route}`;
-      add(key, loc);
-      for (const slug of [
-        ...(job.previousSlugsByLocale?.[locale] || []),
-        ...(job.previousSlugs || []),
-      ]) add(`${locale}/${slug}`, loc);
-      for (const previous of previousPathsById.get(job.id) || []) {
-        if (previous.locale === locale) add(previous.key, loc);
-      }
-    }
-  }
-  return (oldLoc) => currentLocsByKey.get(localeSlugKey(new URL(oldLoc).pathname).key) || [];
 }
 
 /**

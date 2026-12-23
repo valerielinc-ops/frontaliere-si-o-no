@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bms-building-800f72b1732c",
-      "slug": "team-leader-logistique-100-h-f-d-bms-building-ch",
+      "slug": "capo-squadra-logistique-100-f-m-d-bms-building-materials-bulle",
       "slugByLocale": {
         "fr": "team-leader-logistique-100-h-f-d-bms-building-ch",
-        "it": "team-leader-logistique-100-h-f-d-bms-building-ch",
+        "it": "capo-squadra-logistique-100-f-m-d-bms-building-materials-bulle",
         "en": "team-leader-logistique-100-h-f-d-bms-building-ch",
-        "de": "team-leader-logistique-100-h-f-d-bms-building-ch"
+        "de": "teamleiter-logistik-100-m-w-d-bms-building-materials-bulle"
       },
       "company": "BMS Building Materials",
       "companyKey": "bms-building",
@@ -106,7 +106,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:47:53.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:47:53.199Z"
+      "firstSeenAt": "2026-12-23T14:47:53.199Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "team-leader-logistique-100-h-f-d-bms-building-ch"
+        ],
+        "de": [
+          "team-leader-logistique-100-h-f-d-bms-building-ch"
+        ]
+      }
     },
     {
       "id": "bms-building-bcf19eabd73a",

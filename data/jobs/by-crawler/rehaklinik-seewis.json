@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rehaklinik-seewis",
-  "assembledAt": "2026-12-23T13:22:16.991Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:10:41.527Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
         "en": "senior-physician-psychiatry-psychosomatics-a-60-100-kurhaus-seewis-im-prattigau",
-        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau",
+        "de": "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
         "fr": "medecin-principal-psychiatrie-psychosomatique-a-60-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -34,7 +34,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.201Z",
+      "crawledAt": "2026-12-23T21:10:31.097Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -54,23 +54,24 @@
       "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+        ],
         "it": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
         ],
         "en": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
         ],
-        "de": [
-          "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
-        ],
         "fr": [
           "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik"
         ]
       },
+      "previousSlugs": [
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-seewis-im-prattigau-rehaklinik",
+        "oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100-kurhaus-seewis-im-prattigau"
+      ],
       "firstSeenAt": "2026-10-11T09:42:52.847Z",
       "salaryMin": 110500,
       "salaryMax": 154000,
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:22:09.201Z",
+      "validThrough": "2027-01-22T21:10:31.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
         "en": "psychologist-psychologist-a-80-100-kurhaus-seewis-im-prattigau",
-        "de": "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau",
+        "de": "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
         "fr": "psychologue-psychologue-a-80-100-kurhaus-seewis-im-prattigau"
       },
       "company": "Kurhaus",
@@ -120,7 +121,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.198Z",
+      "crawledAt": "2026-12-23T21:10:31.095Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -140,12 +141,11 @@
       "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
-        "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau",
-        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
+          "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
+        ],
         "it": [
           "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
           "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau",
@@ -154,14 +154,16 @@
         "en": [
           "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
         ],
-        "de": [
-          "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
-          "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
-        ],
         "fr": [
           "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch"
         ]
       },
+      "previousSlugs": [
+        "psychologe-psychologin-a-80-100-seewis-im-prattigau-rehaklinik-seewis-ch",
+        "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau",
+        "psychologe-psychologin-a-60-100-seewis-im-prattigau-rehaklinik-seewis-ch",
+        "psychologe-psychologin-a-60-100-kurhaus-seewis-im-prattigau"
+      ],
       "firstSeenAt": "2026-10-11T09:42:52.841Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -177,7 +179,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T13:22:09.198Z",
+      "validThrough": "2027-02-10T21:10:31.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -186,7 +188,7 @@
       "slugByLocale": {
         "it": "psicoterapeuta-a-50-kurhaus-dussnang",
         "en": "psychotherapist-a-50-kurhaus-dussnang",
-        "de": "psychotherapeutin-a-50-kurhaus-dussnang",
+        "de": "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
         "fr": "psychotherapeute-a-50-kurhaus-dussnang"
       },
       "company": "Kurhaus",
@@ -211,7 +213,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.172Z",
+      "crawledAt": "2026-12-23T21:10:31.094Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -231,11 +233,10 @@
       "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
-        "psychotherapeutin-a-50-kurhaus-dussnang"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychotherapeutin-a-50-kurhaus-dussnang"
+        ],
         "it": [
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
           "psychotherapeutin-a-50-kurhaus-dussnang"
@@ -244,14 +245,15 @@
           "psychotherapeutin-a-50-kurhaus-dussnang",
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
         ],
-        "de": [
-          "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
-        ],
         "fr": [
           "psychotherapeutin-a-50-kurhaus-dussnang",
           "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch"
         ]
       },
+      "previousSlugs": [
+        "psychotherapeutin-a-50-dussnang-rehaklinik-seewis-ch",
+        "psychotherapeutin-a-50-kurhaus-dussnang"
+      ],
       "firstSeenAt": "2026-12-18T23:16:07.219Z",
       "salaryMin": 40800,
       "salaryMax": 57000,
@@ -267,8 +269,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:22:09.172Z",
+      "validThrough": "2027-03-18T21:10:31.094Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rehaklinik-seewis-4b1f955dbf69",
+      "slug": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
+      "slugByLocale": {
+        "de": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch",
+        "it": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
+        "en": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
+        "fr": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen"
+      },
+      "company": "Kurhaus",
+      "companyKey": "rehaklinik-seewis",
+      "companyDomain": "vitrea-gesundheit.ch",
+      "title": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)",
+      "titleByLocale": {
+        "de": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)",
+        "it": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)",
+        "en": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)",
+        "fr": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)"
+      },
+      "description": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)\nArbeitsort: Praxis am Martinsberg, Oberwangen TG\nMehr über uns erfährst du unter: www.praxis-am-martinsberg.ch\nDu bist eine engagierte und herzliche Persönlichkeit mit einer abgeschlossenen Ausbildung als Medizinische/r Praxisassistent/in (MPA) und möchtest deine Fachkompetenz in einem wertschätzenden Umfeld einbringen? Dann bist du bei uns genau richtig.\nFür unsere Hausarztpraxis am Martinsberg in Oberwangen suchen wir eine zuverlässige Verstärkung, die unser Team mit Freude und Eigeninitiative unterstützt. Dich erwartet ein familiäres Arbeitsklima mit kurzen Kommunikationswegen, regelmässigem fachlichem Austausch und Raum für deine persönliche Weiterentwicklung. Gemeinsam setzen wir uns für eine qualitativ hochwertige und patientenorientierte medizinische Versorgung ein.\nDarauf darfst du dich freuen:\n- Abwechslungsreiche und verantwortungsvolle Tätigkeit mit einem vielseitigen Aufgabengebiet in der hausärztlichen Versorgung: Blutentnahmen, Laboranalysen, Infusionen, Injektionen, Wundversorgungen sowie EKGs und digitale Röntgenaufnahmen.\n- Durchführung und Instruktion von diagnostischen Untersuchungen wie 24h-EKG, 24h-Blutdruckmessungen, Spirometrie und Schlafapnoe-Screening sowie aktive Unterstützung der ärztlichen Sprechstunde.\n- Vielseitige Aufgaben in der Patientenbetreuung und Administration: Patientenempfang, Telefontriage, Schreiben von ärztlichen Berichten ab Diktat, E-Mail-Korrespondenz, Führung der elektronischen Krankengeschichte (Aeskulap) sowie Apotheken- und Materialbewirtschaftung.\n- Persönliches und wertschätzendes Arbeitsumfeld in einem eingespielten, motivierten Team mit regelmässigen Team- und MPA-Sitzungen.\n- Attraktive Arbeitsbedingungen mit geregelten Arbeitszeiten, ohne Wochenenddienste, fünf Wochen Ferien (zusätzlicher Ferienkauf möglich), kostenlosem Parkplatz sowie grosszügige Unterstützung bei fachlichen Weiterbildungen inklusive Kostenübernahme und bezahlter Weiterbildungszeit.\nDarüber freuen wir uns:\n- Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in EFZ mit Röntgendiplom (Weiterbildung im dosisintensiven Röntgen von Vorteil).\n- Berufserfahrung in einer Arztpraxis sowie fundierte Kenntnisse in der Sprechstundenassistenz, Labordiagnostik und Patientenbetreuung.\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise mit ausgeprägtem Verantwortungsbewusstsein und schneller Auffassungsgabe.\n- Teamfähigkeit, Freude an der interdisziplinären Zusammenarbeit und die Bereitschaft, sich aktiv ins Team einzubringen.\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und sehr gute Deutschkenntnisse in Wort und Schrift.\nDas bieten wir:\nWeiterbildungen\nKostenlos parkieren\nTeilzeit arbeiten\nGratis Sport & Wellness\nDarum Rehaklinik Dussnang\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle\nLea Bischof\nLeitende Medizinische Praxiskoordinatorin\nTel.: +41 71 977 13 13\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
+      "descriptionByLocale": {
+        "de": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)\nArbeitsort: Praxis am Martinsberg, Oberwangen TG\nMehr über uns erfährst du unter: www.praxis-am-martinsberg.ch\nDu bist eine engagierte und herzliche Persönlichkeit mit einer abgeschlossenen Ausbildung als Medizinische/r Praxisassistent/in (MPA) und möchtest deine Fachkompetenz in einem wertschätzenden Umfeld einbringen? Dann bist du bei uns genau richtig.\nFür unsere Hausarztpraxis am Martinsberg in Oberwangen suchen wir eine zuverlässige Verstärkung, die unser Team mit Freude und Eigeninitiative unterstützt. Dich erwartet ein familiäres Arbeitsklima mit kurzen Kommunikationswegen, regelmässigem fachlichem Austausch und Raum für deine persönliche Weiterentwicklung. Gemeinsam setzen wir uns für eine qualitativ hochwertige und patientenorientierte medizinische Versorgung ein.\nDarauf darfst du dich freuen:\n- Abwechslungsreiche und verantwortungsvolle Tätigkeit mit einem vielseitigen Aufgabengebiet in der hausärztlichen Versorgung: Blutentnahmen, Laboranalysen, Infusionen, Injektionen, Wundversorgungen sowie EKGs und digitale Röntgenaufnahmen.\n- Durchführung und Instruktion von diagnostischen Untersuchungen wie 24h-EKG, 24h-Blutdruckmessungen, Spirometrie und Schlafapnoe-Screening sowie aktive Unterstützung der ärztlichen Sprechstunde.\n- Vielseitige Aufgaben in der Patientenbetreuung und Administration: Patientenempfang, Telefontriage, Schreiben von ärztlichen Berichten ab Diktat, E-Mail-Korrespondenz, Führung der elektronischen Krankengeschichte (Aeskulap) sowie Apotheken- und Materialbewirtschaftung.\n- Persönliches und wertschätzendes Arbeitsumfeld in einem eingespielten, motivierten Team mit regelmässigen Team- und MPA-Sitzungen.\n- Attraktive Arbeitsbedingungen mit geregelten Arbeitszeiten, ohne Wochenenddienste, fünf Wochen Ferien (zusätzlicher Ferienkauf möglich), kostenlosem Parkplatz sowie grosszügige Unterstützung bei fachlichen Weiterbildungen inklusive Kostenübernahme und bezahlter Weiterbildungszeit.\nDarüber freuen wir uns:\n- Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in EFZ mit Röntgendiplom (Weiterbildung im dosisintensiven Röntgen von Vorteil).\n- Berufserfahrung in einer Arztpraxis sowie fundierte Kenntnisse in der Sprechstundenassistenz, Labordiagnostik und Patientenbetreuung.\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise mit ausgeprägtem Verantwortungsbewusstsein und schneller Auffassungsgabe.\n- Teamfähigkeit, Freude an der interdisziplinären Zusammenarbeit und die Bereitschaft, sich aktiv ins Team einzubringen.\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und sehr gute Deutschkenntnisse in Wort und Schrift.\nDas bieten wir:\nWeiterbildungen\nKostenlos parkieren\nTeilzeit arbeiten\nGratis Sport & Wellness\nDarum Rehaklinik Dussnang\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle\nLea Bischof\nLeitende Medizinische Praxiskoordinatorin\nTel.: +41 71 977 13 13\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
+        "it": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)\nArbeitsort: Praxis am Martinsberg, Oberwangen TG\nMehr über uns erfährst du unter: www.praxis-am-martinsberg.ch\nDu bist eine engagierte und herzliche Persönlichkeit mit einer abgeschlossenen Ausbildung als Medizinische/r Praxisassistent/in (MPA) und möchtest deine Fachkompetenz in einem wertschätzenden Umfeld einbringen? Dann bist du bei uns genau richtig.\nFür unsere Hausarztpraxis am Martinsberg in Oberwangen suchen wir eine zuverlässige Verstärkung, die unser Team mit Freude und Eigeninitiative unterstützt. Dich erwartet ein familiäres Arbeitsklima mit kurzen Kommunikationswegen, regelmässigem fachlichem Austausch und Raum für deine persönliche Weiterentwicklung. Gemeinsam setzen wir uns für eine qualitativ hochwertige und patientenorientierte medizinische Versorgung ein.\nDarauf darfst du dich freuen:\n- Abwechslungsreiche und verantwortungsvolle Tätigkeit mit einem vielseitigen Aufgabengebiet in der hausärztlichen Versorgung: Blutentnahmen, Laboranalysen, Infusionen, Injektionen, Wundversorgungen sowie EKGs und digitale Röntgenaufnahmen.\n- Durchführung und Instruktion von diagnostischen Untersuchungen wie 24h-EKG, 24h-Blutdruckmessungen, Spirometrie und Schlafapnoe-Screening sowie aktive Unterstützung der ärztlichen Sprechstunde.\n- Vielseitige Aufgaben in der Patientenbetreuung und Administration: Patientenempfang, Telefontriage, Schreiben von ärztlichen Berichten ab Diktat, E-Mail-Korrespondenz, Führung der elektronischen Krankengeschichte (Aeskulap) sowie Apotheken- und Materialbewirtschaftung.\n- Persönliches und wertschätzendes Arbeitsumfeld in einem eingespielten, motivierten Team mit regelmässigen Team- und MPA-Sitzungen.\n- Attraktive Arbeitsbedingungen mit geregelten Arbeitszeiten, ohne Wochenenddienste, fünf Wochen Ferien (zusätzlicher Ferienkauf möglich), kostenlosem Parkplatz sowie grosszügige Unterstützung bei fachlichen Weiterbildungen inklusive Kostenübernahme und bezahlter Weiterbildungszeit.\nDarüber freuen wir uns:\n- Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in EFZ mit Röntgendiplom (Weiterbildung im dosisintensiven Röntgen von Vorteil).\n- Berufserfahrung in einer Arztpraxis sowie fundierte Kenntnisse in der Sprechstundenassistenz, Labordiagnostik und Patientenbetreuung.\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise mit ausgeprägtem Verantwortungsbewusstsein und schneller Auffassungsgabe.\n- Teamfähigkeit, Freude an der interdisziplinären Zusammenarbeit und die Bereitschaft, sich aktiv ins Team einzubringen.\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und sehr gute Deutschkenntnisse in Wort und Schrift.\nDas bieten wir:\nWeiterbildungen\nKostenlos parkieren\nTeilzeit arbeiten\nGratis Sport & Wellness\nDarum Rehaklinik Dussnang\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle\nLea Bischof\nLeitende Medizinische Praxiskoordinatorin\nTel.: +41 71 977 13 13\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
+        "en": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)\nArbeitsort: Praxis am Martinsberg, Oberwangen TG\nMehr über uns erfährst du unter: www.praxis-am-martinsberg.ch\nDu bist eine engagierte und herzliche Persönlichkeit mit einer abgeschlossenen Ausbildung als Medizinische/r Praxisassistent/in (MPA) und möchtest deine Fachkompetenz in einem wertschätzenden Umfeld einbringen? Dann bist du bei uns genau richtig.\nFür unsere Hausarztpraxis am Martinsberg in Oberwangen suchen wir eine zuverlässige Verstärkung, die unser Team mit Freude und Eigeninitiative unterstützt. Dich erwartet ein familiäres Arbeitsklima mit kurzen Kommunikationswegen, regelmässigem fachlichem Austausch und Raum für deine persönliche Weiterentwicklung. Gemeinsam setzen wir uns für eine qualitativ hochwertige und patientenorientierte medizinische Versorgung ein.\nDarauf darfst du dich freuen:\n- Abwechslungsreiche und verantwortungsvolle Tätigkeit mit einem vielseitigen Aufgabengebiet in der hausärztlichen Versorgung: Blutentnahmen, Laboranalysen, Infusionen, Injektionen, Wundversorgungen sowie EKGs und digitale Röntgenaufnahmen.\n- Durchführung und Instruktion von diagnostischen Untersuchungen wie 24h-EKG, 24h-Blutdruckmessungen, Spirometrie und Schlafapnoe-Screening sowie aktive Unterstützung der ärztlichen Sprechstunde.\n- Vielseitige Aufgaben in der Patientenbetreuung und Administration: Patientenempfang, Telefontriage, Schreiben von ärztlichen Berichten ab Diktat, E-Mail-Korrespondenz, Führung der elektronischen Krankengeschichte (Aeskulap) sowie Apotheken- und Materialbewirtschaftung.\n- Persönliches und wertschätzendes Arbeitsumfeld in einem eingespielten, motivierten Team mit regelmässigen Team- und MPA-Sitzungen.\n- Attraktive Arbeitsbedingungen mit geregelten Arbeitszeiten, ohne Wochenenddienste, fünf Wochen Ferien (zusätzlicher Ferienkauf möglich), kostenlosem Parkplatz sowie grosszügige Unterstützung bei fachlichen Weiterbildungen inklusive Kostenübernahme und bezahlter Weiterbildungszeit.\nDarüber freuen wir uns:\n- Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in EFZ mit Röntgendiplom (Weiterbildung im dosisintensiven Röntgen von Vorteil).\n- Berufserfahrung in einer Arztpraxis sowie fundierte Kenntnisse in der Sprechstundenassistenz, Labordiagnostik und Patientenbetreuung.\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise mit ausgeprägtem Verantwortungsbewusstsein und schneller Auffassungsgabe.\n- Teamfähigkeit, Freude an der interdisziplinären Zusammenarbeit und die Bereitschaft, sich aktiv ins Team einzubringen.\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und sehr gute Deutschkenntnisse in Wort und Schrift.\nDas bieten wir:\nWeiterbildungen\nKostenlos parkieren\nTeilzeit arbeiten\nGratis Sport & Wellness\nDarum Rehaklinik Dussnang\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle\nLea Bischof\nLeitende Medizinische Praxiskoordinatorin\nTel.: +41 71 977 13 13\nBewerbungen können nur direkt über das Job-Portal übermittelt werden.",
+        "fr": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)\nArbeitsort: Praxis am Martinsberg, Oberwangen TG\nMehr über uns erfährst du unter: www.praxis-am-martinsberg.ch\nDu bist eine engagierte und herzliche Persönlichkeit mit einer abgeschlossenen Ausbildung als Medizinische/r Praxisassistent/in (MPA) und möchtest deine Fachkompetenz in einem wertschätzenden Umfeld einbringen? Dann bist du bei uns genau richtig.\nFür unsere Hausarztpraxis am Martinsberg in Oberwangen suchen wir eine zuverlässige Verstärkung, die unser Team mit Freude und Eigeninitiative unterstützt. Dich erwartet ein familiäres Arbeitsklima mit kurzen Kommunikationswegen, regelmässigem fachlichem Austausch und Raum für deine persönliche Weiterentwicklung. Gemeinsam setzen wir uns für eine qualitativ hochwertige und patientenorientierte medizinische Versorgung ein.\nDarauf darfst du dich freuen:\n- Abwechslungsreiche und verantwortungsvolle Tätigkeit mit einem vielseitigen Aufgabengebiet in der hausärztlichen Versorgung: Blutentnahmen, Laboranalysen, Infusionen, Injektionen, Wundversorgungen sowie EKGs und digitale Röntgenaufnahmen.\n- Durchführung und Instruktion von diagnostischen Untersuchungen wie 24h-EKG, 24h-Blutdruckmessungen, Spirometrie und Schlafapnoe-Screening sowie aktive Unterstützung der ärztlichen Sprechstunde.\n- Vielseitige Aufgaben in der Patientenbetreuung und Administration: Patientenempfang, Telefontriage, Schreiben von ärztlichen Berichten ab Diktat, E-Mail-Korrespondenz, Führung der elektronischen Krankengeschichte (Aeskulap) sowie Apotheken- und Materialbewirtschaftung.\n- Persönliches und wertschätzendes Arbeitsumfeld in einem eingespielten, motivierten Team mit regelmässigen Team- und MPA-Sitzungen.\n- Attraktive Arbeitsbedingungen mit geregelten Arbeitszeiten, ohne Wochenenddienste, fünf Wochen Ferien (zusätzlicher Ferienkauf möglich), kostenlosem Parkplatz sowie grosszügige Unterstützung bei fachlichen Weiterbildungen inklusive Kostenübernahme und bezahlter Weiterbildungszeit.\nDarüber freuen wir uns:\n- Abgeschlossene Ausbildung als Medizinische/r Praxisassistent/in EFZ mit Röntgendiplom (Weiterbildung im dosisintensiven Röntgen von Vorteil).\n- Berufserfahrung in einer Arztpraxis sowie fundierte Kenntnisse in der Sprechstundenassistenz, Labordiagnostik und Patientenbetreuung.\n- Selbstständige, zuverlässige und strukturierte Arbeitsweise mit ausgeprägtem Verantwortungsbewusstsein und schneller Auffassungsgabe.\n- Teamfähigkeit, Freude an der interdisziplinären Zusammenarbeit und die Bereitschaft, sich aktiv ins Team einzubringen.\n- Einfühlungsvermögen, eine wertschätzende Kommunikation und sehr gute Deutschkenntnisse in Wort und Schrift.\nDas bieten wir:\nWeiterbildungen\nKostenlos parkieren\nTeilzeit arbeiten\nGratis Sport & Wellness\nDarum Rehaklinik Dussnang\nWir zählen zu den führenden Reha-Spezialisten der Schweiz und sind Teil der VITREA Schweiz. Für dich bedeutet das viel Abwechslung und interdisziplinäre Zusammenarbeit auf hohem fachlichem Niveau, gleichzeitig auf Augenhöhe. Wenn du also etwas bewegen und beruflich weiterkommen willst, bist du bei uns genau richtig. Denn bei uns können sich alle einbringen.\nJetzt bewerben Klicken Sie auf diesen Link, um sich für die Stelle zu bewerben.\nFragen zum Bewerbungsprozess\nLevent Tolun\nHR Business Partner\nTel.: +41 71 978 60 49\nFragen zur Stelle\nLea Bischof\nLeitende Medizinische Praxiskoordinatorin\nTel.: +41 71 977 13 13\nBewerbungen können nur direkt über das Job-Portal übermittelt werden."
+      },
+      "location": "Fischingen",
+      "canton": "TG",
+      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592500-medizinische-r-praxisassistentin-80-100-jobsharing-moglich?name=%C3%84rzteschaft",
+      "source": "Kurhaus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:10:31.091Z",
+      "addressLocality": "Fischingen",
+      "addressRegion": "TG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8376",
+      "streetAddress": "Fischingen",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592500-medizinische-r-praxisassistentin-80-100-jobsharing-moglich?name=%C3%84rzteschaft",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+        ],
+        "en": [
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-fischingen-rehaklinik-seewis-ch"
+      ],
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T21:10:31.091Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:10:31.091Z"
     }
   ]
 }

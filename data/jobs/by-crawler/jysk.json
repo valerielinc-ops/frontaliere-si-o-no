@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jysk",
-  "assembledAt": "2026-12-23T14:07:57.646Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:22:51.024Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "company-z5wes3",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-22T09:09:03.692Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto (a) 80-100 %",
@@ -89,7 +89,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T14:06:50.293Z",
+      "validThrough": "2027-03-22T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62000,
       "salaryMax": 94000
@@ -115,7 +115,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-20T22:55:16.886Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto (a) 80% Regione di Thurgau",
@@ -181,7 +181,7 @@
       "addressRegion": "TG",
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T14:06:50.293Z",
+      "validThrough": "2027-03-20T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 46000,
       "salaryMax": 69600
@@ -207,7 +207,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità di magazzino (a) 40-60% presso la filiale di Seewen",
@@ -278,7 +278,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:06:50.293Z",
+      "validThrough": "2027-03-19T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "previousSlugCantonByLocale": {
         "it": {
@@ -321,7 +321,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-16T21:23:00.285Z",
       "slugByLocale": {
         "it": "addetta-addetto-alle-vendite-a-40-60-nella-filiale-di-wilderswil-jysk-wilderswil",
@@ -360,7 +360,7 @@
       "addressRegion": "BE",
       "streetAddress": "Wilderswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T14:06:50.293Z",
+      "validThrough": "2027-03-18T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "previousSlugs": [
@@ -401,7 +401,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-18T01:44:08.018Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità del magazzino (a) 80-100 % presso la filiale di Wettingen",
@@ -461,7 +461,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T14:06:50.293Z",
+      "validThrough": "2027-03-17T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 62000,
@@ -488,7 +488,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20% per supporto il sabato presso la filiale di Regensdorf",
@@ -549,7 +549,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T14:06:50.293Z",
+      "validThrough": "2027-03-16T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 14700,
@@ -576,7 +576,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20-40% presso la filiale di Muri b Bern",
@@ -637,7 +637,7 @@
       "addressRegion": "BE",
       "streetAddress": "Muri bei Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:06:50.293Z",
+      "validThrough": "2027-03-16T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 27400,
@@ -664,7 +664,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-60% presso la filiale di Regensdorf",
@@ -725,7 +725,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:06:50.293Z",
+      "validThrough": "2027-03-15T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 44100,
@@ -752,7 +752,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 80-100% per la Region Seeland",
@@ -809,7 +809,7 @@
       "addressRegion": "BE",
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T14:06:50.293Z",
+      "validThrough": "2027-03-14T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 57500,
@@ -836,7 +836,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità del magazzino (a) 40% presso la filiale di Schlieren",
@@ -896,7 +896,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T14:06:50.293Z",
+      "validThrough": "2027-03-13T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 29400,
@@ -923,7 +923,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-a-20-40-presso-la-filiale-heimberg-jysk-heimberg",
@@ -962,7 +962,7 @@
       "addressRegion": "BE",
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T14:06:50.293Z",
+      "validThrough": "2027-03-11T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "previousSlugs": [
@@ -1003,7 +1003,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Responsabile di negozio in formazione (tutti i generi) 80–100% per la regione di Thalwil e Wädenswil",
@@ -1013,7 +1013,7 @@
       },
       "descriptionByLocale": {
         "it": "Vuoi iniziare la tua carriera in uno dei migliori programmi di formazione nel commercio al dettaglio della Svizzera e dirigere un tuo punto vendita entro 9-12 mesi? 💪\n\nAllora candidati al nostro programma di formazione per Store Manager! 🙋\nCOSA TI OFFRIAMO\n\nAvrai la possibilità di entrare a far parte di un’azienda del commercio al dettaglio che desidera essere, come datore di lavoro, la prima scelta delle candidate e dei candidati. Come ambasciatore/ambasciatrice di JYSK, avrai i seguenti vantaggi:\n\n- Un programma di formazione di cinque settimane con corsi interattivi su tutti gli aspetti più importanti della gestione di una filiale JYSK, affiancati da esperti esperti di vendita e HR che ti formeranno e ti faranno coaching.\n\n- Avrai a disposizione una figura esperta dell’organizzazione come mentor, per supportare te e le tue esigenze di sviluppo\n\n- Durante il programma svolgerai il ruolo di vice responsabile di filiale e ti assumerai quindi responsabilità sin dall’inizio\n\n- Possibilità di realizzarti e di assumerti responsabilità\n\n- Bonus sul fatturato superiore alla media per tutto il team\n\n- Sconto del 20% presso JYSK e altre aziende del gruppo Lars Larsen\n\n- Ottime prestazioni della cassa pensioni\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Ulteriori vantaggi come, ad esempio, un’assicurazione integrativa contro gli infortuni superiore alla media, diverse attività (festa annuale, eventi di team) e fantastici regali per gli anniversari\nIN COSA CONSISTE IL NOSTRO PROGRAMMA TRAINEE\n\nIl nostro programma offre corsi di alta qualità su leadership, management e gestione della filiale, abbinati a esperienza pratica e conoscenze teoriche. Di norma, lavorerai e imparerai a stretto contatto con altri trainee e con il tuo mentor.\n\n- Cinque moduli della durata di una settimana ciascuno: conoscenze teoriche, casi di studio e giochi di ruolo, lavori di gruppo, team building e discussioni in plenaria\n\n- Tra un modulo e l’altro riceverai formazione sul posto di lavoro e coaching da un Store Manager mentor che ti verrà assegnato\n\n- Al termine dei moduli ti aspetta una festa per celebrare la conclusione del programma\nL’obiettivo finale del programma di formazione per Store Manager è prepararti a gestire una tua filiale nel prossimo futuro.\nCOSA DOVRESTI AVERE\n\n- Impegno per lo sviluppo tuo e delle tue colleghe e dei tuoi colleghi\n\n- Comunichi in modo motivante e inclusivo e sei in grado di creare un clima di lavoro positivo\n\n- Idealmente hai già esperienza nella gestione, motivazione e crescita di un team\n\n- Sei orientato/a ai risultati e hai la passione per il commercio al dettaglio\n\n- Hai la capacità di mantenere la calma e la determinazione anche nelle situazioni di stress\n\n- Ti trovi perfettamente a tuo agio in un ambiente di lavoro dinamico e in continuo cambiamento\n\n- Ti piace il lavoro fisico, hai una mentalità pratica e dai il buon esempio\n\n- Sei flessibile e disponibile a lavorare anche il sabato\nCANDIDATI OGGI STESSO!",
-        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that would like to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
+        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that wants to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
         "de": "Möchtest du deine Karriere in einem der besten Detailhandelsprogramme der Schweiz starten und innerhalb von 9-12 Monaten eine eigene Filiale leiten? 💪\n\nDann bewirb dich für unser Store Manager Traineeprogramm! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Ein fünf Wochen langes Traineeprogramm mit interaktiven Schulungen zu allen wichtigen Aspekten der JYSK-Filialführung, begleitet von erfahrenen Experten aus dem Verkauf und HR, die dich trainieren und coachen.\n\n- Ein/e erfahrene/r Mentor/in aus der Organisation steht dir und deinem Entwicklungsbedarf zur Verfügung\n\n- Während des Programms wirst du als stellvertretende Filialleitung eingesetzt und übernimmst dadurch von Anfang an Verantwortung\n\n- Möglichkeiten zur eigenen Entfaltung und Eigenverantwortung\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM GEHT ES IN UNSEREM TRAINEE PROGRAMM\n\nUnser Programm bietet qualitativ hochwertige Trainings in Führung, Management und Filialbetrieb, kombiniert mit praktischer Erfahrung und theoretischem Wissen. In der Regel arbeitest und lernst du in enger Zusammenarbeit mit anderen Trainees und deinem Mentor.\n\n- Fünf Module von jeweils einer Woche Dauer: Theoriewissen, Fall- und Rollenspiele, Gruppenarbeiten, Teambuilding und Diskussionen im Plenum\n\n- Zwischen den Modulen wirst du mit einem zugewiesenen Store Manager Mentor am Arbeitsplatz geschult und erhältst Coaching\n\n- Nach Beendigung der Module erwartet dich eine Feier, um den Abschluss des Programms zu feiern\nDas ultimative Ziel des Store Manager Trainee-Programms ist es, dich darauf vorzubereiten, in naher Zukunft deine eigene Filiale zu führen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Engagement für deine und die Entwicklung deiner Kolleginnen und Kollegen\n\n- Du kommunizierst motivierend und einbeziehend und bist in der Lage, ein positives Arbeitsklima zu schaffen\n\n- Optimalerweise bringst du bereits Erfahrung in der Führung, Motivation und Entwicklung eines Teams mit\n\n- Du bist ergebnisorientiert und hast eine Leidenschaft für den Detailhandel\n\n- Du hast die Fähigkeit, auch in stressigen Situationen ruhig und zielstrebig zu bleiben\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
         "fr": "Souhaitez-vous lancer votre carrière dans l’un des meilleurs programmes de formation au commerce de détail de Suisse et diriger votre propre magasin en 9-12 mois ? 💪\n\nAlors, postulez à notre programme de formation de responsables de magasin ! 🙋\nCE QUE NOUS VOUS OFFRONS\n\nVous aurez la possibilité de rejoindre une entreprise du commerce de détail qui souhaite être l’employeur de premier choix des candidates et candidats. En tant qu’ambassadeur ou ambassadrice de JYSK, vous bénéficierez des avantages suivants :\n\n- Un programme de formation de cinq semaines comprenant des formations interactives sur tous les aspects essentiels de la gestion d’un magasin JYSK, encadré par des experts expérimentés des ventes et des RH, qui vous formeront et vous accompagneront.\n\n- Vous bénéficierez de l’accompagnement d’un·e mentor·e expérimenté·e de l’organisation, adapté à vos besoins de développement.\n\n- Pendant le programme, vous exercerez les fonctions de responsable adjoint·e de magasin et assumerez ainsi des responsabilités dès le début.\n\n- Des possibilités de vous épanouir et d’assumer des responsabilités en toute autonomie.\n\n- Un bonus sur le chiffre d’affaires supérieur à la moyenne pour toute l’équipe.\n\n- 20% de réduction chez JYSK et dans d’autres entreprises du groupe Lars Larsen.\n\n- Excellentes prestations de caisse de pension\n\n- 5 semaines de vacances, qui augmentent tous les 5 ans de service\n\n- D’autres avantages, comme une assurance complémentaire accident supérieure à la moyenne, diverses activités (fête annuelle, événements d’équipe) et de superbes cadeaux d’ancienneté\nEN QUOI CONSISTE NOTRE PROGRAMME DE TRAINEES\n\nNotre programme propose des formations de qualité en leadership, en management et en gestion de magasin, combinées à une expérience pratique et à des connaissances théoriques. En règle générale, vous travaillez et apprenez en étroite collaboration avec d’autres stagiaires et votre mentor.\n\n- Cinq modules d’une semaine chacun : connaissances théoriques, études de cas et jeux de rôle, travaux de groupe, team building et discussions en plénière\n\n- Entre les modules, vous recevrez une formation sur votre lieu de travail auprès d’un manager de magasin qui vous sera attribué comme mentor, et bénéficierez d’un accompagnement\n\n- À la fin des modules, une fête vous attend pour célébrer l’achèvement du programme\nL’objectif ultime du programme de formation de Store Manager est de vous préparer à diriger votre propre magasin dans un avenir proche.\nCE QUE VOUS DEVEZ APPORTER\n\n- Engagement envers votre développement et celui de vos collègues\n\n- Vous communiquez de manière motivante et inclusive et êtes capable de créer un climat de travail positif\n\n- Idéalement, vous avez déjà de l’expérience dans la direction, la motivation et le développement d’une équipe\n\n- Vous avez le souci des résultats et une passion pour le commerce de détail\n\n- Vous avez la capacité de rester calme et déterminé dans des situations stressantes.\n\n- Vous vous sentez parfaitement à votre place dans un environnement de travail dynamique en constante évolution.\n\n- Vous aimez le travail physique, avez un état d’esprit pratique et montrez l’exemple\n\n- Vous êtes flexible et prêt(e) à travailler également les samedis\nPOSTULEZ DÈS AUJOURD’HUI !"
       },
@@ -1061,9 +1061,9 @@
       "addressRegion": "ZH",
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:06:50.293Z",
+      "validThrough": "2027-03-11T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "experienceLevel": "intern",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1091,7 +1091,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Vice capo della sezione (a) 80-100% a Baden-Dättwil",
@@ -1100,10 +1100,10 @@
         "fr": "Chef de section adjoint (a) 80-100% à Baden-Dättwil"
       },
       "descriptionByLocale": {
-        "it": "Sei pronto a 106 il team con la gestione delle filiali e ad allenare per ottenere risultati migliori e offrire ai nostri clienti un'esperienza unica di shopping?\nAllora potresti essere il vice di sezione che stiamo cercando!\nCosa ti stai facendo?\n\nAvrete la possibilità di entrare in una società di commercio al dettaglio che vorrebbe essere la prima scelta di candidati come datore di lavoro. Come ambasciatore JYSK si otterrà i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e l'ACEring\n\n- Competizioni interne tra filiali con prezzi interessanti come denaro o buoni\n\n- Bonus di reddito superiore alla media per l'intera squadra\n\n- 20% di sconto sulle società del Gruppo Lars Larsen e JYSK\n\n- Prestazioni dei fondi pensione di punta\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Altri vantaggi come un'assicurazione aggiuntiva sopra la media infortuni, varie attività (festa annuale, eventi di squadra) e grandi regali anniversario\nQuando sara' nel tuo lavoro da nent\n\n- Insieme alla gestione del ramo ottimizzi i processi del ramo per ottenere risultati di vendita elevati\n\n- Si assicurano le campagne settimanali e un atteggiamento positivo di vendita dei dipendenti\n\n- Guidate e allenate la vostra squadra sul pavimento delle vendite\n\n- Addestrate il vostro team in azione orientata al cliente e vendite aggiuntive\n\n- In futuro ti vedrai come il manager di filiale del tuo ramo e l'impegno portato per arrivare lì\nIncontra uno dei nostri manager e scopri di più sul lavoro qui.\nCHE COSA MITTI SOLI\n\n- Esperienza nella leadership e motivazione di un team, preferibilmente nel commercio al dettaglio o nel settore alberghiero\n\n- Ispirare personalità comunicativa con orientamento alle vendite\n\n- Ti senti ben curato in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mente pratica e prendere il comando con buoni esempi\n\n- Siete pronti a prendere la responsabilità per il vostro ramo e i suoi risultati\n\n- Hai la capacità di rimanere calmo e concentrato anche in situazioni di stress\n\n- Sei flessibile e pronto a lavorare il sabato\nNon ci saro'.",
-        "en": "Are you ready to motivate the team with the branch management and to coach to achieve top results and offer our customers a unique shopping experience?\nThen you could be the deputy branch line we're looking for!\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that would like to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between branches with attractive prices such as money or vouchers\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWHEN IT IS GONNA BE IN YOUR NEXT JOB\n\n- Together with the branch management you optimize the branch processes for great sales results\n\n- You ensure the weekly campaigns and a positive sales attitude of the employees\n\n- You lead and coach your team on the sales floor\n\n- You train your team in customer-oriented action and additional sales\n\n- In the future you will see yourself as the branch manager of your own branch and bringt commitment to get there\nMeet one of our branch managers and learn more about the job here.\nWHAT YOU MITTING SOLTEST\n\n- Experience in leadership and motivation of a team, preferably in retail trade or in the hotel industry\n\n- Inspiring communicative personality with sales orientation\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are ready to take over responsibility for your branch and its results\n\n- You have the ability to remain calm and focused even in stressful situations\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
+        "it": "Sei pronto a 106 il team con la gestione delle filiali e ad allenare per ottenere risultati migliori e offrire ai nostri clienti un'esperienza unica di shopping?\nAllora potresti essere il vice di sezione che stiamo cercando!\nCosa ti stai facendo?\n\nAvrete la possibilità di entrare in una società di commercio al dettaglio che vuole essere la prima scelta di candidati come datore di lavoro. Come ambasciatore JYSK si otterrà i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e l'ACEring\n\n- Competizioni interne tra filiali con prezzi interessanti come denaro o buoni\n\n- Bonus di reddito superiore alla media per l'intera squadra\n\n- 20% di sconto sulle società del Gruppo Lars Larsen e JYSK\n\n- Prestazioni dei fondi pensione di punta\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Altri vantaggi come un'assicurazione aggiuntiva sopra la media infortuni, varie attività (festa annuale, eventi di squadra) e grandi regali anniversario\nQuando sara' nel tuo lavoro da nent\n\n- Insieme alla gestione del ramo ottimizzi i processi del ramo per ottenere risultati di vendita elevati\n\n- Si assicurano le campagne settimanali e un atteggiamento positivo di vendita dei dipendenti\n\n- Guidate e allenate la vostra squadra sul pavimento delle vendite\n\n- Addestrate il vostro team in azione orientata al cliente e vendite aggiuntive\n\n- In futuro ti vedrai come il manager di filiale del tuo ramo e l'impegno portato per arrivare lì\nIncontra uno dei nostri manager e scopri di più sul lavoro qui.\nCHE COSA MITTI SOLI\n\n- Esperienza nella leadership e motivazione di un team, preferibilmente nel commercio al dettaglio o nel settore alberghiero\n\n- Ispirare personalità comunicativa con orientamento alle vendite\n\n- Ti senti ben curato in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mente pratica e prendere il comando con buoni esempi\n\n- Siete pronti a prendere la responsabilità per il vostro ramo e i suoi risultati\n\n- Hai la capacità di rimanere calmo e concentrato anche in situazioni di stress\n\n- Sei flessibile e pronto a lavorare il sabato\nNon ci saro'.",
+        "en": "Are you ready to motivate the team with the branch management and to coach to achieve top results and offer our customers a unique shopping experience?\nThen you could be the deputy branch line we're looking for!\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that wants to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between branches with attractive prices such as money or vouchers\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWHEN IT IS GONNA BE IN YOUR NEXT JOB\n\n- Together with the branch management you optimize the branch processes for great sales results\n\n- You ensure the weekly campaigns and a positive sales attitude of the employees\n\n- You lead and coach your team on the sales floor\n\n- You train your team in customer-oriented action and additional sales\n\n- In the future you will see yourself as the branch manager of your own branch and bringt commitment to get there\nMeet one of our branch managers and learn more about the job here.\nWHAT YOU MITTING SOLTEST\n\n- Experience in leadership and motivation of a team, preferably in retail trade or in the hotel industry\n\n- Inspiring communicative personality with sales orientation\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are ready to take over responsibility for your branch and its results\n\n- You have the ability to remain calm and focused even in stressful situations\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
         "de": "Bist du bereit, das Team mit der Filialleitung zu motivieren und zu coachen, um Top-Ergebnisse zu erzielen und unseren Kundinnen & Kunden ein einzigartiges Einkaufserlebnis zu bieten?💪\nDann könntest du die stellvertretende Filialleitung sein, die wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Zusammen mit der Filialleitung optimierst du die Filialabläufe für tolle Verkaufsergebnisse\n\n- Du stellst die wöchentlichen Kampagnen und eine positive Verkaufseinstellung der Mitarbeitenden sicher\n\n- Du führst und coachst dein Team auf der Verkaufsfläche\n\n- Du schulst dein Team im kundenorientierten Handeln und Zusatzverkäufe\n\n- In Zukunft siehst du dich als Filialleitung deiner eigenen Filiale und bringst Engagement mit, um dorthin zu gelangen\nTriff einen unserer stellvertretenden Filialleiter und erfahren hier mehr über den Job.\nWAS DU MITBRINGEN SOLLTEST\n\n- Erfahrung in Führung und Motivation eines Teams, vorzugsweise im Detailhandel oder der Hotellerie\n\n- Inspirierende, kommunikative Persönlichkeit mit Verkaufsorientierung\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist bereit die Mitverantwortung für deine Filiale und deren Ergebnisse zu übernehmen\n\n- Du hast die Fähigkeit, auch in stressigen Situationen ruhig und zielgerichtet zu bleiben\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-        "fr": "Êtes-vous prêt à motiver l'équipe avec la direction de la branche et à entraîner pour atteindre les meilleurs résultats et offrir à nos clients une expérience d'achat unique?\nAlors tu pourrais être l'embranchement adjoint que nous cherchons!\nCe que nous vous voulons\n\nVous aurez la chance de rejoindre une entreprise de commerce de détail qui aimerait être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous obtiendrez les avantages suivants:\n\n- Possibilités de développement grâce à une excellente formation et à un encadrement\n\n- Concours internes entre succursales à prix attractifs, comme la monnaie ou les bons\n\n- Prime de revenu supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction sur les sociétés JYSK et autres Lars Larsen Group\n\n- Prestations de la caisse de retraite\n\n- 5 semaines de congés, qui augmentent tous les 5 ans de service\n\n- D'autres avantages, comme une assurance accident supplémentaire supérieure à la moyenne, diverses activités (célébration annuelle, événements d'équipe) et de grands cadeaux anniversaires\nQuand il sera dans votre prochain emploi\n\n- Avec la direction de la branche, vous optimisez les processus de la branche pour de bons résultats de vente\n\n- Vous assurez les campagnes hebdomadaires et une attitude positive des ventes des employés\n\n- Vous dirigez et entraînez votre équipe sur le plancher des ventes\n\n- Vous formez votre équipe à l'action orientée client et aux ventes supplémentaires\n\n- Dans l'avenir, vous vous verrez comme le gestionnaire de la branche de votre propre branche et apporter l'engagement pour y arriver\nRencontrez un de nos gestionnaires de succursales et apprenez-en plus sur le travail ici.\nCE QUE VOUS METTREZ EN OEUVRE\n\n- Expérience de leadership et de motivation d'une équipe, de préférence dans le commerce de détail ou dans l'hôtellerie\n\n- Inspirer la personnalité communicative avec l'orientation des ventes\n\n- Vous vous sentez bien pris en charge dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un esprit pratique et prenez l'initiative avec de bons exemples\n\n- Vous êtes prêt à prendre la responsabilité de votre branche et de ses résultats\n\n- Vous avez la capacité de rester calme et concentré même dans des situations stressantes\n\n- Vous êtes flexible et prêt à travailler le samedi\nJe ne serai pas là."
+        "fr": "Êtes-vous prêt à motiver l'équipe avec la direction de la branche et à entraîner pour atteindre les meilleurs résultats et offrir à nos clients une expérience d'achat unique?\nAlors tu pourrais être l'embranchement adjoint que nous cherchons!\nCe que nous vous voulons\n\nVous aurez la chance de rejoindre une entreprise de commerce de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous obtiendrez les avantages suivants:\n\n- Possibilités de développement grâce à une excellente formation et à un encadrement\n\n- Concours internes entre succursales à prix attractifs, comme la monnaie ou les bons\n\n- Prime de revenu supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction sur les sociétés JYSK et autres Lars Larsen Group\n\n- Prestations de la caisse de retraite\n\n- 5 semaines de congés, qui augmentent tous les 5 ans de service\n\n- D'autres avantages, comme une assurance accident supplémentaire supérieure à la moyenne, diverses activités (célébration annuelle, événements d'équipe) et de grands cadeaux anniversaires\nQuand il sera dans votre prochain emploi\n\n- Avec la direction de la branche, vous optimisez les processus de la branche pour de bons résultats commerciaux\n\n- Vous assurez les campagnes hebdomadaires et une attitude positive des ventes des employés\n\n- Vous dirigez et entraînez votre équipe sur le plancher des ventes\n\n- Vous formez votre équipe à l'action orientée client et aux ventes supplémentaires\n\n- Dans l'avenir, vous vous verrez comme le gestionnaire de la branche de votre propre branche et apporter l'engagement pour y arriver\nRencontrez un de nos gestionnaires de succursales et apprenez-en plus sur le travail ici.\nCE QUE VOUS METTREZ EN OEUVRE\n\n- Expérience de leadership et de motivation d'une équipe, de préférence dans le commerce de détail ou dans l'hôtellerie\n\n- Inspirer la personnalité communicative avec l'orientation des ventes\n\n- Vous vous sentez bien pris en charge dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un esprit pratique et prenez l'initiative avec de bons exemples\n\n- Vous êtes prêt à prendre la responsabilité de votre branche et de ses résultats\n\n- Vous avez la capacité de rester calme et concentré même dans des situations stressantes\n\n- Vous êtes flexible et prêt à travailler le samedi\nJe ne serai pas là."
       },
       "needsRetranslation": true,
       "slugByLocale": {
@@ -1153,9 +1153,9 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:06:50.293Z",
+      "validThrough": "2027-03-11T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "experienceLevel": "senior",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1183,7 +1183,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite, 40% – punto vendita di Baden Dättwil",
@@ -1244,7 +1244,7 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:06:50.293Z",
+      "validThrough": "2027-03-11T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 24800,
@@ -1271,7 +1271,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 80-100% per la Region Netstal/ Lachen",
@@ -1328,7 +1328,7 @@
       "addressRegion": "GL",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:06:50.293Z",
+      "validThrough": "2027-03-10T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 55000,
@@ -1355,7 +1355,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-60% presso la filiale di Kreuzlingen",
@@ -1416,7 +1416,7 @@
       "addressRegion": "TG",
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:06:50.293Z",
+      "validThrough": "2027-03-10T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 34500,
@@ -1443,7 +1443,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite 40% nella filiale di Glatt",
@@ -1504,7 +1504,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 29400,
@@ -1531,7 +1531,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite 60% nel punto vendita di Glatt",
@@ -1592,7 +1592,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 44100,
@@ -1619,7 +1619,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 30-50% - Vendita e magazzino Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -1676,7 +1676,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 31000,
@@ -1703,7 +1703,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) con responsabilità di reparto 60-80% Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -1763,7 +1763,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 49600,
@@ -1790,7 +1790,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Store Manager Trainee (a) 80-100% per la regione di Burgdorf",
@@ -1800,7 +1800,7 @@
       },
       "descriptionByLocale": {
         "it": "Vuoi avviare la tua carriera in uno dei migliori programmi di formazione nel commercio al dettaglio in Svizzera e dirigere un tuo punto vendita entro 9-12 mesi? 💪\n\nAllora candidati al nostro programma di formazione per Store Manager! 🙋\nCOSA TI OFFRIAMO\n\nAvrai l’opportunità di entrare a far parte di un’azienda del commercio al dettaglio che vuole essere il datore di lavoro preferito dalle candidate e dai candidati. In qualità di ambasciatore/ambasciatrice JYSK, avrai i seguenti vantaggi:\n\n- Un programma di formazione della durata di cinque settimane, con corsi interattivi su tutti gli aspetti importanti della gestione di un punto vendita JYSK, affiancati da esperti esperti di vendite e HR, che ti formeranno e ti faranno da coach.\n\n- Un/una mentor esperto/a dell’organizzazione sarà a tua disposizione per supportarti nel tuo percorso di sviluppo.\n\n- Durante il programma ricoprirai il ruolo di vice responsabile del punto vendita e assumerai così responsabilità fin dall’inizio.\n\n- Opportunità di crescita personale e autonomia\n\n- Bonus sul fatturato superiore alla media per tutto il team\n\n- Sconto del 20% da JYSK e presso altre aziende del gruppo Lars Larsen\n\n- Prestazioni eccellenti della cassa pensioni\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Ulteriori vantaggi, come un’assicurazione complementare contro gli infortuni superiore alla media, varie attività (festa annuale, eventi di team) e fantastici regali per l’anniversario di lavoro\nIN COSA CONSISTE IL NOSTRO PROGRAMMA DI FORMAZIONE\n\nIl nostro programma offre corsi di alta qualità su leadership, management e gestione del punto vendita, combinati con esperienza pratica e conoscenze teoriche. Di norma, lavorerai e imparerai a stretto contatto con altri partecipanti al programma e con il tuo mentor.\n\n- Cinque moduli della durata di una settimana ciascuno: conoscenze teoriche, casi pratici e giochi di ruolo, lavori di gruppo, team building e discussioni in plenaria\n\n- Tra un modulo e l’altro, riceverai formazione sul posto di lavoro da un Store Manager mentor che ti verrà assegnato e potrai usufruire di sessioni di coaching.\n\n- Al termine dei moduli, ti aspetta una festa per celebrare la conclusione del programma.\nL’obiettivo finale del programma di formazione per Store Manager è prepararti a dirigere un tuo punto vendita nel prossimo futuro.\nCOSA DOVRESTI PORTARE CON TE\n\n- Impegno per la tua crescita e per quella delle tue colleghe e dei tuoi colleghi\n\n- Comunichi in modo motivante e inclusivo e sei in grado di creare un clima di lavoro positivo\n\n- Idealmente, hai già esperienza nella gestione, nella motivazione e nello sviluppo di un team\n\n- Sei orientato/a ai risultati e hai la passione per il commercio al dettaglio\n\n- Hai la capacità di mantenere la calma e la determinazione anche nelle situazioni stressanti\n\n- Ti trovi perfettamente a tuo agio in un ambiente di lavoro dinamico e in costante cambiamento\n\n- Ti piace il lavoro fisico, hai una mentalità pratica e dai il buon esempio\n\n- Sei flessibile e disponibile a lavorare anche il sabato\nCANDIDATI OGGI STESSO!",
-        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that would like to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
+        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that wants to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
         "de": "Möchtest du deine Karriere in einem der besten Detailhandelsprogramme der Schweiz starten und innerhalb von 9-12 Monaten eine eigene Filiale leiten? 💪\n\nDann bewirb dich für unser Store Manager Traineeprogramm! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Ein fünf Wochen langes Traineeprogramm mit interaktiven Schulungen zu allen wichtigen Aspekten der JYSK-Filialführung, begleitet von erfahrenen Experten aus dem Verkauf und HR, die dich trainieren und coachen.\n\n- Ein/e erfahrene/r Mentor/in aus der Organisation steht dir und deinem Entwicklungsbedarf zur Verfügung\n\n- Während des Programms wirst du als stellvertretende Filialleitung eingesetzt und übernimmst dadurch von Anfang an Verantwortung\n\n- Möglichkeiten zur eigenen Entfaltung und Eigenverantwortung\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM GEHT ES IN UNSEREM TRAINEE PROGRAMM\n\nUnser Programm bietet qualitativ hochwertige Trainings in Führung, Management und Filialbetrieb, kombiniert mit praktischer Erfahrung und theoretischem Wissen. In der Regel arbeitest und lernst du in enger Zusammenarbeit mit anderen Trainees und deinem Mentor.\n\n- Fünf Module von jeweils einer Woche Dauer: Theoriewissen, Fall- und Rollenspiele, Gruppenarbeiten, Teambuilding und Diskussionen im Plenum\n\n- Zwischen den Modulen wirst du mit einem zugewiesenen Store Manager Mentor am Arbeitsplatz geschult und erhältst Coaching\n\n- Nach Beendigung der Module erwartet dich eine Feier, um den Abschluss des Programms zu feiern\nDas ultimative Ziel des Store Manager Trainee-Programms ist es, dich darauf vorzubereiten, in naher Zukunft deine eigene Filiale zu führen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Engagement für deine und die Entwicklung deiner Kolleginnen und Kollegen\n\n- Du kommunizierst motivierend und einbeziehend und bist in der Lage, ein positives Arbeitsklima zu schaffen\n\n- Optimalerweise bringst du bereits Erfahrung in der Führung, Motivation und Entwicklung eines Teams mit\n\n- Du bist ergebnisorientiert und hast eine Leidenschaft für den Detailhandel\n\n- Du hast die Fähigkeit, auch in stressigen Situationen ruhig und zielstrebig zu bleiben\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
         "fr": "Souhaitez-vous lancer votre carrière dans l’un des meilleurs programmes de formation au commerce de détail de Suisse et diriger votre propre magasin en 9-12 mois ? 💪\n\nAlors, postulez à notre programme de formation de responsable de magasin ! 🙋\nCE QUE NOUS VOUS OFFRONS\n\nVous aurez l’occasion de rejoindre une entreprise de commerce de détail qui souhaite être l’employeur de premier choix pour les candidates et candidats. En tant qu’ambassadeur ou ambassadrice JYSK, vous bénéficierez des avantages suivants :\n\n- Un programme de formation de cinq semaines, avec des formations interactives sur tous les aspects essentiels de la gestion d’un magasin JYSK, encadré par des experts expérimentés de la vente et des RH, qui vous formeront et vous coacheront.\n\n- Un mentor ou une mentore expérimenté(e) au sein de l’organisation sera à votre disposition pour répondre à vos besoins de développement\n\n- Pendant le programme, vous occuperez le poste de responsable adjoint(e) de magasin et assumerez ainsi des responsabilités dès le début\n\n- Des possibilités de développement personnel et d’autonomie\n\n- Une prime sur le chiffre d’affaires supérieure à la moyenne pour toute l’équipe\n\n- 20% de réduction chez JYSK et dans d’autres entreprises du groupe Lars Larsen\n\n- Prestations de caisse de pension de premier ordre\n\n- 5 semaines de vacances, qui augmentent tous les 5 ans d’ancienneté\n\n- D’autres avantages, tels qu’une assurance complémentaire accident supérieure à la moyenne, diverses activités (fête annuelle, événements d’équipe) et de superbes cadeaux pour les anniversaires d’ancienneté\nDE QUOI S’AGIT-IL DANS NOTRE PROGRAMME DE TRAINEES\n\nNotre programme propose des formations de grande qualité en leadership, management et gestion de filiale, associées à une expérience pratique et à des connaissances théoriques. En règle générale, vous travaillez et apprenez en étroite collaboration avec d’autres trainees et votre mentor.\n\n- Cinq modules d’une semaine chacun : connaissances théoriques, études de cas et jeux de rôle, travaux de groupe, team building et discussions en plénière\n\n- Entre les modules, vous serez formé sur votre lieu de travail par un responsable de magasin désigné comme mentor et bénéficierez d’un accompagnement\n\n- À l’issue des modules, une célébration vous attend pour fêter la fin du programme\nL’objectif ultime du programme de formation des Store Manager est de vous préparer à diriger votre propre magasin dans un avenir proche.\nCE QUE VOUS DEVEZ APPORTER\n\n- Engagement envers votre développement et celui de vos collègues\n\n- Vous communiquez de manière motivante et inclusive et êtes capable de créer un climat de travail positif\n\n- Idéalement, vous avez déjà de l’expérience dans la direction, la motivation et le développement d’une équipe\n\n- Vous êtes orienté vers les résultats et passionné par le commerce de détail\n\n- Vous avez la capacité de rester calme et déterminé même dans des situations stressantes\n\n- Vous vous sentez parfaitement à votre place dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un état d’esprit pratique et montrez l’exemple.\n\n- Vous faites preuve de flexibilité et acceptez également de travailler les samedis.\nPOSTULEZ DÈS AUJOURD’HUI !"
       },
@@ -1848,9 +1848,9 @@
       "addressRegion": "BE",
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "experienceLevel": "intern",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1878,7 +1878,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite – Nuova apertura Glattzentrum 20-100%",
@@ -1939,7 +1939,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T14:06:50.293Z",
+      "validThrough": "2027-03-08T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 73500,
@@ -1966,7 +1966,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20-30% (il sabato) Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -2027,7 +2027,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T14:06:50.293Z",
+      "validThrough": "2027-03-07T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 18600,
@@ -2054,7 +2054,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40% Responsabile cassa (venerdì e sabato) Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -2115,7 +2115,7 @@
       "addressRegion": "AG",
       "streetAddress": "spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T14:06:50.293Z",
+      "validThrough": "2027-03-07T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 24800,
@@ -2142,7 +2142,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-07T21:32:07.897Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 100% per la Region Limmattal/Aargau",
@@ -2206,7 +2206,7 @@
       "addressRegion": "AG",
       "streetAddress": "Limmattal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T14:06:50.293Z",
+      "validThrough": "2027-03-07T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "previousSlugCantonByLocale": {
@@ -2335,7 +2335,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-04T09:27:53.233Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità di magazzino (a) 80% presso la filiale di Oftringen",
@@ -2395,7 +2395,7 @@
       "addressRegion": "AG",
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:06:50.293Z",
+      "validThrough": "2027-03-04T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 49600,
@@ -2422,7 +2422,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-03T21:30:32.310Z",
       "titleByLocale": {
         "it": "Trainee Store Manager (a) al 100% per la regione della Turgovia",
@@ -2479,7 +2479,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:06:50.293Z",
+      "validThrough": "2027-03-03T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 62000,
@@ -2506,7 +2506,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Venditore/venditrice con responsabilità di magazzino (a) 100% presso la filiale di Seewen SZ",
@@ -2566,7 +2566,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:06:50.293Z",
+      "validThrough": "2027-03-02T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 69500,
@@ -2593,7 +2593,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "slugByLocale": {
         "it": "gestione-di-ramo-aggiunto-a-80-100-nella-filiale-schattdorf-jysk-schattdorf",
@@ -2632,7 +2632,7 @@
       "addressRegion": "UR",
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T14:06:50.293Z",
+      "validThrough": "2027-03-01T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "previousSlugs": [
@@ -2673,19 +2673,19 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
-        "it": "Venditore (a) 50% della succursale della società (ST.MORITZ)",
-        "en": "Salesman (a) 50% in branch of the company (ST.MORITZ)",
+        "it": "Venditore (a) 50% nel ramo della società (ST.MORITZ)",
+        "en": "Salesman (a) 50% in the branch of the company (ST.MORITZ)",
         "de": "Verkäufer/in (a) 50% in der Filiale Samedan (ST.MORITZ)",
-        "fr": "Vendeur (a) 50% dans la branche de la société (ST.MORITZ)"
+        "fr": "Vendeur (a) 50% dans la succursale de la société (ST.MORITZ)"
       },
       "descriptionByLocale": {
-        "it": "Sei entusiasta della vendita e vuoi offrire il miglior servizio clienti con il tuo team? Allora potresti essere il venditore che stiamo cercando!,\nCosa ti stai facendo?\n\nAvrete la possibilità di entrare in una società di commercio al dettaglio che vorrebbe essere la prima scelta di candidati come datore di lavoro. Come ambasciatore JYSK si otterrà i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e l'ACEring\n\n- Competizioni interne tra filiali con prezzi interessanti come denaro o buoni\n\n- Bonus di reddito superiore alla media per l'intera squadra\n\n- 20% di sconto sulle società del Gruppo Lars Larsen e JYSK\n\n- Prestazioni dei fondi pensione di punta\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Altri vantaggi come un'assicurazione aggiuntiva sopra la media infortuni, varie attività (festa annuale, eventi di squadra) e grandi regali anniversario\nQuando sara' nel tuo lavoro da nent\n\n- Siete responsabili della vendita nella filiale e offrire ai nostri clienti un servizio di prim'ordine\n\n- Fate in modo che il negozio sia pulito e ben riempito con i nostri prodotti\n\n- Lei aiuta a ricevere e conservare la merce\n\n- Ti prendi la responsabilità della tua area (ad esempio materassi, mobili), e la porti fuori in modo indipendente\nQui, incontrare una delle nostre venditori e imparare come ci troviamo come un datore di lavoro.\nCHE COSA MITTI SOLI\n\n- Siete cordiali, prendete iniziative e offrite ai nostri clienti la migliore esperienza di shopping\n\n- Hai un entusiasmo contagioso e goditi la conversazione con i clienti\n\n- Hai una mentalità da giocatore\n\n- Ti senti ben curato in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mente pratica e prendere il comando con buoni esempi\n\n- Sei flessibile e pronto a lavorare il sabato\nNon ci saro'.",
-        "en": "Are you enthusiastic about the sale and want to offer the best customer service with your team? Then you could be the salesperson we are looking for!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that would like to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between branches with attractive prices such as money or vouchers\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWHEN IT IS GONNA BE IN YOUR NEXT JOB\n\n- You are responsible for the sale in the branch and offer our customers a top service\n\n- You make sure that the store is clean and well filled with our products\n\n- You help to receive and store the goods\n\n- You take responsibility for your own area (e.g. mattresses, furniture), and you carry it out independently\nHere, meet one of our saleswomen and learn how we stand as an employer.\nWHAT YOU MITTING SOLTEST\n\n- You are friendly, take initiatives and offer our customers the best shopping experience\n\n- You have a contagious enthusiasm and enjoy the conversation with customers\n\n- You have a team of player mentality\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
+        "it": "Sei entusiasta della vendita e vuoi offrire il miglior servizio clienti con il tuo team? Allora potresti essere il venditore che stiamo cercando!,\nCosa ti stai facendo?\n\nAvrete la possibilità di entrare in una società di commercio al dettaglio che vuole essere la prima scelta di candidati come datore di lavoro. Come ambasciatore JYSK si otterrà i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e l'ACEring\n\n- Competizioni interne tra filiali con prezzi interessanti come denaro o buoni\n\n- Bonus di reddito superiore alla media per l'intera squadra\n\n- 20% di sconto sulle società del Gruppo Lars Larsen e JYSK\n\n- Prestazioni dei fondi pensione di punta\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Altri vantaggi come un'assicurazione aggiuntiva sopra la media infortuni, varie attività (festa annuale, eventi di squadra) e grandi regali anniversario\nQuando sara' nel tuo lavoro da nent\n\n- Siete responsabili della vendita nella filiale e offrire ai nostri clienti un servizio di prim'ordine\n\n- Fate in modo che il negozio sia pulito e ben riempito con i nostri prodotti\n\n- Lei aiuta a ricevere e conservare la merce\n\n- Ti prendi la responsabilità della tua area (ad esempio materassi, mobili), e la porti fuori in modo indipendente\nQui, incontrare una delle nostre venditori e imparare come ci troviamo come un datore di lavoro.\nCHE COSA MITTI SOLI\n\n- Siete cordiali, prendete iniziative e offrite ai nostri clienti la migliore esperienza di shopping\n\n- Hai un entusiasmo contagioso e goditi la conversazione con i clienti\n\n- Hai una mentalità da giocatore\n\n- Ti senti ben curato in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mente pratica e prendere il comando con buoni esempi\n\n- Sei flessibile e pronto a lavorare il sabato\nNon ci saro'.",
+        "en": "Are you enthusiastic about the sale and want to offer the best customer service with your team? Then you could be the salesperson we are looking for!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that wants to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between branches with attractive prices such as money or vouchers\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWHEN IT IS GONNA BE IN YOUR NEXT JOB\n\n- You are responsible for the sale in the branch and offer our customers a top service\n\n- You make sure that the store is clean and well filled with our products\n\n- You help to receive and store the goods\n\n- You take responsibility for your own area (e.g. mattresses, furniture), and you carry it out independently\nHere, meet one of our saleswomen and learn how we stand as an employer.\nWHAT YOU MITTING SOLTEST\n\n- You are friendly, take initiatives and offer our customers the best shopping experience\n\n- You have a contagious enthusiasm and enjoy the conversation with customers\n\n- You have a team of player mentality\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
         "de": "Begeisterst du dich für den Verkauf und möchtest mit deinem Team den besten Kundenservice bieten? Dann könntest du die Verkäuferin oder der Verkäufer sein, die/den wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Du bist verantwortlich für den Verkauf in der Filiale und bietest unseren Kundinnen und Kunden einen Top-Service\n\n- Du stellst sicher, dass die Filiale sauber und gut mit unseren Produkten aufgefüllt ist\n\n- Du hilfst beim Empfangen und Einlagern der Waren\n\n- Du übernimmst Verantwortung für einen eigenen Bereich (z.B. Matratzen, Möbel), und führst diesen selbständig\nLerne hier eine unserer Verkäuferinnen kennen und erfahre, wie wir als Arbeitgeberin dastehen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Du bist kontaktfreudig, ergreifst Initiativen und bietest unseren Kundinnen und Kunden das beste Einkaufserlebnis\n\n- Du hast eine ansteckende Begeisterung und geniesst das Gespräch mit Kundinnen und Kunden\n\n- Du hast eine Teamplayer-Mentalität\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-        "fr": "Êtes-vous enthousiaste à propos de la vente et voulez offrir le meilleur service à la clientèle avec votre équipe? Alors vous pourriez être le vendeur que nous recherchons!,\nCe que nous vous voulons\n\nVous aurez la chance de rejoindre une entreprise de commerce de détail qui aimerait être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous obtiendrez les avantages suivants:\n\n- Possibilités de développement grâce à une excellente formation et à un encadrement\n\n- Concours internes entre succursales à prix attractifs, comme la monnaie ou les bons\n\n- Prime de revenu supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction sur les sociétés JYSK et autres Lars Larsen Group\n\n- Prestations de la caisse de retraite\n\n- 5 semaines de congés, qui augmentent tous les 5 ans de service\n\n- D'autres avantages, comme une assurance accident supplémentaire supérieure à la moyenne, diverses activités (célébration annuelle, événements d'équipe) et de grands cadeaux anniversaires\nQuand il sera dans votre prochain emploi\n\n- Vous êtes responsable de la vente dans la succursale et offrez à nos clients un service de haut de gamme\n\n- Vous assurez-vous que le magasin est propre et bien rempli avec nos produits\n\n- Vous aidez à recevoir et stocker les marchandises\n\n- Vous assumez la responsabilité de votre propre zone (p. ex. matelas, meubles), et vous l'exécutez indépendamment\nIci, rencontrez une de nos vendeuses et apprenez comment nous sommes en tant qu'employeur.\nCE QUE VOUS METTREZ EN OEUVRE\n\n- Vous êtes sympathique, prenez des initiatives et offrez à nos clients la meilleure expérience d'achat\n\n- Vous avez un enthousiasme contagieux et profitez de la conversation avec les clients\n\n- Vous avez une équipe de mentalité de joueur\n\n- Vous vous sentez bien pris en charge dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un esprit pratique et prenez l'initiative avec de bons exemples\n\n- Vous êtes flexible et prêt à travailler le samedi\nJe ne serai pas là."
+        "fr": "Êtes-vous enthousiaste à propos de la vente et voulez offrir le meilleur service à la clientèle avec votre équipe? Alors vous pourriez être le vendeur que nous recherchons!,\nCe que nous vous voulons\n\nVous aurez la chance de rejoindre une entreprise de commerce de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous obtiendrez les avantages suivants:\n\n- Possibilités de développement grâce à une excellente formation et à un encadrement\n\n- Concours internes entre succursales à prix attractifs, comme la monnaie ou les bons\n\n- Prime de revenu supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction sur les sociétés JYSK et autres Lars Larsen Group\n\n- Prestations de la caisse de retraite\n\n- 5 semaines de congés, qui augmentent tous les 5 ans de service\n\n- D'autres avantages, comme une assurance accident supplémentaire supérieure à la moyenne, diverses activités (célébration annuelle, événements d'équipe) et de grands cadeaux anniversaires\nQuand il sera dans votre prochain emploi\n\n- Vous êtes responsable de la vente dans la succursale et offrez à nos clients un service de haut de gamme\n\n- Vous assurez-vous que le magasin est propre et bien rempli avec nos produits\n\n- Vous aidez à recevoir et stocker les marchandises\n\n- Vous assumez la responsabilité de votre propre zone (p. ex. matelas, meubles), et vous l'exécutez indépendamment\nIci, rencontrez une de nos vendeuses et apprenez comment nous sommes en tant qu'employeur.\nCE QUE VOUS METTREZ EN OEUVRE\n\n- Vous êtes sympathique, prenez des initiatives et offrez à nos clients la meilleure expérience d'achat\n\n- Vous avez un enthousiasme contagieux et profitez de la conversation avec les clients\n\n- Vous avez une équipe de mentalité de joueur\n\n- Vous vous sentez bien pris en charge dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un esprit pratique et prenez l'initiative avec de bons exemples\n\n- Vous êtes flexible et prêt à travailler le samedi\nJe ne serai pas là."
       },
       "needsRetranslation": true,
       "slugByLocale": {
@@ -2740,9 +2740,9 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T14:06:50.293Z",
+      "validThrough": "2027-02-28T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "experienceLevel": "junior",
       "salaryMin": 28800,
       "salaryMax": 43500,
@@ -2770,7 +2770,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 60% presso la filiale di Reinach AG",
@@ -2831,7 +2831,7 @@
       "addressRegion": "BL",
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T14:06:50.293Z",
+      "validThrough": "2027-02-28T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 37200,
@@ -2858,7 +2858,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-08-14T21:39:43.868Z",
       "slugByLocale": {
         "it": "gestione-del-ramo-aggiunto-a-80-100-nel-ramo-chur-jysk-chur",
@@ -2897,7 +2897,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T14:06:50.293Z",
+      "validThrough": "2027-02-25T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "previousSlugs": [
@@ -2938,7 +2938,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-26T21:25:10.676Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) al 50% presso la filiale di Zwingen",
@@ -2999,7 +2999,7 @@
       "addressRegion": "BL",
       "streetAddress": "Zwingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:06:50.293Z",
+      "validThrough": "2027-02-24T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-50-der-filiale-zwingen",
       "experienceLevel": "junior",
@@ -3203,7 +3203,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-23T21:24:41.166Z",
       "previousSlugsByLocale": {
         "it": [
@@ -3239,7 +3239,7 @@
       },
       "descriptionByLocale": {
         "it": "Vuoi avviare la tua carriera in uno dei migliori programmi di formazione nel commercio al dettaglio in Svizzera e dirigere un tuo punto vendita entro 9-12 mesi? 💪\n\nAllora candidati al nostro programma di formazione per Store Manager! 🙋\nCOSA TI OFFRIAMO\n\nAvrai l’opportunità di entrare a far parte di un’azienda del commercio al dettaglio che vuole essere il datore di lavoro preferito dalle candidate e dai candidati. In qualità di ambasciatore/ambasciatrice JYSK, avrai i seguenti vantaggi:\n\n- Un programma di formazione della durata di cinque settimane, con corsi interattivi su tutti gli aspetti importanti della gestione di un punto vendita JYSK, affiancati da esperti esperti di vendite e HR, che ti formeranno e ti faranno da coach.\n\n- Un/una mentor esperto/a dell’organizzazione sarà a tua disposizione per supportarti nel tuo percorso di sviluppo.\n\n- Durante il programma ricoprirai il ruolo di vice responsabile del punto vendita e assumerai così responsabilità fin dall’inizio.\n\n- Opportunità di crescita personale e autonomia\n\n- Bonus sul fatturato superiore alla media per tutto il team\n\n- Sconto del 20% da JYSK e presso altre aziende del gruppo Lars Larsen\n\n- Prestazioni eccellenti della cassa pensioni\n\n- 5 settimane di ferie, che aumentano ogni 5 anni di servizio\n\n- Ulteriori vantaggi, come un’assicurazione complementare contro gli infortuni superiore alla media, varie attività (festa annuale, eventi di team) e fantastici regali per l’anniversario di lavoro\nIN COSA CONSISTE IL NOSTRO PROGRAMMA DI FORMAZIONE\n\nIl nostro programma offre corsi di alta qualità su leadership, management e gestione del punto vendita, combinati con esperienza pratica e conoscenze teoriche. Di norma, lavorerai e imparerai a stretto contatto con altri partecipanti al programma e con il tuo mentor.\n\n- Cinque moduli della durata di una settimana ciascuno: conoscenze teoriche, casi pratici e giochi di ruolo, lavori di gruppo, team building e discussioni in plenaria\n\n- Tra un modulo e l’altro, riceverai formazione sul posto di lavoro da un Store Manager mentor che ti verrà assegnato e potrai usufruire di sessioni di coaching.\n\n- Al termine dei moduli, ti aspetta una festa per celebrare la conclusione del programma.\nL’obiettivo finale del programma di formazione per Store Manager è prepararti a dirigere un tuo punto vendita nel prossimo futuro.\nCOSA DOVRESTI PORTARE CON TE\n\n- Impegno per la tua crescita e per quella delle tue colleghe e dei tuoi colleghi\n\n- Comunichi in modo motivante e inclusivo e sei in grado di creare un clima di lavoro positivo\n\n- Idealmente, hai già esperienza nella gestione, nella motivazione e nello sviluppo di un team\n\n- Sei orientato/a ai risultati e hai la passione per il commercio al dettaglio\n\n- Hai la capacità di mantenere la calma e la determinazione anche nelle situazioni stressanti\n\n- Ti trovi perfettamente a tuo agio in un ambiente di lavoro dinamico e in costante cambiamento\n\n- Ti piace il lavoro fisico, hai una mentalità pratica e dai il buon esempio\n\n- Sei flessibile e disponibile a lavorare anche il sabato\nCANDIDATI OGGI STESSO!",
-        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that would like to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
+        "en": "Would you like to start your career in one of Switzerland's best retail programs and manage your own branch within 9-12 months?\n\nThen apply for our Store Manager Trainee Program!,\nWHAT WE ARE BEEING FOR YOU\n\nYou will have the chance to join a retail trade company that wants to be the first choice of candidates as an employer. As a JYSK ambassador you will get the following advantages:\n\n- A five-week trainee program with interactive training on all the important aspects of JYSK's filial leadership, accompanied by experienced sales and HR experts training you and coaching.\n\n- An experienced mentor from the organization is available to you and your development needs\n\n- During the program you will be used as a deputy branch manager and will take responsibility from the beginning\n\n- Opportunities for own development and ownership\n\n- Above average revenue bonus for the entire team\n\n- 20% discount on JYSK and other Lars Larsen Group companies\n\n- Top pension fund benefits\n\n- 5 weeks holidays, which increase every 5 years of service\n\n- Other advantages such as an above-average additional accident insurance, various activities (annual celebration, team events) and great anniversary gifts\nWORM IS IT IN OUR TRAINEE PROGRAMME\n\nOur program offers high quality training in leadership, management and branch operations, combined with practical experience and theoretical knowledge. You usually work and learn in close cooperation with other trainees and your mentor.\n\n- Five modules of one week duration: theoretical knowledge, role playing, group work, team building and discussions in plenary\n\n- Between the modules you will be trained with an assigned store manager mentor at the workplace and receive coaching\n\n- After completion of the modules, a celebration awaits you to celebrate the completion of the program\nThe ultimate goal of the Store Manager Trainee program is to prepare you to run your own branch in the near future.\nWHAT YOU MITTING SOLTEST\n\n- Commitment to your colleagues and the development of your colleagues\n\n- You communicate motivatingly and inclusively and are able to create a positive working environment\n\n- Optimally, you already have experience in leadership, motivation and development of a team\n\n- You are result-oriented and have a passion for retail\n\n- You have the ability to remain calm and determined even in stressful situations\n\n- You feel well taken care of in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mind and take the lead with good examples\n\n- You are flexible and ready to work on Saturdays\nI'm not gonna be here.",
         "de": "Möchtest du deine Karriere in einem der besten Detailhandelsprogramme der Schweiz starten und innerhalb von 9-12 Monaten eine eigene Filiale leiten? 💪\n\nDann bewirb dich für unser Store Manager Traineeprogramm! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Ein fünf Wochen langes Traineeprogramm mit interaktiven Schulungen zu allen wichtigen Aspekten der JYSK-Filialführung, begleitet von erfahrenen Experten aus dem Verkauf und HR, die dich trainieren und coachen.\n\n- Ein/e erfahrene/r Mentor/in aus der Organisation steht dir und deinem Entwicklungsbedarf zur Verfügung\n\n- Während des Programms wirst du als stellvertretende Filialleitung eingesetzt und übernimmst dadurch von Anfang an Verantwortung\n\n- Möglichkeiten zur eigenen Entfaltung und Eigenverantwortung\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM GEHT ES IN UNSEREM TRAINEE PROGRAMM\n\nUnser Programm bietet qualitativ hochwertige Trainings in Führung, Management und Filialbetrieb, kombiniert mit praktischer Erfahrung und theoretischem Wissen. In der Regel arbeitest und lernst du in enger Zusammenarbeit mit anderen Trainees und deinem Mentor.\n\n- Fünf Module von jeweils einer Woche Dauer: Theoriewissen, Fall- und Rollenspiele, Gruppenarbeiten, Teambuilding und Diskussionen im Plenum\n\n- Zwischen den Modulen wirst du mit einem zugewiesenen Store Manager Mentor am Arbeitsplatz geschult und erhältst Coaching\n\n- Nach Beendigung der Module erwartet dich eine Feier, um den Abschluss des Programms zu feiern\nDas ultimative Ziel des Store Manager Trainee-Programms ist es, dich darauf vorzubereiten, in naher Zukunft deine eigene Filiale zu führen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Engagement für deine und die Entwicklung deiner Kolleginnen und Kollegen\n\n- Du kommunizierst motivierend und einbeziehend und bist in der Lage, ein positives Arbeitsklima zu schaffen\n\n- Optimalerweise bringst du bereits Erfahrung in der Führung, Motivation und Entwicklung eines Teams mit\n\n- Du bist ergebnisorientiert und hast eine Leidenschaft für den Detailhandel\n\n- Du hast die Fähigkeit, auch in stressigen Situationen ruhig und zielstrebig zu bleiben\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
         "fr": "Souhaitez-vous démarrer votre carrière dans l’un des meilleurs programmes de commerce de détail de Suisse et diriger votre propre succursale en 9-12 mois ? 💪\n\nAlors, postulez à notre programme de formation de Store Manager ! 🙋\nCE QUE NOUS VOUS OFFRONS\n\nVous avez la possibilité de rejoindre une entreprise de commerce de détail qui souhaite être l’employeur de premier choix des candidates et candidats. En tant qu’ambassadeur ou ambassadrice JYSK, vous bénéficiez des avantages suivants :\n\n- Un programme de formation de cinq semaines comprenant des formations interactives sur tous les aspects importants de la gestion d’un magasin JYSK, encadré par des experts expérimentés de la vente et des RH, qui vous forment et vous coachent.\n\n- Un(e) mentor expérimenté(e) de l’organisation est à votre disposition pour répondre à vos besoins de développement\n\n- Pendant le programme, vous serez affecté(e) au poste d’adjoint(e) à la direction du magasin et assumerez ainsi des responsabilités dès le début\n\n- Des possibilités de vous épanouir et d’assumer vos propres responsabilités\n\n- Une prime sur le chiffre d’affaires supérieure à la moyenne pour toute l’équipe\n\n- 20% de réduction chez JYSK et dans d’autres entreprises du groupe Lars Larsen\n\n- Des prestations de caisse de pension de premier ordre\n\n- 5 semaines de vacances, qui augmentent tous les 5 ans de service\n\n- D’autres avantages, comme une assurance complémentaire accidents supérieure à la moyenne, différentes activités (fête annuelle, événements d’équipe) et de superbes cadeaux d’anniversaire professionnel\nEN QUOI CONSISTE NOTRE PROGRAMME DE FORMATION DES STAGIAIRES\n\nNotre programme propose des formations de grande qualité en leadership, management et gestion de magasin, associées à une expérience pratique et à des connaissances théoriques. En règle générale, vous travaillez et apprenez en étroite collaboration avec d’autres stagiaires et votre mentor.\n\n- Cinq modules d’une semaine chacun : connaissances théoriques, études de cas et jeux de rôle, travaux de groupe, renforcement de l’esprit d’équipe et discussions en séance plénière\n\n- Entre les modules, vous serez formé sur votre lieu de travail par un responsable de magasin qui vous sera attribué comme mentor, et vous bénéficierez d’un accompagnement\n\n- Après avoir terminé les modules, une fête vous attend pour célébrer la fin du programme.\nL’objectif ultime du programme de formation de Store Manager est de vous préparer à gérer votre propre magasin dans un avenir proche.\nCE QUE VOUS DEVEZ APPORTER\n\n- Engagement envers votre propre développement et celui de vos collègues\n\n- Vous communiquez de manière motivante et inclusive et êtes capable de créer un climat de travail positif\n\n- Dans l’idéal, vous avez déjà de l’expérience dans la direction, la motivation et le développement d’une équipe\n\n- Vous êtes orienté vers les résultats et avez une passion pour le commerce de détail\n\n- Vous êtes capable de rester calme et de garder le cap, même dans des situations stressantes\n\n- Vous vous épanouissez dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez un état d’esprit très pratique et montrez l’exemple\n\n- Vous êtes flexible et disponible pour travailler aussi les samedis\nPOSTULEZ DÈS AUJOURD’HUI !"
       },
@@ -3269,9 +3269,9 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T14:06:50.293Z",
+      "validThrough": "2027-02-21T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 4,
       "experienceLevel": "intern",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -3299,7 +3299,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-09-11T13:37:28.541Z",
       "slugByLocale": {
         "it": "gestione-del-ramo-aggiunto-a-80-100-nel-ramo-heimberg-jysk-heimberg",
@@ -3338,7 +3338,7 @@
       "addressRegion": "BE",
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T14:06:50.293Z",
+      "validThrough": "2027-02-05T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/stellvertretende-filialleitung-80-100-der-filiale-heimberg",
       "experienceLevel": "senior",
@@ -6478,7 +6478,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil",
@@ -6517,7 +6517,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T14:06:50.293Z",
+      "validThrough": "2027-02-03T22:22:40.199Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -6528,12 +6528,12 @@
           "sales-assistant-a-60-at-the-hinwil-branch-jysk-hinwil-jhpoqp",
           "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil"
         ],
+        "de": [
+          "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil"
+        ],
         "fr": [
           "verkaufer-in-a-60-in-der-filiale-hinwil-jysk-hinwil-jhpoqp",
           "vendeur-euse-a-60-dans-la-filiale-de-hinwil-jysk-hinwil-jhpoqp",
-          "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil"
-        ],
-        "de": [
           "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil"
         ]
       },
@@ -7234,7 +7234,7 @@
     },
     {
       "id": "company-mds7jz",
-      "slug": "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
+      "slug": "vicedirettoria-a-80-100-nel-ramo-di-langnau-i-e-jysk-langnau-im-emmental",
       "company": "JYSK",
       "title": "Stellvertretende Filialleitung (a) 80-100% in der Filiale Langnau i. E.",
       "location": "Langnau im Emmental",
@@ -7253,7 +7253,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "titleByLocale": {
         "de": "Stellvertretende Filialleitung (a) 80-100% in der Filiale Langnau i. E.",
         "it": "Vicedirettoria (a) 80-100% nel ramo di Langnau i. E.",
@@ -7267,30 +7267,38 @@
         "fr": "Êtes-vous prêt à motiver et coacher l'équipe avec la gestion des magasins pour obtenir des résultats supérieurs et fournir une expérience d'achat unique pour nos clients?\nAlors vous pourriez être la direction adjointe de la branche que nous recherchons !\nCe que nous vous offrons\n\nVous aurez la chance de rejoindre une entreprise de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous bénéficiez des avantages suivants :\n\n- Possibilités de développement grâce à une excellente formation et à un excellent encadrement\n\n- Concours internes entre les branches avec des prix attractifs tels que des montants d'argent ou des bons\n\n- Prime de vente supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction chez JYSK et d'autres sociétés du groupe Lars Larsen\n\n- Les principaux services des fonds de pension\n\n- 5 semaines de vacances, ce qui augmente tous les 5 ans de service\n\n- D'autres avantages comme une assurance accident supérieure à la moyenne, diverses activités (anniversaire, événements d'équipe) et de grands cadeaux d'anniversaire\nPourquoi il va aller dans votre prochain travail\n\n- Avec la direction de la branche, vous optimisez les processus de la branche pour de grands résultats commerciaux\n\n- Vous assurez les campagnes hebdomadaires et une attitude de vente positive des employés\n\n- Vous dirigez et coachez votre équipe sur le plancher des ventes\n\n- Vous formez votre équipe à l'action orientée client et aux ventes supplémentaires\n\n- À l'avenir, vous vous voyez comme la direction de votre propre branche et vous vous engagez à y arriver.\nRencontrez l'un de nos sous-directeurs et découvrez le travail ici.\nCe que vous devriez apporter avec vous\n\n- Expérience en leadership et motivation d'une équipe, de préférence dans le commerce de détail ou l'hôtellerie\n\n- Inspirant, personnalité communicative avec orientation commerciale\n\n- Vous vous sentez dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez une mentalité pratique et l'exemple\n\n- Vous êtes prêt à prendre la responsabilité de votre branche et de ses résultats\n\n- Vous avez la capacité de rester calme et objectif même dans des situations stressantes\n\n- Vous êtes flexible et prêt à travailler le samedi aussi\nDonnez-vous aujourd'hui."
       },
       "slugByLocale": {
-        "it": "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
-        "en": "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
+        "it": "vicedirettoria-a-80-100-nel-ramo-di-langnau-i-e-jysk-langnau-im-emmental",
+        "en": "deputy-branch-management-a-80-100-in-the-branch-of-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
         "de": "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
-        "fr": "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz"
+        "fr": "direction-generale-adjointe-a-80-100-dans-la-branche-de-langnau-i-e-jysk-langnau-im-emmental-mds7jz"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
-          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental"
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental",
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz"
         ],
         "en": [
-          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental"
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental",
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
+          "deputy-branch-management-a-80-100-in-the-branch-of-langnau-i-e-jysk-langnau-im-emmental"
         ],
         "de": [
           "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental"
         ],
         "fr": [
-          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental"
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental",
+          "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
+          "direction-generale-adjointe-a-80-100-dans-la-branche-de-langnau-i-e-jysk-langnau-im-emmental"
         ]
       },
       "previousSlugs": [
-        "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental"
+        "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental",
+        "stellvertretende-filialleitung-a-80-100-in-der-filiale-langnau-i-e-jysk-langnau-im-emmental-mds7jz",
+        "deputy-branch-management-a-80-100-in-the-branch-of-langnau-i-e-jysk-langnau-im-emmental",
+        "direction-generale-adjointe-a-80-100-dans-la-branche-de-langnau-i-e-jysk-langnau-im-emmental"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -7311,7 +7319,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:06:50.293Z",
+      "validThrough": "2027-03-23T22:22:40.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7335,7 +7343,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-23T14:06:50.293Z",
+      "crawledAt": "2026-12-23T22:22:40.199Z",
       "firstSeenAt": "2026-12-23T14:06:50.293Z",
       "titleByLocale": {
         "de": "Verkäufer/in mit Lagerverantwortung (a) 60% in der Filiale Langenthal",
@@ -7349,12 +7357,11 @@
         "en": "In addition to being a salesperson, would you like to be responsible for the core of a JYSK store? Are you ready to handle daily tasks and create an organized camp? 💪\nThen you are the person we are looking for! 🙋\nWhat we offer you\n\nYou will get the chance to join a retail company that wants to be the first choice of candidates as an employer. As a JYSK Ambassador you get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between the branches with attractive prices such as amounts of money or vouchers\n\n- Above-average sales bonus for the entire team\n\n- 20% discount at JYSK and other Lars Larsen Group companies\n\n- Top pension funds services\n\n- 5 weeks of vacation, which increases every 5 years of service\n\n- Further advantages such as an above-average accident insurance, various activities (anniversary, team events) and great anniversary gifts\nWhy it's in your next job\n\n- You are responsible for the sale in the store: You offer our customers and customers top service with a smile!\n\n- You are responsible for the storage space and ensure the correct placement of the goods\n\n- You train your colleagues to guarantee a safe storage environment\n\n- You are responsible for an attractive product image\nGet to know one of our salespeople with warehouse responsibility and find out how we stand as an employer.\nWhat you should bring with you\n\n- You are able to take on a coordinating role and delegate tasks if necessary\n\n- You have a structured approach and a goal-oriented mindset\n\n- You feel in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mentality and lead by example\n\n- You are a real team player – together you go the extra mile with the team to achieve great results\n\n- You are flexible and ready to work on Saturdays too\nGive yourself today.",
         "fr": "En plus d'être un vendeur, souhaitez-vous être responsable du noyau d'un magasin JYSK? Êtes-vous prêt à faire des tâches quotidiennes et à créer un camp organisé ?\nAlors vous êtes la personne que nous recherchons !\nCe que nous vous offrons\n\nVous aurez la chance de rejoindre une entreprise de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous bénéficiez des avantages suivants :\n\n- Possibilités de développement grâce à une excellente formation et à un excellent encadrement\n\n- Concours internes entre les branches avec des prix attractifs tels que des montants d'argent ou des bons\n\n- Prime de vente supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction chez JYSK et d'autres sociétés du groupe Lars Larsen\n\n- Les principaux services des fonds de pension\n\n- 5 semaines de vacances, ce qui augmente tous les 5 ans de service\n\n- D'autres avantages comme une assurance accident supérieure à la moyenne, diverses activités (anniversaire, événements d'équipe) et de grands cadeaux d'anniversaire\nPourquoi c'est dans ton prochain boulot\n\n- Vous êtes responsable de la vente dans le magasin: Vous offrez à nos clients et clients un service haut de gamme avec un sourire!\n\n- Vous êtes responsable de l'espace de stockage et assurez le placement correct des marchandises\n\n- Vous formez vos collègues pour garantir un environnement de stockage sûr\n\n- Vous êtes responsable d'une image de produit attrayante\nApprenez à connaître un de nos vendeurs avec la responsabilité de l'entrepôt et découvrez comment nous sommes en tant qu'employeur.\nCe que vous devriez apporter avec vous\n\n- Vous pouvez assumer un rôle de coordination et déléguer des tâches si nécessaire\n\n- Vous avez une approche structurée et une mentalité orientée vers l'objectif\n\n- Vous vous sentez dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez une mentalité pratique et l'exemple\n\n- Vous êtes un vrai joueur d'équipe – ensemble vous allez au mile supplémentaire avec l'équipe pour obtenir de grands résultats\n\n- Vous êtes flexible et prêt à travailler le samedi aussi\nDonnez-vous aujourd'hui."
       },
-      "needsRetranslation": true,
       "slugByLocale": {
         "it": "verkaufer-in-con-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
-        "en": "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
+        "en": "sales-assistant-with-warehouse-responsibility-a-60-in-the-langenthal-branch-jysk-langenthal",
         "de": "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
-        "fr": "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933"
+        "fr": "vendeur-vendeuse-avec-responsabilite-de-l-entrepot-a-60-dans-la-filiale-de-langenthal-jysk-langenthal"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -7364,17 +7371,24 @@
           "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal"
         ],
         "en": [
-          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal"
+          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal",
+          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
+          "verkaufer-in-con-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933"
         ],
         "de": [
-          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal"
+          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal",
+          "verkaufer-in-con-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933"
         ],
         "fr": [
-          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal"
+          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal",
+          "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
+          "verkaufer-in-con-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933"
         ]
       },
       "previousSlugs": [
-        "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal"
+        "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal",
+        "verkaufer-in-con-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933",
+        "verkaufer-in-mit-lagerverantwortung-a-60-in-der-filiale-langenthal-jysk-langenthal-90r933"
       ],
       "salaryMin": 41100,
       "salaryMax": 62400,
@@ -7395,7 +7409,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:06:50.293Z",
+      "validThrough": "2027-03-04T22:22:40.199Z",
       "validThroughSource": "last-observed-window"
     }
   ]
