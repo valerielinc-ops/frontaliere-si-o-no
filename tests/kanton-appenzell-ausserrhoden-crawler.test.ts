@@ -31,6 +31,32 @@ describe('Kanton Appenzell Ausserrhoden', () => {
     expect(jobs[0]).not.toHaveProperty('validThrough');
   });
 
+  it('follows the next page whatever path the link writes before the page number', async () => {
+    const run = (link: string) => fetchAllKantonAppenzellArJobs({
+      read: pagesReader({
+        [kantonAppenzellArListingUrl(1)]: `${tile(11, 'Musterleitung', 'Herisau', 80, 100)}<li class="nextbtn" onclick="nextPage()"><a href="${link}">&gt;</a></li>`,
+        [kantonAppenzellArListingUrl(2)]: `${tile(12, 'Musterassistenz', 'Trogen', 60, '')}<li class="links" onclick="toPage(1)"><a href="?page=1">1</a></li>`,
+        [ad(11)]: detail('Herisau'),
+        [ad(12)]: detail('Trogen'),
+      }),
+    });
+    for (const link of ['/kanton-appenzell-ausserrhoden/?page=2', `${kantonAppenzellArListingUrl(1)}?page=2`, 'index.php?lang=de&amp;page=2']) {
+      await expect(run(link)).resolves.toHaveLength(2);
+    }
+  });
+
+  it('fails when the board has page navigation that does not name the next page', async () => {
+    const run = (navigation: string) => fetchAllKantonAppenzellArJobs({
+      read: pagesReader({
+        [kantonAppenzellArListingUrl(1)]: `${tile(11, 'Musterleitung', 'Herisau', 80, 100)}${navigation}`,
+        [ad(11)]: detail('Herisau'),
+      }),
+    });
+    await expect(run('<li class="nextbtn" onclick="nextPage()"><a href="#">&gt;</a></li>')).rejects.toThrow('next page');
+    await expect(run('<li class="links" onclick="toPage(2)"><a href="/seite/2">2</a></li>')).rejects.toThrow('next page');
+    await expect(run('<li class="lastbtn"><a href="?page=5">&raquo;</a></li>')).rejects.toThrow('next page');
+  });
+
   it('fails on an error or an empty linked page and proves nothing with an empty board', async () => {
     const run = (first: string | number, second: string | number = 404) => fetchAllKantonAppenzellArJobs({
       read: pagesReader({ [kantonAppenzellArListingUrl(1)]: first, [kantonAppenzellArListingUrl(2)]: second }),

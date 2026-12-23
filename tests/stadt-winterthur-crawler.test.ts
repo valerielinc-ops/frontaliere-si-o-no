@@ -6,7 +6,9 @@ import { jobPostingPage, pagesReader, place } from './helpers/publicEmployerPage
 const ad = (id: number) => `https://jobs.winterthur.ch/?yid=${id}`;
 const row = (id: number, title: string) => `<tr class="alternative_${id % 2}"><td class="real_table_col1"><a href="${ad(id)}" target="_top">${title}</a></td>
   <td class="real_table_col4">50 - 79 %, 80 - 100 %</td></tr>`;
-const table = (...rows: string[]) => `<table id="joboffers" class="real_table"><tbody>${rows.join('')}</tbody></table>`;
+// The live table has a header row and a footer row that carry no vacancy.
+const table = (...rows: string[]) => `<table id="joboffers" class="real_table"><thead><tr><th>Stellenbezeichnung</th></tr></thead>
+  <tfoot><tr><td colspan="5">Software</td></tr></tfoot><tbody>${rows.join('')}</tbody></table>`;
 
 describe('Stadt Winterthur', () => {
   it('takes workload from the title, never from the search buckets, and names the seat only without a place', async () => {
@@ -41,6 +43,9 @@ describe('Stadt Winterthur', () => {
     await expect(run(both, 500)).rejects.toThrow('500');
     await expect(run(503, 410)).rejects.toThrow('503');
     await expect(run(table(row(1, 'Muster A'), '<tr class="alternative_0"><td>neu</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
+    // A vacancy row in a class nobody expected still counts.
+    await expect(run(table(row(1, 'Muster A'), '<tr class="neu"><td>Muster B</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
+    await expect(run(table(row(1, 'Muster A'), '<tr><td>Muster B</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
     const empty = await run('<html>Wartung</html>', 410);
     expect(empty).toHaveLength(0);
     expect(empty.discoveredCount).toBe(0);

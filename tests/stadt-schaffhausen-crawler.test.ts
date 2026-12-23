@@ -9,7 +9,7 @@ const item = (url: string, title: string, workload: string) => `<a href="${url.r
   <h2>${title} <br><span class="show-percent">(${workload})</span></h2></a>`;
 const listing = (declared: number, ...items: string[]) => `<div class="result">Den Filterkriterien entsprechende Inserate: <span class="res">${declared}</span></div>${items.join('')}`;
 // An unescaped quote in the body text, as the portal's converted markup emits it.
-const wordpressAd = (town: string, description = 'Muster <span data-x="1">Text</span>') => `<script type="application/ld+json">{
+const wordpressAd = (town: string, description = 'Muster <span data-x="1">Text</span>', applyId = '') => `${applyId ? `<a href="https://recruitingapp-2808.umantis.com/Vacancies/${applyId}/Application/New/1">Bewerben</a>` : ''}<script type="application/ld+json">{
   "@type": "JobPosting",
   "description": "${description}",
   "datePosted": "07.12.2026",
@@ -23,8 +23,8 @@ describe('Stadt Schaffhausen', () => {
       read: pagesReader({
         [stadtSchaffhausenListingUrl(1)]: listing(3, item(wordpress('muster-5001'), 'Musterbetreuung', '70–80 %'), item(wordpress('muster-5002-spitex-sh'), 'Musterpflege befristet', '100 %')),
         [stadtSchaffhausenListingUrl(2)]: listing(3, item(umantis, 'Mustermonteur/in', '80-100%')),
-        [wordpress('muster-5001')]: wordpressAd('Neuhausen'),
-        [wordpress('muster-5002-spitex-sh')]: wordpressAd('Schaffhausen', 'ohne Anführungszeichen'),
+        [wordpress('muster-5001')]: wordpressAd('Neuhausen', undefined, '5001'),
+        [wordpress('muster-5002-spitex-sh')]: wordpressAd('Schaffhausen', 'ohne Anführungszeichen', '5002'),
         [umantis]: `<p class="customdatablock" id="customdatablock_1">${SAMPLE_BODY}</p>`,
       }),
     });
@@ -39,6 +39,38 @@ describe('Stadt Schaffhausen', () => {
     expect(jobs[2]).toMatchObject({ location: 'Schaffhausen', postalCode: '8200', datePosted: '' });
     expect(jobs.every((job) => !('validThrough' in job))).toBe(true);
     expect(jobs.locationSources).toEqual({ ad: 2, fallback: 1 });
+  });
+
+  it('names a vacancy by the number its page applies with, else by the whole address segment', async () => {
+    const slugs = ['lehre-2027', 'praktikum-2027', 'muster-5238-alterszentrum', 'kampagne-4583'];
+    const jobs = await fetchAllStadtSchaffhausenJobs({
+      read: pagesReader({
+        [stadtSchaffhausenListingUrl(1)]: listing(4, ...slugs.map((slug) => item(wordpress(slug), `Muster ${slug}`, '50 %'))),
+        [wordpress('lehre-2027')]: wordpressAd('Schaffhausen', 'x'),
+        [wordpress('praktikum-2027')]: wordpressAd('Schaffhausen', 'x'),
+        [wordpress('muster-5238-alterszentrum')]: wordpressAd('Schaffhausen', 'x', '5238'),
+        // A campaign page applies with another vacancy's number.
+        [wordpress('kampagne-4583')]: wordpressAd('Schaffhausen', 'x', '3754'),
+      }),
+    });
+
+    expect(jobs.map((job) => job.externalId)).toEqual(['lehre-2027', 'praktikum-2027', '5238', 'kampagne-4583']);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(4);
+  });
+
+  it('publishes SH POWER ads under the employer they declare, still as public sector', async () => {
+    const block = `<p class="customdatablock" id="customdatablock_1">${SAMPLE_BODY}</p>`;
+    const other = umantis.replace('5003', '5004');
+    const jobs = await fetchAllStadtSchaffhausenJobs({
+      read: pagesReader({
+        [stadtSchaffhausenListingUrl(1)]: listing(2, item(umantis, 'Mustermonteur/in', '100%'), item(other, 'Musterkraft', '100%')),
+        [umantis]: `<p>SH POWER ist das führende kommunale Energieversorgungsunternehmen in der Region.</p>${block}`,
+        [other]: `<p>Die Stadt arbeitet mit SH POWER zusammen.</p>${block}`,
+      }),
+    });
+
+    expect(jobs.map((job) => job.company)).toEqual(['SH POWER', 'Stadt Schaffhausen']);
+    expect(jobs[0]).toMatchObject({ companyKey: 'stadt-schaffhausen', sector: 'Amministrazione Pubblica' });
   });
 
   it('fails on an error or a shorter list, so the stored jobs stay', async () => {

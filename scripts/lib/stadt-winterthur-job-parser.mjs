@@ -27,7 +27,10 @@ export const STADT_WINTERTHUR_LISTING_URL = 'https://jobs.winterthur.ch/stellena
 export function parseStadtWinterthurListing(html = '') {
   const table = /<table[^>]*id="joboffers"[^>]*>([\s\S]*?)<\/table>/.exec(html)?.[1];
   if (table === undefined) return { rows: 0, entries: [] };
-  const rows = table.match(/<tr class="alternative_\d"/g)?.length || 0;
+  // Every row of the result body counts, whatever its class; the footer is not one.
+  const body = /<tbody[^>]*>([\s\S]*?)<\/tbody>/.exec(table)?.[1]
+    ?? table.replace(/<(thead|tfoot)\b[\s\S]*?<\/\1>/g, '');
+  const rows = body.split(/<tr\b/).slice(1).filter((row) => /<td\b/.test(row)).length;
   const entries = [...table.matchAll(/<td class="real_table_col1">\s*<a href="([^"]*\?yid=(\d+))"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(([, url, id, title]) => ({ url: cleanText(url), id, title: cleanText(title) }));
   return { rows, entries };

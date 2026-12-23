@@ -26,6 +26,24 @@ export const { isCompanyJob: isKantonAppenzellArJob, isTrustedDomain } = publicE
 
 export const kantonAppenzellArListingUrl = (page) => (page > 1 ? `${BOARD}?page=${page}` : BOARD);
 
+const PAGE_LINK_RE = /href="[^"]*?[?&](?:amp;)?page=(\d+)(?=["&#])/g;
+const NAVIGATION_RE = /onclick="(?:toPage\(\d+\)|nextPage\(\)|lastPage\(\))|class="(?:nextbtn|lastbtn)"/;
+
+/**
+ * Whether the board links a page after `page`. Navigation that cannot tell is
+ * an error: stopping there would drop every later vacancy without a word.
+ */
+function hasNextPage(html, page) {
+  const linked = [...html.matchAll(PAGE_LINK_RE)].map((match) => Number(match[1]));
+  if (linked.includes(page + 1)) return true;
+  const named = [...html.matchAll(/toPage\((\d+)\)/g)].map((match) => Number(match[1]));
+  const readable = linked.length && Math.max(...linked, ...named) <= page;
+  if (!readable && (linked.length || NAVIGATION_RE.test(html))) {
+    throw new Error(`kanton-appenzell-ausserrhoden: page ${page} has navigation but no readable next page`);
+  }
+  return false;
+}
+
 export function parseKantonAppenzellArListing(html = '', page = 1) {
   const entries = parseSoliqueListing(html).map((tile) => ({
     id: tile.id,
@@ -34,7 +52,7 @@ export function parseKantonAppenzellArListing(html = '', page = 1) {
     location: tile.location,
     workload: tile.minPct ? `${tile.minPct}${tile.maxPct ? `-${tile.maxPct}` : ''}%` : '',
   }));
-  return { entries, hasNext: html.includes(`href="?page=${page + 1}"`) };
+  return { entries, hasNext: hasNextPage(html, page) };
 }
 
 export function fetchAllKantonAppenzellArJobs(options = {}) {
@@ -55,7 +73,7 @@ export function fetchAllKantonAppenzellArJobs(options = {}) {
         ...posting,
         ...entry,
         description: extractSoliqueDetailContent(html),
-        places: [...(posting?.places || []), { locality: entry.location }],
+        listed: entry.location,
       });
     });
   });

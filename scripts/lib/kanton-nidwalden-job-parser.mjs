@@ -1,7 +1,8 @@
 /**
  * Cantone Nidvaldo: the `stelle` posts of jobs.nw.ch (WordPress REST). The
  * canton's Solique board is empty. An ad has no structured data; a few are a
- * PDF. Its place is the municipality its own text names, when it names one.
+ * PDF. Its place is what its text labels as the workplace, else the seat: a
+ * municipality mentioned in passing is not one.
  */
 import {
   assertListingComplete, buildPublicVacancy, cleanText, collectPublicVacancies,
@@ -27,7 +28,6 @@ export const { isCompanyJob: isKantonNidwaldenJob, isTrustedDomain } = publicEmp
 
 export const kantonNidwaldenListingUrl = (page) => `https://jobs.nw.ch/wp-json/wp/v2/stelle?per_page=100&page=${page}`;
 
-const MUNICIPALITY_RE = /(?<![\p{L}-])(?:Stansstad|Stans|Beckenried|Buochs|Dallenwil|Emmetten|Ennetbürgen|Ennetmoos|Hergiswil|Oberdorf|Wolfenschiessen)(?![\p{L}-])/gu;
 /** Leases of the canton's bistro are advertised on the board; they are not employment. */
 const NOT_A_VACANCY_RE = /(?<!\p{L})(?:Pacht|Pächter)/iu;
 
@@ -55,14 +55,17 @@ export function extractKantonNidwaldenBody(html = '') {
   return { meta, description: [meta, ...lines.slice(from, end < 0 ? undefined : end)].join('\n') };
 }
 
-function placesNamed(text) {
-  const names = [...new Set(String(text).match(MUNICIPALITY_RE) || [])];
-  return names.length === 1 ? [{ locality: names[0] }] : [];
+/** Text of a PDF ad from the bytes the paced reader already holds. */
+function readPdfBytes(url, bytes) {
+  return extractPdfJobContentFromUrl(url, {
+    proxyRescue: false,
+    fetchImpl: async () => new Response(bytes, { headers: { 'content-type': 'application/pdf' } }),
+  });
 }
 
 export function fetchAllKantonNidwaldenJobs(options = {}) {
   const config = { origins: KANTON_NIDWALDEN_EMPLOYER.origins };
-  const readPdf = options.readPdf || ((url) => extractPdfJobContentFromUrl(url, { proxyRescue: false }));
+  const readPdf = options.readPdf || readPdfBytes;
   return withPublicReader(options, config, async (read) => {
     const listing = [];
     let declared = NaN;
@@ -77,10 +80,14 @@ export function fetchAllKantonNidwaldenJobs(options = {}) {
     assertListingComplete(KANTON_NIDWALDEN_EMPLOYER, listing, declared);
     const entries = listing.filter((entry) => !NOT_A_VACANCY_RE.test(entry.title));
     return collectPublicVacancies(KANTON_NIDWALDEN_EMPLOYER, entries, async (entry) => {
-      const page = await read(entry.url);
+      const page = await read(entry.url, { captureBytes: true });
       let body;
       if (page.body.startsWith('%PDF')) {
-        const pdf = await readPdf(page.url);
+        const pdf = await readPdf(page.url, page.bytes);
+        if (!pdf.text) {
+          console.warn(`  ⚠️ kanton-nidwalden: PDF without text, not published: ${entry.url} ${pdf.error || pdf.warning || ''}`.trim());
+          return null;
+        }
         body = { meta: '', description: pdf.text };
       } else {
         body = extractKantonNidwaldenBody(page.body);
@@ -90,7 +97,6 @@ export function fetchAllKantonNidwaldenJobs(options = {}) {
         workload: body.meta,
         term: body.meta,
         description: body.description,
-        places: placesNamed(`${entry.title}\n${body.description}`),
       });
     });
   });

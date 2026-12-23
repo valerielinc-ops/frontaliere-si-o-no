@@ -5,6 +5,8 @@
  *
  * The card's date is the current publication; `datePosted` in the ad's
  * structured data is when the position was first created, often years earlier.
+ * Its `validThrough` is the card's date plus 30 days, not a declared deadline,
+ * so it is not published.
  */
 import {
   assertListingComplete, buildPublicVacancy, cleanText, collectPublicVacancies,
@@ -63,8 +65,10 @@ export function fetchAllKantonLuzernJobs(options = {}) {
         title: entry.title,
         workload: entry.workload,
         datePosted: entry.datePosted || posting?.datePosted,
+        validThrough: '',
         description: posting?.description,
-        places: [...(posting?.places || []), { locality: entry.location }],
+        places: posting?.places,
+        listed: entry.location,
       });
     });
   });

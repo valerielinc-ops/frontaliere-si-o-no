@@ -11,7 +11,7 @@ const card = (id: number, title: string, workload: string, town: string) => `<di
 const listing = (declared: number, ...cards: string[]) => `<div class="sr-count">${declared} <span>Treffer</span></div><div class="sr-cards">${cards.join('')}</div>`;
 
 describe('Kanton Luzern', () => {
-  it('reads the cards with their current publication date, place, workload and end date', async () => {
+  it('reads the cards with their current publication date, place and workload, without the computed end date', async () => {
     const jobs = await fetchAllKantonLuzernJobs({
       read: pagesReader({
         [KANTON_LUZERN_LISTING_URL]: listing(2, card(1, 'Musterstelle Informatik', '80% - 100%', 'Emmenbrücke'), card(2, 'Musterstelle Museum', '50%', 'Sursee')),
@@ -25,8 +25,10 @@ describe('Kanton Luzern', () => {
 
     expect(jobs[0]).toMatchObject({
       company: 'Kanton Luzern', location: 'Emmenbrücke', canton: 'LU', postalCode: '6020',
-      pensumMin: 80, pensumMax: 100, datePosted: '2026-12-22', validThrough: '2027-01-21',
+      pensumMin: 80, pensumMax: 100, datePosted: '2026-12-22',
     });
+    // `validThrough` is the card date plus 30 days: nobody declared that deadline.
+    expect(jobs.every((job) => !('validThrough' in job))).toBe(true);
     // Without structured data the card still names the place.
     expect(jobs[1]).toMatchObject({ location: 'Sursee', pensum: '50%', employmentType: 'PART_TIME' });
     expect(jobs.locationSources).toEqual({ ad: 2, fallback: 0 });

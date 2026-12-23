@@ -38,13 +38,30 @@ export function parseStadtSchaffhausenListing(html = '') {
     const heading = /<h2>([\s\S]*?)<\/h2>/.exec(inner)?.[1] || '';
     return {
       url,
-      id: /\/Vacancies\/(\d+)\//.exec(url)?.[1] || /-(\d+)(?:-[a-z]+(?:-[a-z]+)*)?\/$/.exec(url)?.[1] || '',
       title: cleanText(heading.replace(/<span class="show-percent">[\s\S]*?<\/span>/, '')),
       workload: cleanText(/<span class="show-percent">([\s\S]*?)<\/span>/.exec(heading)?.[1]),
     };
-  }).filter((entry) => entry.id && isTrustedDomain(entry.url));
+  }).filter((entry) => isTrustedDomain(entry.url));
   return { declared, entries };
 }
+
+/**
+ * The vacancy's number: Umantis carries it in the address, and a WordPress ad
+ * confirms the one in its address by applying with it. Any other number there
+ * («lehre-2027») is no identity, so the whole last segment is.
+ */
+function vacancyId(url, html) {
+  const umantis = /\/Vacancies\/(\d+)\//.exec(url)?.[1];
+  if (umantis) return umantis;
+  const segment = new URL(url).pathname.split('/').filter(Boolean).pop() || '';
+  const applied = [...html.matchAll(/umantis\.com\/Vacancies\/(\d+)\/Application/g)]
+    .map((match) => match[1])
+    .find((id) => new RegExp(`-${id}(?:-|$)`).test(segment));
+  return applied || segment;
+}
+
+// SH POWER, the city's energy utility («das führende kommunale …»), hires in its own name.
+const SH_POWER_RE = /(?<!\p{L})SH ?POWER ist(?!\p{L})/u;
 
 /** Structured data of a WordPress ad; an unescaped quote in its body text breaks the block, so drop that field. */
 function readPosting(html) {
@@ -76,12 +93,17 @@ export function fetchAllStadtSchaffhausenJobs(options = {}) {
     assertListingComplete(STADT_SCHAFFHAUSEN_EMPLOYER, [...listing.values()], declared);
     return collectPublicVacancies(STADT_SCHAFFHAUSEN_EMPLOYER, [...listing.values()], async (entry) => {
       const html = (await read(entry.url)).body;
+      const listed = {
+        ...entry,
+        id: vacancyId(entry.url, html),
+        company: SH_POWER_RE.test(htmlToText(html)) ? 'SH POWER' : '',
+      };
       if (entry.url.includes('.umantis.com/')) {
-        return buildPublicVacancy(STADT_SCHAFFHAUSEN_EMPLOYER, { ...entry, description: extractUmantisDetailContent(html) });
+        return buildPublicVacancy(STADT_SCHAFFHAUSEN_EMPLOYER, { ...listed, description: extractUmantisDetailContent(html) });
       }
       const posting = readPosting(html);
       return buildPublicVacancy(STADT_SCHAFFHAUSEN_EMPLOYER, {
-        ...entry,
+        ...listed,
         term: entry.title,
         datePosted: posting?.datePosted,
         places: posting?.places,
