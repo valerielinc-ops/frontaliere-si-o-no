@@ -74,6 +74,23 @@ export function formatPostedOnSentence(day: string, locale: LandingLocale): stri
   }
 }
 
+/** "Candidature entro il 15 gennaio 2027" and its three siblings. */
+export function formatDeadlineSentence(day: string, locale: LandingLocale): string {
+  const dayOfMonth = Number(day.slice(8, 10));
+  const date = formatPostingDay(day, locale);
+  switch (locale) {
+    case 'it':
+      // «il 1°» is read «il primo», so only l’8 and l’11 elide.
+      return `Candidature entro ${[8, 11].includes(dayOfMonth) ? 'l’' : 'il '}${dayOfMonth === 1 ? date.replace(/^1 /, '1° ') : date}`;
+    case 'en':
+      return `Apply by ${date}`;
+    case 'de':
+      return `Bewerbung bis ${date}`;
+    case 'fr':
+      return `Candidature jusqu’au ${dayOfMonth === 1 ? date.replace(/^1 /, '1er ') : date}`;
+  }
+}
+
 /**
  * `<time datetime="YYYY-MM-DD">…</time>` for a posting date, or '' when the
  * date is missing or unparseable. `sentence` selects the full "Pubblicato il
