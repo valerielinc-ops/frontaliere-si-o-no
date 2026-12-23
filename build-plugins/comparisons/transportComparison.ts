@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_SOURCE_URL, ARCOBALENO_LUGANO_COMO } from '../../services/arcobalenoFares';
 import { formatInteger } from '../../services/seo/simulationFaq';
 import { formatUpdatedDate } from '../shared/humanDate';
 import {
@@ -13,16 +14,6 @@ import {
 } from './comparisonTable';
 
 export const TRANSPORT_COMPARISON_PATH = '/vivere-in-ticino/trasporti-frontalieri';
-
-/**
- * Abbonamento transfrontaliero Arcobaleno, adulti, 2a classe, relazione
- * Lugano–Como via Chiasso. Listino valido dal 13.12.2026, letto il 23.12.2026 su
- * arcobaleno.ch (abbonamento-mensile-/annuale-transfrontaliero).
- */
-export const ARCOBALENO_LUGANO_COMO = { validFrom: '2026-12-13', monthlyCHF: 177, annualCHF: 1677 } as const;
-
-/** Stesso listino, abbonamento annuale da Como via Chiasso verso le altre località. */
-const ARCOBALENO_ANNUAL_FROM_COMO_CHF = { chiassoOrMendrisio: 765, bellinzona: 2465, locarno: 2560 } as const;
 
 /** Ipotesi del tragitto in auto, scritte accanto alle cifre. */
 export const CAR_SCENARIO = { oneWayKm: 30, daysPerMonth: 20, litresPer100Km: 6.5 } as const;
@@ -100,7 +91,6 @@ interface Copy {
 }
 
 const MIMIT = 'https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti';
-const ARCOBALENO_IT = 'https://arcobaleno.ch/it/home/abbonamenti/abbonamento-annuale-transfrontaliero';
 const TILO = 'https://www.tilo.ch/';
 const km = CAR_SCENARIO.oneWayKm;
 const days = CAR_SCENARIO.daysPerMonth;
@@ -129,7 +119,7 @@ const COPY: Record<ComparisonLocale, Copy> = {
       `Abbonamento transfrontaliero Arcobaleno per adulti, 2ª classe, Lugano–Como via Chiasso, listino valido dal ${f.priceListDate}: vale sui mezzi Arcobaleno nelle zone della tratta e sui treni regionali Trenord. Da Como l’abbonamento annuale costa CHF ${f.chiasso} per Chiasso o Mendrisio, CHF ${f.bellinzona} per Bellinzona e CHF ${f.locarno} per Locarno. Auto: ${f.litres} litri ogni 100 km, un’ipotesi da sostituire con il tuo consumo.${f.fuel ? ` Benzina a ${f.fuel.price} € al litro, media dei distributori di Como del ${f.fuel.date}; cambio BCE 1 € = CHF ${f.fuel.rate}.` : ''} Tempi dell’orario 2027 tra Como S. Giovanni e Lugano.`,
     sources: [
       { label: 'Arcobaleno, abbonamento mensile transfrontaliero', url: 'https://arcobaleno.ch/it/home/abbonamenti/abbonamento-mensile-transfrontaliero' },
-      { label: 'Arcobaleno, abbonamento annuale transfrontaliero', url: ARCOBALENO_IT },
+      { label: 'Arcobaleno, abbonamento annuale transfrontaliero', url: ARCOBALENO_ANNUAL_SOURCE_URL },
       { label: 'TILO, linee', url: TILO },
       { label: 'FFS, orario', url: 'https://www.sbb.ch/it' },
       { label: 'MIMIT, prezzi dei carburanti', url: MIMIT },
@@ -219,7 +209,7 @@ const COPY: Record<ComparisonLocale, Copy> = {
       `Abonnement transfrontalier Arcobaleno pour adultes, 2<sup>e</sup> classe, Lugano–Côme via Chiasso, tarif valable dès le ${f.priceListDate} : il couvre les services Arcobaleno dans les zones du trajet et les trains régionaux Trenord. Depuis Côme, l’abonnement annuel coûte CHF ${f.chiasso} pour Chiasso ou Mendrisio, CHF ${f.bellinzona} pour Bellinzone et CHF ${f.locarno} pour Locarno. Voiture : ${f.litres} litres aux 100 km, une hypothèse à remplacer par votre consommation.${f.fuel ? ` Essence à ${f.fuel.price} € le litre, moyenne des stations de Côme le ${f.fuel.date} ; cours BCE 1 € = CHF ${f.fuel.rate}.` : ''} Durées de l’horaire 2027 entre Como S. Giovanni et Lugano.`,
     sources: [
       { label: 'Arcobaleno, abonnement mensuel transfrontalier (en italien)', url: 'https://arcobaleno.ch/it/home/abbonamenti/abbonamento-mensile-transfrontaliero' },
-      { label: 'Arcobaleno, abonnement annuel transfrontalier (en italien)', url: ARCOBALENO_IT },
+      { label: 'Arcobaleno, abonnement annuel transfrontalier (en italien)', url: ARCOBALENO_ANNUAL_SOURCE_URL },
       { label: 'TILO, lignes (en italien)', url: TILO },
       { label: 'CFF, horaire', url: 'https://www.sbb.ch/fr' },
       { label: 'MIMIT, prix des carburants (en italien)', url: MIMIT },

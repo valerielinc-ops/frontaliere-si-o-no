@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INPUTS } from '../constants';
 import { buildPermitNetRows, PERMIT_GROSS_CHF, renderPermitComparison } from '../build-plugins/comparisons/permitComparison';
-import { permitBreakEvenCopy } from '../build-plugins/shared/permitBreakEven';
+import { ITALY_RESIDENT_PREMIUMS_2026, permitBreakEvenCopy, TICINO_PREMIUMS_2026 } from '../build-plugins/shared/permitBreakEven';
 import { calculateSimulation } from '../services/calculationService';
 import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
+import { summarizeItalianAdultPremiums, type EuHealthPremiums } from '../services/healthPremiumResidency';
 import { getFaqTranslation } from '../services/seo/faq-translations';
 import { formatInteger } from '../services/seo/simulationFaq';
 import { emitStaticPages } from './utils/emitStaticPages';
@@ -58,6 +60,28 @@ describe('confronto permesso G / permesso B', () => {
     const { single, family } = permitBreakEvenCopy(locale, 'WITHIN_20KM');
     expect(blocks[3]).toContain(single);
     expect(blocks[3]).toContain(family);
+    const { premium, premiumItaly, singleLamal, fx } = permitBreakEvenCopy(locale, 'WITHIN_20KM');
+    for (const figure of [premium, premiumItaly, singleLamal]) expect(blocks[3]).toContain(figure);
+    // La didascalia dice cambio e che il netto è prima della cassa malati.
+    expect(table).toMatch(new RegExp(`<caption[^>]*>[^<]*(?:prima della cassa malati|before health insurance|vor Krankenkasse|avant l’assurance maladie)[^<]*${fx}`));
+  });
+
+  it('i premi sono quelli UFSP 2026: Ticino per chi ha il B, Italia per il frontaliere con LAMal', () => {
+    expect(TICINO_PREMIUMS_2026.employee).toEqual({ low: 512.1, high: 768.7 });
+    expect(ITALY_RESIDENT_PREMIUMS_2026).toEqual({ low: 279, high: 487.2 });
+    const eu = JSON.parse(readFileSync('data/health-premiums-eu/2026.json', 'utf8')) as EuHealthPremiums;
+    const withoutAccident = summarizeItalianAdultPremiums(eu).rows.find((row) => !row.withAccident)!;
+    expect({ low: withoutAccident.min, high: withoutAccident.max }).toEqual(ITALY_RESIDENT_PREMIUMS_2026);
+  });
+
+  it('non lega il permesso G a una distanza dal confine (S6, D2)', () => {
+    for (const locale of LOCALES) {
+      const visible = renderPermitComparison(PATH, locale)!.join(' ').replace(/href="[^"]*"/g, '');
+      expect(visible, locale).not.toMatch(/20\s?km/i);
+      for (const zone of ['WITHIN_20KM', 'OVER_20KM'] as const) {
+        expect(JSON.stringify(permitBreakEvenCopy(locale, zone)), `${locale} ${zone}`).not.toMatch(/20\s?km/i);
+      }
+    }
   });
 
   it('non contraddice le FAQ tradotte: nessuna soglia di stipendio, nessun affitto senza fonte', () => {

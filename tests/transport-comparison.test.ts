@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ARCOBALENO_LUGANO_COMO,
   carFuelFromDataset,
   fuelVersusAnnualPass,
   renderTransportComparison,
   renderTransportComparisonBlocks,
 } from '../build-plugins/comparisons/transportComparison';
+import { ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
 import { formatInteger } from '../services/seo/simulationFaq';
 import { emitStaticPages } from './utils/emitStaticPages';
 
@@ -25,6 +25,10 @@ const dataset = (avgPriceEur: number) => ({
 });
 
 describe('confronto treno / auto Como–Lugano', () => {
+  it('fissa le cifre lette sul listino Arcobaleno del 13.12.2026', () => {
+    expect(ARCOBALENO_LUGANO_COMO).toEqual({ validFrom: '2026-12-13', monthlyCHF: 177, annualCHF: 1677 });
+  });
+
   it('calcola la benzina di 20 giorni: 1.200 km, 78 litri', () => {
     const fuel = carFuelFromDataset(dataset(2))!;
     expect(fuel.monthlyEUR).toBeCloseTo(156, 6);

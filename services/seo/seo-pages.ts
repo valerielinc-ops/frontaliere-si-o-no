@@ -2234,7 +2234,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Disoccupazione Svizzera per frontalieri: importi e durata 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera per lavoro ridotto, pari all'80% del guadagno perso, per 12 periodi di conteggio in due anni, portati a 24 fino al 31 gennaio 2027 (fonte: SECO, LADI art. 31 e seguenti). La residenza fiscale italiana non cambia la durata.` }
+ "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera per lavoro ridotto, pari all'80% del guadagno perso, per 12 mesi in ogni termine quadro di due anni, portati a 24 fino al 31 gennaio 2027 (fonte: SECO, LADI art. 31 e seguenti). La residenza fiscale italiana non cambia la durata.` }
  },
  {
  "@type": "Question",
@@ -2932,7 +2932,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'permit-compare': {
  title: 'Permesso G o B nel 2026: netto a confronto in tre casi',
- description: 'Permesso G o B: netto 2026 a parità di lordo, entro e oltre 20 km dal confine. Confronto fiscale, con affitto e cassa malati da aggiungere.',
+ description: 'Permesso G o B: netto 2026 a parità di lordo, in un comune dell’elenco o fuori. Confronto fiscale, con affitto e cassa malati da aggiungere.',
  keywords: 'permesso G vs B, confronto permesso frontaliere dimora, tasse permesso G, tasse permesso B svizzera, conviene trasferirsi svizzera, frontaliere vs residente',
  ogTitle: 'Confronto Permesso G vs B Costo Vita | Conviene Trasferirsi?',
  ogDescription: '⚖️ Confronto permesso G vs B costo vita: tasse, contributi e spese. Conviene vivere in Svizzera o pendolare?',

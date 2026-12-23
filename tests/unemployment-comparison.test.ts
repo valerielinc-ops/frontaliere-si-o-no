@@ -21,6 +21,10 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     expect(0.75 * referenceWageEUR + 0.25 * (wage - referenceWageEUR)).toBeCloseTo(maxMonthlyEUR, 6);
   });
 
+  it('fissa gli importi della circolare INPS 4/2026', () => {
+    expect(NASPI_AMOUNTS_BY_YEAR[2026]).toMatchObject({ referenceWageEUR: 1456.72, maxMonthlyEUR: 1584.7 });
+  });
+
   it.each(LOCALES)('%s: verdetto con il massimale, poi tabella con sette voci', (locale) => {
     const blocks = renderUnemploymentComparison(PATH, locale)!;
     const { referenceWage, maxMonthly } = naspiAmountsText(locale);
@@ -32,6 +36,8 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     expect(table.match(/scope="row"/g)).toHaveLength(7);
     for (const value of [referenceWage, maxMonthly, 'PD U1', '13', '68']) expect(table).toContain(value);
     expect(blocks[4]).toContain('2026/2359');
+    // Data del testo del regolamento (S6, D15), non quella della pagina SECO.
+    expect(blocks[4]).toMatch(/\b2\.? (?:novembre|November) 2028/);
     expect(blocks[5]).toContain(`arbeit.swiss/${locale}/`);
   });
 

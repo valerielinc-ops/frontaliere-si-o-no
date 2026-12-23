@@ -2553,17 +2553,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Guide: G vs B permit comparison ──────────────────────
  '/guida-frontaliere/confronta-permesso-g-vs-b': {
  en: [
- 'The G permit is for people who work in Switzerland and return to their home abroad, normally at least once a week. The B permit is for people who live in Switzerland. The permit alone does not decide how your salary is taxed: residence, distance from the border and the date you started cross-border work also count.',
+ 'The G permit is for people who work in Switzerland and return to their home abroad, normally at least once a week. The B permit is for people who live in Switzerland. The permit alone does not decide how your salary is taxed: where you live, whether your municipality is on the border list and the date you started cross-border work also count.',
  'No salary level makes one permit better for everyone. Compare rent for similar homes, health premiums for every family member, travel costs for your actual office days and the tax that applies to your household.',
  'Before moving, check schooling, commuting time and pension records. Contributions paid in Switzerland stay on your record under either permit.',
  ],
  de: [
- 'Die Bewilligung G gilt für Personen, die in der Schweiz arbeiten und in der Regel mindestens einmal pro Woche an ihren Wohnort im Ausland zurückkehren. Die Bewilligung B gilt für Personen, die in der Schweiz wohnen. Die Bewilligung allein bestimmt die Besteuerung nicht: Auch Wohnsitz, Entfernung zur Grenze und Beginn der Grenzgängertätigkeit zählen.',
+ 'Die Bewilligung G gilt für Personen, die in der Schweiz arbeiten und in der Regel mindestens einmal pro Woche an ihren Wohnort im Ausland zurückkehren. Die Bewilligung B gilt für Personen, die in der Schweiz wohnen. Die Bewilligung allein bestimmt die Besteuerung nicht: Auch der Wohnsitz, die Aufnahme Ihrer Gemeinde in die Liste der Grenzgemeinden und der Beginn der Grenzgängertätigkeit zählen.',
  'Es gibt keinen Lohn, ab dem eine Bewilligung für alle besser ist. Vergleichen Sie Mieten ähnlicher Wohnungen, Krankenkassenprämien für jedes Familienmitglied, Fahrkosten für Ihre Arbeitstage vor Ort und die Steuern Ihres Haushalts.',
  'Prüfen Sie vor einem Umzug auch Schule, Arbeitsweg und Vorsorgeunterlagen. In der Schweiz bezahlte Beiträge bleiben mit beiden Bewilligungen angerechnet.',
  ],
  fr: [
- 'Le permis G concerne les personnes qui travaillent en Suisse et rentrent à leur domicile à l’étranger, en principe au moins une fois par semaine. Le permis B concerne les personnes qui vivent en Suisse. Le permis ne détermine pas à lui seul l’imposition : la résidence, la distance de la frontière et la date de début du travail frontalier comptent aussi.',
+ 'Le permis G concerne les personnes qui travaillent en Suisse et rentrent à leur domicile à l’étranger, en principe au moins une fois par semaine. Le permis B concerne les personnes qui vivent en Suisse. Le permis ne détermine pas à lui seul l’imposition : la résidence, la présence de votre commune dans la liste des communes frontalières et la date de début du travail frontalier comptent aussi.',
  'Aucun niveau de salaire ne rend un permis préférable pour tout le monde. Comparez les loyers de logements similaires, les primes d’assurance maladie de chaque membre de la famille, les trajets selon vos jours sur site et les impôts de votre ménage.',
  'Avant de déménager, vérifiez aussi l’école, la durée du trajet et votre dossier de prévoyance. Les cotisations versées en Suisse restent acquises avec l’un ou l’autre permis.',
  ],

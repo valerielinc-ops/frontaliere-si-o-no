@@ -866,7 +866,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         headers: ['Area', 'Esempi di domanda', 'Quiz nel pool'],
         rows: [
           { cells: ['Fiscalità CH', 'Aliquote fonte tabella A/B/C', '5'] },
-          { cells: ['Fiscalità IT', 'Franchigia 10.000 EUR e quadro CE', '5'], emphasized: true },
+          { cells: ['Fiscalità IT', 'Franchigia 10.000 EUR e credito d’imposta', '5'], emphasized: true },
           { cells: ['Contributi', 'AVS 5,3% · LPP per età', '5'] },
           { cells: ['Permessi & LAMal', 'Permesso G vs B · diritto opzione', '5'] },
         ],
@@ -895,7 +895,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         headers: ['Area', 'Example question', 'Quizzes in pool'],
         rows: [
           { cells: ['Swiss tax', 'Source-tax rates table A/B/C', '5'] },
-          { cells: ['Italian tax', 'EUR 10,000 allowance and CE schedule', '5'], emphasized: true },
+          { cells: ['Italian tax', 'EUR 10,000 allowance and tax credit', '5'], emphasized: true },
           { cells: ['Contributions', 'AVS 5.3% · LPP by age', '5'] },
           { cells: ['Permits & LAMal', 'Permit G vs B · opt-in right', '5'] },
         ],
@@ -924,7 +924,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         headers: ['Bereich', 'Beispiel-Frage', 'Quizfragen im Pool'],
         rows: [
           { cells: ['CH-Steuern', 'Quellensteuersätze Tabelle A/B/C', '5'] },
-          { cells: ['IT-Steuern', 'EUR 10.000 Freibetrag und CE-Vordruck', '5'], emphasized: true },
+          { cells: ['IT-Steuern', 'EUR 10.000 Freibetrag und Steueranrechnung', '5'], emphasized: true },
           { cells: ['Beiträge', 'AHV 5,3 % · BVG nach Alter', '5'] },
           { cells: ['Bewilligungen & LAMal', 'G vs B · Optionsrecht', '5'] },
         ],
@@ -953,7 +953,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         headers: ['Domaine', 'Exemple de question', 'Quiz dans le pool'],
         rows: [
           { cells: ['Fiscalité CH', 'Taux impôt source A/B/C', '5'] },
-          { cells: ['Fiscalité IT', 'Franchise EUR 10 000 et quadro CE', '5'], emphasized: true },
+          { cells: ['Fiscalité IT', 'Franchise EUR 10 000 et crédit d’impôt', '5'], emphasized: true },
           { cells: ['Cotisations', 'AVS 5,3 % · LPP par âge', '5'] },
           { cells: ['Permis & LAMal', 'Permis G vs B · droit d\'option', '5'] },
         ],
@@ -1084,7 +1084,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       table: permitBreakEvenCopy('it', 'WITHIN_20KM').table,
       faqs: [
         { q: 'Quali sono i requisiti per il permesso B?', a: 'Contratto di lavoro CH valido, alloggio a tuo nome, dimostrazione di mezzi sufficienti, iscrizione anagrafica al Comune CH (entro 14 giorni dall\'arrivo). Variabile per cantone.' },
-        { q: 'Cosa cambia nella mia tassazione cambiando residenza?', a: `Passi dal regime dei frontalieri, con imposte in Svizzera e in Italia, alle sole imposte svizzere, ma paghi la LAMal: ${permitBreakEvenCopy('it', 'WITHIN_20KM').premiumYear} CHF all’anno per un adulto. Quanto ti conviene? ${permitBreakEvenCopy('it', 'WITHIN_20KM').salaryAnswer}` },
+        { q: 'Cosa cambia nella mia tassazione cambiando residenza?', a: `Passi dal regime dei frontalieri, con imposte in Svizzera e in Italia, alle sole imposte svizzere, ma paghi la LAMal di chi abita in Ticino: ${permitBreakEvenCopy('it', 'WITHIN_20KM').premiumYear} CHF all’anno per un adulto con franchigia 300, secondo cassa e modello. Quanto ti conviene? ${permitBreakEvenCopy('it', 'WITHIN_20KM').salaryAnswer}` },
         { q: 'Posso mantenere casa in Italia?', a: 'Sì, ma il fisco italiano potrebbe contestare la residenza fiscale: serve dimostrare che il centro vitale è in CH (>183 gg/anno, contratto, conti bancari, vita sociale).' },
       ],
     },
@@ -1601,7 +1601,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       },
       faqs: [
         { q: 'Chi resta nel vecchio regime?', a: 'Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva.' },
-        { q: 'Devo fare la dichiarazione in Italia con il nuovo regime?', a: 'Sì: i nuovi frontalieri (anche entro 20 km) devono dichiarare il reddito svizzero in Italia con il quadro CE e ottenere il credito per l\'imposta CH già pagata.' },
+        { q: 'Devo fare la dichiarazione in Italia con il nuovo regime?', a: 'Sì, anche se abiti in un comune dell\'elenco. Nel modello 730 indichi lo stipendio svizzero per intero nel quadro C, codice 4: i 10.000 euro di franchigia li toglie chi calcola l\'imposta. Il credito per l\'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche.' },
         { q: 'Conviene chiedere di essere "vecchio frontaliere"?', a: 'Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva.' },
       ],
     },
@@ -1628,7 +1628,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       },
       faqs: [
         { q: 'Who stays under the old regime?', a: 'Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation.' },
-        { q: 'Do I need an Italian tax return under the new regime?', a: 'Yes: new workers (even within 20 km) must declare Swiss income in Italy via the CE schedule and claim credit for Swiss tax already paid.' },
+        { q: 'Do I need an Italian tax return under the new regime?', a: 'Yes, even if you live in a listed municipality. In the Italian 730 form you enter the Swiss salary in full in section C with code 4: whoever calculates the tax deducts the €10,000 allowance. The credit for Swiss tax goes in section G, line G4. Section CE is only for people who use the Redditi Persone fisiche form.' },
         { q: 'Can I ask to be grandfathered?', a: 'Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation.' },
       ],
     },
@@ -1655,7 +1655,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       },
       faqs: [
         { q: 'Wer fällt unter das alte Regime?', a: 'Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung.' },
-        { q: 'Italienische Steuererklärung im neuen Regime?', a: 'Ja: Neue Grenzgänger (auch bis 20 km) müssen das Schweizer Einkommen in Italien via CE-Vordruck erklären und das Guthaben für die Schweizer Quellensteuer anrechnen.' },
+        { q: 'Italienische Steuererklärung im neuen Regime?', a: 'Ja, auch wenn Sie in einer Gemeinde der Liste wohnen. Im Formular 730 tragen Sie den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein: Den Freibetrag von 10\'000 Euro zieht ab, wer die Steuer berechnet. Die Anrechnung der Schweizer Steuer kommt in Abschnitt G, Zeile G4. Der Abschnitt CE gilt nur für das Formular Redditi Persone fisiche.' },
         { q: 'Kann ich um Grandfathering bitten?', a: 'Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung.' },
       ],
     },
@@ -1682,7 +1682,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       },
       faqs: [
         { q: 'Qui reste dans l\'ancien régime ?', a: 'Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse.' },
-        { q: 'Faut-il déclarer en Italie sous le nouveau régime ?', a: 'Oui : les nouveaux frontaliers (même à moins de 20 km) doivent déclarer le revenu suisse en Italie via le quadro CE et obtenir le crédit pour l\'impôt CH déjà payé.' },
+        { q: 'Faut-il déclarer en Italie sous le nouveau régime ?', a: 'Oui, même si vous habitez dans une commune de la liste. Dans le formulaire 730, vous inscrivez le salaire suisse en entier dans le cadre C avec le code 4 : c\'est la personne qui calcule l\'impôt qui déduit l\'abattement de 10 000 euros. Le crédit pour l\'impôt suisse va dans le cadre G, ligne G4. Le cadre CE ne concerne que le formulaire Redditi Persone fisiche.' },
         { q: 'Puis-je demander à rester dans l\'ancien régime ?', a: 'Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse.' },
       ],
     },
@@ -1713,7 +1713,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       faqs: [
         { q: 'Il vecchio regime si applica oltre 20 km?', a: 'Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva.' },
         { q: 'Posso optare per la residenza fiscale CH?', a: 'Sì, se ti trasferisci in Svizzera con permesso B. Devi però rispettare i requisiti di soggiorno (>183 gg/anno in CH).' },
-        { q: 'Conviene comunque accettare un\'offerta oltre 20 km?', a: permitBreakEvenCopy('it', 'OVER_20KM').offerAnswer },
+        { q: 'Conviene accettare un\'offerta se abito in un comune fuori dall\'elenco?', a: permitBreakEvenCopy('it', 'OVER_20KM').offerAnswer },
       ],
     },
     en: {
@@ -1740,7 +1740,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       faqs: [
         { q: 'Does the old regime apply over 20 km?', a: 'Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation.' },
         { q: 'Can I opt for Swiss tax residence?', a: 'Yes, if you move to Switzerland with a B permit. You must meet residency requirements (>183 days/year in CH).' },
-        { q: 'Is an over-20 km offer still worth it?', a: permitBreakEvenCopy('en', 'OVER_20KM').offerAnswer },
+        { q: 'Is an offer worth it if I live outside the listed municipalities?', a: permitBreakEvenCopy('en', 'OVER_20KM').offerAnswer },
       ],
     },
     de: {
@@ -1767,7 +1767,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       faqs: [
         { q: 'Gilt das alte Regime über 20 km?', a: 'Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung.' },
         { q: 'Kann ich Schweizer Steuerwohnsitz wählen?', a: 'Ja, mit Umzug in die Schweiz und B-Bewilligung. Wohnsitzanforderungen beachten (>183 Tage/Jahr in CH).' },
-        { q: 'Lohnt sich ein Angebot über 20 km trotzdem?', a: permitBreakEvenCopy('de', 'OVER_20KM').offerAnswer },
+        { q: 'Lohnt sich ein Angebot, wenn ich ausserhalb der Gemeinden der Liste wohne?', a: permitBreakEvenCopy('de', 'OVER_20KM').offerAnswer },
       ],
     },
     fr: {
@@ -1794,14 +1794,14 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       faqs: [
         { q: 'L\'ancien régime s\'applique-t-il au-delà de 20 km ?', a: 'Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse.' },
         { q: 'Puis-je opter pour la résidence fiscale CH ?', a: 'Oui, si vous déménagez en Suisse avec un permis B. Respectez les exigences de résidence (>183 jours/an en CH).' },
-        { q: 'Une offre au-delà de 20 km en vaut-elle quand même la peine ?', a: permitBreakEvenCopy('fr', 'OVER_20KM').offerAnswer },
+        { q: 'Une offre vaut-elle la peine si j’habite hors des communes de la liste ?', a: permitBreakEvenCopy('fr', 'OVER_20KM').offerAnswer },
       ],
     },
   },
 
   'confronto-permesso-g-vs-b-entro-20km': {
     it: {
-      eyebrow: 'Permesso G vs B · Entro 20 km',
+      eyebrow: 'Permesso G vs B · Comuni dell’elenco',
       tagline: 'Frontaliere (G) vs residente CH (B) a parità di stipendio: chi prende più netto?',
       tiles: [
         { label: 'Permit G', value: 'Tassazione concorrente', tone: 'warning' },
@@ -1820,7 +1820,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       ],
     },
     en: {
-      eyebrow: 'Permit G vs B · Within 20 km',
+      eyebrow: 'Permit G vs B · Listed municipalities',
       tagline: 'Cross-border worker (G) vs Swiss resident (B) at the same gross: who takes home more?',
       tiles: [
         { label: 'Permit G', value: 'Concurrent taxation', tone: 'warning' },
@@ -1839,7 +1839,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       ],
     },
     de: {
-      eyebrow: 'G vs B · Bis 20 km',
+      eyebrow: 'G vs B · Gemeinden der Liste',
       tagline: 'Grenzgänger (G) vs Schweizer Resident (B) bei gleichem Brutto: wer behält mehr netto?',
       tiles: [
         { label: 'G-Bewilligung', value: 'Konkurrierende Besteuerung', tone: 'warning' },
@@ -1858,7 +1858,7 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
       ],
     },
     fr: {
-      eyebrow: 'Permis G vs B · Moins 20 km',
+      eyebrow: 'Permis G vs B · Communes de la liste',
       tagline: 'Frontalier (G) vs résident CH (B) à brut égal : qui touche le plus de net ?',
       tiles: [
         { label: 'Permis G', value: 'Imposition concurrente', tone: 'warning' },
@@ -1880,77 +1880,77 @@ const NET_COMPARISON_SCENARIOS: Record<NetComparisonKey, Record<SalaryLocale, Sa
 
   'confronto-permesso-g-vs-b-oltre-20km': {
     it: {
-      eyebrow: 'Permesso G vs B · Oltre 20 km',
-      tagline: 'Frontaliere oltre 20 km (G) o residente in Svizzera (B): il netto a parità di stipendio, cassa malati inclusa.',
+      eyebrow: 'Permesso G vs B · Fuori dall’elenco',
+      tagline: 'Frontaliere che abita in un comune fuori dall’elenco (G) o residente in Svizzera (B): il netto a parità di stipendio, dopo la cassa malati.',
       tiles: [
-        { label: 'Permit G oltre 20 km', value: '100% fonte + IRPEF IT', tone: 'danger' },
+        { label: 'G fuori dall’elenco', value: '100% fonte + IRPEF IT', tone: 'danger' },
         { label: 'Permit B', value: 'Solo tasse CH', tone: 'success' },
         { label: 'B − G su CHF 80.000', value: permitBreakEvenCopy('it', 'OVER_20KM').gap80, tone: 'accent' },
         { label: 'Pareggio, single', value: permitBreakEvenCopy('it', 'OVER_20KM').singleTile, tone: 'neutral' },
       ],
       advice: permitBreakEvenCopy('it', 'OVER_20KM').advice,
-      ctaPrimary: { label: 'Calcola G oltre 20 km vs B', href: '/calcola-stipendio/' },
+      ctaPrimary: { label: 'Calcola G fuori dall’elenco vs B', href: '/calcola-stipendio/' },
       ctaSecondary: { label: 'Confronto LAMal vs SSN', href: '/compara-servizi/confronta-casse-malati/' },
       table: permitBreakEvenCopy('it', 'OVER_20KM').table,
       faqs: [
-        { q: 'Perché con il G si pagano più imposte?', a: 'Perché oltre 20 km la ritenuta svizzera è ordinaria, senza la riduzione all\'80%, e l\'Italia tassa il reddito con credito per l\'imposta svizzera. Il permesso B paga solo la fonte CH.' },
+        { q: 'Perché con il G si pagano più imposte?', a: 'Perché se il tuo comune non è nell\'elenco la ritenuta svizzera è ordinaria, senza la riduzione all\'80%, e l\'Italia tassa il reddito con credito per l\'imposta svizzera. Il permesso B paga solo la fonte CH.' },
         { q: 'Quali requisiti per il permesso B?', a: 'Contratto di lavoro CH valido, alloggio a tuo nome, dimostrazione mezzi sufficienti, dichiarazione iscrizione anagrafica al Comune CH. Variabile per cantone.' },
         { q: 'Conviene anche se ho famiglia in Italia?', a: `Dipende da casa, scuole, lavoro del coniuge e premi per ogni familiare. Con coniuge e 2 figli il pareggio dopo la cassa malati va ${permitBreakEvenCopy('it', 'OVER_20KM').family}, prima dell’affitto.` },
       ],
     },
     en: {
-      eyebrow: 'Permit G vs B · Over 20 km',
-      tagline: 'Cross-border worker beyond 20 km (G) or Swiss resident (B): net pay on the same salary, health insurance included.',
+      eyebrow: 'Permit G vs B · Outside the list',
+      tagline: 'Cross-border worker living outside the listed municipalities (G) or Swiss resident (B): net pay on the same salary, after health insurance.',
       tiles: [
-        { label: 'Permit G over 20 km', value: '100% source + IT IRPEF', tone: 'danger' },
+        { label: 'G outside the list', value: '100% source + IT IRPEF', tone: 'danger' },
         { label: 'Permit B', value: 'Swiss tax only', tone: 'success' },
         { label: 'B − G on CHF 80,000', value: permitBreakEvenCopy('en', 'OVER_20KM').gap80, tone: 'accent' },
         { label: 'Break-even, single', value: permitBreakEvenCopy('en', 'OVER_20KM').singleTile, tone: 'neutral' },
       ],
       advice: permitBreakEvenCopy('en', 'OVER_20KM').advice,
-      ctaPrimary: { label: 'Calculate G over 20 km vs B', href: '/en/calculate-salary/' },
+      ctaPrimary: { label: 'Calculate G outside the list vs B', href: '/en/calculate-salary/' },
       ctaSecondary: { label: 'LAMal vs SSN comparison', href: HEALTH_HREF.en },
       table: permitBreakEvenCopy('en', 'OVER_20KM').table,
       faqs: [
-        { q: 'Why does the G permit mean more tax?', a: 'Because over 20 km Swiss withholding is ordinary, without the reduction to 80%, and Italy taxes the income with a credit for Swiss tax. Permit B pays only Swiss source tax.' },
+        { q: 'Why does the G permit mean more tax?', a: 'Because Swiss withholding is ordinary if your municipality is not on the list, without the reduction to 80%, and Italy taxes the income with a credit for Swiss tax. Permit B pays only Swiss source tax.' },
         { q: 'What are B-permit requirements?', a: 'Valid Swiss employment contract, accommodation in your name, sufficient means, registration at the Swiss municipality. Varies by canton.' },
         { q: 'Worth it if my family lives in Italy?', a: `It depends on housing, schools, your partner’s job and a premium for every family member. With a spouse and 2 children, break-even after health insurance is ${permitBreakEvenCopy('en', 'OVER_20KM').family}, before rent.` },
       ],
     },
     de: {
-      eyebrow: 'G vs B · Über 20 km',
-      tagline: 'Grenzgänger über 20 km (G) oder in der Schweiz wohnhaft (B): das Netto bei gleichem Lohn, Krankenkasse inbegriffen.',
+      eyebrow: 'G vs B · Ausserhalb der Liste',
+      tagline: 'Grenzgänger mit Wohnsitz ausserhalb der Gemeinden der Liste (G) oder in der Schweiz wohnhaft (B): das Netto bei gleichem Lohn, nach Krankenkasse.',
       tiles: [
-        { label: 'G über 20 km', value: '100% Quelle + IT-IRPEF', tone: 'danger' },
+        { label: 'G ausserhalb der Liste', value: '100% Quelle + IT-IRPEF', tone: 'danger' },
         { label: 'B-Bewilligung', value: 'Nur Schweizer Steuern', tone: 'success' },
         { label: 'B − G bei CHF 80’000', value: permitBreakEvenCopy('de', 'OVER_20KM').gap80, tone: 'accent' },
         { label: 'Gleichstand, ledig', value: permitBreakEvenCopy('de', 'OVER_20KM').singleTile, tone: 'neutral' },
       ],
       advice: permitBreakEvenCopy('de', 'OVER_20KM').advice,
-      ctaPrimary: { label: 'G über 20 km vs B berechnen', href: '/de/gehalt-berechnen/' },
+      ctaPrimary: { label: 'G ausserhalb der Liste vs B berechnen', href: '/de/gehalt-berechnen/' },
       ctaSecondary: { label: 'LAMal vs SSN Vergleich', href: HEALTH_HREF.de },
       table: permitBreakEvenCopy('de', 'OVER_20KM').table,
       faqs: [
-        { q: 'Warum fallen mit G mehr Steuern an?', a: 'Weil über 20 km die ordentliche Schweizer Quellensteuer gilt, ohne Reduktion auf 80 %, und Italien das Einkommen mit Anrechnung der Schweizer Steuer besteuert. B zahlt nur CH-Quellensteuer.' },
+        { q: 'Warum fallen mit G mehr Steuern an?', a: 'Weil die ordentliche Schweizer Quellensteuer gilt, wenn Ihre Gemeinde nicht auf der Liste steht, ohne Reduktion auf 80 %, und Italien das Einkommen mit Anrechnung der Schweizer Steuer besteuert. B zahlt nur CH-Quellensteuer.' },
         { q: 'Was braucht eine B-Bewilligung?', a: 'Gültiger CH-Arbeitsvertrag, Wohnung auf eigenen Namen, ausreichende Mittel, Anmeldung bei der CH-Wohngemeinde. Kanton-abhängig.' },
         { q: 'Lohnt es sich auch mit Familie in Italien?', a: `Das hängt von Wohnung, Schule, Arbeit des Ehepartners und den Prämien für jedes Familienmitglied ab. Mit Ehepartner und 2 Kindern liegt der Gleichstand nach der Krankenkasse bei ${permitBreakEvenCopy('de', 'OVER_20KM').family}, vor der Miete.` },
       ],
     },
     fr: {
-      eyebrow: 'Permis G vs B · Plus 20 km',
-      tagline: 'Frontalier à plus de 20 km (G) ou résident suisse (B) : le net à salaire égal, assurance maladie comprise.',
+      eyebrow: 'Permis G vs B · Hors de la liste',
+      tagline: 'Frontalier domicilié hors des communes de la liste (G) ou résident suisse (B) : le net à salaire égal, après l’assurance maladie.',
       tiles: [
-        { label: 'Permis G plus 20 km', value: '100% source + IRPEF IT', tone: 'danger' },
+        { label: 'G hors de la liste', value: '100% source + IRPEF IT', tone: 'danger' },
         { label: 'Permis B', value: 'Impôts CH seulement', tone: 'success' },
         { label: 'B − G sur CHF 80 000', value: permitBreakEvenCopy('fr', 'OVER_20KM').gap80, tone: 'accent' },
         { label: 'Équilibre, célibataire', value: permitBreakEvenCopy('fr', 'OVER_20KM').singleTile, tone: 'neutral' },
       ],
       advice: permitBreakEvenCopy('fr', 'OVER_20KM').advice,
-      ctaPrimary: { label: 'Calculer G plus 20 km vs B', href: '/fr/calculer-salaire/' },
+      ctaPrimary: { label: 'Calculer G hors de la liste vs B', href: '/fr/calculer-salaire/' },
       ctaSecondary: { label: 'Comparer LAMal vs SSN', href: HEALTH_HREF.fr },
       table: permitBreakEvenCopy('fr', 'OVER_20KM').table,
       faqs: [
-        { q: 'Pourquoi paie-t-on plus d’impôts avec le permis G ?', a: 'Parce qu\'au-delà de 20 km la retenue suisse est ordinaire, sans réduction à 80 %, et l\'Italie impose le revenu avec un crédit pour l\'impôt suisse. Le permis B ne paie que l\'impôt source CH.' },
+        { q: 'Pourquoi paie-t-on plus d’impôts avec le permis G ?', a: 'Parce que la retenue suisse est ordinaire si votre commune n\'est pas dans la liste, sans réduction à 80 %, et l\'Italie impose le revenu avec un crédit pour l\'impôt suisse. Le permis B ne paie que l\'impôt source CH.' },
         { q: 'Quelles sont les exigences du permis B ?', a: 'Contrat de travail CH valide, logement à votre nom, ressources suffisantes, déclaration d\'inscription à la commune CH. Variable selon canton.' },
         { q: 'Et si ma famille vit en Italie ?', a: `Cela dépend du logement, de l’école, du travail du conjoint et des primes de chaque membre de la famille. Avec conjoint et 2 enfants, l’équilibre après l’assurance maladie va ${permitBreakEvenCopy('fr', 'OVER_20KM').family}, avant le loyer.` },
       ],
