@@ -61,9 +61,10 @@ export interface BorderCrossing {
  customsPresent: boolean;
  hours: string;
  /**
-  * Optional: crossings without real traffic-history data yet (e.g. newly
-  * added non-Ticino borders) omit these rather than carrying fabricated
-  * values. Consumers must handle the missing case.
+  * Typical wait measured over the last 30 days, 6:00–9:00 and 16:00–19:00
+  * Swiss time. Never written by hand: the overlay at the bottom of this file
+  * is the only source, and a crossing without enough certified readings has
+  * neither field. Consumers must handle the missing case.
   */
  avgWaitMorning?: string;
  avgWaitEvening?: string;
@@ -155,8 +156,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '15-30 min',
- avgWaitEvening: '20-40 min',
  trafficLevel: 'high',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.chiassoCentro',
@@ -185,8 +184,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '8-15 min',
- avgWaitEvening: '12-25 min',
  trafficLevel: 'medium',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.chiassoBrogeda',
@@ -222,8 +219,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '10-18 min',
- avgWaitEvening: '15-25 min',
  trafficLevel: 'medium',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.chiassoStrada',
@@ -250,8 +245,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: false,
  customsPresent: false,
  hours: '06:00-22:00',
- avgWaitMorning: '3-8 min',
- avgWaitEvening: '5-12 min',
  trafficLevel: 'low',
  peak: '7:30-8:30, 17:30-18:30',
  tips: 'border.tips.maslianicoPizzamiglio',
@@ -268,8 +261,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: false,
  customsPresent: false,
  hours: 'border.hours.closed',
- avgWaitMorning: '---',
- avgWaitEvening: '---',
  trafficLevel: 'closed',
  peak: '---',
  tips: 'border.tips.maslianicoRoggiana',
@@ -286,8 +277,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '5-12 min',
- avgWaitEvening: '8-15 min',
  trafficLevel: 'low',
  peak: '7:30-8:30, 17:30-18:30',
  tips: 'border.tips.bizzaroneNovazzano',
@@ -304,8 +293,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '5-12 min',
- avgWaitEvening: '10-18 min',
  trafficLevel: 'low',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.ronagoNovazzano',
@@ -322,8 +309,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '3-8 min',
- avgWaitEvening: '5-10 min',
  trafficLevel: 'low',
  peak: '7:30-8:30',
  tips: 'border.tips.crociale',
@@ -340,8 +325,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.drezzoPedrinate',
@@ -358,8 +341,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.lanzoArogno',
@@ -397,8 +378,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.alwaysCalm',
  tips: 'border.tips.campioneBissone',
@@ -433,8 +412,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-6 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.oriaGandria',
@@ -462,8 +439,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '10-20 min',
- avgWaitEvening: '15-30 min',
  trafficLevel: 'high',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.gaggiolo',
@@ -506,8 +481,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '5-12 min',
- avgWaitEvening: '8-18 min',
  trafficLevel: 'medium',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.sanPietro',
@@ -542,8 +515,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '4-10 min',
- avgWaitEvening: '6-15 min',
  trafficLevel: 'low',
  peak: '7:30-8:30, 17:30-18:30',
  tips: 'border.tips.clivioLigornetto',
@@ -560,8 +531,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: false,
  customsPresent: false,
  hours: 'border.hours.pedestrianOnly',
- avgWaitMorning: '---',
- avgWaitEvening: '---',
  trafficLevel: 'closed',
  peak: '---',
  tips: 'border.tips.roderoStabio',
@@ -587,8 +556,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '3-8 min',
- avgWaitEvening: '5-12 min',
  trafficLevel: 'low',
  peak: '7:30-8:30',
  tips: 'border.tips.saltrioArzo',
@@ -619,8 +586,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '5-15 min',
- avgWaitEvening: '10-20 min',
  trafficLevel: 'medium',
  peak: '7:30-8:30, 17:30-18:30',
  tips: 'border.tips.ponteTresa',
@@ -637,8 +602,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: false,
  customsPresent: false,
  hours: '06:00-22:00',
- avgWaitMorning: '3-8 min',
- avgWaitEvening: '5-12 min',
  trafficLevel: 'low',
  peak: '7:30-8:30, 17:30-18:30',
  tips: 'border.tips.portoCeresioBrusino',
@@ -655,8 +618,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: false,
  customsPresent: false,
  hours: '06:00-20:00',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.cremenaga',
@@ -673,8 +634,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '4-10 min',
- avgWaitEvening: '6-15 min',
  trafficLevel: 'medium',
  peak: '7:30-8:30',
  tips: 'border.tips.luinoFornasette',
@@ -705,8 +664,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.zennaDirinella',
@@ -738,8 +695,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-6 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.biegnoIndemini',
@@ -769,8 +724,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-6 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.dumenzaCassinone',
@@ -797,8 +750,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '3-8 min',
- avgWaitEvening: '5-12 min',
  trafficLevel: 'low',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.piaggioValmara',
@@ -824,8 +775,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: false,
  hours: '24h',
- avgWaitMorning: '2-5 min',
- avgWaitEvening: '3-8 min',
  trafficLevel: 'low',
  peak: 'border.peak.lowTraffic',
  tips: 'border.tips.camedoRe',
@@ -858,8 +807,6 @@ export const borderCrossings: BorderCrossing[] = [
  open24h: true,
  customsPresent: true,
  hours: '24h',
- avgWaitMorning: '5-12 min',
- avgWaitEvening: '8-15 min',
  trafficLevel: 'medium',
  peak: '7:00-8:30, 17:00-18:30',
  tips: 'border.tips.sempioneIselle',
@@ -2949,20 +2896,24 @@ export const borderCrossings: BorderCrossing[] = [
  },
 ];
 
-// ── Computed averages overlay ────────────────────────────────────
+// ── Measured waits overlay ───────────────────────────────────────
 //
-// `data/border-wait-averages.json` is regenerated daily by
-// `scripts/compute-border-wait-averages.mjs` from the rolling 30-day
-// history aggregates. The numbers are TOTAL minutes (approach delay +
+// `data/border-wait-averages.json` is regenerated after every collection by
+// `scripts/compute-border-wait-averages.mjs` from the last 30 days of
+// certified readings. The numbers are TOTAL minutes (approach delay +
 // checkpoint queue), matching the live "Ora" card metric.
 //
-// Editorial defaults above stay as fallback for crossings with no history
-// yet, and as a sane baseline before the first compute run lands in
-// `data/`.
+// There is no hand-written fallback. The bands that used to sit in the records
+// above («15-30 min» at Chiasso Centro) had never been measured, and they came
+// back exactly where the measure said «0 min»: a free-flowing crossing was
+// shown with an invented queue.
 import computedAverages from './border-wait-averages.json' with { type: 'json' };
 import { slugifyCrossingName } from '../services/borderCrossingSlug.ts';
 
-const computed = computedAverages as Record<string, { morning?: string; evening?: string }>;
+const computed = computedAverages as Record<
+ string,
+ { morning?: string; morningSamples?: number; evening?: string; eveningSamples?: number }
+>;
 for (const c of borderCrossings) {
  const slug = slugifyCrossingName(c.name);
  const entry = computed[slug];

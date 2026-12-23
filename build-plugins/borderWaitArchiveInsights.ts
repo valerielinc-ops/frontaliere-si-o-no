@@ -35,6 +35,7 @@
  * why they carry the cell's identity here instead of the figures.
  */
 
+import { zurichHour } from '../scripts/lib/border-wait-local-hour.mjs';
 import { renderPeerComparison, type PeerRow, type PeerLocale } from './shared/peerCohortComparison';
 import {
   BORDER_CROSSING_DISPLAY,
@@ -70,6 +71,7 @@ interface DayStat {
   sum: number;
   count: number;
   peak: number;
+  /** Swiss time. */
   peakHour: number;
 }
 
@@ -109,13 +111,13 @@ export function dayStatsForMonth(
     let count = 0;
     let peak = -1;
     let peakHour = -1;
-    series.forEach((cell, hour) => {
-      if (hour >= 24 || !isAttestedArchiveCell(cell)) return;
+    series.forEach((cell, utcHour) => {
+      if (utcHour >= 24 || !isAttestedArchiveCell(cell)) return;
       sum += cell.avg * cell.samples;
       count += cell.samples;
       if (cell.avg > peak) {
         peak = cell.avg;
-        peakHour = hour;
+        peakHour = zurichHour(day.date, utcHour).hour;
       }
     });
     if (count === 0) continue;
