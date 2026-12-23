@@ -74,14 +74,12 @@ describe('article pages emit a real hero image element (#5005)', () => {
 });
 
 describe('article NewsArticle JSON-LD carries image dimensions (#5001)', () => {
-  it('builds `image` as an ImageObject, not a bare URL string', () => {
-    // A bare string forces Google to fetch and measure the file before it can
-    // decide large-card eligibility. The Event branch in this same file already
-    // used the helper; the NewsArticle branch — every real article — did not.
+  it('builds `image` as an ImageObject when the rights are known, in every branch', () => {
+    // The object gives Google the measured size without a fetch. A cover with no
+    // credit record is a bare URL instead: the object would claim it for the site.
     expect(SOURCE).not.toMatch(/^\s*image: imgU,\s*$/m);
-    expect(SOURCE).toMatch(
-      /'@type': en\.datePub \? 'NewsArticle' : 'WebPage',[\s\S]{0,900}?image: imageObjectLd\(\{[\s\S]{0,300}?url: imgU,/,
-    );
+    expect(SOURCE.match(/^\s*image: heroImageLd\(imgU/gm) ?? []).toHaveLength(3);
+    expect(SOURCE).toMatch(/imageCredit \|\| en\.img === DEFAULT_IMG\s*\? imageObjectLd\(\{\s*url: imgU,/);
   });
 
   it('declares a width at or above the Discover large-card floor', () => {
@@ -166,11 +164,11 @@ describe('the cover credit closes the article (P14)', () => {
     expect(SOURCE).not.toMatch(/heroFigureHtml\s*=\s*[\s\S]{0,400}?<figcaption/);
   });
 
-  it('feeds both ImageObjects from the record, after `url: imgU,`', () => {
+  it('feeds the ImageObject from the record, after `url: imgU,`', () => {
     const spreads = SOURCE.match(
-      /image: imageObjectLd\(\{\s*url: imgU,\s*\.\.\.\(imageCredit \? imageObjectCreditFields\(imageCredit\) : \{\}\),/g,
+      /imageObjectLd\(\{\s*url: imgU,\s*\.\.\.\(imageCredit \? imageObjectCreditFields\(imageCredit\) : \{\}\),/g,
     ) ?? [];
-    expect(spreads).toHaveLength(2);
+    expect(spreads).toHaveLength(1);
   });
 
   it('keys the credit by the RESOLVED hero, so a fallback image is never credited', () => {
