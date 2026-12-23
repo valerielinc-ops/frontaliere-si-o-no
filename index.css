@@ -1100,6 +1100,34 @@ main.seo-static-content.static-job-page {
   }
 }
 
+/* Plate auctions, served snapshot → live page. The snapshot sits after #root:
+   until the app has its data, its own column adds nothing below the header, or
+   it would push the snapshot off screen and then swap it (CLS 0.93). Out of
+   flow, not `display: none`: the page stays mounted. If the feed fails, the
+   message and its retry take their own height only, above the snapshot. */
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) {
+  min-height: 0;
+}
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) > footer {
+  display: none;
+}
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"])) #main-content.plate-auctions-main {
+  min-height: 0;
+}
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"], #main-content [role="alert"])) #main-content.plate-auctions-main {
+  position: absolute;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Once the live page is in, the emptied snapshot column leaves too: on a wide
+   screen its frame would otherwise travel from the top to under the live page.
+   Never while a side rail holds anything: an ad unit is not ours to hide. */
+body:has(#main-content.plate-auctions-main [data-dynamic-ready="true"]) > .ft-rail-grid:has(> main.plate-auction-static):not(:has(> aside > *)) {
+  display: none;
+}
+
 /* Dynamic plate-auction surface — mobile interaction pass. The filter panel
    is deliberately part of the document flow on phones: keeping it sticky
    below the site header turns a useful search control into a persistent

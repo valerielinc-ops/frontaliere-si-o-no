@@ -226,6 +226,33 @@ function getTimeEmoji(): string {
  return '🌙';
 }
 
+// ─── Reserved space ──────────────────────────────────────────
+
+/**
+ * Data that is still on its way is drawn with the markup it will have, unseen:
+ * cards of the loaded height need no breakpoint-by-breakpoint estimate, and
+ * nothing below them moves when the answers arrive.
+ */
+const PENDING_WEATHER: LocationWeather = {
+ name: '–',
+ country: '–',
+ current: { temperature: 0, apparentTemperature: 0, humidity: 0, windSpeed: 0, weatherCode: 0, isDay: true },
+ daily: ['0', '1', '2'].map((date) => ({ date, tempMax: 0, tempMin: 0, weatherCode: 0, precipitationProbability: 0 })),
+ sunrise: '',
+ sunset: '',
+};
+
+const Pending: React.FC<{ when: boolean; className: string; cover: React.ReactNode; children: React.ReactNode }> = ({ when, className, cover, children }) => (
+ <div className="relative">
+ <div className={when ? `${className} invisible` : className} aria-hidden={when || undefined}>{children}</div>
+ {when && <div className="absolute inset-0 flex items-center justify-center" data-testid="morning-pending">{cover}</div>}
+ </div>
+);
+
+const Spinner: React.FC<{ tone: 'border-accent' | 'border-info' }> = ({ tone }) => (
+ <div className={`w-6 h-6 border-2 ${tone} border-t-transparent rounded-full animate-spin`} />
+);
+
 // ─── Component ───────────────────────────────────────────────
 
 const MorningDashboard: React.FC = () => {
@@ -382,12 +409,7 @@ const MorningDashboard: React.FC = () => {
  </h3>
  <span className="text-sm text-muted">CHF → EUR</span>
  </div>
- {rateLoading ? (
- <div className="h-16 flex items-center justify-center">
- <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
- </div>
- ) : (
- <div className="space-y-2">
+ <Pending when={rateLoading} className="space-y-2" cover={<Spinner tone="border-accent" />}>
  <div className="flex items-baseline gap-2">
  <span className="text-2xl sm:text-3xl font-bold text-heading tabular-nums">
  {rate.toFixed(4)}
@@ -409,8 +431,7 @@ const MorningDashboard: React.FC = () => {
  <div className="font-bold text-heading">{(1000 * rate).toFixed(2)} €</div>
  </div>
  </div>
- </div>
- )}
+ </Pending>
  </div>
  </div>
 
@@ -423,12 +444,7 @@ const MorningDashboard: React.FC = () => {
  </h3>
  </div>
 
- {trafficLoading ? (
- <div className="h-20 flex items-center justify-center">
- <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
- </div>
- ) : (
- <div className="space-y-2">
+ <Pending when={trafficLoading} className="space-y-2" cover={<Spinner tone="border-accent" />}>
  {topCrossings.map((crossing) => (
  <div
  key={crossing.name}
@@ -465,8 +481,7 @@ const MorningDashboard: React.FC = () => {
  </div>
  </div>
  ))}
- </div>
- )}
+ </Pending>
 
  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
  <span>{t('morning.traffic.top5')}</span>
@@ -519,22 +534,24 @@ const MorningDashboard: React.FC = () => {
  </div>
 
  {/* 3-Day Forecast */}
- {(weather.lugano || weather.como) && (
  <div className="bg-surface/60 rounded-2xl border border-edge p-3 sm:p-5 space-y-4">
  <h3 className="font-bold text-heading flex items-center gap-2 text-sm sm:text-base">
  <Cloud className="w-4 h-4 text-info" />
  {t('morning.forecast.title')}
  </h3>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
- {weather.lugano && (
- <ForecastStrip location={weather.lugano} flag="🇨🇭" t={t} />
- )}
- {weather.como && (
- <ForecastStrip location={weather.como} flag="🇮🇹" t={t} />
- )}
+ {([['lugano', '🇨🇭'], ['como', '🇮🇹']] as const).map(([city, flag]) => (
+ <Pending
+ key={city}
+ when={weatherLoading || !weather[city]}
+ className="space-y-2"
+ cover={weatherLoading ? <Spinner tone="border-info" /> : <p className="text-sm text-muted">{t('morning.weather.unavailable')}</p>}
+ >
+ <ForecastStrip location={weather[city] ?? PENDING_WEATHER} flag={flag} t={t} />
+ </Pending>
+ ))}
  </div>
  </div>
- )}
  </div>
  );
 };
@@ -549,34 +566,23 @@ interface WeatherCardProps {
 }
 
 const WeatherCard: React.FC<WeatherCardProps> = ({ location, loading, flag, t }) => {
- if (loading) {
- return (
- <div className="bg-surface/60 rounded-2xl border border-edge p-3 sm:p-5 space-y-3">
- <div className="h-28 flex items-center justify-center">
- <div className="w-6 h-6 border-2 border-info border-t-transparent rounded-full animate-spin" />
- </div>
- </div>
- );
- }
+ const ready = !loading && location !== null;
+ const shown = location ?? PENDING_WEATHER;
+ const { current } = shown;
 
- if (!location) {
  return (
  <div className="bg-surface/60 rounded-2xl border border-edge p-3 sm:p-5">
- <p className="text-sm text-muted">{t('morning.weather.unavailable')}</p>
- </div>
- );
- }
-
- const { current } = location;
-
- return (
- <div className="bg-surface/60 rounded-2xl border border-edge p-3 sm:p-5 space-y-3">
+ <Pending
+ when={!ready}
+ className="space-y-3"
+ cover={loading ? <Spinner tone="border-info" /> : <p className="text-sm text-muted">{t('morning.weather.unavailable')}</p>}
+ >
  <div className="flex items-center justify-between">
  <h3 className="font-bold text-heading flex items-center gap-2 text-sm sm:text-base">
  <span className="text-lg">{flag}</span>
- {location.name}
+ {shown.name}
  </h3>
- <span className="text-sm text-muted">{location.country}</span>
+ <span className="text-sm text-muted">{shown.country}</span>
  </div>
 
  <div className="flex items-center gap-4">
@@ -585,10 +591,10 @@ const WeatherCard: React.FC<WeatherCardProps> = ({ location, loading, flag, t })
  </div>
  <div>
  <div className="text-2xl sm:text-3xl font-bold text-heading tabular-nums">
- {Math.round(current.temperature)}°C
+ {ready ? `${Math.round(current.temperature)}°C` : '–'}
  </div>
  <div className="text-sm text-subtle">
- {getWeatherLabel(current.weatherCode, t)}
+ {ready ? getWeatherLabel(current.weatherCode, t) : '–'}
  </div>
  </div>
  </div>
@@ -612,13 +618,14 @@ const WeatherCard: React.FC<WeatherCardProps> = ({ location, loading, flag, t })
  <div className="flex items-center justify-between text-xs text-muted pt-1 border-t border-edge">
  <span className="flex items-center gap-1">
  <Sunrise className="w-3 h-3 text-warning" />
- {location.sunrise.split('T')[1]?.slice(0, 5)}
+ {shown.sunrise.split('T')[1]?.slice(0, 5) ?? '–'}
  </span>
  <span className="flex items-center gap-1">
  <Sunset className="w-3 h-3 text-warning" />
- {location.sunset.split('T')[1]?.slice(0, 5)}
+ {shown.sunset.split('T')[1]?.slice(0, 5) ?? '–'}
  </span>
  </div>
+ </Pending>
  </div>
  );
 };
@@ -647,7 +654,7 @@ interface ForecastStripProps {
 }
 
 const ForecastStrip: React.FC<ForecastStripProps> = ({ location, flag, t }) => (
- <div className="space-y-2">
+ <>
  <div className="text-sm font-semibold text-body flex items-center gap-1.5">
  <span>{flag}</span> {location.name}
  </div>
@@ -657,6 +664,8 @@ const ForecastStrip: React.FC<ForecastStripProps> = ({ location, flag, t }) => (
  ? t('morning.forecast.today')
  : i === 1
  ? t('morning.forecast.tomorrow')
+ : location === PENDING_WEATHER
+ ? '–'
  : new Date(day.date).toLocaleDateString('it-IT', { weekday: 'short' });
 
  return (
@@ -668,17 +677,15 @@ const ForecastStrip: React.FC<ForecastStripProps> = ({ location, flag, t }) => (
  <div className="text-xs font-bold text-heading">
  {Math.round(day.tempMax)}° / {Math.round(day.tempMin)}°
  </div>
- {day.precipitationProbability > 0 && (
- <div className="text-xs text-link flex items-center justify-center gap-0.5">
+ <div className={`text-xs text-link flex items-center justify-center gap-0.5${day.precipitationProbability > 0 ? '' : ' invisible'}`} aria-hidden={day.precipitationProbability > 0 ? undefined : true}>
  <Droplets className="w-2.5 h-2.5" />
  {day.precipitationProbability}%
  </div>
- )}
  </div>
  );
  })}
  </div>
- </div>
+ </>
 );
 
 export default MorningDashboard;
