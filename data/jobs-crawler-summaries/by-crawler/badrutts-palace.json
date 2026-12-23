@@ -1,7 +1,7 @@
 {
   "key": "badrutts-palace",
   "label": "Badrutt's Palace Hotel",
-  "generatedAt": "2026-12-22T23:29:28.288Z",
+  "generatedAt": "2026-12-23T13:46:18.609Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -15,76 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 9623,
-  "avgDurationMs": 9623,
+  "durationMs": 7618,
+  "avgDurationMs": 7618,
   "durationHistory": [
-    9623
+    7618
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "badrutts-palace-234443b572b2",
-      "slug": "infermiera-m-f-d-anche-part-time-badrutt-s-palace-hotel-st-moritz",
-      "company": "Badrutt's Palace Hotel",
-      "companyKey": "badrutts-palace",
-      "companyDomain": "badruttscareers.com",
-      "title": "Nurse (m/f/d)",
-      "location": "St. Moritz",
-      "canton": "GR",
-      "url": "https://jobs.badruttscareers.com/en-GB/jobs/8101488-nurse-m-f-d",
-      "source": "Badrutt's Palace Hotel Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-20T21:49:59.455Z",
-      "addressLocality": "St. Moritz",
-      "postalCode": "7500",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Hotellerie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-21T10:29:35+02:00",
-      "postedDate": "2026-07-21T10:29:35+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.badruttscareers.com/en-GB/jobs/8101488-nurse-m-f-d",
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T10:51:51.030Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Badrutt's Palace Hotel",
-        "streetAddress": "Via Serlas 27",
-        "postalCode": "7500",
-        "addressLocality": "St. Moritz",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:48:00.724Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Via Serlas 27",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-19T21:49:59.455Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T23:07:59.845Z",
-      "_qualityScore": 87,
-      "_qualityBreakdown": {
-        "cleanliness": 17,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "badrutts-palace-2c4d5b5f4a63",
@@ -98,7 +38,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:29:18.200Z",
+      "crawledAt": "2026-12-23T13:46:10.852Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -132,7 +72,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:29:18.200Z",
+      "validThrough": "2027-01-22T13:46:10.852Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -154,7 +94,7 @@
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:29:18.166Z",
+      "crawledAt": "2026-12-23T13:46:10.821Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -188,7 +128,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:29:18.166Z",
+      "validThrough": "2027-01-22T13:46:10.821Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -199,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }
