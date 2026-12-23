@@ -1748,7 +1748,7 @@ const enCore: Record<string, string> = {
  'jobBoard.relatedArticlesTitle': 'Related articles',
  'jobBoard.allJobsCta': 'All job offers in {canton}',
  'jobBoard.cta.title': 'Are you a {canton} company?',
- 'jobBoard.cta.description': 'Post your job offers and reach thousands of qualified cross-border workers. Plans from €50/month.',
+ 'jobBoard.cta.description': 'Post your job offers and reach thousands of people in Switzerland and Italy every week. Plans from €50/month.',
  'jobBoard.cta.button': 'Post a job',
  'jobBoard.pricing.standard': 'Standard/month',
  'jobBoard.pricing.featured': 'Featured/month',

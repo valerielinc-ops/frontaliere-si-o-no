@@ -6,7 +6,6 @@
  * NewsletterPopup but appears inline rather than as a modal.
  *
  * Conversion optimisations:
- * - Dynamic subscriber count from Firestore (social proof)
  * - Next-Monday send countdown (urgency)
  * -"This week's preview" teaser content
  * - Animated entrance with staggered elements

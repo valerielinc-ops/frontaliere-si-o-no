@@ -3,7 +3,7 @@
 // Loaded by components/pages/{PublisherPublishPage,PublisherDashboardPage,ForEmployersPage,JournalistDashboardPage}.tsx through useTranslationNamespace('publisher')
 // (services/i18n.ts), NOT with the it-core chunk every route waits for.
 const translations: Record<string, string> = {
- 'publisher.subtitle': 'Raggiungi migliaia di frontalieri in Ticino. Il tuo annuncio resta online 30 giorni con rinnovo automatico.',
+ 'publisher.subtitle': 'Raggiungi migliaia di persone tra Svizzera e Italia ogni settimana. Il tuo annuncio resta online 30 giorni con rinnovo automatico.',
  'publisher.loginRequired': 'Accedi per pubblicare un annuncio di lavoro.',
  'publisher.loginCta': 'Accedi',
  'publisher.gate.subtitle': 'Accedi con Google, LinkedIn o email per pubblicare la tua offerta. La registrazione include le comunicazioni descritte nei Termini e condizioni.',
@@ -131,7 +131,7 @@ const translations: Record<string, string> = {
  'publisher.featured.label': 'Metti in evidenza (in cima al listing e nelle email)',
  'publisher.featured.hint': 'Massima visibilità tra gli annunci sponsorizzati; incluso nel piano Sponsorizzato.',
  'publisher.metaTitle': 'Pubblica un\'offerta di lavoro per frontalieri | Frontaliere Ticino',
- 'publisher.metaDescription': 'Pubblica il tuo annuncio di lavoro e raggiungi migliaia di frontalieri in Ticino. Annuncio online 30 giorni, opzione gratuita o sponsorizzata.',
+ 'publisher.metaDescription': 'Pubblica il tuo annuncio di lavoro e raggiungi migliaia di persone tra Svizzera e Italia ogni settimana. Online 30 giorni, gratis o sponsorizzato.',
  'publisher.loadingAuth': 'Verifica accesso in corso...',
  'publisher.ad.category': 'Categoria',
  'publisher.ad.category.placeholder': 'Seleziona una categoria',

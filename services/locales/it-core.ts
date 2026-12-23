@@ -1787,7 +1787,7 @@ const translations: Record<string, string> = {
  'jobBoard.relatedArticlesTitle': 'Articoli correlati',
  'jobBoard.allJobsCta': 'Tutte le offerte di lavoro in {canton}',
  'jobBoard.cta.title': 'Sei un\'azienda in {canton}?',
- 'jobBoard.cta.description': 'Pubblica le tue offerte di lavoro e raggiungi migliaia di frontalieri qualificati. Piani a partire da €50/mese.',
+ 'jobBoard.cta.description': 'Pubblica le tue offerte di lavoro e raggiungi migliaia di persone tra Svizzera e Italia ogni settimana. Piani a partire da €50/mese.',
  'jobBoard.cta.button': 'Pubblica un\'offerta',
  'jobBoard.pricing.standard': 'Standard/mese',
  'jobBoard.pricing.featured': 'In evidenza/mese',

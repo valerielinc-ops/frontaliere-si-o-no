@@ -1725,7 +1725,7 @@ const frCore: Record<string, string> = {
  'jobBoard.relatedArticlesTitle': 'Articles similaires',
  'jobBoard.allJobsCta': 'Toutes les offres d\'emploi {cantonPrep}',
  'jobBoard.cta.title': 'Vous êtes une entreprise {cantonPrep} ?',
- 'jobBoard.cta.description': 'Publiez vos offres d\'emploi et touchez des milliers de frontaliers qualifiés. Forfaits à partir de 50€/mois.',
+ 'jobBoard.cta.description': 'Publiez vos offres d\'emploi et touchez chaque semaine des milliers de personnes en Suisse et en Italie. Forfaits à partir de 50€/mois.',
  'jobBoard.cta.button': 'Publier une offre',
  'jobBoard.pricing.standard': 'Standard/mois',
  'jobBoard.pricing.featured': 'En vedette/mois',

@@ -1751,7 +1751,7 @@ const deCore: Record<string, string> = {
  'jobBoard.relatedArticlesTitle': 'Verwandte Artikel',
  'jobBoard.allJobsCta': 'Alle Stellenangebote {cantonPrep}',
  'jobBoard.cta.title': 'Sind Sie ein Unternehmen {cantonPrep}?',
- 'jobBoard.cta.description': 'Veröffentlichen Sie Ihre Stellenangebote und erreichen Sie Tausende qualifizierter Grenzgänger. Pläne ab €50/Monat.',
+ 'jobBoard.cta.description': 'Veröffentlichen Sie Ihre Stellenangebote und erreichen Sie jede Woche Tausende Menschen in der Schweiz und in Italien. Pläne ab €50/Monat.',
  'jobBoard.cta.button': 'Stelle ausschreiben',
  'jobBoard.pricing.standard': 'Standard/Monat',
  'jobBoard.pricing.featured': 'Hervorgehoben/Monat',
