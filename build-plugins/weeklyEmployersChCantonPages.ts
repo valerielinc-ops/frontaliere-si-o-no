@@ -97,7 +97,7 @@ const COPY: Record<
     eyebrow: 'Aziende che assumono',
     titlePrefix: 'Aziende che assumono',
     descriptionPrefix: 'Aziende attive nel canton',
-    h1: (canton) => `Aziende che assumono ${cantonPlacePhrase(canton, 'it')} questa settimana`,
+    h1: (canton) => `Aziende che assumono nel Canton ${canton} questa settimana`,
     lede: (canton, employers, jobs) =>
       `${employers} aziende stanno cercando personale nel canton ${canton} con ${jobs} offerte attive aggiornate al giorno corrente.`,
     activeEmployersLabel: 'Aziende attive',
@@ -163,7 +163,7 @@ const COPY: Record<
     eyebrow: 'Entreprises qui recrutent',
     titlePrefix: 'Entreprises qui recrutent',
     descriptionPrefix: 'Employeurs actifs dans le canton',
-    h1: (canton) => `Entreprises qui recrutent ${cantonPlacePhrase(canton, 'fr')} cette semaine`,
+    h1: (canton) => `Entreprises qui recrutent cette semaine – ${canton}`,
     lede: (canton, employers, jobs) =>
       `${employers} entreprises recrutent ${cantonPlacePhrase(canton, 'fr')} avec ${jobs} offres actives mises à jour plusieurs fois par jour.`,
     activeEmployersLabel: 'Employeurs actifs',

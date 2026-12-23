@@ -195,7 +195,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Emplois par profession',
-    h1: (r, c) => `Emploi ${r} dans ${frenchTheCanton(c)}`,
+    h1: (r, c) => `Emploi ${r} – ${c}`,
     lede: (n, r, c) => `${n} offres actives pour ${r} dans ${frenchTheCanton(c)}, d'employeurs suisses réels.`,
     tileLive: 'Offres actives',
     tileFresh: 'Publiées (30 j)',

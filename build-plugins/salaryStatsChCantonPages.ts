@@ -242,7 +242,7 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Statistiques salariales',
-    h1: (c) => `Salaires dans ${frenchTheCanton(c)}`,
+    h1: (c) => `Salaires – ${c}`,
     lede: (c, m) => `Salaire médian brut dans ${frenchTheCanton(c)} : ${m}/mois (source : OFS, enquête structure des salaires).`,
     tileMedianMonth: 'Médian brut / mois',
     tileMedianYear: 'Médian brut / an',

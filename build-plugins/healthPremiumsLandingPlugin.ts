@@ -23,7 +23,6 @@
  * Kept standalone so parallel SEO worktrees merge cleanly.
  */
 
-import { cantonPlacePhrase } from '../services/cantonList';
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -2831,13 +2830,14 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
   const alternatesHtml = renderHreflangTags(alternates);
 
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
-  // SEO title (keyword-first) vs narrative H1 — Semrush W3.
+  // SEO title (keyword-first) vs narrative H1 — Semrush W3. The H1 does not
+  // inflect by canton: the information-gain gate groups a family by it.
   const titleBase = copy.h1Canton(cantonLabel, year);
   const h1 =
-    locale === 'it' ? `Confronto premi LAMal ${year} ${cantonPlacePhrase(cantonLabel, 'it')}`
+    locale === 'it' ? `Confronto premi LAMal ${year} nel Canton ${cantonLabel}`
     : locale === 'en' ? `LAMal premium comparison ${year} in ${cantonLabel}`
     : locale === 'de' ? `KVG-Prämienvergleich ${year} im Kanton ${cantonLabel}`
-    : `Comparatif des primes LAMal ${year} ${cantonPlacePhrase(cantonLabel, 'fr')}`;
+    : `Comparatif des primes LAMal ${year} – ${cantonLabel}`;
   // Two intros now coexist: the SHORT one (tagline) sits in the page
   // header above the fold; the LONG figures-laden one is moved to the
   // bottom `cantonContext` section so the page text content (and Semrush

@@ -310,7 +310,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Salaire par métier et canton',
-    h1: (r, c) => `Salaire ${r} dans ${frenchTheCanton(c)}`,
+    h1: (r, c) => `Salaire ${r} – ${c}`,
     lede: (r, c, g, n) => `Estimation du salaire brut de ${r} dans ${frenchTheCanton(c)} : ${g}/an, environ ${n}/mois net estimé pour un frontalier célibataire.`,
     tileGrossYear: 'Brut estimé / an',
     tileGrossMonth: 'Brut estimé / mois',
