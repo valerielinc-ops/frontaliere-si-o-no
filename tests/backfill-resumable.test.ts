@@ -51,6 +51,8 @@ function runWorkflowHarness(options: {
   crawlerKeys?: string[];
   failCrawler?: string;
   interruptCrawler?: string;
+  // Slice the raw contract rejects whenever it is among the validated keys.
+  invalidSlice?: string;
   testGateExit?: number;
   checkpointBatchSize?: number;
   runBudgetSeconds?: number;
@@ -108,6 +110,9 @@ function runWorkflowHarness(options: {
     '    ;;',
     '  scripts/ci/validate-backfill-checkpoint.mjs)',
     '    printf "%s\\n" validate >> "$EVENT_LOG"',
+    '    case ",${CRAWLER_KEYS:-$INVALID_SLICE}," in',
+    '      *",${INVALID_SLICE:-none},"*) printf "%s\\n" "invalid:$CRAWLER_KEYS" >> "$EVENT_LOG"; exit 1 ;;',
+    '    esac',
     '    ;;',
     '  scripts/assemble-jobs-dataset.mjs)',
     '    printf "%s\\n" assemble >> "$EVENT_LOG"',
@@ -194,6 +199,7 @@ function runWorkflowHarness(options: {
       BACKFILL_PROGRESS_PATH: progressRelativePath,
       FAIL_CRAWLER: options.failCrawler ?? '',
       INTERRUPT_CRAWLER: options.interruptCrawler ?? '',
+      INVALID_SLICE: options.invalidSlice ?? '',
       TEST_GATE_EXIT: String(options.testGateExit ?? 0),
       BACKFILL_CHECKPOINT_BATCH_SIZE: String(options.checkpointBatchSize ?? 8),
       BACKFILL_RUN_BUDGET_SECONDS: String(options.runBudgetSeconds ?? 3600),
@@ -707,6 +713,20 @@ describe('backfill-expired-from-history.yml — durable checkpoints', () => {
     expect(result.events.filter((event) => event.startsWith('push:'))).toEqual(['push:active:alpha']);
     expect(result.progress.split('\t')).toHaveLength(5);
     expect(result.progress.split('\t').slice(0, 3)).toEqual([hashWorkset(['alpha', 'beta']), 'alpha', 'active']);
+  });
+
+  it.each([8, 1])('skips a slice main already carries broken and recovers the crawlers after it (batches of %i)', (checkpointBatchSize) => {
+    const keys = ['alpha', 'beta', 'gamma'];
+    const result = runWorkflowHarness({ crawlerKeys: keys, invalidSlice: 'beta', checkpointBatchSize });
+
+    expect(result.events).toContain('crawler:alpha:complete');
+    expect(result.events).toContain('crawler:gamma:complete');
+    expect(result.events).not.toContain('crawler:beta:start');
+    expect(result.stdout).toContain("::warning::Slice 'beta' is already invalid on main");
+    expect(result.events.filter((event) => event.startsWith('push:')).at(-1)).toBe('push:active:gamma');
+    // The final gate still judges every slice: the pass is not declared complete.
+    expect(result.status).not.toBe(0);
+    expect(result.progress.split('\t').slice(0, 3)).toEqual([hashWorkset(keys), 'gamma', 'active']);
   });
 
   it('attempts one active checkpoint on SIGTERM during a crawler batch and exits non-zero', () => {

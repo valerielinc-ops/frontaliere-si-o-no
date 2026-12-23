@@ -589,6 +589,40 @@ describe('check-retired-jobs-archived CLI', () => {
     expect(complete.stdout).toContain('Retired-job archive coverage');
   });
 
+  it('measures and fails when the active backfill stopped moving (2026-12-02: 21 green days, nothing measured)', () => {
+    const base = commitSlices({ jobs: [job('kept'), job('gone')] }, [], 'stalled backfill base');
+    const progressPath = path.join(repo, '.github', 'backfill-expired-from-history-progress.tsv');
+    fs.mkdirSync(path.dirname(progressPath), { recursive: true });
+    const checkpoint = (cursor: string, hoursAgo: number) => {
+      fs.writeFileSync(progressPath, progressLine([WORKSET_HASH, cursor, ...CANONICAL_FIELDS.slice(2)]));
+      const at = `${Math.floor(Date.now() / 1000) - hoursAgo * 3600} +0000`;
+      const committed = spawnSync('git', ['commit', '-q', '-m', `checkpoint ${cursor}`, '--', progressPath], {
+        cwd: repo, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: at, GIT_COMMITTER_DATE: at },
+      });
+      expect(committed.status, committed.stderr).toBe(0);
+    };
+    fs.writeFileSync(progressPath, '');
+    expect(spawnSync('git', ['add', '-f', '--', progressPath], { cwd: repo }).status).toBe(0);
+    const reportPath = path.join(reportDir || (reportDir = fs.mkdtempSync(path.join(os.tmpdir(), 'retired-observer-report-'))), 'stalled.json');
+    const run = () => observe(base, 'HEAD', ['--defer-if-backfill-active', progressPath, '--json', reportPath]);
+
+    checkpoint('stopped-crawler', 21 * 24);
+    const stalled = run();
+    expect(stalled.status).toBe(1);
+    expect(stalled.stdout).toContain('Retired-job archive coverage');
+    expect(stalled.stdout).not.toContain('deferred');
+    expect(stalled.stderr).toContain('has not moved for 504 hours: it stopped after `stopped-crawler`');
+    const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+    expect(report).toMatchObject({ retiredUnarchived: 0, stalledBackfill: { lastCompletedKey: 'stopped-crawler', idleHours: 504 } });
+    expect(buildFailureIssueDescription(report)).toContain('it stopped after `stopped-crawler`');
+    expect(buildFailureIssueDescription(report)).not.toContain('before it produced category counts');
+
+    checkpoint('next-crawler', 2);
+    const moving = run();
+    expect(moving.status, moving.stderr).toBe(0);
+    expect(moving.stdout).toContain('deferred: history backfill is active after next-crawler');
+  });
+
   it('fails closed when the durable backfill cursor is malformed', () => {
     const base = commitSlices({ jobs: [job('kept')] }, [], 'malformed progress base');
     const progressPath = path.join(repo, '.github', 'backfill-expired-from-history-progress.tsv');

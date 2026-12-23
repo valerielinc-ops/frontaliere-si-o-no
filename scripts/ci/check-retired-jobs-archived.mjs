@@ -36,6 +36,14 @@
  *   node scripts/ci/check-retired-jobs-archived.mjs --base <rev> [--head <rev>]
  *     [--max-retired-unarchived N] [--max-archive-lost N]
  *     [--max-active-locale-slug-lost N] [--json <path>] [--prefetch]
+ *     [--defer-if-backfill-active <progress.tsv>]
+ *
+ * `--defer-if-backfill-active` skips the measurement while a history backfill
+ * is between two checkpoints. Only a backfill that still advances earns that:
+ * once its last checkpoint is older than STALLED_BACKFILL_HOURS the coverage
+ * is measured as usual and the stall itself fails the run. From 2026-12-02 the
+ * backfill stood still on one invalid slice, and this observer stayed green
+ * for 21 days without measuring anything.
  *
  * `--prefetch` backfills the slice blobs of both revisions that a blobless CI
  * checkout does not have yet through Git's promisor-aware backfill command in
@@ -74,6 +82,10 @@ export function hasArchivedTitle(entry) {
   return nonblank(entry?.title) || Object.values(entry?.titleByLocale || {}).some(nonblank);
 }
 
+const stalledBackfillFinding = ({ lastCompletedKey, idleHours }) => (
+  `The history backfill has not moved for ${idleHours} hours: it stopped after \`${lastCompletedKey}\`, so the crawlers that follow are not recovered. `
+  + 'Recovery: fix the cause in its last failed run, then dispatch backfill-expired-from-history.yml with dry_run=false.');
+
 /** Builds category-specific recovery guidance for the observer issue body. */
 export function buildFailureIssueDescription(report = {}, runUrl = '') {
   const count = (value) => {
@@ -94,7 +106,8 @@ export function buildFailureIssueDescription(report = {}, runUrl = '') {
   if (activeLocaleSlugLost > 0) {
     lines.push(`- ${activeLocaleSlugLost} locale route(s) were lost while the offer remains active. Recovery: preserve or restore the affected locale slugs on the active posting; expired-archive backfill does not repair an offer that remains active.`);
   }
-  if (retiredUnarchived === 0 && archiveLost === 0 && activeLocaleSlugLost === 0) {
+  if (report?.stalledBackfill) lines.push(`- ${stalledBackfillFinding(report.stalledBackfill)}`);
+  if (retiredUnarchived === 0 && archiveLost === 0 && activeLocaleSlugLost === 0 && !report?.stalledBackfill) {
     lines.push('The observer failed before it produced category counts. Inspect the run log to identify the cause.');
   }
   if (nonblank(runUrl)) lines.push('', `**Run:** ${runUrl.trim()}`);
@@ -516,15 +529,37 @@ export function readBackfillProgress(filePath) {
   return { worksetHash: fields[0], lastCompletedKey: fields[1], status: fields[2] };
 }
 
+/**
+ * A running backfill checkpoints every eight crawlers (minutes apart) and its
+ * continuation waits in the same concurrency queue as this observer.
+ */
+export const STALLED_BACKFILL_HOURS = 12;
+
+/**
+ * Hours since the cursor last moved on `head`; null when no commit has it yet.
+ * The commit date is the evidence: CI materializes the file at checkout time,
+ * so its mtime is always fresh.
+ */
+function hoursSinceCheckpoint(progressPath, head) {
+  const relative = path.relative(fs.realpathSync(ROOT), fs.realpathSync(progressPath)).split(path.sep).join('/');
+  if (relative.startsWith('..')) return null;
+  const committedAt = Number(git(['log', '-1', '--format=%ct', head, '--', relative]).trim());
+  return committedAt > 0 ? (Date.now() / 1000 - committedAt) / 3600 : null;
+}
+
 function writeReport(filePath, report) {
   if (filePath) fs.writeFileSync(filePath, `${JSON.stringify(report, null, 2)}\n`);
 }
 
 export async function main(argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
+  let stalledBackfill = null;
   if (args.deferIfBackfillActive) {
     const progress = readBackfillProgress(args.deferIfBackfillActive);
-    if (progress.status === 'active') {
+    const idleHours = progress.status === 'active' ? hoursSinceCheckpoint(args.deferIfBackfillActive, args.head) : null;
+    if (idleHours !== null && idleHours > STALLED_BACKFILL_HOURS) {
+      stalledBackfill = { lastCompletedKey: progress.lastCompletedKey, idleHours: Math.round(idleHours) };
+    } else if (progress.status === 'active') {
       const report = {
         deferred: true,
         reason: 'history-backfill-active',
@@ -564,6 +599,7 @@ export async function main(argv = process.argv.slice(2)) {
   const report = {
     base,
     head,
+    stalledBackfill,
     retired: result.retired,
     retiredUnarchived: result.retiredUnarchived.length,
     archiveLost: result.archiveLost.length,
@@ -607,7 +643,10 @@ export async function main(argv = process.argv.slice(2)) {
   if (localeSlugFailed) {
     console.error('❌ Active job locale routes lost their explicit slug without a matching route at head.');
   }
-  return retiredArchiveFailed || localeSlugFailed ? 1 : 0;
+  if (stalledBackfill) {
+    console.error(`❌ ${stalledBackfillFinding(stalledBackfill)}`);
+  }
+  return retiredArchiveFailed || localeSlugFailed || stalledBackfill ? 1 : 0;
 }
 
 if (isInvokedDirectly(import.meta.url)) {
