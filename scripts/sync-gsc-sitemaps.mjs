@@ -104,7 +104,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);
 
   if (process.env.GITHUB_ACTIONS === 'true' && !dryRun) {
-    const context = { workflow: process.env.GITHUB_WORKFLOW };
+    const context = { exactTitle: true, workflow: process.env.GITHUB_WORKFLOW };
     if (problems.length > 0) await createGithubIssue({ title: ISSUE_TITLE, description: lines.join('\n'), priority: 3, ...context });
     else resolveGithubIssue(ISSUE_TITLE, context);
   }

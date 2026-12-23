@@ -47,6 +47,10 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 2,
     why: 'costo settimanale del Worker agent search: proiezione rientrata nel budget, o search_for_agents letto off, chiude il titolo stabile esatto (ISSUE_TITLE_COST / ISSUE_TITLE_ZONE) che lo stesso script apre con exactTitle',
   },
+  'scripts/sync-gsc-sitemaps.mjs': {
+    calls: 1,
+    why: 'invio delle sitemap a Search Console: un giro senza errori né scomparse chiude il titolo stabile ISSUE_TITLE che lo stesso script apre; nessun numero valutato',
+  },
   'scripts/audit-duplicate-crawler-companies.mjs': {
     // 0 chiamate dirette: l'unico uso passa dal default iniettabile
     // `creator.resolveGithubIssue` di reportFindingIssues.
