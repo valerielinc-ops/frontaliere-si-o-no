@@ -666,6 +666,42 @@ describe('a live run queues one video on both platforms', () => {
     expect(fs.readFileSync(world.files.instagram, 'utf8')).toBe(before);
   });
 
+  // 2026-12-23, run 51404495566: 126 words of long roles came out at 60.7 s and no video was published.
+  it('builds a job video that is too long once more, with the words that fit its measured length', async () => {
+    const world = makeWorld();
+    const said: number[] = [];
+    const tooLong = (value: number) => Object.assign(new Error(`controlli bloccanti falliti: durata ${value} s`), {
+      qa: { checks: [{ name: 'durata', ok: false, advisory: false, value }, { name: 'lufs', ok: true }] },
+    });
+    const kit = await world.deps.loadKit();
+    world.deps.loadKit = async () => ({
+      ...kit,
+      buildExplainer: vi.fn(async (script: { scenes: { say: string }[] }, opts: { outDir: string }) => {
+        said.push(script.scenes.reduce((sum, scene) => sum + scene.say.split(/\s+/u).length, 0));
+        if (said.length === 1) throw tooLong(62);
+        return kit.buildExplainer(script, opts);
+      }),
+    });
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['queued']);
+    expect(said).toHaveLength(2);
+    expect(said[1]).toBeLessThan(said[0]);
+  });
+
+  it('does not build again when something else than the length failed', async () => {
+    const world = makeWorld();
+    const buildExplainer = vi.fn(async () => {
+      throw Object.assign(new Error('controlli bloccanti falliti'), {
+        qa: { checks: [{ name: 'durata', ok: false, value: 62 }, { name: 'lufs', ok: false }] },
+      });
+    });
+    const kit = await world.deps.loadKit();
+    world.deps.loadKit = async () => ({ ...kit, buildExplainer });
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['failed']);
+    expect(buildExplainer).toHaveBeenCalledTimes(1);
+  });
+
   it('a published slot is not rebuilt either', async () => {
     const world = makeWorld();
     for (const channel of ['instagram', 'tiktok']) world.ledgers[channel].posted.push({ id: 'job-1', kind: 'job', day: '2026-12-16', queueId: 'job-2026-12-16' });
