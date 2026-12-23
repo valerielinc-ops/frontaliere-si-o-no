@@ -22,6 +22,7 @@ import { isProfessionCantonPath } from './professionCantonData';
 import { isSalaryProfessionCantonPath } from './salaryProfessionCantonData';
 import { isWrittenProfessionCityPath } from './professionCityData';
 import { isHealthFacilityPath, isHealthFacilitySectionPath } from './healthFacilitiesData';
+import { isPublicAdminPath } from './shared/publicAdminPaths';
 import { WEEKLY_EMPLOYERS_SECTION } from './weeklyEmployersData';
 import { parseChCantonEmployersPath } from './weeklyEmployersChCantonPathsData';
 import { WEEKLY_EMPLOYERS_LEGACY_SECTION } from './shared/weeklyEmployersRoutes.mjs';
@@ -714,6 +715,16 @@ export function resolveSearchConsoleCompatTarget(
  // addresses with a file: the published baseline plus what this build wrote.
  // A Set lookup, so this stays O(1) per call inside the 150k+-path loop.
  if (isWrittenProfessionCityPath(path)) {
+ return {
+ canonicalPath: ensureTrailingSlash(path),
+ kind: 'legacy',
+ locale,
+ };
+ }
+
+ // Public administration page of each canton (publicAdminCantonPages.ts):
+ // every build writes a page or a noindex,follow bridge at each address.
+ if (isPublicAdminPath(path)) {
  return {
  canonicalPath: ensureTrailingSlash(path),
  kind: 'legacy',

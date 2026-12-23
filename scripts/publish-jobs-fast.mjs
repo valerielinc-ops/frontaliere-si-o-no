@@ -77,6 +77,7 @@ import {
   normalizeListingIdentity,
 } from "../services/jobBoardInventory.ts";
 import { SPA_ENTRY_JS_FILENAME } from "../build-plugins/shared/spaEntryFilenames.ts";
+import { takesPublicAdminSlug } from "../build-plugins/shared/publicAdminPaths.ts";
 import { validateMandatoryJobPostingFields } from "./lib/jobposting-mandatory-fields.mjs";
 import { APEX_HOST } from "./lib/cf-worker-routes.mjs";
 import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
@@ -2234,7 +2235,7 @@ export async function runJobsFastPublish({
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
     .map((job) => normalizeListingIdentity(job))
-    .filter((job) => Boolean(job.slug));
+    .filter((job) => Boolean(job.slug) && !takesPublicAdminSlug(job));
   const validJobs = dedupeListingInventoryById(
     eligibleJobs.sort(compareActiveJobsByStableOrder),
   );

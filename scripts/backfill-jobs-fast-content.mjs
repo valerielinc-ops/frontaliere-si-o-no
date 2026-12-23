@@ -25,6 +25,7 @@
  */
 import { buildActiveJobPathOwners, localizedActiveJobSlug } from "../build-plugins/shared/activeJobPageSelection.ts";
 import { resolveJobCanton } from "../build-plugins/shared/cantonSection.ts";
+import { takesPublicAdminSlug } from "../build-plugins/shared/publicAdminPaths.ts";
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath.ts";
 import { compareActiveJobsByStableOrder } from "../build-plugins/jobsSeoPagesPlugin.ts";
 import { isListingInventoryJob, normalizeListingIdentity } from "../services/jobBoardInventory.ts";
@@ -53,7 +54,7 @@ function laneOffers(file) {
       .filter((job) => !isFixtureJob(job))
       .filter((job) => isListingInventoryJob(job))
       .map((job) => normalizeListingIdentity(job))
-      .filter((job) => Boolean(job.slug))
+      .filter((job) => Boolean(job.slug) && !takesPublicAdminSlug(job))
       .sort(compareActiveJobsByStableOrder),
   );
   const pathOwners = buildActiveJobPathOwners(

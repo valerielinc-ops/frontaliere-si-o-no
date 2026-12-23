@@ -59,6 +59,7 @@ import { JOB_RECENCY_LANDING_SLUGS as RECENCY_LANDING_SLUGS } from '../build-plu
 import { FUEL_DAILY_ROUTES, isFuelDailyPath } from '../build-plugins/fuelDailyData';
 import { HEALTH_PREMIUMS_ROUTES, isHealthPremiumsPath } from '../build-plugins/shared/healthPremiumsPaths';
 import { parseAutoSectorHubPath } from '../build-plugins/shared/autoSectorHubPaths';
+import { PUBLIC_ADMIN_SEGMENT } from '../build-plugins/shared/publicAdminPaths';
 import sectorHubPublicationRegistry from '../data/sector-hub-publications.json';
 import { JOB_MARKET_SNAPSHOT_ROUTES, isJobMarketSnapshotPath } from '../build-plugins/jobMarketSnapshotData';
 import { isSalaryStatsPath, parseSalaryStatsPath } from '../build-plugins/salaryStatsData';
@@ -2283,6 +2284,8 @@ const CANTON_HUB_EXACT_SLUGS: ReadonlySet<string> = new Set([
   'settori', 'sectors', 'branchen', 'secteurs',
   // aziende / companies / unternehmen / entreprises
   'aziende', 'companies', 'unternehmen', 'entreprises',
+  // Public administration page of the canton (build-plugins/publicAdminCantonPages.ts)
+  ...Object.values(PUBLIC_ADMIN_SEGMENT),
 ]);
 
 /**

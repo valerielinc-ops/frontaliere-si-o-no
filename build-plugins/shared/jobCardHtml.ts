@@ -160,6 +160,25 @@ export function localizedContract(
   return CONTRACT_LABEL[locale][key] || CONTRACT_LABEL[locale].other;
 }
 
+/** Declared workload of the posting and the contract type it implies. */
+export function declaredWorkload(
+  job: Pick<JobCardJob, 'pensumMin' | 'pensumMax' | 'contract'>,
+  title: string,
+): { pensum: string; contract: string | undefined } {
+  const pensumMin = Number(job.pensumMin);
+  const pensumMax = Number(job.pensumMax);
+  const pensum = pensumMin > 0 && pensumMin <= pensumMax && pensumMax <= 100
+    ? (pensumMin === pensumMax ? `${pensumMax}%` : `${pensumMin}–${pensumMax}%`)
+    : '';
+  // A declared degree outranks a "full-time" guess, unless the title names a
+  // higher one: some parsers read «80% - 100%» as 80.
+  const contract = pensum && Math.max(pensumMax, workloadPercent(title) || 0) < PART_TIME_MAX_WORKLOAD
+    && job.contract === 'full-time'
+    ? 'part-time'
+    : job.contract;
+  return { pensum, contract };
+}
+
 export function isJobNew(
   dateStr: string | undefined,
   now: Date = new Date(),
@@ -343,17 +362,7 @@ export function renderJobCardHtml(
   const salary = formatSalary(job.salaryMin, job.salaryMax, job.currency);
   const suffix = salaryProvenanceSuffix(job.salarySource, locale);
   const salaryLabel = salary && suffix ? `${salary} ${suffix}` : salary;
-  const pensumMin = Number(job.pensumMin);
-  const pensumMax = Number(job.pensumMax);
-  const pensum = pensumMin > 0 && pensumMin <= pensumMax && pensumMax <= 100
-    ? (pensumMin === pensumMax ? `${pensumMax}%` : `${pensumMin}–${pensumMax}%`)
-    : '';
-  // A declared degree outranks a "full-time" guess, unless the title names a
-  // higher one: some parsers read «80% - 100%» as 80.
-  const contract = pensum && Math.max(pensumMax, workloadPercent(title) || 0) < PART_TIME_MAX_WORKLOAD
-    && job.contract === 'full-time'
-    ? 'part-time'
-    : job.contract;
+  const { pensum, contract } = declaredWorkload(job, title);
   // «Other» tells a reader nothing: the row goes without the chip.
   const contractName = localizedContract(contract, locale);
   const contractLbl = contractName === CONTRACT_LABEL[locale].other ? '' : contractName;
