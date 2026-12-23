@@ -32,6 +32,7 @@ import {
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { assessYoyScale } from '../scripts/lib/health-premium-yoy-scale.mjs';
 
 /**
  * Minimal shape of the dataset JSON — we intentionally avoid re-importing
@@ -194,6 +195,36 @@ function medianOf(nums: number[]): number | null {
  * is absent — the plugin skips the "Variazione vs {priorYear}" section in
  * that case, exactly as A3 specifies (no fake data).
  */
+/**
+ * Variazioni per cassa fra due anni, stessa classe e stesso cantone. `null` per
+ * il gruppo intero quando la scala dice che i due snapshot non misurano la
+ * stessa tariffa: la pagina non mostra la variazione, invece di pubblicare un
+ * aumento inventato (bambini in Ticino: +41,54 % contro il 7,4 % reale).
+ */
+function comparableInsurerDeltas(
+  current: Record<string, number>,
+  prior: Record<string, number>,
+  context: string,
+): { perInsurer: YoyInsurerDeltaMap; deltas: number[] } | null {
+  const perInsurer: YoyInsurerDeltaMap = {};
+  const deltas: number[] = [];
+  for (const [id, curPrice] of Object.entries(current)) {
+    const priPrice = prior[id];
+    const delta = typeof priPrice === 'number' ? pctDelta(curPrice, priPrice) : null;
+    perInsurer[id] = delta;
+    if (delta !== null) deltas.push(delta);
+  }
+  const scale = assessYoyScale(deltas);
+  if (scale.outOfScale) {
+    console.error(
+      `[health-premiums] variazione fuori scala, non pubblicata: ${context}, mediana ${scale.medianPct?.toFixed(2)}%, `
+      + `${Math.round(scale.outlierShare * 100)}% di casse anomale — verificare gli snapshot`,
+    );
+    return null;
+  }
+  return { perInsurer, deltas };
+}
+
 export function computeYoyDelta(opts: {
   current: PremiumsJsonShape;
   prior: PremiumsJsonShape | null;
@@ -209,26 +240,15 @@ export function computeYoyDelta(opts: {
     const rc = HEALTH_PREMIUM_BRACKET_RISK_CLASS[ab.id];
     const cur = averageRealPremiumsForCanton(current, cantonBagCode, rc);
     const pri = averageRealPremiumsForCanton(prior, cantonBagCode, rc);
-    const perInsurer: YoyInsurerDeltaMap = {};
-    const deltas: number[] = [];
-    for (const [id, curPrice] of Object.entries(cur)) {
-      const priPrice = pri[id];
-      if (typeof priPrice !== 'number') {
-        perInsurer[id] = null;
-        continue;
-      }
-      const delta = pctDelta(curPrice, priPrice);
-      perInsurer[id] = delta;
-      if (delta !== null) deltas.push(delta);
-    }
-    if (Object.keys(perInsurer).length === 0) {
+    const comparable = comparableInsurerDeltas(cur, pri, `${cantonBagCode} ${ab.id} ${prior.year}→${current.year}`);
+    if (!comparable || Object.keys(comparable.perInsurer).length === 0) {
       byBracket[ab.id] = null;
     } else {
       byBracket[ab.id] = {
         riskClass: rc,
-        perInsurer,
-        medianPct: medianOf(deltas),
-        sourceInsurers: deltas.length,
+        perInsurer: comparable.perInsurer,
+        medianPct: medianOf(comparable.deltas),
+        sourceInsurers: comparable.deltas.length,
       };
     }
   }
@@ -271,9 +291,9 @@ export interface BracketTrend {
   riskClass: HealthPremiumRiskClass;
   /** Always sorted oldest → newest (e.g. [2024, 2025, 2026]). */
   points: BracketTrendPoint[];
-  /** Year-over-year percent: index i is `points[i+1]` vs `points[i]`. */
+  /** Mediana delle variazioni per cassa fra `points[i]` e `points[i+1]`. */
   yoyPct: Array<number | null>;
-  /** Cumulative percent change from the oldest to the newest point. */
+  /** Variazioni di `yoyPct` composte dal primo all'ultimo anno. */
   cumulativePct: number | null;
 }
 
@@ -341,13 +361,24 @@ export function computeTriYearDelta(opts: {
       continue;
     }
     points.sort((a, b) => a.year - b.year);
-    const yoyPct: Array<number | null> = [];
-    for (let i = 1; i < points.length; i++) {
-      yoyPct.push(pctDelta(points[i].median!, points[i - 1].median!));
+    // Stessa misura del riquadro annuo: mediana delle variazioni per cassa. Il
+    // rapporto fra le mediane dei due anni dava un'altra cifra sulla stessa
+    // pagina, perché ogni anno cambia l'insieme delle casse attive. Una serie con
+    // un salto fuori scala mescola due tariffe diverse e non si pubblica.
+    const snapshots = [oldest, prior, current].filter((d): d is PremiumsJsonShape => typeof d?.year === 'number');
+    const steps = snapshots.slice(1).map((snapshot, i) => comparableInsurerDeltas(
+      averageRealPremiumsForCanton(snapshot, cantonBagCode, rc),
+      averageRealPremiumsForCanton(snapshots[i], cantonBagCode, rc),
+      `${cantonBagCode} ${ab.id} ${snapshots[i].year}→${snapshot.year}`,
+    ));
+    if (steps.some((step) => step === null)) {
+      byBracket[ab.id] = null;
+      continue;
     }
-    const first = points[0].median!;
-    const last = points[points.length - 1].median!;
-    const cumulativePct = pctDelta(last, first);
+    const yoyPct: Array<number | null> = steps.slice(-(points.length - 1)).map((step) => medianOf(step!.deltas));
+    const cumulativePct = yoyPct.some((value) => value === null)
+      ? null
+      : Math.round((yoyPct.reduce<number>((factor, value) => factor * (1 + value! / 100), 1) - 1) * 10000) / 100;
     byBracket[ab.id] = {
       riskClass: rc,
       points,

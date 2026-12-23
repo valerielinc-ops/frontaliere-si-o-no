@@ -24,7 +24,7 @@ const deCore: Record<string, string> = {
  'consent.essential': 'Essentielle Cookies',
  'consent.alwaysOn': 'Immer aktiv',
  'consent.analytics': 'Analyse-Cookies (Google Analytics)',
- 'consent.advertising': 'Werbe-Cookies (Google AdSense)',
+ 'consent.advertising': 'Werbe-Cookies (Google AdSense und Google Ad Manager)',
  'consent.acceptAll': 'Alle akzeptieren',
  'consent.rejectAll': 'Nicht-essentielle ablehnen',
  'consent.customize': 'Anpassen',

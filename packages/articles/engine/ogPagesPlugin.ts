@@ -20,6 +20,7 @@ import { loadArticleRouteRedirects, resolveArticleRouteHref } from './shared/art
 import { loadArticleReviewOverrides, resolveArticleReviewerSlug } from './shared/articleReviewOverrides';
 import { normalizeArticleExcerptPlain, stripMarkdownPlain } from './shared/stripMarkdownPlain';
 import { isFaqQuestionHeading } from './shared/faqQuestionPrefixes';
+import { renderArticleSiteNav } from './shared/articleSiteNav';
 import { boostDescriptionForCtr } from './shared/ctrBoostDescription';
 import { composeArticleMetaDescription } from './shared/articleMetaDescription';
 import { ARTICLE_SECTION_DESCRIPTORS, SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS, extractBlogEntryPositions, blogKeyToArticleId, type OgSection as OgSectionDescriptor } from './shared/articleSectionDescriptors';
@@ -2158,7 +2159,13 @@ ${href}
   it: 'Condividi su WhatsApp', en: 'Share on WhatsApp',
   de: 'Auf WhatsApp teilen', fr: 'Partager sur WhatsApp',
  }[articleBodyLocale];
- const treatmentShareHtml = isEvent ? '' : `<div data-ft-layout-share><a href="https://wa.me/?text=${encodeURIComponent(effectiveCanonicalUrl)}" target="_blank" rel="noopener noreferrer">${shareLabel}</a></div>`;
+ const [copyLabel, copiedLabel] = {
+  it: ['Copia link', 'Copiato!'], en: ['Copy link', 'Copied!'],
+  de: ['Link kopieren', 'Kopiert!'], fr: ['Copier le lien', 'Copié !'],
+ }[articleBodyLocale];
+ // No `>` in the handler: tag strippers would read the rest as page text.
+ const copyLinkHtml = `<button type="button" value="${esc(effectiveCanonicalUrl)}" data-copied="${copiedLabel}" onclick="var b=this;if(navigator.clipboard)navigator.clipboard.writeText(b.value).then(function(){b.textContent=b.dataset.copied},function(){})">${copyLabel}</button>`;
+ const treatmentShareHtml = isEvent ? '' : `<div data-ft-layout-share><a href="https://wa.me/?text=${encodeURIComponent(effectiveCanonicalUrl)}" target="_blank" rel="noopener noreferrer">${shareLabel}</a>${copyLinkHtml}</div>`;
  const staticBodyHtml = sectionSource.map((section) => section.html).join(' ');
  const staticBodyText = decodeHtmlText(staticBodyHtml.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
  const articleAtfVariant = resolveArticleDetailAtfAdVariant(
@@ -2212,7 +2219,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body class="bg-surface-alt text-heading overflow-x-hidden">
-${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"${isEvent ? '' : ' data-ft-layout-static'}>${isEvent ? '' : `<div data-ft-layout-opening${reflowAttribute}><div data-ft-layout-header>`}<h1>${esc(h1Display)}</h1>${isEvent ? '' : '</div>'}<p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${isEvent ? '' : '</div>'}${articleAtfMarkup}${displayArticleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}${treatmentShareHtml}</article></main>${ARTICLE_FOOTER_ROOT}
+${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"${isEvent ? '' : ' data-ft-layout-static'}>${isEvent ? '' : `<div data-ft-layout-opening${reflowAttribute}><div data-ft-layout-header>`}<h1>${esc(h1Display)}</h1>${isEvent ? '' : '</div>'}<p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${isEvent ? '' : '</div>'}${articleAtfMarkup}${displayArticleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}${treatmentShareHtml}</article></main>${ARTICLE_FOOTER_ROOT}
  <script type="module" crossorigin fetchpriority="high" src="/assets/${entryJs}"></script>
  </body>
 </html>`;
@@ -2238,7 +2245,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body>
- ${articleRootShell(false)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${imageCreditHtml}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
+ ${articleRootShell(false)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${imageCreditHtml}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
  </body>
 </html>`;
  };

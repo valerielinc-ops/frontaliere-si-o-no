@@ -51,6 +51,7 @@ const REAL_UA =
 
 const ADSENSE_SELECTOR = 'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]';
 const GPT_SELECTOR = 'script[src*="securepubads.g.doubleclick.net/tag/js/gpt.js"]';
+const GPT_LIMITED_SELECTOR = 'script[src="https://pagead2.googlesyndication.com/tag/js/gpt.js"]';
 const FC_SELECTOR = 'script[src*="fundingchoicesmessages.google.com"]';
 
 /**
@@ -200,6 +201,9 @@ beforeEach(() => {
   delete w.googlefc;
   delete w.__tcfapi;
   delete w.__ftTestTcfListener;
+  // One gpt.js and one loader per document.
+  delete (w as unknown as { __ftAdLoaders?: unknown }).__ftAdLoaders;
+  delete (w as unknown as { __ftGptSrc?: unknown }).__ftGptSrc;
 });
 
 afterEach(() => {
@@ -306,14 +310,16 @@ describe('ads-consent gate — no ad-serving script before consent', () => {
     expect(document.querySelector(ADSENSE_SELECTOR)).not.toBeNull();
   });
 
-  it('Prebid and <GptAdSlot> stay closed when consent is denied: Limited Ads are AdSense only', async () => {
+  it('after a refusal <GptAdSlot> loads only the limited-ads GPT library and Prebid stays closed', async () => {
     localStorage.setItem(ADS_CONSENT_STORAGE_KEY, ADS_CONSENT_DENIED);
+    (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback = (cb) => cb();
     const { __testing } = await import('@/services/headerBidding');
     __testing.resetForTests();
     __testing.ensurePrebidScript();
     expect(document.querySelector('script[src="/assets/prebid.js"]')).toBeNull();
     const { default: GptAdSlot } = await import('@/components/shared/GptAdSlot');
     render(<GptAdSlot adUnitPath="/123/rail" sizes={[[300, 600]]} />);
+    expect(document.querySelector(GPT_LIMITED_SELECTOR)).not.toBeNull();
     expect(document.querySelector(GPT_SELECTOR)).toBeNull();
   });
 
@@ -356,6 +362,7 @@ describe('ads-consent gate — no ad-serving script before consent', () => {
     const { default: GptAdSlot } = await import('@/components/shared/GptAdSlot');
     render(<GptAdSlot adUnitPath="/123/rail" sizes={[[300, 600]]} />);
     expect(document.querySelector(GPT_SELECTOR)).toBeNull();
+    expect(document.querySelector(GPT_LIMITED_SELECTOR)).toBeNull();
   });
 
   it('index.html Funding Choices (CMP) loader DOES inject with no decision — it IS the consent surface', () => {

@@ -1,6 +1,8 @@
 /**
  * The part of an expired job page that is about the job itself: the full source
- * description with its requirements, then the recorded facts.
+ * description with its requirements, then the recorded facts. Only a recorded
+ * posting has one; a URL without a record lists open vacancies instead
+ * (`unresolvedJobLanding.ts`).
  *
  * One composer for both surfaces, the static page and the edge record, so a page
  * served by the Worker cannot lose the text the owner's rendering contract of
@@ -13,8 +15,6 @@ export type ExpiredJobCoreLocale = 'it' | 'en' | 'de' | 'fr';
 export interface ExpiredJobCoreInput {
   locale: ExpiredJobCoreLocale;
   esc: (value: string) => string;
-  hasRealTitle: boolean;
-  unknownDetailsHeading: string;
   jobTitle: string;
   jobCompany: string;
   jobLocation: string;
@@ -37,7 +37,7 @@ const LABELS = {
 
 /** HTML fragments in page order; the caller joins them with `\n`. */
 export function composeExpiredJobCoreParts(input: ExpiredJobCoreInput): string[] {
-  const { locale, esc, hasRealTitle } = input;
+  const { locale, esc } = input;
   const labels = LABELS[locale];
   const parts: string[] = ['<div class="ft-expired-description">'];
   if (input.jobDescription.trim() || input.jobRequirements.length) {
@@ -49,13 +49,12 @@ export function composeExpiredJobCoreParts(input: ExpiredJobCoreInput): string[]
   const item = (label: string, value: string) => items.push(`<li><strong>${label}:</strong> ${value}</li>`);
   if (input.jobCompany) item(labels.company, esc(input.jobCompany));
   item(labels.position, esc(input.jobTitle));
-  if (input.jobLocation) item(labels.location, `${esc(input.jobLocation)}${hasRealTitle ? `, ${esc(input.displayCanton)}` : ''}`);
+  if (input.jobLocation) item(labels.location, `${esc(input.jobLocation)}, ${esc(input.displayCanton)}`);
   if (input.salaryText) item(labels.salary, esc(input.salaryText));
-  if (hasRealTitle && input.jobContract) item(labels.contract, esc(input.jobContract));
-  if (hasRealTitle && input.jobSector) item(labels.sector, esc(input.jobSector));
-  if (hasRealTitle && input.jobDatePosted) item(labels.posted, esc(input.jobDatePosted.slice(0, 10)));
-  if (hasRealTitle && input.jobExpiredAt) item(labels.expired, esc(input.jobExpiredAt.slice(0, 10)));
-  const heading = hasRealTitle ? labels.heading : input.unknownDetailsHeading;
-  parts.push(`<section class="ft-expired-details"><h2>${esc(heading)}</h2><ul>${items.join('')}</ul></section>`);
+  if (input.jobContract) item(labels.contract, esc(input.jobContract));
+  if (input.jobSector) item(labels.sector, esc(input.jobSector));
+  if (input.jobDatePosted) item(labels.posted, esc(input.jobDatePosted.slice(0, 10)));
+  if (input.jobExpiredAt) item(labels.expired, esc(input.jobExpiredAt.slice(0, 10)));
+  parts.push(`<section class="ft-expired-details"><h2>${esc(labels.heading)}</h2><ul>${items.join('')}</ul></section>`);
   return parts;
 }

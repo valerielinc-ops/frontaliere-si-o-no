@@ -20,6 +20,13 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.loop_clock != '
 # conclusion == success, while 17 of the last 20 publishes concluded failure on
 # a validator after Pages had already been deployed.
 #
+# The `sitemaps` job runs in both modes: after every publish, at each loop-clock
+# tick (every 4 hours) and on the daily schedule it submits to Search Console
+# the sitemaps the live site declares and Google does not have yet, then checks
+# that all of them are listed (scripts/sync-gsc-sitemaps.mjs). It also covers the
+# article sitemaps the corpus publishes on its own (sitemap-cantons.xml), which
+# no site publish announces.
+#
 # Quota: Google grants 200 publish requests/day (INDEXING_API_DAILY_QUOTA).
 # Whichever run opens the quota day may take all of it but TOPUP_RESERVE, which
 # is left for the post-publish top-ups of the same day. A later run (without an
@@ -152,6 +159,69 @@ jobs:
           node scripts/lib/github-issue-creator.mjs \
             --title "Workflow Failure: ${{ github.workflow }}" \
             --description "## Workflow fallito
+          **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          **Trigger:** ${{ github.event_name }}
+          **Ref:** ${{ github.ref_name }}" \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"
+
+  # Independent of the other two jobs: a red monitor or a held ledger must not
+  # leave a new sitemap unregistered. Node built-ins only, no npm install.
+  sitemaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: gsc-sitemap-sync
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /scripts/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Write Service Account credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: Submit the published sitemaps to Search Console
+        id: submit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+          node scripts/sync-gsc-sitemaps.mjs "${ARGS[@]}"
+
+      - name: Cleanup credentials
+        if: always()
+        run: rm -f /tmp/firebase-sa.json
+
+      - name: Report failure to GitHub Issues
+        if: failure() && steps.submit.outputs.reported != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Workflow Failure: ${{ github.workflow }}" \
+            --description "## Workflow fallito (job sitemaps)
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           **Trigger:** ${{ github.event_name }}
           **Ref:** ${{ github.ref_name }}" \

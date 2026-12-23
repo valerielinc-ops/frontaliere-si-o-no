@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 40,
+  "count": 41,
   "channels": [
     {
       "employerKey": "afry",
@@ -399,12 +399,27 @@
       "url": "https://www.p3b.ch/jobs/spontan-blindbewerbung-fuer-informatiker-innen",
       "canton": "",
       "location": "Bern",
-      "titleLang": "",
+      "titleLang": "de",
       "sourceCrawler": "p3b-ch",
       "firstSeenAt": "2026-12-19T22:10:00.862Z",
       "evidence": "page",
       "lastSeenAt": "2026-12-19T22:10:00.862Z",
       "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "p4b-ag",
+      "companyKey": "p4b-ch",
+      "company": "p4b ag",
+      "url": "https://www.p4b.ch/jobs/spontanbewerbung",
+      "canton": "",
+      "location": "",
+      "titleLang": "de",
+      "sourceCrawler": "p4b-ch",
+      "firstSeenAt": "2026-12-23T06:56:18.683Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-23T06:56:18.683Z",
+      "lastVerifiedAt": "2026-12-23T12:47:33.228Z",
       "status": "active"
     },
     {

@@ -756,15 +756,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Un frontaliere licenziato in Svizzera prende la disoccupazione in Italia o in Svizzera?": {
  en: {
  q: "Does a cross-border worker laid off in Switzerland receive unemployment in Italy or Switzerland?",
- a: "A G-permit cross-border worker who loses their job in Switzerland receives unemployment benefits in Italy (NASpI), not in Switzerland. EU Regulation 883/2004 provides that cross-border workers in total unemployment are the responsibility of the country of residence. The cross-border worker must immediately request the PD U1 form in Switzerland to avoid losing the right to NASpI."
+ a: "A G-permit cross-border worker who loses their job in Switzerland receives unemployment benefits in Italy (NASpI), not in Switzerland. EU Regulation 883/2004 provides that cross-border workers in total unemployment are the responsibility of the country of residence. The claim must reach INPS within 68 days of the end of the job, with the PD U1 form attached."
  },
  de: {
  q: "Erhält ein in der Schweiz entlassener Grenzgänger Arbeitslosengeld in Italien oder der Schweiz?",
- a: "Ein Grenzgänger mit G-Bewilligung, der in der Schweiz seine Arbeit verliert, erhält Arbeitslosengeld in Italien (NASpI), nicht in der Schweiz. Die EU-Verordnung 883/2004 sieht vor, dass Grenzgänger bei Vollarbeitslosigkeit vom Wohnsitzstaat betreut werden. Der Grenzgänger muss das Formular PD U1 sofort in der Schweiz beantragen, um den NASpI-Anspruch nicht zu verlieren."
+ a: "Ein Grenzgänger mit G-Bewilligung, der in der Schweiz seine Arbeit verliert, erhält Arbeitslosengeld in Italien (NASpI), nicht in der Schweiz. Die EU-Verordnung 883/2004 sieht vor, dass Grenzgänger bei Vollarbeitslosigkeit vom Wohnsitzstaat betreut werden. Der Antrag ist innert 68 Tagen nach Ende der Stelle bei der INPS zu stellen, mit dem Formular PD U1 als Beilage."
  },
  fr: {
  q: "Un frontalier licencié en Suisse perçoit-il le chômage en Italie ou en Suisse ?",
- a: "Un frontalier titulaire d'un permis G qui perd son emploi en Suisse perçoit les allocations chômage en Italie (NASpI), et non en Suisse. Le règlement UE 883/2004 prévoit que les travailleurs frontaliers en chômage complet relèvent du pays de résidence. Le frontalier doit immédiatement demander le formulaire PD U1 en Suisse pour ne pas perdre son droit à la NASpI."
+ a: "Un frontalier titulaire d'un permis G qui perd son emploi en Suisse perçoit les allocations chômage en Italie (NASpI), et non en Suisse. Le règlement UE 883/2004 prévoit que les travailleurs frontaliers en chômage complet relèvent du pays de résidence. La demande doit parvenir à l'INPS dans les 68 jours suivant la fin de l'emploi, avec le formulaire PD U1."
  }
  },
 
@@ -772,15 +772,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è il formulario PD U1 e come si ottiene?": {
  en: {
  q: "What is the PD U1 form and how do you obtain it?",
- a: "The PD U1 is the European form certifying insurance and contribution periods in Switzerland. It is requested from the Swiss unemployment fund (e.g., URC Bellinzona) and is needed to open the NASpI claim in Italy. Without the PD U1, INPS cannot totalize Swiss contributions."
+ a: "The PD U1 is the European form certifying insurance and contribution periods in Switzerland. You request it in writing from a Swiss unemployment fund and attach it to the NASpI claim. If it is missing, INPS asks the Swiss institution for the data directly."
  },
  de: {
  q: "Was ist das Formular PD U1 und wie erhält man es?",
- a: "Das PD U1 ist das europäische Formular, das die Versicherungs- und Beitragszeiten in der Schweiz bescheinigt. Es wird bei der Schweizer Arbeitslosenkasse (z. B. RAV Bellinzona) beantragt und ist nötig, um in Italien den NASpI-Antrag zu stellen. Ohne PD U1 kann das INPS die Schweizer Beiträge nicht zusammenrechnen."
+ a: "Das PD U1 ist das europäische Formular, das die Versicherungs- und Beitragszeiten in der Schweiz bescheinigt. Es wird schriftlich bei einer Schweizer Arbeitslosenkasse verlangt und dem NASpI-Antrag beigelegt. Fehlt es, holt die INPS die Angaben direkt beim Schweizer Träger ein."
  },
  fr: {
  q: "Qu'est-ce que le formulaire PD U1 et comment l'obtenir ?",
- a: "Le PD U1 est le formulaire européen certifiant les périodes d'assurance et de cotisation en Suisse. Il se demande auprès de la caisse de chômage suisse (p. ex. ORP Bellinzone) et est nécessaire pour ouvrir la demande NASpI en Italie. Sans le PD U1, l'INPS ne peut pas totaliser les cotisations suisses."
+ a: "Le PD U1 est le formulaire européen certifiant les périodes d'assurance et de cotisation en Suisse. Il se demande par écrit à une caisse de chômage suisse et se joint à la demande de NASpI. S'il manque, l'INPS demande directement les données à l'institution suisse."
  }
  },
 
@@ -916,15 +916,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene di più il permesso G o il permesso B in Svizzera?": {
  en: {
  q: "Is a G permit or B permit more convenient in Switzerland?",
- a: "It depends on salary and family situation. With a salary above CHF 80,000, the B permit (resident) is often more convenient because Swiss rates are lower than Italian IRPEF. With a salary below CHF 60,000, the G permit can be advantageous thanks to the lower cost of living in Italy."
+ a: "No salary level makes the G or B permit better for everyone. They describe different residence situations, and the result depends on income, tax rules, family, housing, health cover and commuting. Compare the actual costs of your case and check the tax treatment with the competent authorities."
  },
  de: {
  q: "Ist die G- oder die B-Bewilligung in der Schweiz vorteilhafter?",
- a: "Das hängt vom Lohn und der familiären Situation ab. Bei einem Lohn über CHF 80.000 ist die B-Bewilligung (Aufenthalt) oft vorteilhafter, da die Schweizer Steuersätze niedriger sind als die italienische IRPEF. Bei einem Lohn unter CHF 60.000 kann die G-Bewilligung dank der niedrigeren Lebenshaltungskosten in Italien günstiger sein."
+ a: "Es gibt keinen Lohn, ab dem G oder B für alle günstiger ist. Die Bewilligungen beschreiben unterschiedliche Wohnsituationen; das Ergebnis hängt von Einkommen, Steuerregeln, Familie, Wohnung, Krankenversicherung und Arbeitsweg ab. Vergleichen Sie die tatsächlichen Kosten Ihres Falls und klären Sie die Besteuerung mit den zuständigen Behörden."
  },
  fr: {
  q: "Quel est le plus avantageux : le permis G ou le permis B en Suisse ?",
- a: "Cela dépend du salaire et de la situation familiale. Avec un salaire supérieur à CHF 80 000, le permis B (séjour) est souvent plus avantageux car les taux suisses sont inférieurs à l'IRPEF italienne. Avec un salaire inférieur à CHF 60 000, le permis G peut être avantageux grâce au coût de la vie plus bas en Italie."
+ a: "Aucun niveau de salaire ne rend le permis G ou B plus avantageux pour tout le monde. Ils décrivent des situations de résidence différentes ; le résultat dépend du revenu, du régime fiscal, de la famille, du logement, de l'assurance maladie et des trajets. Comparez les coûts réels de votre cas et vérifiez le traitement fiscal auprès des autorités compétentes."
  }
  },
 
@@ -948,15 +948,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto si risparmia sull'affitto vivendo in Italia con permesso G?": {
  en: {
  q: "How much can you save on rent by living in Italy with a G permit?",
- a: "An apartment in Como or Varese costs around €600–900/month, compared to CHF 1,200–1,800/month for an equivalent in Lugano or Bellinzona. The rent saving is about €500–800/month, partially offset by transport costs (fuel, motorway, travel time)."
+ a: "No general figure is reliable without comparing similar homes available in the same period. Rent, service charges and transport vary by municipality and district. Use current listings for both places and include the commute and how often you travel."
  },
  de: {
  q: "Wie viel spart man bei der Miete, wenn man mit G-Bewilligung in Italien lebt?",
- a: "Eine Wohnung in Como oder Varese kostet ca. 600–900 €/Monat, verglichen mit CHF 1.200–1.800/Monat für eine vergleichbare Wohnung in Lugano oder Bellinzona. Die Mietersparnis beträgt ca. 500–800 €/Monat, teilweise kompensiert durch Transportkosten (Benzin, Autobahn, Fahrzeit)."
+ a: "Eine allgemeine Ersparnis lässt sich nicht angeben, ohne ähnliche Wohnungen aus demselben Zeitraum zu vergleichen. Miete, Nebenkosten und Fahrkosten hängen von Gemeinde und Quartier ab. Nutzen Sie aktuelle Inserate für beide Orte und rechnen Sie Arbeitsweg und Pendeltage dazu."
  },
  fr: {
  q: "Combien économise-t-on sur le loyer en vivant en Italie avec un permis G ?",
- a: "Un appartement à Côme ou Varèse coûte environ 600 à 900 €/mois, contre CHF 1 200 à 1 800/mois pour un équivalent à Lugano ou Bellinzone. L'économie sur le loyer est d'environ 500 à 800 €/mois, partiellement compensée par les frais de transport (essence, autoroute, temps de trajet)."
+ a: "Aucune économie générale ne peut être indiquée sans comparer des logements similaires disponibles à la même période. Le loyer, les charges et les transports varient selon la commune et le quartier. Consultez des annonces récentes pour les deux lieux et tenez compte du trajet et de sa fréquence."
  }
  },
 
@@ -4165,9 +4165,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Peut-on changer de caisse maladie après avoir choisi la LAMal ?", a: "Oui. La résiliation doit parvenir à la caisse au plus tard le 30 novembre pour changer au 1er janvier, ou le 31 mars pour changer au 1er juillet. C'est la date de réception qui compte, pas le cachet de la poste. La couverture de base est la même dans toutes les caisses : seule la prime change. Une caisse ne peut pas vous refuser pour des raisons de santé. Revenir au service de santé italien est une autre question : le choix fait au début ne se rouvre pas parce que la prime change." }
  },
  "I familiari del frontaliere sono coperti dalla LAMal?": {
- en: { q: "Are family members of a cross-border worker covered by LAMal?", a: "Yes. A G-permit cross-border worker can extend LAMal to their spouse and minor children without gainful activity, each with their own premium (approx. CHF 200-400 for the spouse, CHF 120-200 per child). Alternatively, family members can stay on the Italian SSN." },
- de: { q: "Sind Familienangehoerige des Grenzgaengers in der KVG versichert?", a: "Ja. Ein Grenzgaenger mit G-Bewilligung kann die KVG auf den nicht erwerbstaetigen Ehepartner und minderjaehrige Kinder ausdehnen, jeweils mit eigener Praemie (ca. CHF 200-400 fuer den Ehepartner, CHF 120-200 pro Kind). Alternativ bleiben die Angehoerigen im italienischen SSN." },
- fr: { q: "Les proches du frontalier sont-ils couverts par la LAMal ?", a: "Oui. Un frontalier avec permis G peut etendre la LAMal a son conjoint sans activite lucrative et aux enfants mineurs, avec une prime propre (environ CHF 200-400 pour le conjoint, CHF 120-200 par enfant). Les proches peuvent aussi rester au SSN italien." }
+ en: { q: "Are family members of a cross-border worker covered by LAMal?", a: "Yes. If the cross-border worker is insured under LAMal, a spouse and minor children living in Italy without gainful activity follow the same choice and are insured with the same fund, each with their own premium. In 2026, for residents of Italy with accident cover, premiums range from CHF 300.00 to CHF 513.30 a month for an adult and from CHF 69.00 to CHF 219.00 for a child. If the worker opts for the Italian SSN, the family stays on the SSN too." },
+ de: { q: "Sind Familienangehoerige des Grenzgaengers in der KVG versichert?", a: "Ja. Ist der Grenzgänger nach KVG versichert, folgen der nicht erwerbstätige Ehepartner und die minderjährigen Kinder mit Wohnsitz in Italien derselben Wahl: Sie sind bei derselben Kasse versichert, jeweils mit eigener Prämie. 2026 kosten die Prämien für Personen mit Wohnsitz in Italien, mit Unfalldeckung, CHF 300.00 bis 513.30 pro Monat für Erwachsene und CHF 69.00 bis 219.00 für Kinder. Entscheidet sich der Grenzgänger für den italienischen SSN, bleibt auch die Familie im SSN." },
+ fr: { q: "Les proches du frontalier sont-ils couverts par la LAMal ?", a: "Oui. Si le frontalier est assuré selon la LAMal, son conjoint sans activité lucrative et ses enfants mineurs domiciliés en Italie suivent le même choix : ils sont assurés auprès de la même caisse, chacun avec sa propre prime. En 2026, pour les personnes domiciliées en Italie, avec couverture accident, les primes vont de CHF 300.00 à 513.30 par mois pour un adulte et de CHF 69.00 à 219.00 pour un enfant. Si le frontalier choisit le SSN italien, sa famille y reste aussi." }
  },
  "La LAMal è detraibile dalle tasse italiane?": {
  en: { q: "Is LAMal tax-deductible in Italy?", a: "The Italian 730/2026 instructions do not list LAMal premiums among deductible expenses, and the cross-border agreement does not provide for the €3,000 a year deduction that is often quoted. Old cross-border workers do not declare in Italy a salary taxed only in Switzerland, so the question does not arise for them. For special cases, ask an Italian tax assistance centre (CAF). Source: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
@@ -4527,9 +4527,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  "Disoccupazione Svizzera per frontalieri: importi e durata 2026?": {
- en: { q: "Swiss unemployment benefits for cross-border workers: amounts and duration in 2026?", a: `In 2026, Swiss unemployment for totally unemployed cross-border workers is paid in Italy as NASpI: 75% of the average monthly salary up to EUR ${NASPI_TEXT.en.referenceWage} plus 25% of the excess, capped at EUR ${NASPI_TEXT.en.maxMonthly} gross per month (INPS circular 4/2026). Duration equals half the contribution weeks in the last 4 years (up to 24 months with PD U1). A cross-border worker in partial unemployment (e.g. short-time work agreed with the Swiss employer) receives instead the Swiss AD/ALV benefit at 70-80% of the salary, capped at CHF 12,350/month for up to 18 months (source: SECO, art. 8 AVIG/LADI). Italian tax residence does not change the duration.` },
- de: { q: "Arbeitslosigkeit Schweiz fuer Grenzgaenger: Betraege und Dauer 2026?", a: `2026 wird die Schweizer Arbeitslosigkeit fuer voll arbeitslose Grenzgaenger in Italien als NASpI ausgezahlt: 75 % des mittleren Monatslohns bis ${NASPI_TEXT.de.referenceWage} EUR plus 25 % des uebersteigenden Betrags, Obergrenze ${NASPI_TEXT.de.maxMonthly} EUR brutto pro Monat (INPS-Rundschreiben 4/2026). Die Dauer entspricht der Haelfte der Beitragswochen der letzten 4 Jahre (bis zu 24 Monate mit PD U1). Bei Kurzarbeit (Kurzarbeitsentschaedigung mit dem Schweizer Arbeitgeber) erhaelt der Grenzgaenger stattdessen die Schweizer AD/ALV-Leistung mit 70-80 % des Lohns, Obergrenze CHF 12'350/Monat fuer bis zu 18 Monate (Quelle: SECO, Art. 8 AVIG). Der italienische Steuerwohnsitz aendert die Dauer nicht.` },
- fr: { q: "Chomage suisse pour frontaliers : montants et duree en 2026 ?", a: `En 2026, le chomage suisse pour les frontaliers totalement au chomage est verse en Italie sous forme de NASpI : 75 % du salaire mensuel moyen jusqu'a ${NASPI_TEXT.fr.referenceWage} EUR plus 25 % de la part excedentaire, plafond mensuel de ${NASPI_TEXT.fr.maxMonthly} EUR bruts (circulaire INPS 4/2026). La duree correspond a la moitie des semaines de cotisation des 4 dernieres annees (jusqu'a 24 mois avec PD U1). En chomage partiel (reduction d'horaire negociee avec l'employeur suisse), le frontalier percoit au contraire l'indemnite suisse AD/ALV a 70-80 % du salaire, plafond CHF 12 350/mois pour 18 mois au maximum (source : SECO, art. 8 LACI). La residence fiscale italienne ne modifie pas la duree.` }
+ en: { q: "Swiss unemployment benefits for cross-border workers: amounts and duration in 2026?", a: `In 2026, Swiss unemployment for totally unemployed cross-border workers is paid in Italy as NASpI: 75% of the average monthly salary up to EUR ${NASPI_TEXT.en.referenceWage} plus 25% of the excess, capped at EUR ${NASPI_TEXT.en.maxMonthly} gross per month (INPS circular 4/2026). Duration equals half the contribution weeks in the last 4 years (up to 24 months with PD U1). A cross-border worker in partial unemployment (e.g. short-time work agreed with the Swiss employer) receives instead the Swiss short-time work compensation: 80% of the lost earnings, for 12 months in each two-year framework period, raised to 24 until 31 January 2027 (source: SECO, AVIG/LADI art. 31 ff.). Italian tax residence does not change the duration.` },
+ de: { q: "Arbeitslosigkeit Schweiz fuer Grenzgaenger: Betraege und Dauer 2026?", a: `2026 wird die Schweizer Arbeitslosigkeit fuer voll arbeitslose Grenzgaenger in Italien als NASpI ausgezahlt: 75 % des mittleren Monatslohns bis ${NASPI_TEXT.de.referenceWage} EUR plus 25 % des uebersteigenden Betrags, Obergrenze ${NASPI_TEXT.de.maxMonthly} EUR brutto pro Monat (INPS-Rundschreiben 4/2026). Die Dauer entspricht der Haelfte der Beitragswochen der letzten 4 Jahre (bis zu 24 Monate mit PD U1). Bei Kurzarbeit (Kurzarbeitsentschaedigung mit dem Schweizer Arbeitgeber) erhält der Grenzgänger stattdessen 80 % des Verdienstausfalls von der Schweizer Arbeitslosenversicherung, für 12 Monate pro zweijährige Rahmenfrist, bis 31. Januar 2027 auf 24 erhöht (Quelle: SECO, AVIG Art. 31 ff.). Der italienische Steuerwohnsitz aendert die Dauer nicht.` },
+ fr: { q: "Chomage suisse pour frontaliers : montants et duree en 2026 ?", a: `En 2026, le chomage suisse pour les frontaliers totalement au chomage est verse en Italie sous forme de NASpI : 75 % du salaire mensuel moyen jusqu'a ${NASPI_TEXT.fr.referenceWage} EUR plus 25 % de la part excedentaire, plafond mensuel de ${NASPI_TEXT.fr.maxMonthly} EUR bruts (circulaire INPS 4/2026). La duree correspond a la moitie des semaines de cotisation des 4 dernieres annees (jusqu'a 24 mois avec PD U1). En chomage partiel (reduction d'horaire negociee avec l'employeur suisse), le frontalier perçoit au contraire l'indemnité suisse de réduction de l'horaire de travail : 80 % du gain perdu, pour 12 mois par délai-cadre de deux ans, portés à 24 jusqu'au 31 janvier 2027 (source : SECO, LACI art. 31 et suivants). La residence fiscale italienne ne modifie pas la duree.` }
  },
 
  "Quali documenti servono per la disoccupazione frontalieri Svizzera-Italia?": {

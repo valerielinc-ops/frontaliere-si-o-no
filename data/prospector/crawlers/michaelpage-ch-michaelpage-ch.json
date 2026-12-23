@@ -1,0 +1,27 @@
+{
+  "companyKey": "michaelpage-ch-michaelpage-ch",
+  "companyName": "Michael Page Switzerland",
+  "companyHost": "michaelpage.ch",
+  "verifiedEmployerDomain": "michaelpage.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.michaelpage.ch/mypage/saved-jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Office & Management Support",
+    "Logistics, Procurement & Supply Chain",
+    "Accounting, Audit & Advisory, Tax and Treasury",
+    "Banking & Financial Services",
+    "Consultancy, Strategy & Change"
+  ],
+  "canton": "VD",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-23T13:14:20.209Z",
+  "candidateKey": "michael-page@lausanne-25"
+}

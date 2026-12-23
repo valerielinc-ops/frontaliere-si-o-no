@@ -6,7 +6,7 @@
 // Read by infra/cloudflare-worker/locale-router.js: a GET/HEAD on one of these
 // paths that the origin answers 200 with the legacy redirect stub becomes a
 // real 301 to the value. A live page at the same path is served untouched.
-// 4723 entries.
+// 4728 entries.
 export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/about/": "/en/about-us/",
   "/articoli-frontaliere/a9-chiusure-notturne-chiasso-como/": "/articoli-frontaliere/chiasso-como-autostrada-a9-chiusure-notturne-cantieri/",
@@ -2473,11 +2473,15 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/fr/articles-frontalier/chaleur-torrida-travail-tessin/": "/fr/articles-frontalier/chaleur-travail-frontalier-tessin/",
   "/fr/articles-frontalier/courmayeur-travaille-vallese-frontalier/": "/fr/articles-frontalier/vivre-a-courmayeur-et-travailler-a-valais-en-tant-que-travailleur-frontalier/",
   "/fr/articles-frontalier/demenager-a-saint-nicolas-en-tant-que-frontalier-avantages-et-inconvenients/": "/fr/articles-frontalier/",
+  "/fr/articles-frontalier/educateur-ticino-salaire/": "/fr/articles-frontalier/frontalier-educateur-tessin-salaire-requis/",
   "/fr/articles-frontalier/frais-de-transit-suisse-2023/": "/fr/articles-frontalier/frais-de-transit-suisse-2026/",
   "/fr/articles-frontalier/frais-de-transit-suisse/": "/fr/articles-frontalier/frais-de-transit-suisse-2026/",
+  "/fr/articles-frontalier/frontalier-coiffeurs-ticino-permis-salaire/": "/fr/articles-frontalier/frontalier-coiffeurs-tessin-permis-salaire/",
+  "/fr/articles-frontalier/frontalier-saldaire-ticino-salaire-exigences/": "/fr/articles-frontalier/frontalier-saldaire-tessin-salaire-exigences/",
   "/fr/articles-frontalier/frontaliers-tessin-baisse-donnees-2025/": "/fr/articles-frontalier/frontaliers-tessin-donnees-baisse-fin-2025/",
   "/fr/articles-frontalier/frontaliers-tessin-baisse-donnees-q4-2025/": "/fr/articles-frontalier/frontaliers-tessin-donnees-baisse-fin-2025/",
   "/fr/articles-frontalier/frontaliers-tessin-donnees-baisse-q4-2025/": "/fr/articles-frontalier/frontaliers-tessin-donnees-baisse-fin-2025/",
+  "/fr/articles-frontalier/loisur-salaire-minimum-ticino/": "/fr/articles-frontalier/loisur-salaire-minimum-tessin/",
   "/fr/articles-frontalier/naspi-disoccupazione-frontalieri/": "/fr/articles-frontalier/naspi-anciens-frontaliers-2026/",
   "/fr/articles-frontalier/prix-immobilier-suisse-augmentent/": "/fr/articles-frontalier/",
   "/fr/articles-frontalier/s%C3%A9jours-irr%C3%A9guliers-2026-mendrisio/": "/fr/articles-frontalier/baisse-sejours-irreguliers-juillet/",
@@ -2494,6 +2498,7 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/fr/articles-suisse/autoroute-a2-ouverture-again-tessin/": "/fr/articles-frontalier/autoroute-a2-mezzovico-interpellation/",
   "/fr/articles-suisse/effet-domino-filiale-dentreprise-suisse/": "/fr/articles-frontalier/faillites-entreprises-suisse-1994/",
   "/fr/articles-suisse/information-non-pertinente/": "/fr/articles-suisse/",
+  "/fr/articles-suisse/podologue-frontalier-ticino-salaire-requis/": "/fr/articles-suisse/podologue-frontalier-tessin-salaire-requis/",
   "/fr/articles-suisse/slug-terzo-pilastro-3a-vantaggi-2026-bale/": "/fr/articles-suisse/terzo-pilastro-3a-vantaggi-2026-bale/",
   "/fr/articles-suisse/suspension-des-travaux-du-mur-anti-migrants-a-big-bend-au-texas/": "/fr/articles-suisse/",
   "/fr/articles-suisse/travail-force-chaines-approvisionnement-suisse/": "/fr/articles-suisse/travail-force-dans-les-chaines-dapprovisionnement-suisses/",

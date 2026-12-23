@@ -27,6 +27,7 @@
 //   data/url-first-seen/<h>.json (+ legacy data/url-first-seen.json while both exist)
 //     - { path: ISO-date }, earliest date per path across all of them; drives the
 //       minAgeDays grace window. Fail-open, an unreadable shard is named in the log.
+//       The one fail-closed reader is isPublished() (profession x city floor).
 //
 //   data/url-pruning-approved-patterns.json
 //     - { patterns: [ { urlClass, action, minAgeDays?, ... } ] }
@@ -304,6 +305,8 @@ export class TrafficEvidenceFilter {
   private decisionsNoindex = 0;
 
   private readonly firstSeen: Map<string, number>;
+  /** Why the ledger cannot answer "was this URL published?", or null. */
+  private readonly firstSeenDefect: string | null;
   private readonly gscDemandEvidence: GscDemandEvidence;
   private expiredJobGa4TrafficEvidence: EvidenceIndex['expiredJobGa4Traffic'] | null;
   private released = false;
@@ -443,6 +446,15 @@ export class TrafficEvidenceFilter {
       if (prev === undefined || ts < prev) firstSeen.set(key, ts);
     }
     this.firstSeen = firstSeen;
+    this.firstSeenDefect = firstSeen.size === 0
+      ? 'the ledger is empty'
+      : firstSeenReport.shardsUnreadable.length > 0
+        ? `unreadable shards: ${firstSeenReport.shardsUnreadable.map((s) => s.file).join(', ')}`
+        : firstSeenReport.source !== 'legacy' && firstSeenReport.shardsMissing.length > 0
+          ? `missing shards: ${firstSeenReport.shardsMissing.join(', ')}`
+          : firstSeenReport.legacy.present && !firstSeenReport.legacy.read
+            ? 'the legacy ledger file is unreadable'
+            : null;
     for (const { file, error } of firstSeenReport.shardsUnreadable) {
       console.warn(
         `[traffic-evidence-filter] first-seen shard ${file} is unreadable (${error}); ` +
@@ -615,6 +627,19 @@ export class TrafficEvidenceFilter {
   firstSeenMs(urlPath: string): number | undefined {
     if (this.released) return undefined;
     return this.firstSeen.get(normalizePath(urlPath));
+  }
+
+  /**
+   * True when ANY of `urlPaths` ever reached a sitemap. Fails closed, unlike
+   * every other reader here: a `false` taken from an empty, released or partial
+   * ledger would unpublish live pages, so those three states abort the build.
+   */
+  isPublished(urlPaths: readonly string[]): boolean {
+    const defect = this.released ? 'the ledger has already been released' : this.firstSeenDefect;
+    if (defect) {
+      throw new Error(`[traffic-evidence-filter] cannot tell which URLs are published: ${defect}`);
+    }
+    return urlPaths.some((urlPath) => this.firstSeen.has(normalizePath(urlPath)));
   }
 
   /** Clear large path indexes once every build-time consumer has finished. */

@@ -21,7 +21,8 @@
  * literal `'granted'` opens the gate:
  *
  *   null       → the visitor has not been asked / has not answered  → BLOCKED
- *   'denied'   → the visitor said no                                 → BLOCKED
+ *   'denied'   → the visitor said no                                 → BLOCKED,
+ *                except Google's Limited Ads (`isAdSenseAllowed()` below)
  *   'granted'  → the visitor said yes                                → allowed
  *
  * Absence is blocking, and every failure mode of this module (no localStorage,
@@ -128,15 +129,14 @@ export function isAdsConsentGranted(): boolean {
 }
 
 /**
- * Whether AdSense may request ads: the visitor answered the Funding Choices
- * message, either way. The TC string then tells Google what to serve: normal
- * ads with Purpose 1 consent, Limited Ads without it (no personalisation and
- * no advertising cookies; Google keeps cookies and local storage only for
- * invalid-traffic detection), which the AdSense account allows. Before an
- * answer nothing loads. Live probe on a job page with consent refused
- * (28-09): no AdSense request with the granted-only gate; with this one 4 of 5
- * slots filled and the held Offerwall rendered in 0.7 s. Google Ad Manager,
- * header bidding and the GPT rewarded ad stay behind `isAdsConsentGranted()`.
+ * Whether Google may be asked for ads (AdSense units and Ad Manager slots): the
+ * visitor answered the Funding Choices message, either way. With Purpose 1
+ * consent Google serves normal ads, without it Limited Ads (no personalisation
+ * and no advertising cookies; Google keeps cookies and local storage only for
+ * invalid-traffic detection). Before an answer nothing loads. AdSense reads the
+ * TC string; Ad Manager slots need the limited-ads library as well
+ * (components/shared/GptAdSlot.tsx). Header bidding, the job-page GPT bootstrap,
+ * the GPT rewarded ad and Meta Pixel stay behind `isAdsConsentGranted()`.
  */
 export function isAdSenseAllowed(): boolean {
   return getAdsConsent() !== null;

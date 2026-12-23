@@ -92,7 +92,7 @@ function places(): PlaceIndex {
 }
 
 /** Every canton the bare name can mean. */
-function cantonsOfName(city: string): Set<string> {
+export function cantonsOfName(city: string): Set<string> {
   const key = normalizeCityKey(city);
   let owners = swissMunicipalityCantons(city, { includeOfficialLocalities: true });
   const municipalities = swissMunicipalityCantons(city);

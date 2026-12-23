@@ -1,7 +1,7 @@
 {
   "key": "baloise",
   "label": "Baloise",
-  "generatedAt": "2026-12-22T23:30:14.227Z",
+  "generatedAt": "2026-12-23T13:18:21.896Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 7758,
-  "avgDurationMs": 7758,
+  "durationMs": 189560,
+  "avgDurationMs": 189560,
   "durationHistory": [
-    7758
+    189560
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "baloise-3ab36032d827",
-      "slug": "senior-manager-third-party-risk-management-amp-procurement-w-m-d-baloise-solothurn",
+      "slug": "gestione-del-rischio-e-degli-appalti-di-terze-parti-m-f-d-baloise-solothurn",
       "company": "Baloise",
       "companyKey": "baloise",
       "companyDomain": "baloise.com",
@@ -36,7 +37,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-manager-third-party-risk-management-procurement-w-m-d/aa054a0d-487f-4fe7-b3a1-95343ba8cb18",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.842Z",
+      "crawledAt": "2026-12-23T13:15:12.223Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -54,23 +55,22 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.helvetia.com/successfactors/EMEA_PREMIUM/Helvetia/switzerland/de/apply?id=20103",
+      "firstSeenAt": "2026-12-22T23:30:05.842Z",
       "salaryMin": 115000,
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:30:05.842Z",
+      "validThrough": "2027-03-23T13:15:12.223Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:30:05.842Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -85,7 +85,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-private-banking-olten/baae08f3-884a-4f3f-8d20-b23c933fd676",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.901Z",
+      "crawledAt": "2026-12-23T13:15:12.359Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:30:05.901Z",
+      "validThrough": "2027-01-22T13:15:12.359Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/senior-berater-w-m-d-private-banking-solothurn/5b8cd2c4-0f38-4f4b-9ca1-d5138b8d53f1",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.898Z",
+      "crawledAt": "2026-12-23T13:15:12.348Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:30:05.898Z",
+      "validThrough": "2027-01-22T13:15:12.348Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/privatkundenberater-w-m-d-bank-region-solothurn/8b004cab-df59-4102-83a7-e23e3b3051b3",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.894Z",
+      "crawledAt": "2026-12-23T13:15:12.339Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:30:05.894Z",
+      "validThrough": "2027-01-22T13:15:12.339Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -221,7 +221,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/berater-w-m-d-unternehmenskunden-bank/b8a2d618-e0fc-4e7f-b6c7-24fb0b2bcd28",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.891Z",
+      "crawledAt": "2026-12-23T13:15:12.325Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -244,7 +244,7 @@
       "salaryMax": 95200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T23:30:05.891Z",
+      "validThrough": "2027-01-27T13:15:12.325Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -266,7 +266,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/kundenberater-kundenservice-beratung-bank-w-m-d/bc41dd02-7fc0-4f7c-a6a2-be1d122dd5e8",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.887Z",
+      "crawledAt": "2026-12-23T13:15:12.310Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:30:05.887Z",
+      "validThrough": "2027-01-22T13:15:12.310Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -311,7 +311,7 @@
       "url": "https://jobs.helvetia.com/offene-stellen/enterprise-it-architekt-w-m-d/effdf1c8-1746-4dc8-892c-3aa9abaaaf68",
       "source": "Baloise Dedicated Parser (Prospective medium 1005736)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:05.881Z",
+      "crawledAt": "2026-12-23T13:15:12.285Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       "salaryMax": 124500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:30:05.881Z",
+      "validThrough": "2027-03-15T13:15:12.285Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -345,5 +345,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

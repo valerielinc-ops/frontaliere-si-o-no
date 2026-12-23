@@ -1,0 +1,27 @@
+{
+  "companyKey": "elcotherm-sa",
+  "companyName": "Elcotherm SA",
+  "companyHost": "careers.aristongroup.com",
+  "verifiedEmployerDomain": "elco.ch",
+  "platform": "aristongroup.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://careers.aristongroup.com/go/Elco/5083401/?q=&q2=&alertId=&title=&location=CH&facility="
+  ],
+  "detailTemplate": "/job/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 13,
+  "sampleTitles": [
+    "SERVICE TECHNICIAN GAS",
+    "SERVICETECHNIKER GAS - REGION BIEL (M/W)",
+    "SERVICETECHNIKER ÖL/GAS-ATMO - REGION LUZERNER SEETAL (M/W)",
+    "SERVICETECHNIKER GAS - REGION THUN (M/W)",
+    "SERVICETECHNIKER GAS - REGION THUN (M/W)"
+  ],
+  "canton": "VS",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-23T13:09:04.350Z",
+  "candidateKey": "elco.ch"
+}

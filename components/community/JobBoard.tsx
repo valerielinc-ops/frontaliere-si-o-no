@@ -252,7 +252,8 @@ import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt }
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
 import type { BlogArticleId } from '@/services/router';
-import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { AGGREGATE_KEY, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { isKnownCityHub } from '@/build-plugins/cityJobsHub';
 import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { firstPageIndexFileName } from '@/build-plugins/shared/slimJobIndex';
@@ -296,7 +297,7 @@ import {
 } from '@/services/adExperiment';
 import type { InfeedAdVariant } from '@/services/adExperiment';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
+import { eagerAuth, getAuthEmail, promptOneTap, renderGoogleButton, signInWithLinkedIn, markAuthJobGateDismissed, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import {
  parseJobDescription,
@@ -335,7 +336,16 @@ import {
 } from '@/services/rewardedApplicationAccess';
 import { isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
 import { preloadRewardedWebAd } from '@/services/rewardedWebAd';
-import { takeOfferwallResume } from '@/services/offerwallRecovery';
+import { readOfferwallPageState, shouldOpenJobWithPageLoad, takeOfferwallResume } from '@/services/offerwallRecovery';
+import {
+ jobListReturnForDocument,
+ jobPageExists,
+ leaveForJobPage,
+ markJobListReturnApplied,
+ restoreScrollPosition,
+ type JobListReturn,
+ type JobListView,
+} from '@/services/jobPageNavigation';
 import {
  clearAssistedCheckoutAuthResume,
  consumeAssistedCheckoutAuthResume,
@@ -2350,9 +2360,10 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
 }
 
 /**
- * "Similar jobs" cluster for one ad: same trade first, then place, then
- * employer. A job sharing none of the three, or already past its
- * `validThrough`, is left out: a shorter list beats an arbitrary one.
+ * "Similar jobs" cluster for one ad: the ad's own canton before any other;
+ * inside it same trade first, then place, then employer. A job sharing none of
+ * the three, or already past its `validThrough`, is left out: a shorter list
+ * beats an arbitrary one. An unknown canton is no shared canton.
  *
  * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
  * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
@@ -2363,15 +2374,18 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
  */
 export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
  const sourceKey = buildListingDedupKey(source);
+ const sourceCanton = resolveJobLinkCanton(source);
  const now = Date.now();
  const withScore = pool
  .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
   && !(Date.parse(j.validThrough || '') < now))
  .map((j) => {
- // Weights keep the order lexicographic: trade > place > employer.
- const score = similarTradeRank(source, j) * 4
+ // Weights keep the order lexicographic: canton > trade > place > employer.
+ const match = similarTradeRank(source, j) * 4
   + (isSamePlace(source, j) ? 2 : 0)
   + (isSameEmployer(source, j) ? 1 : 0);
+ const sameCanton = match > 0 && sourceCanton !== AGGREGATE_KEY && resolveJobLinkCanton(j) === sourceCanton;
+ const score = sameCanton ? match + 16 : match;
  const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
  return { job: j, score, freshness };
  })
@@ -3779,12 +3793,24 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const savedListState = useRef<{ page: number; scrollY: number; query: string } | null>(null);
  const skipPageReset = useRef(false);
  const prevSlugRef = useRef(initialJobSlug);
+ // A job opened with a real page load leaves the list's state behind: read what
+ // this document got back (services/jobPageNavigation.ts).
+ const [listReturnAtMount] = useState(() => jobListReturnForDocument());
+ const pendingListReturnRef = useRef<JobListReturn | null>(listReturnAtMount?.kind === 'list' ? listReturnAtMount.state : null);
+ const detailListReturnRef = useRef<JobListReturn | null>(listReturnAtMount?.kind === 'job' ? listReturnAtMount.state : null);
+ const listViewRef = useRef<JobListView | null>(detailListReturnRef.current);
+ const detailOpenAttemptRef = useRef(0);
 
  // Restore page + scroll when returning from job detail to list
  useEffect(() => {
  const shouldRestore = shouldRestoreJobBoardListState(prevSlugRef.current, initialJobSlug, jobs);
  prevSlugRef.current = initialJobSlug;
- if (shouldRestore && savedListState.current) {
+ if (shouldRestore && detailListReturnRef.current) {
+ // Back to a list this document never showed: the effect below puts it back.
+ pendingListReturnRef.current = detailListReturnRef.current;
+ detailListReturnRef.current = null;
+ savedListState.current = null;
+ } else if (shouldRestore && savedListState.current) {
  const { page: savedPage, scrollY, query } = savedListState.current;
  skipPageReset.current = true;
  setPage(savedPage);
@@ -4799,16 +4825,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Preload only where "Candidati" is actually reachable: anonymous visitors
  // see the login gate instead of the CTA, so a request for them could never
  // be shown and would only inflate the unit's unfilled requests.
- const shouldPreloadRewardedApplicationAd = Boolean(
-  isJobDetailView
-  && !conciergeAction.active
+ // "Candidati" on this job would open the rewarded offer (see handleApply).
+ const offersRewardedApplication = (job: JobListing) => !conciergeAction.active
   && authResolved
   && hasAccess
   && assistedApplicationVariant === 'rewarded_ad'
   && !killSwitches.rewardedApplicationAd
-  && selectedJob
-  && isExternalApplicationJob(selectedJob)
-  && getRewardedApplicationAccessExpiresAt() === null,
+  && isExternalApplicationJob(job)
+  && getRewardedApplicationAccessExpiresAt() === null;
+ const shouldPreloadRewardedApplicationAd = Boolean(
+  isJobDetailView && selectedJob && offersRewardedApplication(selectedJob),
  );
  // The Candidati click is the visitor's opt-in to the rewarded video, which
  // then opens without a second click. Google's rewarded-web policy requires
@@ -6980,6 +7006,36 @@ const JobBoard: React.FC<JobBoardProps> = ({
  syncQueryParamsToUrl({ page: null });
  }, [deferredSearchQuery, firstPageCardCount, selectedCategory, selectedContract, selectedCompany, selectedDateRange, showNewOnly, showSinceLastVisitOnly, showSavedOnly]);
 
+ // Put back a list that a page load took away: first its filters and query,
+ // then, once they hold, its page and scroll position. Declared after the effect
+ // above, so the page set here is not reset to 1.
+ useEffect(() => {
+  const saved = pendingListReturnRef.current;
+  if (!saved || !authResolved || isJobDetailView || jobsLoading) return;
+  if (selectedCategory !== saved.category || selectedContract !== saved.contract || selectedCompany !== saved.company
+   || selectedDateRange !== saved.dateRange || selectedLocation !== saved.location || selectedSector !== saved.sector
+   || showNewOnly !== saved.newOnly || showSinceLastVisitOnly !== saved.sinceLastVisitOnly || showSavedOnly !== saved.savedOnly
+   || deferredSearchQuery.trim() !== saved.query) {
+   setSelectedCategory(saved.category as JobCategory | 'all');
+   setSelectedContract(saved.contract as ContractType | 'all');
+   setSelectedCompany(saved.company);
+   setSelectedDateRange(saved.dateRange as DateRange);
+   setSelectedLocation(saved.location);
+   setSelectedSector(saved.sector);
+   setShowNewOnly(saved.newOnly);
+   setShowSinceLastVisitOnly(saved.sinceLastVisitOnly);
+   setShowSavedOnly(saved.savedOnly);
+   applySearchQuery(saved.query);
+   return;
+  }
+  pendingListReturnRef.current = null;
+  markJobListReturnApplied(saved);
+  setPage(saved.page);
+  setMobileJobLimit(saved.mobileJobLimit);
+  syncQueryParamsToUrl({ page: saved.page > 1 ? String(saved.page) : null });
+  restoreScrollPosition(saved.scrollY);
+ }, [authResolved, isJobDetailView, jobsLoading, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
  if (!deferredSearchQuery.trim()) {
@@ -7862,24 +7918,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  setAuthError(null);
  setAuthGateOpen(false);
  releaseSlot('job-auth-gate');
- Analytics.trackJobAuthGate('success', {
-  surface: 'inline',
-  method: 'google',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
- Analytics.trackJobAuthFunnel('auth_success', {
-  method: 'google',
-  emailDomain,
-  ...jobContext,
-  surface: 'inline',
-  authState: 'registered',
-  variant: gateVariant,
-  experimentId: gateExperimentId,
-  jobSlug: jobContext.jobSlug,
- });
+ // auth_success is not emitted here: services/authService counts the Google
+ // sign-in, which this effect misses when App remounts the board on the uid.
  Analytics.trackSelectContent('job_board_open_detail', `${unlockedJob.company}_${unlockedJob.title}`);
 
  const nextSlug = deriveLocalizedJobSlug(unlockedJob, locale);
@@ -7905,17 +7945,66 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onJobRouteChange?.(redirectSlug, getJobMetaForSlug(redirectSlug)?.canton);
  }, [authResolved, hasAccess, initialJobSlug, onJobRouteChange]);
 
+ // How a job opens, and what is kept of the list. Assigned on every render and
+ // read through the ref, so openDetail stays stable for the memoised cards.
+ const openJobRef = useRef<(job: JobListing, preserveJourney: boolean, showInPlace: () => void) => void>(() => {});
+ openJobRef.current = (job, preserveJourney, showInPlace) => {
+  const attempt = ++detailOpenAttemptRef.current;
+  const href = buildJobPath(job);
+  // A job without a slug resolves to the page already on screen.
+  const loadsPage = href !== window.location.pathname && shouldOpenJobWithPageLoad({
+   ...readOfferwallPageState(),
+   directOpen: !preserveJourney,
+   offersOfferwall: offersRewardedApplication(job),
+   bot: shouldBypassAssistedApplicationExperiment,
+  });
+  if (!preserveJourney) Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'list_select', loadsPage ? { transport_type: 'beacon' } : undefined);
+  const position = { page, scrollY: window.scrollY, query: searchQuery.trim() };
+  if (!isJobDetailView) {
+   // The visitor moved on from a list still waiting to be put back.
+   pendingListReturnRef.current = null;
+   listViewRef.current = {
+    ...position,
+    listUrl: `${window.location.pathname}${window.location.search}`,
+    mobileJobLimit,
+    category: selectedCategory,
+    contract: selectedContract,
+    company: selectedCompany,
+    dateRange: selectedDateRange,
+    location: selectedLocation,
+    sector: selectedSector,
+    newOnly: showNewOnly,
+    sinceLastVisitOnly: showSinceLastVisitOnly,
+    savedOnly: showSavedOnly,
+   };
+  }
+  // A job page reached with a load still owes the list its own state: a
+  // related job opened from it must not replace that with the job page's.
+  if (!(isJobDetailView && detailListReturnRef.current)) savedListState.current = position;
+  if (!loadsPage) {
+   showInPlace();
+   return;
+  }
+  const from = window.location.pathname;
+  void jobPageExists(href).then((exists) => {
+   // A later click or navigation wins over this one.
+   if (attempt !== detailOpenAttemptRef.current || window.location.pathname !== from) return;
+   if (exists) leaveForJobPage(href, listViewRef.current);
+   else showInPlace();
+  });
+ };
+
  // Reading the public description never scrolls to or activates the auth gate.
  const openDetail = useCallback((job: JobListing, preserveJourney = false) => {
   if (!authResolved || isSpontaneousJob(job)) return;
- if (!preserveJourney) Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'list_select');
  // Public description first; sign-in is required only to continue to application.
- savedListState.current = { page, scrollY: window.scrollY, query: searchQuery.trim() };
+ openJobRef.current(job, preserveJourney, () => {
  // Defer the heavier detail render while the parent keeps URL/history synchronous.
  startTransition(() => {
   onJobRouteChange?.(deriveLocalizedJobSlug(job, locale), resolveJobCanton(job));
  });
  window.scrollTo({ top: 0, behavior: 'instant' });
+ });
  Analytics.trackSelectContent('job_board_open_detail', `${job.company}_${job.title}`);
  if (enablePersonalization && behaviorData) {
  const { score, topSignal } = computePersonalScore(job, behaviorData, userProfile ?? null, jobMatchProfile);
@@ -7923,7 +8012,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  Analytics.trackJobMatchClick(topSignal, score);
  }
  }
- }, [authResolved, page, searchQuery, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
+ }, [authResolved, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
 
  const renderJobCard = (job: JobListing) => (
  <JobCard
@@ -8012,6 +8101,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    experimentId: gateExperimentId,
    jobSlug: jobContext.jobSlug,
   });
+  markAuthJobGateDismissed();
   authUnlockCandidateRef.current = null;
   setAuthGateOpen(false);
   releaseSlot('job-auth-gate');
@@ -11306,7 +11396,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
- onNavigateToCompany={(slug, canton) => { onJobRouteChange?.(slug, canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  activeJobs={sortedJobs}
  onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />

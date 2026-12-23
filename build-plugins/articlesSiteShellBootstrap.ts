@@ -23,7 +23,7 @@
 import {
   BASE_URL,
   GTAG_SNIPPET,
-  PARTNERIZE_TAG_SNIPPET,
+  THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   ADSENSE_SNIPPET,
   META_PIXEL_BASE_CODE,
   OFFERWALL_FC_SNIPPET,
@@ -105,7 +105,8 @@ const contract: SiteShellContract = {
   gtagSnippet: GTAG_SNIPPET.replace('&amp;l=dataLayer', ''),
   adsenseSnippet: ADSENSE_SNIPPET,
   metaPixelSnippet: META_PIXEL_BASE_CODE,
-  partnerizeTagSnippet: PARTNERIZE_TAG_SNIPPET,
+  // The field keeps its old name: the corpus ships its own copy of the contract.
+  partnerizeTagSnippet: THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   offerwallFcSnippet: OFFERWALL_FC_SNIPPET,
   faviconLinks: FAVICON_LINKS,
   seoStaticCssFilename: SEO_STATIC_CSS_FILENAME,

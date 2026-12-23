@@ -81,7 +81,7 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.daily.q5': 'Comment fonctionne le stationnement aux frontières ?',
  'faq.questions.daily.a5': 'Divers P+R (Park & Ride) aux frontières : Chiasso (gratuit), Stabio, Mendrisio. Parkings en ville : CHF 15-25/jour.',
  'faq.questions.daily.q6': 'Comment fonctionne l\'abonnement Arcobaleno pour les frontaliers ?',
- 'faq.questions.daily.a6': 'L\'abonnement Arcobaleno est le titre de transport intégré pour le Tessin. Il couvre bus, trains régionaux et funiculaires. Zones 1 à 8. Un frontalier Como-Lugano utilise typiquement les zones 3-4. Coût annuel : CHF 1 500-2 500 selon les zones. Déductible de l\'impôt à la source.',
+ 'faq.questions.daily.a6': 'L\'abonnement Arcobaleno est valable sur tous les transports de la communauté tarifaire Arcobaleno au Tessin. Si vous venez d\'Italie, la version transfrontalière couvre aussi les trains régionaux Trenord. Entre Côme et Lugano, via Chiasso, elle coûte CHF 177 par mois ou CHF 1 677 par an ; de Côme à Chiasso ou Mendrisio, CHF 765 par an (adultes, 2e classe, tarifs valables dès le 13.12.2026). Au Tessin, l\'abonnement ne fait pas partie des dépenses qui réduisent l\'impôt à la source.',
  'faq.questions.daily.q7': 'Puis-je immatriculer ma voiture en Suisse avec un Permis G ?',
  'faq.questions.daily.a7': 'Non, avec un Permis G, vous devez utiliser une voiture avec des plaques italiennes. Pour les véhicules d\'entreprise avec plaques suisses, des documents spécifiques sont nécessaires (formulaire 15.20). L\'utilisation privée d\'une voiture d\'entreprise suisse en Italie nécessite une autorisation de l\'Agence des douanes.',
  'faq.questions.daily.q8': 'Combien coûte le carburant en Suisse par rapport à l\'Italie ?',

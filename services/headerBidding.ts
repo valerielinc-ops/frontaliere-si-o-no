@@ -123,12 +123,9 @@ function handleScriptLoadError(): void {
 function ensurePrebidScript(): void {
   // ── ADVERTISING CONSENT GATE (#5842) ────────────────────────────────
   // Prebid is an advertising script: it broadcasts bid requests to third-party
-  // bidders and forwards the TCF consent string to them. Today it is reachable
-  // only from inside a `googletag.cmd` callback, which cannot drain while
-  // gpt.js is blocked — so it is *transitively* gated already. That is exactly
-  // the kind of guarantee this workspace has been burned by: a contract with no
-  // import form, holding only as long as an unrelated call site keeps its
-  // shape. Gated explicitly, before the sticky `scriptRequested` latch.
+  // bidders and forwards the TCF consent string to them. gpt.js also loads for
+  // a visitor who refused (Limited Ads), so nothing upstream protects this:
+  // gated explicitly, before the sticky `scriptRequested` latch.
   if (!isAdsConsentGranted()) return;
   if (scriptRequested || typeof document === 'undefined') return;
   scriptRequested = true;

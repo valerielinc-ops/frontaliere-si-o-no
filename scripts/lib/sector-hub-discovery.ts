@@ -8,10 +8,8 @@ import {
   type SectorHubKey,
 } from '../../build-plugins/jobSectorLanding';
 import { normalizeJobCategoryKey } from '../../build-plugins/shared/autoSectorHubPaths';
-import {
-  CATEGORY_LISTING_PAGE_SIZE,
-  compareCategoryListingJobs,
-} from '../../build-plugins/shared/categoryListingInventory';
+import { CATEGORY_LISTING_PAGE_SIZE } from '../../build-plugins/shared/categoryListingInventory';
+import { sortNewestJobs } from '../../build-plugins/shared/newestJobOrder';
 import { resolveJobCanton, SECTION_LEGACY_TI } from '../../build-plugins/shared/cantonSection';
 import { resolveJobsSeoSample, selectJobsSeoSample } from '../../build-plugins/shared/jobsSeoSample';
 import { isListingInventoryJob, normalizeListingIdentity } from '../../services/jobBoardInventory';
@@ -483,9 +481,11 @@ export function buildSectorHubDiscoveryReport({
       categoryListingEntries.map(({ job }) => job as unknown as Record<string, unknown>),
       jobsSeoSample,
     ));
-  const sortedCategoryListingEntries = categoryListingEntries
-    .filter(({ job }) => sampledCategoryJobs === null || sampledCategoryJobs.has(job as unknown as Record<string, unknown>))
-    .sort((a, b) => compareCategoryListingJobs(a.job, b.job));
+  const sortedCategoryListingEntries = sortNewestJobs(
+    categoryListingEntries
+      .filter(({ job }) => sampledCategoryJobs === null || sampledCategoryJobs.has(job as unknown as Record<string, unknown>)),
+    ({ job }) => job,
+  );
   for (const { job, id } of sortedCategoryListingEntries) {
     const categorySlug = normalizeJobCategoryKey(job.category);
     if (!categorySlug) continue;

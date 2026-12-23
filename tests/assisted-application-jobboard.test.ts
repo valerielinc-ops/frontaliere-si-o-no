@@ -74,10 +74,14 @@ describe('assisted application JobBoard handoff', () => {
   });
 
   it('preloads the rewarded request only where the Candidati CTA is reachable past the login gate', () => {
-    const start = jobBoardSource.indexOf('const shouldPreloadRewardedApplicationAd = Boolean(');
-    const end = jobBoardSource.indexOf(');', start);
+    // The preload and the click-time page-load rule share this helper.
+    const start = jobBoardSource.indexOf('const offersRewardedApplication =');
+    const preload = jobBoardSource.indexOf('const shouldPreloadRewardedApplicationAd = Boolean(', start);
+    const end = jobBoardSource.indexOf(');', preload);
     const condition = jobBoardSource.slice(start, end);
 
+    expect(start).toBeGreaterThan(-1);
+    expect(condition).toContain('offersRewardedApplication(selectedJob)');
     expect(condition).toContain('isJobDetailView');
     expect(condition).toContain('authResolved');
     expect(condition).toContain('hasAccess');

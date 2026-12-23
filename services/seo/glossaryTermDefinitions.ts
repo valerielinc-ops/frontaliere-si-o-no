@@ -155,7 +155,7 @@ export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
   naspi:
     'NASpI (Nuova Assicurazione Sociale per l\'Impiego): indennità di disoccupazione italiana, fino a 24 mesi, richiedibile dal frontaliere licenziato tramite il formulario PD U1 che totalizza i contributi versati alla cassa AC svizzera.',
   'assegni-familiari':
-    'Assegni familiari: prestazione erogata dal datore di lavoro svizzero indipendentemente dalla residenza dei figli; in Ticino ammontano a CHF 200/mese per figlio fino a 16 anni e CHF 250/mese per figli in formazione fino a 25 anni.',
+    'Assegni familiari: prestazione erogata dal datore di lavoro svizzero indipendentemente dalla residenza dei figli; in Ticino ammontano a CHF 215 al mese per figlio fino a 16 anni e CHF 268 al mese per figli in formazione fino a 25 anni.',
   tredicesima:
     'Tredicesima: mensilità aggiuntiva pari a un dodicesimo dello stipendio annuo lordo, obbligatoria in Svizzera nei settori coperti da CCL (industria, edilizia, commercio, ospitalità in Ticino) e sempre dovuta in Italia.',
 };

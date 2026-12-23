@@ -12,7 +12,7 @@ import {
 import { buildProfessionCityPath } from '../build-plugins/professionCityData';
 import { PROFESSION_LOCALES } from '../build-plugins/professionLandingsData';
 import type { FeaturedJob, ProfessionJobsSnapshot } from '../build-plugins/professionJobsAggregate';
-import { renderProfessionCityInsights } from '../build-plugins/professionCityInsights';
+import { renderProfessionCityOffers } from '../build-plugins/professionCityInsights';
 import {
   _resetForTests as resetTrafficEvidence,
   GSC_DEMAND_MIN_IMPRESSED_PATHS,
@@ -56,6 +56,8 @@ const temporaryRoot = (): string => {
   roots.push(root);
   fs.mkdirSync(path.join(root, 'data'), { recursive: true });
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+  // A readable publication ledger that knows none of this family's URLs.
+  fs.writeFileSync(path.join(root, 'data', 'url-first-seen.json'), JSON.stringify({ '/unrelated': '2026-01-01' }));
   return root;
 };
 
@@ -148,8 +150,8 @@ describe('profession-city 90-day GSC demand protection', () => {
     expect(page.html).toContain('Infermiere specializzato in assistenza 0');
     expect(page.html).toContain('Infermiere specializzato in assistenza 1');
     expect(page.html).not.toMatch(/(?:almeno|at least|mindestens|au moins)\s+3\s+(?:annunci|offerte|jobs|Stellen|offres)/i);
-    const insights = renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', snapshot: snapshot(2), minJobs: 3 });
-    expect(insights).toContain('Le offerte per Infermiere a Lugano');
+    const insights = renderProfessionCityOffers('it', snapshot(2).jobs!, 'TI');
+    expect(insights).toContain('Infermiere specializzato in assistenza 0');
     expect(insights).not.toMatch(/(?:almeno|at least|mindestens|au moins)\s+3\s+(?:annunci|offerte|jobs|Stellen|offres)/i);
 
     // The plugin's reported counter is the same pair count exposed in the result.
