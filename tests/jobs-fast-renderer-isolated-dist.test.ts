@@ -103,7 +103,88 @@ afterEach(() => {
   }
 });
 
+/** Every file of a fast-lane render of `job`, plus its receipt. */
+async function renderFastFiles(job: Record<string, unknown> & { id: string }): Promise<Record<string, string>> {
+  const { root, distDir } = makeRoot(job);
+  const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
+  process.env.JOBS_FAST_DIST_DIR = distDir;
+  process.env.JOBS_FAST_RESULT_FILE = receiptFile;
+  const { jobRenderer, inventory, canton } = await loadBuildModules();
+  const visible = buildFastLaneHubVisibleJobIdsByLocale(
+    [inventory.normalizeListingIdentity(job)], [job.id], '',
+    { buildCanonicalJobDetailPath, resolveJobCanton: canton.resolveJobCanton },
+  );
+  const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
+    activeJobIds: [job.id],
+    fastLaneRetryHubs: [],
+    fastLaneVisibleJobIdsByLocale: visible,
+    fastLaneDistDir: distDir,
+    fastLane: true,
+    fastLaneResultFile: receiptFile,
+  });
+  await (renderer.closeBundle as () => Promise<void>).call(renderer);
+  const files: Record<string, string> = { receipt: fs.readFileSync(receiptFile, 'utf8') };
+  for (const file of fs.readdirSync(distDir, { recursive: true }) as string[]) {
+    const absolute = path.join(distDir, file);
+    if (fs.statSync(absolute).isFile()) files[file] = fs.readFileSync(absolute, 'utf8');
+  }
+  return files;
+}
+
 describe('fast publisher isolated renderer dist', () => {
+  // The publish state ignores these fields (jobs-fast-publish-state.mjs): if one of
+  // them ever reached a fast-lane file, its change would never be published.
+  it('renders the same files with and without slug history', async () => {
+    previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
+    for (const name of controlledEnvNames) delete process.env[name];
+    process.env.JOBS_SEO_FALLBACK_WORKERS = '0';
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() });
+    try {
+      const text = 'La posizione richiede esperienza professionale, precisione e capacità organizzative. Il team offre formazione continua, un contratto stabile e condizioni trasparenti. La persona selezionata collaborerà con il gruppo di lavoro e gestirà le attività quotidiane nel rispetto delle procedure aziendali. Lavorerà con i reparti interni, seguirà le procedure di qualità e comunicherà con colleghi e responsabili.';
+      const base = {
+        id: 'fast-history-parity',
+        slug: 'storico-attuale-it',
+        slugByLocale: { it: 'storico-attuale-it', en: 'storico-attuale-en', de: 'storico-attuale-de', fr: 'storico-attuale-fr' },
+        title: 'Specialista amministrativo',
+        titleByLocale: { it: 'Specialista amministrativo', en: 'Administrative specialist', de: 'Verwaltungsspezialist', fr: 'Spécialiste administratif' },
+        company: 'Esempio Storico AG',
+        companyKey: 'esempio-storico',
+        canton: 'ZH',
+        category: 'admin',
+        location: 'Zürich',
+        addressLocality: 'Zürich',
+        postalCode: '8001',
+        streetAddress: 'Bahnhofstrasse 1',
+        description: text,
+        descriptionByLocale: { it: text, en: `EN ${text}`, de: `DE ${text}`, fr: `FR ${text}` },
+        employmentType: 'FULL_TIME',
+        contract: 'full-time',
+        url: 'https://example.test/careers/fast-history-parity/',
+        postingDateSource: 'reported',
+        datePosted: daysAgo(2),
+        postedDate: daysAgo(2),
+        firstSeenAt: daysAgo(3),
+        crawledAt: daysAgo(1),
+      };
+      const without = await renderFastFiles(base);
+      const withHistory = await renderFastFiles({
+        ...base,
+        previousSlugs: ['storico-vecchio-it'],
+        previousSlugsByLocale: { it: ['storico-vecchio-it'], en: ['storico-vecchio-en'], de: ['storico-vecchio-de'] },
+        previousSlugCantonByLocale: { en: { 'storico-vecchio-en': 'TI' } },
+      });
+      expect(JSON.parse(without.receipt).pages).toHaveLength(4);
+      expect(Object.keys(without).length).toBeGreaterThan(4);
+      expect(withHistory).toEqual(without);
+      expect(JSON.stringify(withHistory)).not.toContain('storico-vecchio');
+      // The comparison does see a field that is rendered.
+      const renamed = await renderFastFiles({ ...base, slugByLocale: { ...base.slugByLocale, en: 'storico-nuovo-en' } });
+      expect(renamed).not.toEqual(without);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it.each([false, true])('validates a publisher batch without a full slug map (pending German translation: %s)', async (pendingGerman) => {
     previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
     for (const name of controlledEnvNames) delete process.env[name];

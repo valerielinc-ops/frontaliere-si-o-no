@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  backfillPublishedDeadlines,
+  backfillPublishedContent,
   discoverFastPublishJobs,
   fastPublishContentFingerprint,
   fastPublishJobFingerprint,
@@ -524,22 +525,89 @@ describe("jobs-fast durable state", () => {
       expect(publishedEntries(db)[0].validThrough).toBe(at(53));
     });
 
-    it("takes a queued legacy offer out only when an old deadline proves the published fingerprint", async () => {
+    /** Slug history as the crawl after #22746 rewrote it; the current slugs do not move. */
+    const history = {
+      previousSlugs: ["offerta-prima"],
+      previousSlugsByLocale: { en: ["offerta-prima"], de: ["offerta-prima"] },
+      previousSlugCantonByLocale: { en: { "offerta-prima": "TI" } },
+    };
+    const slugs = { it: "offerta", en: "offer", de: "stelle", fr: "offre" };
+
+    it("does not queue a published offer when only its slug history changes", async () => {
       const db = new FakeFirestore();
-      const offer = job("offerta", 1, { validThrough: at(30) });
+      const offer = job("offerta", 1, { validThrough: at(30), slugByLocale: slugs });
       await publish(db, offer);
-      toLegacy(db);
-      const moved = { ...offer, validThrough: at(31) };
-      const edited = { ...moved, title: "Altro titolo" };
-      expect(await run(db, [moved])).toHaveLength(1);
-      const backfill = (current, write) =>
-        backfillPublishedDeadlines([current], () => [at(29), at(30)], { db, write });
-      expect(await backfill(edited, true)).toEqual({ legacy: 1, proven: 0 });
-      expect(await backfill(moved, false)).toEqual({ legacy: 1, proven: 1 });
-      expect(await run(db, [moved])).toHaveLength(1);
-      expect(await backfill(moved, true)).toEqual({ legacy: 1, proven: 1 });
-      expect(await run(db, [moved])).toEqual([]);
+      for (const write of [false, true])
+        expect(await run(db, [{ ...offer, ...history, validThrough: at(31) }], { write })).toEqual([]);
+      const renamed = { ...offer, ...history, slugByLocale: { ...slugs, en: "new-offer" } };
+      expect(await run(db, [renamed])).toHaveLength(1);
+    });
+
+    it("keeps the hold of a defective offer when only its slug history changes", () => {
+      const offer = job("offerta", 1, { slugByLocale: slugs });
+      expect(offerHoldFingerprint({ ...offer, ...history })).toBe(offerHoldFingerprint(offer));
+      expect(offerHoldFingerprint({ ...offer, slugByLocale: { ...slugs, en: "new-offer" } }))
+        .not.toBe(offerHoldFingerprint(offer));
+    });
+
+    /** `contentHash` as #23055 wrote it: it still covered the slug history. */
+    function toFirstContentHash(db, offer) {
+      const { validThrough, ...content } = offer;
+      const sorted = (value) =>
+        Array.isArray(value) ? value.map(sorted)
+          : value && typeof value === "object"
+            ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sorted(value[key])]))
+            : value;
+      const contentHash = createHash("sha256").update(JSON.stringify(sorted(content))).digest("hex");
+      for (const entry of publishedEntries(db)) entry.contentHash = contentHash;
+      return contentHash;
+    }
+
+    it("accepts the first contentHash definition and rewrites it without queueing", async () => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, { validThrough: at(30), slugByLocale: slugs, ...history });
+      await publish(db, offer);
+      expect(toFirstContentHash(db, offer)).not.toBe(fastPublishContentFingerprint(offer));
+      expect(await run(db, [{ ...offer, validThrough: at(31) }])).toEqual([]);
+      // The published deadline stays the published one.
+      expect(publishedEntries(db)).toEqual([
+        expect.objectContaining({
+          contentHash: fastPublishContentFingerprint(offer),
+          validThrough: at(30),
+        }),
+      ]);
+      expect(await run(db, [{ ...offer, previousSlugs: [], validThrough: at(31) }])).toEqual([]);
+    });
+
+    it.each([
+      ["without contentHash", (db) => toLegacy(db)],
+      ["with the first contentHash", (db, offer) => toFirstContentHash(db, offer)],
+    ])("proves a queued entry %s with a past version of the whole offer", async (_name, downgrade) => {
+      const db = new FakeFirestore();
+      const offer = job("offerta", 1, {
+        validThrough: at(30),
+        slugByLocale: slugs,
+        previousSlugs: ["offerta-ancora-prima"],
+      });
+      await publish(db, offer);
+      downgrade(db, offer);
+      const current = { ...offer, ...history, validThrough: at(31) };
+      const edited = { ...current, title: "Altro titolo" };
+      expect(await run(db, [current])).toHaveLength(1);
+      const other = { ...offer, title: "Mai pubblicato" };
+
+      expect(await backfillPublishedContent([other], { db, write: true }))
+        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
+      expect(await backfillPublishedContent([other, offer], { db }))
+        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
+      expect(await run(db, [current])).toHaveLength(1);
+      expect(await backfillPublishedContent([other, offer], { db, write: true }))
+        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
+      expect(publishedEntries(db)[0].validThrough).toBe(at(30));
       expect(await run(db, [edited])).toHaveLength(1);
+      expect(await run(db, [current])).toEqual([]);
+      expect(await backfillPublishedContent([offer], { db, write: true }))
+        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
     });
   });
 
