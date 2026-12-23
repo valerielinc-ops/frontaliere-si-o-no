@@ -1,7 +1,7 @@
 {
   "crawlerKey": "localsearch",
-  "assembledAt": "2026-12-22T21:59:53.449Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T09:03:33.342Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "localsearch-6d1ddda45eca",
@@ -34,7 +34,7 @@
       "url": "https://emp.jobylon.com/jobs/360117-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:44.256Z",
+      "crawledAt": "2026-12-23T09:01:51.966Z",
       "addressLocality": "Graubünden, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -77,8 +77,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-aussendienst-localsearch-ch",
-          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz",
           "verkaufsberater-in-aussendienst-localsearch-aargau-schweiz",
           "verkaufsberater-aussendienst-localsearch-ch",
           "verkaufsberater-aussendienst-localsearch-ch-2",
@@ -96,7 +94,9 @@
           "consultant-en-ventes-service-sur-le-terrain-localsearch-aargau-schweiz",
           "consultant-en-ventes-en-service-exterieur-localsearch-zurich",
           "conseiller-commercial-terrain-localsearch-zurich",
-          "consulente-di-vendita-servizio-esterno-localsearch-graubunden-schweiz"
+          "consulente-di-vendita-servizio-esterno-localsearch-graubunden-schweiz",
+          "verkaufsberater-in-aussendienst-localsearch-ch",
+          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz"
         ],
         "en": [
           "verkaufsberater-in-aussendienst-localsearch-graubunden-schweiz",
@@ -128,7 +128,7 @@
       "addressRegion": "GR",
       "streetAddress": "Graubünden, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:59:44.256Z",
+      "validThrough": "2027-01-22T09:01:51.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "url": "https://emp.jobylon.com/jobs/360110-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:43.523Z",
+      "crawledAt": "2026-12-23T09:01:51.322Z",
       "addressLocality": "Baselland, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -217,7 +217,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Baselland, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:59:43.523Z",
+      "validThrough": "2027-01-22T09:01:51.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -251,7 +251,7 @@
       "url": "https://emp.jobylon.com/jobs/393356-localsearch-outbound-sales-agent-60-100/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:42.884Z",
+      "crawledAt": "2026-12-23T09:01:50.723Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -334,7 +334,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:59:42.884Z",
+      "validThrough": "2027-02-07T09:01:50.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://emp.jobylon.com/jobs/396122-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:42.257Z",
+      "crawledAt": "2026-12-23T09:01:50.385Z",
       "addressLocality": "Urdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -421,7 +421,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:42.257Z",
+      "validThrough": "2027-02-08T09:01:50.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://emp.jobylon.com/jobs/396167-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:41.567Z",
+      "crawledAt": "2026-12-23T09:01:49.637Z",
       "addressLocality": "Unterentfelden",
       "addressCountry": "CH",
       "country": "CH",
@@ -510,7 +510,7 @@
       "addressRegion": "AG",
       "streetAddress": "Unterentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:41.567Z",
+      "validThrough": "2027-02-09T09:01:49.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -544,7 +544,7 @@
       "url": "https://emp.jobylon.com/jobs/396184-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:40.882Z",
+      "crawledAt": "2026-12-23T09:01:48.976Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -595,7 +595,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:40.882Z",
+      "validThrough": "2027-02-09T09:01:48.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://emp.jobylon.com/jobs/396188-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:40.221Z",
+      "crawledAt": "2026-12-23T09:01:48.294Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -680,7 +680,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:40.221Z",
+      "validThrough": "2027-02-09T09:01:48.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -714,7 +714,7 @@
       "url": "https://emp.jobylon.com/jobs/396191-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:39.532Z",
+      "crawledAt": "2026-12-23T09:01:47.612Z",
       "addressLocality": "Muttenz",
       "addressCountry": "CH",
       "country": "CH",
@@ -765,7 +765,7 @@
       "addressRegion": "BL",
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:39.532Z",
+      "validThrough": "2027-02-09T09:01:47.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -799,7 +799,7 @@
       "url": "https://emp.jobylon.com/jobs/396200-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:38.914Z",
+      "crawledAt": "2026-12-23T09:01:46.993Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -850,7 +850,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:38.914Z",
+      "validThrough": "2027-02-09T09:01:46.993Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -884,7 +884,7 @@
       "url": "https://emp.jobylon.com/jobs/396208-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:38.273Z",
+      "crawledAt": "2026-12-23T09:01:46.343Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -935,7 +935,7 @@
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:38.273Z",
+      "validThrough": "2027-02-09T09:01:46.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -969,7 +969,7 @@
       "url": "https://emp.jobylon.com/jobs/396214-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:37.526Z",
+      "crawledAt": "2026-12-23T09:01:45.638Z",
       "addressLocality": "Visp",
       "addressCountry": "CH",
       "country": "CH",
@@ -1020,7 +1020,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:37.526Z",
+      "validThrough": "2027-02-09T09:01:45.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1054,7 +1054,7 @@
       "url": "https://emp.jobylon.com/jobs/396219-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:36.802Z",
+      "crawledAt": "2026-12-23T09:01:44.932Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1121,7 +1121,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:36.802Z",
+      "validThrough": "2027-02-09T09:01:44.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1155,7 @@
       "url": "https://emp.jobylon.com/jobs/396222-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:36.159Z",
+      "crawledAt": "2026-12-23T09:01:44.254Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1204,7 +1204,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:36.159Z",
+      "validThrough": "2027-02-09T09:01:44.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://emp.jobylon.com/jobs/396224-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:34.830Z",
+      "crawledAt": "2026-12-23T09:01:43.641Z",
       "addressLocality": "Volketswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -1289,7 +1289,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:34.830Z",
+      "validThrough": "2027-02-09T09:01:43.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://emp.jobylon.com/jobs/396228-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:34.196Z",
+      "crawledAt": "2026-12-23T09:01:43.024Z",
       "addressLocality": "Landquart",
       "addressCountry": "CH",
       "country": "CH",
@@ -1374,7 +1374,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:34.196Z",
+      "validThrough": "2027-02-09T09:01:43.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1408,7 +1408,7 @@
       "url": "https://emp.jobylon.com/jobs/396231-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:33.508Z",
+      "crawledAt": "2026-12-23T09:01:42.318Z",
       "addressLocality": "Horgen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1459,7 +1459,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:33.508Z",
+      "validThrough": "2027-02-09T09:01:42.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1493,7 +1493,7 @@
       "url": "https://emp.jobylon.com/jobs/396234-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:32.843Z",
+      "crawledAt": "2026-12-23T09:01:41.660Z",
       "addressLocality": "Buchrain",
       "addressCountry": "CH",
       "country": "CH",
@@ -1544,7 +1544,7 @@
       "addressRegion": "LU",
       "streetAddress": "Buchrain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:32.843Z",
+      "validThrough": "2027-02-09T09:01:41.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1578,7 +1578,7 @@
       "url": "https://emp.jobylon.com/jobs/396236-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:32.207Z",
+      "crawledAt": "2026-12-23T09:01:40.938Z",
       "addressLocality": "Bremgarten",
       "addressCountry": "CH",
       "country": "CH",
@@ -1629,7 +1629,7 @@
       "addressRegion": "AG",
       "streetAddress": "Bremgarten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:32.207Z",
+      "validThrough": "2027-02-09T09:01:40.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1663,7 @@
       "url": "https://emp.jobylon.com/jobs/396250-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:31.412Z",
+      "crawledAt": "2026-12-23T09:01:40.190Z",
       "addressLocality": "Rapperswil-Jona",
       "addressCountry": "CH",
       "country": "CH",
@@ -1716,7 +1716,7 @@
       "addressRegion": "SG",
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:31.412Z",
+      "validThrough": "2027-02-09T09:01:40.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1750,7 +1750,7 @@
       "url": "https://emp.jobylon.com/jobs/396261-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:30.747Z",
+      "crawledAt": "2026-12-23T09:01:39.449Z",
       "addressLocality": "Regensdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -1803,7 +1803,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:30.747Z",
+      "validThrough": "2027-02-09T09:01:39.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1837,7 +1837,7 @@
       "url": "https://emp.jobylon.com/jobs/396272-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:29.321Z",
+      "crawledAt": "2026-12-23T09:01:39.056Z",
       "addressLocality": "Lyssach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1890,7 +1890,7 @@
       "addressRegion": "BE",
       "streetAddress": "Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:59:29.321Z",
+      "validThrough": "2027-02-09T09:01:39.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1924,7 +1924,7 @@
       "url": "https://emp.jobylon.com/jobs/403654-localsearch-communications-manager-100/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:28.628Z",
+      "crawledAt": "2026-12-23T09:01:38.353Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1997,17 +1997,17 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:59:28.628Z",
+      "validThrough": "2027-03-15T09:01:38.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "localsearch-90daaf23fb80",
-      "slug": "hr-service-partner-80-localsearch-ch",
+      "slug": "risorse-umane-service-partner-80-localsearch-zurich",
       "slugByLocale": {
+        "it": "risorse-umane-service-partner-80-localsearch-zurich",
+        "en": "hr-service-partner-80-localsearch-zurich",
         "de": "hr-service-partner-80-localsearch-ch",
-        "it": "hr-service-partner-80-localsearch-ch",
-        "en": "hr-service-partner-80-localsearch-ch",
-        "fr": "hr-service-partner-80-localsearch-ch"
+        "fr": "ressources-humaines-service-partner-80-localsearch-zurich"
       },
       "company": "localsearch",
       "companyKey": "localsearch",
@@ -2016,22 +2016,22 @@
       "titleByLocale": {
         "it": "Risorse Umane Service Partner (80 %)",
         "en": "HR Service Partner (80%)",
-        "fr": "Ressources Humaines Service Partner (80 %)",
-        "de": "HR Service Partner (80 %)"
+        "de": "HR Service Partner (80 %)",
+        "fr": "Ressources Humaines Service Partner (80 %)"
       },
       "description": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt.\n Bei dir laufen die Fäden der HR-Administration zusammen: Personaldaten stimmen, Mutationen sind sauber erfasst und auf Fragen gibt es schnell eine kompetente Antwort. Zusammen mit zwei weiteren HR Service Partner:innen bist du die zentrale Anlaufstelle für alle administrativen HR-Themen und Teil unseres 8-köpfigen HR-Teams in Zürich. Unsere HR-Organisation steckt mitten in einer Transformation, und du gestaltest sie aktiv mit: mit Eigenverantwortung, Blick fürs Ganze und Freude daran, Dinge besser zu machen.\n Das bewegst du:\n\n• Du verantwortest die HR-Administration über den ganzen Mitarbeitenden-Lebenszyklus – von Eintritten über Vertragsänderungen bis zu Austritten\n\n• Du pflegst die Personalstammdaten in Abacus und stellst sicher, dass sie korrekt und vollständig sind\n\n• Du bereitest monatlich die lohnrelevanten Daten vor und bist Ansprechperson für unseren externen Payroll-Partner\n\n• Du beantwortest administrative HR-Anfragen von Mitarbeitenden und Führungskräften und bist Key User für Abacus\n\n• Du erstellst Reportings, bereitest die Daten für die Weiterverwendung auf und analysierst diese selbständig\n\n• Du betreust die Sozialversicherungen: An- und Abmeldungen, Krankheits- und Unfallmeldungen sowie deren Abrechnungen\n\n• Du arbeitest in HR-Projekten mit und übernimmst eigene Teilprojekte, mit dem Ziel unser Team weiterzuentwickeln\n\nDas bringst du mit:\n\n• Eine abgeschlossene HR-Ausbildung (z. B. HR-Fachfrau/-mann mit eidg. Fachausweis oder HR-Assistent: in) und mehrjährige Erfahrung in der HR-Administration\n\n• Du denkst mit, siehst, wo es Verbesserungen braucht, und packst sie proaktiv an\n\n• Du arbeitest selbständig und übernimmst aktiv Verantwortung – auch für Themen ausserhalb deines Kernbereichs\n\n• Eine exakte und selbständige Arbeitsweise – bei dir stimmen Daten und Fristen\n\n• Du bist eine engagierte Ansprechperson und hast Lust, an neuen Aufgaben zu wachsen\n\n• Du magst ein dynamisches Umfeld und gehst flexibel mit Veränderungen um\n\n• Sehr gute Anwenderkenntnisse in Microsoft 365 (insbesondere Word und Excel) sowie aktive und zielgerichtete Nutzung von KI-Tools zur Steigerung der Effizienz und Produktivität\n\n• Gute Kenntnisse der Schweizer Sozialversicherungen und Erfahrung in der Lohnvorbereitung\n\n• Stilsicheres Deutsch und gute Englischkenntnisse; Französisch und Italienisch sind ein Plus\n Bereit, mit anzupacken?\n Du arbeitest exakt, behältst den Überblick und willst mehr als nur verwalten? Dann freuen wir uns, dich kennenzulernen.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Mike freut sich auf deine Online-Bewerbung!",
       "descriptionByLocale": {
-        "de": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt.\n Bei dir laufen die Fäden der HR-Administration zusammen: Personaldaten stimmen, Mutationen sind sauber erfasst und auf Fragen gibt es schnell eine kompetente Antwort. Zusammen mit zwei weiteren HR Service Partner:innen bist du die zentrale Anlaufstelle für alle administrativen HR-Themen und Teil unseres 8-köpfigen HR-Teams in Zürich. Unsere HR-Organisation steckt mitten in einer Transformation, und du gestaltest sie aktiv mit: mit Eigenverantwortung, Blick fürs Ganze und Freude daran, Dinge besser zu machen.\n Das bewegst du:\n\n• Du verantwortest die HR-Administration über den ganzen Mitarbeitenden-Lebenszyklus – von Eintritten über Vertragsänderungen bis zu Austritten\n\n• Du pflegst die Personalstammdaten in Abacus und stellst sicher, dass sie korrekt und vollständig sind\n\n• Du bereitest monatlich die lohnrelevanten Daten vor und bist Ansprechperson für unseren externen Payroll-Partner\n\n• Du beantwortest administrative HR-Anfragen von Mitarbeitenden und Führungskräften und bist Key User für Abacus\n\n• Du erstellst Reportings, bereitest die Daten für die Weiterverwendung auf und analysierst diese selbständig\n\n• Du betreust die Sozialversicherungen: An- und Abmeldungen, Krankheits- und Unfallmeldungen sowie deren Abrechnungen\n\n• Du arbeitest in HR-Projekten mit und übernimmst eigene Teilprojekte, mit dem Ziel unser Team weiterzuentwickeln\n\nDas bringst du mit:\n\n• Eine abgeschlossene HR-Ausbildung (z. B. HR-Fachfrau/-mann mit eidg. Fachausweis oder HR-Assistent: in) und mehrjährige Erfahrung in der HR-Administration\n\n• Du denkst mit, siehst, wo es Verbesserungen braucht, und packst sie proaktiv an\n\n• Du arbeitest selbständig und übernimmst aktiv Verantwortung – auch für Themen ausserhalb deines Kernbereichs\n\n• Eine exakte und selbständige Arbeitsweise – bei dir stimmen Daten und Fristen\n\n• Du bist eine engagierte Ansprechperson und hast Lust, an neuen Aufgaben zu wachsen\n\n• Du magst ein dynamisches Umfeld und gehst flexibel mit Veränderungen um\n\n• Sehr gute Anwenderkenntnisse in Microsoft 365 (insbesondere Word und Excel) sowie aktive und zielgerichtete Nutzung von KI-Tools zur Steigerung der Effizienz und Produktivität\n\n• Gute Kenntnisse der Schweizer Sozialversicherungen und Erfahrung in der Lohnvorbereitung\n\n• Stilsicheres Deutsch und gute Englischkenntnisse; Französisch und Italienisch sind ein Plus\n Bereit, mit anzupacken?\n Du arbeitest exakt, behältst den Überblick und willst mehr als nur verwalten? Dann freuen wir uns, dich kennenzulernen.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Mike freut sich auf deine Online-Bewerbung!",
-        "it": "localsearch è il principale partner commerciale e pubblicitario per le PMI svizzere. Facciamo i clienti di successo nel mondo digitale.\n Con voi, i fili dell'amministrazione HR si uniscono: i dati del personale sono corretti, le mutazioni vengono registrate in modo pulito e c'è una risposta competente alle domande rapidamente. Insieme ad altri due partner del Servizio HR: sei il punto centrale di contatto per tutti gli argomenti amministrativi delle risorse umane e parte del nostro team HR di 8 membri a Zurigo. La nostra organizzazione HR è in mezzo a una trasformazione, e la forma attivamente: con auto-responsabilità, un occhio per tutto e la gioia di migliorare le cose.\n Questo è ciò che ti muove:\n\n• Lei è responsabile per l'amministrazione HR durante tutto il ciclo di vita dei dipendenti – dall'ingresso ai cambiamenti di contratto e uscite.\n\n• Mantenere i dati del personale master in Abacus e assicurarsi che sia corretto e completo\n\n• Si preparano i dati rilevanti per lo stipendio mensile e sono la persona di contatto per il nostro partner payroll esterno\n\n• Risponde alle richieste amministrative delle risorse umane da dipendenti e dirigenti e sono un utente chiave per Abacus\n\n• Crea report, prepara i dati per un ulteriore utilizzo e analizzali in modo indipendente\n\n• Sei responsabile dell'assicurazione sociale: registrazione e deregistrazioni, rapporti di malattia e infortuni e loro fatturazione\n\n• Lavorate nei progetti HR e prendete i vostri sottoprogetti con l'obiettivo di sviluppare ulteriormente il nostro team\n\nQuesto è ciò che portate con voi:\n\n• Formazione completa delle risorse umane (ad es. professionisti delle risorse umane con certificato federale o assistente delle risorse umane: in) e diversi anni di esperienza nell'amministrazione delle risorse umane\n\n• Pensate insieme, vedere dove sono necessari miglioramenti e affrontarli proattivamente\n\n• Si lavora in modo indipendente e attivamente assumersi la responsabilità – anche per argomenti al di fuori della vostra area principale\n\n• Un metodo di lavoro preciso e indipendente – le date e le scadenze sono giuste per voi\n\n• Sei una persona di contatto impegnata e vuoi crescere su nuovi compiti\n\n• Ti piace un ambiente dinamico e flessibile con il cambiamento\n\n• Conoscenza utente molto buona in Microsoft 365 (specialmente Word e Excel) nonché l'uso attivo e mirato di strumenti AI per aumentare l'efficienza e la produttività\n\n• Buona conoscenza dell'assicurazione sociale svizzera e dell'esperienza nella preparazione dei salari\n\n• Stylistic tedesco e buone abilità inglesi; francese e italiano sono un plus\n Pronto ad essere coinvolto?\n Lavori esattamente, tieni traccia e vuoi fare di più che gestire? Allora non vediamo l'ora di incontrarti.\n Contatto e applicazione\n Ulteriori informazioni su localsearch come datore di lavoro possono essere trovate qui.\n Mike non vede l'ora della tua applicazione online!",
+        "it": "localsearch è il principale partner commerciale e pubblicitario per le PMI svizzere. Facciamo i clienti di successo nel mondo digitale.\nCon voi, i fili dell'amministrazione HR si uniscono: i dati del personale sono corretti, le mutazioni vengono registrate in modo pulito e c'è una risposta competente alle domande rapidamente. Insieme ad altri due partner del Servizio HR: sei il punto centrale di contatto per tutti gli argomenti amministrativi delle risorse umane e parte del nostro team HR di 8 membri a Zurigo. La nostra organizzazione HR è in mezzo a una trasformazione, e la forma attivamente: con auto-responsabilità, un occhio per tutto e la gioia di migliorare le cose.\nQuesto è ciò che ti muove:\n\n• Lei è responsabile per l'amministrazione HR durante tutto il ciclo di vita dei dipendenti – dall'ingresso ai cambiamenti di contratto e uscite.\n\n• Mantenere i dati del personale master in Abacus e assicurarsi che sia corretto e completo\n\n• Si preparano i dati rilevanti per lo stipendio mensile e sono la persona di contatto per il nostro partner payroll esterno\n\n• Risponde alle richieste amministrative delle risorse umane da dipendenti e dirigenti e sono un utente chiave per Abacus\n\n• Crea report, prepara i dati per un ulteriore utilizzo e analizzali in modo indipendente\n\n• Sei responsabile dell'assicurazione sociale: registrazione e deregistrazioni, rapporti di malattia e infortuni e loro fatturazione\n\n• Lavorate nei progetti HR e prendete i vostri sottoprogetti con l'obiettivo di sviluppare ulteriormente il nostro team\n\nQuesto è ciò che portate con voi:\n\n• Formazione completa delle risorse umane (ad es. professionisti delle risorse umane con certificato federale o assistente delle risorse umane: in) e diversi anni di esperienza nell'amministrazione delle risorse umane\n\n• Pensate insieme, vedere dove sono necessari miglioramenti e affrontarli proattivamente\n\n• Si lavora in modo indipendente e attivamente assumersi la responsabilità – anche per argomenti al di fuori della vostra area principale\n\n• Un metodo di lavoro preciso e indipendente – le date e le scadenze sono giuste per voi\n\n• Sei una persona di contatto impegnata e vuoi crescere su nuovi compiti\n\n• Ti piace un ambiente dinamico e flessibile con il cambiamento\n\n• Conoscenza utente molto buona in Microsoft 365 (specialmente Word e Excel) nonché l'uso attivo e mirato di strumenti AI per aumentare l'efficienza e la produttività\n\n• Buona conoscenza dell'assicurazione sociale svizzera e dell'esperienza nella preparazione dei salari\n\n• Stylistic tedesco e buone abilità inglesi; francese e italiano sono un plus\nPronto ad essere coinvolto?\nLavori esattamente, tieni traccia e vuoi fare di più che gestire? Allora non vediamo l'ora di incontrarti.\nContatto e applicazione\nUlteriori informazioni su localsearch come datore di lavoro possono essere trovate qui.\nMike non vede l'ora della tua applicazione online!",
         "en": "localsearch is the leading marketing and advertising partner for Swiss SMEs. We make customers successful in the digital world.\nYou have the threads of HR-Admini-Session: Personal data are correct, mutations are recorded cleanly and there is a competent answer to questions. Together with two other HR Service partners: you are the central point of contact for all administrative HR topics and part of our 8-member HR team in Zurich. Our HR organisation is in the middle of a transformation and you actively shape it: with responsibility, a look for the whole and a joy of making things better.\nYou move it.\n\n• You are responsible for HR-Administration throughout the entire employee life cycle – from entrances to contract changes to withdrawals\n\n• You'll pick up the personnel master data in Abacus and make sure they're correct and complete\n\n• You prepare the wage-related data monthly and are a contact person for our external Payroll partner\n\n• You answer administrative HR requests from employees and executives and are key user for Abacus\n\n• You first want to report, prepare the data for re-use and analyze it independently\n\n• You will take care of the social security benefits: registrations and cancellations, sickness and accident reports and their settlement\n\n• You work in HR projects and take over your own subprojects with the aim of further developing our team\n\nYou bring this with you:\n\n• A completed HR training (e.g. HR expert with your own ID card or HR-Assistent: in) and several years of experience in HR-Administration\n\n• You think with, see where improvements are needed, and you're a little bit pro-active about it.\n\n• You work independently and take active responsibility – also for topics outside your core area\n\n• An exact and independent working method – with you, data and deadlines are correct\n\n• You are a dedicated contact person and want to grow in new tasks\n\n• You like a dynamic environment and deal flexibly with changes\n\n• Very good user knowledge in Microsoft 365 (especially Word and Excel) and active and targeted use of AI tools to increase efficiency and productivity\n\n• Good knowledge of Swiss social security and experience in wage preparation\n\n• Stylish German and good English skills; French and Italian are a plus\nReady to join in?\nYou work exactly, keep track of yourself and want to manage more than just? Then we are happy to meet you.\nContact & Application\nFor more information about localsearch as an employer, click here.\nMike is looking forward to your online application!",
-        "fr": "localsearch est le principal partenaire commercial et publicitaire des PME suisses. Nous faisons des clients un succès dans le monde numérique.\n Avec vous, les fils de l'administration RH se réunissent : les données du personnel sont correctes, les mutations sont enregistrées proprement et il y a une réponse compétente aux questions rapidement. Avec deux autres partenaires du service RH : vous êtes le point de contact central pour tous les sujets de RH administratifs et vous faites partie de notre équipe RH de 8 membres à Zurich. Notre organisation RH est au milieu d'une transformation, et vous la façonnez activement: avec la responsabilité de soi, un œil pour l'ensemble et la joie de rendre les choses meilleures.\n C'est ce qui vous pousse :\n\n• Vous êtes responsable de l'administration des RH tout au long du cycle de vie des employés – de l'entrée aux changements de contrat et des sorties.\n\n• Vous maintenez les données du personnel à Abacus et assurez-vous qu'il est correct et complet\n\n• Vous préparez chaque mois les données relatives au salaire et êtes la personne-ressource de notre partenaire externe de paye\n\n• Vous répondez aux demandes administratives des employés et des cadres et êtes un utilisateur clé pour Abacus\n\n• Vous créez des rapports, préparez les données pour une utilisation ultérieure et les analysez indépendamment\n\n• Vous êtes responsable de l'assurance sociale: enregistrement et radiation, rapports de maladie et d'accident et leur facturation\n\n• Vous travaillez dans des projets RH et prenez vos propres sous-projets dans le but de développer davantage notre équipe\n\nVoici ce que vous apportez avec vous :\n\n• Formation en RH terminée (p. ex., un professionnel des RH titulaire d'un certificat fédéral ou d'un adjoint en RH) et plusieurs années d'expérience en administration des RH\n\n• Vous y réfléchissez, voyez où des améliorations sont nécessaires, et les aborder de manière proactive\n\n• Vous travaillez de manière indépendante et vous assumez activement la responsabilité – aussi pour des sujets en dehors de votre domaine central\n\n• Une méthode de travail exacte et indépendante – les dates et les échéances vous conviennent\n\n• Vous êtes une personne de contact engagée et voulez grandir sur de nouvelles tâches\n\n• Vous aimez un environnement dynamique et êtes flexible avec le changement\n\n• Très bonne connaissance utilisateur dans Microsoft 365 (en particulier Word et Excel) ainsi que l'utilisation active et ciblée des outils d'IA pour augmenter l'efficacité et la productivité\n\n• Bonne connaissance de l'assurance sociale suisse et de l'expérience de la préparation des salaires\n\n• L'allemand styliste et de bonnes compétences en anglais; le français et l'italien sont un plus\n Prêt à s'impliquer ?\n Tu travailles exactement, tu gardes la trace et tu veux faire plus que gérer ? Alors nous avons hâte de vous rencontrer.\n Contact et demande\n Vous trouverez plus d'informations sur la recherche locale en tant qu'employeur ici.\n Mike attend avec impatience votre candidature en ligne!"
+        "de": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt.\nBei dir laufen die Fäden der HR-Administration zusammen: Personaldaten stimmen, Mutationen sind sauber erfasst und auf Fragen gibt es schnell eine kompetente Antwort. Zusammen mit zwei weiteren HR Service Partner:innen bist du die zentrale Anlaufstelle für alle administrativen HR-Themen und Teil unseres 8-köpfigen HR-Teams in Zürich. Unsere HR-Organisation steckt mitten in einer Transformation, und du gestaltest sie aktiv mit: mit Eigenverantwortung, Blick fürs Ganze und Freude daran, Dinge besser zu machen.\nDas bewegst du:\n\n• Du verantwortest die HR-Administration über den ganzen Mitarbeitenden-Lebenszyklus – von Eintritten über Vertragsänderungen bis zu Austritten\n\n• Du pflegst die Personalstammdaten in Abacus und stellst sicher, dass sie korrekt und vollständig sind\n\n• Du bereitest monatlich die lohnrelevanten Daten vor und bist Ansprechperson für unseren externen Payroll-Partner\n\n• Du beantwortest administrative HR-Anfragen von Mitarbeitenden und Führungskräften und bist Key User für Abacus\n\n• Du erstellst Reportings, bereitest die Daten für die Weiterverwendung auf und analysierst diese selbständig\n\n• Du betreust die Sozialversicherungen: An- und Abmeldungen, Krankheits- und Unfallmeldungen sowie deren Abrechnungen\n\n• Du arbeitest in HR-Projekten mit und übernimmst eigene Teilprojekte, mit dem Ziel unser Team weiterzuentwickeln\n\nDas bringst du mit:\n\n• Eine abgeschlossene HR-Ausbildung (z. B. HR-Fachfrau/-mann mit eidg. Fachausweis oder HR-Assistent: in) und mehrjährige Erfahrung in der HR-Administration\n\n• Du denkst mit, siehst, wo es Verbesserungen braucht, und packst sie proaktiv an\n\n• Du arbeitest selbständig und übernimmst aktiv Verantwortung – auch für Themen ausserhalb deines Kernbereichs\n\n• Eine exakte und selbständige Arbeitsweise – bei dir stimmen Daten und Fristen\n\n• Du bist eine engagierte Ansprechperson und hast Lust, an neuen Aufgaben zu wachsen\n\n• Du magst ein dynamisches Umfeld und gehst flexibel mit Veränderungen um\n\n• Sehr gute Anwenderkenntnisse in Microsoft 365 (insbesondere Word und Excel) sowie aktive und zielgerichtete Nutzung von KI-Tools zur Steigerung der Effizienz und Produktivität\n\n• Gute Kenntnisse der Schweizer Sozialversicherungen und Erfahrung in der Lohnvorbereitung\n\n• Stilsicheres Deutsch und gute Englischkenntnisse; Französisch und Italienisch sind ein Plus\nBereit, mit anzupacken?\nDu arbeitest exakt, behältst den Überblick und willst mehr als nur verwalten? Dann freuen wir uns, dich kennenzulernen.\nKontakt & Bewerbung\nWeitere Informationen zu localsearch als Arbeitgeber findest du hier .\nMike freut sich auf deine Online-Bewerbung!",
+        "fr": "localsearch est le principal partenaire commercial et publicitaire des PME suisses. Nous faisons des clients un succès dans le monde numérique.\nAvec vous, les fils de l'administration RH se réunissent : les données du personnel sont correctes, les mutations sont enregistrées proprement et il y a une réponse compétente aux questions rapidement. Avec deux autres partenaires du service RH : vous êtes le point de contact central pour tous les sujets de RH administratifs et vous faites partie de notre équipe RH de 8 membres à Zurich. Notre organisation RH est au milieu d'une transformation, et vous la façonnez activement: avec la responsabilité de soi, un œil pour l'ensemble et la joie de rendre les choses meilleures.\nC'est ce qui vous pousse :\n\n• Vous êtes responsable de l'administration des RH tout au long du cycle de vie des employés – de l'entrée aux changements de contrat et des sorties.\n\n• Vous maintenez les données du personnel à Abacus et assurez-vous qu'il est correct et complet\n\n• Vous préparez chaque mois les données relatives au salaire et êtes la personne-ressource de notre partenaire externe de paye\n\n• Vous répondez aux demandes administratives des employés et des cadres et êtes un utilisateur clé pour Abacus\n\n• Vous créez des rapports, préparez les données pour une utilisation ultérieure et les analysez indépendamment\n\n• Vous êtes responsable de l'assurance sociale: enregistrement et radiation, rapports de maladie et d'accident et leur facturation\n\n• Vous travaillez dans des projets RH et prenez vos propres sous-projets dans le but de développer davantage notre équipe\n\nVoici ce que vous apportez avec vous :\n\n• Formation en RH terminée (p. ex., un professionnel des RH titulaire d'un certificat fédéral ou d'un adjoint en RH) et plusieurs années d'expérience en administration des RH\n\n• Vous y réfléchissez, voyez où des améliorations sont nécessaires, et les aborder de manière proactive\n\n• Vous travaillez de manière indépendante et vous assumez activement la responsabilité – aussi pour des sujets en dehors de votre domaine central\n\n• Une méthode de travail exacte et indépendante – les dates et les échéances vous conviennent\n\n• Vous êtes une personne de contact engagée et voulez grandir sur de nouvelles tâches\n\n• Vous aimez un environnement dynamique et êtes flexible avec le changement\n\n• Très bonne connaissance utilisateur dans Microsoft 365 (en particulier Word et Excel) ainsi que l'utilisation active et ciblée des outils d'IA pour augmenter l'efficacité et la productivité\n\n• Bonne connaissance de l'assurance sociale suisse et de l'expérience de la préparation des salaires\n\n• L'allemand styliste et de bonnes compétences en anglais; le français et l'italien sont un plus\nPrêt à s'impliquer ?\nTu travailles exactement, tu gardes la trace et tu veux faire plus que gérer ? Alors nous avons hâte de vous rencontrer.\nContact et demande\nVous trouverez plus d'informations sur la recherche locale en tant qu'employeur ici.\nMike attend avec impatience votre candidature en ligne!"
       },
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://emp.jobylon.com/jobs/405891-localsearch-hr-service-partner-80/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:28.011Z",
+      "crawledAt": "2026-12-23T09:01:37.704Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2047,10 +2047,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://emp.jobylon.com/jobs/405891-localsearch-hr-service-partner-80/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T21:59:28.011Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-service-partner-80-localsearch-ch"
+        ],
+        "en": [
+          "hr-service-partner-80-localsearch-ch"
+        ],
+        "fr": [
+          "hr-service-partner-80-localsearch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hr-service-partner-80-localsearch-ch"
+      ],
       "salaryMin": 58800,
       "salaryMax": 89200,
       "salarySource": "estimated",
@@ -2068,91 +2081,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:59:28.011Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:59:28.011Z",
-      "retranslationAttempts": 1
-    },
-    {
-      "id": "localsearch-ec11e5bb7a3f",
-      "slug": "venditore-venditore-nel-settore-localsearch-sirnach-029bf5f0d6",
-      "slugByLocale": {
-        "it": "venditore-venditore-nel-settore-localsearch-sirnach-029bf5f0d6",
-        "en": "salesperson-salesperson-in-the-field-localsearch-sirnach",
-        "de": "verkauferin-verkaufer-im-aussendienst-localsearch-ch",
-        "fr": "vendeur-dans-le-domaine-localsearch-sirnach"
-      },
-      "company": "localsearch",
-      "companyKey": "localsearch",
-      "companyDomain": "localsearch.ch",
-      "title": "Verkäuferin / Verkäufer im Aussendienst",
-      "titleByLocale": {
-        "it": "Venditore / venditore nel settore",
-        "en": "Salesperson / salesperson in the field",
-        "de": "Verkäuferin / Verkäufer im Aussendienst",
-        "fr": "Vendeur dans le domaine"
-      },
-      "description": "Region: Wil/Gossau SG/Toggenburg/Thurgau/Appenzell\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU.\nWir machen Kunden erfolgreich in der digitalen Welt.\n Verkaufen ist deine Passion? Schlägt dein Herz für digitales Marketing? Bist du gerne unterwegs und möchtest in die KMU-Welt eintauchen? Und willst du deinen Verdienst selbst beeinflussen? Dann bist du hier genau richtig!\n Wir suchen dich als   Verkaufstalent im Aussendienst\n Du besuchst sowohl bestehende KMU-Kunden als auch potenzielle Neukunden und präsentierst ihnen massgeschneiderte digitale Marketinglösungen. Dein Ziel ist es, nachhaltige Mehrwerte zu schaffen und so KMU digital erfolgreich zu machen.\n Skills und Anforderungen\n Das bringst du mit, um bei uns erfolgreich zu sein:\n\n• Freude am Verkaufen und Beraten: Du brennst für den persönlichen und telefonischen Kundenkontakt und legst grossen Wert darauf, unsere Kunden wirklich zu verstehen.\n\n• Selbstorganisation: Du planst deine Aufgaben eigenständig, behältst den Überblick und arbeitest strukturiert – auch wenn viel gleichzeitig passiert.\n\n• Kundenorientierung : Du baust vertrauensvolle Beziehungen zu deinen Kunden auf und erklärst erfolgreich den Nutzen unserer Online-Marketing-Lösungen.\n\n• Erfolgsorientierung : Deine Eigenmotivation und dein Ehrgeiz sind deine Erfolgsfaktoren. Auch in turbulenten Zeiten bleibst du fokussiert und zielstrebig.\n\n• Kommunikativ : Du sprichst fliessend Deutsch und beherrschst die gängigen Kommunikationsmittel.\n\n• Ausstrahlung : Du hast Humor und zeigst gerne deine Persönlichkeit.\n\n• Abgeschlossene Ausbildung: Du verfügst über eine abgeschlossene Berufsausbildung (EBA/EFZ), oder ein Studium.\n\n• Mobilität:  Du besitzt einen gültigen Führerausweis (Kat. B) und ein eigenes Auto, sodass du unsere Kunden zuverlässig vor Ort besuchen kannst.\n\n• Verantwortungsvolles Handeln : Dein Auftritt ist professionell und dein Ruf einwandfrei (Leumund).\n\n• Flexibilität:  Teilzeitarbeit ist grundsätzlich in einem Pensum von 60–100 % möglich, jedoch frühestens ab dem zweiten Anstellungsmonat. Im ersten Anstellungsmonat ist die Teilnahme an der Grundausbildung an unserem Hauptsitz in Zürich erforderlich.\n Das bieten wir dir:\n Darum willst du Teil von localsearch werden:\n\n• Teamwork:  Du bist integriert in einem lebhaften Team, das sich gegenseitig unterstützt und sich zu regelmässigen Meetings trifft.\n\n• Eigenes Verkaufsgebiet: Dir wird ein Gebiet mit bestehenden KMU-Kunden und potenziellen Neukunden zugeteilt.\n\n• Marketinglösungen:  Dir steht eine abwechslungsreiche Produktepalette aus dem digitalen Marketing zur Verfügung.\n\n• Selbstständiges Arbeiten:  Du übernimmst Verantwortung für deine Aufgaben, planst deine Kundentermine eigenverantwortlich und handelst mit einem hohen Mass an Eigeninitiative.\n\n• Umfassende Schulungen und Weiterentwicklung:  Du startest mit einer mehrwöchigen Ausbildung und erhältst regelmässig Begleitungen und Schulungen im Bereich Verkauf und Produkte.\n\n• Ein attraktives Provisionierungsmodell:  Dein Erfolg wird unmittelbar belohnt – jede gute Beratung, die zu einem Auftrag führt, bestimmt dein Einkommen.\n\n• Auslagenpauschale:  Dein eigenes Fahrzeug bringt dich sicher zum Kundentermin und wir entschädigen dich hierfür zeitgemäss.\n Kontakt & Bewerbung\n Bei fachlichen Fragen zur Stelle kannst du dich direkt an unseren Sales Manager Antonio Alvaro wenden: +41 79 959 74 95.\n Wir freuen uns darauf, dich kennenzulernen!\n Zusätzliche Informationen über die Stelle und localsearch findest du hier .",
-      "descriptionByLocale": {
-        "it": "Regione: Wil/Gossau SG/Toggenburg/Thurgau/Appenzell\nlocalsearch è il principale partner commerciale e pubblicitario per le PMI svizzere.\nFacciamo i clienti di successo nel mondo digitale.\nVende la tua passione? Il tuo cuore batte per il marketing digitale? Ti piace viaggiare e immergerti nel mondo delle PMI? Vuoi influenzare i tuoi guadagni? Allora sei proprio qui!\nSiamo alla ricerca di voi come un talento di vendita nel servizio di campo\nVisiterai sia i clienti delle PMI esistenti che i potenziali nuovi clienti e li presenterai con soluzioni di marketing digitale personalizzate. Il vostro obiettivo è quello di creare un valore aggiunto sostenibile e quindi rendere le PMI digitalmente di successo.\nCompetenze e requisiti\nQuesto è ciò che porti con te per avere successo con noi:\n\n• Il piacere della vendita e della consulenza: Lei brucia per il contatto personale e telefonico del cliente e attribuisce grande importanza per comprendere veramente i nostri clienti.\n\n• Esperienza nel servizio di campo: Lei è di routine e ha già lavorato con successo nel servizio di campo per diversi anni.\n\n• Auto-organizzazione: Pianifichi i tuoi compiti in modo indipendente, mantieni una panoramica e lavori in modo strutturato – anche se molto accade allo stesso tempo.\n\n• L'orientamento del cliente: si costruisce relazioni di fiducia con i vostri clienti e spiegare con successo i vantaggi delle nostre soluzioni di marketing online.\n\n• L'orientamento di successo: la vostra auto-motivazione e l'ambizione sono i vostri fattori di successo. Anche in tempi turbolenti, rimani concentrato e mirato.\n\n• Comunicare: Lei parla fluentemente tedesco e padroneggia i mezzi comuni di comunicazione.\n\n• Radiance: Hai umorismo e ti piace mostrare la tua personalità.\n\n• Formazione completa: hai completato la formazione professionale (EBA/EFZ), o lo studio.\n\n• Mobilità: hai una patente valida (cat. B) e la tua auto, in modo da poter visitare i nostri clienti in modo affidabile sul sito.\n\n• Azione responsabile: Il vostro aspetto è professionale e la vostra reputazione è impeccabile (reputable).\n\n• Flessibilità: Il lavoro a tempo parziale è generalmente possibile con un carico di lavoro del 60-100%, ma al più presto dal secondo mese di occupazione. Nel primo mese di lavoro è richiesta la partecipazione alla formazione di base presso la nostra sede a Zurigo.\nQuesto è ciò che vi offriamo:\nQuesto è il motivo per cui si desidera entrare a far parte della ricerca locale:\n\n• Lavoro di squadra: Sei integrato in un team vivace che si sostiene e si riunisce per incontri regolari.\n\n• Zona di vendita: Vi verrà assegnato un'area con i clienti PMI esistenti e potenziali nuovi clienti.\n\n• Soluzioni di marketing: hai a disposizione una vasta gamma di prodotti dal marketing digitale.\n\n• Lavorare indipendentemente: Si assume la responsabilità per i vostri compiti, pianificare i vostri appuntamenti del cliente in modo indipendente e agire con un alto grado di iniziativa.\n\n• Formazione completa e ulteriore sviluppo: si inizia con diverse settimane di formazione e ricevere regolarmente supporto e formazione nel settore delle vendite e dei prodotti.\n\n• Un attraente modello di provisioning: il vostro successo è immediatamente ricompensato – ogni buon consiglio che porta ad un incarico determina il vostro reddito.\n\n• Spese a tasso piatto: il tuo veicolo ti porterà in modo sicuro all'appuntamento del cliente e ti compenseremo in modo tempestivo.\nContatto e applicazione\nPer domande professionali è possibile contattare il nostro Sales Manager Antonio Alvaro direttamente: +41 79 959 74 95.\nNon vediamo l'ora di incontrarvi!\nUlteriori informazioni sul lavoro e localsearch possono essere trovate qui.",
-        "en": "Region: Wil/Gossau SG/Toggenburg/Thurgau/Appenzell\nlocalsearch is the leading marketing and advertising partner for Swiss SMEs.\nWe make customers successful in the digital world.\nIs selling your passion? Is your heart beating for digital marketing? Do you like to travel and immerse yourself in the SME world? Do you want to influence your own earnings? Then you are exactly right here!\nWe are looking for you as a sales talent in the field service\nYou will visit both existing SME customers and potential new customers and present them with customized digital marketing solutions. Your goal is to create sustainable added value and thus make SMEs digitally successful.\nSkills and requirements\nThis is what you bring with you to be successful with us:\n\n• The pleasure of selling and consulting: You burn for personal and telephone customer contact and attach great importance to really understanding our customers.\n\n• Experience in the field service: You are routine and have already worked successfully in the field service for several years.\n\n• Self-organization: You plan your tasks independently, keep an overview and work in a structured way – even if much happens at the same time.\n\n• Customer orientation: You build trusting relationships with your customers and successfully explain the benefits of our online marketing solutions.\n\n• Success orientation: Your self-motivation and ambition are your success factors. Even in turbulent times, you remain focused and purposeful.\n\n• Communicative : You speak fluent German and master the common means of communication.\n\n• Radiance: You have humor and like to show your personality.\n\n• Completed education: You have completed vocational training (EBA/EFZ), or study.\n\n• Mobility: You have a valid driver’s license (cat. B) and your own car, so you can visit our customers reliably on site.\n\n• Responsible action: Your appearance is professional and your reputation is impeccable (reputable).\n\n• Flexibility: Part-time work is generally possible with a workload of 60-100%, but at the earliest from the second month of employment. In the first month of employment, participation in basic training at our headquarters in Zurich is required.\nThis is what we offer you:\nThis is why you want to become part of localsearch:\n\n• Teamwork: You are integrated into a lively team that supports each other and meets for regular meetings.\n\n• Own sales area: You will be assigned an area with existing SME customers and potential new customers.\n\n• Marketing solutions: You have a varied range of products from digital marketing at your disposal.\n\n• Working independently: You take responsibility for your tasks, plan your customer appointments independently and act with a high degree of initiative.\n\n• Comprehensive training and further development: You start with several weeks of training and receive regular support and training in the area of sales and products.\n\n• An attractive provisioning model: Your success is immediately rewarded – every good advice that leads to an assignment determines your income.\n\n• Flat-rate expenses: Your own vehicle will bring you safely to the customer appointment and we will compensate you for this in a timely manner.\nContact and Application\nFor professional questions you can contact our Sales Manager Antonio Alvaro directly: +41 79 959 74 95.\nWe look forward to meeting you!\nAdditional information about the job and localsearch can be found here.",
-        "de": "Region: Wil/Gossau SG/Toggenburg/Thurgau/Appenzell\nlocalsearch ist der führende Marketing- und Werbepartner für Schweizer KMU.\nWir machen Kunden erfolgreich in der digitalen Welt.\nVerkaufen ist deine Passion? Schlägt dein Herz für digitales Marketing? Bist du gerne unterwegs und möchtest in die KMU-Welt eintauchen? Und willst du deinen Verdienst selbst beeinflussen? Dann bist du hier genau richtig!\nWir suchen dich als Verkaufstalent im Aussendienst\nDu besuchst sowohl bestehende KMU-Kunden als auch potenzielle Neukunden und präsentierst ihnen massgeschneiderte digitale Marketinglösungen. Dein Ziel ist es, nachhaltige Mehrwerte zu schaffen und so KMU digital erfolgreich zu machen.\nSkills und Anforderungen\nDas bringst du mit, um bei uns erfolgreich zu sein:\n\n• Freude am Verkaufen und Beraten: Du brennst für den persönlichen und telefonischen Kundenkontakt und legst grossen Wert darauf, unsere Kunden wirklich zu verstehen.\n\n• Selbstorganisation: Du planst deine Aufgaben eigenständig, behältst den Überblick und arbeitest strukturiert – auch wenn viel gleichzeitig passiert.\n\n• Kundenorientierung : Du baust vertrauensvolle Beziehungen zu deinen Kunden auf und erklärst erfolgreich den Nutzen unserer Online-Marketing-Lösungen.\n\n• Erfolgsorientierung : Deine Eigenmotivation und dein Ehrgeiz sind deine Erfolgsfaktoren. Auch in turbulenten Zeiten bleibst du fokussiert und zielstrebig.\n\n• Kommunikativ : Du sprichst fliessend Deutsch und beherrschst die gängigen Kommunikationsmittel.\n\n• Ausstrahlung : Du hast Humor und zeigst gerne deine Persönlichkeit.\n\n• Abgeschlossene Ausbildung: Du verfügst über eine abgeschlossene Berufsausbildung (EBA/EFZ), oder ein Studium.\n\n• Mobilität: Du besitzt einen gültigen Führerausweis (Kat. B) und ein eigenes Auto, sodass du unsere Kunden zuverlässig vor Ort besuchen kannst.\n\n• Verantwortungsvolles Handeln : Dein Auftritt ist professionell und dein Ruf einwandfrei (Leumund).\n\n• Flexibilität: Teilzeitarbeit ist grundsätzlich in einem Pensum von 60–100 % möglich, jedoch frühestens ab dem zweiten Anstellungsmonat. Im ersten Anstellungsmonat ist die Teilnahme an der Grundausbildung an unserem Hauptsitz in Zürich erforderlich.\nDas bieten wir dir:\nDarum willst du Teil von localsearch werden:\n\n• Teamwork: Du bist integriert in einem lebhaften Team, das sich gegenseitig unterstützt und sich zu regelmässigen Meetings trifft.\n\n• Eigenes Verkaufsgebiet: Dir wird ein Gebiet mit bestehenden KMU-Kunden und potenziellen Neukunden zugeteilt.\n\n• Marketinglösungen: Dir steht eine abwechslungsreiche Produktepalette aus dem digitalen Marketing zur Verfügung.\n\n• Selbstständiges Arbeiten: Du übernimmst Verantwortung für deine Aufgaben, planst deine Kundentermine eigenverantwortlich und handelst mit einem hohen Mass an Eigeninitiative.\n\n• Umfassende Schulungen und Weiterentwicklung: Du startest mit einer mehrwöchigen Ausbildung und erhältst regelmässig Begleitungen und Schulungen im Bereich Verkauf und Produkte.\n\n• Ein attraktives Provisionierungsmodell: Dein Erfolg wird unmittelbar belohnt – jede gute Beratung, die zu einem Auftrag führt, bestimmt dein Einkommen.\n\n• Auslagenpauschale: Dein eigenes Fahrzeug bringt dich sicher zum Kundentermin und wir entschädigen dich hierfür zeitgemäss.\nKontakt & Bewerbung\nBei fachlichen Fragen zur Stelle kannst du dich direkt an unseren Sales Manager Antonio Alvaro wenden: +41 79 959 74 95.\nWir freuen uns darauf, dich kennenzulernen!\nZusätzliche Informationen über die Stelle und localsearch findest du hier .",
-        "fr": "Région: Wil/Gossau SG/Toggenburg/Thurgau/Appenzell\nlocalsearch est le principal partenaire commercial et publicitaire des PME suisses.\nNous faisons des clients un succès dans le monde numérique.\nTu vends ta passion ? Votre cœur bat pour le marketing numérique ? Vous aimez voyager et vous immerger dans le monde des PME ? Voulez-vous influencer vos propres gains? Alors vous êtes exactement là !\nNous vous recherchons comme un talent de vente dans le service sur le terrain\nVous visiterez les PME existantes et les nouveaux clients potentiels et les présenterez avec des solutions de marketing numérique personnalisées. Votre objectif est de créer une valeur ajoutée durable et donc de faire des PME un succès numérique.\nCompétences et exigences\nC'est ce que vous apportez avec vous pour réussir avec nous:\n\n• Le plaisir de vendre et de consulter: Vous brûlez pour le contact client personnel et téléphonique et attachez une grande importance à vraiment comprendre nos clients.\n\n• Expérience dans le service sur le terrain: Vous êtes de routine et avez déjà travaillé avec succès dans le service sur le terrain depuis plusieurs années.\n\n• Auto-organisation : Vous planifiez vos tâches de façon indépendante, gardez une vue d'ensemble et travaillez de manière structurée – même si beaucoup se produit en même temps.\n\n• Orientation client: Vous créez des relations de confiance avec vos clients et expliquez avec succès les avantages de nos solutions marketing en ligne.\n\n• Orientation du succès : Votre motivation et votre ambition sont vos facteurs de réussite. Même dans les temps agités, vous restez concentré et objectif.\n\n• Communicative : Vous parlez couramment allemand et maîtrisez les moyens de communication communs.\n\n• Radiance : Vous avez de l'humour et aimez montrer votre personnalité.\n\n• Études terminées: Vous avez suivi une formation professionnelle (EBA/EFZ), ou étudié.\n\n• Mobilité: Vous avez un permis de conduire valide (cat. B) et votre propre voiture, de sorte que vous pouvez visiter nos clients de manière fiable sur le site.\n\n• Action responsable : Votre apparence est professionnelle et votre réputation est impeccable (réputable).\n\n• Flexibilité : Le travail à temps partiel est généralement possible avec une charge de travail de 60 à 100 %, mais au plus tôt à partir du deuxième mois d'emploi. Dans le premier mois d'emploi, la participation à la formation de base à notre siège à Zurich est requise.\nVoici ce que nous vous proposons :\nC'est pourquoi vous voulez faire partie de la recherche locale:\n\n• Travail d'équipe: Vous êtes intégré dans une équipe animée qui se soutient mutuellement et se réunit régulièrement.\n\n• Espace de vente propre: Un espace vous sera assigné avec des clients PME existants et de nouveaux clients potentiels.\n\n• Solutions marketing : Vous disposez d'une gamme variée de produits du marketing numérique.\n\n• Travailler de manière indépendante: Vous assumez la responsabilité de vos tâches, planifiez vos rendez-vous de manière indépendante et agissez avec un haut degré d'initiative.\n\n• Formation complète et perfectionnement: Vous commencez par plusieurs semaines de formation et recevez régulièrement un soutien et une formation dans le domaine des ventes et des produits.\n\n• Un modèle de provisionnement attrayant : Votre succès est immédiatement récompensé – chaque bon conseil qui mène à une affectation détermine votre revenu.\n\n• Frais à taux fixe: Votre propre véhicule vous amènera en toute sécurité au rendez-vous client et nous vous indemniserons en temps opportun.\nContact et demande\nPour toute question professionnelle, vous pouvez contacter notre responsable commercial Antonio Alvaro directement: +41 79 959 74 95.\nNous sommes impatients de vous rencontrer!\nDes informations supplémentaires sur le travail et la recherche locale peuvent être trouvées ici."
-      },
-      "location": "Sirnach",
-      "canton": "TG",
-      "url": "https://emp.jobylon.com/jobs/396241-localsearch-verkauferin-verkaufer-im-aussendienst/",
-      "source": "localsearch Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:13:54.821Z",
-      "addressLocality": "Sirnach",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Marketing digitale / Tecnologia",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10T10:32:47+00:00",
-      "postedDate": "2026-11-10T10:32:47+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://emp.jobylon.com/jobs/396241-localsearch-verkauferin-verkaufer-im-aussendienst/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "verkauferin-verkaufer-im-aussendienst-localsearch-ch",
-        "venditore-venditore-nel-settore-localsearch-sirnach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkauferin-verkaufer-im-aussendienst-localsearch-ch",
-          "venditore-venditore-nel-settore-localsearch-sirnach"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:17:28.006Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8370",
-      "addressRegion": "TG",
-      "streetAddress": "Sirnach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:13:54.821Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T11:44:27.336Z"
+      "validThrough": "2027-03-23T09:01:37.704Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
