@@ -166,6 +166,18 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     expect(pageSchemaOf(html)).not.toHaveProperty('dateModified');
   });
 
+  it.each([
+    ['it', 'sono tassati soltanto in Svizzera', 'imposizione integrale'],
+    ['en', 'are taxed only in Switzerland', 'full Italian taxation'],
+    ['de', 'nur in der Schweiz besteuert', 'volle italienische Besteuerung'],
+    ['fr', 'imposés uniquement en Suisse', 'imposition intégrale'],
+  ] as const)('states that transitional old cross-border workers pay only in Switzerland (%s)', (locale, stated, wrong) => {
+    const html = generateArticleHtml(taxHub, locale, EMPTY_DATA, NO_DIST);
+    const methodology = new JSDOM(html).window.document.querySelector('.methodology-block')?.textContent ?? '';
+    expect(methodology).toContain(stated);
+    expect(methodology).not.toContain(wrong);
+  });
+
   it('omits the description field instead of emitting "" for a blank locale entry', () => {
     const blankDescArticle = { ...taxHub, descriptions: { ...taxHub.descriptions, it: '   ' } };
     const html = generateArticleHtml(blankDescArticle, 'it', EMPTY_DATA, NO_DIST);
