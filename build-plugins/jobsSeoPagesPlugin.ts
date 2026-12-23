@@ -9562,7 +9562,7 @@ ${staticAnalyticsHtml}
  const paginationSlugs: Record<'it' | 'en' | 'de' | 'fr', string> = { it: 'pagina', en: 'page', de: 'seite', fr: 'page' };
  const JOBS_PER_LISTING_PAGE = 20;
  const MAX_LISTING_PAGES = 25;
- const sortedForPagination = [...validJobs].sort(compareNewestJobs);
+ const sortedForPagination = sortCategoryListingJobs(validJobs);
  const ticinoPaginationJobs = selectJobBoardInventory(sortedForPagination, DEFAULT_CANTON);
  const totalListingPages = Math.min(MAX_LISTING_PAGES, Math.ceil(ticinoPaginationJobs.length / JOBS_PER_LISTING_PAGE));
  let paginationPageCount = 0;

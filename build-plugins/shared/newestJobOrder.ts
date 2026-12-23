@@ -13,7 +13,7 @@ const newSince = (job: NewestJobOrderFields): number => firstParsableMs(job.firs
 
 /**
  * Newest first, for every capped list of active jobs (canton pagination, city,
- * sector, company pages). `crawledAt` cannot decide: each run stamps the same
+ * sector, category, company pages). `crawledAt` cannot decide: each run stamps the same
  * instant on every row of a crawler, so ordering by it ranks the crawlers, not
  * the jobs. On 2026-12-23 the 25 pages of Zurich linked 18 of the 209 jobs
  * published in the previous two days, and the crawl never met the others.
