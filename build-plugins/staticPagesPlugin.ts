@@ -370,15 +370,18 @@ export function resolveFoxTownLocaleSeo(locale: string): { title: string; desc: 
  *
  * When the hero is a credited Wikimedia Commons cover (P14), the photo's own
  * creator and licence replace whatever the SEO literal says — the same
- * projection the engine article page uses (shared/imageCredits.mjs). The
- * literals of credited covers carry no rights fields any more; the others keep
- * the site's, untouched here.
+ * projection the engine article page uses (shared/imageCredits.mjs). A cover
+ * without a record becomes its plain URL, as on the engine page: the literal
+ * claims it for the site and nobody has shown that. `siteOwned` keeps the
+ * literal for the artwork drawn for the guide dossiers.
  */
 export function blogDetailHeroImageObject(
   img: Record<string, unknown>,
   hero: { url: string; width: number; height: number },
   credit: ImageCreditRecord | null,
-): Record<string, unknown> {
+  { siteOwned = false }: { siteOwned?: boolean } = {},
+): Record<string, unknown> | string {
+  if (!credit && !siteOwned) return hero.url;
   return {
     ...img,
     url: hero.url,
@@ -6179,7 +6182,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  if (isGuideDossierSchema) {
  obj.image = imageRecord
- ? blogDetailHeroImageObject(imageRecord, measuredHero, null)
+ ? blogDetailHeroImageObject(imageRecord, measuredHero, null, { siteOwned: true })
  : ogImageUrl;
  return inlineScriptJson(obj);
  }
