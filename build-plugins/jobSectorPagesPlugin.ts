@@ -669,10 +669,10 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
   });
 
   const noResultsLabel = {
-    it: 'Nessuna offerta al momento. Torna a breve — la lista si aggiorna più volte al giorno.',
-    en: 'No listings right now. Check back soon — the list refreshes multiple times per day.',
-    de: 'Aktuell keine Angebote. Schauen Sie bald wieder vorbei — die Liste wird mehrmals täglich aktualisiert.',
-    fr: "Aucune offre pour l'instant. Revenez bientôt — la liste est mise à jour plusieurs fois par jour.",
+    it: 'Nessuna offerta al momento. Torna domani: la lista si aggiorna ogni giorno.',
+    en: 'No listings right now. Check back tomorrow: the list is updated every day.',
+    de: 'Aktuell keine Angebote. Schauen Sie morgen wieder vorbei: Die Liste wird täglich aktualisiert.',
+    fr: "Aucune offre pour l'instant. Revenez demain : la liste est mise à jour chaque jour.",
   }[locale];
   const emptyStateHtml = `<p class="s-_Ig0vF">${esc(noResultsLabel)}</p>`;
   const firstResultBlock = cardItems.slice(0, 3);

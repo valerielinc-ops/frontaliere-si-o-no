@@ -225,8 +225,8 @@ const COPY: CopyTable = {
       heading: (n) => `Offerte di lavoro in Ticino negli ultimi 3 giorni${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Scopri ${n} offerte di lavoro pubblicate in Ticino negli ultimi 3 giorni. Listino aggiornato in tempo reale nel ${year} con link diretto alla candidatura.`
-          : `Offerte di lavoro in Ticino pubblicate negli ultimi 3 giorni. Listino aggiornato in tempo reale nel ${year}, con link diretto alla candidatura.`,
+          ? `Scopri ${n} offerte di lavoro pubblicate in Ticino negli ultimi 3 giorni. Elenco ${year} aggiornato ogni giorno, con link diretto alla candidatura.`
+          : `Offerte di lavoro in Ticino pubblicate negli ultimi 3 giorni. Elenco ${year} aggiornato ogni giorno, con link diretto alla candidatura.`,
       intro:
         'Questa pagina raccoglie tutti gli annunci di lavoro in Ticino pubblicati negli ultimi 72 ore dai nostri crawler. Pensata per chi cerca attivamente e vuole candidarsi prima che le offerte scadano.',
       timeframeLabel: 'Ultimi 3 giorni',
@@ -247,7 +247,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'Con quale frequenza viene aggiornata la lista?',
-          answer: 'La lista è rigenerata ad ogni ciclo di crawling (più volte al giorno). La data di aggiornamento è visibile in alto.',
+          answer: 'La lista si aggiorna ogni giorno, dopo la raccolta degli annunci. La data di aggiornamento è visibile in alto.',
         },
       ],
     },
@@ -256,8 +256,8 @@ const COPY: CopyTable = {
       heading: (n) => `Jobs in Ticino from the last 3 days${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Browse ${n} jobs in Ticino posted in the last 3 days. Real-time feed updated in ${year} with direct application links.`
-          : `Jobs in Ticino posted in the last 3 days. Real-time feed updated in ${year}, with direct application links.`,
+          ? `Browse ${n} jobs in Ticino posted in the last 3 days. ${year} list updated every day, with direct application links.`
+          : `Jobs in Ticino posted in the last 3 days. ${year} list updated every day, with direct application links.`,
       intro:
         'This page collects every job posting in Ticino published in the last 72 hours by our crawlers. Built for active job seekers who want to apply before listings expire.',
       timeframeLabel: 'Last 3 days',
@@ -278,7 +278,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'How often is the list updated?',
-          answer: 'The list is regenerated on every crawl cycle (multiple times per day). The update timestamp is shown at the top.',
+          answer: 'The list is updated every day, after the listings are collected. The update timestamp is shown at the top.',
         },
       ],
     },
@@ -287,8 +287,8 @@ const COPY: CopyTable = {
       heading: (n) => `Jobs im Tessin der letzten 3 Tage${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Entdecken Sie ${n} Stellenangebote im Tessin aus den letzten 3 Tagen. Echtzeit-Feed aktualisiert in ${year} mit direktem Bewerbungslink.`
-          : `Stellenangebote im Tessin aus den letzten 3 Tagen. Echtzeit-Feed aktualisiert in ${year} mit direktem Bewerbungslink.`,
+          ? `Entdecken Sie ${n} Stellenangebote im Tessin aus den letzten 3 Tagen. Liste ${year}, täglich aktualisiert, mit direktem Bewerbungslink.`
+          : `Stellenangebote im Tessin aus den letzten 3 Tagen. Liste ${year}, täglich aktualisiert, mit direktem Bewerbungslink.`,
       intro:
         'Diese Seite bündelt alle Stellen im Tessin, die in den letzten 72 Stunden von unseren Crawlern erfasst wurden — für aktive Kandidaten, die sich schnell bewerben wollen.',
       timeframeLabel: 'Letzte 3 Tage',
@@ -309,7 +309,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'Wie oft wird die Liste aktualisiert?',
-          answer: 'Die Liste wird bei jedem Crawler-Durchlauf (mehrmals täglich) neu generiert. Der Aktualisierungszeitstempel ist oben sichtbar.',
+          answer: 'Die Liste wird täglich aktualisiert, nachdem die Stellen erfasst wurden. Der Aktualisierungszeitstempel ist oben sichtbar.',
         },
       ],
     },
@@ -318,8 +318,8 @@ const COPY: CopyTable = {
       heading: (n) => `Offres d'emploi au Tessin des 3 derniers jours${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Consultez ${n} offres d'emploi au Tessin publiées ces 3 derniers jours. Flux en temps réel mis à jour en ${year} avec lien direct vers la candidature.`
-          : `Offres d'emploi au Tessin publiées ces 3 derniers jours. Flux en temps réel mis à jour en ${year}, avec lien direct vers la candidature.`,
+          ? `Consultez ${n} offres d'emploi au Tessin publiées ces 3 derniers jours. Liste ${year} mise à jour chaque jour, avec lien direct vers la candidature.`
+          : `Offres d'emploi au Tessin publiées ces 3 derniers jours. Liste ${year} mise à jour chaque jour, avec lien direct vers la candidature.`,
       intro:
         'Cette page rassemble toutes les offres d\'emploi au Tessin publiées ces 72 dernières heures par nos crawlers. Pensée pour les candidats actifs qui veulent postuler avant expiration.',
       timeframeLabel: '3 derniers jours',
@@ -340,7 +340,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'À quelle fréquence la liste est-elle mise à jour ?',
-          answer: 'La liste est régénérée à chaque cycle de crawl (plusieurs fois par jour). La date de mise à jour est affichée en haut.',
+          answer: 'La liste est mise à jour chaque jour, après la collecte des annonces. La date de mise à jour est affichée en haut.',
         },
       ],
     },
@@ -351,14 +351,14 @@ const COPY: CopyTable = {
       heading: (n) => `Offerte di lavoro in Ticino da ieri${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Scopri ${n} offerte di lavoro pubblicate in Ticino da ieri. Feed in tempo reale aggiornato nel ${year} con link diretto alla candidatura.`
-          : `Offerte di lavoro in Ticino pubblicate da ieri. Feed in tempo reale aggiornato nel ${year} con link diretto alla candidatura.`,
+          ? `Scopri ${n} offerte di lavoro pubblicate in Ticino da ieri. Elenco ${year} aggiornato ogni giorno, con link diretto alla candidatura.`
+          : `Offerte di lavoro in Ticino pubblicate da ieri. Elenco ${year} aggiornato ogni giorno, con link diretto alla candidatura.`,
       intro:
         'Questa pagina mostra solo le offerte di lavoro in Ticino pubblicate nelle ultime 24 ore. Ideale per i candidati più veloci che vogliono essere tra i primi a farsi avanti.',
       timeframeLabel: 'Da ieri',
       updatedLabel: 'Aggiornamento',
       countsLabel: 'offerte da ieri',
-      noResultsLabel: 'Nessuna nuova offerta da ieri. Riprova più tardi o consulta le offerte degli ultimi 3 giorni.',
+      noResultsLabel: 'Nessuna nuova offerta da ieri. Torna domani o consulta le offerte degli ultimi 3 giorni.',
       jobsLabel: 'Offerte da ieri',
       openAllLabel: 'Vedi tutte le offerte di lavoro in Ticino',
       sisterLinkLabel: 'Vedi anche le offerte degli ultimi 3 giorni',
@@ -369,7 +369,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'Come vengono aggiornate?',
-          answer: 'I nostri crawler girano più volte al giorno sui portali ufficiali e le aziende principali in Ticino.',
+          answer: 'I nostri crawler girano ogni giorno sui portali ufficiali e le aziende principali in Ticino.',
         },
       ],
     },
@@ -378,14 +378,14 @@ const COPY: CopyTable = {
       heading: (n) => `Jobs in Ticino since yesterday${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Browse ${n} jobs in Ticino posted since yesterday. Real-time feed updated in ${year} with direct application links.`
-          : `Jobs in Ticino posted since yesterday. Real-time feed updated in ${year} with direct application links.`,
+          ? `Browse ${n} jobs in Ticino posted since yesterday. ${year} list updated every day, with direct application links.`
+          : `Jobs in Ticino posted since yesterday. ${year} list updated every day, with direct application links.`,
       intro:
         'This page shows only the Ticino job postings from the last 24 hours. Perfect for the fastest candidates who want to apply early.',
       timeframeLabel: 'Since yesterday',
       updatedLabel: 'Updated',
       countsLabel: 'jobs since yesterday',
-      noResultsLabel: 'No new jobs since yesterday. Try again later or browse the last 3 days.',
+      noResultsLabel: 'No new jobs since yesterday. Come back tomorrow or browse the last 3 days.',
       jobsLabel: 'Jobs since yesterday',
       openAllLabel: 'See all jobs in Ticino',
       sisterLinkLabel: 'See jobs from the last 3 days',
@@ -396,7 +396,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'How are they updated?',
-          answer: 'Our crawlers run multiple times per day across the official Ticino portals and major employers.',
+          answer: 'Our crawlers run every day across the official Ticino portals and major employers.',
         },
       ],
     },
@@ -405,14 +405,14 @@ const COPY: CopyTable = {
       heading: (n) => `Jobs im Tessin seit gestern${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Entdecken Sie ${n} Stellenangebote im Tessin seit gestern. Echtzeit-Feed aktualisiert in ${year} mit direktem Bewerbungslink.`
-          : `Stellenangebote im Tessin seit gestern. Echtzeit-Feed aktualisiert in ${year} mit direktem Bewerbungslink.`,
+          ? `Entdecken Sie ${n} Stellenangebote im Tessin seit gestern. Liste ${year}, täglich aktualisiert, mit direktem Bewerbungslink.`
+          : `Stellenangebote im Tessin seit gestern. Liste ${year}, täglich aktualisiert, mit direktem Bewerbungslink.`,
       intro:
         'Diese Seite zeigt nur die Tessiner Stellen, die in den letzten 24 Stunden veröffentlicht wurden — perfekt für schnelle Bewerber.',
       timeframeLabel: 'Seit gestern',
       updatedLabel: 'Aktualisiert',
       countsLabel: 'Angebote seit gestern',
-      noResultsLabel: 'Keine neuen Stellen seit gestern. Schauen Sie später vorbei oder prüfen Sie die letzten 3 Tage.',
+      noResultsLabel: 'Keine neuen Stellen seit gestern. Schauen Sie morgen vorbei oder prüfen Sie die letzten 3 Tage.',
       jobsLabel: 'Stellen seit gestern',
       openAllLabel: 'Alle Stellenangebote im Tessin ansehen',
       sisterLinkLabel: 'Stellen der letzten 3 Tage ansehen',
@@ -423,7 +423,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'Wie werden sie aktualisiert?',
-          answer: 'Unsere Crawler laufen mehrmals täglich auf den offiziellen Tessiner Portalen und bei großen Arbeitgebern.',
+          answer: 'Unsere Crawler laufen täglich auf den offiziellen Tessiner Portalen und bei großen Arbeitgebern.',
         },
       ],
     },
@@ -432,14 +432,14 @@ const COPY: CopyTable = {
       heading: (n) => `Offres d'emploi au Tessin depuis hier${n > 0 ? ` (${n})` : ''}`,
       description: (n, year) =>
         n > 0
-          ? `Consultez ${n} offres d'emploi au Tessin publiées depuis hier. Flux en temps réel mis à jour en ${year} avec lien direct vers la candidature.`
-          : `Offres d'emploi au Tessin publiées depuis hier. Flux en temps réel mis à jour en ${year} avec lien direct vers la candidature.`,
+          ? `Consultez ${n} offres d'emploi au Tessin publiées depuis hier. Liste ${year} mise à jour chaque jour, avec lien direct vers la candidature.`
+          : `Offres d'emploi au Tessin publiées depuis hier. Liste ${year} mise à jour chaque jour, avec lien direct vers la candidature.`,
       intro:
         'Cette page affiche uniquement les offres d\'emploi au Tessin publiées ces 24 dernières heures — idéal pour les candidats les plus rapides.',
       timeframeLabel: 'Depuis hier',
       updatedLabel: 'Mis à jour',
       countsLabel: 'offres depuis hier',
-      noResultsLabel: 'Aucune nouvelle offre depuis hier. Réessayez plus tard ou consultez les 3 derniers jours.',
+      noResultsLabel: 'Aucune nouvelle offre depuis hier. Revenez demain ou consultez les 3 derniers jours.',
       jobsLabel: 'Offres depuis hier',
       openAllLabel: 'Voir toutes les offres d\'emploi au Tessin',
       sisterLinkLabel: 'Voir les offres des 3 derniers jours',
@@ -450,7 +450,7 @@ const COPY: CopyTable = {
         },
         {
           question: 'À quelle fréquence sont-elles mises à jour ?',
-          answer: 'Nos crawlers tournent plusieurs fois par jour sur les portails officiels et les principaux employeurs du Tessin.',
+          answer: 'Nos crawlers tournent chaque jour sur les portails officiels et les principaux employeurs du Tessin.',
         },
       ],
     },
