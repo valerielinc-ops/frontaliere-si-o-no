@@ -1,0 +1,23 @@
+{
+  "companyKey": "flexsis-ch-8",
+  "companyName": "Flexsis SA",
+  "companyHost": "flexsis.ch",
+  "verifiedEmployerDomain": "flexsis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr/"
+  ],
+  "detailTemplate": "/emploi/846887912-gestionnaire-dordonnancement-h-f-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Gestionnaire d'ordonnancement"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-23T13:04:59.085Z",
+  "candidateKey": "flexsis@la-chaux-de-fonds"
+}
