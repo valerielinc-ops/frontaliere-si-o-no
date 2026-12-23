@@ -26,10 +26,12 @@ import {
   startAdPageDiag,
   type AdPageDiagHandle,
   type AdPageDiagParams,
+  FC_OFFERWALL_DIALOG_SELECTOR,
   UNRELEASED_WALL_EVENT,
   UNRELEASED_WALL_POLL_MS,
   UNRELEASED_WALL_WATCH_MS,
 } from '@/services/adPageDiag';
+import { READER_NOADS_ACTIVE_KEY } from '@/services/readerEntitlementKey';
 import {
   AD_PAGE_TEMPLATE_INLINE_FN,
   classifyAdPageTemplate,
@@ -561,9 +563,13 @@ describe('static AdSense loader carries the emission', () => {
 });
 
 describe.each([
-  ['TS', () => runTs()],
-  ['inline', () => runInline()],
+  ['TS', (isBot?: () => boolean) => runTs(isBot)],
+  ['inline', (isBot?: () => boolean) => runInline(isBot)],
 ] as const)('unreleased rewarded wall watcher (%s)', (_name, start) => {
+  const autoGateShown = () => {
+    w.google_reactive_ads_global_state = { wasAutoRewardedContentGateShown: true };
+  };
+
   const wallCalls = () => gtag.mock.calls
     .filter((call) => call[0] === 'event' && call[1] === UNRELEASED_WALL_EVENT)
     .map((call) => call[2] as Record<string, unknown>);
@@ -609,6 +615,49 @@ describe.each([
     mountOfferwall();
     vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
     expect(wallCalls()).toEqual([]);
+  });
+
+  it('has its own event name, never the one of the free click, and looks every 2 seconds', () => {
+    expect(UNRELEASED_WALL_EVENT).toBe('rewarded_wall_unreleased');
+    autoGateShown();
+    start();
+    vi.advanceTimersByTime(1999);
+    expect(wallCalls()).toEqual([]);
+    vi.advanceTimersByTime(1);
+    expect(wallCalls()).toHaveLength(1);
+    expect(gtag.mock.calls.filter((call) => call[1] === 'rewarded_offerwall_shown')).toEqual([]);
+  });
+
+  it('does not watch for a bot', () => {
+    autoGateShown();
+    start(() => true);
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
+    expect(wallCalls()).toEqual([]);
+    expect(w.__ftRewardedWallWatch).toBeUndefined();
+  });
+
+  it('does not watch for an ad-free subscriber', () => {
+    window.localStorage.setItem(READER_NOADS_ACTIVE_KEY, 'true');
+    autoGateShown();
+    start();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 2);
+    expect(wallCalls()).toEqual([]);
+    expect(w.__ftRewardedWallWatch).toBeUndefined();
+  });
+
+  it('does not read the page while it is hidden, and reports once it is back', () => {
+    start();
+    setVisibility('hidden');
+    const query = vi.spyOn(document, 'querySelector');
+    mountOfferwall();
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 3);
+    expect(query).not.toHaveBeenCalledWith(FC_OFFERWALL_DIALOG_SELECTOR);
+    expect(wallCalls()).toEqual([]);
+
+    setVisibility('visible');
+    vi.advanceTimersByTime(UNRELEASED_WALL_POLL_MS * 3);
+    expect(wallCalls()).toHaveLength(1);
+    query.mockRestore();
   });
 
   it('stops looking after its window', () => {

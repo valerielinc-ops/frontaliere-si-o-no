@@ -72,14 +72,15 @@ const SEND_JS =
 
 /** Twin of watchUnreleasedRewardedWall (services/adPageDiag.ts). */
 const WALL_WATCH_JS =
-  `if(!w.__ftRewardedWallWatch){w.__ftRewardedWallWatch=true;var n=${UNRELEASED_WALL_WATCH_MS / UNRELEASED_WALL_POLL_MS};` +
+  `var na=null;try{na=w.localStorage.getItem('${READER_NOADS_ACTIVE_KEY}');}catch(e){}` +
+  `try{if(!w.__ftRewardedWallWatch&&na!=='true'&&!isBot()){w.__ftRewardedWallWatch=true;var n=${UNRELEASED_WALL_WATCH_MS / UNRELEASED_WALL_POLL_MS};` +
   `var iv=setInterval(function(){try{var g=w.google_reactive_ads_global_state;` +
-  `var pv=g&&g.wasAutoRewardedContentGateShown===true?'adsense_auto_rewarded':!w.__ftOfferwallReleased&&d.querySelector('${FC_OFFERWALL_DIALOG_SELECTOR}')?'adsense_offerwall':null;` +
+  `var pv=d.visibilityState==='hidden'?null:g&&g.wasAutoRewardedContentGateShown===true?'adsense_auto_rewarded':!w.__ftOfferwallReleased&&d.querySelector('${FC_OFFERWALL_DIALOG_SELECTOR}')?'adsense_offerwall':null;` +
   `n--;if(pv===null&&n>0)return;clearInterval(iv);if(pv===null)return;` +
   `var x={reason:'unreleased',provider:pv,page_location:w.location.origin+String(w.location.pathname),transport_type:'beacon'};` +
   `if(typeof w.gtag==='function'){w.gtag('event','${UNRELEASED_WALL_EVENT}',x);return;}` +
   `var q=w.dataLayer=w.dataLayer||[];(function(){q.push(arguments);})('event','${UNRELEASED_WALL_EVENT}',x);` +
-  `}catch(e){clearInterval(iv);}},${UNRELEASED_WALL_POLL_MS});}`;
+  `}catch(e){clearInterval(iv);}},${UNRELEASED_WALL_POLL_MS});}}catch(e){}`;
 
 export const AD_PAGE_DIAG_FN =
   `function(isBot){try{var w=window,d=document,cur=w.__ftAdDiag,p=String(w.location.pathname);` +

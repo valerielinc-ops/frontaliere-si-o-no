@@ -695,6 +695,43 @@ describe('offerwallClickGate', () => {
       expect(parkedOfferwallRoot()?.style.getPropertyValue('display')).toBe('none');
     });
 
+    it('keeps a late Offerwall of an unstaged release off screen too, and the page scrollable', async () => {
+      // The click resumed after the recovery reload releases on screen; the
+      // offer holds the scroll lock while the verdict arrives.
+      document.body.style.overflow = 'hidden';
+      holdOfferwall();
+      const pending = releaseHeldOfferwall();
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+
+      document.body.style.overflow = '';
+      await vi.advanceTimersByTimeAsync(400);
+      // A consent message that comes up meanwhile is left alone.
+      const consent = mountRoot('fc-consent-root');
+      await vi.advanceTimersByTimeAsync(400);
+      expect(consent.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(false);
+      const root = mountRoot('fc-message-root');
+      document.body.style.overflow = 'hidden';
+      await vi.advanceTimersByTimeAsync(800);
+
+      expect(root.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(true);
+      expect(window.getComputedStyle(root).display).toBe('none');
+      expect(consent.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(false);
+      expect(document.body.style.overflow).toBe('');
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('stops watching for a late Offerwall that never comes', async () => {
+      holdOfferwall();
+      const pending = releaseHeldOfferwall();
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+      await vi.advanceTimersByTimeAsync(Math.max(OFFERWALL_APPEAR_TIMEOUT_MS, OFFERWALL_DISCARD_WATCH_MS));
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
     it('completes a call still held for a confirmed blocker without releasing the Offerwall', async () => {
       const release = vi.fn(() => true);
       window.__ftOfferwallGate = { state: 'held', release };

@@ -24,7 +24,8 @@
  * The release never waits for Google's AdBlock verdict: Funding Choices
  * computes it only after the held call proceeds. A confirmed blocker that
  * arrives after the release and before the Offerwall is on screen ends the
- * wait at once (`not_shown/ad_blocked`), and a staged Offerwall is discarded.
+ * wait at once (`not_shown/ad_blocked`), and the released Offerwall, staged or
+ * not, is kept off screen if Google renders it later.
  *
  * A release cannot be taken back: once the held call proceeds, Google may
  * still render the Offerwall later. So the observer never gives up on an
@@ -461,11 +462,14 @@ function watchOfferwall({
     let appearTimedOut = false;
     let stagedReported = false;
     let done = false;
-    // The choice closed before the reveal, or a blocker was confirmed: the
-    // released Offerwall keeps off screen alone, and the stage rule comes down.
-    const discardStaged = () => {
-      const stagedRoots = () => fcRoots(doc).filter((el) => !presentBefore.has(el) && !el.hasAttribute(OFFERWALL_DISCARDED_ATTR));
-      const present = stagedRoots();
+    // The choice closed before the reveal, or a blocker was confirmed before
+    // the Offerwall was on screen: the released Offerwall (staged or not) keeps
+    // off screen alone, and the stage rule comes down. The consent message is
+    // never taken.
+    const discardUnshown = () => {
+      const unshownRoots = () => fcRoots(doc).filter((el) => !presentBefore.has(el)
+        && !el.classList.contains('fc-consent-root') && !el.hasAttribute(OFFERWALL_DISCARDED_ATTR));
+      const present = unshownRoots();
       if (present.length) {
         hideDiscardedOfferwall(doc, present);
         revealStagedOfferwall(doc);
@@ -488,7 +492,7 @@ function watchOfferwall({
           if (restoreTicks === 0) win.clearInterval(sweep);
           return;
         }
-        const late = stagedRoots();
+        const late = unshownRoots();
         if (late.length) {
           hideDiscardedOfferwall(doc, late);
           revealStagedOfferwall(doc);
@@ -503,7 +507,7 @@ function watchOfferwall({
       }, POLL_MS);
     };
     const onAbort = () => {
-      if (clockAt === null && isOfferwallStaged(doc)) discardStaged();
+      if (clockAt === null && isOfferwallStaged(doc)) discardUnshown();
       finish({ outcome: 'not_shown', reason: 'aborted' });
     };
     const finish = (result: OfferwallReleaseResult) => {
@@ -519,7 +523,9 @@ function watchOfferwall({
       // so the visitor does not wait for the appear timeout.
       if (!shown && isAdBlockConfirmed(win)
           && (isOfferwallStaged(doc) || !visibleRoots(doc).some((el) => !before.has(el)))) {
-        if (clockAt === null && isOfferwallStaged(doc)) discardStaged();
+        // A release cannot be taken back: a late render must not cover what
+        // the visitor gets instead.
+        discardUnshown();
         finish({ outcome: 'not_shown', reason: 'ad_blocked' });
         return;
       }

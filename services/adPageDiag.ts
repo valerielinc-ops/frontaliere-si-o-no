@@ -48,9 +48,12 @@ import { READER_NOADS_ACTIVE_KEY } from './readerEntitlementKey';
 
 export const AD_PAGE_DIAG_EVENT = 'ad_page_diag';
 export const AD_PAGE_DIAG_DELAY_MS = 25_000;
-/** A rewarded wall on screen that no click of ours released. */
-export const UNRELEASED_WALL_EVENT = 'rewarded_offerwall_shown';
-export const UNRELEASED_WALL_POLL_MS = 1000;
+/**
+ * A rewarded wall on screen that no click of ours released. Its own name:
+ * `rewarded_offerwall_shown` is the free "Candidati" click.
+ */
+export const UNRELEASED_WALL_EVENT = 'rewarded_wall_unreleased';
+export const UNRELEASED_WALL_POLL_MS = 2000;
 export const UNRELEASED_WALL_WATCH_MS = 10 * 60 * 1000;
 /** Funding Choices' Offerwall dialog (AdSense's own script looks for this class). */
 export const FC_OFFERWALL_DIALOG_SELECTOR = '.fc-monetization-dialog-container';
@@ -273,19 +276,26 @@ function sendToGa4(win: DiagWindow, path: string, params: object, eventName: str
  * Report, once per document, a rewarded wall that appears without a release of
  * ours (GA4 showed rewarded impressions with no "Candidati" click): AdSense's
  * automatic gate, or a Funding Choices Offerwall the click gate did not open.
- * Reads the page and Google's state, changes neither.
+ * Reads the page and Google's state, changes neither. Not for bots or ad-free
+ * subscribers (the `ad_path` rules above); idle while the page is hidden.
  */
-function watchUnreleasedRewardedWall(win: DiagWindow): void {
-  if (win.__ftRewardedWallWatch) return;
+function watchUnreleasedRewardedWall(win: DiagWindow, isBot: () => boolean): void {
+  try {
+    if (win.__ftRewardedWallWatch || readStorage(win, READER_NOADS_ACTIVE_KEY) === 'true' || isBot()) return;
+  } catch {
+    return;
+  }
   win.__ftRewardedWallWatch = true;
   let ticks = UNRELEASED_WALL_WATCH_MS / UNRELEASED_WALL_POLL_MS;
   const timer = setInterval(() => {
     try {
-      const provider = win.google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true
-        ? 'adsense_auto_rewarded'
-        : !win.__ftOfferwallReleased && win.document.querySelector(FC_OFFERWALL_DIALOG_SELECTOR)
-          ? 'adsense_offerwall'
-          : null;
+      const provider = win.document.visibilityState === 'hidden'
+        ? null
+        : win.google_reactive_ads_global_state?.wasAutoRewardedContentGateShown === true
+          ? 'adsense_auto_rewarded'
+          : !win.__ftOfferwallReleased && win.document.querySelector(FC_OFFERWALL_DIALOG_SELECTOR)
+            ? 'adsense_offerwall'
+            : null;
       ticks -= 1;
       if (provider === null && ticks > 0) return;
       clearInterval(timer);
@@ -320,7 +330,8 @@ export function startAdPageDiag(pathname?: string, options: StartAdPageDiagOptio
   try {
     const win = options.win ?? (window as DiagWindow);
     const doc = win.document;
-    watchUnreleasedRewardedWall(win);
+    const isBot = options.isBot ?? isLikelyBot;
+    watchUnreleasedRewardedWall(win, isBot);
     const path = String(pathname ?? win.location.pathname);
     const current = win.__ftAdDiag;
     if (current && current.path === path) return;
@@ -332,7 +343,6 @@ export function startAdPageDiag(pathname?: string, options: StartAdPageDiagOptio
       }
     }
 
-    const isBot = options.isBot ?? isLikelyBot;
     // The first page view counts from navigation start, a route change from now.
     const t0 = current ? now(win) : 0;
     const state: CollectState = { path, firstFill: -1, cmp: 0 };
