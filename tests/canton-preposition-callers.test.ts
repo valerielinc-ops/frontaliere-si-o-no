@@ -10,6 +10,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getCantonDisplayName, type CantonDisplayLocale } from '@/build-plugins/shared/cantonDisplay';
 import * as editorial from '@/build-plugins/jobEditorialLanding';
+import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
 import { renderCantonSeoProse, buildCantonSeoProseFaqItems, type CantonSeoSlot } from '@/build-plugins/shared/cantonSeoProse';
 import { renderCompanyHubFrontalierContext } from '@/build-plugins/shared/companyHubFrontalierContext';
 import { buildJobPostingFaqPairs } from '@/build-plugins/shared/jobPostingFaq';
@@ -95,6 +96,7 @@ describe('one preposition per canton, across the callers', () => {
     }
     for (const code of PAGE_CANTONS) {
       check(`landing ${code}`, getCantonDisplayName(code, locale), editorialTexts(code, locale));
+      check(`locative ${code}`, getCantonDisplayName(code, locale), cantonLocative(locale, code));
     }
     setLocale('it');
     expect(failures).toEqual([]);
@@ -107,6 +109,8 @@ describe('one preposition per canton, across the callers', () => {
     const headingFor = (canton: string) => editorial.buildJobNursesHubLandingModel({ ...jobsFor, locale: 'fr', canton }).heading;
     expect(headingFor('VD')).toBe('Infirmiers et sante dans le canton de Vaud');
     expect(headingFor('GE')).toBe('Infirmiers et sante dans le canton de Genève');
+    expect(cantonLocative('fr', 'GR')).toBe('aux Grisons');
+    expect(cantonLocative('fr', 'APPENZELLO')).toBe("dans le canton d'Appenzell");
     expect(buildEmployerHubTitle({ locale: 'it', companyDisplay: 'Acme', location: 'Ticino', locationIsCanton: true, count: 3, year: 2026 }))
       .toContain('in Ticino');
     expect(buildCantonLandingTitle({ locale: 'it', cantonDisplay: 'Ginevra', count: 0, year: 2026 })).toContain('a Ginevra');

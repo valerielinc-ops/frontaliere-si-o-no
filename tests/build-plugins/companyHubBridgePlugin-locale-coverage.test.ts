@@ -518,8 +518,8 @@ describe('companyHubBridgePlugin — legacy aliases stay canton-scoped', () => {
 
     const legacyPath = path.join(rootDir, 'dist', 'cerca-lavoro-vaud', 'azienda-nestle', 'index.html');
     const legacyHtml = fs.readFileSync(legacyPath, 'utf-8');
-    expect(legacyHtml).toContain('Nessun annuncio di Nestlé in Vaud');
-    expect(legacyHtml).toContain('Non risultano annunci attivi di Nestlé in Vaud');
+    expect(legacyHtml).toContain('Nessun annuncio di Nestlé nel Canton Vaud');
+    expect(legacyHtml).toContain('Non risultano annunci attivi di Nestlé nel Canton Vaud');
     expect(legacyHtml).toContain('data-company-canton-fallback');
     expect(legacyHtml).toContain('10 annunci');
     expect(legacyHtml).toContain('href="https://frontaliereticino.ch/cerca-lavoro-berna/azienda-nestle/"');
