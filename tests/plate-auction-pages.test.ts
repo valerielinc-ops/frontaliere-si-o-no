@@ -574,3 +574,68 @@ describe('plate-auction static pages', () => {
     expect(withoutContext.html).not.toBe(fromDisk.html);
   });
 });
+
+describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
+  function ticinoRoot() {
+    const rootDir = fixtureRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ti = { canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/', status: 'degraded', lastSuccessAt: '2026-09-10T10:00:00.000Z' };
+    for (const [plate, price] of [['TI100', 650], ['TI200', 1900]] as const) {
+      snapshot.history.push({ id: plate.toLowerCase(), sourceKey: 'TI', canton: 'Ticino', platePrefix: 'TI', normalizedPlate: plate, currentBidChf: price, auctionStatus: 'closed', dataConfidence: 'partial', officialAuctionUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' });
+    }
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+    const registryFile = join(rootDir, 'data', 'plate-auction-sources-registry.json');
+    const registry = JSON.parse(readFileSync(registryFile, 'utf8'));
+    registry.sources.ti = { ...registry.sources.gr, canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' };
+    writeFileSync(registryFile, JSON.stringify(registry), 'utf8');
+    return rootDir;
+  }
+
+  it('titles every canton after the search and keeps descriptions at 120-150 characters', () => {
+    const titles = { it: 'Asta targhe Grigioni', en: 'Graubünden plate auction', de: 'Kontrollschildauktion Graubünden', fr: 'Enchères de plaques Grisons' } as const;
+    const rootDir = fixtureRoot();
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { html } = renderPlateAuctionPage({ locale, view: 'canton', canton: 'GR', rootDir });
+      expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toContain(titles[locale]);
+      for (const canton of allPlateAuctionCantonCodes()) {
+        const names = renderPlateAuctionPage({ locale, view: 'canton', canton, rootDir }).html;
+        const description = names.match(/<meta name="description" content="([^"]*)"/)?.[1].replace(/&#39;|&#x27;|&rsquo;/g, '’') || '';
+        expect(description.length, `${locale}/${canton}: ${description}`).toBeGreaterThanOrEqual(120);
+        expect(description.length, `${locale}/${canton}: ${description}`).toBeLessThanOrEqual(150);
+      }
+    }
+  });
+
+  it('summarises the prices read for the canton', () => {
+    const rootDir = fixtureRoot({ auctionCount: 3 });
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', rootDir });
+    const summary = html.match(/<p data-plate-price-summary>([^<]*)<\/p>/)?.[1] || '';
+    expect(summary).toMatch(/Aste in corso con un prezzo: 2\. Offerte da CHF\s800 a CHF\s801/);
+  });
+
+  it('puts a Ticino section above the coverage list and says when the reading stopped', () => {
+    const rootDir = ticinoRoot();
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir });
+    const ticino = html.match(/<section data-plate-ticino>[\s\S]*?<\/section>/)?.[0] || '';
+    expect(ticino).toContain('href="/aste-targhe-svizzera/ticino-ti/"');
+    expect(ticino).toContain('Asta targhe Ticino');
+    expect(ticino).toMatch(/da CHF\s650 a CHF\s1.900|da CHF\s650 a CHF\s1900/);
+    expect(ticino).toContain('non per forza quello di aggiudicazione');
+    expect(ticino).toContain('ultima lettura riuscita');
+    expect(html.indexOf('data-plate-ticino')).toBeLessThan(html.indexOf('plate-auction-coverage-title'));
+  });
+
+  it('links paginated pages back to the canton page and «Home» to the site home', () => {
+    const rootDir = fixtureRoot({ auctionCount: 200 });
+    const italian = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', page: 3, rootDir });
+    const crumb = italian.html.match(/<nav aria-label="breadcrumb">[\s\S]*?<\/nav>/)?.[0] || '';
+    expect(crumb).toMatch(/<a href="\/"[^>]*>Home<\/a>/);
+    expect(crumb).toContain('href="/aste-targhe-svizzera/"');
+    expect(crumb).toContain('href="/aste-targhe-svizzera/grigioni-gr/"');
+    expect(italian.html).toMatch(/<li><a href="\/aste-targhe-svizzera\/grigioni-gr\/"[^>]*>Asta targhe Grigioni<\/a><\/li>/);
+    expect(italian.html).toContain(`"name":"Home","item":"https://frontaliereticino.ch/"`);
+    const english = renderPlateAuctionPage({ locale: 'en', view: 'hub', rootDir });
+    expect(english.html).toMatch(/<nav aria-label="breadcrumb"><a href="\/en\/"[^>]*>Home<\/a>/);
+  });
+});

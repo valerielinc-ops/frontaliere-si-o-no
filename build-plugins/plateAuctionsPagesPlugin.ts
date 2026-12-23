@@ -22,6 +22,13 @@ import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.
 import { buildPlateAuctionPath, allPlateAuctionCantonCodes, PLATE_AUCTION_INDEX_PAGE_SIZE } from '../services/plateAuctions/paths';
 import { paginationRobots } from './shared/paginationIndexPolicy';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from './shared/plateAuctionNoindexTargetMarker.mjs';
+import {
+  plateCantonDescription,
+  plateCantonPagedTitle,
+  plateCantonTitle,
+  platePriceSummary,
+  TICINO_PLATE_COPY,
+} from '../services/plateAuctions/cantonPage';
 import { readPlateAuctionArchive, publicArchivedPlateAuction } from '../scripts/lib/plate-auction-archive.mjs';
 import { isRecoveredPlateObservation, recoveredPlateObservationNotice, PLATE_AUCTION_DETAIL_SEED_ID } from '../scripts/lib/plateAuctionSections.mjs';
 import { validatePlateAuctionSourcesRegistry } from '../services/plateAuctions/types';
@@ -72,7 +79,7 @@ const STATUS_LABELS: Record<PlateLocale, Record<PlateAuctionSourceStatus, string
 };
 
 interface SnapshotRow { id: string; sourceKey?: string; canton?: string; platePrefix: string; normalizedPlate: string; listingType?: string; vehicleType?: PlateVehicleType; currentBidChf?: number; startingPriceChf?: number; finalPriceChf?: number; finalPriceVerifiedAt?: string; bidCount?: number; endsAt?: string; closedAt?: string; sourceFetchedAt?: string; auctionStatus: string; dataConfidence: string; officialDetailUrl?: string; officialAuctionUrl: string; }
-interface Snapshot { generatedAt?: string; sources?: Record<string, { canton: string; plateCode: string; officialUrl: string; status: string; rowCount?: number; lastFetchedAt?: string }>; auctions?: SnapshotRow[]; history?: SnapshotRow[]; }
+interface Snapshot { generatedAt?: string; sources?: Record<string, { canton: string; plateCode: string; officialUrl: string; status: string; rowCount?: number; lastFetchedAt?: string; lastSuccessAt?: string }>; auctions?: SnapshotRow[]; history?: SnapshotRow[]; }
 interface SourceCoverageEntry {
   canton: string;
   plateCode: string;
@@ -231,7 +238,8 @@ function cantonPaginationLinks(locale: PlateLocale, canton: string, currentPage:
       }
       return [...selectedPages].filter((page) => page >= 2 && page <= pageCount).sort((a, b) => a - b);
     })();
-  const links: string[] = [];
+  const cantonName = CANTON_NAMES[canton.toUpperCase()]?.[locale] || canton;
+  const links: string[] = [`<li><a href="${esc(pathFor(locale, 'canton', canton))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, cantonName))}</a></li>`];
   let previousPage: number | undefined;
   for (const page of pages) {
     if (!includeAllPages && previousPage !== undefined && page > previousPage + 1) links.push('<li aria-hidden="true">…</li>');
@@ -367,7 +375,6 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const name = canton ? (CANTON_NAMES[canton]?.[locale] || canton) : undefined;
   const directoryRows = view === 'directory' ? publishedCantonDetailRows : [];
   const directoryPageRows = directoryRows.slice(0, DIRECTORY_PAGE_LINK_LIMIT);
-  const pageSuffix = pageNumber ? ` — ${copy.page} ${pageNumber}` : '';
   const title = (() => {
     const titleForCanton = name || canton || copy.title;
     const detailIdentity = detailRow?.normalizedPlate || plate || copy.detail;
@@ -398,17 +405,13 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
       ]);
     }
     if (name) {
-      return bounded([
-        `${copy.title}: ${name}${pageSuffix}`,
-        `${copy.shortTitle}: ${name}${pageSuffix}`,
-        `${copy.shortTitle}: ${name}`,
-        `${copy.shortTitle} — ${name}`,
-        name,
-      ]);
+      return bounded(pageNumber
+        ? [plateCantonPagedTitle(locale, name, pageNumber), plateCantonTitle(locale, name), name]
+        : [plateCantonTitle(locale, name), name]);
     }
     return bounded([copy.title, copy.shortTitle]);
   })();
-  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : name ? `${copy.intro} ${name}${pageSuffix}.` : copy.intro;
+  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, publishedCantonDetailRows.length > 0, pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
   const urlPath = pathFor(locale, view, canton, detailRow?.normalizedPlate || plate, detailRow?.vehicleType || vehicleType, pageNumber);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const links = allPlateAuctionCantonCodes().map((code) => {
@@ -433,8 +436,6 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const directoryIndexLink = view === 'canton' && canton && publishedCantonDetailRows.length > 0
     ? `<p><a href="${esc(pathFor(locale, 'directory', canton))}" style="${LINK_ACCENT_STYLE}">${esc(copy.allListings)}</a></p>`
     : '';
-  const parentPath = canton ? pathFor(locale, 'canton', canton) : view === 'rankings' ? pathFor(locale, 'rankings') : pathFor(locale, 'hub');
-  const parentLabel = canton ? name : view === 'rankings' ? copy.rankings : copy.current;
   // Keep the visible heading distinct from the shell title. The audit compares
   // the emitted `<title>` with the first `<h1>` after removing the optional
   // brand suffix; using the shared helper here fixes every generated auction
@@ -446,9 +447,30 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     ? `${copy.title}: ${name || canton || copy.title} — ${copy.allListings}`
     : title;
   const h1 = differentiateH1FromTitle(h1Source, title, locale);
-  const breadcrumbParent = view === 'hub' ? '' : ` / <a href="${esc(parentPath)}" style="${LINK_ACCENT_STYLE}">${esc(parentLabel || copy.current)}</a>`;
+  // Home is the site home, not the auction hub. Every level above the current
+  // page is listed once, in the visible trail and in the BreadcrumbList.
+  const homePath = locale === 'it' ? '/' : `/${locale}/`;
+  const crumbParents: Array<{ name: string; path: string }> = [];
+  if (view !== 'hub') crumbParents.push({ name: copy.title, path: pathFor(locale, 'hub') });
+  if (canton && (view === 'detail' || view === 'directory' || pageNumber)) {
+    crumbParents.push({ name: plateCantonTitle(locale, name || canton), path: pathFor(locale, 'canton', canton) });
+  }
+  const breadcrumbTrail = [{ name: 'Home', path: homePath }, ...crumbParents]
+    .map((crumb) => `<a href="${esc(crumb.path)}" style="${LINK_ACCENT_STYLE}">${esc(crumb.name)}</a>`)
+    .join(' / ');
   const topAdHtml = `<section class="ft-plate-auction-top-ad" aria-label="advertisement">${adSlotHtml('JOBDETAIL_TOP_BANNER')}</section>`;
   const coverageSection = view === 'hub' ? renderCoverageSection(coverage.registry, coverage.entries, locale, copy) : '';
+  const summaryFor = (code: string, open: SnapshotRow[]): string => {
+    const published = publishedRowsByCanton.get(code.toUpperCase()) || [];
+    const source = Object.values(snapshot.sources || {}).find((entry) => entry.plateCode.toUpperCase() === code.toUpperCase());
+    const sentences = platePriceSummary({ locale, current: open, past: published.filter((row) => !isCurrentRow(row)), source });
+    return sentences.length > 0 ? `<p data-plate-price-summary>${esc(sentences.join(' '))}</p>` : '';
+  };
+  const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton, candidateRows) : '';
+  const ticinoEntry = view === 'hub' ? coverage.entries.find((entry) => entry.plateCode.toUpperCase() === 'TI') : undefined;
+  const ticinoSection = ticinoEntry
+    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI', candidateRows.filter((row) => row.sourceKey === 'TI' || row.platePrefix === 'TI'))}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
+    : '';
   const hasActiveSource = coverage.entries.some((entry) => entry.status === 'active');
   const listingHeading = view === 'rankings' ? copy.rankings : view === 'detail' ? copy.detail : pageNumber ? copy.allListings : copy.current;
   const listingSection = view === 'hub' && !hasActiveSource
@@ -466,7 +488,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     : '';
   const editorialContext = `<p>${esc(copy.context)}</p>`;
   const primaryLinks = `<nav class="plate-auction-static-nav" aria-label="${esc(copy.title)}"><a href="${esc(pathFor(locale, 'hub'))}">${esc(copy.current)}</a><a href="${esc(pathFor(locale, 'rankings'))}">${esc(copy.rankings)}</a></nav>`;
-  const body = `<main><nav aria-label="breadcrumb"><a href="${esc(pathFor(locale, 'hub'))}" style="${LINK_ACCENT_STYLE}">Home</a>${breadcrumbParent} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${primaryLinks}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
+  const body = `<main><nav aria-label="breadcrumb">${breadcrumbTrail} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${cantonSummary}${primaryLinks}${ticinoSection}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
   // buildSeoPageHtml owns the single outer <main> in outside-root mode. Keep
   // this page-specific string as inner content so React mounts only its lite
   // chrome in #root and cannot replace the crawler-facing table.
@@ -480,18 +502,10 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const itemList = itemListRows.map((row, index) => ({ '@type': 'ListItem', position: index + 1, name: row.normalizedPlate, url: `${BASE_URL}${detailPathForRow(row, locale)}` }));
   const itemListTotal = view === 'directory' ? directoryRows.length : rows.length;
   const jsonLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': view === 'detail' ? 'WebPage' : 'CollectionPage', name: title, url: canonicalUrl, description, inLanguage: locale, ...(snapshot.generatedAt ? { dateModified: snapshot.generatedAt } : {}), ...(view === 'detail' ? { about: { '@type': 'Thing', name: detailRow?.normalizedPlate || plate } } : { mainEntity: { '@type': 'ItemList', numberOfItems: itemListTotal, itemListElement: itemList } }) });
-  const breadcrumbItems: Array<Record<string, unknown>> = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` }];
-  if (view !== 'hub') {
-    breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: copy.title, item: `${BASE_URL}${pathFor(locale, 'hub')}` });
-  }
-  // The ranking/canton page is the current page, so it belongs only in the
-  // final item below. A canton crumb is a parent only for a detail page;
-  // otherwise adding it here would repeat the canonical URL and invalidate
-  // the breadcrumb chain for every index page.
-  if ((view === 'detail' || view === 'directory') && canton) {
-    breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: name || canton, item: `${BASE_URL}${pathFor(locale, 'canton', canton)}` });
-  }
-  breadcrumbItems.push({ '@type': 'ListItem', position: breadcrumbItems.length + 1, name: title, item: canonicalUrl });
+  const breadcrumbItems = [{ name: 'Home', path: homePath }, ...crumbParents]
+    .map((crumb) => ({ name: crumb.name, item: `${BASE_URL}${crumb.path}` }))
+    .concat({ name: title, item: canonicalUrl })
+    .map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb }));
   const breadcrumbJsonLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbItems });
   // P1 noindex plan (2026-10-24): a single plate shares ~100% of its text
   // with its locale siblings and with every other plate of the canton. The
