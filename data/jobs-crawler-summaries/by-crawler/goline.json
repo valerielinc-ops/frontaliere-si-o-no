@@ -1,16 +1,16 @@
 {
   "key": "goline",
   "label": "GOLINE SA",
-  "generatedAt": "2026-12-23T13:12:45.356Z",
+  "generatedAt": "2026-12-23T21:53:20.368Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 17118,
-  "avgDurationMs": 17118,
+  "durationMs": 1675,
+  "avgDurationMs": 1675,
   "durationHistory": [
-    17118
+    1675
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-22T13:12:43.239Z",
+      "validThrough": "2027-01-22T21:53:19.685Z",
       "id": "goline-d98f0d9c911f",
       "needsRetranslation": true,
       "firstSeenAt": "2026-04-13T21:46:49.616Z",
@@ -46,7 +46,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6855",
-      "crawledAt": "2026-12-23T13:12:43.239Z",
+      "crawledAt": "2026-12-23T21:53:19.685Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -73,5 +73,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

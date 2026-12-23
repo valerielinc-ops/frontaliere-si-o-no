@@ -1,7 +1,7 @@
 {
   "key": "corealis-consulting-ag",
   "label": "Corealis Consulting AG",
-  "generatedAt": "2026-12-23T13:20:35.080Z",
+  "generatedAt": "2026-12-23T22:02:09.780Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -59,18 +59,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 14452,
-  "avgDurationMs": 14452,
+  "unchangedCount": 2,
+  "durationMs": 10414,
+  "avgDurationMs": 10414,
   "durationHistory": [
-    14452
+    10414
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "corealis-consulting-ag-fcce7bf6016d",
       "slug": "studente-di-lavoro-ai-engineering-m-f-d-corealis-consulting-ag-zurich",
@@ -83,7 +81,7 @@
       "url": "https://corealis.jobs.personio.com/job/2729541?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:20:27.138Z",
+      "crawledAt": "2026-12-23T22:02:06.702Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -103,11 +101,11 @@
       "applyUrl": "https://corealis.jobs.personio.com/job/2729541?language=de",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-07T21:45:32.804Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 34500,
+      "salaryMax": 48200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:20:27.138Z",
+      "validThrough": "2027-01-22T22:02:06.702Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -129,7 +127,7 @@
       "url": "https://corealis.jobs.personio.com/job/2532504?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:20:27.133Z",
+      "crawledAt": "2026-12-23T22:02:06.701Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -148,11 +146,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://corealis.jobs.personio.com/job/2532504?language=de",
       "firstSeenAt": "2026-12-07T21:45:32.803Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:20:27.133Z",
+      "validThrough": "2027-01-22T22:02:06.701Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,7 +159,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "corealis-consulting-ag-248e9abc0539",
       "slug": "industrie-senior-consulente-senior-manager-organisations-erp-transformation-m-w-d-corealis-consulting-ag-zurich",
@@ -174,7 +175,7 @@
       "url": "https://corealis.jobs.personio.com/job/2771234?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:20:27.129Z",
+      "crawledAt": "2026-12-23T22:02:06.700Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -197,7 +198,7 @@
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:20:27.129Z",
+      "validThrough": "2027-01-22T22:02:06.700Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -219,7 +220,7 @@
       "url": "https://corealis.jobs.personio.com/job/2618501?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:20:27.124Z",
+      "crawledAt": "2026-12-23T22:02:06.698Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -242,7 +243,7 @@
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:20:27.124Z",
+      "validThrough": "2027-01-22T22:02:06.698Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -253,5 +254,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }
