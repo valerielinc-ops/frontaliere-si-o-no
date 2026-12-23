@@ -52,6 +52,11 @@ export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: str
 }
 
 const COUNTRY_NAMES = new Set(['svizzera', 'switzerland', 'schweiz', 'suisse']);
+/** Cantons of an official town or locality; the register knows the city of «Biel/Bienne» by its whole name only. */
+const officialPlaceCantons = (name: string): string[] => {
+  const cantons = swissMunicipalityCantons(canonicalSwissCityName(name), { includeOfficialLocalities: true });
+  return normalizeCitySlug(name) === 'biel' ? [...cantons, 'BE'] : cantons;
+};
 const withoutCollisionSuffix = (slug: string): string => slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
 const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
 
@@ -81,18 +86,22 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   const raw = job.location || job.addressLocality || '';
   const location = splitJobLocation(raw, job.canton);
   if (!raw || location.conflict || !location.canton) return false;
-  // Every place the source lists: «Biel/Bienne», «Bern, Bellinzona, Renens VD».
-  for (const part of [location.city, raw, ...raw.split(/[/,()]/)]) {
-    const place = normalizeCitySlug(part.trim().replace(/^\d{4}\s+/, ''));
+  // Every place the source lists: «Biel/Bienne», «Luzern / hybrid». One that
+  // officially lies in another canton contradicts the record itself.
+  let named = false;
+  for (const part of [location.city, raw, ...raw.split(/[/,()]/), job.addressLocality || '']) {
+    const written = part.trim().replace(/^\d{4}\s+/, '');
+    const cantons = officialPlaceCantons(written);
+    if (cantons.length > 0 && !cantons.includes(location.canton)) return false;
+    const place = normalizeCitySlug(written);
     // «Au» is also a French preposition: three letters prove nothing inside a slug.
-    if (place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`)) return true;
+    named ||= place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`);
   }
+  if (named) return true;
   // The longest official name wins: «st-gallen» before «gallen».
   const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
   for (let size = Math.min(4, segments.length); size >= 1; size--) {
-    const cantons = swissMunicipalityCantons(
-      canonicalSwissCityName(segments.slice(-size).join(' ')), { includeOfficialLocalities: true },
-    );
+    const cantons = officialPlaceCantons(segments.slice(-size).join(' '));
     if (cantons.length > 0) return cantons.includes(location.canton);
   }
   return true;

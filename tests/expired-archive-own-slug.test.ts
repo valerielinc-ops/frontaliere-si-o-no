@@ -52,7 +52,6 @@ describe('ownSlugNamesPosting()', () => {
     ['reinigung-putz-beispiel-luzern', 'Luzern / hybrid', 'LU'],
     ['reinigung-putz-beispiel-ticino', 'Ticino', 'TI'],
     ['reinigung-putz-beispiel-biel', 'Biel/Bienne', 'BE'],
-    ['reinigung-putz-beispiel-bellinzona', 'Renens VD, Bellinzona, Bern', 'VD'],
     ['reinigung-putz-beispiel-tafers', 'HFR Tafers', 'FR'],
     ['reinigung-putz-beispiel', 'Visp HR', 'VS'],
   ])('accepts %s for a posting in %s', (slug, location, canton) => {
@@ -63,6 +62,14 @@ describe('ownSlugNamesPosting()', () => {
 
   it('refuses a slug that names a town of another canton', () => {
     expect(ownSlugNamesPosting(row('reinigung-putz-beispiel-winterthur', 'Rapperswil Center', 'SG'), 'reinigung-putz-beispiel-winterthur')).toBe(false);
+  });
+
+  it.each([
+    ['reinigung-putz-beispiel-bellinzona', 'Renens VD, Bellinzona, Bern', 'VD', {}],
+    ['reinigung-putz-beispiel-lausanne', 'Lausanne', 'ZH', {}],
+    ['reinigung-putz-beispiel-neuchatel', 'Neuchâtel (NE)', 'NE', { addressLocality: 'Bern' }],
+  ])('refuses %s when the record contradicts its own canton (%s, %s)', (slug, location, canton, extra) => {
+    expect(ownSlugNamesPosting(row(slug, location, canton, extra), slug)).toBe(false);
   });
 
   it('does not take the country for a place', () => {
