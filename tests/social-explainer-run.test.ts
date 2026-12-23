@@ -743,9 +743,10 @@ describe('a live run queues one video on both platforms', () => {
     expect(pending[0].ledgerEntries.map((e) => e.id)).not.toContain(repeated.id);
   });
 
-  it('never builds a second, different video when one channel already has the slot', async () => {
+  it.each(['with', 'without'])('never builds a second, different video when one channel already has the slot (%s the saved one)', async (saved) => {
     const world = makeWorld();
     await run(world, { only: 'job' });
+    if (saved === 'without') world.deps.manifest.load = () => null;
     const first = loadQueue(world.files.instagram).pending[0] as { ledgerEntries: { id: string; kind: string }[] };
     const repeated = first.ledgerEntries[1];
     // TikTok keeps its queued video; only Instagram would refuse it

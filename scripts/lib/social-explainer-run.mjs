@@ -237,6 +237,13 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
       return stop({ ...base, status: 'skipped', reason: why });
     }
   }
+  // The same rule without a saved video: a refused entry still queued on an open channel, beside a covered one.
+  const stuck = missing.some((channel) => (deps.queue(channel)?.pending ?? []).some((entry) => entry.id === `${kind}-${slotDay}`));
+  if (live && stuck && missing.length < CHANNELS.length) {
+    const why = `${missing.join(' e ')}: voce in coda con contenuti già pubblicati lì, slot coperto sull'altro canale`;
+    log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+    return stop({ ...base, status: 'skipped', reason: why });
+  }
 
   // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
   const voiceProblem = voiceProviderProblem({ provider: deps.voice?.provider, allowFixture: deps.voice?.allowFixture === true, live: deps.voice?.live === true || live });
