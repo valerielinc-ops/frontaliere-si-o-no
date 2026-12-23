@@ -309,6 +309,16 @@ describe('AIL posting identity', () => {
     expect(new Set(postings.map((job) => stableSlugHash(job))).size).toBe(2);
   });
 
+  it('identifies a posting without an application id by the PDF of its call', () => {
+    const block = (links: string) => `<article class="job-position"><h4>Contabile</h4>${links}</article>`;
+    const [withPdf] = parseListingPage(block('<a href="/dam/jcr:33333333-aaaa/Contabile.pdf">Bando</a>'));
+    expect(ailPostingUrls(withPdf).url).toBe(withPdf.pdfUrl);
+    expect(withPdf.pdfUrl).toContain('/dam/jcr:33333333-aaaa/');
+    // The source gives this one no address of its own.
+    const [bare] = parseListingPage(block(''));
+    expect(ailPostingUrls(bare).url).toBe(bare.applyUrl);
+  });
+
   it('recognises a stored posting by its application id, not by its slug', () => {
     const careersPage = 'https://www.ail.ch/AIL/risorse-umane/offerte-di-lavoro.html';
     const stored = { url: careersPage, applyUrl: postings[0].applyUrl, slug: 'capo-progetto-ail-lugano' };

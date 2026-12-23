@@ -531,12 +531,13 @@ export async function fetchAilJobs() {
  * address of the one before it. From June to November 2026 one address,
  * `project-manager-delle-comunicazione-ail-lugano`, showed in turn nine
  * different vacancies, none of them a project manager in communication
- * (issue 22758).
+ * (issue 22758). A posting without an application id is identified by the PDF
+ * of its call; only one with neither is left on the careers page.
  *
- * @param {{ applyUrl: string }} listing
+ * @param {{ applyUrl: string, pdfUrl?: string }} listing
  */
-export function ailPostingUrls({ applyUrl }) {
-  return { url: applyUrl, applyUrl };
+export function ailPostingUrls({ applyUrl, pdfUrl }) {
+  return { url: applyUrl === CAREERS_URL && pdfUrl ? pdfUrl : applyUrl, applyUrl };
 }
 
 /**

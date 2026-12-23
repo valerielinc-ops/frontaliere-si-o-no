@@ -7,6 +7,9 @@ import { join, relative, resolve } from 'node:path';
 import { filterNewForeignClaims, releaseSiblingOwnedRoutes } from '../scripts/lib/crawler-commit-ownership.mjs';
 import { loadSourceHostOwnership } from '../scripts/lib/crawler-source-hosts.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
+import { buildActiveJobBridgePathPlan, planActiveJobCanonAliases } from '../build-plugins/shared/jobCanonBridgePaths';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { jobCanonTarget } from '../infra/cloudflare-worker/locale-router.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
@@ -43,6 +46,8 @@ function writeSlice(repoDir: string, key: string, jobs: unknown[]) {
   const file = join(repoDir, 'data/jobs/by-crawler', `${key}.json`);
   writeFileSync(file, `${JSON.stringify({ crawlerKey: key, jobs }, null, 2)}\n`);
 }
+
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 
 describe('git-commit-data.sh cross-job decontamination preservation', () => {
   it('filters only a route absent from the claimant and uniquely owned elsewhere', () => {
@@ -376,15 +381,66 @@ describe('git-commit-data.sh same-slice route hand-over', () => {
       base: before, remote: before, local: slice(keeper(handedBack), returnedCopy()),
     })).toEqual([]);
 
-    // Two writers moved one route in opposite directions: one copy stays.
-    const left = keeper({ previousSlugs: [FRENCH_ROUTE], previousSlugsByLocale: { fr: [FRENCH_ROUTE] } });
-    const right = returnedCopy();
-    const opposite = slice(left, right);
-    releaseSiblingOwnedRoutes(opposite, {
-      base: slice(left, right),
-      remote: slice(keeper(), right),
-      local: slice(left, returnedCopy({ previousSlugs: [], previousSlugsByLocale: {} })),
+  });
+
+  // Two writers moved one route in opposite directions. The slice order must
+  // not decide who keeps it: the next crawl would rewrite the other answer.
+  it.each([
+    ['the older posting', { first: 20, second: 40 }, 'second'],
+    ['the older posting', { first: 40, second: 20 }, 'first'],
+    ['the lower URL when both are as old', { first: 30, second: 30 }, 'first'],
+    ['the lower URL when no date is known', {}, 'first'],
+  ] as const)('leaves a route moved both ways with %s, in every order', (_rule, age: Job, keeps) => {
+    const seen = (name: string) => (age[name] ? { firstSeenAt: daysAgo(age[name]) } : {});
+    const holding = { previousSlugs: [FRENCH_ROUTE], previousSlugsByLocale: { fr: [FRENCH_ROUTE] } };
+    const without = { previousSlugs: [], previousSlugsByLocale: {} };
+    const first = (extra: Job) => keeper({ ...seen('first'), ...extra });
+    const second = (extra: Job) => returnedCopy({ ...seen('second'), ...extra });
+    for (const order of [(jobs: Job[]) => jobs, (jobs: Job[]) => jobs.reverse()]) {
+      const merged = slice(...order([first(holding), second(holding)]));
+      releaseSiblingOwnedRoutes(merged, {
+        base: slice(first(holding), second(holding)),
+        remote: slice(first(without), second(holding)),
+        local: slice(first(holding), second(without)),
+      });
+      expect(merged.jobs.filter((job) => routesOf(job).has(FRENCH_ROUTE)).map((job) => job.url))
+        .toEqual([`https://jobs.example.test/posting/${keeps}`]);
+    }
+  });
+
+  // An address changes canton when the posting that owns its slug sits in
+  // another one. The page left behind is answered by the /job-canon redirect.
+  it('leaves no address of another canton without an answer', () => {
+    const samePath = (a: string, b: string) => a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+    const answer = (jobs: Job[], { locale, slug, path }: Job) => {
+      const plan = buildActiveJobBridgePathPlan(jobs, { winners: {}, reservedHubSlugs: new Set() });
+      const bridge = plan.bridgePaths.find((planned) => samePath(planned.path, path));
+      if (bridge) return bridge.targetPath;
+      const entry: Job = {};
+      for (const job of jobs) {
+        if (job.slugByLocale[locale] !== slug) continue;
+        entry[locale] = buildCanonicalJobDetailPath(locale, job, slug).replace(/\/[^/]+\/?$/, '');
+      }
+      const alias = planActiveJobCanonAliases(plan, () => undefined).aliases
+        .find((planned) => planned.slug === slug && planned.locale === locale);
+      if (alias) entry.alias = { [locale]: alias.targetPath };
+      return jobCanonTarget(entry, slug, locale);
+    };
+    const first = keeper(absorbed);
+    const second = returnedCopy({ canton: 'VS' });
+    const merged = slice(first, second);
+    const kept = structuredClone(merged.jobs);
+    releaseSiblingOwnedRoutes(merged, {
+      base: slice(first), remote: slice(first), local: slice(keeper(handedBack), second),
     });
-    expect(opposite.jobs.filter((job) => routesOf(job).has(FRENCH_ROUTE))).toHaveLength(1);
+
+    const moved = jobDetailOwnershipRouteClaimsFor(first, { expired: false })
+      .filter(({ slug }: Job) => [COPY_ROUTE, FRENCH_ROUTE].includes(slug));
+    expect(moved).toHaveLength(5);
+    for (const claim of moved) {
+      const page = (job: Job) => buildCanonicalJobDetailPath(claim.locale, job, job.slugByLocale[claim.locale]);
+      expect(samePath(String(answer(kept, claim)), page(first))).toBe(true);
+      expect(samePath(String(answer(merged.jobs, claim)), page(second))).toBe(true);
+    }
   });
 });

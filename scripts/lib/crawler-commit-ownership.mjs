@@ -219,6 +219,17 @@ function jobsByOwnUrl(payload) {
   return byUrl;
 }
 
+/** Order of two postings that does not depend on their place in the slice: oldest first, then URL. */
+function byAgeThenUrl(a, b) {
+  const [ageA, ageB] = [a, b].map((job) => {
+    const seen = Date.parse(job?.firstSeenAt || job?.datePosted || job?.postedDate || '');
+    return Number.isNaN(seen) ? Infinity : seen;
+  });
+  if (ageA !== ageB) return ageA < ageB ? -1 : 1;
+  const [urlA, urlB] = [a, b].map((job) => normalizeJobUrl(job?.url || ''));
+  return urlA < urlB ? -1 : 1;
+}
+
 /**
  * Release the routes the append-only merge gave back to a posting after a
  * writer had moved them to another posting of the SAME slice.
@@ -234,13 +245,19 @@ function jobsByOwnUrl(payload) {
  * A route leaves a posting only when all of this holds:
  *  - the posting carries it as history, never as its current address;
  *  - exactly one other posting of the merged slice holds the same slug, and
- *    serves it in every locale where this one does;
+ *    serves it in every locale where this one does. Locale and slug, not the
+ *    whole path: with the other posting in another canton the address left
+ *    behind is answered by the /job-canon map, which is keyed on those two and
+ *    redirects to the posting that still holds them. Kept here, it would open
+ *    this posting instead;
  *  - a writer's own snapshot proves the hand-over. Either it holds the posting
  *    without the route while the other posting is live at that very URL, or it
  *    removed the route from the posting it had checked out and serves it from
  *    the other one, which is what the write-time identity check
  *    (`decontaminateJobs`, by URL-derived hash) leaves behind.
- * Everything else keeps both copies. Mutates `mergedPayload`.
+ * Everything else keeps both copies. When the two writers prove opposite
+ * hand-overs, the older posting keeps the route (then the lower URL), whatever
+ * the order of the slice. Mutates `mergedPayload`.
  *
  * @param {unknown} mergedPayload
  * @param {{ base?: unknown, remote?: unknown, local?: unknown }} snapshots
@@ -268,30 +285,35 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
     return active.get(job);
   };
 
+  /** True when a writer moved `slug` from `job` to `owner` and every address of it keeps an answer. */
+  const movedTo = (job, owner, slug) => {
+    const url = normalizeJobUrl(job.url || '');
+    const ownerUrl = normalizeJobUrl(owner.url || '');
+    if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) return false;
+    const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
+    if (own.length === 0
+      || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) return false;
+    const ownerLocales = new Set(
+      routeClaims(owner).filter((claim) => claim.slug === slug).map((claim) => claim.locale),
+    );
+    if (own.some((claim) => !ownerLocales.has(claim.locale))) return false;
+
+    const ownerIsLive = own.every((claim) => activeRoutesOf(owner).has(claim.routeKey));
+    return writers.some((writer) => writer.has(url) && !holds(writer, url, slug)
+      && (ownerIsLive || (holds(baseByUrl, url, slug) && holds(writer, ownerUrl, slug))));
+  };
+
   const released = [];
   const routesByJob = new Map();
   for (const [slug, pair] of contested) {
-    for (const [job, owner] of [[...pair], [...pair].reverse()]) {
-      const url = normalizeJobUrl(job.url || '');
-      const ownerUrl = normalizeJobUrl(owner.url || '');
-      if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) continue;
-      const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
-      if (own.length === 0
-        || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) continue;
-      const ownerLocales = new Set(
-        routeClaims(owner).filter((claim) => claim.slug === slug).map((claim) => claim.locale),
-      );
-      if (own.some((claim) => !ownerLocales.has(claim.locale))) continue;
-
-      const ownerIsLive = own.every((claim) => activeRoutesOf(owner).has(claim.routeKey));
-      const handedOver = writers.some((writer) => writer.has(url) && !holds(writer, url, slug)
-        && (ownerIsLive || (holds(baseByUrl, url, slug) && holds(writer, ownerUrl, slug))));
-      if (!handedOver) continue;
-      if (!routesByJob.has(job)) routesByJob.set(job, new Map());
-      routesByJob.get(job).set(slug, ownerUrl);
-      released.push({ slug, from: url, owner: ownerUrl });
-      break; // One holder is left: it keeps the route.
-    }
+    const [first, second] = [...pair].sort(byAgeThenUrl);
+    // Never both: one holder is left and keeps the route.
+    const job = movedTo(second, first, slug) ? second : movedTo(first, second, slug) ? first : null;
+    if (!job) continue;
+    const ownerUrl = normalizeJobUrl((job === first ? second : first).url);
+    if (!routesByJob.has(job)) routesByJob.set(job, new Map());
+    routesByJob.get(job).set(slug, ownerUrl);
+    released.push({ slug, from: normalizeJobUrl(job.url), owner: ownerUrl });
   }
   for (const [job, routes] of routesByJob) {
     removePreviousSlugRoutes(job, routes, {
