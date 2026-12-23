@@ -43,17 +43,17 @@ const HOWTO_CALCULATOR = {
 const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'direct-employers': {
   title: 'Pubblica gratis un’offerta di lavoro | Frontaliere Ticino',
-  description: 'Piccole aziende e negozi possono pubblicare gratis un’offerta in Ticino senza account: verifica del datore, moderazione umana e scadenza automatica dopo 30 giorni.',
+  description: 'Piccole aziende e negozi pubblicano gratis un’offerta di lavoro in Ticino: accedi con Google, LinkedIn o email. Resta online finché non la togli.',
   keywords: 'pubblicare offerta lavoro ticino gratis, offerta lavoro negozio ticino, datore lavoro ticino, candidatura frontaliere',
   ogTitle: 'Pubblica gratis un’offerta di lavoro',
-  ogDescription: 'Un accesso sicuro al flusso publisher gratuito per i piccoli datori. Verifica reCAPTCHA, moderazione e scadenza automatica.',
+  ogDescription: 'Un modulo gratuito per i piccoli datori in Ticino: accedi, descrivi il posto e indica il link per candidarsi.',
   canonicalPath: '/pubblica-offerta-gratuita/',
   structuredData: {
    "@context": "https://schema.org",
    "@type": "WebPage",
    "name": "Pubblica gratis un’offerta di lavoro",
    "url": `${BASE_URL}/pubblica-offerta-gratuita/`,
-   "description": "Flusso publisher gratuito per inviare un’offerta alla moderazione di Frontaliere Ticino.",
+   "description": "Modulo gratuito per pubblicare un’offerta di lavoro in Ticino su Frontaliere Ticino.",
    "inLanguage": "it",
    "isPartOf": { "@id": `${BASE_URL}/#website` },
    "publisher": { "@id": `${BASE_URL}/#organization` }
@@ -79,30 +79,30 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  'direct-employers-en': {
   title: 'Post a free job offer | Frontaliere Ticino',
-  description: 'Small businesses and shops can post a free Ticino job offer through the publisher flow: secure access, reCAPTCHA verification, moderation and automatic expiry.',
-  keywords: 'post free job Ticino, small employer Ticino, job offer without account, cross-border worker jobs',
+  description: 'Small businesses and shops can post a Ticino job for free: sign in with Google, LinkedIn or email. The ad stays online until you remove it.',
+  keywords: 'post free job Ticino, small employer Ticino, free job ad Ticino, cross-border worker jobs',
   ogTitle: 'Post a free job offer',
-  ogDescription: 'A secure publisher flow for small employers who are not online. reCAPTCHA verification, moderation and automatic expiry.',
+  ogDescription: 'A free form for small employers in Ticino: sign in, describe the job and add the application link.',
   canonicalPath: '/en/post-free-job/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Post a free job offer", "url": `${BASE_URL}/en/post-free-job/`, "description": "Publisher flow for small employers who want to submit a free job offer for moderation.", "inLanguage": "en", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Post a free job offer", "url": `${BASE_URL}/en/post-free-job/`, "description": "Free form to post a job in Ticino on Frontaliere Ticino.", "inLanguage": "en", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'direct-employers-de': {
   title: 'Kostenloses Stellenangebot veröffentlichen | Frontaliere Ticino',
-  description: 'Kleine Unternehmen und Geschäfte können kostenlos Stellen im Tessin ohne Konto veröffentlichen: Arbeitgeberprüfung, Moderation und Ablauf nach 30 Tagen.',
-  keywords: 'kostenlose Stelle Tessin veröffentlichen, kleine Arbeitgeber Tessin, Stelle ohne Konto, Jobs Grenzgänger',
+  description: 'Kleine Betriebe und Geschäfte veröffentlichen Stellen im Tessin kostenlos: Anmeldung mit Google, LinkedIn oder E-Mail. Online, bis Sie das Inserat entfernen.',
+  keywords: 'kostenlose Stelle Tessin veröffentlichen, kleine Arbeitgeber Tessin, Stelle gratis inserieren, Jobs Grenzgänger',
   ogTitle: 'Kostenloses Stellenangebot veröffentlichen',
-  ogDescription: 'Ein sicherer Publisher-Ablauf für kleine Arbeitgeber ohne Online-Portal. Prüfung, Moderation und automatische Löschung.',
+  ogDescription: 'Kostenloses Formular für kleine Arbeitgeber im Tessin: anmelden, Stelle beschreiben, Bewerbungslink angeben.',
   canonicalPath: '/de/kostenlose-stelle-veroeffentlichen/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Kostenloses Stellenangebot veröffentlichen", "url": `${BASE_URL}/de/kostenlose-stelle-veroeffentlichen/`, "description": "Publisher-Ablauf für kleine Arbeitgeber, die ein kostenloses Stellenangebot zur Moderation senden möchten.", "inLanguage": "de", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Kostenloses Stellenangebot veröffentlichen", "url": `${BASE_URL}/de/kostenlose-stelle-veroeffentlichen/`, "description": "Kostenloses Formular zum Veröffentlichen einer Stelle im Tessin auf Frontaliere Ticino.", "inLanguage": "de", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'direct-employers-fr': {
   title: 'Publier gratuitement une offre d’emploi | Frontaliere Ticino',
-  description: 'Les petites entreprises et commerces peuvent publier une offre gratuite au Tessin sans compte : vérification de l’employeur, modération et expiration après 30 jours.',
-  keywords: 'publier offre emploi gratuite Tessin, petit employeur Tessin, offre sans compte, emploi frontalier',
+  description: 'Petites entreprises et commerces : publiez gratuitement une offre au Tessin. Connexion Google, LinkedIn ou e-mail. En ligne jusqu’à ce que vous la retiriez.',
+  keywords: 'publier offre emploi gratuite Tessin, petit employeur Tessin, annonce gratuite Tessin, emploi frontalier',
   ogTitle: 'Publier gratuitement une offre d’emploi',
-  ogDescription: 'Un flux publisher sécurisé pour les petits employeurs sans portail en ligne. Vérification reCAPTCHA, modération et expiration automatique.',
+  ogDescription: 'Un formulaire gratuit pour les petits employeurs au Tessin : connectez-vous, décrivez le poste et indiquez le lien de candidature.',
   canonicalPath: '/fr/publier-offre-gratuite/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Publier gratuitement une offre d’emploi", "url": `${BASE_URL}/fr/publier-offre-gratuite/`, "description": "Flux publisher pour les petits employeurs qui souhaitent envoyer une offre gratuite à modérer.", "inLanguage": "fr", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Publier gratuitement une offre d’emploi", "url": `${BASE_URL}/fr/publier-offre-gratuite/`, "description": "Formulaire gratuit pour publier une offre d’emploi au Tessin sur Frontaliere Ticino.", "inLanguage": "fr", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'permanent-employers-en': {
   title: 'Employers open to spontaneous applications | Frontaliere Ticino',

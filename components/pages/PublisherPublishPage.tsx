@@ -1589,7 +1589,7 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
  {isEdit ? t('publisher.editTitle') : t('publisher.title')}
  </h1>
- <p className="text-subtle max-w-lg mx-auto">{t('publisher.subtitle')}</p>
+ <p className="text-subtle max-w-lg mx-auto">{t(isFree ? 'publisher.subtitle.free' : 'publisher.subtitle')}</p>
  </div>
 
  <form onSubmit={handleSubmit} className="space-y-8">

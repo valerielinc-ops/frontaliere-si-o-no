@@ -4,6 +4,7 @@
 // (services/i18n.ts), NOT with the fr-core chunk every route waits for.
 const frNsPublisher: Record<string, string> = {
  'publisher.subtitle': 'Touchez des milliers de frontaliers au Tessin. Votre annonce reste en ligne 30 jours avec renouvellement automatique.',
+ 'publisher.subtitle.free': 'Votre annonce rejoint gratuitement les offres et reste en ligne jusqu’à ce que vous la retiriez.',
  'publisher.loginRequired': 'Connectez-vous pour publier une offre d\'emploi.',
  'publisher.loginCta': 'Se connecter',
  'publisher.gate.subtitle': 'Connectez-vous avec Google, LinkedIn ou e-mail pour publier votre offre. L’inscription inclut les communications décrites dans les conditions.',
@@ -411,14 +412,13 @@ const frNsPublisher: Record<string, string> = {
   'journalistDashboard.editor.cancel': 'Annuler',
   'directEmployer.eyebrow': 'Canal direct pour les employeurs locaux',
   'directEmployer.title': 'Publier gratuitement une offre',
-  'directEmployer.intro': 'Un formulaire simple pour le commerce de quartier, la charcuterie ou l’atelier sans portail d’emploi en ligne. Entreprise, lieu, rôle, contrat, description et contact suffisent : aucun compte obligatoire.',
+  'directEmployer.intro': 'Un formulaire simple pour le commerce de quartier, la charcuterie ou l’atelier : connectez-vous, indiquez l’entreprise, le lieu, le poste et la description, puis le lien pour postuler.',
   'directEmployer.companyName': 'Nom de l’entreprise',
   'directEmployer.website': 'Site officiel',
   'directEmployer.location': 'Localité',
   'directEmployer.optional': 'facultatif',
   'directEmployer.disabled': 'Ce canal est temporairement indisponible. Réessayez plus tard.',
   'directEmployer.submitting': 'Envoi…',
-  'directEmployer.submit': 'Envoyer pour vérification',
   'directEmployer.loading': 'Vérification de la disponibilité du canal…',
   'directEmployer.permanentEyebrow': 'Candidatures spontanées',
   'directEmployer.permanentTitle': 'Employeurs qui acceptent les candidatures',

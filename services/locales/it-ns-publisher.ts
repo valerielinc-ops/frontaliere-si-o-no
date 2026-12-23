@@ -4,6 +4,7 @@
 // (services/i18n.ts), NOT with the it-core chunk every route waits for.
 const translations: Record<string, string> = {
  'publisher.subtitle': 'Raggiungi migliaia di frontalieri in Ticino. Il tuo annuncio resta online 30 giorni con rinnovo automatico.',
+ 'publisher.subtitle.free': 'Il tuo annuncio entra gratis nel listino e resta online finché non lo togli.',
  'publisher.loginRequired': 'Accedi per pubblicare un annuncio di lavoro.',
  'publisher.loginCta': 'Accedi',
  'publisher.gate.subtitle': 'Accedi con Google, LinkedIn o email per pubblicare la tua offerta. La registrazione include le comunicazioni descritte nei Termini e condizioni.',
@@ -411,14 +412,13 @@ const translations: Record<string, string> = {
  'journalistDashboard.editor.cancel': 'Annulla',
  'directEmployer.eyebrow': 'Canale diretto per datori locali',
  'directEmployer.title': 'Pubblica gratis la tua offerta',
- 'directEmployer.intro': 'Una scheda semplice per la salumeria, il negozio o il laboratorio che non ha un portale online. Bastano azienda, sede, ruolo, contratto, descrizione e un contatto: nessun account obbligatorio.',
+ 'directEmployer.intro': 'Un modulo semplice per il negozio, la salumeria o il laboratorio: accedi, indica azienda, sede, ruolo e descrizione, poi il link per candidarsi.',
  'directEmployer.companyName': 'Nome dell’azienda',
  'directEmployer.website': 'Sito ufficiale',
  'directEmployer.location': 'Località',
  'directEmployer.optional': 'facoltativo',
  'directEmployer.disabled': 'Il canale non è temporaneamente disponibile. Riprova più tardi.',
  'directEmployer.submitting': 'Invio in corso…',
- 'directEmployer.submit': 'Invia per la verifica',
  'directEmployer.loading': 'Controllo disponibilità del canale…',
  'directEmployer.permanentEyebrow': 'Candidature spontanee',
  'directEmployer.permanentTitle': 'Aziende che accettano candidature',

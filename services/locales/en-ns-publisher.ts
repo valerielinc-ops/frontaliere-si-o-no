@@ -4,6 +4,7 @@
 // (services/i18n.ts), NOT with the en-core chunk every route waits for.
 const enNsPublisher: Record<string, string> = {
  'publisher.subtitle': 'Reach thousands of cross-border workers in Ticino. Your ad stays online for 30 days with automatic renewal.',
+ 'publisher.subtitle.free': 'Your ad joins the listing for free and stays online until you remove it.',
  'publisher.loginRequired': 'Sign in to post a job ad.',
  'publisher.loginCta': 'Sign in',
  'publisher.gate.subtitle': 'Sign in with Google, LinkedIn or email to post your job ad. Registration includes the communications described in the Terms and Conditions.',
@@ -411,14 +412,13 @@ const enNsPublisher: Record<string, string> = {
   'journalistDashboard.editor.cancel': 'Cancel',
   'directEmployer.eyebrow': 'Direct channel for local employers',
   'directEmployer.title': 'Post your job for free',
-  'directEmployer.intro': 'A simple form for the neighbourhood shop, deli or workshop without an online careers portal. Add the business, place, role, contract, description and a contact: no account required.',
+  'directEmployer.intro': 'A simple form for the neighbourhood shop, deli or workshop: sign in, add the business, place, role and description, then the application link.',
   'directEmployer.companyName': 'Business name',
   'directEmployer.website': 'Official website',
   'directEmployer.location': 'Location',
   'directEmployer.optional': 'optional',
   'directEmployer.disabled': 'This channel is temporarily unavailable. Please try again later.',
   'directEmployer.submitting': 'Submitting…',
-  'directEmployer.submit': 'Submit for review',
   'directEmployer.loading': 'Checking channel availability…',
   'directEmployer.permanentEyebrow': 'Spontaneous applications',
   'directEmployer.permanentTitle': 'Employers accepting applications',

@@ -3598,7 +3598,7 @@ Regole:
  // Publisher portal — pubblica un annuncio di lavoro
  'publisher.title': 'Pubblica un\'offerta di lavoro',
  'seo.directEmployer.title': 'Pubblica gratis un’offerta di lavoro | Frontaliere Ticino',
- 'seo.directEmployer.description': 'Piccole aziende e negozi possono pubblicare gratis un’offerta in Ticino tramite il flusso publisher: accesso sicuro, verifica reCAPTCHA, moderazione e scadenza automatica.',
+ 'seo.directEmployer.description': 'Piccole aziende e negozi pubblicano gratis un’offerta di lavoro in Ticino: accedi con Google, LinkedIn o email. Resta online finché non la togli.',
  'seo.permanentEmployer.title': 'Aziende aperte a candidature spontanee | Frontaliere Ticino',
 'seo.permanentEmployer.description': 'Elenco pubblico di aziende individuate dal prospector perché raccolgono candidature spontanee. I segnali dei candidati sono secondari e non sono posti di lavoro aperti.',
 

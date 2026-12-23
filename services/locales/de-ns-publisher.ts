@@ -4,6 +4,7 @@
 // (services/i18n.ts), NOT with the de-core chunk every route waits for.
 const deNsPublisher: Record<string, string> = {
  'publisher.subtitle': 'Erreichen Sie Tausende von Grenzgängern im Tessin. Ihr Inserat bleibt 30 Tage online mit automatischer Verlängerung.',
+ 'publisher.subtitle.free': 'Ihr Inserat erscheint kostenlos in der Stellenliste und bleibt online, bis Sie es entfernen.',
  'publisher.loginRequired': 'Melden Sie sich an, um ein Stelleninserat aufzugeben.',
  'publisher.loginCta': 'Anmelden',
  'publisher.gate.subtitle': 'Melden Sie sich mit Google, LinkedIn oder E-Mail an, um Ihr Stelleninserat aufzugeben. Die Registrierung umfasst die in den Nutzungsbedingungen beschriebenen Mitteilungen.',
@@ -411,14 +412,13 @@ const deNsPublisher: Record<string, string> = {
   'journalistDashboard.editor.cancel': 'Abbrechen',
   'directEmployer.eyebrow': 'Direkter Kanal für lokale Arbeitgeber',
   'directEmployer.title': 'Stellenangebot kostenlos veröffentlichen',
-  'directEmployer.intro': 'Ein einfaches Formular für den Quartierladen, die Metzgerei oder die Werkstatt ohne Online-Karriereportal. Unternehmen, Ort, Rolle, Vertrag, Beschreibung und Kontakt genügen: kein Konto erforderlich.',
+  'directEmployer.intro': 'Ein einfaches Formular für den Quartierladen, die Metzgerei oder die Werkstatt: anmelden, Unternehmen, Ort, Rolle und Beschreibung angeben, dann den Bewerbungslink.',
   'directEmployer.companyName': 'Name des Unternehmens',
   'directEmployer.website': 'Offizielle Website',
   'directEmployer.location': 'Ort',
   'directEmployer.optional': 'optional',
   'directEmployer.disabled': 'Dieser Kanal ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.',
   'directEmployer.submitting': 'Wird gesendet…',
-  'directEmployer.submit': 'Zur Prüfung senden',
   'directEmployer.loading': 'Verfügbarkeit des Kanals wird geprüft…',
   'directEmployer.permanentEyebrow': 'Spontanbewerbungen',
   'directEmployer.permanentTitle': 'Arbeitgeber, die Bewerbungen annehmen',
