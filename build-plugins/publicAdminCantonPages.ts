@@ -63,7 +63,7 @@ import { companyHubSegment } from './shared/publicAdminLinks';
 import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
-import { PART_TIME_MAX_WORKLOAD, workloadPercent } from '../scripts/lib/employment-workload.mjs';
+import { isPartTimeWorkload } from '../scripts/lib/employment-workload.mjs';
 
 export const PUBLIC_ADMIN_SITEMAP_FILE = 'sitemap-public-admin.xml';
 /** Rows per employer: the employer page is one click away and the page stays light. */
@@ -99,8 +99,8 @@ function listingMeta(listing: PublicAdminListing, locale: CantonLocale, title: s
   const { job, deadline } = listing;
   const { pensum, contract } = declaredWorkload(job, title);
   const place = titleCaseLocalityIfLowercase(stripLiteralMarkdown(String(job.addressLocality || job.location || '').trim()));
-  // A «40 %» title must not sit next to a guessed «full-time».
-  const type = contract === 'full-time' && workloadPercent(title) < PART_TIME_MAX_WORKLOAD ? 'part-time' : contract;
+  // A «40 %» title must not sit next to a guessed «full-time»; «50% travel» is not a workload.
+  const type = contract === 'full-time' && isPartTimeWorkload(title) ? 'part-time' : contract;
   const posted = resolveReportedPostingDate(job);
   return [
     esc(place),

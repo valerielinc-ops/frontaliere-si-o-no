@@ -285,6 +285,8 @@ describe('emitted pages and links', () => {
         ...(i === 1 ? { validThrough: dayFromNow(40) } : {}),
         // A workload stated in the title only.
         ...(i === 2 ? { title: 'Jurist 40%', titleByLocale: perLocale(() => 'Jurist 40%') } : {}),
+        // A percentage that is not a workload: the row stays full-time.
+        ...(i === 3 ? { title: 'Jurist, 50% Reisen inklusive', titleByLocale: perLocale(() => 'Jurist, 50% Reisen inklusive') } : {}),
       })),
       ...past,
       ...jobsOf('Kanton Zürich', 'kanton-zuerich', 'ZH', 'Zürich', 4),
