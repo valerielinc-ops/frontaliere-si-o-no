@@ -18,6 +18,7 @@ import {
   claimAdsReprompt,
   isAdsRepromptAddress,
   isAdsRepromptDue,
+  isAdsRepromptPageLoading,
   isAdsRepromptRoute,
   isAdsRepromptScreenBusy,
   isAdsRepromptStepTarget,
@@ -90,6 +91,11 @@ export interface AdsRepromptRunner {
   stop(): void;
 }
 
+/** A public browsing page whose address carries no code, payment return or email link. */
+function isAdmitted(href: string): boolean {
+  return isAdsRepromptAddress(href) && isAdsRepromptRoute(parsePath(new URL(href).pathname).route);
+}
+
 /** `landingHref`: the address the document was loaded with, before any clean-up of its parameters. */
 export function startAdsConsentReprompt(landingHref: string): AdsRepromptRunner {
   const storage = browserStorage();
@@ -155,14 +161,9 @@ export function startAdsConsentReprompt(landingHref: string): AdsRepromptRunner 
     }
   };
 
-  const pageAllows = (): boolean => {
-    const { href, pathname } = window.location;
-    const addresses = [href];
-    try {
-      if (new URL(landingHref).pathname === pathname) addresses.push(landingHref);
-    } catch { /* no landing address to check */ }
-    return addresses.every(isAdsRepromptAddress) && isAdsRepromptRoute(parsePath(pathname).route);
-  };
+  // Arrived from an email, a payment or with a code: nothing until the next load.
+  const landingAdmitted = isAdmitted(landingHref);
+  const pageAllows = (): boolean => landingAdmitted && isAdmitted(window.location.href);
 
   const track = (outcome: AdsRepromptOutcome) => {
     try {
@@ -232,7 +233,8 @@ export function startAdsConsentReprompt(landingHref: string): AdsRepromptRunner 
       if (ready && listening && onPage >= ADS_REPROMPT_SETTLE_MS) break;
       if (total >= ADS_REPROMPT_READY_TIMEOUT_MS) return;
       await sleep(POLL_MS);
-      onPage = document.visibilityState === 'visible' ? onPage + POLL_MS : 0;
+      // The wait starts over while a skeleton is up: the gate comes with the content.
+      onPage = document.visibilityState === 'visible' && !isAdsRepromptPageLoading(document) ? onPage + POLL_MS : 0;
     }
     if (prompting || !due() || !pageAllows() || isAdsConsentMessageOnScreen()) return;
     // Below sign-in gates and the rewarded offer, above promotional popups.

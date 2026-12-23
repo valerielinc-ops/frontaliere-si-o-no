@@ -8,8 +8,9 @@
  * waits for the repeat interval. At most one attempt per visit, in one tab.
  *
  * The state lives in its own localStorage key: the decision timestamp in
- * adsConsent.ts does not move on a second refusal. Unusable storage means no
- * re-ask.
+ * adsConsent.ts does not move on a second refusal. It does move on a "no" given
+ * after a "yes", which is how such a refusal is recognised. The key stays after
+ * an acceptance. Unusable storage means no re-ask.
  */
 import { ADS_CONSENT_DECISION_AT_STORAGE_KEY, ADS_CONSENT_DENIED, type AdsConsentValue } from './adsConsent';
 
@@ -26,6 +27,8 @@ export const ADS_REPROMPT_DEFAULT_REPEAT_HOURS = 7 * 24;
 export const ADS_REPROMPT_MAX_HOURS = 365 * 24;
 
 const HOUR_MS = 60 * 60 * 1000;
+// One decision is re-stamped by every listener of adsConsent.ts, milliseconds apart.
+const SAME_DECISION_MS = 1000;
 
 export interface AdsRepromptConfig {
   enabled: boolean;
@@ -60,6 +63,8 @@ export interface AdsRepromptState {
   askedAt?: number;
   /** Last attempt: one per visit. */
   claimedAt?: number;
+  /** Decision timestamp of the refusal; kept after an acceptance. */
+  decidedAt?: number;
 }
 
 export type AdsRepromptStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -83,6 +88,7 @@ export function readAdsRepromptState(storage: AdsRepromptStorage): AdsRepromptSt
       ...(isTime(parsed.refusedAt) ? { refusedAt: parsed.refusedAt } : {}),
       ...(isTime(parsed.askedAt) ? { askedAt: parsed.askedAt } : {}),
       ...(isTime(parsed.claimedAt) ? { claimedAt: parsed.claimedAt } : {}),
+      ...(isTime(parsed.decidedAt) ? { decidedAt: parsed.decidedAt } : {}),
     };
   } catch {
     return null;
@@ -103,18 +109,18 @@ function touched(state: AdsRepromptState | null, now: number): AdsRepromptState 
   return { ...state, activeAt: now, visitAt: now };
 }
 
-function storedDecisionAt(storage: AdsRepromptStorage, now: number): number {
+function storedDecisionAt(storage: AdsRepromptStorage, now: number): number | undefined {
   try {
     const at = Number(storage.getItem(ADS_CONSENT_DECISION_AT_STORAGE_KEY));
-    return isTime(at) && at <= now ? at : now;
+    return isTime(at) && at <= now ? at : undefined;
   } catch {
-    return now;
+    return undefined;
   }
 }
 
 /**
- * Page view (or consent change). For a refusal: records the activity and, once,
- * when the visitor refused. Otherwise forgets the refusal and returns null.
+ * Page view (or consent change). For a refusal: records the activity and when
+ * the visitor refused. Otherwise forgets the refusal and returns null.
  */
 export function recordAdsRepromptVisit(
   storage: AdsRepromptStorage,
@@ -125,13 +131,21 @@ export function recordAdsRepromptVisit(
   if (stored === undefined) return null;
   if (consent !== ADS_CONSENT_DENIED) {
     if (stored?.refusedAt !== undefined) {
-      const { refusedAt: _forgotten, ...rest } = stored;
-      writeState(storage, rest);
+      const { refusedAt, askedAt: _forgotten, ...rest } = stored;
+      writeState(storage, { ...rest, decidedAt: rest.decidedAt ?? refusedAt });
     }
     return null;
   }
   const next = touched(stored, now);
-  next.refusedAt ??= storedDecisionAt(storage, now);
+  const decidedAt = storedDecisionAt(storage, now);
+  if (decidedAt !== undefined && stored?.decidedAt !== undefined && decidedAt - stored.decidedAt > SAME_DECISION_MS) {
+    // A "no" after the choice had changed: the repeat interval runs from it.
+    next.refusedAt = decidedAt;
+    next.askedAt = decidedAt;
+  } else {
+    next.refusedAt ??= decidedAt ?? now;
+  }
+  if (decidedAt !== undefined) next.decidedAt = decidedAt;
   return writeState(storage, next) ? next : null;
 }
 
@@ -203,6 +217,8 @@ export function isAdsRepromptAddress(href: string): boolean {
 const BUSY_SELECTOR = [
   // Any modal: sign-in, application, checkout, rewarded video, search, menus.
   '[aria-modal="true"]',
+  // The sign-in section inside a job page (not a modal), even below the fold.
+  '#job-auth-gate',
   'dialog[open]',
   '[role="dialog"] input',
   '[role="dialog"] textarea',
@@ -235,6 +251,11 @@ export function isAdsRepromptScreenBusy(doc: Document): boolean {
   const gate = (doc.defaultView as (Window & { __ftOfferwallGate?: { state?: string } }) | null)?.__ftOfferwallGate;
   if (gate?.state === 'released') return true;
   return Array.from(doc.querySelectorAll(BUSY_SELECTOR)).some((el) => !el.closest('.fc-consent-root') && isShown(el));
+}
+
+/** A skeleton is still on screen: a sign-in section may be about to appear. */
+export function isAdsRepromptPageLoading(doc: Document): boolean {
+  return doc.querySelector('[data-page-loading]') !== null;
 }
 
 /** A click or focus that may open one of those steps: the page gives up its attempt. */

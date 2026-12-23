@@ -4,6 +4,8 @@
  * and how (services/adsConsentRepromptRunner.ts). Fake clock, fake Funding
  * Choices and TCF API.
  */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const track = vi.fn();
@@ -16,7 +18,8 @@ vi.mock('@/services/firebase', () => ({
   fetchAndActivate: () => fetchAndActivate(),
   getPublicConfigValue: async (key: string) => remoteConfig[key] ?? null,
 }));
-vi.mock('@/services/router', () => ({ parsePath: () => ({ route: routeTab }) }));
+let routeByPath: Record<string, Record<string, unknown>> = {};
+vi.mock('@/services/router', () => ({ parsePath: (path: string) => ({ route: routeByPath[path] ?? routeTab }) }));
 
 import {
   ADS_REPROMPT_STATE_KEY,
@@ -35,6 +38,7 @@ import {
 import { startAdsConsentReprompt, type AdsRepromptRunner } from '@/services/adsConsentRepromptRunner';
 import { ADS_CONSENT_CHANGE_EVENT } from '@/services/adsConsent';
 import { getActiveSlotId, releaseSlot, requestSlot, POPUP_PRIORITY } from '@/services/popupQueue';
+import SkeletonFallback, { SkeletonJobBoard, SkeletonJobDetail } from '@/components/shared/Skeletons';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -147,6 +151,45 @@ describe('when to ask again', () => {
     expect(due(START + 2 * HOUR)).toBe(false);
   });
 
+  describe('a new "no" after a "yes"', () => {
+    const decide = (at: number) => storage.setItem('frontaliere_ads_consent_decision_at', String(at));
+    const askedOnce = () => {
+      decide(START);
+      visit(START);
+      expect(due(START + HOUR)).toBe(true);
+      claimAdsReprompt(storage, START + HOUR);
+      markAdsRepromptAsked(storage, START + HOUR);
+    };
+    const expectSevenDaysFrom = (refusal: number) => {
+      expect(due(refusal + HOUR)).toBe(false);
+      expect(due(refusal + 2 * DAY)).toBe(false);
+      expect(due(refusal + 7 * DAY + 2 * HOUR)).toBe(true);
+    };
+
+    it('restarts the 7 days from the new refusal', () => {
+      askedOnce();
+      decide(START + 30 * DAY);
+      recordAdsRepromptVisit(storage, 'granted', START + 30 * DAY);
+      decide(START + 31 * DAY);
+      visit(START + 31 * DAY);
+      expectSevenDaysFrom(START + 31 * DAY);
+    });
+
+    it('does so when the "yes" was given where nothing was watching', () => {
+      askedOnce();
+      decide(START + 31 * DAY);
+      visit(START + 31 * DAY);
+      expectSevenDaysFrom(START + 31 * DAY);
+    });
+
+    it('keeps a first refusal first when its timestamp moves by milliseconds', () => {
+      decide(START);
+      visit(START);
+      decide(START + 3);
+      expect(due(START + HOUR)).toBe(true);
+    });
+  });
+
   it('never asks when the browser storage is unavailable', () => {
     expect(readAdsRepromptState(brokenStorage)).toBeUndefined();
     expect(recordAdsRepromptVisit(brokenStorage, 'denied', START)).toBeNull();
@@ -189,6 +232,7 @@ describe('where it must not open', () => {
     ['rewarded video dialog', '<div role="dialog" aria-modal="true">Video</div>'],
     ['offerwall', '<div class="fc-monetization-dialog-container">x</div>'],
     ['Google One Tap', '<div id="credential_picker_container"></div>'],
+    ['sign-in gate inside a job page, even below the fold', '<div style="position:absolute;top:5000px"><div id="job-auth-gate" role="region"><button>Accedi</button></div></div>'],
   ])('sees a %s on screen', (_name, html) => {
     expect(isAdsRepromptScreenBusy(document)).toBe(false);
     document.body.innerHTML = html;
@@ -199,6 +243,12 @@ describe('where it must not open', () => {
     document.body.innerHTML = '<div style="display:none"><div role="dialog" aria-modal="true">x</div></div>'
       + '<div role="dialog" aria-modal="false"><button>Attiva avviso</button></div>'
       + '<div class="fc-consent-root"><div role="dialog" aria-modal="true">CMP</div></div>';
+    expect(isAdsRepromptScreenBusy(document)).toBe(false);
+  });
+
+  it('ignores a hidden job gate and the newsletter box present on most pages', () => {
+    document.body.innerHTML = '<div hidden><div id="job-auth-gate">x</div></div>'
+      + '<form><input type="email"><button>Iscriviti</button></form>';
     expect(isAdsRepromptScreenBusy(document)).toBe(false);
   });
 
@@ -265,6 +315,7 @@ describe('showing the message', () => {
     document.body.innerHTML = '';
     window.history.replaceState(null, '', '/cerca-lavoro-ticino/');
     routeTab = { activeTab: 'job-board' };
+    routeByPath = {};
     remoteConfig = { ADS_CONSENT_REPROMPT: 'on' };
     tcf = [];
     track.mockClear();
@@ -355,6 +406,7 @@ describe('showing the message', () => {
     ['the address carries a code', () => { window.history.replaceState(null, '', '/cerca-lavoro-ticino/?token=abc'); }],
     ['a sign-in modal is open', () => { document.body.innerHTML = '<div role="dialog" aria-modal="true">x</div>'; }],
     ['a sign-in gate holds the popup queue', () => { requestSlot('gate', POPUP_PRIORITY.AUTH_GATE); }],
+    ['the job page shows its sign-in gate', () => { document.body.innerHTML = '<div id="job-auth-gate"><button>Accedi</button></div>'; }],
     ['the reader paid for no ads', () => { window.localStorage.setItem('reader_noads_active', 'true'); }],
     ['the visitor is a robot', () => { Object.defineProperty(navigator, 'webdriver', { configurable: true, value: true }); }],
     ['Funding Choices never loads', () => { (window as unknown as { googlefc: unknown }).googlefc = {}; }],
@@ -377,14 +429,48 @@ describe('showing the message', () => {
     expect(googlefc.callbackQueue).toBeUndefined();
   });
 
-  it('keeps an email-link landing out even after the address is cleaned', async () => {
+  it.each([
+    ['an email link', '/cerca-lavoro-ticino/?ac=code&ne=a%40b.ch', 'job-board'],
+    ['a payment return', '/cerca-lavoro-ticino/infermiere/?application_concierge_payment_return=1', 'job-board'],
+    ['a personal section', '/preferenze-newsletter/', 'newsletter-preferences'],
+  ])('leaves the whole document alone after landing from %s', async (_name, landing, activeTab) => {
     refusedYesterday();
-    await open(`${window.location.origin}/cerca-lavoro-ticino/?ac=code&ne=a%40b.ch`);
-    expect(showRevocationMessage).not.toHaveBeenCalled();
-    // The next page of the same visit is fine.
-    window.history.pushState(null, '', '/cerca-lavoro-ticino/infermiere/');
+    routeByPath[landing.split('?')[0]] = { activeTab };
+    // The sign-in or the payment has already moved the visitor elsewhere.
+    window.history.pushState(null, '', '/cerca-lavoro-ticino/altro/');
+    await open(`${window.location.origin}${landing}`);
+    window.history.pushState(null, '', '/calcola-stipendio/');
     runner!.enterPage();
-    await advance(4000);
+    await advance(30_000);
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+    // The next document load is not concerned.
+    await open();
+    expect(showRevocationMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits for a page still loading, and gives it up if the sign-in gate is what loads', async () => {
+    refusedYesterday();
+    document.body.innerHTML = renderToStaticMarkup(createElement(SkeletonJobDetail));
+    await open();
+    await advance(5000);
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+    document.body.innerHTML = '<div id="job-auth-gate"><button>Accedi</button></div>';
+    await advance(30_000);
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the job list', SkeletonJobBoard],
+    ['a section still downloading', SkeletonFallback],
+  ])('asks only after the skeleton of %s is gone', async (_name, Skeleton) => {
+    refusedYesterday();
+    document.body.innerHTML = renderToStaticMarkup(createElement(Skeleton));
+    await open();
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+    document.body.innerHTML = '<h1>Annuncio</h1>';
+    await advance(2000);
+    expect(showRevocationMessage).not.toHaveBeenCalled();
+    await advance(2000);
     expect(showRevocationMessage).toHaveBeenCalledTimes(1);
   });
 
