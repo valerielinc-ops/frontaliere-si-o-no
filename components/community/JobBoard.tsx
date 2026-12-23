@@ -8627,6 +8627,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // offer shows «Accedi e paga» instead of the form) and a tap signs in.
   let user: any | null = assistedAccountUser;
   if (!user) {
+   // Known to have no session: Google opens inside the tap, before any await (a late popup is blocked).
+   if (initiation === 'explicit' && !authLoading) return signInForAssistedCheckout(job, extra);
    user = await restoreAssistedApplicationSession().catch(() => null);
    if (!isCurrentRequest()) return;
    if (!user?.getIdToken) {

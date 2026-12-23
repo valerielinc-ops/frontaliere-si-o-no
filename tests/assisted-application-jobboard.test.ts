@@ -251,7 +251,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(fitEffect).toMatch(/shouldReplacePaymentWithFitVerdict\(verdict\.status, assistedPaymentStartedRef\.current\)\) return;/);
     expect(fitEffect).toMatch(/setSumUpPayment\(null\);[\s\S]*setAssistedCheckoutError\([\s\S]*jobBoard\.assisted\.fitBlocked/);
     // Any SumUp response that shows the payment was sent protects it from the late verdict.
-    expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) assistedPaymentStartedRef\.current = true;/);
+    expect(jobBoardSource).toMatch(/if \(isAssistedPaymentStartedResponse\(type\)\) \{\s*assistedPaymentStartedRef\.current = true;/);
     expect(jobBoardSource).toContain("trackAssistedApplicationEvent('assisted_application_checkout_ready'");
     // The classic widget, the unified one, and the two-option card panel.
     expect(jobBoardSource.match(/onReady=\{handleSumUpReady\}/g)).toHaveLength(3);

@@ -64,8 +64,12 @@ describe('how the sign-in in place ends', () => {
     await expect(signInWithGoogleInPlace(async () => { throw new Error('popup'); })).resolves.toBe('failed');
     await expect(signInWithGoogleInPlace(undefined)).resolves.toBe('failed');
     await expect(signInWithGoogleInPlace(async () => null)).resolves.toBe('cancelled');
-    sessionStorage.setItem('auth_redirect_provider', 'google');
-    await expect(signInWithGoogleInPlace(async () => null)).resolves.toBe('redirecting');
+    await expect(signInWithGoogleInPlace(async () => {
+      sessionStorage.setItem('auth_redirect_provider', 'google');
+      return null;
+    })).resolves.toBe('redirecting');
+    // The mark of an earlier redirect that never came back is not this sign-in's.
+    await expect(signInWithGoogleInPlace(async () => null)).resolves.toBe('cancelled');
   });
 });
 

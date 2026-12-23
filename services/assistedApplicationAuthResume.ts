@@ -78,6 +78,12 @@ export async function signInWithGoogleInPlace(signIn: GoogleSignIn | undefined):
   if (!signIn) return 'failed';
   let failed = false;
   try {
+    // Left by a redirect that never came back: it would pass for this sign-in leaving the page.
+    sessionStorage.removeItem('auth_redirect_provider');
+  } catch {
+    // Without storage no redirect marker can have been written.
+  }
+  try {
     if (await signIn(undefined, () => { failed = true; })) return 'signed_in';
   } catch {
     return 'failed';

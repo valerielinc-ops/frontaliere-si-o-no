@@ -182,6 +182,23 @@ describe('single-screen offer without an account', () => {
     expect(onRequireAuth).not.toHaveBeenCalled();
   });
 
+  it('opens Google within the tap on the other pay buttons too, before any wait', async () => {
+    const onGoogleAuthRequired = vi.fn(async () => null);
+    render(board({ authUser: null, onRequireAuth: vi.fn(), onGoogleAuthRequired }));
+    await openOffer();
+    mocks.restore.mockClear();
+
+    let calledWithinTheTap = 0;
+    await act(async () => {
+      mocks.choiceProps?.onChoosePaid();
+      calledWithinTheTap = onGoogleAuthRequired.mock.calls.length;
+    });
+    expect(calledWithinTheTap).toBe(1);
+    expect(mocks.restore).not.toHaveBeenCalled();
+    expect(eventParams('assisted_application_choose_paid')).toHaveLength(1);
+    expect(mocks.checkout).not.toHaveBeenCalled();
+  });
+
   it('goes to the email access only when Google refuses, after the tap', async () => {
     const onRequireAuth = vi.fn();
     const onGoogleAuthRequired = vi.fn(async (_attribution?: null, onError?: () => void) => { onError?.(); return null; });
