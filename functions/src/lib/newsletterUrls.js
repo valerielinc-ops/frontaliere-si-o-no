@@ -452,13 +452,14 @@ function signPerimeterUrls(body, email, mode, {
     // `spa-action` is the unsubscribe/resubscribe pair: their own builders decide
     // what those carry, and this pass must never add a credential to them.
     if (!destination || destination.id === 'spa-action') return null;
-    if (new URL(href, BASE_URL).searchParams.has('ac')) return null;
+    const params = new URL(href, BASE_URL).searchParams;
+    if (params.has('ac') || /^(?:un|re)subscribe$/.test(params.get('action') || '')) return null;
     return makeAuthenticatedUrl(href, email, {
       autologinCode: code, utmSource, utmCampaign, utmMedium, preserveExistingUtmMedium: true,
     });
   };
   if (mode === 'attr') {
-    return body.replace(/href="([^"]+)"/g, (whole, rawHref) => {
+    return body.replace(/(?<![\w-])href="([^"]+)"/g, (whole, rawHref) => {
       const signed = sign(rawHref.replace(/&amp;/g, '&'));
       return signed ? `href="${signed.replace(/&/g, '&amp;')}"` : whole;
     });
