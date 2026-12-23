@@ -226,6 +226,20 @@ describe('Regression: canton-scoped footer SEO hubs (#959)', () => {
     }
   });
 
+  it('e — sends the sector chips of the national page to the national sectors', () => {
+    mockParsePath.mockImplementation(() => ({
+      route: { activeTab: 'job-board' as const, jobBoardCanton: '_AGGREGATE_' },
+      locale: 'it' as const,
+    }));
+    render(<App />);
+    const hrefs = Array.from(getFooterHubsNav().querySelectorAll('a')).map(
+      (a) => a.getAttribute('href') ?? '',
+    );
+    for (const sector of FOOTER_TOP_SECTORS) {
+      expect(hrefs).toContain(`/cerca-lavoro-svizzera/${SECTOR_HUB_SLUG.it[sector as SectorHubKey]}/`);
+    }
+  });
+
   it('TI route keeps the legacy Ticino city chips (no over-suppression)', () => {
     mockTicino();
     render(<App />);

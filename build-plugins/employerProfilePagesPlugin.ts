@@ -59,6 +59,8 @@ import { WriteCollector } from './batchWrite';
 import { loadJobsJson, releaseJobsJson } from './shared/loadJobsJson';
 import { logBuildMem } from './shared/buildMemLog';
 import { resolveCantonSection, resolveJobCanton, legacyTiSectionRoot } from './shared/cantonSection';
+import { cantonLocative } from './shared/cantonLocative';
+import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
@@ -398,8 +400,8 @@ const WEEKLY_LINK_LABEL: Record<Locale, string> = {
   de: 'Arbeitgeber, die diese Woche einstellen',
   fr: 'Employeurs qui recrutent cette semaine',
 };
-const ALL_JOBS_IN: Record<Locale, string> = {
-  it: 'Tutte le offerte in', en: 'All jobs in', de: 'Alle Stellen in', fr: 'Toutes les offres à',
+const ALL_JOBS: Record<Locale, string> = {
+  it: 'Tutte le offerte', en: 'All jobs', de: 'Alle Stellen', fr: 'Toutes les offres',
 };
 const SECTOR_JOBS_LABEL: Record<Locale, string> = {
   it: 'Offerte del settore', en: 'Jobs in sector', de: 'Stellen der Branche', fr: 'Offres du secteur',
@@ -736,13 +738,14 @@ function breadcrumbHtml(locale: Locale, name: string): string {
 
 /** Explore cross-links (weekly employers, canton board, sector hub, job board). */
 function exploreLinksHtml(profile: EmployerProfile, locale: Locale): string {
-  const primaryCanton = profile.cantons[0]?.name || 'TI';
+  // No canton on any job: the national pages, never Ticino's.
+  const primaryCanton = resolveJobLinkCanton({ canton: profile.cantons[0]?.name });
   const cantonSection = resolveCantonSection(locale, primaryCanton);
   const cantonPath = `${localePrefix(locale)}/${cantonSection}/`.replace(/\/+/g, '/');
   const sectorKey = sectorHubKeyFor(profile.sector);
   const links: Array<{ href: string; label: string }> = [
     { href: buildCurrentWeekPath(locale, 'ticino'), label: WEEKLY_LINK_LABEL[locale] },
-    { href: cantonPath, label: `${ALL_JOBS_IN[locale]} ${primaryCanton}` },
+    { href: cantonPath, label: `${ALL_JOBS[locale]} ${cantonLocative(locale, primaryCanton)}` },
   ];
   if (sectorKey) {
     links.push({ href: buildCantonSectorHubPath(locale, primaryCanton, sectorKey), label: `${SECTOR_JOBS_LABEL[locale]}: ${profile.sector}` });
@@ -876,16 +879,17 @@ ${renderEmployerCtaBlock(locale, 'employer_profile')}
  * canton / weekly-employers hubs. Paired with the searchConsoleCompat self-map.
  */
 function emitEmployerBelowFloorBridge(rec: BelowFloorRecord, locale: Locale): string {
-  const canton = rec.canton || 'TI';
+  const canton = resolveJobLinkCanton({ canton: rec.canton ?? undefined });
+  const where = cantonLocative(locale, canton);
   const cantonSection = resolveCantonSection(locale, canton);
   const cantonPath = `${localePrefix(locale)}/${cantonSection}/`.replace(/\/+/g, '/');
   const weekly = buildCurrentWeekPath(locale, 'ticino');
   const jobBoard = `${legacyTiSectionRoot(locale)}/`.replace(/\/+/g, '/');
   const lede: Record<Locale, string> = {
-    it: `${rec.name} ha attualmente ${rec.activeJobs} posizioni aperte. Esplora tutte le offerte in ${canton} e gli employer che assumono questa settimana.`,
-    en: `${rec.name} currently has ${rec.activeJobs} open positions. Explore all jobs in ${canton} and the employers hiring this week.`,
-    de: `${rec.name} hat aktuell ${rec.activeJobs} offene Stellen. Entdecken Sie alle Stellen in ${canton} und die Arbeitgeber, die diese Woche einstellen.`,
-    fr: `${rec.name} compte actuellement ${rec.activeJobs} postes ouverts. Explorez toutes les offres à ${canton} et les employeurs qui recrutent cette semaine.`,
+    it: `${rec.name} ha attualmente ${rec.activeJobs} posizioni aperte. Esplora tutte le offerte ${where} e le aziende che assumono questa settimana.`,
+    en: `${rec.name} currently has ${rec.activeJobs} open positions. Explore all jobs ${where} and the employers hiring this week.`,
+    de: `${rec.name} hat aktuell ${rec.activeJobs} offene Stellen. Entdecken Sie alle Stellen ${where} und die Arbeitgeber, die diese Woche einstellen.`,
+    fr: `${rec.name} compte actuellement ${rec.activeJobs} postes ouverts. Explorez toutes les offres ${where} et les employeurs qui recrutent cette semaine.`,
   };
   return `<main class="seo-static-content max-w-[760px] mx-auto px-5 pt-8 pb-14 text-body">
 ${breadcrumbHtml(locale, rec.name)}
@@ -893,7 +897,7 @@ ${breadcrumbHtml(locale, rec.name)}
 <p class="text-body mb-5">${esc(lede[locale])}</p>
 ${companyFollowMountPlaceholder({ company: rec.name, companyKey: null, locale, surface: 'employer_below_floor', popupEligible: false })}
 <ul class="space-y-2 list-none p-0 m-0">
-<li><a href="${esc(cantonPath)}" class="text-sm font-semibold text-link">${esc(ALL_JOBS_IN[locale])} ${esc(canton)} →</a></li>
+<li><a href="${esc(cantonPath)}" class="text-sm font-semibold text-link">${esc(ALL_JOBS[locale])} ${esc(where)} →</a></li>
 <li><a href="${esc(weekly)}" class="text-sm font-semibold text-link">${esc(WEEKLY_LINK_LABEL[locale])} →</a></li>
 <li><a href="${esc(jobBoard)}" class="text-sm font-semibold text-link">${esc(JOB_BOARD_LABEL[locale])} →</a></li>
 </ul>

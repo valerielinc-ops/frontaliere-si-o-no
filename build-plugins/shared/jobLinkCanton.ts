@@ -3,19 +3,24 @@ import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { AGGREGATE_KEY, resolveKnownJobCanton } from './cantonSection';
 
 /** Every canton name in the four languages, as a slug → canton URL group. */
-const CANTON_BY_NAME = new Map<string, string>(
-  Object.entries(CANTON_DISPLAY).flatMap(([code, names]) =>
+const CANTON_BY_NAME = new Map<string, string>([
+  ...Object.entries(CANTON_DISPLAY).flatMap(([code, names]) =>
     Object.values(names).map((name) => [normalizeCitySlug(name), code] as const)),
-);
+  // The display names cover the Basel URL group, not its two half-cantons.
+  ...['basel-stadt', 'basel-landschaft', 'baselland', 'basilea-citta', 'basilea-campagna', 'bale-ville', 'bale-campagne']
+    .map((name) => [name, 'BASILEA'] as const),
+]);
 
 // «Canton Vaud», «Kanton Zürich», «Canton de Genève», «Cantone dei Grigioni»,
 // after normalizeCitySlug.
 const CANTON_WORD = /^(?:cantone?|kanton)-(?:(?:of|de|des|du|d|di|del|della|dei)-)?/;
 
-/** The canton a location names in words, when the whole place is that name. */
-function cantonNamedBy(location: string): string | null {
-  const place = normalizeCitySlug(location.split(/[,(/]/)[0]).replace(CANTON_WORD, '');
-  return CANTON_BY_NAME.get(place) ?? null;
+/** The one canton named in words by a comma-separated part of the text: «Svizzera, Canton Vaud». */
+function cantonNamedBy(text: string): string | null {
+  const named = new Set(text.split(/[,()/]/)
+    .map((part) => CANTON_BY_NAME.get(normalizeCitySlug(part).replace(CANTON_WORD, '')))
+    .filter((canton) => canton !== undefined));
+  return named.size === 1 ? [...named][0] : null;
 }
 
 /**
@@ -29,7 +34,8 @@ function cantonNamedBy(location: string): string | null {
 export function resolveJobLinkCanton(job: { canton?: string; location?: string }): string {
   const known = resolveKnownJobCanton(job);
   if (known) return known;
-  // An explicit canton nobody can read is a conflicting record: no guess.
-  if (String(job.canton ?? '').trim()) return AGGREGATE_KEY;
-  return cantonNamedBy(String(job.location ?? '')) ?? AGGREGATE_KEY;
+  // An explicit canton nobody can read is a conflicting record: the location
+  // does not overrule it.
+  const stated = String(job.canton ?? '').trim() || String(job.location ?? '');
+  return cantonNamedBy(stated) ?? AGGREGATE_KEY;
 }

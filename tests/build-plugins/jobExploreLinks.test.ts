@@ -63,6 +63,7 @@ describe('a job whose canton is not stated', () => {
   it.each([
     ['Canton Vaud', 'VD'], ['Canton Vaud, Svizzera', 'VD'], ['Kanton Zürich', 'ZH'],
     ['Canton de Genève', 'GE'], ['Cantone dei Grigioni', 'GR'], ['Ticino', 'TI'],
+    ['Svizzera, Canton Vaud', 'VD'], ['Basel-Landschaft', 'BASILEA'], ['Bâle-Ville', 'BASILEA'],
   ])('reads the canton named in words: %s', (location, canton) => {
     expect(resolveJobLinkCanton({ location })).toBe(canton);
     expect(sectorLinks({ location }).map(([own]) => [own])).toEqual(sectorPage(canton));
@@ -80,6 +81,12 @@ describe('a job whose canton is not stated', () => {
   it('does not guess when the recorded canton is unreadable', () => {
     expect(resolveJobLinkCanton({ canton: 'XX', location: 'Canton Vaud' })).toBe(AGGREGATE_KEY);
     expect(resolveJobLinkCanton({ canton: 'BS', location: 'Remote' })).toBe('BASILEA');
+    expect(resolveJobLinkCanton({ location: 'Canton Vaud, Canton Jura' })).toBe(AGGREGATE_KEY);
+  });
+
+  it('reads a full canton name in the canton field, however short', () => {
+    expect(['Vaud', 'Jura', 'Uri', 'Zürich'].map((canton) => resolveJobLinkCanton({ canton })))
+      .toEqual(['VD', 'JU', 'UR', 'ZH']);
   });
 });
 
