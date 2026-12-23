@@ -1,16 +1,16 @@
 {
   "crawlerKey": "locarno-film-festival",
-  "assembledAt": "2026-12-23T15:09:16.118Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:40:30.135Z",
+  "runId": "179806914660428290",
   "jobs": [
     {
       "id": "locarno-film-festival-b44815fefdda",
       "slug": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
       "slugByLocale": {
         "it": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
-        "en": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
-        "de": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
-        "fr": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+        "en": "f-object-object-b-and-internal-events-locarno-film-festival-locarno",
+        "de": "f-object-object-b-and-events-praktikant-locarno-film-festival-locarno",
+        "fr": "f-object-object-b-and-events-stagiaire-locarno-film-festival-locarno"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -34,7 +34,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/lff80_f&b%20and%20events%20intern.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T15:09:10.963Z",
+      "crawledAt": "2026-12-23T23:40:16.473Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -53,35 +53,48 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/lff80_f&b%20and%20events%20intern.pdf",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
-      "salaryMin": 47658,
-      "salaryMax": 57200,
-      "salarySource": "reported",
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 47658,
-          "maxValue": 57200,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T15:09:10.963Z",
+      "validThrough": "2027-03-23T23:40:16.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:09:10.963Z"
+      "firstSeenAt": "2026-12-23T15:09:10.963Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+        ],
+        "de": [
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+        ],
+        "fr": [
+          "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+        ]
+      },
+      "previousSlugs": [
+        "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch"
+      ]
     },
     {
       "id": "locarno-film-festival-2df352dcdd03",
       "slug": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
       "slugByLocale": {
         "it": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-        "en": "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto",
-        "de": "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
-        "fr": "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
+        "en": "ob-ob-locarno-film-festival-locarno",
+        "de": "website-object-object-digital-platforms-assistent-locarno-film-festival-locarno",
+        "fr": "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno"
       },
       "company": "Locarno Film Festival",
       "companyKey": "locarno-film-festival",
@@ -105,7 +118,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/lff80_website%20&%20digital%20platforms%20assistant.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T15:09:10.960Z",
+      "crawledAt": "2026-12-23T23:40:16.470Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -124,9 +137,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/lff80_website%20&%20digital%20platforms%20assistant.pdf",
       "requirements": [],
-      "requirementsByLocale": {
-        "it": []
-      },
+      "requirementsByLocale": {},
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -144,17 +155,99 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T15:09:10.960Z",
+      "validThrough": "2027-03-23T23:40:16.470Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T15:09:10.960Z",
       "previousSlugsByLocale": {
         "en": [
-          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
+          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+          "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto"
         ],
         "fr": [
+          "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+          "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
+        ],
+        "de": [
           "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro"
         ]
-      }
+      },
+      "previousSlugs": [
+        "website-object-object-digital-platforms-assistant-locarno-con-possibilita-di-lavoro",
+        "ob-ob-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da-remoto",
+        "site-web-objet-assistant-plateformes-numeriques-locarno-film-festival-locarno-con-possibilita-di-lavoro-parziale-da"
+      ]
+    },
+    {
+      "id": "locarno-film-festival-fffde5263eb5",
+      "slug": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+      "slugByLocale": {
+        "it": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+        "en": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+        "de": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+        "fr": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno"
+      },
+      "company": "Locarno Film Festival",
+      "companyKey": "locarno-film-festival",
+      "companyDomain": "locarnofestival.ch",
+      "title": "Public Affairs Coordinator",
+      "titleByLocale": {
+        "en": "Public Affairs Coordinator",
+        "it": "Public Affairs Coordinator",
+        "de": "Public Affairs Koordinator",
+        "fr": "Public Affairs Coordinateur"
+      },
+      "description": "Public Affairs Coordinator\nLuogo di lavoro\nLocarno (con possibilità di lavoro parziale da remoto)\nFondato nel 1946, il Locarno Film Festival è tra i più longevi e autorevoli festival cinematografici al mondo. Radicato in Ticino e in Svizzera, opera con vocazione internazionale come piattaforma di riferimento per l’industria cinematografica, per un pubblico ampio, per la cultura e per il dibattito pubblico.\nIl Locarno Film Festival è alla ricerca di un/una:\nPublic Affairs Coordinator Impiego Tipo di impiego: contratto di lavoro di durata indeterminata Periodo: da giugno 2027 Grado di occupazione: giugno al 50%, da luglio a tempo pieno (100%) Luogo di lavoro: Locarno (con possibilità di lavoro parziale da remoto) Introduzione La figura si inserisce nel settore Public Affairs [object Object] Philanthropy, a diretto riporto della responsabile, che ricopre anche la funzione di Chief of Staff del CEO. Si occupa della gestione operativa delle relazioni istituzionali, del protocollo e delle attività ufficiali del Festival, contribuendo al mantenimento di rapporti professionali e curati con autorità, istituzioni e altri interlocutori esterni. La posizione prevede inoltre un supporto diretto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di progetti e attività trasversali che coinvolgono diversi settori del Festival. Il ruolo richiede ottime capacità organizzative, autonomia, discrezione e spirito d'iniziativa, oltre alla capacità di gestire priorità e interlocutori differenti in un contesto dinamico. Mansioni\n• Gestione delle attività di protocollo istituzionale del Festival, assicurando il rispetto delle\nprocedure e delle precedenze nelle occasioni ufficiali.\n• Supporto all’organizzazione e al coordinamento degli eventi istituzionali, curando gli aspetti di\nprotocollo, accoglienza e gestione degli ospiti.\n• Coordinamento degli inviti ufficiali, dalla preparazione delle liste e degli invii alla gestione delle\nconferme e dei relativi follow-up.\n• Supporto alla coordinatrice del segretariato nella redazione e nella gestione della corrispondenza\nistituzionale, incluse lettere ufficiali, comunicazioni, richieste e ringraziamenti.\n• Gestione operativa degli accrediti HON e Locarno Network e coordinamento dei biglietti omaggio,\nin collaborazione con i settori competenti.\n• Supporto nella gestione delle relazioni istituzionali del Festival, in particolare con il Consiglio di\nStato, le ambasciate, i municipi, i parlamentari e altri rappresentanti istituzionali.\n• Supporto nella gestione della segreteria operativa di Leading Swiss Events affidata al Festival,\ncurando la preparazione degli incontri, la corrispondenza e gli adempimenti amministrativi.\n• Collaborazione con il team Partnerships sulle attività condivise, in particolare inviti, accoglienza,\nprotocollo ed eventi.\n• Supporto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di attività e\nprogetti trasversali, inclusi la raccolta e l'organizzazione di informazioni, il monitoraggio delle scadenze e il raccordo operativo con gli altri settori.\n• Collaborazione ad altre attività organizzative e progettuali a supporto della Chief of Staff e della\nDirezione, secondo le priorità e le necessità del Festival. Requisiti\n• Diploma o laurea in relazioni internazionali, comunicazione, amministrazione, gestione di eventi o\ndiscipline affini.\n• Esperienza professionale di almeno due anni in ambito istituzionale, amministrativo, organizzativo\no nella gestione di eventi.\n• Ottima conoscenza dell'italiano (C2 o madrelingua), molto buona dell'inglese e del tedesco (C1).\n• Ottime capacità organizzative e redazionali, precisione e attenzione ai dettagli.\n• Capacità di gestire autonomamente attività e scadenze multiple, definire le priorità e anticipare\nle necessità.\n• Discrezione e affidabilità nella gestione di informazioni riservate e nei rapporti con interlocutori\nistituzionali.\n• Attitudine al lavoro collaborativo e trasversale, spirito d'iniziativa, flessibilità e orientamento alla\nrisoluzione dei problemi.\n• Residenza in Svizzera.\nCostituiscono titolo preferenziale una buona conoscenza del francese (B2), l'esperienza in contesti istituzionali o culturali, esperienza nella gestione di partnership e la familiarità con il Locarno Film Festival. Candidatura Per candidarsi è necessario compilare questo modulo online. Prima di iniziare, assicurarsi di avere pronti i seguenti documenti:\n• Curriculum Vitae\n• Lettera di motivazione\n• Eventuali referenze\n• Copia di un documento di identità valido\nVerrà data priorità alle candidature pervenute entro il 17 gennaio 2027. Solo i candidati preselezionati saranno contattati per un colloquio, durante il quale verrà verificata la padronanza delle lingue richieste.",
+      "descriptionByLocale": {
+        "it": "Public Affairs Coordinator\nLuogo di lavoro\nLocarno (con possibilità di lavoro parziale da remoto)\nFondato nel 1946, il Locarno Film Festival è tra i più longevi e autorevoli festival cinematografici al mondo. Radicato in Ticino e in Svizzera, opera con vocazione internazionale come piattaforma di riferimento per l’industria cinematografica, per un pubblico ampio, per la cultura e per il dibattito pubblico.\nIl Locarno Film Festival è alla ricerca di un/una:\nPublic Affairs Coordinator Impiego Tipo di impiego: contratto di lavoro di durata indeterminata Periodo: da giugno 2027 Grado di occupazione: giugno al 50%, da luglio a tempo pieno (100%) Luogo di lavoro: Locarno (con possibilità di lavoro parziale da remoto) Introduzione La figura si inserisce nel settore Public Affairs [object Object] Philanthropy, a diretto riporto della responsabile, che ricopre anche la funzione di Chief of Staff del CEO. Si occupa della gestione operativa delle relazioni istituzionali, del protocollo e delle attività ufficiali del Festival, contribuendo al mantenimento di rapporti professionali e curati con autorità, istituzioni e altri interlocutori esterni. La posizione prevede inoltre un supporto diretto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di progetti e attività trasversali che coinvolgono diversi settori del Festival. Il ruolo richiede ottime capacità organizzative, autonomia, discrezione e spirito d'iniziativa, oltre alla capacità di gestire priorità e interlocutori differenti in un contesto dinamico. Mansioni\n• Gestione delle attività di protocollo istituzionale del Festival, assicurando il rispetto delle\nprocedure e delle precedenze nelle occasioni ufficiali.\n• Supporto all’organizzazione e al coordinamento degli eventi istituzionali, curando gli aspetti di\nprotocollo, accoglienza e gestione degli ospiti.\n• Coordinamento degli inviti ufficiali, dalla preparazione delle liste e degli invii alla gestione delle\nconferme e dei relativi follow-up.\n• Supporto alla coordinatrice del segretariato nella redazione e nella gestione della corrispondenza\nistituzionale, incluse lettere ufficiali, comunicazioni, richieste e ringraziamenti.\n• Gestione operativa degli accrediti HON e Locarno Network e coordinamento dei biglietti omaggio,\nin collaborazione con i settori competenti.\n• Supporto nella gestione delle relazioni istituzionali del Festival, in particolare con il Consiglio di\nStato, le ambasciate, i municipi, i parlamentari e altri rappresentanti istituzionali.\n• Supporto nella gestione della segreteria operativa di Leading Swiss Events affidata al Festival,\ncurando la preparazione degli incontri, la corrispondenza e gli adempimenti amministrativi.\n• Collaborazione con il team Partnerships sulle attività condivise, in particolare inviti, accoglienza,\nprotocollo ed eventi.\n• Supporto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di attività e\nprogetti trasversali, inclusi la raccolta e l'organizzazione di informazioni, il monitoraggio delle scadenze e il raccordo operativo con gli altri settori.\n• Collaborazione ad altre attività organizzative e progettuali a supporto della Chief of Staff e della\nDirezione, secondo le priorità e le necessità del Festival. Requisiti\n• Diploma o laurea in relazioni internazionali, comunicazione, amministrazione, gestione di eventi o\ndiscipline affini.\n• Esperienza professionale di almeno due anni in ambito istituzionale, amministrativo, organizzativo\no nella gestione di eventi.\n• Ottima conoscenza dell'italiano (C2 o madrelingua), molto buona dell'inglese e del tedesco (C1).\n• Ottime capacità organizzative e redazionali, precisione e attenzione ai dettagli.\n• Capacità di gestire autonomamente attività e scadenze multiple, definire le priorità e anticipare\nle necessità.\n• Discrezione e affidabilità nella gestione di informazioni riservate e nei rapporti con interlocutori\nistituzionali.\n• Attitudine al lavoro collaborativo e trasversale, spirito d'iniziativa, flessibilità e orientamento alla\nrisoluzione dei problemi.\n• Residenza in Svizzera.\nCostituiscono titolo preferenziale una buona conoscenza del francese (B2), l'esperienza in contesti istituzionali o culturali, esperienza nella gestione di partnership e la familiarità con il Locarno Film Festival. Candidatura Per candidarsi è necessario compilare questo modulo online. Prima di iniziare, assicurarsi di avere pronti i seguenti documenti:\n• Curriculum Vitae\n• Lettera di motivazione\n• Eventuali referenze\n• Copia di un documento di identità valido\nVerrà data priorità alle candidature pervenute entro il 17 gennaio 2027. Solo i candidati preselezionati saranno contattati per un colloquio, durante il quale verrà verificata la padronanza delle lingue richieste.",
+        "en": "Public Affairs Coordinator\nLuogo di lavoro\nLocarno (con possibilità di lavoro parziale da remoto)\nFondato nel 1946, il Locarno Film Festival è tra i più longevi e autorevoli festival cinematografici al mondo. Radicato in Ticino e in Svizzera, opera con vocazione internazionale come piattaforma di riferimento per l’industria cinematografica, per un pubblico ampio, per la cultura e per il dibattito pubblico.\nIl Locarno Film Festival è alla ricerca di un/una:\nPublic Affairs Coordinator Impiego Tipo di impiego: contratto di lavoro di durata indeterminata Periodo: da giugno 2027 Grado di occupazione: giugno al 50%, da luglio a tempo pieno (100%) Luogo di lavoro: Locarno (con possibilità di lavoro parziale da remoto) Introduzione La figura si inserisce nel settore Public Affairs [object Object] Philanthropy, a diretto riporto della responsabile, che ricopre anche la funzione di Chief of Staff del CEO. Si occupa della gestione operativa delle relazioni istituzionali, del protocollo e delle attività ufficiali del Festival, contribuendo al mantenimento di rapporti professionali e curati con autorità, istituzioni e altri interlocutori esterni. La posizione prevede inoltre un supporto diretto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di progetti e attività trasversali che coinvolgono diversi settori del Festival. Il ruolo richiede ottime capacità organizzative, autonomia, discrezione e spirito d'iniziativa, oltre alla capacità di gestire priorità e interlocutori differenti in un contesto dinamico. Mansioni\n• Gestione delle attività di protocollo istituzionale del Festival, assicurando il rispetto delle\nprocedure e delle precedenze nelle occasioni ufficiali.\n• Supporto all’organizzazione e al coordinamento degli eventi istituzionali, curando gli aspetti di\nprotocollo, accoglienza e gestione degli ospiti.\n• Coordinamento degli inviti ufficiali, dalla preparazione delle liste e degli invii alla gestione delle\nconferme e dei relativi follow-up.\n• Supporto alla coordinatrice del segretariato nella redazione e nella gestione della corrispondenza\nistituzionale, incluse lettere ufficiali, comunicazioni, richieste e ringraziamenti.\n• Gestione operativa degli accrediti HON e Locarno Network e coordinamento dei biglietti omaggio,\nin collaborazione con i settori competenti.\n• Supporto nella gestione delle relazioni istituzionali del Festival, in particolare con il Consiglio di\nStato, le ambasciate, i municipi, i parlamentari e altri rappresentanti istituzionali.\n• Supporto nella gestione della segreteria operativa di Leading Swiss Events affidata al Festival,\ncurando la preparazione degli incontri, la corrispondenza e gli adempimenti amministrativi.\n• Collaborazione con il team Partnerships sulle attività condivise, in particolare inviti, accoglienza,\nprotocollo ed eventi.\n• Supporto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di attività e\nprogetti trasversali, inclusi la raccolta e l'organizzazione di informazioni, il monitoraggio delle scadenze e il raccordo operativo con gli altri settori.\n• Collaborazione ad altre attività organizzative e progettuali a supporto della Chief of Staff e della\nDirezione, secondo le priorità e le necessità del Festival. Requisiti\n• Diploma o laurea in relazioni internazionali, comunicazione, amministrazione, gestione di eventi o\ndiscipline affini.\n• Esperienza professionale di almeno due anni in ambito istituzionale, amministrativo, organizzativo\no nella gestione di eventi.\n• Ottima conoscenza dell'italiano (C2 o madrelingua), molto buona dell'inglese e del tedesco (C1).\n• Ottime capacità organizzative e redazionali, precisione e attenzione ai dettagli.\n• Capacità di gestire autonomamente attività e scadenze multiple, definire le priorità e anticipare\nle necessità.\n• Discrezione e affidabilità nella gestione di informazioni riservate e nei rapporti con interlocutori\nistituzionali.\n• Attitudine al lavoro collaborativo e trasversale, spirito d'iniziativa, flessibilità e orientamento alla\nrisoluzione dei problemi.\n• Residenza in Svizzera.\nCostituiscono titolo preferenziale una buona conoscenza del francese (B2), l'esperienza in contesti istituzionali o culturali, esperienza nella gestione di partnership e la familiarità con il Locarno Film Festival. Candidatura Per candidarsi è necessario compilare questo modulo online. Prima di iniziare, assicurarsi di avere pronti i seguenti documenti:\n• Curriculum Vitae\n• Lettera di motivazione\n• Eventuali referenze\n• Copia di un documento di identità valido\nVerrà data priorità alle candidature pervenute entro il 17 gennaio 2027. Solo i candidati preselezionati saranno contattati per un colloquio, durante il quale verrà verificata la padronanza delle lingue richieste.",
+        "de": "Public Affairs Coordinator\nLuogo di lavoro\nLocarno (con possibilità di lavoro parziale da remoto)\nFondato nel 1946, il Locarno Film Festival è tra i più longevi e autorevoli festival cinematografici al mondo. Radicato in Ticino e in Svizzera, opera con vocazione internazionale come piattaforma di riferimento per l’industria cinematografica, per un pubblico ampio, per la cultura e per il dibattito pubblico.\nIl Locarno Film Festival è alla ricerca di un/una:\nPublic Affairs Coordinator Impiego Tipo di impiego: contratto di lavoro di durata indeterminata Periodo: da giugno 2027 Grado di occupazione: giugno al 50%, da luglio a tempo pieno (100%) Luogo di lavoro: Locarno (con possibilità di lavoro parziale da remoto) Introduzione La figura si inserisce nel settore Public Affairs [object Object] Philanthropy, a diretto riporto della responsabile, che ricopre anche la funzione di Chief of Staff del CEO. Si occupa della gestione operativa delle relazioni istituzionali, del protocollo e delle attività ufficiali del Festival, contribuendo al mantenimento di rapporti professionali e curati con autorità, istituzioni e altri interlocutori esterni. La posizione prevede inoltre un supporto diretto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di progetti e attività trasversali che coinvolgono diversi settori del Festival. Il ruolo richiede ottime capacità organizzative, autonomia, discrezione e spirito d'iniziativa, oltre alla capacità di gestire priorità e interlocutori differenti in un contesto dinamico. Mansioni\n• Gestione delle attività di protocollo istituzionale del Festival, assicurando il rispetto delle\nprocedure e delle precedenze nelle occasioni ufficiali.\n• Supporto all’organizzazione e al coordinamento degli eventi istituzionali, curando gli aspetti di\nprotocollo, accoglienza e gestione degli ospiti.\n• Coordinamento degli inviti ufficiali, dalla preparazione delle liste e degli invii alla gestione delle\nconferme e dei relativi follow-up.\n• Supporto alla coordinatrice del segretariato nella redazione e nella gestione della corrispondenza\nistituzionale, incluse lettere ufficiali, comunicazioni, richieste e ringraziamenti.\n• Gestione operativa degli accrediti HON e Locarno Network e coordinamento dei biglietti omaggio,\nin collaborazione con i settori competenti.\n• Supporto nella gestione delle relazioni istituzionali del Festival, in particolare con il Consiglio di\nStato, le ambasciate, i municipi, i parlamentari e altri rappresentanti istituzionali.\n• Supporto nella gestione della segreteria operativa di Leading Swiss Events affidata al Festival,\ncurando la preparazione degli incontri, la corrispondenza e gli adempimenti amministrativi.\n• Collaborazione con il team Partnerships sulle attività condivise, in particolare inviti, accoglienza,\nprotocollo ed eventi.\n• Supporto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di attività e\nprogetti trasversali, inclusi la raccolta e l'organizzazione di informazioni, il monitoraggio delle scadenze e il raccordo operativo con gli altri settori.\n• Collaborazione ad altre attività organizzative e progettuali a supporto della Chief of Staff e della\nDirezione, secondo le priorità e le necessità del Festival. Requisiti\n• Diploma o laurea in relazioni internazionali, comunicazione, amministrazione, gestione di eventi o\ndiscipline affini.\n• Esperienza professionale di almeno due anni in ambito istituzionale, amministrativo, organizzativo\no nella gestione di eventi.\n• Ottima conoscenza dell'italiano (C2 o madrelingua), molto buona dell'inglese e del tedesco (C1).\n• Ottime capacità organizzative e redazionali, precisione e attenzione ai dettagli.\n• Capacità di gestire autonomamente attività e scadenze multiple, definire le priorità e anticipare\nle necessità.\n• Discrezione e affidabilità nella gestione di informazioni riservate e nei rapporti con interlocutori\nistituzionali.\n• Attitudine al lavoro collaborativo e trasversale, spirito d'iniziativa, flessibilità e orientamento alla\nrisoluzione dei problemi.\n• Residenza in Svizzera.\nCostituiscono titolo preferenziale una buona conoscenza del francese (B2), l'esperienza in contesti istituzionali o culturali, esperienza nella gestione di partnership e la familiarità con il Locarno Film Festival. Candidatura Per candidarsi è necessario compilare questo modulo online. Prima di iniziare, assicurarsi di avere pronti i seguenti documenti:\n• Curriculum Vitae\n• Lettera di motivazione\n• Eventuali referenze\n• Copia di un documento di identità valido\nVerrà data priorità alle candidature pervenute entro il 17 gennaio 2027. Solo i candidati preselezionati saranno contattati per un colloquio, durante il quale verrà verificata la padronanza delle lingue richieste.",
+        "fr": "Public Affairs Coordinator\nLuogo di lavoro\nLocarno (con possibilità di lavoro parziale da remoto)\nFondato nel 1946, il Locarno Film Festival è tra i più longevi e autorevoli festival cinematografici al mondo. Radicato in Ticino e in Svizzera, opera con vocazione internazionale come piattaforma di riferimento per l’industria cinematografica, per un pubblico ampio, per la cultura e per il dibattito pubblico.\nIl Locarno Film Festival è alla ricerca di un/una:\nPublic Affairs Coordinator Impiego Tipo di impiego: contratto di lavoro di durata indeterminata Periodo: da giugno 2027 Grado di occupazione: giugno al 50%, da luglio a tempo pieno (100%) Luogo di lavoro: Locarno (con possibilità di lavoro parziale da remoto) Introduzione La figura si inserisce nel settore Public Affairs [object Object] Philanthropy, a diretto riporto della responsabile, che ricopre anche la funzione di Chief of Staff del CEO. Si occupa della gestione operativa delle relazioni istituzionali, del protocollo e delle attività ufficiali del Festival, contribuendo al mantenimento di rapporti professionali e curati con autorità, istituzioni e altri interlocutori esterni. La posizione prevede inoltre un supporto diretto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di progetti e attività trasversali che coinvolgono diversi settori del Festival. Il ruolo richiede ottime capacità organizzative, autonomia, discrezione e spirito d'iniziativa, oltre alla capacità di gestire priorità e interlocutori differenti in un contesto dinamico. Mansioni\n• Gestione delle attività di protocollo istituzionale del Festival, assicurando il rispetto delle\nprocedure e delle precedenze nelle occasioni ufficiali.\n• Supporto all’organizzazione e al coordinamento degli eventi istituzionali, curando gli aspetti di\nprotocollo, accoglienza e gestione degli ospiti.\n• Coordinamento degli inviti ufficiali, dalla preparazione delle liste e degli invii alla gestione delle\nconferme e dei relativi follow-up.\n• Supporto alla coordinatrice del segretariato nella redazione e nella gestione della corrispondenza\nistituzionale, incluse lettere ufficiali, comunicazioni, richieste e ringraziamenti.\n• Gestione operativa degli accrediti HON e Locarno Network e coordinamento dei biglietti omaggio,\nin collaborazione con i settori competenti.\n• Supporto nella gestione delle relazioni istituzionali del Festival, in particolare con il Consiglio di\nStato, le ambasciate, i municipi, i parlamentari e altri rappresentanti istituzionali.\n• Supporto nella gestione della segreteria operativa di Leading Swiss Events affidata al Festival,\ncurando la preparazione degli incontri, la corrispondenza e gli adempimenti amministrativi.\n• Collaborazione con il team Partnerships sulle attività condivise, in particolare inviti, accoglienza,\nprotocollo ed eventi.\n• Supporto alla Chief of Staff nella preparazione, nel coordinamento e nel follow-up di attività e\nprogetti trasversali, inclusi la raccolta e l'organizzazione di informazioni, il monitoraggio delle scadenze e il raccordo operativo con gli altri settori.\n• Collaborazione ad altre attività organizzative e progettuali a supporto della Chief of Staff e della\nDirezione, secondo le priorità e le necessità del Festival. Requisiti\n• Diploma o laurea in relazioni internazionali, comunicazione, amministrazione, gestione di eventi o\ndiscipline affini.\n• Esperienza professionale di almeno due anni in ambito istituzionale, amministrativo, organizzativo\no nella gestione di eventi.\n• Ottima conoscenza dell'italiano (C2 o madrelingua), molto buona dell'inglese e del tedesco (C1).\n• Ottime capacità organizzative e redazionali, precisione e attenzione ai dettagli.\n• Capacità di gestire autonomamente attività e scadenze multiple, definire le priorità e anticipare\nle necessità.\n• Discrezione e affidabilità nella gestione di informazioni riservate e nei rapporti con interlocutori\nistituzionali.\n• Attitudine al lavoro collaborativo e trasversale, spirito d'iniziativa, flessibilità e orientamento alla\nrisoluzione dei problemi.\n• Residenza in Svizzera.\nCostituiscono titolo preferenziale una buona conoscenza del francese (B2), l'esperienza in contesti istituzionali o culturali, esperienza nella gestione di partnership e la familiarità con il Locarno Film Festival. Candidatura Per candidarsi è necessario compilare questo modulo online. Prima di iniziare, assicurarsi di avere pronti i seguenti documenti:\n• Curriculum Vitae\n• Lettera di motivazione\n• Eventuali referenze\n• Copia di un documento di identità valido\nVerrà data priorità alle candidature pervenute entro il 17 gennaio 2027. Solo i candidati preselezionati saranno contattati per un colloquio, durante il quale verrà verificata la padronanza delle lingue richieste."
+      },
+      "location": "Locarno (con possibilità di lavoro parziale da remoto)",
+      "canton": "TI",
+      "url": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/lff80_public%20affairs%20coordinator.pdf",
+      "source": "Locarno Film Festival Dedicated Parser",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-23T23:40:16.476Z",
+      "addressLocality": "Locarno",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6600",
+      "streetAddress": "Locarno",
+      "category": "admin",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/lff80_public%20affairs%20coordinator.pdf",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 49500,
+      "salaryMax": 75000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 49500,
+          "maxValue": 75000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:40:16.476Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:40:16.476Z"
     }
   ]
 }
