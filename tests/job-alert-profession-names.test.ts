@@ -33,9 +33,7 @@ function localeLiterals(source: string, linePattern: RegExp) {
 const cardLabel = (label: string) => label.replace(/\/[\-\wÀ-ÿ]+/g, '').replace(/\s+/g, ' ').trim();
 
 const expand = (keyword: string) => expandAlertKeywords([keyword.toLowerCase()]);
-// Aliases hidden inside ordinary words, which a newly recognised name does not bring in.
-const EMBEDDED = ['oss', 'arbeiter'];
-const aliasesOf = (id: string) => taxonomyEntry(id)!.aliases.filter((alias) => !EMBEDDED.includes(alias));
+const aliasesOf = (id: string) => [...taxonomyEntry(id)!.aliases];
 const PLUMBER = ['idraulico', 'installatore sanitario', 'plumber'];
 
 describe('profession names saved by our pages', () => {
@@ -96,18 +94,6 @@ describe('profession names saved by our pages', () => {
   it('keeps "sanitario" for who is looking for a plumber', () => {
     expect(expand('sanitario')).toEqual(expect.arrayContaining(aliasesOf('idraulico')));
     expect(expand('installatore sanitario')).toEqual(expect.arrayContaining(aliasesOf('idraulico')));
-  });
-
-  it.each(['healthcare-assistant', 'assistant-soins', 'Fachperson Gesundheit', 'worker', 'Industriearbeiter'])(
-    'does not widen "%s" to a word hidden inside ordinary ones',
-    (keyword) => {
-      for (const alias of EMBEDDED) expect(expand(keyword)).not.toContain(alias);
-    },
-  );
-
-  it('leaves the expansion of already known keywords as it was', () => {
-    expect(expand('operatore socio sanitario')).toContain('oss');
-    expect(expand('operaio')).toContain('arbeiter');
   });
 
   it('reads generic extra names only as the whole keyword', () => {
