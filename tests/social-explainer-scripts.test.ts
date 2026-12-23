@@ -39,6 +39,7 @@ import {
 import { buildBorderScript, mapColourSentence, spokenCrossing, spokenWait } from '../scripts/lib/social-explainer-script-border.mjs';
 import {
   buildJobScript,
+  shortenJobScenes,
   describeJob,
   reportedYearlySalary,
   MIN_SPOKEN_YEARLY_CHF,
@@ -763,22 +764,58 @@ describe('job script', () => {
   });
 
   // 2026-12-23: 135 words of long roles and employers came out at 59.7 s and the video was not built.
-  it('shortens the courtesy lines, never the facts, when long roles push the job script over its own cap', () => {
+  it('keeps the job script of long roles and employers within its own cap, with the facts said', () => {
     const long = items.map((item) => ({ ...item, role: `${item.role} per la manutenzione degli impianti`, spokenCompany: `${item.spokenCompany} Servizi Generali del Ticino` }));
-    let shortened = 0;
     for (const discovery of [false, true]) {
       for (let d = 1; d <= 30; d += 1) {
         const day = `2026-11-${String(d).padStart(2, '0')}`;
         const { script } = buildJobScript({ items: long, day, viewsSource: 'ga4-yesterday', discovery });
-        const recap = script.scenes.find((scene) => scene.type === 'recap')!;
-        if (recap.say === 'Ecco il podio.') shortened += 1;
+        const say = (type: string) => script.scenes.find((scene) => scene.type === type)!.say;
+        expect(scriptWordCount(script), `${day} ${discovery}`).toBeLessThanOrEqual(VIDEO_LIMITS.jobMaxSpokenWords);
         expect(scriptWordCount(script), `${day} ${discovery}`).toBeGreaterThanOrEqual(VIDEO_LIMITS.spokenWords.min);
         expect(validateScriptStructure(script).errors, `${day} ${discovery}`).toEqual([]);
-        const countdown = script.scenes.find((scene) => scene.type === 'ranking')!.say;
-        for (const item of long.slice(0, 5)) expect(countdown).toContain(item.role);
+        for (const item of long.slice(0, 5)) expect(say('ranking')).toContain(item.role);
+        expect(say('follow')).toMatch(/[Ss]egui il profilo/);
       }
     }
-    expect(shortened).toBeGreaterThan(0);
+  });
+
+  it('cuts redundant phrases one at a time, cheapest first, and only as many as needed', () => {
+    const scenes = () => [
+      { type: 'document', say: 'Azienda cerca un tecnico. È il più visto ieri. Lo trovi sul sito.' },
+      { type: 'follow', say: 'Salvalo e segui il profilo per le nuove offerte di lavoro. Domani una nuova classifica.' },
+      { type: 'recap', say: 'In breve, il podio: tecnico, cuoco e autista.' },
+      { type: 'outro', say: 'Mandalo a chi cerca lavoro. Trovi le offerte sul sito.' },
+    ];
+    const words = (list: { say: string }[]) => list.reduce((sum, scene) => sum + scene.say.split(/\s+/).length, 0);
+    const full = words(scenes());
+
+    const one = scenes();
+    shortenJobScenes(one, { max: full - 1, min: 0 });
+    expect(one[0].say).toBe('Azienda cerca un tecnico. Lo trovi sul sito.');
+    expect(one.slice(1)).toEqual(scenes().slice(1));
+
+    const all = scenes();
+    shortenJobScenes(all, { max: 0, min: 0 });
+    expect(all.map((scene) => scene.say)).toEqual([
+      'Azienda cerca un tecnico.',
+      'Salvalo e segui il profilo.',
+      'Il podio: tecnico, cuoco e autista.',
+      'Mandalo a chi cerca lavoro.',
+    ]);
+
+    const floor = scenes();
+    shortenJobScenes(floor, { max: 0, min: full });
+    expect(floor).toEqual(scenes());
+  });
+
+  it('shortens the courtesy invitation of a standard day and the recap without names', () => {
+    const scenes = [
+      { type: 'follow', say: 'Cerchi lavoro oltreconfine? Segui il profilo, ogni giorno una nuova classifica.' },
+      { type: 'recap', say: 'In breve, ecco il podio da ricordare.' },
+    ];
+    shortenJobScenes(scenes, { max: 0, min: 0 });
+    expect(scenes.map((scene) => scene.say)).toEqual(['Segui il profilo: ogni giorno le offerte più viste.', 'Ecco il podio.']);
   });
 
   it('needs at least three jobs', () => {
