@@ -5336,6 +5336,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return buildJobLocationLandingModel({
  jobs,
  locale,
+ countPending: jobsLoading || fullLoadPending,
  location: editorialLandingDescriptor.location,
  now: new Date().toISOString(),
  localizedSlug: deriveLocalizedJobSlug,
@@ -5343,7 +5344,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  sectionSlug: getJobBoardSectionSlug(locale),
  localePrefix: locale === 'it' ? '' : `/${locale}`,
  });
- }, [editorialLandingDescriptor, jobs, locale]);
+ }, [editorialLandingDescriptor, jobs, jobsLoading, fullLoadPending, locale]);
 
  const editorialLocationTypeLanding = useMemo(() => {
  if (editorialLandingDescriptor?.kind !== 'location-type') return null;
@@ -10617,7 +10618,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.totalJobs}</span> {editorialOfficialGazetteLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestJobs.length}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialOfficialGazetteLanding.latestCount}</span> {editorialOfficialGazetteLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5">{editorialOfficialGazetteLanding.officialSourceLabel} <a href={editorialOfficialGazetteLanding.officialSourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-accent no-underline hover:underline">concorsi.ti.ch <ArrowUpRight className="w-3.5 h-3.5" /></a></span>
  </div>
@@ -10740,7 +10741,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.totalJobs}</span> {editorialNursesHubLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestJobs.length}</span> {editorialNursesHubLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.latestCount}</span> {editorialNursesHubLanding.latestLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialNursesHubLanding.variants.length}</span> {editorialNursesHubLanding.variantTitle}</span>
  </div>
@@ -10863,7 +10864,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.totalJobs}</span> {editorialCareVariantLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestJobs.length}</span> {editorialCareVariantLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialCareVariantLanding.latestCount}</span> {editorialCareVariantLanding.latestLabel}</span>
  </div>
 
  {editorialCareVariantLanding.siblingLinks.length > 0 && (
@@ -10950,7 +10951,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.totalJobs}</span> {editorialLocationLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestJobs.length}</span> {editorialLocationLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationLanding.latestCount}</span> {editorialLocationLanding.latestLabel}</span>
  </div>
 
  {editorialLocationLanding.relatedTypeLinks.length > 0 && (
@@ -11077,7 +11078,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.totalJobs}</span> {editorialLocationTypeLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestJobs.length}</span> {editorialLocationTypeLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationTypeLanding.latestCount}</span> {editorialLocationTypeLanding.latestLabel}</span>
  </div>
 
  {editorialLocationTypeLanding.siblingTypeLinks.length > 0 && (
@@ -11176,7 +11177,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.totalJobs}</span> {editorialLocationSectorLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestJobs.length}</span> {editorialLocationSectorLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialLocationSectorLanding.latestCount}</span> {editorialLocationSectorLanding.latestLabel}</span>
  </div>
 
  {editorialLocationSectorLanding.siblingSectorLinks.length > 0 && (
@@ -11274,7 +11275,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
  <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.totalJobs}</span> {editorialSectorRegionLanding.countsLabel}</span>
  <span className="hidden sm:inline text-edge" aria-hidden="true">·</span>
- <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestJobs.length}</span> {editorialSectorRegionLanding.latestLabel}</span>
+ <span className="inline-flex items-baseline gap-1.5"><span className="text-lg font-semibold text-heading">{editorialSectorRegionLanding.latestCount}</span> {editorialSectorRegionLanding.latestLabel}</span>
  </div>
 
  {editorialSectorRegionLanding.siblingSectorLinks.length > 0 && (

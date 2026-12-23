@@ -10,6 +10,7 @@ import municipalitiesFile from '../data/canton-municipalities.json';
 import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
+import { buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from './cityJobsHub';
 import { frenchCantonOfPhrase } from '../services/cantonList';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
@@ -2226,6 +2227,8 @@ export function buildJobLocationLandingModel(options: {
   * both this builder and its sibling helpers. Output unchanged.
   */
  partition?: LocationPartition;
+ /** Jobs are still loading: the copy leaves the number out instead of stating a partial one. */
+ countPending?: boolean;
 }): JobLocationLandingModel {
  const locale = options.locale;
  const location = normalizeLocation(options.location);
@@ -2239,13 +2242,18 @@ export function buildJobLocationLandingModel(options: {
  const latestJobs = locationJobs.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
  const feedJobsLocCity = toLinkedJobs(locationJobs, now, locale, { ...options, baseUrl }, 25);
  const latestJobsLocCity = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12), feedJobsLocCity);
+ // The app replaces the head of a static town page with this model, so both use the same words.
+ const hubKey = CITY_HUB_KEYS.find((key) => CITY_HUB_DISPLAY_NAME[key] === location);
+ const hubSeo = hubKey
+ ? buildCityHubSeo(locale, hubKey, options.countPending ? 0 : locationJobs.length, now.getFullYear())
+ : null;
  return {
  kind: 'location',
  slug: buildLocationSlug(locale, location),
  location,
- title: copy.title(location),
- heading: copy.heading(location),
- description: copy.description(location, locationJobs.length),
+ title: hubSeo?.title ?? copy.title(location),
+ heading: hubSeo?.h1 ?? copy.heading(location),
+ description: hubSeo?.desc ?? copy.description(location, locationJobs.length),
  intro: copy.intro(location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,

@@ -1,3 +1,4 @@
+import { buildCityHubSeo } from '@/build-plugins/cityJobsHub';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -182,9 +183,26 @@ describe('jobEditorialLanding', () => {
     });
 
     expect(locationModel.slug).toBe('ricerca-lugano');
-    expect(locationModel.heading).toBe('Lavoro a Lugano in Ticino');
-    expect(locationModel.title).toContain('Offerte di lavoro a Lugano');
-    expect(locationModel.description).toContain('ultimi 3 giorni');
+    // The words of the static page: the app replaces that page's head with this model.
+    expect(locationModel).toMatchObject({
+      heading: buildCityHubSeo('it', 'lugano', 3, 2026).h1,
+      title: buildCityHubSeo('it', 'lugano', 3, 2026).title,
+      description: buildCityHubSeo('it', 'lugano', 3, 2026).desc,
+    });
+    expect(locationModel.heading).toBe('Offerte di lavoro a Lugano: 3 annunci attivi');
+    const loading = buildJobLocationLandingModel({
+      jobs: jobs.slice(0, 1),
+      countPending: true,
+      locale: 'it',
+      location: 'Lugano',
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+    expect(loading.heading).toBe('Offerte di lavoro a Lugano');
+    expect(`${loading.title} ${loading.description}`).not.toMatch(/\b1\b/);
     expect(locationModel.totalJobs).toBe(3);
     expect(locationModel.feed.jobs).toHaveLength(3);
     expect(locationModel.relatedTypeLinks).toEqual(
