@@ -1272,13 +1272,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  transport: {
- title: 'Trasporti Frontalieri Ticino 2026 | Treno, Auto, Car-Sharing',
- description: 'Calcola i costi reali di trasporto per frontalieri: auto (carburante, usura, pedaggi), treno (Trenitalia, FFS), bus transfrontalieri. Confronta convenienza.',
+ title: 'Trasporti frontalieri Ticino: treno o auto Como-Lugano',
+ description: 'Treno o auto tra Como e Lugano: abbonamento Arcobaleno e benzina a confronto su 20 giorni al mese, con listino, vignetta e costi da aggiungere.',
  keywords: 'costi trasporto frontalieri, calcolo costi auto, abbonamento treno svizzera, trenitalia frontalieri, ffs ticino, pedaggi autostrada, costo benzina diesel, usura auto, trasporti pubblici frontalieri',
  ogTitle: 'Calcolo Costi Trasporto Frontalieri | Auto vs Treno',
  ogDescription: '🚗 Calcola i costi reali di trasporto per frontalieri. Confronta auto, treno e bus per trovare la soluzione più conveniente!',
  canonicalPath: '/vivere-in-ticino/trasporti-frontalieri/',
- h1: 'Trasporti frontalieri Ticino 2026 — treni TILO, auto, car-sharing e abbonamenti',
+ h1: 'Trasporti frontalieri Ticino: treno, auto e abbonamenti',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "WebPage",

@@ -1,0 +1,72 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  ARCOBALENO_LUGANO_COMO,
+  carFuelFromDataset,
+  fuelVersusAnnualPass,
+  renderTransportComparison,
+  renderTransportComparisonBlocks,
+} from '../build-plugins/comparisons/transportComparison';
+import { formatInteger } from '../services/seo/simulationFaq';
+import { emitStaticPages } from './utils/emitStaticPages';
+
+const PATH = '/vivere-in-ticino/trasporti-frontalieri/';
+const ROUTES = {
+  it: PATH,
+  en: '/en/living-in-ticino/cross-border-transport/',
+  de: '/de/leben-im-tessin/grenzpendler-verkehr/',
+  fr: '/fr/vivre-au-tessin/transports-frontaliers/',
+} as const;
+const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+
+const dataset = (avgPriceEur: number) => ({
+  municipalities: [{ municipality: 'Como', italy: { avgPriceEur } }],
+  sources: { italy: { priceSnapshotDate: '2026-12-21' }, exchangeRate: { chfPerEur: 0.9277 } },
+});
+
+describe('confronto treno / auto Como–Lugano', () => {
+  it('calcola la benzina di 20 giorni: 1.200 km, 78 litri', () => {
+    const fuel = carFuelFromDataset(dataset(2))!;
+    expect(fuel.monthlyEUR).toBeCloseTo(156, 6);
+    expect(fuel.monthlyCHF).toBeCloseTo(156 * 0.9277, 6);
+  });
+
+  it('non sostituisce un prezzo mancante', () => {
+    expect(carFuelFromDataset({})).toBeNull();
+    expect(carFuelFromDataset({ ...dataset(2), sources: {} })).toBeNull();
+    for (const locale of LOCALES) {
+      const text = renderTransportComparisonBlocks(locale, null).join('');
+      expect(text).toContain('id="transport-comparison"');
+      expect(text).not.toMatch(/undefined|NaN|null/);
+    }
+  });
+
+  it('il verdetto segue il prezzo della benzina', () => {
+    const pass = ARCOBALENO_LUGANO_COMO.annualCHF / 12;
+    expect(fuelVersusAnnualPass(pass * 0.9)).toBe('lower');
+    expect(fuelVersusAnnualPass(pass * 1.04)).toBe('similar');
+    expect(fuelVersusAnnualPass(pass * 1.1)).toBe('higher');
+    const verdict = (price: number) => renderTransportComparisonBlocks('it', carFuelFromDataset(dataset(price)))[1];
+    expect(verdict(1.5)).toContain('L’auto conviene solo se');
+    expect(verdict(1.95)).toContain('quasi quanto l’abbonamento annuale');
+    expect(verdict(2.4)).toContain('più dell’abbonamento annuale');
+  });
+
+  it('la pagina emessa cita listino, prezzo e data del dataset nelle quattro lingue', async () => {
+    const source = JSON.parse(readFileSync('data/fuel-prices.json', 'utf8'));
+    const fuel = carFuelFromDataset(source)!;
+    const pages = await emitStaticPages(PATH, Object.values(ROUTES), ['data/fuel-prices.json']);
+    for (const locale of LOCALES) {
+      const html = pages[ROUTES[locale]];
+      const blocks = renderTransportComparison(PATH, locale, process.cwd())!;
+      for (const block of blocks.slice(1, 4)) expect(html, locale).toContain(block);
+      expect(html.match(/<table\b/g), locale).toHaveLength(1);
+      expect(blocks[1]).toContain(`CHF ${formatInteger(ARCOBALENO_LUGANO_COMO.monthlyCHF, locale)}`);
+      expect(blocks[2]).toContain(`CHF ${formatInteger(ARCOBALENO_LUGANO_COMO.annualCHF, locale)}`);
+      expect(blocks[2]).toContain(`CHF ${formatInteger(fuel.monthlyCHF, locale)}`);
+      expect(blocks[3]).toContain(String(Number(fuel.priceDate.slice(0, 4))));
+      // Vecchie cifre senza fonte, in contraddizione con il listino.
+      expect(html, locale).not.toMatch(/150-280|300-500|1\.450|3\.995|4\.500-6\.000/);
+    }
+  });
+});
