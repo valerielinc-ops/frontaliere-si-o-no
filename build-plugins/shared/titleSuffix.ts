@@ -815,6 +815,7 @@ function leanRole(role: string): string {
     .replace(BRACKETS, bracketFacts)
     .replace(/[\s,]+[mwfh][/|][mwfhd](?:[/|][dxian*])?(?=$|[\s,])/gi, '')
     .replace(/\s+/g, ' ')
+    .replace(/ (\d{1,3}(?:-\d{1,3})?%)(?: \1)+/g, ' $1')
     .replace(/(?:\s+[-–—|])+(?=\s+[-–—|])/g, '')
     .replace(/\s+(?=[,;])/g, '')
     .trim());
@@ -880,7 +881,8 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
     if (!start) continue;
     // A second qualification belongs to a second job: «Sozialpädagoge HF oder Fachperson Betreuung EFZ».
     const qualified = before.some(isCredential);
-    const kept = [...new Set(words.slice(end).filter((word) => keep(word) && !(qualified && isCredential(word))).map(bareWord))];
+    const kept = [...new Set(words.slice(end).filter((word) => keep(word) && !(qualified && isCredential(word))).map(bareWord))]
+      .filter((word) => !before.some((said) => bareWord(said) === word));
     const beginning = closedPhrase([start, ...kept].join(' '));
     if (!fits(beginning)) continue;
     if (start.length < Math.max(wholeWords[0].length * (2 / 3), Math.min(anyWords[0].length * 0.4, 16))) break;
@@ -893,14 +895,18 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
 }
 
 /** «Lehrstelle als», «Apprendistato come», «Apprenticeship as a»: the trade reads the same without the filler. */
-const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|apprenti|découverte)\S*(?: \d{4})?) (?:als|come|as an?|as|en tant que|comme)(?= )/iu;
+const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|seconda formazione|apprenti|découverte)\S*(?: professionale)?(?: \d{4})?) (?:als|come|as an?|as|en tant que|comme)(?= )/iu;
+
+/** «Career change / second apprenticeship as …»: the first name does not say the trade. */
+const TRAINING_ENTRY = /^(?:career change|quereinstieg|inserimento professionale|ingresso laterale|riconversione professionale|reconversion professionnelle) ?\/ ?/iu;
 
 /** The role cut to size, without the filler when that saves its qualification or the words of the trade before it. */
 function cutRole(role: string, locale: string, fits: (role: string) => boolean): string {
   const cut = cutWords(role, locale, fits);
   const trade = (name: string): number => name.replace(TRAINEE_FILLER, '$1').split(' ').findIndex(isCredential);
   if (cut === role || trade(role) < 0) return cut;
-  const terse = cutWords(role.replace(TRAINEE_FILLER, '$1'), locale, fits);
+  const training = role.replace(TRAINING_ENTRY, '').replace(/ en tant qu['’](?=\p{L})/iu, ' en tant que ');
+  const terse = cutWords((training.charAt(0).toUpperCase() + training.slice(1)).replace(TRAINEE_FILLER, '$1'), locale, fits);
   return trade(terse) > trade(cut) ? terse : cut;
 }
 
@@ -929,10 +935,12 @@ function says(text: string, word: string): boolean {
  * «We are looking for a deputy», «Luxushotel sucht Director of Brand», «Cercasi
  * fisioterapista». With it go the person it speaks to («dich als», «te come»)
  * and the article. The verb is a whole word: «Chercheur» and «Suchtberater» are roles.
+ * A slogan goes the same way: «Start your career now: …», «Profi am Bagger gesucht – …».
  */
 const INVITATION = new RegExp([
   '^(?:.{0,170}?\\b(?:wir suchen|suchen wir|we are looking for|we[\'’]re looking for|we look for|(?:ri)?cerchiamo|(?:ti )?stiamo cercando|nous (?:vous |te )?(?:re)?cherchons|nous sommes à votre recherche)',
   '|(?:[^:!?–—]{0,60} )?(?:sucht|(?:is|are) looking for|hotel looking for|seeks|(?:sta )?cerca(?:ndo)?|cherche|recherche(?= une? ))',
+  '|(?=[^:]* (?:now|ora|maintenant|machen)[ :]|jetzt )[^:]{0,20}(?:career|carriera|carrière|karriere)[^:]{0,20}(?= ?:)|profis? [^–—:]{0,25} gesucht(?= [–—] )',
   '|(?:.{0,130}?[.!?] |\\p{Lu}[\\p{L}-]+: )?(?:(?:dringend )?gesucht(?: wird| werden)?|cercasi(?: urgentemente)?|si cercan?o?|(?:urgently )?sought|seeking|looking for))(?!\\p{L})',
   '(?:, [^,]{3,45},)?(?: genau| proprio)?(?: (?:dich|sie|euch|you|te/voi|te|lei|voi)(?!\\p{L}))?(?: ?[!:–-])?(?: rinforzo(?= come ))?(?: (?:ab|per) sofort(?: möglich)?(?= ))?(?: (?:als|as|come|comme|en tant que)(?= ))?',
   '(?: (?:ein(?:e[nr]?)?(?:\\(n\\))?|un/una|un/a|un\\(e\\)|un·e|une?|una|degli|dei|delle|des|an?)(?= )| (?:un|en tant qu)[\'’])? ?',
@@ -988,6 +996,14 @@ function withoutSlogan(role: string, city: string, connector: string): string {
   if (!city) return role;
   const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu').exec(role)?.[1] ?? role;
+}
+
+/** The role without the hours the appended token says: «Assistente medico (80% - 100%)» before «· 80-100%». */
+function withoutHours(role: string, token: string): string {
+  const said = token.split(' · ');
+  const rest = role.replace(WORKLOAD, (whole: string, low: string, high?: string) => (
+    said.includes(`${high === undefined ? low : `${low}-${high}`}%`) ? '' : whole));
+  return rest === role ? role : closedPhrase(rest.replace(/\s*[([]\s*[)\]]/g, '')) || role;
 }
 
 const UNNAMED_JOB: Record<string, string> = { it: 'Offerta di lavoro', en: 'Job', de: 'Stelle', fr: 'Offre d’emploi' };
@@ -1060,11 +1076,11 @@ export function composeSerpJobTitle(
   // «Galenica AG (Galenica)» says one name twice.
   const cleanCompany = String(company || '').trim().replace(/^(.+?)\s*\(([^()]+)\)$/, (whole, name: string, again: string) => (
     namesEmployer(name, again) ? name : whole));
-  const role = cleanRole(jobTitle);
+  const disambToken = String(options.disambiguator || '').trim().replace(/\s+/g, ' ');
+  const role = withoutHours(cleanRole(jobTitle), disambToken);
   const shortCompany = shortEmployerName(cleanCompany);
   const cleanCity = String(city || '').trim();
   const connector = JOB_TITLE_CITY_CONNECTOR[locale] || JOB_TITLE_CITY_CONNECTOR.it;
-  const disambToken = String(options.disambiguator || '').trim().replace(/\s+/g, ' ');
   const disamb = disambToken ? ` · ${disambToken}` : '';
   const measureLength = options.measureLength || ((value: string) => value.length);
   // The disambiguator is part of the emitted title, so candidates are measured

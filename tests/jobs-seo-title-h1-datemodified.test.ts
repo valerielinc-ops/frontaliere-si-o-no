@@ -112,6 +112,44 @@ describe('composeSerpJobTitle', () => {
  const out = composeSerpJobTitle('Java Software Ingegnere', 'ALTEN Switzerland', malformedCity, 'it');
  expect(out.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
  });
+
+ it.each([
+  ['it', 'Fai carriera ora: Consulente del personale (100%) Edilizia & artigianato – sede di Rivera', /^Consulente del personale Edilizia & artigianato/],
+  ['en', 'Start your career now: Recruitment Consultant (100%) Construction & Skilled Trades – location Rivera', /^Recruitment Consultant Construction/],
+  ['de', 'Jetzt Karriere machen: Personalberater/in (100%) Bau & Handwerk – Standort Rivera', /^Personalberater\/in/],
+  ['fr', 'Faites carrière dès maintenant : Conseiller/ère en personnel (100%) Construction & artisanat – site de Rivera', /^Conseiller\/ère en personnel/],
+  ['de', 'Profi am Bagger gesucht – Baumaschinist Pneu- & Raupenbagger', /^Baumaschinist Pneu- & Raupenbagger/],
+  // Not slogans: a trade that is sought, a bank, a change of career.
+  ['de', 'Physiotherapeut/in gesucht – gemeinsam wachsen', /^Physiotherapeut\/in gesucht/],
+  ['en', 'BANK-now - Personal Loan Advisor', /^BANK-now - Personal Loan Advisor/],
+  ['en', 'Career Change to Customer Attendant', /^Career Change to Customer Attendant/],
+ ])('starts from the trade, not from the slogan in front of it (%s, %s)', (locale, title, start) => {
+ expect(composeSerpJobTitle(title, 'Example Personal GmbH', 'Rivera', locale)).toMatch(start);
+ });
+
+ it.each([
+  ['it', 'Inserimento professionale / Secondo apprendistato come elettricista di rete AFC', 'Secondo apprendistato elettricista di rete AFC'],
+  ['it', 'Riconversione professionale / seconda formazione come elettricista di rete AFC', 'Seconda formazione elettricista di rete AFC'],
+  ['en', 'Career change / second apprenticeship as a Network Electrician with an EFZ', 'Second apprenticeship Network Electrician EFZ'],
+  ['fr', 'Reconversion professionnelle / Deuxième apprentissage en tant qu’électricien·ne de réseau CFC', 'Deuxième apprentissage électricien·ne de réseau CFC'],
+ ])('keeps the trade of a second apprenticeship when it has to cut (%s)', (locale, title, start) => {
+ const out = composeSerpJobTitle(title, 'Example', 'Lauperswil', locale);
+ expect(out.startsWith(start), out).toBe(true);
+ expect(out.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+ });
+
+ it('says the hours once', () => {
+ const once = (title: string, disambiguator?: string) => {
+  const out = composeSerpJobTitle(title, 'Example AG', 'Pfäffikon', 'it', { disambiguator });
+  expect(out.match(/%/g), out).toHaveLength(1);
+  return out;
+ };
+ expect(once('Assistente medico (80% - 100%)', '80-100%')).toBe('Assistente medico — Example AG a Pfäffikon · 80-100%');
+ expect(once('Assistente medico 80 – 100 %', '80-100% · Part-time')).toContain('Assistente medico');
+ expect(once('Dipl. Professionista in cure HF 60 - 100% (m/f/d) 60-100 %')).toContain('HF 60-100%');
+ // Other hours stay: they are not the ones of the token.
+ expect(composeSerpJobTitle('Assistente medico 40%', 'Example AG', 'Pfäffikon', 'it', { disambiguator: '80%' })).toContain('40%');
+ });
 });
 
 describe('composeSerpJobTitle measureLength (#3402: disambiguator-branch escape-budget gap)', () => {
