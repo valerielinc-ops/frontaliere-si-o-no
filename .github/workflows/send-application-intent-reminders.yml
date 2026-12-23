@@ -2,9 +2,11 @@ name: Send Application Intent Reminders
 
 on:
   schedule:
-    # Daily, separate from the Monday saved-jobs digest. The sender's dueAt
-    # gate is the authoritative 48-hour quiet period.
+    # Daily, separate from the Monday saved-jobs digest. The sender's gate on
+    # the click time is the authoritative quiet period.
     - cron: '17 8 * * *'
+    # Second daily run: a no-op unless APPLICATION_INTENT_FINISH_EMAIL_ENABLED.
+    - cron: '17 16 * * *'
   workflow_dispatch:
     inputs:
       target_email:
@@ -92,6 +94,7 @@ jobs:
           TARGET_EMAIL: ${{ inputs.target_email }}
           ALLOW_SIDE_EFFECT: 'true'
           EFFECTIVE_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
+          APPLICATION_INTENT_EXTRA_RUN: ${{ github.event.schedule == '17 16 * * *' }}
         run: |
           if [ "$EFFECTIVE_DRY_RUN" = "true" ]; then
             node scripts/send-application-intent-reminders.mjs --dry-run

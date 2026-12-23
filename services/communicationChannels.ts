@@ -356,16 +356,16 @@ export const COMMUNICATION_CHANNELS: readonly CommunicationChannel[] = Object.fr
       fr: 'Rappels de candidature',
     },
     what: {
-      it: 'Un promemoria sugli annunci per cui hai cliccato «Candidati», con alcune offerte simili. Il click non viene trattato come prova di una candidatura inviata.',
-      en: 'A reminder about the listings where you clicked “Apply”, with a few similar jobs. The click is not treated as proof that an application was sent.',
-      de: 'Eine Erinnerung an die Stellen, bei denen auf „Bewerben“ geklickt wurde, mit einigen ähnlichen Stellen. Der Klick gilt nicht als Nachweis einer gesendeten Bewerbung.',
-      fr: 'Un rappel des offres pour lesquelles vous avez cliqué sur « Postuler », avec quelques offres similaires. Le clic n’est pas considéré comme la preuve d’une candidature envoyée.',
+      it: 'Un promemoria sugli annunci per cui hai cliccato «Candidati», con alcune offerte simili. Può proporre come concludere la candidatura, anche con il nostro invio a pagamento. Il click non viene trattato come prova di una candidatura inviata.',
+      en: 'A reminder about the listings where you clicked “Apply”, with a few similar jobs. It may suggest ways to finish your application, including our paid sending service. The click is not treated as proof that an application was sent.',
+      de: 'Eine Erinnerung an die Stellen, bei denen auf „Bewerben“ geklickt wurde, mit einigen ähnlichen Stellen. Sie kann Wege vorschlagen, die Bewerbung abzuschliessen, auch mit unserem kostenpflichtigen Versand. Der Klick gilt nicht als Nachweis einer gesendeten Bewerbung.',
+      fr: 'Un rappel des offres pour lesquelles vous avez cliqué sur « Postuler », avec quelques offres similaires. Il peut proposer des façons de terminer la candidature, y compris notre service d’envoi payant. Le clic n’est pas considéré comme la preuve d’une candidature envoyée.',
     },
     cadence: {
-      it: 'Ogni giorno alle 08:17 UTC, una sola volta per ogni click «Candidati», almeno 48 ore dopo, e solo con un account e i promemoria attivi.',
-      en: 'Every day at 08:17 UTC, once per “Apply” click, at least 48 hours after it, and only with an account and reminders switched on.',
-      de: 'Täglich um 08:17 UTC, einmal pro Klick auf „Bewerben“, frühestens 48 Stunden danach und nur mit Konto und aktivierten Erinnerungen.',
-      fr: 'Chaque jour à 08:17 UTC, une seule fois par clic sur « Postuler », au moins 48 heures après, et seulement avec un compte et les rappels activés.',
+      it: 'Alle 08:17 o alle 16:17 UTC, una sola volta per ogni annuncio su cui hai cliccato «Candidati», non prima di 3 ore dopo, e solo con un account e i promemoria attivi.',
+      en: 'At 08:17 or 16:17 UTC, once per listing where you clicked “Apply”, no sooner than 3 hours after it, and only with an account and reminders switched on.',
+      de: 'Um 08:17 oder 16:17 UTC, einmal pro Stelle, bei der auf „Bewerben“ geklickt wurde, frühestens 3 Stunden danach und nur mit Konto und aktivierten Erinnerungen.',
+      fr: 'À 08:17 ou 16:17 UTC, une seule fois par offre pour laquelle vous avez cliqué sur « Postuler », au plus tôt 3 heures après, et seulement avec un compte et les rappels activés.',
     },
   }),
   Object.freeze({
@@ -571,7 +571,7 @@ export const COMMUNICATIONS_PAGE_PATH: Readonly<Record<ConsentLocale, string>> =
  * formula's own `version` is bumped too. One page edit, one consent version —
  * which is the property the whole arrangement exists to buy.
  */
-export const COMMUNICATIONS_PAGE_VERSION = '2026-11-27.1';
+export const COMMUNICATIONS_PAGE_VERSION = '2026-12-23.1';
 
 /**
  * Published version → fingerprint of the page content at that version.
@@ -624,6 +624,9 @@ export const COMMUNICATIONS_PAGE_REVISIONS: Readonly<Record<string, string>> = O
   // 2026-11-27 — the job-alerts cadence stops promising the retired 00:33 UTC
   // slot: main send at 05:00 UTC (Cloud Scheduler), safety pass from 12:07 UTC.
   '2026-11-27.1': '843ea1418bd18a89',
+  // 2026-12-23 — the application reminder may arrive 3 hours after the click
+  // (two daily runs) and may propose finishing the application, paid or free.
+  '2026-12-23.1': '8aa57b530a2b52da',
 });
 
 /** Channels grouped by the consent sentence that authorises them, page order preserved. */

@@ -213,6 +213,9 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
       'STEALTH_BROWSER_CRAWLER',
       'STEALTH_BROWSER_PROXY',
       'CRAWLER_RESPECT_ROBOTS',
+      'APPLICATION_INTENT_FINISH_EMAIL_ENABLED',
+      'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
+      'KILL_ASSISTED_APPLICATION_REWARDED_AD',
     ]);
 
     for (const key of SITE_ONLY_RC_KEYS) {
