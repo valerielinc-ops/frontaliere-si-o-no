@@ -5,7 +5,13 @@ import {
   generateArticleHtml,
   type ScenarioDataMap,
 } from '../../build-plugins/salaryHubArticles';
-import { buildFullPath, type SalaryHubScenario } from '../../build-plugins/salaryHubScenarios';
+import {
+  buildFullPath,
+  generateAllScenarios,
+  scenarioToInputs,
+  type SalaryHubScenario,
+} from '../../build-plugins/salaryHubScenarios';
+import { calculateSimulation } from '../../services/calculationService';
 import type { SimulationResult } from '../../types';
 import {
   OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
@@ -21,6 +27,15 @@ import { META_DESCRIPTION_MAX_CHARS } from '../../build-plugins/shared/titleSuff
 // for these unit assertions.
 const NO_DIST = '/tmp/nonexistent-dist-for-article-schema-test';
 const EMPTY_DATA: ScenarioDataMap = { scenarios: [], results: new Map() };
+// La guida sulla progressione cita cifre del motore: senza scenari si ferma,
+// per non pubblicare un numero inventato.
+const PROGRESSION_SCENARIOS = generateAllScenarios().filter(
+  (s) => s.maritalStatus === 'SINGLE' && s.children === 0 && s.distanceZone === 'WITHIN_20KM',
+);
+const PROGRESSION_DATA: ScenarioDataMap = {
+  scenarios: PROGRESSION_SCENARIOS,
+  results: new Map(PROGRESSION_SCENARIOS.map((s) => [s, calculateSimulation(scenarioToInputs(s))])),
+};
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
 /** Extract every application/ld+json payload from a rendered page as objects. */
@@ -105,11 +120,16 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
 
   it('every evergreen guide (not just the tax hub) emits a WebPage schema', () => {
     for (const article of EVERGREEN_ARTICLES) {
-      const html = generateArticleHtml(article, 'it', EMPTY_DATA, NO_DIST);
+      const html = generateArticleHtml(article, 'it', PROGRESSION_DATA, NO_DIST);
       const schema = pageSchemaOf(html);
       expect(schema, `WebPage schema present for ${article.id}`).toBeDefined();
       expect(schema!.headline).toBe(article.titles.it);
     }
+  });
+
+  it('the progression guide refuses to render without the scenarios it quotes', () => {
+    const article = EVERGREEN_ARTICLES.find((candidate) => candidate.titles.it.startsWith('Da 50.000'))!;
+    expect(() => generateArticleHtml(article, 'it', EMPTY_DATA, NO_DIST)).toThrow('scenario mancante');
   });
 
   it('keeps the withholding-tax guide title within the SERP target', () => {
@@ -191,6 +211,7 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     const longDescArticle = { ...taxHub, descriptions: { ...taxHub.descriptions, it: 'a'.repeat(6000) } };
     const html = generateArticleHtml(longDescArticle, 'it', EMPTY_DATA, NO_DIST);
     const schema = pageSchemaOf(html)!;
+    // cron-count-ok: tetto fisso della descrizione JSON-LD, applicato a un testo di prova
     expect((schema.description as string).length).toBe(5000);
   });
 });
@@ -245,6 +266,7 @@ describe('old vs new cross-border worker guide (2027)', () => {
     }
 
     const faqs = guide.faqItems(locale, data);
+    // cron-count-ok: le quattro domande sono scritte nel generatore, non nel cambio
     expect(faqs).toHaveLength(4);
     const schema = extractJsonLd(html).find((s) => s['@type'] === 'FAQPage')!;
     const entries = schema.mainEntity as Array<{ name: string; acceptedAnswer: { text: string } }>;

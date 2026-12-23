@@ -2,7 +2,7 @@
 // pass to attach the top landing-page URL per query and a third page-only
 // pass. Resilient: never throws, and each pass is isolated so a failure in
 // one preserves the others' partial results. Returns
-// `{ queries, orphanQueries, pages, error? }` (`error` is set when any pass
+// `{ queries, orphanQueries, pages, pageClicks, error? }` (`error` is set when any pass
 // or the token fetch failed, including an unexhausted pagination cap;
 // partial data is still returned).
 //
@@ -84,7 +84,7 @@ function pathFromGscPage(value) {
  * @param {number} [options.rowLimit=25000]
  * @param {Function} [options.fetchImpl=fetch]
  * @param {Function} [options.getTokenImpl=getServiceAccountToken]
- * @returns {Promise<{queries: object, orphanQueries: array, pages: object, error?: string}>}
+ * @returns {Promise<{queries: object, orphanQueries: array, pages: object, pageClicks: object, error?: string}>}
  */
 export async function fetchGscQueries({
   startDate,
@@ -99,7 +99,7 @@ export async function fetchGscQueries({
     if (!token) throw new Error('no service-account token');
   } catch (err) {
     const reason = err && err.message ? err.message : String(err);
-    return { queries: {}, orphanQueries: [], pages: {}, error: reason };
+    return { queries: {}, orphanQueries: [], pages: {}, pageClicks: {}, error: reason };
   }
 
   // Each pass is an independent paginated GSC sweep. They are isolated in
@@ -111,6 +111,7 @@ export async function fetchGscQueries({
   const queryAgg = new Map();
   const topPagePerQuery = new Map();
   const pages = {};
+  const pageClicks = {};
 
   // Pass 1 — query-only aggregation. Paginate via startRow.
   try {
@@ -218,6 +219,9 @@ export async function fetchGscQueries({
         // Store impressions as a compact number (key presence is what the
         // filter checks; the count aids diagnostics/tuning).
         pages[path] = imp;
+        // Kept apart because that filter reads `pages` values as numbers. Ranks
+        // the links of the canton job hubs (build-plugins/shared/hubDemandLinks.ts).
+        if (r.clicks >= 1) pageClicks[path] = r.clicks;
       }
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
@@ -254,7 +258,7 @@ export async function fetchGscQueries({
     }
   }
 
-  const result = { queries, orphanQueries, pages };
+  const result = { queries, orphanQueries, pages, pageClicks };
   if (errors.length) result.error = errors.join(' | ');
   return result;
 }

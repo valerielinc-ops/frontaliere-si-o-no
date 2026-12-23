@@ -27,7 +27,7 @@ describe('buildCantonLandingTitle', () => {
       count: 137,
       year: 2026,
     })
-    expect(title).toContain('Offerte di lavoro in Zurigo')
+    expect(title).toContain('Offerte di lavoro a Zurigo')
     expect(title).toContain('137')
     expect(title).toContain('2026')
   })

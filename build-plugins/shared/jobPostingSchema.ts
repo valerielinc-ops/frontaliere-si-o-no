@@ -63,6 +63,8 @@ import {
   regionLocalityCapital,
   resolveFallbackAddress,
 } from './companyHqAddresses';
+import { isAtsHost } from '../../services/atsHosts';
+import { isKnownAggregatorDomain } from '../../scripts/lib/known-aggregator-domains.mjs';
 import {
   isKnownSwissCity,
   inferAnyCanton,
@@ -627,6 +629,22 @@ export function hasKnownEmployerProfile(job: CompanyProfileFields, knownSlugs: R
 }
 
 /**
+ * The employer's own website, or undefined. The `companyDomain` of an ad read
+ * on a job board or an application platform is the board's or the platform's,
+ * and callers without a domain pass this site: `sameAs` on any of them would
+ * say that the employer IS job-room.ch, Workday or Frontaliere Ticino.
+ */
+export function employerWebsite(raw: unknown): string | undefined {
+  const value = String(raw ?? '').trim();
+  if (!value) return undefined;
+  const url = (/^https?:\/\//i.test(value) ? value : `https://${value}`).replace(/^(https?:\/\/)(?:www\.){2,}/i, '$1www.');
+  let host: string;
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return undefined; }
+  if (host === new URL(CANONICAL_ORIGIN).hostname || isAtsHost(host) || isKnownAggregatorDomain(host)) return undefined;
+  return url;
+}
+
+/**
  * Build one stable Organization identity for every job/company emitter.
  *
  * Employer pages exist under `/aziende/<canonical-slug>/` for full profiles
@@ -653,10 +671,7 @@ export function buildCompanyOrganization(
   const fallbackUrl = String(opts.fallbackUrl || '').trim();
   const identityUrl = profileUrl || (fallbackUrl ? (fallbackUrl.endsWith('/') ? fallbackUrl : `${fallbackUrl}/`) : '');
 
-  const rawWebsite = String(job.companyWebsite || job.companyDomain || '').trim();
-  const sameAs = rawWebsite
-    ? (/^https?:\/\//i.test(rawWebsite) ? rawWebsite : `https://${rawWebsite}`)
-    : undefined;
+  const sameAs = employerWebsite(job.companyWebsite) ?? employerWebsite(job.companyDomain);
   const rawLogo = job.companyLogoUrl && String(job.companyLogoUrl).trim().length > 0
     ? String(job.companyLogoUrl).trim()
     : undefined;

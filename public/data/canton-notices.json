@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T22:31:58.069Z",
+  "generatedAt": "2026-12-23T12:44:28.175Z",
   "sourcesRegistry": {
     "schemaVersion": 1,
     "curatedAt": "2026-10-05",
@@ -19,7 +19,7 @@
     "eventi",
     "carburanti"
   ],
-  "totalNotices": 1708,
+  "totalNotices": 1714,
   "sources": {
     "ag-aargauverkehr-773aef": {
       "canton": "AG",
@@ -1348,6 +1348,28 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
+      "id": "14aee88268425389",
+      "canton": "AG",
+      "category": "servizi",
+      "title": "KSB-Altbau ist nicht schützenswert: Ein Entscheid im Interesse der Gesundheitsversorgung",
+      "url": "https://www.kantonsspitalbaden.ch/news/ksb-altbau-ist-nicht-schuetzenswert-ein-entscheid-im-interesse-der-gesundheitsversorgung",
+      "publishedAt": "2026-12-23",
+      "source": "ag-kantonsspitalbaden-6d3821",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
+      "id": "656fcf4bdaa87d04",
+      "canton": "AG",
+      "category": "servizi",
+      "title": "Der KSB-Notfall rüstet sich für die Festtage",
+      "url": "https://www.kantonsspitalbaden.ch/news/der-ksb-notfall-ruestet-sich-fuer-die-festtage",
+      "publishedAt": "2026-12-22",
+      "source": "ag-kantonsspitalbaden-6d3821",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "c7c61bd52b715ff6",
       "canton": "AG",
       "category": "servizi",
@@ -2052,6 +2074,17 @@
       "observedAt": "2026-12-11T22:26:33.111Z"
     },
     {
+      "id": "b342fe408fe255fa",
+      "canton": "BASILEA",
+      "category": "eventi",
+      "title": "Ein erfolgreicher Basler Weihnachtsmarkt 2026 geht zu Ende",
+      "url": "https://www.bs.ch/medienmitteilungen/pd/2026-ein-erfolgreicher-basler-weihnachtsmarkt-2026-geht-zu-ende",
+      "publishedAt": null,
+      "source": "basilea-bs-1b9e93",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "effe10a509f94739",
       "canton": "BASILEA",
       "category": "fisco",
@@ -2149,6 +2182,28 @@
       "source": "basilea-bs-7a7823",
       "language": "de",
       "observedAt": "2026-11-04T13:19:15.387Z"
+    },
+    {
+      "id": "b90bef45abbef047",
+      "canton": "BASILEA",
+      "category": "mobilita",
+      "title": "Wissen im Advent: In welche Vorortsgemeinde fuhr zum ersten Mal ein Tram?",
+      "url": "https://www.bvb.ch/de/2026/12/23/wissen-im-advent-in-welche-vorortsgemeinde-fuhr-zum-ersten-mal-ein-tram/",
+      "publishedAt": "2026-12-23T04:00:59.000Z",
+      "source": "basilea-bvb-d1fb1e",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
+      "id": "b5873f921b56cd4d",
+      "canton": "BASILEA",
+      "category": "mobilita",
+      "title": "Die BVB wünscht frohe Festtage!",
+      "url": "https://www.bvb.ch/de/2026/12/23/die-bvb-wuenscht-frohe-festtage-2/",
+      "publishedAt": "2026-12-23T04:00:12.000Z",
+      "source": "basilea-bvb-d1fb1e",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
     },
     {
       "id": "cbdc5ff9af3b6443",
@@ -2402,28 +2457,6 @@
       "source": "basilea-bvb-d1fb1e",
       "language": "de",
       "observedAt": "2026-10-13T12:58:32.800Z"
-    },
-    {
-      "id": "39f562732e1fa470",
-      "canton": "BASILEA",
-      "category": "mobilita",
-      "title": "Haltestelle Dreispitz in Richtung St. Jakob verschoben",
-      "url": "https://www.bvb.ch/de/2026/10/08/haltestelle-dreispitz-in-richtung-st-jakob-verschoben/",
-      "publishedAt": "2026-10-08T03:00:30.000Z",
-      "source": "basilea-bvb-d1fb1e",
-      "language": "de",
-      "observedAt": "2026-10-08T12:14:10.955Z"
-    },
-    {
-      "id": "b213e388d4216ee8",
-      "canton": "BASILEA",
-      "category": "mobilita",
-      "title": "Auf der Suche nach einem originellen Geschenk?",
-      "url": "https://www.bvb.ch/de/2026/09/21/auf-der-suche-nach-einem-originellen-geschenk/",
-      "publishedAt": "2026-09-21T14:13:47.000Z",
-      "source": "basilea-bvb-d1fb1e",
-      "language": "de",
-      "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
       "id": "81ffc53be737df28",
@@ -4076,17 +4109,6 @@
       "observedAt": "2026-10-26T11:33:49.792Z"
     },
     {
-      "id": "c4a6f55366befe98",
-      "canton": "FR",
-      "category": "mobilita",
-      "title": "Question n° 44 (2026-2031) - Travaux annoncés à la place du Pertuis",
-      "url": "https://www.ville-fribourg.ch/actualites/question-44-2026-2031-travaux-annonces-a-la-place-du-pertuis",
-      "publishedAt": "2026-09-21T09:14:41.000Z",
-      "source": "fr-ville-fribourg-dcacdf",
-      "language": "fr",
-      "observedAt": "2026-10-26T11:33:49.792Z"
-    },
-    {
       "id": "76971b9adbae1bd5",
       "canton": "FR",
       "category": "mobilita",
@@ -4668,6 +4690,17 @@
       "source": "fr-cpef-b53b30",
       "language": "fr",
       "observedAt": "2026-10-05T12:58:51.254Z"
+    },
+    {
+      "id": "52afc30cf1e20862",
+      "canton": "FR",
+      "category": "servizi",
+      "title": "Demandes de permis de construire et de démolir",
+      "url": "https://www.ville-fribourg.ch/actualites/demandes-de-permis-de-construire-et-de-demolir-280",
+      "publishedAt": "2026-12-23T11:54:13.000Z",
+      "source": "fr-ville-fribourg-dcacdf",
+      "language": "fr",
+      "observedAt": "2026-12-23T12:44:28.175Z"
     },
     {
       "id": "04701143f8ef2490",
@@ -6012,6 +6045,17 @@
       "observedAt": "2026-12-16T16:23:39.115Z"
     },
     {
+      "id": "9301b1e5d7213321",
+      "canton": "GE",
+      "category": "mobilita",
+      "title": "Mobilité domicile-travail dans le Territoire franco-valdo-genevois",
+      "url": "https://www.crfginfo.org/fr/actualites/mobilite-domicile-travail-dans-le-territoire-franco-valdo-genevois",
+      "publishedAt": "2026-12-16",
+      "source": "ge-crfginfo-86646a",
+      "language": "fr",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "bca225dbc5dfb6da",
       "canton": "GE",
       "category": "mobilita",
@@ -6628,6 +6672,17 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
+      "id": "5c3cbd8e0dbb5341",
+      "canton": "GE",
+      "category": "pensioni",
+      "title": "La CPEG publie son premier rapport RSE",
+      "url": "https://www.cpeg.ch/information-generale/la-cpeg-publie-son-premier-rapport-rse/",
+      "publishedAt": "2026-12-17",
+      "source": "ge-cpeg-27626e",
+      "language": "fr",
+      "observedAt": "2026-12-17T11:59:05.125Z"
+    },
+    {
       "id": "1c05224301a80e37",
       "canton": "GE",
       "category": "pensioni",
@@ -6848,15 +6903,15 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
-      "id": "5c3cbd8e0dbb5341",
+      "id": "643e26136734fe75",
       "canton": "GE",
-      "category": "pensioni",
-      "title": "La CPEG publie son premier rapport RSE",
-      "url": "https://www.cpeg.ch/information-generale/la-cpeg-publie-son-premier-rapport-rse/",
-      "publishedAt": null,
-      "source": "ge-cpeg-27626e",
+      "category": "servizi",
+      "title": "Conducteurs et véhicules - demande de permis d'élève conducteur / d'échange d'un permis de conduire étranger",
+      "url": "https://www.ge.ch/node/12711",
+      "publishedAt": "2026-12-23",
+      "source": "ge-ge-bcb404",
       "language": "fr",
-      "observedAt": "2026-12-17T11:59:05.125Z"
+      "observedAt": "2026-12-23T12:44:28.175Z"
     },
     {
       "id": "779f58969a8360f4",
@@ -7581,17 +7636,6 @@
       "url": "https://www.hug.ch/actualite/crc/deux-projets-recherche-poster-distingues-lors-journee-recherche-clinique-2026",
       "publishedAt": "2026-10-30",
       "source": "ge-hug-119f32",
-      "language": "fr",
-      "observedAt": "2026-10-30T11:41:14.746Z"
-    },
-    {
-      "id": "56c96d4f42dc8b5e",
-      "canton": "GE",
-      "category": "servizi",
-      "title": "Le guichet de la capitainerie cantonale déménage !",
-      "url": "https://www.ge.ch/node/45379",
-      "publishedAt": "2026-10-29",
-      "source": "ge-ge-bcb404",
       "language": "fr",
       "observedAt": "2026-10-30T11:41:14.746Z"
     },
@@ -8661,6 +8705,17 @@
       "source": "gr-rhb-487c8c",
       "language": "de",
       "observedAt": "2026-11-11T12:59:30.166Z"
+    },
+    {
+      "id": "808a39e64a770751",
+      "canton": "GR",
+      "category": "mobilita",
+      "title": "Mit dem öV an den Spengler Cup",
+      "url": "https://www.rhb.ch/de/medien/medienmitteilungen/spenglercup-extrazug-2026/",
+      "publishedAt": null,
+      "source": "gr-rhb-487c8c",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
     },
     {
       "id": "c4bcdaab319e6e48",
@@ -11534,6 +11589,17 @@
       "observedAt": "2026-12-10T21:24:24.922Z"
     },
     {
+      "id": "f6a1085bca2dfd1d",
+      "canton": "NW",
+      "category": "servizi",
+      "title": "Öffnungszeiten über die Festtage",
+      "url": "https://www.buochs.ch/_rte/information/3081538",
+      "publishedAt": "2026-12-09",
+      "source": "nw-buochs-7ccb44",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "b41bb2b723eea9e0",
       "canton": "NW",
       "category": "servizi",
@@ -11661,17 +11727,6 @@
       "title": "Öffnungszeiten über Auffahrt",
       "url": "https://www.buochs.ch/_rte/information/2872528",
       "publishedAt": "2026-05-11",
-      "source": "nw-buochs-7ccb44",
-      "language": "de",
-      "observedAt": "2026-10-05T12:58:51.254Z"
-    },
-    {
-      "id": "56b462cf2957872f",
-      "canton": "NW",
-      "category": "servizi",
-      "title": "Öffnungszeiten der Gemeindeverwaltung am Josefstag",
-      "url": "https://www.buochs.ch/_rte/information/2799850",
-      "publishedAt": "2026-03-11",
       "source": "nw-buochs-7ccb44",
       "language": "de",
       "observedAt": "2026-10-05T12:58:51.254Z"
@@ -12854,6 +12909,17 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
+      "id": "96f14b316a44625c",
+      "canton": "SG",
+      "category": "servizi",
+      "title": "Umbau Haus 09 Kantonsspital St.Gallen abgeschlossen",
+      "url": "https://www.h-och.ch/ueber-uns/news/umbau-haus-09-kantonsspital-st-gallen-abgeschlossen-2026-12-23/",
+      "publishedAt": "2026-12-23",
+      "source": "sg-h-och-d4f22d",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "d4ad6f33fd79093e",
       "canton": "SG",
       "category": "servizi",
@@ -13338,17 +13404,6 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
-      "id": "3533e0b3c3d21ab8",
-      "canton": "SG",
-      "category": "servizi",
-      "title": "Chefarztwahl in der Rechtsmedizin",
-      "url": "https://www.h-och.ch/ueber-uns/news/chefarztwahl-in-der-rechtsmedizin-2026-08-25/",
-      "publishedAt": "2026-08-25",
-      "source": "sg-h-och-d4f22d",
-      "language": "de",
-      "observedAt": "2026-10-05T12:58:51.254Z"
-    },
-    {
       "id": "26958e58ce9432dd",
       "canton": "SG",
       "category": "servizi",
@@ -13369,6 +13424,17 @@
       "source": "sg-sg-b1d8c5",
       "language": "de",
       "observedAt": "2026-10-05T12:58:51.254Z"
+    },
+    {
+      "id": "63e2528a8b7f1f02",
+      "canton": "SH",
+      "category": "eventi",
+      "title": "Öffentliche Führung Sonderausstellung Rosgartenmuseum \"Die Mosbruggers. Eine Künstlerfamilie am Bodensee\"",
+      "url": "https://www.konstanz.de/service/presse/pressemitteilungen/die+mosbruggers_+eine+kuenstlerfamilie+am+bodensee",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "source": "sh-konstanz-4bef7b",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
     },
     {
       "id": "9b97751a1caf588b",
@@ -13644,17 +13710,6 @@
       "source": "sh-konstanz-4bef7b",
       "language": "de",
       "observedAt": "2026-10-30T11:41:14.746Z"
-    },
-    {
-      "id": "482ceff20f6cea5f",
-      "canton": "SH",
-      "category": "mobilita",
-      "title": "Radverkehr in der Hafenstraße",
-      "url": "https://www.konstanz.de/service/presse/pressemitteilungen/radverkehr+in+der+hafenstrasse",
-      "publishedAt": "2026-10-29T13:37:01.000Z",
-      "source": "sh-konstanz-4bef7b",
-      "language": "de",
-      "observedAt": "2026-10-29T22:02:50.125Z"
     },
     {
       "id": "a47d88d61f81b53a",
@@ -19058,6 +19113,17 @@
       "observedAt": "2026-11-05T13:31:40.660Z"
     },
     {
+      "id": "fc4e239f2e63f8a9",
+      "canton": "ZH",
+      "category": "mobilita",
+      "title": "Horgen: Kanton erhöht Sicherheit auf Waidlistrasse",
+      "url": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/12/horgen-kanton-erhoeht-verkehrssicherheit-auf-der-waidlistrasse.html",
+      "publishedAt": "2026-12-23",
+      "source": "zh-zh-c2037c",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "3fe8378d149dd6e5",
       "canton": "ZH",
       "category": "mobilita",
@@ -19641,6 +19707,28 @@
       "observedAt": "2026-10-05T12:58:51.254Z"
     },
     {
+      "id": "2d150e7f9563cab4",
+      "canton": "ZH",
+      "category": "servizi",
+      "title": "„Ich möchte einen GPS für den Beckenboden erstellen.“",
+      "url": "https://www.usz.ch/ich-moechte-einen-gps-fuer-den-beckenboden-erstellen/",
+      "publishedAt": "2026-12-23T08:26:43.000Z",
+      "source": "zh-usz-52cb91",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
+      "id": "c7aed7f8cf0238f5",
+      "canton": "ZH",
+      "category": "servizi",
+      "title": "„Es motiviert mich, mit meiner Arbeit etwas Gutes zu tun.“",
+      "url": "https://www.usz.ch/es-motiviert-mich-mit-meiner-arbeit-etwas-gutes-zu-tun/",
+      "publishedAt": "2026-12-23T07:55:27.000Z",
+      "source": "zh-usz-52cb91",
+      "language": "de",
+      "observedAt": "2026-12-23T12:44:28.175Z"
+    },
+    {
       "id": "25c6e0f111a24336",
       "canton": "ZH",
       "category": "servizi",
@@ -19960,28 +20048,6 @@
       "observedAt": "2026-11-19T14:44:16.238Z"
     },
     {
-      "id": "300afbe247c4a501",
-      "canton": "ZH",
-      "category": "servizi",
-      "title": "Information zum Stand der Entschädigungsforderung im Zusammenhang mit den Untersuchungen zur Herzchirurgie",
-      "url": "https://www.usz.ch/information-zum-stand-der-entschaedigungsforderung-im-zusammenhang-mit-den-untersuchungen-zur-herzchirurgie/",
-      "publishedAt": "2026-11-18T17:12:31.000Z",
-      "source": "zh-usz-52cb91",
-      "language": "de",
-      "observedAt": "2026-11-19T14:44:16.238Z"
-    },
-    {
-      "id": "6726fdf56301c8bc",
-      "canton": "ZH",
-      "category": "servizi",
-      "title": "Information zum Stand der Staatshaftungsbegehren im Zusammenhang mit den Untersuchungen zur Herzchirurgie",
-      "url": "https://www.usz.ch/information-zum-stand-der-staatshaftungsbegehren-im-zusammenhang-mit-den-untersuchungen-zur-herzchirurgie/",
-      "publishedAt": "2026-11-18T17:12:31.000Z",
-      "source": "zh-usz-52cb91",
-      "language": "de",
-      "observedAt": "2026-11-18T23:38:55.664Z"
-    },
-    {
       "id": "6de2d2e8f170942a",
       "canton": "ZH",
       "category": "servizi",
@@ -20038,19 +20104,19 @@
     }
   ],
   "health": {
-    "generatedAt": "2026-12-22T22:31:58.069Z",
+    "generatedAt": "2026-12-23T12:44:28.175Z",
     "summary": {
       "sources": 175,
       "attempted": 163,
-      "ok": 125,
-      "okRatio": 0.767,
+      "ok": 131,
+      "okRatio": 0.804,
       "byStatus": {
-        "robots-unreachable": 32,
-        "ok": 121,
+        "empty": 5,
+        "ok": 126,
         "http-error": 5,
-        "empty": 4,
         "ai-input-blocked": 12,
-        "network-error": 1
+        "network-error": 2,
+        "robots-unreachable": 25
       },
       "failing": [
         "ag-baden-b851b9",
@@ -20085,17 +20151,17 @@
         "zh-stadt-zuerich-979399"
       ],
       "patternMiss": [],
-      "notices": 1708,
-      "dated": 1464,
+      "notices": 1714,
+      "dated": 1469,
       "cantons": 23,
       "byCanton": {
-        "AG": 32,
+        "AG": 34,
         "APPENZELLO": 41,
-        "BASILEA": 51,
+        "BASILEA": 52,
         "BE": 73,
         "FR": 203,
-        "GE": 250,
-        "GR": 39,
+        "GE": 251,
+        "GR": 40,
         "JU": 39,
         "LU": 73,
         "NE": 82,
@@ -20111,25 +20177,25 @@
         "VD": 68,
         "VS": 87,
         "ZG": 78,
-        "ZH": 91
+        "ZH": 92
       },
       "byCategory": {
-        "mobilita": 596,
-        "servizi": 647,
+        "mobilita": 597,
+        "servizi": 650,
         "fisco": 143,
         "pensioni": 236,
-        "eventi": 86
+        "eventi": 88
       }
     },
     "sources": {
       "ag-aargauverkehr-773aef": {
         "canton": "AG",
-        "status": "robots-unreachable",
+        "status": "empty",
+        "httpStatus": 200,
         "items": 0,
         "notices": 3,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ag-landkreis-waldshut-7f54be": {
         "canton": "AG",
@@ -20139,7 +20205,7 @@
         "notices": 11,
         "unclassified": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ag-baden-b851b9": {
         "canton": "AG",
@@ -20147,7 +20213,7 @@
         "httpStatus": 404,
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 23,
+        "consecutiveFailures": 24,
         "lastOkAt": "2026-10-20T20:55:38.574Z",
         "lastError": "HTTP 404",
         "failing": true
@@ -20158,7 +20224,7 @@
         "httpStatus": 404,
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 37,
+        "consecutiveFailures": 38,
         "lastOkAt": "2026-10-20T20:55:38.574Z",
         "lastError": "HTTP 404",
         "failing": true
@@ -20168,9 +20234,9 @@
         "status": "ok",
         "httpStatus": 200,
         "items": 15,
-        "notices": 18,
+        "notices": 20,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-ar-7605d9": {
         "canton": "APPENZELLO",
@@ -20179,16 +20245,16 @@
         "items": 0,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-appenzellerbahnen-ef18df": {
         "canton": "APPENZELLO",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 40,
         "notices": 6,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-ai-179ebf": {
         "canton": "APPENZELLO",
@@ -20206,7 +20272,7 @@
         "items": 8,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-pkar-f09a46": {
         "canton": "APPENZELLO",
@@ -20215,7 +20281,7 @@
         "items": 3,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-ai-82cf1c": {
         "canton": "APPENZELLO",
@@ -20243,7 +20309,7 @@
         "notices": 12,
         "unclassified": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-ar-34e443": {
         "canton": "APPENZELLO",
@@ -20253,7 +20319,7 @@
         "notices": 8,
         "unclassified": 5,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "appenzello-ar-824ec5": {
         "canton": "APPENZELLO",
@@ -20263,7 +20329,7 @@
         "notices": 4,
         "unclassified": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-bernmobil-aa4f83": {
         "canton": "BE",
@@ -20272,7 +20338,7 @@
         "items": 7,
         "notices": 16,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-bls-49781c": {
         "canton": "BE",
@@ -20281,7 +20347,7 @@
         "items": 40,
         "notices": 15,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-akbern-2ee65b": {
         "canton": "BE",
@@ -20290,7 +20356,7 @@
         "items": 10,
         "notices": 12,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-blvk-92fa11": {
         "canton": "BE",
@@ -20299,7 +20365,7 @@
         "items": 5,
         "notices": 5,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-bern-c73c67": {
         "canton": "BE",
@@ -20309,7 +20375,7 @@
         "notices": 25,
         "unclassified": 34,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "be-api-news-apps-be-27bcd0": {
         "canton": "BE",
@@ -20317,7 +20383,7 @@
         "httpStatus": 500,
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 165,
+        "consecutiveFailures": 166,
         "lastOkAt": null,
         "lastError": "HTTP 500",
         "failing": true
@@ -20329,7 +20395,7 @@
         "items": 10,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-bs-7a7823": {
         "canton": "BASILEA",
@@ -20338,7 +20404,7 @@
         "items": 5,
         "notices": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-blpk-8c4cd8": {
         "canton": "BASILEA",
@@ -20347,7 +20413,7 @@
         "items": 9,
         "notices": 2,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-pkbs-2017ec": {
         "canton": "BASILEA",
@@ -20356,17 +20422,17 @@
         "items": 6,
         "notices": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-bs-1b9e93": {
         "canton": "BASILEA",
         "status": "ok",
         "httpStatus": 200,
         "items": 40,
-        "notices": 3,
-        "unclassified": 37,
+        "notices": 4,
+        "unclassified": 36,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-bs-b20ba3": {
         "canton": "BASILEA",
@@ -20376,7 +20442,7 @@
         "notices": 1,
         "unclassified": 21,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "basilea-bs-0612de": {
         "canton": "BASILEA",
@@ -20386,7 +20452,7 @@
         "notices": 5,
         "unclassified": 19,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-6d9241": {
         "canton": "FR",
@@ -20395,7 +20461,7 @@
         "items": 40,
         "notices": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-0e2c2b": {
         "canton": "FR",
@@ -20404,7 +20470,7 @@
         "items": 40,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-e4b7d1": {
         "canton": "FR",
@@ -20413,7 +20479,7 @@
         "items": 40,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-a8850c": {
         "canton": "FR",
@@ -20422,7 +20488,7 @@
         "items": 40,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-3eda64": {
         "canton": "FR",
@@ -20431,7 +20497,7 @@
         "items": 6,
         "notices": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-138dc3": {
         "canton": "FR",
@@ -20440,7 +20506,7 @@
         "items": 40,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-ecasfr-fedba1": {
         "canton": "FR",
@@ -20449,7 +20515,7 @@
         "items": 12,
         "notices": 12,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-cpef-b53b30": {
         "canton": "FR",
@@ -20458,7 +20524,7 @@
         "items": 11,
         "notices": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-9ce548": {
         "canton": "FR",
@@ -20466,9 +20532,9 @@
         "httpStatus": 200,
         "items": 10,
         "notices": 25,
-        "unclassified": 6,
+        "unclassified": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-909a7c": {
         "canton": "FR",
@@ -20478,7 +20544,7 @@
         "notices": 25,
         "unclassified": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-df6411": {
         "canton": "FR",
@@ -20488,7 +20554,7 @@
         "notices": 5,
         "unclassified": 32,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-61830f": {
         "canton": "FR",
@@ -20497,7 +20563,7 @@
         "items": 40,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-51dd9b": {
         "canton": "FR",
@@ -20506,7 +20572,7 @@
         "items": 40,
         "notices": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-fr-0912a7": {
         "canton": "FR",
@@ -20516,7 +20582,7 @@
         "notices": 0,
         "unclassified": 40,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-ville-fribourg-dcacdf": {
         "canton": "FR",
@@ -20524,9 +20590,9 @@
         "httpStatus": 200,
         "items": 20,
         "notices": 25,
-        "unclassified": 12,
+        "unclassified": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-h-fr-57c1e0": {
         "canton": "FR",
@@ -20535,7 +20601,7 @@
         "items": 10,
         "notices": 17,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "fr-rfsm-8f24a7": {
         "canton": "FR",
@@ -20544,7 +20610,7 @@
         "items": 10,
         "notices": 13,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-lemanexpress-851ba3": {
         "canton": "GE",
@@ -20553,7 +20619,7 @@
         "items": 8,
         "notices": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-eb55ac": {
         "canton": "GE",
@@ -20562,16 +20628,16 @@
         "items": 15,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-cpeg-27626e": {
         "canton": "GE",
         "status": "ok",
         "httpStatus": 200,
-        "items": 7,
+        "items": 6,
         "notices": 11,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-cc8606": {
         "canton": "GE",
@@ -20581,7 +20647,7 @@
         "notices": 0,
         "unclassified": 15,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-13d03c": {
         "canton": "GE",
@@ -20590,7 +20656,7 @@
         "items": 15,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-bae61c": {
         "canton": "GE",
@@ -20599,7 +20665,7 @@
         "items": 15,
         "notices": 21,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-398dc9": {
         "canton": "GE",
@@ -20607,9 +20673,9 @@
         "httpStatus": 200,
         "items": 15,
         "notices": 25,
-        "unclassified": 3,
+        "unclassified": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-6ae8d7": {
         "canton": "GE",
@@ -20619,7 +20685,7 @@
         "notices": 10,
         "unclassified": 13,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-statistique-ge-d20a4e": {
         "canton": "GE",
@@ -20629,7 +20695,7 @@
         "notices": 6,
         "unclassified": 18,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-hug-119f32": {
         "canton": "GE",
@@ -20638,27 +20704,27 @@
         "items": 14,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-crfginfo-86646a": {
         "canton": "GE",
         "status": "ok",
         "httpStatus": 200,
         "items": 5,
-        "notices": 3,
+        "notices": 4,
         "unclassified": 2,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-service-public-cfb75c": {
         "canton": "GE",
         "status": "ok",
         "httpStatus": 200,
-        "items": 24,
+        "items": 23,
         "notices": 18,
-        "unclassified": 22,
+        "unclassified": 21,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-grand-geneve-63e4c6": {
         "canton": "GE",
@@ -20668,7 +20734,7 @@
         "notices": 2,
         "unclassified": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-5f04c6": {
         "canton": "GE",
@@ -20678,7 +20744,7 @@
         "notices": 16,
         "unclassified": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-b2b683": {
         "canton": "GE",
@@ -20687,7 +20753,7 @@
         "items": 15,
         "notices": 24,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-ge-bcb404": {
         "canton": "GE",
@@ -20697,7 +20763,7 @@
         "notices": 25,
         "unclassified": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ge-annemasse-agglo-148715": {
         "canton": "GE",
@@ -20707,7 +20773,7 @@
         "notices": 6,
         "unclassified": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "gl-gl-fa653e": {
         "canton": "GL",
@@ -20759,9 +20825,9 @@
         "status": "ok",
         "httpStatus": 200,
         "items": 10,
-        "notices": 15,
+        "notices": 16,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "gr-gr-11a005": {
         "canton": "GR",
@@ -20770,7 +20836,7 @@
         "items": 3,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "gr-gr-7fa971": {
         "canton": "GR",
@@ -20780,7 +20846,7 @@
         "notices": 15,
         "unclassified": 23,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "gr-ksgr-10b682": {
         "canton": "GR",
@@ -20790,7 +20856,7 @@
         "notices": 6,
         "unclassified": 2,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ju-les-cj-fee1cd": {
         "canton": "JU",
@@ -20799,7 +20865,7 @@
         "items": 0,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ju-ecasjura-8114b1": {
         "canton": "JU",
@@ -20808,14 +20874,14 @@
         "items": 12,
         "notices": 15,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ju-jura-3b2957": {
         "canton": "JU",
         "status": "network-error",
         "items": 0,
         "notices": 8,
-        "consecutiveFailures": 2,
+        "consecutiveFailures": 3,
         "lastOkAt": "2026-12-21T23:52:55.778Z",
         "lastError": "ECONNRESET"
       },
@@ -20826,7 +20892,7 @@
         "items": 10,
         "notices": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ju-delemont-52edb2": {
         "canton": "JU",
@@ -20836,7 +20902,7 @@
         "notices": 3,
         "unclassified": 15,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "lu-stadtluzern-010fa8": {
         "canton": "LU",
@@ -20845,7 +20911,7 @@
         "items": 10,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "lu-vvl-c9f3e4": {
         "canton": "LU",
@@ -20854,7 +20920,7 @@
         "items": 3,
         "notices": 6,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "lu-steuern-lu-5c0697": {
         "canton": "LU",
@@ -20863,7 +20929,7 @@
         "items": 3,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "lu-lupk-22f8ca": {
         "canton": "LU",
@@ -20872,7 +20938,7 @@
         "items": 19,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "lu-lups-38bd59": {
         "canton": "LU",
@@ -20881,14 +20947,14 @@
         "items": 10,
         "notices": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ne-ne-7431ce": {
         "canton": "NE",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20898,7 +20964,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20910,14 +20976,14 @@
         "items": 10,
         "notices": 2,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ne-ne-d65ea4": {
         "canton": "NE",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 11,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20927,7 +20993,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20937,7 +21003,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 7,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20947,7 +21013,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20957,7 +21023,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20967,7 +21033,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20977,7 +21043,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 3,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -20987,7 +21053,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 8,
-        "consecutiveFailures": 13,
+        "consecutiveFailures": 14,
         "lastOkAt": "2026-12-17T21:35:15.055Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21000,16 +21066,16 @@
         "notices": 1,
         "unclassified": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-steuern-nw-6df33c": {
         "canton": "NW",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 10,
         "notices": 2,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-nw-2d7d83": {
         "canton": "NW",
@@ -21019,7 +21085,7 @@
         "notices": 13,
         "unclassified": 31,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-hergiswil-baee06": {
         "canton": "NW",
@@ -21029,7 +21095,7 @@
         "notices": 14,
         "unclassified": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-buochs-7ccb44": {
         "canton": "NW",
@@ -21037,9 +21103,9 @@
         "httpStatus": 200,
         "items": 40,
         "notices": 25,
-        "unclassified": 22,
+        "unclassified": 21,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-ennetbuergen-5f5667": {
         "canton": "NW",
@@ -21049,7 +21115,7 @@
         "notices": 8,
         "unclassified": 34,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-stans-5586d0": {
         "canton": "NW",
@@ -21059,7 +21125,7 @@
         "notices": 3,
         "unclassified": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "nw-stansstad-dce13a": {
         "canton": "NW",
@@ -21072,20 +21138,19 @@
       },
       "ow-ow-8d36d7": {
         "canton": "OW",
-        "status": "ok",
-        "httpStatus": 200,
-        "items": 40,
+        "status": "network-error",
+        "items": 0,
         "notices": 18,
-        "unclassified": 30,
-        "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "consecutiveFailures": 1,
+        "lastOkAt": "2026-12-22T22:31:58.069Z",
+        "lastError": "UND_ERR_CONNECT_TIMEOUT"
       },
       "sg-sg-f01750": {
         "canton": "SG",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 25,
-        "consecutiveFailures": 4,
+        "consecutiveFailures": 5,
         "lastOkAt": "2026-12-20T20:47:39.623Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21097,33 +21162,33 @@
         "items": 16,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sg-sg-0580b6": {
         "canton": "SG",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 22,
-        "consecutiveFailures": 4,
+        "consecutiveFailures": 5,
         "lastOkAt": "2026-12-20T20:47:39.623Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
       },
       "sg-svasg-221059": {
         "canton": "SG",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 3,
         "notices": 7,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sg-sg-dd43c9": {
         "canton": "SG",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 4,
+        "consecutiveFailures": 5,
         "lastOkAt": "2026-12-20T20:47:39.623Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21133,7 +21198,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 1,
-        "consecutiveFailures": 4,
+        "consecutiveFailures": 5,
         "lastOkAt": "2026-12-20T20:47:39.623Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21143,7 +21208,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 3,
-        "consecutiveFailures": 4,
+        "consecutiveFailures": 5,
         "lastOkAt": "2026-12-20T20:47:39.623Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21153,7 +21218,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 10,
-        "consecutiveFailures": 12,
+        "consecutiveFailures": 13,
         "lastOkAt": "2026-12-18T11:42:01.614Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21165,7 +21230,7 @@
         "items": 40,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sg-presse-vorarlberg-a3fdbf": {
         "canton": "SG",
@@ -21175,7 +21240,7 @@
         "notices": 17,
         "unclassified": 36,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sg-regierung-1cf10f": {
         "canton": "SG",
@@ -21185,7 +21250,7 @@
         "notices": 13,
         "unclassified": 38,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-tiefbau-sh-9a50c2": {
         "canton": "SH",
@@ -21194,7 +21259,7 @@
         "items": 6,
         "notices": 1,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-svash-d525f2": {
         "canton": "SH",
@@ -21203,7 +21268,7 @@
         "items": 10,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-pksh-01a2c7": {
         "canton": "SH",
@@ -21212,7 +21277,7 @@
         "items": 3,
         "notices": 3,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-stadt-schaffhausen-e24d63": {
         "canton": "SH",
@@ -21222,25 +21287,27 @@
         "notices": 10,
         "unclassified": 33,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-konstanz-4bef7b": {
         "canton": "SH",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 15,
         "notices": 25,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "unclassified": 13,
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-singen-59c5c0": {
         "canton": "SH",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 5,
         "notices": 1,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "unclassified": 4,
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sh-shpower-be41d9": {
         "canton": "SH",
@@ -21248,7 +21315,7 @@
         "httpStatus": 403,
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 165,
+        "consecutiveFailures": 166,
         "lastOkAt": null,
         "lastError": "HTTP 403",
         "failing": true
@@ -21260,7 +21327,7 @@
         "items": 0,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "so-pkso-d9f05a": {
         "canton": "SO",
@@ -21269,7 +21336,7 @@
         "items": 9,
         "notices": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "so-so-84043e": {
         "canton": "SO",
@@ -21279,7 +21346,7 @@
         "notices": 15,
         "unclassified": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "so-so-87a6e9": {
         "canton": "SO",
@@ -21289,7 +21356,7 @@
         "notices": 1,
         "unclassified": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "so-so-0ed99d": {
         "canton": "SO",
@@ -21298,7 +21365,7 @@
         "items": 3,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sz-sz-20063e": {
         "canton": "SZ",
@@ -21316,7 +21383,7 @@
         "items": 28,
         "notices": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "sz-spital-lachen-56b3e0": {
         "canton": "SZ",
@@ -21324,7 +21391,7 @@
         "httpStatus": 503,
         "items": 0,
         "notices": 9,
-        "consecutiveFailures": 5,
+        "consecutiveFailures": 6,
         "lastOkAt": "2026-12-20T16:24:13.235Z",
         "lastError": "HTTP 503",
         "failing": true
@@ -21336,7 +21403,7 @@
         "items": 10,
         "notices": 15,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-thurbo-f0c6e9": {
         "canton": "TG",
@@ -21345,7 +21412,7 @@
         "items": 5,
         "notices": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-ostwind-bf90b1": {
         "canton": "TG",
@@ -21354,14 +21421,14 @@
         "items": 16,
         "notices": 16,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-steuerverwaltung-tg-7c9ebf": {
         "canton": "TG",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 17,
+        "consecutiveFailures": 18,
         "lastOkAt": "2026-12-07T17:36:15.422Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21373,7 +21440,7 @@
         "items": 17,
         "notices": 17,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-pktg-159bf4": {
         "canton": "TG",
@@ -21382,14 +21449,14 @@
         "items": 7,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-tg-4c22c7": {
         "canton": "TG",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 17,
+        "consecutiveFailures": 18,
         "lastOkAt": "2026-12-07T17:36:15.422Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21399,7 +21466,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 0,
-        "consecutiveFailures": 17,
+        "consecutiveFailures": 18,
         "lastOkAt": "2026-12-07T17:36:15.422Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21410,9 +21477,9 @@
         "httpStatus": 200,
         "items": 20,
         "notices": 10,
-        "unclassified": 15,
+        "unclassified": 16,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "tg-frauenfeld-c1a129": {
         "canton": "TG",
@@ -21430,7 +21497,7 @@
         "items": 10,
         "notices": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ti-tilo-cd8001": {
         "canton": "TI",
@@ -21439,7 +21506,7 @@
         "items": 6,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ti-eoc-033f05": {
         "canton": "TI",
@@ -21448,7 +21515,7 @@
         "items": 9,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ur-gotthardtunnel-9d63fb": {
         "canton": "UR",
@@ -21457,7 +21524,7 @@
         "items": 40,
         "notices": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ur-ur-b16d08": {
         "canton": "UR",
@@ -21467,7 +21534,7 @@
         "notices": 15,
         "unclassified": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ur-ur-04465f": {
         "canton": "UR",
@@ -21477,7 +21544,7 @@
         "notices": 8,
         "unclassified": 12,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "ur-ksuri-38c16a": {
         "canton": "UR",
@@ -21486,7 +21553,7 @@
         "items": 35,
         "notices": 11,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-mobilis-vaud-865d15": {
         "canton": "VD",
@@ -21495,7 +21562,7 @@
         "items": 30,
         "notices": 4,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-cpev-e49755": {
         "canton": "VD",
@@ -21504,7 +21571,7 @@
         "items": 9,
         "notices": 14,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-vd-923552": {
         "canton": "VD",
@@ -21514,7 +21581,7 @@
         "notices": 8,
         "unclassified": 26,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-vd-7dc60e": {
         "canton": "VD",
@@ -21524,7 +21591,7 @@
         "notices": 8,
         "unclassified": 13,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-vd-ce413a": {
         "canton": "VD",
@@ -21533,7 +21600,7 @@
         "items": 30,
         "notices": 17,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vd-lausanne-fc4711": {
         "canton": "VD",
@@ -21543,14 +21610,14 @@
         "notices": 17,
         "unclassified": 35,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vs-vs-26ea8e": {
         "canton": "VS",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 12,
-        "consecutiveFailures": 14,
+        "consecutiveFailures": 15,
         "lastOkAt": "2026-12-17T11:59:05.125Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21562,14 +21629,14 @@
         "items": 20,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vs-vs-953ff9": {
         "canton": "VS",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 7,
-        "consecutiveFailures": 14,
+        "consecutiveFailures": 15,
         "lastOkAt": "2026-12-17T11:59:05.125Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21581,7 +21648,7 @@
         "items": 12,
         "notices": 12,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "vs-cpval-7cb1ba": {
         "canton": "VS",
@@ -21597,7 +21664,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 4,
-        "consecutiveFailures": 14,
+        "consecutiveFailures": 15,
         "lastOkAt": "2026-12-17T11:59:05.125Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21607,7 +21674,7 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 4,
-        "consecutiveFailures": 14,
+        "consecutiveFailures": 15,
         "lastOkAt": "2026-12-17T11:59:05.125Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21617,19 +21684,19 @@
         "status": "robots-unreachable",
         "items": 0,
         "notices": 2,
-        "consecutiveFailures": 14,
+        "consecutiveFailures": 15,
         "lastOkAt": "2026-12-17T11:59:05.125Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
       },
       "vs-hopitalduvalais-90da6d": {
         "canton": "VS",
-        "status": "robots-unreachable",
-        "items": 0,
+        "status": "ok",
+        "httpStatus": 200,
+        "items": 10,
         "notices": 21,
-        "consecutiveFailures": 1,
-        "lastOkAt": "2026-12-22T13:02:48.092Z",
-        "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)"
+        "consecutiveFailures": 0,
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zvb-69f9c1": {
         "canton": "ZG",
@@ -21638,7 +21705,7 @@
         "items": 10,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-0eb597": {
         "canton": "ZG",
@@ -21647,7 +21714,7 @@
         "items": 10,
         "notices": 11,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zugerpk-b80ec3": {
         "canton": "ZG",
@@ -21656,7 +21723,7 @@
         "items": 12,
         "notices": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-9bf6e1": {
         "canton": "ZG",
@@ -21666,7 +21733,7 @@
         "notices": 4,
         "unclassified": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-e84ad3": {
         "canton": "ZG",
@@ -21675,7 +21742,7 @@
         "items": 10,
         "notices": 8,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-a8fd12": {
         "canton": "ZG",
@@ -21684,7 +21751,7 @@
         "items": 10,
         "notices": 9,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-d14c5a": {
         "canton": "ZG",
@@ -21693,7 +21760,7 @@
         "items": 10,
         "notices": 11,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zg-62b18c": {
         "canton": "ZG",
@@ -21702,7 +21769,7 @@
         "items": 10,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-stadtzug-3304f0": {
         "canton": "ZG",
@@ -21712,7 +21779,7 @@
         "notices": 2,
         "unclassified": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zg-zgks-a2c6cf": {
         "canton": "ZG",
@@ -21721,7 +21788,7 @@
         "items": 0,
         "notices": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zh-bvk-cf8887": {
         "canton": "ZH",
@@ -21730,7 +21797,7 @@
         "items": 15,
         "notices": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zh-svazurich-7dc099": {
         "canton": "ZH",
@@ -21739,24 +21806,24 @@
         "items": 40,
         "notices": 22,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zh-zh-c2037c": {
         "canton": "ZH",
         "status": "ok",
         "httpStatus": 200,
         "items": 15,
-        "notices": 19,
+        "notices": 20,
         "unclassified": 10,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zh-stadt-zuerich-979399": {
         "canton": "ZH",
         "status": "robots-unreachable",
         "items": 0,
         "notices": 12,
-        "consecutiveFailures": 24,
+        "consecutiveFailures": 25,
         "lastOkAt": "2026-12-08T22:40:47.994Z",
         "lastError": "robots.txt non raggiungibile (UND_ERR_CONNECT_TIMEOUT)",
         "failing": true
@@ -21769,7 +21836,7 @@
         "notices": 6,
         "unclassified": 7,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       },
       "zh-usz-52cb91": {
         "canton": "ZH",
@@ -21778,7 +21845,7 @@
         "items": 10,
         "notices": 25,
         "consecutiveFailures": 0,
-        "lastOkAt": "2026-12-22T22:31:58.069Z"
+        "lastOkAt": "2026-12-23T12:44:28.175Z"
       }
     }
   }

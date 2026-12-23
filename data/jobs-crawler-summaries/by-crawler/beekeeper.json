@@ -1,7 +1,7 @@
 {
   "key": "beekeeper",
   "label": "Beekeeper",
-  "generatedAt": "2026-12-22T23:25:57.075Z",
+  "generatedAt": "2026-12-23T13:23:09.084Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 10927,
-  "avgDurationMs": 10927,
+  "durationMs": 84991,
+  "avgDurationMs": 84991,
   "durationHistory": [
-    10927
+    84991
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "beekeeper-a3683cae1f28",
       "slug": "senior-product-manager-zurich-beekeeper-zurich",
@@ -30,13 +31,12 @@
       "companyKey": "beekeeper",
       "companyDomain": "beekeeper.io",
       "title": "(Senior) Product Manager - Zurich",
-      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://job.lumapps.com/jobs/8935470-senior-product-manager-zurich",
       "source": "Beekeeper Dedicated Parser (LumApps/Teamtailor)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:25:45.844Z",
+      "crawledAt": "2026-12-23T13:21:44.024Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Herostrasse 12",
@@ -55,24 +55,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://job.lumapps.com/jobs/8935470-senior-product-manager-zurich",
       "jobReqId": "d9ac7af2-71af-4dfc-ae27-94c680cad4a8",
+      "firstSeenAt": "2026-12-22T23:25:45.844Z",
       "salaryMin": 114500,
       "salaryMax": 203000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:25:45.844Z",
+      "validThrough": "2027-03-23T13:21:44.024Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:25:45.844Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

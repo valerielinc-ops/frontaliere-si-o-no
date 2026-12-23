@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-22T13:04:49.158Z",
+  "assembledAt": "2026-12-23T12:57:44.821Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -15112,12 +15112,11 @@
       },
       "startDate": "2026-12-24",
       "endDate": "2026-12-24",
-      "startTime": "18:00",
       "category": "Event",
-      "venue": "Comanderzentrum",
+      "venue": "Chur",
       "comune": "Chur",
       "canton": "GR",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/tschent-gemeinsam-statt-einsam-weihnachten-feiern/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/tschent-gemeinsam-statt-einsam-weihnachten-feiern/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -15125,7 +15124,7 @@
         "lng": 9.5220568
       },
       "recurring": false,
-      "sourceDescriptionHash": "bcaa86fb3fcc1e827d799fdd7d84bd32707080aa83fb6176816ebc41fd12285b"
+      "sourceDescriptionHash": "8f7b3efca7c07e7edfe609775cd32177035667b9f36e44304ca26efb7aeb3787"
     },
     {
       "id": "myswitzerland:79442406721747509e58c56422591097",
@@ -37565,14 +37564,13 @@
         "de": "Öffentliche Führung durch das 400-jährige Frauenkloster Maria der Engel",
         "fr": "Öffentliche Führung durch das 400-jährige Frauenkloster Maria der Engel"
       },
-      "startDate": "2026-04-29",
-      "endDate": "2026-12-09",
-      "startTime": "14:00",
+      "startDate": "2027-03-03",
+      "endDate": "2027-12-15",
       "category": "Event",
-      "venue": "Kloster Maria der Engel",
+      "venue": "Appenzell",
       "comune": "Appenzell",
       "canton": "AI",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/oeffentliche-fuehrung-durch-das-400-jaehrige-frauenkloster-maria-der-engel/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/oeffentliche-fuehrung-durch-das-400-jaehrige-frauenkloster-maria-der-engel/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -37580,7 +37578,14 @@
         "lng": 9.4096256
       },
       "recurring": true,
-      "sourceDescriptionHash": "b00cf9ca25d26414da2a57b49c5addf10c80260f718f017024372bcb3f00d364"
+      "sourceDescriptionHash": "f37d50865e00e38db525666b60b2868672108243689290ec24cb3191b4d88e0b",
+      "previousRoutes": [
+        {
+          "canton": "APPENZELLO",
+          "comune": "Appenzell",
+          "slug": "offentliche-fuhrung-durch-das-400-jahrige-2026-04-29"
+        }
+      ]
     },
     {
       "id": "myswitzerland:76e6528976b142cf8470496bb79bf668",
@@ -59334,23 +59339,52 @@
       },
       "startDate": "2027-03-13",
       "endDate": "2027-03-13",
-      "startTime": "17:00",
-      "category": "Music",
-      "venue": "Obrasso Classic Events GmbH",
-      "canton": "",
-      "url": "https://www.myswitzerland.com/fr-ch/decouvrir/manifestations/world-hits-les-petits-chanteurs-de-vienne/",
+      "category": "Event",
+      "venue": "Lucerne",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/world-hits-vienna-boys-choir/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "postalCode": "6002",
-        "locality": "Luzern"
-      },
       "geo": {
         "lat": 47.0501561,
         "lng": 8.3130727
       },
       "recurring": false,
-      "sourceDescriptionHash": "d32d2924eabba4c1786b1defdc9d084f040645555facd015c47ac15725e10462"
+      "performer": [
+        {
+          "name": "World Hits"
+        },
+        {
+          "name": "KKL LuzernSie"
+        },
+        {
+          "name": "Programm"
+        },
+        {
+          "name": "Seite"
+        },
+        {
+          "name": "Erlebnis"
+        },
+        {
+          "name": "KKL Luzern"
+        },
+        {
+          "name": "Vienne"
+        },
+        {
+          "name": "Viennois"
+        }
+      ],
+      "sourceDescriptionHash": "d32d2924eabba4c1786b1defdc9d084f040645555facd015c47ac15725e10462",
+      "previousRoutes": [
+        {
+          "canton": "__UNRESOLVED-CANTON__",
+          "comune": "__other-events__",
+          "slug": "world-hits-vienna-boys-choir-2027-03-13"
+        }
+      ]
     },
     {
       "id": "myswitzerland:76daeaac30e54999bfc16582363997f8",
@@ -268806,7 +268840,6 @@
       },
       "startDate": "2027-02-11",
       "endDate": "2027-02-11",
-      "startTime": "17:00",
       "category": "Event",
       "venue": "Rorschach",
       "comune": "Rorschach",
@@ -268819,15 +268852,6 @@
         "lng": 9.5064734
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Rorschach"
-      },
       "sourceDescriptionHash": "1b17064aa860937ca158d97d295435ac9a0a9606cd2e8599be6de86d84f576a2"
     },
     {
@@ -268946,7 +268970,6 @@
       },
       "startDate": "2027-02-21",
       "endDate": "2027-02-21",
-      "startTime": "11:00",
       "category": "Event",
       "venue": "Rorschach",
       "comune": "Rorschach",
@@ -268959,15 +268982,6 @@
         "lng": 9.5064734
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Rorschach"
-      },
       "sourceDescriptionHash": "599362b15903cb6891aa03ca37da828993febf625d38fced0e943559fc059fc9"
     },
     {
@@ -292235,6 +292249,382 @@
         "name": "Zürich"
       },
       "sourceDescriptionHash": "8f4935a49f86d52ea8e2646c1add3a1e0974aff19143d866fc98d97603c95502"
+    },
+    {
+      "id": "myswitzerland:7c9d3549e57e4fccb987b6163fc2642b",
+      "title": "Haus + Energie Nidwalden - Infoabende 2027",
+      "titleByLocale": {
+        "it": "Haus + Energie Nidwalden - Infoabende 2027",
+        "en": "Haus + Energie Nidwalden - Infoabende 2027",
+        "de": "Haus + Energie Nidwalden - Infoabende 2027",
+        "fr": "Haus + Energie Nidwalden - Infoabende 2027"
+      },
+      "startDate": "2027-02-17",
+      "endDate": "2027-02-18",
+      "category": "Event",
+      "venue": "Stans",
+      "comune": "Stans",
+      "canton": "NW",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/haus-energie-nidwalden-infoabende-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9588234,
+        "lng": 8.3678704
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "1f20d6abef65135bb6fbfc92daa92008924def4d5099c6187ddd925ffe670b57"
+    },
+    {
+      "id": "myswitzerland:7c795f8a523d46be9c8b18fab0a55331",
+      "title": "Anet Corti – Corti Next Level – ein Quantensprung",
+      "titleByLocale": {
+        "it": "Anet Corti – Corti Next Level – ein Quantensprung",
+        "en": "Anet Corti – Corti Next Level – ein Quantensprung",
+        "de": "Anet Corti – Corti Next Level – ein Quantensprung",
+        "fr": "Anet Corti – Corti Next Level – ein Quantensprung"
+      },
+      "startDate": "2027-04-08",
+      "endDate": "2027-04-08",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/anet-corti-corti-next-level-ein-quantensprung-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3517119,
+        "lng": 8.5613559
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1a5f3daff2d68b8116c6a62e363bdacd4af0b120b288a873c43586899b04ed51"
+    },
+    {
+      "id": "myswitzerland:7b485fd59bdd482aa3b4ee59ac94346f",
+      "title": "Musikgeschichten «Die Werkstatt der Schmetterlinge»",
+      "titleByLocale": {
+        "it": "Musikgeschichten «Die Werkstatt der Schmetterlinge»",
+        "en": "Musikgeschichten «Die Werkstatt der Schmetterlinge»",
+        "de": "Musikgeschichten «Die Werkstatt der Schmetterlinge»",
+        "fr": "Musikgeschichten «Die Werkstatt der Schmetterlinge»"
+      },
+      "startDate": "2027-06-19",
+      "endDate": "2027-06-27",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/musikgeschichten-die-werkstatt-der-schmetterlinge/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3654459,
+        "lng": 8.5472918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3b47236a6c4ee9e8153f273bb3bb62285b9b272e1a0aa8078047fc3fe6057a5a"
+    },
+    {
+      "id": "myswitzerland:7ad8453832864a7a97200dd914c83520",
+      "title": "Davos X-Trails 2027",
+      "titleByLocale": {
+        "it": "Davos X-Trails 2027",
+        "en": "Davos X-Trails 2027",
+        "de": "Davos X-Trails 2027",
+        "fr": "Davos X-Trails 2027"
+      },
+      "startDate": "2027-07-23",
+      "endDate": "2027-07-24",
+      "category": "Event",
+      "venue": "Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/davos-x-trails-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7933865,
+        "lng": 9.8218216
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e4bf731a42b0b14c500012cd85844697b8423d5973be3c4eba511389c4d16763"
+    },
+    {
+      "id": "myswitzerland:7a948bf6610449d191bf07995f7d4c7e",
+      "title": "AKaRinde",
+      "titleByLocale": {
+        "it": "AKaRinde",
+        "en": "AKaRinde",
+        "de": "AKaRinde",
+        "fr": "AKaRinde"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/akarinde-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3436167,
+        "lng": 8.5367897
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e3e2d384f9c4bd5189ecd01030459a9cab1141f9a677577c07391e1737db78e9"
+    },
+    {
+      "id": "myswitzerland:7a53a90769e445448e31fe39acb82789",
+      "title": "Schenk mir eine Geschichte - Polnisch",
+      "titleByLocale": {
+        "it": "Schenk mir eine Geschichte - Polnisch",
+        "en": "Schenk mir eine Geschichte - Polnisch",
+        "de": "Schenk mir eine Geschichte - Polnisch",
+        "fr": "Schenk mir eine Geschichte - Polnisch"
+      },
+      "startDate": "2027-01-15",
+      "endDate": "2027-12-10",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/schenk-mir-eine-geschichte-polnisch/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4786098,
+        "lng": 8.3081843
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "bc383b094e2c88d931fbfdd67c03adf14369f25cabe1bd017aea3c5837070514"
+    },
+    {
+      "id": "myswitzerland:7864b73ed18147559ae919d5dd72e09a",
+      "title": "Weggis Sunday Concert",
+      "titleByLocale": {
+        "it": "Weggis Sunday Concert",
+        "en": "Weggis Sunday Concert",
+        "de": "Weggiser Sonntagskonzert",
+        "fr": "Concert du dimanche à Weggis"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Weggis",
+      "comune": "Weggis",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weggis-sunday-concert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0317773,
+        "lng": 8.4315246
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d8063163a7cc653f4c8883fcdb31259ab00587435451f0b9db7283676e40a549"
+    },
+    {
+      "id": "myswitzerland:780ad98fe5514e25975bc1316ce6b6cf",
+      "title": "Silvester im Grand Casino Luzern",
+      "titleByLocale": {
+        "it": "Silvester im Grand Casino Luzern",
+        "en": "Silvester im Grand Casino Luzern",
+        "de": "Silvester im Grand Casino Luzern",
+        "fr": "Silvester im Grand Casino Luzern"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "11:00",
+      "category": "Event",
+      "venue": "Lucerne",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/silvester-im-grand-casino-luzern/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0550607,
+        "lng": 8.3181225
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Genuss"
+        },
+        {
+          "name": "Unterhaltung"
+        }
+      ],
+      "sourceDescriptionHash": "247f689630850b68a6fabd3ad8a9ff553d498d06d8b181ad2d62a93bdf1d6428"
+    },
+    {
+      "id": "myswitzerland:772605b85d9442e78d1b5c10ccccf891",
+      "title": "Bilingual Guided Tour (ENG/FR) - In the Kitchen Garden",
+      "titleByLocale": {
+        "it": "Bilingual Guided Tour (ENG/FR) - In the Kitchen Garden",
+        "en": "Bilingual Guided Tour (ENG/FR) - In the Kitchen Garden",
+        "de": "Bilingual Guided Tour (ENG/FR) - In the Kitchen Garden",
+        "fr": "Visite guidée - Au Potager"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "Prangins",
+      "comune": "Prangins",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bilingual-guided-tour-engfr-in-the-kitchen-garden-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3941334,
+        "lng": 6.2518608
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "500043925af829b69256452719139f5ad352edf7aface759a3f515867c7c1b60"
+    },
+    {
+      "id": "myswitzerland:7701f56ad463401ea2fba1107b93ab97",
+      "title": "Elisabeth Zumstein Exhibition at the Musée du Pays-d’Enhaut",
+      "titleByLocale": {
+        "it": "Elisabeth Zumstein Exhibition at the Musée du Pays-d’Enhaut",
+        "en": "Elisabeth Zumstein Exhibition at the Musée du Pays-d’Enhaut",
+        "de": "Ausstellung Elisabeth Zumstein im Museum des Pays-d’Enhaut",
+        "fr": "Exposition Elisabeth Zumstein au Musée du Pays-d’Enhaut"
+      },
+      "startDate": "2026-11-29",
+      "endDate": "2027-03-28",
+      "category": "Event",
+      "venue": "Château-d'Oex",
+      "comune": "Château-d'Oex",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/elisabeth-zumstein-exhibition-at-the-musee-du-pays-denhaut/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4761793,
+        "lng": 7.1353783
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Hochzeit"
+      },
+      "sourceDescriptionHash": "4ec4e2edbfc60ab7afe16a16abb14024e63062736f1417d0e9eb80b32d5a95df"
+    },
+    {
+      "id": "myswitzerland:75be3e5bbda54c7bafe8225d014f73c3",
+      "title": "Gemeinschaftskonzert im Rahmen des Musikfestivals «Szenenwechsel»",
+      "titleByLocale": {
+        "it": "Gemeinschaftskonzert im Rahmen des Musikfestivals «Szenenwechsel»",
+        "en": "Gemeinschaftskonzert im Rahmen des Musikfestivals «Szenenwechsel»",
+        "de": "Gemeinschaftskonzert im Rahmen des Musikfestivals «Szenenwechsel»",
+        "fr": "Gemeinschaftskonzert im Rahmen des Musikfestivals «Szenenwechsel»"
+      },
+      "startDate": "2027-01-28",
+      "endDate": "2027-01-28",
+      "category": "Event",
+      "venue": "Lucerne",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/gemeinschaftskonzert-im-rahmen-des-musikfestivals-szenenwechsel/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0501561,
+        "lng": 8.3130727
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Musikern"
+      },
+      "sourceDescriptionHash": "f2524ffce64f4864b7a50c415a74573f3342f4911676180f78c84554767f011e"
+    },
+    {
+      "id": "myswitzerland:758e803a6b8f49ed9c81a8391f7426c4",
+      "title": "A capella Konzert mit \"The Sparkelettes: Helvetia Bockt\"",
+      "titleByLocale": {
+        "it": "A capella Konzert mit \"The Sparkelettes: Helvetia Bockt\"",
+        "en": "A capella Konzert mit \"The Sparkelettes: Helvetia Bockt\"",
+        "de": "A capella Konzert mit \"The Sparkelettes: Helvetia Bockt\"",
+        "fr": "A capella Konzert mit \"The Sparkelettes: Helvetia Bockt\""
+      },
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-07",
+      "category": "Event",
+      "venue": "Thusis",
+      "comune": "Thusis",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/a-capella-konzert-mit-the-sparkelettes-helvetia-bockt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.69565,
+        "lng": 9.439016
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Mission"
+        },
+        {
+          "name": "Meret Matter"
+        }
+      ],
+      "sourceDescriptionHash": "a6a4089685b97c36e035ab2573040709291d443a9332dccd3a747f8745945f1c"
+    },
+    {
+      "id": "myswitzerland:75228897eaa24f2dacfbcb3ef0b9efea",
+      "title": "«Der Flecken Schwyz ist gastlich sauber».",
+      "titleByLocale": {
+        "it": "«Der Flecken Schwyz ist gastlich sauber».",
+        "en": "«Der Flecken Schwyz ist gastlich sauber».",
+        "de": "«Der Flecken Schwyz ist gastlich sauber».",
+        "fr": "«Der Flecken Schwyz ist gastlich sauber»."
+      },
+      "startDate": "2027-04-29",
+      "endDate": "2027-04-29",
+      "category": "Event",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "canton": "SZ",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/der-flecken-schwyz-ist-gastlich-sauber/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0216833,
+        "lng": 8.6558853
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f97f635b8fa5e812ad00107150415da412fed7b295a518fd8e34d8176e16fbe5"
+    },
+    {
+      "id": "myswitzerland:74ef66f2dab9447695260aafd9f4a357",
+      "title": "Classical Christmas Concert",
+      "titleByLocale": {
+        "it": "Classical Christmas Concert",
+        "en": "Classical Christmas Concert",
+        "de": "Klassisches Weihnachtskonzert",
+        "fr": "Classical Christmas Concert"
+      },
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "category": "Event",
+      "venue": "Engelberg",
+      "comune": "Engelberg",
+      "canton": "OW",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/classical-christmas-concert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8206164,
+        "lng": 8.4091586
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Ilya Shmukler"
+      },
+      "sourceDescriptionHash": "29b0e5fbd5e5e631cdc61088e268fef2b186a0c62a052acc9a0a4b12adc1bb52"
     }
   ]
 }

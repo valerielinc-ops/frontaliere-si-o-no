@@ -19,9 +19,13 @@
     "evening": "9-11 min",
     "eveningSamples": 2
   },
+  "chiasso-brogeda": {
+    "evening": "1-2 min",
+    "eveningSamples": 4
+  },
   "chiasso-centro": {
-    "evening": "1-5 min",
-    "eveningSamples": 2
+    "evening": "3-4 min",
+    "eveningSamples": 4
   },
   "diepoldsau-hohenems": {
     "evening": "0-2 min",
@@ -32,8 +36,8 @@
     "eveningSamples": 2
   },
   "gaggiolo": {
-    "evening": "0-5 min",
-    "eveningSamples": 2
+    "evening": "1-3 min",
+    "eveningSamples": 4
   },
   "gottmadingen-thayngen-autostrada-a81-a4": {
     "evening": "2-3 min",
@@ -57,10 +61,10 @@
   },
   "oria-gandria": {
     "evening": "0-3 min",
-    "eveningSamples": 2
+    "eveningSamples": 3
   },
   "ponte-tresa": {
-    "evening": "3 min",
-    "eveningSamples": 2
+    "evening": "3-4 min",
+    "eveningSamples": 4
   }
 }

@@ -396,7 +396,7 @@ function inlineMarkdown(node: Node): string {
 
 /**
  * The positional wrapper labels ogPagesPlugin puts on each bodyN section
- * ("Contesto", "Operative Details", …), in every locale — the same strings
+ * ("Contesto", "Praktische Details", …), in every locale — the same strings
  * ARTICLE_BODY_SECTION_LABELS holds, flattened and lowercased for matching.
  *
  * They are scaffolding, not body: an article rendered FROM THE BUNDLE never
@@ -406,21 +406,22 @@ function inlineMarkdown(node: Node): string {
  * deploy put it in the bundle (issue #5415 §4 point 3). Dropping them here is
  * what makes the two hydrated renders the same document.
  *
- * Only these H2s are dropped. The SEO fallback sections ogPagesPlugin appends
- * for thin bodies ("Cosa devi sapere", …) carry their own descriptive H2 and
- * are real reading content, so they stay.
+ * Only these H2s are dropped. The SEO fallback sections ogPagesPlugin renders
+ * for an article without a body ("Cosa devi sapere", …) keep their own H2.
  *
  * Spelled out here rather than imported from the engine: importing
  * `articleSeoFallback` would pull its four locales of SEO filler prose into the
  * SPA bundle for twelve short strings. `runtime-article-resolution.test.ts`
- * asserts this set equals ARTICLE_BODY_SECTION_LABELS flattened, so the copy
+ * asserts this set covers ARTICLE_BODY_SECTION_LABELS flattened, so the copy
  * cannot drift from the engine that emits the labels.
  */
 const GENERIC_BODY_SECTION_LABELS = new Set([
   'contesto', 'dettagli operativi', 'punti chiave',
   'context', 'operational details', 'key points',
-  'kontext', 'operative details', 'wichtige punkte',
-  'contexte', 'details pratiques', 'points cles',
+  'kontext', 'praktische details', 'wichtige punkte',
+  'contexte', 'détails pratiques', 'points clés',
+  // Labels the engine emitted until #23007, still in cached and not yet re-rendered pages.
+  'operative details', 'details pratiques', 'points cles',
 ]);
 
 /**

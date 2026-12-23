@@ -1,8 +1,84 @@
 {
   "crawlerKey": "abraxas",
-  "assembledAt": "2026-12-22T21:10:43.966Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:15:33.633Z",
+  "runId": "179801642829966940",
   "jobs": [
+    {
+      "id": "abraxas-5b37fc8eb754",
+      "slug": "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen",
+      "slugByLocale": {
+        "de": "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen",
+        "it": "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen",
+        "en": "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen",
+        "fr": "tech-lead-senior-software-engineer-80-100-abraxas-zurich-flughafen"
+      },
+      "company": "Abraxas Informatik AG",
+      "companyKey": "abraxas",
+      "companyDomain": "abraxas.ch",
+      "title": "Tech Lead / Senior Software Engineer 80–100 %",
+      "titleByLocale": {
+        "de": "Tech Lead / Senior Software Engineer 80–100 %",
+        "it": "Tech Lead / Senior Software Ingegnere 80–100 %",
+        "en": "Tech Lead / Senior Software Engineer 80–100 %",
+        "fr": "Responsable technique / Senior Software Ingénieur 80–100 %"
+      },
+      "description": "Wir vernetzen Schweizer Verwaltungen, Behörden, Unternehmen und die Bevölkerung mit effizienten, sicheren und durchgängigen IT-Lösungen und Dienstleistungen. Du willst technisch führen, selbst entwickeln und die Zukunft gestalten? Bei uns übernimmst du als Tech Lead / Senior Software Engineer Verantwortung für Architektur, Microservices und innovative Technologien. Gemeinsam schaffen wir die Steuerlösung der Zukunft.\nDeine Rolle\n• Du übernimmst die technische Führung und treibst die Entwicklung unserer Steuerlösung auf Basis einer Microservice-Architektur voran\n• Du entwickelst und testest neue Features als Full-Stack-Engineer mit Java, Quarkus, Spring Boot, Angular und TypeScript\n• Du gestaltest Architekturentscheidungen und sorgst für skalierbare, performante und wartbare Lösungen\n• Du verantwortest den stabilen Betrieb unserer Microservices auf Kubernetes inklusive Monitoring, Observability und asynchroner Verarbeitung\n• Du förderst dein Team durch Code Reviews, Pair Programming und Coaching und treibst den Einsatz von KI-gestützter Entwicklung und agentischem Coding voran\n• Du hinterfragst bestehende Ansätze und verbesserst kontinuierlich Code, Tools und Entwicklungsprozesse\nDein Profil\n• Du hast ein Informatikstudium oder eine vergleichbare Ausbildung und mehrjährige Erfahrung als Software Engineer, idealerweise mit datenintensiven Anwendungen und technischer Führungsverantwortung\n• Du verfügst über fundierte Full-Stack-Kenntnisse in Java, Maven, Quarkus, Spring Boot, Angular, TypeScript und Microservices\n• Du hast Erfahrung mit Kubernetes, Docker, GitLab, CI/CD sowie Monitoring-Tools wie Grafana und Prometheus\n• Du kennst dich mit SQL, Hibernate, PostgreSQL, Skalierung, Performance, Event-Driven-Architecture und asynchroner Verarbeitung (z. B. Kafka) aus\n• Du setzt auf Clean Code, Pair Programming und Continuous Integration und bringst Erfahrung oder Interesse an Agentic Coding und KI-gestützter Softwareentwicklung mit\n• Du bist kommunikativ, teamorientiert, entwickelst dich gerne weiter und verfügst über sehr gute Deutschkenntnisse (mind. C1) sowie gute Englischkenntnisse\nVon Vorteil\n• Erfahrung mit Spec-Driven Development und dem Aufbau KI-gestützter Entwicklungs- und Betriebsumgebungen\n• Kenntnisse im Steuerumfeld oder in regulierten, behördennahen Anwendungen\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100-%-Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41-Stunden-Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mindestens 25 Tage Ferien pro Jahr\n• Weiterbildungen werden zu 100 % finanziell oder zeitlich gefördert\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen technisch mitzuführen? Wir freuen uns auf deine Bewerbung!\nBei uns pflegen wir eine offene Du-Kultur, also schick uns deine Bewerbung gerne direkt in der Du-Form.",
+      "descriptionByLocale": {
+        "de": "Wir vernetzen Schweizer Verwaltungen, Behörden, Unternehmen und die Bevölkerung mit effizienten, sicheren und durchgängigen IT-Lösungen und Dienstleistungen. Du willst technisch führen, selbst entwickeln und die Zukunft gestalten? Bei uns übernimmst du als Tech Lead / Senior Software Engineer Verantwortung für Architektur, Microservices und innovative Technologien. Gemeinsam schaffen wir die Steuerlösung der Zukunft.\nDeine Rolle\n• Du übernimmst die technische Führung und treibst die Entwicklung unserer Steuerlösung auf Basis einer Microservice-Architektur voran\n• Du entwickelst und testest neue Features als Full-Stack-Engineer mit Java, Quarkus, Spring Boot, Angular und TypeScript\n• Du gestaltest Architekturentscheidungen und sorgst für skalierbare, performante und wartbare Lösungen\n• Du verantwortest den stabilen Betrieb unserer Microservices auf Kubernetes inklusive Monitoring, Observability und asynchroner Verarbeitung\n• Du förderst dein Team durch Code Reviews, Pair Programming und Coaching und treibst den Einsatz von KI-gestützter Entwicklung und agentischem Coding voran\n• Du hinterfragst bestehende Ansätze und verbesserst kontinuierlich Code, Tools und Entwicklungsprozesse\nDein Profil\n• Du hast ein Informatikstudium oder eine vergleichbare Ausbildung und mehrjährige Erfahrung als Software Engineer, idealerweise mit datenintensiven Anwendungen und technischer Führungsverantwortung\n• Du verfügst über fundierte Full-Stack-Kenntnisse in Java, Maven, Quarkus, Spring Boot, Angular, TypeScript und Microservices\n• Du hast Erfahrung mit Kubernetes, Docker, GitLab, CI/CD sowie Monitoring-Tools wie Grafana und Prometheus\n• Du kennst dich mit SQL, Hibernate, PostgreSQL, Skalierung, Performance, Event-Driven-Architecture und asynchroner Verarbeitung (z. B. Kafka) aus\n• Du setzt auf Clean Code, Pair Programming und Continuous Integration und bringst Erfahrung oder Interesse an Agentic Coding und KI-gestützter Softwareentwicklung mit\n• Du bist kommunikativ, teamorientiert, entwickelst dich gerne weiter und verfügst über sehr gute Deutschkenntnisse (mind. C1) sowie gute Englischkenntnisse\nVon Vorteil\n• Erfahrung mit Spec-Driven Development und dem Aufbau KI-gestützter Entwicklungs- und Betriebsumgebungen\n• Kenntnisse im Steuerumfeld oder in regulierten, behördennahen Anwendungen\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100-%-Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41-Stunden-Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mindestens 25 Tage Ferien pro Jahr\n• Weiterbildungen werden zu 100 % finanziell oder zeitlich gefördert\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen technisch mitzuführen? Wir freuen uns auf deine Bewerbung!\nBei uns pflegen wir eine offene Du-Kultur, also schick uns deine Bewerbung gerne direkt in der Du-Form.",
+        "it": "Connettiamo le amministrazioni, le autorità, le aziende e la popolazione con soluzioni e servizi IT efficienti, sicuri e coerenti. Vuoi guidare tecnicamente, sviluppare te stesso e modellare il futuro? In qualità di tecnico leader / ingegnere di software senior, ti assumerai la responsabilità di architettura, microservizi e tecnologie innovative. Insieme creiamo la soluzione fiscale del futuro.\nIl tuo ruolo\n• Prendere il controllo della leadership tecnica e guidare lo sviluppo della nostra soluzione di controllo basata su un'architettura microservice\n• Sviluppare e testare nuove funzionalità come ingegnere full-stack con Java, Quarkus, Spring Boot, Angular e TypeScript\n• Progetti decisioni architettoniche e fornisci soluzioni scalabili, performanti e manutenbili\n• Sei responsabile del funzionamento stabile dei nostri microservizi su Kubernetes, tra cui monitoraggio, osservabilità e elaborazione asincrona\n• Promuovere il vostro team attraverso le recensioni di codice, la programmazione di coppia e coaching e guidare l'uso di AI-enabled sviluppo e codifica agentic\n• Domanda approcci esistenti e migliorare continuamente codice, strumenti e processi di sviluppo\nIl tuo profilo\n• Hai una laurea in informatica o una formazione comparabile e diversi anni di esperienza come ingegnere software, idealmente con applicazioni ad alta intensità di dati e responsabilità di leadership tecnica\n• Hai una profonda conoscenza completa di Java, Maven, Quarkus, Spring Boot, Angular, TypeScript e Microservices\n• Hai esperienza con Kubernetes, Docker, GitLab, CI/CD e strumenti di monitoraggio come Grafana e Prometheus\n• Hai familiarità con SQL, Hibernate, PostgreSQL, Scaling, Performance, Event-Driven Architecture and Asynchronous Processing (es. Kafka)\n• Si affida a codice pulito, programmazione coppia e integrazione continua e portare esperienza o interesse nella codifica agentec e sviluppo software AI-supported\n• Siete comunicativi, orientati al team, come sviluppare ulteriormente e avere una conoscenza molto buona del tedesco (minimo C1) e una buona conoscenza dell'inglese\nVantaggi\n• Esperienza con lo sviluppo Spec-Driven e la costruzione di ambienti operativi e di sviluppo\n• Conoscenza nell'ambiente fiscale o in applicazioni regolamentate e correlate al governo\nI vantaggi\n• Fino al 60% home office possibile con una pensione al 100%\n• Acquisto di vacanza (2 settimane all'anno)\n• Settimana di 41 ore con orari di lavoro flessibili su un carico di lavoro a tempo pieno\n• Almeno 25 giorni di vacanza all'anno\n• I corsi di formazione sono supportati al 100% finanziariamente o temporaneamente\n• Abbonamento gratuito per tutti i dipendenti\nPronti a portare tecnicamente l'applicazione fiscale di domani? Attendiamo con ansia la vostra applicazione!\nManteniamo una cultura aperta, quindi inviaci la tua applicazione direttamente nel modulo.",
+        "en": "We connect Swiss administrations, authorities, companies and the population with efficient, secure and consistent IT solutions and services. You want to lead technically, develop yourself and shape the future? As a tech lead / senior software engineer, you will assume responsibility for architecture, microservices and innovative technologies. Together we create the tax solution of the future.\nYour role\n• You take over the technical leadership and drive the development of our control solution based on a microservice architecture\n• Develop and test new features as a full-stack engineer with Java, Quarkus, Spring Boot, Angular and TypeScript\n• You design architectural decisions and provide scalable, performant and maintainable solutions\n• You are responsible for the stable operation of our microservices on Kubernetes including monitoring, observability and asynchronous processing\n• Promote your team through code reviews, pair programming and coaching and drive the use of AI-enabled development and agentic coding\n• Question existing approaches and continuously improve code, tools and development processes\nYour profile\n• You have a computer science degree or comparable education and several years of experience as a software engineer, ideally with data-intensive applications and technical leadership responsibility\n• You have in-depth full-stack knowledge in Java, Maven, Quarkus, Spring Boot, Angular, TypeScript and Microservices\n• You have experience with Kubernetes, Docker, GitLab, CI/CD and monitoring tools such as Grafana and Prometheus\n• You are familiar with SQL, Hibernate, PostgreSQL, Scaling, Performance, Event-Driven Architecture and Asynchronous Processing (e.g. Kafka)\n• You rely on clean code, pair programming and continuous integration and bring experience or interest in agentic coding and AI-supported software development\n• You are communicative, team-oriented, like to develop further and have very good knowledge of German (minimum C1) as well as good knowledge of English\nBenefits\n• Experience with Spec-Driven Development and building AI-powered development and operational environments\n• Knowledge in the tax environment or in regulated, government-related applications\nYour benefits\n• Up to 60% home office possible with a 100% pension\n• Holiday purchase (2 weeks per year)\n• 41-hour week with flexible working hours on a full-time workload\n• At least 25 days of vacation per year\n• Training courses are supported 100% financially or temporarily\n• Free SBB half-ax subscription for all employees\nReady to technically carry the tax application of tomorrow? We look forward to your application!\nWe maintain an open you culture, so send us your application directly in the you form.",
+        "fr": "Nous mettons en relation les administrations, les autorités, les entreprises et la population suisses avec des solutions et des services informatiques efficaces, sûrs et cohérents. Vous voulez diriger techniquement, vous développer et façonner l'avenir ? En tant que responsable technique / ingénieur logiciel senior, vous assumerez la responsabilité de l'architecture, des microservices et des technologies innovantes. Ensemble, nous créons la solution fiscale de l'avenir.\nVotre rôle\n• Vous prenez la direction technique et dirigez le développement de notre solution de contrôle basée sur une architecture microservice\n• Développer et tester de nouvelles fonctionnalités en tant qu'ingénieur avec Java, Quarkus, Spring Boot, Angular et TypeScript\n• Vous concevez des décisions architecturales et proposez des solutions évolutives, performantes et durables\n• Vous êtes responsable du fonctionnement stable de nos microservices sur Kubernetes, y compris la surveillance, l'observation et le traitement asynchrone\n• Promouvoir votre équipe au moyen d'examens de code, de programmation de paires et de coaching et de l'utilisation du développement compatible avec l'IA et du codage agentique\n• Questionner les approches existantes et améliorer continuellement le code, les outils et les processus de développement\nVotre profil\n• Vous avez un diplôme en informatique ou une formation comparable et plusieurs années d'expérience en tant qu'ingénieur logiciel, idéalement avec des applications à forte intensité de données et la responsabilité de leadership technique\n• Vous avez des connaissances approfondies en Java, Maven, Quarkus, Spring Boot, Angulaire, TypeScript et Microservices\n• Vous avez de l'expérience avec Kubernetes, Docker, GitLab, CI/CD et des outils de surveillance tels que Grafana et Prométheus\n• Vous connaissez SQL, Hibernate, PostgreSQL, Scaling, Performance, Event-Driven Architecture et traitement asynchrone (par exemple Kafka)\n• Vous comptez sur un code propre, une programmation de paires et une intégration continue et apportez de l'expérience ou de l'intérêt pour le codage agentique et le développement de logiciels soutenus par l'IA\n• Vous êtes communicatif, axé sur l'équipe, comme pour développer plus loin et ont une très bonne connaissance de l'allemand (minimum C1) ainsi que de bonne connaissance de l'anglais\nAvantages\n• Expérience du développement Spec-Driven et de la construction d'environnements de développement et d'exploitation alimentés par l'IA\n• Connaissance de l'environnement fiscal ou des applications gouvernementales réglementées\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec une pension de 100%\n• Achat de vacances (2 semaines par an)\n• Semaine de 41 heures avec horaires de travail flexibles sur une charge de travail à temps plein\n• Au moins 25 jours de vacances par an\n• Les formations sont soutenues à 100% financièrement ou temporairement\n• Abonnement CFF demi-ax gratuit pour tous les salariés\nPrêt à porter techniquement l'application fiscale de demain? Nous attendons avec impatience votre candidature!\nNous maintenons une culture ouverte, alors envoyez-nous votre candidature directement dans le formulaire."
+      },
+      "location": "Zürich-Flughafen",
+      "canton": "ZH",
+      "url": "https://www.abraxas.ch/de/karriere/offene-stellen/tech-lead-senior-software-engineer-80-100-3554",
+      "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T13:12:07.805Z",
+      "needsRetranslation": true,
+      "addressLocality": "Zürich-Flughafen",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich-Flughafen",
+      "category": "IT / Sviluppo software",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / Informatica per la pubblica amministrazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://apply.refline.ch/215876/2578/index.html?lang=de&cid=1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "215876-2578",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "salaryMin": 121500,
+      "salaryMax": 206500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 121500,
+          "maxValue": 206500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T13:12:07.805Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T13:12:07.805Z"
+    },
     {
       "id": "abraxas-e9700fa497b2",
       "slug": "responsabile-del-team-di-assicurazione-qualita-per-soluzioni-fiscali-80-100-abraxas-informatik-ag-zurich-flughafen",
@@ -34,7 +110,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/teamleiterin-quality-assurance-steuerloesungen-80-100-5961",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:05.705Z",
+      "crawledAt": "2026-12-23T13:12:07.447Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -88,7 +164,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:09:05.705Z",
+      "validThrough": "2027-03-19T13:12:07.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +198,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/solution-architektin-80-100-7665",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:05.366Z",
+      "crawledAt": "2026-12-23T13:12:07.090Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -174,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:09:05.366Z",
+      "validThrough": "2027-01-28T13:12:07.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +284,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-solution-architektin-80-100-mit-schwerpunkt-pre-sales-5436",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:05.025Z",
+      "crawledAt": "2026-12-23T13:12:06.728Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -282,7 +358,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:05.025Z",
+      "validThrough": "2027-01-22T13:12:06.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +392,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/software-architektin-im-steuerbereich-80-100-7657",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:04.685Z",
+      "crawledAt": "2026-12-23T13:12:06.360Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -387,7 +463,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:04.685Z",
+      "validThrough": "2027-01-22T13:12:06.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -421,7 +497,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/servicenow-ki-solutions-engineer-80-100-4299",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:04.348Z",
+      "crawledAt": "2026-12-23T13:12:05.987Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -498,33 +574,33 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:09:04.348Z",
+      "validThrough": "2027-02-03T13:12:05.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-32e482cb94bf",
-      "slug": "senior-software-engineer-80-100-abraxas-st-gallen",
+      "slug": "senior-software-ingegnere-80-100-abraxas-informatik-ag-st-gallen",
       "slugByLocale": {
-        "de": "senior-software-engineer-80-100-abraxas-st-gallen",
-        "it": "senior-software-engineer-80-100-abraxas-st-gallen",
+        "it": "senior-software-ingegnere-80-100-abraxas-informatik-ag-st-gallen",
         "en": "senior-software-engineer-80-100-abraxas-st-gallen",
-        "fr": "senior-software-engineer-80-100-abraxas-st-gallen"
+        "de": "senior-software-engineer-80-100-abraxas-st-gallen",
+        "fr": "senior-software-ingenieur-80-100-abraxas-informatik-ag-st-gallen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
       "companyDomain": "abraxas.ch",
       "title": "Senior Software Engineer 80–100 %",
       "titleByLocale": {
-        "de": "Senior Software Engineer 80–100 %",
         "it": "Senior Software Ingegnere 80–100 %",
         "en": "Senior Software Engineer 80–100%",
+        "de": "Senior Software Engineer 80–100 %",
         "fr": "Senior Software Ingénieur 80–100 %"
       },
       "description": "Wir entwickeln und betreiben komplexe, individuelle Softwarelösungen rund um die Dokumentenbearbeitung, Dokumentenverarbeitung und Dokumentenablage für die öffentliche Verwaltung. Unser Ziel ist es, durch moderne Softwarearchitekturen, künstliche Intelligenz und Automatisierung innovative Lösungen schneller, wirtschaftlicher und in hoher Qualität zu realisieren. Als Senior Software Engineer gestaltest du die Entwicklung, Modernisierung und den Betrieb unserer Softwarelösungen aktiv mit. Du bringst eigene Ideen ein, identifizierst Automatisierungspotenziale und entwickelst nachhaltige, skalierbare Lösungen. Dich erwarten technisch anspruchsvolle Herausforderungen, technologischer Gestaltungsspielraum und die Möglichkeit, die Zukunft unseres Software Engineerings aktiv mitzugestalten.\nDeine Rolle\n• Du entwickelst und modernisierst unsere Softwarelösungen auf Basis von C# und .NET\n• In einer Kubernetes-Umgebung entwickelst und betreibst du skalierbare Microservices und Schnittstellen\n• Mit deinen Ideen gestaltest du unsere Softwarearchitekturen aktiv mit\n• Die Automatisierung unserer Entwicklungs- und Deployment-Prozesse treibst du mittels CI/CD voran\n• Von der Entwicklung bis zum stabilen Betrieb übernimmst du die End-to-End-Verantwortung für deine Lösungen\n• Gemeinsam mit dem Team entwickelst du unsere Engineering-Praktiken kontinuierlich weiter\nDein Profil\n• IT-Lehrabschluss oder Studium im IT-Bereich (oder vergleichbare Erfahrung)\n• Mehrjährige Erfahrung in der Softwareentwicklung mit C# und .NET\n• Fundierte Kenntnisse in Softwarearchitektur, Microservices und API-Design\n• Erfahrung mit Kubernetes, CI/CD, automatisiertem Testing und relationalen Datenbanken sowie Interesse an KI-gestützten Methoden und Werkzeugen im Software Engineering\n• Du arbeitest gerne im Team, teilst dein Wissen und bringst eigene Ideen ein\n• Kenntnisse in ECM, Dokumentenmanagement, IDP, Observability, Messaging-Systemen oder Performance-Optimierung sind ein zusätzliches Plus\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 %-Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
       "descriptionByLocale": {
-        "de": "Wir entwickeln und betreiben komplexe, individuelle Softwarelösungen rund um die Dokumentenbearbeitung, Dokumentenverarbeitung und Dokumentenablage für die öffentliche Verwaltung. Unser Ziel ist es, durch moderne Softwarearchitekturen, künstliche Intelligenz und Automatisierung innovative Lösungen schneller, wirtschaftlicher und in hoher Qualität zu realisieren. Als Senior Software Engineer gestaltest du die Entwicklung, Modernisierung und den Betrieb unserer Softwarelösungen aktiv mit. Du bringst eigene Ideen ein, identifizierst Automatisierungspotenziale und entwickelst nachhaltige, skalierbare Lösungen. Dich erwarten technisch anspruchsvolle Herausforderungen, technologischer Gestaltungsspielraum und die Möglichkeit, die Zukunft unseres Software Engineerings aktiv mitzugestalten.\nDeine Rolle\n• Du entwickelst und modernisierst unsere Softwarelösungen auf Basis von C# und .NET\n• In einer Kubernetes-Umgebung entwickelst und betreibst du skalierbare Microservices und Schnittstellen\n• Mit deinen Ideen gestaltest du unsere Softwarearchitekturen aktiv mit\n• Die Automatisierung unserer Entwicklungs- und Deployment-Prozesse treibst du mittels CI/CD voran\n• Von der Entwicklung bis zum stabilen Betrieb übernimmst du die End-to-End-Verantwortung für deine Lösungen\n• Gemeinsam mit dem Team entwickelst du unsere Engineering-Praktiken kontinuierlich weiter\nDein Profil\n• IT-Lehrabschluss oder Studium im IT-Bereich (oder vergleichbare Erfahrung)\n• Mehrjährige Erfahrung in der Softwareentwicklung mit C# und .NET\n• Fundierte Kenntnisse in Softwarearchitektur, Microservices und API-Design\n• Erfahrung mit Kubernetes, CI/CD, automatisiertem Testing und relationalen Datenbanken sowie Interesse an KI-gestützten Methoden und Werkzeugen im Software Engineering\n• Du arbeitest gerne im Team, teilst dein Wissen und bringst eigene Ideen ein\n• Kenntnisse in ECM, Dokumentenmanagement, IDP, Observability, Messaging-Systemen oder Performance-Optimierung sind ein zusätzliches Plus\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 %-Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "it": "Sviluppiamo e gestiamo soluzioni software complesse e individuali per l'elaborazione dei documenti, l'elaborazione dei documenti e l'archiviazione dei documenti per la pubblica amministrazione. Il nostro obiettivo è quello di realizzare soluzioni innovative più veloci, economicamente e di alta qualità attraverso architetture software moderne, intelligenza artificiale e automazione. Come Senior Software Engineer, partecipi attivamente allo sviluppo, alla modernizzazione e al funzionamento delle nostre soluzioni software. Porti le tue idee, identifica il potenziale di automazione e sviluppi soluzioni sostenibili e scalabili. Ci si può aspettare sfide tecnicamente impegnative, libertà tecnologica e l'opportunità di plasmare attivamente il futuro della nostra ingegneria software.\nIl tuo ruolo\n• Sviluppi e ammodernamento delle nostre soluzioni software basate su C# e .NET\n• In un ambiente Kubernetes, si sviluppa e gestisce microservizi e interfacce scalabili.\n• Con le vostre idee formate attivamente le nostre architetture software\n• L'automazione dei nostri processi di sviluppo e distribuzione che guidi in avanti con CI/CD\n• Dallo sviluppo al funzionamento stabile, assumete la responsabilità end-to-end per le vostre soluzioni\n• Insieme al team, svilupperai continuamente le nostre pratiche ingegneristiche\nIl tuo profilo\n• Laurea o studio IT nel campo IT (o esperienza comparabile)\n• Molti anni di esperienza nello sviluppo software con C# e .NET\n• Conoscenza approfondita dell'architettura software, dei microservizi e del design API\n• Esperienza con Kubernetes, CI/CD, test automatizzati e database relazionali, nonché interesse per metodi e strumenti basati su AI nell'ingegneria del software\n• Ti piace lavorare in una squadra, condividere le tue conoscenze e contribuire le tue idee\n• Conoscenza di ECM, gestione dei documenti, IDP, osservabilità, sistemi di messaggistica o ottimizzazione delle prestazioni sono un ulteriore vantaggio\n• Conoscenza sicura del tedesco nelle parole e nella scrittura di almeno livello C1\nI vantaggi\n• Fino al 60% home office possibile con una pensione 100%\n• Acquisto di vacanza (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Finanziamenti generosi di ulteriore formazione nel tempo o finanziaria\n• Abbonamento gratuito per tutti i dipendenti\nManteniamo una cultura aperta – quindi sentitevi liberi di inviarci la vostra applicazione direttamente nel modulo.",
         "en": "We develop and operate complex, individual software solutions for document processing, document processing and document storage for public administration. Our goal is to realize innovative solutions faster, more economically and in high quality through modern software architectures, artificial intelligence and automation. As a Senior Software Engineer, you actively participate in the development, modernization and operation of our software solutions. You bring your own ideas, identify automation potential and develop sustainable, scalable solutions. You can expect technically challenging challenges, technological freedom and the opportunity to actively shape the future of our software engineering.\nYour role\n• You develop and modernize our software solutions based on C# and .NET\n• In a Kubernetes environment, you develop and operate scalable microservices and interfaces.\n• With your ideas you actively shape our software architectures\n• The automation of our development and deployment processes you drive forward with CI/CD\n• From development to stable operation, you take end-to-end responsibility for your solutions\n• Together with the team, you will continuously develop our engineering practices\nYour profile\n• IT teaching degree or study in the IT field (or comparable experience)\n• Many years of experience in software development with C# and .NET\n• In-depth knowledge of software architecture, microservices and API design\n• Experience with Kubernetes, CI/CD, automated testing and relational databases as well as interest in AI-based methods and tools in software engineering\n• You like to work in a team, share your knowledge and contribute your own ideas\n• Knowledge of ECM, document management, IDP, observability, messaging systems or performance optimization are an additional plus\n• Confident knowledge of German in words and writing at at least C1 level\nYour benefits\n• Up to 60% home office possible with a 100% pension\n• Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours on a full-time workload\n• Mind. 25 days of holidays per year\n• Generous funding of further training in time or financially\n• Free SBB half-ax subscription for all employees\nWe maintain an open you culture – so feel free to send us your application directly in the you form.",
+        "de": "Wir entwickeln und betreiben komplexe, individuelle Softwarelösungen rund um die Dokumentenbearbeitung, Dokumentenverarbeitung und Dokumentenablage für die öffentliche Verwaltung. Unser Ziel ist es, durch moderne Softwarearchitekturen, künstliche Intelligenz und Automatisierung innovative Lösungen schneller, wirtschaftlicher und in hoher Qualität zu realisieren. Als Senior Software Engineer gestaltest du die Entwicklung, Modernisierung und den Betrieb unserer Softwarelösungen aktiv mit. Du bringst eigene Ideen ein, identifizierst Automatisierungspotenziale und entwickelst nachhaltige, skalierbare Lösungen. Dich erwarten technisch anspruchsvolle Herausforderungen, technologischer Gestaltungsspielraum und die Möglichkeit, die Zukunft unseres Software Engineerings aktiv mitzugestalten.\nDeine Rolle\n• Du entwickelst und modernisierst unsere Softwarelösungen auf Basis von C# und .NET\n• In einer Kubernetes-Umgebung entwickelst und betreibst du skalierbare Microservices und Schnittstellen\n• Mit deinen Ideen gestaltest du unsere Softwarearchitekturen aktiv mit\n• Die Automatisierung unserer Entwicklungs- und Deployment-Prozesse treibst du mittels CI/CD voran\n• Von der Entwicklung bis zum stabilen Betrieb übernimmst du die End-to-End-Verantwortung für deine Lösungen\n• Gemeinsam mit dem Team entwickelst du unsere Engineering-Praktiken kontinuierlich weiter\nDein Profil\n• IT-Lehrabschluss oder Studium im IT-Bereich (oder vergleichbare Erfahrung)\n• Mehrjährige Erfahrung in der Softwareentwicklung mit C# und .NET\n• Fundierte Kenntnisse in Softwarearchitektur, Microservices und API-Design\n• Erfahrung mit Kubernetes, CI/CD, automatisiertem Testing und relationalen Datenbanken sowie Interesse an KI-gestützten Methoden und Werkzeugen im Software Engineering\n• Du arbeitest gerne im Team, teilst dein Wissen und bringst eigene Ideen ein\n• Kenntnisse in ECM, Dokumentenmanagement, IDP, Observability, Messaging-Systemen oder Performance-Optimierung sind ein zusätzliches Plus\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 %-Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "fr": "Nous développons et exploitons des solutions logicielles complexes et individuelles pour le traitement, le traitement et le stockage des documents pour l'administration publique. Notre objectif est de réaliser des solutions innovantes plus rapidement, plus économiquement et de haute qualité grâce aux architectures logicielles modernes, à l'intelligence artificielle et à l'automatisation. En tant qu'ingénieur logiciel senior, vous participez activement au développement, à la modernisation et au fonctionnement de nos solutions logicielles. Vous apportez vos propres idées, identifiez le potentiel d'automatisation et développez des solutions durables et évolutives. Vous pouvez vous attendre à des défis techniques difficiles, la liberté technologique et la possibilité de façonner activement l'avenir de notre ingénierie logicielle.\nVotre rôle\n• Vous développez et modernisez nos solutions logicielles basées sur C# et .NET\n• Dans un environnement Kubernetes, vous développez et exploitez des microservices et des interfaces évolutives.\n• Avec vos idées, vous façonnez activement nos architectures logicielles\n• L'automatisation de nos processus de développement et de déploiement que vous dirigez avec CI/CD\n• Du développement à l'exploitation stable, vous assumez la responsabilité de bout en bout de vos solutions\n• Avec l'équipe, vous développerez continuellement nos pratiques d'ingénierie\nVotre profil\n• Diplôme d'enseignement ou d'études en informatique (ou expérience comparable)\n• De nombreuses années d'expérience dans le développement de logiciels avec C# et .NET\n• Connaissance approfondie de l'architecture logicielle, des microservices et de la conception d'API\n• Expérience avec Kubernetes, CI/CD, tests automatisés et bases de données relationnelles ainsi que l'intérêt pour les méthodes et outils basés sur l'intelligence artificielle dans l'ingénierie logicielle\n• Vous aimez travailler en équipe, partager vos connaissances et apporter vos propres idées\n• La connaissance de l'ECM, de la gestion de documents, des PDI, de l'observabilité, des systèmes de messagerie ou de l'optimisation des performances est un plus supplémentaire\n• Connaissance de l'allemand par les mots et l'écriture au moins au niveau C1\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec une pension de 100%\n• Achat de vacances (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Financement généreux de la formation continue à temps ou financièrement\n• Abonnement CFF demi-ax gratuit pour tous les salariés\nNous maintenons une culture ouverte – alors n'hésitez pas à nous envoyer votre candidature directement dans votre formulaire."
       },
       "location": "St. Gallen",
@@ -532,7 +608,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-3466",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:03.994Z",
+      "crawledAt": "2026-12-23T13:12:05.618Z",
       "needsRetranslation": true,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -552,13 +628,23 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://apply.refline.ch/215876/2588/index.html?lang=de&cid=1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "215876-2588",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "firstSeenAt": "2026-12-22T21:09:03.994Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-software-engineer-80-100-abraxas-st-gallen"
+        ],
+        "fr": [
+          "senior-software-engineer-80-100-abraxas-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "senior-software-engineer-80-100-abraxas-st-gallen"
+      ],
       "salaryMin": 92000,
       "salaryMax": 156500,
       "salarySource": "estimated",
@@ -573,10 +659,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:09:03.994Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:09:03.994Z",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-23T13:12:05.618Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-68941758e71a",
@@ -609,7 +693,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-servicenow-ki-engineer-80-100-3295",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:03.651Z",
+      "crawledAt": "2026-12-23T13:12:05.231Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -678,7 +762,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:09:03.651Z",
+      "validThrough": "2027-02-03T13:12:05.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -712,7 +796,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-projektleitung-im-bereich-steuerloesungen-80-100-5979",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:03.305Z",
+      "crawledAt": "2026-12-23T13:12:04.861Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -785,33 +869,33 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:03.305Z",
+      "validThrough": "2027-01-22T13:12:04.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-fdc062c538a4",
-      "slug": "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen",
+      "slug": "security-engineer-nel-settore-pubblico-80-100-abraxas-informatik-ag-st-gallen",
       "slugByLocale": {
+        "it": "security-engineer-nel-settore-pubblico-80-100-abraxas-informatik-ag-st-gallen",
+        "en": "public-sector-security-engineer-80-100-abraxas-informatik-ag-st-gallen",
         "de": "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen",
-        "it": "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen",
-        "en": "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen",
-        "fr": "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen"
+        "fr": "ingenieur-securite-dans-le-secteur-public-80-100-abraxas-informatik-ag-st-gallen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
       "companyDomain": "abraxas.ch",
       "title": "Security Engineer im öffentlichen Sektor 80–100 %",
       "titleByLocale": {
-        "de": "Security Engineer im öffentlichen Sektor 80–100 %",
         "it": "Security Engineer nel settore pubblico 80–100%",
         "en": "Public Sector Security Engineer 80-100%",
+        "de": "Security Engineer im öffentlichen Sektor 80–100 %",
         "fr": "Ingénieur sécurité dans le secteur public 80–100 %"
       },
       "description": "Du glaubst nicht an Silodenken in der Sicherheit? Du verstehst sowohl die Perspektive der Angreifer als auch der Verteidiger und weisst, dass echte Sicherheit aus Zusammenarbeit entsteht? Du kombinierst offensives Denken mit praktischer Empathie und hast die Gabe, komplexe Sicherheitsprobleme nicht nur zu finden, sondern sie schnell fixbar zu machen? Dann suchen wir genau dich! In dieser Rolle bist du die Schnittstelle zwischen Angriffsforschung und Verteidigungsstrategie. Du validierst Findings, beschleunigst die Behebung von Sicherheitslücken und stellst sicher, dass Dein Wissen bei den Teams ankommt. Dabei bewegst du dich direkt im Kontext unserer Eigenentwicklungen – von internen Plattformen bis hin zu produktiven Fachlösungen unserer Kunden.\nDeine Rolle\n• Mit kontinuierlichen internen Security-Tests spürst du Schwachstellen in Systemen, Code und Konfigurationen auf\n• Externe Inputs aus Vulnerability Disclosure Programmen, Bug Bounties und Security-Advisories validierst du auf ihre Exploitierbarkeit\n• In enger Zusammenarbeit mit Development- und Operations-Teams übersetzt du technische Findings in konkrete, umsetzbare Massnahmen\n• Statt nur Probleme aufzuzeigen, erstellst du Hardening-Checklisten, Detektionsregeln und Schritt-für-Schritt-Reproduktionen\n• Du schlägst Patch-Strategien vor, reviewst Fixes und orchestrierst die Validierung von Korrekturen\n• Im Dschungel von KI-generierten Vulnerability-Reports setzt du Prioritäten und hilfst deinem Team, den Fokus auf die kritischen Risiken zu legen\n• Kommunikation auf Augenhöhe liegt dir: Du begeisterst und holst unterschiedliche Teams ins Boot\nDein Profil\n• Erfahrung in Offensive Security und Code-Analyse sowie fundierte Programmier- und Debugging-Kenntnisse\n• Kenntnisse in einer oder mehreren Programmiersprachen, idealerweise .NET, Java oder Angular\n• Know-how in Cloud- und Plattformtechnologien wie Kubernetes\n• Erfahrung mit defensiven Sicherheitsmassnahmen und Detektionsmethoden\n• Hohe Affinität zu Automatisierungs- und Analysetools, inklusive AI-basierter Security-Methoden\n• Du arbeitest selbständig und strukturiert, verstehst die Herausforderungen der umsetzenden Teams und vermittelst technische Inhalte verständlich und zielgruppengerecht, auch schriftlich\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
       "descriptionByLocale": {
-        "de": "Du glaubst nicht an Silodenken in der Sicherheit? Du verstehst sowohl die Perspektive der Angreifer als auch der Verteidiger und weisst, dass echte Sicherheit aus Zusammenarbeit entsteht? Du kombinierst offensives Denken mit praktischer Empathie und hast die Gabe, komplexe Sicherheitsprobleme nicht nur zu finden, sondern sie schnell fixbar zu machen? Dann suchen wir genau dich! In dieser Rolle bist du die Schnittstelle zwischen Angriffsforschung und Verteidigungsstrategie. Du validierst Findings, beschleunigst die Behebung von Sicherheitslücken und stellst sicher, dass Dein Wissen bei den Teams ankommt. Dabei bewegst du dich direkt im Kontext unserer Eigenentwicklungen – von internen Plattformen bis hin zu produktiven Fachlösungen unserer Kunden.\nDeine Rolle\n• Mit kontinuierlichen internen Security-Tests spürst du Schwachstellen in Systemen, Code und Konfigurationen auf\n• Externe Inputs aus Vulnerability Disclosure Programmen, Bug Bounties und Security-Advisories validierst du auf ihre Exploitierbarkeit\n• In enger Zusammenarbeit mit Development- und Operations-Teams übersetzt du technische Findings in konkrete, umsetzbare Massnahmen\n• Statt nur Probleme aufzuzeigen, erstellst du Hardening-Checklisten, Detektionsregeln und Schritt-für-Schritt-Reproduktionen\n• Du schlägst Patch-Strategien vor, reviewst Fixes und orchestrierst die Validierung von Korrekturen\n• Im Dschungel von KI-generierten Vulnerability-Reports setzt du Prioritäten und hilfst deinem Team, den Fokus auf die kritischen Risiken zu legen\n• Kommunikation auf Augenhöhe liegt dir: Du begeisterst und holst unterschiedliche Teams ins Boot\nDein Profil\n• Erfahrung in Offensive Security und Code-Analyse sowie fundierte Programmier- und Debugging-Kenntnisse\n• Kenntnisse in einer oder mehreren Programmiersprachen, idealerweise .NET, Java oder Angular\n• Know-how in Cloud- und Plattformtechnologien wie Kubernetes\n• Erfahrung mit defensiven Sicherheitsmassnahmen und Detektionsmethoden\n• Hohe Affinität zu Automatisierungs- und Analysetools, inklusive AI-basierter Security-Methoden\n• Du arbeitest selbständig und strukturiert, verstehst die Herausforderungen der umsetzenden Teams und vermittelst technische Inhalte verständlich und zielgruppengerecht, auch schriftlich\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "it": "Non credi in silos in sicurezza? Capisci sia la prospettiva degli attaccanti che dei difensori e sai che la vera sicurezza proviene dalla cooperazione? Combinate il pensiero offensivo con l'empatia pratica e avete la capacità non solo di trovare problemi di sicurezza complessi, ma di renderli corretti rapidamente? Allora ti stiamo cercando! In questo ruolo, sei l'interfaccia tra ricerca di attacco e strategia di difesa. Convalida dei risultati, accelera la risoluzione delle lacune di sicurezza e assicurati che le tue conoscenze raggiungano i team. Si muove direttamente nel contesto dei nostri sviluppi – dalle piattaforme interne alle soluzioni specializzate produttive dei nostri clienti.\nIl tuo ruolo\n• I test di sicurezza interni continui rilevano le vulnerabilità nei sistemi, nei codici e nelle configurazioni\n• Ingressi esterni da programmi di divulgazione di vulnerabilità, bounties di bug e consulenti di sicurezza convalidano la loro sfruttabilità\n• In stretta collaborazione con i team di sviluppo e di gestione, traduci il risultato tecnico in misure concrete e attuabili\n• Invece di sottolineare solo i problemi, si crea liste di controllo indurenti, regole di rilevamento e riproduzioni passo per passo.\n• Suggerisci strategie di patch, correzioni di revisione e orchestrare la validazione di correzioni\n• Nella giungla dei rapporti di vulnerabilità generati dall'IA, impostate le priorità e aiutate il vostro team a concentrarsi sui rischi critici\n• La comunicazione a livello degli occhi è vostra: ispirate e portate diverse squadre a bordo\nIl tuo profilo\n• Esperienza nell'analisi offensiva della sicurezza e del codice, nonché nella programmazione approfondita e nel debug delle conoscenze\n• Conoscenza di uno o più linguaggi di programmazione, idealmente .NET, Java o angolare\n• Esperienza nelle tecnologie cloud e platform come Kubernetes\n• Esperienza con misure di sicurezza difensive e metodi di rilevamento\n• Alta affinità per strumenti di automazione e analisi, compresi i metodi di sicurezza basati su AI\n• Lavorate in modo indipendente e strutturato, comprendete le sfide dei team di attuazione e trasmettete contenuti tecnici in modo comprensibile e mirato, anche per iscritto\n• Conoscenza sicura del tedesco nelle parole e nella scrittura di almeno livello C1\nI vantaggi\n• Fino al 60% home office possibile con un 100% - Pensum\n• Acquisto di vacanza (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Finanziamenti generosi di ulteriore formazione nel tempo o finanziaria\n• Abbonamento gratuito per tutti i dipendenti\nManteniamo una cultura aperta – quindi sentitevi liberi di inviarci la vostra applicazione direttamente nel modulo.",
         "en": "You do not believe in silos in safety? You understand both the perspective of the attackers and the defenders and know that real security comes from cooperation? You combine offensive thinking with practical empathy and have the ability not only to find complex security problems, but to make them fixable quickly? Then we are looking for you! In this role, you are the interface between attack research and defense strategy. You validate finds, speed up the resolution of security gaps and ensure that your knowledge reaches the teams. You move directly in the context of our own developments – from internal platforms to productive specialist solutions from our customers.\nYour role\n• Continuous internal security testing detects vulnerabilities in systems, code and configurations\n• External inputs from vulnerability disclosure programs, bug bounties and security advisories validate their exploitability\n• In close cooperation with development and operations teams, you translate technical finding into concrete, implementable measures\n• Instead of just pointing out problems, you create hardening checklists, detection rules and step-by-step reproductions.\n• Suggest patch strategies, review fixes and orchestrate the validation of fixes\n• In the jungle of AI-generated vulnerability reports, you set priorities and help your team focus on critical risks\n• Communication at eye level is yours: you inspire and bring different teams on board\nYour profile\n• Experience in offensive security and code analysis as well as in-depth programming and debugging knowledge\n• Knowledge of one or more programming languages, ideally .NET, Java or Angular\n• Expertise in cloud and platform technologies such as Kubernetes\n• Experience with defensive safety measures and detection methods\n• High affinity for automation and analysis tools, including AI-based security methods\n• You work independently and structured, understand the challenges of the implementing teams and convey technical content in a comprehensible and target group-oriented way, also in writing\n• Confident knowledge of German in words and writing at at least C1 level\nYour benefits\n• Up to 60% home office possible with a 100% - Pensum\n• Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours on a full-time workload\n• Mind. 25 days of holidays per year\n• Generous funding of further training in time or financially\n• Free SBB half-ax subscription for all employees\nWe maintain an open you culture – so feel free to send us your application directly in the you form.",
+        "de": "Du glaubst nicht an Silodenken in der Sicherheit? Du verstehst sowohl die Perspektive der Angreifer als auch der Verteidiger und weisst, dass echte Sicherheit aus Zusammenarbeit entsteht? Du kombinierst offensives Denken mit praktischer Empathie und hast die Gabe, komplexe Sicherheitsprobleme nicht nur zu finden, sondern sie schnell fixbar zu machen? Dann suchen wir genau dich! In dieser Rolle bist du die Schnittstelle zwischen Angriffsforschung und Verteidigungsstrategie. Du validierst Findings, beschleunigst die Behebung von Sicherheitslücken und stellst sicher, dass Dein Wissen bei den Teams ankommt. Dabei bewegst du dich direkt im Kontext unserer Eigenentwicklungen – von internen Plattformen bis hin zu produktiven Fachlösungen unserer Kunden.\nDeine Rolle\n• Mit kontinuierlichen internen Security-Tests spürst du Schwachstellen in Systemen, Code und Konfigurationen auf\n• Externe Inputs aus Vulnerability Disclosure Programmen, Bug Bounties und Security-Advisories validierst du auf ihre Exploitierbarkeit\n• In enger Zusammenarbeit mit Development- und Operations-Teams übersetzt du technische Findings in konkrete, umsetzbare Massnahmen\n• Statt nur Probleme aufzuzeigen, erstellst du Hardening-Checklisten, Detektionsregeln und Schritt-für-Schritt-Reproduktionen\n• Du schlägst Patch-Strategien vor, reviewst Fixes und orchestrierst die Validierung von Korrekturen\n• Im Dschungel von KI-generierten Vulnerability-Reports setzt du Prioritäten und hilfst deinem Team, den Fokus auf die kritischen Risiken zu legen\n• Kommunikation auf Augenhöhe liegt dir: Du begeisterst und holst unterschiedliche Teams ins Boot\nDein Profil\n• Erfahrung in Offensive Security und Code-Analyse sowie fundierte Programmier- und Debugging-Kenntnisse\n• Kenntnisse in einer oder mehreren Programmiersprachen, idealerweise .NET, Java oder Angular\n• Know-how in Cloud- und Plattformtechnologien wie Kubernetes\n• Erfahrung mit defensiven Sicherheitsmassnahmen und Detektionsmethoden\n• Hohe Affinität zu Automatisierungs- und Analysetools, inklusive AI-basierter Security-Methoden\n• Du arbeitest selbständig und strukturiert, verstehst die Herausforderungen der umsetzenden Teams und vermittelst technische Inhalte verständlich und zielgruppengerecht, auch schriftlich\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "fr": "Tu ne crois pas aux silos en sécurité ? Vous comprenez à la fois la perspective des agresseurs et des défenseurs et vous savez que la vraie sécurité vient de la coopération ? Vous combinez la pensée offensive avec l'empathie pratique et avez la capacité non seulement de trouver des problèmes de sécurité complexes, mais de les réparer rapidement? Alors nous vous cherchons ! Dans ce rôle, vous êtes l'interface entre la recherche d'attaque et la stratégie de défense. Vous validez les découvertes, accélèrez la résolution des lacunes en matière de sécurité et assurez-vous que vos connaissances parviennent aux équipes. Vous vous déplacez directement dans le contexte de nos propres développements – des plateformes internes aux solutions spécialisées productives de nos clients.\nVotre rôle\n• Les tests de sécurité internes en continu détectent les vulnérabilités dans les systèmes, les codes et les configurations\n• Les entrées externes des programmes de divulgation de vulnérabilité, les primes de bug et les avis de sécurité valident leur exploitabilité\n• En étroite coopération avec les équipes de développement et d'opérations, vous traduisez les découvertes techniques en mesures concrètes et réalisables\n• Au lieu de simplement signaler des problèmes, vous créez des listes de contrôle, des règles de détection et des reproductions étape par étape.\n• Proposer des stratégies patch, des correctifs d'examen et orchestrer la validation des correctifs\n• Dans la jungle des rapports de vulnérabilité générés par l'IA, vous fixez des priorités et aidez votre équipe à se concentrer sur les risques critiques\n• La communication au niveau des yeux est à vous: vous inspirez et apportez différentes équipes à bord\nVotre profil\n• Expérience en matière de sécurité offensive et d'analyse de code ainsi que de programmation approfondie et de débogage des connaissances\n• Connaissance d'un ou plusieurs langages de programmation, idéalement .NET, Java ou Angular\n• Expertise en technologies cloud et plateformes telles que Kubernetes\n• Expérience des mesures de sécurité défensive et des méthodes de détection\n• Haute affinité pour les outils d'automatisation et d'analyse, y compris les méthodes de sécurité basées sur l'IA\n• Vous travaillez de manière indépendante et structurée, comprenez les défis des équipes de mise en œuvre et transmettez du contenu technique d'une manière compréhensible et orientée vers le groupe cible, également par écrit\n• Connaissance de l'allemand par les mots et l'écriture au moins au niveau C1\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec un 100% - Pensum\n• Achat de vacances (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Financement généreux de la formation continue à temps ou financièrement\n• Abonnement CFF demi-ax gratuit pour tous les salariés\nNous maintenons une culture ouverte – alors n'hésitez pas à nous envoyer votre candidature directement dans votre formulaire."
       },
       "location": "St. Gallen",
@@ -819,7 +903,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/security-engineer-im-oeffentlichen-sektor-80-100-5620",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:02.952Z",
+      "crawledAt": "2026-12-23T13:12:04.500Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -838,13 +922,26 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://apply.refline.ch/215876/2587/index.html?lang=de&cid=1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "215876-2587",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "firstSeenAt": "2026-12-22T21:09:02.952Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen"
+        ],
+        "en": [
+          "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen"
+        ],
+        "fr": [
+          "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "security-engineer-im-offentlichen-sektor-80-100-abraxas-st-gallen"
+      ],
       "salaryMin": 60000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -859,9 +956,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:09:02.952Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:09:02.952Z"
+      "validThrough": "2027-03-23T13:12:04.500Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-6aee6f6b452a",
@@ -894,7 +990,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/release-train-engineer-rte-nach-safe-80-100-4351",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:02.604Z",
+      "crawledAt": "2026-12-23T13:12:04.133Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -941,7 +1037,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:09:02.604Z",
+      "validThrough": "2027-03-19T13:12:04.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +1071,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/leiterin-solution-architektur-fokus-pre-sales-80-100-8982",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:02.258Z",
+      "crawledAt": "2026-12-23T13:12:03.784Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1028,7 +1124,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:09:02.258Z",
+      "validThrough": "2027-03-03T13:12:03.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1062,7 +1158,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/it-operation-engineer-kmu-kunden-80-100-5463",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:01.913Z",
+      "crawledAt": "2026-12-23T13:12:03.415Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1110,16 +1206,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:01.913Z",
+      "validThrough": "2027-01-22T13:12:03.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-13d46386a0ff",
       "slug": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen",
       "slugByLocale": {
-        "de": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen",
         "it": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen",
         "en": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen",
+        "de": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen",
         "fr": "ict-system-engineer-windows-backend-80-100-abraxas-zurich-flughafen"
       },
       "company": "Abraxas Informatik AG",
@@ -1127,16 +1223,16 @@
       "companyDomain": "abraxas.ch",
       "title": "ICT System Engineer – Windows Backend 80 –100 %",
       "titleByLocale": {
-        "de": "ICT System Engineer – Windows Backend 80 –100 %",
         "it": "ICT System Ingegnere – Windows Backend 80 –100 %",
         "en": "ICT System Engineer – Windows Backend 80 –100%",
+        "de": "ICT System Engineer – Windows Backend 80 –100 %",
         "fr": "ICT System Ingénieur – Windows Backend 80 –100 %"
       },
       "description": "Als ICT System Engineer betreust du die Windows-Server-Infrastruktur und die Applikationen im sicherheitskritischen Polizeiumfeld. Du sorgst für einen stabilen, sicheren und leistungsfähigen Betrieb, unterstützt Projekte und bringst dein Know-how in die Weiterentwicklung unserer IT-Systeme ein. Du berätst und unterstützt Anwendende und andere IT-Fachkräfte bei technischen Fragen und setzt Sicherheitsrichtlinien um. Du arbeitest in komplexen IT-Umgebungen und trägst zur kontinuierlichen Verbesserung der IT-Infrastruktur bei.\nDeine Rolle\n• Du installierst, konfigurierst und betreust Windows Server 2019, 2022 und 2025 über den gesamten Lifecycle, vom Rollout über Patching und Migration bis zur Ausserbetriebnahme\n• Auf einer virtualisierten Private-Cloud-Plattform (VMware Cloud Foundation / vSphere) betreibst du die Server und automatisierst deren Bereitstellung mit Morpheus (Self-Service und PDQ Deploy)\n• Die Installation, Konfiguration und Aktualisierung von Applikationen sowie das Einspielen von Releases und Patches gehören zu deinen Aufgaben. Wartungsfenster stimmst du mit Fachbereichen und Herstellern ab\n• Komplexe Störungen im Infrastruktur- und Applikationsumfeld analysierst und behebst du nachhaltig unter Einhaltung der vereinbarten SLAs\n• Du verwaltest Active Directory über mehrere Domänen und Forests hinweg, inklusive Vertrauensstellungen, Replikation, DNS, DHCP, Sites & Services, GPO-Design sowie Benutzer- und Rechtekonzepten nach Least Privilege\n• Der Betrieb der Zertifikatsinfrastruktur (PKI/AD CS) sowie die automatisierte Zertifikatserneuerung über ACME liegen in deiner Verantwortung\n• Vulnerability-Massnahmen setzt du gemäss den Vorgaben und der Risikobewertung (CVSS/EPSS) des SOC um und stellst ein konsequentes Patching sicher\nDein Profil\n• Abgeschlossene Ausbildung in Informatik oder Kommunikationstechnik (z. B. EFZ Informatiker/in, HF/FH) oder eine vergleichbare Qualifikation.\n• Mehrjährige Erfahrung (mindestens 5 Jahre) in der Administration von Windows-Server-Umgebungen und Active Directory sowie Applications in grösseren Organisationen.\n• Fundierte Kenntnisse in Virtualisierung (VMware), Netzwerkgrundlagen (TCP/IP, DNS, DHCP, Firewalling, WAF, VLAN) und Monitoring (CheckMK), PowerShell.\n• Strukturierte, lösungsorientierte und eigenverantwortliche Persönlichkeit mit hohem Qualitäts- und Sicherheitsbewusstsein\n• Bereitschaft zu Einsätzen als Engineer on Duty (EoD) sowie Pikettdienst ausserhalb der Bürozeiten (Entschädigung nach Reglement).\n• Zertifizierungen wie Microsoft (AZ-800/801, SC-300), ITIL 4 Foundation, VMware VCP oder CyberArk Defender.\n• Stilsicheres Deutsch in Wort und Schrift (Englischkenntnisse von Vorteil) sowie ein einwandfreier Leumund (Strafregister- und Betreibungsauszug)\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
       "descriptionByLocale": {
-        "de": "Als ICT System Engineer betreust du die Windows-Server-Infrastruktur und die Applikationen im sicherheitskritischen Polizeiumfeld. Du sorgst für einen stabilen, sicheren und leistungsfähigen Betrieb, unterstützt Projekte und bringst dein Know-how in die Weiterentwicklung unserer IT-Systeme ein. Du berätst und unterstützt Anwendende und andere IT-Fachkräfte bei technischen Fragen und setzt Sicherheitsrichtlinien um. Du arbeitest in komplexen IT-Umgebungen und trägst zur kontinuierlichen Verbesserung der IT-Infrastruktur bei.\nDeine Rolle\n• Du installierst, konfigurierst und betreust Windows Server 2019, 2022 und 2025 über den gesamten Lifecycle, vom Rollout über Patching und Migration bis zur Ausserbetriebnahme\n• Auf einer virtualisierten Private-Cloud-Plattform (VMware Cloud Foundation / vSphere) betreibst du die Server und automatisierst deren Bereitstellung mit Morpheus (Self-Service und PDQ Deploy)\n• Die Installation, Konfiguration und Aktualisierung von Applikationen sowie das Einspielen von Releases und Patches gehören zu deinen Aufgaben. Wartungsfenster stimmst du mit Fachbereichen und Herstellern ab\n• Komplexe Störungen im Infrastruktur- und Applikationsumfeld analysierst und behebst du nachhaltig unter Einhaltung der vereinbarten SLAs\n• Du verwaltest Active Directory über mehrere Domänen und Forests hinweg, inklusive Vertrauensstellungen, Replikation, DNS, DHCP, Sites & Services, GPO-Design sowie Benutzer- und Rechtekonzepten nach Least Privilege\n• Der Betrieb der Zertifikatsinfrastruktur (PKI/AD CS) sowie die automatisierte Zertifikatserneuerung über ACME liegen in deiner Verantwortung\n• Vulnerability-Massnahmen setzt du gemäss den Vorgaben und der Risikobewertung (CVSS/EPSS) des SOC um und stellst ein konsequentes Patching sicher\nDein Profil\n• Abgeschlossene Ausbildung in Informatik oder Kommunikationstechnik (z. B. EFZ Informatiker/in, HF/FH) oder eine vergleichbare Qualifikation.\n• Mehrjährige Erfahrung (mindestens 5 Jahre) in der Administration von Windows-Server-Umgebungen und Active Directory sowie Applications in grösseren Organisationen.\n• Fundierte Kenntnisse in Virtualisierung (VMware), Netzwerkgrundlagen (TCP/IP, DNS, DHCP, Firewalling, WAF, VLAN) und Monitoring (CheckMK), PowerShell.\n• Strukturierte, lösungsorientierte und eigenverantwortliche Persönlichkeit mit hohem Qualitäts- und Sicherheitsbewusstsein\n• Bereitschaft zu Einsätzen als Engineer on Duty (EoD) sowie Pikettdienst ausserhalb der Bürozeiten (Entschädigung nach Reglement).\n• Zertifizierungen wie Microsoft (AZ-800/801, SC-300), ITIL 4 Foundation, VMware VCP oder CyberArk Defender.\n• Stilsicheres Deutsch in Wort und Schrift (Englischkenntnisse von Vorteil) sowie ein einwandfreier Leumund (Strafregister- und Betreibungsauszug)\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "it": "In qualità di ingegnere del sistema ICT, sarai responsabile dell'infrastruttura e delle applicazioni di Windows Server nell'ambiente di polizia critico della sicurezza. Garantisci un funzionamento stabile, sicuro ed efficiente, supporta progetti e contribuisce al tuo know-how per l'ulteriore sviluppo dei nostri sistemi IT. Si consiglia e supporta i professionisti e altri professionisti IT su questioni tecniche e implementare politiche di sicurezza. Lavori in ambienti IT complessi e contribuisci al miglioramento continuo dell'infrastruttura IT.\nIl tuo ruolo\n• Installi, configura e gestisci Windows Server 2019, 2022 e 2025 in tutto il ciclo di vita, da rollout a patching e migrazione a decommissioning\n• Su una piattaforma cloud privata virtualizzata (VMware Cloud Foundation / vSphere) si esegue i server e automatizzare la loro distribuzione con Morpheus (Self-Service e PDQ Deploy)\n• Installazione, configurazione e aggiornamento delle applicazioni, nonché l'installazione di release e patch sono tra le vostre attività. Manutenzione finestre coordinate con aree specialistiche e produttori\n• Le interruzioni complesse nell'ambiente delle infrastrutture e delle applicazioni vengono analizzate e risolte in modo sostenibile nel rispetto delle SLA concordate\n• Gestisci Active Directory in più domini e foreste, tra cui fiducia, replicazione, DNS, DHCP, Siti e servizi, progettazione GPO e concetti di Least Privilege\n• Il funzionamento dell'infrastruttura di certificazione (PKI/AD CS) e il rinnovo automatico del certificato tramite ACME sono vostra responsabilità.\n• Attui le misure di vulnerabilità in conformità con le specifiche e la valutazione del rischio (CVSS/EPSS) del SOC e assicura un patching coerente\nIl tuo profilo\n• Formazione completa in informatica o tecnologia di comunicazione (ad esempio EFZ Computer Scientist, HF/FH) o qualifica equivalente.\n• Diversi anni di esperienza (almeno 5 anni) nell'amministrazione di ambienti Windows Server e Active Directory e applicazioni in organizzazioni più grandi.\n• Conoscenza approfondita della virtualizzazione (VMware), fondamentali di rete (TCP/IP, DNS, DHCP, firewalling, WAF, VLAN) e monitoraggio (CheckMK), PowerShell.\n• Personalità strutturata, orientata alla soluzione e auto-responsabile con elevata qualità e consapevolezza della sicurezza\n• Volontà di lavorare come Ingegnere su Duty (EoD) e Pikettdienst ore di ufficio esterne (compensazione secondo le normative).\n• Certificazioni come Microsoft (AZ-800/801, SC-300), ITIL 4 Foundation, VMware VCP o CyberArk Defender.\n• Stile-confidente tedesco in parola e scrittura (conoscenza inglese di vantaggio) così come una reputazione impeccabile (estratto di registro e di applicazione del pene)\nI vantaggi\n• Fino al 60% home office con un acquisto 100% vacanza possibile (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Finanziamenti generosi di ulteriore formazione nel tempo o finanziaria\n• Abbonamento gratuito per tutti i dipendenti\nManteniamo una cultura aperta – quindi sentitevi liberi di inviarci la vostra applicazione direttamente nel modulo.",
         "en": "As an ICT System Engineer, you support the Windows server infrastructure and applications in the security-critical police environment. You provide stable, secure and efficient operation, support projects and bring your know-how into the further development of our IT systems. You advise and support the application and other IT specialists on technical issues and implement security guidelines. You work in complex IT environments and contribute to the continuous improvement of the IT infrastructure.\nYour role\n• You can mount, configure and maintain Windows Server 2019, 2010 and 2025 throughout the entire Lifecycle, from rollout to patching and migration to the shutdown\n• On a virtualized private cloud platform (VMware Cloud Foundation / vSphere) you run the servers and automate their deployment with Morpheus (Self-Service and PDQ Deploy)\n• Installation, configuration and updating of applications, as well as the insertion of releases and patches are part of your tasks.\n• Complex malfunctions in the infrastructure and application environment analyze and fix you sustainably in compliance with the agreed SLAs\n• You manage Active Directory across multiple domains and forests, including trusted positions, replication, DNS, DHCP, and services, GPO design, and Least Privilege user and rights concepts\n• The operation of the certificate infrastructure (PKI/AD CS) and the automated certificate renewal via ACME are your responsibility\n• You implement vulnerability measures according to the requirements and risk assessment (CVSS/EPSS) of the SOC and ensure consistent patching\nYour profile\n• Completed training in computer science or communication technology (e.g. EFZ computer scientist, HF/FH) or a comparable qualification.\n• Several years of experience (at least 5 years) in managing Windows server environments and Active Directory, as well as in major organizations.\n• A well-founded knowledge of virtualization (VMware), network basics (TCP/IP, DNS, DHCP, firewalling, WAF, VLAN) and monitoring (CheckMK), PowerShell.\n• Structured, solution-oriented and self-responsible personality with high quality and safety awareness\n• Willingness to serve as an engineer on duty (EoD) and piket service outside office hours (remuneration under regulations).\n• Certifications such as Microsoft (AZ-800/801 SC-300), ITIL 4 Foundation, VCCP or CyberArk Defender.\n• Stylish German in word and writing (English knowledge of advantage) as well as a perfect reputation (punishment register and executable extract)\nYours\n• Up to 60% Home Office with a 100%-Pensum possible Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours at a full-time\n• Minimum 25 days of holidays per year\n• Generous support for continuing training in time or in financial terms\n• Free SBB half-tax subscription for all employees\nWe maintain an open culture of du-culture – so feel free to send us your application directly in the form of a du-form.",
+        "de": "Als ICT System Engineer betreust du die Windows-Server-Infrastruktur und die Applikationen im sicherheitskritischen Polizeiumfeld. Du sorgst für einen stabilen, sicheren und leistungsfähigen Betrieb, unterstützt Projekte und bringst dein Know-how in die Weiterentwicklung unserer IT-Systeme ein. Du berätst und unterstützt Anwendende und andere IT-Fachkräfte bei technischen Fragen und setzt Sicherheitsrichtlinien um. Du arbeitest in komplexen IT-Umgebungen und trägst zur kontinuierlichen Verbesserung der IT-Infrastruktur bei.\nDeine Rolle\n• Du installierst, konfigurierst und betreust Windows Server 2019, 2022 und 2025 über den gesamten Lifecycle, vom Rollout über Patching und Migration bis zur Ausserbetriebnahme\n• Auf einer virtualisierten Private-Cloud-Plattform (VMware Cloud Foundation / vSphere) betreibst du die Server und automatisierst deren Bereitstellung mit Morpheus (Self-Service und PDQ Deploy)\n• Die Installation, Konfiguration und Aktualisierung von Applikationen sowie das Einspielen von Releases und Patches gehören zu deinen Aufgaben. Wartungsfenster stimmst du mit Fachbereichen und Herstellern ab\n• Komplexe Störungen im Infrastruktur- und Applikationsumfeld analysierst und behebst du nachhaltig unter Einhaltung der vereinbarten SLAs\n• Du verwaltest Active Directory über mehrere Domänen und Forests hinweg, inklusive Vertrauensstellungen, Replikation, DNS, DHCP, Sites & Services, GPO-Design sowie Benutzer- und Rechtekonzepten nach Least Privilege\n• Der Betrieb der Zertifikatsinfrastruktur (PKI/AD CS) sowie die automatisierte Zertifikatserneuerung über ACME liegen in deiner Verantwortung\n• Vulnerability-Massnahmen setzt du gemäss den Vorgaben und der Risikobewertung (CVSS/EPSS) des SOC um und stellst ein konsequentes Patching sicher\nDein Profil\n• Abgeschlossene Ausbildung in Informatik oder Kommunikationstechnik (z. B. EFZ Informatiker/in, HF/FH) oder eine vergleichbare Qualifikation.\n• Mehrjährige Erfahrung (mindestens 5 Jahre) in der Administration von Windows-Server-Umgebungen und Active Directory sowie Applications in grösseren Organisationen.\n• Fundierte Kenntnisse in Virtualisierung (VMware), Netzwerkgrundlagen (TCP/IP, DNS, DHCP, Firewalling, WAF, VLAN) und Monitoring (CheckMK), PowerShell.\n• Strukturierte, lösungsorientierte und eigenverantwortliche Persönlichkeit mit hohem Qualitäts- und Sicherheitsbewusstsein\n• Bereitschaft zu Einsätzen als Engineer on Duty (EoD) sowie Pikettdienst ausserhalb der Bürozeiten (Entschädigung nach Reglement).\n• Zertifizierungen wie Microsoft (AZ-800/801, SC-300), ITIL 4 Foundation, VMware VCP oder CyberArk Defender.\n• Stilsicheres Deutsch in Wort und Schrift (Englischkenntnisse von Vorteil) sowie ein einwandfreier Leumund (Strafregister- und Betreibungsauszug)\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % -Pensum möglich Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "fr": "En tant qu'ingénieur du système informatique, vous serez responsable de l'infrastructure et des applications Windows Server dans l'environnement policier critique en matière de sécurité. Vous assurez un fonctionnement stable, sûr et efficace, soutenez des projets et contribuez à votre savoir-faire pour le développement de nos systèmes informatiques. Vous conseillerez et accompagnerez les praticiens et les autres professionnels de la TI sur les questions techniques et mettre en œuvre les politiques de sécurité. Vous travaillez dans des environnements informatiques complexes et contribuez à l'amélioration continue de l'infrastructure informatique.\nVotre rôle\n• Vous installez, configurez et gérez Windows Server 2019, 2022 et 2025 tout au long du cycle de vie, du déploiement au patching et à la migration vers le déclassement\n• Sur une plateforme cloud privée virtualisée (VMware Cloud Foundation / vSphere), vous exécutez les serveurs et automatisez leur déploiement avec Morpheus (Self-Service et PDQ Deploy)\n• L'installation, la configuration et la mise à jour des applications ainsi que l'installation des versions et des correctifs font partie de vos tâches. Fenêtres d'entretien que vous coordonnez avec les secteurs spécialisés et les fabricants\n• Les perturbations complexes de l'infrastructure et de l'environnement d'application sont analysées et résolues de façon durable conformément aux ALS convenus.\n• Gérer le répertoire actif dans plusieurs domaines et forêts, y compris la confiance, la réplication, le DNS, le DHCP, les sites et services, la conception de GPO, et les concepts d'utilisateur et de droits les moins privilégiés\n• Le fonctionnement de l'infrastructure de certificat (ICP/AD CS) et le renouvellement automatisé du certificat par l'intermédiaire d'ACME sont de votre responsabilité.\n• Vous appliquez des mesures de vulnérabilité conformément aux spécifications et à l'évaluation des risques (CVSS/EPSS) du COS et vous assurez un patchage cohérent\nVotre profil\n• Formation complète en informatique ou en technologie de la communication (p. ex. EFZ Computer Scientist, HF/FH) ou qualification équivalente.\n• Plusieurs années d'expérience (au moins 5 ans) dans l'administration des environnements Windows Server et Active Directory ainsi que des applications dans les grandes organisations.\n• Connaissance approfondie de la virtualisation (VMware), des fondamentaux du réseau (TCP/IP, DNS, DHCP, pare-feu, WAF, VLAN) et de la surveillance (CheckMK), PowerShell.\n• Personnalité structurée, orientée vers la solution et auto-responsable avec une haute qualité et une sensibilisation à la sécurité\n• Volonté de travailler comme ingénieur en service (EoD) et Pikettdienst en dehors des heures de bureau (compensation selon la réglementation).\n• Certifications telles que Microsoft (AZ-800/801, SC-300), ITIL 4 Foundation, VMware VCP ou CyberArk Defender.\n• Style-confident allemand dans la parole et l'écriture (connaissance anglaise de l'avantage) ainsi qu'une réputation impeccable (registre pénal et extrait d'exécution)\nVos avantages\n• Jusqu'à 60% de bureau à domicile avec un achat de vacances 100% possible (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Financement généreux de la formation continue à temps ou financièrement\n• Abonnement CFF demi-ax gratuit pour tous les salariés\nNous maintenons une culture ouverte – alors n'hésitez pas à nous envoyer votre candidature directement dans votre formulaire."
       },
       "location": "Zürich-Flughafen",
@@ -1144,7 +1240,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-windows-backend-80-100-4828",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:01.575Z",
+      "crawledAt": "2026-12-23T13:12:03.061Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1164,13 +1260,12 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://apply.refline.ch/215876/2584/index.html?lang=de&cid=1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "215876-2584",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "firstSeenAt": "2026-12-22T21:09:01.575Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -1185,10 +1280,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:09:01.575Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:09:01.575Z",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-23T13:12:03.061Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-2e62ed5480ac",
@@ -1221,7 +1314,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/ict-system-engineer-mit-wafidp-erfahrung-80-100-7111",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:01.204Z",
+      "crawledAt": "2026-12-23T13:12:02.706Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1269,33 +1362,33 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:09:01.204Z",
+      "validThrough": "2027-03-03T13:12:02.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-2be872d9543d",
-      "slug": "data-plattform-engineer-80-100-abraxas-zurich-flughafen",
+      "slug": "data-plattform-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
       "slugByLocale": {
+        "it": "data-plattform-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "en": "data-platform-engineer-80-100-abraxas-informatik-ag-zurich-flughafen",
         "de": "data-plattform-engineer-80-100-abraxas-zurich-flughafen",
-        "it": "data-plattform-engineer-80-100-abraxas-zurich-flughafen",
-        "en": "data-plattform-engineer-80-100-abraxas-zurich-flughafen",
-        "fr": "data-plattform-engineer-80-100-abraxas-zurich-flughafen"
+        "fr": "data-plattform-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
       "companyDomain": "abraxas.ch",
       "title": "Data Plattform Engineer 80–100 %",
       "titleByLocale": {
-        "de": "Data Plattform Engineer 80–100 %",
         "it": "Data Plattform Ingegnere 80–100 %",
         "en": "Data Platform Engineer 80-100%",
+        "de": "Data Plattform Engineer 80–100 %",
         "fr": "Data Plattform Ingénieur 80–100 %"
       },
       "description": "Du bewegst dich gerne zwischen Plattformbetrieb, Data Engineering und modernen Open-Source-Technologien? Du möchtest nicht nur Datenpipelines entwickeln, sondern auch Verantwortung für deren zuverlässigen Betrieb übernehmen? Dann bist du bei uns richtig. Im Data Team von Abraxas entwickelst und betreibst du unsere Datenplattformen und Datenprodukte für die Digitalisierung der Schweizer Verwaltung. Dabei arbeitest du entlang des gesamten Datenlebenszyklus: von der Datenintegration über Transformation und Qualitätssicherung bis zur Bereitstellung für Analysen, Reports und AI-Anwendungen.\nDeine Rolle\n• Du entwickelst unsere Datenplattform kontinuierlich weiter und machst sie AI-ready\n• Dabei entwickelst, orchestrierst und betreibst du skalierbare Data Pipelines\n• Die Verantwortung für Datenqualität, Monitoring und Troubleshooting im laufenden Betrieb liegt bei dir\n• Deployments und Betriebsprozesse automatisierst du mittels CI/CD\n• Du sorgst für einen stabilen und performanten Betrieb unserer Plattform\n• Technologische Entwicklungen behältst du im Blick und teilst dein Wissen mit dem Team\nDein Profil\n• IT-Lehrabschluss, Studium im IT-Bereich oder vergleichbare Erfahrung\n• Erfahrung als DevOps oder Data Engineer Kenntnisse in CI/CD, Monitoring und Logging sowie Know-how in Kubernetes\n• Erfahrung im Umgang mit SQL und Python\n• Vertraut mit ETL-/ELT-Prozessen sowie Orchestrierungs- und Transformationstools (z. B. Airflow, dbt, Airbyte)\n• Du fühlst dich in einem technologisch vielseitigen Umfeld mit Gestaltungsspielraum wohl\n• Eine pragmatische Can-do-Mentalität verbindest du mit einem hohen Qualitätsanspruch\n• Für deine Lösungen übernimmst du über den gesamten Lebenszyklus hinweg Verantwortung\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
       "descriptionByLocale": {
-        "de": "Du bewegst dich gerne zwischen Plattformbetrieb, Data Engineering und modernen Open-Source-Technologien? Du möchtest nicht nur Datenpipelines entwickeln, sondern auch Verantwortung für deren zuverlässigen Betrieb übernehmen? Dann bist du bei uns richtig. Im Data Team von Abraxas entwickelst und betreibst du unsere Datenplattformen und Datenprodukte für die Digitalisierung der Schweizer Verwaltung. Dabei arbeitest du entlang des gesamten Datenlebenszyklus: von der Datenintegration über Transformation und Qualitätssicherung bis zur Bereitstellung für Analysen, Reports und AI-Anwendungen.\nDeine Rolle\n• Du entwickelst unsere Datenplattform kontinuierlich weiter und machst sie AI-ready\n• Dabei entwickelst, orchestrierst und betreibst du skalierbare Data Pipelines\n• Die Verantwortung für Datenqualität, Monitoring und Troubleshooting im laufenden Betrieb liegt bei dir\n• Deployments und Betriebsprozesse automatisierst du mittels CI/CD\n• Du sorgst für einen stabilen und performanten Betrieb unserer Plattform\n• Technologische Entwicklungen behältst du im Blick und teilst dein Wissen mit dem Team\nDein Profil\n• IT-Lehrabschluss, Studium im IT-Bereich oder vergleichbare Erfahrung\n• Erfahrung als DevOps oder Data Engineer Kenntnisse in CI/CD, Monitoring und Logging sowie Know-how in Kubernetes\n• Erfahrung im Umgang mit SQL und Python\n• Vertraut mit ETL-/ELT-Prozessen sowie Orchestrierungs- und Transformationstools (z. B. Airflow, dbt, Airbyte)\n• Du fühlst dich in einem technologisch vielseitigen Umfeld mit Gestaltungsspielraum wohl\n• Eine pragmatische Can-do-Mentalität verbindest du mit einem hohen Qualitätsanspruch\n• Für deine Lösungen übernimmst du über den gesamten Lebenszyklus hinweg Verantwortung\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "it": "Ti piace muoversi tra il funzionamento della piattaforma, l'ingegneria dei dati e le moderne tecnologie open source? Non si desidera solo sviluppare datadotti, ma anche assumersi la responsabilità per il loro funzionamento affidabile? Allora hai ragione con noi. Nel team di dati di Abraxas, si sviluppa e gestisce le nostre piattaforme di dati e prodotti di dati per la digitalizzazione dell'amministrazione svizzera. Lavori lungo l'intero ciclo di vita dei dati: dall'integrazione dei dati alla trasformazione e all'assicurazione della qualità alla consegna per applicazioni di analisi, report e AI.\nIl tuo ruolo\n• Svilupperai continuamente la nostra piattaforma di dati e lo renderai pronto all'IA\n• Sviluppare, orchestrare e gestire datadotti scalabili\n• La responsabilità per la qualità dei dati, il monitoraggio e la risoluzione dei problemi nel funzionamento in corso è con voi\n• I deployments e i processi operativi possono essere automatizzati utilizzando CI/CD\n• Garantisci un funzionamento stabile e performante della nostra piattaforma\n• Tieni d'occhio gli sviluppi tecnologici e condividi le tue conoscenze con il team\nIl tuo profilo\n• Corso di insegnamento IT, studio nel settore IT o esperienza comparabile\n• Esperienza come DevOps o Data Engineer Knowledge in CI/CD, monitoraggio e registrazione e know-how in Kubernetes\n• Esperienza con SQL e Python\n• Familiare con processi ETL/ELT e strumenti di orchestrazione e trasformazione (ad esempio Airflow, dbt, Airbyte)\n• Ti senti a tuo agio in un ambiente tecnologicamente versatile con ambito creativo\n• Unisci una mentalità pragmatica can-do con uno standard di alta qualità\n• Ti assumerai la responsabilità delle tue soluzioni durante tutto il ciclo di vita\n• Conoscenza sicura del tedesco nelle parole e nella scrittura di almeno livello C1\nI vantaggi\n• Fino al 60% home office possibile con un 100% - Pensum\n• Acquisto di vacanza (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Finanziamenti generosi di ulteriore formazione nel tempo o finanziaria\n• Abbonamento gratuito per tutti i dipendenti\nManteniamo una cultura aperta – quindi sentitevi liberi di inviarci la vostra applicazione direttamente nel modulo.",
         "en": "Do you like to move between platform operation, data engineering and modern open source technologies? Do you not only want to develop data pipelines, but also take responsibility for their reliable operation? Then you are right with us. In the data team at Abraxas, you develop and operate our data platforms and data products for the digitalization of Swiss administration. You work along the entire data lifecycle: from data integration to transformation and quality assurance to delivery for analytics, reports and AI applications.\nYour role\n• You will continuously develop our data platform and make it AI-ready\n• Develop, orchestrate and operate scalable data pipelines\n• The responsibility for data quality, monitoring and troubleshooting in ongoing operation lies with you\n• Deployments and operational processes can be automated using CI/CD\n• You ensure a stable and performant operation of our platform\n• You keep an eye on technological developments and share your knowledge with the team\nYour profile\n• IT teaching degree, study in the IT sector or comparable experience\n• Experience as DevOps or Data Engineer Knowledge in CI/CD, monitoring and logging as well as know-how in Kubernetes\n• Experience dealing with SQL and Python\n• Familiar with ETL/ELT processes and orchestration and transformation tools (e.g. Airflow, dbt, Airbyte)\n• You feel comfortable in a technologically versatile environment with creative scope\n• You combine a pragmatic can-do mentality with a high quality standard\n• You take responsibility for your solutions throughout the entire life cycle\n• Confident knowledge of German in words and writing at at least C1 level\nYour benefits\n• Up to 60% home office possible with a 100% - Pensum\n• Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours on a full-time workload\n• Mind. 25 days of holidays per year\n• Generous funding of further training in time or financially\n• Free SBB half-ax subscription for all employees\nWe maintain an open you culture – so feel free to send us your application directly in the you form.",
+        "de": "Du bewegst dich gerne zwischen Plattformbetrieb, Data Engineering und modernen Open-Source-Technologien? Du möchtest nicht nur Datenpipelines entwickeln, sondern auch Verantwortung für deren zuverlässigen Betrieb übernehmen? Dann bist du bei uns richtig. Im Data Team von Abraxas entwickelst und betreibst du unsere Datenplattformen und Datenprodukte für die Digitalisierung der Schweizer Verwaltung. Dabei arbeitest du entlang des gesamten Datenlebenszyklus: von der Datenintegration über Transformation und Qualitätssicherung bis zur Bereitstellung für Analysen, Reports und AI-Anwendungen.\nDeine Rolle\n• Du entwickelst unsere Datenplattform kontinuierlich weiter und machst sie AI-ready\n• Dabei entwickelst, orchestrierst und betreibst du skalierbare Data Pipelines\n• Die Verantwortung für Datenqualität, Monitoring und Troubleshooting im laufenden Betrieb liegt bei dir\n• Deployments und Betriebsprozesse automatisierst du mittels CI/CD\n• Du sorgst für einen stabilen und performanten Betrieb unserer Plattform\n• Technologische Entwicklungen behältst du im Blick und teilst dein Wissen mit dem Team\nDein Profil\n• IT-Lehrabschluss, Studium im IT-Bereich oder vergleichbare Erfahrung\n• Erfahrung als DevOps oder Data Engineer Kenntnisse in CI/CD, Monitoring und Logging sowie Know-how in Kubernetes\n• Erfahrung im Umgang mit SQL und Python\n• Vertraut mit ETL-/ELT-Prozessen sowie Orchestrierungs- und Transformationstools (z. B. Airflow, dbt, Airbyte)\n• Du fühlst dich in einem technologisch vielseitigen Umfeld mit Gestaltungsspielraum wohl\n• Eine pragmatische Can-do-Mentalität verbindest du mit einem hohen Qualitätsanspruch\n• Für deine Lösungen übernimmst du über den gesamten Lebenszyklus hinweg Verantwortung\n• Stilsichere Deutschkenntnisse in Wort und Schrift auf mindestens C1-Niveau\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % - Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Grosszügige Förderung von Weiterbildungen zeitlich oder finanziell\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nWir pflegen eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken.",
         "fr": "Vous aimez passer entre le fonctionnement de la plate-forme, l'ingénierie des données et les technologies open source modernes ? Voulez-vous non seulement développer des pipelines de données, mais aussi prendre la responsabilité de leur exploitation fiable? Alors vous avez raison avec nous. Dans l'équipe de données d'ABRAXAS, vous développez et exploitez nos plateformes de données et produits de données pour la numérisation de l'administration suisse. Vous travaillez tout au long du cycle de vie des données : de l'intégration des données à la transformation et l'assurance de la qualité à la livraison pour l'analyse, les rapports et les applications d'IA.\nVotre rôle\n• Vous développerez continuellement notre plate-forme de données et la rendre prêt à l'IA\n• Développer, orchestrer et exploiter des pipelines de données évolutives\n• La responsabilité de la qualité des données, du suivi et du dépannage des opérations continues incombe à vous.\n• Les déploiements et les processus opérationnels peuvent être automatisés en utilisant CI/CD\n• Vous assurez un fonctionnement stable et performant de notre plateforme\n• Vous surveillez les développements technologiques et partagez vos connaissances avec l'équipe\nVotre profil\n• Diplôme d'enseignement des TI, études dans le secteur des TI ou expérience comparable\n• Expérience en tant que DevOps ou Data Engineer Connaissances en CI/CD, surveillance et enregistrement ainsi que savoir-faire dans Kubernetes\n• Expérience avec SQL et Python\n• Familiariser avec les processus ETL/ELT et les outils d'orchestration et de transformation (p. ex. flux d'air, dbt, Airbyte)\n• Vous vous sentez à l'aise dans un environnement technologiquement polyvalent avec une portée créative\n• Vous combinez une mentalité de can-do pragmatique avec un niveau de qualité élevé\n• Vous assumez la responsabilité de vos solutions tout au long du cycle de vie\n• Connaissance de l'allemand par les mots et l'écriture au moins au niveau C1\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec un 100% - Pensum\n• Achat de vacances (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Financement généreux de la formation continue à temps ou financièrement\n• Abonnement CFF demi-ax gratuit pour tous les salariés\nNous maintenons une culture ouverte – alors n'hésitez pas à nous envoyer votre candidature directement dans votre formulaire."
       },
       "location": "Zürich-Flughafen",
@@ -1303,7 +1396,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/data-plattform-engineer-80-100-9445",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:00.857Z",
+      "crawledAt": "2026-12-23T13:12:02.344Z",
+      "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1322,13 +1416,26 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://apply.refline.ch/215876/2586/index.html?lang=de&cid=1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "externalId": "215876-2586",
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "firstSeenAt": "2026-12-22T21:09:00.857Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-plattform-engineer-80-100-abraxas-zurich-flughafen"
+        ],
+        "en": [
+          "data-plattform-engineer-80-100-abraxas-zurich-flughafen"
+        ],
+        "fr": [
+          "data-plattform-engineer-80-100-abraxas-zurich-flughafen"
+        ]
+      },
+      "previousSlugs": [
+        "data-plattform-engineer-80-100-abraxas-zurich-flughafen"
+      ],
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -1343,18 +1450,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:09:00.857Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:09:00.857Z"
+      "validThrough": "2027-03-23T13:12:02.344Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-5cb1f9f85ce7",
       "slug": "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd",
       "slugByLocale": {
+        "it": "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd",
+        "en": "business-analyst-80-100-abraxas-informatik-ag-zurich-flughafen",
         "de": "business-analyst-in-80-100-abraxas-zurich-flughafen",
-        "it": "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "fr": "analyste-d-affaires-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "en": "business-analyst-80-100-abraxas-informatik-ag-zurich-flughafen"
+        "fr": "analyste-d-affaires-80-100-abraxas-informatik-ag-zurich-flughafen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
@@ -1378,7 +1484,8 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analystin-80-100-1448",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:00.508Z",
+      "crawledAt": "2026-12-23T13:12:01.967Z",
+      "needsRetranslation": false,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1402,18 +1509,20 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
+      "previousSlugs": [
+        "business-analyst-in-80-100-abraxas-zurich-flughafen",
+        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
+        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-in-80-100-abraxas-zurich-flughafen",
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843"
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen"
         ],
         "en": [
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "business-analyst-in-80-100-abraxas-zurich-flughafen",
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd"
-        ],
-        "fr": [
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
           "business-analyst-in-80-100-abraxas-zurich-flughafen",
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
@@ -1423,14 +1532,15 @@
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd"
+        ],
+        "fr": [
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
+          "business-analyst-in-80-100-abraxas-zurich-flughafen",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd"
         ]
       },
-      "previousSlugs": [
-        "business-analyst-in-80-100-abraxas-zurich-flughafen",
-        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
-        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-1aaef6b1dd"
-      ],
+      "firstSeenAt": "2026-08-19T21:33:54.498Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -1445,9 +1555,84 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:09:00.508Z",
+      "validThrough": "2027-01-22T13:12:01.967Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "abraxas-8a3cb8b8e495",
+      "slug": "business-analyst-80-100-abraxas-st-gallen",
+      "slugByLocale": {
+        "de": "business-analyst-80-100-abraxas-st-gallen",
+        "it": "business-analyst-80-100-abraxas-st-gallen",
+        "en": "business-analyst-80-100-abraxas-st-gallen",
+        "fr": "business-analyst-80-100-abraxas-st-gallen"
+      },
+      "company": "Abraxas Informatik AG",
+      "companyKey": "abraxas",
+      "companyDomain": "abraxas.ch",
+      "title": "Business Analyst 80–100 %",
+      "titleByLocale": {
+        "de": "Business Analyst 80–100 %",
+        "it": "Business Analista 80–100 %",
+        "en": "Business Analyst 80–100 %",
+        "fr": "Business Analyste 80–100 %"
+      },
+      "description": "Du hast eine Leidenschaft für die Digitalisierung und Mitgestaltung ist für dich mehr als nur ein Begriff? Bist du ein:e Macher:in und Visionär:in, der:die sich aktiv einbringt und das Requirements Engineering vorantreiben möchte? Dann bist du bei uns genau richtig!\nDeine Rolle\n• Du analysierst und konzipierst komplexe Lösungen auf fachlicher Ebene\n• In Zusammenarbeit mit den Kunden wirst du Anforderungen aufnehmen und analysieren\n• In Form von Business Use Cases und User Stories wirst du die Anforderungen beschreiben, deinem Scrum Team erklären und es bei der Umsetzung begleiten\n• Du unterstützt das Team bei Aufwandschätzungen · Den Product Owners unterstützt du bei der Priorisierung des Backlogs\n• Du dokumentierst fachliche Anforderungen für unsere Kunden sowie für unsere Kollegen\n• Um die erfolgreiche Implementierung der Features zu überprüfen, erstellst du Testszenarien und testest die umgesetzten Features deines Scrum-Teams\nDein Profil\n• Abgeschlossenes Studium in (Wirtschafts-)Informatik oder Betriebswirtschaft mit IT-Komponente (Uni/FH/HF)\n• Mindestens 2 Jahre Erfahrung als Business Analyst, Product Owner oder Requirements Engineer\n• Selbständigkeit, kommunikative Persönlichkeit, Strukturiertheit und Qualität\n• Interesse und Kenntnisse von neuen Technologien und Methoden\n• Erfahrung in agilen Vorgehensweisen und Scrum\n• Sehr gute Sprachkenntnisse in Deutsch (C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden",
+      "descriptionByLocale": {
+        "de": "Du hast eine Leidenschaft für die Digitalisierung und Mitgestaltung ist für dich mehr als nur ein Begriff? Bist du ein:e Macher:in und Visionär:in, der:die sich aktiv einbringt und das Requirements Engineering vorantreiben möchte? Dann bist du bei uns genau richtig!\nDeine Rolle\n• Du analysierst und konzipierst komplexe Lösungen auf fachlicher Ebene\n• In Zusammenarbeit mit den Kunden wirst du Anforderungen aufnehmen und analysieren\n• In Form von Business Use Cases und User Stories wirst du die Anforderungen beschreiben, deinem Scrum Team erklären und es bei der Umsetzung begleiten\n• Du unterstützt das Team bei Aufwandschätzungen · Den Product Owners unterstützt du bei der Priorisierung des Backlogs\n• Du dokumentierst fachliche Anforderungen für unsere Kunden sowie für unsere Kollegen\n• Um die erfolgreiche Implementierung der Features zu überprüfen, erstellst du Testszenarien und testest die umgesetzten Features deines Scrum-Teams\nDein Profil\n• Abgeschlossenes Studium in (Wirtschafts-)Informatik oder Betriebswirtschaft mit IT-Komponente (Uni/FH/HF)\n• Mindestens 2 Jahre Erfahrung als Business Analyst, Product Owner oder Requirements Engineer\n• Selbständigkeit, kommunikative Persönlichkeit, Strukturiertheit und Qualität\n• Interesse und Kenntnisse von neuen Technologien und Methoden\n• Erfahrung in agilen Vorgehensweisen und Scrum\n• Sehr gute Sprachkenntnisse in Deutsch (C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden",
+        "it": "Hai una passione per la digitalizzazione e la co-creazione è più di un semplice termine per te? Sei un:e makers:in e visionario:in chi vuole contribuire attivamente e promuovere i requisiti di ingegneria? Allora hai ragione con noi!\nIl tuo ruolo\n• Analizzerai e progetta soluzioni complesse a livello professionale\n• In collaborazione con i clienti, registrare e analizzare i requisiti\n• In forma di casi di uso commerciale e storie degli utenti, descriverai i requisiti, li spiegherai al tuo Scrum Team e li accompagnerai durante l'implementazione.\n• Supporti il team con preventivi di sforzo · Supporti il proprietario del prodotto per priorizzare il backlog\n• Documenti requisiti professionali per i nostri clienti e per i nostri colleghi\n• Per verificare la riuscita implementazione delle funzionalità, crei scenari di prova e testa le caratteristiche implementate del tuo team Scrum.\nIl tuo profilo\n• Studi completi in informatica (economica) o amministrazione aziendale con componente IT (Uni/FH/HF)\n• Almeno 2 anni di esperienza come analista, proprietario del prodotto o ingegnere dei requisiti\n• Indipendenza, personalità comunicativa, struttura e qualità\n• Interesse e conoscenza di nuove tecnologie e metodi\n• Esperienza negli approcci agili e Scrum\n• Competenze linguistiche molto buone in tedesco (C1) e inglese\nI vantaggi\n• Fino al 60% home office possibile con un carico di lavoro al 100%\n• Acquisto di vacanza (2 settimane all'anno)\n• 41h settimana con ore di lavoro flessibili su un carico di lavoro a tempo pieno\n• Mente. 25 giorni di vacanze all'anno\n• Supporto per una formazione finanziaria o temporale al 100%\n• Abbonamento gratuito per tutti i dipendenti",
+        "en": "You have a passion for digitalization and co-creation is more than just a term for you? Are you a:e makers:in and visionary:in who wants to actively contribute and promote requirements engineering? Then you are exactly right with us!\nYour role\n• You will analyze and design complex solutions on a professional level\n• In collaboration with customers, you will record and analyze requirements\n• In the form of business use cases and user stories, you will describe the requirements, explain them to your Scrum Team and accompany them during implementation.\n• You support the team with effort estimates · You support the product owner in prioritizing the backlog\n• You document professional requirements for our customers and for our colleagues\n• To check the successful implementation of the features, you create test scenarios and test the implemented features of your Scrum team.\nYour profile\n• Completed studies in (economic) informatics or business administration with IT component (Uni/FH/HF)\n• At least 2 years of experience as a business analyst, product owner or requirements engineer\n• Independence, communicative personality, structure and quality\n• Interest and knowledge of new technologies and methods\n• Experience in agile approaches and Scrum\n• Very good language skills in German (C1) and English\nYour benefits\n• Up to 60% home office possible with a 100% workload\n• Holiday purchase (2 weeks per year)\n• 41h week with flexible working hours on a full-time workload\n• Mind. 25 days of holidays per year\n• Support for 100% financial or temporal training\n• Free SBB half-ax subscription for all employees",
+        "fr": "Vous avez une passion pour la numérisation et la co-création est plus qu'un simple terme pour vous ? Êtes-vous un:e makers:in et visionnaire:in qui veut contribuer activement et promouvoir l'ingénierie des exigences? Alors tu as exactement raison avec nous !\nVotre rôle\n• Vous allez analyser et concevoir des solutions complexes au niveau professionnel\n• En collaboration avec les clients, vous enregistrerez et analyserez les exigences\n• Sous la forme de cas d'utilisation commerciale et d'histoires d'utilisateurs, vous décrirez les exigences, les expliquerez à votre équipe Scrum et les accompagnerez pendant la mise en œuvre.\n• Vous soutenez l'équipe avec des estimations d'effort · Vous soutenez le propriétaire du produit dans la hiérarchisation de l'arriéré\n• Vous documentez les exigences professionnelles de nos clients et de nos collègues\n• Pour vérifier la mise en œuvre réussie des fonctionnalités, vous créez des scénarios de test et testez les fonctionnalités implémentées de votre équipe Scrum.\nVotre profil\n• Études terminées en informatique (économique) ou en administration des affaires avec composante TI (Uni/FH/HF)\n• Au moins 2 ans d'expérience en tant qu'analyste d'entreprise, propriétaire de produit ou ingénieur des exigences\n• Indépendance, personnalité communicative, structure et qualité\n• Intérêt et connaissance des nouvelles technologies et méthodes\n• Expérience dans les approches agiles et Scrum\n• Très bonnes compétences linguistiques en allemand (C1) et anglais\nVos avantages\n• Jusqu'à 60% bureau à domicile possible avec une charge de travail de 100%\n• Achat de vacances (2 semaines par an)\n• 41h semaine avec horaires de travail flexibles sur une charge de travail à temps plein\n• Esprit. 25 jours de vacances par an\n• Soutien à la formation à 100% financière ou temporelle\n• Abonnement CFF demi-ax gratuit pour tous les salariés"
+      },
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analyst-80-100-6904",
+      "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T13:12:01.613Z",
+      "needsRetranslation": true,
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "streetAddress": "St. Leonhard-Strasse 80",
+      "category": "IT / Project management",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / Informatica per la pubblica amministrazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://apply.refline.ch/215876/2542/index.html?lang=de&cid=1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "externalId": "215876-2542",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "salaryMin": 60000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 60000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T13:12:01.613Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-19T21:33:54.498Z"
+      "firstSeenAt": "2026-12-23T13:12:01.613Z"
     },
     {
       "id": "abraxas-0d6a84804148",
@@ -1480,7 +1665,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/business-analyst-80-100-9161",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:09:00.157Z",
+      "crawledAt": "2026-12-23T13:12:01.242Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
@@ -1505,7 +1690,9 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
-      "firstSeenAt": "2026-12-22T10:53:47.499Z",
+      "previousSlugs": [
+        "business-analyst-80-100-abraxas-zurich-flughafen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-80-100-abraxas-zurich-flughafen"
@@ -1514,9 +1701,7 @@
           "business-analyst-80-100-abraxas-zurich-flughafen"
         ]
       },
-      "previousSlugs": [
-        "business-analyst-80-100-abraxas-zurich-flughafen"
-      ],
+      "firstSeenAt": "2026-12-22T10:53:47.499Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -1531,9 +1716,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:09:00.157Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-22T13:12:01.242Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "abraxas-a08239e8901f",
@@ -1566,7 +1750,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/berater-abacus-hrlohnzeiterfassung-80-100-5137",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:08:59.801Z",
+      "crawledAt": "2026-12-23T13:12:00.877Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1620,7 +1804,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:08:59.801Z",
+      "validThrough": "2027-02-22T13:12:00.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,7 +1838,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikationsmanagerin-80-100-mit-steuererfahrung-7341",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:08:59.453Z",
+      "crawledAt": "2026-12-23T13:12:00.518Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1712,7 +1896,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T21:08:59.453Z",
+      "validThrough": "2027-02-26T13:12:00.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1746,7 +1930,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/applikations-managerin-mit-buchhaltungserfahrung-80-100-4176",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:08:59.106Z",
+      "crawledAt": "2026-12-23T13:12:00.171Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1800,7 +1984,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:08:59.106Z",
+      "validThrough": "2027-03-22T13:12:00.171Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1834,7 +2018,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/account-managerin-gemeinden-80-100-4025",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:08:58.760Z",
+      "crawledAt": "2026-12-23T13:11:59.806Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1881,7 +2065,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:08:58.760Z",
+      "validThrough": "2027-01-27T13:11:59.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1915,7 +2099,7 @@
       "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-bereichscontrollerin-80-100-9325",
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:08:58.408Z",
+      "crawledAt": "2026-12-23T13:11:59.432Z",
       "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1969,7 +2153,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:08:58.408Z",
+      "validThrough": "2027-03-19T13:11:59.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2030,22 +2214,27 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "business-analyst-in-80-100-abraxas-zurich-flughafen",
-        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen"
+        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
+        "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843"
       ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-in-80-100-abraxas-zurich-flughafen",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843",
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen"
         ],
         "fr": [
           "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "business-analyst-in-80-100-abraxas-zurich-flughafen"
+          "business-analyst-in-80-100-abraxas-zurich-flughafen",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843"
         ],
         "en": [
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen"
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843"
         ],
         "de": [
-          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen"
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen",
+          "analista-aziendale-80-100-abraxas-informatik-ag-zurich-flughafen-2469366843"
         ]
       },
       "firstSeenAt": "2026-08-19T21:33:54.498Z",
@@ -2067,142 +2256,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-22T21:09:06.019Z"
-    },
-    {
-      "id": "abraxas-0386d8239ab0",
-      "slug": "ingegnere-del-software-senior-80-100-abraxas-informatik-ag-zurich-flughafen",
-      "slugByLocale": {
-        "it": "ingegnere-del-software-senior-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "en": "senior-software-engineer-80-100-abraxas-zurich-flughafen",
-        "de": "senior-software-engineer-80-100-abraxas-zurich-flughafen",
-        "fr": "ingenieur-logiciel-senior-80-100-abraxas-informatik-ag-zurich-flughafen"
-      },
-      "company": "Abraxas Informatik AG",
-      "companyKey": "abraxas",
-      "companyDomain": "abraxas.ch",
-      "title": "Senior Software-Engineer 80–100 %",
-      "titleByLocale": {
-        "it": "Ingegnere software senior 80–100 %",
-        "en": "Senior Software Engineer 80–100%",
-        "de": "Senior Software-Engineer 80–100 %",
-        "fr": "Ingénieur logiciel senior 80–100 %"
-      },
-      "description": "Du willst Software entwickeln, die wirklich etwas bewegt?\nBei uns gestaltest du die nächste Generation der Steuerlösungen mit – technologisch anspruchsvoll, fachlich relevant und mit spürbarem Impact für die öffentliche Verwaltung. Du arbeitest mit modernen Technologien, trägst Verantwortung für Architektur und Qualität und bringst deine Ideen direkt ins Produkt ein. Werde Teil eines Teams, das Innovation lebt und gemeinsam etwas Nachhaltiges schafft.\nDeine Rolle\n• Du entwickelst unsere neue Steuerlösung auf Basis einer modernen Microservices-Architektur und gestaltest den Technologie-Stack aktiv mit.\n• Du designst, implementierst und testest neue Features in einem agilen Team und sorgst gemeinsam für eine hohe Softwarequalität.\n• Du analysierst komplexe technische Fragestellungen und bringst Verbesserungsvorschläge ein.\n• Du arbeitest eng mit Product Ownern, Designern und anderen Entwicklern, sowie Nearshoring-Partnern zusammen und trägst zu einem effizienten Wissensaustausch bei um die Software kontinuierlich zu verbessern.\n• Du treibst die kontinuierliche Weiterentwicklung unserer Entwicklungsprozesse, Tools und Best Practices voran.\nDein Profil\n• Du bringst ein Informatikstudium oder eine gleichwertige Berufserfahrung mit und verfügst über mindestens fünf Jahre Erfahrung als Java-Software-Engineer\n• Deine Erfahrung in den folgenden Technologien zeichnet dich aus: Java, Spring Boot, Micro-Services, Maven und SQL (Oracle, Hibernate, Liquibase)\n• Dir sind Cloud-Technologien, serviceorientierte Architekturen, Containerisierung und moderne Plattformen und Tools wie GitLab, Docker und Kubernetes vertraut\n• Du zeichnest dich durch Kommunikationsstärke, Teamfähigkeit und eine hohe Lern- und Weiterentwicklungsbereitschaft aus\n• Du kommunizierst sicher auf Deutsch (mind. C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen mitzugestalten? Wir freuen uns auf deine Bewerbung! Bei und pflegen wir eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nVuoi sviluppare software che faccia davvero la differenza?\n\nCon noi contribuirai a creare la prossima generazione di soluzioni fiscali: tecnologicamente avanzate, rilevanti sul piano specialistico e con un impatto concreto sulla pubblica amministrazione. Lavorerai con tecnologie moderne, ti assumerai responsabilità per l'architettura e la qualità e porterai le tue idee direttamente nel prodotto. Entra a far parte di un team che vive l'innovazione e crea insieme qualcosa di duraturo.\n\nIl tuo ruolo\n\n- Svilupperai la nostra nuova soluzione fiscale basata su una moderna architettura a microservizi e contribuirai attivamente a definire lo stack tecnologico.\n- Progetterai, implementerai e testerai nuove funzionalità in un team agile e contribuirai insieme agli altri a garantire un'elevata qualità del software.\n- Analizzerai questioni tecniche complesse e proporrai miglioramenti.\n- Collaborerai a stretto contatto con Product Owner, designer e altri sviluppatori, nonché con partner di nearshoring, e contribuirai a uno scambio efficiente di conoscenze per migliorare costantemente il software.\n- Promuoverai il continuo sviluppo dei nostri processi di sviluppo, strumenti e best practice.\n\nIl tuo profilo\n\n- Hai una laurea in informatica o un'esperienza professionale equivalente e almeno cinque anni di esperienza come Java Software Engineer\n- Ti contraddistingue la tua esperienza nelle seguenti tecnologie: Java, Spring Boot, Micro-Services, Maven e SQL (Oracle, Hibernate, Liquibase)\n- Hai familiarità con le tecnologie cloud, le architetture orientate ai servizi, la containerizzazione e piattaforme e strumenti moderni come GitLab, Docker e Kubernetes\n- Ti contraddistinguono spiccate capacità comunicative, attitudine al lavoro di squadra e una forte motivazione ad apprendere e crescere professionalmente\n- Comunichi con sicurezza in tedesco (almeno C1) e in inglese\n\nI tuoi benefit\n\n- È possibile lavorare da casa fino al 60% con un grado d'occupazione del 100%\n- Acquisto di ferie (2 settimane all'anno)\n- Settimana lavorativa di 41 ore, con orari flessibili per un impiego a tempo pieno\n- Almeno 25 giorni di ferie all'anno\n- Formazione continua finanziata al 100% o sostenuta con tempo dedicato\n- Abbonamento metà-prezzo SBB gratuito per tutti i collaboratori\n\nContatti\n\nPronto a contribuire a creare l'applicazione fiscale di domani? Non vediamo l'ora di ricevere la tua candidatura! Da noi promuoviamo una cultura informale, in cui ci si dà del tu: sentiti quindi libero di inviarci la tua candidatura dandoci del tu.",
-        "en": "Description\n\nDo you want to develop software that truly makes a difference?\n\nWith us, you’ll help shape the next generation of tax solutions—technologically challenging, professionally relevant, and with a tangible impact on public administration. You’ll work with modern technologies, take responsibility for architecture and quality, and bring your ideas directly into the product. Join a team that lives innovation and creates something sustainable together.\n\nYour role\n\n- You’ll develop our new tax solution based on a modern microservices architecture and actively help shape the technology stack.\n- You’ll design, implement, and test new features in an agile team and work together to ensure high software quality.\n- You’ll analyze complex technical questions and contribute suggestions for improvement.\n- You’ll work closely with product owners, designers, and other developers, as well as nearshoring partners, and contribute to efficient knowledge sharing in order to continuously improve the software.\n- You’ll drive the continuous development of our development processes, tools, and best practices.\n\nYour profile\n\n- You have a degree in computer science or equivalent professional experience and at least five years of experience as a Java software engineer\n- Your experience with the following technologies sets you apart: Java, Spring Boot, microservices, Maven, and SQL (Oracle, Hibernate, Liquibase)\n- You’re familiar with cloud technologies, service-oriented architectures, containerization, and modern platforms and tools such as GitLab, Docker, and Kubernetes\n- You stand out for your strong communication skills, teamwork, and willingness to learn and develop further\n- You communicate confidently in German (at least C1) and English\n\nYour benefits\n\n- Up to 60% working from home is possible with a 100% workload\n- Purchase of vacation days (2 weeks per year)\n- 41-hour week with flexible working hours at a full-time workload\n- At least 25 days of vacation per year\n- 100% financial or time support for continuing education\n- Free SBB Half-Fare Travelcard for all employees\n\nContact\n\nReady to help shape tomorrow's tax application? We look forward to your application! At and we foster an open informal you-culture – so feel free to send us your application directly using the informal form of address",
-        "de": "Du willst Software entwickeln, die wirklich etwas bewegt?\nBei uns gestaltest du die nächste Generation der Steuerlösungen mit – technologisch anspruchsvoll, fachlich relevant und mit spürbarem Impact für die öffentliche Verwaltung. Du arbeitest mit modernen Technologien, trägst Verantwortung für Architektur und Qualität und bringst deine Ideen direkt ins Produkt ein. Werde Teil eines Teams, das Innovation lebt und gemeinsam etwas Nachhaltiges schafft.\nDeine Rolle\n• Du entwickelst unsere neue Steuerlösung auf Basis einer modernen Microservices-Architektur und gestaltest den Technologie-Stack aktiv mit.\n• Du designst, implementierst und testest neue Features in einem agilen Team und sorgst gemeinsam für eine hohe Softwarequalität.\n• Du analysierst komplexe technische Fragestellungen und bringst Verbesserungsvorschläge ein.\n• Du arbeitest eng mit Product Ownern, Designern und anderen Entwicklern, sowie Nearshoring-Partnern zusammen und trägst zu einem effizienten Wissensaustausch bei um die Software kontinuierlich zu verbessern.\n• Du treibst die kontinuierliche Weiterentwicklung unserer Entwicklungsprozesse, Tools und Best Practices voran.\nDein Profil\n• Du bringst ein Informatikstudium oder eine gleichwertige Berufserfahrung mit und verfügst über mindestens fünf Jahre Erfahrung als Java-Software-Engineer\n• Deine Erfahrung in den folgenden Technologien zeichnet dich aus: Java, Spring Boot, Micro-Services, Maven und SQL (Oracle, Hibernate, Liquibase)\n• Dir sind Cloud-Technologien, serviceorientierte Architekturen, Containerisierung und moderne Plattformen und Tools wie GitLab, Docker und Kubernetes vertraut\n• Du zeichnest dich durch Kommunikationsstärke, Teamfähigkeit und eine hohe Lern- und Weiterentwicklungsbereitschaft aus\n• Du kommunizierst sicher auf Deutsch (mind. C1) und Englisch\nDeine Benefits\n• Bis zu 60 % Home-Office bei einem 100 % Pensum möglich\n• Ferienkauf (2 Wochen pro Jahr)\n• 41h Woche mit flexiblen Arbeitszeiten bei einem Vollzeitpensum\n• Mind. 25 Tage Ferien pro Jahr\n• Förderung von Weiterbildungen zu 100 % finanziell oder zeitlich\n• Kostenloses SBB-Halbtax-Abo für alle Mitarbeitenden\nBereit, die Steuerapplikation von morgen mitzugestalten? Wir freuen uns auf deine Bewerbung! Bei und pflegen wir eine offene Du-Kultur – fühl dich also frei, uns deine Bewerbung gerne direkt in der Du-Form zu schicken",
-        "fr": "Description\n\nVous souhaitez développer des logiciels qui ont un véritable impact ?\n\nChez nous, vous contribuez à façonner la nouvelle génération de solutions fiscales : technologiquement exigeantes, pertinentes sur le plan métier et ayant un impact tangible sur l’administration publique. Vous travaillez avec des technologies modernes, assumez des responsabilités en matière d’architecture et de qualité, et intégrez directement vos idées au produit. Rejoignez une équipe qui vit l’innovation et crée ensemble quelque chose de durable.\n\nVotre rôle\n\n- Vous développez notre nouvelle solution fiscale sur la base d’une architecture moderne de microservices et contribuez activement à définir la pile technologique.\n- Vous concevez, implémentez et testez de nouvelles fonctionnalités au sein d’une équipe agile et veillez ensemble à garantir une qualité logicielle élevée.\n- Vous analysez des problématiques techniques complexes et proposez des pistes d’amélioration.\n- Vous travaillez en étroite collaboration avec les responsables produit, les designers et les autres développeurs, ainsi qu’avec les partenaires de nearshoring, et contribuez à un échange de connaissances efficace afin d’améliorer continuellement le logiciel.\n- Vous faites avancer le développement continu de nos processus de développement, de nos outils et de nos bonnes pratiques.\n\nVotre profil\n\n- Vous avez suivi des études en informatique ou disposez d’une expérience professionnelle équivalente et possédez au moins cinq ans d’expérience en tant qu’ingénieur logiciel Java\n- Votre expérience des technologies suivantes vous distingue : Java, Spring Boot, microservices, Maven et SQL (Oracle, Hibernate, Liquibase)\n- Vous connaissez les technologies cloud, les architectures orientées services, la conteneurisation ainsi que les plateformes et outils modernes tels que GitLab, Docker et Kubernetes\n- Vous vous distinguez par vos excellentes compétences en communication, votre aptitude au travail en équipe et votre forte volonté d’apprendre et de vous perfectionner\n- Vous communiquez avec aisance en allemand (au moins C1) et en anglais\n\nVos avantages\n\n- Jusqu’à 60 % de télétravail possible pour un taux d’activité de 100 %\n- Achat de jours de vacances (2 semaines par an)\n- Semaine de 41 h avec des horaires de travail flexibles à temps plein\n- Au moins 25 jours de vacances par an\n- Prise en charge à 100 % des formations continues, financièrement ou en temps.\n- Abonnement demi-tarif SBB gratuit pour tous les collaborateurs\n\nContact\n\nVous êtes prêt à contribuer à façonner l’application fiscale de demain ? Nous nous réjouissons de recevoir votre candidature ! Chez et, nous cultivons une culture ouverte du tutoiement – n’hésitez donc pas à nous envoyer directement votre candidature en employant le tutoiement."
-      },
-      "location": "Zürich-Flughafen",
-      "canton": "ZH",
-      "url": "https://www.abraxas.ch/de/karriere/offene-stellen/senior-software-engineer-80-100-7807",
-      "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T21:29:33.148Z",
-      "needsRetranslation": true,
-      "addressLocality": "Zürich-Flughafen",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich-Flughafen",
-      "category": "IT / Infrastruttura",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / Informatica per la pubblica amministrazione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://apply.refline.ch/215876/2502/index.html?lang=de&cid=1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Laurea in informatica o esperienza professionale equivalente",
-          "Almeno 5 anni di esperienza come software engineer Java",
-          "Java, Spring Boot, microservizi, Maven e SQL (Oracle, Hibernate, Liquibase)",
-          "Tecnologie cloud, architetture orientate ai servizi, containerizzazione",
-          "Piattaforme e strumenti moderni come GitLab, Docker e Kubernetes",
-          "Ottime capacità comunicative, attitudine al lavoro di squadra e forte voglia di imparare",
-          "Tedesco a livello minimo C1 e inglese a livello sicuro"
-        ],
-        "en": [
-          "Degree in computer science or equivalent professional experience",
-          "At least 5 years of experience as a Java software engineer",
-          "Java, Spring Boot, microservices, Maven and SQL (Oracle, Hibernate, Liquibase)",
-          "Cloud technologies, service-oriented architectures, containerisation",
-          "Modern platforms and tools such as GitLab, Docker and Kubernetes",
-          "Strong communication skills, team spirit and a high willingness to learn and develop",
-          "Confident German (min. C1) and English"
-        ],
-        "fr": [
-          "Formation en informatique ou expérience professionnelle équivalente",
-          "Au moins 5 ans d'expérience en tant qu'ingénieur logiciel Java",
-          "Java, Spring Boot, microservices, Maven et SQL (Oracle, Hibernate, Liquibase)",
-          "Technologies cloud, architectures orientées services, conteneurisation",
-          "Plateformes et outils modernes tels que GitLab, Docker et Kubernetes",
-          "Sens de la communication, esprit d'équipe et forte volonté d'apprendre",
-          "Allemand (min. C1) et anglais maîtrisés"
-        ]
-      },
-      "externalId": "215876-2502",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "previousSlugs": [
-        "senior-software-engineer-80-100-abraxas-zurich-flughafen",
-        "senior-openstack-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-openstack-engineer-80-100-abraxas-zurich-flughafen",
-        "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
-        "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
-        "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-        "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-software-engineer-80-100-abraxas-zurich-flughafen",
-          "senior-openstack-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "senior-openstack-engineer-80-100-abraxas-zurich-flughafen",
-          "senior-openstack-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "senior-cyber-security-analyst-engineer-80-100-abraxas-zurich-flughafen",
-          "senior-cyber-security-analyste-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen",
-          "senior-cyber-security-analista-ingegnere-80-100-abraxas-informatik-ag-zurich-flugha-ut5oz9",
-          "senior-software-ingegnere-80-100-abraxas-informatik-ag-zurich-flughafen"
-        ],
-        "fr": [
-          "senior-software-engineer-80-100-abraxas-zurich-flughafen",
-          "senior-software-ingenieur-80-100-abraxas-informatik-ag-zurich-flughafen"
-        ]
-      },
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2352,
-      "retranslationAttempts": 4,
-      "firstSeenAt": "2026-10-26T21:47:50.455Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:29:33.148Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T10:53:52.315Z"
     }
   ]
 }

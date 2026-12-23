@@ -24,11 +24,6 @@ on:
         required: false
         type: boolean
         default: false
-      profile_related_compare:
-        description: 'Investigation-only: compare legacy related-job filtering against the pre-indexed related-job pool and emit before/after profiler rows.'
-        required: false
-        type: boolean
-        default: false
       build_only:
         description: 'Investigation-only: stop after the build step so profiling runs do not upload the very large dist artifact or launch shard validators.'
         required: false
@@ -138,7 +133,6 @@ jobs:
           # Keep the default build equivalent to production's default profile
           # settings; enable it only for an explicit timing investigation.
           JOBS_SEO_PROFILE_PHASES: ${{ inputs.profile_job_phases == true && '1' || '' }}
-          JOBS_SEO_PROFILE_COMPARE_RELATED: ${{ github.event.inputs.profile_related_compare == 'true' && '1' || '' }}
         run: npm run build:ci
 
       - name: SPA fallback

@@ -28,6 +28,7 @@
  *     existing closeBundle BEFORE this helper is called.
  */
 
+import { cantonPlacePhrase, frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import { HOSPITALITY_CHEF_TITLE } from '../scripts/lib/culinary-role.mjs';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -202,7 +203,7 @@ const COPY: Record<
     descriptionPrefix: 'Aperçu du marché de l\'emploi pour le canton',
     h1Prefix: 'Aperçu marché de l\'emploi :',
     lede: (canton, jobs) =>
-      `Mise à jour du marché de l'emploi dans le canton ${canton} : ${jobs} offres actives, répartition par ville et secteurs phares, actualisé quotidiennement.`,
+      `Mise à jour du marché de l'emploi ${cantonPlacePhrase(canton, 'fr')} : ${jobs} offres actives, répartition par ville et secteurs phares, actualisé quotidiennement.`,
     totalJobsLabel: 'Offres actives',
     citiesHeading: 'Villes avec le plus d\'offres',
     sectorsHeading: 'Secteurs phares',
@@ -215,7 +216,7 @@ const COPY: Record<
     breadcrumbSnapshot: 'Aperçu',
     methodologyHeading: 'Lire cet aperçu',
     methodologyP1: (canton, jobs) =>
-      `Les données portent sur les ${jobs} offres d'emploi actuellement actives dans le canton ${canton}, recueillies par plus de 80 crawlers ciblant les principaux employeurs suisses. Les offres expirées ou en attente de retraduction sont exclues du décompte.`,
+      `Les données portent sur les ${jobs} offres d'emploi actuellement actives ${cantonPlacePhrase(canton, 'fr')}, recueillies par plus de 80 crawlers ciblant les principaux employeurs suisses. Les offres expirées ou en attente de retraduction sont exclues du décompte.`,
     methodologyP2:
       'Le classement par ville utilise le lieu de publication de l\'annonce ; le classement par secteur regroupe les rôles par catégorie (santé, administration, ventes, bâtiment, logistique, etc.). L\'aperçu est un outil de lecture rapide — pour la liste complète, utilisez la page de recherche cantonale.',
   },
@@ -577,8 +578,8 @@ const BRIDGE_COPY: Record<Locale, BridgeCopy> = {
   },
   fr: {
     title: (c) => `Aperçu marché de l'emploi — canton ${c}`,
-    body: (c) => `Il n'y a pas assez d'offres actives dans le canton ${c} pour un aperçu dédié actuellement. Consultez les données salariales et du marché du travail du canton ${c}.`,
-    cta: (c) => `Voir les données du canton ${c}`,
+    body: (c) => `Il n'y a pas assez d'offres actives dans ${frenchTheCanton(c)} pour un aperçu dédié actuellement. Consultez les données salariales et du marché du travail du ${frenchCantonNoun(c)}.`,
+    cta: (c) => `Voir les données du ${frenchCantonNoun(c)}`,
   },
 };
 

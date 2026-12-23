@@ -52,7 +52,7 @@ describe('anonymous job description budget', () => {
     const composer = readFileSync('build-plugins/shared/expiredJobCoreHtml.ts', 'utf8');
     expect(composer).toContain('renderJobDescriptionContent(input.jobDescription, locale, input.jobRequirements)');
     expect(source).toContain('staticBodyParts.push(...composeExpiredCore());');
-    expect(source).toContain('renderJobDescriptionContent(description, locale, archive?.requirements || [])');
+    expect(source).toContain('renderJobDescriptionContent(description, locale, archive.requirements || [])');
     expect(source).not.toContain("'#job-auth-gate'");
     expect(source).not.toContain('buildBridgeThinHtml(');
     expect(source).toContain("const __slAction: 'full' = 'full';");

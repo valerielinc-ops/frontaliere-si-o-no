@@ -1,7 +1,7 @@
 {
   "key": "bps-suisse",
   "label": "BPS Suisse",
-  "generatedAt": "2026-12-22T23:25:40.915Z",
+  "generatedAt": "2026-12-23T13:21:40.480Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -10,10 +10,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 10626,
-  "avgDurationMs": 10626,
+  "durationMs": 6593,
+  "avgDurationMs": 6593,
   "durationHistory": [
-    10626
+    6593
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "currency": "CHF",
       "postedDate": "",
       "source": "bps-suisse-careers-crawler",
-      "crawledAt": "2026-12-22T23:25:31.573Z",
+      "crawledAt": "2026-12-23T13:21:34.376Z",
       "_targetScope": {
         "canton": "TI",
         "location": "Lugano"
@@ -56,7 +56,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:25:31.573Z",
+      "validThrough": "2027-01-22T13:21:34.376Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "classifierHints": {
@@ -93,7 +93,7 @@
       "currency": "CHF",
       "postedDate": "",
       "source": "bps-suisse-careers-crawler",
-      "crawledAt": "2026-12-22T23:25:31.181Z",
+      "crawledAt": "2026-12-23T13:21:34.192Z",
       "_targetScope": {
         "canton": "TI",
         "location": "Lugano"
@@ -107,7 +107,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:25:31.181Z",
+      "validThrough": "2027-01-22T13:21:34.192Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 91,
@@ -141,7 +141,7 @@
       "currency": "CHF",
       "postedDate": "",
       "source": "bps-suisse-careers-crawler",
-      "crawledAt": "2026-12-22T23:25:30.843Z",
+      "crawledAt": "2026-12-23T13:21:33.996Z",
       "_targetScope": {
         "canton": "TI",
         "location": "Lugano"
@@ -155,7 +155,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:25:30.843Z",
+      "validThrough": "2027-01-22T13:21:33.996Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 91,
@@ -192,7 +192,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "bps-suisse-careers-crawler",
-      "crawledAt": "2026-12-22T23:25:30.447Z",
+      "crawledAt": "2026-12-23T13:21:33.761Z",
       "_targetScope": {
         "canton": "TI",
         "location": "Lugano"
@@ -201,7 +201,7 @@
       "salaryMax": 150000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:25:30.447Z",
+      "validThrough": "2027-02-09T13:21:33.761Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-11T09:39:08.697Z",
       "sourceIdentity": "url:https://www.bps-suisse.ch/carriera-collaboratore_trice_crediti_costruzione__100_.php",
@@ -215,5 +215,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }
