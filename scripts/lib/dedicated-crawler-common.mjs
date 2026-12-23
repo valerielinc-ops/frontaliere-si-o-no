@@ -5654,7 +5654,6 @@ const CONTRACT_MAP = {
   full_time: 'full-time',
   fulltime: 'full-time',
   full: 'full-time',
-  fulltimeemployment: 'full-time',
   part_time: 'part-time',
   parttime: 'part-time',
   temporary: 'temporary',
@@ -5712,8 +5711,11 @@ const LABEL_CONTRACT_PATTERNS = [
 // requirement), so only a phrase that describes THIS contract counts.
 const DESCRIPTION_CONTRACT_PATTERNS = [
   ['internship', [
-    contractWords('(?:lo|questo) stage (?:è|si|avrà|ha|prevede|dura|offre)|(?:offriamo|proponiamo|offre|cerchiamo|ricerchiamo) (?:uno )?stage|contratto di stage|durata dello stage|stage (?:formativo|retribuito|curriculare|extracurriculare)'),
-    contractWords('(?:this|the) internship|internship (?:position|opportunity|program(?:me)?)|as an intern'),
+    contractWords('(?:lo|questo|il presente) stage (?:è|si|avrà|ha|prevede|dura|offre)|(?:offriamo|proponiamo|offre|cerchiamo|ricerchiamo) (?:uno )?stage|contratto di stage|durata dello stage|stage (?:formativo|retribuito|curriculare|extracurriculare)'),
+    // In Ticino "tirocinio" is also an apprenticeship (years): only a length in months counts.
+    contractWords('(?:offriamo|proponiamo|offre|cerchiamo|ricerchiamo) (?:un )?tirocinio (?:\\p{L}+ )?di (?:\\d{1,2}|due|tre|quattro|sei|nove|dodici) mesi'),
+    contractWords('(?:this|the) internship|internship (?:position|opportunity|program(?:me)?)|as an intern|this is an? (?:\\p{L}+ )?internship'),
+    contractWords("(?:we are|we['’]re) (?:looking for|seeking|hiring) an? (?:\\p{L}+ )?intern(?![\\s-](?:coordinator|supervisor|manager|mentor|program(?:me)?))"),
     // Not "ihres": "während ihres Praktikums" is mostly about students a qualified hire supervises.
     contractWords('(?:das|dieses) praktikum (?:dauert|startet|beginnt|bietet|ist|richtet)|praktikum von \\d+|\\d+[\\s-]?monatige[snm]? praktikums?|(?:im rahmen|während) (?:des|deines) praktikums|(?:unser|unserem) (?:\\p{L}+-)?praktikum'),
     contractWords("(?:ce|le) stage (?:dure|débute|est|se|s['’]adresse)|stage de \\d+ mois|convention de stage|durée du stage|(?:rejoignez|rejoins|intégrez) notre programme de stage"),
@@ -5723,12 +5725,13 @@ const DESCRIPTION_CONTRACT_PATTERNS = [
     contractWords('temporary (?:position|contract|role|assignment|employment|job|appointment)|(?:position|role|contract) is temporary'),
     contractWords('(?:contratto|impiego|incarico|posto) temporaneo|(?:assunzione|posizione|mansione) temporanea'),
     contractWords('temporär(?:e|en|er|es)? (?:anstellung|stelle|einsatz|vertrag|basis|arbeitsverhältnis)|temporärstelle|temporäreinsatz'),
+    contractWords('(?:die|diese) (?:stelle|position|anstellung) ist temporär'),
     contractWords('(?:contrat|poste|emploi) temporaire|mission temporaire|temporäranstellung|suchen (?:wir )?temporäre (?:mitarbeitende|mitarbeiter|unterstützung|aushilfen?)'),
     // A labelled field: "Vertragsart: Temporär", "Type de contrat : Temporaire".
     contractWords('(?:type de contrat|contract type|contract|employment type|tipo di contratto|anstellungsart|vertragsart)\\s*\\**\\s*:[\\s*]*(?:temporaire|temporary|temporaneo|temporär|fixed[\\s-]term)'),
   ]],
   ['contract', [
-    contractWords('freelance (?:contract|position|basis)|contratto (?:da )?freelance|as a (?:contractor|freelancer)|contractor (?:position|role)'),
+    contractWords('freelance (?:contract|position|basis)|contratto (?:da )?freelance|as a (?:contractor|freelancer)|contractor (?:position|role)|contrat (?:en )?freelance'),
   ]],
 ];
 
@@ -5758,7 +5761,11 @@ export function normalizeContract(raw = '', title = '', description = '') {
 
   // The source value: first the whole value (a JSON-LD list arrives joined
   // with commas), then the words of a label such as "Temporär" or "Praktikum".
-  const rawValues = rawText.split(/[,;|]/).map((v) => v.trim().replace(/[\s-]+/g, '_'));
+  // "https://schema.org/PartTimeEmployee" names the same value as "PART_TIME".
+  const rawValues = rawText.split(/[,;|]/).map((v) => v.trim()
+    .replace(/^https?:\/\/.*[/#]/, '')
+    .replace(/[\s-]+/g, '_')
+    .replace(/_?(?:employee|employment)$/, ''));
   for (const [key, contract] of Object.entries(CONTRACT_MAP)) {
     if (rawValues.includes(key)) return contract;
   }

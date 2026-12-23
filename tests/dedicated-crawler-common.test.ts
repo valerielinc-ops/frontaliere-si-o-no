@@ -2712,3 +2712,41 @@ describe('normalizeContract — whole words only', () => {
     expect(normalizeContract(raw, title, description)).toBe(expected);
   });
 });
+
+describe('normalizeContract — source values and clear description sentences', () => {
+  it.each([
+    ['https://schema.org/PartTimeEmployee', 'part-time'],
+    ['https://schema.org/TemporaryEmployee', 'temporary'],
+    ['InternshipEmployee', 'internship'],
+    ['http://schema.org/FULL_TIME', 'full-time'],
+    ['Temporary employment', 'temporary'],
+    ['https://schema.org/FullTimeEmployment', 'full-time'],
+    ['FULL_TIME,PART_TIME', 'full-time'],
+  ])('reads the source value %j as %s', (raw, expected) => {
+    expect(normalizeContract(raw, 'Assistant', '')).toBe(expected);
+  });
+
+  it.each([
+    ['This is an internship for students.', 'internship'],
+    ['We are looking for an intern to join us.', 'internship'],
+    ['Il presente stage ha una durata di sei mesi.', 'internship'],
+    ['Offriamo un tirocinio di 6 mesi.', 'internship'],
+    ['Die Stelle ist temporär, 6 Monate.', 'temporary'],
+    ['Un contrat freelance est proposé.', 'contract'],
+  ])('reads the description %j as %s', (description, expected) => {
+    expect(normalizeContract('', 'Assistant', description)).toBe(expected);
+  });
+
+  it.each([
+    'Richiesta esperienza o tirocinio concluso.',
+    'Offriamo un tirocinio di 3 anni come impiegato di commercio.',
+    'In this role you will supervise interns.',
+    'We are looking for an intern coordinator.',
+    'Du unterstützt die Studierenden während ihres Praktikums.',
+    'The product is still at a concept stage.',
+    'Internship experience is a plus.',
+    'Zu deinen Aufgaben gehört die Betreuung von Praktikanten.',
+  ])('keeps the description %j full-time', (description) => {
+    expect(normalizeContract('', 'Assistant', description)).toBe('full-time');
+  });
+});
