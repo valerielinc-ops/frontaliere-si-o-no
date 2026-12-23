@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medimeo-ch",
-  "assembledAt": "2026-12-22T23:29:07.100Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:24:38.767Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "medimeo-ch-91e3c4db5c0b",
@@ -34,7 +34,7 @@
       "url": "https://medimeo.ch/job/fachaerztin-facharzt-allgemeine-innere-medizin-oder-praktische-aerztin-praktischer-arzt-60-80-3988/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:27:14.404Z",
+      "crawledAt": "2026-12-23T13:23:26.692Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -51,9 +51,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-allgemeine-innere-medizin-oder-praktische-aerztin-praktischer-arzt-60-80-3988/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60"
@@ -78,18 +77,18 @@
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:27:14.404Z",
+      "validThrough": "2027-03-22T13:23:26.692Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T23:27:14.404Z"
     },
     {
       "id": "medimeo-ch-dffc09c40f00",
-      "slug": "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort",
+      "slug": "specialista-in-medicina-interna-generale-60-100-bernese-oberland-ammissione-immediata-o-su-appuntamento-medimeo-ag-bern",
       "slugByLocale": {
+        "it": "specialista-in-medicina-interna-generale-60-100-bernese-oberland-ammissione-immediata-o-su-appuntamento-medimeo-ag-bern",
+        "en": "specialist-general-internal-medicine-60-100-bernese-oberland-entry-by-immediate-or-by-arrangement-medimeo-ag-bern",
         "de": "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort",
-        "it": "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort",
-        "en": "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort",
-        "fr": "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort"
+        "fr": "specialiste-en-medecine-interne-generale-60-100-oberland-bernois-medimeo-ag-bern"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo-ch",
@@ -113,7 +112,7 @@
       "url": "https://medimeo.ch/job/fachaerztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort-oder-nach-vereinbarung-3989/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:27:14.401Z",
+      "crawledAt": "2026-12-23T13:23:26.690Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -130,9 +129,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort-oder-nach-vereinbarung-3989/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -149,18 +147,32 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:27:14.401Z",
+      "validThrough": "2027-03-22T13:23:26.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:27:14.401Z"
+      "firstSeenAt": "2026-12-22T23:27:14.401Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort"
+        ],
+        "fr": [
+          "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort"
+        ]
+      },
+      "previousSlugs": [
+        "facharztin-facharzt-allgemeine-innere-medizin-60-100-berner-oberland-eintritt-per-sofort"
+      ]
     },
     {
       "id": "medimeo-ch-f8bb9e989306",
-      "slug": "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin",
+      "slug": "medico-capo-in-medicina-interna-con-un-focus-sulla-geriatria-anche-medico-senior-con-prospettiva-di-sviluppo-possibile",
       "slugByLocale": {
+        "it": "medico-capo-in-medicina-interna-con-un-focus-sulla-geriatria-anche-medico-senior-con-prospettiva-di-sviluppo-possibile",
+        "en": "senior-doctor-senior-physician-internal-medicine-with-a-focus-on-geriatrics-also-senior-doctor-senior-physician-with",
         "de": "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin",
-        "it": "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin",
-        "en": "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin",
-        "fr": "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin"
+        "fr": "medecin-senior-medecin-senior-medecine-interne-avec-un-accent-sur-la-geriatrie-egalement-medecin-senior-medecin-senior"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo-ch",
@@ -184,7 +196,7 @@
       "url": "https://medimeo.ch/job/leitende-aerztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberaerztin-oberarzt-mit-entwicklungsperspektive-moeglich-3991/",
       "source": "Medimeo AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:27:14.394Z",
+      "crawledAt": "2026-12-23T13:23:26.689Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -201,28 +213,207 @@
       "postingDateSource": "reported",
       "applyUrl": "https://medimeo.ch/job/leitende-aerztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberaerztin-oberarzt-mit-entwicklungsperspektive-moeglich-3991/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
+      "salaryMin": 105500,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 105500,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:27:14.394Z",
+      "validThrough": "2027-03-22T13:23:26.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:27:14.394Z"
+      "firstSeenAt": "2026-12-22T23:27:14.394Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin"
+        ]
+      },
+      "previousSlugs": [
+        "leitende-arztin-leitender-arzt-innere-medizin-mit-schwerpunkt-geriatrie-auch-oberarztin"
+      ]
+    },
+    {
+      "id": "medimeo-ch-66d5539bc692",
+      "slug": "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+      "slugByLocale": {
+        "de": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver",
+        "it": "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+        "en": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver",
+        "fr": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+      },
+      "company": "Medimeo AG",
+      "companyKey": "medimeo-ch",
+      "companyDomain": "medimeo.ch",
+      "title": "Facharzt / Fachärztin für Allgemeine Innere Medizin – Einzelpraxis mit attraktiver Umsatzbeteiligung",
+      "titleByLocale": {
+        "de": "Facharzt / Fachärztin für Allgemeine Innere Medizin – Einzelpraxis mit attraktiver Umsatzbeteiligung",
+        "it": "Facharzt / Fachärztin per Allgemeine Innere Medizin – Einzelpraxis con attraktiver Umsatzbeteiligung",
+        "en": "Facharzt / Fachärztin für Allgemeine Innere Medizin – Einzelpraxis mit attraktiver Umsatzbeteiligung",
+        "fr": "Facharzt / Fachärztin für Allgemeine Innere Medizin – Einzelpraxis mit attraktiver Umsatzbeteiligung"
+      },
+      "description": "- 23. Dezember 2026\n- 3992\nSie möchten als Ärztin oder Arzt eigenverantwortlich arbeiten und einer etablierten Praxis Ihre persönliche Handschrift verleihen?\nIm Zuge einer Pensionierung suchen wir für eine bestens eingeführte Einzelpraxis eine ärztliche Nachfolge. Sie profitieren von gewachsenen Strukturen und einer soliden Basis und haben zugleich viel Freiraum für eigene Schwerpunkte.\nFür eine etablierte, kleine Hausarztpraxis in der Region Oberaargau, suchen wir einen Hausarzt / eine Hausärztin in einem 100% Pensum . Die Praxis ist hell, modern und liegt mitten im Dorf. Sie übernehmen einen vollen Kundenstamm und dürfen sich auf eine gut ausgestattete Praxis freuen: mit Röntgen, Labor, Ultraschall und EKG.\nKlingt das nach Ihrer zukünftigen Stelle? Dann freue ich mich auf Ihre Kontaktaufnahme: +41 31 310 98 79 (auch per WhatsApp erreichbar)\nIhre Aufgaben:\n- Führen der hausärztlichen Sprechstunde mit stabilem Patientenstamm\n- Begleitung von Patient:innen von Jung bis Alt mit einem breiten Behandlungsspektrum\n- Anwendung der Diagnostiktools: Röntgen, Ultraschall, EKG sowie Labor\n- Enge Zusammenarbeit mit dem MPA Team sowie regelmässiger Austausch mit Ansprechpersonen der Praxisgruppe\nIhre Kompetenzen:\n- Sie verfügen über einen Facharzttitel in Allgemeiner Innerer Medizin oder über den Titel Praktischer Arzt / Praktische Ärztin\n- Idealerweise haben Sie bereits erste Erfahrungen in der Hausarztmedizin gesammelt und schätzen die langfristige Begleitung Ihrer Patientinnen und Patienten\n- Sie arbeiten gerne im Team und pflegen einen respektvollen sowie wertschätzenden Austausch auf Augenhöhe mit den MPA\n- Sehr gute Deutschkenntnisse (mind. C1) sind Voraussetzung für den Erhalt der BAB- sowie OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Viel Spielraum und hohe Eigenständigkeit\n- Ein loyales Team und funktionierende Strukturen\n- Ein bestehender, grosser Patientenstamm\n- Attraktive Entlöhnung mit Umsatzanteil bis zu 40% (AL und TL)!\nIhre Vorteile mit Medimeo:\n- Individuelle Betreuung von der Bewerbung bis zur Vertragsunterzeichnung\n- Aktive Unterstützung im Prozess der MEBEKO-Anerkennung\n- Offene und transparente Beratung zu Gehalt, Vertragskonditionen und Diensten\n- Direkter Kontakt zu den relevanten Entscheidungsträgern\n- Spannende Informationen zum aktuellen Job-Markt - ohne vorab mit einem neuen Arbeitgeber in Kontakt zu treten\nIhr Kontakt:\n#3992\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+      "descriptionByLocale": {
+        "de": "- 23. Dezember 2026\n- 3992\nSie möchten als Ärztin oder Arzt eigenverantwortlich arbeiten und einer etablierten Praxis Ihre persönliche Handschrift verleihen?\nIm Zuge einer Pensionierung suchen wir für eine bestens eingeführte Einzelpraxis eine ärztliche Nachfolge. Sie profitieren von gewachsenen Strukturen und einer soliden Basis und haben zugleich viel Freiraum für eigene Schwerpunkte.\nFür eine etablierte, kleine Hausarztpraxis in der Region Oberaargau, suchen wir einen Hausarzt / eine Hausärztin in einem 100% Pensum . Die Praxis ist hell, modern und liegt mitten im Dorf. Sie übernehmen einen vollen Kundenstamm und dürfen sich auf eine gut ausgestattete Praxis freuen: mit Röntgen, Labor, Ultraschall und EKG.\nKlingt das nach Ihrer zukünftigen Stelle? Dann freue ich mich auf Ihre Kontaktaufnahme: +41 31 310 98 79 (auch per WhatsApp erreichbar)\nIhre Aufgaben:\n- Führen der hausärztlichen Sprechstunde mit stabilem Patientenstamm\n- Begleitung von Patient:innen von Jung bis Alt mit einem breiten Behandlungsspektrum\n- Anwendung der Diagnostiktools: Röntgen, Ultraschall, EKG sowie Labor\n- Enge Zusammenarbeit mit dem MPA Team sowie regelmässiger Austausch mit Ansprechpersonen der Praxisgruppe\nIhre Kompetenzen:\n- Sie verfügen über einen Facharzttitel in Allgemeiner Innerer Medizin oder über den Titel Praktischer Arzt / Praktische Ärztin\n- Idealerweise haben Sie bereits erste Erfahrungen in der Hausarztmedizin gesammelt und schätzen die langfristige Begleitung Ihrer Patientinnen und Patienten\n- Sie arbeiten gerne im Team und pflegen einen respektvollen sowie wertschätzenden Austausch auf Augenhöhe mit den MPA\n- Sehr gute Deutschkenntnisse (mind. C1) sind Voraussetzung für den Erhalt der BAB- sowie OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Viel Spielraum und hohe Eigenständigkeit\n- Ein loyales Team und funktionierende Strukturen\n- Ein bestehender, grosser Patientenstamm\n- Attraktive Entlöhnung mit Umsatzanteil bis zu 40% (AL und TL)!\nIhre Vorteile mit Medimeo:\n- Individuelle Betreuung von der Bewerbung bis zur Vertragsunterzeichnung\n- Aktive Unterstützung im Prozess der MEBEKO-Anerkennung\n- Offene und transparente Beratung zu Gehalt, Vertragskonditionen und Diensten\n- Direkter Kontakt zu den relevanten Entscheidungsträgern\n- Spannende Informationen zum aktuellen Job-Markt - ohne vorab mit einem neuen Arbeitgeber in Kontakt zu treten\nIhr Kontakt:\n#3992\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "it": "- 23. Dezember 2026\n- 3992\nSie möchten als Ärztin oder Arzt eigenverantwortlich arbeiten und einer etablierten Praxis Ihre persönliche Handschrift verleihen?\nIm Zuge einer Pensionierung suchen wir für eine bestens eingeführte Einzelpraxis eine ärztliche Nachfolge. Sie profitieren von gewachsenen Strukturen und einer soliden Basis und haben zugleich viel Freiraum für eigene Schwerpunkte.\nFür eine etablierte, kleine Hausarztpraxis in der Region Oberaargau, suchen wir einen Hausarzt / eine Hausärztin in einem 100% Pensum . Die Praxis ist hell, modern und liegt mitten im Dorf. Sie übernehmen einen vollen Kundenstamm und dürfen sich auf eine gut ausgestattete Praxis freuen: mit Röntgen, Labor, Ultraschall und EKG.\nKlingt das nach Ihrer zukünftigen Stelle? Dann freue ich mich auf Ihre Kontaktaufnahme: +41 31 310 98 79 (auch per WhatsApp erreichbar)\nIhre Aufgaben:\n- Führen der hausärztlichen Sprechstunde mit stabilem Patientenstamm\n- Begleitung von Patient:innen von Jung bis Alt mit einem breiten Behandlungsspektrum\n- Anwendung der Diagnostiktools: Röntgen, Ultraschall, EKG sowie Labor\n- Enge Zusammenarbeit mit dem MPA Team sowie regelmässiger Austausch mit Ansprechpersonen der Praxisgruppe\nIhre Kompetenzen:\n- Sie verfügen über einen Facharzttitel in Allgemeiner Innerer Medizin oder über den Titel Praktischer Arzt / Praktische Ärztin\n- Idealerweise haben Sie bereits erste Erfahrungen in der Hausarztmedizin gesammelt und schätzen die langfristige Begleitung Ihrer Patientinnen und Patienten\n- Sie arbeiten gerne im Team und pflegen einen respektvollen sowie wertschätzenden Austausch auf Augenhöhe mit den MPA\n- Sehr gute Deutschkenntnisse (mind. C1) sind Voraussetzung für den Erhalt der BAB- sowie OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Viel Spielraum und hohe Eigenständigkeit\n- Ein loyales Team und funktionierende Strukturen\n- Ein bestehender, grosser Patientenstamm\n- Attraktive Entlöhnung mit Umsatzanteil bis zu 40% (AL und TL)!\nIhre Vorteile mit Medimeo:\n- Individuelle Betreuung von der Bewerbung bis zur Vertragsunterzeichnung\n- Aktive Unterstützung im Prozess der MEBEKO-Anerkennung\n- Offene und transparente Beratung zu Gehalt, Vertragskonditionen und Diensten\n- Direkter Kontakt zu den relevanten Entscheidungsträgern\n- Spannende Informationen zum aktuellen Job-Markt - ohne vorab mit einem neuen Arbeitgeber in Kontakt zu treten\nIhr Kontakt:\n#3992\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "en": "- 23. Dezember 2026\n- 3992\nSie möchten als Ärztin oder Arzt eigenverantwortlich arbeiten und einer etablierten Praxis Ihre persönliche Handschrift verleihen?\nIm Zuge einer Pensionierung suchen wir für eine bestens eingeführte Einzelpraxis eine ärztliche Nachfolge. Sie profitieren von gewachsenen Strukturen und einer soliden Basis und haben zugleich viel Freiraum für eigene Schwerpunkte.\nFür eine etablierte, kleine Hausarztpraxis in der Region Oberaargau, suchen wir einen Hausarzt / eine Hausärztin in einem 100% Pensum . Die Praxis ist hell, modern und liegt mitten im Dorf. Sie übernehmen einen vollen Kundenstamm und dürfen sich auf eine gut ausgestattete Praxis freuen: mit Röntgen, Labor, Ultraschall und EKG.\nKlingt das nach Ihrer zukünftigen Stelle? Dann freue ich mich auf Ihre Kontaktaufnahme: +41 31 310 98 79 (auch per WhatsApp erreichbar)\nIhre Aufgaben:\n- Führen der hausärztlichen Sprechstunde mit stabilem Patientenstamm\n- Begleitung von Patient:innen von Jung bis Alt mit einem breiten Behandlungsspektrum\n- Anwendung der Diagnostiktools: Röntgen, Ultraschall, EKG sowie Labor\n- Enge Zusammenarbeit mit dem MPA Team sowie regelmässiger Austausch mit Ansprechpersonen der Praxisgruppe\nIhre Kompetenzen:\n- Sie verfügen über einen Facharzttitel in Allgemeiner Innerer Medizin oder über den Titel Praktischer Arzt / Praktische Ärztin\n- Idealerweise haben Sie bereits erste Erfahrungen in der Hausarztmedizin gesammelt und schätzen die langfristige Begleitung Ihrer Patientinnen und Patienten\n- Sie arbeiten gerne im Team und pflegen einen respektvollen sowie wertschätzenden Austausch auf Augenhöhe mit den MPA\n- Sehr gute Deutschkenntnisse (mind. C1) sind Voraussetzung für den Erhalt der BAB- sowie OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Viel Spielraum und hohe Eigenständigkeit\n- Ein loyales Team und funktionierende Strukturen\n- Ein bestehender, grosser Patientenstamm\n- Attraktive Entlöhnung mit Umsatzanteil bis zu 40% (AL und TL)!\nIhre Vorteile mit Medimeo:\n- Individuelle Betreuung von der Bewerbung bis zur Vertragsunterzeichnung\n- Aktive Unterstützung im Prozess der MEBEKO-Anerkennung\n- Offene und transparente Beratung zu Gehalt, Vertragskonditionen und Diensten\n- Direkter Kontakt zu den relevanten Entscheidungsträgern\n- Spannende Informationen zum aktuellen Job-Markt - ohne vorab mit einem neuen Arbeitgeber in Kontakt zu treten\nIhr Kontakt:\n#3992\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "fr": "- 23. Dezember 2026\n- 3992\nSie möchten als Ärztin oder Arzt eigenverantwortlich arbeiten und einer etablierten Praxis Ihre persönliche Handschrift verleihen?\nIm Zuge einer Pensionierung suchen wir für eine bestens eingeführte Einzelpraxis eine ärztliche Nachfolge. Sie profitieren von gewachsenen Strukturen und einer soliden Basis und haben zugleich viel Freiraum für eigene Schwerpunkte.\nFür eine etablierte, kleine Hausarztpraxis in der Region Oberaargau, suchen wir einen Hausarzt / eine Hausärztin in einem 100% Pensum . Die Praxis ist hell, modern und liegt mitten im Dorf. Sie übernehmen einen vollen Kundenstamm und dürfen sich auf eine gut ausgestattete Praxis freuen: mit Röntgen, Labor, Ultraschall und EKG.\nKlingt das nach Ihrer zukünftigen Stelle? Dann freue ich mich auf Ihre Kontaktaufnahme: +41 31 310 98 79 (auch per WhatsApp erreichbar)\nIhre Aufgaben:\n- Führen der hausärztlichen Sprechstunde mit stabilem Patientenstamm\n- Begleitung von Patient:innen von Jung bis Alt mit einem breiten Behandlungsspektrum\n- Anwendung der Diagnostiktools: Röntgen, Ultraschall, EKG sowie Labor\n- Enge Zusammenarbeit mit dem MPA Team sowie regelmässiger Austausch mit Ansprechpersonen der Praxisgruppe\nIhre Kompetenzen:\n- Sie verfügen über einen Facharzttitel in Allgemeiner Innerer Medizin oder über den Titel Praktischer Arzt / Praktische Ärztin\n- Idealerweise haben Sie bereits erste Erfahrungen in der Hausarztmedizin gesammelt und schätzen die langfristige Begleitung Ihrer Patientinnen und Patienten\n- Sie arbeiten gerne im Team und pflegen einen respektvollen sowie wertschätzenden Austausch auf Augenhöhe mit den MPA\n- Sehr gute Deutschkenntnisse (mind. C1) sind Voraussetzung für den Erhalt der BAB- sowie OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Viel Spielraum und hohe Eigenständigkeit\n- Ein loyales Team und funktionierende Strukturen\n- Ein bestehender, grosser Patientenstamm\n- Attraktive Entlöhnung mit Umsatzanteil bis zu 40% (AL und TL)!\nIhre Vorteile mit Medimeo:\n- Individuelle Betreuung von der Bewerbung bis zur Vertragsunterzeichnung\n- Aktive Unterstützung im Prozess der MEBEKO-Anerkennung\n- Offene und transparente Beratung zu Gehalt, Vertragskonditionen und Diensten\n- Direkter Kontakt zu den relevanten Entscheidungsträgern\n- Spannende Informationen zum aktuellen Job-Markt - ohne vorab mit einem neuen Arbeitgeber in Kontakt zu treten\nIhr Kontakt:\n#3992\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch"
+      },
+      "location": "Region Bern / Berner Oberland / Emmental",
+      "canton": "BE",
+      "url": "https://medimeo.ch/job/facharzt-fachaerztin-fuer-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver-umsatzbeteiligung-3992/",
+      "source": "Medimeo AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T13:23:26.684Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23T00:00:00+01:00",
+      "postedDate": "2026-12-23T00:00:00+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://medimeo.ch/job/facharzt-fachaerztin-fuer-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver-umsatzbeteiligung-3992/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+        ]
+      },
+      "previousSlugs": [
+        "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3004",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T13:23:26.684Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T13:23:26.684Z"
+    },
+    {
+      "id": "medimeo-ch-cc450b779a10",
+      "slug": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+      "slugByLocale": {
+        "de": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental",
+        "it": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+        "en": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+        "fr": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
+      },
+      "company": "Medimeo AG",
+      "companyKey": "medimeo-ch",
+      "companyDomain": "medimeo.ch",
+      "title": "Hausarzt / Hausärztin – mit attraktiver Umsatzbeteiligung",
+      "titleByLocale": {
+        "de": "Hausarzt / Hausärztin – mit attraktiver Umsatzbeteiligung",
+        "it": "Hausarzt / Hausärztin – con attraktiver Umsatzbeteiligung",
+        "en": "Hausarzt / Hausärztin – mit attraktiver Umsatzbeteiligung",
+        "fr": "Hausarzt / Hausärztin – mit attraktiver Umsatzbeteiligung"
+      },
+      "description": "- 23. Dezember 2026\n- 3994\nSie möchten nicht nur praktizieren, sondern auch mitgestalten?\nIn dieser modernen Praxis direkt beim Bahnhof Thun haben Sie grosszügige Räumlichkeiten und ein eingespieltes Team an Ihrer Seite. Ihre Ideen sind hier willkommen, und attraktive Beteiligungsmöglichkeiten eröffnen Ihnen eine langfristige Perspektive.\nDieses Praxisteam möchte wachsen und sucht deshalb Verstärkung einer Fachärztin / eines Facharztes für Allgemeine Innere Medizin oder einer Praktischen Ärztin / eines Praktischen Arztes. Das Pensum und der Startzeitpunkt können flexibel gestaltet werden mit dem Ziel, einer langfristigen Zusammenarbeit.\nInteressiert? Ich freue mich auf Ihren Anruf oder Ihre WhatsApp-Nachricht: +41 31 310 98 79\nIhre Aufgaben:\n- Sie übernehmen die allgemeinmedizinischen Sprechstunden für einen bestehenden Patientenstamm\n- Dabei arbeiten Sie mit modernen Diagnostikmethoden wie digitalem Röntgen und Ultraschall\n- Bei komplexeren Fragestellungen profitieren Sie vom kollegialen Austausch in einem unterstützenden Team\n- Zudem haben Sie die Möglichkeit, Abläufe aktiv mitzugestalten und die Weiterentwicklung der Praxis mitzuprägen\nIhre Kompetenzen:\n- Sie verfügen über den Facharzttitel in Allgemeiner Innerer Medizin oder sind als Praktischer Arzt / Praktische Ärztin tätig\n- Die langfristige Betreuung und persönliche Begleitung Ihrer Patientinnen und Patienten bereitet Ihnen Freude\n- Sie zeichnen sich durch eine teamorientierte, zuverlässige und engagierte Arbeitsweise aus\n- Sehr gute Deutschkenntnisse auf mindestens C1-Niveau sind Voraussetzung für die Erteilung der BAB- sowie der OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Attraktive Strukturen mit Beteiligungsmöglichkeit\n- Zentrale Lage am Bahnhof Thun\n- 6 Wochen Ferien und eine Woche Weiterbildung bezahlt\n- Möglichkeit den FA Sonografie zu absolvieren\nIhr Kontakt:\n#3994\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+      "descriptionByLocale": {
+        "de": "- 23. Dezember 2026\n- 3994\nSie möchten nicht nur praktizieren, sondern auch mitgestalten?\nIn dieser modernen Praxis direkt beim Bahnhof Thun haben Sie grosszügige Räumlichkeiten und ein eingespieltes Team an Ihrer Seite. Ihre Ideen sind hier willkommen, und attraktive Beteiligungsmöglichkeiten eröffnen Ihnen eine langfristige Perspektive.\nDieses Praxisteam möchte wachsen und sucht deshalb Verstärkung einer Fachärztin / eines Facharztes für Allgemeine Innere Medizin oder einer Praktischen Ärztin / eines Praktischen Arztes. Das Pensum und der Startzeitpunkt können flexibel gestaltet werden mit dem Ziel, einer langfristigen Zusammenarbeit.\nInteressiert? Ich freue mich auf Ihren Anruf oder Ihre WhatsApp-Nachricht: +41 31 310 98 79\nIhre Aufgaben:\n- Sie übernehmen die allgemeinmedizinischen Sprechstunden für einen bestehenden Patientenstamm\n- Dabei arbeiten Sie mit modernen Diagnostikmethoden wie digitalem Röntgen und Ultraschall\n- Bei komplexeren Fragestellungen profitieren Sie vom kollegialen Austausch in einem unterstützenden Team\n- Zudem haben Sie die Möglichkeit, Abläufe aktiv mitzugestalten und die Weiterentwicklung der Praxis mitzuprägen\nIhre Kompetenzen:\n- Sie verfügen über den Facharzttitel in Allgemeiner Innerer Medizin oder sind als Praktischer Arzt / Praktische Ärztin tätig\n- Die langfristige Betreuung und persönliche Begleitung Ihrer Patientinnen und Patienten bereitet Ihnen Freude\n- Sie zeichnen sich durch eine teamorientierte, zuverlässige und engagierte Arbeitsweise aus\n- Sehr gute Deutschkenntnisse auf mindestens C1-Niveau sind Voraussetzung für die Erteilung der BAB- sowie der OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Attraktive Strukturen mit Beteiligungsmöglichkeit\n- Zentrale Lage am Bahnhof Thun\n- 6 Wochen Ferien und eine Woche Weiterbildung bezahlt\n- Möglichkeit den FA Sonografie zu absolvieren\nIhr Kontakt:\n#3994\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "it": "- 23. Dezember 2026\n- 3994\nSie möchten nicht nur praktizieren, sondern auch mitgestalten?\nIn dieser modernen Praxis direkt beim Bahnhof Thun haben Sie grosszügige Räumlichkeiten und ein eingespieltes Team an Ihrer Seite. Ihre Ideen sind hier willkommen, und attraktive Beteiligungsmöglichkeiten eröffnen Ihnen eine langfristige Perspektive.\nDieses Praxisteam möchte wachsen und sucht deshalb Verstärkung einer Fachärztin / eines Facharztes für Allgemeine Innere Medizin oder einer Praktischen Ärztin / eines Praktischen Arztes. Das Pensum und der Startzeitpunkt können flexibel gestaltet werden mit dem Ziel, einer langfristigen Zusammenarbeit.\nInteressiert? Ich freue mich auf Ihren Anruf oder Ihre WhatsApp-Nachricht: +41 31 310 98 79\nIhre Aufgaben:\n- Sie übernehmen die allgemeinmedizinischen Sprechstunden für einen bestehenden Patientenstamm\n- Dabei arbeiten Sie mit modernen Diagnostikmethoden wie digitalem Röntgen und Ultraschall\n- Bei komplexeren Fragestellungen profitieren Sie vom kollegialen Austausch in einem unterstützenden Team\n- Zudem haben Sie die Möglichkeit, Abläufe aktiv mitzugestalten und die Weiterentwicklung der Praxis mitzuprägen\nIhre Kompetenzen:\n- Sie verfügen über den Facharzttitel in Allgemeiner Innerer Medizin oder sind als Praktischer Arzt / Praktische Ärztin tätig\n- Die langfristige Betreuung und persönliche Begleitung Ihrer Patientinnen und Patienten bereitet Ihnen Freude\n- Sie zeichnen sich durch eine teamorientierte, zuverlässige und engagierte Arbeitsweise aus\n- Sehr gute Deutschkenntnisse auf mindestens C1-Niveau sind Voraussetzung für die Erteilung der BAB- sowie der OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Attraktive Strukturen mit Beteiligungsmöglichkeit\n- Zentrale Lage am Bahnhof Thun\n- 6 Wochen Ferien und eine Woche Weiterbildung bezahlt\n- Möglichkeit den FA Sonografie zu absolvieren\nIhr Kontakt:\n#3994\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "en": "- 23. Dezember 2026\n- 3994\nSie möchten nicht nur praktizieren, sondern auch mitgestalten?\nIn dieser modernen Praxis direkt beim Bahnhof Thun haben Sie grosszügige Räumlichkeiten und ein eingespieltes Team an Ihrer Seite. Ihre Ideen sind hier willkommen, und attraktive Beteiligungsmöglichkeiten eröffnen Ihnen eine langfristige Perspektive.\nDieses Praxisteam möchte wachsen und sucht deshalb Verstärkung einer Fachärztin / eines Facharztes für Allgemeine Innere Medizin oder einer Praktischen Ärztin / eines Praktischen Arztes. Das Pensum und der Startzeitpunkt können flexibel gestaltet werden mit dem Ziel, einer langfristigen Zusammenarbeit.\nInteressiert? Ich freue mich auf Ihren Anruf oder Ihre WhatsApp-Nachricht: +41 31 310 98 79\nIhre Aufgaben:\n- Sie übernehmen die allgemeinmedizinischen Sprechstunden für einen bestehenden Patientenstamm\n- Dabei arbeiten Sie mit modernen Diagnostikmethoden wie digitalem Röntgen und Ultraschall\n- Bei komplexeren Fragestellungen profitieren Sie vom kollegialen Austausch in einem unterstützenden Team\n- Zudem haben Sie die Möglichkeit, Abläufe aktiv mitzugestalten und die Weiterentwicklung der Praxis mitzuprägen\nIhre Kompetenzen:\n- Sie verfügen über den Facharzttitel in Allgemeiner Innerer Medizin oder sind als Praktischer Arzt / Praktische Ärztin tätig\n- Die langfristige Betreuung und persönliche Begleitung Ihrer Patientinnen und Patienten bereitet Ihnen Freude\n- Sie zeichnen sich durch eine teamorientierte, zuverlässige und engagierte Arbeitsweise aus\n- Sehr gute Deutschkenntnisse auf mindestens C1-Niveau sind Voraussetzung für die Erteilung der BAB- sowie der OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Attraktive Strukturen mit Beteiligungsmöglichkeit\n- Zentrale Lage am Bahnhof Thun\n- 6 Wochen Ferien und eine Woche Weiterbildung bezahlt\n- Möglichkeit den FA Sonografie zu absolvieren\nIhr Kontakt:\n#3994\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch",
+        "fr": "- 23. Dezember 2026\n- 3994\nSie möchten nicht nur praktizieren, sondern auch mitgestalten?\nIn dieser modernen Praxis direkt beim Bahnhof Thun haben Sie grosszügige Räumlichkeiten und ein eingespieltes Team an Ihrer Seite. Ihre Ideen sind hier willkommen, und attraktive Beteiligungsmöglichkeiten eröffnen Ihnen eine langfristige Perspektive.\nDieses Praxisteam möchte wachsen und sucht deshalb Verstärkung einer Fachärztin / eines Facharztes für Allgemeine Innere Medizin oder einer Praktischen Ärztin / eines Praktischen Arztes. Das Pensum und der Startzeitpunkt können flexibel gestaltet werden mit dem Ziel, einer langfristigen Zusammenarbeit.\nInteressiert? Ich freue mich auf Ihren Anruf oder Ihre WhatsApp-Nachricht: +41 31 310 98 79\nIhre Aufgaben:\n- Sie übernehmen die allgemeinmedizinischen Sprechstunden für einen bestehenden Patientenstamm\n- Dabei arbeiten Sie mit modernen Diagnostikmethoden wie digitalem Röntgen und Ultraschall\n- Bei komplexeren Fragestellungen profitieren Sie vom kollegialen Austausch in einem unterstützenden Team\n- Zudem haben Sie die Möglichkeit, Abläufe aktiv mitzugestalten und die Weiterentwicklung der Praxis mitzuprägen\nIhre Kompetenzen:\n- Sie verfügen über den Facharzttitel in Allgemeiner Innerer Medizin oder sind als Praktischer Arzt / Praktische Ärztin tätig\n- Die langfristige Betreuung und persönliche Begleitung Ihrer Patientinnen und Patienten bereitet Ihnen Freude\n- Sie zeichnen sich durch eine teamorientierte, zuverlässige und engagierte Arbeitsweise aus\n- Sehr gute Deutschkenntnisse auf mindestens C1-Niveau sind Voraussetzung für die Erteilung der BAB- sowie der OKP-Zulassung im Kanton Bern\nIhre Vorteile:\n- Attraktive Strukturen mit Beteiligungsmöglichkeit\n- Zentrale Lage am Bahnhof Thun\n- 6 Wochen Ferien und eine Woche Weiterbildung bezahlt\n- Möglichkeit den FA Sonografie zu absolvieren\nIhr Kontakt:\n#3994\nSabine Roth\n+41 (0)31 310 98 79\ns.roth@medimeo.ch"
+      },
+      "location": "Region Bern / Berner Oberland / Emmental",
+      "canton": "BE",
+      "url": "https://medimeo.ch/job/hausarzt-hausaerztin-mit-attraktiver-umsatzbeteiligung-3994/",
+      "source": "Medimeo AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T13:23:26.682Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23T00:00:00+01:00",
+      "postedDate": "2026-12-23T00:00:00+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://medimeo.ch/job/hausarzt-hausaerztin-mit-attraktiver-umsatzbeteiligung-3994/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+        ],
+        "en": [
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+        ],
+        "fr": [
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+        ]
+      },
+      "previousSlugs": [
+        "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3004",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T13:23:26.682Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T13:23:26.682Z"
     }
   ]
 }
