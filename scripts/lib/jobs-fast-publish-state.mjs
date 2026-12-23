@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { getFirestoreDb } from "./firestore-admin.mjs";
 import { newJobFirstSeenIso } from "./new-jobs-sitemap.mjs";
+import { nextOfferHold } from "./jobs-fast-offer-defects.mjs";
 
 const COLLECTION = "ciJobsFastPublishState";
 const META_ID = "meta";
@@ -463,6 +464,32 @@ export async function updateFastPublishPendingHubs({ add = [], remove = [] }, { 
     for (const { path, canton, locale } of add) hubs.set(path, { path, canton, locale });
     for (const path of remove) hubs.delete(path);
     transaction.set(ref, { hubs: [...hubs.values()] });
+  });
+}
+
+const OFFER_HOLDS_DOC = "deferred-offers";
+
+export async function readFastPublishOfferHolds({ db } = {}) {
+  const firestore = db || (await getFirestoreDb());
+  const snapshot = await firestore.collection(COLLECTION).doc(OFFER_HOLDS_DOC).get();
+  return snapshot.exists ? Object.values(snapshot.data()?.offers || {}) : [];
+}
+
+/** `failed` entries count one more attempt; `remove` drops the holds of settled offers. */
+export async function updateFastPublishOfferHolds(
+  { failed = [], remove = [] },
+  { db, now = Date.now() } = {},
+) {
+  if (failed.length === 0 && remove.length === 0) return;
+  const firestore = db || (await getFirestoreDb());
+  const ref = firestore.collection(COLLECTION).doc(OFFER_HOLDS_DOC);
+  await firestore.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    const offers = { ...(snapshot.data()?.offers || {}) };
+    for (const id of remove) delete offers[stateKey(id)];
+    for (const entry of failed)
+      offers[stateKey(entry.id)] = nextOfferHold(offers[stateKey(entry.id)], entry, now);
+    transaction.set(ref, { offers, updatedAtMs: now });
   });
 }
 

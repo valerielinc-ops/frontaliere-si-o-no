@@ -3,7 +3,9 @@ import {
   discoverFastPublishJobs,
   fastPublishJobFingerprint,
   markFastPublishJobsPublished,
+  readFastPublishOfferHolds,
   readFastPublishPendingHubs,
+  updateFastPublishOfferHolds,
   updateFastPublishPendingHubs,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 
@@ -75,6 +77,19 @@ function job(id, daysAgo, overrides = {}) {
 }
 
 describe("jobs-fast durable state", () => {
+  it("counts the attempts of a defective offer across runs and forgets settled ones", async () => {
+    const db = new FakeFirestore();
+    const failed = [{ id: "bad", hash: "h1", reason: "asset-unavailable: logo 404" }];
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+    await updateFastPublishOfferHolds({ failed }, { db, now });
+    await updateFastPublishOfferHolds({ failed }, { db, now: now + 3_600_000 });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([
+      { ...failed[0], attempts: 2, nextAttemptAtMs: now + 3 * 3_600_000 },
+    ]);
+    await updateFastPublishOfferHolds({ remove: ["bad"] }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+  });
+
   it("persists hub retries separately and acknowledges only verified routes", async () => {
     const db = new FakeFirestore();
     const hubs = [
