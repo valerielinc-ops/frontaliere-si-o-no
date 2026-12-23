@@ -104,6 +104,31 @@ describe('ownSlugNamesPosting()', () => {
     expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(true);
   });
 
+  it.each([
+    ['biel-lugano', 'Biel', 'BE'],
+    ['lugano-biel', 'Biel', 'BE'],
+    ['lugano-und-biel', 'Biel', 'BE'],
+    ['biel-lyss', 'Biel', 'BE'],
+    ['st-gallen-biel', 'Biel', 'BE'],
+  ])('refuses a slug that names two towns: %s for a posting in %s', (ending, location, canton) => {
+    const slug = `reinigung-putz-beispiel-${ending}`;
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(false);
+  });
+
+  it.each([
+    ['reinigung-putz-beispiel-biel-bienne', 'Biel', 'BE'],
+    ['reinigung-putz-beispiel-luzern-kriens', 'Luzern, Kriens', 'LU'],
+    // Sales (FR) and Wald (ZH) are municipalities, here they are words of the title.
+    ['sales-manager-putz-beispiel-biel', 'Biel', 'BE'],
+    ['pflege-wald-und-wiese-putz-beispiel-biel', 'Biel', 'BE'],
+    // The town followed by its canton, and employers that carry a town in their name.
+    ['reinigung-putz-beispiel-biel-bern', 'Biel', 'BE'],
+    ['spezialist-roche-riga', 'Riga', 'BS', { company: 'Roche', companyKey: 'roche' }],
+    ['maurer-bau-beispiel-ag-zweigniederlassung-altdorf-biel', 'Biel', 'BE', { company: 'Bau Beispiel AG, Zweigniederlassung Altdorf', companyKey: 'bau-beispiel' }],
+  ] as Array<[string, string, string, Partial<Row>?]>)('accepts %s for a posting in %s: one town only', (slug, location, canton, extra) => {
+    expect(ownSlugNamesPosting(row(slug, location, canton, extra), slug)).toBe(true);
+  });
+
   it('does not take the country for a place', () => {
     const slug = 'reinigung-putz-beispiel-switzerland-winterthur';
     expect(ownSlugNamesPosting(row(slug, 'Pratteln Center, Switzerland', 'BL'), slug)).toBe(false);
