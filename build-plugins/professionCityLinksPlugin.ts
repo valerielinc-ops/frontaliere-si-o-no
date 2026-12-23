@@ -37,7 +37,7 @@ import {
 } from './professionCityData';
 import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
 import { professionCityHubPath } from './professionCityLandings';
-import { contractFrenchPlace, professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
+import { fitPlacePrepositions, professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
 import {
   staticPagesFlushed,
   professionCitiesFlushed,
@@ -242,7 +242,7 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
           const city = professionCityName(locale, cityKey, def.display);
           const hubPath = professionCityHubPath(locale, def);
           const top = links.slice(0, MAX_BLOCK_LINKS);
-          if (patchPage(distDir, hubPath, renderCompactBlock(HUB_MARKER, contractFrenchPlace(copy.hubHeading(city), city), top), HUB_MARKER, failures)) {
+          if (patchPage(distDir, hubPath, renderCompactBlock(HUB_MARKER, fitPlacePrepositions(locale, copy.hubHeading(city), city), top), HUB_MARKER, failures)) {
             hubs++;
             hubLinks.push({ href: hubPath, label: city });
             direct.push(...links.slice(MAX_BLOCK_LINKS).map((l) => l.href));

@@ -175,6 +175,12 @@ const AREA_NAMES: ReadonlySet<string> = new Set([
 ]);
 const AREA_PREFIX_RE = /^(?:region|regione|raum|grossraum|agglomeration|kanton|canton|cantone|bezirk|district|distretto|nahe|naehe|near|vicino|environs|umgebung)\b/;
 const COUNTRY_NAMES: ReadonlySet<string> = new Set(['schweiz', 'svizzera', 'suisse', 'switzerland', 'ch']);
+/** A listing that names one of these is not in Switzerland, whatever town the rest looks like. */
+const FOREIGN_NAMES: ReadonlySet<string> = new Set([
+  'deutschland', 'germany', 'germania', 'allemagne', 'osterreich', 'oesterreich', 'austria', 'autriche',
+  'italia', 'italy', 'italien', 'italie', 'frankreich', 'france', 'francia', 'liechtenstein',
+]);
+const FOREIGN_TOWN_RE = /\bim breisgau\b/;
 /** Canton names in the four languages, to tell a canton suffix from a second town. */
 const CANTON_SUFFIXES: Readonly<Record<string, readonly string[]>> = {
   ZH: ['zurich', 'zuerich', 'zurigo'], BE: ['bern', 'berne', 'berna'], LU: ['luzern', 'lucerne', 'lucerna'],
@@ -255,16 +261,26 @@ function jobCanton(job: LocatedJob): string | null | undefined {
   return resolveKnownJobCanton({ canton: job.canton }) ?? undefined;
 }
 
-/** The only municipality of `list` in that canton (in Switzerland when the canton is unknown). */
-function only(list: readonly ProfessionCityDef[] | undefined, canton: string | null): ProfessionCityDef | null {
-  if (!list) return null;
-  const inCanton = canton ? list.filter((d) => d.cantonUrlKey === resolveCantonGroup(canton)) : list;
-  return inCanton.length === 1 ? inCanton[0] : null;
+function inCanton(list: readonly ProfessionCityDef[] | undefined, canton: string | null): readonly ProfessionCityDef[] {
+  if (!list || !canton) return list ?? [];
+  return list.filter((d) => d.cantonUrlKey === resolveCantonGroup(canton));
 }
 
-/** A name several municipalities carry says nothing without a canton. */
+/** The only municipality of `list` in that canton (in Switzerland when the canton is unknown). */
+function only(list: readonly ProfessionCityDef[] | undefined, canton: string | null): ProfessionCityDef | null {
+  const found = inCanton(list, canton);
+  return found.length === 1 ? found[0] : null;
+}
+
+/** Without a canton, a name that also is another town, quarter or village says nothing («Muri», «Rapperswil»). */
 function isSharedName(key: string, canton: string | null, idx: Indexes): boolean {
-  return !canton && (idx.official.get(key)?.length ?? 0) > 1;
+  if (canton) return false;
+  const places = [idx.official, idx.exonyms, idx.quarters, idx.localities, idx.short].flatMap((index) => index.get(key) ?? []);
+  return new Set(places).size > 1;
+}
+
+function isAbroad(source: string): boolean {
+  return FOREIGN_TOWN_RE.test(nameKey(source)) || source.split(/[,;|()]|\s[-–—/]\s/).some((part) => FOREIGN_NAMES.has(nameKey(part)));
 }
 
 function isAreaLabel(key: string): boolean {
@@ -311,7 +327,7 @@ function exactMatch(value: string, canton: string | null, idx: Indexes): Profess
     ?? only(idx.quarters.get(key), canton)
     ?? only(idx.localities.get(key), canton)
     // A bare «Affoltern» that is a quarter too stays unresolved.
-    ?? (idx.official.has(key) ? null : only(idx.short.get(key), canton));
+    ?? (inCanton(idx.official.get(key), canton).length > 0 ? null : only(idx.short.get(key), canton));
 }
 
 /** A name at the end («Kantonsspital Frauenfeld») or at the start («Lugano Centro») of the string. */
@@ -352,6 +368,7 @@ function resolve(job: LocatedJob): ProfessionCityDef | null {
   const sources = [job.addressLocality, job.location]
     .map((v) => (typeof v === 'string' ? v.trim() : ''))
     .filter(Boolean);
+  if (sources.some(isAbroad)) return null;
   let area = false;
   for (const source of sources) {
     const candidates = placeCandidates(source, canton);

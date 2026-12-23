@@ -46,6 +46,22 @@ describe('resolveJobMunicipality', () => {
     expect(at({ addressLocality: 'Wil' })).toBeNull();
   });
 
+  it('gives no city to a bare name that is also another town or quarter, unless the canton tells', () => {
+    for (const addressLocality of ['Muri', 'Oberwil', 'Rapperswil', 'Wohlen']) {
+      expect(at({ addressLocality }), addressLocality).toBeNull();
+    }
+    expect(at({ addressLocality: 'Muri', canton: 'AG' })).toBe('muri');
+    expect(at({ addressLocality: 'Muri', canton: 'BE' })).toBe('muri-bei-bern');
+    expect(at({ addressLocality: 'Rapperswil', canton: 'SG' })).toBe('rapperswil-jona');
+  });
+
+  it('never places a listing from abroad in the Swiss town of the same name', () => {
+    for (const location of ['Freiburg im Breisgau', 'Freiburg, Germany', 'Lindau, Deutschland', 'Rheinfelden (Deutschland)', 'Basel, Deutschland']) {
+      expect(at({ location }), location).toBeNull();
+      expect(at({ addressLocality: location.split(/[ ,]/)[0], location }), location).toBeNull();
+    }
+  });
+
   it('rejects a town outside the canton of the listing and an unreadable canton', () => {
     expect(at({ addressLocality: 'Lugano', canton: 'ZH' })).toBeNull();
     expect(at({ addressLocality: 'Lugano', canton: 'XX' })).toBeNull();

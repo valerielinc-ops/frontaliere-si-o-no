@@ -11,7 +11,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { emitProfessionCityPages, professionCityHubPath, type ProfessionCityEmitResult } from '@/build-plugins/professionCityLandings';
 import { professionCityLinksPlugin } from '@/build-plugins/professionCityLinksPlugin';
 import { getProfessionCityDef, isWrittenProfessionCityPath } from '@/build-plugins/professionCityData';
-import { contractFrenchPlace } from '@/build-plugins/professionCityNames';
+import { contractFrenchPlace, fitPlacePrepositions } from '@/build-plugins/professionCityNames';
 import { buildProfessionCantonPath } from '@/build-plugins/professionCantonData';
 import { _resetProfessionJobsAggregateCache } from '@/build-plugins/professionJobsAggregate';
 import {
@@ -101,6 +101,12 @@ describe('pages over every municipality', () => {
     expect(html).toContain('au Locle');
     expect(html).not.toMatch(/(?:à|de) Le Locle/);
     expect(contractFrenchPlace('offres à Les Bois, près de Les Bois', 'Les Bois')).toBe('offres aux Bois, près des Bois');
+  });
+
+  it('writes «ad» before an Italian town name in A, and only there', () => {
+    expect(fitPlacePrepositions('it', 'Lavoro a Ascona, vicino a Locarno', 'Ascona')).toBe('Lavoro ad Ascona, vicino a Locarno');
+    expect(fitPlacePrepositions('it', 'Lavoro a Lugano', 'Lugano')).toBe('Lavoro a Lugano');
+    expect(fitPlacePrepositions('en', 'not a Ascona phrase', 'Ascona')).toBe('not a Ascona phrase');
   });
 
   it('links nearby communes with a page and the canton page of the profession', () => {

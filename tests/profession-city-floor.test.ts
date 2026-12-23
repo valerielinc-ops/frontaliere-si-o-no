@@ -19,6 +19,7 @@ import {
   PROFESSION_CITY_DEFS,
 } from '../build-plugins/professionCityData';
 import { professionCityName, professionCitySearchRole } from '../build-plugins/professionCityNames';
+import { MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { INFEED_AD_EXPERIMENT_RC_KILL_KEY, INFEED_AD_TREATMENT_CANTONS } from '../services/adExperiment';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
@@ -746,6 +747,7 @@ describe('text-to-HTML ratio of the sparsest page the family can render', () => 
     vi.setSystemTime(new Date('2027-05-01T10:00:00Z'));
     try {
       const low: string[] = [];
+      let fewestWords = Infinity;
       for (const def of sample) {
         for (const id of allIds) {
           for (const topEmployers of [[], [{ name: 'AG', count: 1 }]]) {
@@ -753,9 +755,11 @@ describe('text-to-HTML ratio of the sparsest page the family can render', () => 
               const snapshot: ProfessionJobsSnapshot = {
                 liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [job], jobs: [job], topEmployers,
               };
-              const html = published(renderProfessionCityPage({
+              const page = renderProfessionCityPage({
                 locale, cityKey: def.key, id, snapshot, cantonCount: 1 + others, distDir: '',
-              }).html);
+              });
+              fewestWords = Math.min(fewestWords, page.words);
+              const html = published(page.html);
               const ratio = (Buffer.byteLength(extractVisibleText(html)) / Buffer.byteLength(html)) * 100;
               if (ratio < 10.5) low.push(`${def.key} ${id} ${ratio.toFixed(2)}`);
             }
@@ -763,6 +767,9 @@ describe('text-to-HTML ratio of the sparsest page the family can render', () => 
         }
       }
       expect(low).toEqual([]);
+      // Each build pass renders its own locales, so the word gate would split a
+      // pair between pages and bridges if it could fire in one locale only.
+      expect(fewestWords).toBeGreaterThan(2 * MIN_INDEXABLE_WORDS);
     } finally {
       vi.useRealTimers();
     }

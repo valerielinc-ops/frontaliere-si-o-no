@@ -82,7 +82,7 @@ import {
   renderProfessionCityOffers,
 } from './professionCityInsights';
 import {
-  contractFrenchPlace,
+  fitPlacePrepositions,
   professionCityHeadlineName,
   professionCityName,
   professionCityRoleInSentence,
@@ -412,7 +412,7 @@ function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: string, id: A
     '</head>',
     `    <meta http-equiv="refresh" content="0; url=${targetUrl}">\n  </head>`,
   );
-  return locale === 'fr' ? contractFrenchPlace(bridge, cityDisplay) : bridge;
+  return fitPlacePrepositions(locale, bridge, cityDisplay);
 }
 
 export function renderProfessionCityPage(opts: {
@@ -604,7 +604,7 @@ ${professionCityInlineAd}</div>`;
     robots: 'index,follow',
     distDir,
   });
-  const html = locale === 'fr' ? contractFrenchPlace(rendered, cityDisplay) : rendered;
+  const html = fitPlacePrepositions(locale, rendered, cityDisplay);
 
   return { html, words: countHtmlBodyWords(html) };
 }

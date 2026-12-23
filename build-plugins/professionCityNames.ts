@@ -114,6 +114,13 @@ export function contractFrenchPlace(text: string, city: string): string {
     .replaceAll(`de ${city}`, `${article === 'Le' ? 'du' : 'des'} ${rest}`);
 }
 
+/** Fits the prepositions of a finished text to the town: «au Locle», «ad Ascona». */
+export function fitPlacePrepositions(locale: ProfessionLocale, text: string, city: string): string {
+  if (locale === 'fr') return contractFrenchPlace(text, city);
+  if (locale === 'it' && city.startsWith('A')) return text.replaceAll(` a ${city}`, ` ad ${city}`);
+  return text;
+}
+
 /** In Italian these two also name the canton, which has its own landing family. */
 const IT_MARKED_AS_CITY: ReadonlySet<string> = new Set(['zurich', 'geneve']);
 
