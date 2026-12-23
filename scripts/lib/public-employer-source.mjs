@@ -37,6 +37,7 @@ const DEFAULT_DELAY_MS = 1500;
 
 /* ── Requests ──────────────────────────────────────────────── */
 
+/** @param {{ origins?: string[], delayMs?: number, fetchImpl?: Function, lookupImpl?: Function }} [options] */
 export function createPublicReader({ origins, delayMs = DEFAULT_DELAY_MS, fetchImpl, lookupImpl } = {}) {
   const policy = createSpecUrlPolicy({ seedUrls: origins }, { lookupImpl });
   return {

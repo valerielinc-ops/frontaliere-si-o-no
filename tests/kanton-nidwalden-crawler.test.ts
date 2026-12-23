@@ -88,7 +88,7 @@ describe('Kanton Nidwalden', () => {
       lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
       fetchImpl: async (url: string | URL) => new Response(String(url).endsWith('/robots.txt') ? '' : bytes, { status: String(url).endsWith('/robots.txt') ? 404 : 200 }),
     });
-    const page = await reader.read(ad('a'), { captureBytes: true });
+    const page = await reader.read(ad('a'), { captureBytes: true }) as { bytes?: ArrayBuffer };
     expect([...new Uint8Array(page.bytes as ArrayBuffer)]).toEqual([...bytes]);
     await expect(reader.read('https://example.org/anhang.pdf', { captureBytes: true })).rejects.toThrow('fetch failed');
     await reader.close();
