@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { renderProfessionCantonPage } from '../../build-plugins/professionCantonLandings';
 import { renderProfessionCityPage } from '../../build-plugins/professionCityLandings';
-import { buildProfessionCityPath, PROFESSION_CITY_DEFS } from '../../build-plugins/professionCityData';
+import {
+  buildProfessionCityPath,
+  PROFESSION_CITY_BASELINE_KEYS,
+  PROFESSION_CITY_DEFS,
+} from '../../build-plugins/professionCityData';
 import { professionCitySearchRole } from '../../build-plugins/professionCityNames';
 import {
   PROFESSION_JOURNEY_ANCHORS,
@@ -273,8 +277,16 @@ describe('profession city journey', () => {
   );
 
   // The `location-*` routes are served as archived job ads, not as lists.
+  // The family is every municipality: the first cities, names shared between
+  // cantons and the longest names.
+  const sample = [...new Set([
+    ...PROFESSION_CITY_DEFS.slice(0, PROFESSION_CITY_BASELINE_KEYS.length),
+    ...PROFESSION_CITY_DEFS.filter((def) => def.display !== def.plainName).slice(0, 8),
+    ...[...PROFESSION_CITY_DEFS].sort((x, y) => y.plainName.length - x.plainName.length).slice(0, 8),
+  ])];
+
   it.each(LOCALES)('links no city-filter route anywhere, empty states included (%s)', (locale) => {
-    for (const def of PROFESSION_CITY_DEFS) {
+    for (const def of sample) {
       for (const snapshot of [JOBS, { ...JOBS, liveCount: 1, topEmployers: [] }]) {
         const { html } = renderProfessionCityPage({ locale, cityKey: def.key, id: 'infermiere', snapshot, distDir: '' });
         const hrefs = openingTags(html, 'a').map((tag) => attribute(tag, 'href') ?? '');
@@ -284,7 +296,7 @@ describe('profession city journey', () => {
         expect(searches.length, def.key).toBeGreaterThan(1);
         for (const href of searches) {
           const q = new URL(href, 'https://frontaliereticino.ch').searchParams.get('q');
-          expect(q, def.key).toBe(`${professionCitySearchRole(locale, 'infermiere')} ${def.display.toLowerCase()}`);
+          expect(q, def.key).toBe(`${professionCitySearchRole(locale, 'infermiere')} ${def.plainName.toLowerCase()}`);
         }
       }
     }

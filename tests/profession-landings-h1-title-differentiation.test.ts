@@ -97,7 +97,11 @@ import {
   PROFESSION_CANTON_KEYS,
   buildProfessionCantonPath,
 } from '../build-plugins/professionCantonData';
-import { PROFESSION_CITY_KEYS } from '../build-plugins/professionCityData';
+import {
+  PROFESSION_CITY_BASELINE_KEYS,
+  PROFESSION_CITY_IDS,
+  PROFESSION_CITY_KEYS,
+} from '../build-plugins/professionCityData';
 import {
   PROFESSION_IDS,
   PROFESSION_LOCALES,
@@ -254,11 +258,15 @@ describe('profession-CITY — il gemello latente resta chiuso', () => {
     expect(src).toMatch(/title: pageTitle,/);
   });
 
-  it('copre tutte le combinazioni citta\' × professione × locale', () => {
+  it('copre le citta\' storiche e i nomi piu\' lunghi × professione × locale', () => {
+    // La famiglia e' ogni comune (2110): oltre alle 11 citta' storiche contano i
+    // nomi piu' lunghi, gli unici che possono spingere il titolo al ripiego.
+    const longest = [...PROFESSION_CITY_KEYS].sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, 25);
+    const sample = [...new Set([...PROFESSION_CITY_BASELINE_KEYS, ...longest])];
     const dupes: string[] = [];
     let rendered = 0;
-    for (const cityKey of PROFESSION_CITY_KEYS) {
-      for (const id of PROFESSION_IDS) {
+    for (const cityKey of sample) {
+      for (const id of PROFESSION_CITY_IDS) {
         for (const locale of PROFESSION_LOCALES as readonly ProfessionLocale[]) {
           const { html } = renderProfessionCityPage({
             locale, cityKey, id, snapshot: SNAP, distDir: '',
@@ -270,7 +278,7 @@ describe('profession-CITY — il gemello latente resta chiuso', () => {
       }
     }
     expect(rendered).toBe(
-      PROFESSION_CITY_KEYS.length * PROFESSION_IDS.length * PROFESSION_LOCALES.length,
+      sample.length * PROFESSION_CITY_IDS.length * PROFESSION_LOCALES.length,
     );
     expect(dupes).toEqual([]);
   });

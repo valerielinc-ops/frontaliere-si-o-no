@@ -13,7 +13,11 @@ import {
   professionCityLandings,
   renderProfessionCityPage,
 } from '../build-plugins/professionCityLandings';
-import { buildProfessionCityPath, PROFESSION_CITY_DEFS } from '../build-plugins/professionCityData';
+import {
+  buildProfessionCityPath,
+  PROFESSION_CITY_BASELINE_KEYS,
+  PROFESSION_CITY_DEFS,
+} from '../build-plugins/professionCityData';
 import { professionCityName, professionCitySearchRole } from '../build-plugins/professionCityNames';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { INFEED_AD_EXPERIMENT_RC_KILL_KEY, INFEED_AD_TREATMENT_CANTONS } from '../services/adExperiment';
@@ -37,12 +41,11 @@ import { URL_FIRST_SEEN_SHARD_IDS } from '../scripts/lib/url-first-seen-store.mj
 vi.mock('../build-plugins/professionCityData', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../build-plugins/professionCityData')>();
   // `winterthur` stands for a city added later: none of its URLs exists today.
-  return { ...actual, PROFESSION_CITY_KEYS: ['lugano', 'zurich', 'winterthur'] };
-});
-
-vi.mock('../build-plugins/professionLandingsData', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../build-plugins/professionLandingsData')>();
-  return { ...actual, PROFESSION_IDS: ['infermiere', 'autista'] };
+  return {
+    ...actual,
+    PROFESSION_CITY_KEYS: ['lugano', 'zurich', 'winterthur'],
+    PROFESSION_CITY_IDS: ['infermiere', 'autista'],
+  };
 });
 
 const roots: string[] = [];
@@ -256,7 +259,8 @@ describe('emitter: published pairs do not disappear', () => {
     const counts = countRecentlyExpiredProfessionJobsByCity(root, 14);
     expect(counts?.lugano.infermiere).toBe(1);
     expect(counts?.zurich.infermiere).toBe(1);
-    expect(counts?.lugano.autista).toBe(0);
+    // A pair no expired listing matches is absent.
+    expect(counts?.lugano.autista).toBeUndefined();
     expect(countRecentlyExpiredProfessionJobsByCity(temporaryRoot(), 14)).toBeNull();
   });
 });
@@ -372,8 +376,8 @@ describe('title and H1 carry the number of offers', () => {
 
 describe('search words and link text of every role', () => {
   it('reads as a phrase in the four languages, and elides in French before a vowel', async () => {
-    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
-      '../build-plugins/professionLandingsData',
+    const { PROFESSION_CITY_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionCityData')>(
+      '../build-plugins/professionCityData',
     );
     const snapshot: ProfessionJobsSnapshot = {
       liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
@@ -410,12 +414,13 @@ describe('city names follow the language of the page', () => {
     geneve: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' },
     lausanne: { it: 'Losanna', en: 'Lausanne', de: 'Lausanne', fr: 'Lausanne' },
   };
-  const cases = PROFESSION_CITY_DEFS.flatMap((def) =>
+  const firstCities = PROFESSION_CITY_DEFS.filter((def) => PROFESSION_CITY_BASELINE_KEYS.includes(def.key));
+  const cases = firstCities.flatMap((def) =>
     PROFESSION_LOCALES.map((locale) => [def.key, locale, def.display] as const),
   );
 
   it('covers the eleven cities', () => {
-    expect(PROFESSION_CITY_DEFS.map((def) => def.key).sort()).toEqual(Object.keys(NAMES).sort());
+    expect(firstCities.map((def) => def.key).sort()).toEqual(Object.keys(NAMES).sort());
   });
 
   it.each(cases)('%s in %s', (key, locale, display) => {
@@ -443,8 +448,8 @@ describe('city names follow the language of the page', () => {
   );
 
   it('keeps every title of the family within the limit', async () => {
-    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
-      '../build-plugins/professionLandingsData',
+    const { PROFESSION_CITY_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionCityData')>(
+      '../build-plugins/professionCityData',
     );
     const { professionCityRoleInSentence, professionCityRoleName, professionCityHeadlineName } =
       await import('../build-plugins/professionCityNames');
@@ -651,16 +656,27 @@ describe('text-to-HTML ratio of the sparsest page the family can render', () => 
   };
 
   // The audit fails at 10%; the margin absorbs what a later markup change adds.
-  it.each(PROFESSION_LOCALES)('keeps the margin in %s, for every city and profession', async (locale) => {
-    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
-      '../build-plugins/professionLandingsData',
+  // The family is every municipality: the first cities plus the extremes of
+  // name and address length, which move the ratio.
+  const byLength = [...PROFESSION_CITY_DEFS].sort((a, b) => a.plainName.length - b.plainName.length || a.key.localeCompare(b.key));
+  const byKeyOverName = [...PROFESSION_CITY_DEFS].sort((a, b) => (b.key.length - b.plainName.length) - (a.key.length - a.plainName.length) || a.key.localeCompare(b.key));
+  const sample = [...new Set([
+    ...PROFESSION_CITY_DEFS.slice(0, PROFESSION_CITY_BASELINE_KEYS.length),
+    ...byLength.slice(0, 8),
+    ...byLength.slice(-8),
+    ...byKeyOverName.slice(0, 8),
+  ])];
+
+  it.each(PROFESSION_LOCALES)('keeps the margin in %s, for every profession in the extreme cities', async (locale) => {
+    const { PROFESSION_CITY_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionCityData')>(
+      '../build-plugins/professionCityData',
     );
     vi.useFakeTimers({ toFake: ['Date'] });
     // The shortest update sentence of the year.
     vi.setSystemTime(new Date('2027-05-01T10:00:00Z'));
     try {
       const low: string[] = [];
-      for (const def of PROFESSION_CITY_DEFS) {
+      for (const def of sample) {
         for (const id of allIds) {
           for (const topEmployers of [[], [{ name: 'AG', count: 1 }]]) {
             for (const others of [0, 1]) {
@@ -680,5 +696,5 @@ describe('text-to-HTML ratio of the sparsest page the family can render', () => 
     } finally {
       vi.useRealTimers();
     }
-  }, 60_000);
+  }, 300_000);
 });

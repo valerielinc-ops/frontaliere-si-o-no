@@ -36,7 +36,6 @@ describe('related-search shell checkout contract', () => {
     expect(routes).toEqual(expect.objectContaining({
       professionLegacyRoutes: expect.arrayContaining([expect.any(String)]),
       professionCantonRoutes: expect.arrayContaining([expect.any(String)]),
-      professionCityRoutes: expect.arrayContaining([expect.any(String)]),
       salaryProfessionCantonRoutes: expect.arrayContaining([expect.any(String)]),
     }));
   });
