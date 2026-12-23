@@ -11,7 +11,7 @@
       "source": "Schulen Kanton Schaffhausen",
       "sourceLang": "de",
       "crawledAt": "2026-12-23T13:23:50.149Z",
-      "slug": "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit",
+      "slug": "insegnante-di-classe-a-livello-dell-asilo-100-pensum-asilo-nell-unita-scuola-emmersberg-geissberg-schulen-kanton",
       "title": "Klassenlehrperson an Kindergartenstufe, 100% Pensum (Kindergarten in der Schuleinheit Emmersberg-Geissberg)",
       "titleByLocale": {
         "de": "Klassenlehrperson an Kindergartenstufe, 100% Pensum (Kindergarten in der Schuleinheit Emmersberg-Geissberg)",
@@ -38,10 +38,10 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "slugByLocale": {
-        "it": "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit",
-        "en": "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit",
+        "it": "insegnante-di-classe-a-livello-dell-asilo-100-pensum-asilo-nell-unita-scuola-emmersberg-geissberg-schulen-kanton",
+        "en": "class-teacher-at-kindergarten-level-100-pensum-kindergarten-in-the-school-unit-emmersberg-geissberg-schulen-kanton",
         "de": "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit",
-        "fr": "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit"
+        "fr": "professeur-au-niveau-de-la-maternelle-100-pensum-maternelle-dans-l-unite-scolaire-emmersberg-geissberg-schulen-kanton"
       },
       "experienceLevel": "junior",
       "salaryMin": 57500,
@@ -63,7 +63,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:23:50.149Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:23:50.149Z"
+      "firstSeenAt": "2026-12-23T13:23:50.149Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit"
+        ],
+        "en": [
+          "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit"
+        ],
+        "fr": [
+          "klassenlehrperson-an-kindergartenstufe-100-pensum-kindergarten-in-der-schuleinheit"
+        ]
+      }
     },
     {
       "id": "umantis-schaffhausen-schulen-2470",
@@ -2402,7 +2413,7 @@
       "source": "Schulen Kanton Schaffhausen",
       "sourceLang": "de",
       "crawledAt": "2026-12-23T13:23:50.149Z",
-      "slug": "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton",
+      "slug": "maestro-asilo-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton-schaffhausen-thayngen",
       "title": "Lehrperson Kindergarten Thayngen, 100 % (Kindergarten Merzenbrunnen)",
       "titleByLocale": {
         "it": "Maestro asilo Thayngen, 100% (Kindergarten Merzenbrunnen)",
@@ -2429,10 +2440,10 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "slugByLocale": {
-        "it": "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton",
-        "en": "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton",
+        "it": "maestro-asilo-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton-schaffhausen-thayngen",
+        "en": "teacher-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton-schaffhausen-thayngen",
         "de": "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton",
-        "fr": "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton"
+        "fr": "professeur-de-maternelle-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton-schaffhausen-thayngen"
       },
       "firstSeenAt": "2026-12-21T09:13:59.943Z",
       "salaryMin": 57500,
@@ -2453,7 +2464,18 @@
       "streetAddress": "Thayngen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T13:23:50.149Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton"
+        ],
+        "en": [
+          "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton"
+        ],
+        "fr": [
+          "lehrperson-kindergarten-thayngen-100-kindergarten-merzenbrunnen-schulen-kanton"
+        ]
+      }
     },
     {
       "id": "umantis-schaffhausen-schulen-2423",
@@ -3099,7 +3121,7 @@
       "postingDateSource": "unknown",
       "slugByLocale": {
         "it": "shp-orientation-school-20-70-schulen-kanton-schaffhausen-stein-am-rhein",
-        "en": "shp-orientierungsschule-20-70-schulen-kanton-schaffhausen-stein-am-rhein",
+        "en": "shp-orientation-school-20-70-schulen-kanton-schaffhausen-stein-am-rhein",
         "de": "shp-orientierungsschule-20-70-schulen-kanton-schaffhausen-stein-am-rhein",
         "fr": "ecole-d-orientation-du-shp-20-70-schulen-kanton-schaffhausen-stein-am-rhein"
       },
@@ -3112,6 +3134,9 @@
           "shp-orientierungsschule-20-70-schulen-kanton-schaffhausen-stein-am-rhein"
         ],
         "fr": [
+          "shp-orientierungsschule-20-70-schulen-kanton-schaffhausen-stein-am-rhein"
+        ],
+        "en": [
           "shp-orientierungsschule-20-70-schulen-kanton-schaffhausen-stein-am-rhein"
         ]
       },

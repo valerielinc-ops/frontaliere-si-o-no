@@ -244,12 +244,12 @@
     },
     {
       "id": "clariant-e09c913c3486",
-      "slug": "finance-trainee-clariant-pratteln",
+      "slug": "finanza-apprendista-clariant-pratteln",
       "slugByLocale": {
         "en": "finance-trainee-clariant-pratteln",
-        "it": "finance-trainee-clariant-pratteln",
-        "de": "finance-trainee-clariant-pratteln",
-        "fr": "finance-trainee-clariant-pratteln"
+        "it": "finanza-apprendista-clariant-pratteln",
+        "de": "finanzen-auszubildender-clariant-pratteln",
+        "fr": "finance-apprenti-clariant-pratteln"
       },
       "company": "Clariant",
       "companyKey": "clariant",
@@ -312,16 +312,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T23:14:23.682Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:14:23.682Z"
+      "firstSeenAt": "2026-12-22T23:14:23.682Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finance-trainee-clariant-pratteln"
+        ],
+        "de": [
+          "finance-trainee-clariant-pratteln"
+        ],
+        "fr": [
+          "finance-trainee-clariant-pratteln"
+        ]
+      }
     },
     {
       "id": "clariant-5fb871d4aac7",
-      "slug": "audit-manager-m-f-d-clariant-pratteln",
+      "slug": "responsabile-dell-audit-m-f-d-clariant-pratteln",
       "slugByLocale": {
         "en": "audit-manager-m-f-d-clariant-pratteln",
-        "it": "audit-manager-m-f-d-clariant-pratteln",
+        "it": "responsabile-dell-audit-m-f-d-clariant-pratteln",
         "de": "audit-manager-m-f-d-clariant-pratteln",
-        "fr": "audit-manager-m-f-d-clariant-pratteln"
+        "fr": "gestionnaire-d-audit-h-f-d-clariant-pratteln"
       },
       "company": "Clariant",
       "companyKey": "clariant",
@@ -384,7 +395,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T23:14:23.204Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:14:23.204Z"
+      "firstSeenAt": "2026-12-22T23:14:23.204Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "audit-manager-m-f-d-clariant-pratteln"
+        ],
+        "fr": [
+          "audit-manager-m-f-d-clariant-pratteln"
+        ]
+      }
     }
   ]
 }

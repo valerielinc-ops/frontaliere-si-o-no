@@ -14855,12 +14855,12 @@
     },
     {
       "id": "spital-thurgau-bef39cc87075",
-      "slug": "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen",
+      "slug": "farmacista-farmacista-ospedaliero-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "apotheker-in-spitalapotheker-in-stgag-ch",
-        "it": "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "en": "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "fr": "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen"
+        "it": "farmacista-farmacista-ospedaliero-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "pharmacist-hospital-pharmacist-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "pharmacien-pharmacien-hospitalier-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -14907,16 +14907,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "apotheker-in-spitalapotheker-in-stgag-ch"
+          "apotheker-in-spitalapotheker-in-stgag-ch",
+          "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen"
         ],
         "en": [
-          "apotheker-in-spitalapotheker-in-stgag-ch"
+          "apotheker-in-spitalapotheker-in-stgag-ch",
+          "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen"
         ],
         "fr": [
-          "apotheker-in-spitalapotheker-in-stgag-ch"
+          "apotheker-in-spitalapotheker-in-stgag-ch",
+          "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen"
+        ],
+        "de": [
+          "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen"
         ]
       },
       "previousSlugs": [
+        "apotheker-in-spitalapotheker-in-spital-thurgau-stgag-kantonsspital-munsterlingen",
         "apotheker-in-spitalapotheker-in-stgag-ch"
       ],
       "salaryMin": 81500,
@@ -14942,9 +14949,9 @@
       "id": "spital-thurgau-76b2e982b098",
       "slug": "psicologi-spital-thurgau-stgag-weinfelden",
       "slugByLocale": {
+        "de": "psychologen-in-stgag-ch",
         "it": "psicologi-spital-thurgau-stgag-weinfelden",
         "en": "psychologists-spital-thurgau-stgag-weinfelden",
-        "de": "psychologen-in-stgag-ch",
         "fr": "psychologues-spital-thurgau-stgag-weinfelden"
       },
       "company": "Spital Thurgau (STGAG)",
@@ -15025,12 +15032,12 @@
     },
     {
       "id": "spital-thurgau-9e777c4fd72a",
-      "slug": "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen",
+      "slug": "infermiere-a-diplomato-a-sss-supsi-in-psicoterapia-spital-thurgau-stgag-munsterlingen",
       "slugByLocale": {
-        "it": "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen",
-        "en": "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch",
+        "it": "infermiere-a-diplomato-a-sss-supsi-in-psicoterapia-spital-thurgau-stgag-munsterlingen",
+        "en": "qualified-nurse-hf-fh-psychotherapy-spital-thurgau-stgag-munsterlingen",
         "de": "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch",
-        "fr": "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch"
+        "fr": "infirmier-infirmiere-diplome-e-hes-es-en-psychotherapie-spital-thurgau-stgag-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -15076,11 +15083,24 @@
       "department": "Pflege (inkl. Hebamme)",
       "contractDuration": "permanent",
       "previousSlugs": [
+        "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen",
         "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch",
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen"
+        ],
+        "en": [
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen",
           "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen",
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-stgag-ch"
+        ],
+        "de": [
+          "dipl-pflegefachmann-frau-hf-fh-psychotherapie-spital-thurgau-stgag-munsterlingen"
         ]
       },
       "firstSeenAt": "2026-12-22T09:05:57.417Z",
@@ -15106,9 +15126,9 @@
       "id": "spital-thurgau-f4b2492e0ac4",
       "slug": "gestione-operativa-aggiunto-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
+        "de": "stellvertretende-operative-leitung-aemp-stgag-ch",
         "it": "gestione-operativa-aggiunto-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
         "en": "deputy-operational-management-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen",
-        "de": "stellvertretende-operative-leitung-aemp-stgag-ch",
         "fr": "gestion-operationnelle-adjointe-aemp-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
@@ -15154,21 +15174,6 @@
       "requirementsByLocale": {},
       "department": "Med.-technisches & Med.-therapeutisches Personal",
       "contractDuration": "permanent",
-      "firstSeenAt": "2026-12-22T23:34:38.074Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "stellvertretende-operative-leitung-aemp-stgag-ch"
-        ],
-        "en": [
-          "stellvertretende-operative-leitung-aemp-stgag-ch"
-        ],
-        "fr": [
-          "stellvertretende-operative-leitung-aemp-stgag-ch"
-        ]
-      },
-      "previousSlugs": [
-        "stellvertretende-operative-leitung-aemp-stgag-ch"
-      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -15185,15 +15190,30 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:03:15.921Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:34:38.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ],
+        "en": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ],
+        "fr": [
+          "stellvertretende-operative-leitung-aemp-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stellvertretende-operative-leitung-aemp-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-715b9a590447",
       "slug": "infermiere-qualificato-hf-fh-a-lungo-termine-spital-thurgau-stgag-diessenhofen",
       "slugByLocale": {
+        "de": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
         "it": "infermiere-qualificato-hf-fh-a-lungo-termine-spital-thurgau-stgag-diessenhofen",
         "en": "qualified-nurse-hf-fh-long-term-spital-thurgau-stgag-diessenhofen",
-        "de": "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch",
         "fr": "infirmiere-qualifiee-hf-fh-long-terme-spital-thurgau-stgag-diessenhofen"
       },
       "company": "Spital Thurgau (STGAG)",
@@ -15239,21 +15259,6 @@
       "requirementsByLocale": {},
       "department": "Pflege (inkl. Hebamme)",
       "contractDuration": "permanent",
-      "firstSeenAt": "2026-12-22T23:34:37.349Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
-        ],
-        "en": [
-          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
-        ],
-        "fr": [
-          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
-        ]
-      },
-      "previousSlugs": [
-        "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
-      ],
       "salaryMin": 81500,
       "salaryMax": 114000,
       "salarySource": "estimated",
@@ -15270,7 +15275,22 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:03:15.638Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:34:37.349Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ],
+        "en": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ],
+        "fr": [
+          "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "diplomierte-pflegefachperson-hf-fh-langzeit-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-0545fb9c58f1",

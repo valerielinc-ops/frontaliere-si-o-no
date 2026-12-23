@@ -41,12 +41,18 @@
       "postingDateSource": "reported",
       "slugByLocale": {
         "it": "lehrperson-per-biologie-10-bis-14-lektionen-kanton-zug",
-        "en": "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c",
+        "en": "teacher-of-biology-10-to-14-lessons-kanton-zug-zug-zug",
         "de": "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c",
-        "fr": "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c"
+        "fr": "professeur-de-biologie-10-a-14-lecons-kanton-zug-zug-zug"
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c"
+        ],
+        "en": [
+          "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c"
+        ],
+        "fr": [
           "lehrperson-fur-biologie-10-bis-14-lektionen-kanton-zug-c20839bc-66a7-40ef-bd6c"
         ]
       },
@@ -74,7 +80,7 @@
     },
     {
       "id": "prospective-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a",
-      "slug": "lehrperson-per-deutsch-8-12-lektionen-kanton-zug",
+      "slug": "insegnante-di-tedesco-8-12-lezioni-kanton-zug-zug-zug",
       "company": "Kanton Zug",
       "companyKey": "prospective-kanton-zug",
       "companyDomain": "zg.prospective.ch",
@@ -109,17 +115,30 @@
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "lehrperson-per-deutsch-8-12-lektionen-kanton-zug",
-        "en": "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a",
+        "it": "insegnante-di-tedesco-8-12-lezioni-kanton-zug-zug-zug",
+        "en": "teacher-of-german-8-12-lessons-kanton-zug-zug-zug",
         "de": "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a",
-        "fr": "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a"
+        "fr": "professeur-d-allemand-8-12-lecons-kanton-zug-zug-zug"
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a",
+          "lehrperson-per-deutsch-8-12-lektionen-kanton-zug"
+        ],
+        "en": [
+          "lehrperson-per-deutsch-8-12-lektionen-kanton-zug",
           "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a"
+        ],
+        "fr": [
+          "lehrperson-per-deutsch-8-12-lektionen-kanton-zug",
+          "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a"
+        ],
+        "de": [
+          "lehrperson-per-deutsch-8-12-lektionen-kanton-zug"
         ]
       },
       "previousSlugs": [
+        "lehrperson-per-deutsch-8-12-lektionen-kanton-zug",
         "lehrperson-fur-deutsch-8-12-lektionen-kanton-zug-8deeb0ac-44cf-4ef6-b008-73518153af1a"
       ],
       "salaryMin": 69500,
@@ -143,7 +162,7 @@
     },
     {
       "id": "prospective-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
-      "slug": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
+      "slug": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
       "company": "Kanton Zug",
       "companyKey": "prospective-kanton-zug",
       "companyDomain": "zg.prospective.ch",
@@ -178,25 +197,28 @@
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
-        "en": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
+        "it": "approvazione-del-veicolo-del-leader-di-squadra-kanton-zug-steinhausen-zug",
+        "en": "team-leader-vehicle-approval-kanton-zug-steinhausen-zug",
         "de": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen",
-        "fr": "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
+        "fr": "homologation-du-vehicule-par-le-chef-d-equipe-kanton-zug-steinhausen-zug"
       },
       "category": "admin",
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
         ],
         "en": [
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
         ],
         "de": [
           "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
         ],
         "fr": [
-          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464"
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-ac8cc9cf-e66f-437b-8b1f-4325b1e44464",
+          "teamleiterin-teamleiter-fahrzeugzulassung-kanton-zug-steinhausen"
         ]
       },
       "previousSlugs": [
@@ -259,12 +281,18 @@
       "postingDateSource": "reported",
       "slugByLocale": {
         "it": "lehrperson-per-musik-8-12-lektionen-kanton-zug",
-        "en": "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f",
+        "en": "teacher-of-music-8-12-lessons-kanton-zug-zug-zug",
         "de": "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f",
-        "fr": "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f"
+        "fr": "professeur-de-musique-8-12-lecons-kanton-zug-zug-zug"
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f"
+        ],
+        "en": [
+          "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f"
+        ],
+        "fr": [
           "lehrperson-fur-musik-8-12-lektionen-kanton-zug-e0d5e65a-30c3-4d55-aba6-b772ade3678f"
         ]
       },
@@ -292,7 +320,7 @@
     },
     {
       "id": "prospective-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48",
-      "slug": "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48",
+      "slug": "rettore-rettore-della-scuola-cantonale-zug-kanton-zug-zug-zug",
       "company": "Kanton Zug",
       "companyKey": "prospective-kanton-zug",
       "companyDomain": "zg.prospective.ch",
@@ -327,10 +355,10 @@
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48",
-        "en": "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48",
+        "it": "rettore-rettore-della-scuola-cantonale-zug-kanton-zug-zug-zug",
+        "en": "rector-rector-of-the-cantonal-school-zug-kanton-zug-zug-zug",
         "de": "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48",
-        "fr": "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48"
+        "fr": "recteur-recteur-de-l-ecole-cantonale-zug-kanton-zug-zug-zug"
       },
       "experienceLevel": "senior",
       "salaryMin": 69500,
@@ -350,7 +378,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T22:54:51.297Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:54:51.297Z"
+      "firstSeenAt": "2026-12-22T22:54:51.297Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48"
+        ],
+        "en": [
+          "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48"
+        ],
+        "fr": [
+          "rektorin-rektor-der-kantonsschule-zug-kanton-zug-ba6a1fd3-ac99-4adb-a23b-7c6aafd3ac48"
+        ]
+      }
     },
     {
       "id": "prospective-kanton-zug-6ef8de3b-fd0f-4154-a0ad-8dd0e43eeb7d",

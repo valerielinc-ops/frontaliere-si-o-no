@@ -774,10 +774,10 @@
       "id": "institution-lavigny-8dcb510f0553",
       "slug": "cuocitore-in-un-unita-di-cura-al-100-institution-de-lavigny-lavigny",
       "slugByLocale": {
+        "fr": "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny",
         "it": "cuocitore-in-un-unita-di-cura-al-100-institution-de-lavigny-lavigny",
         "en": "cooker-in-a-100-care-unit-institution-de-lavigny-lavigny",
-        "de": "kocher-in-einer-100-pflegeeinheit-institution-de-lavigny-lavigny",
-        "fr": "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
+        "de": "kocher-in-einer-100-pflegeeinheit-institution-de-lavigny-lavigny"
       },
       "company": "Institution de Lavigny",
       "companyKey": "institution-lavigny",
@@ -821,21 +821,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "careerSiteUrl": "https://www.ilavigny.ch/emploi/",
-      "firstSeenAt": "2026-12-22T23:49:28.363Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
-        ],
-        "en": [
-          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
-        ],
-        "de": [
-          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
-        ]
-      },
-      "previousSlugs": [
-        "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
-      ],
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -852,7 +837,22 @@
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T14:55:47.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:49:28.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
+        ],
+        "en": [
+          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
+        ],
+        "de": [
+          "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
+        ]
+      },
+      "previousSlugs": [
+        "cuisinier-iere-en-unite-de-soins-a-100-institution-lavigny-lavigny"
+      ]
     },
     {
       "id": "institution-lavigny-3df85f16ccfb",

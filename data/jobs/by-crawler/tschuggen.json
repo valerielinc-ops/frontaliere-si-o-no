@@ -290,7 +290,7 @@
       "slugByLocale": {
         "it": "assistente-di-pulizia-m-f-d-tschuggen-collection-ascona",
         "en": "housekeeping-attendant-m-f-d-tschuggen-collection-ascona",
-        "de": "housekeeping-attendant-m-w-d-tschuggen-ch",
+        "de": "housekeeping-attendant-m-w-d-tschuggen-collection-ascona",
         "fr": "agent-de-menage-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -335,24 +335,23 @@
       "requirementsByLocale": {},
       "department": "Housekeeping",
       "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "housekeeping-attendant-m-w-d-tschuggen-ch",
-        "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "housekeeping-attendant-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
         "en": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
-        "de": [
-          "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "housekeeping-attendant-m-w-d-tschuggen-ch"
+      ],
       "firstSeenAt": "2026-11-19T21:40:49.739Z",
       "salaryMin": 53500,
       "salaryMax": 67000,
@@ -897,7 +896,7 @@
       "slugByLocale": {
         "it": "fiorista-all-80-con-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "florist-80-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "fleuriste-a-80-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -944,11 +943,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -957,14 +955,15 @@
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
-        "de": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+      ],
       "firstSeenAt": "2026-11-27T21:33:11.803Z",
       "salaryMin": 39600,
       "salaryMax": 60000,
@@ -991,7 +990,7 @@
       "slugByLocale": {
         "it": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
         "en": "technician-in-season-m-f-d-tschuggen-collection-ascona",
-        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "technicien-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1035,11 +1034,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -1048,14 +1046,15 @@
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
-        "de": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
           "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+      ],
       "firstSeenAt": "2026-12-02T14:56:35.153Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -1167,7 +1166,7 @@
       "slugByLocale": {
         "it": "responsabile-ristorante-m-f-d-tschuggen-collection-ascona",
         "en": "restaurant-manager-m-f-d-tschuggen-collection-ascona",
-        "de": "restaurant-manager-m-w-d-tschuggen-ch",
+        "de": "restaurant-manager-m-w-d-tschuggen-collection-ascona",
         "fr": "gestionnaire-de-restaurant-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1212,24 +1211,23 @@
       "requirementsByLocale": {},
       "department": "Administration",
       "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "restaurant-manager-m-w-d-tschuggen-ch",
-        "restaurant-manager-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "restaurant-manager-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ],
         "en": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ],
-        "de": [
-          "restaurant-manager-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "restaurant-manager-m-w-d-tschuggen-ch"
+      ],
       "firstSeenAt": "2026-12-07T21:31:58.349Z",
       "salaryMin": 72000,
       "salaryMax": 90500,
@@ -1794,7 +1792,7 @@
       "slugByLocale": {
         "it": "cacciatore-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "chasseur-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "chasseur-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1839,24 +1837,23 @@
       "requirementsByLocale": {},
       "department": "Loge",
       "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "en": [
           "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
-        "de": [
-          "chasseur-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
+      ],
       "firstSeenAt": "2026-12-15T09:12:48.837Z",
       "salaryMin": 53500,
       "salaryMax": 67000,
@@ -1883,7 +1880,7 @@
       "slugByLocale": {
         "it": "bagarino-m-f-d-tschuggen-collection-ascona",
         "en": "lifeguard-m-f-d-tschuggen-collection-ascona",
-        "de": "bademeister-m-w-d-tschuggen-ch",
+        "de": "bademeister-m-w-d-tschuggen-collection-ascona",
         "fr": "maitre-nageur-m-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1950,28 +1947,27 @@
       },
       "department": "Rooms Division",
       "hotelName": "Hotel Eden Roc",
-      "previousSlugs": [
-        "bademeister-m-w-d-tschuggen-ch",
-        "bagnino-m-f-d-tschuggen-collection-ascona",
-        "sauveteur-h-f-d-tschuggen-collection-ascona",
-        "bademeister-m-w-d-tschuggen-collection-ascona"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "bademeister-m-w-d-tschuggen-ch"
+        ],
         "it": [
           "bademeister-m-w-d-tschuggen-ch",
           "bagnino-m-f-d-tschuggen-collection-ascona"
         ],
-        "en": [
-          "bademeister-m-w-d-tschuggen-ch"
-        ],
-        "de": [
-          "bademeister-m-w-d-tschuggen-collection-ascona"
-        ],
         "fr": [
           "sauveteur-h-f-d-tschuggen-collection-ascona",
           "bademeister-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "bademeister-m-w-d-tschuggen-ch"
         ]
       },
+      "previousSlugs": [
+        "bademeister-m-w-d-tschuggen-ch",
+        "bagnino-m-f-d-tschuggen-collection-ascona",
+        "sauveteur-h-f-d-tschuggen-collection-ascona"
+      ],
       "firstSeenAt": "2026-12-15T09:12:48.127Z",
       "salaryMin": 53500,
       "salaryMax": 67000,

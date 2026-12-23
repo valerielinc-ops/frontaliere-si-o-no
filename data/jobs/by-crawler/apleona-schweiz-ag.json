@@ -550,12 +550,12 @@
     },
     {
       "id": "apleona-schweiz-ag-772c0bad897b",
-      "slug": "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich",
+      "slug": "tecnico-di-servizio-elettrico-m-f-d-apleona-schweiz-ag-zurich",
       "slugByLocale": {
         "de": "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich",
-        "it": "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich",
-        "en": "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich",
-        "fr": "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich"
+        "it": "tecnico-di-servizio-elettrico-m-f-d-apleona-schweiz-ag-zurich",
+        "en": "service-technician-electric-m-f-d-apleona-schweiz-ag-zurich",
+        "fr": "technicien-de-service-electrique-h-f-d-apleona-schweiz-ag-zurich"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -615,16 +615,27 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T13:08:22.756Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "en": [
+          "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "fr": [
+          "servicetechniker-elektro-m-w-d-apleona-schweiz-ag-zurich"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-62c0d37e44e7",
-      "slug": "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
+      "slug": "direttore-immobiliare-m-f-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
-        "it": "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
-        "en": "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
-        "fr": "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld"
+        "it": "direttore-immobiliare-m-f-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
+        "en": "real-estate-manager-m-f-d-60-100-apleona-schweiz-ag-koniz-liebefeld",
+        "fr": "directeur-immobilier-h-f-d-60-100-apleona-schweiz-ag-koniz-liebefeld"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -684,16 +695,27 @@
       "streetAddress": "Köniz-Liebefeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:08:22.451Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld"
+        ],
+        "en": [
+          "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-m-w-d-60-100-apleona-schweiz-ag-koniz-liebefeld"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-131f97203a1d",
-      "slug": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d",
+      "slug": "senior-responsabile-della-gestione-immobiliare-con-particolare-attenzione-al-settore-residenziale-m-f-d-apleona-schweiz",
       "slugByLocale": {
         "de": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d",
-        "it": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d",
-        "en": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d",
-        "fr": "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d"
+        "it": "senior-responsabile-della-gestione-immobiliare-con-particolare-attenzione-al-settore-residenziale-m-f-d-apleona-schweiz",
+        "en": "senior-property-management-with-focus-on-residential-properties-m-f-d-apleona-schweiz-ag-wallisellen",
+        "fr": "aine-gestion-immobiliere-axee-sur-les-proprietes-residentielles-h-f-d-apleona-schweiz-ag-wallisellen"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -757,7 +779,18 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T23:24:21.095Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:08:25.524Z"
+      "crawlerMissAt": "2026-12-23T13:08:25.524Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d"
+        ],
+        "en": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d"
+        ],
+        "fr": [
+          "senior-sachbearbeiter-immobilienbewirtschaftung-mit-fokus-auf-wohnliegenschaften-m-w-d"
+        ]
+      }
     },
     {
       "id": "apleona-schweiz-ag-60e261209ba4",

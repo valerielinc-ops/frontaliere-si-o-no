@@ -5029,12 +5029,12 @@
     },
     {
       "id": "unibe-330e727633f0",
-      "slug": "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern",
+      "slug": "impiegato-del-service-desk-it-80-100-universitat-bern-bern",
       "slugByLocale": {
-        "it": "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern",
-        "en": "it-servicedesk-mitarbeiter-in-80-100-universitat-bern-bern",
+        "it": "impiegato-del-service-desk-it-80-100-universitat-bern-bern",
+        "en": "it-service-desk-employee-80-100-universitat-bern-bern",
         "de": "it-servicedesk-mitarbeiter-in-80-100-unibe-bern",
-        "fr": "it-servicedesk-mitarbeiter-in-80-100-universitat-bern-bern"
+        "fr": "employe-du-service-desk-it-80-100-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5079,17 +5079,27 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-servicedesk-mitarbeiter-in-80-100-unibe-bern"
+        "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern",
+        "it-servicedesk-mitarbeiter-in-80-100-unibe-bern",
+        "it-servicedesk-mitarbeiter-in-80-100-universitat-bern-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern"
+          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern",
+          "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern"
         ],
         "en": [
-          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern"
+          "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern",
+          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern",
+          "it-servicedesk-mitarbeiter-in-80-100-universitat-bern-bern"
         ],
         "fr": [
-          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern"
+          "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern",
+          "it-servicedesk-mitarbeiter-in-80-100-unibe-bern",
+          "it-servicedesk-mitarbeiter-in-80-100-universitat-bern-bern"
+        ],
+        "de": [
+          "it-servicedesk-collaboratore-trice-in-80-100-universitat-bern"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.841Z",
@@ -5280,9 +5290,9 @@
     },
     {
       "id": "unibe-f59850540b9f",
-      "slug": "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern",
+      "slug": "professore-assistente-con-tenure-track-o-professore-straordinario-di-scienze-dello-sport-con-specializzazione-in",
       "slugByLocale": {
-        "it": "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern",
+        "it": "professore-assistente-con-tenure-track-o-professore-straordinario-di-scienze-dello-sport-con-specializzazione-in",
         "en": "assistant-professorship-with-tenure-track-or-extraordinary-professorship-for-sports-science-with-a-focus-on-sports",
         "de": "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft",
         "fr": "professeur-adjoint-titulaire-d-un-titre-ou-d-un-titre-de-professeur-extraordinaire-en-sciences-du-sport-axe-sur-la"
@@ -5331,16 +5341,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft"
+          "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft",
+          "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern"
         ],
         "en": [
+          "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern",
           "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft"
         ],
         "fr": [
+          "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern",
           "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft"
+        ],
+        "de": [
+          "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern"
         ]
       },
       "previousSlugs": [
+        "assistenzprofessur-con-tenure-track-o-ausserordentliche-professur-fur-sportwissenschaft-con-dem-schwerpunkt-sportpsychologie-100-universitat-bern",
         "assistenzprofessur-mit-tenure-track-oder-ausserordentliche-professur-fur-sportwissenschaft"
       ],
       "salaryMin": 68500,
@@ -5530,12 +5547,12 @@
     },
     {
       "id": "unibe-c75784cab63f",
-      "slug": "sachbearbeiter-in-lehradministration-universitat-bern-bern",
+      "slug": "addetto-a-all-amministrazione-didattica-universitat-bern-bern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-lehradministration-unibe-bern",
-        "it": "sachbearbeiter-in-lehradministration-universitat-bern-bern",
-        "en": "sachbearbeiter-in-lehradministration-universitat-bern-bern",
-        "fr": "sachbearbeiter-in-lehradministration-universitat-bern-bern"
+        "it": "addetto-a-all-amministrazione-didattica-universitat-bern-bern",
+        "en": "teaching-administration-officer-universitat-bern-bern",
+        "fr": "gestionnaire-administratif-administrative-de-l-enseignement-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5582,16 +5599,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-lehradministration-unibe-bern"
+          "sachbearbeiter-in-lehradministration-unibe-bern",
+          "sachbearbeiter-in-lehradministration-universitat-bern-bern"
         ],
         "en": [
-          "sachbearbeiter-in-lehradministration-unibe-bern"
+          "sachbearbeiter-in-lehradministration-unibe-bern",
+          "sachbearbeiter-in-lehradministration-universitat-bern-bern"
         ],
         "fr": [
-          "sachbearbeiter-in-lehradministration-unibe-bern"
+          "sachbearbeiter-in-lehradministration-unibe-bern",
+          "sachbearbeiter-in-lehradministration-universitat-bern-bern"
+        ],
+        "de": [
+          "sachbearbeiter-in-lehradministration-universitat-bern-bern"
         ]
       },
       "previousSlugs": [
+        "sachbearbeiter-in-lehradministration-universitat-bern-bern",
         "sachbearbeiter-in-lehradministration-unibe-bern"
       ],
       "salaryMin": 85000,

@@ -1316,7 +1316,7 @@
         "it": "leader-del-progetto-valfleurier-buttes",
         "en": "project-leader-valfleurier-buttes",
         "de": "projektleiter-valfleurier-buttes",
-        "fr": "chef-de-projets-richemont-buttes"
+        "fr": "chef-de-projets-valfleurier-buttes"
       },
       "company": "ValFleurier",
       "companyKey": "richemont",
@@ -1360,8 +1360,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "chef-de-projets-richemont-buttes",
-        "chef-de-projets-valfleurier-buttes"
+        "chef-de-projets-richemont-buttes"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1374,7 +1373,7 @@
           "chef-de-projets-richemont-buttes"
         ],
         "fr": [
-          "chef-de-projets-valfleurier-buttes"
+          "chef-de-projets-richemont-buttes"
         ]
       },
       "firstSeenAt": "2026-08-13T10:28:12.097Z",
@@ -6772,7 +6771,7 @@
       "slug": "boutique-assistant-tirocinante-cartier-geneva",
       "slugByLocale": {
         "it": "boutique-assistant-tirocinante-cartier-geneva",
-        "en": "boutique-assistant-intern-richemont-geneva",
+        "en": "boutique-assistant-intern-cartier-geneva",
         "de": "boutique-assistent-praktikant-cartier-geneva",
         "fr": "boutique-assistant-stagiaire-cartier-geneva"
       },
@@ -6818,15 +6817,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "boutique-assistant-intern-richemont-geneva",
-        "boutique-assistant-intern-cartier-geneva"
+        "boutique-assistant-intern-richemont-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
           "boutique-assistant-intern-richemont-geneva"
         ],
         "en": [
-          "boutique-assistant-intern-cartier-geneva"
+          "boutique-assistant-intern-richemont-geneva"
         ],
         "de": [
           "boutique-assistant-intern-richemont-geneva"
@@ -7283,7 +7281,7 @@
       "slug": "tirocinante-crm-100-iwc-schaffhausen",
       "slugByLocale": {
         "it": "tirocinante-crm-100-iwc-schaffhausen",
-        "en": "intern-crm-100-richemont-schaffhausen",
+        "en": "intern-crm-100-iwc-schaffhausen",
         "de": "praktikant-crm-100-iwc-schaffhausen",
         "fr": "stagiaire-crm-100-iwc-schaffhausen"
       },
@@ -7329,15 +7327,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "intern-crm-100-richemont-schaffhausen",
-        "intern-crm-100-iwc-schaffhausen"
+        "intern-crm-100-richemont-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "intern-crm-100-richemont-schaffhausen"
         ],
         "en": [
-          "intern-crm-100-iwc-schaffhausen"
+          "intern-crm-100-richemont-schaffhausen"
         ],
         "de": [
           "intern-crm-100-richemont-schaffhausen"
@@ -8292,7 +8289,7 @@
         "it": "partner-tecnologico-di-produzione-vacheron-constantin-le-brassus",
         "en": "manufacturing-technology-partner-richemont-le-brassus",
         "de": "partner-fur-fertigungstechnologie-vacheron-constantin-le-brassus",
-        "fr": "manufacturing-technology-partner-richemont-le-brassus"
+        "fr": "manufacturing-technology-partner-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -8336,8 +8333,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "manufacturing-technology-partner-richemont-le-brassus",
-        "manufacturing-technology-partner-vacheron-constantin-le-brassus"
+        "manufacturing-technology-partner-richemont-le-brassus"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8347,7 +8343,7 @@
           "manufacturing-technology-partner-richemont-le-brassus"
         ],
         "fr": [
-          "manufacturing-technology-partner-vacheron-constantin-le-brassus"
+          "manufacturing-technology-partner-richemont-le-brassus"
         ]
       },
       "needsRetranslation": true,
@@ -8551,7 +8547,7 @@
       "slug": "infrastrutture-project-manager-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "it": "infrastrutture-project-manager-vacheron-constantin-plan-les-ouates",
-        "en": "infrastructure-project-manager-richemont-plan-les-ouates",
+        "en": "infrastructure-project-manager-vacheron-constantin-plan-les-ouates",
         "de": "infrastrukturprojektmanager-vacheron-constantin-plan-les-ouates",
         "fr": "gestionnaire-de-projet-d-infrastructure-vacheron-constantin-plan-les-ouates"
       },
@@ -8597,15 +8593,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "infrastructure-project-manager-richemont-plan-les-ouates",
-        "infrastructure-project-manager-vacheron-constantin-plan-les-ouates"
+        "infrastructure-project-manager-richemont-plan-les-ouates"
       ],
       "previousSlugsByLocale": {
         "it": [
           "infrastructure-project-manager-richemont-plan-les-ouates"
         ],
         "en": [
-          "infrastructure-project-manager-vacheron-constantin-plan-les-ouates"
+          "infrastructure-project-manager-richemont-plan-les-ouates"
         ],
         "de": [
           "infrastructure-project-manager-richemont-plan-les-ouates"
@@ -8813,7 +8808,7 @@
         "it": "metodi-tecnici-di-qualita-cartier-manufacture-le-locle",
         "en": "technician-quality-methods-cartier-manufacture-le-locle",
         "de": "techniker-qualitatsmethoden-cartier-manufacture-le-locle",
-        "fr": "technicien-methodes-qualite-richemont-le-locle"
+        "fr": "technicien-methodes-qualite-cartier-manufacture-le-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -8857,8 +8852,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "technicien-methodes-qualite-richemont-le-locle",
-        "technicien-methodes-qualite-cartier-manufacture-le-locle"
+        "technicien-methodes-qualite-richemont-le-locle"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8871,7 +8865,7 @@
           "technicien-methodes-qualite-richemont-le-locle"
         ],
         "fr": [
-          "technicien-methodes-qualite-cartier-manufacture-le-locle"
+          "technicien-methodes-qualite-richemont-le-locle"
         ]
       },
       "firstSeenAt": "2026-11-26T21:32:55.680Z",
@@ -9392,7 +9386,7 @@
         "it": "sviluppatore-completo-stack-cartier-manufacture-le-cret-du-locle",
         "en": "full-stack-developer-cartier-manufacture-le-cret-du-locle",
         "de": "full-stack-entwickler-cartier-manufacture-le-cret-du-locle",
-        "fr": "developpeur-full-stack-richemont-le-cret-du-locle"
+        "fr": "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -9436,8 +9430,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "developpeur-full-stack-richemont-le-cret-du-locle",
-        "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
+        "developpeur-full-stack-richemont-le-cret-du-locle"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9450,7 +9443,7 @@
           "developpeur-full-stack-richemont-le-cret-du-locle"
         ],
         "fr": [
-          "developpeur-full-stack-cartier-manufacture-le-cret-du-locle"
+          "developpeur-full-stack-richemont-le-cret-du-locle"
         ]
       },
       "firstSeenAt": "2026-11-23T21:38:39.515Z",
@@ -9480,7 +9473,7 @@
         "it": "responsabile-manufacturing-le-brassus-vacheron-constantin-le-brassus",
         "en": "head-of-manufacturing-the-brassus-vacheron-constantin-le-brassus",
         "de": "leiter-manufacturing-le-brassus-vacheron-constantin-le-brassus",
-        "fr": "head-of-manufacturing-le-brassus-richemont-le-brassus"
+        "fr": "head-of-manufacturing-le-brassus-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -9524,8 +9517,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "head-of-manufacturing-le-brassus-richemont-le-brassus",
-        "head-of-manufacturing-le-brassus-vacheron-constantin-le-brassus"
+        "head-of-manufacturing-le-brassus-richemont-le-brassus"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9538,7 +9530,7 @@
           "head-of-manufacturing-le-brassus-richemont-le-brassus"
         ],
         "fr": [
-          "head-of-manufacturing-le-brassus-vacheron-constantin-le-brassus"
+          "head-of-manufacturing-le-brassus-richemont-le-brassus"
         ]
       },
       "firstSeenAt": "2026-12-03T09:33:12.211Z",
@@ -9738,7 +9730,7 @@
       "slug": "tirocinante-dtc-100-iwc-schaffhausen",
       "slugByLocale": {
         "it": "tirocinante-dtc-100-iwc-schaffhausen",
-        "en": "intern-dtc-100-richemont-schaffhausen",
+        "en": "intern-dtc-100-iwc-schaffhausen",
         "de": "praktikant-dtc-100-iwc-schaffhausen",
         "fr": "stagiaire-dtc-100-iwc-schaffhausen"
       },
@@ -9784,15 +9776,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "intern-dtc-100-richemont-schaffhausen",
-        "intern-dtc-100-iwc-schaffhausen"
+        "intern-dtc-100-richemont-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "intern-dtc-100-richemont-schaffhausen"
         ],
         "en": [
-          "intern-dtc-100-iwc-schaffhausen"
+          "intern-dtc-100-richemont-schaffhausen"
         ],
         "de": [
           "intern-dtc-100-richemont-schaffhausen"
@@ -9826,7 +9817,7 @@
       "slug": "responsabile-della-sicurezza-fisica-cartier-meyrin",
       "slugByLocale": {
         "it": "responsabile-della-sicurezza-fisica-cartier-meyrin",
-        "en": "physical-security-manager-richemont-meyrin",
+        "en": "physical-security-manager-cartier-meyrin",
         "de": "physischer-sicherheitsmanager-cartier-meyrin",
         "fr": "gestionnaire-de-la-securite-physique-cartier-meyrin"
       },
@@ -9872,15 +9863,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "physical-security-manager-richemont-meyrin",
-        "physical-security-manager-cartier-meyrin"
+        "physical-security-manager-richemont-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physical-security-manager-richemont-meyrin"
         ],
         "en": [
-          "physical-security-manager-cartier-meyrin"
+          "physical-security-manager-richemont-meyrin"
         ],
         "de": [
           "physical-security-manager-richemont-meyrin"
@@ -10014,7 +10004,7 @@
         "it": "manutenzione-tecnica-donze-baume-les-breuleux",
         "en": "maintenance-technician-donze-baume-les-breuleux",
         "de": "instandhaltungstechniker-donze-baume-les-breuleux",
-        "fr": "technicien-ne-de-maintenance-richemont-les-breuleux"
+        "fr": "technicien-ne-de-maintenance-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -10058,8 +10048,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "technicien-ne-de-maintenance-richemont-les-breuleux",
-        "technicien-ne-de-maintenance-donze-baume-les-breuleux"
+        "technicien-ne-de-maintenance-richemont-les-breuleux"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -10072,7 +10061,7 @@
           "technicien-ne-de-maintenance-richemont-les-breuleux"
         ],
         "fr": [
-          "technicien-ne-de-maintenance-donze-baume-les-breuleux"
+          "technicien-ne-de-maintenance-richemont-les-breuleux"
         ]
       },
       "firstSeenAt": "2026-11-23T21:38:39.463Z",
@@ -10269,7 +10258,7 @@
         "it": "bruciatore-van-cleef-arpels-meyrin",
         "en": "burner-van-cleef-arpels-meyrin",
         "de": "brenner-van-cleef-arpels-meyrin",
-        "fr": "graveur-richemont-meyrin"
+        "fr": "graveur-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -10313,8 +10302,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "graveur-richemont-meyrin",
-        "graveur-van-cleef-arpels-meyrin"
+        "graveur-richemont-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -10327,7 +10315,7 @@
           "graveur-richemont-meyrin"
         ],
         "fr": [
-          "graveur-van-cleef-arpels-meyrin"
+          "graveur-richemont-meyrin"
         ]
       },
       "firstSeenAt": "2026-11-26T21:32:55.658Z",
@@ -10357,7 +10345,7 @@
         "it": "movimenti-di-sviluppo-del-leader-del-progetto-vacheron-constantin-le-brassus",
         "en": "project-leader-development-movements-vacheron-constantin-le-brassus",
         "de": "projektleiter-entwicklungsbewegungen-vacheron-constantin-le-brassus",
-        "fr": "chef-de-projet-developpement-mouvements-richemont-le-brassus"
+        "fr": "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -10401,8 +10389,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "chef-de-projet-developpement-mouvements-richemont-le-brassus",
-        "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
+        "chef-de-projet-developpement-mouvements-richemont-le-brassus"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -10415,7 +10402,7 @@
           "chef-de-projet-developpement-mouvements-richemont-le-brassus"
         ],
         "fr": [
-          "chef-de-projet-developpement-mouvements-vacheron-constantin-le-brassus"
+          "chef-de-projet-developpement-mouvements-richemont-le-brassus"
         ]
       },
       "firstSeenAt": "2026-12-03T09:33:12.189Z",
@@ -10527,7 +10514,7 @@
       "slug": "boutique-client-experience-coordinatore-geneva-boutique-van-cleef-arpels-geneva",
       "slugByLocale": {
         "it": "boutique-client-experience-coordinatore-geneva-boutique-van-cleef-arpels-geneva",
-        "en": "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva",
+        "en": "boutique-client-experience-coordinator-geneva-boutique-van-cleef-arpels-geneva",
         "de": "boutique-client-experience-koordinator-geneva-boutique-van-cleef-arpels-geneva",
         "fr": "boutique-client-experience-coordinateur-geneva-boutique-van-cleef-arpels-geneva"
       },
@@ -10573,15 +10560,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva",
-        "boutique-client-experience-coordinator-geneva-boutique-van-cleef-arpels-geneva"
+        "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
           "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva"
         ],
         "en": [
-          "boutique-client-experience-coordinator-geneva-boutique-van-cleef-arpels-geneva"
+          "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva"
         ],
         "de": [
           "boutique-client-experience-coordinator-geneva-boutique-richemont-geneva"
@@ -10699,7 +10685,7 @@
         "it": "progettista-montblanc-le-locle",
         "en": "designer-richemont-le-locle",
         "de": "designer-richemont-le-locle",
-        "fr": "designer-richemont-le-locle"
+        "fr": "designer-montblanc-le-locle"
       },
       "company": "Montblanc",
       "companyKey": "richemont",
@@ -10743,15 +10729,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "designer-richemont-le-locle",
-        "designer-montblanc-le-locle"
+        "designer-richemont-le-locle"
       ],
       "previousSlugsByLocale": {
         "it": [
           "designer-richemont-le-locle"
         ],
         "fr": [
-          "designer-montblanc-le-locle"
+          "designer-richemont-le-locle"
         ]
       },
       "needsRetranslation": true,
@@ -11122,7 +11107,7 @@
         "it": "gestione-della-trasformazione-e-eccellenza-operativa-donze-baume-les-breuleux",
         "en": "transformation-manager-and-operational-excellence-donze-baume-les-breuleux",
         "de": "transformation-manager-und-operational-excellence-donze-baume-les-breuleux",
-        "fr": "responsable-transformation-et-excellence-operationnelle-richemont-les-breuleux"
+        "fr": "responsable-transformation-et-excellence-operationnelle-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -11166,8 +11151,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "responsable-transformation-et-excellence-operationnelle-richemont-les-breuleux",
-        "responsable-transformation-et-excellence-operationnelle-donze-baume-les-breuleux"
+        "responsable-transformation-et-excellence-operationnelle-richemont-les-breuleux"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11180,7 +11164,7 @@
           "responsable-transformation-et-excellence-operationnelle-richemont-les-breuleux"
         ],
         "fr": [
-          "responsable-transformation-et-excellence-operationnelle-donze-baume-les-breuleux"
+          "responsable-transformation-et-excellence-operationnelle-richemont-les-breuleux"
         ]
       },
       "firstSeenAt": "2026-11-26T21:32:55.625Z",
@@ -11382,7 +11366,7 @@
       "slug": "talent-tirocinante-van-cleef-arpels-geneva",
       "slugByLocale": {
         "it": "talent-tirocinante-van-cleef-arpels-geneva",
-        "en": "talent-intern-richemont-geneva",
+        "en": "talent-intern-van-cleef-arpels-geneva",
         "de": "talent-praktikant-van-cleef-arpels-geneva",
         "fr": "talent-stagiaire-van-cleef-arpels-geneva"
       },
@@ -11428,15 +11412,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "talent-intern-richemont-geneva",
-        "talent-intern-van-cleef-arpels-geneva"
+        "talent-intern-richemont-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
           "talent-intern-richemont-geneva"
         ],
         "en": [
-          "talent-intern-van-cleef-arpels-geneva"
+          "talent-intern-richemont-geneva"
         ],
         "de": [
           "talent-intern-richemont-geneva"
@@ -11470,7 +11453,7 @@
       "slug": "designer-di-orologi-100-iwc-schaffhausen",
       "slugByLocale": {
         "it": "designer-di-orologi-100-iwc-schaffhausen",
-        "en": "watch-designer-100-richemont-schaffhausen",
+        "en": "watch-designer-100-iwc-schaffhausen",
         "de": "uhrendesigner-100-iwc-schaffhausen",
         "fr": "designer-horloger-100-iwc-schaffhausen"
       },
@@ -11516,15 +11499,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "watch-designer-100-richemont-schaffhausen",
-        "watch-designer-100-iwc-schaffhausen"
+        "watch-designer-100-richemont-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "watch-designer-100-richemont-schaffhausen"
         ],
         "en": [
-          "watch-designer-100-iwc-schaffhausen"
+          "watch-designer-100-richemont-schaffhausen"
         ],
         "de": [
           "watch-designer-100-richemont-schaffhausen"
@@ -11560,7 +11542,7 @@
         "it": "guarda-analyst-panerai-neuchatel",
         "en": "watch-analyst-panerai-neuchatel",
         "de": "watch-analyst-panerai-neuchatel",
-        "fr": "horloger-analyste-richemont-neuchatel"
+        "fr": "horloger-analyste-panerai-neuchatel"
       },
       "company": "Panerai",
       "companyKey": "richemont",
@@ -11604,8 +11586,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "horloger-analyste-richemont-neuchatel",
-        "horloger-analyste-panerai-neuchatel"
+        "horloger-analyste-richemont-neuchatel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11618,7 +11599,7 @@
           "horloger-analyste-richemont-neuchatel"
         ],
         "fr": [
-          "horloger-analyste-panerai-neuchatel"
+          "horloger-analyste-richemont-neuchatel"
         ]
       },
       "firstSeenAt": "2026-11-26T21:32:55.617Z",
@@ -11820,7 +11801,7 @@
         "it": "boutique-assistant-tirocinante-vacheron-constantin-geneva",
         "en": "boutique-assistant-internal-vacheron-constantin-geneva",
         "de": "boutique-assistent-praktikant-vacheron-constantin-geneva",
-        "fr": "boutique-assistant-intern-richemont-geneva"
+        "fr": "boutique-assistant-intern-vacheron-constantin-geneva"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -11866,8 +11847,7 @@
       "previousSlugs": [
         "boutique-assistant-intern-richemont-geneva",
         "boutique-assistant-intern-richemont-geneva-2",
-        "boutique-assistant-intern-richemont-geneva-ykrmkt",
-        "boutique-assistant-intern-vacheron-constantin-geneva"
+        "boutique-assistant-intern-richemont-geneva-ykrmkt"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11884,8 +11864,8 @@
         ],
         "fr": [
           "boutique-assistant-intern-richemont-geneva-ykrmkt",
-          "boutique-assistant-intern-vacheron-constantin-geneva",
-          "boutique-assistant-intern-richemont-geneva-2"
+          "boutique-assistant-intern-richemont-geneva-2",
+          "boutique-assistant-intern-richemont-geneva"
         ]
       },
       "salaryMin": 57000,
@@ -12336,7 +12316,7 @@
       "slug": "vm-trade-marketing-tirocinante-6-months-internship-jaeger-lecoultre-meyrin",
       "slugByLocale": {
         "it": "vm-trade-marketing-tirocinante-6-months-internship-jaeger-lecoultre-meyrin",
-        "en": "vm-trade-marketing-intern-6-months-internship-richemont-meyrin",
+        "en": "vm-trade-marketing-intern-6-months-internship-jaeger-lecoultre-meyrin",
         "de": "vm-trade-marketing-praktikant-6-months-internship-jaeger-lecoultre-meyrin",
         "fr": "vm-trade-marketing-stagiaire-6-months-internship-jaeger-lecoultre-meyrin"
       },
@@ -12382,15 +12362,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "vm-trade-marketing-intern-6-months-internship-richemont-meyrin",
-        "vm-trade-marketing-intern-6-months-internship-jaeger-lecoultre-meyrin"
+        "vm-trade-marketing-intern-6-months-internship-richemont-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
           "vm-trade-marketing-intern-6-months-internship-richemont-meyrin"
         ],
         "en": [
-          "vm-trade-marketing-intern-6-months-internship-jaeger-lecoultre-meyrin"
+          "vm-trade-marketing-intern-6-months-internship-richemont-meyrin"
         ],
         "de": [
           "vm-trade-marketing-intern-6-months-internship-richemont-meyrin"
@@ -12592,7 +12571,7 @@
         "it": "fornitura-a-catena-traino-donze-baume-les-breuleux",
         "en": "supply-chain-trainee-donze-baume-les-breuleux",
         "de": "supply-chain-praktikant-donze-baume-les-breuleux",
-        "fr": "stagiaire-supply-chain-richemont-les-breuleux"
+        "fr": "stagiaire-supply-chain-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -12636,8 +12615,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "stagiaire-supply-chain-richemont-les-breuleux",
-        "stagiaire-supply-chain-donze-baume-les-breuleux"
+        "stagiaire-supply-chain-richemont-les-breuleux"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12650,7 +12628,7 @@
           "stagiaire-supply-chain-richemont-les-breuleux"
         ],
         "fr": [
-          "stagiaire-supply-chain-donze-baume-les-breuleux"
+          "stagiaire-supply-chain-richemont-les-breuleux"
         ]
       },
       "firstSeenAt": "2026-12-03T09:33:12.154Z",
@@ -12851,7 +12829,7 @@
       "slugByLocale": {
         "it": "commercial-direttore-iwc-schaffhausen",
         "en": "commercial-director-richemont-schaffhausen",
-        "de": "commercial-director-richemont-schaffhausen",
+        "de": "commercial-director-iwc-schaffhausen",
         "fr": "commercial-directeur-iwc-schaffhausen"
       },
       "company": "IWC",
@@ -12896,15 +12874,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "commercial-director-richemont-schaffhausen",
-        "commercial-director-iwc-schaffhausen"
+        "commercial-director-richemont-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "commercial-director-richemont-schaffhausen"
         ],
         "de": [
-          "commercial-director-iwc-schaffhausen"
+          "commercial-director-richemont-schaffhausen"
         ],
         "fr": [
           "commercial-director-richemont-schaffhausen"
@@ -13271,7 +13248,7 @@
         "it": "procurement-transformation-specialista-vacheron-constantin-plan-les-ouates",
         "en": "procurement-transformation-specialist-richemont-plan-les-ouates",
         "de": "procurement-transformation-spezialist-vacheron-constantin-plan-les-ouates",
-        "fr": "procurement-transformation-specialist-richemont-plan-les-ouates"
+        "fr": "procurement-transformation-specialist-vacheron-constantin-plan-les-ouates"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -13315,7 +13292,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "procurement-transformation-specialist-vacheron-constantin-plan-les-ouates",
         "procurement-transformation-specialist-richemont-plan-les-ouates"
       ],
       "previousSlugsByLocale": {
@@ -13326,7 +13302,7 @@
           "procurement-transformation-specialist-richemont-plan-les-ouates"
         ],
         "fr": [
-          "procurement-transformation-specialist-vacheron-constantin-plan-les-ouates"
+          "procurement-transformation-specialist-richemont-plan-les-ouates"
         ]
       },
       "needsRetranslation": true,
@@ -13357,7 +13333,7 @@
         "it": "specialista-cvcs-rcm-costruzione-cartier-manufacture-glovelier",
         "en": "cvcs-specialist-rcm-building-cartier-manufacture-glovelier",
         "de": "cvcs-spezialist-rcm-gebaude-cartier-manufacture-glovelier",
-        "fr": "specialiste-cvcs-mcr-batiment-richemont-glovelier"
+        "fr": "specialiste-cvcs-mcr-batiment-cartier-manufacture-glovelier"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -13401,8 +13377,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "specialiste-cvcs-mcr-batiment-richemont-glovelier",
-        "specialiste-cvcs-mcr-batiment-cartier-manufacture-glovelier"
+        "specialiste-cvcs-mcr-batiment-richemont-glovelier"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13415,7 +13390,7 @@
           "specialiste-cvcs-mcr-batiment-richemont-glovelier"
         ],
         "fr": [
-          "specialiste-cvcs-mcr-batiment-cartier-manufacture-glovelier"
+          "specialiste-cvcs-mcr-batiment-richemont-glovelier"
         ]
       },
       "firstSeenAt": "2026-12-08T21:34:55.711Z",
@@ -13627,7 +13602,7 @@
         "it": "regolatore-cnc-donze-baume-les-breuleux",
         "en": "cnc-adjuster-donze-baume-les-breuleux",
         "de": "cnc-einsteller-donze-baume-les-breuleux",
-        "fr": "regleur-cnc-richemont-les-breuleux"
+        "fr": "regleur-cnc-donze-baume-les-breuleux"
       },
       "company": "Donzé Baume",
       "companyKey": "richemont",
@@ -13671,8 +13646,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "regleur-cnc-richemont-les-breuleux",
-        "regleur-cnc-donze-baume-les-breuleux"
+        "regleur-cnc-richemont-les-breuleux"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13685,7 +13659,7 @@
           "regleur-cnc-richemont-les-breuleux"
         ],
         "fr": [
-          "regleur-cnc-donze-baume-les-breuleux"
+          "regleur-cnc-richemont-les-breuleux"
         ]
       },
       "firstSeenAt": "2026-12-16T23:02:49.216Z",
@@ -13713,7 +13687,7 @@
       "slug": "planning-manager-servizio-clienti-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "it": "planning-manager-servizio-clienti-vacheron-constantin-plan-les-ouates",
-        "en": "planning-manager-customer-service-richemont-plan-les-ouates",
+        "en": "planning-manager-customer-service-vacheron-constantin-plan-les-ouates",
         "de": "planning-manager-kundendienst-vacheron-constantin-plan-les-ouates",
         "fr": "planning-manager-service-client-vacheron-constantin-plan-les-ouates"
       },
@@ -13759,7 +13733,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "planning-manager-customer-service-vacheron-constantin-plan-les-ouates",
         "planning-manager-customer-service-richemont-plan-les-ouates"
       ],
       "previousSlugsByLocale": {
@@ -13767,7 +13740,7 @@
           "planning-manager-customer-service-richemont-plan-les-ouates"
         ],
         "en": [
-          "planning-manager-customer-service-vacheron-constantin-plan-les-ouates"
+          "planning-manager-customer-service-richemont-plan-les-ouates"
         ],
         "de": [
           "planning-manager-customer-service-richemont-plan-les-ouates"
@@ -13803,7 +13776,7 @@
         "it": "polizia-cartier-manufacture-le-cret-du-locle",
         "en": "policeman-cartier-manufacture-le-cret-du-locle",
         "de": "polizist-cartier-manufacture-le-cret-du-locle",
-        "fr": "polisseur-richemont-le-cret-du-locle"
+        "fr": "polisseur-cartier-manufacture-le-cret-du-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -13847,8 +13820,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "polisseur-richemont-le-cret-du-locle",
-        "polisseur-cartier-manufacture-le-cret-du-locle"
+        "polisseur-richemont-le-cret-du-locle"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13861,7 +13833,7 @@
           "polisseur-richemont-le-cret-du-locle"
         ],
         "fr": [
-          "polisseur-cartier-manufacture-le-cret-du-locle"
+          "polisseur-richemont-le-cret-du-locle"
         ]
       },
       "firstSeenAt": "2026-12-16T23:02:49.194Z",
@@ -14284,7 +14256,7 @@
         "it": "controller-di-gestione-cartier-manufacture-le-cret-du-locle",
         "en": "management-controller-cartier-manufacture-le-cret-du-locle",
         "de": "verwaltungskontrolleur-cartier-manufacture-le-cret-du-locle",
-        "fr": "controleur-de-gestion-richemont-le-cret-du-locle"
+        "fr": "controleur-de-gestion-cartier-manufacture-le-cret-du-locle"
       },
       "company": "Cartier Manufacture",
       "companyKey": "richemont",
@@ -14328,8 +14300,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "controleur-de-gestion-richemont-le-cret-du-locle",
-        "controleur-de-gestion-cartier-manufacture-le-cret-du-locle"
+        "controleur-de-gestion-richemont-le-cret-du-locle"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -14342,7 +14313,7 @@
           "controleur-de-gestion-richemont-le-cret-du-locle"
         ],
         "fr": [
-          "controleur-de-gestion-cartier-manufacture-le-cret-du-locle"
+          "controleur-de-gestion-richemont-le-cret-du-locle"
         ]
       },
       "firstSeenAt": "2026-12-16T23:02:49.138Z",
@@ -14631,7 +14602,7 @@
         "it": "responsabile-del-workshop-van-cleef-arpels-meyrin",
         "en": "head-of-workshop-van-cleef-arpels-meyrin",
         "de": "leiter-des-workshops-van-cleef-arpels-meyrin",
-        "fr": "responsable-d-atelier-richemont-meyrin"
+        "fr": "responsable-d-atelier-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -14686,6 +14657,9 @@
         ],
         "de": [
           "responsable-d-atelier-richemont-meyrin"
+        ],
+        "fr": [
+          "responsable-d-atelier-richemont-meyrin"
         ]
       },
       "firstSeenAt": "2026-12-22T11:51:39.913Z",
@@ -14710,12 +14684,12 @@
     },
     {
       "id": "richemont-a84053de0c1c",
-      "slug": "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin",
+      "slug": "leader-del-progetto-per-l-industrializzazione-e-le-prestazioni-van-cleef-arpels-meyrin",
       "slugByLocale": {
-        "it": "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin",
-        "en": "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin",
+        "it": "leader-del-progetto-per-l-industrializzazione-e-le-prestazioni-van-cleef-arpels-meyrin",
+        "en": "industrialization-and-performance-project-leader-van-cleef-arpels-meyrin",
         "de": "industrialisierung-und-performance-projektleiter-van-cleef-arpels-meyrin",
-        "fr": "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
+        "fr": "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -14759,16 +14733,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin",
         "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
+          "chef-de-projet-industrialisation-et-performance-richemont-meyrin",
+          "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin"
         ],
         "en": [
-          "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
+          "chef-de-projet-industrialisation-et-performance-richemont-meyrin",
+          "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin"
         ],
         "de": [
+          "chef-de-projet-industrialisation-et-performance-van-cleef-arpels-meyrin",
+          "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
+        ],
+        "fr": [
           "chef-de-projet-industrialisation-et-performance-richemont-meyrin"
         ]
       },
@@ -14964,7 +14945,7 @@
       "slug": "media-digital-communication-tirocinante-vacheron-constantin-plan-les-ouates",
       "slugByLocale": {
         "it": "media-digital-communication-tirocinante-vacheron-constantin-plan-les-ouates",
-        "en": "media-digital-communication-intern-richemont-plan-les-ouates",
+        "en": "media-digital-communication-intern-vacheron-constantin-plan-les-ouates",
         "de": "media-digital-communication-praktikant-vacheron-constantin-plan-les-ouates",
         "fr": "media-digital-communication-stagiaire-vacheron-constantin-plan-les-ouates"
       },
@@ -15020,6 +15001,9 @@
           "media-digital-communication-intern-richemont-plan-les-ouates"
         ],
         "fr": [
+          "media-digital-communication-intern-richemont-plan-les-ouates"
+        ],
+        "en": [
           "media-digital-communication-intern-richemont-plan-les-ouates"
         ]
       },
@@ -15283,12 +15267,12 @@
     },
     {
       "id": "richemont-0e7de4569924",
-      "slug": "responsible-sourcing-f-a-project-manager-richemont-bellevue",
+      "slug": "responsabile-responsabile-del-progetto-f-a-richemont-bellevue",
       "slugByLocale": {
         "en": "responsible-sourcing-f-a-project-manager-richemont-bellevue",
-        "it": "responsible-sourcing-f-a-project-manager-richemont-bellevue",
-        "de": "responsible-sourcing-f-a-project-manager-richemont-bellevue",
-        "fr": "responsible-sourcing-f-a-project-manager-richemont-bellevue"
+        "it": "responsabile-responsabile-del-progetto-f-a-richemont-bellevue",
+        "de": "responsible-sourcing-f-a-projektmanager-richemont-bellevue",
+        "fr": "gestionnaire-de-projet-responsable-des-f-et-a-richemont-bellevue"
       },
       "company": "Richemont",
       "companyKey": "richemont",
@@ -15351,7 +15335,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:51:04.177Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:51:04.177Z"
+      "firstSeenAt": "2026-12-23T13:51:04.177Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsible-sourcing-f-a-project-manager-richemont-bellevue"
+        ],
+        "de": [
+          "responsible-sourcing-f-a-project-manager-richemont-bellevue"
+        ],
+        "fr": [
+          "responsible-sourcing-f-a-project-manager-richemont-bellevue"
+        ]
+      }
     },
     {
       "id": "richemont-a22f7baf96c9",
@@ -15360,7 +15355,7 @@
         "it": "gestione-degli-appalti-van-cleef-arpels-villars-sur-glane",
         "en": "procurement-manager-richemont-villars-sur-glane",
         "de": "beschaffungsmanager-van-cleef-arpels-villars-sur-glane",
-        "fr": "procurement-manager-richemont-villars-sur-glane"
+        "fr": "procurement-manager-van-cleef-arpels-villars-sur-glane"
       },
       "company": "Van Cleef & Arpels",
       "companyKey": "richemont",
@@ -15411,6 +15406,9 @@
         ],
         "de": [
           "procurement-manager-richemont-villars-sur-glane"
+        ],
+        "fr": [
+          "procurement-manager-richemont-villars-sur-glane"
         ]
       },
       "previousSlugs": [
@@ -15440,7 +15438,7 @@
       "slug": "product-allocation-coordinatore-cartier-meyrin",
       "slugByLocale": {
         "it": "product-allocation-coordinatore-cartier-meyrin",
-        "en": "product-allocation-coordinator-richemont-meyrin",
+        "en": "product-allocation-coordinator-cartier-meyrin",
         "de": "product-allocation-koordinator-cartier-meyrin",
         "fr": "product-allocation-coordinateur-cartier-meyrin"
       },
@@ -15496,6 +15494,9 @@
           "product-allocation-coordinator-richemont-meyrin"
         ],
         "fr": [
+          "product-allocation-coordinator-richemont-meyrin"
+        ],
+        "en": [
           "product-allocation-coordinator-richemont-meyrin"
         ]
       },
@@ -15624,7 +15625,7 @@
         "it": "planner-valfleurier-buttes",
         "en": "planner-valfleurier-buttes",
         "de": "planer-valfleurier-buttes",
-        "fr": "planificateur-richemont-buttes"
+        "fr": "planificateur-valfleurier-buttes"
       },
       "company": "ValFleurier",
       "companyKey": "richemont",
@@ -15678,6 +15679,9 @@
           "planificateur-richemont-buttes"
         ],
         "de": [
+          "planificateur-richemont-buttes"
+        ],
+        "fr": [
           "planificateur-richemont-buttes"
         ]
       },
@@ -16123,12 +16127,12 @@
     },
     {
       "id": "richemont-cd1d7ea3a32d",
-      "slug": "ordonnanceur-h-f-x-richemont-glovelier",
+      "slug": "programmatore-m-f-x-richemont-glovelier",
       "slugByLocale": {
         "fr": "ordonnanceur-h-f-x-richemont-glovelier",
-        "it": "ordonnanceur-h-f-x-richemont-glovelier",
-        "en": "ordonnanceur-h-f-x-richemont-glovelier",
-        "de": "ordonnanceur-h-f-x-richemont-glovelier"
+        "it": "programmatore-m-f-x-richemont-glovelier",
+        "en": "m-f-x-programmer-richemont-glovelier",
+        "de": "m-w-x-programmierer-richemont-glovelier"
       },
       "company": "Richemont",
       "companyKey": "richemont",
@@ -16191,7 +16195,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:51:04.104Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:51:04.104Z"
+      "firstSeenAt": "2026-12-23T13:51:04.104Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ordonnanceur-h-f-x-richemont-glovelier"
+        ],
+        "en": [
+          "ordonnanceur-h-f-x-richemont-glovelier"
+        ],
+        "de": [
+          "ordonnanceur-h-f-x-richemont-glovelier"
+        ]
+      }
     },
     {
       "id": "richemont-c139a88aeb6d",
@@ -16282,7 +16297,7 @@
       "slug": "client-experience-tirocinante-6-months-internship-jaeger-lecoultre-meyrin",
       "slugByLocale": {
         "it": "client-experience-tirocinante-6-months-internship-jaeger-lecoultre-meyrin",
-        "en": "client-experience-intern-6-months-internship-richemont-meyrin",
+        "en": "client-experience-intern-6-months-internship-jaeger-lecoultre-meyrin",
         "de": "client-experience-praktikant-6-months-internship-jaeger-lecoultre-meyrin",
         "fr": "client-experience-stagiaire-6-months-internship-jaeger-lecoultre-meyrin"
       },
@@ -16338,6 +16353,9 @@
           "client-experience-intern-6-months-internship-richemont-meyrin"
         ],
         "fr": [
+          "client-experience-intern-6-months-internship-richemont-meyrin"
+        ],
+        "en": [
           "client-experience-intern-6-months-internship-richemont-meyrin"
         ]
       },
@@ -16603,7 +16621,7 @@
       "slug": "responsabile-del-progetto-cartier-meyrin",
       "slugByLocale": {
         "it": "responsabile-del-progetto-cartier-meyrin",
-        "en": "event-project-manager-richemont-meyrin",
+        "en": "event-project-manager-cartier-meyrin",
         "de": "event-projektmanager-cartier-meyrin",
         "fr": "gestionnaire-de-projet-de-l-evenement-cartier-meyrin"
       },
@@ -16657,6 +16675,9 @@
           "event-project-manager-richemont-meyrin"
         ],
         "fr": [
+          "event-project-manager-richemont-meyrin"
+        ],
+        "en": [
           "event-project-manager-richemont-meyrin"
         ]
       },
@@ -16796,12 +16817,12 @@
     },
     {
       "id": "richemont-3b2dad8065b4",
-      "slug": "group-learning-ecosystem-manager-richemont-bellevue",
+      "slug": "gruppo-di-apprendimento-ecosystem-manager-richemont-bellevue",
       "slugByLocale": {
         "en": "group-learning-ecosystem-manager-richemont-bellevue",
-        "it": "group-learning-ecosystem-manager-richemont-bellevue",
-        "de": "group-learning-ecosystem-manager-richemont-bellevue",
-        "fr": "group-learning-ecosystem-manager-richemont-bellevue"
+        "it": "gruppo-di-apprendimento-ecosystem-manager-richemont-bellevue",
+        "de": "manager-fur-gruppenlernokosysteme-richemont-bellevue",
+        "fr": "gestionnaire-d-ecosystemes-d-apprentissage-en-groupe-richemont-bellevue"
       },
       "company": "Richemont",
       "companyKey": "richemont",
@@ -16864,16 +16885,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:51:04.047Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:51:04.047Z"
+      "firstSeenAt": "2026-12-23T13:51:04.047Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "group-learning-ecosystem-manager-richemont-bellevue"
+        ],
+        "de": [
+          "group-learning-ecosystem-manager-richemont-bellevue"
+        ],
+        "fr": [
+          "group-learning-ecosystem-manager-richemont-bellevue"
+        ]
+      }
     },
     {
       "id": "richemont-624889cc6985",
-      "slug": "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus",
+      "slug": "internship-r-d-engineer-progettazione-e-analisi-dei-movimenti-di-orologi-m-f-vacheron-constantin-le-brassus",
       "slugByLocale": {
         "fr": "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus",
-        "it": "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus",
-        "en": "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus",
-        "de": "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus"
+        "it": "internship-r-d-engineer-progettazione-e-analisi-dei-movimenti-di-orologi-m-f-vacheron-constantin-le-brassus",
+        "en": "internship-r-d-engineer-design-analysis-of-watch-movements-m-f-vacheron-constantin-le-brassus",
+        "de": "praktikum-r-d-engineer-design-analyse-von-uhrwerken-m-w-vacheron-constantin-le-brassus"
       },
       "company": "Vacheron Constantin",
       "companyKey": "richemont",
@@ -16936,7 +16968,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T13:51:04.014Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:51:04.014Z"
+      "firstSeenAt": "2026-12-23T13:51:04.014Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus"
+        ],
+        "en": [
+          "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus"
+        ],
+        "de": [
+          "stage-ingenieur-r-d-conception-analyse-de-mouvements-horlogers-f-h-richemont-le-brassus"
+        ]
+      }
     },
     {
       "id": "richemont-a2bc506a8111",

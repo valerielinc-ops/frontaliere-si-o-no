@@ -7102,12 +7102,12 @@
     },
     {
       "id": "liebherr-62c98f13abcc",
-      "slug": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
+      "slug": "consulente-tecnico-per-elettrodomestici-svizzera-m-f-d-liebherr-nussbaumen",
       "slugByLocale": {
         "de": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "it": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "en": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen",
-        "fr": "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        "it": "consulente-tecnico-per-elettrodomestici-svizzera-m-f-d-liebherr-nussbaumen",
+        "en": "technical-consultant-for-domestic-appliances-switzerland-m-f-d-liebherr-nussbaumen",
+        "fr": "consultant-technique-pour-les-appareils-domestiques-suisse-h-f-d-liebherr-nussbaumen"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7171,7 +7171,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:19:29.208Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:19:29.208Z"
+      "firstSeenAt": "2026-12-23T13:19:29.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ],
+        "en": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ],
+        "fr": [
+          "technischer-berater-hausgerate-schweiz-m-w-d-liebherr-nussbaumen"
+        ]
+      }
     },
     {
       "id": "liebherr-1fc42ca70609",
@@ -7307,12 +7318,12 @@
     },
     {
       "id": "liebherr-2da5ef00b321",
-      "slug": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
+      "slug": "personalnel-ricambi-servizio-terra-movimento-m-f-liebherr-reiden",
       "slugByLocale": {
         "de": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "it": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "en": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden",
-        "fr": "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        "it": "personalnel-ricambi-servizio-terra-movimento-m-f-liebherr-reiden",
+        "en": "personnel-spare-parts-service-earth-movement-m-f-liebherr-reiden",
+        "fr": "personnel-service-des-pieces-detachees-mouvement-terrestre-h-f-liebherr-reiden"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7377,7 +7388,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:19:13.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:19:13.363Z"
+      "firstSeenAt": "2026-12-23T13:19:13.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ],
+        "en": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ],
+        "fr": [
+          "sachbearbeiter-ersatzteildienst-erdbewegung-m-w-liebherr-reiden"
+        ]
+      }
     },
     {
       "id": "liebherr-d78ad81bacb8",
@@ -7385,8 +7407,8 @@
       "slugByLocale": {
         "de": "leiter-it-m-w-liebherr-reiden",
         "it": "leiter-it-m-w-d-liebherr-reiden",
-        "en": "leiter-it-m-w-liebherr-reiden",
-        "fr": "leiter-it-m-w-liebherr-reiden"
+        "en": "head-of-it-m-f-liebherr-reiden",
+        "fr": "responsable-de-l-it-h-f-liebherr-reiden"
       },
       "company": "Liebherr",
       "companyKey": "liebherr",
@@ -7435,6 +7457,12 @@
       "liebherrSourceJobId": "86193",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-it-m-w-liebherr-reiden"
+        ],
+        "en": [
+          "leiter-it-m-w-liebherr-reiden"
+        ],
+        "fr": [
           "leiter-it-m-w-liebherr-reiden"
         ]
       },

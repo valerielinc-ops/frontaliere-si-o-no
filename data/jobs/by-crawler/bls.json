@@ -1804,9 +1804,9 @@
     },
     {
       "id": "bls-20994840d5dc",
-      "slug": "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
+      "slug": "diagnostico-a-bls-ag-bonigen",
       "slugByLocale": {
-        "it": "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
+        "it": "diagnostico-a-bls-ag-bonigen",
         "en": "diagnostician-in-bls-ag-bonigen",
         "de": "diagnostiker-in-bls-ch",
         "fr": "diagnosticien-in-bls-ag-bonigen"
@@ -1868,19 +1868,24 @@
         ]
       },
       "previousSlugs": [
-        "diagnostiker-in-bls-ch",
-        "diagnostico-a-bls-ag-bonigen"
+        "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
+        "diagnostiker-in-bls-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "diagnostiker-in-bls-ch",
-          "diagnostico-a-bls-ag-bonigen"
+          "diagnostico-a-bls-ag-bonigen-2ba0ea912e"
         ],
         "en": [
+          "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
           "diagnostiker-in-bls-ch"
         ],
         "fr": [
+          "diagnostico-a-bls-ag-bonigen-2ba0ea912e",
           "diagnostiker-in-bls-ch"
+        ],
+        "de": [
+          "diagnostico-a-bls-ag-bonigen-2ba0ea912e"
         ]
       },
       "firstSeenAt": "2026-09-26T23:39:56.296Z",
@@ -1908,7 +1913,7 @@
       "slugByLocale": {
         "it": "responsabile-del-progetto-nella-produzione-di-strategia-e-controllo-bls-ag-bern",
         "en": "project-manager-in-strategy-control-production-bls-ag-bern",
-        "de": "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+        "de": "projektmanager-in-strategie-steuerung-produktion-bls-ag-bern",
         "fr": "chef-de-projet-en-strategie-controle-production-bls-ag-bern"
       },
       "company": "BLS AG",
@@ -1965,9 +1970,8 @@
           "Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge"
         ]
       },
-      "previousSlugs": [
-        "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T09:11:00.251Z",
       "previousSlugsByLocale": {
         "it": [
           "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
@@ -1977,10 +1981,14 @@
         ],
         "fr": [
           "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
+        ],
+        "de": [
+          "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T09:11:00.251Z",
+      "previousSlugs": [
+        "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
+      ],
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -2000,12 +2008,12 @@
     },
     {
       "id": "bls-cddd130f88d4",
-      "slug": "fahrzeugmechaniker-in-bls-ag-bonigen",
+      "slug": "meccanico-del-veicolo-bls-ag-bonigen",
       "slugByLocale": {
-        "it": "fahrzeugmechaniker-in-bls-ag-bonigen",
-        "en": "fahrzeugmechaniker-in-bls-ag-bonigen",
+        "it": "meccanico-del-veicolo-bls-ag-bonigen",
+        "en": "vehicle-mechanic-in-bls-ag-bonigen",
         "de": "fahrzeugmechaniker-in-bls-ch",
-        "fr": "fahrzeugmechaniker-in-bls-ag-bonigen"
+        "fr": "mecanicien-automobile-bls-ag-bonigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2064,17 +2072,24 @@
         ]
       },
       "previousSlugs": [
+        "fahrzeugmechaniker-in-bls-ag-bonigen",
         "fahrzeugmechaniker-in-bls-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fahrzeugmechaniker-in-bls-ch"
+          "fahrzeugmechaniker-in-bls-ch",
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
         ],
         "en": [
-          "fahrzeugmechaniker-in-bls-ch"
+          "fahrzeugmechaniker-in-bls-ch",
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
         ],
         "fr": [
-          "fahrzeugmechaniker-in-bls-ch"
+          "fahrzeugmechaniker-in-bls-ch",
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
+        ],
+        "de": [
+          "fahrzeugmechaniker-in-bls-ag-bonigen"
         ]
       },
       "firstSeenAt": "2026-10-15T09:26:10.450Z",
@@ -2198,12 +2213,12 @@
     },
     {
       "id": "bls-ab5797eae16a",
-      "slug": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
+      "slug": "tecnico-nei-veicoli-ferroviari-bls-ag-bonigen",
       "slugByLocale": {
-        "it": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
-        "en": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
-        "de": "techniker-in-schienenfahrzeuge-bls-ch",
-        "fr": "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
+        "it": "tecnico-nei-veicoli-ferroviari-bls-ag-bonigen",
+        "en": "technician-in-rail-vehicles-bls-ag-bonigen",
+        "de": "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
+        "fr": "technicien-dans-les-vehicules-ferroviaires-bls-ag-bonigen"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2264,12 +2279,18 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "techniker-in-schienenfahrzeuge-bls-ch"
+          "techniker-in-schienenfahrzeuge-bls-ch",
+          "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
         ],
         "en": [
-          "techniker-in-schienenfahrzeuge-bls-ch"
+          "techniker-in-schienenfahrzeuge-bls-ch",
+          "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
         ],
         "fr": [
+          "techniker-in-schienenfahrzeuge-bls-ch",
+          "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
+        ],
+        "de": [
           "techniker-in-schienenfahrzeuge-bls-ch"
         ]
       },

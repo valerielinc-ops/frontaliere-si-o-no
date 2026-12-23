@@ -27198,12 +27198,12 @@
     {
       "id": "hirslanden-f5d16762b549",
       "externalId": "1382052155",
-      "slug": "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office",
+      "slug": "personale-responsabile-personale-responsabile-qualita-e-processi-responsabili-a-100-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden",
-        "it": "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office",
-        "en": "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden",
-        "fr": "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden"
+        "it": "personale-responsabile-personale-responsabile-qualita-e-processi-responsabili-a-100-hirslanden-klinik-hirslanden",
+        "en": "specialist-responsible-specialist-responsible-staff-quality-and-processes-a-100-hirslanden-klinik-hirslanden-corporate",
+        "fr": "specialiste-responsable-specialiste-personnel-responsable-qualite-et-processus-a-100-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27247,11 +27247,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office",
         "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden",
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office"
+        ],
+        "en": [
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office",
           "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden"
+        ],
+        "fr": [
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office",
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-und-prozesse-a-100-hirslanden"
+        ],
+        "de": [
+          "fachverantwortliche-fachverantwortlicher-stab-qualitat-e-prozesse-a-100-hirslanden-klinik-hirslanden-corporate-office"
         ]
       },
       "firstSeenAt": "2026-12-22T22:00:08.729Z",
@@ -27276,12 +27289,12 @@
     {
       "id": "hirslanden-9ff18f208644",
       "externalId": "1382072255",
-      "slug": "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a",
+      "slug": "dipl-tecnica-chirurgica-specialistica-ortho-traumatologia-chirurgia-degli-sportelli-a-50-100-hirslanden-klinik",
       "slugByLocale": {
         "de": "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a",
-        "it": "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a",
-        "en": "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a",
-        "fr": "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a"
+        "it": "dipl-tecnica-chirurgica-specialistica-ortho-traumatologia-chirurgia-degli-sportelli-a-50-100-hirslanden-klinik",
+        "en": "dipl-specialist-surgical-technique-ortho-traumatology-sports-surgery-a-50-100-hirslanden-klinik-hirslanden-klinik",
+        "fr": "dipl-technique-chirurgicale-specialisee-ortho-traumatologie-chirurgie-sportive-a-50-100-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27341,17 +27354,28 @@
       "streetAddress": "Hirslanden Klinik Hirslanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:03:25.334Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a"
+        ],
+        "en": [
+          "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a"
+        ],
+        "fr": [
+          "dipl-fachfrau-fachmann-operationstechnik-fachgruppe-ortho-traumatologie-sportchirurgie-a"
+        ]
+      }
     },
     {
       "id": "hirslanden-bc0f873af014",
       "externalId": "1382016355",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik",
+      "slug": "dipl-laboratorio-di-catetere-cardiaco-specializzato-in-allattamento-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik",
-        "it": "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik",
-        "en": "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik"
+        "it": "dipl-laboratorio-di-catetere-cardiaco-specializzato-in-allattamento-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "dipl-nursing-specialist-nursing-specialist-heart-catheter-laboratory-a-80-100-hirslanden-klinik-hirslanden-klinik-st",
+        "fr": "dipl-specialiste-des-soins-infirmiers-laboratoire-de-catheter-cardiaque-specialise-a-80-100-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27411,17 +27435,28 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:03:24.619Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-herzkatheterlabor-a-80-100-hirslanden-hirslanden-klinik"
+        ]
+      }
     },
     {
       "id": "hirslanden-fe11e1733ca6",
       "externalId": "1381988955",
-      "slug": "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna",
+      "slug": "disposizione-dei-pazienti-da-parte-dei-dipendenti-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st",
-        "it": "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna",
-        "en": "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st",
-        "fr": "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st"
+        "it": "disposizione-dei-pazienti-da-parte-dei-dipendenti-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "employee-patient-disposition-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "fr": "disposition-salariee-patiente-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27465,11 +27500,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna",
         "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st",
+          "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna",
           "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna",
+          "mitarbeiterin-mitarbeiter-patientendisposition-a-80-100-hirslanden-hirslanden-klinik-st"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-patientendisposition-a-80-100-hirslanden-klinik-st-anna"
         ]
       },
       "firstSeenAt": "2026-12-22T11:44:44.143Z",
@@ -27494,12 +27542,12 @@
     {
       "id": "hirslanden-b1759869a00e",
       "externalId": "1382033655",
-      "slug": "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden",
+      "slug": "personale-personale-servizio-stazionario-fatturazione-a-80-hirslanden-klinik-hirslanden-corporate-office",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden",
-        "it": "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden",
-        "en": "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden",
-        "fr": "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden"
+        "it": "personale-personale-servizio-stazionario-fatturazione-a-80-hirslanden-klinik-hirslanden-corporate-office",
+        "en": "personnel-personnel-stationary-service-desk-invoicing-a-80-hirslanden-klinik-hirslanden-corporate-office",
+        "fr": "facturation-du-bureau-de-service-du-personnel-et-des-postes-a-80-hirslanden-klinik-hirslanden-corporate-office"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27559,17 +27607,28 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T09:03:23.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-stationare-service-desk-fakturierung-a-80-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-aa56d778add0",
       "externalId": "1382166355",
-      "slug": "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st",
+      "slug": "persone-in-carica-a-60-80-hirslanden-klinik-hirslanden-klinik-st-anna",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st",
-        "it": "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st",
-        "en": "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st",
-        "fr": "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st"
+        "it": "persone-in-carica-a-60-80-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "person-in-charge-a-60-80-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "fr": "responsable-a-60-80-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27631,17 +27690,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:03:22.576Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:03:22.576Z"
+      "firstSeenAt": "2026-12-23T09:03:22.576Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-ertragssicherung-a-60-80-hirslanden-hirslanden-klinik-st"
+        ]
+      }
     },
     {
       "id": "hirslanden-e778663755a4",
       "externalId": "1382148055",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100",
+      "slug": "dipl-infermieristica-professionale-chirurgia-interdisciplinare-stroke-center-a-60-100-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100",
-        "it": "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100",
-        "en": "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100"
+        "it": "dipl-infermieristica-professionale-chirurgia-interdisciplinare-stroke-center-a-60-100-hirslanden-klinik-hirslanden",
+        "en": "dipl-nursing-professional-interdisciplinary-surgery-stroke-center-a-60-100-hirslanden-klinik-hirslanden-klinik",
+        "fr": "dipl-soins-infirmiers-professionnels-chirurgie-interdisciplinaire-centre-d-avc-a-60-100-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27703,7 +27773,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:03:21.742Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:03:21.742Z"
+      "firstSeenAt": "2026-12-23T09:03:21.742Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-interdisziplinare-chirurgie-stroke-center-a-60-100"
+        ]
+      }
     },
     {
       "id": "hirslanden-c237c554dbf8",

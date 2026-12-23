@@ -1521,9 +1521,9 @@
       "id": "georg-fischer-2dcd109d01f1",
       "slug": "consulente-commerciale-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
       "slugByLocale": {
+        "de": "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch",
         "it": "consulente-commerciale-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
         "en": "sales-consultant-m-f-d-be-bs-bl-ag-georg-fischer-schaffhausen",
-        "de": "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch",
         "fr": "consultant-en-ventes-h-f-d-be-bs-bl-ag-georg-fischer-schaffhausen"
       },
       "company": "Georg Fischer",
@@ -1567,21 +1567,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR11886",
-      "firstSeenAt": "2026-12-22T23:49:15.683Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ],
-        "en": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ],
-        "fr": [
-          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-        ]
-      },
-      "previousSlugs": [
-        "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1610,7 +1595,22 @@
       "streetAddress": "Amsler-Laffon-Strasse 9",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T14:55:39.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T23:49:15.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ],
+        "en": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ],
+        "fr": [
+          "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberaterin-lndustrie-m-w-d-be-bs-bl-ag-georg-fischer-ch"
+      ]
     }
   ]
 }

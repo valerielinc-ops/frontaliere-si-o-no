@@ -4588,12 +4588,12 @@
     },
     {
       "id": "ksw-3aa8a4afde22",
-      "slug": "leitende-arztin-leitender-arzt-ksw-ch",
+      "slug": "principale-medico-principale-medico-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-ksw-ch",
-        "it": "leitende-arztin-leitender-arzt-ksw-ch",
-        "en": "leitende-arztin-leitender-arzt-ksw-ch",
-        "fr": "leitende-arztin-leitender-arzt-ksw-ch"
+        "it": "principale-medico-principale-medico-kantonsspital-winterthur-ksw-winterthur",
+        "en": "principal-physician-principal-physician-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medecin-principal-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4656,7 +4656,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:26:57.873Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:26:57.873Z"
+      "firstSeenAt": "2026-12-22T21:26:57.873Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-ksw-ch"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-ksw-ch"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-762c37022bad",
@@ -7074,12 +7085,12 @@
     },
     {
       "id": "ksw-ad897d3e8572",
-      "slug": "assistentin-assistent-berufsbildung-ksw-ch",
+      "slug": "assistente-assistente-formazione-professionale-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "assistentin-assistent-berufsbildung-ksw-ch",
-        "it": "assistentin-assistent-berufsbildung-ksw-ch",
-        "en": "assistentin-assistent-berufsbildung-ksw-ch",
-        "fr": "assistentin-assistent-berufsbildung-ksw-ch"
+        "it": "assistente-assistente-formazione-professionale-kantonsspital-winterthur-ksw-winterthur",
+        "en": "assistant-assistant-vocational-training-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "assistant-assistant-formation-professionnelle-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -7142,7 +7153,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:26:57.868Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:26:57.868Z"
+      "firstSeenAt": "2026-12-22T21:26:57.868Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistentin-assistent-berufsbildung-ksw-ch"
+        ],
+        "en": [
+          "assistentin-assistent-berufsbildung-ksw-ch"
+        ],
+        "fr": [
+          "assistentin-assistent-berufsbildung-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-a4d3f2a10131",
