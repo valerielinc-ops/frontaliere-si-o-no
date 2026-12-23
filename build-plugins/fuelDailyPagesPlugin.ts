@@ -450,6 +450,8 @@ interface FuelPricesDataset {
       inventoryOnlyStationCount?: number;
     };
     stations?: SwissStation[];
+    /** Published `zone/slug` → station holding it; absent in older snapshots. */
+    stationRoutes?: Record<string, { id: string; identity: string }>;
   };
   sources?: {
     /** `priceSnapshotDate`: extraction day of the MIMIT price file (YYYY-MM-DD). */
