@@ -244,17 +244,20 @@ const PREFS_LABEL = { it: 'Gestisci le preferenze', en: 'Manage your preferences
  * @param {{ step: number, locale?: string, interest?: string|null, acquisitionSource?: string|null, unsubscribeUrl?: string, oneClickUnsubscribeUrl?: string, preferencesUrl?: string }} args
  * @returns {{ subject: string, html: string, cardId: string }}
  */
-export function buildDripEmail({ step, locale, interest, acquisitionSource, unsubscribeUrl, preferencesUrl }) {
+export function buildDripEmail({ step, locale, interest, acquisitionSource, unsubscribeUrl, preferencesUrl, signCtaUrl = null }) {
   const loc = normLocale(locale);
   const cards = resolveDripCards(interest);
   const cardId = cards[step];
   if (!cardId) throw new Error(`invalid drip step: ${step}`);
   const card = CARDS[cardId];
   const copy = card[loc] || card.it;
-  const ctaUrl = withDripAttribution(
+  const attributedCtaUrl = withDripAttribution(
     ensureTrailingSlash(localizedUrl(card.path, loc)),
     `onboarding_step_${step + 1}_cta`,
   );
+  // The runner signs the primary button (calculator and comparator sit outside
+  // the autologin perimeter); this module never sees the address.
+  const ctaUrl = signCtaUrl ? signCtaUrl(attributedCtaUrl) : attributedCtaUrl;
   const footerHomeUrl = withDripAttribution(BASE_URL, 'onboarding_footer_home');
 
   const recommended = renderRecommendedBlock({

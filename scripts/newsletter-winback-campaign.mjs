@@ -109,7 +109,9 @@ export async function sendStage1(items, { onConfirmed } = {}) {
   const { sendEmailCascade, logProviderSummary } = await import('./lib/email-cascade.mjs');
   const cascade = items.map((w) => {
     const articles = resolveStage1Articles(w.interest, w.locale);
-    const { subject, html, text, unsubscribeUrl } = buildDormantWinbackStage1Email({ email: w.email, locale: w.locale, articles });
+    const { subject, html, text, unsubscribeUrl } = buildDormantWinbackStage1Email({
+      email: w.email, locale: w.locale, articles, autologin: w.autologin,
+    });
     return {
       payload: {
         from: FROM_EMAIL,
@@ -148,7 +150,7 @@ export async function sendStage1(items, { onConfirmed } = {}) {
 export async function sendStage2(items, { onConfirmed } = {}) {
   const { sendEmailCascade, logProviderSummary } = await import('./lib/email-cascade.mjs');
   const cascade = items.map((w) => {
-    const { subject, html, text, unsubscribeUrl } = buildWinbackEmail({ email: w.email, locale: w.locale });
+    const { subject, html, text, unsubscribeUrl } = buildWinbackEmail({ email: w.email, locale: w.locale, autologin: w.autologin });
     return {
       payload: {
         from: FROM_EMAIL,
@@ -227,14 +229,14 @@ async function main() {
     const stage = String(PREVIEW_STAGE);
     const email = 'preview@frontaliereticino.ch';
     if (stage === '2') {
-      const { subject, html } = buildWinbackEmail({ email, locale: PREVIEW_LOCALE });
+      const { subject, html } = buildWinbackEmail({ email, locale: PREVIEW_LOCALE, autologin: false });
       console.error(`🎯 Preview dormant win-back stage 2 (locale=${PREVIEW_LOCALE})`);
       console.error(`Subject: ${subject}`);
       console.log(html);
       return;
     }
     const articles = resolveStage1Articles(PREVIEW_INTEREST, PREVIEW_LOCALE);
-    const { subject, html } = buildDormantWinbackStage1Email({ email, locale: PREVIEW_LOCALE, articles });
+    const { subject, html } = buildDormantWinbackStage1Email({ email, locale: PREVIEW_LOCALE, articles, autologin: false });
     console.error(`🎯 Preview dormant win-back stage 1 (locale=${PREVIEW_LOCALE}, interest=${PREVIEW_INTEREST}, articles=${articles.length})`);
     console.error(`Subject: ${subject}`);
     console.log(html);
@@ -263,8 +265,9 @@ async function main() {
     const data = doc.data() || {};
     const { action } = classifyDormantWinback(data, now);
     const email = data.email || doc.id;
-    if (action === 'stage1') stage1.push({ ref: doc.ref, email, locale: localeOf(data), interest: subscriberInterest(data) });
-    else if (action === 'stage2') stage2.push({ ref: doc.ref, email, locale: localeOf(data) });
+    const autologin = data.autologin_enabled !== false;
+    if (action === 'stage1') stage1.push({ ref: doc.ref, email, autologin, locale: localeOf(data), interest: subscriberInterest(data) });
+    else if (action === 'stage2') stage2.push({ ref: doc.ref, email, autologin, locale: localeOf(data) });
     else if (action === 'sunset') sunset.push({ ref: doc.ref, email });
     else if (action === 'reactivate') reactivate.push({ ref: doc.ref, email });
   });

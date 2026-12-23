@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 
-vi.mock('../functions/src/remoteConfigSecrets.js', () => ({ getRemoteConfigValue: vi.fn(async () => '') }));
+// No secret unless a test sets one: links stay unsigned by default.
+const newsletterSecrets = vi.hoisted(() => ({ newsletterSecret: '' }));
+vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
+  getRemoteConfigValue: vi.fn(async () => ''),
+  getNewsletterSecrets: vi.fn(async () => ({ ...newsletterSecrets })),
+  getAutologinPolicyConfig: vi.fn(async () => ({ NEWSLETTER_AC_SCHEME: 'v1' })),
+}));
 
 const { atsReport, keywordCoverage, structuralCheck, titlePhrases } = await import('../functions/src/assistedApplicationAts.js');
 const { assessLegitimacy, isSeasonalTitle, salaryRange } = await import('../functions/src/assistedApplicationLegitimacy.js');
@@ -566,6 +572,29 @@ describe('interview prep (career-ops modes/interview-prep.md)', () => {
     expect(mails[0].payload.text).toContain('Mi parli di lei');
     expect(store.read(ORDER_PATH)).toMatchObject({ interviewPrep: { status: 'sent', questions: 1 } });
     expect(buildInterviewPrepEmail({ pack: { processNotes: [], likelyQuestions: [], stories: [], redFlagQuestions: [], checklist: [], questionsToAsk: [], salary: { advertised: '', script: '', hrQuestions: [] } }, locale: 'de', name: 'Maria', job: 'Pflege', company: 'Spital', jobUrl: '', orderId: ORDER }).subject).toContain('Spital');
+  });
+
+  it('links the candidate’s ad with a sign-in code, in the pack e-mail and in the follow-up draft', async () => {
+    newsletterSecrets.newsletterSecret = 'extras-test-secret';
+    try {
+      const jobUrl = 'https://frontaliereticino.ch/cerca-lavoro-ticino/infermiera-ospedale/';
+      const store = followupStore({ jobUrl });
+      await store.db.collection('assisted_applications').doc(ORDER).collection('inbox').doc('m1').set({ receivedAt: T0, category: 'interview_invite', summaryCandidate: 'Colloquio', interviewWhen: '' });
+      await store.db.collection('assisted_applications').doc(ORDER).collection('ai_drafts').doc('current').set({ requirements, matches: [], factSources: sources }, { merge: true });
+      const mails: any[] = [];
+      await prepareInterviewPack({
+        db: store.db, orderId: ORDER, messageId: 'm1', nowMs: T0, isEnabled: async () => true,
+        codex: async () => ({
+          processNotes: [], checklist: [], questionsToAsk: [], stories: [], redFlagQuestions: [],
+          likelyQuestions: [{ audience: 'recruiter', question: 'Mi parli di lei', why: '', suggestedAnswer: 'Ho seguito un reparto da 24 letti.' }],
+          salary: { advertised: '', script: '', hrQuestions: [] },
+        }),
+        sendCascade: async (items: any[]) => { mails.push(...items); return { failed: [], sent: [{}] }; },
+      });
+      expect(mails[0].payload.html).toMatch(/cerca-lavoro-ticino\/infermiera-ospedale\/\?ne=maria\.rossi%40example\.com&amp;ac=a1\./);
+    } finally {
+      newsletterSecrets.newsletterSecret = '';
+    }
   });
 
   it('prepares nothing while the automation flag is off for the order', async () => {
