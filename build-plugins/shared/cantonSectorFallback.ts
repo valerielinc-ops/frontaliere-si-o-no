@@ -59,16 +59,20 @@ export function recoverLocalSectorJobs<T extends SectorFallbackJob>(jobs: readon
   };
 }
 
+/** `listed`: jobs already on the page, never suggested a second time. */
 export function findSimilarSectorJobs<T>(
   canton: string,
   sector: SectorHubKey,
   ownJobs: (canton: string, sector: SectorHubKey) => readonly T[],
+  listed: readonly T[] = [],
 ) {
-  const neighbors = (CANTON_NEIGHBORS[canton] ?? []).flatMap((neighbor) => ownJobs(neighbor, sector));
+  const seen = new Set(listed);
+  const unseen = (jobs: readonly T[]) => [...new Set(jobs)].filter((job) => !seen.has(job));
+  const neighbors = unseen((CANTON_NEIGHBORS[canton] ?? []).flatMap((neighbor) => ownJobs(neighbor, sector)));
   if (neighbors.length) return { jobs: neighbors, source: 'neighbors' as const };
   const related = SECTOR_HUB_SIBLINGS[sector] ?? EXTRA_RELATED_SECTORS[sector] ?? [];
   return {
-    jobs: [...new Set(related.flatMap((key) => ownJobs(canton, key)))],
+    jobs: unseen(related.flatMap((key) => ownJobs(canton, key))),
     source: 'related' as const,
   };
 }

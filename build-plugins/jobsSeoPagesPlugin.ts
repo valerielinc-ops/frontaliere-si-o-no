@@ -10183,9 +10183,9 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
- const similar = !isAggregate && !sJobs.length
+ const similar = !isAggregate && sJobs.length < JOB_INTENT_MIN_INDEXABLE_JOBS
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
-       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null), sJobs)
    : undefined;
  const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
@@ -10329,7 +10329,7 @@ ${staticAnalyticsHtml}
        locale,
      ))
    : '';
- const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
+ const sectorListingsHtml = (listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : '') + similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
