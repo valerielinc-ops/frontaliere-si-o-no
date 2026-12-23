@@ -43,6 +43,7 @@ import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPa
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
 import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
+import { indexActiveJobReplacements } from "../scripts/lib/jobs-fast-sitemap.mjs";
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -398,6 +399,69 @@ describe("jobs fast-publish sitemap ownership", () => {
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }
+  });
+  describe("active jobs that changed address", () => {
+    const urlset = (...locs: string[]) => `<?xml version="1.0"?><urlset>${locs.map((loc) => `<url><loc>${loc}</loc></url>`).join("")}</urlset>`;
+    const itOld = `${apex}/cerca-lavoro-lucerna/muratore-esempio-lucerna/`;
+    const itNew = `${apex}/cerca-lavoro-zurigo/muratore-esempio-lucerna/`;
+    const deOld = `${apex}/de/jobs-in-luzern/maurer-esempio-luzern/`;
+    const deNew = `${apex}/de/jobs-in-zurich/maurer-beispiel-zurich/`;
+    const retired = `${apex}/de/jobs-in-luzern/ausgeschriebene-stelle/`;
+    // Canton changed in Italian, canton and slug changed in German.
+    const job = { id: "job-1", previousSlugsByLocale: { de: ["maurer-esempio-luzern"] } };
+    const slugToSection = new Map([["jobs-in-luzern", "lucerna"], ["jobs-in-zurich", "zurigo"]]);
+    const sectionSlugs = { lucerna: { it: "lucerna" }, zurigo: { it: "zurigo" } };
+    const plan = async ({ root = [itOld], zurich = [] as string[], sitemapEntries = [] as any[], previousPaths = [] as string[],
+      allowed = [itNew, deNew], jobs = [job] as any[], legacy = [] as string[] } = {}) => {
+      const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+      const files: Record<string, string> = {
+        "sitemap-jobs-lucerna-de.xml": urlset(deOld, retired),
+        "sitemap-jobs-zurigo-de.xml": urlset(...zurich),
+        "sitemap-jobs-legacy-001.xml": urlset(...legacy),
+      };
+      files["sitemap-index.xml"] = `<?xml version="1.0"?><sitemapindex>${Object.keys(files).map((name) => `<sitemap><loc>${apex}/${name}</loc></sitemap>`).join("")}</sitemapindex>`;
+      try {
+        const result = await prepareSitemapUpdates(
+          { pages: [], sitemapEntries }, temp, previousPaths, slugToSection, sectionSlugs, new Set(allowed),
+          new Set([itNew, deNew]), urlset(...root),
+          async (url: string) => files[url.slice(apex.length + 1)],
+          { replacementLocsFor: indexActiveJobReplacements(jobs, () => [itNew, deNew].map((loc) => loc.slice(apex.length))) },
+        );
+        return [...result.removalsByPath.values()].flatMap((locs) => [...locs]).sort();
+      } finally {
+        rmSync(temp, { recursive: true, force: true });
+      }
+    };
+
+    it("keeps the old URL while the new one is in no sitemap, and still removes a retired job", async () => {
+      expect(await plan()).toEqual([retired]);
+      // The path this lane published before is an old address too.
+      expect(await plan({ previousPaths: [deOld, itOld].map((loc) => loc.slice(apex.length)) })).toEqual([retired]);
+    });
+
+    it("removes the old URL once the new one is live, wherever the sitemap is", async () => {
+      expect(await plan({ root: [itOld, itNew], zurich: [deNew] })).toEqual([itOld, deOld, retired].sort());
+      expect(await plan({ legacy: [itNew] })).toEqual([itOld, retired].sort());
+    });
+
+    it("swaps the two URLs in the run that publishes the new one", async () => {
+      const variant = { loc: deNew, cantonSlug: "zurigo", locale: "de" };
+      expect(await plan({ sitemapEntries: [{ loc: itNew, urlEntry: ` <url><loc>${itNew}</loc></url>`, variants: [variant] }] }))
+        .toEqual([itOld, deOld, retired].sort());
+    });
+
+    it("does not keep an old URL for a job the full build leaves out of the sitemap", async () => {
+      expect(await plan({ allowed: [] })).toEqual([itOld, deOld, retired].sort());
+    });
+
+    it("finds the old address from the published state when the job lost its slug history", async () => {
+      const lookup = indexActiveJobReplacements(
+        [{ id: "job-1" }], () => [deNew.slice(apex.length)],
+        [{ id: "job-1", previousPaths: [deOld.slice(apex.length)] }],
+      );
+      expect(lookup(deOld)).toEqual([deNew]);
+      expect(lookup(retired)).toEqual([]);
+    });
   });
   it("does not copy a Pages continuation loc into the edge root", async () => {
     const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));

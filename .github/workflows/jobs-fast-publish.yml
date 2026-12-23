@@ -83,6 +83,12 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: node scripts/assemble-jobs-dataset.mjs --stats
 
+      # Same gate as the prep job of deploy.yml: a dataset that lost a quarter of
+      # its jobs would take their pages out of the live sitemaps.
+      - name: Active-jobs regression check
+        if: steps.gate.outputs.run == 'true'
+        run: npm run audit:active-jobs-regression
+
       # Same pass, same env as the prep job of deploy.yml. It repairs slugs, gives
       # one URL per job in every language and drops duplicate postings, so without
       # it this lane computes other addresses than the full build and removes the

@@ -144,6 +144,47 @@ export function stalePublishedActiveJobDetailLocs(
   return staleByPath;
 }
 
+function localeSlugKey(route) {
+  const segments = route.split("/").filter(Boolean);
+  const locale = ["en", "de", "fr"].includes(segments[0]) ? segments[0] : "it";
+  return { locale, key: `${locale}/${segments.at(-1)}` };
+}
+
+/**
+ * Index the current URLs of the active jobs by every address they had: the
+ * current slug (the canton may have changed), the previous slugs, and the paths
+ * this lane published before. The returned lookup answers "which active job was
+ * at this old URL, and where is it now, in the same language?".
+ */
+export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords = []) {
+  const currentLocsByKey = new Map();
+  const add = (key, loc) => {
+    const locs = currentLocsByKey.get(key);
+    if (!locs) currentLocsByKey.set(key, [loc]);
+    else if (!locs.includes(loc)) locs.push(loc);
+  };
+  const previousPathsById = new Map(
+    publishedRecords
+      .filter(({ previousPaths }) => previousPaths?.length > 0)
+      .map(({ id, previousPaths }) => [id, previousPaths.map(localeSlugKey)]),
+  );
+  for (const job of jobs) {
+    for (const route of pathsForJob(job)) {
+      const { locale, key } = localeSlugKey(route);
+      const loc = `https://frontaliereticino.ch${route}`;
+      add(key, loc);
+      for (const slug of [
+        ...(job.previousSlugsByLocale?.[locale] || []),
+        ...(job.previousSlugs || []),
+      ]) add(`${locale}/${slug}`, loc);
+      for (const previous of previousPathsById.get(job.id) || []) {
+        if (previous.locale === locale) add(previous.key, loc);
+      }
+    }
+  }
+  return (oldLoc) => currentLocsByKey.get(localeSlugKey(new URL(oldLoc).pathname).key) || [];
+}
+
 /**
  * Locate removals in the active job-detail sitemap files already loaded by
  * the publisher. The returned map is also the post-publish verification

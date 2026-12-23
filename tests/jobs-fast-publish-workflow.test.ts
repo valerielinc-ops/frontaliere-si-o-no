@@ -35,11 +35,10 @@ describe("active jobs fast-publish workflow", () => {
   });
 
   it("prepares the dataset like the full build, or it removes the full build's live pages from the sitemaps", () => {
-    // Steps of the deploy that follow the assembly and never rewrite the active
-    // dataset. A new deploy step must land here or in the fast lane.
+    // Steps of the deploy that follow the assembly and neither rewrite nor check
+    // the active dataset. A new deploy step must land here or in the fast lane.
     const leavesDatasetAlone = [
       "Save assemble-jobs cache",
-      "Active-jobs regression check",
       "SEO position tracking (non-blocking)",
     ];
     const deploySteps = parse(read(".github/workflows/deploy.yml")).jobs.prep.steps as any[];
@@ -47,16 +46,19 @@ describe("active jobs fast-publish workflow", () => {
     const to = deploySteps.findIndex((step) => step.run?.includes("build-employer-profiles.mjs"));
     expect(from).toBeGreaterThanOrEqual(0);
     expect(to).toBeGreaterThan(from);
-    const rewrites = deploySteps.slice(from + 1, to)
+    const preparation = deploySteps.slice(from + 1, to)
       .filter((step) => !leavesDatasetAlone.includes(step.name));
-    expect(rewrites.map((step) => step.run)).toEqual(["node scripts/cleanup-jobs.mjs"]);
+    expect(preparation.map((step) => step.run)).toEqual([
+      "npm run audit:active-jobs-regression",
+      "node scripts/cleanup-jobs.mjs",
+    ]);
 
     const fastSteps = workflow.jobs.publish.steps as any[];
     const assembly = fastSteps.findIndex((step) => step.run?.includes("assemble-jobs-dataset.mjs"));
     const publish = fastSteps.findIndex((step) => step.id === "fast-publish");
     const prepared = fastSteps.slice(assembly + 1, publish);
     expect(prepared.map((step) => ({ run: step.run, env: step.env })))
-      .toEqual(rewrites.map((step) => ({ run: step.run, env: step.env })));
+      .toEqual(preparation.map((step) => ({ run: step.run, env: step.env })));
     expect(prepared.every((step) => !step["continue-on-error"])).toBe(true);
   });
 
