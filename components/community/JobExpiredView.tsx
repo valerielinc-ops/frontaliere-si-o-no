@@ -591,6 +591,9 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
+ {/* Logged out, this view is there to make people sign up (owner's decision,
+     2026-12-23): no other jobs or listings above the gate, and no hint that the
+     offer is closed. Similar jobs come after it. */}
  {employerHubCta}
  {/* And the follow CTA right under it: same employer, same question, and the
      one ask on this page that needs no account. It used to hang off the
