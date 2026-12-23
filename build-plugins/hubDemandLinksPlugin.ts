@@ -47,9 +47,23 @@ function readPage(distDir: string, path: string): string | null {
   }
 }
 
+/** `hubLinkLabel` of the page on disk, read once: a saved search is a candidate of two hubs. */
+export function pageLabels(distDir: string): (path: string) => string | null {
+  const labels = new Map<string, string | null>();
+  return (path) => {
+    let label = labels.get(path);
+    if (label === undefined) {
+      const html = readPage(distDir, path);
+      label = html === null ? null : hubLinkLabel(html, path);
+      labels.set(path, label);
+    }
+    return label;
+  };
+}
+
 /** Best-ranked pages of one hub that this build emitted as linkable listings. */
 export function selectHubLinks(
-  distDir: string,
+  labelOf: (path: string) => string | null,
   candidates: readonly HubDemandPage[],
   limit = HUB_DEMAND_LINKS_LIMIT,
 ): { path: string; label: string }[] {
@@ -57,8 +71,7 @@ export function selectHubLinks(
   const labels = new Set<string>();
   for (const { path } of candidates.slice(0, MAX_TARGETS_READ)) {
     if (links.length >= limit) break;
-    const html = readPage(distDir, path);
-    const label = html && hubLinkLabel(html, path);
+    const label = labelOf(path);
     // Two pages with the same heading are one choice for the reader.
     if (!label || labels.has(label.toLowerCase())) continue;
     labels.add(label.toLowerCase());
@@ -81,6 +94,7 @@ export function hubDemandLinksPlugin(rootDir: string): Plugin {
       ]);
       const distDir = np.resolve(rootDir, 'dist');
       const demand = readHubDemand(rootDir);
+      const labelOf = pageLabels(distDir);
       const summary: string[] = [];
       const withoutSlot: string[] = [];
       for (const locale of (['it', 'en', 'de', 'fr'] as CantonLocale[]).filter(shouldEmitLocale)) {
@@ -96,7 +110,7 @@ export function hubDemandLinksPlugin(rootDir: string): Plugin {
             withoutSlot.push(path);
             continue;
           }
-          const links = selectHubLinks(distDir, demand.byHub.get(hubDemandKey(locale, canton)) ?? []);
+          const links = selectHubLinks(labelOf, demand.byHub.get(hubDemandKey(locale, canton)) ?? []);
           const block = renderHubDemandLinks({ locale, links, searchIndexPath: hasSearchIndex ? searchIndexPath : undefined });
           fs.writeFileSync(pageFile(distDir, path), html.replace(HUB_DEMAND_LINKS_SLOT, () => block), 'utf-8');
           hubs++;

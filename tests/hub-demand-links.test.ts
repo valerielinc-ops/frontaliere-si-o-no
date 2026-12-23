@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { hubDemandLinksPlugin, selectHubLinks } from '../build-plugins/hubDemandLinksPlugin';
-import { listedSearches } from '../build-plugins/relatedSearchClustersPlugin';
+import { hubDemandLinksPlugin, pageLabels, selectHubLinks } from '../build-plugins/hubDemandLinksPlugin';
+import { hubIndexPages, injectPageIndexIntoOrphanHub, listedSearches } from '../build-plugins/relatedSearchClustersPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
   registerRelatedSearchClustersProducer,
@@ -12,6 +12,7 @@ import {
   resolveStaticPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
 import { isKnownCityHubSlug, resolveCantonSection } from '../build-plugins/shared/cantonSection';
+import { ORPHAN_LANDING_SECTION } from '../build-plugins/orphanQueryData';
 import {
   buildHubDemand,
   cantonOfSearchSlug,
@@ -200,8 +201,36 @@ describe('hubDemandLinksPlugin', () => {
     pages.forEach((page, i) => write(page, listing(page, i === 1 ? 'Lavoro 0' : `Lavoro ${'abcd'[i]}`)));
     write(pages[2], listing(pages[2], 'Lavoro A'));
     const candidates = pages.map((page) => ({ path: page, clicks: 0, impressions: 50 }));
-    expect(selectHubLinks(path.join(root, 'dist'), candidates, 3).map((link) => link.path)).toEqual([pages[0], pages[1], pages[3]]);
-    expect(selectHubLinks(path.join(root, 'dist'), candidates, 1)).toHaveLength(1);
+    const labelOf = pageLabels(path.join(root, 'dist'));
+    expect(selectHubLinks(labelOf, candidates, 3).map((link) => link.path)).toEqual([pages[0], pages[1], pages[3]]);
+    expect(selectHubLinks(labelOf, candidates, 1)).toHaveLength(1);
+  });
+
+  it('reads a page shared by two hubs once', () => {
+    write(`${TI}a/`, listing(`${TI}a/`, 'Lavoro a'));
+    const labelOf = pageLabels(path.join(root, 'dist'));
+    const readFile = vi.spyOn(fs, 'readFileSync');
+    for (const page of [`${TI}a/`, `${TI}assente/`]) expect(labelOf(page)).toBe(labelOf(page));
+    expect(readFile).toHaveBeenCalledTimes(2);
+    expect(labelOf(`${TI}a/`)).toBe('Lavoro a');
+    expect(labelOf(`${TI}assente/`)).toBeNull();
+  });
+
+  // The Ticino hub links only the index. Every index page stays two clicks from
+  // the home, and its searches three, through the search landing of the language
+  // (audit:max-bfs-depth allows four).
+  it.each(LOCALES)('reaches every page of the %s index from the home in two clicks', (locale) => {
+    const landing = `${locale === 'it' ? '' : `/${locale}`}/${ORPHAN_LANDING_SECTION[locale]}/`;
+    const directory = fs.readFileSync(path.join(__dirname, '../build-plugins/staticPagesPlugin.ts'), 'utf-8')
+      .match(/const HOMEPAGE_DIRECTORY_LINKS\b[\s\S]*?\n\];/)?.[0] ?? '';
+    expect(directory).toContain(`{ href: '${landing}',`);
+
+    const index = `${hubPath(locale, 'TI')}${{ it: 'ricerca', en: 'search', de: 'suche', fr: 'recherche' }[locale]}/`;
+    const pages = [index, ...Array.from({ length: 29 }, (_, i) => `${index}page-${i + 2}/`)];
+    for (const page of pages) write(page, '');
+    write(landing, '<main></main>');
+    injectPageIndexIntoOrphanHub(path.join(root, 'dist'), locale);
+    for (const page of pages) expect(read(landing)).toContain(`href="${page}"`);
   });
 });
 
@@ -232,6 +261,15 @@ describe('search index listing', () => {
   it('puts the pages in the sitemap first and drops the empty labels after them', () => {
     const items = ['cuoco', 'essi', 'Sito', 'fino', 'autista'].map((keyword) => ({ url: `/${keyword}/`, keyword }));
     expect(listedSearches(items, new Set(['/autista/', '/fino/'])).map((item) => item.keyword)).toEqual(['fino', 'autista', 'cuoco']);
+  });
+
+  it('keeps every published page when labels are left out, and none of them empty', () => {
+    const items = Array.from({ length: 390 }, (_, i) => i);
+    const pages = hubIndexPages(items, 401);
+    expect(pages.map((page) => page.length)).toEqual([130, 130, 130]);
+    expect(pages.flat()).toEqual(items);
+    expect(hubIndexPages(items, 390)).toHaveLength(2);
+    expect(hubIndexPages([], 0)).toEqual([[]]);
   });
 
   it.each(['Essi', 'Attraverso Lugano', 'Sito', 'Sull', 'Anno', 'abbonamento Muttenz', 'Tätigkeiten Appenzell', 'durée Zürich', 'each Burgdorf'])(

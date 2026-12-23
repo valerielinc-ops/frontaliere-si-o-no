@@ -534,7 +534,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     roots: ['data/evidence-index.json'],
     since: '2026-12-23',
     evidence: 'review',
-    reason: 'the evidence index is a fixture the test writes under its own mkdtemp root and hands to the plugin as rootDir; the only checkout files it opens are plugin sources under build-plugins',
+    reason: 'the evidence index is a fixture the test writes under its own mkdtemp root and hands to the plugin as rootDir; from the checkout it opens plugin sources under build-plugins and data/canton-url-slugs.json, the hand-kept table of canton names that no crawler writes',
   },
   {
     file: 'tests/build-plugins/jobsSeoReuseInputs.test.ts',

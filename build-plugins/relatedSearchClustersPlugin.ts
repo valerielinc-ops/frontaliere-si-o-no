@@ -4363,6 +4363,17 @@ export function listedSearches<T extends { url: string; keyword: string }>(items
   ];
 }
 
+/**
+ * The searches of every index page. `published` counts them before
+ * {@link listedSearches} leaves some out: the number of pages follows it, so a
+ * page that already has an address never disappears because of a label.
+ */
+export function hubIndexPages<T>(items: readonly T[], published: number): T[][] {
+  const pages = Math.max(1, Math.ceil(published / HUB_PAGE_SIZE));
+  const start = (page: number): number => Math.floor((page * items.length) / pages);
+  return Array.from({ length: pages }, (_, page) => items.slice(start(page), start(page + 1)));
+}
+
 export function renderHubPage(input: HubPageInput): { urlPath: string; html: string; loc: string } {
   const { locale, items, page, totalPages, distDir, dateStamp } = input;
   const copy = COPY[locale];
@@ -4588,7 +4599,7 @@ function patchSvizzeraSectionLanding(
  * page (4) stays within the depth-4 gate.
  * Idempotent via the data marker; missing hub file -> warn and skip.
  */
-function injectPageIndexIntoOrphanHub(distDir: string, locale: Locale): void {
+export function injectPageIndexIntoOrphanHub(distDir: string, locale: Locale): void {
   const prefix = LOCALE_PREFIX[locale];
   const section = ORPHAN_LANDING_SECTION[locale];
   const hubPath = path.join(distDir, prefix.replace(/^\//, ''), section, 'index.html');
@@ -6935,7 +6946,8 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           }),
           indexableLocs,
         );
-        const totalPages = Math.max(1, Math.ceil(items.length / HUB_PAGE_SIZE));
+        const indexPages = hubIndexPages(items, list.length);
+        const totalPages = indexPages.length;
 
         // Top-N by retained match count for the Svizzera section-landing bridge
         // (issue #4400). Foreign-locale contexts retain this count while
@@ -6953,10 +6965,9 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
 
         for (let page = 1; page <= totalPages; page++) {
           const __tRenderHub = profileStart();
-          const slice = items.slice((page - 1) * HUB_PAGE_SIZE, page * HUB_PAGE_SIZE);
           const out = renderHubPage({
             locale,
-            items: slice,
+            items: indexPages[page - 1],
             page,
             totalPages,
             distDir,
