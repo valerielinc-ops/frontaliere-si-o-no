@@ -3078,8 +3078,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // view shows the loading skeleton instead of the provisional count + cards.
  const [fullLoadPending, setFullLoadPending] = useState(true);
  const [jobBoardInteractionObserved, setJobBoardInteractionObserved] = useState(false);
+ // Read once: `innerWidth` forces a layout each time, here at every render.
+ const [openedNarrow] = useState(() => typeof window !== 'undefined' && shouldWaitForJobBoardLcp(window.innerWidth));
  const deferJobBoardCatalogUntilInteraction = typeof window === 'undefined'
-  || shouldWaitForJobBoardLcp(window.innerWidth);
+  || openedNarrow;
  const jobBoardInteractionSeenRef = useRef(false);
  const catalogInteractionGestureRef = useRef(false);
  const catalogInteractionReleaseCancelRef = useRef<(() => void) | null>(null);

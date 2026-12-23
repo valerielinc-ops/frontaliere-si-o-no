@@ -197,6 +197,19 @@ describe('buildCwvAttributionEvent', () => {
     expect(event.details).toBe('cwv:inp:unknown:pointer:unknown|ac3|cc1');
   });
 
+  it('says where the time went and how far the load was, within the GA4 limit', () => {
+    const attribution = {
+      interactionType: 'pointer', interactionTarget: `button.${'x'.repeat(200)}`,
+      inputDelay: 310, processingDuration: 42, presentationDelay: 60, loadState: 'dom-interactive',
+    };
+    const event = buildCwvAttributionEvent(inp('poor', attribution));
+    assertRegisteredShape(event);
+    expect(event.details.endsWith('|ac3|cc1|phin|lsi')).toBe(true);
+    expect(event.details.length).toBeLessThanOrEqual(100);
+    const late = buildCwvAttributionEvent(inp('poor', { ...attribution, processingDuration: 400, loadState: 'complete' }));
+    expect(late!.details.endsWith('|phpr|lsc')).toBe(true);
+  });
+
   // Without a node reference the selector is the fallback.
   it.each([
     ['div.google-auto-placed', 'auto_ad'],

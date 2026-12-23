@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { memo, useState, useMemo, useEffect } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import MapCanvas from '@/components/shared/MapCanvas';
@@ -14,6 +14,8 @@ import { normalizeOrganizationIdentities } from '@/services/seo/organizationLd';
 import extraCompaniesData from '@/data/ticino-companies-extra.json';
 import crawlerCompaniesData from '@/data/crawler-companies-auto.json';
 import ProviderLogo from '@/components/shared/ProviderLogo';
+import { WhenNear } from '@/components/shared/WhenNear';
+import { useGrowingList } from '@/hooks/useGrowingList';
 import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
@@ -562,10 +564,20 @@ const SECTOR_ICONS: Record<string, string> = {
  'Altro': '🏭',
 };
 
-const createCompanyIcon = (sector: string, employees: number, isHovered = false) => {
+const companyIcons = new Map<string, L.DivIcon>();
+
+/** One icon per look: a new object makes Leaflet rebuild the marker it is given to. */
+const companyIcon = (sector: string, employees: number, isHovered = false): L.DivIcon => {
+ const size = employees > 1000 ? 44 : employees > 500 ? 38 : employees > 200 ? 32 : 28;
+ const key = `${sector}|${size}|${isHovered}`;
+ let icon = companyIcons.get(key);
+ if (!icon) companyIcons.set(key, icon = createCompanyIcon(sector, size, isHovered));
+ return icon;
+};
+
+const createCompanyIcon = (sector: string, size: number, isHovered: boolean) => {
  const color = SECTOR_COLORS[sector] || '#6b7280';
  const icon = SECTOR_ICONS[sector] || '🏢';
- const size = employees > 1000 ? 44 : employees > 500 ? 38 : employees > 200 ? 32 : 28;
  return L.divIcon({
  className: 'company-marker',
  html: `
@@ -589,6 +601,109 @@ const createCompanyIcon = (sector: string, employees: number, isHovered = false)
 };
 
 type SortKey = 'employees' | 'name' | 'city';
+
+/**
+ * Memoised: a new step of the list, or the pointer on another card, draws only
+ * the cards that change. Labels and links arrive as plain strings, equal from
+ * one draw to the next.
+ */
+const CompanyCard = memo(function CompanyCard({ company, hovered, jobsLabel, jobsHref, onHover }: {
+ company: (typeof allCompanies)[number];
+ hovered: boolean;
+ jobsLabel: string | undefined;
+ jobsHref: string | undefined;
+ onHover: (name: string | null) => void;
+}) {
+ return (
+ <div
+ className={`bg-surface rounded-xl border p-4 hover:shadow-md transition-[color,background-color,border-color,box-shadow] min-w-0 overflow-hidden cursor-pointer [content-visibility:auto] [contain-intrinsic-size:auto_160px] ${
+ hovered
+ ? 'border-accent-border shadow-md ring-2 ring-accent-border'
+ : 'border-edge'
+ }`}
+ onMouseEnter={() => onHover(company.name)}
+ onMouseLeave={() => onHover(null)}
+ >
+ <div className="flex items-start gap-3 mb-2">
+ {company.website ? (
+ <div className="w-9 h-9 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden flex-shrink-0 border border-edge">
+ <ProviderLogo domain={companyWebsiteDomain(company.website)} name={company.name} size={22} className="w-[22px] h-[22px] object-contain" />
+ </div>
+ ) : (
+ <div className="text-xl flex-shrink-0">{SECTOR_ICONS[company.sector] || '🏢'}</div>
+ )}
+ <div className="flex-1 min-w-0">
+ <h3 className="font-bold text-sm text-strong truncate">{company.name}</h3>
+ <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-[color:var(--sector-bg)] text-[color:var(--sector-fg)]" style={{ ['--sector-bg']: `${SECTOR_COLORS[company.sector]}15`, ['--sector-fg']: SECTOR_COLORS[company.sector] } as React.CSSProperties}>
+ {company.sector}
+ </span>
+ </div>
+ </div>
+ <p className="text-sm text-subtle mb-2 line-clamp-2">{company.description}</p>
+ <div className="flex items-center justify-between text-xs">
+ <div className="flex items-center gap-1 text-subtle">
+ <Users size={12} />
+ <span className="font-bold">{company.employees.toLocaleString('it-IT')}</span>
+ </div>
+ {company.city && (
+ <div className="flex items-center gap-1 text-muted">
+ <MapPin size={12} />
+ <span>{company.city}</span>
+ </div>
+ )}
+ {company.website && (
+ <a href={company.website} target="_blank" rel="noopener noreferrer"
+ className="flex items-center gap-1 text-accent hover:text-accent font-semibold no-underline">
+ <Globe size={12} />
+ <span className="hidden sm:inline">Web</span>
+ </a>
+ )}
+ </div>
+ {jobsLabel && (
+ <a
+ href={jobsHref}
+ className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-info-subtle to-success-subtle border border-info-border text-info text-xs font-bold hover:from-info-subtle hover:to-success-subtle transition-colors"
+ onClick={() => Analytics.trackSelectContent('companies_open_jobs_by_company', company.name)}
+ >
+ <Briefcase size={12} />
+ <span>
+ {jobsLabel}
+ </span>
+ </a>
+ )}
+ </div>
+ );
+});
+
+/**
+ * Almost nine hundred cards: drawn all together they were one 3s task on a phone
+ * (CPU 6x). How many are drawn is state of this component: in the page it
+ * would redraw the map and all its markers at every step. The cards out of the
+ * screen keep a placeholder height.
+ */
+function CompanyList({ companies, listKey, hoveredCompany, jobsLabel, jobsHref, onHover }: {
+ companies: typeof allCompanies;
+ listKey: string;
+ hoveredCompany: string | null;
+ jobsLabel: (name: string) => string | undefined;
+ jobsHref: (name: string) => string;
+ onHover: (name: string | null) => void;
+}) {
+ const drawn = useGrowingList(companies.length, 40, listKey);
+ return <>{companies.slice(0, drawn).map((company) => {
+ const label = jobsLabel(company.name);
+ return (
+ <CompanyCard
+ key={company.name}
+ company={company}
+ hovered={hoveredCompany === company.name}
+ jobsLabel={label}
+ jobsHref={label ? jobsHref(company.name) : undefined}
+ onHover={onHover}
+ />
+ );
+ })}</>;
+}
 
 const TicinoCompanies: React.FC = () => {
  const { t } = useTranslation();
@@ -617,11 +732,20 @@ const TicinoCompanies: React.FC = () => {
  if (cancelled || !Array.isArray(data)) return;
  const counts: Record<string, number> = {};
  const slugVotes: Record<string, Record<string, number>> = {};
+ // Over 30,000 jobs, under 2,000 employers: matched one job at a time this
+ // was a single 1.7s task on a phone (CPU 6x). Of the job's URL the match
+ // reads only the host.
+ const employers = new Map<string, { key: string; slug: string }>();
  for (const job of data) {
- const key = resolveCompanyCountKey(job, COMPANY_MATCHERS);
+ const id = JSON.stringify([job.company, job.companyKey, job.companyDomain, String(job.url || '').split('/', 3)]);
+ let employer = employers.get(id);
+ if (!employer) {
+ employer = { key: resolveCompanyCountKey(job, COMPANY_MATCHERS), slug: slugify(String(job.company || '')) };
+ employers.set(id, employer);
+ }
+ const { key, slug } = employer;
  if (!key) continue;
  counts[key] = (counts[key] || 0) + 1;
- const slug = slugify(String(job.company || ''));
  if (slug) {
  if (!slugVotes[key]) slugVotes[key] = {};
  slugVotes[key][slug] = (slugVotes[key][slug] || 0) + 1;
@@ -735,6 +859,11 @@ const TicinoCompanies: React.FC = () => {
 
  return result;
  }, [searchQuery, selectedSector, sortBy, sortDesc, minEmployees, onlyWithPublishedJobs, jobsByCompany]);
+
+ const jobsLabel = (name: string) => {
+ const count = companyJobsCount(name);
+ return count > 0 ? t(count === 1 ? 'companies.jobsPublishedSingle' : 'companies.jobsPublishedPlural', { count }) : undefined;
+ };
 
  const totalEmployees = useMemo(() => filtered.reduce((sum, c) => sum + c.employees, 0), [filtered]);
  const mapCenter: [number, number] = [46.02, 8.96];
@@ -854,77 +983,24 @@ const TicinoCompanies: React.FC = () => {
  <p className="text-sm">{t('companies.tryModifyFilters')}</p>
  </div>
  ) : (
- filtered.map((company) => (
- <div
- key={company.name}
- className={`bg-surface rounded-xl border p-4 hover:shadow-md transition-[color,background-color,border-color,box-shadow] min-w-0 overflow-hidden cursor-pointer ${
- hoveredCompany === company.name
- ? 'border-accent-border shadow-md ring-2 ring-accent-border'
- : 'border-edge'
- }`}
- onMouseEnter={() => setHoveredCompany(company.name)}
- onMouseLeave={() => setHoveredCompany(null)}
- >
- <div className="flex items-start gap-3 mb-2">
- {company.website ? (
- <div className="w-9 h-9 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden flex-shrink-0 border border-edge">
- <ProviderLogo domain={companyWebsiteDomain(company.website)} name={company.name} size={22} className="w-[22px] h-[22px] object-contain" />
- </div>
- ) : (
- <div className="text-xl flex-shrink-0">{SECTOR_ICONS[company.sector] || '🏢'}</div>
- )}
- <div className="flex-1 min-w-0">
- <h3 className="font-bold text-sm text-strong truncate">{company.name}</h3>
- <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-[color:var(--sector-bg)] text-[color:var(--sector-fg)]" style={{ ['--sector-bg']: `${SECTOR_COLORS[company.sector]}15`, ['--sector-fg']: SECTOR_COLORS[company.sector] } as React.CSSProperties}>
- {company.sector}
- </span>
- </div>
- </div>
- <p className="text-sm text-subtle mb-2 line-clamp-2">{company.description}</p>
- <div className="flex items-center justify-between text-xs">
- <div className="flex items-center gap-1 text-subtle">
- <Users size={12} />
- <span className="font-bold">{company.employees.toLocaleString('it-IT')}</span>
- </div>
- {company.city && (
- <div className="flex items-center gap-1 text-muted">
- <MapPin size={12} />
- <span>{company.city}</span>
- </div>
- )}
- {company.website && (
- <a href={company.website} target="_blank" rel="noopener noreferrer"
- className="flex items-center gap-1 text-accent hover:text-accent font-semibold no-underline">
- <Globe size={12} />
- <span className="hidden sm:inline">Web</span>
- </a>
- )}
- </div>
- {companyJobsCount(company.name) > 0 && (
- <a
- href={companyJobsHref(company.name)}
- className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-info-subtle to-success-subtle border border-info-border text-info text-xs font-bold hover:from-info-subtle hover:to-success-subtle transition-colors"
- onClick={() => Analytics.trackSelectContent('companies_open_jobs_by_company', company.name)}
- >
- <Briefcase size={12} />
- <span>
- {companyJobsCount(company.name) === 1
- ? t('companies.jobsPublishedSingle', { count: companyJobsCount(company.name) })
- : t('companies.jobsPublishedPlural', { count: companyJobsCount(company.name) })}
- </span>
- </a>
- )}
- </div>
- ))
+ <CompanyList
+ companies={filtered}
+ listKey={JSON.stringify([searchQuery, selectedSector, sortBy, sortDesc, minEmployees, onlyWithPublishedJobs])}
+ hoveredCompany={hoveredCompany}
+ jobsLabel={jobsLabel}
+ jobsHref={companyJobsHref}
+ onHover={setHoveredCompany}
+ />
  )}
  </div>
 
  {/* MAP (right) */}
  <div className="w-full lg:w-[55%] xl:w-[60%] lg:sticky lg:top-4 lg:self-start">
  <div className="rounded-2xl overflow-hidden border-2 border-edge shadow-lg" tabIndex={0} aria-label="Mappa aziende in Ticino">
+ <WhenNear height="min(600px,70vh)">
  <MapCanvas center={mapCenter} zoom={10} height="min(600px,70vh)">
  {filtered.map((company) => company.coordinates && (
- <Marker key={company.name} position={company.coordinates} icon={createCompanyIcon(company.sector, company.employees, hoveredCompany === company.name)}>
+ <Marker key={company.name} position={company.coordinates} icon={companyIcon(company.sector, company.employees, hoveredCompany === company.name)}>
  <Popup maxWidth={300}>
  <div className="p-1">
  <div className="flex items-center gap-2 mb-2">
@@ -976,6 +1052,7 @@ const TicinoCompanies: React.FC = () => {
  </Marker>
  ))}
  </MapCanvas>
+ </WhenNear>
 
  {/* Legend */}
  <div className="flex items-center justify-center gap-2 py-2.5 bg-surface text-xs text-muted flex-wrap px-3">
