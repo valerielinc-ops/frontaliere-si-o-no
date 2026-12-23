@@ -96,7 +96,7 @@ it('renders the archived text of rows without canton only when the place names o
     // It lists what is open now, says nothing about the lost posting and stays out of the index.
     expect(placeholder).toContain('<h1 data-job-landing>Stellen in der Schweiz: offene Angebote</h1>');
     expect(placeholder).toContain('>Metzgerin AKTIV</a> — Fleisch Beispiel AG, Bern</li>');
-    expect(placeholder).toMatch(/<meta name="?robots"? content="noindex/);
+    expect(placeholder).toMatch(/<meta name="?robots"? content="?noindex/);
     // The registry serves this slug in another section: its page stays there.
     expect(fs.existsSync(file('BL', moved))).toBe(false);
     expect(fs.readFileSync(file('ZH', moved), 'utf8')).not.toContain('AESCHTEXT');
