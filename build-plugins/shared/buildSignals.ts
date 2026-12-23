@@ -259,6 +259,29 @@ export function shouldAwaitJobsSeoPagesFlushed(
   return jobsSeoPagesProducerRegistered && !fastBuild;
 }
 
+// ── relatedSearchClusters ──────────────────────────────────────────────────
+
+let relatedSearchClustersSignal = makeSignal();
+let relatedSearchClustersProducerRegistered = false;
+
+/**
+ * Resolves once relatedSearchClustersPlugin has written (or skipped) its search
+ * pages and their index, so hubDemandLinksPlugin only links pages on disk.
+ */
+export function relatedSearchClustersFlushed(): Promise<void> {
+  return relatedSearchClustersProducerRegistered ? relatedSearchClustersSignal.promise : Promise.resolve();
+}
+
+/** Register and reset the barrier for a new build generation. */
+export function registerRelatedSearchClustersProducer(): void {
+  relatedSearchClustersSignal = makeSignal();
+  relatedSearchClustersProducerRegistered = true;
+}
+
+export function resolveRelatedSearchClustersFlushed(): void {
+  relatedSearchClustersSignal.resolve();
+}
+
 /** Whether this producer generation promises the shared active-page manifest. */
 export function shouldRequireJobsSeoActivePageManifest(
   fastBuild = Boolean(process.env.FAST_BUILD),

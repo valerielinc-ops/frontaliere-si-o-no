@@ -1,7 +1,7 @@
 {
   "crawlerKey": "adullam",
-  "assembledAt": "2026-12-22T11:50:05.954Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T14:50:17.300Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "adullam-1818a2dcb8c3",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4117423",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:59.042Z",
+      "crawledAt": "2026-12-23T14:50:06.595Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:49:59.042Z",
+      "validThrough": "2027-03-18T14:50:06.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://live.solique.ch/adullam/job/details/3998235",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:58.661Z",
+      "crawledAt": "2026-12-23T14:50:06.085Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -175,13 +175,13 @@
         "de": [
           "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
         ],
-        "it": [
-          "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
-        ],
         "en": [
           "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
         ],
         "fr": [
+          "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
+        ],
+        "it": [
           "diplomierte-pflegefachfrau-hf-fh-oder-fachfrau-gesundheit-efz-im-pflegezentrum-adullam"
         ]
       },
@@ -204,7 +204,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:49:58.661Z",
+      "validThrough": "2027-03-15T14:50:06.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -238,7 +238,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4009855",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:58.279Z",
+      "crawledAt": "2026-12-23T14:50:05.579Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -269,10 +269,10 @@
         "it": [
           "dipl-physiotherapeut-physiotherapeutin-adullam-basel-und-riehen"
         ],
-        "de": [
+        "en": [
           "dipl-physiotherapeut-physiotherapeutin-adullam-basel-und-riehen"
         ],
-        "en": [
+        "de": [
           "dipl-physiotherapeut-physiotherapeutin-adullam-basel-und-riehen"
         ],
         "fr": [
@@ -295,7 +295,7 @@
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:58.279Z",
+      "validThrough": "2027-01-22T14:50:05.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -330,7 +330,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4108926",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:57.887Z",
+      "crawledAt": "2026-12-23T14:50:05.158Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T11:49:57.887Z",
+      "validThrough": "2027-02-26T14:50:05.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +419,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4119920",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:57.497Z",
+      "crawledAt": "2026-12-23T14:50:04.749Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -475,7 +475,7 @@
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:49:57.497Z",
+      "validThrough": "2027-03-21T14:50:04.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -510,7 +510,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4052086",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:57.106Z",
+      "crawledAt": "2026-12-23T14:50:04.326Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -564,7 +564,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:57.106Z",
+      "validThrough": "2027-01-22T14:50:04.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -599,7 +599,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4028198",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:56.726Z",
+      "crawledAt": "2026-12-23T14:50:03.863Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -697,7 +697,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:56.726Z",
+      "validThrough": "2027-01-22T14:50:03.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +732,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4044685",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:56.342Z",
+      "crawledAt": "2026-12-23T14:50:03.419Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -788,7 +788,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:56.342Z",
+      "validThrough": "2027-01-22T14:50:03.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -822,7 +822,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4049813",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:55.931Z",
+      "crawledAt": "2026-12-23T14:50:02.964Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -902,7 +902,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:55.931Z",
+      "validThrough": "2027-01-22T14:50:02.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -937,7 +937,7 @@
       "url": "https://live.solique.ch/adullam/job/details/4087150",
       "source": "Adullam-Stiftung Dedicated Parser (Solique careers portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:49:55.536Z",
+      "crawledAt": "2026-12-23T14:50:02.537Z",
       "addressLocality": "Basel und Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -991,7 +991,7 @@
       },
       "streetAddress": "Basel und Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:49:55.536Z",
+      "validThrough": "2027-01-22T14:50:02.537Z",
       "validThroughSource": "last-observed-window"
     }
   ]

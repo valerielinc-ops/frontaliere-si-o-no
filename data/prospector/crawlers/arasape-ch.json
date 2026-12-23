@@ -1,0 +1,27 @@
+{
+  "companyKey": "arasape-ch",
+  "companyName": "arasape",
+  "companyHost": "educh.ch",
+  "verifiedEmployerDomain": "arasape.ch",
+  "platform": "educh.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.educh.ch/emploi/"
+  ],
+  "detailTemplate": "/emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 17,
+  "sampleTitles": [
+    "Auxiliaire de santés polyvalents-ES (60-80%) CMS vaudois — AVASAD 80% CDI il y a 59 minutes 3 vues Offre",
+    "Ergothérapeute (h/f) CMS vaudois — AVASAD Lausanne CDI il y a 59 minutes 2 vues Offre",
+    "Assistant ou assistante sociale en milieu hospitalier – 60% à 80% HUG — Hôpitaux universitaires de Genève Genève 60% il y a 1 heure 5 vues Offre",
+    "Psychologue - 80% HUG — Hôpitaux universitaires de Genève Chêne-Bourg 80% il y a 1 heure 4 vues Offre",
+    "Aide en soins et accompagnement – polyclinique d'onco-hématologie - 60% HUG — Hôpitaux universitaires de Genève Genève 60% il y a 1 heure 4 vues Offre"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-23T13:00:02.426Z",
+  "candidateKey": "arasape@bex"
+}

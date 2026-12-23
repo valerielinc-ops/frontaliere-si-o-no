@@ -1,7 +1,7 @@
 {
   "key": "felfel",
   "label": "FELFEL",
-  "generatedAt": "2026-12-22T22:29:15.516Z",
+  "generatedAt": "2026-12-23T13:42:53.875Z",
   "total": 15,
   "discovered": null,
   "parsed": 15,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 15,
-  "durationMs": 12112,
-  "avgDurationMs": 12112,
+  "unchangedCount": 14,
+  "durationMs": 13219,
+  "avgDurationMs": 13219,
   "durationHistory": [
-    12112
+    13219
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "felfel-9b405926e41c",
       "slug": "team-lead-hardware-field-service-felfel-zurich",
@@ -38,7 +36,7 @@
       "url": "https://felfel.jobs.personio.de/job/2921130",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.646Z",
+      "crawledAt": "2026-12-23T13:42:42.587Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -58,11 +56,12 @@
       "applyUrl": "https://felfel.jobs.personio.de/job/2921130",
       "jobReqId": "2921130",
       "firstSeenAt": "2026-12-04T21:12:09.037Z",
+      "needsRetranslation": true,
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:29:05.646Z",
+      "validThrough": "2027-03-04T13:42:42.587Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -71,7 +70,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "felfel-f89f06663d94",
       "slug": "tecnico-di-servizio-per-macchine-da-caffe-junior-felfel-zurich",
@@ -84,7 +86,7 @@
       "url": "https://felfel.jobs.personio.de/job/2931539",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.642Z",
+      "crawledAt": "2026-12-23T13:42:42.580Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -108,7 +110,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:29:05.642Z",
+      "validThrough": "2027-03-11T13:42:42.580Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -130,7 +132,7 @@
       "url": "https://felfel.jobs.personio.de/job/2898496",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.638Z",
+      "crawledAt": "2026-12-23T13:42:42.574Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -154,7 +156,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:29:05.638Z",
+      "validThrough": "2027-02-18T13:42:42.574Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -176,7 +178,7 @@
       "url": "https://felfel.jobs.personio.de/job/2876840",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.634Z",
+      "crawledAt": "2026-12-23T13:42:42.568Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -200,7 +202,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:29:05.634Z",
+      "validThrough": "2027-02-03T13:42:42.568Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -222,7 +224,7 @@
       "url": "https://felfel.jobs.personio.de/job/2798583",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.630Z",
+      "crawledAt": "2026-12-23T13:42:42.562Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -247,7 +249,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:29:05.630Z",
+      "validThrough": "2027-01-22T13:42:42.562Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -269,7 +271,7 @@
       "url": "https://felfel.jobs.personio.de/job/2816710",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.627Z",
+      "crawledAt": "2026-12-23T13:42:42.555Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -293,7 +295,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:29:05.627Z",
+      "validThrough": "2027-01-22T13:42:42.555Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -315,7 +317,7 @@
       "url": "https://felfel.jobs.personio.de/job/2793209",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.621Z",
+      "crawledAt": "2026-12-23T13:42:42.549Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -339,7 +341,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:29:05.621Z",
+      "validThrough": "2027-03-04T13:42:42.549Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -361,7 +363,7 @@
       "url": "https://felfel.jobs.personio.de/job/2905396",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.612Z",
+      "crawledAt": "2026-12-23T13:42:42.540Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -385,7 +387,7 @@
       "salaryMax": 206500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:29:05.612Z",
+      "validThrough": "2027-02-23T13:42:42.540Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -407,7 +409,7 @@
       "url": "https://felfel.jobs.personio.de/job/2842697",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:29:05.606Z",
+      "crawledAt": "2026-12-23T13:42:42.534Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -432,7 +434,7 @@
       "salaryMax": 100500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:29:05.606Z",
+      "validThrough": "2027-01-22T13:42:42.534Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -454,7 +456,7 @@
       "url": "https://felfel.jobs.personio.de/job/2943324",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.600Z",
+      "crawledAt": "2026-12-23T13:42:42.529Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -478,7 +480,7 @@
       "salaryMax": 89200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:29:05.600Z",
+      "validThrough": "2027-03-18T13:42:42.529Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -500,7 +502,7 @@
       "url": "https://felfel.jobs.personio.de/job/2943320",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.594Z",
+      "crawledAt": "2026-12-23T13:42:42.522Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -524,7 +526,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:29:05.594Z",
+      "validThrough": "2027-03-18T13:42:42.522Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -546,7 +548,7 @@
       "url": "https://felfel.jobs.personio.de/job/2910291",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.587Z",
+      "crawledAt": "2026-12-23T13:42:42.516Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -570,7 +572,7 @@
       "salaryMax": 203000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:29:05.587Z",
+      "validThrough": "2027-02-25T13:42:42.516Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -592,7 +594,7 @@
       "url": "https://felfel.jobs.personio.de/job/2898118",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.567Z",
+      "crawledAt": "2026-12-23T13:42:42.496Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -616,7 +618,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:29:05.567Z",
+      "validThrough": "2027-02-18T13:42:42.496Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -638,7 +640,7 @@
       "url": "https://felfel.jobs.personio.de/job/2915897",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.559Z",
+      "crawledAt": "2026-12-23T13:42:42.489Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -662,7 +664,7 @@
       "salaryMax": 136000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:29:05.559Z",
+      "validThrough": "2027-03-01T13:42:42.489Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -684,7 +686,7 @@
       "url": "https://felfel.jobs.personio.de/job/2910281",
       "source": "FELFEL Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:29:05.499Z",
+      "crawledAt": "2026-12-23T13:42:42.401Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Räffelstrasse 24",
@@ -708,7 +710,7 @@
       "salaryMax": 112500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:29:05.499Z",
+      "validThrough": "2027-02-25T13:42:42.401Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -719,5 +721,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

@@ -560,7 +560,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'AVS e chi è tenuto a versare i contributi?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS (Assicurazione Vecchiaia e Superstiti) è il primo pilastro del sistema pensionistico svizzero. Tutti i lavoratori dipendenti in Svizzera, compresi i frontalieri, versano il 5,3% del salario lordo; il datore di lavoro contribuisce con un altro 5,3%. Il prelievo è obbligatorio e compare automaticamente in busta paga sotto la voce AVS/AI/IPG (5,3% = 4,35% AVS + 0,7% AI + 0,25% IPG)." } },
- { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per coppie (o singoli sopra un certo reddito medio rivalutato)." } },
+ { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
  { '@type': 'Question', name: "Posso cumulare AVS e pensione INPS italiana?", acceptedAnswer: { '@type': 'Answer', text: "Sì, grazie alla totalizzazione prevista dall'Accordo CH-UE. I periodi contributivi svizzeri e italiani si sommano per raggiungere il diritto minimo a pensione in entrambi i Paesi. Ogni Stato paga però la propria quota in proporzione (pro-rata) agli anni di contribuzione effettivi. Non si ottiene quindi doppia pensione piena: si riceve la quota svizzera per gli anni AVS e la quota italiana per gli anni INPS." } },
  { '@type': 'Question', name: "Cosa succede all'AVS se torno a lavorare in Italia?", acceptedAnswer: { '@type': 'Answer', text: "I contributi AVS versati restano accreditati a vita sul conto individuale AVS svizzero. Al compimento dei 65 anni si percepisce la pensione pro-rata direttamente in Italia tramite bonifico dalla Cassa di Compensazione. Non è possibile riscuotere l'AVS in anticipo come capitale (a differenza del 2° pilastro LPP): l'AVS si riceve solo sotto forma di rendita mensile." } },
  { '@type': 'Question', name: "Come verifico i miei contributi AVS maturati?", acceptedAnswer: { '@type': 'Answer', text: "Si richiede l'estratto conto individuale (ECI) gratuito alla Cassa Cantonale di Compensazione del cantone dove si lavora (per il Ticino: IAS Ticino). È disponibile online sul portale AHV-eco.ch con autenticazione SwissID. L'estratto mostra i contributi anno per anno: è fondamentale controllarlo ogni 5 anni per individuare buchi contributivi prima che diventino irreversibili dopo 5 anni di prescrizione." } },
@@ -1272,13 +1272,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  transport: {
- title: 'Trasporti Frontalieri Ticino 2026 | Treno, Auto, Car-Sharing',
- description: 'Calcola i costi reali di trasporto per frontalieri: auto (carburante, usura, pedaggi), treno (Trenitalia, FFS), bus transfrontalieri. Confronta convenienza.',
+ title: 'Trasporti frontalieri Ticino: treno o auto Como-Lugano',
+ description: 'Treno o auto tra Como e Lugano: abbonamento Arcobaleno e benzina a confronto su 20 giorni al mese, con listino, vignetta e costi da aggiungere.',
  keywords: 'costi trasporto frontalieri, calcolo costi auto, abbonamento treno svizzera, trenitalia frontalieri, ffs ticino, pedaggi autostrada, costo benzina diesel, usura auto, trasporti pubblici frontalieri',
  ogTitle: 'Calcolo Costi Trasporto Frontalieri | Auto vs Treno',
  ogDescription: '🚗 Calcola i costi reali di trasporto per frontalieri. Confronta auto, treno e bus per trovare la soluzione più conveniente!',
  canonicalPath: '/vivere-in-ticino/trasporti-frontalieri/',
- h1: 'Trasporti frontalieri Ticino 2026 — treni TILO, auto, car-sharing e abbonamenti',
+ h1: 'Trasporti frontalieri Ticino: treno, auto e abbonamenti',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "WebPage",
@@ -1350,10 +1350,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pension: {
  title: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- description: 'Un frontaliere versa il 5,3% in AVS e il 5–9% in LPP. Con 30 anni a 70.000 CHF/anno, la rendita AVS è circa 1.800 CHF/mese. Calcola la pensione CH-IT.',
+ description: 'Un frontaliere versa il 5,3% in AVS e 3,5–9% in LPP. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la pensione CH-IT.',
  keywords: 'pensione frontalieri, calcolo lpp, avs svizzera, inps italia, secondo pilastro svizzera, contributi pensionistici, totalizzazione pensione, età pensionabile svizzera, previdenza frontalieri, cassa pensione ticino',
  ogTitle: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (5–9%) + INPS italiano. Con 30 anni a 70.000 CHF, la rendita AVS è circa 1.800 CHF/mese. Calcola la tua previdenza combinata CH-IT.',
+ ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (3,5–9%) + INPS italiano. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la tua previdenza combinata CH-IT.',
  canonicalPath: '/tasse-e-pensione/calcola-previdenza/',
  structuredData: [
  {
@@ -2160,8 +2160,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  unemployment: {
- title: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1 2026',
- description: 'Disoccupazione frontalieri: cosa fare dopo il licenziamento in Svizzera, PD U1, NASpI in Italia, importi 2026 e tempi.',
+ title: 'Disoccupazione frontalieri 2026: NASpI o cassa svizzera',
+ description: 'Disoccupazione frontalieri: chi paga e quanto. NASpI dopo il licenziamento, cassa svizzera per il lavoro ridotto, importi 2026, durata e PD U1.',
  keywords: 'disoccupazione frontalieri, naspi frontalieri svizzera, disoccupazione svizzera ALV, PD U1 formulario, indennità disoccupazione frontaliere, naspi italia procedura, assicurazione disoccupazione svizzera, URC ticino, cassa disoccupazione',
  ogTitle: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1',
  ogDescription: 'Licenziamento in Svizzera? PD U1, NASpI Italia, importi e passaggi pratici per i frontalieri.',
@@ -2176,7 +2176,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00"
+ "dateModified": "2026-12-23T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -2187,7 +2187,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Un frontaliere licenziato in Svizzera prende la disoccupazione in Italia o in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. Il frontaliere deve richiedere immediatamente il formulario PD U1 in Svizzera per non perdere il diritto alla NASpI."
+ "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. La domanda va presentata all'INPS entro 68 giorni dalla cessazione, allegando il formulario PD U1."
  }
  },
  {
@@ -2195,7 +2195,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il formulario PD U1 e come si ottiene?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede alla cassa di disoccupazione svizzera (es. URC Bellinzona) e serve per aprire la NASpI in Italia. Senza PD U1 l'INPS non può totalizzare i contributi svizzeri."
+ "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede per iscritto a una cassa di disoccupazione svizzera e si allega alla domanda di NASpI. Se manca, l'INPS chiede i dati direttamente all'istituzione svizzera."
  }
  },
  {
@@ -2234,7 +2234,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Disoccupazione Svizzera per frontalieri: importi e durata 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera AD/ALV pari al 70-80% dello stipendio con tetto CHF 12.350/mese per massimo 18 mesi (fonte: SECO, art. 8 LADI). La residenza fiscale italiana non cambia la durata.` }
+ "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera per lavoro ridotto, pari all'80% del guadagno perso, per 12 mesi in ogni termine quadro di due anni, portati a 24 fino al 31 gennaio 2027 (fonte: SECO, LADI art. 31 e seguenti). La residenza fiscale italiana non cambia la durata.` }
  },
  {
  "@type": "Question",
@@ -2931,8 +2931,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'permit-compare': {
- title: 'Permesso G vs B 2026: Tasse, Contributi e Costo della Vita',
- description: 'Permesso G o B nel 2026? Confronta tasse, contributi e costo della vita Svizzera-Italia con la simulazione fiscale: calcolo netto e spese reali.',
+ title: 'Permesso G o B nel 2026: netto a confronto in tre casi',
+ description: 'Permesso G o B: netto 2026 a parità di lordo, in un comune dell’elenco o fuori. Confronto fiscale, con affitto e cassa malati da aggiungere.',
  keywords: 'permesso G vs B, confronto permesso frontaliere dimora, tasse permesso G, tasse permesso B svizzera, conviene trasferirsi svizzera, frontaliere vs residente',
  ogTitle: 'Confronto Permesso G vs B Costo Vita | Conviene Trasferirsi?',
  ogDescription: '⚖️ Confronto permesso G vs B costo vita: tasse, contributi e spese. Conviene vivere in Svizzera o pendolare?',
@@ -2943,7 +2943,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Permesso G vs B",
  "url": `${BASE_URL}/guida-frontaliere/confronta-permesso-g-vs-b/`,
- "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): tasse, contributi, costi",
+ "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): netto 2026 a parità di lordo",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },

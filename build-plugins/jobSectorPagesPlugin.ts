@@ -1,3 +1,4 @@
+import { sectorHubEvidence } from './shared/sectorHubEvidence';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import {
@@ -595,7 +596,9 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
   const entryCss = opts.entryCss || '';
   const hasSpaBundle = !!(entryJs && entryCss);
 
-  const seo = buildSectorHubSeo(locale, sector, count, year);
+  // The page names the employers of its own listing (never a fixed list).
+  const evidence = sectorHubEvidence(matchingJobs);
+  const seo = buildSectorHubSeo(locale, sector, count, year, evidence);
   const pageLabel = SECTOR_PAGE_LABELS[locale].page;
   const pageTitle = page === 1
     ? seo.title
@@ -623,7 +626,7 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
       : emptyContinuationCopy[locale]}`;
   const pageSeo = { ...seo, title: pageTitle, h1: pageH1, desc: pageDescription, ogT: pageTitle, ogD: pageDescription };
   const proseDisplayName = SECTOR_HUB_DISPLAY[locale][sector];
-  const prose = buildSectorProse(sector, locale, proseDisplayName, sectorProseData);
+  const prose = buildSectorProse(sector, locale, proseDisplayName, sectorProseData, evidence);
 
   const canonicalPath = buildSectorHubPagePath(locale, sector, page);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;

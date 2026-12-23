@@ -93,6 +93,9 @@ import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/
 import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
+import { renderPermitComparison } from './comparisons/permitComparison';
+import { renderTransportComparison } from './comparisons/transportComparison';
+import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
@@ -100,6 +103,10 @@ import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from 
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
 import { renderCorrectionsEditorial } from './shared/correctionsEditorial';
 import { buildCorrezioniSeo } from '../services/seo/seo-correzioni';
+import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_SOURCE_URL, ARCOBALENO_CALCULATOR_URL, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
+import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
+import { formatInteger } from '../services/seo/simulationFaq';
+import { formatUpdatedDate } from './shared/humanDate';
 import type { CorrectionsLocale } from '../services/editorialCorrections';
 import { routeAwarePreloadChunksFor } from './staticPagePreloadMap';
 import { normalizeArticleStructuredData, normalizeStructuredData } from '../services/seo/schema-normalizers';
@@ -233,6 +240,7 @@ import {
   readArticleSectionBodyIds,
 } from './shared/articleArchiveUnion';
 import { buildCantonHubEditorial } from './shared/cantonHubEditorial';
+import { HUB_DEMAND_LINKS_SLOT } from './shared/hubDemandLinks';
 import { TI_HUB_LATEST_JOBS_SLOT } from './shared/tiHubLatestJobs';
 import { buildSalaryLandingBody, tierNetMonthly, tierSocialAnnual } from './shared/salaryLandingShell';
 import { ALL_CANTON_CODES, AGGREGATE_KEY, resolveCantonSection, type CantonLocale } from './shared/cantonSection';
@@ -2558,43 +2566,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    .slice(0, 20)
    .map(([slug, v]) => ({ slug, label: v.name }));
 
- // 3. Top TI search-cluster bridge slugs. Sourced from
- //    data/related-search-enriched.json (the same file
- //    relatedSearchClustersPlugin uses to emit the pages). We pick the entries
- //    that have a `city` field set — those are the canton-specific bridges
- //    most likely to be deep-orphan from the TI hub. Cap at 30 per locale
- //    to keep the shortcut list focused.
- const tiSearchClusters: Record<TiNavLocale, Array<{ slug: string; label: string }>> = {
-   it: [], en: [], de: [], fr: [],
- };
- try {
-   const enrichedRaw = JSON.parse(fs.readFileSync(np.resolve(rootDir, 'data/related-search-enriched.json'), 'utf-8'));
-   const entries = enrichedRaw && typeof enrichedRaw === 'object' && enrichedRaw.entries
-     ? Object.values(enrichedRaw.entries as Record<string, unknown>)
-     : [];
-   const prefixByLocale: Record<TiNavLocale, string> = {
-     it: 'ricerca-', en: 'search-', de: 'suche-', fr: 'recherche-',
-   };
-   const MAX_PER_LOCALE = 30;
-   // Deterministic sort: city-bearing first, then alpha by slug. Provides
-   // stable per-build navigator content (no jitter across runs).
-   for (const loc of ['it', 'en', 'de', 'fr'] as const) {
-     const pfx = prefixByLocale[loc];
-     const filt = (entries as Array<{ slug?: string; locale?: string; keyword?: string; city?: string | null }>)
-       .filter((e) => e && e.locale === loc && typeof e.slug === 'string' && e.slug.startsWith(pfx));
-     const withCity = filt.filter((e) => e.city);
-     withCity.sort((a, b) => String(a.slug).localeCompare(String(b.slug)));
-     for (const e of withCity.slice(0, MAX_PER_LOCALE)) {
-       const slug = String(e.slug);
-       const label = e.keyword ? `${e.keyword} — ${e.city}` : slug.slice(pfx.length).replace(/-/g, ' ');
-       tiSearchClusters[loc].push({ slug, label });
-     }
-   }
- } catch (e) {
-   console.warn('[static-pages] Could not compute tiSearchClusters from related-search-enriched.json:', e);
- }
-
- console.log(`\x1b[36m[static-pages]\x1b[0m TI hub navigators: pagination=${tiPaginationPages} pages, companies=${tiTopCompanies.length}, search-clusters it=${tiSearchClusters.it.length}/en=${tiSearchClusters.en.length}/de=${tiSearchClusters.de.length}/fr=${tiSearchClusters.fr.length}`);
+ console.log(`\x1b[36m[static-pages]\x1b[0m TI hub navigators: pagination=${tiPaginationPages} pages, companies=${tiTopCompanies.length}`);
 
  /* ── BFS-depth closure (May 2026, run 25739076601) — non-TI canton deep navigators ──
   *
@@ -4279,6 +4251,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  const italianPath = sourcePathForContent; // e.g. '/tasse-e-pensione/credito-imposta'
  const isHealthComparison = italianPath.replace(/\/+$/, '') === HEALTH_HREF.it.slice(0, -1);
+ // Confronti con verdetto e tabella: aprono il testo della pagina nelle quattro lingue.
+ if (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') {
+ editorialBlocks.push(...(renderUnemploymentComparison(italianPath, locale)
+ ?? renderPermitComparison(italianPath, locale)
+ ?? renderTransportComparison(italianPath, locale, rootDir)
+ ?? []));
+ }
  // Check SECTION_EDITORIAL for ALL locales (including Italian).
  // If the entry has an 'it' key, use it instead of the inline chain below.
  const sectionKey = findSectionEditorialKey(italianPath, locale);
@@ -4466,12 +4445,17 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Il tetto di spesa ammesso varia per tipologia di intervento: 96.000 EUR per ristrutturazione edilizia, 60.000-100.000 EUR per Ecobonus, 10.000 EUR per Bonus Mobili. Per chi ha acquistato casa come prima abitazione in Italia pur lavorando in Svizzera, la detrazione degli interessi sul mutuo può cumularsi con il bonus ristrutturazione, ottimizzando ulteriormente il risparmio fiscale complessivo.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-offerte-lavoro')) {
+ // Due offerte con lo stesso netto svizzero: le cifre finali si ricavano dalle voci scritte nel testo.
+ const offerSwissNetCHF = 70_400;
+ const offerPassCHF = ARCOBALENO_ANNUAL_FROM_COMO_CHF.chiassoOrMendrisio;
+ const offerNetA = Math.round((offerSwissNetCHF - 4_200 / FISCAL_EXAMPLES_FX - 1_800 - 15_400) / 100) * 100;
+ const offerNetB = Math.round((offerSwissNetCHF - offerPassCHF - 4_620) / 100) * 100;
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Metodologia del confronto offerte lavoro Svizzera</h2>`,
  `Il comparatore permette di mettere affiancate fino a 4 offerte di lavoro in Svizzera (Canton Ticino) e calcolare il <strong>netto reale mensile</strong> per ciascuna — non solo il lordo dichiarato dal datore di lavoro. Il calcolo incorpora sette fattori che la maggior parte dei portali di lavoro ignora: (1) <strong>imposta alla fonte Ticino 2026</strong> con tabelle A/B/C/H secondo stato civile e figli, (2) <strong>contributi sociali obbligatori</strong> AVS 5,3% + AC 1,1% + LPP variabile 7-18% per età, (3) <strong>imposta italiana residua</strong> con franchigia 10.000 EUR e credito d'imposta per nuovi frontalieri, (4) <strong>costi trasporto</strong> casa-sede (auto, treno TILO, abbonamento Arcobaleno), (5) <strong>tempo di viaggio</strong> convertito in costo-opportunità al salario orario netto, (6) <strong>home office</strong> (giorni/mese e impatto sul tempo viaggio), (7) <strong>benefit monetizzabili</strong> (buoni pasto, assicurazione integrativa, bonus target).`,
  `<h2 class="s-o3IET6">Esempio numerico: due offerte a parità di lordo CHF 90.000</h2>`,
- `<strong>Offerta A</strong> — Lugano, CHF 90.000 lordi, 5 giorni/settimana in sede, pendolarismo auto 40 km da Como. Netto svizzero dopo AVS/AC/LPP e imposta alla fonte tabella A0N: circa CHF 70.400/anno. Costi diretti: carburante + pedaggi EUR 4.200/anno, usura auto + parcheggio CHF 1.800/anno, tempo viaggio 2h/giorno × 220 giorni × 35 CHF/h = costo-opportunità CHF 15.400. Netto economico reale: ~CHF 50.000/anno in EUR (~EUR 52.500).`,
- `<strong>Offerta B</strong> — Mendrisio, CHF 90.000 lordi, 2 giorni home office + 3 giorni in sede, pendolarismo treno TILO da Como 20 km. Netto svizzero identico a offerta A (CHF 70.400). Costi diretti: abbonamento Arcobaleno anno CHF 1.450, tempo viaggio solo 3 giorni × 1h × 132 giorni = costo-opportunità CHF 4.620. Netto economico reale: ~CHF 64.300/anno (~EUR 67.500). A parità di lordo, l'offerta B vale <strong>EUR 15.000 in più all'anno</strong> grazie a home office, distanza minore e trasporto pubblico.`,
+ `<strong>Offerta A</strong> — Lugano, CHF 90.000 lordi, 5 giorni/settimana in sede, pendolarismo auto 40 km da Como. Netto svizzero dopo AVS/AC/LPP e imposta alla fonte tabella A0N: circa CHF 70.400/anno. Costi diretti: carburante + pedaggi EUR 4.200/anno, usura auto + parcheggio CHF 1.800/anno, tempo viaggio 2h/giorno × 220 giorni × 35 CHF/h = costo-opportunità CHF 15.400. Netto economico reale: ~CHF ${formatInteger(offerNetA, 'it')}/anno, al cambio fisso degli esempi 1 CHF = ${String(FISCAL_EXAMPLES_FX).replace('.', ',')} €.`,
+ `<strong>Offerta B</strong> — Mendrisio, CHF 90.000 lordi, 2 giorni home office + 3 giorni in sede, pendolarismo treno TILO da Como 20 km. Netto svizzero identico a offerta A (CHF 70.400). Costi diretti: abbonamento annuale transfrontaliero Arcobaleno Como-Mendrisio CHF ${formatInteger(offerPassCHF, 'it')}, tempo viaggio 1h/giorno × 132 giorni × 35 CHF/h = costo-opportunità CHF 4.620. Netto economico reale: ~CHF ${formatInteger(offerNetB, 'it')}/anno. A parità di lordo, l'offerta B vale <strong>CHF ${formatInteger(offerNetB - offerNetA, 'it')} in più all'anno</strong> grazie a home office, distanza minore e trasporto pubblico.`,
  `<h2 class="s-o3IET6">Come integrare il confronto con gli altri strumenti</h2>`,
  `Per un'analisi completa, combina il confronto con il <a href="/calcola-stipendio/">simulatore stipendio frontaliere</a> (per verificare le singole voci di trattenuta), il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> (per validare i parametri di trasporto) e il <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulatore tasse nuovi frontalieri</a> (per stimare l'IRPEF residua con la franchigia di 10.000 EUR). Le offerte attualmente disponibili in Canton Ticino sono elencate nella <a href="/cerca-lavoro-ticino/">bacheca lavoro Ticino</a>.`,
  `<h2 class="s-o3IET6">Aggiornamento dati e fonti</h2>`,
@@ -4656,13 +4640,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Quanto costa davvero l'auto per un frontaliere</h2>`,
  `Il costo reale dell'auto per un frontaliere che pendola Italia-Ticino va oltre il pieno di benzina: comprende ammortamento del veicolo, assicurazione RCA + kasko, bollo, manutenzione e pneumatici, consumo carburante e pedaggi. Il TCS (Touring Club Svizzero) e l'ACI calcolano un costo medio chilometrico di EUR 0,38-0,52/km per un'auto di segmento C (tipo VW Golf) in uso intensivo. Per un frontaliere che percorre 50 km × 2 × 220 giorni lavorativi = 22.000 km/anno solo per il tragitto casa-lavoro, il costo annuo oscilla tra EUR 8.360 e EUR 11.440.`,
  `<h2 class="s-o3IET6">Caso studio 1 — Como-Lugano (30 km, A2)</h2>`,
- `Residenza: Como. Posto di lavoro: Lugano. Tragitto: 30 km × 2 = 60 km/giorno × 220 giorni = 13.200 km/anno. Auto diesel segmento C, consumo medio 6,5 L/100 km. Carburante: 858 L × EUR 1,80/L = EUR 1.545/anno. Assicurazione RCA + kasko (Como): EUR 1.100/anno. Bollo: EUR 280. Manutenzione + pneumatici: EUR 900. Ammortamento (valore auto EUR 22.000, vita utile 8 anni): EUR 2.750. Vignetta svizzera: CHF 40 = circa EUR 42. <strong>Costo totale annuo: EUR 6.617, pari a EUR 0,50/km.</strong> Alternativa treno TILO Como-Lugano: EUR 1.560/anno (abbonamento annuale frontaliere), risparmio netto EUR 5.057/anno.`,
+ `Residenza: Como. Posto di lavoro: Lugano. Tragitto: 30 km × 2 = 60 km/giorno × 220 giorni = 13.200 km/anno. Auto diesel segmento C, consumo medio 6,5 L/100 km. Carburante: 858 L × EUR 1,80/L = EUR 1.545/anno. Assicurazione RCA + kasko (Como): EUR 1.100/anno. Bollo: EUR 280. Manutenzione + pneumatici: EUR 900. Ammortamento (valore auto EUR 22.000, vita utile 8 anni): EUR 2.750. Vignetta svizzera: CHF 40 = circa EUR 42. <strong>Costo totale annuo: EUR 6.617, pari a EUR 0,50/km.</strong> In treno l'abbonamento annuale transfrontaliero Arcobaleno Lugano-Como, via Chiasso, costa <strong>CHF ${formatInteger(ARCOBALENO_LUGANO_COMO.annualCHF, 'it')}</strong> (adulti, 2ª classe); quello mensile CHF ${ARCOBALENO_LUGANO_COMO.monthlyCHF}. Il risparmio dipende da quanti costi dell'auto riesci davvero a togliere: chi la tiene comunque continua a pagare assicurazione, bollo e buona parte dell'ammortamento.`,
  `<h2 class="s-o3IET6">Caso studio 2 — Varese-Mendrisio (18 km, valico Stabio)</h2>`,
  `Residenza: Varese. Posto di lavoro: Mendrisio (polo industriale). Tragitto: 18 km × 2 = 36 km/giorno × 220 giorni = 7.920 km/anno. Auto benzina segmento B, consumo 6,0 L/100 km. Carburante: 475 L × EUR 1,85/L = EUR 879. Assicurazione (Varese, RC + kasko): EUR 950. Bollo: EUR 220. Manutenzione: EUR 700. Ammortamento (EUR 16.000 / 8 anni): EUR 2.000. Vignetta svizzera: EUR 42. <strong>Costo annuo: EUR 4.791, pari a EUR 0,61/km.</strong> Il costo al km è più alto per un'auto di valore minore perché i costi fissi (assicurazione, bollo) pesano percentualmente di più sui pochi chilometri percorsi.`,
  `<h2 class="s-o3IET6">Tabella confronto 4 scenari tipici</h2>`,
- `<div class="s-fDg-Ev"><table class="s-_HU7Tb"><thead><tr class="s-wlPpjp"><th class="s-nZhn-B">Tratta</th><th class="s-jCpNMe">Km/anno</th><th class="s-jCpNMe">Costo auto/anno</th><th class="s-jCpNMe">Alternativa treno</th></tr></thead><tbody><tr><td class="s-jCpNMe">Como-Lugano</td><td class="s-iukv6x">13.200</td><td class="s-iukv6x">EUR 6.617</td><td class="s-iukv6x">EUR 1.560</td></tr><tr><td class="s-jCpNMe">Varese-Mendrisio</td><td class="s-iukv6x">7.920</td><td class="s-iukv6x">EUR 4.791</td><td class="s-iukv6x">EUR 1.320</td></tr><tr><td class="s-jCpNMe">Luino-Lugano</td><td class="s-iukv6x">11.440</td><td class="s-iukv6x">EUR 5.900</td><td class="s-iukv6x">EUR 1.480</td></tr><tr><td class="s-jCpNMe">Domodossola-Brig</td><td class="s-iukv6x">17.600</td><td class="s-iukv6x">EUR 8.450</td><td class="s-iukv6x">EUR 1.890</td></tr></tbody></table></div>`,
- `Il risparmio annuo spostandosi dal pendolarismo in auto al treno TILO varia tra EUR 3.400 e EUR 6.500. Per confronti più accurati usa il <a href="/guida-frontaliere/mappa-confine/">confronto valichi</a>, integra il dato nel <a href="/calcola-stipendio/">simulatore netto frontaliere</a> e consulta il <a href="/statistiche/migliori-comuni-frontiera/">ranking comuni di frontiera</a> per vedere quale comune ottimizza il saldo dopo il costo della mobilità.`,
- `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www.tcs.ch/it/" rel="noopener">TCS</a> · <a class="s-OsohZU" href="https://www.aci.it" rel="noopener">ACI</a> · <a class="s-OsohZU" href="https://www.tilo.ch" rel="noopener">TILO</a></p>`,
+ `<div class="s-fDg-Ev"><table class="s-_HU7Tb"><thead><tr class="s-wlPpjp"><th class="s-nZhn-B">Tratta</th><th class="s-jCpNMe">Km/anno</th><th class="s-jCpNMe">Costo auto/anno</th><th class="s-jCpNMe">Abbonamento annuale del treno</th></tr></thead><tbody><tr><td class="s-jCpNMe">Como-Lugano</td><td class="s-iukv6x">13.200</td><td class="s-iukv6x">EUR 6.617</td><td class="s-iukv6x">CHF ${formatInteger(ARCOBALENO_LUGANO_COMO.annualCHF, 'it')}</td></tr><tr><td class="s-jCpNMe">Varese-Mendrisio</td><td class="s-iukv6x">7.920</td><td class="s-iukv6x">EUR 4.791</td><td class="s-iukv6x">Da calcolare</td></tr><tr><td class="s-jCpNMe">Luino-Lugano</td><td class="s-iukv6x">11.440</td><td class="s-iukv6x">EUR 5.900</td><td class="s-iukv6x">Da calcolare</td></tr><tr><td class="s-jCpNMe">Domodossola-Brig</td><td class="s-iukv6x">17.600</td><td class="s-iukv6x">EUR 8.450</td><td class="s-iukv6x">Da calcolare</td></tr></tbody></table></div>`,
+ `Il listino transfrontaliero pubblicato (valido dal ${formatUpdatedDate(ARCOBALENO_LUGANO_COMO.validFrom, 'it')}) copre le partenze da Como, Milano e Malpensa. Per Varese e Luino cerca la tua tratta nel <a class="s-OsohZU" href="${ARCOBALENO_CALCULATOR_URL}" rel="noopener">calcolatore tariffale Arcobaleno</a>; Domodossola-Brig è fuori dalla rete Arcobaleno e il prezzo va chiesto alle FFS. Per confronti più accurati usa il <a href="/guida-frontaliere/mappa-confine/">confronto valichi</a>, integra il dato nel <a href="/calcola-stipendio/">simulatore netto frontaliere</a> e consulta il <a href="/statistiche/migliori-comuni-frontiera/">ranking comuni di frontiera</a> per vedere quale comune ottimizza il saldo dopo il costo della mobilità.`,
+ `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www.tcs.ch/it/" rel="noopener">TCS</a> · <a class="s-OsohZU" href="https://www.aci.it" rel="noopener">ACI</a> · <a class="s-OsohZU" href="${ARCOBALENO_ANNUAL_SOURCE_URL}" rel="noopener">Arcobaleno, abbonamento annuale transfrontaliero</a></p>`,
  );
  } else if (canonicalPath.startsWith('/guida-frontaliere/primo-giorno-lavoro')) {
  editorialBlocks.push(
@@ -5075,21 +5059,22 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www4.ti.ch/dss/dasf/ricerca" rel="noopener">Divisione dell'azione sociale e delle famiglie Ticino</a> · <a class="s-OsohZU" href="https://www.inps.it" rel="noopener">INPS — Bonus Asilo Nido</a> · <a class="s-OsohZU" href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate — detrazioni asilo nido</a></p>`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/trasporti-frontalieri')) {
- // H.5: guida treni/auto/car-sharing dettagliata
+ // Le cifre stanno nel confronto treno/auto in testa alla pagina: qui solo indicazioni.
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Trasporti frontalieri Ticino 2026 — le 4 opzioni principali</h2>`,
- `Ogni giorno circa <strong>79.000 frontalieri</strong> attraversano il confine Italia-Ticino. La scelta tra auto, treno, car-sharing e carpooling incide su tre variabili critiche: <strong>costo</strong> (da EUR 1.500 a EUR 6.000 all'anno), <strong>tempo</strong> (da 30 a 90 minuti per tratta) e <strong>flessibilità</strong> (orari fissi vs. partenza quando vuoi). Questa guida confronta le quattro opzioni con numeri reali 2026, inclusi abbonamenti, consumi e casi d'uso tipici del frontaliere.`,
- `<h2 class="s-o3IET6">1. Treno — TILO, FFS e Trenord</h2>`,
- `La rete <strong>TILO</strong> (FFS + Trenord) è la spina dorsale del trasporto pubblico transfrontaliero. Le linee principali sono: <strong>S10 Como-Mendrisio-Lugano-Bellinzona-Airolo</strong> (frequenza ogni 30', 12-18 minuti Chiasso-Lugano), <strong>S40 Varese-Mendrisio-Como</strong>, <strong>S50 Bellinzona-Malpensa</strong> (collegamento aeroporto). L'abbonamento annuale <strong>Arcobaleno</strong> (comunità tariffale Ticino + Moesa) costa CHF 1.450-2.350 a seconda delle zone; l'abbonamento FFS generale costa CHF 3.995/anno. Per chi arriva in treno dall'Italia: abbonamento Trenord Como-Chiasso EUR 70/mese, poi proseguimento in Ticino con TILO. Tempo tipico Como-Lugano: 35-45 minuti porta a porta.`,
- `<h2 class="s-o3IET6">2. Auto propria — benzina, pedaggi e parcheggio</h2>`,
- `L'<strong>auto privata</strong> resta il mezzo più usato dai frontalieri (circa 60%), soprattutto per chi vive fuori dai collegamenti ferroviari diretti. Costi medi 2026 per un pendolare 40 km andata/ritorno × 220 giorni lavorativi: <strong>carburante</strong> EUR 1.600/anno (consumo 6 l/100km × EUR 1,55/l benzina in Italia), <strong>vignetta autostradale svizzera</strong> CHF 40/anno obbligatoria, <strong>pedaggi italiani</strong> variabili (Como-Chiasso: gratuito; Varese-Ponte Tresa: gratuito), <strong>parcheggio in zona lavoro</strong> CHF 100-200/mese (CHF 1.200-2.400/anno), <strong>manutenzione e pneumatici</strong> EUR 800/anno, <strong>assicurazione + bollo</strong> EUR 800-1.200/anno. Totale realistico: <strong>EUR 4.500-6.000/anno</strong>.`,
- `<h2 class="s-o3IET6">3. Car-sharing e mobilità condivisa</h2>`,
- `<strong>Mobility</strong> è la principale cooperativa di car-sharing svizzera (quota annuale CHF 130, tariffa oraria CHF 2,80 + CHF 0,75/km): utile per chi lavora in smart-working parziale e usa l'auto solo 1-2 giorni a settimana. Per tratte ripetute casa-lavoro il car-sharing è antieconomico. In alternativa: <strong>BlaBlaCar</strong> e gruppi Facebook come "Frontalieri Ticino Carpool" organizzano carpooling a quote di EUR 3-5 a tratta per passeggero, con risparmi del 60-70% rispetto all'auto individuale. Molte aziende ticinesi incentivano il carpooling con parcheggi dedicati (Helsinn, IBSA, USI). Per i brevi spostamenti in città il <strong>bike-sharing PubliBike</strong> (CHF 99/anno per bici elettrica) integra bene l'arrivo in treno.`,
- `<h2 class="s-o3IET6">4. Autobus transfrontalieri e pullman aziendali</h2>`,
- `Sulle tratte non coperte da treno operano <strong>autolinee AMSA</strong> (Como-Chiasso-Mendrisio), <strong>Linea C30 Varese-Lugano</strong> e servizi FlixBus per tratte lunghe (Milano-Lugano EUR 12-18 a tratta). Alcune grandi aziende offrono <strong>pullman aziendali gratuiti</strong> dalla stazione o da parcheggi italiani: verifica con l'HR prima di scegliere l'abitazione. L'abbonamento bus urbano Lugano (TPL) costa CHF 65/mese — utile se vivi a Lugano con permesso B.`,
- `<h2 class="s-o3IET6">Confronto costi annuali e consigli per scegliere</h2>`,
- `Riassunto costi annuali per tratta 40 km AR × 220 giorni: <strong>auto propria</strong> EUR 4.500-6.000; <strong>treno TILO + Trenord</strong> EUR 1.800-2.500; <strong>carpooling 3 persone</strong> EUR 1.500-2.200 (quota condivisa); <strong>car-sharing Mobility</strong> (solo 1 giorno/settimana) EUR 800-1.200. Il treno è <strong>sempre la scelta più economica</strong> se la casa e il lavoro sono entrambi vicini a una stazione — ma richiede più tempo (45-60 min vs 30-40 min in auto) e vincola agli orari. L'auto vince su flessibilità e door-to-door ma costa fino al triplo. Usa il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> per quantificare la tua tratta specifica, e il <a href="/compara-servizi/confronta-offerte-lavoro/">comparatore offerte lavoro</a> per includere il costo trasporto nella valutazione di un'offerta.`,
- `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www.tilo.ch" rel="noopener">TILO (FFS)</a> · <a class="s-OsohZU" href="https://arcobaleno.ch/home" rel="noopener">Comunità tariffale Arcobaleno</a> · <a class="s-OsohZU" href="https://mobility.ch/it" rel="noopener">Mobility Genossenschaft</a></p>`,
+ `<h2 class="s-o3IET6">Quando conviene il treno</h2>`,
+ `Il treno funziona quando casa e lavoro sono vicini a una stazione e vai in sede quasi tutti i giorni. Queste sono le linee <strong>TILO</strong> che passano il confine.`,
+ `<ul class="s-F2hp6o"><li><strong>RE80</strong>: Locarno, Lugano, Chiasso, Como S. Giovanni e Milano Centrale; oltre Chiasso passa ogni ora</li><li><strong>S10</strong>: Biasca, Bellinzona, Lugano, Chiasso e Como</li><li><strong>S40</strong>: Como, Mendrisio e Varese, ogni ora da lunedì a sabato</li><li><strong>S50</strong>: Biasca, Bellinzona, Lugano, Varese e Malpensa, ogni ora</li></ul>`,
+ `In direzione sud la S10 e la S50 viaggiano unite fino a Mendrisio e lì si separano: controlla di essere nella parte del treno che va alla tua stazione.`,
+ `Con pochi giorni in sede confronta l’abbonamento mensile con i singoli biglietti: chi lavora spesso da casa può spendere meno senza abbonamento. Controlla corse e coincidenze sull’orario prima di firmare un contratto con turni presto o tardi.`,
+ `<h2 class="s-o3IET6">Quando conviene l’auto</h2>`,
+ `L’auto serve soprattutto con turni notturni, sedi lontane dalla ferrovia o più tappe nella giornata. Prima di scegliere chiedi al datore se c’è un posto riservato e a quale tariffa: il parcheggio può cambiare il risultato del confronto. Per il tempo di viaggio guarda i <a class="s-OsohZU" href="/traffico-dogane/">tempi di attesa in dogana</a> nella fascia in cui parti.`,
+ `<h2 class="s-o3IET6">Carpooling, car sharing e bici</h2>`,
+ `Viaggiare in due con la stessa auto dimezza la spesa di benzina a testa. Mettete per iscritto giorni, orari e quota, e verificate che l’assicurazione copra i passeggeri. Il car sharing ha senso per spostamenti occasionali, non per lo stesso tragitto ogni giorno. La bici risolve l’ultimo tratto tra stazione e ufficio.`,
+ `<h2 class="s-o3IET6">Autobus e navette aziendali</h2>`,
+ `Dove manca il treno controlla le linee di autobus del tuo comune e chiedi al datore se organizza una navetta dalla stazione o da un parcheggio vicino al confine. Verifica che l’abbonamento valga su entrambi i lati del confine.`,
+ `<h2 class="s-o3IET6">Come fare il conto sulla tua tratta</h2>`,
+ `<ol class="s-F2hp6o"><li>Conta i giorni in cui vai davvero in sede ogni mese.</li><li>Cerca il prezzo dell’abbonamento per la tua relazione sul calcolatore Arcobaleno.</li><li>Moltiplica i chilometri del mese per il consumo della tua auto e per il prezzo del carburante.</li><li>Aggiungi parcheggio, vignetta e una quota per usura e assicurazione.</li></ol>`,
+ `Per la parte auto usa il <a class="s-OsohZU" href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo dell’auto per pendolari</a>. Se stai valutando un’offerta, inserisci il trasporto nel <a class="s-OsohZU" href="/compara-servizi/confronta-offerte-lavoro/">comparatore di offerte di lavoro</a>.`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/asili-nido')) {
  editorialBlocks.push(
@@ -5203,6 +5188,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // 12 latest active Ticino job cards once jobsSeoPagesPlugin has decided
  // which detail URLs are active. The hub used to ship zero job links.
  editorialBlocks.push(TI_HUB_LATEST_JOBS_SLOT);
+ // Then the pages of this hub people search for (hubDemandLinksPlugin).
+ editorialBlocks.push(HUB_DEMAND_LINKS_SLOT);
  for (const block of tiHubBlocks.slice(0, leadingCount)) editorialBlocks.push(block);
  // Cathedral canton navigator \u2014 closes the +909 sitemap-jobs.xml offenders
  // (audit-max-bfs-depth) by linking every cathedral canton hub + per-canton
@@ -5336,15 +5323,14 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  }
  // ── BFS-depth closure (May 2026) — TI hub deep navigators ─────────
- // Push four additional collapsibles linking the long-tail TI internal
+ // Push the collapsibles linking the long-tail TI internal
  // pages so each one moves to BFS depth 2 from `/`:
  //   (a) 7 editorial slot pages (today/nurses/clinics/care-homes/oss/
  //       educators/part-time) per locale
  //   (b) Native pagination ladder `/cerca-lavoro-ticino/pagina-N/`
  //       (NOT the `tutti/page-N` chain — those are linked from
  //       buildCantonHubEditorial above).
- //   (c) Top TI search-cluster bridges (~30 per locale, deterministic).
- //   (d) Top TI company hubs (`azienda-{slug}` etc., capped 20).
+ //   (c) Top TI company hubs (`azienda-{slug}` etc., capped 20).
  // Each block is wrapped in <details> (mobile-fold); anchor styling is
  // shared .jbx-* classes in seo-static.css (no Tailwind utility classes).
  {
@@ -5399,22 +5385,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
      );
    }
 
-   // (c) Search-cluster bridges — pre-computed per locale at closeBundle scope.
-   const localeClusters = tiSearchClusters[navLocale];
-   if (localeClusters.length > 0) {
-     const clustersNavLabel = navLocale === 'en' ? 'Top job searches in Ticino'
-       : navLocale === 'de' ? 'Top-Stellensuchen im Tessin'
-       : navLocale === 'fr' ? 'Recherches d\'emploi populaires au Tessin'
-       : 'Ricerche di lavoro più popolari in Ticino';
-     const clusterAnchors = localeClusters
-       .map((c) => `<a href="${tiBase}${c.slug}/" class="jbx-m">${esc(c.label)}</a>`)
-       .join('');
-     editorialBlocks.push(
-       `<details class="s-01GpQM"><summary class="s-DhA4PZ">${esc(clustersNavLabel)} (${localeClusters.length})</summary><nav class="s-6_t7LY" aria-label="${esc(clustersNavLabel)}">${clusterAnchors}</nav></details>`,
-     );
-   }
-
-   // (d) Top company hubs — language-prefix differs per locale, but slugs are
+   // (c) Top company hubs — language-prefix differs per locale, but slugs are
    // a single canonical company id (e.g. `migros`) shared across locales.
    if (tiTopCompanies.length > 0) {
      const companyPrefix = TI_COMPANY_PREFIX[navLocale];
@@ -5430,7 +5401,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
      );
    }
 
-   // (e) TI city hubs — the 5 legacy clean city hubs (lugano/bellinzona/
+   // (d) TI city hubs — the 5 legacy clean city hubs (lugano/bellinzona/
    // mendrisio/chiasso/locarno) were BFS-orphaned from the TI root: the
    // non-TI canton navigator above links every OTHER canton's city hubs
    // (nonTiCantonNavEntries skips TI), and jobsSeoPagesPlugin's "Esplora"
@@ -5439,7 +5410,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    // cluster (offerte di lavoro lugano/bellinzona/…) is high-intent. This
    // links each clean city hub from the root at BFS depth 1, with an
    // exact-match anchor and trailing-slash href by construction
-   // (buildCityHubPath). Mirrors the (a)-(d) chrome; open by default since
+   // (buildCityHubPath). Mirrors the (a)-(c) chrome; open by default since
    // these are primary geo-intent destinations.
    {
      const cityNavLabel = navLocale === 'en' ? 'Jobs by city in Ticino'
@@ -5880,9 +5851,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // client-side. AI crawlers (ChatGPT, Perplexity, Gemini) only see
  // static HTML, so we inject simplified comparison tables here.
  let comparisonTableHtml = '';
- if (canonicalPath.startsWith('/guida-frontaliere/confronta-permesso-g-vs-b')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Aspetto</th><th class="s-bgy2Ol">Permesso G (frontaliere)</th><th class="s-bgy2Ol">Permesso B (residente)</th></tr></thead><tbody><tr><td class="s-aVO1nD">Residenza</td><td class="s-bgy2Ol">Italia o altro Stato estero</td><td class="s-bgy2Ol">Svizzera</td></tr><tr><td class="s-aVO1nD">Fiscalità del salario svizzero</td><td class="s-bgy2Ol">Dipende dalla categoria fiscale e dall’accordo Italia-Svizzera</td><td class="s-bgy2Ol">Dipende dalla residenza fiscale e dalla situazione personale</td></tr><tr><td class="s-aVO1nD">Costo della vita</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td><td class="s-bgy2Ol">Dipende dal comune e dal nucleo familiare</td></tr><tr><td class="s-aVO1nD">Spostamenti</td><td class="s-bgy2Ol">Tratta transfrontaliera e frequenza da calcolare</td><td class="s-bgy2Ol">Tragitto locale da calcolare</td></tr><tr><td class="s-aVO1nD">Assicurazione sanitaria</td><td class="s-bgy2Ol">Diritto di opzione per chi possiede i requisiti</td><td class="s-bgy2Ol">Regole svizzere per i residenti</td></tr></tbody></table><p class="s-tTvoK-">Per il trattamento fiscale consulta le <a class="s-OsohZU" href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">FAQ dell’AFC</a>; per il diritto di opzione sanitario verifica le <a class="s-OsohZU" href="https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/assicurazione-malattia-obbligatoria-lamal" rel="noopener">informazioni del Canton Ticino</a>.</p>';
- } else if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
+ if (canonicalPath.startsWith('/statistiche/confronta-stipendi')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Settore</th><th class="s-bgy2Ol">Stipendio Mediano Ticino (CHF)</th><th class="s-bgy2Ol">Stipendio Mediano Italia (EUR)</th></tr></thead><tbody><tr><td class="s-aVO1nD">IT / Software</td><td class="s-bgy2Ol">95.000</td><td class="s-bgy2Ol">35.000</td></tr><tr><td class="s-aVO1nD">Finanza / Banking</td><td class="s-bgy2Ol">110.000</td><td class="s-bgy2Ol">38.000</td></tr><tr><td class="s-aVO1nD">Pharma / Chimica</td><td class="s-bgy2Ol">105.000</td><td class="s-bgy2Ol">34.000</td></tr><tr><td class="s-aVO1nD">Ingegneria</td><td class="s-bgy2Ol">90.000</td><td class="s-bgy2Ol">32.000</td></tr><tr><td class="s-aVO1nD">Commercio / Retail</td><td class="s-bgy2Ol">55.000</td><td class="s-bgy2Ol">24.000</td></tr></tbody></table>';
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
@@ -5929,6 +5898,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // LOCALE_EDITORIAL branches above and never reach the isJobsIndex branch
  // that pushes the slot, so tiHubLatestJobsPlugin found no slot there and
  // failed deploy 40087494526 (de/fr/en=no-slot). Data area first, every locale.
+ if (isJobsIndex && !editorialBlocks.includes(HUB_DEMAND_LINKS_SLOT)) editorialBlocks.unshift(HUB_DEMAND_LINKS_SLOT);
  if (isJobsIndex && !editorialBlocks.includes(TI_HUB_LATEST_JOBS_SLOT)) editorialBlocks.unshift(TI_HUB_LATEST_JOBS_SLOT);
 
  // Partner links render after hydration here, so the note belongs in the static body too.

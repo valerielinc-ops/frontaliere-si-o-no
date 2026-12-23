@@ -402,11 +402,12 @@ describe('EDGE_RETIRED_PATHS covers every retirement the build declares', () => 
     // unsuffixed FR transit-fee URL bridged by #8730 (Bing closed loop) + 12
     // upstream-aborted article URLs from the 2026-10-07 corpus sync + 7 GSC
     // 404 decisions checked on 2026-10-21 (one moved, six gone) plus the four
-    // Big Bend URLs retired after the corpus withdrew that article.
+    // Big Bend URLs retired after the corpus withdrew that article, plus 5 FR
+    // slugs written «ticino» whose article lives under «tessin» (2026-12-23).
     expect({ total: actualKeys.length, gone: gone.length, moved: moved.length }).toEqual({
-      total: 112,
+      total: 117,
       gone: 46,
-      moved: 66,
+      moved: 71,
     });
   });
 });
