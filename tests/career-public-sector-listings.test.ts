@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -113,6 +113,47 @@ describe('public-body listings on the competitions landing', () => {
     expect(html).toContain(locale === 'en' ? `${month}/${day}/${year}` : `${day}.${month}.${year}`);
     expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).not.toMatch(/\d/);
     expect(wordCount).toBeGreaterThanOrEqual(50);
+  });
+
+  it('never assumes a canton: locality decides when the field is missing, unknown stays out', () => {
+    const zurich = { company: 'Cantone di Zurigo', companyKey: 'kanton-zuerich', canton: undefined };
+    const snapshot = snapshotFor([
+      job('zurich', { ...zurich, addressLocality: 'Zürich' }),
+      job('nowhere', { canton: undefined, addressLocality: undefined }),
+      job('locality', { canton: undefined }),
+      job('location', { canton: '', addressLocality: undefined, location: 'Lugano' }),
+    ]);
+    expect(snapshot.competitionNotices?.map((notice) => notice.title).sort())
+      .toEqual(['Bando locality', 'Bando location']);
+    expect(snapshot.unverifiedNotices).toEqual([]);
+  });
+
+  it('drops a listing of an unread source 30 days after it was last seen', () => {
+    const snapshot = snapshotFor([
+      job('within', { crawledAt: at(-29), description: '' }),
+      job('beyond', { crawledAt: at(-31), description: '' }),
+    ]);
+    expect(snapshot.unverifiedNotices?.map((notice) => notice.title)).toEqual(['Bando within']);
+    expect(snapshot.liveCount).toBe(0);
+  });
+
+  it('lists an undated listing apart only while its deadline bounds it, and warns about the rest', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const snapshot = snapshotFor([
+      job('bounded', { crawledAt: undefined }),
+      job('far', { crawledAt: undefined, description: `## Scadenza\n\n${written(60)}\n` }),
+      job('open-ended', { crawledAt: undefined, description: '' }),
+    ]);
+    expect(snapshot.competitionNotices).toEqual([]);
+    expect(snapshot.unverifiedNotices?.map((notice) => notice.title)).toEqual(['Bando bounded']);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('2 listings without crawledAt'));
+    expect(render('it', snapshot).html).toContain('data non disponibile');
+    warn.mockRestore();
+  });
+
+  it.each(CAREER_LOCALES)('states the 30-day limit of the out-of-date list (%s)', (locale) => {
+    const { html } = render(locale, snapshotFor([job('1')]));
+    expect(html).toContain({ it: 'al massimo 30 giorni', en: 'at most 30 days', de: 'höchstens 30 Tage', fr: '30 jours au maximum' }[locale]);
   });
 
   it('reads the deadline the source states, not the computed crawl window', () => {

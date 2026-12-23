@@ -262,7 +262,7 @@ const IT_CONCORSI: CareerLandingCopy = {
     {
       title: 'Come aggiorniamo l\'elenco dei concorsi aperti',
       paragraphs: [
-        'La tabella in alto è costruita dagli annunci che rileviamo ogni giorno sui portali degli enti pubblici (Cantone, OSC, EOC, Comuni, SUPSI, USI e altri). Un annuncio esce dall\'elenco quando la scadenza è passata, quando la fonte lo ritira o quando non riusciamo a verificarlo da oltre 7 giorni.',
+        'La tabella in alto è costruita dagli annunci che rileviamo ogni giorno sui portali degli enti pubblici (Cantone, OSC, EOC, Comuni, SUPSI, USI e altri). Un annuncio esce dall\'elenco dei bandi aperti e dal conteggio quando la scadenza è passata, quando la fonte lo ritira o dopo 7 giorni senza verifica. Se la fonte non è leggibile, resta in un elenco a parte, con la data dell\'ultima rilevazione, per al massimo 30 giorni.',
         'Le scadenze possono cambiare e non tutti gli enti le indicano in modo leggibile: verifica sempre il bando originale prima di candidarti. L\'elenco non è completo: per i concorsi del Cantone fa fede il portale concorsi.ti.ch.',
       ],
     },
@@ -724,7 +724,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'How the list of open competitions is updated',
         paragraphs: [
-          'The table above is built from the listings we read every day on the portals of public bodies (Canton, OSC, EOC, municipalities, SUPSI, USI and others). A listing leaves the list when its deadline has passed, when the source withdraws it or when we have not been able to verify it for more than 7 days.',
+          'The table above is built from the listings we read every day on the portals of public bodies (Canton, OSC, EOC, municipalities, SUPSI, USI and others). A listing leaves the open list and the count when its deadline has passed, when the source withdraws it or after 7 days without verification. If the source cannot be read, it stays in a separate list, with the date it was last seen, for at most 30 days.',
           'Deadlines can change and not every body states them in a readable way: always check the original notice before applying. The list is not exhaustive: for cantonal competitions the concorsi.ti.ch portal is authoritative.',
         ],
       },
@@ -848,7 +848,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'So wird die Liste der offenen Concorsi aktualisiert',
         paragraphs: [
-          'Die Tabelle oben entsteht aus den Stellen, die wir täglich auf den Portalen öffentlicher Arbeitgeber erfassen (Kanton, OSC, EOC, Gemeinden, SUPSI, USI und weitere). Eine Stelle verschwindet aus der Liste, wenn die Frist abgelaufen ist, die Quelle sie zurückzieht oder wir sie seit mehr als 7 Tagen nicht bestätigen konnten.',
+          'Die Tabelle oben entsteht aus den Stellen, die wir täglich auf den Portalen öffentlicher Arbeitgeber erfassen (Kanton, OSC, EOC, Gemeinden, SUPSI, USI und weitere). Eine Stelle verschwindet aus der Liste der offenen Ausschreibungen und aus der Zählung, wenn die Frist abgelaufen ist, die Quelle sie zurückzieht oder sie 7 Tage lang nicht bestätigt wurde. Ist die Quelle nicht lesbar, bleibt sie mit dem Datum der letzten Erfassung höchstens 30 Tage in einer separaten Liste.',
           'Fristen können sich ändern, und nicht jede Stelle nennt sie lesbar: Bitte vor der Bewerbung immer die Originalausschreibung prüfen. Die Liste ist nicht vollständig: Für kantonale Concorsi ist das Portal concorsi.ti.ch massgebend.',
         ],
       },
@@ -971,7 +971,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'Comment la liste des concours ouverts est mise à jour',
         paragraphs: [
-          "Le tableau ci-dessus est construit à partir des annonces que nous relevons chaque jour sur les portails des employeurs publics (Canton, OSC, EOC, communes, SUPSI, USI et autres). Une annonce quitte la liste lorsque son échéance est passée, lorsque la source la retire ou lorsque nous n'avons pas pu la vérifier depuis plus de 7 jours.",
+          "Le tableau ci-dessus est construit à partir des annonces que nous relevons chaque jour sur les portails des employeurs publics (Canton, OSC, EOC, communes, SUPSI, USI et autres). Une annonce quitte la liste des avis ouverts et le décompte lorsque son échéance est passée, lorsque la source la retire ou après 7 jours sans vérification. Si la source est illisible, elle reste dans une liste à part, avec la date du dernier relevé, pendant 30 jours au maximum.",
           "Les échéances peuvent changer et tous les employeurs ne les indiquent pas de façon lisible : vérifiez toujours l'avis original avant de postuler. La liste n'est pas exhaustive : pour les concours cantonaux, le portail concorsi.ti.ch fait foi.",
         ],
       },
