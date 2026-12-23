@@ -37,7 +37,11 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const BY_CRAWLER_DIR = path.join(ROOT, 'data', 'jobs', 'by-crawler');
+// SLUG_REGENERATION_SLICES_DIR_OVERRIDE lets a test run the whole script on a
+// fixture, like SLUG_REGISTRY_PATH_OVERRIDE. Unset in every workflow.
+const BY_CRAWLER_DIR = process.env.SLUG_REGENERATION_SLICES_DIR_OVERRIDE
+  ? path.resolve(process.env.SLUG_REGENERATION_SLICES_DIR_OVERRIDE)
+  : path.join(ROOT, 'data', 'jobs', 'by-crawler');
 const LOCALES = ['it', 'en', 'de', 'fr'];
 
 import {
@@ -50,6 +54,7 @@ import {
   registryPinnedLocaleSlug,
   restoreFlatOnlyRoute,
   slugifyLocalizedLabel,
+  sourceSlugPinContext,
 } from './lib/dedicated-crawler-common.mjs';
 import {
   appendDisambiguatorTail,
@@ -654,11 +659,28 @@ async function main() {
         // precedence.
         if (alignUnservedOnly && sourceBrandRefresh) continue;
 
-        // The existing regeneration intentionally leaves the source locale to
-        // its crawler. FU-007 is narrower: when the deploy has already served
-        // the exact title-derived source URL, persist that proven URL in the
-        // slice before returning to the crawler-owned path.
-        if (locale === sourceLang && !sourceBrandRefresh) {
+        // ── Registry pin ────────────────────────────────────────────────────
+        // If this job is registered with a real slug for this locale, the
+        // immutable registry slug wins over anything derived from the title
+        // below, in the source locale too: hardenJobLocaleFields pins every
+        // registered locale at each crawl, translation, housekeeping and
+        // deploy. The source locale used to skip the registry and align itself
+        // to the title-derived served URL, so a new German posting registered
+        // as `…-willisau-luzern-sta-ch` flipped to `…-sta-personal-ag-willisau`
+        // here and back at the next harden, until both URLs had been served.
+        // Same context as every other pin call site (sourceSlugPinContext), so
+        // no pass refuses a pin that another one restores.
+        const pinnedSlug = brandRefresh
+          ? null
+          : registryPinnedLocaleSlug(
+            getRegisteredSlug(job, slugRegistry), locale, sourceLang, sourceSlugPinContext(job, sourceLang),
+          );
+
+        // The regeneration intentionally leaves an unregistered source locale
+        // to its crawler. FU-007 is narrower: when the deploy has already
+        // served the exact title-derived source URL, persist that proven URL
+        // in the slice before returning to the crawler-owned path.
+        if (locale === sourceLang && !sourceBrandRefresh && !pinnedSlug) {
           const sourceAlignment = servedSlugSliceWriter(job, locale, {
             usedSlugs: usedSlugs.get(locale),
             candidateClaims: candidateClaims.get(locale),
@@ -673,28 +695,11 @@ async function main() {
           continue;
         }
 
-        // ── Registry pin ────────────────────────────────────────────────────
-        // If this job is registered with a real translation for this locale,
-        // the immutable registry slug wins over anything derived from the
-        // (possibly re-translated) title below. Restore it when the current
-        // slice drifted, preserving the drifted slug as a previousSlug bridge,
-        // then skip title-based regeneration for this locale entirely.
-        // Only the truncation-guard context (no titleByLocale): a registered
-        // slug that dropped the employer's trade (`m1-m2-pemsa-lugano`) is not
-        // pinned, while the #4071 garbage guard keeps its prior opt-out here.
-        const pinnedSlug = brandRefresh
-          ? null
-          : registryPinnedLocaleSlug(getRegisteredSlug(job, slugRegistry), locale, sourceLang, {
-            sourceTitle: String(job.title || '').trim(),
-            company,
-            location,
-            disambiguator,
-          });
-        if (alignUnservedOnly && (brandRefresh || (locale !== sourceLang && pinnedSlug))) {
+        if (alignUnservedOnly && (brandRefresh || pinnedSlug)) {
           // Preserve the full regeneration's ownership map effect without
           // writing the registry-pinned slug in this narrow mode. This keeps
           // later writer calls from claiming a pin-owned slug.
-          if (locale !== sourceLang && pinnedSlug) {
+          if (pinnedSlug) {
             const slugMap = usedSlugs.get(locale);
             if (slugMap.get(pinnedSlug) && slugMap.get(pinnedSlug) !== job.id) {
               console.warn(`[registry-pin] ${locale} slug "${pinnedSlug}" registered to ${job.id} also owned by ${slugMap.get(pinnedSlug)} — canonical split (pre-existing registry collision)`);
@@ -704,6 +709,8 @@ async function main() {
           }
           continue;
         }
+        // Restore the pin when the slice drifted, preserving the drifted slug as
+        // a previousSlug bridge, then skip title-based regeneration entirely.
         if (pinnedSlug) {
           // Defense-in-depth: the registry pin bypasses the cross-job
           // disambiguator the title-derivation path applies below, so surface a
