@@ -549,21 +549,26 @@ describe('Wikimedia Commons cover credits on the article page (P14)', () => {
               if (!/^https:\/\//.test(String(ld[field]))) offenders.push(`${rel}: ImageObject.${field} is not a URL`);
             }
           }
-          // Visible credit: one footer, inside the article, after the FAQ,
-          // before the related articles (or the nav when there are none).
+          // Visible credit: one footer, inside the article, after the FAQ and
+          // before the transparency note, which the related articles follow (or
+          // a nav when there are none).
           const footers = html.match(/<footer\b/g) ?? [];
           const at = html.indexOf('<footer class="ft-image-credit');
           if (footers.length !== 1 || at < 0) { offenders.push(`${rel}: ${footers.length} footer(s)`); continue; }
           const end = html.indexOf('</footer>', at) + '</footer>'.length;
-          const after = html.slice(end, end + 40);
+          const noteEnd = html.indexOf('</aside>', end) + '</aside>'.length;
+          if (!html.startsWith('<aside class="article-transparency"', end)) {
+            offenders.push(`${rel}: footer not right before the transparency note (${html.slice(end, end + 40)})`);
+          }
+          const after = html.slice(noteEnd, noteEnd + 40);
           if (!(html.indexOf('<article class="ft-blog-article">') < at && end < html.indexOf('</article>'))) {
             offenders.push(`${rel}: footer outside <article>`);
           }
           const hasFaq = html.includes('<details class="s-lfB4Bo">');
           const hasRelated = /<section class="s-zzuqwx"(?=[\s>])/.test(html);
           if (hasFaq && !html.slice(0, at).endsWith('</details>')) offenders.push(`${rel}: footer not right after the FAQ`);
-          if (hasRelated ? !/^<section class="s-zzuqwx"(?=[\s>])/.test(after) : !after.startsWith('<nav>')) {
-            offenders.push(`${rel}: footer not right before the related articles/nav (${after})`);
+          if (hasRelated ? !/^<section class="s-zzuqwx"(?=[\s>])/.test(after) : !/^<nav(?=[\s>])/.test(after)) {
+            offenders.push(`${rel}: transparency note not right before the related articles/nav (${after})`);
           }
           if (hasFaq && hasRelated) orderedIn.add(lang);
           const footer = html.slice(at, end);
