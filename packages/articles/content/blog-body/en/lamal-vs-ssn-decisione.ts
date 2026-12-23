@@ -2,7 +2,7 @@ const bodyLamalVsSsnDecisione: Record<string, string> = {
  'blog.article.lamal-vs-ssn-decisione.body1': `## TL;DR
 - **Right of option**: if you live in Italy and work in Switzerland, choose within three months of starting work between Swiss LAMal and the Italian National Health Service. The choice is final.
 - **LAMal premiums**: in 2026 an adult pays **CHF 279.00 to CHF 487.20** per month: one premium per insurer, with no optional deductibles or models.
-- **Italian National Health Service**: “new” cross-border workers pay no specific health contribution; for “old” cross-border workers the law provides a contribution of **3% to 6%** of net pay, from **€30 to €200** per month.
+- **Italian National Health Service**: “new” cross-border workers pay no specific health contribution (unless they opt for the 25% Italian substitute tax); for “old” cross-border workers the law provides a contribution of **3% to 6%** of net pay, from **€30 to €200** per month.
 - **Care**: LAMal lets you receive care in Switzerland and Italy; with the Italian National Health Service you receive necessary care in Switzerland during your stay.
 
 ## Key facts
@@ -12,8 +12,8 @@ const bodyLamalVsSsnDecisione: Record<string, string> = {
 - **LAMal premiums 2026, young adults and minors**: CHF 239.60 to CHF 475.30 and CHF 64.20 to CHF 203.70 per month.
 - **LAMal premiums 2027, adults**: CHF 306.90 to CHF 509.40 per month without accident cover.
 - **Cost-sharing**: a CHF 300 deductible plus 10% up to CHF 700 per year; no optional deductible for residents of Italy.
-- **Italian National Health Service, “new” cross-border workers**: no specific health contribution.
-- **Italian National Health Service, “old” cross-border workers**: 3% to 6% of net salary, minimum €30 and maximum €200 per month; Lombardy 3%.
+- **Italian National Health Service, “new” cross-border workers**: no specific health contribution (unless they opt for the 25% Italian substitute tax).
+- **Italian National Health Service, “old” cross-border workers**: 3% to 6% of net salary, minimum €30 and maximum €200 per month.
 - **Family members**: if only one parent works, the whole family follows that parent’s choice.
 - **Care in Switzerland with the Italian National Health Service**: necessary care with the European card, with CHF 92 cost-sharing every 30 days.
 
@@ -86,17 +86,18 @@ Private facilities that do not accept the card are not covered. The same rule ap
 
 With the option for the Italian National Health Service, you remain registered with the ASL where you live. The cost depends on your regime.
 
-“New” cross-border workers, hired from **17 July 2023** and taxed in Italy as well, pay no specific health contribution: the service is funded through general taxation. “Old” cross-border workers, active between **31 December 2018** and 17 July 2023 and taxed only in Switzerland, who chose the Italian National Health Service, follow the contribution provided by law.
+“New” cross-border workers, hired from **17 July 2023** and taxed in Italy as well, pay no specific health contribution (unless they opt for the 25% Italian substitute tax): the service is funded through general taxation. “Old” cross-border workers, active between **31 December 2018** and 17 July 2023 and taxed only in Switzerland, who chose the Italian National Health Service, follow the contribution provided by law.
 
 [Law 213/2023](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-12-30;213~art1!vig=2026-10-31) (Article 1, paragraphs 237-239) provides for “old” cross-border workers a contribution paid to the region of residence: **3% to 6%** of net salary received in Switzerland, progressive according to income and family responsibilities, with a minimum of **€30** and a maximum of **€200** for each month worked. The contribution also covers dependent family members.
 
-The implementing decree is dated **14 November 2025** and was published in the Official Gazette on **18 December 2025**. Lombardy chose **3%**, on 2025 income and without retroactive effect. Collection has not been confirmed: for the current status, see the site's page on the health contribution.
+The implementing decree is dated **14 November 2025** and was published in the Official Gazette on **18 December 2025**. Collection has not been confirmed: for the current status, see the site's page on the health contribution.
+
+As of 23 December 2026, the Italian regions had not yet implemented the health contribution introduced in 2024, according to a Chamber of Deputies document of 20 December. The 2027 budget, passed by the Chamber on 22 December and not yet law, provides for a fixed amount set by the region of between €30 and €150 a month and, for dependent family members, up to €50 a month. It concerns old cross-border workers who chose the Italian health service, cross-border workers who opt for the Italian substitute tax equal to 25% of the Swiss tax, and residents of Italy who work and stay in Switzerland and use the Italian health service. It does not concern other new cross-border workers who return home every day.
 
 | Who | What the law provides |
 |---|---|
-| “New” cross-border workers | No specific health contribution: the service is funded through general taxation. |
+| “New” cross-border workers | No specific health contribution (unless they opt for the 25% Italian substitute tax): the service is funded through general taxation. |
 | “Old” cross-border workers who chose the Italian National Health Service | Contribution of 3% to 6% of net salary, minimum €30 and maximum €200 per month; it also covers dependent family members. |
-| Lombardy | 3% rate on 2025 income, without retroactive effect. |
 
 A health contribution of **7.5% of income does not exist** for cross-border workers: the two cases are the ones described above.
 
@@ -129,7 +130,7 @@ With LAMal, a family of two adults and two minors pays, with the same insurer, a
 
 | Criterion | LAMal (Switzerland) | Italian National Health Service (SSN) |
 |---|---|---|
-| **Cost per person** | CHF 279.00-487.20 per month (adults, 2026) | “New” workers: no specific contribution; “old”: 3%-6% of net pay, €30-€200 per month |
+| **Cost per person** | CHF 279.00-487.20 per month (adults, 2026) | “New” workers: no specific contribution (unless they opt for the 25% Italian substitute tax); “old”: 3%-6% of net pay, €30-€200 per month |
 | **Family cost** | Each member pays a premium (minors CHF 64.20-203.70) | See above; the “old” workers’ contribution also covers dependents |
 | **Annual deductible** | CHF 300 (none for minors), not adjustable | None |
 | **Cost-sharing** | 10% up to CHF 700 per year | Ticket |
@@ -161,7 +162,7 @@ The four scenarios use the premiums and cost-sharing described above. Swiss-fran
 - With **CHF 500** of care in Switzerland, you pay CHF 300 deductible plus 10% of CHF 200, or **CHF 320**.
 
 **Italian National Health Service option:**
-- Specific health contribution: **none**.
+- Specific health contribution: **none** (unless they opt for the 25% Italian substitute tax).
 - For care in Italy, you pay any ticket; in Switzerland, you receive necessary care during your stay.
 
 **Conclusion**: the Italian National Health Service costs less in specific contributions; LAMal buys access to care in both countries.
@@ -177,7 +178,7 @@ The four scenarios use the premiums and cost-sharing described above. Swiss-fran
 
 **Italian National Health Service option:**
 - The whole family follows the working parent’s choice.
-- Under the new regime there is no specific health contribution; for “old” workers, the legal contribution applies.
+- Under the new regime there is no specific health contribution (unless they opt for the 25% Italian substitute tax); for “old” workers, the legal contribution applies.
 
 **Conclusion**: for families, the premium gap is widest because every member pays an individual premium.
 
@@ -196,14 +197,14 @@ The four scenarios use the premiums and cost-sharing described above. Swiss-fran
 
 **Conclusion**: the deciding factor is where the specialists following you are and which system covers your care pathway.
 
-### Scenario 4: “old” cross-border worker resident in Lombardy
+### Scenario 4: “old” cross-border worker who chose the Italian health service
 
 **Profile**: you fall under the transitional regime and chose the Italian National Health Service.
 
 **Italian National Health Service contribution:**
-- Lombardy chose **3%** of net salary.
-- With net pay of **€4,000 per month**, the contribution is **€120 per month**.
-- The maximum of **€200 per month**, or **€2,400 per year**, is reached at net pay of about **€6,700**.
+- The law provides for a contribution of **3% to 6%** of net salary, set by the region of residence.
+- Worked example: at 3%, with net pay of **€4,000 per month**, the contribution would be **€120 per month**.
+- Still at 3%, the maximum of **€200 per month**, or **€2,400 a year**, is reached from net pay of about **€6,700**.
 
 **Comparison with LAMal:**
 - The lowest adult premium in 2026 starts at **CHF 3,348 per year**.
@@ -234,7 +235,7 @@ You know the premium and, for an adult, cost-sharing cannot exceed **CHF 1,000 p
 The Italian National Health Service may fit your situation in the cases below. Here too, distinguish “new” from “old” workers and check your family members’ situation.
 
 ### 1. You assess the cost of your regime first
-“New” cross-border workers have no specific contribution; for “old” workers the contribution ranges from €30 to **€200 per month**. The minimum and maximum do not replace checking the contribution that applies to you.
+“New” cross-border workers have no specific contribution (unless they opt for the 25% Italian substitute tax); for “old” workers the contribution ranges from €30 to **€200 per month**. The minimum and maximum do not replace checking the contribution that applies to you.
 
 ### 2. You have a family
 With LAMal, each member pays a premium: for two adults and two minors, the starting point is **CHF 686.40 per month** with the same insurer. Count the family premium for every person, not only for the working parent.
@@ -248,7 +249,7 @@ Exemptions provided for the condition can reduce the cost of services in Italy. 
 ## Common mistakes to avoid when choosing LAMal vs SSN
 
 ### 1. Believing there is a 7.5% SSN contribution on income
-A health contribution of 7.5% of income does not exist: “new” workers have no specific contribution; “old” workers follow the 3% to 6% contribution, with a minimum of €30 and maximum of €200 per month.
+A health contribution of 7.5% of income does not exist: “new” workers have no specific contribution (unless they opt for the 25% Italian substitute tax); “old” workers follow the 3% to 6% contribution, with a minimum of €30 and maximum of €200 per month.
 
 ### 2. Failing to count premiums for the whole family
 With LAMal, every member pays their own premium. For two adults and two minors, the minimum example is **CHF 686.40 per month**.
@@ -267,7 +268,7 @@ The choice remains final for the entire period of uninterrupted cross-border wor
 
  'blog.article.lamal-vs-ssn-decisione.body5': `## Frequently asked questions about choosing LAMal vs the Italian National Health Service\n\n### Can I switch from the Italian National Health Service to LAMal after the initial choice?\nNo. The choice is final for the entire period of uninterrupted cross-border work. It reopens only after a period subject to another state’s system or when you become a pension beneficiary; changing employer is not enough. For a new family member, a person insured under LAMal can request an exemption within three months of the event.\n\n### Can I switch from LAMal to the Italian National Health Service?\nNo, the same rule applies: the choice is final. Reopening is possible only in the cases provided for after a period subject to another state’s system or with a pension.\n\n### What happens if my spouse works in Italy?\nIf the other parent works or receives a pension in Italy, the children remain insured in Italy and LAMal applies only to the cross-border worker.\n\n### Does LAMal cover care in Italy?\nYes. Register with the ASL using the Swiss health insurer’s certificate and receive services under Italian rules, paying any ticket. Private facilities that do not accept the card are not covered.\n\n### Does the Italian National Health Service cover care in Switzerland?\nFor medically necessary care during a stay, use the European card and pay **CHF 92 every 30 days of care**. Planned care requires prior ASL authorisation using form S2.\n\n### How long do I have to decide?\nYou have **three months** from the start of work in Switzerland. Submit the application to the cantonal authority; in Ticino, the Social Insurance Institute is responsible. Without an application, the LAMal obligation remains retroactive.\n\n### Can I have both LAMal and private Italian insurance?\nYes, you can take out Italian supplementary insurance. It is separate from basic cover and should be assessed according to the services you need.\n\n### How does the choice affect my Italian tax return?\nWe have not found official confirmation that LAMal premiums are deductible. Ask a CAF or tax adviser to assess your situation.\n\n## Quick decision guide\n\n**Choose LAMal if:**\n- You mainly receive care in Switzerland.\n- You want access to care in both countries.\n- You need planned care in Switzerland.\n- You want a known limit for cost-sharing for care in Switzerland.\n\n**Choose the Italian National Health Service if:**\n- You fall under a regime with no specific contribution or a contribution compatible with your situation.\n- You have family members who follow your choice.\n- You mainly receive care in Italy.\n- You have a chronic condition with a ticket exemption.\n\n**Assess case by case:**\n- Where the specialists supporting you are located.\n- How your family and regime are structured.\n\n## Conclusion: a choice that deserves analysis, not guesswork\n\nThere is no single answer for choosing between LAMal and the Italian National Health Service. It depends on your tax and insurance regime, your family, the applicable premium and where you want to receive care.\n\n**Three concrete steps to take now:**\n\n1. **Compare premiums** with the [health insurance comparator](nav:health), which compares the premiums of the 14 insurers.\n2. **Check your regime** and your family members’ situation with the competent authority.\n3. **Meet the three-month deadline** from the start of work and keep the confirmation of your choice.\n\n*Main sources: FOPH, health insurance for cross-border workers; FOPH, EU/EFTA/UK premiums; Priminfo, EU premiums 2026 and 2027; OAMal Articles 101a and 103; Social Insurance Institute of the Canton of Ticino, insurance obligation for family members; Law 213/2023, Article 1, paragraphs 237-239.*\n\nArticle 1(237–238) of Italian Law No. 213/2023 does not apply indiscriminately to all cross-border workers. It covers: (a) Italian residents who work and stay in Switzerland and use the Italian SSN; (b) frontier workers under Article 9(1) of the Italy–Switzerland Agreement whose income is taxable only in Switzerland and who exercised the legal right to choose health insurance; and (c) dependants of those two categories. Paragraph 238 sets a progressive 3–6% share of net Swiss salary, with a €30 minimum and an ordinary €200 maximum for each month worked from 2024. The cap may be doubled in cases of omitted payment or omitted communication specified in Article 1(100) of Law No. 207/2024. The Region of residence sets the rates and procedure each year.`,
 
- 'blog.article.lamal-vs-ssn-decisione.faq': '[{"q":"How does the right of option work for cross-border workers in Switzerland?","a":"Choose between Swiss LAMal and the Italian National Health Service within three months of starting work. The choice is final for the entire period of uninterrupted cross-border work."},{"q":"Can the choice between LAMal and the Italian National Health Service be changed?","a":"No. Changing employer or canton does not reopen the choice. It reopens only after a period subject to another state’s system or when you become a pension beneficiary."},{"q":"Which care in Italy is covered by Swiss LAMal for cross-border workers?","a":"Register with the ASL using the Swiss health insurer’s certificate and receive services under Italian rules, paying any ticket. Private facilities that do not accept the card are not covered."},{"q":"How do Italian National Health Service contributions work for a cross-border worker?","a":"There is no 7.5% contribution on income. “New” workers have no specific health contribution; “old” workers pay 3% to 6%, with a minimum of €30 and maximum of €200 per month. In Lombardy the rate is 3%, and collection has not been confirmed."},{"q":"What happens if a cross-border worker with LAMal needs care in Italy?","a":"Care is provided through the ASL using the Swiss health insurer’s certificate or through emergency services under Italian rules. You pay any ticket; private facilities that do not accept the card are not covered."}]',
+ 'blog.article.lamal-vs-ssn-decisione.faq': '[{"q":"How does the right of option work for cross-border workers in Switzerland?","a":"Choose between Swiss LAMal and the Italian National Health Service within three months of starting work. The choice is final for the entire period of uninterrupted cross-border work."},{"q":"Can the choice between LAMal and the Italian National Health Service be changed?","a":"No. Changing employer or canton does not reopen the choice. It reopens only after a period subject to another state’s system or when you become a pension beneficiary."},{"q":"Which care in Italy is covered by Swiss LAMal for cross-border workers?","a":"Register with the ASL using the Swiss health insurer’s certificate and receive services under Italian rules, paying any ticket. Private facilities that do not accept the card are not covered."},{"q":"How do Italian National Health Service contributions work for a cross-border worker?","a":"There is no 7.5% contribution on income. “New” workers have no specific health contribution (unless they opt for the 25% Italian substitute tax); “old” workers pay 3% to 6%, with a minimum of €30 and maximum of €200 per month. The start of collection has not been confirmed."},{"q":"What happens if a cross-border worker with LAMal needs care in Italy?","a":"Care is provided through the ASL using the Swiss health insurer’s certificate or through emergency services under Italian rules. You pay any ticket; private facilities that do not accept the card are not covered."}]',
 };
 
 export default bodyLamalVsSsnDecisione;

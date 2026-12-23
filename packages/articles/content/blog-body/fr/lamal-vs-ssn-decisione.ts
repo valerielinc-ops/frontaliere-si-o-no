@@ -2,7 +2,7 @@ const bodyLamalVsSsnDecisione: Record<string, string> = {
  'blog.article.lamal-vs-ssn-decisione.body1': `## En bref
 - **Droit d'option** : si vous vivez en Italie et travaillez en Suisse, vous choisissez dans les trois mois suivant le début du travail entre la LAMal suisse et le service de santé italien. Le choix est définitif.
 - **Primes LAMal** : en 2026, un adulte paie **CHF 279,00 à CHF 487,20** par mois : une prime par caisse-maladie, sans franchises ou modèles au choix.
-- **Service de santé italien** : les « nouveaux » frontaliers ne paient pas de contribution sanitaire spécifique ; pour les « anciens » frontaliers, la loi prévoit une quote-part de **3 % à 6 %** du salaire net, de **30 à 200 euros** par mois.
+- **Service de santé italien** : les « nouveaux » frontaliers ne paient pas de contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %) ; pour les « anciens » frontaliers, la loi prévoit une quote-part de **3 % à 6 %** du salaire net, de **30 à 200 euros** par mois.
 - **Soins** : la LAMal permet de se faire soigner en Suisse et en Italie ; avec le service de santé italien, vous bénéficiez des soins nécessaires en Suisse pendant votre séjour.
 
 ## Faits clés
@@ -12,8 +12,8 @@ const bodyLamalVsSsnDecisione: Record<string, string> = {
 - **Primes LAMal 2026, jeunes adultes et mineurs** : CHF 239,60 à CHF 475,30 et CHF 64,20 à CHF 203,70 par mois.
 - **Primes LAMal 2027, adultes** : CHF 306,90 à CHF 509,40 par mois sans couverture accidents.
 - **Quote-part** : franchise de CHF 300 plus 10 % jusqu'à CHF 700 par an ; aucune franchise au choix pour les résidents en Italie.
-- **Service de santé italien, « nouveaux » frontaliers** : aucune contribution sanitaire spécifique.
-- **Service de santé italien, « anciens » frontaliers** : 3 % à 6 % du salaire net, minimum 30 et maximum 200 euros par mois ; Lombardie 3 %.
+- **Service de santé italien, « nouveaux » frontaliers** : aucune contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %).
+- **Service de santé italien, « anciens » frontaliers** : 3 % à 6 % du salaire net, minimum 30 et maximum 200 euros par mois.
 - **Famille** : si un seul parent travaille, toute la famille suit son choix.
 - **Soins en Suisse avec le service de santé italien** : soins nécessaires avec la carte européenne, quote-part de CHF 92 tous les 30 jours.
 
@@ -86,17 +86,18 @@ Les structures privées qui n'acceptent pas la carte ne sont pas couvertes. La m
 
 Avec l'option pour le service de santé italien, vous restez inscrit auprès de l'ASL de votre lieu de résidence. Le coût dépend de votre régime.
 
-Les « nouveaux » frontaliers, embauchés à partir du **17 juillet 2023** et imposés aussi en Italie, ne paient aucune contribution sanitaire spécifique : le service est financé par la fiscalité générale. Les « anciens » frontaliers, actifs entre le **31 décembre 2018** et le 17 juillet 2023, imposés uniquement en Suisse et ayant choisi le service de santé italien, sont soumis à la quote-part prévue par la loi.
+Les « nouveaux » frontaliers, embauchés à partir du **17 juillet 2023** et imposés aussi en Italie, ne paient aucune contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %) : le service est financé par la fiscalité générale. Les « anciens » frontaliers, actifs entre le **31 décembre 2018** et le 17 juillet 2023, imposés uniquement en Suisse et ayant choisi le service de santé italien, sont soumis à la quote-part prévue par la loi.
 
 La [loi 213/2023](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-12-30;213~art1!vig=2026-10-31) (art. 1, alinéas 237-239) prévoit pour les « anciens » une quote-part à verser à la région de résidence : **3 % à 6 %** du salaire net perçu en Suisse, progressive selon le revenu et les charges familiales, avec un minimum de **30 euros** et un maximum de **200 euros** pour chaque mois travaillé. La quote-part concerne aussi les membres de la famille à charge.
 
-Le décret d'application date du **14 novembre 2025** et a été publié au Journal officiel le **18 décembre 2025**. La Lombardie a choisi **3 %**, sur les revenus 2025 et sans effet rétroactif. Le début de la perception n'est pas confirmé : consultez la page du site consacrée à la contribution sanitaire pour connaître l'état actualisé.
+Le décret d'application date du **14 novembre 2025** et a été publié au Journal officiel le **18 décembre 2025**. Le début de la perception n'est pas confirmé : consultez la page du site consacrée à la contribution sanitaire pour connaître l'état actualisé.
+
+Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé introduite en 2024, selon un document de la Chambre des députés du 20 décembre. Le budget 2027, adopté par la Chambre le 22 décembre et pas encore en vigueur, prévoit un montant fixe décidé par la région, entre 30 et 150 euros par mois, et, pour les membres de la famille à charge, jusqu'à 50 euros par mois. La contribution concerne les anciens frontaliers qui ont choisi le service de santé italien, les frontaliers qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, ainsi que les personnes domiciliées en Italie qui travaillent et séjournent en Suisse et utilisent le service de santé italien. Elle ne concerne pas les autres nouveaux frontaliers qui rentrent chaque jour.
 
 | Qui | Ce que prévoit la loi |
 |---|---|
-| « Nouveaux » frontaliers | Aucune contribution sanitaire spécifique : le service est financé par la fiscalité générale. |
+| « Nouveaux » frontaliers | Aucune contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %) : le service est financé par la fiscalité générale. |
 | « Anciens » frontaliers ayant choisi le service de santé italien | Quote-part de 3 % à 6 % du salaire net, minimum 30 et maximum 200 euros par mois ; elle concerne aussi les membres de la famille à charge. |
-| Lombardie | Taux de 3 % sur les revenus 2025, sans effet rétroactif. |
 
 Il n'existe pas de contribution sanitaire de **7,5 % du revenu** pour les frontaliers : les deux cas sont ceux décrits ci-dessus.
 
@@ -129,7 +130,7 @@ Avec la LAMal, une famille de deux adultes et deux mineurs paie auprès de la m�
 
 | Critère | LAMal (Suisse) | Service de santé italien (SSN) |
 |---|---|---|
-| **Coût individuel** | CHF 279,00-487,20 par mois (adultes, 2026) | « Nouveaux » : aucune contribution spécifique ; « anciens » : 3 %-6 % du net, 30-200 euros par mois |
+| **Coût individuel** | CHF 279,00-487,20 par mois (adultes, 2026) | « Nouveaux » : aucune contribution spécifique (sauf option pour l'impôt substitutif italien de 25 %) ; « anciens » : 3 %-6 % du net, 30-200 euros par mois |
 | **Coût familial** | Chaque membre paie une prime (mineurs CHF 64,20-203,70) | Voir ci-dessus ; la quote-part des « anciens » concerne aussi la famille à charge |
 | **Franchise annuelle** | CHF 300 (aucune pour les mineurs), non modifiable | Aucune |
 | **Quote-part** | 10 % jusqu'à CHF 700 par an | Ticket |
@@ -161,7 +162,7 @@ Les quatre scénarios utilisent les primes et les quotes-parts indiquées ci-des
 - Avec **CHF 500** de soins en Suisse, vous payez CHF 300 de franchise plus 10 % de CHF 200, soit **CHF 320**.
 
 **Option service de santé italien :**
-- Contribution sanitaire spécifique : **aucune**.
+- Contribution sanitaire spécifique : **aucune** (sauf option pour l'impôt substitutif italien de 25 %).
 - Pour les soins en Italie, vous payez l'éventuel ticket ; en Suisse, vous bénéficiez des soins nécessaires pendant le séjour.
 
 **Conclusion** : le service de santé italien coûte moins en contribution spécifique ; la LAMal donne accès aux soins dans les deux pays.
@@ -177,7 +178,7 @@ Les quatre scénarios utilisent les primes et les quotes-parts indiquées ci-des
 
 **Option service de santé italien :**
 - Toute la famille suit le choix du parent qui travaille.
-- Dans le nouveau régime, il n'y a pas de contribution sanitaire spécifique ; pour les « anciens », la quote-part prévue par la loi s'applique.
+- Dans le nouveau régime, il n'y a pas de contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %) ; pour les « anciens », la quote-part prévue par la loi s'applique.
 
 **Conclusion** : pour les familles, l'écart de primes est le plus important puisque chaque membre paie sa propre prime.
 
@@ -196,14 +197,14 @@ Les quatre scénarios utilisent les primes et les quotes-parts indiquées ci-des
 
 **Conclusion** : le choix dépend de l'emplacement des spécialistes qui vous suivent et du système qui couvre le mieux votre parcours de soins.
 
-### Scénario 4 : « ancien » frontalier résidant en Lombardie
+### Scénario 4 : « ancien » frontalier ayant choisi le service de santé italien
 
 **Profil** : vous relevez du régime transitoire et avez choisi le service de santé italien.
 
 **Quote-part du service de santé italien :**
-- La Lombardie a choisi **3 %** du salaire net.
-- Avec un salaire net de **4 000 euros par mois**, la quote-part est de **120 euros par mois**.
-- Le maximum de **200 euros par mois**, soit **2 400 euros par an**, est atteint à partir d'un salaire net d'environ **6 700 euros**.
+- La loi prévoit une contribution de **3 % à 6 %** du salaire net, fixée par la région de résidence.
+- Exemple de calcul : à 3 %, avec un salaire net de **4 000 euros par mois**, la contribution serait de **120 euros par mois**.
+- Toujours à 3 %, le maximum de **200 euros par mois**, soit **2 400 euros par an**, est atteint à partir d'un net d'environ **6 700 euros**.
 
 **Comparaison avec la LAMal :**
 - La prime adulte la plus basse en 2026 commence à **CHF 3 348 par an**.
@@ -234,7 +235,7 @@ Vous connaissez la prime et, pour un adulte, la quote-part ne dépasse pas **CHF
 Le service de santé italien peut correspondre à votre situation dans les cas ci-dessous. Ici aussi, distinguez les « nouveaux » et les « anciens » frontaliers et vérifiez la situation de votre famille.
 
 ### 1. Vous évaluez d'abord le coût de votre régime
-Les « nouveaux » frontaliers n'ont pas de contribution spécifique ; pour les « anciens », la quote-part va de 30 à **200 euros par mois**. Le minimum et le maximum ne remplacent pas la vérification de la quote-part qui vous concerne.
+Les « nouveaux » frontaliers n'ont pas de contribution spécifique (sauf option pour l'impôt substitutif italien de 25 %) ; pour les « anciens », la quote-part va de 30 à **200 euros par mois**. Le minimum et le maximum ne remplacent pas la vérification de la quote-part qui vous concerne.
 
 ### 2. Vous avez une famille
 Avec la LAMal, chaque membre paie une prime : pour deux adultes et deux mineurs, le montant commence à **CHF 686,40 par mois** auprès de la même caisse. Comptez la prime de chaque personne, et pas seulement celle du parent qui travaille.
@@ -248,7 +249,7 @@ Les exonérations prévues pour la pathologie peuvent réduire le coût des pres
 ## Erreurs courantes à éviter dans le choix entre LAMal et SSN
 
 ### 1. Croire qu'il existe une contribution SSN de 7,5 % du revenu
-Il n'existe pas : les « nouveaux » frontaliers n'ont pas de contribution sanitaire spécifique ; pour les « anciens », la quote-part est de 3 % à 6 %, avec un minimum de 30 et un maximum de 200 euros par mois.
+Il n'existe pas : les « nouveaux » frontaliers n'ont pas de contribution sanitaire spécifique (sauf option pour l'impôt substitutif italien de 25 %) ; pour les « anciens », la quote-part est de 3 % à 6 %, avec un minimum de 30 et un maximum de 200 euros par mois.
 
 ### 2. Ne pas compter les primes de toute la famille
 Avec la LAMal, chaque membre paie sa prime. Pour deux adultes et deux mineurs, l'exemple minimal est de **CHF 686,40 par mois**.
@@ -267,7 +268,7 @@ Le choix reste définitif pendant toute la durée de l'activité ininterrompue c
 
  'blog.article.lamal-vs-ssn-decisione.body5': `## Questions fréquentes sur le choix entre LAMal et service de santé italien\n\n### Puis-je passer du service de santé italien à la LAMal après le choix initial ?\nNon. Le choix est définitif pendant toute la durée de l'activité ininterrompue comme frontalier. Il ne se rouvre qu'après une période d'assujettissement dans un autre État ou lorsque vous devenez bénéficiaire d'une rente ; un changement d'employeur ne suffit pas. Pour un nouveau membre de la famille, une personne assurée à la LAMal peut demander l'exemption dans les trois mois suivant l'événement.\n\n### Puis-je passer de la LAMal au service de santé italien ?\nNon, la même règle s'applique : le choix est définitif. La réouverture n'est possible que dans les cas prévus après une période d'assujettissement dans un autre État ou avec une rente.\n\n### Que se passe-t-il si mon conjoint travaille en Italie ?\nSi l'autre parent travaille ou perçoit une rente en Italie, les enfants restent assurés en Italie et la LAMal ne concerne que le frontalier.\n\n### La LAMal couvre-t-elle les soins en Italie ?\nOui. Inscrivez-vous auprès de l'ASL avec l'attestation de la caisse-maladie suisse et recevez les prestations selon les règles italiennes, en payant l'éventuel ticket. Les structures privées qui n'acceptent pas la carte ne sont pas couvertes.\n\n### Le service de santé italien couvre-t-il les soins en Suisse ?\nPour les soins médicalement nécessaires pendant un séjour, utilisez la carte européenne et payez **CHF 92 tous les 30 jours de soins**. Les soins programmés nécessitent l'autorisation préalable de l'ASL avec le formulaire S2.\n\n### De combien de temps est-ce que je dispose pour décider ?\nVous disposez de **trois mois** à partir du début du travail en Suisse. Présentez la demande à l'autorité cantonale ; au Tessin, l'Istituto delle assicurazioni sociali est compétent. Sans demande, l'obligation LAMal reste rétroactive.\n\n### Puis-je avoir à la fois la LAMal et une assurance privée italienne ?\nOui, vous pouvez souscrire une assurance complémentaire italienne. Elle est distincte de la couverture de base et doit être évaluée selon les prestations dont vous avez besoin.\n\n### Comment le choix influence-t-il ma déclaration fiscale italienne ?\nNous n'avons pas trouvé de confirmation officielle de la déductibilité des primes LAMal. Demandez à un CAF ou à un conseiller fiscal d'évaluer votre situation.\n\n## Guide rapide pour décider\n\n**Choisissez la LAMal si :**\n- Vous vous faites soigner surtout en Suisse.\n- Vous voulez accéder aux soins dans les deux pays.\n- Vous avez besoin de soins programmés en Suisse.\n- Vous voulez une limite connue pour la quote-part des soins en Suisse.\n\n**Choisissez le service de santé italien si :**\n- Vous relevez d'un régime sans contribution spécifique ou avec une quote-part compatible avec votre situation.\n- Des membres de votre famille suivent votre choix.\n- Vous vous faites soigner surtout en Italie.\n- Vous avez une maladie chronique avec exonération du ticket.\n\n**Évaluez au cas par cas :**\n- Le lieu où se trouvent les spécialistes qui vous suivent.\n- La composition de votre famille et votre régime.\n\n## Conclusion : un choix qui mérite une analyse, pas l'improvisation\n\nIl n'existe pas de réponse unique pour choisir entre la LAMal et le service de santé italien. Tout dépend de votre régime fiscal et d'assurance, de votre famille, de la prime applicable et du lieu où vous souhaitez recevoir les soins.\n\n**Trois étapes concrètes à suivre :**\n\n1. **Comparez les primes** avec le [comparateur d'assurance maladie](nav:health), qui compare les primes des 14 caisses-maladie.\n2. **Vérifiez votre régime** et la situation des membres de votre famille auprès de l'autorité compétente.\n3. **Respectez le délai de trois mois** à partir du début du travail et conservez la confirmation de votre choix.\n\n*Sources principales : OFSP, assurance-maladie des travailleurs frontaliers ; OFSP, primes UE/AELE/Royaume-Uni ; Priminfo, primes UE 2026 et 2027 ; OAMal art. 101a et 103 ; Istituto delle assicurazioni sociali du canton du Tessin, obligation d'assurance des membres de la famille ; loi 213/2023, art. 1, alinéas 237-239.*\n\nL’art. 1, al. 237–238, de la loi italienne n° 213/2023 ne s’applique pas indistinctement à tous les frontaliers. Sont concernés : (a) les résidents d’Italie qui travaillent et séjournent en Suisse et utilisent le SSN italien ; (b) les frontaliers relevant de l’art. 9, al. 1, de l’accord Italie–Suisse, dont les revenus sont imposables uniquement en Suisse et qui ont exercé leur droit légal d’option en matière d’assurance maladie ; et (c) les personnes à charge de ces deux catégories. L’alinéa 238 prévoit une part progressive de 3 à 6 % du salaire net suisse, avec un minimum de 30 € et un maximum ordinaire de 200 € par mois travaillé à partir de 2024. Le plafond peut être doublé en cas d’omission du paiement ou de la communication prévue par l’art. 1, al. 100, de la loi n° 207/2024. La Région de résidence fixe chaque année les taux et les modalités.`,
 
- 'blog.article.lamal-vs-ssn-decisione.faq': '[{"q":"Comment fonctionne le droit d’option pour les frontaliers qui travaillent en Suisse ?","a":"Vous devez choisir entre la LAMal suisse et le service de santé italien dans les trois mois suivant le début du travail. Le choix est définitif pendant toute la durée de l’activité ininterrompue comme frontalier."},{"q":"Le choix entre la LAMal et le service de santé italien peut-il être modifié ?","a":"Non. Un changement d’employeur ou de canton ne rouvre pas le choix. Il ne se rouvre qu’après une période d’assujettissement dans un autre État ou lorsque vous devenez bénéficiaire d’une rente."},{"q":"Quels soins en Italie sont couverts par la LAMal suisse pour les frontaliers ?","a":"Inscrivez-vous auprès de l’ASL avec l’attestation de la caisse-maladie suisse et recevez les prestations selon les règles italiennes, en payant l’éventuel ticket. Les structures privées qui n’acceptent pas la carte ne sont pas couvertes."},{"q":"Comment fonctionnent les contributions au service de santé italien pour un frontalier ?","a":"Il n’existe pas de contribution de 7,5 % du revenu. Les « nouveaux » frontaliers n’ont pas de contribution sanitaire spécifique ; les « anciens » paient 3 % à 6 %, avec un minimum de 30 et un maximum de 200 euros par mois. En Lombardie, le taux est de 3 % et le début de la perception n’est pas confirmé."},{"q":"Que se passe-t-il si un frontalier assuré à la LAMal a besoin de soins en Italie ?","a":"Les soins passent par l’ASL avec l’attestation de la caisse-maladie suisse ou par les urgences selon les règles italiennes. Vous payez l’éventuel ticket ; les structures privées qui n’acceptent pas la carte ne sont pas couvertes."}]',
+ 'blog.article.lamal-vs-ssn-decisione.faq': '[{"q":"Comment fonctionne le droit d’option pour les frontaliers qui travaillent en Suisse ?","a":"Vous devez choisir entre la LAMal suisse et le service de santé italien dans les trois mois suivant le début du travail. Le choix est définitif pendant toute la durée de l’activité ininterrompue comme frontalier."},{"q":"Le choix entre la LAMal et le service de santé italien peut-il être modifié ?","a":"Non. Un changement d’employeur ou de canton ne rouvre pas le choix. Il ne se rouvre qu’après une période d’assujettissement dans un autre État ou lorsque vous devenez bénéficiaire d’une rente."},{"q":"Quels soins en Italie sont couverts par la LAMal suisse pour les frontaliers ?","a":"Inscrivez-vous auprès de l’ASL avec l’attestation de la caisse-maladie suisse et recevez les prestations selon les règles italiennes, en payant l’éventuel ticket. Les structures privées qui n’acceptent pas la carte ne sont pas couvertes."},{"q":"Comment fonctionnent les contributions au service de santé italien pour un frontalier ?","a":"Il n’existe pas de contribution de 7,5 % du revenu. Les « nouveaux » frontaliers n’ont pas de contribution sanitaire spécifique (sauf option pour l\'impôt substitutif italien de 25 %) ; les « anciens » paient 3 % à 6 %, avec un minimum de 30 et un maximum de 200 euros par mois. Le début de la perception n’est pas confirmé."},{"q":"Que se passe-t-il si un frontalier assuré à la LAMal a besoin de soins en Italie ?","a":"Les soins passent par l’ASL avec l’attestation de la caisse-maladie suisse ou par les urgences selon les règles italiennes. Vous payez l’éventuel ticket ; les structures privées qui n’acceptent pas la carte ne sont pas couvertes."}]',
 };
 
 export default bodyLamalVsSsnDecisione;
