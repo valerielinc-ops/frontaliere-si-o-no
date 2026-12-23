@@ -1,9 +1,11 @@
 /**
- * R2 mirror of the editorial sections (switch on, pointers served by a fake
- * CDN), the fallback of the corpus project pages. Contract under test: no
- * origin-* request ever, R2 404 stays a real 404, errors are stale-or-503, the
- * pointer is strict and read once per request, the CDN cannot add headers to
- * the apex, the visitor's cookie never reaches the CDN.
+ * R2 mirror of the editorial sections (pointers served by a fake CDN), their
+ * only source. Contract under test: no request ever to an origin-* or a
+ * *.github.io host, R2 404 stays a real 404, errors and a unit without a live
+ * release are stale-or-503, the pointer is strict and read once per request, the
+ * CDN cannot add headers to the apex, the visitor's cookie never reaches the CDN.
+ * The fake network answers 200 on every *.github.io host, so a request to one
+ * would show in the page and not only in the call list.
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,14 +20,12 @@ import { shardOriginForApexUrl } from '../scripts/lib/cf-worker-routes.mjs';
 
 const APEX = 'https://frontaliereticino.ch';
 const NOW = new Date('2026-11-30T12:00:00Z');
-const PAGES_HOST = `${router.CORPUS_PAGES_OWNER}.github.io`;
 const ARTICLE_REGISTRY_URL = `${DEFAULT_ARTICLES_API_BASE}/slugs.json`;
 const REL = '20261129T1200-run1';
 const ROOT = '/edge/shard-mirror';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
 const SHA = 'a'.repeat(64);
-const SITE_NOT_FOUND = '<html><head><title>Site not found &middot; GitHub Pages</title></head>'
-  + "<body><p><strong>There isn't a GitHub Pages site here.</strong></p></body></html>";
+const PAGES_BODY = '<html>GitHub Pages</html>';
 
 const livePointer = (unit: string, extra: Record<string, unknown> = {}) => ({
   version: 1, unit, status: 'live', release: REL, base: `edge/shard-mirror/_releases/${unit}/${REL}/`,
@@ -45,6 +45,8 @@ let stale: Response | null;
 let buildIdAvailable: boolean;
 
 const originCalls = () => fetchCalls.filter((call) => call.url.hostname.startsWith('origin-'));
+const githubCalls = () => fetchCalls.filter((call) => call.url.hostname.endsWith('.github.io'));
+const markerCalls = () => fetchCalls.filter((call) => call.url.pathname.endsWith('_COMPLETE.json'));
 const pointerCalls = (unit?: string) => fetchCalls.filter((call) => call.url.pathname.startsWith(`${ROOT}/_pointers/${unit ?? ''}`));
 
 function goLive(unit: string, extra: Record<string, unknown> = {}) {
@@ -61,7 +63,6 @@ beforeEach(() => {
   router.resetSectionTreeLayoutCacheForTests();
   router.__resetCorpusRegistryForTests();
   router.resetShardMirrorForTests();
-  router.setShardMirrorEnabledForTests(true);
   fetchCalls = [];
   pointers = {};
   markers = {};
@@ -79,8 +80,9 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async (input: Request | string, init?: any) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
     fetchCalls.push({ url, init: typeof input === 'string' ? init : { ...init, headers: input.headers, redirect: input.redirect } });
-    if (url.hostname.startsWith('origin-') || url.hostname === PAGES_HOST) {
-      return extraHandler?.(url, init) ?? new Response(SITE_NOT_FOUND, { status: 404 });
+    if (url.hostname.endsWith('.github.io')) return new Response(PAGES_BODY);
+    if (url.hostname.startsWith('origin-')) {
+      return extraHandler?.(url, init) ?? new Response('not found', { status: 404 });
     }
     if (url.hostname === 'cdn.frontaliereticino.ch') {
       const custom = extraHandler?.(url, init);
@@ -98,7 +100,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  router.setShardMirrorEnabledForTests();
+  expect(githubCalls().map((call) => call.url.href)).toEqual([]);
   router.resetShardMirrorForTests();
   vi.useRealTimers();
   vi.unstubAllGlobals();
@@ -126,95 +128,29 @@ it('uses Pages for all twelve canton routes', async () => {
   }
 });
 
-it('uses the corpus project pages for all eight editorial routes by default', async () => {
+it('serves the eight editorial routes from R2 and asks nothing else, GET and HEAD', async () => {
   const routes = router.SECTION_ROUTES.filter((route: { section: string }) =>
     ['articolifrontaliere', 'articolisvizzera'].includes(route.section));
   expect(routes).toHaveLength(8);
-  extraHandler = (url) => url.hostname === PAGES_HOST
-    ? new Response('<html>Pages editorial</html>')
-    : undefined;
-
   for (const route of routes) {
-    fetchCalls.length = 0;
-    const path = `${route.prefix}/`;
-    const response = await get(path);
-    const [call] = fetchCalls.filter(({ url }) => url.hostname === PAGES_HOST);
-    expect(response.status).toBe(200);
-    expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBeNull();
-    expect(call?.url.pathname).toBe(`/frontaliere-${route.section}-${route.locale}${path}`);
-    expect(fetchCalls.some(({ url }) => url.pathname.startsWith('/edge/shard-mirror/'))).toBe(false);
-  }
-});
-
-describe('editorial Pages cutover with an R2 fallback', () => {
-  const unit = 'articolifrontaliere-it';
-  const path = '/articoli-frontaliere/';
-  const host = PAGES_HOST;
-  const pagesCalls = () => fetchCalls.filter(({ url }) => url.hostname === host);
-
-  beforeEach(() => {
+    const unit = `${route.section}-${route.locale}`;
     goLive(unit);
-    put(unit, 'articoli-frontaliere/index.html', '<html>R2 editorial</html>');
-  });
-
-  it('serves Pages without consulting the mirror', async () => {
-    extraHandler = (url) => url.hostname === host ? new Response('<html>Pages editorial</html>') : undefined;
-    const response = await get(`${path}?ignored=1`, {
-      headers: { Authorization: 'Bearer fixture', Cookie: 'private=fixture' },
-    });
-    expect(response.status).toBe(200);
-    expect(await response.text()).toContain('Pages editorial');
-    const [call] = pagesCalls();
-    expect(call.url.pathname).toBe(`/frontaliere-${unit}${path}`);
-    expect(call.url.search).toBe('');
-    expect(call.init.redirect).toBe('manual');
-    expect(call.init.cache).toBe('no-store');
-    expect(call.init.cf).toBeUndefined();
-    expect(call.init.headers.get('Accept-Encoding')).toBe('identity');
-    expect(call.init.headers.has('Authorization')).toBe(false);
-    expect(call.init.headers.has('Cookie')).toBe(false);
-    expect(pointerCalls(unit)).toHaveLength(0);
-  });
-
-  it.each([302, 404, 503])('serves the existing mirror when Pages returns %i', async (status) => {
-    extraHandler = (url) => url.hostname === host ? new Response('Pages unavailable', { status }) : undefined;
-    const response = await get(path);
-    expect(response.status).toBe(200);
-    expect(await response.text()).toContain('R2 editorial');
+    put(unit, `${route.prefix.slice(1)}/index.html`, `<html>${unit}</html>`);
+    fetchCalls.length = 0;
+    const response = await get(`${route.prefix}/`);
+    expect(response.status, unit).toBe(200);
+    expect(await response.text()).toBe(`<html>${unit}</html>`);
     expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBe(`${unit}@${REL}`);
-    const calls = pagesCalls();
-    expect(calls).not.toHaveLength(0);
-    for (const call of calls) {
-      expect(call.init.cache).toBe('no-store');
-      expect(call.init.cf).toBeUndefined();
-    }
-    expect(pointerCalls(unit)).toHaveLength(1);
-  });
-
-  it('also bypasses the cache on the retry after an unreadable Pages body', async () => {
-    let attempts = 0;
-    extraHandler = (url) => {
-      if (url.hostname !== host) return undefined;
-      if (++attempts === 1) {
-        return new Response(new ReadableStream({
-          start(controller) { controller.error(new Error('truncated Pages body')); },
-        }));
-      }
-      return new Response('<html>Recovered Pages body</html>');
-    };
-
-    const response = await get(path);
-    expect(response.status).toBe(200);
-    expect(await response.text()).toContain('Recovered Pages body');
-    const calls = pagesCalls();
-    expect(calls).toHaveLength(2);
-    for (const call of calls) {
-      expect(call.init.cache).toBe('no-store');
-      expect(call.init.cf).toBeUndefined();
-      expect(call.init.redirect).toBe('manual');
-    }
-    expect(pointerCalls(unit)).toHaveLength(0);
-  });
+    // Pointer, marker, page: no layout registry and no GitHub Pages.
+    expect(fetchCalls.map(({ url }) => url.pathname)).toEqual([
+      `${ROOT}/_pointers/${unit}.json`,
+      `${ROOT}/_releases/${unit}/${REL}/_COMPLETE.json`,
+      treePath(unit, `${route.prefix.slice(1)}/index.html`),
+    ]);
+    fetchCalls.length = 0;
+    expect((await get(`${route.prefix}/`, { method: 'HEAD' })).status, unit).toBe(200);
+    expect(fetchCalls, unit).toHaveLength(1);
+  }
 });
 
 describe('parseShardMirrorPointer (strict schema)', () => {
@@ -283,9 +219,32 @@ describe('pointer loading and memory', () => {
     expect((await load(1000)).kind).toBe('live');
     expect((await load(1000 + 59_000)).kind).toBe('live');
     expect(pointerCalls(unit)).toHaveLength(1);
-    expect(fetchCalls.filter((call) => call.url.pathname.endsWith('_COMPLETE.json'))).toHaveLength(1);
+    expect(markerCalls()).toHaveLength(1);
     await load(1000 + 61_000);
     expect(pointerCalls(unit)).toHaveLength(2);
+  });
+
+  it('verifies the marker once per release, and again for another release or manifest', async () => {
+    goLive(unit);
+    await load(1000);
+    for (const minute of [1, 2, 3]) expect((await load(1000 + minute * 61_000)).kind).toBe('live');
+    expect(pointerCalls(unit)).toHaveLength(4);
+    expect(markerCalls()).toHaveLength(1);
+
+    // Same release name, another manifest: not the release that was verified.
+    pointers[unit] = () => Response.json(livePointer(unit, { manifestSha256: 'b'.repeat(64) }));
+    expect((await load(1000 + 4 * 61_000)).pointer.manifestSha256).toBe(SHA);
+    expect(markerCalls()).toHaveLength(2);
+
+    // A new release that is not complete is still refused, one that is complete is taken.
+    const next = '20261130T0900-run2';
+    const base = `edge/shard-mirror/_releases/${unit}/${next}/`;
+    pointers[unit] = () => Response.json(livePointer(unit, { release: next, base }));
+    markers[unit] = () => new Response('no', { status: 404 });
+    expect((await load(1000 + 5 * 61_000)).pointer.release).toBe(REL);
+    markers[unit] = () => Response.json({ unit, release: next, manifestSha256: SHA });
+    expect((await load(1000 + 6 * 61_000)).pointer.release).toBe(next);
+    expect(markerCalls()).toHaveLength(4);
   });
 
   it('asks the CDN with a manual redirect, no cookie and edge caching limited to 200 and 404', async () => {
@@ -553,14 +512,22 @@ describe('absence and errors', () => {
     expect(await asset.text()).toBe('Not found\n');
   });
 
-  it('a unit whose pointer is off leaves the answer to the project pages, and no origin is asked', async () => {
-    delete pointers[unit];
+  it.each([
+    ['absent', () => new Response('nope', { status: 404 })],
+    ['off', () => Response.json({ version: 1, unit, status: 'off' })],
+  ])('a unit whose pointer is %s has no source: last good copy or 503, never a 404', async (_name, pointer) => {
+    pointers[unit] = pointer as () => Response;
     router.resetShardMirrorForTests();
-    extraHandler = (url) => url.hostname === PAGES_HOST ? new Response('<html>Pages only</html>') : undefined;
-    const response = await get(hub);
-    expect(response.status).toBe(200);
-    expect(await response.text()).toContain('Pages only');
-    expect(response.headers.get(router.SHARD_MIRROR_HEADER)).toBeNull();
+    for (const method of ['GET', 'HEAD']) {
+      const response = await get(hub, { method });
+      expect(response.status, method).toBe(503);
+      expect(response.headers.get('Retry-After'), method).toBe('30');
+      expect(response.headers.get('Cache-Control'), method).toBe('no-store');
+    }
+    stale = new Response('<html>copy</html>', { status: 200 });
+    const served = await get(hub);
+    expect(served.status).toBe(200);
+    expect(served.headers.get('X-Served-Stale')).toBe('shard-mirror-off');
     expect(originCalls()).toHaveLength(0);
   });
 
@@ -633,7 +600,7 @@ describe('recovery chain on an R2 miss', () => {
     expect(originCalls()).toHaveLength(0);
   });
 
-  it('301s a corpus article alias when Pages lacks the target and R2 has it', async () => {
+  it('301s a corpus article alias whose target is in R2', async () => {
     goLive('articolifrontaliere-de');
     put('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html');
     extraHandler = (url) => (url.href === ARTICLE_REGISTRY_URL
@@ -643,31 +610,7 @@ describe('recovery chain on an R2 miss', () => {
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
     expect(fetchCalls.some((call) => call.url.href === ARTICLE_REGISTRY_URL)).toBe(true);
-    // Pages is asked first, and it is the project pages of the corpus owner.
-    const pagesTarget = fetchCalls.filter((call) => call.url.hostname === PAGES_HOST
-      && call.url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/');
-    expect(pagesTarget).toHaveLength(1);
     expect(fetchCalls.some((call) => call.url.pathname === treePath('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html'))).toBe(true);
-    expect(fetchCalls.some((call) => call.url.hostname.endsWith('.github.io') && call.url.hostname !== PAGES_HOST)).toBe(false);
-    expect(originCalls()).toHaveLength(0);
-  });
-
-  it('301s an alias whose target Pages serves even when the mirror release does not have it yet', async () => {
-    goLive('articolifrontaliere-de');
-    extraHandler = (url) => {
-      if (url.href === ARTICLE_REGISTRY_URL) {
-        return Response.json({ blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } });
-      }
-      if (url.hostname === PAGES_HOST && url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/') {
-        return new Response('<html>new article</html>');
-      }
-      return undefined;
-    };
-    const response = await get('/de/grenzgaenger-artikel/articolo/');
-    expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
-    // Pages proved the target: the older mirror release is not consulted for it.
-    expect(fetchCalls.some((call) => call.url.pathname.endsWith('/artikel/index.html') && call.url.pathname.includes('/tree/'))).toBe(false);
     expect(originCalls()).toHaveLength(0);
   });
 
@@ -676,33 +619,10 @@ describe('recovery chain on an R2 miss', () => {
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(404);
     expect(fetchCalls.some((call) => call.url.href === ARTICLE_REGISTRY_URL)).toBe(true);
-    expect(fetchCalls.some((call) => call.url.hostname.endsWith('.github.io')
-      && !call.url.pathname.startsWith('/frontaliere-articolifrontaliere-de/'))).toBe(false);
-  });
-
-  it('reads the registry with the unit off or the switch off, and asks Pages alone for the target', async () => {
-    const registry = { blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } };
-    extraHandler = (url) => {
-      if (url.href === ARTICLE_REGISTRY_URL) return Response.json(registry);
-      if (url.hostname === PAGES_HOST && url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/') {
-        return new Response('<html>artikel</html>');
-      }
-      return undefined;
-    };
-    const off = await get('/de/grenzgaenger-artikel/articolo/');
-    expect(off.status).toBe(301);
-    expect(fetchCalls.some((call) => call.url.pathname.endsWith('/tree/'))).toBe(false);
-    router.setShardMirrorEnabledForTests(false);
-    goLive('articolifrontaliere-de');
-    fetchCalls.length = 0;
-    const switchedOff = await get('/de/grenzgaenger-artikel/articolo/');
-    expect(switchedOff.status).toBe(301);
-    expect(fetchCalls.some((call) => call.url.pathname.includes('/edge/shard-mirror/'))).toBe(false);
-    expect(originCalls()).toHaveLength(0);
   });
 });
 
-describe('no origin-* request, in any combination', () => {
+describe('no origin-* or github.io request, in any combination', () => {
   const units = router.shardMirrorUnits() as string[];
   const routeOf = (unit: string) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit);
   const paths = (unit: string) => {
@@ -718,29 +638,21 @@ describe('no origin-* request, in any combination', () => {
     else delete pointers[unit];
   };
 
-  for (const switchOn of [true, false]) {
-    for (const state of ['absent', 'off', 'live', 'error'] as Pointer[]) {
-      it(`switch ${switchOn ? 'on' : 'off'}, pointer ${state}: 8 units, GET HEAD POST, no origin-* host`, async () => {
-        router.setShardMirrorEnabledForTests(switchOn);
-        for (const unit of units) setPointer(unit, state);
-        for (const unit of units) {
-          for (const path of paths(unit)) {
-            for (const method of ['GET', 'HEAD', 'POST']) {
-              const response = await get(path, { method });
-              await response.arrayBuffer().catch(() => {});
-            }
+  for (const state of ['absent', 'off', 'live', 'error'] as Pointer[]) {
+    it(`pointer ${state}: 8 units, GET HEAD POST, only the CDN and the apex are asked`, async () => {
+      for (const unit of units) setPointer(unit, state);
+      for (const unit of units) {
+        for (const path of paths(unit)) {
+          for (const method of ['GET', 'HEAD', 'POST']) {
+            const response = await get(path, { method });
+            expect(await response.text(), `${method} ${path}`).not.toBe(PAGES_BODY);
           }
         }
-        expect(originCalls().map((call) => call.url.href)).toEqual([]);
-        if (!switchOn) expect(fetchCalls.some((call) => call.url.pathname.startsWith(ROOT))).toBe(false);
-        // Every upstream request of an editorial path is a project-pages one.
-        const pages = fetchCalls.filter((call) => call.url.hostname === PAGES_HOST);
-        expect(pages.length).toBeGreaterThan(0);
-        for (const call of pages) {
-          expect(units.some((unit) => call.url.pathname.startsWith(`/frontaliere-${unit}/`)), call.url.href).toBe(true);
-        }
-      }, 60_000);
-    }
+      }
+      const foreign = fetchCalls.map((call) => call.url.hostname)
+        .filter((host) => host !== 'cdn.frontaliereticino.ch' && host !== 'frontaliereticino.ch');
+      expect(foreign).toEqual([]);
+    }, 60_000);
   }
 
   it('the hit branch never goes through the origin retry helpers, even when the body read fails', async () => {
@@ -754,7 +666,7 @@ describe('no origin-* request, in any combination', () => {
   });
 });
 
-describe('cost and latency of the pointer read (mirror on, pointers absent)', () => {
+describe('cost and latency of the pointer read (pointers absent)', () => {
   const units = router.shardMirrorUnits() as string[];
   const rootOf = (unit: string) => router.SECTION_ROUTES.find((r: any) => `${r.section}-${r.locale}` === unit).prefix as string;
 
@@ -788,12 +700,6 @@ describe('cost and latency of the pointer read (mirror on, pointers absent)', ()
     expect(pointerCalls().map((call) => call.url.pathname)).toEqual([]);
   });
 
-  it('a healthy Pages answer reads no pointer at all', async () => {
-    extraHandler = (url) => url.hostname === PAGES_HOST ? new Response('<html>ok</html>') : undefined;
-    for (const unit of units) await (await get(`${rootOf(unit)}/`)).arrayBuffer();
-    expect(pointerCalls()).toHaveLength(0);
-  });
-
   it('a slow pointer (timeout 2 s) delays only its own unit, never another section', async () => {
     let aborted = false;
     extraHandler = (url, init) => {
@@ -824,22 +730,6 @@ describe('cost and latency of the pointer read (mirror on, pointers absent)', ()
     // Only Ticino (not an editorial unit) reached its own origin.
     expect(originCalls().map((call) => call.url.hostname)).toEqual(['origin-ticino-it.frontaliereticino.ch']);
   }, 15_000);
-});
-
-describe('switch off parity pieces', () => {
-  it('is on in the shipped code; at false (the seam) it sends nothing to /edge/shard-mirror/', async () => {
-    router.setShardMirrorEnabledForTests();
-    expect(router.SHARD_MIRROR_ENABLED).toBe(true);
-    expect(router.isShardMirrorEnabled()).toBe(true);
-    router.setShardMirrorEnabledForTests(false);
-    goLive('articolifrontaliere-it');
-    put('articolifrontaliere-it', 'articoli-frontaliere/index.html');
-    const response = await get('/articoli-frontaliere/');
-    // Only the project pages answer: here they have no page.
-    expect(response.status).toBe(404);
-    expect(fetchCalls.some((call) => call.url.pathname.startsWith(ROOT))).toBe(false);
-    expect(originCalls()).toHaveLength(0);
-  });
 });
 
 describe('pointer exactly as the upload tool writes it', () => {

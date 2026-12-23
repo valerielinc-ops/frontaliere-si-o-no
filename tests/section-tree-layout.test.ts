@@ -18,12 +18,16 @@ import {
 } from '../scripts/lib/section-tree-layout-registry.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — script helpers are executable ESM modules without declarations.
+import { SECTION_TREE_LAYOUT_SETTLE_MS } from '../infra/cloudflare-worker/section-tree-layout-schema.js';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error — script helpers are executable ESM modules without declarations.
 import { decideSectionTreeFanout, parseFanoutAutoThreshold } from '../scripts/lib/section-tree-fanout-policy.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — script helpers are executable ESM modules without declarations.
 import {
   requireWorkerSectionTreeLayout,
   stageSectionTreeLayout,
+  waitForSectionTreeLayoutSettled,
   WORKER_LAYOUT_PROBE_USER_AGENT,
 } from '../scripts/lib/section-tree-layout-stage.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -625,6 +629,49 @@ describe('automatic section tree fan-out policy', () => {
       stderr: () => {},
     })).rejects.toThrow('probe missing');
     expect(order).toEqual(['probe']);
+  });
+
+  describe('waits until every Worker isolate knows a new promotion', () => {
+    const since = Date.parse('2026-12-23T08:00:00.000Z');
+    const entry = { layout: 'hash-v1', since: new Date(since).toISOString(), reason: { locale: 'de', pct: 41 } };
+    const registry = { version: 1, sections: { grigioni: entry } };
+
+    it.each([
+      ['just registered', 0, SECTION_TREE_LAYOUT_SETTLE_MS],
+      ['a rerun three minutes later', 3 * 60_000, SECTION_TREE_LAYOUT_SETTLE_MS - 3 * 60_000],
+      ['window over', SECTION_TREE_LAYOUT_SETTLE_MS, 0],
+      ['a registration ahead of this clock', -60 * 60_000, SECTION_TREE_LAYOUT_SETTLE_MS],
+    ])('%s', async (_label, elapsed, expected) => {
+      const sleep = vi.fn(async () => {});
+      const waited = await waitForSectionTreeLayoutSettled(registry, ['grigioni', 'ticino'], {
+        now: () => since + elapsed, sleep, stderr: () => {},
+      });
+      expect(waited).toBe(expected);
+      expect(sleep.mock.calls).toEqual(expected ? [[expected]] : []);
+    });
+
+    it.each([true, false])('before a publisher without preflight moves the section (probe confirmed: %s)', async (workerLayoutConfirmed) => {
+      const order: string[] = [];
+      await stageSectionTreeLayout({
+        section: 'grigioni',
+        locale: 'de',
+        percent: 41,
+        threshold: 40,
+        stage: '/unused',
+        sub: 'de/jobs-in-graubunden',
+        mode: 'index',
+        workerLayoutConfirmed,
+        readRegistry: async () => registry,
+        waitSettled: async (value: unknown, sections: string[]) => {
+          expect(value).toBe(registry);
+          order.push(`wait:${sections.join()}`);
+        },
+        probeWorker: async () => { order.push('probe'); },
+        applyIndexFanout: () => { order.push('index-fanout'); return 1; },
+        stderr: () => {},
+      });
+      expect(order).toEqual(['wait:grigioni', ...(workerLayoutConfirmed ? [] : ['probe']), 'index-fanout']);
+    });
   });
 
   it('maps every path on the first index fan-out so the delta can enter its resumable path', () => {

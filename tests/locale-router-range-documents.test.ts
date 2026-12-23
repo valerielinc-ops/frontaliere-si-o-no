@@ -11,9 +11,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
-import { useShardMirrorOff } from './helpers/shardMirrorOff';
-
-useShardMirrorOff();
 
 const { isDocumentPath } = router;
 
@@ -66,10 +63,10 @@ describe('the Worker does not forward Range for HTML pages', () => {
     expect(res.status).toBe(200);
   });
 
-  it('locale shard page: Range is dropped next to Accept-Encoding identity', async () => {
+  it('section shard page: Range is dropped next to Accept-Encoding identity', async () => {
     const seen = captureOriginRequests();
     const res = await router.default.fetch(
-      ranged('https://frontaliereticino.ch/en/cross-border-articles/all/page-28/'),
+      ranged('https://frontaliereticino.ch/en/find-jobs-uri/page-28/'),
       {},
       undefined,
     );

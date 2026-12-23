@@ -33,9 +33,8 @@ afterEach(() => {
 type Map = Record<string, Record<string, string>>;
 
 /**
- * Shard origins: `live` paths answer 200 (the Worker tries Ticino's physical
- * fan-out first and the public path last, so an exact match is enough),
- * anything else is the gh-pages 404. /job-canon answers `map`, a 404 (null) or `canonStatus`.
+ * Shard origins: `live` public paths answer 200, also at their `_tree` location
+ * (the only one a hash-fanned shard publishes), anything else is the gh-pages 404. /job-canon answers `map`, a 404 (null) or `canonStatus`.
  */
 function mockFetch({ map = null, live = [], canonStatus = 200 }: { map?: Map | null; live?: string[]; canonStatus?: number }) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
@@ -46,7 +45,7 @@ function mockFetch({ map = null, live = [], canonStatus = 200 }: { map?: Map | n
       return map ? Response.json(map) : new Response('not found', { status: 404 });
     }
     const { pathname } = new URL(u);
-    const isLive = live.includes(pathname);
+    const isLive = live.includes(pathname.replace(/\/_tree\/[^/]+\//, '/'));
     return isLive ? new Response('<html>live</html>', { status: 200 }) : new Response('gh-pages-404', { status: 404 });
   });
 }

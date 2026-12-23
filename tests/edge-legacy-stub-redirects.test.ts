@@ -50,9 +50,7 @@ import worker, {
 } from '../infra/cloudflare-worker/locale-router.js';
 // @ts-expect-error — plain JS generated module.
 import { EDGE_LEGACY_STUB_REDIRECTS } from '../infra/cloudflare-worker/legacy-stub-redirects.generated.mjs';
-import { useShardMirrorOff } from './helpers/shardMirrorOff';
-
-useShardMirrorOff();
+import { mirrorControlResponse, mirroredPublicPath } from './helpers/shardMirrorFixture';
 
 const ROOT = path.resolve(__dirname, '..');
 const APEX = 'https://frontaliereticino.ch';
@@ -143,7 +141,8 @@ describe('below-floor salary bridge HTTP recovery', () => {
 /**
  * Public directory form of whatever path the Worker asked the origin for. The
  * Ticino shard stores entries under `<prefix>/_tree/<bucket>/` (storage-only
- * fan-out); fold that back to the public URL.
+ * fan-out), the editorial sections under a mirror release; fold both back to
+ * the public URL.
  */
 function dirForm(pathname: string): string {
   const p = pathname.replace(/\/_tree\/[^/]+\//, '/').replace(/index\.html$/, '').replace(/\.html$/, '');
@@ -153,7 +152,10 @@ function dirForm(pathname: string): string {
 function mockOrigin(stubPaths: Set<string>) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
-    const html = stubPaths.has(dirForm(url.pathname)) ? stubHtml(STUB_TABLE[dirForm(url.pathname)] || '/') : LIVE_HTML;
+    const control = mirrorControlResponse(url);
+    if (control) return control;
+    const publicPath = dirForm(mirroredPublicPath(url) ?? url.pathname);
+    const html = stubPaths.has(publicPath) ? stubHtml(STUB_TABLE[publicPath] || '/') : LIVE_HTML;
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   });
 }

@@ -216,11 +216,9 @@ describe('parity for constants that cannot import the identity', () => {
     expect(copies[0]).toBe(copies[1]);
   });
 
-  it('the Cloudflare Worker uses the corpus Pages owner and the shared API read endpoint', async () => {
-    expect(read('infra/cloudflare-worker/locale-router.js'))
-      .toContain(`export const CORPUS_PAGES_OWNER = '${identity.owner}';`);
+  it('the Cloudflare Worker reads the shared API endpoint and never the Pages of the corpus owner', async () => {
+    expect(read('infra/cloudflare-worker/locale-router.js')).not.toContain(identity.owner);
     const router = await import('../infra/cloudflare-worker/locale-router.js');
-    expect(router.CORPUS_PAGES_OWNER).toBe(identity.owner);
     expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(DEFAULT_ARTICLES_API_BASE);
   });
 

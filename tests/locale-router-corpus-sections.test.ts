@@ -16,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, * as router from '../infra/cloudflare-worker/locale-router.js';
+import { mirrorControlResponse, mirroredPublicPath } from './helpers/shardMirrorFixture';
 import { CANTON_ARTICLE_SECTION_CORE } from '../packages/articles/engine/shared/cantonArticleSectionCore.generated.mjs';
 import {
   apexPurgeBlindSpots,
@@ -91,6 +92,8 @@ function mockFetch(plan: FetchPlan) {
       if (typeof plan.registry === 'number') return new Response('err', { status: plan.registry });
       return new Response(JSON.stringify(plan.registry), { status: 200 });
     }
+    const mirrored = mirrorControlResponse(u);
+    if (mirrored) return mirrored;
     if (u.hostname === 'cdn.frontaliereticino.ch') {
       const status = plan.objectStatus?.[u.pathname];
       if (status) return new Response('x', { status });
@@ -305,19 +308,20 @@ describe('NO REGRESSION on the URLs that exist today', () => {
   });
 
   it.each([
-    ['/articoli-frontaliere/', 'frontaliere-articolifrontaliere-it'],
-    ['/articoli-frontaliere/un-articolo/', 'frontaliere-articolifrontaliere-it'],
-    ['/articoli-svizzera/', 'frontaliere-articolisvizzera-it'],
-    ['/articoli-svizzera/tutti/', 'frontaliere-articolisvizzera-it'],
-    ['/en/cross-border-articles/x/', 'frontaliere-articolifrontaliere-en'],
-    ['/de/schweiz-artikel/', 'frontaliere-articolisvizzera-de'],
-    ['/fr/articles-suisse/x/', 'frontaliere-articolisvizzera-fr'],
-    ['/fr/articles-frontalier/', 'frontaliere-articolifrontaliere-fr'],
-  ])('article section %s goes to its Project Pages shard without reading the canton registry', async (p, project) => {
+    ['/articoli-frontaliere/', 'articolifrontaliere-it'],
+    ['/articoli-frontaliere/un-articolo/', 'articolifrontaliere-it'],
+    ['/articoli-svizzera/', 'articolisvizzera-it'],
+    ['/articoli-svizzera/tutti/', 'articolisvizzera-it'],
+    ['/en/cross-border-articles/x/', 'articolifrontaliere-en'],
+    ['/de/schweiz-artikel/', 'articolisvizzera-de'],
+    ['/fr/articles-suisse/x/', 'articolisvizzera-fr'],
+    ['/fr/articles-frontalier/', 'articolifrontaliere-fr'],
+  ])('article section %s goes to its R2 mirror unit without reading the canton registry', async (p, unit) => {
     const res = await get(p);
-    const host = 'consolatoliechtenstein-art.github.io';
-    expect(await answeredBy(res)).toBe(host);
-    expect(fetched).toContain(`https://${host}/${project}${p}`);
+    expect(res.status).toBe(404);
+    const objects = fetched.map((url) => new URL(url)).filter((url) => mirroredPublicPath(url) === p);
+    expect(objects).toHaveLength(1);
+    expect(objects[0].pathname).toContain(`/_releases/${unit}/`);
     expect(registryFetches()).toEqual([]);
   });
 
