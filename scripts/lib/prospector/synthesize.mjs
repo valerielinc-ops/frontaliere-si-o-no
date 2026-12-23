@@ -33,6 +33,7 @@ import { BREFISPERSONAL_PAGINATION } from './brefispersonal-contract.mjs';
 import {
   platformFamilyDetailTemplateFor,
   platformListingExtractorFor,
+  specListingExtractorFor,
 } from './platform-extractors.mjs';
 
 const MAX_SYNTHESIS_FETCHES = 5;
@@ -822,7 +823,7 @@ export async function runSpec(spec, runtime = {}) {
         : new Map();
       const links = extractLinks(res.body, res.url);
       const { vacancies: genericVacancies } = extractVacancies(res.body, res.url, links);
-      const familyExtractor = platformListingExtractorFor(spec.platform);
+      const familyExtractor = specListingExtractorFor(spec);
       const familyVacancies = familyExtractor
         ? await familyExtractor(res.body, res.url)
         : [];

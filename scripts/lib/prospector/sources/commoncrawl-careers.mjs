@@ -57,6 +57,19 @@ const CAREER_PATH_RX = new RegExp(
   'i',
 );
 
+/**
+ * A vendor whose tenants all share one host has no per-tenant hosts to sweep,
+ * and its paths (`/<id>/search.html`, `/<id>/0154/pub/1`) never read as a careers
+ * page. One index query on that host lists every archived tenant instead.
+ */
+const PATH_TENANT_ARCHIVE = Object.freeze({ domain: 'refline.ch', host: 'apply.refline.ch' });
+const PATH_TENANT_ROW_LIMIT = 15000;
+
+function reflineTenantId(url, host) {
+  return host === PATH_TENANT_ARCHIVE.host && !url.port
+    ? url.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
+}
+
 function careerObservation(raw, platforms) {
   const website = parseDiscoveryWebsite(raw);
   if (!website) return null;
@@ -64,8 +77,7 @@ function careerObservation(raw, platforms) {
   const pathname = safeDecodePath(url);
   if (!CAREER_PATH_RX.test(pathname)) return undefined;
   const platform = platforms?.[domain];
-  const reflineId = host === 'apply.refline.ch' && !url.port
-    ? url.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1] : null;
+  const reflineId = reflineTenantId(url, host);
   const provenSubdomain = !url.port && host !== domain
     && (platform?.tenantShape === 'subdomain' || (platform?.tenantShape === 'mixed'
       && Array.isArray(platform.hostEmployers?.[host]) && platform.hostEmployers[host].length === 1));
@@ -177,6 +189,47 @@ export async function careerPagesOnIndexPage(collection, page, options = {}) {
     employers: [...byHost.values()],
     outcome: malformedRows ? (byHost.size ? 'partial' : 'malformed') : 'complete',
     errorCode: malformedRows ? 'malformed_rows' : null,
+  };
+}
+
+/**
+ * Every tenant of the shared-host vendor in one collection, from a single query.
+ * An archived tenant is a lead: TRACE still has to read its live listing.
+ *
+ * @param {string} collection
+ * @returns {Promise<{ employers: { host: string, tenantHost: string, url: string }[], outcome: 'complete'|'partial'|'unavailable'|'malformed', errorCode: string|null }>}
+ */
+export async function pathTenantsInIndex(collection, options = {}) {
+  const { domain, host } = PATH_TENANT_ARCHIVE;
+  let res;
+  try {
+    res = await politeFetch(
+      `${INDEX_HOST}/${collection}-index?url=${host}/*&output=json&fl=url&filter=${encodeURIComponent('=status:200')}&limit=${PATH_TENANT_ROW_LIMIT}`,
+      {
+        accept: 'application/json', ignoreRobots: true, timeoutMs: 240000, retries: 3,
+        fetchImpl: options.fetchImpl, sleepImpl: options.sleepImpl, lookupImpl: options.lookupImpl,
+      },
+    );
+  } catch {
+    return { employers: [], outcome: 'unavailable', errorCode: 'network_error' };
+  }
+  if (!res.ok) return { employers: [], outcome: 'unavailable', errorCode: `http_${res.status}` };
+  const rows = String(res.body || '').split('\n').filter((line) => line.trim());
+  if (!rows.length) return { employers: [], outcome: 'malformed', errorCode: 'empty_index_page' };
+  const tenants = new Set();
+  let malformedRows = 0;
+  for (const row of rows) {
+    try {
+      const url = new URL(JSON.parse(row).url);
+      const id = reflineTenantId(url, url.hostname.toLowerCase());
+      if (id) tenants.add(`${host}/${id}`);
+    } catch { malformedRows++; }
+  }
+  const errorCode = malformedRows ? 'malformed_rows' : rows.length >= PATH_TENANT_ROW_LIMIT ? 'result_limit_reached' : null;
+  return {
+    employers: [...tenants].map((tenantHost) => ({ host: domain, tenantHost, url: `https://${tenantHost}/` })),
+    outcome: !errorCode ? 'complete' : tenants.size ? 'partial' : 'malformed',
+    errorCode,
   };
 }
 
@@ -369,8 +422,12 @@ export function planCommonCrawlPages(cursor, totalPages, wanted, requestedStride
 /**
  * Sweep part of the `.ch` range, resuming where the last run stopped.
  *
- * @param {{ pages?: number, collection?: string, stride?: number, persist?: boolean, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any, cursorFile?: string, healthFile?: string }} [opts]
- * @returns {Promise<{ employers: { host: string, url: string }[], pagesRead: number[], failedPages: Array<{page:number,outcome:string,errorCode:string|null}>, totalPages: number, collection: string|null, outcome: string, errorCode: string|null, coverageRate: number }>}
+ * `pages` is the whole request budget: once per collection, one of them reads
+ * the tenants of the shared-host vendor instead of a slab of the alphabet. It
+ * goes first because the index starts refusing connections as the run proceeds.
+ *
+ * @param {{ pages?: number, platforms?: Record<string, any>, collection?: string, stride?: number, persist?: boolean, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any, cursorFile?: string, healthFile?: string }} [opts]
+ * @returns {Promise<{ employers: { host: string, url: string }[], pagesRead: number[], failedPages: Array<{page:number,outcome:string,errorCode:string|null}>, totalPages: number, collection: string|null, outcome: string, errorCode: string|null, coverageRate: number, tenantArchive?: { outcome: string, errorCode: string|null, tenants: number }|null }>}
  */
 export async function sweepSwissCareerPages(opts = {}) {
   const wanted = opts.pages ?? 40;
@@ -462,14 +519,20 @@ export async function sweepSwissCareerPages(opts = {}) {
   const degradedMetadata = canUseCachedPageCount || usedCachedCollection;
   const seen = new Set((Array.isArray(cursor.sweptPages) ? cursor.sweptPages : [])
     .filter((page) => Number.isSafeInteger(page) && page >= 0 && page < totalPages));
-  const requestedStride = opts.stride ?? (degradedMetadata ? cursor.stride : undefined);
-  const plan = planCommonCrawlPages(cursor, totalPages, wanted, requestedStride);
+  const archiveDue = wanted > 1 && cursor.tenantArchive !== collection
+    && opts.platforms?.[PATH_TENANT_ARCHIVE.domain]?.status === 'confirmed';
+  // The step stays the one of a full batch, or a one-page difference would
+  // restart the permutation.
+  const requestedStride = opts.stride ?? (degradedMetadata ? cursor.stride : commonCrawlStride(totalPages, wanted));
+  const plan = planCommonCrawlPages(cursor, totalPages, archiveDue ? wanted - 1 : wanted, requestedStride);
   const pages = plan.pages;
   const pendingPages = new Set(plan.pendingPages);
 
   const employers = new Map();
   const pagesRead = [];
   const failedPages = [];
+  const archive = archiveDue ? await pathTenantsInIndex(collection, opts) : null;
+  for (const tenant of archive?.employers || []) collectCareerObservation(employers, tenant);
   for (const p of pages) {
     const result = await careerPagesOnIndexPage(collection, p, opts);
     for (const f of result.employers) collectCareerObservation(employers, f);
@@ -482,16 +545,26 @@ export async function sweepSwissCareerPages(opts = {}) {
     }
   }
 
+  const archiveFailed = Boolean(archive) && archive.outcome !== 'complete';
+  // The same query would be cut at the same row on every run, so a truncated
+  // list is final for its collection. Any other failure is worth another try.
+  const archiveTruncated = archive?.errorCode === 'result_limit_reached';
+  const archiveRead = archive?.outcome === 'complete' || archiveTruncated;
+  if (archiveFailed) {
+    console.error(`::warning::Tenant di ${PATH_TENANT_ARCHIVE.host} in ${collection}: ${archiveTruncated
+      ? `elenco troncato a ${PATH_TENANT_ROW_LIMIT} righe, ${archive.employers.length} tenant letti; gli altri mancano e la raccolta non verrà riletta`
+      : `${archive.outcome} (${archive.errorCode}), ${archive.employers.length} tenant letti; nuovo tentativo al prossimo giro`}.`);
+  }
   const sweepOutcome = failedPages.length === 0
-    ? 'complete'
-    : pagesRead.length > 0 || failedPages.some((failure) => failure.outcome === 'partial')
+    ? (archiveFailed ? 'partial' : 'complete')
+    : pagesRead.length > 0 || archive?.outcome === 'complete' || failedPages.some((failure) => failure.outcome === 'partial')
       ? 'partial'
       : failedPages.every((failure) => failure.outcome === 'malformed') ? 'malformed' : 'unavailable';
   const outcome = degradedMetadata ? 'partial' : sweepOutcome;
   const errorCode = (usedCachedCollection && collectionResult.errorCode)
     || (canUseCachedPageCount && pageCount.errorCode)
     || failedPages[0]?.errorCode
-    || null;
+    || (archiveFailed ? `tenant_archive_${archive.errorCode}` : null);
   const coverageRate = seen.size / totalPages;
 
   if (opts.persist !== false) {
@@ -502,6 +575,7 @@ export async function sweepSwissCareerPages(opts = {}) {
     // tail, so a persistently malformed page cannot pin the front of the queue.
     cursor.pendingPages = [...pendingPages];
     cursor.nextPage = plan.nextPage;
+    if (archiveRead) cursor.tenantArchive = collection;
     try { saveCursor(cursor, cursorFile); } catch {
       console.error('::warning::Common Crawl cursor non aggiornato; le pagine lette verranno ripetute al prossimo run.');
     }
@@ -515,5 +589,7 @@ export async function sweepSwissCareerPages(opts = {}) {
     outcome,
     errorCode,
     coverageRate,
+    tenantArchive: archive
+      ? { outcome: archive.outcome, errorCode: archive.errorCode, tenants: archive.employers.length } : null,
   });
 }

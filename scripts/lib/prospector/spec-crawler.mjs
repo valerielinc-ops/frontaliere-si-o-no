@@ -56,7 +56,7 @@ import {
 import { extractRuntimeDetailFields, listingEvidenceFields, runtimeDetailFallbackUrl } from './detail-extract.mjs';
 import { markAuthoritativeEmptySnapshot } from '../authoritative-empty-snapshot.mjs';
 import { extractYoustyOpenApprenticeships } from '../yousty-job-parser.mjs';
-import { platformListingExtractorFor } from './platform-extractors.mjs';
+import { specListingExtractorFor } from './platform-extractors.mjs';
 import {
   rawDetailTitleEvidence,
   selectPublishableTitle,
@@ -1351,7 +1351,7 @@ async function extractListingCandidates(html, effectiveUrl, templateRx, spec, ru
   const runtimeListingExtractor = typeof runtime.listingExtractor === 'function'
     ? runtime.listingExtractor
     : null;
-  const familyListingExtractor = platformListingExtractorFor(spec?.platform);
+  const familyListingExtractor = specListingExtractorFor(spec);
   const isConfiguredFamilyExtractor = runtimeListingExtractor
     && runtimeListingExtractor === familyListingExtractor;
   const familyExtractorActive = Boolean(familyListingExtractor
