@@ -252,7 +252,8 @@ import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt }
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
 import type { BlogArticleId } from '@/services/router';
-import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { AGGREGATE_KEY, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
+import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { isKnownCityHub } from '@/build-plugins/cityJobsHub';
 import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { firstPageIndexFileName } from '@/build-plugins/shared/slimJobIndex';
@@ -2359,9 +2360,10 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
 }
 
 /**
- * "Similar jobs" cluster for one ad: same trade first, then place, then
- * employer. A job sharing none of the three, or already past its
- * `validThrough`, is left out: a shorter list beats an arbitrary one.
+ * "Similar jobs" cluster for one ad: the ad's own canton before any other;
+ * inside it same trade first, then place, then employer. A job sharing none of
+ * the three, or already past its `validThrough`, is left out: a shorter list
+ * beats an arbitrary one. An unknown canton is no shared canton.
  *
  * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
  * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
@@ -2372,15 +2374,18 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
  */
 export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
  const sourceKey = buildListingDedupKey(source);
+ const sourceCanton = resolveJobLinkCanton(source);
  const now = Date.now();
  const withScore = pool
  .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
   && !(Date.parse(j.validThrough || '') < now))
  .map((j) => {
- // Weights keep the order lexicographic: trade > place > employer.
- const score = similarTradeRank(source, j) * 4
+ // Weights keep the order lexicographic: canton > trade > place > employer.
+ const match = similarTradeRank(source, j) * 4
   + (isSamePlace(source, j) ? 2 : 0)
   + (isSameEmployer(source, j) ? 1 : 0);
+ const sameCanton = match > 0 && sourceCanton !== AGGREGATE_KEY && resolveJobLinkCanton(j) === sourceCanton;
+ const score = sameCanton ? match + 16 : match;
  const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
  return { job: j, score, freshness };
  })

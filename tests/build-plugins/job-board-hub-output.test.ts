@@ -105,13 +105,15 @@ beforeAll(async () => {
   // visible inventory and the smaller sitemap-eligible subset.
   const listingOnly = Array.from({ length: 120 }, (_, i) => ({ id: `listing-only-${i}`, slug: `listing-only-${i}`, title: `Posizione ${i}`, company: 'Audit Example SA', canton: 'ZH', location: 'Zürich', crawledAt: listingObservedAt }));
   const sgJobs = Array.from({ length: 6 }, (_, i) => ({ ...jobs[0], id: `sg-position-${i}`, slug: `sg-position-${i}`, canton: 'SG', location: 'St. Gallen' }));
+  // The canton only in words, as some crawlers write it: no two-letter code.
+  const jobStatedInWords = { ...jobs[0], id: 'stated-in-words', slug: 'stated-in-words', canton: 'Jura', location: 'Canton Jura', addressLocality: '', postalCode: '', streetAddress: undefined, previousSlugs: [], tags: ['infermiere'] };
   const invalidListings = [
     { ...jobs[0], id: 'missing-company', slug: 'missing-company', company: undefined },
     { ...jobs[0], id: 'blank-company', slug: 'blank-company', company: '  ' },
     { ...jobs[0], id: 'missing-title', slug: 'missing-title', title: '' },
     { ...jobs[0], id: 'foreign-location', slug: 'foreign-location', location: 'London', addressLocality: 'London' },
   ];
-  fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...jobs, { ...jobs[0], id: 'active-unverified', slug: 'active-unverified', postingDateSource: 'unknown', tags: ['infermiere'] }, { ...jobs[0], id: 'active-first-seen', slug: 'active-first-seen', postingDateSource: 'unknown', datePosted: '', postedDate: '', firstSeenAt: activeFirstSeenAt }, ...listingOnly, ...sgJobs, ...invalidListings, { title: 'Developer (m/f/d) #1?', company: 'Acme', canton: 'TI', description, crawledAt: listingObservedAt }, { title: 'Cuoco', company: 'Acme', canton: 'TI', titleByLocale: { it: 'Cuoco', en: 'Cook', de: 'Koch', fr: 'Cuisinier' }, crawledAt: listingObservedAt }, jobs[0], { ...jobs[1], id: 'short-translation', slug: 'short-translation', descriptionByLocale: { it: 'Testo breve' } }]));
+  fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...jobs, { ...jobs[0], id: 'active-unverified', slug: 'active-unverified', postingDateSource: 'unknown', tags: ['infermiere'] }, { ...jobs[0], id: 'active-first-seen', slug: 'active-first-seen', postingDateSource: 'unknown', datePosted: '', postedDate: '', firstSeenAt: activeFirstSeenAt }, ...listingOnly, ...sgJobs, jobStatedInWords, ...invalidListings, { title: 'Developer (m/f/d) #1?', company: 'Acme', canton: 'TI', description, crawledAt: listingObservedAt }, { title: 'Cuoco', company: 'Acme', canton: 'TI', titleByLocale: { it: 'Cuoco', en: 'Cook', de: 'Koch', fr: 'Cuisinier' }, crawledAt: listingObservedAt }, jobs[0], { ...jobs[1], id: 'short-translation', slug: 'short-translation', descriptionByLocale: { it: 'Testo breve' } }]));
   // The archive emitter consumes its historical snapshot, independently of
   // current listing counts: ZH has one archive page and SG has two.
   fs.mkdirSync(path.join(root, 'data/jobs-snapshots-history'));
@@ -419,6 +421,14 @@ describe('job-board emitted output', () => {
       expect(structured(document).some((entry) => entry['@type'] === 'FAQPage')).toBe(true);
       expect(document.querySelector('a.mab-cta')?.getAttribute('href')).toMatch(/^https?:\/\//);
       expect(document.querySelector('#job-auth-gate')).toBeNull();
+    }
+  });
+
+  it('lists a job on the sector page of the canton its record names only in words', () => {
+    for (const locale of locales) {
+      const sectorPage = `${hubPath(locale, 'JU')}${SECTOR_HUB_SLUG[locale].infermieri}/`;
+      const listed = [...htmlDoc(sectorPage).querySelectorAll('a')].filter((a) => a.getAttribute('href')?.endsWith('/stated-in-words/'));
+      expect(listed.length, sectorPage).toBeGreaterThan(0);
     }
   });
 

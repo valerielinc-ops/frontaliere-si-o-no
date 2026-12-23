@@ -290,13 +290,15 @@ export { writeExpiredCrossLocaleBridgeHtml };
 // primitives (AGENTS.md §6); see build-plugins/shared/jobEventsCrosslink.ts.
 import { nearbyEventsBlockForJobPage } from './shared/jobEventsCrosslink';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
+import { renderJobExploreLinks } from './shared/jobExploreLinks';
+import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
 import { buildFlatBridgeFromSibling } from './flatHtmlRedirectPlugin';
 import { buildTitleWithBrand, composeSerpJobTitle, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, truncateHeadline, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
 import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKeys, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
 import { stripLeadingSectionLabel } from './shared/jobDescription/parser';
-import { resolveCompanyLogoUrlForRenderedOutput } from '../services/jobDataNormalization';
+import { normalizeJobCategory, resolveCompanyLogoUrlForRenderedOutput } from '../services/jobDataNormalization';
 import { companyLogoKeyForJob } from '../scripts/lib/company-logo-key.mjs';
 import {
  renderJobCardHtml,
@@ -2462,13 +2464,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * Regional guidance replaces that section for GR/GE/VD/NE. */
  const REAL_DATA_ENRICHED_CANTONS = ALL_CANTON_CODES;
 
- /** Cantons shown as "stessa professione in altri cantoni" cross-links on TI
-  * job detail pages (Issue #4303 item 2). Kept as its own small, curated list
-  * — decoupled from REAL_DATA_ENRICHED_CANTONS — so widening real-data
-  * coverage to all cantons doesn't balloon this pill-link row from 3 to 23
-  * entries. */
- const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
-
  /**
   * Member BFS code → URL group key (e.g. 'AI' → 'APPENZELLO'). Built once
   * from cantonSlugFile.cantonGroups so the URL/shard emission boundary can
@@ -2665,7 +2660,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   orphanGscData?: ReadonlyMap<unknown, unknown>;
   relatedJobsByCategory?: ReadonlyMap<unknown, unknown>;
   relatedJobsByLocation?: ReadonlyMap<unknown, unknown>;
-  relatedJobSelector?: { readonly cacheSize: number };
   titleCollisionByLocale?: JobsSeoLocaleSized;
   noCityTitleCollisionByLocale?: JobsSeoLocaleSized;
   claimedTitlesByLocale?: JobsSeoLocaleSized;
@@ -2738,7 +2732,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    orphanGscData: jobsSeoMemContext.orphanGscData?.size ?? 0,
    relatedJobsByCategory: jobsSeoMemContext.relatedJobsByCategory?.size ?? 0,
    relatedJobsByLocation: jobsSeoMemContext.relatedJobsByLocation?.size ?? 0,
-   relatedSelectionEntries: jobsSeoMemContext.relatedJobSelector?.cacheSize ?? 0,
    titleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.titleCollisionByLocale),
    noCityTitleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.noCityTitleCollisionByLocale),
    claimedTitleEntries: sumLocaleSizes(jobsSeoMemContext.claimedTitlesByLocale),
@@ -4015,21 +4008,23 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  jobsSeoMemContext.jobHtmlCache = jobHtmlCache;
  const activeHtmlPaths = new Map<string, string>();
 
- const PROFILE_RELATED_COMPARE = process.env.JOBS_SEO_PROFILE_COMPARE_RELATED === '1';
- let relatedCompareMismatches = 0;
-
- // Pre-index related-job candidates once. The active detail renderer uses
- // related jobs from the same category OR location; doing that with a full
- // validJobs.filter(...) inside every job × locale page made this block scale
- // with O(jobs² × locales). Candidate pools are transient: only the six jobs
- // rendered on each page are retained in the stable-ID/seed cache.
+ // Pre-index related-job candidates once: a full validJobs.filter(...) inside
+ // every job page would scale with O(jobs²). The sector is the hub the page
+ // itself links (first match, Italian signals: the pick must not change from one
+ // locale shard to another), then the board's own category.
  const __tRelatedIndexBuild = startTimer();
- const relatedJobSelector = createRelatedJobSelector(validJobs);
+ const relatedJobSelector = createRelatedJobSelector(validJobs, (job: any) => {
+  const category = normalizeJobCategory(job.category, String(job.title || ''));
+  return {
+   canton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
+   sector: SECTOR_HUB_KEYS.find((sector) => jobMatchesSector(job as never, sector, 'it' as never))
+    ?? (category === 'other' ? null : `category:${category}`),
+  };
+ });
  const relatedJobsByCategory = relatedJobSelector.byCategory;
  const relatedJobsByLocation = relatedJobSelector.byLocation;
  jobsSeoMemContext.relatedJobsByCategory = relatedJobsByCategory;
  jobsSeoMemContext.relatedJobsByLocation = relatedJobsByLocation;
- jobsSeoMemContext.relatedJobSelector = relatedJobSelector;
  recordEmit('active-related-index-build', __tRelatedIndexBuild);
 
  // `companyRoutePrefix` / `isCompanyHubNamespaceSlug` now live in
@@ -4788,26 +4783,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  return h;
  })();
  const __tRelatedIndexed = startTimer();
- const perJob_relatedPool = PROFILE_RELATED_COMPARE
-  ? relatedJobSelector.candidatePoolFor(job)
-  : undefined;
- const perJob_related = relatedJobSelector.select(job, perJob_relatedSeed, perJob_relatedPool);
+ const perJob_related = relatedJobSelector.select(job, perJob_relatedSeed);
  recordEmit('active-related-pool-indexed', __tRelatedIndexed);
- if (PROFILE_RELATED_COMPARE) {
-  const __tRelatedLegacy = startTimer();
-  const legacyPool = validJobs
-   .filter((r: any) => r.slug !== job.slug && (r.category === job.category || r.location === job.location));
-  recordEmit('active-related-pool-legacy', __tRelatedLegacy);
-  if (
-   legacyPool.length !== perJob_relatedPool!.length
-   || legacyPool.some((legacyJob: any, idx: number) => legacyJob.slug !== perJob_relatedPool![idx]?.slug)
-  ) {
-   relatedCompareMismatches++;
-   if (relatedCompareMismatches <= 3) {
-    console.warn(`\x1b[33m[jobs-seo-pages]\x1b[0m Related pool mismatch for ${job.slug}`);
-   }
-  }
- }
  const perJob_salaryMin = Number.isFinite(Number(job.salaryMin))
  ? Number(job.salaryMin)
  : Number(job?.baseSalary?.value?.minValue);
@@ -5124,8 +5101,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let html: string;
  // Related jobs cross-link block — densifies BFS reachability so the
  // ~2400 job-detail pages are reachable from the city/sector hubs even
- // when those hubs only embed top-30 cards. Selection: same category
- // OR same location, sorted with a deterministic salt of the slug to
+ // when those hubs only embed top-30 cards. Selection: same canton and
+ // sector first, then same canton (createRelatedJobSelector), picked with
+ // a deterministic salt of the slug to
  // distribute outbound links across the whole job graph rather than
  // always picking the same freshest jobs (which would leave deeper
  // listings orphaned). Cap held at 6 (1.5× the original 4) — high
@@ -5847,51 +5825,12 @@ ${staticAnalyticsHtml}
  const faqSectionHtml = `<section class="section"><h4>${esc(faqHeading[locale] || faqHeading.it)}</h4><dl><dt><strong>${q1}</strong></dt><dd>${a1}</dd><dt><strong>${q2}</strong></dt><dd>${a2}</dd></dl></section>`;
  const frontalierInfo: Record<string, string> = { it: frontalierInfoHtml, en: frontalierInfoHtml, de: frontalierInfoHtml, fr: frontalierInfoHtml };
  const faqSection: Record<string, string> = { it: faqSectionHtml, en: faqSectionHtml, de: faqSectionHtml, fr: faqSectionHtml };
- const hubLinks = (() => {
- const matchedCity = perJob_matchedCity;
- const matchedSector = SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never));
- if (!matchedCity && !matchedSector) return '';
- const heading: Record<string, string> = { it: 'Esplora annunci simili', en: 'Explore similar jobs', de: 'Ähnliche Stellen entdecken', fr: 'Explorer des offres similaires' };
- const cityCopy: Record<string, string> = { it: 'Tutti i lavori a', en: 'All jobs in', de: 'Alle Jobs in', fr: 'Tous les emplois à' };
- const sectorCopy: Record<string, string> = { it: 'Tutti gli annunci', en: 'All jobs in', de: 'Alle Jobs in', fr: 'Toutes les offres' };
- const links: string[] = [];
- // Relative hrefs — internal navigation resolves against canonical (absolute).
- if (matchedCity) {
- const href = buildCityHubPath(locale as never, matchedCity);
- links.push(`<a href="${href}" class="pill pill-a">${esc(cityCopy[locale] || cityCopy.it)} ${esc(CITY_HUB_DISPLAY_NAME[matchedCity])} &rarr;</a>`);
- }
- if (matchedSector) {
- const href = buildSectorHubPath(locale as never, matchedSector);
- const label = SECTOR_HUB_DISPLAY[locale as never]?.[matchedSector] || matchedSector;
- const prefix = locale === 'it' || locale === 'fr' ? `${sectorCopy[locale]} ${label}` : `${sectorCopy[locale]} ${label}`;
- links.push(`<a href="${href}" class="pill pill-w">${esc(prefix)} &rarr;</a>`);
- }
- // Issue #4303 item 2: from a Ticino job detail, link the same profession's
- // combo page in a curated set of cantons (CROSS_CANTON_PROMO_CANTONS —
- // deliberately smaller than REAL_DATA_ENRICHED_CANTONS/item 1, else this
- // pill row balloons from 3 to 23 entries). Every non-TI-canton ×
- // SECTOR_HUB_KEYS combo page is emitted unconditionally (no floor, PR
- // #4254) later in this same closeBundle run (~line 7400), so the target
- // always exists by build end even though the cantonSectorPageRegistry
- // isn't populated yet at this earlier point in execution — checking the
- // registry here would be a false negative, not a real "does it exist"
- // answer.
- if (matchedSector && jobCanton === 'TI') {
- const crossCantonCopy: Record<string, string> = { it: 'stessa professione a', en: 'same role in', de: 'gleiche Stelle in', fr: 'même métier à' };
- const sectorLabel = SECTOR_HUB_DISPLAY[locale as never]?.[matchedSector] || matchedSector;
- const sectorSlug = SECTOR_HUB_SLUG[locale as never]?.[matchedSector];
- if (sectorSlug) {
- for (const otherCanton of CROSS_CANTON_PROMO_CANTONS) {
- const section = sharedResolveCantonSection(locale as never, otherCanton);
- if (!section) continue;
- const href = withSlash(`${localePrefix[locale]}/${section}/${sectorSlug}`.replace(/\/+/g, '/'));
- const cantonLabel = getCantonDisplayLabel(otherCanton, locale as never);
- links.push(`<a href="${href}" class="pill pill-a">${esc(sectorLabel)} — ${esc(crossCantonCopy[locale] || crossCantonCopy.it)} ${esc(cantonLabel)} &rarr;</a>`);
- }
- }
- }
- return `<section class="section"><h4>${esc(heading[locale] || heading.it)}</h4><div class="pillrow">${links.join('')}</div></section>`;
- })();
+ const hubLinks = renderJobExploreLinks({
+  locale,
+  linkCanton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
+  city: perJob_matchedCity,
+  sector: SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never)),
+ });
  // STRIP_ACTIVE_JOB_PROSE: when on, drop the two prose sections and emit the
  // audit-skip marker so text-html-ratio (and other content gates) ignore the
  // page. hubLinks (internal-linking chips) stays — it's UI, not filler prose.
@@ -6207,7 +6146,6 @@ ${staticAnalyticsHtml}
  // Keeping their per-job arrays alive through company/editorial emission
  // retains another copy of the corpus graph after the active pages are done.
  // Release them at their last reader, before the next SSG family starts.
- const releasedRelatedSelectionEntries = relatedJobSelector.cacheSize;
  const releasedRelatedCategoryBuckets = relatedJobsByCategory.size;
  const releasedRelatedLocationBuckets = relatedJobsByLocation.size;
  relatedJobSelector.clear();
@@ -6234,7 +6172,6 @@ ${staticAnalyticsHtml}
   activeHtmlFallbackEntries: jobHtmlCache.size,
   activeHtmlCachePeakEntries,
   activeHtmlCacheChunks,
-  releasedRelatedSelectionEntries,
   releasedRelatedCategoryBuckets,
   releasedRelatedLocationBuckets,
   releasedCanonicalCacheEntries,
@@ -10178,8 +10115,10 @@ ${staticAnalyticsHtml}
  const knownCantonJobs = new Map<string, typeof validJobs>();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
- const c = sharedResolveJobCanton(job as { canton?: string; location?: string });
- const knownCanton = resolveKnownJobCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ // Same resolver as the job page's sector link: the page it links to lists the job.
+ const linkCanton = resolveJobLinkCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ const knownCanton = linkCanton === AGGREGATE_KEY ? null : linkCanton;
+ const c = knownCanton ?? sharedResolveJobCanton(job as { canton?: string; location?: string });
  if (knownCanton) {
    if (!knownCantonJobs.has(knownCanton)) knownCantonJobs.set(knownCanton, []);
    knownCantonJobs.get(knownCanton)!.push(job);
@@ -19140,12 +19079,6 @@ ${staticAnalyticsHtml}
  console.log(
  `[jobs-seo-profile] canonical-cleaned-cache    hits=${_canonicalCleanedHits} misses=${_canonicalCleanedMisses} hit_rate=${hitPct}% size=${_canonicalCleanedCacheSizeAtEnd} evictions=${_canonicalCleanedEvictions}`,
  );
- }
- if (PROFILE_RELATED_COMPARE) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Related pool compare mismatches: ${relatedCompareMismatches}`);
- if (relatedCompareMismatches > 0) {
- throw new Error(`Related pool preindex mismatch count: ${relatedCompareMismatches}`);
- }
  }
 
  // ── Patch sitemap.xml index lastmods ───────────────────────────────

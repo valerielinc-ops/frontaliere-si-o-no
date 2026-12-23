@@ -247,7 +247,7 @@ import { buildHubPath as buildJobMarketHubPath } from '@/build-plugins/jobMarket
 import { buildHealthPremiumsCantonPath } from '@/build-plugins/shared/healthPremiumsPaths';
 import { HUB_SLUGS as SEO_HUB_SLUGS, FOOTER_TOP_SECTORS as SEO_FOOTER_TOP_SECTORS, FOOTER_TOP_CITIES as SEO_FOOTER_TOP_CITIES, HUB_SECTORS as SEO_HUB_SECTORS, hubSlugFor as seoHubSlugFor, svizzeraArticlesArchiveBasePaths as seoSvizzeraArticlesArchiveBasePaths, type HubLocale as SeoHubLocale } from '@/build-plugins/seoHubsData';
 import { resolveCantonSection as resolveSeoCantonSection, legacyTiSectionRoot } from '@/build-plugins/shared/cantonSection';
-import { SECTOR_HUB_KEYS, buildSectorHubPath, type SectorHubKey } from '@/build-plugins/shared/jobSectorPaths';
+import { SECTOR_HUB_KEYS, buildCantonSectorHubPath, type SectorHubKey } from '@/build-plugins/shared/jobSectorPaths';
 import { pushRoute, buildPath, getSeoSection, AppRoute, parsePath, isApplicationConciergePath, isPasteLinkApplicationPath } from '@/services/router';
 import type { ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab, GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, GlossaryTermId } from '@/services/router';
 import {
@@ -3947,7 +3947,8 @@ const App: React.FC = () => {
    // hubs and the Ticino "Tutti i lavori →" links, leaking other cantons'
    // content. Derived from the URL the same way JobBoard reads its filter
    // canton (parsePath().route.jobBoardCanton). TI / aggregator / non-job-board
-   // routes keep the legacy Ticino footer byte-for-byte unchanged.
+   // routes keep the Ticino cities and hubs; on the aggregator only the sector
+   // chips move, to the national sector pages.
    const routeCanton = (typeof window !== 'undefined' && activeTab === 'job-board')
      ? (parsePath(window.location.pathname).route.jobBoardCanton ?? null)
      : null;
@@ -3978,20 +3979,15 @@ const App: React.FC = () => {
              const sector = sectorMap[sk];
              if (!sector) return null;
              const label = sector[hubLoc] || sector.it;
-             // Prefer the canonical static sector hub (`/cerca-lavoro-ticino/infermieri/`)
-             // when one exists for this key. Otherwise route to the section's
-             // `settori` hub (hubs.sectorsAll) — a crawlable, indexed page that
-             // itself deep-links the per-canton sector landings. NEVER a `?q=`
-             // keyword search: robots.txt disallows `/*?q=*`, so an internal
-             // `?q=` link is a "disallowed outlink" (SearchAtlas/GSC) and
+             // The sector page of the canton in view: every (canton, sector)
+             // pair has its own indexable landing (`/cerca-lavoro-zurigo/infermieri/`),
+             // and so has the national section (`/cerca-lavoro-svizzera/infermieri/`).
+             // A key without a landing falls back to the section's `settori`
+             // hub, never to a `?q=` search: robots.txt disallows `/*?q=*` and
              // `rel="nofollow"` is banned on internal links
-             // (tests/no-internal-nofollow.test.tsx). buildSectorHubPath only
-             // emits Ticino sector hubs, so on a non-TI canton page the chip
-             // routes through that canton's `settori` hub instead of leaking to
-             // a TI hub URL.
-             const hasHub = !isCantonScoped && (SECTOR_HUB_KEYS as readonly string[]).includes(sk);
-             const href = hasHub
-               ? buildSectorHubPath(hubLoc, sk as SectorHubKey)
+             // (tests/no-internal-nofollow.test.tsx).
+             const href = (SECTOR_HUB_KEYS as readonly string[]).includes(sk)
+               ? buildCantonSectorHubPath(hubLoc, routeCanton ?? 'TI', sk as SectorHubKey)
                : hubs.sectorsAll;
              return (
                <li key={sk}>
