@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ehc-vd",
-  "assembledAt": "2026-12-22T21:18:24.963Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T09:17:50.647Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "ehc-vd-442b64f7073a",
@@ -35,7 +35,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-centre-medicauxpermanences-3128",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.717Z",
+      "crawledAt": "2026-12-23T09:15:55.336Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.717Z",
+      "validThrough": "2027-01-22T09:15:55.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +144,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-bloc-operatoire-anesthesieambulances-3126",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.716Z",
+      "crawledAt": "2026-12-23T09:15:55.334Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -215,7 +215,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.716Z",
+      "validThrough": "2027-01-22T09:15:55.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -250,7 +250,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-soins-hospitaliers-3125",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.715Z",
+      "crawledAt": "2026-12-23T09:15:55.332Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -319,7 +319,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.715Z",
+      "validThrough": "2027-01-22T09:15:55.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -354,7 +354,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-techniqueinfrastructureachat-et-approit-3123",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.713Z",
+      "crawledAt": "2026-12-23T09:15:55.329Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -433,7 +433,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.713Z",
+      "validThrough": "2027-01-22T09:15:55.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +468,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-intendancehotellerie-3121",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.712Z",
+      "crawledAt": "2026-12-23T09:15:55.327Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -537,7 +537,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.712Z",
+      "validThrough": "2027-01-22T09:15:55.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +572,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-physiotherapieergotherapie-3120",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.711Z",
+      "crawledAt": "2026-12-23T09:15:55.324Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -648,7 +648,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.711Z",
+      "validThrough": "2027-01-22T09:15:55.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -683,7 +683,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-medecinmedecin-en-formation-3119",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.709Z",
+      "crawledAt": "2026-12-23T09:15:55.322Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -735,7 +735,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.709Z",
+      "validThrough": "2027-01-22T09:15:55.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -769,7 +769,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-pharmacie-3118",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.708Z",
+      "crawledAt": "2026-12-23T09:15:55.320Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -821,7 +821,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.708Z",
+      "validThrough": "2027-01-22T09:15:55.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -856,7 +856,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-soins-et-hebergement-ems-catanimation-3117",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.706Z",
+      "crawledAt": "2026-12-23T09:15:55.317Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -908,7 +908,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.706Z",
+      "validThrough": "2027-01-22T09:15:55.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -943,7 +943,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/offre-spontanee-administrationsecretariat-medical-3116",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.705Z",
+      "crawledAt": "2026-12-23T09:15:55.315Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -995,7 +995,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.705Z",
+      "validThrough": "2027-01-22T09:15:55.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1029,7 +1029,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/pedopsychiatre-3473",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.702Z",
+      "crawledAt": "2026-12-23T09:15:55.312Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1104,7 +1104,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.702Z",
+      "validThrough": "2027-01-22T09:15:55.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1138,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-assistant-medecine-interne-fh-mai-2028-3603",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.701Z",
+      "crawledAt": "2026-12-23T09:15:55.311Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1187,7 +1187,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.701Z",
+      "validThrough": "2027-01-22T09:15:55.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1221,7 +1221,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/atsso-assistant-technique-specialise-en-salle-doperation-fh-3643",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.698Z",
+      "crawledAt": "2026-12-23T09:15:55.308Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1270,7 +1270,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.698Z",
+      "validThrough": "2027-01-22T09:15:55.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1305,7 +1305,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-obesite-3646",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.696Z",
+      "crawledAt": "2026-12-23T09:15:55.305Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1375,7 +1375,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.696Z",
+      "validThrough": "2027-01-22T09:15:55.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1409,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-de-premier-recours-3647",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.695Z",
+      "crawledAt": "2026-12-23T09:15:55.303Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1479,7 +1479,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.695Z",
+      "validThrough": "2027-01-22T09:15:55.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1514,7 +1514,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-generaliste-3663",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.694Z",
+      "crawledAt": "2026-12-23T09:15:55.301Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1591,7 +1591,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.694Z",
+      "validThrough": "2027-01-22T09:15:55.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1626,7 +1626,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-chef-de-clinique-adjoint-en-medecine-interne-fh-3679",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.693Z",
+      "crawledAt": "2026-12-23T09:15:55.300Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1694,7 +1694,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.693Z",
+      "validThrough": "2027-01-22T09:15:55.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1729,7 +1729,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/stagiaire-mpc-fh-3784",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.690Z",
+      "crawledAt": "2026-12-23T09:15:55.297Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1784,7 +1784,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.690Z",
+      "validThrough": "2027-01-22T09:15:55.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,9 +1808,9 @@
       },
       "description": "L’Ensemble Hospitalier de la Côte — EHC est un réseau de santé à votre service depuis plus de 20 ans. Il réunit des établissements aux missions complémentaires de soins aigus, de réadaptation, d’hébergement en EMS et de médecine de premier recours. Nous délivrons plus de 40 disciplines médicales dans le but de prendre soin de chaque patient et résident, grâce à nos 2'050 professionnel·le·s œuvrant, au quotidien, pour leur offrir des soins de qualité.\n\nNous recherchons pour l'Hôpital et l’EMS d'Aubonne un(e) :\n\nApprenti cuisinier AFP ou CFC (F/H)\n\nDès le 1 er août 2027.\n\nNOUS T'OFFRONS\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patients et résidents.\n\n• L'opportunité de bénéficier d'un suivi de proximité durant ton apprentissage, par des formateurs impliqués et expérimentés, qui t'accompagneront vers la réussite de ton CFC ou AFP.\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patient-e-s et résident-e-s.\n\n• 6 semaines de vacances annuelles, ainsi que 10 jours fériés offerts.\n\n• Un plan mobilité comprenant une participation à ton trajet à vélo, en basket ou en transports publics.\n\n• Des cours de pilates gratuits, une participation financière à des événements sportifs tels que les 20km de Lausanne ou Bike to Work, un catalogue d’avantages proposant des rabais dans les domaines du sport, du bien-être, des loisirs, de la mobilité, des assurances et des finances.\n\n• Les boissons chaudes offertes le matin et des repas à CHF 8.50 dans nos cafétérias.\n\n• Une buvette d'entreprise « Pâquis Plage » pour partager des moments de convivialité lors des beaux jours.\n\n• La possibilité de bénéficier d'un temps défini sur la place de travail pour la préparation de tes examens finaux.\n\n• Des opportunités professionnelles au sein de l'institution à l'issue de ton apprentissage.\n\nTU POSSÈDES\n\n• ­Un certificat de fin de scolarité obligatoire ou tu arrives au terme de ta scolarité et te réjouis de découvrir le monde professionnel.\n\n• Un projet professionnel bien défini, grâce à un stage d'observation en cuisine, qui t'a permis de confirmer ton choix.\n\n• Une réelle motivation à entreprendre un apprentissage dans le domaine de la cuisine, en CFC ou AFP .\n\n• De nature dynamique et volontaire, tu fais preuve de maturité et d'aisance dans le travail d'équipe.\n\n• Ton sens de la créativité, de la rigueur et du goût seront des critères de réussite de ton apprentissage.\n\nTES OBJECTIFS\n\n• Participer à l'élaboration des plats et des menus en fonction des saisons, des produits, des résidents et des patients, tout en étant soucieux(se) du respect des règles d'hygiène.\n\n• Appliquer les différentes méthodes de cuisson.\n\n• Découvrir et participer à une grande diversité de prestations et de clientèles, allant des repas pour les patients et résidents aux livraisons à domicile, à la cafétéria et à la réalisation ponctuelle de banquets.\n\n• Contribuer à la passation des commandes et aux contrôles de la qualité et de la quantité des marchandises livrées.\n\nNOUS SOMMES\n\n• Une entreprise formatrice engagée dans la formation de la relève, comptant environ 80 apprentis dans 16 métiers différents, 200 stagiaires HES-ES et près de 300 médecins en formation.\n\n• Une institution comprenant des établissements de soins aigus et réadaptation, une clinique privée, des EMS, des centres médicaux et des permanences répartis dans la région de La Côte ainsi que la 1ère école d'hypnose clinique dédiée au milieu du soins en Suisse romande.\n\n• Un réseau de soins permettant de nombreuses opportunités de mutation interne selon les aspirations et projets de développement des collaborateurs.\n\n• Plus de 2000 collaborateurs prenant soin des patients et résidents de la région, en partageant des valeurs de Responsabilité, Proximité, Humanité, Compétence, dans un environnement agile favorisant la réalisation des projets.\n\nENSEMBLE CÔTE À CÔTE, DEVIENS LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nTe reconnais-tu dans cette description ?\nAlors postule directement en ligne en ajoutant les documents suivants :\nton CV, ta lettre de motivation expliquant ton intérêt pour ce métier,\nl'ensemble de tes évaluations de stages, ainsi que l’ensemble de tes bulletins scolaires et diplômes obtenus.\n Seuls les dossiers complets seront pris en compte.\nSi ta candidature est sélectionnée, l’extrait de ton casier judiciaire te sera demandé.",
       "descriptionByLocale": {
-        "it": "L'Hospitaller Ensemble de la Côte — EHC è una rete sanitaria al vostro servizio da più di 20 anni. Esso riunisce istituzioni con missioni complementari di cura acuta, riabilitazione, alloggio in SME e prima medicina resort. Forniamo più di 40 discipline mediche al fine di prendersi cura di ogni paziente e residente, grazie ai nostri 2'050 professionisti che lavorano quotidianamente per fornire loro assistenza di qualità.\n\nStiamo cercando l'Ospedale e lo SME di Aubonne uno:\n\nCucina apprendista AFP o CFC (M/F)\n\nDal 1o agosto 2027.\n\nNoi ti\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• L'opportunità di beneficiare di un follow-up ravvicinato durante il vostro apprendimento, da parte di formatori coinvolti e esperti, che vi accompagneranno verso il successo del vostro SWC o AFP.\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• 6 settimane di vacanze annuali, così come 10 vacanze offerte.\n\n• Un piano di mobilità che include la partecipazione al vostro viaggio in bicicletta, basket o trasporto pubblico.\n\n• Corsi di pilates gratuiti, partecipazione finanziaria a eventi sportivi come i 20 km di Losanna o Bike to Work, un catalogo di vantaggi che offrono sconti nei settori dello sport, del benessere, del tempo libero, della mobilità, dell'assicurazione e della finanza.\n\n• Bevande calde offerte al mattino e pasti a CHF 8.50 nelle nostre mense.\n\n• Una bevanda aziendale \"Pâquis Plage\" per condividere momenti di convivialità durante le belle giornate.\n\n• La possibilità di avere un tempo fisso al posto di lavoro per preparare gli esami finali.\n\n• Opportunità professionali all'interno dell'istituzione alla fine del vostro apprendistato.\n\nTu hai trovato\n\n• Un certificato di partenza della scuola obbligatoria o raggiungi la fine della tua scuola e non vedo l'ora di scoprire il mondo professionale.\n\n• Un progetto professionale ben definito, grazie ad un laboratorio di osservazione della cucina, che vi ha permesso di confermare la vostra scelta.\n\n• Una vera motivazione per iniziare a imparare nel campo della cucina, in CFC o AFP.\n\n• Dinamica e volontaria, sei matura e confortevole nel lavoro di squadra.\n\n• Il vostro senso di creatività, rigore e gusto saranno criteri di successo nel vostro apprendimento.\n\nLE OBIETTIVI\n\n• Partecipate allo sviluppo di piatti e menù a seconda delle stagioni, dei prodotti, dei residenti e dei pazienti, pur avendo cura del rispetto delle norme igieniche.\n\n• Applicare i diversi metodi di cottura.\n\n• Scopri e partecipa a una vasta gamma di servizi e clientela, dai pasti per pazienti e residenti alle consegne a domicilio, caffetterie e banchetti occasionali.\n\n• Contribuire all'immissione di ordini e controlli sulla qualità e la quantità di merci consegnate.\n\nSiamo\n\n• Una società di formazione impegnata in formazione di successione, con circa 80 apprendisti in 16 diversi scambi, 200 HES-ES tirocinanti e quasi 300 medici in formazione.\n\n• Un'istituzione costituita da strutture di cura e riabilitazione acuta, una clinica privata, SME, centri medici e permanenze nella regione di La Côte e la prima scuola di ipnosi clinica dedicata alla comunità di cura in Svizzera francofona.\n\n• Una rete di cura che permette molte opportunità di trasformazione interna secondo le aspirazioni e i progetti di sviluppo dei collaboratori.\n\n• Più di 2000 dipendenti che si occupano di pazienti e residenti della regione, condividono valori di Responsabilità, Proximità, Umanità, Competenza, in un ambiente agile favorevole alla realizzazione di progetti.\n\nCOSTRUZIONE DI UNA COSTA, IL prossimo TALENTO DEL NOSTRO RETE DI CARE.\n\nTi riconosci in questa descrizione?\nPoi postula direttamente online aggiungendo i seguenti documenti:\nil tuo CV, la tua lettera di copertura che spiega il tuo interesse per questo lavoro,\ntutte le vostre valutazioni di stage, così come tutti i vostri rapporti scolastici e diplomi ottenuti.\nSaranno considerati solo i file completi.\nSe la tua domanda è selezionata, ti verrà chiesto l'estratto del tuo record penale.",
+        "it": "L'Hospitaller Ensemble de la Côte — EHC è una rete sanitaria al vostro servizio da più di 20 anni. Esso riunisce istituzioni con missioni complementari di cura acuta, riabilitazione, alloggio in SME e prima medicina resort. Forniamo più di 40 discipline mediche al fine di prendersi cura di ogni paziente e residente, grazie ai nostri 2'050 professionisti che lavorano quotidianamente per fornire loro assistenza di qualità.\n\nStiamo cercando l'Ospedale e lo SME di Aubonne uno:\n\nCucina apprendista AFP o CFC (M/F)\n\nDal 1o agosto 2027.\n\nNoi ti\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• L'opportunità di beneficiare di un follow-up ravvicinato durante il vostro apprendimento, da parte di formatori coinvolti e esperti, che vi accompagneranno verso il successo del vostro SWC o AFP.\n\n• 6 settimane di vacanze annuali, così come 10 vacanze offerte.\n\n• Un piano di mobilità che include la partecipazione al vostro viaggio in bicicletta, basket o trasporto pubblico.\n\n• Corsi di pilates gratuiti, partecipazione finanziaria a eventi sportivi come i 20 km di Losanna o Bike to Work, un catalogo di vantaggi che offrono sconti nei settori dello sport, del benessere, del tempo libero, della mobilità, dell'assicurazione e della finanza.\n\n• Bevande calde offerte al mattino e pasti a CHF 8.50 nelle nostre mense.\n\n• Una bevanda aziendale \"Pâquis Plage\" per condividere momenti di convivialità durante le belle giornate.\n\n• La possibilità di avere un tempo fisso al posto di lavoro per preparare gli esami finali.\n\n• Opportunità professionali all'interno dell'istituzione alla fine del vostro apprendistato.\n\nTu hai trovato\n\n• Un certificato di partenza della scuola obbligatoria o raggiungi la fine della tua scuola e non vedo l'ora di scoprire il mondo professionale.\n\n• Un progetto professionale ben definito, grazie ad un laboratorio di osservazione della cucina, che vi ha permesso di confermare la vostra scelta.\n\n• Una vera motivazione per iniziare a imparare nel campo della cucina, in CFC o AFP.\n\n• Dinamica e volontaria, sei matura e confortevole nel lavoro di squadra.\n\n• Il vostro senso di creatività, rigore e gusto saranno criteri di successo nel vostro apprendimento.\n\nLE OBIETTIVI\n\n• Partecipate allo sviluppo di piatti e menù a seconda delle stagioni, dei prodotti, dei residenti e dei pazienti, pur avendo cura del rispetto delle norme igieniche.\n\n• Applicare i diversi metodi di cottura.\n\n• Scopri e partecipa a una vasta gamma di servizi e clientela, dai pasti per pazienti e residenti alle consegne a domicilio, caffetterie e banchetti occasionali.\n\n• Contribuire all'immissione di ordini e controlli sulla qualità e la quantità di merci consegnate.\n\nSiamo\n\n• Una società di formazione impegnata in formazione di successione, con circa 80 apprendisti in 16 diversi scambi, 200 HES-ES tirocinanti e quasi 300 medici in formazione.\n\n• Un'istituzione costituita da strutture di cura e riabilitazione acuta, una clinica privata, SME, centri medici e permanenze nella regione di La Côte e la prima scuola di ipnosi clinica dedicata alla comunità di cura in Svizzera francofona.\n\n• Una rete di cura che permette molte opportunità di trasformazione interna secondo le aspirazioni e i progetti di sviluppo dei collaboratori.\n\n• Più di 2000 dipendenti che si occupano di pazienti e residenti della regione, condividono valori di Responsabilità, Proximità, Umanità, Competenza, in un ambiente agile favorevole alla realizzazione di progetti.\n\nCOSTRUZIONE DI UNA COSTA, IL prossimo TALENTO DEL NOSTRO RETE DI CARE.\n\nTi riconosci in questa descrizione?\nPoi postula direttamente online aggiungendo i seguenti documenti:\nil tuo CV, la tua lettera di copertura che spiega il tuo interesse per questo lavoro,\ntutte le vostre valutazioni di stage, così come tutti i vostri rapporti scolastici e diplomi ottenuti.\nSaranno considerati solo i file completi.\nSe la tua domanda è selezionata, ti verrà chiesto l'estratto del tuo record penale.",
         "en": "The Coast Hospitaller Ensemble — EHC has been a health network at your service for more than 20 years. It brings together institutions with complementary missions of acute care, rehabilitation, accommodation in EMS and first resort medicine. We deliver more than 40 medical disciplines in order to take care of each patient and resident, thanks to our 2'050 professionals working daily to provide them with quality care.\n\nWe are looking for the Hospital and the EMS of Aubonne one:\n\nApprentice cook AFP or CFC (M/F)\n\nFrom 1 August 2027.\n\nWE OFFER YOU\n\n• The opportunity to discover the world of work in an evolving institution whose mission is to care for all our patients and residents.\n\n• The opportunity to benefit from close monitoring during your learning, by involved and experienced trainers, who will accompany you towards the success of your SWC or AFP.\n\n• The opportunity to discover the world of work in an evolving institution whose mission is to take care of all our patients and residents.\n\n• 6 weeks of annual holidays, as well as 10 holidays offered.\n\n• A mobility plan including participation in your trip by bike, basketball or public transport.\n\n• Free pilates courses, financial participation at sporting events such as the 20km of Lausanne or Bike to Work, a catalogue of advantages offering discounts in the fields of sport, well-being, leisure, mobility, insurance and finance.\n\n• Hot drinks offered in the morning and meals at CHF 8.50 in our cafeterias.\n\n• A \"Pâquis Plage\" business drink to share moments of conviviality during the beautiful days.\n\n• The possibility of having a fixed time at the work place to prepare your final exams.\n\n• Professional opportunities within the institution after your apprenticeship.\n\nYOU POSSED\n\n• A certificate of compulsory school leaving or you reach the end of your schooling and look forward to discovering the professional world.\n\n• A well-defined professional project, thanks to a cooking observation workshop, which allowed you to confirm your choice.\n\n• A real motivation to start learning in the field of cooking, in CFC or AFP.\n\n• Dynamic and voluntary, you are mature and comfortable in teamwork.\n\n• Your sense of creativity, rigour and taste will be criteria for success in your learning.\n\nTHE OBJECTIVES\n\n• Participate in the development of dishes and menus according to seasons, products, residents and patients, while being concerned about compliance with hygiene rules.\n\n• Apply the different cooking methods.\n\n• Discover and participate in a wide variety of services and clients, from meals for patients and residents to home deliveries, cafeterias and occasional banquets.\n\n• Contribute to the placing of orders and controls on the quality and quantity of goods delivered.\n\nWE ARE\n\n• A training company engaged in succession training, with about 80 apprentices in 16 different trades, 200 HES-ES trainees and nearly 300 doctors in training.\n\n• An institution consisting of acute care and rehabilitation facilities, a private clinic, EMS, medical centres and permanences in the region of La Côte and the first clinical hypnosis school dedicated to the care community in French-speaking Switzerland.\n\n• A network of care allowing many opportunities for internal transformation according to the aspirations and development projects of the collaborators.\n\n• More than 2,000 employees taking care of patients and residents of the region, sharing values of Responsibility, Proximity, Humanity, Competence, in an agile environment conducive to the realization of projects.\n\nBUILDING COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nDo you recognize yourself in this description?\nThen postulates directly online by adding the following documents:\nyour CV, your cover letter explaining your interest in this job,\nall your internship evaluations, as well as all your school reports and diplomas obtained.\nOnly complete files will be considered.\nIf your application is selected, you will be asked for the extract of your criminal record.",
-        "de": "Das Hospitaller Ensemble de la Côte — EHC steht Ihnen seit mehr als 20 Jahren als Gesundheitsnetzwerk zur Verfügung. Es bringt Institutionen mit ergänzenden Missionen der Akutversorgung, Rehabilitation, Unterkunft in EMS und First Resort Medizin zusammen. Wir liefern mehr als 40 medizinische Disziplinen, um uns um jeden Patienten und Bewohner zu kümmern, dank unserer 2'050 Fachleute, die täglich arbeiten, um ihnen eine qualitativ hochwertige Versorgung zu bieten.\n\nWir suchen das Krankenhaus und das EMS von Aubonne eins:\n\nAuszubildender Koch AFP oder CFC (M/W)\n\nAb 1. August 2027.\n\nWir bieten euch an\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• Die Möglichkeit, während Ihres Lernens von einer engen Nachverfolgung durch engagierte und erfahrene Trainer zu profitieren, die Sie zum Erfolg Ihres SWC oder AFP begleiten.\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• 6 Wochen jährliche Ferien, sowie 10 angebotene Ferien.\n\n• Ein Mobilitätsplan inklusive Teilnahme an Ihrer Reise mit dem Fahrrad, Basketball oder öffentlichen Verkehrsmitteln.\n\n• Kostenlose Pilates-Kurse, finanzielle Teilnahme an Sportveranstaltungen wie den 20 km von Lausanne oder Bike to Work, ein Katalog von Vorteilen mit Rabatten in den Bereichen Sport, Wohlfahrt, Freizeit, Mobilität, Versicherung und Finanzen.\n\n• Morgens warme Getränke und Mahlzeiten für CHF 8.50 in unseren Cafeterien.\n\n• Ein \"Pâquis Plage\" Business-Drink, um Momente der Geselligkeit während der schönen Tage zu teilen.\n\n• Die Möglichkeit, eine feste Zeit am Arbeitsplatz zu haben, um Ihre Abschlussprüfungen vorzubereiten.\n\n• Berufliche Möglichkeiten innerhalb der Institution am Ende Ihrer Ausbildung.\n\nIHR POSSEN\n\n• Eine Bescheinigung über den Schulabschluss oder Sie erreichen das Ende Ihrer Schulzeit und freuen sich darauf, die Berufswelt zu entdecken.\n\n• Ein gut definiertes professionelles Projekt, dank eines Kochbeobachtungsworkshops, mit dem Sie Ihre Wahl bestätigen konnten.\n\n• Eine echte Motivation, um im Bereich Kochen, in CFC oder AFP zu lernen.\n\n• Dynamisch und freiwillig sind Sie reif und komfortabel in der Teamarbeit.\n\n• Ihr Sinn für Kreativität, Strenge und Geschmack werden Kriterien für den Erfolg in Ihrem Lernen sein.\n\nDIE ZIELE\n\n• Beteiligen Sie sich an der Entwicklung von Gerichten und Menüs nach Jahreszeiten, Produkten, Bewohnern und Patienten, während Sie sich um die Einhaltung von Hygienevorschriften kümmern.\n\n• Wenden Sie die verschiedenen Kochmethoden an.\n\n• Entdecken und beteiligen Sie sich an einer Vielzahl von Dienstleistungen und Kunden, von Mahlzeiten für Patienten und Bewohner bis hin zu Hauslieferungen, Cafeterien und gelegentlichen Banketts.\n\n• Beitrag zur Bestellung und Kontrolle der Qualität und Quantität der gelieferten Waren.\n\nWIR SIND\n\n• Eine Ausbildungsfirma, die sich mit Nachfolgeausbildung beschäftigt, mit etwa 80 Auszubildenden in 16 verschiedenen Berufen, 200 HES-ES-Auszubildenden und fast 300 Ärzten in der Ausbildung.\n\n• Eine Einrichtung, bestehend aus Akut- und Rehabilitationseinrichtungen, einer Privatklinik, EMS, medizinischen Zentren und Daueraufenthalten in der Region La Côte und der ersten klinischen Hypnoseschule, die der Pflegegemeinschaft in der französischsprachigen Schweiz gewidmet ist.\n\n• Ein Netzwerk der Betreuung, das viele Möglichkeiten für die interne Transformation gemäß den Bestrebungen und Entwicklungsprojekten der Mitarbeiter ermöglicht.\n\n• Mehr als 2000 Mitarbeiter kümmern sich um Patienten und Bewohner der Region und teilen Werte wie Verantwortung, Nähe, Menschlichkeit, Kompetenz in einem agilen Umfeld, das der Realisierung von Projekten förderlich ist.\n\nBUILDING A COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nErkennen Sie sich selbst in dieser Beschreibung?\nPostulate dann direkt online durch Hinzufügen folgender Dokumente:\nIhren Lebenslauf, Ihr Anschreiben, in dem Sie Ihr Interesse an diesem Job erläutern,\nalle Ihre Praktikumsbewertungen sowie alle Ihre Schulberichte und Diplome erhalten.\nNur vollständige Dateien werden berücksichtigt.\nWenn Ihr Antrag ausgewählt ist, werden Sie nach dem Auszug aus Ihrem Strafregister gefragt.",
+        "de": "Das Hospitaller Ensemble de la Côte — EHC steht Ihnen seit mehr als 20 Jahren als Gesundheitsnetzwerk zur Verfügung. Es bringt Institutionen mit ergänzenden Missionen der Akutversorgung, Rehabilitation, Unterkunft in EMS und First Resort Medizin zusammen. Wir liefern mehr als 40 medizinische Disziplinen, um uns um jeden Patienten und Bewohner zu kümmern, dank unserer 2'050 Fachleute, die täglich arbeiten, um ihnen eine qualitativ hochwertige Versorgung zu bieten.\n\nWir suchen das Krankenhaus und das EMS von Aubonne eins:\n\nAuszubildender Koch AFP oder CFC (M/W)\n\nAb 1. August 2027.\n\nWir bieten euch an\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• Die Möglichkeit, während Ihres Lernens von einer engen Nachverfolgung durch engagierte und erfahrene Trainer zu profitieren, die Sie zum Erfolg Ihres SWC oder AFP begleiten.\n\n• 6 Wochen jährliche Ferien, sowie 10 angebotene Ferien.\n\n• Ein Mobilitätsplan inklusive Teilnahme an Ihrer Reise mit dem Fahrrad, Basketball oder öffentlichen Verkehrsmitteln.\n\n• Kostenlose Pilates-Kurse, finanzielle Teilnahme an Sportveranstaltungen wie den 20 km von Lausanne oder Bike to Work, ein Katalog von Vorteilen mit Rabatten in den Bereichen Sport, Wohlfahrt, Freizeit, Mobilität, Versicherung und Finanzen.\n\n• Morgens warme Getränke und Mahlzeiten für CHF 8.50 in unseren Cafeterien.\n\n• Ein \"Pâquis Plage\" Business-Drink, um Momente der Geselligkeit während der schönen Tage zu teilen.\n\n• Die Möglichkeit, eine feste Zeit am Arbeitsplatz zu haben, um Ihre Abschlussprüfungen vorzubereiten.\n\n• Berufliche Möglichkeiten innerhalb der Institution am Ende Ihrer Ausbildung.\n\nIHR POSSEN\n\n• Eine Bescheinigung über den Schulabschluss oder Sie erreichen das Ende Ihrer Schulzeit und freuen sich darauf, die Berufswelt zu entdecken.\n\n• Ein gut definiertes professionelles Projekt, dank eines Kochbeobachtungsworkshops, mit dem Sie Ihre Wahl bestätigen konnten.\n\n• Eine echte Motivation, um im Bereich Kochen, in CFC oder AFP zu lernen.\n\n• Dynamisch und freiwillig sind Sie reif und komfortabel in der Teamarbeit.\n\n• Ihr Sinn für Kreativität, Strenge und Geschmack werden Kriterien für den Erfolg in Ihrem Lernen sein.\n\nDIE ZIELE\n\n• Beteiligen Sie sich an der Entwicklung von Gerichten und Menüs nach Jahreszeiten, Produkten, Bewohnern und Patienten, während Sie sich um die Einhaltung von Hygienevorschriften kümmern.\n\n• Wenden Sie die verschiedenen Kochmethoden an.\n\n• Entdecken und beteiligen Sie sich an einer Vielzahl von Dienstleistungen und Kunden, von Mahlzeiten für Patienten und Bewohner bis hin zu Hauslieferungen, Cafeterien und gelegentlichen Banketts.\n\n• Beitrag zur Bestellung und Kontrolle der Qualität und Quantität der gelieferten Waren.\n\nWIR SIND\n\n• Eine Ausbildungsfirma, die sich mit Nachfolgeausbildung beschäftigt, mit etwa 80 Auszubildenden in 16 verschiedenen Berufen, 200 HES-ES-Auszubildenden und fast 300 Ärzten in der Ausbildung.\n\n• Eine Einrichtung, bestehend aus Akut- und Rehabilitationseinrichtungen, einer Privatklinik, EMS, medizinischen Zentren und Daueraufenthalten in der Region La Côte und der ersten klinischen Hypnoseschule, die der Pflegegemeinschaft in der französischsprachigen Schweiz gewidmet ist.\n\n• Ein Netzwerk der Betreuung, das viele Möglichkeiten für die interne Transformation gemäß den Bestrebungen und Entwicklungsprojekten der Mitarbeiter ermöglicht.\n\n• Mehr als 2000 Mitarbeiter kümmern sich um Patienten und Bewohner der Region und teilen Werte wie Verantwortung, Nähe, Menschlichkeit, Kompetenz in einem agilen Umfeld, das der Realisierung von Projekten förderlich ist.\n\nBUILDING A COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nErkennen Sie sich selbst in dieser Beschreibung?\nPostulate dann direkt online durch Hinzufügen folgender Dokumente:\nIhren Lebenslauf, Ihr Anschreiben, in dem Sie Ihr Interesse an diesem Job erläutern,\nalle Ihre Praktikumsbewertungen sowie alle Ihre Schulberichte und Diplome erhalten.\nNur vollständige Dateien werden berücksichtigt.\nWenn Ihr Antrag ausgewählt ist, werden Sie nach dem Auszug aus Ihrem Strafregister gefragt.",
         "fr": "L’Ensemble Hospitalier de la Côte — EHC est un réseau de santé à votre service depuis plus de 20 ans. Il réunit des établissements aux missions complémentaires de soins aigus, de réadaptation, d’hébergement en EMS et de médecine de premier recours. Nous délivrons plus de 40 disciplines médicales dans le but de prendre soin de chaque patient et résident, grâce à nos 2'050 professionnel·le·s œuvrant, au quotidien, pour leur offrir des soins de qualité.\n\nNous recherchons pour l'Hôpital et l’EMS d'Aubonne un(e) :\n\nApprenti cuisinier AFP ou CFC (F/H)\n\nDès le 1 er août 2027.\n\nNOUS T'OFFRONS\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patients et résidents.\n\n• L'opportunité de bénéficier d'un suivi de proximité durant ton apprentissage, par des formateurs impliqués et expérimentés, qui t'accompagneront vers la réussite de ton CFC ou AFP.\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patient-e-s et résident-e-s.\n\n• 6 semaines de vacances annuelles, ainsi que 10 jours fériés offerts.\n\n• Un plan mobilité comprenant une participation à ton trajet à vélo, en basket ou en transports publics.\n\n• Des cours de pilates gratuits, une participation financière à des événements sportifs tels que les 20km de Lausanne ou Bike to Work, un catalogue d’avantages proposant des rabais dans les domaines du sport, du bien-être, des loisirs, de la mobilité, des assurances et des finances.\n\n• Les boissons chaudes offertes le matin et des repas à CHF 8.50 dans nos cafétérias.\n\n• Une buvette d'entreprise « Pâquis Plage » pour partager des moments de convivialité lors des beaux jours.\n\n• La possibilité de bénéficier d'un temps défini sur la place de travail pour la préparation de tes examens finaux.\n\n• Des opportunités professionnelles au sein de l'institution à l'issue de ton apprentissage.\n\nTU POSSÈDES\n\n• ­Un certificat de fin de scolarité obligatoire ou tu arrives au terme de ta scolarité et te réjouis de découvrir le monde professionnel.\n\n• Un projet professionnel bien défini, grâce à un stage d'observation en cuisine, qui t'a permis de confirmer ton choix.\n\n• Une réelle motivation à entreprendre un apprentissage dans le domaine de la cuisine, en CFC ou AFP .\n\n• De nature dynamique et volontaire, tu fais preuve de maturité et d'aisance dans le travail d'équipe.\n\n• Ton sens de la créativité, de la rigueur et du goût seront des critères de réussite de ton apprentissage.\n\nTES OBJECTIFS\n\n• Participer à l'élaboration des plats et des menus en fonction des saisons, des produits, des résidents et des patients, tout en étant soucieux(se) du respect des règles d'hygiène.\n\n• Appliquer les différentes méthodes de cuisson.\n\n• Découvrir et participer à une grande diversité de prestations et de clientèles, allant des repas pour les patients et résidents aux livraisons à domicile, à la cafétéria et à la réalisation ponctuelle de banquets.\n\n• Contribuer à la passation des commandes et aux contrôles de la qualité et de la quantité des marchandises livrées.\n\nNOUS SOMMES\n\n• Une entreprise formatrice engagée dans la formation de la relève, comptant environ 80 apprentis dans 16 métiers différents, 200 stagiaires HES-ES et près de 300 médecins en formation.\n\n• Une institution comprenant des établissements de soins aigus et réadaptation, une clinique privée, des EMS, des centres médicaux et des permanences répartis dans la région de La Côte ainsi que la 1ère école d'hypnose clinique dédiée au milieu du soins en Suisse romande.\n\n• Un réseau de soins permettant de nombreuses opportunités de mutation interne selon les aspirations et projets de développement des collaborateurs.\n\n• Plus de 2000 collaborateurs prenant soin des patients et résidents de la région, en partageant des valeurs de Responsabilité, Proximité, Humanité, Compétence, dans un environnement agile favorisant la réalisation des projets.\n\nENSEMBLE CÔTE À CÔTE, DEVIENS LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nTe reconnais-tu dans cette description ?\nAlors postule directement en ligne en ajoutant les documents suivants :\nton CV, ta lettre de motivation expliquant ton intérêt pour ce métier,\nl'ensemble de tes évaluations de stages, ainsi que l’ensemble de tes bulletins scolaires et diplômes obtenus.\nSeuls les dossiers complets seront pris en compte.\nSi ta candidature est sélectionnée, l’extrait de ton casier judiciaire te sera demandé."
       },
       "needsRetranslation": false,
@@ -1819,7 +1819,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-cuisinier-afp-ou-cfc-fh-3783",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.687Z",
+      "crawledAt": "2026-12-23T09:15:55.294Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1868,7 +1868,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.687Z",
+      "validThrough": "2027-01-22T09:15:55.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1903,7 +1903,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-employe-de-commerce-fh-3782",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.684Z",
+      "crawledAt": "2026-12-23T09:15:55.287Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1954,7 +1954,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.684Z",
+      "validThrough": "2027-01-22T09:15:55.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1989,7 +1989,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-centre-medical-nedol-3719",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.682Z",
+      "crawledAt": "2026-12-23T09:15:55.284Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2038,7 +2038,7 @@
       },
       "streetAddress": "Renens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.682Z",
+      "validThrough": "2027-01-22T09:15:55.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2072,7 +2072,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-socio-educatif-fh-3728",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.680Z",
+      "crawledAt": "2026-12-23T09:15:55.281Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2140,7 +2140,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistant-socio-educatif-f-h-ehc-vd-morges-071015cd",
           "assistant-socio-educatif-f-h-ehc-vd-morges-3ef29b97",
           "assistant-socio-educatif-f-h-ehc-vd-morges-0fc81e5b",
           "assistant-socio-educatif-f-h-ehc-vd-morges-9ea80b06",
@@ -2159,7 +2158,8 @@
           "assistant-socio-educatif-f-h-ehc-vd-morges-3153e171",
           "assistente-socio-educativo-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
           "assistant-socio-educatif-f-h-ehc-vd-morges",
-          "assistant-socio-educatif-f-h-ehc-vd-morges-4f2eeb52"
+          "assistant-socio-educatif-f-h-ehc-vd-morges-4f2eeb52",
+          "assistant-socio-educatif-f-h-ehc-vd-morges-071015cd"
         ],
         "en": [
           "socio-educational-assistant-m-f-ensemble-hospitalier-de-la-cote-ehc-morges"
@@ -2184,7 +2184,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.680Z",
+      "validThrough": "2027-01-22T09:15:55.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2218,7 +2218,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/neuropsychologue-fsp-3673",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.678Z",
+      "crawledAt": "2026-12-23T09:15:55.279Z",
       "addressLocality": "Lavigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2282,7 +2282,7 @@
       },
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.678Z",
+      "validThrough": "2027-01-22T09:15:55.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2316,7 +2316,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/auxiliaire-de-sante-en-psychiatrie-de-lage-avance-paa2-fh-3732",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.672Z",
+      "crawledAt": "2026-12-23T09:15:55.267Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2367,7 +2367,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.672Z",
+      "validThrough": "2027-01-22T09:15:55.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2401,7 +2401,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/psychiatre-3745",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.670Z",
+      "crawledAt": "2026-12-23T09:15:55.263Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2452,7 +2452,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.670Z",
+      "validThrough": "2027-01-22T09:15:55.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2487,7 +2487,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/dermatologue-3744",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.668Z",
+      "crawledAt": "2026-12-23T09:15:55.261Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2556,7 +2556,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.668Z",
+      "validThrough": "2027-01-22T09:15:55.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2590,7 +2590,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/technologue-en-dispositifs-medicaux-fh-3758",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.667Z",
+      "crawledAt": "2026-12-23T09:15:55.259Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2639,7 +2639,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.667Z",
+      "validThrough": "2027-01-22T09:15:55.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2674,7 +2674,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/chef-de-clinique-en-angiologie-fh-3762",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.664Z",
+      "crawledAt": "2026-12-23T09:15:55.255Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2723,7 +2723,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.664Z",
+      "validThrough": "2027-01-22T09:15:55.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2757,7 +2757,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-cadre-en-angiologie-fh-3761",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.663Z",
+      "crawledAt": "2026-12-23T09:15:55.253Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2804,7 +2804,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.663Z",
+      "validThrough": "2027-01-22T09:15:55.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2839,7 +2839,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-de-direction-fh-3760",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.662Z",
+      "crawledAt": "2026-12-23T09:15:55.251Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2888,7 +2888,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:16:47.662Z",
+      "validThrough": "2027-03-18T09:15:55.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2922,7 +2922,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-soins-et-sante-communautaire-assc-chirurgie-fh-3774",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.659Z",
+      "crawledAt": "2026-12-23T09:15:55.248Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2971,7 +2971,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.659Z",
+      "validThrough": "2027-01-22T09:15:55.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3005,7 +3005,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-ase-assistant-socio-educatif-fh-3771",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.657Z",
+      "crawledAt": "2026-12-23T09:15:55.244Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3054,7 +3054,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.657Z",
+      "validThrough": "2027-01-22T09:15:55.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3089,7 +3089,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-asa-aide-en-soins-et-accompagnement-fh-3770",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.653Z",
+      "crawledAt": "2026-12-23T09:15:55.238Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3138,7 +3138,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.653Z",
+      "validThrough": "2027-01-22T09:15:55.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3172,7 +3172,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assc-assistant-soins-et-sante-communautaire-fh-3769",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.648Z",
+      "crawledAt": "2026-12-23T09:15:55.233Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3221,7 +3221,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.648Z",
+      "validThrough": "2027-01-22T09:15:55.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3255,7 +3255,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assistant-medical-fh-3755",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.641Z",
+      "crawledAt": "2026-12-23T09:15:55.223Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3306,7 +3306,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.641Z",
+      "validThrough": "2027-01-22T09:15:55.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3340,7 +3340,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/stagiaire-assistant-medical-fh-3754",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.639Z",
+      "crawledAt": "2026-12-23T09:15:55.220Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3391,7 +3391,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.639Z",
+      "validThrough": "2027-01-22T09:15:55.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3425,7 +3425,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-ghi-gestionnaire-en-hotellerie-intendance-fh-3747",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.637Z",
+      "crawledAt": "2026-12-23T09:15:55.217Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3482,7 +3482,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.637Z",
+      "validThrough": "2027-01-22T09:15:55.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3506,17 +3506,18 @@
       },
       "description": "L’Ensemble Hospitalier de la Côte — EHC est un réseau de santé à votre service depuis plus de 20 ans. Il réunit des établissements aux missions complémentaires de soins aigus, de réadaptation, d’hébergement en EMS et de médecine de premier recours. Nous délivrons plus de 40 disciplines médicales dans le but de prendre soin de chaque patient et résident, grâce à nos 2'050 professionnel·le·s œuvrant, au quotidien, pour leur offrir des soins de qualité.\n\nNous recherchons pour l'Hôpital de Morges un(e) :\n\nApprenti ASSC - Assistant soins et santé communautaire (F/H)\n\nDès le 1 er août 2027.\n\nNOUS T'OFFRONS\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patients et résidents.\n\n• L'opportunité de :\n\n• bénéficier d'un suivi de proximité durant ton apprentissage, par des formateurs impliqués et expérimentés, qui t'accompagneront vers la réussite de ton CFC d'ASSC.\n\n• contribuer à l'accompagnement et aux soins de la patientéle d'un service de médecine à l'Hôpital de Morges.\n\n• L'occasion d'apprendre et de mettre en place le « Prendre Soin » dans une vision interdisciplinaire et de découvrir la richesse des soins palliatifs.\n\n• La chance de faire partie d'un service propice à l’apprentissage et au développement de compétences.\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patient-e-s et résident-e-s.\n\n• 6 semaines de vacances annuelles, ainsi que 10 jours fériés offerts.\n\n• Un plan mobilité comprenant une participation à ton trajet à vélo, en basket ou en transports publics.\n\n• Des cours de pilates gratuits, une participation financière à des événements sportifs tels que les 20km de Lausanne ou Bike to Work, un catalogue d’avantages proposant des rabais dans les domaines du sport, du bien-être, des loisirs, de la mobilité, des assurances et des finances.\n\n• Les boissons chaudes offertes le matin et des repas à CHF 8.50 dans nos cafétérias.\n\n• Une buvette d'entreprise « Pâquis Plage » pour partager des moments de convivialité lors des beaux jours.\n\n• La possibilité de bénéficier d'un temps défini sur la place de travail pour la préparation de tes examens finaux.\n\n• Des opportunités professionnelles au sein de l'institution à l'issue de ton apprentissage.\n\nTU POSSÈDES\n\n• Un certificat de fin de scolarité obligatoire ou tu arrives prochainement au terme de ta scolarité.\n\n• Un projet professionnel bien défini, grâce à un stage d’observation dans les soins qui t’a permis de confirmer ton choix, exigé.\n\n• Une réelle motivation à t'impliquer durant 3 ans dans l’accompagnement de patient-e-s fragilisé-e-s dans leur santé, en milieu hospitalier.\n\n• De nature dynamique, volontaire et empathique, tu fais preuve d'une bonne maturité et d’aisance dans le travail d’équipe.\n\n• Un très bon niveau de français, une bonne capacité d'apprentissage et le sens de l'écoute.\n\nTES OBJECTIFS\n\n• Assurer le bien-être physique, social et psychique des patients d'un service de Médecine, en étant à l'écoute de leurs besoins.\n\n• Apporter ton soutien dans l'organisation des activités quotidiennes de la patientèle.\n\n• Participer à la prise en charge de l'environnement direct du patient en matière d'hygiène et de sécurité.\n\n• Prodiguer des soins, appliquer certains traitements et effectuer des actes médico-techniques par délégation et sous la responsabilité des formatrices et de l'infirmier-ère.\n\nNOUS SOMMES\n\n• Une entreprise formatrice engagée dans la formation de la relève, comptant environ 80 apprentis dans 16 métiers différents, 200 stagiaires HES-ES et près de 300 médecins en formation.\n\n• Une institution comprenant des établissements de soins aigus et réadaptation, une clinique privée, des EMS, des centres médicaux et des permanences répartis dans la région de La Côte ainsi que la 1ère école d'hypnose clinique dédiée au milieu du soins en Suisse romande.\n\n• Un réseau de soins permettant de nombreuses opportunités de mutation interne selon les aspirations et projets de développement des collaborateurs.\n\n• Plus de 2000 collaborateurs prenant soin des patients et résidents de la région, en partageant des valeurs de Responsabilité, Proximité, Humanité, Compétence, dans un environnement agile favorisant la réalisation des projets.\n\nENSEMBLE CÔTE À CÔTE, DEVIENS LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nTe reconnais-tu dans cette description ?\nAlors postule directement en ligne en ajoutant les documents suivants :\nton CV, ta lettre de motivation expliquant ton intérêt pour ce métier,\nl'ensemble de tes évaluations de stages, ainsi que l’ensemble de tes bulletins scolaires et diplômes obtenus.\n Seuls les dossiers complets seront pris en compte.\n Si ta candidature est sélectionnée, l’extrait de ton casier judiciaire te sera demandé.",
       "descriptionByLocale": {
-        "it": "L'Hospitaller Ensemble de la Côte — EHC è una rete sanitaria al vostro servizio da più di 20 anni. Esso riunisce istituzioni con missioni complementari di cura acuta, riabilitazione, alloggio in SME e prima medicina resort. Forniamo più di 40 discipline mediche al fine di prendersi cura di ogni paziente e residente, grazie ai nostri 2'050 professionisti che lavorano quotidianamente per fornire loro assistenza di qualità.\n\nNe stiamo cercando uno per l'ospedale Morges:\n\nApprendistato - Community Health and Care Assistant (M/F)\n\nDal 1o agosto 2027.\n\nNoi ti\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• L'opportunità di:\n\n• beneficia di un attento follow-up durante il vostro apprendimento, da parte di formatori coinvolti e esperti, che vi accompagneranno verso il successo del vostro CSS SWC.\n\n• contribuire all'accompagnamento e alla cura del paziente di un servizio medico presso l'ospedale Morges.\n\n• L'opportunità di imparare e implementare la \"Take Care\" in una visione interdisciplinare e scoprire la ricchezza della cura palliativa.\n\n• La possibilità di far parte di un servizio favorevole all'apprendimento e allo sviluppo delle competenze.\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• 6 settimane di vacanze annuali, così come 10 vacanze offerte.\n\n• Un piano di mobilità che include la partecipazione al vostro viaggio in bicicletta, basket o trasporto pubblico.\n\n• Corsi di pilates gratuiti, partecipazione finanziaria a eventi sportivi come i 20 km di Losanna o Bike to Work, un catalogo di vantaggi che offrono sconti nei settori dello sport, del benessere, del tempo libero, della mobilità, dell'assicurazione e della finanza.\n\n• Bevande calde offerte al mattino e pasti a CHF 8.50 nelle nostre mense.\n\n• Una bevanda aziendale \"Pâquis Plage\" per condividere momenti di convivialità durante le belle giornate.\n\n• La possibilità di avere un tempo fisso al posto di lavoro per preparare gli esami finali.\n\n• Opportunità professionali all'interno dell'istituzione alla fine del vostro apprendistato.\n\nTu hai trovato\n\n• Un certificato di partenza della scuola obbligatoria o presto sarete completando la vostra scuola.\n\n• Un progetto professionale ben definito, grazie ad un corso di osservazione del trattamento che ha confermato la vostra scelta, richiesto.\n\n• Una vera motivazione per coinvolgervi per 3 anni nell'accompagnamento di pazienti indeboliti nella loro salute, in ospedale.\n\n• Di natura dinamica, volontaria ed empatica, si mostra buona maturità e facilità nel lavoro di squadra.\n\n• Un ottimo livello di francese, una buona capacità di apprendimento e un senso di ascolto.\n\nLE OBIETTIVI\n\n• Per garantire il benessere fisico, sociale e psicologico dei pazienti in un reparto medico, ascoltando le loro esigenze.\n\n• Fornire il vostro sostegno nell'organizzazione delle attività quotidiane del paziente.\n\n• Partecipa alla gestione dell'ambiente diretto del paziente in termini di igiene e sicurezza.\n\n• Fornire assistenza, applicare alcuni trattamenti e eseguire atti medici-tecnici per delegazione e sotto la responsabilità dei formatori e infermiere.\n\nSiamo\n\n• Una società di formazione impegnata in formazione di successione, con circa 80 apprendisti in 16 diversi scambi, 200 HES-ES tirocinanti e quasi 300 medici in formazione.\n\n• Un'istituzione costituita da strutture di cura e riabilitazione acuta, una clinica privata, SME, centri medici e permanenze nella regione di La Côte e la prima scuola di ipnosi clinica dedicata alla comunità di cura in Svizzera francofona.\n\n• Una rete di cura che permette molte opportunità di trasformazione interna secondo le aspirazioni e i progetti di sviluppo dei collaboratori.\n\n• Più di 2000 dipendenti che si occupano di pazienti e residenti della regione, condividono valori di Responsabilità, Proximità, Umanità, Competenza, in un ambiente agile favorevole alla realizzazione di progetti.\n\nCOSTRUZIONE DI UNA COSTA, IL prossimo TALENTO DEL NOSTRO RETE DI CARE.\n\nTi riconosci in questa descrizione?\nPoi postula direttamente online aggiungendo i seguenti documenti:\nil tuo CV, la tua lettera di copertura che spiega il tuo interesse per questo lavoro,\ntutte le vostre valutazioni di stage, così come tutti i vostri rapporti scolastici e diplomi ottenuti.\nSaranno considerati solo i file completi.\nSe la tua domanda è selezionata, ti verrà chiesto l'estratto del tuo record penale.",
+        "it": "L'Hospitaller Ensemble de la Côte — EHC è una rete sanitaria al vostro servizio da più di 20 anni. Esso riunisce istituzioni con missioni complementari di cura acuta, riabilitazione, alloggio in SME e prima medicina resort. Forniamo più di 40 discipline mediche al fine di prendersi cura di ogni paziente e residente, grazie ai nostri 2'050 professionisti che lavorano quotidianamente per fornire loro assistenza di qualità.\n\nNe stiamo cercando uno per l'ospedale Morges:\n\nApprendistato - Community Health and Care Assistant (M/F)\n\nDal 1o agosto 2027.\n\nNoi ti\n\n• L'opportunità di scoprire il mondo del lavoro in un'istituzione in evoluzione la cui missione è quella di prendersi cura di tutti i nostri pazienti e residenti.\n\n• L'opportunità di:\n\n• beneficia di un attento follow-up durante il vostro apprendimento, da parte di formatori coinvolti e esperti, che vi accompagneranno verso il successo del vostro CSS SWC.\n\n• contribuire all'accompagnamento e alla cura del paziente di un servizio medico presso l'ospedale Morges.\n\n• L'opportunità di imparare e implementare la \"Take Care\" in una visione interdisciplinare e scoprire la ricchezza della cura palliativa.\n\n• La possibilità di far parte di un servizio favorevole all'apprendimento e allo sviluppo delle competenze.\n\n• 6 settimane di vacanze annuali, così come 10 vacanze offerte.\n\n• Un piano di mobilità che include la partecipazione al vostro viaggio in bicicletta, basket o trasporto pubblico.\n\n• Corsi di pilates gratuiti, partecipazione finanziaria a eventi sportivi come i 20 km di Losanna o Bike to Work, un catalogo di vantaggi che offrono sconti nei settori dello sport, del benessere, del tempo libero, della mobilità, dell'assicurazione e della finanza.\n\n• Bevande calde offerte al mattino e pasti a CHF 8.50 nelle nostre mense.\n\n• Una bevanda aziendale \"Pâquis Plage\" per condividere momenti di convivialità durante le belle giornate.\n\n• La possibilità di avere un tempo fisso al posto di lavoro per preparare gli esami finali.\n\n• Opportunità professionali all'interno dell'istituzione alla fine del vostro apprendistato.\n\nTu hai trovato\n\n• Un certificato di partenza della scuola obbligatoria o presto sarete completando la vostra scuola.\n\n• Un progetto professionale ben definito, grazie ad un corso di osservazione del trattamento che ha confermato la vostra scelta, richiesto.\n\n• Una vera motivazione per coinvolgervi per 3 anni nell'accompagnamento di pazienti indeboliti nella loro salute, in ospedale.\n\n• Di natura dinamica, volontaria ed empatica, si mostra buona maturità e facilità nel lavoro di squadra.\n\n• Un ottimo livello di francese, una buona capacità di apprendimento e un senso di ascolto.\n\nLE OBIETTIVI\n\n• Per garantire il benessere fisico, sociale e psicologico dei pazienti in un reparto medico, ascoltando le loro esigenze.\n\n• Fornire il vostro sostegno nell'organizzazione delle attività quotidiane del paziente.\n\n• Partecipa alla gestione dell'ambiente diretto del paziente in termini di igiene e sicurezza.\n\n• Fornire assistenza, applicare alcuni trattamenti e eseguire atti medici-tecnici per delegazione e sotto la responsabilità dei formatori e infermiere.\n\nSiamo\n\n• Una società di formazione impegnata in formazione di successione, con circa 80 apprendisti in 16 diversi scambi, 200 HES-ES tirocinanti e quasi 300 medici in formazione.\n\n• Un'istituzione costituita da strutture di cura e riabilitazione acuta, una clinica privata, SME, centri medici e permanenze nella regione di La Côte e la prima scuola di ipnosi clinica dedicata alla comunità di cura in Svizzera francofona.\n\n• Una rete di cura che permette molte opportunità di trasformazione interna secondo le aspirazioni e i progetti di sviluppo dei collaboratori.\n\n• Più di 2000 dipendenti che si occupano di pazienti e residenti della regione, condividono valori di Responsabilità, Proximità, Umanità, Competenza, in un ambiente agile favorevole alla realizzazione di progetti.\n\nCOSTRUZIONE DI UNA COSTA, IL prossimo TALENTO DEL NOSTRO RETE DI CARE.\n\nTi riconosci in questa descrizione?\nPoi postula direttamente online aggiungendo i seguenti documenti:\nil tuo CV, la tua lettera di copertura che spiega il tuo interesse per questo lavoro,\ntutte le vostre valutazioni di stage, così come tutti i vostri rapporti scolastici e diplomi ottenuti.\nSaranno considerati solo i file completi.\nSe la tua domanda è selezionata, ti verrà chiesto l'estratto del tuo record penale.",
         "en": "The Coast Hospitaller Ensemble — EHC has been a health network at your service for more than 20 years. It brings together institutions with complementary missions of acute care, rehabilitation, accommodation in EMS and first resort medicine. We deliver more than 40 medical disciplines in order to take care of each patient and resident, thanks to our 2'050 professionals working daily to provide them with quality care.\n\nWe're looking for one for the Morges Hospital:\n\nApprenticeship - Community Health and Care Assistant (M/F)\n\nFrom 1 August 2027.\n\nWE OFFER YOU\n\n• The opportunity to discover the world of work in an evolving institution whose mission is to care for all our patients and residents.\n\n• The opportunity to:\n\n• benefit from a close follow-up during your learning, by involved and experienced trainers, who will accompany you towards the success of your CSS SWC.\n\n• contribute to the accompaniment and care of the patient of a medical service at the Morges Hospital.\n\n• The opportunity to learn and implement the \"Take Care\" in an interdisciplinary vision and discover the richness of palliative care.\n\n• The chance to be part of a service conducive to learning and skills development.\n\n• The opportunity to discover the world of work in an evolving institution whose mission is to take care of all our patients and residents.\n\n• 6 weeks of annual holidays, as well as 10 holidays offered.\n\n• A mobility plan including participation in your trip by bike, basketball or public transport.\n\n• Free pilates courses, financial participation at sporting events such as the 20km of Lausanne or Bike to Work, a catalogue of advantages offering discounts in the fields of sport, well-being, leisure, mobility, insurance and finance.\n\n• Hot drinks offered in the morning and meals at CHF 8.50 in our cafeterias.\n\n• A \"Pâquis Plage\" business drink to share moments of conviviality during the beautiful days.\n\n• The possibility of having a fixed time at the work place to prepare your final exams.\n\n• Professional opportunities within the institution after your apprenticeship.\n\nYOU POSSED\n\n• A compulsory school leaving certificate or you will soon be completing your schooling.\n\n• A well-defined professional project, thanks to a treatment observation course that confirmed your choice, required.\n\n• A real motivation to involve you for 3 years in the accompaniment of patients weakened in their health, in hospital.\n\n• Of a dynamic, voluntary and empathic nature, you show good maturity and ease in teamwork.\n\n• A very good level of French, a good learning ability and a sense of listening.\n\nTHE OBJECTIVES\n\n• To ensure the physical, social and psychological well-being of patients in a medical department, by listening to their needs.\n\n• Provide your support in organizing the patient's daily activities.\n\n• Participate in the management of the patient's direct health and safety environment.\n\n• Provide care, apply certain treatments and perform medical-technical acts by delegation and under the responsibility of the trainers and nurse.\n\nWE ARE\n\n• A training company engaged in succession training, with about 80 apprentices in 16 different trades, 200 HES-ES trainees and nearly 300 doctors in training.\n\n• An institution consisting of acute care and rehabilitation facilities, a private clinic, EMS, medical centres and permanences in the region of La Côte and the first clinical hypnosis school dedicated to the care community in French-speaking Switzerland.\n\n• A network of care allowing many opportunities for internal transformation according to the aspirations and development projects of the collaborators.\n\n• More than 2,000 employees taking care of patients and residents of the region, sharing values of Responsibility, Proximity, Humanity, Competence, in an agile environment conducive to the realization of projects.\n\nBUILDING COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nDo you recognize yourself in this description?\nThen postulates directly online by adding the following documents:\nyour CV, your cover letter explaining your interest in this job,\nall your internship evaluations, as well as all your school reports and diplomas obtained.\nOnly complete files will be considered.\nIf your application is selected, you will be asked for the extract of your criminal record.",
-        "de": "Das Hospitaller Ensemble de la Côte — EHC steht Ihnen seit mehr als 20 Jahren als Gesundheitsnetzwerk zur Verfügung. Es bringt Institutionen mit ergänzenden Missionen der Akutversorgung, Rehabilitation, Unterkunft in EMS und First Resort Medizin zusammen. Wir liefern mehr als 40 medizinische Disziplinen, um uns um jeden Patienten und Bewohner zu kümmern, dank unserer 2'050 Fachleute, die täglich arbeiten, um ihnen eine qualitativ hochwertige Versorgung zu bieten.\n\nWir suchen einen für das Morges Hospital:\n\nLehrling - Community Health and Care Assistant (M/W)\n\nAb 1. August 2027.\n\nWir bieten euch an\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• Die Möglichkeit,\n\n• profitieren Sie von einer genauen Nachverfolgung während Ihres Lernens durch engagierte und erfahrene Trainer, die Sie zum Erfolg Ihres CSS SWC begleiten.\n\n• Beitrag zur Begleitung und Betreuung des Patienten eines medizinischen Dienstes im Krankenhaus Morges.\n\n• Die Möglichkeit, die \"Take Care\" in einer interdisziplinären Vision zu lernen und umzusetzen und den Reichtum der Palliativpflege zu entdecken.\n\n• Die Chance, Teil eines Dienstes zu sein, der das Lernen und die Entwicklung von Fähigkeiten fördert.\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• 6 Wochen jährliche Ferien, sowie 10 angebotene Ferien.\n\n• Ein Mobilitätsplan inklusive Teilnahme an Ihrer Reise mit dem Fahrrad, Basketball oder öffentlichen Verkehrsmitteln.\n\n• Kostenlose Pilates-Kurse, finanzielle Teilnahme an Sportveranstaltungen wie den 20 km von Lausanne oder Bike to Work, ein Katalog von Vorteilen mit Rabatten in den Bereichen Sport, Wohlfahrt, Freizeit, Mobilität, Versicherung und Finanzen.\n\n• Morgens warme Getränke und Mahlzeiten für CHF 8.50 in unseren Cafeterien.\n\n• Ein \"Pâquis Plage\" Business-Drink, um Momente der Geselligkeit während der schönen Tage zu teilen.\n\n• Die Möglichkeit, eine feste Zeit am Arbeitsplatz zu haben, um Ihre Abschlussprüfungen vorzubereiten.\n\n• Berufliche Möglichkeiten innerhalb der Institution am Ende Ihrer Ausbildung.\n\nIHR POSSEN\n\n• Eine obligatorische Schulabschlussbescheinigung oder Sie werden bald Ihre Ausbildung abschließen.\n\n• Ein gut definiertes professionelles Projekt, dank eines Behandlungsbeobachtungskurses, der Ihre Wahl bestätigte, war erforderlich.\n\n• Eine echte Motivation, Sie für 3 Jahre in die Begleitung von in ihrer Gesundheit geschwächten Patienten im Krankenhaus einzubeziehen.\n\n• Dynamisch, freiwillig und empathisch, zeigen Sie gute Reife und Leichtigkeit in der Teamarbeit.\n\n• Ein sehr gutes Französisch, eine gute Lernfähigkeit und ein Gefühl des Zuhörens.\n\nDIE ZIELE\n\n• Um das körperliche, soziale und psychische Wohlbefinden der Patienten in einer medizinischen Abteilung zu gewährleisten, indem sie auf ihre Bedürfnisse hören.\n\n• Geben Sie Ihre Unterstützung bei der Organisation der täglichen Aktivitäten des Patienten.\n\n• Beteiligen Sie sich am Management der direkten Umgebung des Patienten in Bezug auf Hygiene und Sicherheit.\n\n• Pflege, Anwendung bestimmter Behandlungen und Durchführung medizinisch-technischer Handlungen durch Delegation und unter der Verantwortung der Trainer und Krankenschwester.\n\nWIR SIND\n\n• Eine Ausbildungsfirma, die sich mit Nachfolgeausbildung beschäftigt, mit etwa 80 Auszubildenden in 16 verschiedenen Berufen, 200 HES-ES-Auszubildenden und fast 300 Ärzten in der Ausbildung.\n\n• Eine Einrichtung, bestehend aus Akut- und Rehabilitationseinrichtungen, einer Privatklinik, EMS, medizinischen Zentren und Daueraufenthalten in der Region La Côte und der ersten klinischen Hypnoseschule, die der Pflegegemeinschaft in der französischsprachigen Schweiz gewidmet ist.\n\n• Ein Netzwerk der Betreuung, das viele Möglichkeiten für die interne Transformation gemäß den Bestrebungen und Entwicklungsprojekten der Mitarbeiter ermöglicht.\n\n• Mehr als 2000 Mitarbeiter kümmern sich um Patienten und Bewohner der Region und teilen Werte wie Verantwortung, Nähe, Menschlichkeit, Kompetenz in einem agilen Umfeld, das der Realisierung von Projekten förderlich ist.\n\nBUILDING A COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nErkennen Sie sich selbst in dieser Beschreibung?\nPostulate dann direkt online durch Hinzufügen folgender Dokumente:\nIhren Lebenslauf, Ihr Anschreiben, in dem Sie Ihr Interesse an diesem Job erläutern,\nalle Ihre Praktikumsbewertungen sowie alle Ihre Schulberichte und Diplome erhalten.\nNur vollständige Dateien werden berücksichtigt.\nWenn Ihr Antrag ausgewählt ist, werden Sie nach dem Auszug aus Ihrem Strafregister gefragt.",
+        "de": "Das Hospitaller Ensemble de la Côte — EHC steht Ihnen seit mehr als 20 Jahren als Gesundheitsnetzwerk zur Verfügung. Es bringt Institutionen mit ergänzenden Missionen der Akutversorgung, Rehabilitation, Unterkunft in EMS und First Resort Medizin zusammen. Wir liefern mehr als 40 medizinische Disziplinen, um uns um jeden Patienten und Bewohner zu kümmern, dank unserer 2'050 Fachleute, die täglich arbeiten, um ihnen eine qualitativ hochwertige Versorgung zu bieten.\n\nWir suchen einen für das Morges Hospital:\n\nLehrling - Community Health and Care Assistant (M/W)\n\nAb 1. August 2027.\n\nWir bieten euch an\n\n• Die Möglichkeit, die Arbeitswelt in einer sich entwickelnden Institution zu entdecken, deren Mission es ist, sich um alle unsere Patienten und Bewohner zu kümmern.\n\n• Die Möglichkeit,\n\n• profitieren Sie von einer genauen Nachverfolgung während Ihres Lernens durch engagierte und erfahrene Trainer, die Sie zum Erfolg Ihres CSS SWC begleiten.\n\n• Beitrag zur Begleitung und Betreuung des Patienten eines medizinischen Dienstes im Krankenhaus Morges.\n\n• Die Möglichkeit, die \"Take Care\" in einer interdisziplinären Vision zu lernen und umzusetzen und den Reichtum der Palliativpflege zu entdecken.\n\n• Die Chance, Teil eines Dienstes zu sein, der das Lernen und die Entwicklung von Fähigkeiten fördert.\n\n• 6 Wochen jährliche Ferien, sowie 10 angebotene Ferien.\n\n• Ein Mobilitätsplan inklusive Teilnahme an Ihrer Reise mit dem Fahrrad, Basketball oder öffentlichen Verkehrsmitteln.\n\n• Kostenlose Pilates-Kurse, finanzielle Teilnahme an Sportveranstaltungen wie den 20 km von Lausanne oder Bike to Work, ein Katalog von Vorteilen mit Rabatten in den Bereichen Sport, Wohlfahrt, Freizeit, Mobilität, Versicherung und Finanzen.\n\n• Morgens warme Getränke und Mahlzeiten für CHF 8.50 in unseren Cafeterien.\n\n• Ein \"Pâquis Plage\" Business-Drink, um Momente der Geselligkeit während der schönen Tage zu teilen.\n\n• Die Möglichkeit, eine feste Zeit am Arbeitsplatz zu haben, um Ihre Abschlussprüfungen vorzubereiten.\n\n• Berufliche Möglichkeiten innerhalb der Institution am Ende Ihrer Ausbildung.\n\nIHR POSSEN\n\n• Eine obligatorische Schulabschlussbescheinigung oder Sie werden bald Ihre Ausbildung abschließen.\n\n• Ein gut definiertes professionelles Projekt, dank eines Behandlungsbeobachtungskurses, der Ihre Wahl bestätigte, war erforderlich.\n\n• Eine echte Motivation, Sie für 3 Jahre in die Begleitung von in ihrer Gesundheit geschwächten Patienten im Krankenhaus einzubeziehen.\n\n• Dynamisch, freiwillig und empathisch, zeigen Sie gute Reife und Leichtigkeit in der Teamarbeit.\n\n• Ein sehr gutes Französisch, eine gute Lernfähigkeit und ein Gefühl des Zuhörens.\n\nDIE ZIELE\n\n• Um das körperliche, soziale und psychische Wohlbefinden der Patienten in einer medizinischen Abteilung zu gewährleisten, indem sie auf ihre Bedürfnisse hören.\n\n• Geben Sie Ihre Unterstützung bei der Organisation der täglichen Aktivitäten des Patienten.\n\n• Beteiligen Sie sich am Management der direkten Umgebung des Patienten in Bezug auf Hygiene und Sicherheit.\n\n• Pflege, Anwendung bestimmter Behandlungen und Durchführung medizinisch-technischer Handlungen durch Delegation und unter der Verantwortung der Trainer und Krankenschwester.\n\nWIR SIND\n\n• Eine Ausbildungsfirma, die sich mit Nachfolgeausbildung beschäftigt, mit etwa 80 Auszubildenden in 16 verschiedenen Berufen, 200 HES-ES-Auszubildenden und fast 300 Ärzten in der Ausbildung.\n\n• Eine Einrichtung, bestehend aus Akut- und Rehabilitationseinrichtungen, einer Privatklinik, EMS, medizinischen Zentren und Daueraufenthalten in der Region La Côte und der ersten klinischen Hypnoseschule, die der Pflegegemeinschaft in der französischsprachigen Schweiz gewidmet ist.\n\n• Ein Netzwerk der Betreuung, das viele Möglichkeiten für die interne Transformation gemäß den Bestrebungen und Entwicklungsprojekten der Mitarbeiter ermöglicht.\n\n• Mehr als 2000 Mitarbeiter kümmern sich um Patienten und Bewohner der Region und teilen Werte wie Verantwortung, Nähe, Menschlichkeit, Kompetenz in einem agilen Umfeld, das der Realisierung von Projekten förderlich ist.\n\nBUILDING A COAST, THE NEXT TALENT OF OUR CARE NETWORK.\n\nErkennen Sie sich selbst in dieser Beschreibung?\nPostulate dann direkt online durch Hinzufügen folgender Dokumente:\nIhren Lebenslauf, Ihr Anschreiben, in dem Sie Ihr Interesse an diesem Job erläutern,\nalle Ihre Praktikumsbewertungen sowie alle Ihre Schulberichte und Diplome erhalten.\nNur vollständige Dateien werden berücksichtigt.\nWenn Ihr Antrag ausgewählt ist, werden Sie nach dem Auszug aus Ihrem Strafregister gefragt.",
         "fr": "L’Ensemble Hospitalier de la Côte — EHC est un réseau de santé à votre service depuis plus de 20 ans. Il réunit des établissements aux missions complémentaires de soins aigus, de réadaptation, d’hébergement en EMS et de médecine de premier recours. Nous délivrons plus de 40 disciplines médicales dans le but de prendre soin de chaque patient et résident, grâce à nos 2'050 professionnel·le·s œuvrant, au quotidien, pour leur offrir des soins de qualité.\n\nNous recherchons pour l'Hôpital de Morges un(e) :\n\nApprenti ASSC - Assistant soins et santé communautaire (F/H)\n\nDès le 1 er août 2027.\n\nNOUS T'OFFRONS\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patients et résidents.\n\n• L'opportunité de :\n\n• bénéficier d'un suivi de proximité durant ton apprentissage, par des formateurs impliqués et expérimentés, qui t'accompagneront vers la réussite de ton CFC d'ASSC.\n\n• contribuer à l'accompagnement et aux soins de la patientéle d'un service de médecine à l'Hôpital de Morges.\n\n• L'occasion d'apprendre et de mettre en place le « Prendre Soin » dans une vision interdisciplinaire et de découvrir la richesse des soins palliatifs.\n\n• La chance de faire partie d'un service propice à l’apprentissage et au développement de compétences.\n\n• La possibilité de découvrir le monde du travail au sein d'une institution en pleine évolution et dont la mission est de prendre soin de l'ensemble de nos patient-e-s et résident-e-s.\n\n• 6 semaines de vacances annuelles, ainsi que 10 jours fériés offerts.\n\n• Un plan mobilité comprenant une participation à ton trajet à vélo, en basket ou en transports publics.\n\n• Des cours de pilates gratuits, une participation financière à des événements sportifs tels que les 20km de Lausanne ou Bike to Work, un catalogue d’avantages proposant des rabais dans les domaines du sport, du bien-être, des loisirs, de la mobilité, des assurances et des finances.\n\n• Les boissons chaudes offertes le matin et des repas à CHF 8.50 dans nos cafétérias.\n\n• Une buvette d'entreprise « Pâquis Plage » pour partager des moments de convivialité lors des beaux jours.\n\n• La possibilité de bénéficier d'un temps défini sur la place de travail pour la préparation de tes examens finaux.\n\n• Des opportunités professionnelles au sein de l'institution à l'issue de ton apprentissage.\n\nTU POSSÈDES\n\n• Un certificat de fin de scolarité obligatoire ou tu arrives prochainement au terme de ta scolarité.\n\n• Un projet professionnel bien défini, grâce à un stage d’observation dans les soins qui t’a permis de confirmer ton choix, exigé.\n\n• Une réelle motivation à t'impliquer durant 3 ans dans l’accompagnement de patient-e-s fragilisé-e-s dans leur santé, en milieu hospitalier.\n\n• De nature dynamique, volontaire et empathique, tu fais preuve d'une bonne maturité et d’aisance dans le travail d’équipe.\n\n• Un très bon niveau de français, une bonne capacité d'apprentissage et le sens de l'écoute.\n\nTES OBJECTIFS\n\n• Assurer le bien-être physique, social et psychique des patients d'un service de Médecine, en étant à l'écoute de leurs besoins.\n\n• Apporter ton soutien dans l'organisation des activités quotidiennes de la patientèle.\n\n• Participer à la prise en charge de l'environnement direct du patient en matière d'hygiène et de sécurité.\n\n• Prodiguer des soins, appliquer certains traitements et effectuer des actes médico-techniques par délégation et sous la responsabilité des formatrices et de l'infirmier-ère.\n\nNOUS SOMMES\n\n• Une entreprise formatrice engagée dans la formation de la relève, comptant environ 80 apprentis dans 16 métiers différents, 200 stagiaires HES-ES et près de 300 médecins en formation.\n\n• Une institution comprenant des établissements de soins aigus et réadaptation, une clinique privée, des EMS, des centres médicaux et des permanences répartis dans la région de La Côte ainsi que la 1ère école d'hypnose clinique dédiée au milieu du soins en Suisse romande.\n\n• Un réseau de soins permettant de nombreuses opportunités de mutation interne selon les aspirations et projets de développement des collaborateurs.\n\n• Plus de 2000 collaborateurs prenant soin des patients et résidents de la région, en partageant des valeurs de Responsabilité, Proximité, Humanité, Compétence, dans un environnement agile favorisant la réalisation des projets.\n\nENSEMBLE CÔTE À CÔTE, DEVIENS LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nTe reconnais-tu dans cette description ?\nAlors postule directement en ligne en ajoutant les documents suivants :\nton CV, ta lettre de motivation expliquant ton intérêt pour ce métier,\nl'ensemble de tes évaluations de stages, ainsi que l’ensemble de tes bulletins scolaires et diplômes obtenus.\nSeuls les dossiers complets seront pris en compte.\nSi ta candidature est sélectionnée, l’extrait de ton casier judiciaire te sera demandé."
       },
+      "needsRetranslation": true,
       "location": "Morges",
       "canton": "VD",
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/apprenti-assc-assistant-soins-et-sante-communautaire-fh-3699",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.635Z",
+      "crawledAt": "2026-12-23T09:15:55.214Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3567,7 +3568,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.635Z",
+      "validThrough": "2027-01-22T09:15:55.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3601,7 +3602,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-soins-et-sante-communautaire-assc-medecine-fh-3778",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.631Z",
+      "crawledAt": "2026-12-23T09:15:55.210Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3650,7 +3651,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.631Z",
+      "validThrough": "2027-01-22T09:15:55.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3685,7 +3686,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/neuropsychologue-sous-supervision-fh-3788",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.628Z",
+      "crawledAt": "2026-12-23T09:15:55.207Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3748,7 +3749,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.628Z",
+      "validThrough": "2027-01-22T09:15:55.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3783,7 +3784,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-en-cardiologie-3787",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.624Z",
+      "crawledAt": "2026-12-23T09:15:55.201Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3832,7 +3833,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.624Z",
+      "validThrough": "2027-01-22T09:15:55.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3866,7 +3867,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-medecine-fh-3813",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.623Z",
+      "crawledAt": "2026-12-23T09:15:55.199Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3923,7 +3924,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.623Z",
+      "validThrough": "2027-01-22T09:15:55.199Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3958,7 +3959,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-rhumatologie-fh-3810",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.621Z",
+      "crawledAt": "2026-12-23T09:15:55.196Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4016,7 +4017,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:16:47.621Z",
+      "validThrough": "2027-01-25T09:15:55.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4050,7 +4051,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-assistant-medecine-interne-fh-novembre-2028-3815",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.619Z",
+      "crawledAt": "2026-12-23T09:15:55.194Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4099,7 +4100,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:16:47.619Z",
+      "validThrough": "2027-01-29T09:15:55.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4134,7 +4135,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/aide-ou-assc-ctr-3820",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.617Z",
+      "crawledAt": "2026-12-23T09:15:55.187Z",
       "addressLocality": "Gilly",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4189,7 +4190,7 @@
       },
       "streetAddress": "Gilly",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:16:47.617Z",
+      "validThrough": "2027-02-01T09:15:55.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4224,7 +4225,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-specialise-en-soins-palliatifs-fh-3819",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.613Z",
+      "crawledAt": "2026-12-23T09:15:55.180Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4273,7 +4274,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:16:47.613Z",
+      "validThrough": "2027-02-01T09:15:55.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4308,7 +4309,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/ergotherapeute-ctr-fh-3824",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.608Z",
+      "crawledAt": "2026-12-23T09:15:55.168Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4357,7 +4358,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:16:47.608Z",
+      "validThrough": "2027-02-15T09:15:55.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4392,7 +4393,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-de-famille-a-domicile-fh-3822",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.605Z",
+      "crawledAt": "2026-12-23T09:15:55.161Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4441,7 +4442,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:16:47.605Z",
+      "validThrough": "2027-02-02T09:15:55.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4476,7 +4477,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-specialiste-en-endocrinologie-fh-3827",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.603Z",
+      "crawledAt": "2026-12-23T09:15:55.158Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4553,7 +4554,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.603Z",
+      "validThrough": "2027-01-22T09:15:55.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4588,7 +4589,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-pediatre-avec-interet-pour-le-neurodeveloppement-fh-3826",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.602Z",
+      "crawledAt": "2026-12-23T09:15:55.156Z",
       "addressLocality": "Lavigny",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4637,7 +4638,7 @@
       },
       "streetAddress": "Lavigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.602Z",
+      "validThrough": "2027-01-22T09:15:55.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4672,7 +4673,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/aide-soignant-en-medecine-fh-3831",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.597Z",
+      "crawledAt": "2026-12-23T09:15:55.146Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4728,7 +4729,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medizinische-assistenz-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
           "aide-soignant-en-medecine-f-h-ehc-vd-morges-glv9iz",
           "infermiere-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-f-h-ehc-vd-morges",
@@ -4747,7 +4747,8 @@
           "infirmier-f-h-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
           "infirmier-specialise-soins-intensifs-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
-          "aide-soignant-en-medecine-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges"
+          "aide-soignant-en-medecine-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges",
+          "medizinische-assistenz-m-w-d-ensemble-hospitalier-de-la-cote-ehc-morges"
         ],
         "en": [
           "medical-caregiver-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
@@ -4777,7 +4778,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.597Z",
+      "validThrough": "2027-01-22T09:15:55.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4811,7 +4812,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/fellowship-en-antalgie-fh-3829",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.595Z",
+      "crawledAt": "2026-12-23T09:15:55.141Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4854,7 +4855,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:16:47.595Z",
+      "validThrough": "2027-02-15T09:15:55.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4889,7 +4890,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecins-de-permanence-fh-3834",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.593Z",
+      "crawledAt": "2026-12-23T09:15:55.137Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -4938,7 +4939,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:16:47.593Z",
+      "validThrough": "2027-02-18T09:15:55.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4972,7 +4973,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-chirurgie-fh-3835",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.592Z",
+      "crawledAt": "2026-12-23T09:15:55.134Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5035,7 +5036,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.592Z",
+      "validThrough": "2027-01-22T09:15:55.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5069,7 +5070,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-3836",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.590Z",
+      "crawledAt": "2026-12-23T09:15:55.130Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5116,7 +5117,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:16:47.590Z",
+      "validThrough": "2027-02-19T09:15:55.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5150,7 +5151,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-medical-fh-permanence-des-halles-3840",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.588Z",
+      "crawledAt": "2026-12-23T09:15:55.125Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5199,7 +5200,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:16:47.588Z",
+      "validThrough": "2027-02-26T09:15:55.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5234,7 +5235,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/electricien-fh-3839",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.586Z",
+      "crawledAt": "2026-12-23T09:15:55.121Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5285,7 +5286,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.586Z",
+      "validThrough": "2027-01-22T09:15:55.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5320,7 +5321,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-radiologie-hopital-de-morges-3838",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.583Z",
+      "crawledAt": "2026-12-23T09:15:55.113Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5369,7 +5370,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:16:47.583Z",
+      "validThrough": "2027-03-18T09:15:55.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5403,7 +5404,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/assistant-medical-fh-centre-medical-epfl-3842",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.580Z",
+      "crawledAt": "2026-12-23T09:15:55.101Z",
       "addressLocality": "Ecublens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5446,7 +5447,7 @@
       },
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:16:47.580Z",
+      "validThrough": "2027-03-18T09:15:55.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5480,7 +5481,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/secretaire-medicale-fh-3847",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.571Z",
+      "crawledAt": "2026-12-23T09:15:55.074Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5529,7 +5530,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:16:47.571Z",
+      "validThrough": "2027-03-18T09:15:55.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5564,7 +5565,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-3848",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.568Z",
+      "crawledAt": "2026-12-23T09:15:55.069Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5613,7 +5614,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:16:47.568Z",
+      "validThrough": "2027-03-18T09:15:55.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5647,7 +5648,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/technicien-biomedical-fh-3852",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.541Z",
+      "crawledAt": "2026-12-23T09:15:55.002Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5690,7 +5691,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.541Z",
+      "validThrough": "2027-01-22T09:15:55.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5725,7 +5726,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-fh-en-ctr-3851",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.539Z",
+      "crawledAt": "2026-12-23T09:15:54.998Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5768,7 +5769,7 @@
       },
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.539Z",
+      "validThrough": "2027-01-22T09:15:54.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5803,7 +5804,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/receptionniste-3854",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.489Z",
+      "crawledAt": "2026-12-23T09:15:54.928Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5852,7 +5853,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:16:47.489Z",
+      "validThrough": "2027-03-19T09:15:54.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5887,7 +5888,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-gastro-enterologie-fh-3855",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.485Z",
+      "crawledAt": "2026-12-23T09:15:54.919Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -5936,7 +5937,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:16:47.485Z",
+      "validThrough": "2027-03-22T09:15:54.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5971,7 +5972,7 @@
       "url": "https://emploi.ehc-vd.ch/fr/nos-offres/infirmier-en-pediatrie-fh-3849",
       "source": "EHC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:47.474Z",
+      "crawledAt": "2026-12-23T09:15:54.903Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -6018,7 +6019,7 @@
       },
       "streetAddress": "Morges",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:47.474Z",
+      "validThrough": "2027-01-22T09:15:54.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6092,92 +6093,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-22T21:16:47.739Z"
-    },
-    {
-      "id": "ehc-vd-355f2cd7582c",
-      "slug": "specialista-medico-in-medicina-di-emergenza-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
-      "slugByLocale": {
-        "it": "specialista-medico-in-medicina-di-emergenza-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "en": "medical-officer-specialist-in-emergency-medicine-m-f-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "de": "facharzt-fur-notfallmedizin-m-w-ensemble-hospitalier-de-la-cote-ehc-morges",
-        "fr": "medecin-cadre-specialiste-en-medecine-d-urgence-f-h-ehc-vd-morges"
-      },
-      "company": "Ensemble hospitalier de la Côte (EHC)",
-      "companyKey": "ehc-vd",
-      "companyDomain": "ehc-vd.ch",
-      "title": "Médecin cadre spécialiste en médecine d’urgence (F/H)",
-      "titleByLocale": {
-        "it": "Specialista medico in medicina di emergenza (M/F)",
-        "en": "Medical Officer Specialist in Emergency Medicine (M/F)",
-        "de": "Facharzt für Notfallmedizin (M/W)",
-        "fr": "Médecin cadre spécialiste en médecine d’urgence (F/H)"
-      },
-      "description": "Médecin cadre spécialiste en médecine d’urgence (F/H)\n\nDate d’entrée en fonction et taux d’activité à définir.\n\nVOUS POSSÉDEZ\n\n• Titre ISFM de spécialiste en médecine interne générale ou titre jugé équivalent.\n\n• Formation approfondie interdisciplinaire en médecine d’urgence hospitalière et attestation de formation complémentaire en médecine d’urgence préhospitalière.\n\n• Attestation de formation complémentaire Ultrasonographie Point-of-Care - POCUS\n\n• Expérience clinique confirmée dans la prise en charge des urgences.\n\n• Aptitudes au leadership, au sens des responsabilités et capacité à fédérer une équipe interprofessionnelle.\n\n• Intérêt marqué pour l’enseignement, la qualité et la sécurité des soins ainsi que le développement de nouveaux projets.\n\nVOS OBJECTIFS\n\n• Assurer la prise en charge médicale des patients adultes : soins, investigation, traitement\n\n• Veiller à une prise en charge des patients adultes dans un délai d'attente court (avec et sans rendez-vous et tout type d'urgences)\n\nPour tout renseignement complémentaire concernant le poste ou le projet de développement des urgences, nous vous invitons à contacter le Dr Thomas Schmutz, médecin-chef des Urgences de l’EHC, à l’adresse suivante : thomas.schmutz@ehc.vd.ch\n\nENSEMBLE CÔTE À CÔTE, SOYEZ LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nCliquez sur Postulez en ajoutant les documents suivants :\n CV, lettre de motivation, certificats de travail, diplômes et vos reconnaissances.\n Si votre candidature est sélectionnée, l’extrait de votre casier judiciaire vous sera demandé.",
-      "descriptionByLocale": {
-        "it": "L'Ensemble Hospitalier de la Côte (EHC) è una rete sanitaria che serve la popolazione da oltre 25 anni. Offre una gamma di servizi di assistenza alla comunità, tra cui servizi di emergenza e strutture mediche. Nell'ambito di un ambizioso progetto per sviluppare e coordinare la risposta all'emergenza a livello regionale, l'EHC si propone di rafforzare il proprio team medico e di trovare un alto ufficiale medico specializzato in medicina d'emergenza (M/F) per il suo Dipartimento di Emergenza e la sua rete di stazioni di servizio. Ti unirai a un team impegnato nella trasformazione, con l'ambizione di migliorare i viaggi dei pazienti, di rafforzare la qualità e la sicurezza della cura e di sviluppare una vera esperienza nella medicina d'emergenza all'interno della rete.\n\nSpecialista medico in medicina di emergenza (M/F)\n\nData di inizio e tasso di attività da definire.\n\nNoi ti\n\n• L'opportunità di partecipare attivamente alla costruzione e allo sviluppo di un'organizzazione regionale di medicina d'emergenza.\n\n• Un ambiente di lavoro dinamico interprofessionale che promuove collaborazione, innovazione e miglioramento continuo delle pratiche.\n\n• La possibilità di contribuire alla strutturazione dei progetti nel campo della formazione, della simulazione, della qualità e dell'organizzazione della cura.\n\n• Un ruolo di medico esecutivo che combina l'attività clinica, la supervisione e la partecipazione allo sviluppo dei servizi.\n\nTu lo sai\n\n• Titolo ISFM di specialisti in medicina interna generale o equivalente.\n\n• Formazione interdisciplinare interdisciplinare in medicina di emergenza ospedaliera e certificato di ulteriore formazione in medicina di emergenza pre-ospedale.\n\n• Certificazione di ulteriore formazione Ultrasonografia Point-of-Care - POCUS\n\n• Esperienza clinica confermata nella gestione delle emergenze.\n\n• Leadership, responsabilità e capacità di unire un team interprofessionale.\n\n• Interessi in materia di istruzione, qualità e sicurezza della cura e dello sviluppo di nuovi progetti.\n\nOBIETTIVI\n\n• Fornire assistenza medica per i pazienti adulti: assistenza, indagine, trattamento\n\n• Assicurarsi che i pazienti adulti siano curati entro un breve periodo di attesa (con e senza appuntamenti e qualsiasi tipo di emergenze)\n\nSiamo\n\n• Un'istituzione costituita da strutture di cura e riabilitazione acuta, una clinica privata, SME, centri medici e permanenze nella regione di La Côte e la prima scuola di ipnosi clinica dedicata alla comunità di cura in Svizzera francofona.\n\n• Una rete di cura che permette molte opportunità di trasformazione interna secondo le aspirazioni e i progetti di sviluppo dei collaboratori.\n\n• Più di 2.000 dipendenti che si occupano di pazienti e residenti della regione, condividono valori di Responsabilità, Proximità, Umanità, Competenza, in un ambiente agile favorevole alla realizzazione di progetti.\n\n• Una società di formazione impegnata in formazione di successione, con circa 80 apprendisti in 16 diversi scambi, 200 HES-ES tirocinanti e quasi 300 medici in formazione.\n\nPer ulteriori informazioni sul progetto di sviluppo post o di emergenza, contattare Dr. Thomas Schmutz, EHC Chief Emergency Medical Officer presso thomas.schmutz@ehc.vd.ch\n\nEssere il prossimo evento della nostra rete.\n\nTi riconosci in questa descrizione?\nFare clic su Applica aggiungendo i seguenti documenti:\nCV, lettera di copertura, certificati di lavoro (necessario per il calcolo dei salari) e diplomi.\nSe la tua domanda è selezionata, ti verrà chiesto l'estratto dal tuo record penale.",
-        "en": "The Ensemble Hospitalier de la Côte (EHC) has been a health network serving the population for more than 25 years. It offers a range of community care services, including emergency services and medical facilities. As part of an ambitious project to develop and coordinate the response to the emergency at the regional level, the EHC aims to strengthen its medical team and to find a senior medical officer specializing in emergency medicine (M/F) for its Emergency Department and its network of duty stations. You will join a team committed to transformation, with the ambition to improve patient journeys, to strengthen the quality and safety of care and to develop genuine expertise in emergency medicine within the network.\n\nMedical Officer Specialist in Emergency Medicine (M/F)\n\nStart date and activity rate to be defined.\n\nWE OFFER YOU\n\n• The opportunity to participate actively in the construction and development of a regional emergency medicine organisation.\n\n• A dynamic interprofessional working environment that promotes collaboration, innovation and continuous improvement of practices.\n\n• The possibility of contributing to structuring projects in the fields of training, simulation, quality and organisation of care.\n\n• A role as an executive physician combining clinical activity, supervision and participation in service development.\n\nYOU MAY\n\n• ISFM title of specialist in general internal medicine or equivalent.\n\n• Interdisciplinary interdisciplinary training in hospital emergency medicine and certificate of further training in pre-hospital emergency medicine.\n\n• Certification of further training Ultrasonography Point-of-Care - POCUS\n\n• Confirmed clinical experience in emergency management.\n\n• Leadership, responsibility and ability to unite an interprofessional team.\n\n• Interest in education, quality and safety of care and development of new projects.\n\nOBJECTIVES\n\n• Provide medical care for adult patients: care, investigation, treatment\n\n• Ensure that adult patients are cared for within a short waiting period (with and without appointments and any type of emergencies)\n\nWE ARE\n\n• An institution consisting of acute care and rehabilitation facilities, a private clinic, EMS, medical centres and permanences in the region of La Côte and the first clinical hypnosis school dedicated to the care community in French-speaking Switzerland.\n\n• A network of care allowing many opportunities for internal transformation according to the aspirations and development projects of the collaborators.\n\n• More than 2,000 employees taking care of patients and residents of the region, sharing values of Responsibility, Proximity, Humanity, Competence, in an agile environment conducive to the realization of projects.\n\n• A training company engaged in succession training, with about 80 apprentices in 16 different trades, 200 HES-ES trainees and nearly 300 doctors in training.\n\nFor further information on the post or emergency development project, please contact Dr. Thomas Schmutz, EHC Chief Emergency Medical Officer at thomas.schmutz@ehc.vd.ch\n\nBE THE NEXT TALENT OF OUR CARE NETWORK.\n\nDo you recognize yourself in this description?\nClick Apply by adding the following documents:\nCV, cover letter, work certificates (necessary for the calculation of wages) and diplomas.\nIf your application is selected, you will be asked for the extract from your criminal record.",
-        "de": "Das Ensemble Hospitalier de la Côte (EHC) ist seit mehr als 25 Jahren ein Gesundheitsnetzwerk für die Bevölkerung. Es bietet eine Reihe von kommunalen Pflegediensten, darunter Notfalldienste und medizinische Einrichtungen. Im Rahmen eines ehrgeizigen Projekts zur Entwicklung und Koordinierung der Reaktion auf den Notfall auf regionaler Ebene zielt die EHC darauf ab, ihr medizinisches Team zu stärken und einen leitenden Arzt zu finden, der sich auf die Notfallmedizin (M/W) für ihre Notfallabteilung und ihr Netz von Dienststationen spezialisiert hat. Sie werden einem Team beitreten, das sich der Transformation verschrieben hat, mit dem Ziel, die Patientenreise zu verbessern, die Qualität und Sicherheit der Versorgung zu stärken und innerhalb des Netzwerks echtes Fachwissen in der Notfallmedizin zu entwickeln.\n\nFacharzt für Notfallmedizin (M/W)\n\nStartdatum und Aktivitätsrate sind festzulegen.\n\nWir bieten euch an\n\n• Die Möglichkeit, sich aktiv am Aufbau und der Entwicklung einer regionalen Notfallmedizinorganisation zu beteiligen.\n\n• Ein dynamisches interprofessionelles Arbeitsumfeld, das die Zusammenarbeit, Innovation und kontinuierliche Verbesserung von Praktiken fördert.\n\n• Die Möglichkeit, zur Strukturierung von Projekten in den Bereichen Ausbildung, Simulation, Qualität und Organisation der Pflege beizutragen.\n\n• Eine Rolle als leitender Arzt, der klinische Aktivität, Überwachung und Teilnahme an der Serviceentwicklung kombiniert.\n\nDürfen\n\n• ISFM Titel des Spezialisten für allgemeine Innere Medizin oder gleichwertig.\n\n• Interdisziplinäre interdisziplinäre Ausbildung in der Krankenhaus-Notfallmedizin und Bescheinigung der Weiterbildung in der vorklinischen Notfallmedizin.\n\n• Zertifizierung der Weiterbildung Ultrasonography Point-of-Care - POCUS\n\n• Bestätigte klinische Erfahrung im Notfallmanagement.\n\n• Führung, Verantwortung und Fähigkeit, ein interprofessionelles Team zu vereinen.\n\n• Interesse an Bildung, Qualität und Sicherheit der Pflege und Entwicklung neuer Projekte.\n\nZIELE\n\n• Medizinische Versorgung für erwachsene Patienten: Pflege, Untersuchung, Behandlung\n\n• Stellen Sie sicher, dass erwachsene Patienten innerhalb einer kurzen Wartezeit betreut werden (mit und ohne Termine und jede Art von Notfällen)\n\nWIR SIND\n\n• Eine Einrichtung, bestehend aus Akut- und Rehabilitationseinrichtungen, einer Privatklinik, EMS, medizinischen Zentren und Daueraufenthalten in der Region La Côte und der ersten klinischen Hypnoseschule, die der Pflegegemeinschaft in der französischsprachigen Schweiz gewidmet ist.\n\n• Ein Netzwerk der Betreuung, das viele Möglichkeiten für die interne Transformation gemäß den Bestrebungen und Entwicklungsprojekten der Mitarbeiter ermöglicht.\n\n• Mehr als 2.000 Mitarbeiter kümmern sich um Patienten und Bewohner der Region und teilen Werte wie Verantwortung, Nähe, Menschlichkeit, Kompetenz in einem agilen Umfeld, das der Realisierung von Projekten förderlich ist.\n\n• Eine Ausbildungsfirma, die sich mit Nachfolgeausbildung beschäftigt, mit etwa 80 Auszubildenden in 16 verschiedenen Berufen, 200 HES-ES-Auszubildenden und fast 300 Ärzten in der Ausbildung.\n\nFür weitere Informationen zum Post- oder Notfallentwicklungsprojekt wenden Sie sich bitte an Dr. Thomas Schmutz, EHC Chief Emergency Medical Officer bei thomas.schmutz@ehc.vd.ch\n\nSei das nächste Talent unseres Pflegenetzes.\n\nErkennst du dich selbst in dieser Beschreibung?\nKlicken Sie auf Anwenden, indem Sie die folgenden Dokumente hinzufügen:\nLebenslauf, Anschreiben, Arbeitsbescheinigungen (für die Berechnung der Löhne erforderlich) und Diplome.\nWenn Ihre Bewerbung ausgewählt ist, werden Sie nach dem Auszug aus Ihrem Strafregister gefragt.",
-        "fr": "Médecin cadre spécialiste en médecine d’urgence (F/H)\n\nDate d’entrée en fonction et taux d’activité à définir.\n\nVOUS POSSÉDEZ\n\n• Titre ISFM de spécialiste en médecine interne générale ou titre jugé équivalent.\n\n• Formation approfondie interdisciplinaire en médecine d’urgence hospitalière et attestation de formation complémentaire en médecine d’urgence préhospitalière.\n\n• Attestation de formation complémentaire Ultrasonographie Point-of-Care - POCUS\n\n• Expérience clinique confirmée dans la prise en charge des urgences.\n\n• Aptitudes au leadership, au sens des responsabilités et capacité à fédérer une équipe interprofessionnelle.\n\n• Intérêt marqué pour l’enseignement, la qualité et la sécurité des soins ainsi que le développement de nouveaux projets.\n\nVOS OBJECTIFS\n\n• Assurer la prise en charge médicale des patients adultes : soins, investigation, traitement\n\n• Veiller à une prise en charge des patients adultes dans un délai d'attente court (avec et sans rendez-vous et tout type d'urgences)\n\nPour tout renseignement complémentaire concernant le poste ou le projet de développement des urgences, nous vous invitons à contacter le Dr Thomas Schmutz, médecin-chef des Urgences de l’EHC, à l’adresse suivante : thomas.schmutz@ehc.vd.ch\n\nENSEMBLE CÔTE À CÔTE, SOYEZ LE PROCHAIN TALENT DE NOTRE RESEAU DE SOIN.\n\nCliquez sur Postulez en ajoutant les documents suivants :\nCV, lettre de motivation, certificats de travail, diplômes et vos reconnaissances.\nSi votre candidature est sélectionnée, l’extrait de votre casier judiciaire vous sera demandé."
-      },
-      "needsRetranslation": false,
-      "location": "Morges",
-      "canton": "VD",
-      "url": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-cadre-specialiste-en-medecine-durgence-fh-3793",
-      "source": "EHC Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-21T21:45:51.780Z",
-      "addressLocality": "Morges",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1110",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.ehc-vd.ch/fr/nos-offres/medecin-cadre-specialiste-en-medecine-durgence-fh-3793",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "medecin-cadre-specialiste-en-medecine-d-urgence-f-h-ehc-vd-morges"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-cadre-specialiste-en-medecine-d-urgence-f-h-ehc-vd-morges"
-        ],
-        "en": [
-          "medecin-cadre-specialiste-en-medecine-d-urgence-f-h-ehc-vd-morges"
-        ],
-        "de": [
-          "medecin-cadre-specialiste-en-medecine-d-urgence-f-h-ehc-vd-morges"
-        ]
-      },
-      "firstSeenAt": "2026-10-16T09:14:03.369Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Morges",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:45:51.780Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T10:04:42.892Z"
     }
   ]
 }
