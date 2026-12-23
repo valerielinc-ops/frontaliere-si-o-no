@@ -1,21 +1,23 @@
 import { useState, useMemo, useEffect, useCallback, type CSSProperties } from 'react';
 import { useTranslation } from '@/services/i18n';
-import { Clock, MapPin, AlertTriangle, TrendingUp, TrendingDown, Minus, Info, Database, Cpu, Loader2 } from 'lucide-react';
-import { borderCrossings } from '@/data/borderCrossings';
+import { Clock, MapPin, AlertTriangle, TrendingUp, TrendingDown, Minus, Info, Database, Loader2 } from 'lucide-react';
 import { reportCaughtError } from '@/services/errorReporter';
+import { typicalWaitLabel } from '@/services/borderWaitBand';
 import { PUBLIC_TRAFFIC_HISTORY_URL } from '@/services/publicTrafficEndpoints';
 import { PUBLIC_TRAFFIC_HISTORY_TARGETS } from '../../functions/src/publicTrafficHistoryData.js';
 
 /* ─── Types ─── */
 
-interface TrafficPattern {
- baseWaitMinutes: number;
- hourMultiplier: Record<number, number>; // 0-23
- dayMultiplier: Record<number, number>; // 0=Sun..6=Sat
+/** Day (0-6) → hour (0-23), both Swiss time → average minutes (or number of readings) */
+type AggregatedTraffic = Record<number, Record<number, number>>;
+
+interface CrossingHistory {
+ minutes: AggregatedTraffic;
+ samples: AggregatedTraffic;
 }
 
-/** Aggregated observed data: day (0-6) → hour (0-23) → average minutes */
-type AggregatedTraffic = Record<number, Record<number, number>>;
+/** An hour is called best or worst only with this many readings behind it. */
+const MIN_CELL_SAMPLES = 4;
 
 function isAggregatedTraffic(value: unknown): value is AggregatedTraffic {
  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -32,41 +34,6 @@ function isAggregatedTraffic(value: unknown): value is AggregatedTraffic {
  return hasReading;
 }
 
-/* ─── Fallback: static traffic pattern model ─── */
-
-const CROSSING_PATTERNS: Record<string, TrafficPattern> = {
- 'Chiasso - Strada': {
- baseWaitMinutes: 8,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.2, 5: 0.5, 6: 1.2, 7: 2.8, 8: 3.0, 9: 2.0, 10: 1.0, 11: 0.8, 12: 0.9, 13: 0.8, 14: 0.7, 15: 1.0, 16: 1.8, 17: 2.8, 18: 3.5, 19: 2.5, 20: 1.0, 21: 0.5, 22: 0.3, 23: 0.2 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.9, 3: 0.95, 4: 1.0, 5: 1.5, 6: 0.6 },
- },
- 'Chiasso - Brogeda': {
- baseWaitMinutes: 10,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.2, 5: 0.4, 6: 1.0, 7: 2.5, 8: 3.2, 9: 2.2, 10: 1.1, 11: 0.8, 12: 0.9, 13: 0.8, 14: 0.7, 15: 1.0, 16: 1.9, 17: 3.0, 18: 4.0, 19: 2.8, 20: 1.0, 21: 0.5, 22: 0.3, 23: 0.2 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.9, 3: 0.95, 4: 1.0, 5: 1.5, 6: 0.6 },
- },
- 'Gaggiolo': {
- baseWaitMinutes: 6,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.3, 5: 0.6, 6: 1.5, 7: 3.0, 8: 2.5, 9: 1.5, 10: 0.8, 11: 0.7, 12: 0.8, 13: 0.7, 14: 0.6, 15: 0.9, 16: 1.5, 17: 2.5, 18: 3.0, 19: 2.0, 20: 0.8, 21: 0.4, 22: 0.2, 23: 0.1 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.95, 3: 1.0, 4: 1.0, 5: 1.4, 6: 0.5 },
- },
- 'Ponte Tresa': {
- baseWaitMinutes: 5,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.3, 5: 0.5, 6: 1.3, 7: 2.5, 8: 2.2, 9: 1.4, 10: 0.8, 11: 0.7, 12: 0.8, 13: 0.7, 14: 0.6, 15: 0.8, 16: 1.4, 17: 2.2, 18: 2.8, 19: 1.8, 20: 0.7, 21: 0.4, 22: 0.2, 23: 0.1 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.9, 3: 1.0, 4: 1.0, 5: 1.3, 6: 0.5 },
- },
- 'Stabio': {
- baseWaitMinutes: 4,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.3, 5: 0.6, 6: 1.4, 7: 2.6, 8: 2.3, 9: 1.3, 10: 0.7, 11: 0.6, 12: 0.7, 13: 0.6, 14: 0.5, 15: 0.8, 16: 1.3, 17: 2.0, 18: 2.5, 19: 1.5, 20: 0.6, 21: 0.3, 22: 0.2, 23: 0.1 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.9, 3: 0.95, 4: 1.0, 5: 1.3, 6: 0.5 },
- },
- 'Ponte Chiasso': {
- baseWaitMinutes: 5,
- hourMultiplier: { 0: 0.1, 1: 0.1, 2: 0.1, 3: 0.1, 4: 0.2, 5: 0.5, 6: 1.2, 7: 2.4, 8: 2.6, 9: 1.6, 10: 0.9, 11: 0.7, 12: 0.8, 13: 0.7, 14: 0.6, 15: 0.9, 16: 1.5, 17: 2.4, 18: 3.0, 19: 2.0, 20: 0.8, 21: 0.4, 22: 0.2, 23: 0.1 },
- dayMultiplier: { 0: 0.3, 1: 1.0, 2: 0.9, 3: 0.95, 4: 1.0, 5: 1.5, 6: 0.6 },
- },
-};
-
 const CROSSING_NAMES = PUBLIC_TRAFFIC_HISTORY_TARGETS.map(target => target.name);
 const DAY_NAMES_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -75,10 +42,10 @@ const PEAK_HOURS = new Set([5, 6, 7, 8, 9, 17, 18, 19, 20, 21]);
 /* ─── localStorage cache for aggregated history ─── */
 
 const IS_TEST_ENV = typeof process !== 'undefined' && (process.env.NODE_ENV === 'test' || !!process.env.VITEST);
-const HISTORY_LS_KEY = 'traffic_history_attested_cache';
+const HISTORY_LS_KEY = 'traffic_history_swiss_time_cache';
 const HISTORY_LS_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours — historical aggregates change slowly
 
-function getHistoryCache(): Record<string, AggregatedTraffic> | null {
+function getHistoryCache(): Record<string, CrossingHistory> | null {
  if (IS_TEST_ENV) return null;
  try {
  const raw = localStorage.getItem(HISTORY_LS_KEY);
@@ -86,11 +53,11 @@ function getHistoryCache(): Record<string, AggregatedTraffic> | null {
  const parsed = JSON.parse(raw);
  if (!parsed?.data || typeof parsed.timestamp !== 'number') return null;
  if ((Date.now() - parsed.timestamp) >= HISTORY_LS_TTL_MS) return null;
- return parsed.data as Record<string, AggregatedTraffic>;
+ return parsed.data as Record<string, CrossingHistory>;
  } catch { return null; }
 }
 
-function setHistoryCache(data: Record<string, AggregatedTraffic>): void {
+function setHistoryCache(data: Record<string, CrossingHistory>): void {
  if (IS_TEST_ENV) return;
  try {
  localStorage.setItem(HISTORY_LS_KEY, JSON.stringify({ data, timestamp: Date.now() }));
@@ -100,53 +67,36 @@ function setHistoryCache(data: Record<string, AggregatedTraffic>): void {
 /* ─── Public read-model fetch ─── */
 
 /** Fetches the server-side aggregate without exposing Firestore to the browser. */
-async function fetchAndAggregate(crossingNames: string[]): Promise<Record<string, AggregatedTraffic>> {
+async function fetchAndAggregate(crossingNames: string[]): Promise<Record<string, CrossingHistory>> {
  // 1. Fresh localStorage cache — skip the endpoint on repeat page loads within TTL
  const cached = getHistoryCache();
  if (cached) return cached;
 
  const response = await fetch(PUBLIC_TRAFFIC_HISTORY_URL, { credentials: 'omit', mode: 'cors' });
  if (!response.ok) throw new Error(`trafficHistory HTTP ${response.status}`);
- const payload = await response.json() as { history?: unknown };
+ const payload = await response.json() as { history?: unknown; sampleCounts?: Record<string, unknown> };
  if (!payload || typeof payload.history !== 'object' || payload.history === null || Array.isArray(payload.history)) {
   throw new Error('invalid trafficHistory response');
  }
 
  const allowedNames = new Set(crossingNames);
- const result: Record<string, AggregatedTraffic> = {};
+ const result: Record<string, CrossingHistory> = {};
  for (const [name, value] of Object.entries(payload.history)) {
   if (!allowedNames.has(name) || !isAggregatedTraffic(value)) continue;
-  result[name] = value;
+  const samples = payload.sampleCounts?.[name];
+  result[name] = { minutes: value, samples: isAggregatedTraffic(samples) ? samples : {} };
  }
  if (Object.keys(result).length > 0) setHistoryCache(result);
  return result;
 }
 
-/* ─── Wait-time lookup with observed-data fallback ─── */
-
-function getWaitMinutes(
- crossing: string,
- day: number,
- hour: number,
- realData: Record<string, AggregatedTraffic>,
-): number {
- const real = realData[crossing];
- if (real?.[day]?.[hour] !== undefined) return real[day][hour];
-
- // Fallback to static model
- const pattern = CROSSING_PATTERNS[crossing];
- if (!pattern) return 0;
- const hMult = pattern.hourMultiplier[hour] ?? 0.5;
- const dMult = pattern.dayMultiplier[day] ?? 1.0;
- return Math.round(pattern.baseWaitMinutes * hMult * dMult);
+/** Average minutes measured in that hour; `null` when nobody measured it. */
+function getWaitMinutes(history: CrossingHistory | undefined, day: number, hour: number): number | null {
+ return history?.minutes[day]?.[hour] ?? null;
 }
 
-/** Returns the number of crossings that have real observed data loaded */
-export function countRealCrossings(realData: Record<string, AggregatedTraffic>): number {
- return Object.keys(realData).length;
-}
-
-function getColorClass(minutes: number): string {
+function getColorClass(minutes: number | null): string {
+ if (minutes === null) return 'bg-surface-raised text-subtle';
  if (minutes <= 2) return 'bg-success-subtle text-success';
  if (minutes <= 5) return 'bg-success-subtle text-success';
  if (minutes <= 10) return 'bg-warning-subtle text-warning';
@@ -162,9 +112,9 @@ function getTrendIcon(current: number, previous: number) {
 }
 
 export default function TrafficHistory() {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const [selectedCrossing, setSelectedCrossing] = useState(CROSSING_NAMES[0]);
- const [realData, setRealData] = useState<Record<string, AggregatedTraffic>>({});
+ const [realData, setRealData] = useState<Record<string, CrossingHistory>>({});
  const [loading, setLoading] = useState(true);
 
  /* Fetch the public traffic-history read model on mount */
@@ -174,7 +124,7 @@ export default function TrafficHistory() {
  const data = await fetchAndAggregate(CROSSING_NAMES);
  setRealData(data);
  } catch (err) {
- console.warn('[TrafficHistory] Public history fetch failed, using fallback model', err);
+ console.warn('[TrafficHistory] Public history fetch failed', err);
  reportCaughtError(err, 'TrafficHistory.loadData');
  } finally {
  setLoading(false);
@@ -183,29 +133,25 @@ export default function TrafficHistory() {
 
  useEffect(() => { loadData(); }, [loadData]);
 
- const dataSource: 'firestore' | 'model' = realData[selectedCrossing] ? 'firestore' : 'model';
+ const history = realData[selectedCrossing];
+ const notAvailable = typicalWaitLabel(undefined, locale);
 
- /* Best & worst time analysis */
+ /* Best & worst time analysis: measured weekday hours only */
  const analysis = useMemo(() => {
- let bestDay = 0, bestHour = 0, bestWait = 999;
- let worstDay = 0, worstHour = 0, worstWait = 0;
+ const cells = [1, 2, 3, 4, 5].flatMap(day => Object.entries(history?.minutes[day] ?? {})
+ .filter(([hour]) => (history?.samples[day]?.[Number(hour)] ?? 0) >= MIN_CELL_SAMPLES)
+ .map(([hour, wait]) => ({ day, hour: Number(hour), wait })));
+ const best = cells.reduce<typeof cells[number] | null>((min, cell) => (min === null || cell.wait < min.wait ? cell : min), null);
+ const worst = cells.reduce<typeof cells[number] | null>((max, cell) => (max === null || cell.wait > max.wait ? cell : max), null);
+ const differ = best !== null && worst !== null && worst.wait > best.wait;
 
- for (let d = 1; d <= 5; d++) {
- for (let h = 5; h <= 10; h++) {
- const w = getWaitMinutes(selectedCrossing, d, h, realData);
- if (w < bestWait) { bestWait = w; bestDay = d; bestHour = h; }
- if (w > worstWait) { worstWait = w; worstDay = d; worstHour = h; }
- }
- }
-
- const dayAverages = DAY_NAMES_IT.map((name, d) => {
- const hours7to9 = [7, 8, 9].map(h => getWaitMinutes(selectedCrossing, d, h, realData));
- const avg = Math.round(hours7to9.reduce((a, b) => a + b, 0) / 3);
- return { name, avg, day: d };
+ const dayAverages = DAY_NAMES_IT.map((name, day) => {
+ const measured = [7, 8, 9].map(hour => getWaitMinutes(history, day, hour)).filter((wait): wait is number => wait !== null);
+ return { name, day, avg: measured.length === 0 ? null : Math.round(measured.reduce((a, b) => a + b, 0) / measured.length) };
  });
 
- return { bestDay, bestHour, bestWait, worstDay, worstHour, worstWait, dayAverages };
- }, [selectedCrossing, realData]);
+ return { best: differ ? best : null, worst: differ ? worst : null, dayAverages };
+ }, [history]);
 
  /* Heatmap data */
  const heatmapData = useMemo(() => {
@@ -214,12 +160,11 @@ export default function TrafficHistory() {
  dayIdx,
  hours: HOURS.map(h => ({
  hour: h,
- wait: getWaitMinutes(selectedCrossing, dayIdx, h, realData),
+ wait: getWaitMinutes(history, dayIdx, h),
  })),
  }));
- }, [selectedCrossing, realData]);
+ }, [history]);
 
- const crossingInfo = borderCrossings.find(c => c.name.includes(selectedCrossing.split(' - ')[0]));
 
  return (
  <div className="max-w-4xl mx-auto space-y-6">
@@ -238,12 +183,12 @@ export default function TrafficHistory() {
  </span>
  ) : (
  <span className={`inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-medium ${
- dataSource === 'firestore'
+ history
  ? 'bg-success-subtle text-success'
  : 'bg-warning-subtle text-warning'
  }`}>
- {dataSource === 'firestore' ? <Database size={12} /> : <Cpu size={12} />}
- {dataSource === 'firestore' ? t('trafficHistory.sourceReal') : t('trafficHistory.sourceModel')}
+ {history ? <Database size={12} /> : <Info size={12} />}
+ {history ? t('trafficHistory.sourceReal') : t('trafficHistory.sourceModel')}
  </span>
  )}
  </div>
@@ -271,16 +216,16 @@ export default function TrafficHistory() {
  <div className="bg-success-subtle border border-success-border rounded-xl p-4">
  <p className="text-sm text-success font-semibold mb-1">{t('trafficHistory.bestTime')}</p>
  <p className="text-lg font-bold text-success">
- {DAY_NAMES_IT[analysis.bestDay]} {analysis.bestHour}:00
+ {analysis.best ? `${DAY_NAMES_IT[analysis.best.day]} ${analysis.best.hour}:00` : notAvailable}
  </p>
- <p className="text-sm text-success">{analysis.bestWait} min</p>
+ {analysis.best && <p className="text-sm text-success">{analysis.best.wait} min</p>}
  </div>
  <div className="bg-danger-subtle border border-danger-border rounded-xl p-4">
  <p className="text-sm text-danger font-semibold mb-1">{t('trafficHistory.worstTime')}</p>
  <p className="text-lg font-bold text-danger">
- {DAY_NAMES_IT[analysis.worstDay]} {analysis.worstHour}:00
+ {analysis.worst ? `${DAY_NAMES_IT[analysis.worst.day]} ${analysis.worst.hour}:00` : notAvailable}
  </p>
- <p className="text-sm text-danger">{analysis.worstWait} min</p>
+ {analysis.worst && <p className="text-sm text-danger">{analysis.worst.wait} min</p>}
  </div>
  <div className="bg-accent-subtle border border-accent-border rounded-xl p-4">
  <p className="text-xs text-link font-semibold mb-1">{t('trafficHistory.dailyAvg')}</p>
@@ -288,8 +233,8 @@ export default function TrafficHistory() {
  {analysis.dayAverages.map(d => (
  <div key={d.day} className="flex-1 text-center">
  <p className="text-xs text-accent">{d.name}</p>
- <p className={`text-xs font-bold rounded px-1 py-0.5 ${d.avg > 15 ? 'text-danger' : d.avg > 8 ? 'text-warning' : 'text-success'}`}>
- {d.avg}'
+ <p className={`text-xs font-bold rounded px-1 py-0.5 ${d.avg === null ? 'text-subtle' : d.avg > 15 ? 'text-danger' : d.avg > 8 ? 'text-warning' : 'text-success'}`}>
+ {d.avg === null ? '–' : `${d.avg}'`}
  </p>
  </div>
  ))}
@@ -328,9 +273,9 @@ export default function TrafficHistory() {
  <div
  key={cell.hour}
  className={`flex-1 text-center text-xs font-mono rounded-sm mx-px py-1 cursor-default ${getColorClass(cell.wait)} ${!PEAK_HOURS.has(cell.hour) ? 'hidden sm:block' : ''}`}
- title={`${row.dayName} ${cell.hour}:00 — ${cell.wait} min`}
+ title={`${row.dayName} ${cell.hour}:00 — ${cell.wait === null ? notAvailable : `${cell.wait} min`}`}
  >
- {cell.wait > 0 ? cell.wait : ''}
+ {cell.wait ?? '·'}
  </div>
  ))}
  </div>
@@ -360,13 +305,13 @@ export default function TrafficHistory() {
  <span className="w-10 text-sm font-medium text-subtle">{d.name}</span>
  <div className="flex-1 h-6 bg-surface-raised rounded-full overflow-hidden">
  <div
- className={`h-full w-full rounded-full transition-transform origin-left [transform:var(--sx)] ${d.avg > 18 ? 'bg-danger-strong' : d.avg > 10 ? 'bg-warning' : 'bg-success-strong'}`}
- style={{ ['--sx']: `scaleX(${Math.min(d.avg / 30, 1)})` } as CSSProperties}
+ className={`h-full w-full rounded-full transition-transform origin-left [transform:var(--sx)] ${d.avg === null ? '' : d.avg > 18 ? 'bg-danger-strong' : d.avg > 10 ? 'bg-warning' : 'bg-success-strong'}`}
+ style={{ ['--sx']: `scaleX(${Math.min((d.avg ?? 0) / 30, 1)})` } as CSSProperties}
  />
  </div>
  <div className="flex items-center gap-1 w-16 text-right">
- <span className="text-sm font-bold text-body">{d.avg}'</span>
- {i > 0 && getTrendIcon(d.avg, analysis.dayAverages[d.day - 1]?.avg ?? d.avg)}
+ <span className="text-sm font-bold text-body">{d.avg === null ? notAvailable : `${d.avg}'`}</span>
+ {i > 0 && d.avg !== null && getTrendIcon(d.avg, analysis.dayAverages[d.day - 1]?.avg ?? d.avg)}
  </div>
  </div>
  ))}
@@ -377,7 +322,7 @@ export default function TrafficHistory() {
  <div className="bg-surface-alt/50 border border-edge rounded-xl p-4 flex items-start gap-3">
  <Info size={18} className="text-muted shrink-0 mt-0.5" />
  <p className="text-sm text-muted">
- {dataSource === 'firestore' ? t('trafficHistory.dataNoteReal') : t('trafficHistory.dataNote')}
+ {history ? t('trafficHistory.dataNoteReal') : t('trafficHistory.dataNote')}
  </p>
  </div>
  </div>
