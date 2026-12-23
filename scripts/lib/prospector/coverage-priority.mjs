@@ -84,8 +84,9 @@ export function staffingClassificationForCandidate(candidate = {}) {
 
 /** Direct means the SECO employer is not classified as staffing by the shared classifier. */
 export function isDirectRecentSeco(candidate, now = Date.now()) {
-  const classification = staffingClassificationForCandidate(candidate);
-  return classification === 'direct' && hasRecentSecoDemand(candidate, now);
+  // The date check is cheap and rejects most of the queue before the classifier.
+  return hasRecentSecoDemand(candidate, now)
+    && staffingClassificationForCandidate(candidate) === 'direct';
 }
 
 /**
@@ -101,23 +102,23 @@ export function compareCoveragePriority(a, b, now = Date.now(), baseCompare = ()
   return baseCompare(a, b);
 }
 
-export function candidateValue(candidate, now = Date.now()) {
+export function candidateValue(candidate, now = Date.now(), options = {}) {
   const index = FRONTIER_CANTONS.indexOf(candidateCanton(candidate));
   const weight = index < 0 ? 1 : index === 0 ? 5 : (400 - 18 * (index - 1)) / 100;
-  return vacancyValue(candidate, weight, now);
+  return vacancyValue(candidate, weight, now, options);
 }
 
-export function compareCandidateValue(a, b, now = Date.now()) {
-  return candidateValue(b, now).score - candidateValue(a, now).score;
+export function compareCandidateValue(a, b, now = Date.now(), scoreOf = (candidate) => candidateValue(candidate, now).score) {
+  return scoreOf(b) - scoreOf(a);
 }
 
 /** Direct recent SECO remains its own priority tier. Use the shared score
  * inside it and use existing coverage evidence to resolve ties.
  */
-export function compareValuePriority(a, b, now = Date.now(), tieBreak = () => 0) {
+export function compareValuePriority(a, b, now = Date.now(), tieBreak = () => 0, scoreOf = undefined) {
   const directRecent = Number(isDirectRecentSeco(b, now)) - Number(isDirectRecentSeco(a, now));
   if (directRecent) return directRecent;
-  const value = compareCandidateValue(a, b, now);
+  const value = compareCandidateValue(a, b, now, scoreOf);
   if (value) return value;
   const canton = compareCantons(a, b);
   if (canton && (isFrontierCanton(a) || isFrontierCanton(b))) return canton;

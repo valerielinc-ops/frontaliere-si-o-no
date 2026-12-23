@@ -54,7 +54,8 @@ import {
   PROSPECTOR_GOOGLE_PLACES_LIMIT,
 } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
-import { parseTraceLimit, prioritizeTraceCandidates } from './lib/prospector/trace-priority.mjs';
+import { parseTraceLimit, prioritizeTraceCandidates, summarizeTraceSelection } from './lib/prospector/trace-priority.mjs';
+import { loadSourceYields } from './lib/prospector/source-yield.mjs';
 import { createAttemptObserver, traceAttemptOutcome } from './lib/prospector/attempt-telemetry.mjs';
 import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, planApplicationTenantPrepass, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
 import { createPersistentGooglePlacesBudget } from './lib/google-places-budget.mjs';
@@ -110,25 +111,31 @@ const resolverHealth = startDiscoveryHealthRun({ phase: 'trace' });
 const rechecked = onlyKey || onlySource || dryRun ? [] : reviveStaleNoCareersCandidates(store);
 const retriedDomains = onlyKey || onlySource || dryRun ? [] : reviveUnresolvedDomainCandidates(store);
 
+const now = Date.now();
+const due = onlyKey ? [] : byStatus(store, 'new')
+  .filter((c) => isTraceRetryDue(c, now))
+  .filter((c) => !onlySource || (c.sources || []).includes(onlySource))
+  .map(traceDiscoveryCandidate);
+const sourceYields = onlyKey ? {} : loadSourceYields(store, { now });
 const queue = onlyKey
   // Manual --key intentionally bypasses automatic retry cooldown/evidence suppression.
   ? [store.candidates[resolveCandidateKey(store, onlyKey)]]
     .filter((candidate) => candidate && !discoveryNoiseReason(candidate))
     .map(traceDiscoveryCandidate)
-  : prioritizeTraceCandidates(
-    // Prefer direct careers URLs, known employer domains and recent SECO
-    // observations; reserve a weighted share for weaker fallback candidates.
-    byStatus(store, 'new')
-      .filter((c) => isTraceRetryDue(c))
-      .filter((c) => !onlySource || (c.sources || []).includes(onlySource))
-      .map(traceDiscoveryCandidate),
-    limit,
-  );
+  // Prefer direct careers URLs, known employer domains and recent SECO
+  // observations; reserve a weighted share for weaker fallback candidates.
+  : prioritizeTraceCandidates(due, limit, now, sourceYields);
 
 console.log('═══ Prospector · TRACE ═══');
 if (rechecked.length) console.log(`ricontrollo periodico: ${rechecked.length} siti senza pagina carriere (max ${NO_CAREERS_RECHECK_BATCH} per run)`);
 if (retriedDomains.length) console.log(`nuovo generatore di domini: ${retriedDomains.length} candidati rimessi in coda`);
 console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').length} nuovi)\n`);
+if (!onlyKey) {
+  const { starved, ...selection } = summarizeTraceSelection(due, queue);
+  console.log(`Resa per fonte: ${JSON.stringify(sourceYields)}`);
+  console.log(`Selezione TRACE: ${JSON.stringify(selection)}`);
+  if (starved.length) console.warn(`::warning::TRACE: nessun posto per ${starved.join(', ')}, che hanno candidati pronti`);
+}
 
 if (!dryRun && !onlyKey && !onlySource) {
   const counts = await enrichRegisteredEmployers(queue);
