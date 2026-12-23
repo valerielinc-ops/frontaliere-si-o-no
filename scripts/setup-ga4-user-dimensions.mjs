@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * setup-ga4-user-dimensions.mjs — register the 3 USER-scoped GA4 custom
+ * setup-ga4-user-dimensions.mjs — register the USER-scoped GA4 custom
  * dimensions needed for revenue-per-user reporting (Stage 2, companion to
  * the Stage 1 event-emitting code that sets these as GA4 user properties):
  *
@@ -8,7 +8,10 @@
  *   - is_newsletter_subscriber
  *   - is_job_alert_subscriber
  *
- * All three are boolean, USER scope (`scope: 'USER'`), so they persist on
+ * plus `ad_exp`, the arm of the navigation tests (`nav-v1:control` |
+ * `nav-v1:document`, services/navExperiment.ts).
+ *
+ * The first three are boolean, USER scope (`scope: 'USER'`), so they persist on
  * every event for a user session, not just the event that set them —
  * unlike the EVENT-scoped custom dimensions already auto-registered in
  * scripts/analytics-report.mjs (error/funnel tracking).
@@ -64,6 +67,11 @@ const REQUIRED_USER_DIMS = [
     parameterName: 'is_job_alert_subscriber',
     displayName: 'Is Job Alert Subscriber',
     description: 'Whether the user is subscribed to job alerts (true/false), for revenue-per-user segmentation',
+  },
+  {
+    parameterName: 'ad_exp',
+    displayName: 'Ad experiment arm',
+    description: 'Arm of the running navigation test, e.g. nav-v1:control or nav-v1:document',
   },
 ];
 
