@@ -19,6 +19,7 @@ import { jobDescriptionPreview } from '@/services/jobs/descriptionPreview';
  */
 
 import { updateJobBoardListingMetadata } from '@/services/seo/jobBoardListingMetadata';
+import { staticHubAnswer } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
@@ -10361,6 +10362,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // render-delay 97%). Painting it on first mount (~2s) makes it the LCP; the
  // later loaded re-render is the same element/size so LCP isn't pushed back,
  // and the matching position keeps the hero shift-free (CLS).
+ const hubAnswerHtml = staticHubAnswer();
  const listingHero = (
  <div className="text-center space-y-3">
  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-subtle text-accent rounded-full text-xs font-medium">
@@ -10377,6 +10379,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : t('jobBoard.title', cantonI18n)}
  </h1>
  <p className="text-sm sm:text-base text-subtle max-w-2xl mx-auto">{t('jobBoard.subtitle', cantonI18n)}</p>
+ {hubAnswerHtml && (
+ <p data-hub-answer className="text-sm leading-6 text-body max-w-2xl mx-auto [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ )}
  {activeSearchHeadingQuery && !resultsResolving && (
  <p data-testid="job-board-search-result-summary" className="text-sm font-semibold text-accent" aria-live="polite">
  {t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
@@ -10943,9 +10948,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <p className="mt-4 max-w-4xl text-sm sm:text-base leading-7 text-body">
  {editorialLocationLanding.description}
  </p>
- <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">
- {editorialLocationLanding.intro}
- </p>
+ {hubAnswerHtml
+ ? <p data-hub-answer className="mt-3 max-w-4xl text-sm leading-7 text-subtle [&_a]:text-accent [&_a]:underline" dangerouslySetInnerHTML={{ __html: hubAnswerHtml }} />
+ : <p className="mt-3 max-w-4xl text-sm leading-7 text-subtle">{editorialLocationLanding.intro}</p>}
  </section>
 
  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-sm text-subtle">
