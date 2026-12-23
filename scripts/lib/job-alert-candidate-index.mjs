@@ -801,14 +801,13 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
    */
   const softLegacyPredicates = (profile, locale, parts) => {
     const {
-      softTokens, companyKeys, alertLocationNeedles, locationNeedles, cantons, geoCantons, sectors, contractTypes,
-      hasGeoScope,
+      softTokens, companyKeys, alertLocationNeedles, locationNeedles, cantons, sectors, contractTypes, hasGeoScope,
     } = parts;
     let geo = null;
     if (hasGeoScope) {
       const masks = [];
       for (const needle of alertLocationNeedles) masks.push(locMask(needle));
-      for (const code of geoCantons) if (code) masks.push(cantonMask(code));
+      for (const code of cantons) if (code) masks.push(cantonMask(code));
       geo = masks.length > 0 ? orOf(masks) : emptyBitset;
     }
     let softOverlap = null;
@@ -889,8 +888,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
    *    scorer risponde 0 per ogni riga → insieme vuoto. Per costruzione i rami
    *    seguenti darebbero comunque un OR vuoto.
    *
-   * 3. SCOPE GEO DURO (`hasGeoScope = alertLocations.length>0 || cantons.length>0`;
-   *    i cantoni che passano da soli sono `geoCantons`: quelli senza una città scelta):
+   * 3. SCOPE GEO DURO (`hasGeoScope = alertLocations.length>0 || cantons.length>0`):
    *    lo scorer risponde 0 se `!(includesAny(paddedLoc, alertLocationNeedles) ||
    *    (cantons.length>0 && jobCanton && cantons.includes(jobCanton)))`. Quindi
    *    ogni riga con score>0 appartiene a G = OR(loc:needle) ∪ OR(canton:c),
@@ -942,7 +940,6 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
     const hardList = [...profile.hardKeywords];
     const softTokens = profile.softTokens;
     const cantons = profile.cantons;
-    const geoCantons = profile.geoCantons || cantons;
     const sectors = profile.sectors;
     const contractTypes = profile.contractTypes;
     const hardSearchQueries = hardList.length > 0 ? (profile.hardSearchQueries || []) : [];
@@ -962,7 +959,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
     if (hasGeoScope) {
       const geo = newBitset(words);
       for (const needle of alertLocationNeedles) bitsetOrInto(geo, locMask(needle));
-      for (const code of geoCantons) bitsetOrInto(geo, cantonMask(code));
+      for (const code of cantons) bitsetOrInto(geo, cantonMask(code));
       base = bitsetAnd(eligible, geo);
     }
     if (bitsetIsEmpty(base)) return { mask: emptyBitset, strategy: 'geo-empty' };
@@ -1022,8 +1019,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
     const strategy = hasLegacyIntentProfile ? 'soft-legacy' : 'soft-signals';
     if (collect && collect.predicates && strategy === 'soft-legacy') {
       collect.predicatesOut = softLegacyPredicates(profile, locale, {
-        softTokens, companyKeys, alertLocationNeedles, locationNeedles, cantons, geoCantons, sectors, contractTypes,
-        hasGeoScope,
+        softTokens, companyKeys, alertLocationNeedles, locationNeedles, cantons, sectors, contractTypes, hasGeoScope,
       });
     }
     return { mask, strategy };

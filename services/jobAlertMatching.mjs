@@ -41,7 +41,7 @@ import { cantonSearchTokens } from './cantonList.ts';
 import { STOPWORDS } from '../scripts/lib/query-tokenizer.mjs';
 import { professionSynonymText } from './professionSynonymsCore.mjs';
 import { expandAlertKeywords } from './jobAlertProfessionNames.mjs';
-import { readKeywordPlaces, splitAlertKeyword, townCantons } from './jobAlertKeywordParts.mjs';
+import { readKeywordPlaces, readLocationTowns, splitAlertKeyword } from './jobAlertKeywordParts.mjs';
 import {
   canonicalCompanyProfileSlug,
   companyDisplayIdentityKeys,
@@ -340,8 +340,7 @@ export function freshnessBoost(job, nowMs) {
  *                                       HARD filter when non-empty: a job outside these (and the
  *                                       cantons) is dropped even if keywords match.
  * @property {string[]}  cantons       Lowercased canton codes (cantonFilter) — HARD geo filter too.
- * @property {string[]}  geoCantons    The `cantons` that let a job in on their own (no town chosen there).
- * @property {{name: string, label: string}[]} preferredTowns Towns read from the keywords: their jobs go first.
+ * @property {{name: string, label: string}[]} preferredTowns Towns from the keywords, or from the town field beside a canton: their jobs go first.
  * @property {string[]}  sectors       Lowercased sector / category signals.
  * @property {string[]}  contractTypes Lowercased contract-type signals.
  * @property {string[]}  specificJobIds    Exact job ids this alert is pinned to (hard scope).
@@ -592,7 +591,7 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
   const places = pinned ? null : readKeywordPlaces(hardKeywordInputs, explicitCantons);
   const roleInputs = places ? places.roles : hardKeywordInputs;
   const hardSearchQueries = places
-    ? uniq(hardCriteria.searchQueries.map((query) => splitAlertKeyword(query).role))
+    ? uniq(hardCriteria.searchQueries.map(splitAlertKeyword).filter((part) => !part.place).map((part) => part.role))
     : hardCriteria.searchQueries;
 
   // The alert's hard-filter contract stays intact (at least one profession
@@ -676,15 +675,15 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
   const cantons = places && explicitCantons.length === 0 && alertLocations.length === 0
     ? places.cantons
     : explicitCantons;
-  // Town and canton chosen together: the town narrows its own canton, so only
-  // the other cantons still let a job in by themselves.
-  const townScoped = new Set(alertLocations.flatMap(townCantons));
-  const geoCantons = cantons.filter((code) => !townScoped.has(code));
-  // Jobs in these towns go first in the email (rankEmailJobs `preferred`). Not
-  // when the alert also asks for places the towns are not part of.
-  const preferredTowns = places && alertLocations.length === 0
-    && explicitCantons.every((code) => places.cantons.includes(code))
-    ? places.towns
+  // Jobs in these towns go first in the email (rankEmailJobs `preferred`): the
+  // town of the keyword, or the town field beside a canton (the filter stays
+  // «town or canton»). Not when a chosen canton lies outside the towns.
+  let townsAsked = places;
+  if (alertLocations.length > 0) {
+    townsAsked = explicitCantons.length > 0 ? readLocationTowns(alertLocations) : null;
+  }
+  const preferredTowns = townsAsked && explicitCantons.every((code) => townsAsked.cantons.includes(code))
+    ? townsAsked.towns
     : [];
 
   // 5. Sector signals.
@@ -760,7 +759,7 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
 
   return {
     hardKeywords, hardCategoryKeys, hardTaxonomyValues, hardSearchQueries,
-    softTokens, softSearchQueries, company, companyKeys, locations, alertLocations, cantons, geoCantons,
+    softTokens, softSearchQueries, company, companyKeys, locations, alertLocations, cantons,
     preferredTowns, sectors, contractTypes,
     specificJobIds, specificCompanyKey, preferredLocations: preferredLocationNames, preferredCantons,
     applicationIntentJobKeys: activeApplicationIntentJobKeys(ex.applicationIntent, ex.now),
@@ -1595,7 +1594,6 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
     sectors,
     contractTypes,
   } = profile;
-  const geoCantons = profile.geoCantons || cantons;
   const hardList = [...hardKeywords];
   // Run-level answers computed by the candidate index (perf-plan P1). They are
   // honoured only when they were built for this very locale, and only for a
@@ -1662,7 +1660,7 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
       const geo = featureCache.geo(job);
       const geoHaystack = alertLocationNeedles.length > 0 ? featureCache.paddedLoc(job) : '';
       geoMatched = includesAny(geoHaystack, alertLocationNeedles)
-        || (geo.jobCanton && geoCantons.includes(geo.jobCanton));
+        || (geo.jobCanton && cantons.includes(geo.jobCanton));
       if (!geoMatched) return 0;
     }
     let cached = null;
@@ -1695,7 +1693,7 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
       // hard; soft profile-derived locations (geo_city, pref cities) still only rank.
       if (hasGeoScope && !geoMatched) {
         const geoHit = includesAny(locHaystack, alertLocationNeedles)
-          || (jobCanton && geoCantons.includes(jobCanton));
+          || (jobCanton && cantons.includes(jobCanton));
         if (!geoHit) return 0;
       }
     }

@@ -74,17 +74,6 @@ function townNamed(name) {
   return cantons.size > 0 ? { key, label: index.get(key)?.label ?? null, cantons: [...cantons] } : null;
 }
 
-/**
- * Cantons of a saved location value ("lugano", "Zurigo", "lugano mendrisio"),
- * empty when it is not a town ("ticino").
- *
- * @param {string} location
- * @returns {string[]} Lowercase canton codes.
- */
-export function townCantons(location) {
-  return [...new Set(locationTokenVariants(location).flatMap((variant) => townNamed(variant)?.cantons || []))];
-}
-
 const titleCase = (word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
 const SEPARATORS_AT_EDGES = /^[\s,;:/|()\-–—]+|[\s,;:/|()\-–—]+$/g;
 
@@ -103,10 +92,12 @@ function townEndingAt(words, normalized, end) {
 /**
  * Split one keyword into the role and the towns it names. The town closes the
  * keyword ("Personalberater Bern"); one that opens it counts only before a
- * known profession, so "Zurich Insurance" stays a name.
+ * known profession, so "Zurich Insurance" stays a name. A keyword that is only
+ * a town is left as typed and reports it in `place`.
  *
+ * @typedef {{name: string, label: string, cantons: string[]}} Town
  * @param {string} keyword
- * @returns {{role: string, towns: {name: string, label: string, cantons: string[]}[], cantonOnly: boolean}}
+ * @returns {{role: string, towns: Town[], cantonOnly: boolean, place?: {towns: Town[], cantonOnly: boolean}}}
  */
 export function splitAlertKeyword(keyword) {
   const text = String(keyword || '');
@@ -146,7 +137,7 @@ export function splitAlertKeyword(keyword) {
       .replace(/\s+/g, ' ')
       .replace(SEPARATORS_AT_EDGES, '')
       .toLowerCase();
-    // A town on its own keeps its old meaning (a word searched in the text).
+    if (!role) return { ...unchanged, place: { towns, cantonOnly } };
     if (role.length < MIN_ROLE_LENGTH) return unchanged;
     const closes = normalized.slice(stop).every((word) => /^(\d+|[a-z])$/.test(word));
     if (!closes && !(start === 0 && matchProfession(role))) return unchanged;
@@ -155,12 +146,25 @@ export function splitAlertKeyword(keyword) {
   return unchanged;
 }
 
+/** The cantons and town names of several keywords' places, together. */
+function mergePlaces(places) {
+  const named = places.flatMap((place) => place.towns);
+  return {
+    cantons: [...new Set(named.flatMap((town) => town.cantons))],
+    towns: places.some((place) => place.cantonOnly)
+      ? []
+      : [...new Map(named.map(({ name, label }) => [name, { name, label }])).values()],
+  };
+}
+
 /**
  * Read the towns of an alert's keywords.
  *
- * Geography is one per alert, so it applies only when EVERY keyword names a
- * town: next to "cuoco", "infermiere lugano" must not move the cooks to Ticino.
- * An explicit canton that contradicts a town also leaves the keywords as typed.
+ * Geography is one per alert. A keyword that is only a town gives it to the
+ * others ("infermiere", "lugano"); without one, EVERY keyword must name a town,
+ * so next to "cuoco", "infermiere lugano" does not move the cooks to Ticino.
+ * Towns alone stay words searched in the text. An explicit canton that
+ * contradicts a town also leaves the keywords as typed.
  *
  * @param {string[]} keywords Lowercased alert keywords.
  * @param {string[]} [explicitCantons] Lowercase canton codes chosen on the alert.
@@ -168,19 +172,28 @@ export function splitAlertKeyword(keyword) {
  *   `towns` is empty when the words asked for a whole canton ("canton berna").
  */
 export function readKeywordPlaces(keywords, explicitCantons = []) {
-  if (keywords.length === 0) return null;
   const parts = keywords.map(splitAlertKeyword);
+  const roles = parts.filter((part) => !part.place);
+  if (roles.length === 0) return null;
+  if (roles.length === parts.length && !parts.every((part) => part.towns.length > 0)) return null;
+  const places = parts.map((part) => part.place || part);
   const compatible = (town) => explicitCantons.length === 0
     || town.cantons.some((code) => explicitCantons.includes(code));
-  if (!parts.every(({ towns: named }) => named.length > 0 && named.every(compatible))) return null;
-  const named = parts.flatMap((part) => part.towns);
-  return {
-    roles: [...new Set(parts.map((part) => part.role))],
-    cantons: [...new Set(named.flatMap((town) => town.cantons))],
-    towns: parts.some((part) => part.cantonOnly)
-      ? []
-      : [...new Map(named.map(({ name, label }) => [name, { name, label }])).values()],
-  };
+  if (!places.every((place) => place.towns.every(compatible))) return null;
+  return { roles: [...new Set(roles.map((part) => part.role))], ...mergePlaces(places) };
+}
+
+/**
+ * The towns chosen in the alert's town field, or null when a value is not a
+ * town ("ticino").
+ *
+ * @param {string[]} locations Lowercased location values.
+ * @returns {null | {cantons: string[], towns: {name: string, label: string}[]}}
+ */
+export function readLocationTowns(locations) {
+  const places = locations.map((value) => splitAlertKeyword(value).place);
+  if (places.length === 0 || !places.every((place) => place && !place.cantonOnly)) return null;
+  return mergePlaces(places);
 }
 
 /**

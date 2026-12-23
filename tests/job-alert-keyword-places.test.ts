@@ -83,11 +83,28 @@ describe('splitAlertKeyword', () => {
   });
 
   it.each([
-    'lugano', 'infermiere', 'social worker', 'it lugano', 'zurich insurance',
+    'infermiere', 'social worker', 'it lugano', 'zurich insurance',
     // Ordinary words and employers that are also municipality names.
     'sales manager', 'addetto alle vendite', 'responsabile rolle', 'infirmier ems', 'laborant roche',
   ])('leaves «%s» as typed', (keyword) => {
     expect(splitAlertKeyword(keyword)).toEqual({ role: keyword, towns: [], cantonOnly: false });
+  });
+
+  it.each(['lugano', 'zona Lugano', 'lugano ticino'])('«%s» is only a town: left as typed, and reported', (keyword) => {
+    const split = splitAlertKeyword(keyword);
+    expect(split.role).toBe(keyword);
+    expect(split.towns).toEqual([]);
+    expect(split.place?.towns.map((town) => town.label)).toEqual(['Lugano']);
+  });
+
+  it('a keyword that is only a town gives it to the others', () => {
+    const towns = [{ name: 'lugano', label: 'Lugano' }];
+    expect(readKeywordPlaces(['infermiere', 'lugano'])).toEqual({ roles: ['infermiere'], cantons: ['ti'], towns });
+    expect(readKeywordPlaces(['infermiere', 'cuoco', 'lugano'])?.roles).toEqual(['infermiere', 'cuoco']);
+    // Towns alone are words searched in the text, as before.
+    expect(readKeywordPlaces(['lugano', 'mendrisio'])).toBeNull();
+    expect(readKeywordPlaces(['lugano'])).toBeNull();
+    expect(readKeywordPlaces(['infermiere', 'lugano'], ['zh'])).toBeNull();
   });
 
   it('a canton code after the town picks the town\'s canton', () => {
@@ -121,6 +138,17 @@ describe('profile and hard filter', () => {
     expect(profile.cantons).toEqual(['ti']);
   });
 
+  it('«infermiere», «lugano» reads like «infermiere lugano»', () => {
+    const profile = buildAlertProfile(alert({ keywords: ['infermiere', 'lugano'] }));
+    expect(profile.cantons).toEqual(['ti']);
+    expect(profile.preferredTowns.map((town) => town.label)).toEqual(['Lugano']);
+    const clerk = job({ title: 'Contabile', description: 'Ufficio a Lugano.', category: 'finanza', sector: 'finance' });
+    expect(matches(['infermiere', 'lugano'], clerk)).toBe(false);
+    expect(matches(['infermiere', 'lugano'], job())).toBe(true);
+    // On its own the town is still a word of the listing.
+    expect(matches(['lugano'], clerk)).toBe(true);
+  });
+
   it('keeps the keywords as typed when not every keyword names a town', () => {
     const profile = buildAlertProfile(alert({ keywords: ['infermiere lugano', 'cuoco'] }));
     expect(profile.cantons).toEqual([]);
@@ -146,13 +174,23 @@ describe('profile and hard filter', () => {
     expect(profile.preferredTowns).toEqual([]);
   });
 
-  it('city and canton chosen together: the city narrows its own canton only', () => {
-    const patch = { locations: ['Lugano'], cantonFilter: ['TI', 'ZH'] };
+  it('town field and canton: town or canton still passes, and the town goes first', () => {
+    const patch = { locations: ['Lugano'], cantonFilter: ['TI'] };
     const only = (row: object) => matches(['infermiere'], row, patch);
     expect(only(job())).toBe(true);
-    expect(only(job({ location: 'Locarno', addressLocality: 'Locarno' }))).toBe(false);
-    expect(only(job({ location: 'Uster', addressLocality: 'Uster', canton: 'ZH' }))).toBe(true);
+    expect(only(job({ location: 'Locarno', addressLocality: 'Locarno' }))).toBe(true);
     expect(only(job({ location: 'Basel', addressLocality: 'Basel', canton: 'BS' }))).toBe(false);
+    const profile = buildAlertProfile(alert({ keywords: ['infermiere'], ...patch }));
+    expect(profile.preferredTowns.map((town) => town.label)).toEqual(['Lugano']);
+  });
+
+  it.each([
+    ['without a canton the town field stays a filter', { locations: ['Lugano'] }],
+    ['a canton outside the town', { locations: ['Lugano'], cantonFilter: ['ZH'] }],
+    ['a second canton the town is not part of', { locations: ['Lugano'], cantonFilter: ['TI', 'ZH'] }],
+    ['a value that is not a town', { locations: ['Lugano', 'Ticino'], cantonFilter: ['TI'] }],
+  ])('no town goes first: %s', (_name, patch) => {
+    expect(buildAlertProfile(alert({ keywords: ['infermiere'], ...patch })).preferredTowns).toEqual([]);
   });
 
   it('the town matcher reads the locality, not the region', () => {
@@ -174,7 +212,8 @@ describe('same plan with and without the candidate index and the fast path', () 
   it.each([
     ['town in the keyword', {}],
     ['unknown role and town', { keywords: ['developer lugano'] }],
-    ['city and canton chosen', { keywords: ['infermiere'], locations: ['Lugano'], cantonFilter: ['TI', 'ZH'] }],
+    ['town field and canton', { keywords: ['infermiere'], locations: ['Lugano'], cantonFilter: ['TI'] }],
+    ['town as its own keyword', { keywords: ['infermiere', 'lugano'] }],
     ['city chosen, keyword with town', { locations: ['Lugano'] }],
   ])('%s', (_name, patch) => {
     const candidateIndex = createJobAlertCandidateIndex(rows, { nowMs: NOW });
