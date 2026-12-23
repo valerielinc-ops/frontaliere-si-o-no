@@ -69,19 +69,20 @@ import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import { addPreviousSlugForLocale, DEFAULT_PREV_SLUG_CAP } from './lib/dedicated-crawler-common.mjs';
 import { buildExpiredEntry, isParsableExpiredAt } from './lib/expired-jobs-archive.mjs';
 import { expiredSliceKeyOf } from './lib/expired-slice-names.mjs';
-import { expiredRowBytes, readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
+import { expiredRowBytes, listExpiredSliceFiles, readExpiredSliceShards, writeExpiredSliceRows } from './lib/expired-slice-store.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { stablePostingIdentities } from './lib/job-identity.mjs';
 import { iterateJsonArrayFile } from './lib/read-large-json.mjs';
 import { denylistKey, loadGuardDenylist } from './lib/slug-preservation-guard.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
+import { isUnknownEmployer } from './lib/unknown-employer.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 type Locale = (typeof LOCALES)[number];
 type Row = Record<string, any>;
 type Registry = Record<string, Partial<Record<Locale, string>>>;
 
-export /** How many times the last check may leave additions out and judge again. */
+/** How many times the last check may leave additions out and judge again. */
 const MAX_ROUNDS = 4;
 const DEFAULT_MAX_MB = 25;
 const MIN_TEXT_CHARS = 200;
@@ -99,6 +100,13 @@ export function currentSlugs(row: Row): Partial<Record<Locale, string>> {
   for (const locale of LOCALES) if (row.slugByLocale?.[locale]) out[locale] = row.slugByLocale[locale];
   return out;
 }
+
+const NO_EMPLOYER = /^(?:n[ ./]*d\.?|anonim[oa]|anonym(?:e|er arbeitgeber)?|vertraulich|riservato|confidentiel(?:le)?|non (?:précisé|renseigné|spécifié)|nicht bekannt)$/iu;
+/** Does the row give the name of its employer? Its key is a code, and «-» or «Anonimo» names nobody. */
+export const namesEmployer = (row: Row): boolean => {
+  const name = String(row.company ?? '').trim();
+  return !isUnknownEmployer(name) && !NO_EMPLOYER.test(name);
+};
 
 const textLength = (row: Row): number => Object.values<unknown>(row.descriptionByLocale ?? {})
   .reduce<number>((sum, text) => sum + (typeof text === 'string' ? text.length : 0), 0);
@@ -739,7 +747,7 @@ export function runPlan(root: string, out: string, wantedFile: string, foundDir:
       const reason = !crawlers.has(crawler) ? 'crawler no longer in the archive'
         : line.seenAt < newest.get(postingKey(row, crawler))! ? 'an older version of the posting'
           : isHeldFromPublication(row) ? 'held back from publication'
-            : !String(row.company || row.companyKey || '').trim() ? 'no employer'
+            : !namesEmployer(row) ? 'no employer'
               : textLength(row) <= MIN_TEXT_CHARS ? 'no text' : '';
       if (reason) { refuse(slugs, reason); continue; }
       const entry = archivedRow(row, new Set(slugs), lastActivity(row, line.seenAt, line.archived));
@@ -824,18 +832,19 @@ export function runPick(out: string, maxMb: number, always: ReadonlySet<string>)
 
 /** Judge the chosen rows and slugs on the data as it is now: each gets its page, and no other page changes. */
 export function runApply(root: string, out: string, write: boolean): void {
-  const { registry, active, known } = readSite(root);
+  const { registry, active, known, crawlers } = readSite(root);
   const allRows = readLines<NewRow>(path.join(out, 'chosen.jsonl'));
   const allAliases = readLines<Alias>(path.join(out, 'aliases.jsonl'));
   const changing = new Set(allAliases.filter(({ state }) => state === 'archived').map(({ row }) => row));
   const before = evaluate(root, registry, active, NOTHING, new Set(), changing);
   const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   // The crawlers may have run since the plan: a posting that came back, or a slug someone owns by now, needs nothing.
-  let rows = allRows.filter(({ crawler, slugs, entry }) => free(slugs) && known.find(entry, crawler).length === 0);
+  const named = allRows.filter(({ crawler, entry }) => namesEmployer(entry) && crawlers.has(crawler));
+  let rows = named.filter(({ crawler, slugs, entry }) => free(slugs) && known.find(entry, crawler).length === 0);
   const still = new Map([...rowsWithRoutes(root, allAliases.filter(({ slugs }) => free(slugs)))]
     .filter(({ after }) => after).map(({ alias, after }) => [alias, after!]));
   let aliases = [...still.keys()];
-  const noLongerNeeded = { rows: allRows.length - rows.length, aliases: allAliases.length - aliases.length };
+  const noLongerNeeded = { rows: named.length - rows.length, aliases: allAliases.length - aliases.length };
   const leftOut = { rows: 0, aliases: 0 };
   for (let round = 1; ; round++) {
     const redirected = redirectedToOpen(root, aliases.filter(({ state }) => state === 'active').map((alias) => still.get(alias)!));
@@ -847,6 +856,7 @@ export function runApply(root: string, out: string, write: boolean): void {
     for (const slug of rows.flatMap(({ slugs }) => slugs)) {
       const outcome = after.outcomes.get(slug);
       pages += outcome?.byAdded ? outcome.byAdded.split(' ').length : 0;
+      // The other languages had no posting before (`free`) and keep the page they have.
       tally(result, !outcome?.byAdded ? 'no page' : /[XN]/u.test(outcome.state) ? 'own page in some languages' : 'own page in every language');
       if (!outcome?.byAdded) failures.push(slug);
     }
@@ -859,7 +869,7 @@ export function runApply(root: string, out: string, write: boolean): void {
     }
     const changed = [...before.pages].filter(([slug, page]) => !moved.has(slug) && after.pages.get(slug) !== page).map(([slug]) => slug);
     const report = {
-      rows: { rows: rows.length, slugs: rows.flatMap(({ slugs }) => slugs).length, pages, mb: megabytes(rows), noLongerNeeded: noLongerNeeded.rows, leftOut: leftOut.rows },
+      rows: { rows: rows.length, slugs: rows.flatMap(({ slugs }) => slugs).length, pages, mb: megabytes(rows), noLongerNeeded: noLongerNeeded.rows, noEmployer: allRows.length - named.length, leftOut: leftOut.rows },
       aliases: { rows: aliases.length, slugs: aliases.flatMap(({ slugs }) => slugs).length, addresses: aliases.flatMap(({ routes }) => routes).length, mb: megabytes(aliases), noLongerNeeded: noLongerNeeded.aliases, leftOut: leftOut.aliases },
       result, slugsChecked: before.pages.size, otherPagesChanged: changed.length,
     };
@@ -879,35 +889,65 @@ export function runApply(root: string, out: string, write: boolean): void {
     log('round', round, 'left out rows', leftOut.rows, 'and slugs of rows', leftOut.aliases, 'for', [...wrong].slice(0, 20).join(' '));
     [rows, aliases] = [keptRows, keptAliases];
   }
-  if (!write) return;
+  writeAdditions(root, rows, aliases, write);
+  log(write ? 'written' : 'every file checked, nothing written');
+}
 
-  const expiredDir = path.join(root, EXPIRED);
-  for (const crawler of new Set([...rows, ...aliases.filter(({ state }) => state === 'archived')].map((item) => item.crawler))) {
-    const routes = new Map(aliases.filter((alias) => alias.state === 'archived' && alias.crawler === crawler).map((alias) => [alias.row, alias.routes]));
-    const added = rows.filter((row) => row.crawler === crawler).map(({ entry }) => entry);
-    const shards = readExpiredSliceShards(crawler, { dir: expiredDir }) as Array<{ rows: Row[]; index: number }>;
-    const old = shards.flatMap((shard) => shard.rows);
-    const next = shards.map((shard) => ({
-      ...shard, rows: shard.rows.map((row) => { const extra = routes.get(rowKey(row)); return extra ? withRoutes(row, 'archived', extra)! : row; }),
-    }));
-    const existing = next.flatMap((shard) => shard.rows);
-    // `existing` tells the writer which file holds each row; the files on disk still have the old text.
-    writeExpiredSliceRows(crawler, [...existing, ...added], { dir: expiredDir, existing: shards });
-    const written = readExpiredSliceShards(crawler, { dir: expiredDir }).flatMap((shard: { rows: Row[] }) => shard.rows);
-    assertOnlyAdded(existing, written, added, crawler);
-    if (existing.some((row, index) => row !== old[index] && !onlyRoutesAdded(old[index], row, routes.get(rowKey(old[index])) ?? []))) {
-      throw new Error(`[recover-unowned] ${crawler}: an existing row would change`);
+/**
+ * Writes the rows and the appended slugs, all or none: every file is built and
+ * checked in a folder of its own, and moves into place once all of them are right.
+ * Without `write` it stops there.
+ */
+export function writeAdditions(root: string, rows: readonly NewRow[], aliases: readonly Alias[], write: boolean): void {
+  const routesOf = (state: PostingState, crawler: string) => new Map(
+    aliases.filter((alias) => alias.state === state && alias.crawler === crawler).map((alias) => [alias.row, alias.routes]),
+  );
+  /** `list` with the slugs appended; throws unless each addition finds its one row and changes nothing else. */
+  const append = (list: readonly Row[], state: PostingState, crawler: string): Row[] => {
+    const routes = routesOf(state, crawler);
+    let found = 0;
+    const next = list.map((row) => {
+      const extra = routes.get(rowKey(row));
+      if (!extra) return row;
+      found++;
+      const changed = withRoutes(row, state, extra);
+      if (!changed) throw new Error(`[recover-unowned] nothing was written: ${crawler} ${rowKey(row)} cannot take ${extra}`);
+      return changed;
+    });
+    if (found !== routes.size) throw new Error(`[recover-unowned] nothing was written: ${crawler} has ${found} rows for ${routes.size} additions`);
+    return next;
+  };
+
+  const staging = path.join(root, 'data/jobs/.recover-staging');
+  fs.rmSync(staging, { recursive: true, force: true });
+  try {
+    for (const dir of [ACTIVE, EXPIRED]) fs.mkdirSync(path.join(staging, dir), { recursive: true });
+    const [from, dir] = [path.join(root, EXPIRED), path.join(staging, EXPIRED)];
+    for (const crawler of new Set([...rows, ...aliases.filter(({ state }) => state === 'archived')].map((item) => item.crawler))) {
+      const added = rows.filter((row) => row.crawler === crawler).map(({ entry }) => entry);
+      for (const { name } of listExpiredSliceFiles(crawler, { dir: from })) fs.copyFileSync(path.join(from, name), path.join(dir, name));
+      const shards = readExpiredSliceShards(crawler, { dir }) as Array<{ rows: Row[]; index: number }>;
+      const existing = append(shards.flatMap((shard) => shard.rows), 'archived', crawler);
+      // `shards` tells the writer which file holds each row.
+      writeExpiredSliceRows(crawler, [...existing, ...added], { dir, existing: shards });
+      const written = readExpiredSliceShards(crawler, { dir }).flatMap((shard: { rows: Row[] }) => shard.rows);
+      assertOnlyAdded(existing, written, added, crawler);
     }
+    for (const crawler of new Set(aliases.filter(({ state }) => state === 'active').map((alias) => alias.crawler))) {
+      const parsed = JSON.parse(fs.readFileSync(path.join(root, ACTIVE, `${crawler}.json`), 'utf8'));
+      const next = append(Array.isArray(parsed) ? parsed : parsed.jobs, 'active', crawler);
+      const file = path.join(staging, ACTIVE, `${crawler}.json`);
+      writeJsonAtomic(file, Array.isArray(parsed) ? next : { ...parsed, jobs: next });
+      const written = JSON.parse(fs.readFileSync(file, 'utf8'));
+      assertOnlyAdded(next, Array.isArray(written) ? written : written.jobs, [], crawler);
+    }
+    if (!write) return;
+    for (const folder of [ACTIVE, EXPIRED]) {
+      for (const name of fs.readdirSync(path.join(staging, folder))) fs.renameSync(path.join(staging, folder, name), path.join(root, folder, name));
+    }
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
   }
-  for (const crawler of new Set(aliases.filter(({ state }) => state === 'active').map((alias) => alias.crawler))) {
-    const routes = new Map(aliases.filter((alias) => alias.state === 'active' && alias.crawler === crawler).map((alias) => [alias.row, alias.routes]));
-    const file = path.join(root, ACTIVE, `${crawler}.json`);
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const list: Row[] = Array.isArray(parsed) ? parsed : parsed.jobs;
-    list.forEach((row, index) => { const extra = routes.get(rowKey(row)); if (extra) list[index] = withRoutes(row, 'active', extra)!; });
-    writeJsonAtomic(file, parsed);
-  }
-  log('written');
 }
 
 if (isInvokedDirectly(import.meta.url)) {

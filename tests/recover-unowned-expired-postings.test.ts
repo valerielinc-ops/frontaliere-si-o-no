@@ -10,8 +10,10 @@ import {
   archivedRow,
   assertOnlyAdded,
   lastActivity,
+  namesEmployer,
   onlyRoutesAdded,
   recordCarrier,
+  rowKey,
   runApply,
   runHistory,
   runPick,
@@ -19,6 +21,7 @@ import {
   runWanted,
   withRoutes,
   withinBudget,
+  writeAdditions,
 } from '../scripts/recover-unowned-expired-postings';
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -150,6 +153,50 @@ it('refuses a write that touches an existing row', () => {
   expect(() => assertOnlyAdded([a, b], [a, c], [c], 'acme')).toThrow(/existing row/u);
 });
 
+it('takes an employer only by its name', () => {
+  for (const company of ['', ' ', '-', '—', 'N/D', 'n.d.', 'N/A', 'Anonimo', 'Anonym', 'Anonyme', 'Confidential', 'Non specificato']) {
+    expect(namesEmployer({ company, companyKey: 'acme' }), company).toBe(false);
+  }
+  for (const company of ['Acme', 'ND Logistics', 'Anonimo Veneziano SA', '3M']) expect(namesEmployer({ company }), company).toBe(true);
+});
+
+it('writes every file or none', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recover-write-'));
+  roots.push(root);
+  const [active, expired] = ['data/jobs/by-crawler', 'data/jobs/expired/by-crawler'].map((dir) => path.join(root, dir));
+  for (const dir of [active, expired]) fs.mkdirSync(dir, { recursive: true });
+  const store = (file: string, rows: unknown): void => fs.writeFileSync(file, `${JSON.stringify(rows, null, 2)}\n`);
+  const kept = posting('kassierer-acme-bern', { expiredAt: daysAgo(3) });
+  const [open, full] = [posting('koch-acme-bern'), posting('koch-acme-thun', {
+    previousSlugsByLocale: { it: Array.from({ length: 20 }, (_, index) => `alt-${index}-acme-thun`) },
+  })];
+  store(path.join(expired, 'acme.json'), [kept]);
+  store(path.join(active, 'acme.json'), [open, full]);
+  const files = [path.join(expired, 'acme.json'), path.join(active, 'acme.json')];
+  const read = () => files.map((file) => fs.readFileSync(file, 'utf8'));
+  const before = read();
+  const entry = posting('metzger-acme-bern', { expiredAt: daysAgo(9) });
+  const rows = [{ crawler: 'acme', slugs: [entry.slug], bytes: 1, entry }];
+  const alias = (row: ReturnType<typeof posting>, state: 'active' | 'archived', slug: string) => (
+    { crawler: 'acme', state, row: rowKey(row), slugs: [slug], routes: [`it:${slug}`], bytes: 1 });
+
+  // The archive could be written: the open posting that is full, or gone, stops it too.
+  const gone = posting('gone-acme-bern');
+  for (const bad of [alias(full, 'active', 'x-acme-thun'), alias(gone, 'active', 'y-acme-bern'), alias(gone, 'archived', 'y-acme-bern')]) {
+    expect(() => writeAdditions(root, rows, [bad], true)).toThrow(/nothing was written/u);
+    expect(read()).toEqual(before);
+  }
+  const good = [alias(open, 'active', 'cuoco-acme-bern'), alias(kept, 'archived', 'kasse-acme-bern')];
+  writeAdditions(root, rows, good, false);
+  expect(read()).toEqual(before);
+  writeAdditions(root, rows, good, true);
+  expect(files.map((file) => JSON.parse(fs.readFileSync(file, 'utf8')))).toEqual([
+    [{ ...kept, previousSlugsByLocale: { it: ['kasse-acme-bern'] } }, entry],
+    [{ ...open, previousSlugsByLocale: { it: ['cuoco-acme-bern'] } }, full],
+  ]);
+  expect(fs.readdirSync(path.join(root, 'data/jobs')).sort()).toEqual(['by-crawler', 'expired']);
+});
+
 it('gives lost postings their page back from the git history, and changes nothing else', () => {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'recover-unowned-'));
   roots.push(base);
@@ -217,9 +264,13 @@ it('gives lost postings their page back from the git history, and changes nothin
   runApply(root, out, false);
   expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, leftOut: 1 }, otherPagesChanged: 0 });
   // So is one that would not get its page.
-  fs.writeFileSync(chosen, `${JSON.stringify({ ...line, entry: { ...line.entry, company: '', companyKey: '', title: '', titleByLocale: {}, canton: 'GR', location: 'Chur', addressLocality: 'Chur' } })}\n`);
+  fs.writeFileSync(chosen, `${JSON.stringify({ ...line, entry: { ...line.entry, canton: 'GR', location: 'Chur', addressLocality: 'Chur' } })}\n`);
   runApply(root, out, false);
   expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, leftOut: 1 } });
+  // And one that names no employer, whatever the plan said.
+  fs.writeFileSync(chosen, `${JSON.stringify({ ...line, entry: { ...line.entry, company: '-' } })}\n`);
+  runApply(root, out, false);
+  expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, noEmployer: 1, leftOut: 0 } });
   expect([archive, open].map((file) => fs.readFileSync(file, 'utf8'))).toEqual(before);
   fs.writeFileSync(chosen, good);
 
