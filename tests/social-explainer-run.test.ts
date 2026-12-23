@@ -688,6 +688,24 @@ describe('a live run queues one video on both platforms', () => {
     expect(said[1]).toBeLessThan(said[0]);
   });
 
+  it('builds again when the video passes the kit but is too long for a story', async () => {
+    const world = makeWorld();
+    const kit = await world.deps.loadKit();
+    let builds = 0;
+    world.deps.loadKit = async () => ({
+      ...kit,
+      buildExplainer: vi.fn(async (script: unknown, opts: { outDir: string }) => {
+        builds += 1;
+        const video = await kit.buildExplainer(script, opts);
+        return builds === 1 ? { ...video, durationMs: 58_500 } : video;
+      }),
+    });
+    (world.deps as { storyMode?: string }).storyMode = 'live';
+    const result = await run(world, { only: 'job' });
+    expect(result.results.map((r: { status: string }) => r.status)).toEqual(['queued']);
+    expect(builds).toBe(2);
+  });
+
   it('does not build again when something else than the length failed', async () => {
     const world = makeWorld();
     const buildExplainer = vi.fn(async () => {

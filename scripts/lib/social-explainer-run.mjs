@@ -185,14 +185,18 @@ function checkScript(kind, built) {
 // runExplainer overlaps them: the article's script is written while the video of another content is built, one kit
 // build at a time, and the contents are delivered in the planned order. runKind chains the three for one content.
 
-/**
- * The word cap only estimates the spoken length: long role names and acronyms are read slower. When the length is the
- * ONLY blocking check that failed, the measured duration says how many words fit. Null when there is nothing to retry.
- */
-function shorterScript(built, error) {
+/** The measured seconds, when the length is the ONLY blocking check that failed. */
+function onlyDurationFailed(error) {
   const blocking = error?.qa?.checks?.filter((check) => !check.ok && !check.advisory) ?? [];
-  if (!built.shorten || blocking.length !== 1 || blocking[0].name !== 'durata') return null;
-  const seconds = blocking[0].value;
+  return blocking.length === 1 && blocking[0].name === 'durata' ? blocking[0].value : null;
+}
+
+/**
+ * The word cap only estimates the spoken length: long role names and acronyms are read slower, so the measured
+ * duration says how many words fit. Null when there is nothing to retry.
+ */
+function shorterScript(built, seconds) {
+  if (!built.shorten) return null;
   const limit = VIDEO_LIMITS.storyMaxSeconds;
   if (!(seconds > limit)) return null;
   const words = scriptWordCount(built.script);
@@ -271,11 +275,16 @@ async function buildKindVideo({ ctx, outRoot }) {
     }
     // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
     const build = () => kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
+    let shorter;
     try {
       video = await build();
+      // the kit allows a second more than a story does
+      shorter = (deps.storyMode ?? 'off') === 'off' ? null : shorterScript(built, video.durationMs / 1000);
     } catch (error) {
-      const shorter = shorterScript(built, error);
+      shorter = shorterScript(built, onlyDurationFailed(error));
       if (!shorter) throw error;
+    }
+    if (shorter) {
       log(`✂️  ${kind}-${slotDay}: troppo lungo, rimonto con ${scriptWordCount(shorter)} parole invece di ${scriptWordCount(built.script)}`);
       built.script = shorter;
       video = await build();
