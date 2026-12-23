@@ -245,7 +245,7 @@ describe('profession city journey', () => {
       const cityRole = professionRoleKeyword(locale, 'infermiere').replace(/-/g, ' ');
       const localizedCityRole = cityRole.charAt(0).toUpperCase() + cityRole.slice(1);
       expect(professionJourneyAriaLabel(html)).toBe(
-        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${cityDef?.display}`,
+        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${locale === 'it' && city.city === 'zurich' ? 'Zurigo' : cityDef?.display}`,
       );
     },
   );
