@@ -491,3 +491,171 @@ describe('assisted-application payment recovery policy', () => {
     expect(result).toEqual({ status: 403, body: { ok: false, error: 'forbidden' } });
   });
 });
+
+// The offer opens its own SumUp checkout: a pending order alone is not a candidate who chose to pay.
+describe('payment reminders only after a payment attempt or an explicit choice', () => {
+  let checkouts: Record<string, Row>;
+
+  function sumUpOrder(orderId: string, overrides: Row = {}, checkout: Row = {}): Row {
+    checkouts[`sumup-${orderId}`] = {
+      id: `sumup-${orderId}`, checkout_reference: orderId, status: 'PENDING', transactions: [], ...checkout,
+    };
+    return pendingOrder(orderId, {
+      paymentProvider: 'sumup', stripeCheckoutSessionId: null, sumupCheckoutId: `sumup-${orderId}`, ...overrides,
+    });
+  }
+
+  const sweep = (db: ReturnType<typeof makeDb>, nowMs = NOW) => recovery.runAssistedApplicationPaymentRecoverySweep({
+    db, nowMs, postingClosed: mocks.postingClosedForOrder,
+  });
+  const emailedOrderIds = () => mocks.sendPendingPaymentDigest.mock.calls
+    .map((call) => call[0].orders.map((order: Row) => order.orderId));
+  const stateFor = (db: ReturnType<typeof makeDb>) => recovery.paymentRecoveryStateRefFor(db, 'user-1').get();
+
+  beforeEach(() => {
+    checkouts = {};
+    mocks.retrieveSumUpCheckout.mockImplementation(async (id: string) => checkouts[id]);
+  });
+
+  it.each(['auto', undefined])('neither emails nor renews an untouched checkout when the choice is %s', async (checkoutInitiation) => {
+    const db = makeDb({ assisted_applications: {
+      open: sumUpOrder('open', { checkoutInitiation }),
+      expired: sumUpOrder('expired', { checkoutInitiation }, { status: 'EXPIRED' }),
+    } });
+    const summary = await sweep(db);
+
+    expect(summary).toMatchObject({ sent: 0, regenerated: 0, noAttempt: 2, errors: 0 });
+    expect(mocks.sendPendingPaymentDigest).not.toHaveBeenCalled();
+    expect(mocks.createSumUpAssistedApplicationCheckout).not.toHaveBeenCalled();
+    expect((await stateFor(db)).exists).toBe(false);
+    expect(db.store.assisted_applications.expired).toMatchObject({ paymentStatus: 'pending', sumupCheckoutId: 'sumup-expired' });
+  });
+
+  it.each([
+    ['FAILED', 'FAILED'],
+    // A 3-D Secure or wallet step left half way: the checkout stays PENDING with a PENDING transaction.
+    ['PENDING', 'PENDING'],
+  ])('emails an automatic order whose %s checkout lists a %s attempt', async (status, transaction) => {
+    const db = makeDb({ assisted_applications: {
+      tried: sumUpOrder('tried', { checkoutInitiation: 'auto' }, { status, transactions: [{ status: transaction }] }),
+    } });
+
+    expect(await sweep(db)).toMatchObject({ sent: 1 });
+    expect(emailedOrderIds()).toEqual([['tried']]);
+    expect(db.store.assisted_applications.tried.paymentAttemptSeenAt).toEqual(new Date(NOW));
+  });
+
+  it('emails an explicit order abandoned before any attempt', async () => {
+    const db = makeDb({ assisted_applications: { chosen: sumUpOrder('chosen', { checkoutInitiation: 'explicit' }) } });
+
+    expect(await sweep(db)).toMatchObject({ sent: 1 });
+    expect(emailedOrderIds()).toEqual([['chosen']]);
+    expect(db.store.assisted_applications.chosen).not.toHaveProperty('paymentAttemptChecks');
+  });
+
+  it('promotes an automatic order SumUp reports paid, without a reminder', async () => {
+    const db = makeDb({ assisted_applications: {
+      paid: sumUpOrder('paid', { checkoutInitiation: 'auto' }, { status: 'PAID' }),
+    } });
+
+    expect(await sweep(db)).toMatchObject({ promoted: 1, sent: 0 });
+    expect(mocks.applyAssistedApplicationSumUpCheckout).toHaveBeenCalledOnce();
+    expect(mocks.sendPendingPaymentDigest).not.toHaveBeenCalled();
+  });
+
+  it('emails only the explicit order of a user who also has an automatic one', async () => {
+    const db = makeDb({ assisted_applications: {
+      auto: sumUpOrder('auto', { checkoutInitiation: 'auto' }),
+      chosen: sumUpOrder('chosen', { checkoutInitiation: 'explicit' }),
+    } });
+
+    expect(await sweep(db)).toMatchObject({ sent: 1, noAttempt: 1 });
+    expect(emailedOrderIds()).toEqual([['chosen']]);
+    expect((await stateFor(db)).data()?.orders).not.toHaveProperty('auto');
+  });
+
+  it.each(['throws', 'mismatch', 'invalid_job'])('an unproven order that %s does not hold back the explicit one', async (failure) => {
+    const db = makeDb({ assisted_applications: {
+      auto: sumUpOrder('auto', failure === 'invalid_job' ? { jobUrl: 'not-a-url' } : {},
+        failure === 'mismatch' ? { checkout_reference: 'someone-else' } : {}),
+      chosen: sumUpOrder('chosen', { checkoutInitiation: 'explicit' }),
+    } });
+    if (failure === 'throws') {
+      mocks.retrieveSumUpCheckout.mockImplementation(async (id: string) => {
+        if (id === 'sumup-auto') throw new Error('sumup_api_request_failed');
+        return checkouts[id];
+      });
+    }
+
+    expect(await sweep(db)).toMatchObject({ sent: 1 });
+    expect(emailedOrderIds()).toEqual([['chosen']]);
+  });
+
+  it('sends no second reminder for an automatic order that already received one', async () => {
+    const db = makeDb({ assisted_applications: {
+      reminded: sumUpOrder('reminded', { createdAt: new Date(NOW - 80 * HOUR) }),
+    } });
+    await recovery.paymentRecoveryStateRefFor(db, 'user-1').set({
+      orders: { reminded: { reminderCount: 1, lastSentAt: new Date(NOW - 49 * HOUR) } },
+    });
+
+    expect(await sweep(db)).toMatchObject({ sent: 0, followups: 0, noAttempt: 1 });
+    expect(mocks.sendPendingPaymentDigest).not.toHaveBeenCalled();
+    expect((await stateFor(db)).data()?.orders.reminded.reminderCount).toBe(1);
+  });
+
+  it('asks SumUp about an unproven order once a day for a week, not every hour', async () => {
+    const db = makeDb({ assisted_applications: { auto: sumUpOrder('auto', { checkoutInitiation: 'auto' }) } });
+    const askedAt: number[] = [];
+    for (let hour = 0; hour < 14 * 24; hour += 1) {
+      mocks.retrieveSumUpCheckout.mockClear();
+      await sweep(db, NOW + hour * HOUR);
+      if (mocks.retrieveSumUpCheckout.mock.calls.length) askedAt.push(hour);
+    }
+
+    expect(askedAt).toEqual([0, 24, 48, 72, 96, 120, 144]);
+    expect(db.store.assisted_applications.auto.paymentAttemptChecks).toBe(7);
+    expect(mocks.sendPendingPaymentDigest).not.toHaveBeenCalled();
+  });
+
+  it('reminds once about a payment left halfway days after the order was opened', async () => {
+    const db = makeDb({ assisted_applications: { auto: sumUpOrder('auto', { checkoutInitiation: 'auto' }) } });
+    const sentAt: number[] = [];
+    for (let hour = 0; hour < 72; hour += 1) {
+      if (hour === 30) checkouts['sumup-auto'].transactions = [{ status: 'PENDING' }];
+      const summary = await sweep(db, NOW + hour * HOUR);
+      if (summary.sent) sentAt.push(hour);
+    }
+
+    expect(sentAt).toEqual([48]);
+  });
+
+  it('keeps the proof of an attempt when the expired checkout is renewed', async () => {
+    const db = makeDb({ assisted_applications: {
+      tried: sumUpOrder('tried', { checkoutInitiation: 'auto' }, { status: 'EXPIRED', transactions: [{ status: 'FAILED' }] }),
+    } });
+    checkouts['sumup-new'] = { id: 'sumup-new', checkout_reference: 'tried~sumup~2', status: 'PENDING', transactions: [] };
+
+    expect(await sweep(db)).toMatchObject({ regenerated: 1, sent: 1 });
+    expect(await sweep(db, NOW + 49 * HOUR)).toMatchObject({ sent: 1, followups: 1, noAttempt: 0 });
+  });
+
+  it('counts the attempt a payment callback already recorded on the order', async () => {
+    const db = makeDb({ assisted_applications: {
+      recorded: sumUpOrder('recorded', { checkoutInitiation: 'auto', sumupTransactionId: 'txn-earlier' }),
+    } });
+
+    expect(await sweep(db)).toMatchObject({ sent: 1 });
+  });
+
+  it('still renews an untouched automatic checkout when its owner resumes it from the order page', async () => {
+    const order = sumUpOrder('resume', { checkoutInitiation: 'auto' }, { status: 'EXPIRED' });
+    const db = makeDb({ assisted_applications: { resume: order } });
+
+    expect(await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: 'resume' },
+    }, { db, nowMs: NOW, postingClosed: mocks.postingClosedForOrder })).toEqual({ status: 200, body: {
+      ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'resume', checkoutId: 'sumup-new',
+    } });
+  });
+});

@@ -1025,6 +1025,50 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     expect(store.assisted_applications['order-1']).toEqual(expect.objectContaining({ copyVariant: 'time_saved' }));
   });
 
+  describe('how the checkout was started', () => {
+    const start = async (checkoutInitiation?: unknown) => {
+      const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+      return handleCreateAssistedApplicationCheckout(request({
+        body: { ...request().body, ...(checkoutInitiation === undefined ? {} : { checkoutInitiation }) },
+      }));
+    };
+
+    it.each(['auto', 'explicit'])('stores %s on the new order', async (checkoutInitiation) => {
+      await expect(start(checkoutInitiation)).resolves.toMatchObject({ status: 200 });
+      expect(store.assisted_applications['order-1'].checkoutInitiation).toBe(checkoutInitiation);
+    });
+
+    it.each([undefined, '', 'tap', 'EXPLICIT', 1, ['explicit']])('stores nothing for %j and still opens the checkout', async (value) => {
+      await expect(start(value)).resolves.toMatchObject({ status: 200, body: { ok: true, orderId: 'order-1' } });
+      expect(store.assisted_applications['order-1']).not.toHaveProperty('checkoutInitiation');
+    });
+
+    it.each([
+      ['auto', 'explicit', 'explicit'],
+      [undefined, 'explicit', 'explicit'],
+      ['explicit', 'auto', 'explicit'],
+      ['explicit', undefined, 'explicit'],
+      ['auto', 'auto', 'auto'],
+    ])('reusing an order started as %s with %s leaves it %s', async (first, second, expected) => {
+      await start(first);
+      await expect(start(second)).resolves.toMatchObject({ status: 200, body: { orderId: 'order-1' } });
+      expect(store.assisted_applications['order-1'].checkoutInitiation).toBe(expected);
+    });
+
+    it('keeps the value on a proposal checkout, whose other body fields the server rebuilds', async () => {
+      resolveProposalCheckoutMock.mockResolvedValue({
+        id: 'job-42', url: 'https://jobs.example.test/jobs/job-42', title: 'Software Developer', company: 'ACME SA',
+      });
+      preflightSpy.mockResolvedValueOnce({ status: 'compatible', reason: null, gaps: [] });
+      const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+      await expect(handleCreateAssistedApplicationCheckout(request({ body: {
+        proposalId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', checkoutInitiation: 'explicit',
+        successUrl: 'https://frontaliereticino.ch/lavoro/', cancelUrl: 'https://frontaliereticino.ch/lavoro/',
+      } }))).resolves.toMatchObject({ status: 200 });
+      expect(store.assisted_applications['order-1'].checkoutInitiation).toBe('explicit');
+    });
+  });
+
   it('rejects non-HTTPS job and redirect URLs before contacting Stripe', async () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
 
