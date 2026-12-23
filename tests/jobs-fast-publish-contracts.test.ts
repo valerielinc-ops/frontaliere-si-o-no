@@ -13,6 +13,7 @@ import {
   cacheFastShardHistory,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
+  fastLaneOfferRoutes,
   filterAssetDeferredOffers,
   hasGoogleAnalyticsRuntime,
   normalizeJobHtmlForParity,
@@ -745,6 +746,46 @@ describe("jobs fast-publish HTML asset contract", () => {
       expect(log).toHaveBeenCalledWith(
         "[jobs-fast] skipped-at-selection offers=30 reason=shard-history-cap shards=vallese-de",
       );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it("keeps publishing when only the national hub shard is at the history cap", async () => {
+    const offers = [
+      { id: "sg", job: { canton: "SG" }, path: "/fr/sangallo/offer/" },
+      { id: "ti", job: { canton: "TI" }, path: "/fr/ticino/offer/" },
+      { id: "national", job: { canton: "" }, path: "/fr/svizzera/offer/" },
+    ];
+    const pagesById = new Map(offers.map(({ id, path }) => [id, [{ id, path }]]));
+    const hubs = ["/fr/svizzera/", "/svizzera/", "/fr/sangallo/", "/fr/ticino/"];
+    const scopeForRoute = (route: string) => {
+      const [, first, second] = route.split("/");
+      return first === "fr" ? { section: second, locale: "fr" } : { section: first, locale: "it" };
+    };
+    const readHistory = async ({ section, locale }: { section: string; locale: string }) =>
+      section === "svizzera" && locale === "fr" ? 50 : 10;
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const selected = await selectBatch(offers, () => 1, () => hubs, {
+        cap: 50,
+        readHistory,
+        scopeForRoute,
+        routesForCandidate: fastLaneOfferRoutes({ pagesById }),
+      });
+      // Only the offer whose own detail page lives on the full shard waits.
+      expect(selected.map(({ id }) => id)).toEqual(["sg", "ti"]);
+
+      const batch = await deferFastShardHistoryCap({
+        pages: selected.map(({ id, path }) => ({ id, path })),
+        sitemapEntries: selected.map(({ id }) => ({ id })),
+        hubUpdates: hubs.map((path) => ({ path, grid: "" })),
+      }, scopeForRoute, { cap: 50, readHistory });
+      expect([...batch.deferredIds]).toEqual([]);
+      expect(batch.receipt.pages.map(({ id }) => id)).toEqual(["sg", "ti"]);
+      expect(batch.receipt.hubUpdates.map(({ path }) => path)).toEqual([
+        "/svizzera/", "/fr/sangallo/", "/fr/ticino/",
+      ]);
     } finally {
       log.mockRestore();
     }
