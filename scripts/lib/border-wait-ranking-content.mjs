@@ -24,6 +24,7 @@ import {
 } from '../../build-plugins/borderWaitData.ts';
 import { fmtMinutes, fmtSignedMinutesDelta } from '../../services/borderWaitFormat.ts';
 import { BORDER_WAIT_CADENCE } from './border-wait-cadence.mjs';
+import { MIN_SAMPLES_FOR_RANKING } from './border-wait-ranking.mjs';
 
 /**
  * Stable, evergreen identity of the Ticino ranking — never changes (no date in
@@ -443,6 +444,179 @@ const T = {
   },
 };
 
+/**
+ * Copy of the page while the ranking is SUSPENDED: the latest week has too few
+ * verified readings, so the last published edition stays on the page as what
+ * it is, a past week. Nothing here may say "today" or "this week" about those
+ * numbers, and the yearly projection and the week-on-week advice are left out.
+ */
+const SUSPENDED = {
+  it: {
+    notice: (p) =>
+      `⏸️ **Classifica sospesa: poche letture verificate.** In questo momento non ci sono abbastanza misure verificate ${p.atCrossings} per dire qual è la più veloce e quale la più lenta. Ne servono almeno ${MIN_SAMPLES_FOR_RANKING} a settimana per ogni valico: appena ci sono, la classifica riparte. Per l’attesa di adesso apri la [pagina traffico dogane](${buildRootHubPath('it')}) e guarda l’ultima misura del tuo valico.`,
+    archive: (range) =>
+      `📅 Qui sotto resta l’ultima classifica pubblicata, quella della settimana **${range}**. Racconta quei sette giorni, non la situazione di oggi.`,
+    unverified:
+      'È stata calcolata prima che cominciassimo a verificare ogni lettura: prendila come un’indicazione.',
+    recap: (slow, slowMin, fast, fastMin) =>
+      `In quella settimana la dogana più lenta è stata in media ${slow} (${slowMin}), la più rapida ${fast} (${fastMin}).`,
+    bestH: 'Le 5 dogane più veloci in quella settimana',
+    worstH: 'Le 5 dogane più lente in quella settimana',
+    tableH: 'La classifica completa di quella settimana',
+    tableIntro: (range) =>
+      `Tempo medio totale (avvicinamento + attesa al varco) della settimana ${range}. La colonna "Δ" mostra la variazione in minuti rispetto alla settimana prima; la freccia ne indica la direzione.`,
+    how: `I tempi arrivano dalle misure del traffico sulle strade che portano ai valichi. ${BORDER_WAIT_CADENCE.it} La classifica usa una **media pesata** sui sette giorni della settimana: le ore con più rilevazioni contano di più, così un singolo picco isolato non falsa il quadro. Un valico entra in classifica solo con almeno ${MIN_SAMPLES_FOR_RANKING} letture verificate; quando non bastano, la classifica si ferma, come adesso. La colonna "Δ 7gg" confronta la media di quella settimana con quella della settimana prima: un valore positivo (▲) significa che il valico era diventato più lento, uno negativo (▼) che era migliorato.`,
+    adviceH: 'Che cosa fare intanto',
+    advice:
+      'Una classifica di una settimana passata non dice quale valico conviene oggi. Prima di partire guarda l’ultima attesa misurata al tuo valico e l’ora della misura; se la coda è lunga, confronta un valico vicino; e se puoi scegliere l’orario, guarda le attese per ora sulla pagina del tuo valico.',
+    regionH: 'Zona per zona, in quella settimana',
+    region: (label, fast, fastMin, slow, slowMin) =>
+      `**${label}**: ${fast} è stata la più rapida (${fastMin}), ${slow} la più lenta (${slowMin}).`,
+    faqAnswers: (range, fast, delta) => [
+      `Adesso non si può dire: la classifica è sospesa perché le letture verificate sono troppo poche. Nell’ultima classifica pubblicata, quella della settimana ${range}, la più rapida era ${fast}. Per l’attesa di adesso guarda l’ultima misura sulla pagina del tuo valico.`,
+      `${BORDER_WAIT_CADENCE.it} La classifica di questo articolo si ricalcola una volta a settimana, solo con i valichi che hanno almeno ${MIN_SAMPLES_FOR_RANKING} letture verificate. Adesso è sospesa.`,
+      `Nell’ultima classifica pubblicata (settimana ${range}) la differenza tra la dogana più lenta e la più rapida era di circa ${delta} a passaggio. È la media di una sola settimana: nel corso dell’anno può cambiare molto.`,
+    ],
+  },
+  en: {
+    notice: (p) =>
+      `⏸️ **Ranking suspended: too few verified readings.** Right now there are not enough verified measurements ${p.atCrossings} to say which one is fastest and which is slowest. Each crossing needs at least ${MIN_SAMPLES_FOR_RANKING} a week: as soon as they are in, the ranking resumes. For the wait right now, open the [border-wait hub](${buildRootHubPath('en')}) and check the latest measurement at your crossing.`,
+    archive: (range) =>
+      `📅 Below is the last published ranking, for the week of **${range}**. It describes those seven days, not today’s situation.`,
+    unverified: 'It was calculated before we started verifying every reading: take it as an indication only.',
+    recap: (slow, slowMin, fast, fastMin) =>
+      `That week the slowest crossing on average was ${slow} (${slowMin}) and the fastest was ${fast} (${fastMin}).`,
+    bestH: 'The 5 fastest crossings that week',
+    worstH: 'The 5 slowest crossings that week',
+    tableH: 'The full ranking for that week',
+    tableIntro: (range) =>
+      `Average total time (approach + checkpoint queue) in the week of ${range}. The "Δ" column shows the change in minutes versus the week before; the arrow shows its direction.`,
+    how: `Wait times come from traffic measurements on the roads leading to each crossing. ${BORDER_WAIT_CADENCE.en} The ranking uses a **weighted average** over the seven days of the week: hours with more readings count more, so a single isolated spike doesn't skew the picture. A crossing is ranked only with at least ${MIN_SAMPLES_FOR_RANKING} verified readings; when there are not enough, the ranking stops, as it has now. The "Δ 7d" column compares that week's average with the week before: a positive value (▲) means the crossing had become slower, a negative one (▼) means it had improved.`,
+    adviceH: 'What to do in the meantime',
+    advice:
+      'A ranking of a past week does not tell you which crossing is best today. Before you leave, check the latest wait measured at your crossing and when it was taken; if the queue is long, compare a nearby crossing; and if you can choose your departure time, look at the waits by hour on the page of your crossing.',
+    regionH: 'Area by area, that week',
+    region: (label, fast, fastMin, slow, slowMin) =>
+      `**${label}**: ${fast} was the fastest (${fastMin}), ${slow} the slowest (${slowMin}).`,
+    faqAnswers: (range, fast, delta) => [
+      `We can't say right now: the ranking is suspended because there are too few verified readings. In the last published ranking, for the week of ${range}, the fastest was ${fast}. For the wait right now, check the latest measurement on the page of your crossing.`,
+      `${BORDER_WAIT_CADENCE.en} This article recalculates its ranking once a week, using only the crossings with at least ${MIN_SAMPLES_FOR_RANKING} verified readings. It is suspended at the moment.`,
+      `In the last published ranking (week of ${range}) the gap between the slowest and the fastest crossing was about ${delta} per trip. That is the average of a single week: it can change a lot over a year.`,
+    ],
+  },
+  de: {
+    notice: (p) =>
+      `⏸️ **Rangliste ausgesetzt: zu wenige geprüfte Messungen.** Im Moment gibt es ${p.atCrossings} nicht genug geprüfte Messungen, um zu sagen, welcher am schnellsten und welcher am langsamsten ist. Pro Übergang und Woche braucht es mindestens ${MIN_SAMPLES_FOR_RANKING}: Sobald sie vorliegen, geht die Rangliste weiter. Für die Wartezeit von jetzt öffne die [Übersicht Grenzwartezeiten](${buildRootHubPath('de')}) und sieh dir die letzte Messung an deinem Übergang an.`,
+    archive: (range) =>
+      `📅 Unten steht die letzte veröffentlichte Rangliste, jene der Woche vom **${range}**. Sie beschreibt diese sieben Tage, nicht die Lage von heute.`,
+    unverified:
+      'Sie wurde berechnet, bevor wir jede einzelne Messung geprüft haben: Nimm sie nur als Anhaltspunkt.',
+    recap: (slow, slowMin, fast, fastMin) =>
+      `In jener Woche war ${slow} im Durchschnitt am langsamsten (${slowMin}), ${fast} am schnellsten (${fastMin}).`,
+    bestH: 'Die 5 schnellsten Übergänge in jener Woche',
+    worstH: 'Die 5 langsamsten Übergänge in jener Woche',
+    tableH: 'Die vollständige Rangliste jener Woche',
+    tableIntro: (range) =>
+      `Durchschnittliche Gesamtzeit (Anfahrt + Wartezeit am Übergang) in der Woche vom ${range}. Die Spalte "Δ" zeigt die Veränderung in Minuten gegenüber der Woche davor; der Pfeil zeigt die Richtung.`,
+    how: `Die Werte stammen aus Verkehrsmessungen auf den Strassen, die zu den Übergängen führen. ${BORDER_WAIT_CADENCE.de} Die Rangliste nutzt einen **gewichteten Durchschnitt** über die sieben Tage der Woche: Stunden mit mehr Messungen zählen stärker, damit ein einzelner Ausreisser das Bild nicht verzerrt. Ein Übergang kommt nur mit mindestens ${MIN_SAMPLES_FOR_RANKING} geprüften Messungen in die Rangliste; reichen sie nicht, wird sie ausgesetzt, so wie jetzt. Die Spalte "Δ 7T" vergleicht den Durchschnitt jener Woche mit der Woche davor: Ein positiver Wert (▲) bedeutet, der Übergang war langsamer geworden, ein negativer (▼), er war schneller geworden.`,
+    adviceH: 'Was du in der Zwischenzeit tun kannst',
+    advice:
+      'Eine Rangliste aus einer vergangenen Woche sagt nicht, welcher Übergang heute besser ist. Prüfe vor der Abfahrt die letzte gemessene Wartezeit an deinem Übergang und den Zeitpunkt der Messung; ist die Schlange lang, vergleiche einen Übergang in der Nähe; und wenn du die Abfahrtszeit wählen kannst, sieh dir die Wartezeiten nach Uhrzeit auf der Seite deines Übergangs an.',
+    regionH: 'Zone für Zone, in jener Woche',
+    region: (label, fast, fastMin, slow, slowMin) =>
+      `**${label}**: ${fast} war am schnellsten (${fastMin}), ${slow} am langsamsten (${slowMin}).`,
+    faqAnswers: (range, fast, delta) => [
+      `Das lässt sich im Moment nicht sagen: Die Rangliste ist ausgesetzt, weil es zu wenige geprüfte Messungen gibt. In der letzten veröffentlichten Rangliste, jener der Woche vom ${range}, war ${fast} am schnellsten. Für die Wartezeit von jetzt sieh dir die letzte Messung auf der Seite deines Übergangs an.`,
+      `${BORDER_WAIT_CADENCE.de} Die Rangliste dieses Artikels wird einmal pro Woche neu berechnet, nur mit Übergängen, für die mindestens ${MIN_SAMPLES_FOR_RANKING} geprüfte Messungen vorliegen. Im Moment ist sie ausgesetzt.`,
+      `In der letzten veröffentlichten Rangliste (Woche vom ${range}) betrug der Unterschied zwischen dem langsamsten und dem schnellsten Übergang rund ${delta} pro Übertritt. Das ist der Durchschnitt einer einzigen Woche: Übers Jahr kann er sich stark ändern.`,
+    ],
+  },
+  fr: {
+    notice: (p) =>
+      `⏸️ **Classement suspendu : trop peu de mesures vérifiées.** En ce moment, il n'y a pas assez de mesures vérifiées ${p.atCrossings} pour dire laquelle est la plus rapide et laquelle est la plus lente. Il en faut au moins ${MIN_SAMPLES_FOR_RANKING} par semaine et par douane : dès qu'elles sont là, le classement reprend. Pour l'attente en ce moment, ouvrez le [hub trafic douanes](${buildRootHubPath('fr')}) et regardez la dernière mesure de votre douane.`,
+    archive: (range) =>
+      `📅 Ci-dessous, vous trouvez le dernier classement publié, celui de la semaine du **${range}**. Il décrit ces sept jours-là, pas la situation d'aujourd'hui.`,
+    unverified:
+      "Il a été calculé avant que nous commencions à vérifier chaque mesure : prenez-le comme une simple indication.",
+    recap: (slow, slowMin, fast, fastMin) =>
+      `Cette semaine-là, la douane la plus lente en moyenne a été ${slow} (${slowMin}), la plus rapide ${fast} (${fastMin}).`,
+    bestH: 'Les 5 douanes les plus rapides cette semaine-là',
+    worstH: 'Les 5 douanes les plus lentes cette semaine-là',
+    tableH: 'Le classement complet de cette semaine-là',
+    tableIntro: (range) =>
+      `Temps total moyen (approche + attente au poste) de la semaine du ${range}. La colonne « Δ » indique la variation en minutes par rapport à la semaine d'avant ; la flèche en montre le sens.`,
+    how: `Les temps proviennent de mesures du trafic sur les routes qui mènent aux douanes. ${BORDER_WAIT_CADENCE.fr} Le classement utilise une **moyenne pondérée** sur les sept jours de la semaine : les heures avec le plus de mesures comptent davantage, pour qu'un pic isolé ne fausse pas le résultat. Une douane n'est classée qu'avec au moins ${MIN_SAMPLES_FOR_RANKING} mesures vérifiées ; quand il n'y en a pas assez, le classement s'arrête, comme en ce moment. La colonne « Δ 7j » compare la moyenne de cette semaine-là à celle de la semaine d'avant : une valeur positive (▲) signifie que la douane était devenue plus lente, une valeur négative (▼) qu'elle s'était améliorée.`,
+    adviceH: 'Que faire en attendant',
+    advice:
+      "Un classement d'une semaine passée ne dit pas quelle douane choisir aujourd'hui. Avant de partir, regardez la dernière attente mesurée à votre douane et l'heure de la mesure ; si la file est longue, comparez une douane voisine ; et si vous pouvez choisir votre heure de départ, regardez les attentes par heure sur la page de votre douane.",
+    regionH: 'Zone par zone, cette semaine-là',
+    region: (label, fast, fastMin, slow, slowMin) =>
+      `**${label}** : ${fast} a été la plus rapide (${fastMin}), ${slow} la plus lente (${slowMin}).`,
+    faqAnswers: (range, fast, delta) => [
+      `Impossible de le dire en ce moment : le classement est suspendu, car il y a trop peu de mesures vérifiées. Dans le dernier classement publié, celui de la semaine du ${range}, la plus rapide était ${fast}. Pour l'attente en ce moment, regardez la dernière mesure sur la page de votre douane.`,
+      `${BORDER_WAIT_CADENCE.fr} Cet article recalcule son classement une fois par semaine, uniquement avec les douanes qui ont au moins ${MIN_SAMPLES_FOR_RANKING} mesures vérifiées. Il est suspendu en ce moment.`,
+      `Dans le dernier classement publié (semaine du ${range}), l'écart entre la douane la plus lente et la plus rapide était d'environ ${delta} par passage. C'est la moyenne d'une seule semaine : sur l'année, il peut beaucoup changer.`,
+    ],
+  },
+};
+
+/**
+ * Body and FAQ of a suspended ranking, built from the last published edition.
+ * The questions stay the ones of the live page (`T.faq`), so the page keeps its
+ * structure; only the answers stop presenting an old week as the current one.
+ */
+function buildSuspendedSections({ locale, profile, canton, rangeLabel, verified, known, best, worst, tableRows, regions, trend }) {
+  const t = T[locale];
+  const s = SUSPENDED[locale];
+  const fastest = known[0];
+  const slowest = known[known.length - 1];
+  // Una zona con lo stesso valore arrotondato non ha una più rapida e una più lenta.
+  const told = regions.filter((r) => fmtMinutes(r.fastest.avgMinutes) !== fmtMinutes(r.slowest.avgMinutes));
+  const regionLines = told.map((r) =>
+    `- ${s.region(
+      zoneLabel(canton, locale, r.region),
+      crossingLink(locale, r.fastest.slug),
+      fmtMinutes(r.fastest.avgMinutes),
+      crossingLink(locale, r.slowest.slug),
+      fmtMinutes(r.slowest.avgMinutes),
+    )}`,
+  );
+  const answers = s.faqAnswers(
+    rangeLabel,
+    displayName(fastest.slug),
+    fmtMinutes(slowest.avgMinutes - fastest.avgMinutes),
+  );
+  return {
+    body1: [
+      `## ${t.h1(profile)}`,
+      s.notice(profile),
+      verified ? s.archive(rangeLabel) : `${s.archive(rangeLabel)} ${s.unverified}`,
+      s.recap(
+        crossingLink(locale, slowest.slug),
+        fmtMinutes(slowest.avgMinutes),
+        crossingLink(locale, fastest.slug),
+        fmtMinutes(fastest.avgMinutes),
+      ),
+    ].join('\n\n'),
+    body2: [
+      `## ${s.bestH}`,
+      renderTable(locale, best, trend, t, canton),
+      `## ${s.worstH}`,
+      renderTable(locale, worst, trend, t, canton),
+      `## ${s.tableH}`,
+      s.tableIntro(rangeLabel),
+      renderTable(locale, tableRows, trend, t, canton),
+    ].join('\n\n'),
+    body3: `## ${t.howH}\n\n${s.how}`,
+    body4: [
+      `## ${s.adviceH}`,
+      s.advice,
+      ...(regionLines.length ? [`### ${s.regionH}`, regionLines.join('\n')] : []),
+    ].join('\n\n'),
+    faq: t.faq(null, profile).map(({ q }, index) => ({ q, a: answers[index] })),
+  };
+}
+
 /** Render a markdown ranking table for a slice of the sorted ranking array. */
 function renderTable(locale, rows, trend, t, canton = 'TI') {
   const header = `| ${t.colRank} | ${t.colCrossing} | ${t.colRegion} | ${t.colWait} | ${t.colDelta} | ${t.colTrend} |`;
@@ -461,9 +635,12 @@ function renderTable(locale, rows, trend, t, canton = 'TI') {
 /**
  * Build the full 4-locale article payload for the border-wait ranking digest
  * of ONE canton (default Ticino, the original article).
- * @param {{ ranking: Array<{slug:string, avgMinutes:number, totalSamples:number, rank:number}>, trend: Record<string, {direction:string, deltaMinutes:number}>, funFacts: object|null, weekStart?: string, weekEnd?: string, movers?: {improved: Array, worsened: Array}, todayIso: string, canton?: string }} params
+ * `suspended: true` renders the same edition as a past week (see SUSPENDED); it
+ * needs the edition's own `weekStart`/`weekEnd` and at least two crossings.
+ * `verified: false` adds that the edition predates the verified readings.
+ * @param {{ ranking: Array<{slug:string, avgMinutes:number, totalSamples:number, rank:number}>, trend: Record<string, {direction:string, deltaMinutes:number}>, funFacts: object|null, weekStart?: string, weekEnd?: string, movers?: {improved: Array, worsened: Array}, todayIso: string, canton?: string, suspended?: boolean, verified?: boolean }} params
  */
-export function buildBorderWaitRankingArticle({ ranking, trend, funFacts, weekStart, weekEnd, movers, todayIso, canton = 'TI' }) {
+export function buildBorderWaitRankingArticle({ ranking, trend, funFacts, weekStart, weekEnd, movers, todayIso, canton = 'TI', suspended = false, verified = true }) {
   const profile = BORDER_RANKING_CANTONS[canton];
   if (!profile) throw new Error(`no border-wait ranking for canton ${canton}`);
   const identity = rankingArticleIdentity(canton);
@@ -480,6 +657,9 @@ export function buildBorderWaitRankingArticle({ ranking, trend, funFacts, weekSt
   const worst = known.slice(-MAX_TOP).reverse();
   const tableRows = known.slice(0, MAX_TABLE_ROWS);
   const regions = regionBreakdown(known, canton);
+  if (suspended && (known.length < 2 || !weekStart || !weekEnd)) {
+    throw new Error(`a suspended ${canton} ranking needs the last published edition with its week`);
+  }
 
   const content = {};
   const imageAlt = {};
@@ -488,6 +668,16 @@ export function buildBorderWaitRankingArticle({ ranking, trend, funFacts, weekSt
     const p = profile[locale];
     const hasData = known.length >= 2;
     const rangeLabel = weekStart && weekEnd ? humanDateRange(weekStart, weekEnd, locale) : humanDate(todayIso, locale);
+
+    if (suspended) {
+      content[locale] = {
+        title: t.title(p),
+        excerpt: t.excerpt(p),
+        ...buildSuspendedSections({ locale, profile: p, canton, rangeLabel, verified, known, best, worst, tableRows, regions, trend }),
+      };
+      imageAlt[locale] = t.imageAlt(p);
+      continue;
+    }
 
     const moverLines = [];
     if (movers?.improved?.[0]) {
