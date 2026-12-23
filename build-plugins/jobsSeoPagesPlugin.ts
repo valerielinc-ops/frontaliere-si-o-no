@@ -48,7 +48,6 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
-import { sortNewestJobs } from './shared/newestJobOrder';
 import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
 import {
   EXPIRED_ARCHIVE_LOCALES,
@@ -104,6 +103,7 @@ import {
  CATEGORY_LISTING_PAGE_SIZE,
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
+import { sortNewestJobs } from './shared/newestJobOrder';
 import { buildSlimSeed } from './shared/slimJobIndex';
 import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
