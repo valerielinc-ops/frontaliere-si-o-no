@@ -62,6 +62,7 @@ import { expiredSliceKeyOf } from '../lib/expired-slice-names.mjs';
 import { DEFAULT_JSON_STRING_LIMIT, parseLargeJsonArray } from '../lib/read-large-json.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from '../lib/active-job-route-slug.mjs';
 import {
+  EXPIRED_ROUTE_OWNER_FIELDS,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
 } from '../lib/published-slug-stability.mjs';
@@ -283,6 +284,17 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     activeLocaleSlugLost.push(candidate.finding);
   }
 
+  // A row whose canton nobody recorded has an unresolved route in both
+  // revisions: it was not lost between them, so only its disappearance counts.
+  const headUnresolved = new Set();
+  for (const [revision, expired] of [[headActive, false], [headExpired, true]]) {
+    for (const rows of revision.values()) {
+      for (const row of rows) {
+        if (expired && !hasArchivedTitle(row)) continue;
+        for (const key of routeOwnershipFor(row, expired).unresolved) headUnresolved.add(key);
+      }
+    }
+  }
   const archiveLost = [];
   const seenLost = new Set();
   for (const [crawlerKey, rows] of baseExpired) {
@@ -290,7 +302,7 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
       if (!nonblank(entry?.slug) || !hasArchivedTitle(entry)) continue;
       const slug = entry.slug.trim();
       const missingRoutes = [...new Set(routeClaimKeysFor(entry, true))]
-        .filter((routePath) => !served.has(routePath));
+        .filter((routePath) => !served.has(routePath) && !headUnresolved.has(routePath));
       if (missingRoutes.length === 0) continue;
       const routeSignature = missingRoutes.sort().join('\u0000');
       if (seenLost.has(routeSignature)) continue;
@@ -428,13 +440,18 @@ function rowsOf(bytes) {
 }
 
 /** Keep only the fields the measurement reads: slices weigh ~2 GB per revision. */
-function slim(row) {
+export function slim(row) {
   if (!row || typeof row !== 'object') return null;
   return {
     slug: row.slug,
     slugByLocale: row.slugByLocale,
     previousSlugs: row.previousSlugs,
     previousSlugsByLocale: row.previousSlugsByLocale,
+    previousSlugCantonByLocale: row.previousSlugCantonByLocale,
+    // The proof that an archived row owns a route: without it every posting
+    // archived under a recorded route reads as lost.
+    ...Object.fromEntries(['routeOwners', ...EXPIRED_ROUTE_OWNER_FIELDS]
+      .filter((field) => Object.hasOwn(row, field)).map((field) => [field, row[field]])),
     title: typeof row.title === 'string' ? row.title : undefined,
     titleByLocale: row.titleByLocale,
     id: row.id,

@@ -13,6 +13,7 @@ import {
   buildFailureIssueDescription,
   measureRetiredArchiveCoverage,
   readBackfillProgress,
+  slim,
 } from '../../scripts/ci/check-retired-jobs-archived.mjs';
 
 type Row = Record<string, any>;
@@ -108,6 +109,41 @@ describe('measureRetiredArchiveCoverage()', () => {
     });
     expect(result.archiveLost).toHaveLength(12);
     expect(result.archiveLostByCrawler).toEqual({ 'rittmeyer-ag': 12 });
+  });
+
+  it('does not report an archive row that is the same in both revisions, even without a canton', () => {
+    const unplaced = job('gestore-bim-massagno', { canton: undefined, location: 'Massagno' });
+    const measure = (head: Row[]) => measureRetiredArchiveCoverage({
+      baseActive: map({}),
+      baseExpired: map({ 'a-group': [unplaced] }),
+      headActive: map({}),
+      headExpired: map({ 'a-group': head }),
+    }).archiveLost.map(({ slug }) => slug);
+    expect(measure([unplaced])).toEqual([]);
+    expect(measure([])).toEqual(['gestore-bim-massagno']);
+    expect(measure([{ ...unplaced, title: '', titleByLocale: undefined }])).toEqual(['gestore-bim-massagno']);
+  });
+
+  it('reads the recorded route owners of an archived posting through the slim copy', () => {
+    const routePath = '/en/find-jobs-ticino/analyst-lugano';
+    const active = job('analista-lugano', { slugByLocale: { it: 'analista-lugano', en: 'analyst-lugano' } });
+    const archived = job('analista-lugano', {
+      slugByLocale: { it: 'analista-lugano' },
+      routeOwners: ['it', 'en', 'de', 'fr'].map((locale) => ({
+        locale,
+        slug: 'analyst-lugano',
+        canton: 'TI',
+        path: `${{ it: '/cerca-lavoro-ticino', en: '/en/find-jobs-ticino', de: '/de/jobs-im-tessin', fr: '/fr/trouver-emploi-tessin' }[locale]}/analyst-lugano`,
+      })),
+    });
+    const measure = (head: Row) => measureRetiredArchiveCoverage({
+      baseActive: map({ abbott: [slim(active)!] }),
+      baseExpired: map({}),
+      headActive: map({}),
+      headExpired: map({ abbott: [head] }),
+    }).activeLocaleSlugLost.map((row) => row.path);
+    expect(measure(slim(archived)!)).not.toContain(routePath);
+    expect(measure({ ...slim(archived)!, routeOwners: undefined })).toContain(routePath);
   });
 
   it('does not let the same slug in another canton cover a retired route', () => {
