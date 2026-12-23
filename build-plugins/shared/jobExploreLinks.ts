@@ -1,6 +1,7 @@
 import type { JobBoardLocale } from '../jobBoardSeo';
+import { CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS, jobMatchesCity, type CityCountableJob } from '../cityJobsHub';
 import { buildCantonSectorHubPath, SECTOR_HUB_DISPLAY, type SectorHubKey } from '../jobSectorLanding';
-import { resolveCantonCityHub } from './cantonCities';
+import { normalizeCitySlug, resolveCantonCityHub } from './cantonCities';
 import { cantonLocative } from './cantonLocative';
 import { AGGREGATE_KEY, resolveCantonSection } from './cantonSection';
 import { localizedCityName } from './cityDisplayName';
@@ -34,12 +35,16 @@ export interface JobCityHub {
 
 /**
  * Town hub of a job, or undefined when its canton or its municipality is not
- * known: «Svizzera», «Remote», a locality that is no municipality.
+ * known: «Svizzera», «Remote», a locality that is no municipality. The town is
+ * always one of the job's canton: a Zurich job that says «Lugano» gets no link.
  */
-export function resolveJobCityHub(linkCanton: string, location: unknown): JobCityHub | undefined {
+export function resolveJobCityHub(linkCanton: string, job: Pick<CityCountableJob, 'location' | 'addressLocality'>): JobCityHub | undefined {
   if (linkCanton === AGGREGATE_KEY) return undefined;
-  const hub = resolveCantonCityHub(linkCanton, String(location ?? ''));
-  return hub ? { canton: linkCanton, ...hub } : undefined;
+  const hub = resolveCantonCityHub(linkCanton, String(job.location ?? ''));
+  if (hub) return { canton: linkCanton, ...hub };
+  // «Sede di Lugano»: the five main Ticino towns count anywhere in the location.
+  const key = linkCanton === 'TI' ? CITY_HUB_KEYS.find((town) => jobMatchesCity(job, town)) : undefined;
+  return key && { canton: 'TI', slug: normalizeCitySlug(key), display: CITY_HUB_DISPLAY_NAME[key] };
 }
 
 export function cityHubPath(locale: JobBoardLocale, city: Pick<JobCityHub, 'canton' | 'slug'>): string {

@@ -19,7 +19,7 @@ import { jobDescriptionPreview } from '@/services/jobs/descriptionPreview';
  */
 
 import { updateJobBoardListingMetadata } from '@/services/seo/jobBoardListingMetadata';
-import { staticHubAnswer } from '@/services/staticHubAnswer';
+import { staticHubAnswer, staticHubHead } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
@@ -5338,6 +5338,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  jobs,
  locale,
  countPending: jobsLoading || fullLoadPending,
+ served: staticHubHead(),
  location: editorialLandingDescriptor.location,
  now: new Date().toISOString(),
  localizedSlug: deriveLocalizedJobSlug,

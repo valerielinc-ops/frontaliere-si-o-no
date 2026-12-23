@@ -10,7 +10,7 @@ import municipalitiesFile from '../data/canton-municipalities.json';
 import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
-import { buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from './cityJobsHub';
+import { buildCityHubPath, buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from './cityJobsHub';
 import { cantonPlacePhrase } from '../services/cantonList';
 import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
@@ -2197,6 +2197,13 @@ export function buildJobLocationLandingModel(options: {
  partition?: LocationPartition;
  /** Jobs are still loading: the copy leaves the number out instead of stating a partial one. */
  countPending?: boolean;
+ /**
+  * H1 and description of the static page the reader landed on, used when it is
+  * the page of this town. The app does not count the fields in town, so it keeps
+  * the description that names them, and the H1 with its number until the jobs
+  * are loaded.
+  */
+ served?: { path: string; heading: string; description: string } | null;
 }): JobLocationLandingModel {
  const locale = options.locale;
  const location = normalizeLocation(options.location);
@@ -2215,13 +2222,14 @@ export function buildJobLocationLandingModel(options: {
  const hubSeo = hubKey
  ? buildCityHubSeo(locale, hubKey, options.countPending ? 0 : locationJobs.length, now.getFullYear())
  : null;
+ const served = hubKey && options.served?.path === buildCityHubPath(locale, hubKey) ? options.served : null;
  return {
  kind: 'location',
  slug: buildLocationSlug(locale, location),
  location,
  title: hubSeo?.title ?? copy.title(location),
- heading: hubSeo?.h1 ?? copy.heading(location),
- description: hubSeo?.desc ?? copy.description(location, locationJobs.length),
+ heading: (options.countPending && served?.heading) || (hubSeo?.h1 ?? copy.heading(location)),
+ description: served?.description ?? hubSeo?.desc ?? copy.description(location, locationJobs.length),
  intro: copy.intro(location),
  updatedLabel: copy.updatedLabel,
  countsLabel: copy.countsLabel,

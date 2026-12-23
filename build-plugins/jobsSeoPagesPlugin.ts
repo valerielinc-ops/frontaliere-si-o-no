@@ -444,7 +444,6 @@ import {
  buildCityHubPath,
  buildCityHubSeo,
  countCityJobsByLocale,
- jobMatchesCity,
  type CityHubKey,
 } from './cityJobsHub';
 import {
@@ -4786,13 +4785,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   stripLiteralMarkdownFromTitle(String(job?.titleByLocale?.[loc] || job.title || '')),
  );
  const perJob_linkCanton = resolveJobLinkCanton(job as { canton?: string; location?: string });
- // A location the municipality list does not know falls back to the five
- // Ticino towns, matched anywhere in it.
- const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
- const perJob_cityHub: JobCityHub | undefined = resolveJobCityHub(perJob_linkCanton, job.location)
-  ?? (perJob_matchedCity
-   ? { canton: 'TI', slug: normalizeCitySlug(perJob_matchedCity), display: CITY_HUB_DISPLAY_NAME[perJob_matchedCity] }
-   : undefined);
+ const perJob_cityHub = resolveJobCityHub(perJob_linkCanton, job as { location?: string; addressLocality?: string });
  const perJob_logoUrl = companyLogo(job);
  // Read the time here, not once per build: a build lasts hours, and a deadline
  // can pass between its start and the render of this job.
@@ -8809,7 +8802,7 @@ ${staticAnalyticsHtml}
  <header class="s-S_0cal sx-hero">
  ${renderLatestPostingKicker([...model.feed.jobs, ...model.latestJobs], locale, 'class="s-zNiFzy sx-kick"')}
  <h1 class="s-P0Hs0W">${esc(pageH1)}</h1>
- <p class="s-wU5Nrr">${esc(pageDesc)}</p>
+ <p class="s-wU5Nrr" data-hub-lede>${esc(pageDesc)}</p>
  ${locationAnswer || `<p class="s-rDKEKn">${esc(model.intro)}</p>`}
  </header>
  <section class="s-S6PRaY">
@@ -13105,7 +13098,7 @@ ${staticAnalyticsHtml}
      const cantonFacts = hubJobFacts(cantonJobsAll, entry.locale);
      const topSector = cantonFacts.sectors.length > 0 ? hubFieldLabel(entry.locale, cantonFacts.sectors[0].key) : '';
      const topCityName = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
-     const topCityHub = resolveJobCityHub(entry.key, topCityName);
+     const topCityHub = resolveJobCityHub(entry.key, { location: topCityName });
      const topCity = topCityHub ? localizedCityName(topCityHub.slug, entry.key, entry.locale, topCityName) : topCityName;
      const avgSalary: number | null = (() => {
        const sals = cantonJobsAll

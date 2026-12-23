@@ -203,66 +203,65 @@ interface CityHubArgs {
   count: number;
   /** Localized canton name («Zurigo»). Omitted by the Ticino hubs. */
   cantonDisplay?: string;
-  /**
-   * Fields with the most jobs in town. An empty list names none; without it the
-   * text names the usual ones, for a town that has no job today.
-   */
+  /** Fields with the most jobs in town. The text names no others, and none when there is no list. */
   fields?: readonly string[];
 }
 
-export function buildCityHubMeta({ fields, ...args }: CityHubArgs): string {
-  // As many fields as fit whole: a cut would leave half a trade name.
-  for (let shown = fields?.length ?? 0; shown > 0; shown -= 1) {
-    const base = cityHubMetaBase(args, fields!.slice(0, shown).join(', '));
-    const description = finalizeJobHubMeta(base, args.locale);
+/** What every listing shows, for a town without a list of fields; the shorter ones for long names. */
+const CITY_HUB_DETAILS: Record<JobPageLocale, readonly string[]> = {
+  it: ['con sede, requisiti e data', 'con sede e requisiti', 'con sede'],
+  en: ['with workplace, requirements and date', 'with workplace and requirements', 'with workplace'],
+  de: ['mit Arbeitsort, Anforderungen und Datum', 'mit Arbeitsort und Anforderungen', 'mit Arbeitsort'],
+  fr: ['avec lieu, critères et date', 'avec lieu et critères', 'avec lieu'],
+};
+
+export function buildCityHubMeta({ fields = [], ...args }: CityHubArgs): string {
+  const { locale } = args;
+  const shownFields = safeCount(args.count) > 0 ? fields : [];
+  // The first ending that fits whole: a cut would leave half a trade name.
+  const endings = [
+    ...shownFields.map((_, i) => `${locale === 'fr' ? ' ' : ''}: ${shownFields.slice(0, shownFields.length - i).join(', ')}`),
+    ...CITY_HUB_DETAILS[locale].map((details) => `, ${details}`),
+  ];
+  for (const ending of endings) {
+    const base = cityHubMetaBase(args, ending);
+    const description = finalizeJobHubMeta(base, locale);
     if (description.startsWith(base)) return description;
   }
-  return finalizeJobHubMeta(cityHubMetaBase(args, fields && ''), args.locale);
+  return finalizeJobHubMeta(cityHubMetaBase(args, ''), locale);
 }
 
-function cityHubMetaBase(
-  { locale, cityDisplay, count, cantonDisplay }: Omit<CityHubArgs, 'fields'>,
-  fields: string | undefined,
-): string {
+function cityHubMetaBase({ locale, cityDisplay, count, cantonDisplay }: Omit<CityHubArgs, 'fields'>, ending: string): string {
   const n = safeCount(count);
   // Town names repeat across cantons (Lengnau, Roggwil): the canton tells them
   // apart. A town named like its canton does not need it.
   const canton = cantonDisplay && !cityNamesItsCanton(cityDisplay, cantonDisplay) ? cantonDisplay : '';
   const region = cantonDisplay ? canton : (locale === 'it' ? '' : locale === 'en' ? 'Ticino' : 'Tessin');
   const at = cityAtPhrase(cityDisplay, locale);
-  const describe = (usual: string): string => {
-    const list = fields ?? usual;
-    return list ? `${locale === 'fr' ? ' ' : ''}: ${list}` : '';
-  };
+  // The page of a town without jobs lists those of its canton. Without a canton
+  // the count is not known yet (the app while it loads): the text only says what
+  // the page is for.
   switch (locale) {
     case 'it': {
       const place = `${at}${region ? ` (Canton ${region})` : ''}`;
-      const list = describe('sanità, banche, uffici, commercio');
-      return n > 0
-        ? `${n === 1 ? 'Leggi l’unica offerta' : `Cerca tra ${n} offerte`} di lavoro ${place} ${n === 1 ? 'aggiornata' : 'aggiornate'} oggi${list}.`
-        : `Cerca offerte di lavoro ${place} aggiornate ogni giorno${list}.`;
+      if (n === 0) return `Lavoro ${place}: gli annunci più recenti${cantonDisplay ? ' del cantone' : ''}${ending}.`;
+      return `${n === 1 ? 'Leggi l’unica offerta' : `Cerca tra ${n} offerte`} di lavoro ${place} ${n === 1 ? 'aggiornata' : 'aggiornate'} oggi${ending}.`;
     }
     case 'en': {
       const place = `${at},${region ? ` ${region}` : ''} Switzerland`;
-      const list = describe('healthcare, banking, offices, retail, hospitality');
-      return n > 0
-        ? `Browse ${n} ${n === 1 ? 'job' : 'jobs'} ${place} — updated today${list}.`
-        : `Browse jobs ${place} — updated daily${list}.`;
+      if (n === 0) return `Jobs ${place}: the newest openings${cantonDisplay ? ' in the canton' : ''}${ending}.`;
+      return `Browse ${n} ${n === 1 ? 'job' : 'jobs'} ${place} — updated today${ending}.`;
     }
     case 'de': {
       const place = `${at}${region ? `, ${region}` : ''}`;
-      const list = describe('Pflege, Banken, Büros, Handel');
-      return n > 0
-        ? `Durchsuche ${n} ${n === 1 ? 'Stellenangebot' : 'Stellenangebote'} ${place} — täglich aktualisiert${list}.`
-        : `Durchsuche Stellenangebote ${place} — täglich aktualisiert${list}.`;
+      if (n === 0) return `Jobs ${place}: die neuesten Stellen${cantonDisplay ? ' im Kanton' : ''}${ending}.`;
+      return `Durchsuche ${n} ${n === 1 ? 'Stellenangebot' : 'Stellenangebote'} ${place} — täglich aktualisiert${ending}.`;
     }
     case 'fr':
     default: {
       const place = `${at}${region ? `, ${region}` : ''}`;
-      const list = describe('santé, banques, bureaux, commerce');
-      return n > 0
-        ? `Parcourez ${n} ${n === 1 ? "offre d'emploi" : "offres d'emploi"} ${place} ${n === 1 ? 'mise' : 'mises'} à jour aujourd'hui${list}.`
-        : `Parcourez les offres d'emploi ${place} mises à jour chaque jour${list}.`;
+      if (n === 0) return `Emploi ${place} : les annonces les plus récentes${cantonDisplay ? ' du canton' : ''}${ending}.`;
+      return `Parcourez ${n} ${n === 1 ? "offre d'emploi" : "offres d'emploi"} ${place} ${n === 1 ? 'mise' : 'mises'} à jour aujourd'hui${ending}.`;
     }
   }
 }

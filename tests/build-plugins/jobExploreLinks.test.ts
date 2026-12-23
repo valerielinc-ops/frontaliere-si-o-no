@@ -37,7 +37,7 @@ describe('hub links of a job page', () => {
 
 describe('the town link of a job page', () => {
   const link = (canton: string, location: string) => LOCALES.map((locale) =>
-    renderJobExploreLinks({ locale, linkCanton: canton, city: resolveJobCityHub(canton, location) }));
+    renderJobExploreLinks({ locale, linkCanton: canton, city: resolveJobCityHub(canton, { location }) }));
 
   it('goes to the hub of the job town, in every canton, and says what it is', () => {
     const pages = link('ZH', 'Winterthur');
@@ -51,10 +51,33 @@ describe('the town link of a job page', () => {
     expect(link('GE', 'Genève')[0]).toContain('Offerte di lavoro a Ginevra');
   });
 
-  it.each([['ZH', 'Remote'], ['ZH', 'Lugano'], [AGGREGATE_KEY, 'Zürich'], ['LU', 'Emmenbrücke']])(
+  it.each([['ZH', 'Remote'], [AGGREGATE_KEY, 'Zürich'], ['LU', 'Emmenbrücke']])(
     'adds no link when the hub is not known: %s, %s', (canton, location) => {
-      expect(resolveJobCityHub(canton, location)).toBeUndefined();
+      expect(resolveJobCityHub(canton, { location })).toBeUndefined();
     });
+
+  it.each([['ZH', 'Lugano'], ['ZH', 'Sede di Lugano'], [AGGREGATE_KEY, 'Remote, Lugano'], ['VD', 'Chiasso']])(
+    'adds no link to a town of another canton: %s, %s', (canton, location) => {
+      expect(resolveJobCityHub(canton, { location, addressLocality: 'Lugano' })).toBeUndefined();
+    });
+
+  it('finds the main Ticino towns anywhere in the location of a Ticino job', () => {
+    expect(resolveJobCityHub('TI', { location: 'Sede di Lugano' })).toEqual({ canton: 'TI', slug: 'lugano', display: 'Lugano' });
+  });
+
+  it.each([
+    ['BE', 'Biel', 'biel-bienne'], ['BE', 'Bienne', 'biel-bienne'], ['BE', 'Biel (BE)', 'biel-bienne'], ['BE', 'Biel/Bienne', 'biel-bienne'],
+    ['GR', 'Ilanz', 'ilanz-glion'], ['GR', 'Disentis', 'disentis-muster'], ['GR', 'Ems', 'domat-ems'],
+    ['BASILEA', 'Biel-Benken', 'biel-benken'],
+  ])('knows a town by either of its two names: %s, %s', (canton, location, slug) => {
+    expect(resolveJobCityHub(canton, { location })?.slug).toBe(slug);
+  });
+
+  it('does not take a town of another canton for the town its name begins with', () => {
+    expect(resolveJobCityHub('BE', { location: 'Biel-Benken' })).toBeUndefined();
+    expect(resolveJobCityHub('TI', { location: 'Lugano-Paradiso' })?.slug).toBe('lugano');
+    expect(resolveJobCityHub('BASILEA', { location: 'Pratteln BL' })?.slug).toBe('pratteln');
+  });
 });
 
 describe('a job whose canton is not stated', () => {

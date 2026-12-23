@@ -1,4 +1,4 @@
-import { SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
+import { SECTOR_HUB_DISPLAY, SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import { jobsSeoPagesPlugin } from '../../build-plugins/jobsSeoPagesPlugin';
 import { emitSeoHubs } from '../../build-plugins/seoHubsPlugin';
 import { hubSlugFor } from '../../build-plugins/seoHubsData';
 import { normalizeCitySlug } from '../../build-plugins/shared/cantonCities';
+import { buildJobLocationLandingModel } from '../../build-plugins/jobEditorialLanding';
 import { employerProfilePagesPlugin } from '../../build-plugins/employerProfilePagesPlugin';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
 import { getActiveJobCountsByLocale } from '../../build-plugins/jobBoardSeo';
@@ -42,7 +43,7 @@ const jobs = Array.from({ length: 8 }, (_, i) => ({
   previousSlugs: i === 0 ? ['old-audit-position'] : [],
   requirements: ['IT', 'Go', ...Array.from({ length: 15 }, (_, item) => `Requisito originale ${item}`)],
   postingDateSource: i === 1 ? undefined : 'reported', datePosted: daysAgo(2), postedDate: daysAgo(2), crawledAt: daysAgo(1),
-  tags: i === 4 ? ['infermiere'] : [],
+  tags: i === 4 || i >= 6 ? ['infermiere'] : [],
   employmentType: 'FULL_TIME', contract: 'full-time', salaryMin: 70000, salaryMax: 90000,
   url: `https://example.test/careers/${i}/`,
 }));
@@ -286,6 +287,35 @@ describe('job-board emitted output', () => {
     expect(newest).toBeGreaterThan(0);
     expect(newest).toBeLessThanOrEqual(active);
     expect(lugano.querySelector('header [data-hub-answer]')?.textContent).toContain('Lugano');
+  });
+
+  it.each(locales)('keeps the words of the town page when the app takes over in %s', async (locale) => {
+    const luganoPath = `${hubPath(locale, 'TI')}lugano/`;
+    const page = htmlDoc(luganoPath);
+    const described = page.querySelector('meta[name="description"]')!.getAttribute('content')!;
+    const heading = page.querySelector('main h1')!.textContent!;
+    expect(page.querySelector('[data-hub-lede]')?.textContent).toBe(described);
+    // It names a field of the town, which the app does not count.
+    const field = SECTOR_HUB_DISPLAY[locale].infermieri;
+    expect(page.querySelector('[data-hub-answer]')?.textContent).toContain(field);
+    expect(described.toLowerCase()).toContain(field.toLowerCase());
+
+    vi.resetModules();
+    vi.stubGlobal('document', page);
+    vi.stubGlobal('window', { location: { pathname: luganoPath } });
+    const { staticHubHead } = await import('../../services/staticHubAnswer');
+    vi.unstubAllGlobals();
+    const inApp = (location: string, countPending: boolean) => buildJobLocationLandingModel({
+      jobs: countPending ? [] : jobs.filter((job) => job.canton === 'TI'),
+      locale, location, countPending, served: staticHubHead(), localizedSlug: (job) => String(job.slug),
+      baseUrl: 'https://example.test', sectionSlug: buildCantonAwareSection(locale, 'TI'), localePrefix: prefix(locale),
+    });
+    expect(inApp('Lugano', true)).toMatchObject({ heading, description: described });
+    expect(inApp('Lugano', false).description).toBe(described);
+    // The next town opened in the app has words of its own, without fields nobody counted.
+    const next = inApp('Mendrisio', false);
+    expect(`${next.heading} ${next.description}`).not.toContain('Lugano');
+    expect(next.description.toLowerCase()).not.toContain(field.toLowerCase());
   });
 
   it('uses the loaded listing snapshot for all hub counts and geographic metadata', () => {

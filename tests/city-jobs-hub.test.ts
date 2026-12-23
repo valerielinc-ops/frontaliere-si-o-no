@@ -9,6 +9,8 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parsePath, buildPath } from '@/services/router';
+import { getCantonCities, normalizeCitySlug } from '../build-plugins/shared/cantonCities';
+import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import {
   CITY_HUB_KEYS,
   CITY_HUB_SLUG,
@@ -284,8 +286,23 @@ describe('buildCityHubSeo — non-TI cantonDisplay forwarded to title and meta',
     expect(describeWith(['infermieri', 'logistica'])).toContain('oggi: infermieri, logistica.');
     expect(describeWith(['operatori socio-sanitari', 'sviluppatori software', 'apprendistato', 'impiegati di commercio']))
       .toMatch(/oggi: operatori socio-sanitari[^.]*\. /);
-    expect(describeWith([])).toContain('aggiornate oggi. ');
-    expect(describeWith()).toContain('sanità, banche');
+    expect(describeWith([])).toContain('aggiornate oggi, con sede, requisiti e data. ');
+    expect(describeWith()).toBe(describeWith([]));
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('names no field and no update on the page of a town without jobs (%s)', (locale) => {
+    const usual = /sanità|banche|uffici|commercio|healthcare|banking|offices|retail|hospitality|Pflege|Banken|Büros|Handel|santé|banques|bureaux|commerce|infermieri|aggiornate oggi|updated|aktualisiert|mises à jour/i;
+    for (const canton of ['TI', 'GR', 'BE', 'BASILEA', 'NE']) for (const name of getCantonCities(canton)) {
+      const { desc } = buildCityHubSeo(locale, normalizeCitySlug(name) as never, 0, YEAR, {
+        cantonDisplay: getCantonDisplayName(canton, locale), cityDisplay: name, fields: ['infermieri'],
+      });
+      expect(desc.replace(name, '')).not.toMatch(usual);
+      expect(desc.length, desc).toBeGreaterThanOrEqual(120);
+      expect(desc.length, desc).toBeLessThanOrEqual(150);
+    }
+    const pratteln = buildCityHubSeo(locale, 'pratteln' as never, 0, YEAR, { cantonDisplay: getCantonDisplayName('BASILEA', locale) }).desc;
+    expect(pratteln).toMatch({ it: /^Lavoro a Pratteln.*gli annunci più recenti del cantone/, en: /^Jobs in Pratteln.*newest openings in the canton/,
+      de: /^Jobs in Pratteln.*neuesten Stellen im Kanton/, fr: /^Emploi à Pratteln.*les plus récentes du canton/ }[locale]);
   });
 
   it('EN/DE/FR non-TI: title + meta substitute the actual canton', () => {
