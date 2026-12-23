@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INPUTS } from '../constants';
 import { buildPermitNetRows, PERMIT_GROSS_CHF, renderPermitComparison } from '../build-plugins/comparisons/permitComparison';
+import { permitBreakEvenCopy } from '../build-plugins/shared/permitBreakEven';
 import { calculateSimulation } from '../services/calculationService';
 import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
 import { getFaqTranslation } from '../services/seo/faq-translations';
@@ -52,6 +53,11 @@ describe('confronto permesso G / permesso B', () => {
       if (row.grossCHF === 80000) for (const cell of cells) expect(verdict).toContain(cell);
     }
     expect(blocks.join('')).not.toMatch(/undefined|NaN/);
+    // CHF 80.000 è un esempio: il pareggio è un intervallo, lo stesso delle pagine /calcola-stipendio/.
+    expect(verdict).toMatch(/Un esempio|One example|Ein Beispiel|Un exemple/);
+    const { single, family } = permitBreakEvenCopy(locale, 'WITHIN_20KM');
+    expect(blocks[3]).toContain(single);
+    expect(blocks[3]).toContain(family);
   });
 
   it('non contraddice le FAQ tradotte: nessuna soglia di stipendio, nessun affitto senza fonte', () => {

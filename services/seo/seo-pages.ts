@@ -2931,7 +2931,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'permit-compare': {
- title: 'Permesso G o B nel 2026: il netto su CHF 80.000 a confronto',
+ title: 'Permesso G o B nel 2026: netto a confronto in tre casi',
  description: 'Permesso G o B: netto 2026 a parità di lordo, entro e oltre 20 km dal confine. Confronto fiscale, con affitto e cassa malati da aggiungere.',
  keywords: 'permesso G vs B, confronto permesso frontaliere dimora, tasse permesso G, tasse permesso B svizzera, conviene trasferirsi svizzera, frontaliere vs residente',
  ogTitle: 'Confronto Permesso G vs B Costo Vita | Conviene Trasferirsi?',
