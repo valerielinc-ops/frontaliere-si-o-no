@@ -26,6 +26,7 @@ export const STADT_THUN_EMPLOYER = Object.freeze({
 export const { isCompanyJob: isStadtThunJob, isTrustedDomain } = publicEmployerMatchers(STADT_THUN_EMPLOYER);
 
 const PAGE_SIZE = 250;
+const MAX_PAGES = 20;
 export const stadtThunListingUrl = (offset) => `https://jobs.thun.ch/?lang=de&offset=${offset}&limit=${PAGE_SIZE}`;
 
 /** The tiles of one page and the offsets its pager offers; `null` when the page has no job list. */
@@ -45,6 +46,8 @@ export function fetchAllStadtThunJobs(options = {}) {
     const listing = new Map();
     const pending = [0];
     for (let index = 0; index < pending.length; index += 1) {
+      // A pager that keeps offering new offsets is not the one we read.
+      if (index >= MAX_PAGES) throw new Error(`stadt-thun: more than ${MAX_PAGES} listing pages`);
       const page = parseStadtThunListing((await read(stadtThunListingUrl(pending[index]))).body);
       if (!page) throw new Error('stadt-thun: page without its job list');
       // No total is stated: every tile must have yielded its post.

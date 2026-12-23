@@ -29,7 +29,8 @@ export const { isCompanyJob: isStadtZugJob, isTrustedDomain } = publicEmployerMa
 
 export const STADT_ZUG_LISTING_URL = `${ORIGIN}${LISTING_PATH}`;
 
-const APPOINTMENT_RE = /Verwaltungsrat|Stiftungsrat|Mandat(?!\p{L})/iu;
+// Seats on a board or commission; a post may carry «Mandat» in its title.
+const APPOINTMENT_RE = /Verwaltungsrat|Stiftungsrat|(?:Vorstands|Kommissions)mandat/iu;
 
 /** The links of the «Offene Stellen» block; `null` when the page has no such block. */
 export function parseStadtZugListing(html = '') {

@@ -45,6 +45,14 @@ describe('Stadt Thun', () => {
     await expect(run('<html>Wartung</html>')).rejects.toThrow('without its job list');
     await expect(run(page(['<a class="job job-0" href="/relativ"><h2>x</h2></a>']))).rejects.toThrow('0 posts read from 1 tiles');
     await expect(run(page([tile(1, 'A')], 0, 250))).rejects.toThrow('503');
+    // A pager that always offers one more page stops at the cap.
+    const endless = fetchAllStadtThunJobs({
+      read: async (url: string) => {
+        const offset = Number(new URL(url).searchParams.get('offset'));
+        return { ok: true, status: 200, url, body: page([tile(1, 'A')], offset + 250) };
+      },
+    });
+    await expect(endless).rejects.toThrow('more than 20 listing pages');
     const empty = await run(page([]));
     expect(empty).toHaveLength(0);
     expect(empty.discoveredCount).toBe(0);

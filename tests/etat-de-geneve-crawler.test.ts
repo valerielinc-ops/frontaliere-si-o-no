@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ETAT_DE_GENEVE_FEED_URL, etatDeGeneveListingUrl, fetchAllEtatDeGeneveJobs, isTrustedDomain,
-  parseEtatDeGeneveWorkplace,
+  parseEtatDeGeneveDetail, parseEtatDeGeneveWorkplace,
 } from '../scripts/lib/etat-de-geneve-job-parser.mjs';
 import { pagesReader } from './helpers/publicEmployerPages';
 
@@ -58,6 +58,24 @@ describe('État de Genève', () => {
       .toEqual({ locality: 'Genève', postalCode: '1205', streetAddress: 'Route des Exemples 1' });
     expect(parseEtatDeGeneveWorkplace('Lieu de travail\nRoute des Exemples 78-82')).toBeNull();
     expect(parseEtatDeGeneveWorkplace('Écrivez au 1204 Genève.')).toBeNull();
+  });
+
+  it('reads the workplace before the contact removal, by commune name and from an inline label', () => {
+    const read = (extra: string) => parseEtatDeGeneveDetail(detail(extra));
+    const block = (lines: string) => read(`<h2>Lieu de travail</h2><p>Office des exemples<br>${lines}</p>`);
+
+    const withPhone = block("Rue de l'Exemple 2, 1227 Carouge - Tél. 022 000 00 00");
+    expect(withPhone.workplace).toEqual({ locality: 'Carouge', postalCode: '1227', streetAddress: "Rue de l'Exemple 2" });
+    expect(withPhone.description).toContain("Rue de l'Exemple 2, 1227 Carouge");
+    expect(withPhone.description).not.toContain('000 00 00');
+
+    expect(block("Rue de l'Exemple 2, Carouge").workplace).toEqual({ locality: 'Carouge', streetAddress: "Rue de l'Exemple 2" });
+    expect(block('Vernier').workplace).toEqual({ locality: 'Vernier' });
+    // A street named after a commune names no town.
+    expect(block('Route de Meyrin 7').workplace).toBeNull();
+    expect(read('<p>Lieu de travail : Carouge</p>').workplace).toEqual({ locality: 'Carouge' });
+    expect(read("<p>Lieu de travail: Office des exemples, Rue de l'Exemple 2 - 1227 Carouge</p><p>Observations diverses.</p>").workplace)
+      .toEqual({ locality: 'Carouge', postalCode: '1227', streetAddress: "Rue de l'Exemple 2" });
   });
 
   it('fails on an error or a list shorter than the feed, so the stored jobs stay', async () => {

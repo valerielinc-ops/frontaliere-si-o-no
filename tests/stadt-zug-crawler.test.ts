@@ -40,6 +40,22 @@ describe('Stadt Zug', () => {
     expect(jobs.locationSources).toEqual({ ad: 2, fallback: 0 });
   });
 
+  it('keeps a post whose title carries «Mandat» and leaves out board and commission seats', async () => {
+    const jobs = await fetchAllStadtZugJobs({
+      read: pagesReader({
+        [STADT_ZUG_LISTING_URL]: listing(
+          item('Mandat', 'Mandat Musterplanung 40 %'),
+          item('Stiftung', 'Stiftungsratsmitglied'),
+          item('Kommission', 'Kommissionsmandat Muster'),
+        ),
+        [ad('Mandat')]: detail('cccccccccccccccc3333', ''),
+      }),
+    });
+
+    expect(jobs.map((job) => job.title)).toEqual(['Mandat Musterplanung 40 %']);
+    expect(jobs.discoveredCount).toBe(1);
+  });
+
   it('fails on an error, a page without its block or an item without link, so the stored jobs stay', async () => {
     const run = (page: string | number) => fetchAllStadtZugJobs({ read: pagesReader({ [STADT_ZUG_LISTING_URL]: page }) });
     await expect(run(500)).rejects.toThrow('500');

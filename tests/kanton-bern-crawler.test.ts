@@ -294,13 +294,17 @@ describe('public employers: what every one of the six shares', () => {
     const warned: string[] = [];
     const warn = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => { warned.push(String(message)); });
 
-    // 0: read error on a published ad. 1: published ad the source removed. 2: new ad left without text.
+    // 0: read error on a published ad. 1: published ad whose page answers 404. 2: new ad left without text.
     const jobs = await run({ 0: status(503), 1: status(404), 2: empty });
-    expect(jobs.map((job) => job.externalId)).toEqual(['0', ...entries.slice(3).map((entry) => entry.id)]);
+    expect(jobs.map((job) => job.externalId)).toEqual(['0', '1', ...entries.slice(3).map((entry) => entry.id)]);
     expect(jobs[0].crawledAt > '2026-12-01T00:00:00.000Z').toBe(true);
     expect(jobs[0]).not.toHaveProperty('crawlerMissStreak');
-    expect(jobs.detailDrop).toEqual({ candidates: 20, gone: 1, rejected: 1 });
+    expect(jobs.detailDrop).toEqual({ candidates: 20, gone: 0, rejected: 1 });
     expect(warned.join('\n')).toMatch(/503.*stored record kept.*\/0$/m);
+    expect(warned.join('\n')).toMatch(/404.*stored record kept.*\/1$/m);
+    // A 404 on an ad never published is the only one counted as gone.
+    expect((await run({ 5: status(404) })).map((job) => job.externalId)).not.toContain('5');
+    expect((await run({ 5: status(404) })).detailDrop).toEqual({ candidates: 20, gone: 1, rejected: 0 });
     expect(warned.join('\n')).toContain('3/20 vacancies skipped');
 
     await expect(run({ 0: status(503), 3: status(503), 4: empty, 5: status(410) })).rejects.toThrow('4/20 vacancies could not be read (limit 15%)');
@@ -308,6 +312,35 @@ describe('public employers: what every one of the six shares', () => {
     const offline = () => { throw new Error('fetch failed: https://jobs.example.ch'); };
     await expect(run({ 0: offline, 3: offline, 4: offline, 5: offline })).rejects.toThrow(/^fetch failed/);
     warn.mockRestore();
+  });
+
+  it('retires a stored ad once the list drops it, not while its page only answers 404', async () => {
+    const entry = (id: string) => ({ id, url: `https://jobs.example.ch/${id}` });
+    const stored = ['1', '2'].map((id) => buildPublicVacancy(employer, vacancy({ id, url: entry(id).url }))!);
+    const run = (ids: string[]) => collectPublicVacancies(employer, ids.map(entry), async (listed: { id: string; url: string }) => {
+      if (listed.id === '2') throw Object.assign(new Error('Source page unavailable (404)'), { status: 404 });
+      return buildPublicVacancy(employer, vacancy({ id: listed.id, url: listed.url }));
+    }, { existingJobs: stored });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    expect((await run(['1', '2'])).map((job) => job.externalId)).toEqual(['1', '2']);
+    expect((await run(['1'])).map((job) => job.externalId)).toEqual(['1']);
+    warn.mockRestore();
+  });
+
+  it('removes a personal address written without a separator and keeps office mailboxes', () => {
+    for (const personal of ['mmuster@example.ch', 'MusterM@example.ch', 'beispiel@example.ch']) {
+      const left = removeContactPersons(`${SAMPLE_BODY}\nAuskünfte: ${personal}`);
+      expect(left, personal).toBe(SAMPLE_BODY);
+    }
+    const offices = [
+      'info', 'personal', 'hr', 'jobs', 'bewerbungen', 'personaldienst', 'recruiting', 'recrutement', 'emploi', 'candidature',
+      'sekretariat', 'bauamt', 'sozialdienste', 'stadtkanzlei', 'kantonspolizei', 'tribunalexemple', 'kesb', 'sid', 'ptps', 'example',
+    ];
+    for (const office of offices) {
+      const text = `Bewerbung an ${office}@example.ch senden.`;
+      expect(removeContactPersons(text), office).toBe(text);
+    }
   });
 
   it('gives each vacancy the same slug in whatever order the list comes', async () => {

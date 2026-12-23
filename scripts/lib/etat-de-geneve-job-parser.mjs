@@ -2,15 +2,16 @@
  * Cantone Ginevra: the job list of ge.ch. The page carries every open post; a
  * pager, should one appear, is followed, and the site's RSS feed of the same
  * list is the check that none is missing. The structured data of an ad names no
- * place: the address is the «Lieu de travail» block closing the text, and the
- * seat serves only an ad whose block names no town.
+ * place: the address is the «Lieu de travail» block closing the text (or the
+ * line of that label), read before the contact removal; the seat serves only an
+ * ad whose block names no town.
  *
  * The list also carries posts of autonomous public establishments, filed under
  * «Autres»: they are other employers and are left out.
  */
 import {
   assertListingComplete, buildPublicVacancy, cleanText, collectPublicVacancies,
-  publicEmployerMatchers, readJobPosting, withPublicReader, writtenSourceDate,
+  publicEmployerMatchers, readJobPosting, resolvePublicWorkplace, withPublicReader, writtenSourceDate,
 } from './public-employer-source.mjs';
 import { decodeEntities, htmlToText } from './hospital-custom-html-helpers.mjs';
 
@@ -62,35 +63,77 @@ const field = (html, label) => cleanText(
 const NAMED_PERSON = String.raw`(?<!\p{L})(?:Monsieur|Madame|Mme|M\.)\s+\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+`;
 const NAMED_PERSON_RE = new RegExp(`${NAMED_PERSON},?[^\\S\\n]*`, 'gu');
 const ASK_A_PERSON_RE = new RegExp(`(?:[Rr]enseignement|[Cc]ontact)[^\\n]*${NAMED_PERSON}`, 'u');
-const PHONE_RE = /(?:\+41|(?<!\d)0\d{2})[\s./-]*(?:\(0?\d{2}\)[\s./-]*)?\d{2,3}[\s./-]*\d{2}[\s./-]*\d{2}(?!\d)/;
+const PHONE = String.raw`(?:\+41|(?<!\d)0\d{2})[\s./-]*(?:\(0?\d{2}\)[\s./-]*)?\d{2,3}[\s./-]*\d{2}[\s./-]*\d{2}(?!\d)`;
+const PHONE_RE = new RegExp(PHONE);
+/** A number with the punctuation and the word introducing it. */
+const PHONE_FRAGMENT_RE = new RegExp(String.raw`[\s,;|·/–-]*(?:(?<!\p{L})(?:Téléphone|Tél|Tel)\.?\s*:?\s*)?(?:${PHONE})`, 'giu');
+// Heading of its own line, or the label opening the line that carries the address.
+const WORKPLACE_HEADING_RE = /(?:^|\n)[^\S\n]*Lieux? de travail[^\S\n]*(?::[^\S\n]*|(?=\n|$))/iu;
+const STREET = String.raw`(?:Rue|Route|Chemin|Ch\.|Quai|Place|Avenue|Boulevard)\s`;
+const ADDRESS_RE = new RegExp(String.raw`(?<!\d)12\d\d \p{Lu}|${STREET}[^\n]*\d`, 'u');
+const STREET_END_RE = new RegExp(String.raw`${STREET}[^,–]*?\d+\s?[A-Za-z]?(?:-\d+)?(?=\s*[,–-]?\s*$)`);
 
-/** French contact lines, which the shared removal does not read. */
-const withoutContactLines = (text) => text.split('\n')
-  .filter((line) => !PHONE_RE.test(line) && !ASK_A_PERSON_RE.test(line))
-  .join('\n')
-  .replace(NAMED_PERSON_RE, '');
+/**
+ * French contact lines, which the shared removal does not read. In the
+ * workplace block an address line loses its number only.
+ */
+function withoutContactLines(text) {
+  const heading = WORKPLACE_HEADING_RE.exec(text);
+  const blockStart = heading ? heading.index + heading[0].length : text.length;
+  let offset = 0;
+  return text.split('\n').map((line) => {
+    const inBlock = offset + line.length >= blockStart;
+    offset += line.length + 1;
+    if (ASK_A_PERSON_RE.test(line)) return null;
+    if (!PHONE_RE.test(line)) return line;
+    return inBlock && ADDRESS_RE.test(line) ? line.replace(PHONE_FRAGMENT_RE, '') : null;
+  }).filter((line) => line !== null).join('\n').replace(NAMED_PERSON_RE, '');
+}
 
-/** The address under the «Lieu de travail» heading; `null` when it names no town. */
-export function parseEtatDeGeneveWorkplace(description = '') {
-  const block = /(?:^|\n)\s*Lieu de travail\s*:?\s*\n([\s\S]*)$/i.exec(description)?.[1]?.replace(/\s+/g, ' ').trim() || '';
+/** A commune of the canton written as a whole part of the address, '' otherwise. */
+function communeOf(part) {
+  // Whole names only: «Route de Meyrin» is a street.
+  const place = resolvePublicWorkplace({ locality: part }, ETAT_DE_GENEVE_EMPLOYER);
+  return place.kind === 'ad' && place.canton === 'GE' && place.locality === part.replace(/\s+(?:GE|\d{1,2})$/, '')
+    ? place.locality : '';
+}
+
+/** The address under the «Lieu de travail» heading or label; \`null\` when it names no town. */
+export function parseEtatDeGeneveWorkplace(text = '') {
+  const heading = WORKPLACE_HEADING_RE.exec(text);
+  if (!heading) return null;
+  const rest = text.slice(heading.index + heading[0].length);
+  // A heading is followed by the block closing the text, an inline label by its paragraph.
+  const block = (rest.startsWith('\n') ? rest : rest.split(/\n[^\S\n]*\n/)[0]).replace(PHONE_FRAGMENT_RE, '');
+  // Line breaks stay: a town name must not run into the next line.
+  const flat = block.replace(/[^\S\n]+/g, ' ').trim();
+  const address = (locality, before, postalCode) => {
+    const street = STREET_END_RE.exec(before)?.[0].trim();
+    return { locality, ...(postalCode ? { postalCode } : {}), ...(street ? { streetAddress: street } : {}) };
+  };
   // Geneva postcodes all open with 12.
-  const town = /(?<!\d)(12\d\d) (\p{Lu}[\p{L}'’-]*(?: (?:\p{Lu}[\p{L}'’-]*|[A-Z]{2}(?!\p{L})))*)/u.exec(block);
-  if (town) {
-    const street = /(?:Rue|Route|Chemin|Ch\.|Quai|Place|Avenue|Boulevard)\s[^,–]*?\d+\s?[A-Za-z]?(?:-\d+)?(?=\s*[,–-]?\s*$)/
-      .exec(block.slice(0, town.index))?.[0].trim();
-    return { locality: town[2], postalCode: town[1], ...(street ? { streetAddress: street } : {}) };
+  const town = /(?<!\d)(12\d\d)\s+(\p{Lu}[\p{L}'’-]*(?: (?:\p{Lu}[\p{L}'’-]*|[A-Z]{2}(?!\p{L})))*)/u.exec(flat);
+  if (town) return address(town[2], flat.slice(0, town.index), town[1]);
+  // Without a postcode, the commune by name; the town closes an address.
+  for (const segment of block.split(/\n|[,;/]|\s[–-]\s/).reverse()) {
+    const part = segment.replace(/\s+/g, ' ').replace(/[.\s]+$/, '').trim();
+    const afterNumber = /\d\s?[A-Za-z]?\s+(\p{Lu}[^\d]*)$/u.exec(part)?.[1];
+    for (const candidate of [afterNumber, part].filter(Boolean)) {
+      const locality = communeOf(candidate);
+      if (locality) return address(locality, flat.slice(0, flat.lastIndexOf(candidate)));
+    }
   }
-  return /^Gen[eè]ve\b\.?$/.test(block) ? { locality: 'Genève' } : null;
+  return null;
 }
 
 export function parseEtatDeGeneveDetail(html = '') {
   const start = html.indexOf('<div class="rich-content">');
   const end = start < 0 ? -1 : html.slice(start).search(/<div class="print:hidden">|Type de publication/);
+  // The text ends where the application button and the publication box begin.
+  const text = start < 0 || end < 0 ? '' : htmlToText(decodeEntities(html.slice(start, start + end))).replace(/\u200b/g, '');
   return {
-    // The text ends where the application button and the publication box begin.
-    description: start < 0 || end < 0 ? '' : withoutContactLines(
-      htmlToText(decodeEntities(html.slice(start, start + end))).replace(/\u200b/g, ''),
-    ).replace(/\n\s*\n\s*\n/g, '\n\n'),
+    description: withoutContactLines(text).replace(/\n\s*\n\s*\n/g, '\n\n'),
+    workplace: parseEtatDeGeneveWorkplace(text),
     workload: field(html, 'Taux d&#039;activité') || field(html, "Taux d'activité"),
     contract: field(html, 'Type de contrat'),
     deadline: writtenSourceDate(field(html, 'Délai d&#039;inscription') || field(html, "Délai d'inscription")),
@@ -118,7 +161,7 @@ export function fetchAllEtatDeGeneveJobs(options = {}) {
         ...entry,
         workload: detail.workload || entry.workload,
         term: detail.contract === 'CDD' ? 'durée déterminée' : '',
-        places: [parseEtatDeGeneveWorkplace(detail.description)].filter(Boolean),
+        places: [detail.workplace].filter(Boolean),
         datePosted: posting?.datePosted,
         validThrough: detail.deadline,
         description: detail.description,

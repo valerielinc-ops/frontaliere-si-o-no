@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CANTON_DU_JURA_LISTING_URL, fetchAllCantonDuJuraJobs, isTrustedDomain,
 } from '../scripts/lib/canton-du-jura-job-parser.mjs';
+import { resolvePublicWorkplace } from '../scripts/lib/public-employer-source.mjs';
 import { pagesReader } from './helpers/publicEmployerPages';
 
 const FRENCH_BODY = 'Vous traitez des dossiers inventés pour un office qui n’existe pas, vous tenez à jour la base de données d’exemple et vous travaillez avec une petite équipe.';
@@ -40,6 +41,25 @@ describe('Canton du Jura', () => {
     expect(jobs.locationSources).toEqual({ ad: 1, fallback: 1 });
     expect(isTrustedDomain(ad(1))).toBe(true);
     expect(isTrustedDomain('https://www.jura.ch/fr/autre.html')).toBe(false);
+  });
+
+  it('reads canton-wide wording and a French street as no town, so the seat serves', async () => {
+    for (const locality of ['Canton du Jura', 'Ensemble du canton', 'L’ensemble du canton du Jura', "Rue de l'Exemple 2"]) {
+      expect(resolvePublicWorkplace({ locality }, { canton: 'JU' }), locality).toEqual({ kind: 'none' });
+    }
+    expect(resolvePublicWorkplace({ locality: "Rue de l'Exemple 2, Porrentruy" }, { canton: 'JU' }))
+      .toMatchObject({ kind: 'ad', locality: 'Porrentruy', canton: 'JU' });
+    expect(resolvePublicWorkplace({ locality: 'Rue' }, { canton: 'FR' })).toMatchObject({ kind: 'ad', canton: 'FR' });
+
+    const jobs = await fetchAllCantonDuJuraJobs({
+      read: pagesReader({
+        [CANTON_DU_JURA_LISTING_URL]: listing(block(1, 'Juriste'), block(2, 'Commis')),
+        [ad(1)]: detail('Canton du Jura.'),
+        [ad(2)]: detail('Ensemble du canton.'),
+      }),
+    });
+    expect(jobs.map((job) => job.location)).toEqual(['Delémont', 'Delémont']);
+    expect(jobs.locationSources).toEqual({ ad: 0, fallback: 2 });
   });
 
   it('fails on an error, a changed page or a table without its link, so the stored jobs stay', async () => {
