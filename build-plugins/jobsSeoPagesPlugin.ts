@@ -3992,7 +3992,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   title: string;
   facts: JobTitleFacts;
   /** 'shared': another job composes this title too. 'heading': it repeats the page's H1. */
-  mustChange?: 'shared' | 'heading' | false;
+  mustChange?: 'shared' | 'heading';
   compose: (token: string, replaces: ReadonlySet<'company' | 'city'>) => string;
  }): { title: string; distinction: string } => {
   const seen = claimedTitlesByLocale[locale];
@@ -4770,7 +4770,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   locale,
   title: baseTitleProbe,
   facts: { role: localizedTitle, company, city: jobLocation, job: job as Record<string, unknown> },
-  mustChange: repeatsHeading ? 'heading' : collidesInLocale && 'shared',
+  mustChange: repeatsHeading ? 'heading' : collidesInLocale ? 'shared' : undefined,
   compose: composeLocalizedJobTitle,
  });
  recordPhase('title', __tPh_title);
@@ -16445,7 +16445,7 @@ ${staticAnalyticsHtml}
     city: jobLocation,
     job: { ...ejData, salaryMin: jobSalaryMin, salaryMax: jobSalaryMax, currency: jobSalaryCurrency },
    },
-   mustChange: __expiredRepeatsHeading && 'heading',
+   mustChange: __expiredRepeatsHeading ? 'heading' : undefined,
    compose: __expiredCompose,
   }).title
   : __expiredPlainTitle;
