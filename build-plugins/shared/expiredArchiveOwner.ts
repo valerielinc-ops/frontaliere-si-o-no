@@ -2,6 +2,7 @@ import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/l
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
+import { cantonsOfName } from './archivedRecordCanton';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
 import { hasRecordedJobIdentity } from './jobArchiveEvidence';
@@ -52,11 +53,6 @@ export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: str
 }
 
 const COUNTRY_NAMES = new Set(['svizzera', 'switzerland', 'schweiz', 'suisse']);
-/** Cantons of an official town or locality; the register knows the city of «Biel/Bienne» by its whole name only. */
-const officialPlaceCantons = (name: string): string[] => {
-  const cantons = swissMunicipalityCantons(canonicalSwissCityName(name), { includeOfficialLocalities: true });
-  return normalizeCitySlug(name) === 'biel' ? [...cantons, 'BE'] : cantons;
-};
 const withoutCollisionSuffix = (slug: string): string => slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
 const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
 
@@ -91,8 +87,8 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   let named = false;
   for (const part of [location.city, raw, ...raw.split(/[/,()]/), job.addressLocality || '']) {
     const written = part.trim().replace(/^\d{4}\s+/, '');
-    const cantons = officialPlaceCantons(written);
-    if (cantons.length > 0 && !cantons.includes(location.canton)) return false;
+    const cantons = cantonsOfName(canonicalSwissCityName(written));
+    if (cantons.size > 0 && !cantons.has(location.canton)) return false;
     const place = normalizeCitySlug(written);
     // «Au» is also a French preposition: three letters prove nothing inside a slug.
     named ||= place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`);
@@ -101,8 +97,8 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
   // The longest official name wins: «st-gallen» before «gallen».
   const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
   for (let size = Math.min(4, segments.length); size >= 1; size--) {
-    const cantons = officialPlaceCantons(segments.slice(-size).join(' '));
-    if (cantons.length > 0) return cantons.includes(location.canton);
+    const cantons = cantonsOfName(canonicalSwissCityName(segments.slice(-size).join(' ')));
+    if (cantons.size > 0) return cantons.has(location.canton);
   }
   return true;
 }
