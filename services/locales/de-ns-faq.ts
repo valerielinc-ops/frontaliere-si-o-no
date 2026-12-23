@@ -81,7 +81,7 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.daily.q5': 'Wie funktioniert das Parken an den Grenzübergängen?',
  'faq.questions.daily.a5': 'Verschiedene P+R (Park & Ride) an den Grenzen: Chiasso (gratis), Stabio, Mendrisio. Stadtparkplätze: CHF 15-25/Tag.',
  'faq.questions.daily.q6': 'Wie funktioniert das Arcobaleno-Abo für Grenzgänger?',
- 'faq.questions.daily.a6': 'Das Arcobaleno-Abo ist das integrierte Transportticket für das Tessin. Es deckt Busse, Regionalzüge und Seilbahnen ab. Zonen 1 bis 8. Ein Pendler Como-Lugano nutzt typischerweise Zonen 3-4. Jahreskosten: CHF 1.500-2.500 je nach Zonen. Von der Quellensteuer abzugsfähig.',
+ 'faq.questions.daily.a6': 'Das Arcobaleno-Abo gilt in allen Verkehrsmitteln des Tarifverbunds Arcobaleno im Tessin. Wer aus Italien anreist, kann das grenzüberschreitende Abo nutzen, das auch in den Regionalzügen von Trenord gilt. Zwischen Como und Lugano via Chiasso kostet es CHF 177 pro Monat oder CHF 1’677 pro Jahr, von Como nach Chiasso oder Mendrisio CHF 765 pro Jahr (Erwachsene, 2. Klasse, Tarif gültig ab 13.12.2026). Im Tessin gehört das Abo nicht zu den Ausgaben, die die Quellensteuer senken.',
  'faq.questions.daily.q7': 'Kann ich mein Auto mit der G-Bewilligung in der Schweiz anmelden?',
  'faq.questions.daily.a7': 'Nein, mit einer G-Bewilligung müssen Sie ein Auto mit italienischem Kennzeichen verwenden. Für Firmenfahrzeuge mit Schweizer Kennzeichen sind spezifische Dokumente erforderlich (Formular 15.20). Die private Nutzung eines Schweizer Firmenwagens in Italien erfordert eine Genehmigung der Zollbehörde.',
  'faq.questions.daily.q8': 'Wie viel kostet Treibstoff in der Schweiz im Vergleich zu Italien?',
