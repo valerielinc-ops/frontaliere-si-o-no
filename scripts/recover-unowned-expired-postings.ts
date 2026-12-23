@@ -101,7 +101,7 @@ export function currentSlugs(row: Row): Partial<Record<Locale, string>> {
   return out;
 }
 
-const NO_EMPLOYER = /^(?:n[ ./]*d\.?|anonim[oa]|anonym(?:e|er arbeitgeber)?|vertraulich|riservato|confidentiel(?:le)?|non (?:précisé|renseigné|spécifié)|nicht bekannt)$/iu;
+const NO_EMPLOYER = /^(?:n[ ./]*d\.?|anonim[oa]|anonym(?:e|er arbeitgeber)?|vertraulich|riservato|confidentiel(?:le)?|privat(?:person|o)|particulier|n\. ?n\.?|(?:société )?non (?:précisée?|renseignée?|spécifiée?)|nicht bekannt)$/iu;
 /** Does the row give the name of its employer? Its key is a code, and «-» or «Anonimo» names nobody. */
 export const namesEmployer = (row: Row): boolean => {
   const name = String(row.company ?? '').trim();
@@ -925,13 +925,17 @@ export function writeAdditions(root: string, rows: readonly NewRow[], aliases: r
     const [from, dir] = [path.join(root, EXPIRED), path.join(staging, EXPIRED)];
     for (const crawler of new Set([...rows, ...aliases.filter(({ state }) => state === 'archived')].map((item) => item.crawler))) {
       const added = rows.filter((row) => row.crawler === crawler).map(({ entry }) => entry);
-      for (const { name } of listExpiredSliceFiles(crawler, { dir: from })) fs.copyFileSync(path.join(from, name), path.join(dir, name));
+      const names = (listExpiredSliceFiles(crawler, { dir: from }) as Array<{ name: string }>).map(({ name }) => name);
+      for (const name of names) fs.copyFileSync(path.join(from, name), path.join(dir, name));
       const shards = readExpiredSliceShards(crawler, { dir }) as Array<{ rows: Row[]; index: number }>;
       const existing = append(shards.flatMap((shard) => shard.rows), 'archived', crawler);
       // `shards` tells the writer which file holds each row.
       writeExpiredSliceRows(crawler, [...existing, ...added], { dir, existing: shards });
       const written = readExpiredSliceShards(crawler, { dir }).flatMap((shard: { rows: Row[] }) => shard.rows);
       assertOnlyAdded(existing, written, added, crawler);
+      // The writer never drops a file. Were it to, the one in the site would keep its rows, twice there.
+      const lost = names.filter((name) => !fs.existsSync(path.join(dir, name)));
+      if (lost.length > 0) throw new Error(`[recover-unowned] nothing was written: ${lost} would stay next to the files that replace it`);
     }
     for (const crawler of new Set(aliases.filter(({ state }) => state === 'active').map((alias) => alias.crawler))) {
       const parsed = JSON.parse(fs.readFileSync(path.join(root, ACTIVE, `${crawler}.json`), 'utf8'));

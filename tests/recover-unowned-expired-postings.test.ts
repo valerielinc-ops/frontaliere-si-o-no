@@ -154,10 +154,10 @@ it('refuses a write that touches an existing row', () => {
 });
 
 it('takes an employer only by its name', () => {
-  for (const company of ['', ' ', '-', '—', 'N/D', 'n.d.', 'N/A', 'Anonimo', 'Anonym', 'Anonyme', 'Confidential', 'Non specificato']) {
+  for (const company of ['', ' ', '-', '—', 'N/D', 'n.d.', 'N/A', 'Anonimo', 'Anonym', 'Anonyme', 'Confidential', 'Non specificato', 'Privatperson', 'Privato', 'Particulier', 'Société non précisée', 'N.N.']) {
     expect(namesEmployer({ company, companyKey: 'acme' }), company).toBe(false);
   }
-  for (const company of ['Acme', 'ND Logistics', 'Anonimo Veneziano SA', '3M']) expect(namesEmployer({ company }), company).toBe(true);
+  for (const company of ['Acme', 'ND Logistics', 'Anonimo Veneziano SA', '3M', 'NN', 'Privato Domani SA', 'Particulier Emploi']) expect(namesEmployer({ company }), company).toBe(true);
 });
 
 it('writes every file or none', () => {
@@ -171,8 +171,10 @@ it('writes every file or none', () => {
     previousSlugsByLocale: { it: Array.from({ length: 20 }, (_, index) => `alt-${index}-acme-thun`) },
   })];
   store(path.join(expired, 'acme.json'), [kept]);
+  const second = posting('kellner-acme-bern', { expiredAt: daysAgo(4) });
+  store(path.join(expired, 'acme.shard-001.json'), [second]);
   store(path.join(active, 'acme.json'), [open, full]);
-  const files = [path.join(expired, 'acme.json'), path.join(active, 'acme.json')];
+  const files = [path.join(expired, 'acme.json'), path.join(expired, 'acme.shard-001.json'), path.join(active, 'acme.json')];
   const read = () => files.map((file) => fs.readFileSync(file, 'utf8'));
   const before = read();
   const entry = posting('metzger-acme-bern', { expiredAt: daysAgo(9) });
@@ -191,9 +193,12 @@ it('writes every file or none', () => {
   expect(read()).toEqual(before);
   writeAdditions(root, rows, good, true);
   expect(files.map((file) => JSON.parse(fs.readFileSync(file, 'utf8')))).toEqual([
-    [{ ...kept, previousSlugsByLocale: { it: ['kasse-acme-bern'] } }, entry],
+    [{ ...kept, previousSlugsByLocale: { it: ['kasse-acme-bern'] } }],
+    // Every file keeps its name and its rows: none is in two of them.
+    [second, entry],
     [{ ...open, previousSlugsByLocale: { it: ['cuoco-acme-bern'] } }, full],
   ]);
+  expect(fs.readdirSync(expired).sort()).toEqual(['acme.json', 'acme.shard-001.json']);
   expect(fs.readdirSync(path.join(root, 'data/jobs')).sort()).toEqual(['by-crawler', 'expired']);
 });
 
