@@ -41,6 +41,26 @@ const HOLD_VOLATILE_FIELDS = new Set([
   "retranslationAttempts",
 ]);
 
+// Every crawl moves the deadline of an active offer. Alone it is not a change of
+// the offer: the full deploy reprints it on every active page (its publish key
+// contains the deadline and the build day, incrementalManifest.mjs).
+const CONTENT_VOLATILE_FIELDS = new Set([...VOLATILE_FIELDS, "validThrough"]);
+
+/**
+ * A published deadline this close is refreshed by the fast lane too, last in the
+ * queue: about three times the longest gap between two successful full deploys
+ * measured from 2026-12-14 to 2026-12-23 (2.4 days).
+ */
+export const DEADLINE_REFRESH_WINDOW_MS = 7 * 86_400_000;
+/**
+ * Derived deadlines are "last crawl + window" and the window shrinks by whole
+ * days, so between two crawls they can step back by a few hours (2,899 of 8,371
+ * measured, never more than a day). Only a larger step back is a real one.
+ */
+const DEADLINE_JITTER_MS = 86_400_000;
+/** Live pages of this many offers are read per run, before spending a publish. */
+const MAX_DEADLINE_CHECKS_PER_RUN = 50;
+
 function canonicalJobValue(value, volatile = VOLATILE_FIELDS) {
   if (Array.isArray(value)) return value.map((item) => canonicalJobValue(item, volatile));
   if (!value || typeof value !== "object") return value;
@@ -52,9 +72,21 @@ function canonicalJobValue(value, volatile = VOLATILE_FIELDS) {
   return out;
 }
 
+/** Key of an offer in the durable state. */
+export function fastPublishJobId(job) {
+  return String(job?.stableId || job?.id || job?.slug || "").trim();
+}
+
 export function fastPublishJobFingerprint(job) {
   return createHash("sha256")
     .update(JSON.stringify(canonicalJobValue(job)))
+    .digest("hex");
+}
+
+/** Same fingerprint without the deadline: equal means only the deadline can have moved. */
+export function fastPublishContentFingerprint(job) {
+  return createHash("sha256")
+    .update(JSON.stringify(canonicalJobValue(job, CONTENT_VOLATILE_FIELDS)))
     .digest("hex");
 }
 
@@ -117,6 +149,75 @@ function publishedPaths(value) {
   return Array.isArray(value?.paths)
     ? value.paths.filter((path) => typeof path === "string")
     : [];
+}
+
+/** Instant of a stored deadline; a date-only value closes at the end of its day. */
+function deadlineMs(value) {
+  const raw = String(value ?? "").trim();
+  const time = Date.parse(/^\d{4}-\d{2}-\d{2}$/u.test(raw) ? `${raw}T23:59:59.999Z` : raw);
+  return Number.isFinite(time) ? time : null;
+}
+
+/**
+ * Same content: is the published deadline worth a new publish? Yes when it is
+ * close and the offer now has a later one, or when the offer now closes at least
+ * a day earlier than its page says.
+ */
+function deadlineRefreshDue(publishedDeadline, currentDeadline, now) {
+  const published = deadlineMs(publishedDeadline);
+  const current = deadlineMs(currentDeadline);
+  if (published === null || current === null) return false;
+  if (published - current > DEADLINE_JITTER_MS) return true;
+  return current > published && published - now <= DEADLINE_REFRESH_WINDOW_MS;
+}
+
+/**
+ * The queue entry an active offer needs, or null when its published state is
+ * current. `published` entries written before `contentHash` existed are compared
+ * by the full fingerprint, so an offer already published is not queued again.
+ */
+function queueEntryFor({ record, published, previous, currentPaths, cutoff, now }) {
+  const previousHash = publishedHash(published);
+  // Keep the latest full-build ownership set pending until its sitemap
+  // and published-route state have been reconciled.
+  const ownershipChangePending =
+    currentPaths !== undefined && previous?.ownershipChangePending === true;
+  const pathsChanged =
+    currentPaths !== undefined && !samePaths(currentPaths, publishedPaths(published));
+  const sameContent = published?.contentHash
+    ? published.contentHash === record.contentHash
+    : previousHash === record.hash;
+  const deadlineRefresh =
+    sameContent && !pathsChanged && !ownershipChangePending;
+  if (
+    deadlineRefresh &&
+    (publishedPaths(published).length === 0 ||
+      !deadlineRefreshDue(published.validThrough, record.validThrough, now))
+  )
+    return null;
+  if (previousHash === "" && record.observedAtMs < cutoff) return null;
+  const entry = {
+    id: record.id,
+    hash: record.hash,
+    contentHash: record.contentHash,
+    validThrough: record.validThrough,
+    observedAtMs: record.observedAtMs,
+  };
+  if (deadlineRefresh) entry.deadlineRefresh = true;
+  if (pathsChanged || ownershipChangePending) {
+    entry.paths = currentPaths;
+    entry.ownershipChangePending = true;
+  }
+  return entry;
+}
+
+function sameQueueEntry(left, right) {
+  return (
+    left !== undefined &&
+    ["hash", "contentHash", "validThrough", "observedAtMs", "deadlineRefresh", "ownershipChangePending"]
+      .every((key) => left[key] === right[key]) &&
+    (!right.ownershipChangePending || samePaths(left.paths, right.paths))
+  );
 }
 
 function samePaths(left, right) {
@@ -196,7 +297,7 @@ export async function discoverFastPublishJobs(
   const currentById = new Map();
   const canonicalPathsById = new Map();
   for (const job of jobs) {
-    const id = String(job?.stableId || job?.id || job?.slug || "").trim();
+    const id = fastPublishJobId(job);
     if (!id) continue;
     if (currentById.has(id))
       throw new Error(
@@ -206,6 +307,8 @@ export async function discoverFastPublishJobs(
     const row = {
       id,
       hash,
+      contentHash: fastPublishContentFingerprint(job),
+      validThrough: String(job?.validThrough ?? ""),
       observedAtMs: listingDateMs(job) ?? now,
       crawlAtMs: crawlTimestampMs(job),
     };
@@ -252,64 +355,47 @@ export async function discoverFastPublishJobs(
         }
       }
       for (const [key, record] of current) {
-        const previousHash = publishedHash(published[key]);
-        const hasCanonicalPaths = canonicalPathsById.has(record.id);
-        const currentPaths = canonicalPathsById.get(record.id);
-        const previous = queued[key];
-        // Keep the latest full-build ownership set pending until its sitemap
-        // and published-route state have been reconciled.
-        const ownershipChangePending =
-          hasCanonicalPaths && previous?.ownershipChangePending === true;
-        const pathsChanged =
-          hasCanonicalPaths &&
-          !samePaths(currentPaths, publishedPaths(published[key]));
-        if (
-          previousHash === record.hash &&
-          !pathsChanged &&
-          !ownershipChangePending
-        ) {
-          if (queued[key]) {
-            delete queued[key];
+        const entry = queueEntryFor({
+          record,
+          published: published[key],
+          previous: queued[key],
+          currentPaths: canonicalPathsById.get(record.id),
+          cutoff,
+          now,
+        });
+        if (entry) {
+          if (!sameQueueEntry(queued[key], entry)) {
+            queued[key] = entry;
             changed = true;
           }
           continue;
         }
-        const isNew = previousHash === "";
-        if (isNew && record.observedAtMs < cutoff) {
-          const hadQueued = Boolean(queued[key]);
-          if (write) {
-            const paths = canonicalPathsById.get(record.id);
-            if (!paths)
-              throw new Error(
-                `[jobs-fast-state] pathsForJob is required to bootstrap pre-cutoff job ${record.id}`,
-              );
-            published[key] = {
-              hash: record.hash,
-              paths,
-              publishedAtMs: now,
-            };
-          }
-          if (hadQueued) delete queued[key];
-          changed ||= write || hadQueued;
-          continue;
+        if (queued[key]) {
+          delete queued[key];
+          changed = true;
         }
-        const next = {
-          id: record.id,
-          hash: record.hash,
-          observedAtMs: record.observedAtMs,
-        };
-        if (hasCanonicalPaths && (pathsChanged || ownershipChangePending)) {
-          next.paths = currentPaths;
-          next.ownershipChangePending = true;
-        }
-        if (
-          !previous ||
-          previous.hash !== next.hash ||
-          previous.observedAtMs !== next.observedAtMs ||
-          previous.ownershipChangePending !== next.ownershipChangePending ||
-          (next.ownershipChangePending && !samePaths(previous.paths, next.paths))
-        ) {
-          queued[key] = next;
+        if (!write) continue;
+        if (publishedHash(published[key]) === "") {
+          const paths = canonicalPathsById.get(record.id);
+          if (!paths)
+            throw new Error(
+              `[jobs-fast-state] pathsForJob is required to bootstrap pre-cutoff job ${record.id}`,
+            );
+          published[key] = {
+            hash: record.hash,
+            contentHash: record.contentHash,
+            validThrough: record.validThrough,
+            paths,
+            publishedAtMs: now,
+          };
+          changed = true;
+        } else if (typeof published[key] === "object" && !published[key].contentHash) {
+          // The full fingerprint matched: the deadline on record is the published one.
+          published[key] = {
+            ...published[key],
+            contentHash: record.contentHash,
+            validThrough: record.validThrough,
+          };
           changed = true;
         }
       }
@@ -333,35 +419,16 @@ export async function discoverFastPublishJobs(
       for (const [key, record] of Object.entries(queued))
         if (!current.has(key)) delete queued[key];
       for (const [key, record] of current) {
-        const previousHash = publishedHash(published[key]);
-        const hasCanonicalPaths = canonicalPathsById.has(record.id);
-        const currentPaths = canonicalPathsById.get(record.id);
-        const previous = queued[key];
-        const ownershipChangePending =
-          hasCanonicalPaths && previous?.ownershipChangePending === true;
-        const pathsChanged =
-          hasCanonicalPaths &&
-          !samePaths(currentPaths, publishedPaths(published[key]));
-        if (
-          previousHash === record.hash &&
-          !pathsChanged &&
-          !ownershipChangePending
-        )
-          delete queued[key];
-        else if (previousHash === "" && record.observedAtMs < cutoff)
-          delete queued[key];
-        else {
-          const next = {
-            id: record.id,
-            hash: record.hash,
-            observedAtMs: record.observedAtMs,
-          };
-          if (hasCanonicalPaths && (pathsChanged || ownershipChangePending)) {
-            next.paths = currentPaths;
-            next.ownershipChangePending = true;
-          }
-          queued[key] = next;
-        }
+        const entry = queueEntryFor({
+          record,
+          published: published[key],
+          previous: queued[key],
+          currentPaths: canonicalPathsById.get(record.id),
+          cutoff,
+          now,
+        });
+        if (entry) queued[key] = entry;
+        else delete queued[key];
       }
       resultRows = Object.values(queued);
     }
@@ -371,6 +438,7 @@ export async function discoverFastPublishJobs(
         pending.push({
           ...currentJob,
           ownershipChangePending: row.ownershipChangePending === true,
+          deadlineRefresh: row.deadlineRefresh === true,
           previousPaths: publishedPaths(publishedRows[stateKey(row.id)]),
           neverPublished: publishedHash(publishedRows[stateKey(row.id)]) === "",
         });
@@ -381,13 +449,13 @@ export async function discoverFastPublishJobs(
   // Never-published offers that sitemap-new-jobs would list go first, newest
   // first; everything else (priority 0) stays oldest first. The sitemap notion
   // (firstSeenAt) is used on purpose: observedAtMs can be moved forward by the
-  // employer's declared date.
+  // employer's declared date. Deadline refreshes (priority -1) come last.
   const priority = new Map(
     [...distinct.values()].map((row) => [
       row.id,
       row.neverPublished
         ? Date.parse(newJobFirstSeenIso(row.job, now) ?? "") || 0
-        : 0,
+        : row.deadlineRefresh ? -1 : 0,
     ]),
   );
   return [...distinct.values()]
@@ -448,8 +516,10 @@ export async function markFastPublishJobsPublished(records, { db } = {}) {
         ) {
           continue;
         }
+        const { contentHash, validThrough = "" } = pending[row.key];
         published[row.key] = {
           hash: row.hash,
+          ...(contentHash ? { contentHash, validThrough } : {}),
           paths: row.paths,
           publishedAtMs: Date.now(),
         };
@@ -463,6 +533,118 @@ export async function markFastPublishJobsPublished(records, { db } = {}) {
       });
     });
   }
+}
+
+/** Rewrite the entries of `ids`: `update(published, pending, key, id)` returns true on change. */
+async function updateBuckets(ids, update, { db } = {}) {
+  const firestore = db || (await getFirestoreDb());
+  const byBucket = Map.groupBy(ids, bucketIndex);
+  for (const [index, bucketIds] of byBucket) {
+    const ref = bucketDoc(firestore, index);
+    await firestore.runTransaction(async (transaction) => {
+      const snapshot = await transaction.get(ref);
+      if (!snapshot.exists) return;
+      const data = snapshot.data();
+      const published = { ...(data.published || {}) };
+      const pending = { ...(data.pending || {}) };
+      const changed = bucketIds.filter((id) => update(published, pending, stateKey(id), id));
+      if (changed.length > 0)
+        transaction.set(ref, { ...data, published, pending, updatedAtMs: Date.now() });
+    });
+  }
+}
+
+/**
+ * The state knows only what the fast lane published, while the full deploy
+ * reprints the deadlines several times a day. Before spending a publish on a
+ * deadline refresh, read the live pages: when all of them already carry a good
+ * deadline, record it and take the offer out of the queue. A page that cannot be
+ * read, or has no deadline, leaves the offer queued. Returns the settled IDs.
+ *
+ * @param {Array<Record<string, any>>} candidates
+ * @param {{
+ *   readLiveDeadline: (path: string) => Promise<string | null | undefined>,
+ *   write?: boolean,
+ *   now?: number,
+ *   db?: import('firebase-admin/firestore').Firestore,
+ * }} options
+ */
+export async function settleRefreshedDeadlines(
+  candidates,
+  { readLiveDeadline, write = false, now = Date.now(), db },
+) {
+  const settled = new Map();
+  const due = candidates
+    .filter(({ deadlineRefresh }) => deadlineRefresh === true)
+    .slice(0, MAX_DEADLINE_CHECKS_PER_RUN);
+  for (let offset = 0; offset < due.length; offset += 5) {
+    await Promise.all(due.slice(offset, offset + 5).map(async (candidate) => {
+      let live;
+      try {
+        live = await Promise.all(candidate.previousPaths.map(readLiveDeadline));
+      } catch (error) {
+        console.warn(`[jobs-fast] live deadline not read id=${candidate.id}: ${error?.message || error}`);
+        return;
+      }
+      const good = live.length > 0 && live.every((deadline) =>
+        deadlineMs(deadline) !== null &&
+        deadlineMs(deadline) > now &&
+        !deadlineRefreshDue(deadline, candidate.validThrough, now));
+      if (good)
+        settled.set(candidate.id, live.reduce((a, b) => (deadlineMs(b) < deadlineMs(a) ? b : a)));
+    }));
+  }
+  if (write && settled.size > 0)
+    await updateBuckets([...settled.keys()], (published, pending, key, id) => {
+      if (pending[key]?.deadlineRefresh !== true || !published[key]?.contentHash) return false;
+      published[key] = { ...published[key], validThrough: settled.get(id) };
+      delete pending[key];
+      return true;
+    }, { db });
+  if (due.length > 0)
+    console.log(`[jobs-fast] deadline refreshes checked=${due.length} already_live=${settled.size}`);
+  return new Set(settled.keys());
+}
+
+/**
+ * One-time migration of entries published before `contentHash` existed, whose
+ * offer has changed since. An entry is migrated only when the current offer with
+ * one of its older deadlines gives exactly the published fingerprint: that proves
+ * the deadline is the only change. Everything else stays queued.
+ */
+export async function backfillPublishedDeadlines(jobs, deadlinesForId, { write = false, db } = {}) {
+  const jobsById = new Map(jobs.map((job) => [fastPublishJobId(job), job]));
+  jobsById.delete("");
+  const firestore = db || (await getFirestoreDb());
+  let legacy = 0;
+  let proven = 0;
+  const ids = Map.groupBy([...jobsById.keys()], bucketIndex);
+  for (const bucketIds of ids.values()) {
+    const proofs = new Map();
+    const snapshot = await bucketDoc(firestore, bucketIndex(bucketIds[0])).get();
+    const published = snapshot.exists ? snapshot.data()?.published || {} : {};
+    for (const id of bucketIds) {
+      const entry = published[stateKey(id)];
+      if (!entry || typeof entry !== "object" || entry.contentHash) continue;
+      const job = jobsById.get(id);
+      if (entry.hash === fastPublishJobFingerprint(job)) continue;
+      legacy += 1;
+      const validThrough = deadlinesForId(id).find(
+        (deadline) => fastPublishJobFingerprint({ ...job, validThrough: deadline }) === entry.hash,
+      );
+      if (validThrough === undefined) continue;
+      proven += 1;
+      proofs.set(id, { hash: entry.hash, contentHash: fastPublishContentFingerprint(job), validThrough });
+    }
+    if (write && proofs.size > 0)
+      await updateBuckets([...proofs.keys()], (current, _pending, key, id) => {
+        const proof = proofs.get(id);
+        if (current[key]?.hash !== proof.hash || current[key].contentHash) return false;
+        current[key] = { ...current[key], ...proof };
+        return true;
+      }, { db: firestore });
+  }
+  return { legacy, proven };
 }
 
 const HUB_RETRY_DOC = "pending-hubs";

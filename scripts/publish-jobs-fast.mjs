@@ -23,6 +23,7 @@ import {
   offerHoldFingerprint,
   readFastPublishOfferHolds,
   readFastPublishPendingHubs,
+  settleRefreshedDeadlines,
   updateFastPublishOfferHolds,
   updateFastPublishPendingHubs,
 } from "./lib/jobs-fast-publish-state.mjs";
@@ -2388,7 +2389,13 @@ export async function runJobsFastPublish({
       .map(({ id, attempts, reason }) => `${id}[attempts=${attempts};${reason}]`);
     console.log(`[jobs-fast] held defective offers waiting=${held.waiting.length} daily_retry_due=${dailyDue}: ${examples.join(" ")}`);
   }
-  let candidates = await selectBatch(held.ready, detailPagesForId, plannedHubs, {
+  const settledDeadlines = await settleRefreshedDeadlines(held.ready, {
+    write: !dryRun,
+    readLiveDeadline: async (route) =>
+      extractJobPosting(await fetchLiveText(`${BASE_URL}${route}`))?.validThrough,
+  });
+  const ready = held.ready.filter(({ id }) => !settledDeadlines.has(id));
+  let candidates = await selectBatch(ready, detailPagesForId, plannedHubs, {
     cap: historyCap,
     readHistory,
     scopeForRoute,
