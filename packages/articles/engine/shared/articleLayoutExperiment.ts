@@ -1,7 +1,12 @@
 export const ARTICLE_DETAIL_LAYOUT_ENABLED = 'ARTICLE_DETAIL_LAYOUT_ENABLED';
-export const ARTICLE_LAYOUT_PREVIEW_CACHE_KEY = 'frontaliere.article-layout-preview.v1';
+// v2 carries the assigned arm. Pages rendered before the split only know v1 and
+// would put every visitor in the treatment, so v1 must never be written again.
+export const ARTICLE_LAYOUT_PREVIEW_CACHE_KEY = 'frontaliere.article-layout-preview.v2';
+export const ARTICLE_LAYOUT_ARM_KEY = 'frontaliere.article-layout-arm.v1';
+export const ARTICLE_LAYOUT_EXPOSURE_KEY = 'frontaliere.article-layout-exposure.v1';
 export const ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE = 'data-ft-article-layout-preview';
 const ARTICLE_LAYOUT_APPLIED_ATTRIBUTE = 'data-ft-article-layout-applied';
+const ARTICLE_LAYOUT_CONTROL_ATTRIBUTE = 'data-ft-article-layout-control';
 const ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE = 'data-ft-article-layout-deadline';
 const ARTICLE_LAYOUT_PREFIX_BUDGET_MS = 60;
 export const ARTICLE_LAYOUT_SUMMARY_ORIGIN_ATTRIBUTE = 'data-ft-layout-summary-origin';
@@ -13,6 +18,66 @@ export function isArticleLayoutTreatment(root: Pick<HTMLElement, 'getAttribute'>
   && root.getAttribute(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE) === ARTICLE_LAYOUT_VERSION;
 }
 
+export type ArticleLayoutVariant = 'control' | 'treatment';
+
+/**
+ * Draws the 50/50 arm once per browser. Only the arm is stored, never an
+ * identifier. Without persistent storage there is no stable arm, so the
+ * visitor stays outside the experiment (current layout, no exposure).
+ */
+export function assignArticleLayoutVariant(
+ getStorage: () => Pick<Storage, 'getItem' | 'setItem'>,
+ random: () => number = Math.random,
+): ArticleLayoutVariant | null {
+ try {
+  const storage = getStorage();
+  const stored = storage.getItem(ARTICLE_LAYOUT_ARM_KEY);
+  if (stored === 'control' || stored === 'treatment') return stored;
+  const variant = random() < 0.5 ? 'treatment' : 'control';
+  storage.setItem(ARTICLE_LAYOUT_ARM_KEY, variant);
+  return storage.getItem(ARTICLE_LAYOUT_ARM_KEY) === variant ? variant : null;
+ } catch {
+  return null;
+ }
+}
+
+/**
+ * The arm this document can be counted in. Null covers everything that is not
+ * a fair comparison: flag off, desktop, old HTML, SPA entry without a marker,
+ * and a page that missed the prefix deadline in either arm.
+ */
+export function resolveArticleLayoutExposure(
+ root: Pick<HTMLElement, 'getAttribute'> | undefined,
+): ArticleLayoutVariant | null {
+ if (isArticleLayoutTreatment(root)) return 'treatment';
+ return root?.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE) === 'control'
+  && root.getAttribute(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE) === ARTICLE_LAYOUT_VERSION ? 'control' : null;
+}
+
+/**
+ * True the first time an arm is exposed in a tab session. The key includes the
+ * arm: if storage is cleared midway and the arm changes, both exposures are
+ * sent and the session can be discarded as mixed.
+ */
+export function claimArticleLayoutExposure(
+ root: Pick<HTMLElement, 'dataset'>,
+ variant: ArticleLayoutVariant,
+ getStorage: () => Pick<Storage, 'getItem' | 'setItem'>,
+): boolean {
+ const claim = `${ARTICLE_LAYOUT_VERSION}:${variant}`;
+ if (root.dataset.ftArticleLayoutExposure === claim) return false;
+ root.dataset.ftArticleLayoutExposure = claim;
+ try {
+  const storage = getStorage();
+  const key = `${ARTICLE_LAYOUT_EXPOSURE_KEY}:${claim}`;
+  if (storage.getItem(key) !== null) return false;
+  storage.setItem(key, '1');
+ } catch {
+  // The document marker above still limits this to one event per document.
+ }
+ return true;
+}
+
 export const ARTICLE_LAYOUT_STYLE = `
 html[data-ft-article-layout-preview="pending"] [data-ft-layout-static] [data-ft-x1-reflow]{visibility:hidden}
 [data-ft-layout-static] [data-ft-layout-opening]{display:contents}
@@ -21,7 +86,9 @@ html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static]{padding-
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-opening]{display:flex;flex-direction:column}
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-opening]>*{order:1}
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-opening]>:is([data-ft-layout-header],[data-ft-layout-hero]){order:0}
-html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-share]{display:block}
+html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-share]{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-share] :is(a,button){display:inline-flex;align-items:center;min-height:44px}
+html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-share] button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-hero]{margin:0;aspect-ratio:2/1;overflow:hidden}
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-hero] img{width:100%;height:100%;object-fit:cover;border-radius:0}
 html[data-ft-article-layout-preview="eligible"] [data-ft-layout-static] [data-ft-layout-header],
@@ -68,29 +135,30 @@ export function renderArticleLayoutPreviewBootstrap(mode: 'direct' | 'prefix' | 
  const attribute = ${JSON.stringify(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)};
  const mode = ${JSON.stringify(mode)};
  if (root.hasAttribute(attribute)) return;
- let candidate = 'control';
+ let arm = null;
  try {
   const cached = JSON.parse(sessionStorage.getItem(${JSON.stringify(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY)}) ?? 'null');
   const now = Date.now();
   if (mode !== 'control' && cached?.enabled === true && Number.isFinite(cached.fetchedAt) && Number.isFinite(cached.expiresAt)
       && cached.fetchedAt <= now && now < cached.expiresAt && matchMedia('(width < 640px)').matches) {
-   candidate = 'eligible';
+   if (cached.variant === 'treatment' || cached.variant === 'control') arm = cached.variant;
   }
  } catch {}
- if (candidate === 'eligible' && mode === 'prefix') {
+ // Both arms run the same deadline, so a slow page leaves the count in both.
+ if (arm && mode === 'prefix') {
   const deadline = ${JSON.stringify(ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE)};
   root.setAttribute(deadline, String(performance.now() + ${ARTICLE_LAYOUT_PREFIX_BUDGET_MS}));
-  root.setAttribute(attribute, 'pending');
+  root.setAttribute(attribute, arm === 'treatment' ? 'pending' : 'control');
   setTimeout(() => {
    if (root.getAttribute(attribute) === 'pending') root.setAttribute(attribute, 'control');
    root.removeAttribute(deadline);
   }, ${ARTICLE_LAYOUT_PREFIX_BUDGET_MS});
   return;
  }
- if (candidate === 'eligible' && mode === 'direct') {
-  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
+ if (arm) {
+  root.setAttribute(arm === 'treatment' ? ${JSON.stringify(ARTICLE_LAYOUT_APPLIED_ATTRIBUTE)} : ${JSON.stringify(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
  }
- root.setAttribute(attribute, candidate);
+ root.setAttribute(attribute, arm === 'treatment' ? 'eligible' : 'control');
 })();
 </script>`;
 }
@@ -100,8 +168,9 @@ export function renderArticleLayoutPrefixCommit(): string {
 (() => {
  const root = document.documentElement;
  const attribute = ${JSON.stringify(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)};
- if (root.getAttribute(attribute) !== 'pending') return;
  const deadline = ${JSON.stringify(ARTICLE_LAYOUT_DEADLINE_ATTRIBUTE)};
+ const assignedControl = root.getAttribute(attribute) === 'control' && root.hasAttribute(deadline);
+ if (root.getAttribute(attribute) !== 'pending' && !assignedControl) return;
  const origin = document.currentScript?.previousElementSibling;
  const source = origin?.previousElementSibling;
  const heading = document.querySelector('[data-ft-layout-static] [data-ft-layout-header] > h1');
@@ -110,6 +179,11 @@ export function renderArticleLayoutPrefixCommit(): string {
      || source.closest('article') !== heading.closest('article')
      || performance.now() >= Number(root.getAttribute(deadline))) {
   root.setAttribute(attribute, 'control');
+  root.removeAttribute(deadline);
+  return;
+ }
+ if (assignedControl) {
+  root.setAttribute(${JSON.stringify(ARTICLE_LAYOUT_CONTROL_ATTRIBUTE)}, ${JSON.stringify(ARTICLE_LAYOUT_VERSION)});
   root.removeAttribute(deadline);
   return;
  }

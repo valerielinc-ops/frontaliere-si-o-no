@@ -2167,7 +2167,13 @@ ${href}
   it: 'Condividi su WhatsApp', en: 'Share on WhatsApp',
   de: 'Auf WhatsApp teilen', fr: 'Partager sur WhatsApp',
  }[articleBodyLocale];
- const treatmentShareHtml = isEvent ? '' : `<div data-ft-layout-share><a href="https://wa.me/?text=${encodeURIComponent(effectiveCanonicalUrl)}" target="_blank" rel="noopener noreferrer">${shareLabel}</a></div>`;
+ const [copyLabel, copiedLabel] = {
+  it: ['Copia link', 'Copiato!'], en: ['Copy link', 'Copied!'],
+  de: ['Link kopieren', 'Kopiert!'], fr: ['Copier le lien', 'Copié !'],
+ }[articleBodyLocale];
+ // No `>` in the handler: tag strippers would read the rest as page text.
+ const copyLinkHtml = `<button type="button" value="${esc(effectiveCanonicalUrl)}" data-copied="${copiedLabel}" onclick="var b=this;if(navigator.clipboard)navigator.clipboard.writeText(b.value).then(function(){b.textContent=b.dataset.copied},function(){})">${copyLabel}</button>`;
+ const treatmentShareHtml = isEvent ? '' : `<div data-ft-layout-share><a href="https://wa.me/?text=${encodeURIComponent(effectiveCanonicalUrl)}" target="_blank" rel="noopener noreferrer">${shareLabel}</a>${copyLinkHtml}</div>`;
  const staticBodyHtml = sectionSource.map((section) => section.html).join(' ');
  const staticBodyText = decodeHtmlText(staticBodyHtml.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
  const articleAtfVariant = resolveArticleDetailAtfAdVariant(

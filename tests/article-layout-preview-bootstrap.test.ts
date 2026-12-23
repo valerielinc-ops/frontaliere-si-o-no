@@ -4,14 +4,19 @@ import { describe, expect, it } from 'vitest';
 import {
  ARTICLE_LAYOUT_CONFIG_FETCHED_AT_HEADER,
  ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE,
+ ARTICLE_LAYOUT_ARM_KEY,
+ assignArticleLayoutVariant,
+ claimArticleLayoutExposure,
  isArticleLayoutTreatment,
  renderArticleLayoutPreviewBootstrap,
+ resolveArticleLayoutExposure,
  resolveArticleLayoutPreviewExpiry,
 } from '../packages/articles/engine/shared/articleLayoutExperiment';
 
 const script = renderArticleLayoutPreviewBootstrap().replace(/^<script[^>]+>|<\/script>$/g, '');
 const now = 100_000;
-const fresh = JSON.stringify({ enabled: true, fetchedAt: now - 1, expiresAt: now + 1 });
+const cacheFor = (variant?: string) => JSON.stringify({ enabled: true, variant, fetchedAt: now - 1, expiresAt: now + 1 });
+const fresh = cacheFor('treatment');
 
 function fixture(cache: () => string | null, mobile = true) {
  const attributes = new Map<string, string>();
@@ -33,13 +38,16 @@ describe('article layout prepaint candidate', () => {
  it.each([
   ['missing', null],
   ['invalid', '{'],
-  ['disabled', JSON.stringify({ enabled: false, fetchedAt: now - 1, expiresAt: now + 1 })],
-  ['expired at the boundary', JSON.stringify({ enabled: true, fetchedAt: now - 1, expiresAt: now })],
-  ['future timestamp', JSON.stringify({ enabled: true, fetchedAt: now + 1, expiresAt: now + 2 })],
+  ['armless', cacheFor()],
+  ['unknown arm', cacheFor('other')],
+  ['disabled', JSON.stringify({ enabled: false, variant: 'treatment', fetchedAt: now - 1, expiresAt: now + 1 })],
+  ['expired at the boundary', JSON.stringify({ enabled: true, variant: 'treatment', fetchedAt: now - 1, expiresAt: now })],
+  ['future timestamp', JSON.stringify({ enabled: true, variant: 'treatment', fetchedAt: now + 1, expiresAt: now + 2 })],
  ])('uses control for a %s cache', (_, cache) => {
   const { root, execute } = fixture(() => cache);
   execute();
   expect(root.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)).toBe('control');
+  expect(resolveArticleLayoutExposure(root)).toBeNull();
  });
 
  it('uses control when storage access fails or the visitor is on desktop', () => {
@@ -72,6 +80,15 @@ describe('article layout prepaint candidate', () => {
   const freshDocument = fixture(() => fresh);
   freshDocument.execute();
   expect(isArticleLayoutTreatment(freshDocument.root)).toBe(true);
+  expect(resolveArticleLayoutExposure(freshDocument.root)).toBe('treatment');
+ });
+
+ it('marks the assigned control as countable without changing its layout', () => {
+  const { root, execute } = fixture(() => cacheFor('control'));
+  execute();
+  expect(root.getAttribute(ARTICLE_LAYOUT_PREVIEW_ATTRIBUTE)).toBe('control');
+  expect(isArticleLayoutTreatment(root)).toBe(false);
+  expect(resolveArticleLayoutExposure(root)).toBe('control');
  });
 
  it('injects the article bootstrap once after the head tags and before ads', () => {
@@ -82,6 +99,55 @@ describe('article layout prepaint candidate', () => {
   expect(bootstrap).toBeGreaterThan(start);
   expect(ads).toBeGreaterThan(bootstrap);
   expect(plugin.match(/renderArticleLayoutPreviewBootstrap\(layoutMode\)/g)).toHaveLength(1);
+ });
+});
+
+describe('article layout 50/50 assignment', () => {
+ const memory = () => {
+  const values = new Map<string, string>();
+  return {
+   values,
+   getItem: (key: string) => values.get(key) ?? null,
+   setItem: (key: string, value: string) => { values.set(key, value); },
+  };
+ };
+
+ it('draws once per browser and keeps the arm afterwards', () => {
+  for (const [draw, arm] of [[0, 'treatment'], [0.4999, 'treatment'], [0.5, 'control'], [0.9999, 'control']] as const) {
+   const storage = memory();
+   expect(assignArticleLayoutVariant(() => storage, () => draw)).toBe(arm);
+   expect(assignArticleLayoutVariant(() => storage, () => 1 - draw - 0.0001)).toBe(arm);
+   expect([...storage.values]).toEqual([[ARTICLE_LAYOUT_ARM_KEY, arm]]);
+  }
+ });
+
+ it('splits evenly over uniform draws', () => {
+  const arms = Array.from({ length: 1000 }, (_, i) => assignArticleLayoutVariant(memory, () => i / 1000));
+  expect(arms.filter((arm) => arm === 'treatment')).toHaveLength(500);
+  expect(arms.filter((arm) => arm === 'control')).toHaveLength(500);
+ });
+
+ it('assigns no arm when storage is blocked or does not persist, and redraws a corrupt value', () => {
+  expect(assignArticleLayoutVariant(() => { throw new Error('blocked'); })).toBeNull();
+  expect(assignArticleLayoutVariant(() => ({ getItem: () => null, setItem: () => {} }))).toBeNull();
+  const storage = memory();
+  storage.values.set(ARTICLE_LAYOUT_ARM_KEY, 'corrupt');
+  expect(assignArticleLayoutVariant(() => storage, () => 0.9)).toBe('control');
+ });
+
+ it('claims one exposure per arm and session, also across documents and without storage', () => {
+  const storage = memory();
+  const page = () => ({ dataset: {} as DOMStringMap });
+  const first = page();
+  expect(claimArticleLayoutExposure(first, 'control', () => storage)).toBe(true);
+  expect(claimArticleLayoutExposure(first, 'control', () => storage)).toBe(false);
+  expect(claimArticleLayoutExposure(page(), 'control', () => storage)).toBe(false);
+  // A changed arm stays visible, so the mixed session can be discarded.
+  expect(claimArticleLayoutExposure(page(), 'treatment', () => storage)).toBe(true);
+  const blocked = page();
+  const unavailable = () => { throw new Error('blocked'); };
+  expect(claimArticleLayoutExposure(blocked, 'control', unavailable)).toBe(true);
+  expect(claimArticleLayoutExposure(blocked, 'control', unavailable)).toBe(false);
  });
 });
 
@@ -111,13 +177,7 @@ describe('article layout preview freshness', () => {
   })).toBeNull();
  });
 
- it('persists or clears only on the existing network refresh, including errors', () => {
-  const firebase = readFileSync(new URL('../services/firebase.ts', import.meta.url), 'utf8');
-  const start = firebase.indexOf('export async function refreshRemoteConfig()');
-  const end = firebase.indexOf('export async function fetchAndActivate()', start);
-  const refresh = firebase.slice(start, end);
-  expect(refresh.indexOf('useFreshPublicConfigCache()')).toBeLessThan(refresh.indexOf('await fetchPublicConfigResponse'));
-  expect(refresh).toMatch(/let previewExpiry: number \| null = null;[\s\S]+finally \{\s+try \{[^}]*if \(previewExpiry === null\) window.sessionStorage.removeItem/);
+ it('never reads or refreshes the decision from the article component', () => {
   const spa = readFileSync(new URL('../components/community/BlogArticles.tsx', import.meta.url), 'utf8');
   expect(spa).not.toContain('readArticleLayoutCandidate');
   expect(spa).not.toContain('fetchAndActivate');

@@ -25,6 +25,7 @@ import { PUBLIC_CONFIG_CACHE_TTL_SECONDS } from './publicConfigConstants.mjs';
 import {
  ARTICLE_DETAIL_LAYOUT_ENABLED,
  ARTICLE_LAYOUT_PREVIEW_CACHE_KEY,
+ assignArticleLayoutVariant,
  resolveArticleLayoutPreviewExpiry,
 } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 
@@ -822,9 +823,12 @@ export async function refreshRemoteConfig(): Promise<boolean> {
   } finally {
    try {
     // Never renew this candidate from the generic in-memory or session cache.
-    if (previewExpiry === null) window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
+    // The arm is drawn only while the flag is on: with it off nothing is stored.
+    const variant = previewExpiry === null ? null : assignArticleLayoutVariant(() => window.localStorage);
+    if (variant === null) window.sessionStorage.removeItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY);
     else window.sessionStorage.setItem(ARTICLE_LAYOUT_PREVIEW_CACHE_KEY, JSON.stringify({
      enabled: true,
+     variant,
      fetchedAt: Date.now(),
      expiresAt: previewExpiry,
     }));

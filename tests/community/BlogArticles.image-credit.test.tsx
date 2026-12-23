@@ -78,7 +78,8 @@ vi.mock('@/components/calculator/ConsultingCTA', () => ({ ConsultingCTA: () => n
 
 import BlogArticles from '@/components/community/BlogArticles';
 import NavigationContext, { type NavigationContextType } from '@/services/NavigationContext';
-import { loadArticleBody, mergeArticleMetaOverlay } from '@/services/i18n';
+import { loadArticleBody, mergeArticleMetaOverlay, t } from '@/services/i18n';
+import { ARTICLE_LAYOUT_EXPOSURE_KEY } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import * as runtimeArticleResolution from '@/services/runtimeArticleResolution';
 import { Analytics } from '@/services/analytics';
 import { updateConsent } from '@/services/consentService';
@@ -251,10 +252,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const clearExposures = () => Object.keys(sessionStorage)
+  .filter((key) => key.startsWith(ARTICLE_LAYOUT_EXPOSURE_KEY))
+  .forEach((key) => sessionStorage.removeItem(key));
+
 it('relocates the editorial summary, keeps inline slots and emits one consented exposure', async () => {
   stubNetwork(false);
   const log = vi.mocked(Analytics.trackExperimentEvent).mockClear();
   const root = document.documentElement;
+  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { share: vi.fn() }));
   const consentKey = 'frontaliere_consent';
   const originalConsent = localStorage.getItem(consentKey);
   localStorage.removeItem(consentKey);
@@ -287,6 +293,10 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     expect(follows(article, page.querySelector('[data-ft-layout-share]')!)).toBe(true);
     expect(log).not.toHaveBeenCalled();
 
+    const share = page.querySelector('[data-ft-layout-share]')!;
+    expect(Array.from(share.querySelectorAll('button'), (b) => b.getAttribute('aria-label')))
+      .toEqual(['blog.shareWhatsApp', 'blog.shareNative', 'blog.copyLink'].map((key) => t(key)));
+
     act(() => { updateConsent({ analytics: true, advertising: false }); });
     expect(log).toHaveBeenCalledExactlyOnceWith('article_layout_exposure', {
       experiment_id: 'article-detail-layout-v1', variant: 'treatment',
@@ -296,13 +306,61 @@ it('relocates the editorial summary, keeps inline slots and emits one consented 
     renderArticle(fixture.treatmentId);
     await waitFor(() => expect(document.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
     expect(log).toHaveBeenCalledTimes(1);
+    // The next full page load of the same tab session does not count again.
+    cleanup();
+    delete root.dataset.ftArticleLayoutExposure;
+    renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(document.querySelector('[data-ft-layout-summary]')).not.toBeNull(), WAIT);
+    expect(log).toHaveBeenCalledTimes(1);
   } finally {
     log.mockClear();
+    clearExposures();
     root.removeAttribute('data-ft-article-layout-preview');
     root.removeAttribute('data-ft-article-layout-applied');
     delete root.dataset.ftArticleLayoutExposure;
     if (originalConsent === null) localStorage.removeItem(consentKey);
     else localStorage.setItem(consentKey, originalConsent);
+  }
+});
+
+it('renders the assigned control like the flag-off page and counts it once', async () => {
+  stubNetwork(false);
+  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { share: vi.fn() }));
+  const log = vi.mocked(Analytics.trackExperimentEvent).mockClear();
+  const root = document.documentElement;
+  const originalConsent = localStorage.getItem('frontaliere_consent');
+  const settled = async () => {
+    const page = renderArticle(fixture.treatmentId);
+    await waitFor(() => expect(adSequence(page).length).toBeGreaterThan(2), WAIT);
+    await act(async () => {});
+    return page.innerHTML;
+  };
+  try {
+    act(() => { updateConsent({ analytics: true, advertising: false }); });
+    const before = await settled();
+    cleanup();
+    root.setAttribute('data-ft-article-layout-preview', 'control');
+    const flagOff = await settled();
+    cleanup();
+    expect(flagOff).toBe(before);
+    expect(flagOff).not.toContain('data-ft-layout');
+    expect(log).not.toHaveBeenCalled();
+
+    root.setAttribute('data-ft-article-layout-control', 'article-detail-layout-v1');
+    expect(await settled()).toBe(flagOff);
+    cleanup();
+    await settled();
+    expect(log).toHaveBeenCalledExactlyOnceWith('article_layout_exposure', {
+      experiment_id: 'article-detail-layout-v1', variant: 'control',
+    });
+  } finally {
+    log.mockClear();
+    clearExposures();
+    root.removeAttribute('data-ft-article-layout-preview');
+    root.removeAttribute('data-ft-article-layout-control');
+    delete root.dataset.ftArticleLayoutExposure;
+    if (originalConsent === null) localStorage.removeItem('frontaliere_consent');
+    else localStorage.setItem('frontaliere_consent', originalConsent);
   }
 });
 
