@@ -449,7 +449,7 @@ const frStats: Record<string, string> = {
  'weeklyFact.facts.25': 'Le ristorno n\'est pas un remboursement pour les travailleurs : c\'est la somme que les cantons versent à l\'Italie pour les communes frontalières.',
  'weeklyFact.facts.26': 'Les vacances minimales en Suisse sont de 4 semaines (5 semaines avant 20 ans).',
  'weeklyFact.facts.27': 'Dès le 1er janvier 2027, le salaire minimum au Tessin va de 20.50 à 21.00 francs bruts de l\'heure, selon le secteur.',
- 'weeklyFact.facts.28': 'Dès 2027, le Tessin n\'accorde la déduction cantonale pour enfants qu\'aux personnes ayant leur domicile fiscal en Suisse.',
+ 'weeklyFact.facts.28': 'Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent.',
  'weeklyFact.facts.29': 'La rente AVS maximale est de CHF 2 520/mois pour 44 années de cotisation.',
  'weeklyFact.facts.30': 'Dans le formulaire 730, le salaire suisse va en entier dans le cadre C avec le code 4 : la personne qui calcule l\'impôt déduit les 10 000 euros.',
  'weeklyFact.facts.31': 'Sur les 26 cantons suisses, trois sont limitrophes de l\'Italie : le Tessin, les Grisons et le Valais.',

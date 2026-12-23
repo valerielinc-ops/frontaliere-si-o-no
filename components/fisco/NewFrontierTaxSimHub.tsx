@@ -79,7 +79,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Parti dallo stipendio lordo annuo in CHF indicato nel contratto svizzero.',
  'Sottrai i contributi sociali: AVS 5,3%, AC 1,1%, LAINF, IGM e LPP (sul salario coordinato, minimo legale).',
- 'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C o H negli altri casi.',
+ 'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C, H per i vecchi frontalieri; oltre 20 km W, X, Y, Z dal 2027.',
  'Converti lo stipendio in euro. Nella dichiarazione vale il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese.',
  'Calcola l\'IRPEF italiana sul reddito estero meno la franchigia di \u20AC10.000.',
  'Detrai il credito d\'imposta per le imposte svizzere già pagate.',
@@ -113,7 +113,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Devo fare la dichiarazione dei redditi in Italia?',
- answer: 'Sì, con il modello 730 o con il modello Redditi Persone fisiche. Nel 730 lo stipendio va nel quadro C con il codice 4 e il credito per l\'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi il credito va nel quadro CE. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece nel 730 il rigo M38.',
+ answer: 'Sì, con il modello 730 o con il modello Redditi Persone fisiche. Nel 730 lo stipendio va nel quadro C con il codice 4 e il credito per l\'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi il credito va nel quadro CE. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece nel 730 il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell\'imposta alla fonte, non l\'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
  },
  {
  question: 'Quanto costa usare il simulatore?',
@@ -170,7 +170,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Start from the gross annual salary in CHF stated in your Swiss contract.',
  'Deduct social contributions: AVS 5.3%, unemployment 1.1%, accident insurance, sickness benefits, and LPP (on the coordinated salary, legal minimum).',
- 'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C or H in the other cases.',
+ 'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C, H for old cross-border workers; beyond 20 km W, X, Y, Z from 2027.',
  'Convert the salary into euros. In the tax return, use the exchange rate of the day you received it, or of the closest previous day. Only if no rate was set on those days do you use the monthly average.',
  'Calculate Italian IRPEF on foreign income minus the EUR 10,000 franchise.',
  'Deduct the tax credit for Swiss taxes already paid.',
@@ -204,7 +204,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Do I need to file a tax return in Italy?',
- answer: 'Yes, using form 730 or the Redditi Persone fisiche form. In form 730 the salary goes in section C with code 4 and the credit for the Swiss tax in section G, line G4. In the Redditi form the credit goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 of form 730 instead.',
+ answer: 'Yes, using form 730 or the Redditi Persone fisiche form. In form 730 the salary goes in section C with code 4 and the credit for the Swiss tax in section G, line G4. In the Redditi form the credit goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 of form 730 instead. In Ticino, anyone who chooses this option pays 100% of the tax at source, not 80%: for every CHF 100 of ordinary tax, 100 in Ticino and 25 in Italy.',
  },
  {
  question: 'How much does the simulator cost?',
@@ -261,7 +261,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Ausgangspunkt ist das Bruttojahresgehalt in CHF laut Schweizer Vertrag.',
  'Sozialabzüge abziehen: AHV 5,3%, ALV 1,1%, UVG, KTG und BVG (auf dem koordinierten Lohn, gesetzliches Minimum).',
- 'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U für neue Grenzgänger (bereits zu 80%), A, B, C oder H in den anderen Fällen.',
+ 'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U für neue Grenzgänger (bereits zu 80%), A, B, C, H für alte Grenzgänger; über 20 km ab 2027 W, X, Y, Z.',
  'Lohn in Euro umrechnen. In der Steuererklärung gilt der Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages. Nur wenn an diesen Tagen kein Kurs festgelegt wurde, gilt der Monatsdurchschnitt.',
  'Italienische IRPEF auf das ausländische Einkommen abzüglich der EUR 10.000 Franchise berechnen.',
  'Steuergutschrift für bereits gezahlte Schweizer Steuern abziehen.',
@@ -295,7 +295,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Muss ich in Italien eine Steuererklärung abgeben?',
- answer: 'Ja, mit dem Formular 730 oder dem Formular Redditi Persone fisiche. Im Formular 730 kommt der Lohn in den Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi kommt die Anrechnung in den Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt im Formular 730 stattdessen die Zeile M38 aus.',
+ answer: 'Ja, mit dem Formular 730 oder dem Formular Redditi Persone fisiche. Im Formular 730 kommt der Lohn in den Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi kommt die Anrechnung in den Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt im Formular 730 stattdessen die Zeile M38 aus. Wer diese Option wählt, zahlt im Tessin 100 % der Quellensteuer und nicht 80 %: Auf 100 Franken ordentliche Steuer kommen 100 im Tessin und 25 in Italien.',
  },
  {
  question: 'Kostet der Simulator etwas?',
@@ -352,7 +352,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Partez du salaire brut annuel en CHF indiqué dans votre contrat suisse.',
  'Déduisez les cotisations sociales : AVS 5,3%, AC 1,1%, LAA, IJM et LPP (sur le salaire coordonné, minimum légal).',
- 'Lisez l\'impôt à la source tessinois dans le bon barème : R, S, T ou U pour les nouveaux frontaliers (déjà à 80%), A, B, C ou H dans les autres cas.',
+ 'Lisez l\'impôt à la source tessinois dans le bon barème : R, S, T ou U pour les nouveaux frontaliers (déjà à 80%), A, B, C, H pour les anciens frontaliers ; au-delà de 20 km W, X, Y, Z dès 2027.',
  'Convertissez le salaire en euros. Dans la déclaration, on utilise le cours du jour où vous l\'avez reçu, ou du jour précédent le plus proche. La moyenne du mois ne sert que si aucun cours n\'a été fixé ces jours-là.',
  'Calculez l\'IRPEF italienne sur le revenu étranger moins la franchise de 10 000 EUR.',
  'Déduisez le crédit d\'impôt pour les impôts suisses déjà payés.',
@@ -386,7 +386,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Dois-je faire une déclaration de revenus en Italie ?',
- answer: 'Oui, avec le formulaire 730 ou le formulaire Redditi Persone fisiche. Dans le 730, le salaire va dans le cadre C avec le code 4 et le crédit pour l\'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi, le crédit va dans le cadre CE. Ceux qui optent pour l\'impôt substitutif italien égal à 25 % de l\'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38 du 730.',
+ answer: 'Oui, avec le formulaire 730 ou le formulaire Redditi Persone fisiche. Dans le 730, le salaire va dans le cadre C avec le code 4 et le crédit pour l\'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi, le crédit va dans le cadre CE. Ceux qui optent pour l\'impôt substitutif italien égal à 25 % de l\'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38 du 730. Au Tessin, qui choisit cette option paie 100 % de l\'impôt à la source, et non 80 % : pour 100 francs d\'impôt ordinaire, 100 au Tessin et 25 en Italie.',
  },
  {
  question: 'Le simulateur est-il payant ?',

@@ -29,6 +29,7 @@ const translations: Record<string, string> = {
  'calc.ticinoWithholding.weekly': "Settimanale",
  'calc.ticinoWithholding.eligible': "Hai un permesso G, una notifica di breve durata o la cittadinanza svizzera?",
  'calc.ticinoWithholding.transitional': "Hai verificato il diritto al regime transitorio, compresi periodo e comune dell’elenco 1A?",
+ 'calc.ticinoWithholding.substituteTax': "Se scegli in Italia l’imposta sostitutiva del 25%, la tabella è W, X, Y o Z.",
  'calc.ticinoWithholding.monthlyTaxable': "Imponibile mensile (CHF)",
  'calc.ticinoWithholding.method': "Come individuiamo il codice tariffario?",
  'calc.ticinoWithholding.family': "Dalla situazione familiare",

@@ -28,6 +28,7 @@ const frCalculator: Record<string, string> = {
  'calc.ticinoWithholding.weekly': "Hebdomadaire",
  'calc.ticinoWithholding.eligible': "Avez-vous un permis G, une annonce de courte durée ou la nationalité suisse ?",
  'calc.ticinoWithholding.transitional': "Avez-vous confirmé votre droit au régime transitoire, y compris la période et la commune de la liste 1A ?",
+ 'calc.ticinoWithholding.substituteTax': "Si vous optez en Italie pour l’impôt substitutif de 25 %, le barème est W, X, Y ou Z.",
  'calc.ticinoWithholding.monthlyTaxable': "Revenu mensuel imposable (CHF)",
  'calc.ticinoWithholding.method': "Comment déterminer le code du barème ?",
  'calc.ticinoWithholding.family': "D’après ma situation familiale",

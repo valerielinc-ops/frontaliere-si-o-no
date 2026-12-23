@@ -449,7 +449,7 @@ const enStats: Record<string, string> = {
  'weeklyFact.facts.25': 'The ristorno is not a refund for workers: it is the sum the cantons pay Italy for the border municipalities.',
  'weeklyFact.facts.26': 'Minimum holidays in Switzerland are 4 weeks (5 weeks under age 20).',
  'weeklyFact.facts.27': 'From 1 January 2027 the minimum wage in Ticino ranges from CHF 20.50 to CHF 21.00 gross an hour, depending on the sector.',
- 'weeklyFact.facts.28': 'From 2027 Ticino grants the cantonal child deduction only to people who are tax resident in Switzerland.',
+ 'weeklyFact.facts.28': 'From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it.',
  'weeklyFact.facts.29': 'The maximum AVS pension is CHF 2,520/month for 44 years of contributions.',
  'weeklyFact.facts.30': 'In the 730 form the Swiss salary goes in full in section C with code 4: whoever calculates the tax deducts the €10,000.',
  'weeklyFact.facts.31': 'Of the 26 Swiss cantons, three border Italy: Ticino, Graubünden and Valais.',

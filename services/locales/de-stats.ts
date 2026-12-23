@@ -449,7 +449,7 @@ const deStats: Record<string, string> = {
  'weeklyFact.facts.25': 'Der Ristorno ist keine Rückerstattung an die Arbeitnehmenden: Die Kantone überweisen ihn Italien für die Grenzgemeinden.',
  'weeklyFact.facts.26': 'Der Mindestferienanspruch in der Schweiz beträgt 4 Wochen (5 Wochen unter 20 Jahren).',
  'weeklyFact.facts.27': 'Ab dem 1. Januar 2027 beträgt der Mindestlohn im Tessin je nach Branche 20.50 bis 21.00 Franken brutto pro Stunde.',
- 'weeklyFact.facts.28': 'Ab 2027 gewährt das Tessin den kantonalen Kinderabzug nur noch Personen mit steuerlichem Wohnsitz in der Schweiz.',
+ 'weeklyFact.facts.28': 'Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn.',
  'weeklyFact.facts.29': 'Die maximale AHV-Rente beträgt CHF 2.520/Monat bei 44 Beitragsjahren.',
  'weeklyFact.facts.30': 'Im Formular 730 gehört der Schweizer Lohn vollständig mit Code 4 in den Abschnitt C: Die 10\'000 Euro zieht ab, wer die Steuer berechnet.',
  'weeklyFact.facts.31': 'Von den 26 Schweizer Kantonen grenzen drei an Italien: Tessin, Graubünden und Wallis.',

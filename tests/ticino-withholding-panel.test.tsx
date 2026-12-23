@@ -78,6 +78,16 @@ describe('stima della sola ritenuta ticinese', () => {
   expect(status()).toHaveTextContent(/CHF/);
  });
 
+ it('ricorda le tabelle W-Z a chi sceglie il 25% in Italia, solo dal 2027 e solo per chi abita in Italia', () => {
+  start('it');
+  expect(screen.getByText(label('substituteTax'))).toHaveTextContent(/25 ?%.*W, X, Y o Z/);
+  choose('year', '2026');
+  expect(screen.queryByText(label('substituteTax'))).toBeNull();
+  choose('year', '2027');
+  choose('residence', 'ch');
+  expect(screen.queryByText(label('substituteTax'))).toBeNull();
+ });
+
  it('ricalcola il fuori accordo sulla tariffa ordinaria dopo la selezione manuale del 2026', () => {
   start();
   italy('no', 'daily', 'yes');

@@ -23,6 +23,13 @@ const REMOVED: Array<[string, RegExp]> = [
   ['services/seo/glossaryTermDefinitions.ts', /carico del salario coordinato|contribuzione sanitaria italiana/],
   ['build-plugins/staticPagesPlugin.ts', /fino al 24% per i redditi|post-17 luglio 2023|circa il 5-7 %|opzione e CMB|appartenenza religiosa|esperienza di migliaia/],
   ['build-plugins/editorialContent.ts', /celibi con figli|children, and religious affiliation|Kinderzahl und Konfession|enfants et de l\\'appartenance religieuse|experience of thousands|Erfahrung Tausender|expérience de milliers/],
+  // Cifre senza fonte o superate: salario minimo ticinese, nidi, scuole private, posti auto.
+  ['build-plugins/editorialContent.ts', /19[.,]75|1[.,]500.2[.,]500 ?(CHF|EUR)?\/M|15[., ]000.{1,8}35[., ]000|2[., ]500 (posti|spaces|Stell|places)/],
+  ['build-plugins/staticPagesPlugin.ts', /80% delle assunzioni|1500.2500 CHF|1\.500-2\.200|15\.000 a 35\.000/],
+  ['components/pages/SubscribePage.tsx', /migliaia di siti|thousands of sites|Tausende von Websites|milliers de sites/],
+  // Tabella B è di chi è sposato con un solo reddito; gli assegni familiari contano per l'imposta.
+  ['services/seo/seo-pages.ts', /B per single con figli|non soggetti a trattenute sociali e imposta alla fonte|circa 1 punto percentuale/],
+  ['services/seo/faq-translations.ts', /B for singles with children|B fuer Alleinstehende mit|B pour les celibataires avec|not subject to social deductions and withholding tax|1-2 percentage points|1-2 Prozentpunkte|1 à 2 points/],
 ];
 
 describe('testi statici: le frasi smentite non tornano', () => {
@@ -59,6 +66,21 @@ describe('testi statici: la regola giusta c’è in ogni lingua', () => {
     for (const [code, monthly] of [['A0', 4000], ['A0', 10000], ['R0', 4000], ['R0', 10000]] as const) {
       expect(text).toContain(`${(ticinoTariffRateForMonthly(code, monthly) * 100).toFixed(1).replace('.', ',')}%`);
     }
+  });
+
+  it('il salario minimo ticinese scritto nei testi è quello dei dati ufficiali, per i due anni', () => {
+    const { cantons } = JSON.parse(read('data/seo/swiss-minimum-wage.json')) as {
+      cantons: Array<{ id: string; hourlyMin: number; hourlyMax: number; previous: { hourlyMin: number; hourlyMax: number } }>;
+    };
+    const ti = cantons.find((canton) => canton.id === 'ti')!;
+    const bounds = [ti.previous.hourlyMin, ti.previous.hourlyMax, ti.hourlyMin, ti.hourlyMax].map((value) => value.toFixed(2));
+    const texts = ['it', 'en', 'de', 'fr'].map((locale) =>
+      /'contracts\.keyDifferences\.ch5': '((?:[^'\\]|\\.)*)'/.exec(read(`services/locales/${locale}-core.ts`))![1]);
+    const editorial = read('build-plugins/editorialContent.ts');
+    for (const pattern of [/minimum wage provisions \(([^)]*)\)/, /Mindestlohnbestimmungen \(([^)]*)\)/, /salaire minimum \(([^)]*)\)/]) {
+      texts.push(pattern.exec(editorial)![1]);
+    }
+    for (const text of texts) expect(text.match(/\d{2}\.\d{2}/g), text).toEqual(bounds);
   });
 
   it('ogni HowTo tradotto ha gli stessi passi dell’italiano', () => {

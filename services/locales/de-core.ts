@@ -2804,7 +2804,7 @@ Regeln:
  'contracts.keyDifferences.ch2': 'Weniger Bürokratie: Schriftlicher Vertrag nicht obligatorisch (aber empfohlen)',
  'contracts.keyDifferences.ch3': 'Flexibilität: Kurze Kündigungsfristen, dynamischer Arbeitsmarkt',
  'contracts.keyDifferences.ch4': 'Niedrigere Sozialabgaben als in Italien (~15% vs ~33% Arbeitnehmeranteil)',
- 'contracts.keyDifferences.ch5': 'Garantierter kantonaler Mindestlohn im Tessin: CHF 19.75/h (2026)',
+ 'contracts.keyDifferences.ch5': 'Kantonaler Mindestlohn im Tessin: 20.00 bis 20.50 Franken pro Stunde 2026, 20.50 bis 21.00 ab 1. Januar 2027',
  'contracts.keyDifferences.itTitle': 'Italien — Stärken',
  'contracts.keyDifferences.it1': 'Viel stärkerer Kündigungsschutz (Art. 18 Arbeitnehmerstatut)',
  'contracts.keyDifferences.it2': '14. Monatslohn in vielen Branchen (Handel, Tourismus)',

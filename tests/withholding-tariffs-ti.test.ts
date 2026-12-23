@@ -315,6 +315,16 @@ describe('stima esplicita della sola fonte ticinese', () => {
     }
   });
 
+  it('accetta W-Z a chi sceglie il 25% in Italia, solo dal 2027 e solo per i nuovi frontalieri', () => {
+    const daily = { ...foreignProfile, domicileInList1: true, returnFrequency: 'DAILY', eligibleCrossBorderStatus: true } as const;
+    const estimate = (year: 2026 | 2027, verifiedTransitionalRight: boolean, confirmedPayrollCode: string) =>
+      calculateTicinoWithholdingEstimate({ ...input, year, family: undefined, confirmedPayrollCode, profile: { ...daily, verifiedTransitionalRight } });
+    expect(estimate(2027, false, 'X2N')).toMatchObject({ status: 'estimated', regime: 'FOREIGN_NON_AGREEMENT', code: 'X2' });
+    expect(estimate(2027, false, 'S2')).toMatchObject({ status: 'estimated', regime: 'NEW_FRONTIER', code: 'S2' });
+    expect(estimate(2026, false, 'X2')).toEqual({ status: 'invalid-code', year: 2026 });
+    expect(estimate(2027, true, 'X2')).toEqual({ status: 'invalid-code', year: 2027 });
+  });
+
   it('segnala imponibile o numero di figli fuori perimetro', () => {
     expect(calculateTicinoWithholdingEstimate({ ...input, annualTaxableIncomeCHF: 1200001 }))
       .toEqual({ status: 'invalid-income', year: 2027 });

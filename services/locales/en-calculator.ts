@@ -28,6 +28,7 @@ const enCalculator: Record<string, string> = {
  'calc.ticinoWithholding.weekly': "Weekly",
  'calc.ticinoWithholding.eligible': "Do you have a G permit, a short-term notification or Swiss citizenship?",
  'calc.ticinoWithholding.transitional': "Have you confirmed eligibility for the transitional regime, including the period and a municipality on list 1A?",
+ 'calc.ticinoWithholding.substituteTax': "If you opt in Italy for the 25% substitute tax, the table is W, X, Y or Z.",
  'calc.ticinoWithholding.monthlyTaxable': "Monthly taxable pay (CHF)",
  'calc.ticinoWithholding.method': "How should we identify the tariff code?",
  'calc.ticinoWithholding.family': "From my family circumstances",

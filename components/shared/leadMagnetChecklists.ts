@@ -10,7 +10,7 @@
  *  - scelta fra LAMal e servizio italiano, premi e franchigia per chi abita in Italia: UFSP;
  *  - infortuni: LAINF (RS 832.20) e OAINF art. 13, otto ore alla settimana;
  *  - arrivo in Svizzera: SEM, FAQ sulla libera circolazione; UFSP, obbligo d'assicurazione;
- *    UDSC, masserizie di trasloco (modulo 18.44); ch.ch, licenza di condurre estera;
+ *    UDSC, masserizie di trasloco; ch.ch, licenza di condurre estera;
  *  - AIRE: legge 470/1988; INPS, totalizzazione dei periodi in Stati UE;
  *  - rendita AVS: promemoria 3.01, stato al 1° gennaio 2026;
  *  - secondo pilastro: LPP (RS 831.40) art. 66; vacanze: CO (RS 220) art. 329a;
@@ -148,7 +148,7 @@ function italian(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Le altre trattenute', items: [
      contributions,
-     `Secondo pilastro: obbligatorio sopra ${d.lppEntry} franchi l'anno presso lo stesso datore. Il datore paga almeno la metà dei contributi; la tua quota dipende dalla cassa pensioni e dall'età.`,
+     `Secondo pilastro: obbligatorio nel 2026 sopra ${d.lppEntry} franchi l'anno presso lo stesso datore. Il datore paga almeno la metà dei contributi; la tua quota dipende dalla cassa pensioni e dall'età.`,
     ] },
     { heading: 'Riferimenti in Ticino', items: [
      "Salario minimo cantonale: da 20.00 a 20.50 franchi l'ora nel 2026, da 20.50 a 21.00 nel 2027, secondo il settore.",
@@ -180,7 +180,7 @@ function italian(d: ChecklistData): ChecklistBook {
      "Dopo i tre mesi la copertura parte dall'iscrizione e il premio può essere più alto.",
     ] },
     { heading: 'Masserizie, auto e patente', items: [
-     'Mobili e oggetti usati da te per almeno sei mesi entrano senza dazio: compila il modulo 18.44 e presentalo alla dogana.',
+     'Mobili e oggetti usati da te per almeno sei mesi entrano senza dazio: compila il modulo per le masserizie di trasloco e presentalo alla dogana.',
      "Vale anche per l'auto, se l'hai usata all'estero per almeno sei mesi. Portala a un valico con personale al primo ingresso.",
      'Cambia la patente italiana con quella svizzera entro 12 mesi.',
     ] },
@@ -219,7 +219,7 @@ function italian(d: ChecklistData): ChecklistBook {
      "Se abiti in Italia presenti la domanda all'INPS: la procedura parte anche in Svizzera. Fallo tre o quattro mesi prima.",
     ] },
     { heading: 'Secondo pilastro e 3a', items: [
-     "Capitale e rendita del secondo pilastro: per chi abita in Italia si applica di norma un'imposta sostitutiva del 5%.",
+     "Capitale e rendita del secondo pilastro: per chi abita in Italia si applica di norma un'imposta sostitutiva del 5% (legge italiana 413/1991, art. 76).",
      `Pilastro 3a: fino a ${d.pillar3aMax} franchi nel ${PENSION_PARAMETERS_YEAR} per chi ha una cassa pensioni.`,
      pillar3a,
     ] },
@@ -292,7 +292,7 @@ function english(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Other deductions', items: [
      contributions,
-     `Second pillar: compulsory above CHF ${d.lppEntry} a year with the same employer. The employer pays at least half of the contributions; your share depends on the pension fund and your age.`,
+     `Second pillar: compulsory in 2026 above CHF ${d.lppEntry} a year with the same employer. The employer pays at least half of the contributions; your share depends on the pension fund and your age.`,
     ] },
     { heading: 'Benchmarks in Ticino', items: [
      'Cantonal minimum wage: CHF 20.00 to 20.50 an hour in 2026, CHF 20.50 to 21.00 in 2027, depending on the sector.',
@@ -324,7 +324,7 @@ function english(d: ChecklistData): ChecklistBook {
      'After three months, cover starts when you sign up and the premium can be higher.',
     ] },
     { heading: 'Household goods, car and licence', items: [
-     'Furniture and belongings you have used for at least six months enter duty-free: fill in form 18.44 and hand it in at customs.',
+     'Furniture and belongings you have used for at least six months enter duty-free: fill in the form for household effects and hand it in at customs.',
      'The same applies to your car if you have used it abroad for at least six months. Bring it to a staffed crossing on first entry.',
      'Exchange your Italian driving licence for a Swiss one within 12 months.',
     ] },
@@ -363,7 +363,7 @@ function english(d: ChecklistData): ChecklistBook {
      'If you live in Italy, you apply to INPS and the procedure starts in Switzerland too. Do it three to four months ahead.',
     ] },
     { heading: 'Second pillar and 3a', items: [
-     'Second pillar lump sums and pensions: people who live in Italy generally pay a 5% substitute tax.',
+     'Second pillar lump sums and pensions: people who live in Italy generally pay a 5% substitute tax (Italian Law 413/1991, art. 76).',
      `Pillar 3a: up to CHF ${d.pillar3aMax} in ${PENSION_PARAMETERS_YEAR} for people with a pension fund.`,
      pillar3a,
     ] },
@@ -436,7 +436,7 @@ function german(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Weitere Abzüge', items: [
      contributions,
-     `Zweite Säule: obligatorisch ab mehr als ${d.lppEntry} Franken Jahreslohn beim selben Arbeitgeber. Der Arbeitgeber zahlt mindestens die Hälfte der Beiträge; Ihr Anteil hängt von der Pensionskasse und vom Alter ab.`,
+     `Zweite Säule: 2026 obligatorisch ab mehr als ${d.lppEntry} Franken Jahreslohn beim selben Arbeitgeber. Der Arbeitgeber zahlt mindestens die Hälfte der Beiträge; Ihr Anteil hängt von der Pensionskasse und vom Alter ab.`,
     ] },
     { heading: 'Vergleichswerte im Tessin', items: [
      'Kantonaler Mindestlohn: 20.00 bis 20.50 Franken pro Stunde 2026, 20.50 bis 21.00 Franken 2027, je nach Branche.',
@@ -468,7 +468,7 @@ function german(d: ChecklistData): ChecklistBook {
      'Nach drei Monaten beginnt die Deckung erst mit dem Beitritt, und die Prämie kann höher ausfallen.',
     ] },
     { heading: 'Hausrat, Auto und Führerausweis', items: [
-     'Möbel und Gegenstände, die Sie seit mindestens sechs Monaten benutzen, sind zollfrei: Füllen Sie das Formular 18.44 aus und geben Sie es beim Zoll ab.',
+     'Möbel und Gegenstände, die Sie seit mindestens sechs Monaten benutzen, sind zollfrei: Füllen Sie das Formular für Übersiedlungsgut aus und geben Sie es beim Zoll ab.',
      'Das gilt auch für das Auto, wenn Sie es mindestens sechs Monate im Ausland benutzt haben. Fahren Sie bei der ersten Einreise zu einem besetzten Grenzübergang.',
      'Tauschen Sie den italienischen Führerausweis innert 12 Monaten gegen einen schweizerischen um.',
     ] },
@@ -507,7 +507,7 @@ function german(d: ChecklistData): ChecklistBook {
      'Wer in Italien wohnt, stellt den Antrag beim INPS; das Verfahren beginnt damit auch in der Schweiz. Tun Sie das drei bis vier Monate im Voraus.',
     ] },
     { heading: 'Zweite Säule und 3a', items: [
-     'Kapital und Renten der zweiten Säule: Wer in Italien wohnt, zahlt in der Regel eine Ersatzsteuer von 5\u00a0%.',
+     'Kapital und Renten der zweiten Säule: Wer in Italien wohnt, zahlt in der Regel eine Ersatzsteuer von 5\u00a0% (italienisches Gesetz 413/1991, Art. 76).',
      `Säule 3a: bis ${d.pillar3aMax} Franken ${PENSION_PARAMETERS_YEAR} für Personen mit Pensionskasse.`,
      pillar3a,
     ] },
@@ -580,7 +580,7 @@ function french(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Les autres retenues', items: [
      contributions,
-     `Deuxième pilier : obligatoire au-dessus de ${d.lppEntry} francs par an chez le même employeur. L'employeur paie au moins la moitié des cotisations ; votre part dépend de la caisse de pension et de l'âge.`,
+     `Deuxième pilier : obligatoire en 2026 au-dessus de ${d.lppEntry} francs par an chez le même employeur. L'employeur paie au moins la moitié des cotisations ; votre part dépend de la caisse de pension et de l'âge.`,
     ] },
     { heading: 'Repères au Tessin', items: [
      "Salaire minimum cantonal : de 20.00 à 20.50 francs l'heure en 2026, de 20.50 à 21.00 en 2027, selon la branche.",
@@ -612,7 +612,7 @@ function french(d: ChecklistData): ChecklistBook {
      "Après trois mois, la couverture commence à l'affiliation et la prime peut être plus élevée.",
     ] },
     { heading: 'Effets de déménagement, voiture et permis de conduire', items: [
-     'Les meubles et objets que vous utilisez depuis au moins six mois entrent sans droits de douane : remplissez le formulaire 18.44 et remettez-le à la douane.',
+     'Les meubles et objets que vous utilisez depuis au moins six mois entrent sans droits de douane : remplissez le formulaire pour les effets de déménagement et remettez-le à la douane.',
      "Cela vaut aussi pour la voiture, si vous l'avez utilisée à l'étranger pendant au moins six mois. Présentez-la à un poste occupé lors de la première entrée.",
      'Échangez votre permis de conduire italien contre un permis suisse dans les 12 mois.',
     ] },
@@ -651,7 +651,7 @@ function french(d: ChecklistData): ChecklistBook {
      "Si vous habitez en Italie, vous déposez la demande à l'INPS et la procédure démarre aussi en Suisse. Faites-le trois à quatre mois à l'avance.",
     ] },
     { heading: 'Deuxième pilier et 3a', items: [
-     "Capital et rente du deuxième pilier : pour les personnes domiciliées en Italie, un impôt substitutif de 5\u00a0% s'applique en règle générale.",
+     "Capital et rente du deuxième pilier : pour les personnes domiciliées en Italie, un impôt substitutif de 5\u00a0% s'applique en règle générale (loi italienne 413/1991, art. 76).",
      `Pilier 3a : jusqu'à ${d.pillar3aMax} francs en ${PENSION_PARAMETERS_YEAR} pour les personnes affiliées à une caisse de pension.`,
      pillar3a,
     ] },
