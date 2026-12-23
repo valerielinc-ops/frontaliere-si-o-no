@@ -387,7 +387,9 @@ export function extractDateInfo(hit) {
 
   return {
     startDate: startParts.date,
-    ...(occurrences === 1 ? { startTime: startParts.time } : {}),
+    // Midnight UTC is how this index writes a date without a time: rendered in
+    // Zurich it would publish an invented 01:00 or 02:00.
+    ...(occurrences === 1 && (first.getUTCHours() || first.getUTCMinutes()) ? { startTime: startParts.time } : {}),
     endDate: endParts.date,
     recurring: occurrences > 1,
   };

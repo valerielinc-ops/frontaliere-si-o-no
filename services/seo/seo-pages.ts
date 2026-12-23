@@ -7039,7 +7039,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono gli orari di Fox Town Mendrisio nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
+ "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00; il 24 e il 31 dicembre chiude alle 17:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. Verifica sempre sul sito ufficiale prima della visita."
  }
  },
  {
@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Serve la carta di credito o si paga in euro a Fox Town?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (7,7%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
+ "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (8,1%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
  }
  },
  {

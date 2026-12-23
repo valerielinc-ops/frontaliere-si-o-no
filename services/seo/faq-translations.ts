@@ -4177,9 +4177,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
 
  // ── Fox Town outlet FAQ ──
  "Quali sono gli orari di Fox Town Mendrisio nel 2027?": {
- en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
- de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
- fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
+ en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included; on 24 and 31 December it closes at 17:00. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
+ de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags; am 24. und 31. Dezember schliesst es um 17:00 Uhr. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
+ fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris ; les 24 et 31 décembre, il ferme à 17h00. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
  },
  "Quanti marchi ci sono a Fox Town e che sconti si trovano?": {
  en: { q: "How many brands are at Fox Town and what discounts can you find?", a: "Fox Town hosts about 160 brands (Gucci, Prada, Armani, Nike, Levi's, Tod's and many more). Typical discounts run 30-70% off the full price, rising to 80% during seasonal sales." },
@@ -4197,9 +4197,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Faut-il une carte de credit ou peut-on payer en euros a Fox Town ?", a: "Vous pouvez payer en euros, en francs suisses ou par carte (Visa, Mastercard, American Express). Le taux de change applique est moins favorable que l'interbancaire ; pour les gros achats, privilegiez une carte sans frais de conversion (Revolut, Wise)." }
  },
  "I frontalieri hanno sconti particolari a Fox Town?": {
- en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request VAT refund (Global Blue / Planet Tax Free) on purchases of CHF 300+, getting back about 7.7% of the price when re-entering Italy." },
- de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie koennen ab Einkaeufen von CHF 300 die MwSt-Rueckerstattung (Global Blue / Planet Tax Free) beantragen und erhalten rund 7,7 % des Preises beim Grenzuebertritt nach Italien zurueck." },
- fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA (Global Blue / Planet Tax Free) sur les achats a partir de CHF 300, soit environ 7,7 % du prix au passage de la frontiere italienne." }
+ en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request VAT refund (Global Blue / Planet Tax Free) on purchases of CHF 300+: the refund is of Swiss VAT (8.1%) on goods you take out of Switzerland." },
+ de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie koennen ab Einkaeufen von CHF 300 die MwSt-Rueckerstattung (Global Blue / Planet Tax Free) beantragen: erstattet wird die Schweizer MwSt (8,1 %) auf Waren, die Sie ausfuehren." },
+ fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA (Global Blue / Planet Tax Free) sur les achats a partir de CHF 300 : c'est la TVA suisse (8,1 %) sur les marchandises exportees." }
  },
 
  // ── Sprint 4 F4-E1 — PAA additions on 6 existing pages ──
