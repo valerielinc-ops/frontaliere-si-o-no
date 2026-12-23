@@ -45,6 +45,27 @@ describe('expired slice overflow', () => {
     expect(new Set(identities.map((identity) => identity % 1024)).size).toBeGreaterThan(1000);
   });
 
+  it('counts disk time, parse time and bytes apart, and only for records read from disk', () => {
+    const overflow = new ExpiredSliceOverflow<{ title: string }>();
+    // One tick per clock read: read start, parse start, parse end.
+    const ticks = [100, 107, 110];
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => ticks.shift() ?? Number.NaN);
+    try {
+      const job = { title: 'Infermière à Genève' };
+      overflow.add(['a', 'b'], job, 1);
+      expect([overflow.readMs, overflow.parseMs, overflow.bytesRead]).toEqual([0, 0, 0]);
+      expect(overflow.get('a')).toEqual(job);
+      // Same record through its alias: served from the one-record cache.
+      expect(overflow.get('b')).toEqual(job);
+      expect(overflow.get('missing')).toBeUndefined();
+      expect([overflow.readMs, overflow.parseMs]).toEqual([7, 3]);
+      expect(overflow.bytesRead).toBe(Buffer.byteLength(`${JSON.stringify(job)}\n`));
+    } finally {
+      clock.mockRestore();
+      overflow.close();
+    }
+  });
+
   it('streams each crawler slice instead of materializing its JSON array', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const sliceReader = source.slice(source.indexOf('function* expiredSliceJobs()'), source.indexOf('const sliceAugmented'));

@@ -514,7 +514,7 @@ import { loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { normalizeCantonCode, inferAnyCanton } from '../scripts/lib/target-swiss-locations.mjs';
 import { formatJobLocation, splitJobLocation } from '../scripts/lib/job-location-display.mjs';
 import { buildJobListEntry } from './shared/jobListEntry';
-import { startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
+import { EXPIRED_SWEEP_PHASE, ExpiredSweepClock, startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
@@ -15763,6 +15763,9 @@ ${staticAnalyticsHtml}
   startedAt: performance.now(),
   overflowMissesAtStart: archiveOverflow.cacheMissCount,
   overflowReadsAtStart: archiveOverflow.diskReadCount,
+  overflowReadMsAtStart: archiveOverflow.readMs,
+  overflowParseMsAtStart: archiveOverflow.parseMs,
+  overflowBytesAtStart: archiveOverflow.bytesRead,
   overflowMs: 0, overflowCount: 0,
   claimsMs: 0, claimsCount: 0,
   renderMs: 0, renderCount: 0, renderBodyCount: 0,
@@ -15773,12 +15776,17 @@ ${staticAnalyticsHtml}
  });
  // Start at the sweep, after archive restoration and demand owner indexing.
  let expiredSweepTiming: ReturnType<typeof newExpiredSweepTiming>;
+ // The whole sweep in exclusive phases, for the one `[profile]` line at its end.
+ let expiredSweepClock: ExpiredSweepClock;
  const expiredSweepTimingDetails = () => ({
   sweepWindowMs: Math.round(performance.now() - expiredSweepTiming.startedAt),
   overflowMs: Math.round(expiredSweepTiming.overflowMs),
   overflowCount: expiredSweepTiming.overflowCount,
   overflowCacheMissCount: archiveOverflow.cacheMissCount - expiredSweepTiming.overflowMissesAtStart,
   overflowDiskReadCount: archiveOverflow.diskReadCount - expiredSweepTiming.overflowReadsAtStart,
+  overflowReadMs: Math.round(archiveOverflow.readMs - expiredSweepTiming.overflowReadMsAtStart),
+  overflowParseMs: Math.round(archiveOverflow.parseMs - expiredSweepTiming.overflowParseMsAtStart),
+  overflowBytes: archiveOverflow.bytesRead - expiredSweepTiming.overflowBytesAtStart,
   claimsMs: Math.round(expiredSweepTiming.claimsMs),
   claimsCount: expiredSweepTiming.claimsCount,
   renderMs: Math.round(expiredSweepTiming.renderMs),
@@ -15797,6 +15805,7 @@ ${staticAnalyticsHtml}
  });
  const logExpiredSweepProgress = (scanned: number, sampleOnly = false): void => {
   if (scanned % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0) return;
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.progressLog);
   const details = {
    expiredSlugIndex: scanned,
    expiredSlugs: expiredSweepTasks.length,
@@ -15822,6 +15831,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming = newExpiredSweepTiming();
  };
  const drainExpiredSweepSlot = async (expiredSlugIndex: number): Promise<void> => {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   const writerStartedAt = performance.now();
   expiredSweepTiming.writerBufferedEntriesPeak = Math.max(expiredSweepTiming.writerBufferedEntriesPeak, collector.count);
   expiredSweepTiming.writerPendingFlushPeak = Math.max(expiredSweepTiming.writerPendingFlushPeak, collector.pendingFlushCount);
@@ -15829,10 +15839,12 @@ ${staticAnalyticsHtml}
   await collector.awaitDrainSlot(2);
   const scanned = expiredSlugIndex + 1;
   const chunkComplete = scanned % EXPIRED_HTML_CACHE_CHUNK_SIZE === 0;
+  if (chunkComplete) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
   if (chunkComplete) await releaseExpiredHtmlCacheChunk();
   expiredSweepTiming.writerMs += performance.now() - writerStartedAt;
   expiredSweepTiming.writerCount++;
   if (chunkComplete) {
+   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
    const gcRunsBefore = jobsSeoHtmlGcRuns;
    const gcStartedAt = performance.now();
    maybeForceJobsSeoHtmlGc();
@@ -16189,7 +16201,10 @@ ${staticAnalyticsHtml}
   return canton !== null && canton !== AGGREGATE_KEY;
  };
  expiredSweepTiming = newExpiredSweepTiming();
+ expiredSweepClock = new ExpiredSweepClock();
+ const sweepStartCounters = expiredSweepTiming;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
  if (!slug) {
@@ -16203,6 +16218,7 @@ ${staticAnalyticsHtml}
  }
  const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
  const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
+ if (looksUpOverflow) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
  const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
  const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
  if (looksUpOverflow) {
@@ -16210,6 +16226,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowCount++;
  }
  // Resolve the task's candidate routes, even if every locale is rejected.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();
  // The task queue has no further readers of this payload after dispatch.
  sweepTask.owner = undefined;
@@ -16289,10 +16306,12 @@ ${staticAnalyticsHtml}
  expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
  expiredSweepTiming.claimsCount++;
  if (!hasCandidateRoute) {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jobPolicy);
  const expiredArchiveOverflowOwned = sweepTask.pathScoped
   ? !progressiveExpiredArchiveIndexByRow?.has(expiredRouteOwner)
   : !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
@@ -16505,6 +16524,7 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.localeGate);
  const leaf = demandRouteSlug(relPath);
  if (hasOffensiveTerm(leaf, locale)) {
   const sourceTitle = jobOffensiveSourceTitle(ejData);
@@ -16574,6 +16594,7 @@ ${staticAnalyticsHtml}
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageHead);
  const renderStartedAt = performance.now();
  expiredSweepTiming.renderCount++;
  const __tExpiredSoftLanding = startTimer();
@@ -16790,6 +16811,7 @@ ${staticAnalyticsHtml}
  // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.edgeRecord);
  if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
   const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
   const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
@@ -16907,6 +16929,7 @@ ${staticAnalyticsHtml}
   retainUnclaimedArchiveRoutes(slug, expiredRouteOwner);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.relatedJobs);
  const __tEjpDecide = phaseTimer();
  // Every statically emitted expired URL keeps the complete generated body.
  // `action` is part of the reuse input so older cached thin shells are invalidated.
@@ -16929,6 +16952,7 @@ ${staticAnalyticsHtml}
   esc,
   itemCache: expiredRelatedItemCacheFor(locale, !localeOwned),
  });
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.manifestInput);
  // `expiredPayloadJson` is the SAME string the template below interpolates into
  // `<script>window.__EXPIRED_JOB_DATA__=…</script>`, and `postalCode` the same
  // value the JSON-LD builder receives: the input digests exactly the bytes the
@@ -17047,6 +17071,7 @@ ${staticAnalyticsHtml}
    : '';
   return currentJobPostingLd;
  };
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseLookup);
  const reuseLookupStartedAt = performance.now();
  const softLandingReuse = localeOwned ? jobsSeoReuse?.lookup(
   locale,
@@ -17076,6 +17101,7 @@ ${staticAnalyticsHtml}
  let softLandingHtml: string;
  let expiredRobotsTag: string;
  if (!softLandingReuse?.hit || jobsSeoReuse?.shouldRender(softLandingReuse)) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.body);
  expiredSweepTiming.renderBodyCount++;
  const __tEjpBody = phaseTimer();
  // FRO-320: Generate static body content so Google sees real text, not an empty SPA shell.
@@ -17208,6 +17234,7 @@ ${staticAnalyticsHtml}
  const staticBody = normalizeNationalCantonPhrases(staticBodyParts.join('\n'), locale as 'it' | 'en' | 'de' | 'fr', displayCanton);
  recordPhase('ejp:body', __tEjpBody);
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.robots);
  const __tEjpWcRobots = phaseTimer();
  // Make robots directive conditional on actual content quality.
  // Pages with >= MIN_INDEXABLE_WORDS of real text get index,follow (SEO value
@@ -17241,6 +17268,7 @@ ${staticAnalyticsHtml}
   continue;
  }
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jsonLd);
  const __tEjpJsonld = phaseTimer();
  // Build JSON-LD scripts for the archived page and its breadcrumbs.
  const breadcrumbLd = `<script type="application/ld+json">${inlineScriptJson({
@@ -17279,6 +17307,7 @@ ${staticAnalyticsHtml}
  //      pages out of six. Having the decision before the build is the
  //      precondition for skipping that work, which is the next step once these
  //      timers say what it is worth.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.shell);
  const __tEjpShell = phaseTimer();
  // Bot-gated Auto Ads loader (meta + adsense-loader) ONLY on real-traffic
  // expired pages (__slKeepProse): immediate Auto Ads (anchor/vignette/in-page)
@@ -17300,6 +17329,7 @@ ${staticAnalyticsHtml}
  softLandingHtml = __slFullHtml;
  softLandingFullCount++;
  } else {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reusedHtml);
   softLandingHtml = jobsSeoReuse.reusedHtml(softLandingReuse, STATIC_PAGE_BUILD_ID) || softLandingReuse.html;
   // A cache hit already carries the robots directive computed for identical manifest inputs.
   expiredRobotsTag = htmlHasIndexableRobots(softLandingHtml) ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW;
@@ -17308,15 +17338,18 @@ ${staticAnalyticsHtml}
   }
   softLandingFullCount++;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseFinish);
  jobsSeoReuse?.finish(softLandingReuse, softLandingHtml);
  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.write);
  const __tEjpWrite = phaseTimer();
  const canonicalEdgePath = normalizeExpiredJobEdgePath(relPath);
  const skipForExpiredJobEdge = Boolean(
   canonicalEdgePath && expiredJobEdgeStaticSkipPathsByLocale.get(locale)?.has(canonicalEdgePath),
  );
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
@@ -17386,6 +17419,7 @@ ${staticAnalyticsHtml}
  // `expiredIndexableLocales` is filled by decision-only sibling body renders.
  // Each eligible locale then gets its OWN <url> entry (#3499), so reciprocal
  // hreflang survives sanitizeSitemapHreflangReciprocity().
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.sitemap);
  const itPath = paths.it ? withSlash(paths.it) : '';
  const expiredListableLocales = expiredJobListableLocales({
   itAnchored: Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
@@ -17450,6 +17484,7 @@ ${staticAnalyticsHtml}
   );
  }
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
  // Bound the WriteCollector background-flush backlog INSIDE this
  // ~150k-page expired-soft-landing loop. Previously the only
@@ -17479,7 +17514,9 @@ ${staticAnalyticsHtml}
  const finalExpiredSweepTiming = expiredSweepTasks.length % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0
   ? expiredSweepTimingDetails()
   : {};
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
  await releaseExpiredHtmlCacheChunk();
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
  maybeForceJobsSeoHtmlGc();
  if (expiredArchiveOverflowPopulation > 0) {
   // The no-cache chunk path drains in-flight writes but deliberately leaves
@@ -17487,14 +17524,22 @@ ${staticAnalyticsHtml}
   // canary files from dist, so flush that final buffer first; otherwise it
   // can validate an older file at the same route instead of the page emitted
   // by this archive sweep.
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   await collector.flush();
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.publicationEvidence);
  expiredArchivePublicationEvidence.write({
   distDir,
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
  });
+ // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
+ console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
+  + ` | archiveRead: diskRead=${((archiveOverflow.readMs - sweepStartCounters.overflowReadMsAtStart) / 1000).toFixed(3)}s`
+  + ` parse=${((archiveOverflow.parseMs - sweepStartCounters.overflowParseMsAtStart) / 1000).toFixed(3)}s`
+  + ` bytes=${archiveOverflow.bytesRead - sweepStartCounters.overflowBytesAtStart}`
+  + ` records=${archiveOverflow.cacheMissCount - sweepStartCounters.overflowMissesAtStart}`);
 
  jobsSeoMemContext.sitemap.expiredEntries = expiredSitemapEntryCount;
  logJobsSeoMem('after-expired-cache-population', {

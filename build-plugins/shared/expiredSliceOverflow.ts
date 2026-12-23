@@ -27,6 +27,9 @@ export class ExpiredSliceOverflow<T> {
   private cached?: { entry: Entry; job: T };
   private cacheMisses = 0;
   private diskReads = 0;
+  private readMsTotal = 0;
+  private parseMsTotal = 0;
+  private bytesReadTotal = 0;
   private closed = false;
 
   constructor(private readonly tempRoot = os.tmpdir()) {}
@@ -34,6 +37,10 @@ export class ExpiredSliceOverflow<T> {
   get size(): number { return this.entries.size; }
   get cacheMissCount(): number { return this.cacheMisses; }
   get diskReadCount(): number { return this.diskReads; }
+  /** Time inside readSync, apart from decoding and parsing the record. */
+  get readMs(): number { return this.readMsTotal; }
+  get parseMs(): number { return this.parseMsTotal; }
+  get bytesRead(): number { return this.bytesReadTotal; }
   /** Enumerate retained aliases without reading any spilled job record. */
   keys(): IterableIterator<string> { return this.entries.keys(); }
   has(slug: string): boolean { return this.entries.has(slug); }
@@ -87,13 +94,18 @@ export class ExpiredSliceOverflow<T> {
     this.cacheMisses++;
     const bytes = Buffer.allocUnsafe(entry.length);
     let read = 0;
+    const readStartedAt = performance.now();
     while (read < bytes.length) {
       const count = fs.readSync(this.fd, bytes, read, bytes.length - read, entry.offset + read);
       this.diskReads++;
       if (count === 0) throw new Error('Incomplete expired slice overflow read');
       read += count;
     }
+    const parseStartedAt = performance.now();
     const job = JSON.parse(bytes.toString('utf8')) as T;
+    this.parseMsTotal += performance.now() - parseStartedAt;
+    this.readMsTotal += parseStartedAt - readStartedAt;
+    this.bytesReadTotal += read;
     // One record only; aliases often render consecutively, but a full cache
     // would defeat the memory limit that required the spill in the first place.
     this.cached = { entry, job };
