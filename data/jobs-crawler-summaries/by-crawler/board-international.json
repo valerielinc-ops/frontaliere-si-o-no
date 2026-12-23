@@ -1,7 +1,7 @@
 {
   "key": "board-international",
   "label": "board",
-  "generatedAt": "2026-12-22T23:28:36.387Z",
+  "generatedAt": "2026-12-23T13:45:37.113Z",
   "total": 3,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": false,
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 6148,
-  "avgDurationMs": 6148,
+  "durationMs": 4743,
+  "avgDurationMs": 4743,
   "durationHistory": [
-    6148
+    4743
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -48,7 +48,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
-      "crawledAt": "2026-12-22T23:28:35.843Z",
+      "crawledAt": "2026-12-23T13:45:36.599Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
@@ -96,7 +96,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-22T23:28:35.843Z",
+      "crawledAt": "2026-12-23T13:45:36.599Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer",
       "_qualityScore": 99,
@@ -141,7 +141,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-22T23:28:35.843Z",
+      "crawledAt": "2026-12-23T13:45:36.599Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer",
       "_qualityScore": 99,
@@ -153,5 +153,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

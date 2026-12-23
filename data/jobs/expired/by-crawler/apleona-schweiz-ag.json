@@ -913,18 +913,24 @@
     "expiredAt": "2026-11-26T21:45:57.421Z",
     "previousSlugs": [
       "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter",
-      "servicetechniker-werkzeugmaschinen-fordertechnik-con-zusatzfunktion-come-stv-serviceleiter-m-w-d-apleona-schweiz-ag-schaffhausen"
+      "servicetechniker-werkzeugmaschinen-fordertechnik-con-zusatzfunktion-come-stv-serviceleiter-m-w-d-apleona-schweiz-ag-schaffhausen",
+      "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+      "service-technician-machine-tools-conveyor-technology-with-additional-function-as-deputy-service-manager-m-f-d-apleona",
+      "technicien-de-service-machines-outils-technique-de-convoyage-avec-fonction-supplementaire-de-suppleant-du-responsable-de"
     ],
     "previousSlugsByLocale": {
       "it": [
         "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter",
-        "servicetechniker-werkzeugmaschinen-fordertechnik-con-zusatzfunktion-come-stv-serviceleiter-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "servicetechniker-werkzeugmaschinen-fordertechnik-con-zusatzfunktion-come-stv-serviceleiter-m-w-d-apleona-schweiz-ag-schaffhausen",
+        "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m"
       ],
       "en": [
-        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter"
+        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter",
+        "service-technician-machine-tools-conveyor-technology-with-additional-function-as-deputy-service-manager-m-f-d-apleona"
       ],
       "fr": [
-        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter"
+        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter",
+        "technicien-de-service-machines-outils-technique-de-convoyage-avec-fonction-supplementaire-de-suppleant-du-responsable-de"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -933,10 +939,12 @@
         "servicetechniker-werkzeugmaschinen-fordertechnik-con-zusatzfunktion-come-stv-serviceleiter-m-w-d-apleona-schweiz-ag-schaffhausen": "SH"
       },
       "en": {
-        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter": "SH"
+        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter": "SH",
+        "service-technician-machine-tools-conveyor-technology-with-additional-function-as-deputy-service-manager-m-f-d-apleona": "SH"
       },
       "fr": {
-        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter": "SH"
+        "servicetechniker-werkzeugmaschinen-fordertechnik-mit-zusatzfunktion-als-stv-serviceleiter": "SH",
+        "technicien-de-service-machines-outils-technique-de-convoyage-avec-fonction-supplementaire-de-suppleant-du-responsable-de": "SH"
       }
     },
     "postalCode": "8200",
@@ -946,7 +954,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://recruitingapp-2765.umantis.com/vacancies/2600/description/1",
-    "firstSeenAt": "2026-11-11T21:29:48.367Z"
+    "firstSeenAt": "2026-11-11T21:29:48.367Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "path": "/cerca-lavoro-ticino/tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "path": "/en/find-jobs-schaffhausen/tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "canton": "SH"
+      },
+      {
+        "locale": "de",
+        "slug": "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "path": "/de/jobs-in-schaffhausen/tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "canton": "SH"
+      },
+      {
+        "locale": "fr",
+        "slug": "tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "path": "/fr/trouver-emploi-schaffhouse/tecnico-di-assistenza-macchine-utensili-tecnica-di-trasporto-con-funzione-aggiuntiva-di-vice-responsabile-del-servizio-m",
+        "canton": "SH"
+      }
+    ]
   },
   {
     "id": "apleona-schweiz-ag-44aee1dfb999",

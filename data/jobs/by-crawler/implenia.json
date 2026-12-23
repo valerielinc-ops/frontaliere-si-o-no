@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-22T23:27:04.328Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:44:36.178Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "implenia-97bd43b55aa1",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:42.090Z",
+      "crawledAt": "2026-12-23T13:44:23.552Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -85,7 +85,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:42.090Z",
+      "validThrough": "2027-01-22T13:44:23.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.926Z",
+      "crawledAt": "2026-12-23T13:44:22.416Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -171,7 +171,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:41.926Z",
+      "validThrough": "2027-03-18T13:44:22.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.760Z",
+      "crawledAt": "2026-12-23T13:44:23.120Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -256,7 +256,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:41.760Z",
+      "validThrough": "2027-03-18T13:44:23.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +290,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.620Z",
+      "crawledAt": "2026-12-23T13:44:23.044Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -341,7 +341,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:41.620Z",
+      "validThrough": "2027-03-18T13:44:23.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.428Z",
+      "crawledAt": "2026-12-23T13:44:22.694Z",
       "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
       "postalCode": "4600",
       "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
@@ -427,7 +427,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:26:41.428Z",
+      "validThrough": "2027-03-17T13:44:22.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +461,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.320Z",
+      "crawledAt": "2026-12-23T13:44:22.974Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -510,7 +510,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T23:26:41.320Z",
+      "validThrough": "2027-02-18T13:44:22.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -595,7 +595,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-19T23:26:41.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-015ff8f9dbbb",
@@ -628,7 +630,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:41.051Z",
+      "crawledAt": "2026-12-23T13:44:22.339Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -677,7 +679,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:26:41.051Z",
+      "validThrough": "2027-03-17T13:44:22.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -711,7 +713,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.909Z",
+      "crawledAt": "2026-12-23T13:44:23.409Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -764,7 +766,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:26:40.909Z",
+      "validThrough": "2027-03-19T13:44:23.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +800,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.770Z",
+      "crawledAt": "2026-12-23T13:44:23.482Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -849,7 +851,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:26:40.770Z",
+      "validThrough": "2027-03-18T13:44:23.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -883,7 +885,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Bewirtschaftungsspezialist-%28mwd%29%2C-Regionaleinsatz%2C-80/14225-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.588Z",
+      "crawledAt": "2026-12-23T13:44:20.746Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -945,7 +947,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:26:40.588Z",
+      "validThrough": "2027-03-17T13:44:20.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +981,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.318Z",
+      "crawledAt": "2026-12-23T13:44:23.339Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -1027,7 +1029,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:26:40.318Z",
+      "validThrough": "2027-03-23T13:44:23.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1063,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.250Z",
+      "crawledAt": "2026-12-23T13:44:23.269Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -1110,7 +1112,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:40.250Z",
+      "validThrough": "2027-01-22T13:44:23.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1144,7 +1146,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:40.102Z",
+      "crawledAt": "2026-12-23T13:44:22.913Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1197,7 +1199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:40.102Z",
+      "validThrough": "2027-03-18T13:44:22.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1233,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:39.961Z",
+      "crawledAt": "2026-12-23T13:44:22.585Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -1283,7 +1285,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:26:39.961Z",
+      "validThrough": "2027-03-18T13:44:22.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1374,7 +1376,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:26:39.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-9dff3905c177",
@@ -1458,7 +1462,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T23:26:39.650Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -1491,7 +1497,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:39.460Z",
+      "crawledAt": "2026-12-23T13:44:21.871Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -1540,7 +1546,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:26:39.460Z",
+      "validThrough": "2027-02-11T13:44:21.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1574,7 +1580,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Umbau-Region-ZH-%28wmd%29/14256-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:39.207Z",
+      "crawledAt": "2026-12-23T13:44:20.551Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1623,7 +1629,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:39.207Z",
+      "validThrough": "2027-03-18T13:44:20.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1657,7 +1663,7 @@
       "url": "https://jobs.implenia.com/job/%28Junior%29-Immobilienbewirtschafter-%28mwd%29%2C-Basel-Grosspeteranlage%2C-70/14288-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:39.005Z",
+      "crawledAt": "2026-12-23T13:44:20.332Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Grosspeteranlage 5+7",
@@ -1706,7 +1712,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:26:39.005Z",
+      "validThrough": "2027-03-18T13:44:20.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1746,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumanagement-%28mwd%29%2C-Basel%2C-80-100/14100-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:38.758Z",
+      "crawledAt": "2026-12-23T13:44:20.168Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "streetAddress": "Olten",
@@ -1789,7 +1795,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:26:38.758Z",
+      "validThrough": "2027-02-19T13:44:20.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1823,7 +1829,7 @@
       "url": "https://jobs.implenia.com/job/Head-BIM-Digital-Construction-ICE-%28wmd%29/14126-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:38.654Z",
+      "crawledAt": "2026-12-23T13:44:20.057Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1866,7 +1872,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:26:38.654Z",
+      "validThrough": "2027-03-17T13:44:20.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1950,7 +1956,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T23:26:38.447Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-a2ef864469e6",
@@ -2033,7 +2041,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T23:26:38.154Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-be33c942baa6",
@@ -2066,7 +2076,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:21.283Z",
+      "crawledAt": "2026-12-23T13:44:19.898Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2115,7 +2125,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:21.283Z",
+      "validThrough": "2027-01-22T13:44:19.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2159,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Digitales-Bauen-%28wmd%29%2C-80-100%2C-Gisikon/14271-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:21.100Z",
+      "crawledAt": "2026-12-23T13:44:19.728Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -2200,7 +2210,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:26:21.100Z",
+      "validThrough": "2027-03-17T13:44:19.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2234,7 +2244,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:20.939Z",
+      "crawledAt": "2026-12-23T13:44:19.095Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2283,7 +2293,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:26:20.939Z",
+      "validThrough": "2027-02-12T13:44:19.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2317,7 +2327,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:20.519Z",
+      "crawledAt": "2026-12-23T13:44:18.647Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -2366,7 +2376,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:26:20.519Z",
+      "validThrough": "2027-03-03T13:44:18.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2400,7 +2410,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:20.264Z",
+      "crawledAt": "2026-12-23T13:44:18.490Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2449,7 +2459,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:26:20.264Z",
+      "validThrough": "2027-02-23T13:44:18.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2483,7 +2493,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:20.022Z",
+      "crawledAt": "2026-12-23T13:44:18.169Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2532,7 +2542,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T23:26:20.022Z",
+      "validThrough": "2027-02-12T13:44:18.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2566,7 +2576,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Tunnelbau-%28mwd%29-80-100/9854-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.689Z",
+      "crawledAt": "2026-12-23T13:44:17.988Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2633,7 +2643,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:19.689Z",
+      "validThrough": "2027-01-22T13:44:17.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2667,7 +2677,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Tunnelbau-%28mwd%29-80-100/10973-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.541Z",
+      "crawledAt": "2026-12-23T13:44:17.411Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2716,7 +2726,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:19.541Z",
+      "validThrough": "2027-01-22T13:44:17.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2750,7 +2760,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.454Z",
+      "crawledAt": "2026-12-23T13:44:17.350Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2814,7 +2824,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:19.454Z",
+      "validThrough": "2027-01-22T13:44:17.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2848,7 +2858,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.274Z",
+      "crawledAt": "2026-12-23T13:44:17.270Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2900,7 +2910,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:26:19.274Z",
+      "validThrough": "2027-03-03T13:44:17.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2934,7 +2944,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.196Z",
+      "crawledAt": "2026-12-23T13:44:17.110Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -2988,7 +2998,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:19.196Z",
+      "validThrough": "2027-01-22T13:44:17.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3022,7 +3032,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:19.103Z",
+      "crawledAt": "2026-12-23T13:44:16.942Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3078,7 +3088,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:19.103Z",
+      "validThrough": "2027-01-22T13:44:16.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3112,7 +3122,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.940Z",
+      "crawledAt": "2026-12-23T13:44:16.876Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -3165,7 +3175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:18.940Z",
+      "validThrough": "2027-01-22T13:44:16.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3249,7 +3259,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T23:26:18.865Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:44:23.581Z"
     },
     {
       "id": "implenia-b95791365411",
@@ -3282,7 +3294,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.720Z",
+      "crawledAt": "2026-12-23T13:44:16.752Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3325,7 +3337,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:26:18.720Z",
+      "validThrough": "2027-03-17T13:44:16.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3359,7 +3371,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.563Z",
+      "crawledAt": "2026-12-23T13:44:16.531Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3410,7 +3422,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:26:18.563Z",
+      "validThrough": "2027-03-08T13:44:16.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3444,7 +3456,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.402Z",
+      "crawledAt": "2026-12-23T13:44:16.354Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3493,7 +3505,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:18.402Z",
+      "validThrough": "2027-01-22T13:44:16.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3527,7 +3539,7 @@
       "url": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.331Z",
+      "crawledAt": "2026-12-23T13:44:16.190Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3573,7 +3585,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:26:18.331Z",
+      "validThrough": "2027-03-17T13:44:16.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3607,7 +3619,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.188Z",
+      "crawledAt": "2026-12-23T13:44:16.041Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3663,7 +3675,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:26:18.188Z",
+      "validThrough": "2027-03-03T13:44:16.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3697,7 +3709,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:18.030Z",
+      "crawledAt": "2026-12-23T13:44:15.957Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -3757,7 +3769,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:18.030Z",
+      "validThrough": "2027-01-22T13:44:15.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3791,7 +3803,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:17.829Z",
+      "crawledAt": "2026-12-23T13:44:15.802Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -3840,7 +3852,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:17.829Z",
+      "validThrough": "2027-01-22T13:44:15.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3874,7 +3886,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:17.667Z",
+      "crawledAt": "2026-12-23T13:44:15.656Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3923,7 +3935,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:17.667Z",
+      "validThrough": "2027-01-22T13:44:15.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3957,7 +3969,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:17.508Z",
+      "crawledAt": "2026-12-23T13:44:15.577Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -4008,7 +4020,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:17.508Z",
+      "validThrough": "2027-01-22T13:44:15.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4042,7 +4054,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:17.429Z",
+      "crawledAt": "2026-12-23T13:44:15.509Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4098,7 +4110,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:17.429Z",
+      "validThrough": "2027-01-22T13:44:15.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4132,7 +4144,7 @@
       "url": "https://jobs.implenia.com/job/G%C3%A9rant-d'immeubles-commerciaux-%28hfx%29%2C-Gen%C3%A8ve%2C-80-100/13849-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:26:17.203Z",
+      "crawledAt": "2026-12-23T13:44:15.110Z",
       "addressLocality": "Genève",
       "postalCode": "1201",
       "streetAddress": "Avenue Louis-Aubert 20",
@@ -4187,7 +4199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:17.203Z",
+      "validThrough": "2027-01-22T13:44:15.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4221,7 +4233,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ%2C-Feinarbeiten-Montage-Service%2C-80-100/12022-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:16.681Z",
+      "crawledAt": "2026-12-23T13:44:14.768Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4273,7 +4285,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:16.681Z",
+      "validThrough": "2027-01-22T13:44:14.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4307,7 +4319,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-%28mwd%29%2C-Gisikon%2C-80-100/12487-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:16.496Z",
+      "crawledAt": "2026-12-23T13:44:14.709Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4356,7 +4368,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:26:16.496Z",
+      "validThrough": "2027-01-22T13:44:14.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4390,7 +4402,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12703-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:16.340Z",
+      "crawledAt": "2026-12-23T13:44:14.576Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4444,7 +4456,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:26:16.340Z",
+      "validThrough": "2027-03-04T13:44:14.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4478,7 +4490,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Sanit%C3%A4r-%28mwd%29%2C-Opfikon%2C-100/13680-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:16.173Z",
+      "crawledAt": "2026-12-23T13:44:14.421Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4529,7 +4541,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:16.173Z",
+      "validThrough": "2027-01-22T13:44:14.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4563,7 +4575,7 @@
       "url": "https://jobs.implenia.com/job/Polier-im-Lehrger%C3%BCst-und-Br%C3%BCckenbau-100-%28wm%29/12585-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:16.021Z",
+      "crawledAt": "2026-12-23T13:44:14.315Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4620,7 +4632,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:16.021Z",
+      "validThrough": "2027-01-22T13:44:14.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4654,7 +4666,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Bauphysik-&-Nachhaltigkeit-%28mwd%29/13800-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:15.815Z",
+      "crawledAt": "2026-12-23T13:44:14.142Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4702,7 +4714,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:15.815Z",
+      "validThrough": "2027-01-22T13:44:14.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4736,7 +4748,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Cost-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-80-100/13859-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:15.667Z",
+      "crawledAt": "2026-12-23T13:44:14.073Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4793,7 +4805,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:15.667Z",
+      "validThrough": "2027-01-22T13:44:14.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4827,7 +4839,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Risk-&-Value-Manager-Hochbau-%28mwd%29%2C-Opfikon%2C-80-100/13794-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:15.513Z",
+      "crawledAt": "2026-12-23T13:44:13.992Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4885,7 +4897,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:26:15.513Z",
+      "validThrough": "2027-03-05T13:44:13.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4919,7 +4931,7 @@
       "url": "https://jobs.implenia.com/job/%28Senior%29-Legal-Counsel-%28mwd%29%2C-Opfikon%2C-80-100/13724-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:15.071Z",
+      "crawledAt": "2026-12-23T13:44:13.928Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4974,7 +4986,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:26:15.071Z",
+      "validThrough": "2027-01-29T13:44:13.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5008,7 +5020,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Schadstoffsanierung-%28wmd%29/12756-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:14.770Z",
+      "crawledAt": "2026-12-23T13:44:13.686Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5090,7 +5102,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:26:14.770Z",
+      "validThrough": "2027-01-22T13:44:13.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5124,7 +5136,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Baumeister%2C-Opfikon/13901-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:14.606Z",
+      "crawledAt": "2026-12-23T13:44:13.452Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5157,10 +5169,10 @@
           "projektleiter-w-m-d-baumeister-opfikon-implenia-ch",
           "projektleiter-m-w-d-baumeister-opfikon-implenia-glattpark-opfikon"
         ],
-        "de": [
+        "en": [
           "projektleiter-w-m-d-baumeister-opfikon-implenia-ch"
         ],
-        "en": [
+        "de": [
           "projektleiter-w-m-d-baumeister-opfikon-implenia-ch"
         ],
         "fr": [
@@ -5182,7 +5194,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:26:14.606Z",
+      "validThrough": "2027-03-03T13:44:13.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5216,7 +5228,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-%28wmd%29-Neubau%2C-Opfikon/13900-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:14.445Z",
+      "crawledAt": "2026-12-23T13:44:13.289Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5245,10 +5257,10 @@
           "baufuhrer-neubau-opfikon-w-m-d-implenia-ch",
           "baufuhrer-w-m-d-neubau-opfikon-implenia-ch"
         ],
-        "de": [
+        "en": [
           "baufuhrer-w-m-d-neubau-opfikon-implenia-ch"
         ],
-        "en": [
+        "de": [
           "baufuhrer-w-m-d-neubau-opfikon-implenia-ch"
         ],
         "fr": [
@@ -5270,7 +5282,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:26:14.445Z",
+      "validThrough": "2027-03-03T13:44:13.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5304,7 +5316,7 @@
       "url": "https://jobs.implenia.com/job/BaukostenplanerBau%C3%B6konom-%28wmd%29%2C-Umbau%2C-80-100%2C-Opfikon/14144-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:26:14.193Z",
+      "crawledAt": "2026-12-23T13:44:13.099Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5353,7 +5365,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:26:14.193Z",
+      "validThrough": "2027-03-04T13:44:13.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5387,7 +5399,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:34.419Z",
+      "crawledAt": "2026-12-23T13:44:22.269Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5436,10 +5448,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T12:07:34.419Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-22T13:44:22.269Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
@@ -5472,7 +5482,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:33.685Z",
+      "crawledAt": "2026-12-23T13:44:21.486Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -5525,10 +5535,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T12:07:33.685Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-02-22T13:44:21.486Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -5561,7 +5569,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:33.458Z",
+      "crawledAt": "2026-12-23T13:44:21.259Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -5610,10 +5618,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T12:07:33.458Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-22T13:44:21.259Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -5646,7 +5652,7 @@
       "url": "https://jobs.implenia.com/job/Projektleitung-Immobilienbuchhaltung-%28mwd%29%2C-Winterthur-oder-Opfikon%2C-60-100/13858-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:33.145Z",
+      "crawledAt": "2026-12-23T13:44:21.082Z",
       "addressLocality": "Technikumstrasse 61 Postfach-8400 Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technikumstrasse 61 Postfach-8400 Winterthur",
@@ -5695,10 +5701,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T12:07:33.145Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-22T13:44:21.082Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7de2374bd8e6",
@@ -5731,7 +5735,7 @@
       "url": "https://jobs.implenia.com/job/Projektingenieur-%28wmd%29-Civil%2C-Structural-&-Architectural-Data-Center/13775-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:32.958Z",
+      "crawledAt": "2026-12-23T13:44:20.961Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5780,10 +5784,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T12:07:32.958Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-22T13:44:20.961Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d8e3405f0787",
@@ -5816,7 +5818,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:32.814Z",
+      "crawledAt": "2026-12-23T13:44:19.367Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5865,10 +5867,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T12:07:32.814Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-03-17T13:44:19.367Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-74d32dc8bf71",
@@ -5901,7 +5901,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:32.559Z",
+      "crawledAt": "2026-12-23T13:44:19.506Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -5951,10 +5951,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T12:07:32.559Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-03-03T13:44:19.506Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-3191e0ab8a7d",
@@ -6072,7 +6070,7 @@
       "url": "https://jobs.implenia.com/job/IT-Business-Partner-%28mwd%29%2C-Opfikon%2C-80-100/13797-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:27.174Z",
+      "crawledAt": "2026-12-23T13:44:16.818Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6115,10 +6113,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T12:07:27.174Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-28T13:44:16.818Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-8c30bab3763b",
@@ -6579,7 +6575,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:21.768Z",
+      "crawledAt": "2026-12-23T13:44:15.334Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6630,10 +6626,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T12:07:21.768Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-01-22T13:44:15.334Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-13df7187e229",
@@ -6666,7 +6660,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T12:07:21.554Z",
+      "crawledAt": "2026-12-23T13:44:15.264Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6715,10 +6709,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T12:07:21.554Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:26:42.156Z"
+      "validThrough": "2027-02-12T13:44:15.264Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-95ef097ca0d2",
@@ -6928,7 +6920,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:06:33.533Z",
+      "crawledAt": "2026-12-23T13:44:21.703Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -6957,6 +6949,12 @@
         ],
         "de": [
           "sachbearbeiter-immobilienbewirtschaftung-m-w-d-zug-70-100-implenia-ch"
+        ],
+        "en": [
+          "sachbearbeiter-immobilienbewirtschaftung-m-w-d-zug-70-100-implenia-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-immobilienbewirtschaftung-m-w-d-zug-70-100-implenia-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T09:17:08.007Z",
@@ -6974,10 +6972,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T23:06:33.533Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T12:07:36.865Z"
+      "validThrough": "2027-02-15T13:44:21.703Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

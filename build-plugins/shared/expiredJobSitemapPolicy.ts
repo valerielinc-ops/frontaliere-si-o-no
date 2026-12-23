@@ -21,6 +21,9 @@
 //     expired job with no recorded `expiredAt` (#5168) keep every eligible
 //     language, exactly as P1 does, so a broken pull can never empty the sitemap.
 //
+// Which groups may list a language at all is decided first, by
+// `expiredJobListableLocales`.
+//
 // The sitemap window (7 days) is deliberately SHORTER than the P1 indexability
 // window (EXPIRED_JOB_INDEX_GRACE_DAYS = 30), so a listed `<loc>` is always an
 // `index` page: inside 7 days P1 keeps the job indexable by age, and beyond 7
@@ -29,9 +32,45 @@
 // asserted in tests/expired-job-sitemap-policy.test.ts.
 
 import type { ExpiredJobDemandEvidence } from './expiredJobIndexPolicy';
+import type { ExpiredJobSlugs } from './expiredSlugVariants';
 
 /** Age below which an expired job stays in the sitemap in every eligible language. */
 export const EXPIRED_JOB_SITEMAP_GRACE_DAYS = 7;
+
+/**
+ * Languages whose path is the address the job has today. The registry publishes
+ * one group of paths per slug a job ever had, so most groups hold former slugs.
+ */
+export function expiredJobCurrentLocales<TLocale extends string>(
+  record: Pick<ExpiredJobSlugs, 'slug' | 'slugByLocale'> | null | undefined,
+  paths: Readonly<Partial<Record<TLocale, string>>>,
+): ReadonlySet<TLocale> {
+  const current = new Set<TLocale>();
+  for (const locale of Object.keys(paths) as TLocale[]) {
+    const slug = record?.slugByLocale?.[locale] || record?.slug;
+    if (slug && paths[locale]?.split('/').filter(Boolean).at(-1) === slug) current.add(locale);
+  }
+  return current;
+}
+
+/**
+ * Languages of one group the sitemap may list, before the window and demand rule.
+ * A group with an indexable Italian page may list all its indexable languages.
+ * Without one it used to list nothing, and so left out the current English,
+ * German or French address of the job: the slug is not Italian, so the group has
+ * no Italian page. That address, and only that one, no longer needs the anchor.
+ */
+export function expiredJobListableLocales<TLocale extends string>(group: {
+  readonly itAnchored: boolean;
+  /** Languages whose page is `index`. */
+  readonly indexable: ReadonlySet<TLocale>;
+  /** Languages whose path this archive publishes (not a bridge, not an active page). */
+  readonly candidates: ReadonlySet<TLocale>;
+  readonly current: ReadonlySet<TLocale>;
+}): ReadonlySet<TLocale> {
+  if (group.itAnchored) return group.indexable;
+  return new Set([...group.indexable].filter((locale) => group.current.has(locale) && group.candidates.has(locale)));
+}
 
 /**
  * Subset of `eligibleLocales` whose `<loc>` stays in the expired-jobs sitemap.

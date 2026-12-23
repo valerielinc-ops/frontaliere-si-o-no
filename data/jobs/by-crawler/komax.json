@@ -1,16 +1,16 @@
 {
   "crawlerKey": "komax",
-  "assembledAt": "2026-12-22T22:45:45.233Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:10:54.015Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "komax-c77cbba4796c",
-      "slug": "monteur-in-100-komax-ch",
+      "slug": "installatore-installatrice-100-komax-thun",
       "slugByLocale": {
+        "it": "installatore-installatrice-100-komax-thun",
+        "en": "fitter-100-komax-thun",
         "de": "monteur-in-100-komax-ch",
-        "it": "monteur-in-100-komax-ch",
-        "en": "monteur-in-100-komax-ch",
-        "fr": "monteur-in-100-komax-ch"
+        "fr": "monteur-monteuse-100-komax-thun"
       },
       "company": "Komax",
       "companyKey": "komax",
@@ -34,7 +34,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Monteur-in-100-3608/1458506474/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.322Z",
+      "crawledAt": "2026-12-23T13:08:07.670Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -54,9 +54,8 @@
       "applyUrl": "https://jobs.komaxgroup.com/job/Thun-Monteur-in-100-3608/1458506474/",
       "jobReqId": "1458506474",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 71000,
       "salaryMax": 95500,
       "salarySource": "estimated",
@@ -71,8 +70,22 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:45:32.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-23T13:08:07.670Z",
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-in-100-komax-ch"
+        ],
+        "en": [
+          "monteur-in-100-komax-ch"
+        ],
+        "fr": [
+          "monteur-in-100-komax-ch"
+        ]
+      },
+      "previousSlugs": [
+        "monteur-in-100-komax-ch"
+      ]
     },
     {
       "id": "komax-6d1ac8dacae0",
@@ -105,7 +118,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Automatikerin-Assembly-Engineer-%28mwd%29-6036/1165755255/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.321Z",
+      "crawledAt": "2026-12-23T13:08:07.691Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -155,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:45:32.321Z",
+      "validThrough": "2027-02-05T13:08:07.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -240,7 +253,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:45:32.320Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:08:07.708Z"
     },
     {
       "id": "komax-8568dbf55678",
@@ -273,7 +288,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Automatikmonteurin-Assembly-Engineer-%28mwd%29-6036/1458369374/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.319Z",
+      "crawledAt": "2026-12-23T13:08:07.675Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -323,7 +338,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:45:32.319Z",
+      "validThrough": "2027-03-08T13:08:07.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -357,7 +372,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Qualit%C3%A4tsprojektleiter-in-80-100-3608/1458400074/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.318Z",
+      "crawledAt": "2026-12-23T13:08:07.687Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -442,7 +457,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:45:32.318Z",
+      "validThrough": "2027-03-15T13:08:07.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +576,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-13T22:45:32.313Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:08:07.708Z"
     },
     {
       "id": "komax-6a089fb725fd",
@@ -594,7 +611,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Monteurin-Assembly-Engineer-%28mwd%29-6036/1165754455/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.312Z",
+      "crawledAt": "2026-12-23T13:08:07.681Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -641,7 +658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:45:32.312Z",
+      "validThrough": "2027-02-05T13:08:07.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +744,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T22:45:32.311Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T13:08:07.708Z"
     },
     {
       "id": "komax-1b6fd75bb86d",
@@ -760,7 +779,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Teamleiterin-Operations-Planning-%28mwd%29-6036/1458411574/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.304Z",
+      "crawledAt": "2026-12-23T13:08:07.677Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -821,7 +840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:45:32.304Z",
+      "validThrough": "2027-03-15T13:08:07.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -855,7 +874,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Technischer-Allrounder-%28mwd%29-6036/1165472855/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.302Z",
+      "crawledAt": "2026-12-23T13:08:07.689Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -928,7 +947,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:45:32.302Z",
+      "validThrough": "2027-01-22T13:08:07.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -962,7 +981,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Qualit%C3%A4tsprojektleiter-in-100-3608/1458400174/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.294Z",
+      "crawledAt": "2026-12-23T13:08:07.688Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -1016,7 +1035,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:45:32.294Z",
+      "validThrough": "2027-03-15T13:08:07.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1050,7 +1069,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Specialist-Export-&-Internal-Sales-Parts-%28mwd%29-Befristet-bis-Ende-2027-6036/1165791455/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.293Z",
+      "crawledAt": "2026-12-23T13:08:07.684Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1099,7 +1118,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:45:32.293Z",
+      "validThrough": "2027-02-11T13:08:07.684Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:37:30.899Z"
     },
@@ -1134,7 +1153,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Specialist-Internal-Sales-Equipment-%28mwd%29-Befristet-bis-Ende-2027-6036/1165756355/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.291Z",
+      "crawledAt": "2026-12-23T13:08:07.683Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1184,7 +1203,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:45:32.291Z",
+      "validThrough": "2027-02-05T13:08:07.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1218,7 +1237,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Director-Parts-Manufacturing-&-Assembly-%28mwd%29-6036/1458376074/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:45:32.281Z",
+      "crawledAt": "2026-12-23T13:08:07.667Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1296,16 +1315,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:45:32.281Z",
+      "validThrough": "2027-03-08T13:08:07.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "komax-a5adb0802102",
       "slug": "responsabile-di-prodotto-formatura-e-nastratura-80-100-m-f-d-komax-dierikon",
       "slugByLocale": {
-        "de": "product-manager-forming-taping-80-100-m-w-d-komax-ch",
         "it": "responsabile-di-prodotto-formatura-e-nastratura-80-100-m-f-d-komax-dierikon",
         "en": "product-manager-forming-taping-80-100-m-w-d-komax-ch",
+        "de": "product-manager-forming-taping-80-100-m-w-d-komax-ch",
         "fr": "chef-de-produit-formage-et-rubanage-80-100-h-f-d-komax-dierikon"
       },
       "company": "Komax",
@@ -1330,7 +1349,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Product-Manager-Forming-&-Taping-80-100-%28mwd%29-6036/1165799955/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:04:21.547Z",
+      "crawledAt": "2026-12-23T13:08:07.686Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1382,7 +1401,9 @@
           "Expérience en management de produit, en gestion de projet ou dans une fonction comparable"
         ]
       },
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "product-manager-forming-taping-80-100-m-w-d-komax-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "product-manager-forming-taping-80-100-m-w-d-komax-ch"
@@ -1391,9 +1412,8 @@
           "product-manager-forming-taping-80-100-m-w-d-komax-ch"
         ]
       },
-      "previousSlugs": [
-        "product-manager-forming-taping-80-100-m-w-d-komax-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-11-15T09:34:57.342Z",
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -1408,11 +1428,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T09:04:21.547Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-15T09:34:57.342Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T22:45:32.351Z"
+      "validThrough": "2027-02-13T13:08:07.686Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "komax-8760429460c8",
@@ -1587,137 +1604,126 @@
       "crawlerMissAt": "2026-12-22T22:45:32.351Z"
     },
     {
-      "id": "komax-f0450f3c5f07",
-      "slug": "development-ingegnere-mechanical-engineering-80-100-m-w-d-komax-dierikon",
+      "id": "komax-17a78060efa0",
+      "slug": "ai-operazioni-program-manager-m-f-d-komax-dierikon",
       "slugByLocale": {
-        "it": "development-ingegnere-mechanical-engineering-80-100-m-w-d-komax-dierikon",
-        "en": "development-engineer-mechanical-engineering-80-100-m-w-d-komax-ch",
-        "de": "development-engineer-mechanical-engineering-80-100-m-w-d-komax-ch",
-        "fr": "development-ingenieur-mechanical-engineering-80-100-m-w-d-komax-dierikon"
+        "de": "ai-operations-program-manager-m-w-d-komax-ch",
+        "it": "ai-operazioni-program-manager-m-f-d-komax-dierikon",
+        "en": "ai-operations-program-manager-m-w-d-komax-ch",
+        "fr": "gestionnaire-de-programme-ai-operations-h-f-d-komax-dierikon"
       },
       "company": "Komax",
       "companyKey": "komax",
       "companyDomain": "komaxgroup.com",
-      "title": "Development Engineer Mechanical Engineering 80-100% (m/w/d)",
+      "title": "AI@Operations Program Manager (m/w/d)",
       "titleByLocale": {
-        "it": "Ingegnere di sviluppo meccanico 80–100% (m/f/d)",
-        "en": "Mechanical Development Engineer 80–100% (m/f/d)",
-        "de": "Development Engineer Mechanical Engineering 80-100% (m/w/d)",
-        "fr": "Ingénieur·e de développement en génie mécanique 80–100 % (H/F/D)"
+        "it": "AI@Operazioni Program Manager (m/f/d)",
+        "en": "AI@Operations Program Manager (m/f/d)",
+        "de": "AI@Operations Program Manager (m/w/d)",
+        "fr": "Gestionnaire de programme AI@Opérations (h/f/d)"
       },
-      "description": "Ihr Aufgabengebiet:\n\n•\n Sie erarbeiten technische Konzepte und erstellen fundierte Herstellkosten- und Aufwandsschätzungen.\n\n•\n Sie entwickeln und realisieren praxisorientierte Produkte und Applikationen für unterschiedliche technische Anforderungen.\n\n•\n Sie planen und führen Prozessversuche durch, analysieren die Ergebnisse und dokumentieren diese nachvollziehbar.\n\n•\n Sie erstellen die erforderlichen Beschaffungs- und Fertigungsunterlagen und stellen eine reibungslose Umsetzung sicher.\n\n•\n Sie optimieren bestehende Produkte, übernehmen Aufgaben im Produkteunterhalt und unterstützen unsere Produktions- und Serviceabteilungen bei technischen Fragestellungen.\n\n•\n Sie arbeiten eng mit internen Fachstellen, Kunden und Lieferanten zusammen und entwickeln passende Lösungen für interdisziplinäre Aufgabenstellungen.\n\nIhr Profil:\n\n•\n Sie verfügen über einen Hochschulabschluss in Maschinenbau auf Stufe FH oder ETH oder über eine vergleichbare technische Ausbildung.\n\n•\n Sie bringen Erfahrung in der Abwicklung technischer Projekte sowie im professionellen Umgang mit internen und externen Anspruchsgruppen mit oder bringen die Motivation und Lernfähigkeit mit, sich rasch in dieses Umfeld einzuarbeiten.\n\n•\n Sie sind versiert im Umgang mit 3D-CAD- und PLM-Systemen oder sind motiviert, sich rasch in diese einzuarbeiten.\n\n•\n Sie verbinden technisches Fachwissen mit unternehmerischem Denken und einem ausgeprägten Kundenfokus.\n\n• Sie interessieren sich für KI-Tools und haben Freude daran, sie im Entwicklungsalltag auszuprobieren.\n\n•\n Sie arbeiten strukturiert und selbstorganisiert und überzeugen als engagierte, kommunikative Persönlichkeit.\n\n•\n Sie begeistern sich sowohl für Grundlagenentwicklung als auch für die Umsetzung kundenspezifischer Lösungen und kommunizieren sehr gut auf Deutsch sowie gut auf Englisch.\n\nIhre Benefits:\n\nIhr neuer Arbeitsort in Dierikon ist mit modernster Technik und Arbeitsmitteln ausgestattet. Die Komax AG bietet ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
+      "description": "Deine Aufgaben\n\n• Du analysierst gemeinsam mit den Fachbereichen Prozesse und Informationsflüsse und leitest daraus geeignete digitale, datenbasierte oder AI-gestützte Lösungen ab, bewertest deren Business Value und priorisierst die Umsetzung gemeinsam mit den Operations-Bereichen.\n\n• Du entwickelst und betreust Power-BI-Lösungen, Daten- und KPI-Modelle sowie automatisierte Trend-, Abweichungs- und Performance-Analysen und trägst gemeinsam mit den Fachbereichen zu verlässlichen Datengrundlagen und einer hohen Datenqualität bei.\n\n• Du digitalisierst und automatisierst Arbeitsabläufe mit Power Apps, Power Automate, SharePoint und weiteren geeigneten Technologien und entwickelst skalierbare Lösungen für industrielle Operations- und Digital-Manufacturing-Prozesse.\n\n• Du identifizierst, bewertest und priorisierst AI Use Cases mit konkretem Mehrwert, beispielsweise für Daten-, Dokumenten- und Wissensanalysen, Assistenzsysteme oder Anomalieerkennung, und setzt diese gemeinsam mit den Fachbereichen um.\n\n• Du begleitest Lösungen von der Anforderungsanalyse über Prototyping und Umsetzung bis zur Einführung, Adoption, Wirkungsmessung und nachhaltigen Übergabe in den Betrieb und befähigst dabei Anwender und Key User.\n\n• Du standardisierst erfolgreiche Lösungen und unterstützt deren standortübergreifende Skalierung sowie einen sicheren und verantwortungsvollen Einsatz von digitalen und AI-basierten Lösungen in Zusammenarbeit mit IT und relevanten Fachstellen.\n\nDein Profil\n\n• Abgeschlossenes Studium in Informatik, Data Science, Wirtschaftsinformatik, Elektrotechnik, Mechatronik oder eine vergleichbare technische Ausbildung.\n\n• Mehrjährige Erfahrung in der Digitalisierung, Datenanalyse oder Automatisierung von industriellen Operations- oder Supply-Chain-Prozessen, idealerweise mit Bezug zu Produktion oder Digital Manufacturing.\n\n• Sehr gute Kenntnisse in Power BI, Power Query, DAX und Datenmodellierung sowie praktische Erfahrung mit Power Apps und Power Automate.\n\n• Gute Kenntnisse in SQL, Datenintegration und Schnittstellen; Python-Kenntnisse für Datenanalyse und Automatisierung sind von Vorteil.\n\n• Erfahrung mit generativer AI und der Bewertung, Umsetzung und Einführung konkreter AI Use Cases.\n\n• Gutes Verständnis für Produktions- und Supply-Chain-Prozesse, sehr gute Deutsch- und Englischkenntnisse sowie Freude an bereichsübergreifender Zusammenarbeit. Du verbindest technisches Verständnis mit Prozess- und Business-Denken und kannst unterschiedliche Stakeholder für neue Lösungen gewinnen.\n\nDeine Benefits\n\nDein neuer Arbeitsort in Dierikon ist neu erbaut und mit modernster Technik und Arbeitsmitteln ausgestattet. Dein Arbeitsplatz befindet sich in einem der modernen Grossraumbüros, in denen es auch inspirierende Begegnungszonen sowie eine grosse Terrasse für diverse Mitarbeiteranlässe gibt. Die Komax AG bietet Ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nMartina Bürkle",
       "descriptionByLocale": {
-        "it": "Le sue mansioni:\n\n- Elaborate concetti tecnici e preparate stime attendibili dei costi di produzione e dell’impegno richiesto.\n- Sviluppa e realizza prodotti e applicazioni orientati alla pratica per diverse esigenze tecniche.\n- Pianifica e conduce prove di processo, ne analizza i risultati e li documenta in modo tracciabile.\n- Redige la documentazione necessaria per gli acquisti e la produzione e garantisce un'attuazione senza intoppi.\n- Ottimizza i prodotti esistenti, si occupa della manutenzione dei prodotti e supporta i nostri reparti di produzione e assistenza nelle questioni tecniche.\n- Collabora a stretto contatto con i reparti interni, i clienti e i fornitori e sviluppa soluzioni adeguate per attività interdisciplinari.\n\nIl suo profilo:\n\n- Ha una laurea in ingegneria meccanica di livello FH o ETH, oppure una formazione tecnica equivalente.\n- Ha esperienza nella gestione di progetti tecnici e nei rapporti professionali con le parti interessate interne ed esterne, oppure ha la motivazione e la capacità di apprendere necessarie per inserirsi rapidamente in questo ambito.\n- Ha dimestichezza con i sistemi 3D-CAD e PLM, oppure è motivato/a ad apprenderne rapidamente l'utilizzo.\n- Unisce competenze tecniche, spirito imprenditoriale e una spiccata attenzione al cliente.\n- È interessato/a agli strumenti di IA e gli fa piacere sperimentarli nel lavoro quotidiano di sviluppo.\n- Lavora in modo strutturato e autonomo e si distingue per il suo impegno e le sue capacità comunicative.\n- È appassionato/a sia dello sviluppo di base sia della realizzazione di soluzioni specifiche per i clienti e comunica molto bene in tedesco e bene in inglese.\n\nI suoi vantaggi:\n\n- La sua nuova sede di lavoro a Dierikon è dotata delle più moderne tecnologie e attrezzature.\n- Komax AG offre ai propri dipendenti modelli di orario di lavoro flessibili e la possibilità di lavorare da casa.\n- Komax AG attribuisce grande importanza alla formazione continua dei dipendenti e offre, ad esempio, corsi interni di inglese gratuiti o l'accesso a piattaforme di apprendimento selezionate e interessanti.\n- Nella sede di Dierikon sono inoltre disponibili moderne sale pausa e la possibilità di pranzare a prezzi agevolati in un ristorante partner nelle vicinanze.\n\nHa domande?\n\nSiamo a sua disposizione per ulteriori informazioni:\n\nStephanie Hürlimann, Specialista Talent Acquisition & Recruiting\nstephanie.huerlimann@komaxgroup.com.",
-        "en": "Your responsibilities:\n\n- You develop technical concepts and prepare well-founded manufacturing cost and effort estimates.\n- You develop and implement practical products and applications for a range of technical requirements.\n- You plan and conduct process trials, analyze the results and document them in a clear and traceable manner.\n- You prepare the required procurement and manufacturing documents and ensure smooth implementation.\n- You optimize existing products, take on product maintenance tasks and support our production and service departments with technical questions.\n- You work closely with internal departments, customers and suppliers, and develop suitable solutions for interdisciplinary challenges.\n\nYour profile:\n\n- You have a university degree in mechanical engineering from a university of applied sciences or ETH, or equivalent technical training.\n- You have experience managing technical projects and working professionally with internal and external stakeholders, or you are motivated and able to learn quickly in order to adapt to this environment.\n- You are proficient in 3D CAD and PLM systems, or are motivated to learn them quickly.\n- You combine technical expertise with an entrepreneurial mindset and a strong customer focus.\n- You are interested in AI tools and enjoy trying them out in your day-to-day development work.\n- You work in a structured and self-organized manner and are an engaged, communicative person.\n- You are enthusiastic about both fundamental development and implementing customer-specific solutions, and communicate very well in German and well in English.\n\nYour benefits:\n\n- Your new workplace in Dierikon is equipped with state-of-the-art technology and equipment.\n- Komax AG offers its employees flexible working time models and home office.\n- Employee development is important to Komax AG. For example, it offers free internal English courses and access to selected, attractive learning platforms.\n- The Dierikon site also has modern break rooms and offers the option of discounted lunches at a nearby partner restaurant.\n\nDo you have any questions?\n\nWe would be happy to provide further information:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
-        "de": "Ihr Aufgabengebiet:\n\n•\n Sie erarbeiten technische Konzepte und erstellen fundierte Herstellkosten- und Aufwandsschätzungen.\n\n•\n Sie entwickeln und realisieren praxisorientierte Produkte und Applikationen für unterschiedliche technische Anforderungen.\n\n•\n Sie planen und führen Prozessversuche durch, analysieren die Ergebnisse und dokumentieren diese nachvollziehbar.\n\n•\n Sie erstellen die erforderlichen Beschaffungs- und Fertigungsunterlagen und stellen eine reibungslose Umsetzung sicher.\n\n•\n Sie optimieren bestehende Produkte, übernehmen Aufgaben im Produkteunterhalt und unterstützen unsere Produktions- und Serviceabteilungen bei technischen Fragestellungen.\n\n•\n Sie arbeiten eng mit internen Fachstellen, Kunden und Lieferanten zusammen und entwickeln passende Lösungen für interdisziplinäre Aufgabenstellungen.\n\nIhr Profil:\n\n•\n Sie verfügen über einen Hochschulabschluss in Maschinenbau auf Stufe FH oder ETH oder über eine vergleichbare technische Ausbildung.\n\n•\n Sie bringen Erfahrung in der Abwicklung technischer Projekte sowie im professionellen Umgang mit internen und externen Anspruchsgruppen mit oder bringen die Motivation und Lernfähigkeit mit, sich rasch in dieses Umfeld einzuarbeiten.\n\n•\n Sie sind versiert im Umgang mit 3D-CAD- und PLM-Systemen oder sind motiviert, sich rasch in diese einzuarbeiten.\n\n•\n Sie verbinden technisches Fachwissen mit unternehmerischem Denken und einem ausgeprägten Kundenfokus.\n\n• Sie interessieren sich für KI-Tools und haben Freude daran, sie im Entwicklungsalltag auszuprobieren.\n\n•\n Sie arbeiten strukturiert und selbstorganisiert und überzeugen als engagierte, kommunikative Persönlichkeit.\n\n•\n Sie begeistern sich sowohl für Grundlagenentwicklung als auch für die Umsetzung kundenspezifischer Lösungen und kommunizieren sehr gut auf Deutsch sowie gut auf Englisch.\n\nIhre Benefits:\n\nIhr neuer Arbeitsort in Dierikon ist mit modernster Technik und Arbeitsmitteln ausgestattet. Die Komax AG bietet ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
-        "fr": "Votre domaine d’activité :\n\n- Vous élaborez des concepts techniques et établissez des estimations fiables des coûts de revient et des charges de travail.\n- Vous développez et réalisez des produits et des applications pratiques répondant à différentes exigences techniques.\n- Vous planifiez et réalisez des essais de processus, analysez les résultats et les documentez de manière claire.\n- Vous préparez les documents nécessaires aux achats et à la fabrication et veillez à la bonne mise en œuvre.\n- Vous optimisez les produits existants, prenez en charge des tâches liées à leur maintenance et assistez nos services de production et de service pour les questions techniques.\n- Vous collaborez étroitement avec les services internes spécialisés, les clients et les fournisseurs, et développez des solutions adaptées à des problématiques interdisciplinaires.\n\nVotre profil :\n\n- Vous êtes titulaire d’un diplôme universitaire en génie mécanique de niveau HES ou EPF, ou d’une formation technique équivalente.\n- Vous avez de l’expérience dans la gestion de projets techniques et dans les relations professionnelles avec des parties prenantes internes et externes, ou vous êtes motivé et avez la capacité d’apprendre rapidement pour vous familiariser avec cet environnement.\n- Vous maîtrisez les systèmes de CAO 3D et de PLM, ou êtes motivé pour vous y familiariser rapidement.\n- Vous associez expertise technique, esprit entrepreneurial et sens aigu du service client.\n- Vous vous intéressez aux outils d’IA et aimez les tester au quotidien dans le cadre du développement.\n- Vous travaillez de manière structurée et autonome, et vous vous distinguez par votre engagement et vos qualités de communication.\n- Vous êtes passionné par le développement fondamental comme par la réalisation de solutions spécifiques aux clients, et vous communiquez très bien en allemand et bien en anglais.\n\nVos avantages :\n\n- Votre nouveau lieu de travail à Dierikon est équipé des technologies et des outils les plus modernes.\n- Komax AG propose à son personnel des modèles d’horaires flexibles et le télétravail.\n- La formation continue de son personnel tient à cœur à Komax AG, qui propose notamment des cours d’anglais internes gratuits ou l’accès à une sélection de plateformes d’apprentissage attrayantes.\n- Le site de Dierikon dispose également de salles de pause modernes et offre la possibilité de prendre un repas de midi à prix réduit dans un restaurant partenaire voisin.\n\nAvez-vous des questions ?\n\nNous nous tenons volontiers à votre disposition pour tout renseignement complémentaire :\n\nStephanie Hürlimann, spécialiste de l’acquisition de talents et du recrutement\nstephanie.huerlimann@komaxgroup.com."
+        "it": "I tuoi compiti\n\n• Insieme ai dipartimenti, si analizzano processi e flussi di informazioni e si traducono soluzioni digitali, basate su dati o basate su AI, valutano il loro valore aziendale e privilegiano l'implementazione insieme alle aree operative.\n\n• Sviluppi e gestisci soluzioni power BI, modelli di dati e KPI e analisi automatizzate di tendenza, deviazione e performance e contribuisci insieme alle aree specializzate in fondazioni dati affidabili e ad un'alta qualità dei dati.\n\n• Digitare e automatizzare i flussi di lavoro con Power Apps, Power Automate, SharePoint e altre tecnologie adatte e sviluppare soluzioni scalabili per operazioni industriali e processi di produzione digitale.\n\n• L'utente identifica, valuta e privilegia casi di utilizzo AI con valore aggiunto concreto, ad esempio per analisi di dati, documenti e conoscenze, sistemi di assistenza o rilevamento di anomalia, e implementarli insieme con le aree specializzate.\n\n• Potrai accompagnare soluzioni dall'analisi dei requisiti alla prototipazione e all'implementazione per l'introduzione, l'adozione, la misurazione dell'impatto e il trasferimento sostenibile all'azienda, consentendo agli utenti e agli utenti chiave.\n\n• Si standardizza soluzioni di successo e supportano la loro scalabilità cross-location, nonché un uso sicuro e responsabile di soluzioni digitali e basate sull'intelligenza artificiale in collaborazione con IT e organismi specializzati rilevanti.\n\nIl tuo profilo\n\n• Studi completi in informatica, scienza dei dati, informatica aziendale, ingegneria elettrica, meccatronica o una formazione tecnica comparabile.\n\n• Diversi anni di esperienza nella digitalizzazione, analisi dei dati o automazione delle operazioni industriali o processi di supply chain, idealmente in relazione alla produzione o alla produzione digitale.\n\n• Ottima conoscenza di Power BI, Power Query, DAX e modellazione dei dati, nonché esperienza pratica con Power Apps e Power Automate.\n\n• Buona conoscenza di SQL, integrazione dei dati e interfacce; La conoscenza di Python dell'analisi dei dati e dell'automazione è utile.\n\n• Esperienza con l'intelligenza artificiale generativa e la valutazione, l'implementazione e l'introduzione di casi di uso AI concreto.\n\n• Buona comprensione dei processi di produzione e supply chain, buona conoscenza del tedesco e dell'inglese, nonché il godimento della cooperazione trasversale. Combina la comprensione tecnica con il pensiero di processo e di business e può vincere diversi stakeholder per nuove soluzioni.\n\nI vantaggi\n\nIl vostro nuovo luogo di lavoro a Dierikon è di nuova costruzione e dotato delle più recenti tecnologie e attrezzature di lavoro. Il vostro posto di lavoro si trova in uno dei moderni uffici open-plan, dove ci sono anche aree di incontro ispiranti e una grande terrazza per vari eventi dei dipendenti. Komax AG offre ai propri dipendenti modelli flessibili di tempo di lavoro e ufficio. L'ulteriore formazione dei dipendenti è importante per Komax AG e offre, ad esempio, corsi di inglese interni gratuiti o l'accesso a piattaforme di apprendimento attraenti selezionate. Nella posizione di Dierikon, ci sono anche moderne sale relax e la possibilità di un pranzo scontato in un ristorante partner vicino.\n\nHai delle domande?\n\nSiamo a vostra disposizione per ulteriori informazioni:\n\nMartina Bürkle",
+        "en": "Your tasks\n\n• Together with the departments, you will analyze processes and information flows and derive suitable digital, data-based or AI-based solutions, evaluate their business value and prioritize implementation together with the operations areas.\n\n• You develop and manage power BI solutions, data and KPI models as well as automated trend, deviation and performance analyses and contribute together with the specialist areas to reliable data foundations and a high data quality.\n\n• You digitize and automate workflows with Power Apps, Power Automate, SharePoint and other suitable technologies and develop scalable solutions for industrial operations and digital manufacturing processes.\n\n• You identify, evaluate and prioritize AI use cases with concrete added value, for example for data, document and knowledge analyses, assistance systems or anomaly detection, and implement them together with the specialist areas.\n\n• You will accompany solutions from requirements analysis to prototyping and implementation to introduction, adoption, impact measurement and sustainable transfer to the company, enabling users and key users.\n\n• You standardize successful solutions and support their cross-location scaling as well as a secure and responsible use of digital and AI-based solutions in cooperation with IT and relevant specialist bodies.\n\nYour profile\n\n• Completed studies in computer science, data science, business informatics, electrical engineering, mechatronics or a comparable technical education.\n\n• Several years of experience in the digitization, data analysis or automation of industrial operations or supply chain processes, ideally in relation to production or digital manufacturing.\n\n• Very good knowledge of Power BI, Power Query, DAX and data modeling as well as practical experience with Power Apps and Power Automate.\n\n• Good knowledge of SQL, data integration and interfaces; Python knowledge of data analysis and automation is beneficial.\n\n• Experience with generative AI and the evaluation, implementation and introduction of concrete AI use cases.\n\n• Good understanding of production and supply chain processes, very good knowledge of German and English as well as enjoyment of cross-divisional cooperation. You combine technical understanding with process and business thinking and can win different stakeholders for new solutions.\n\nYour benefits\n\nYour new place of work in Dierikon is newly built and equipped with the latest technology and work equipment. Your workplace is located in one of the modern open-plan offices, where there are also inspiring meeting areas and a large terrace for various employee events. Komax AG offers its employees flexible working time models and home office. The further training of employees is important to Komax AG and offers, for example, free internal English courses or access to selected attractive learning platforms. At the Dierikon location, there are also modern break rooms and the possibility of a discounted lunch in a neighbouring partner restaurant.\n\nDo you have questions?\n\nWe are at your disposal for further information:\n\nMartina Bürkle",
+        "de": "Deine Aufgaben\n\n• Du analysierst gemeinsam mit den Fachbereichen Prozesse und Informationsflüsse und leitest daraus geeignete digitale, datenbasierte oder AI-gestützte Lösungen ab, bewertest deren Business Value und priorisierst die Umsetzung gemeinsam mit den Operations-Bereichen.\n\n• Du entwickelst und betreust Power-BI-Lösungen, Daten- und KPI-Modelle sowie automatisierte Trend-, Abweichungs- und Performance-Analysen und trägst gemeinsam mit den Fachbereichen zu verlässlichen Datengrundlagen und einer hohen Datenqualität bei.\n\n• Du digitalisierst und automatisierst Arbeitsabläufe mit Power Apps, Power Automate, SharePoint und weiteren geeigneten Technologien und entwickelst skalierbare Lösungen für industrielle Operations- und Digital-Manufacturing-Prozesse.\n\n• Du identifizierst, bewertest und priorisierst AI Use Cases mit konkretem Mehrwert, beispielsweise für Daten-, Dokumenten- und Wissensanalysen, Assistenzsysteme oder Anomalieerkennung, und setzt diese gemeinsam mit den Fachbereichen um.\n\n• Du begleitest Lösungen von der Anforderungsanalyse über Prototyping und Umsetzung bis zur Einführung, Adoption, Wirkungsmessung und nachhaltigen Übergabe in den Betrieb und befähigst dabei Anwender und Key User.\n\n• Du standardisierst erfolgreiche Lösungen und unterstützt deren standortübergreifende Skalierung sowie einen sicheren und verantwortungsvollen Einsatz von digitalen und AI-basierten Lösungen in Zusammenarbeit mit IT und relevanten Fachstellen.\n\nDein Profil\n\n• Abgeschlossenes Studium in Informatik, Data Science, Wirtschaftsinformatik, Elektrotechnik, Mechatronik oder eine vergleichbare technische Ausbildung.\n\n• Mehrjährige Erfahrung in der Digitalisierung, Datenanalyse oder Automatisierung von industriellen Operations- oder Supply-Chain-Prozessen, idealerweise mit Bezug zu Produktion oder Digital Manufacturing.\n\n• Sehr gute Kenntnisse in Power BI, Power Query, DAX und Datenmodellierung sowie praktische Erfahrung mit Power Apps und Power Automate.\n\n• Gute Kenntnisse in SQL, Datenintegration und Schnittstellen; Python-Kenntnisse für Datenanalyse und Automatisierung sind von Vorteil.\n\n• Erfahrung mit generativer AI und der Bewertung, Umsetzung und Einführung konkreter AI Use Cases.\n\n• Gutes Verständnis für Produktions- und Supply-Chain-Prozesse, sehr gute Deutsch- und Englischkenntnisse sowie Freude an bereichsübergreifender Zusammenarbeit. Du verbindest technisches Verständnis mit Prozess- und Business-Denken und kannst unterschiedliche Stakeholder für neue Lösungen gewinnen.\n\nDeine Benefits\n\nDein neuer Arbeitsort in Dierikon ist neu erbaut und mit modernster Technik und Arbeitsmitteln ausgestattet. Dein Arbeitsplatz befindet sich in einem der modernen Grossraumbüros, in denen es auch inspirierende Begegnungszonen sowie eine grosse Terrasse für diverse Mitarbeiteranlässe gibt. Die Komax AG bietet Ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nMartina Bürkle",
+        "fr": "Vos tâches\n\n• En collaboration avec les ministères, vous analyserez les processus et les flux d'information et trouverez des solutions numériques, basées sur les données ou basées sur l'IA, évaluerez leur valeur opérationnelle et prioriserez la mise en oeuvre avec les secteurs opérationnels.\n\n• Vous développez et gérez des solutions de puissance BI, des modèles de données et de KPI ainsi que des analyses automatisées des tendances, des écarts et des performances et contribuez avec les domaines spécialisés à des bases de données fiables et à une qualité de données élevée.\n\n• Vous numérisez et automatisez les workflows avec Power Apps, Power Automate, SharePoint et d'autres technologies appropriées et développez des solutions évolutives pour les opérations industrielles et les processus de fabrication numérique.\n\n• Vous identifiez, évaluez et priorisez les cas d'utilisation de l'IA avec une valeur ajoutée concrète, par exemple pour les analyses de données, de documents et de connaissances, les systèmes d'assistance ou la détection d'anomalies, et vous les mettez en œuvre avec les domaines spécialisés.\n\n• Vous accompagnerez des solutions allant de l'analyse des besoins au prototypage et à la mise en œuvre à l'introduction, l'adoption, la mesure de l'impact et le transfert durable à l'entreprise, permettant aux utilisateurs et aux utilisateurs clés.\n\n• Vous standardisez les solutions réussies et soutenez leur échelle de localisation ainsi qu'une utilisation sûre et responsable des solutions numériques et basées sur l'IA en coopération avec les TI et les organismes spécialisés concernés.\n\nVotre profil\n\n• Études terminées en informatique, data science, informatique commerciale, génie électrique, mécatronique ou une formation technique comparable.\n\n• Plusieurs années d'expérience dans la numérisation, l'analyse de données ou l'automatisation des opérations industrielles ou des processus de chaîne d'approvisionnement, idéalement en relation avec la production ou la fabrication numérique.\n\n• Très bonne connaissance de Power BI, Power Query, DAX et la modélisation de données ainsi que l'expérience pratique avec Power Apps et Power Automate.\n\n• Bonne connaissance du SQL, de l'intégration des données et des interfaces; La connaissance python de l'analyse et de l'automatisation des données est bénéfique.\n\n• Expérience avec l'IA générative et l'évaluation, la mise en œuvre et l'introduction de cas concrets d'utilisation de l'IA.\n\n• Bonne compréhension des processus de production et de chaîne d'approvisionnement, très bonne connaissance de l'allemand et de l'anglais ainsi que la jouissance de la coopération interdivisions. Vous combinez la compréhension technique avec la réflexion sur les processus et les affaires et pouvez gagner différentes parties prenantes pour de nouvelles solutions.\n\nVos avantages\n\nVotre nouveau lieu de travail à Dierikon est récemment construit et équipé des dernières technologies et équipements de travail. Votre lieu de travail est situé dans l'un des bureaux ouverts modernes, où il ya également des espaces de réunion inspirants et une grande terrasse pour divers événements des employés. Komax AG offre à ses employés des modèles flexibles de temps de travail et de bureau à domicile. La formation continue des employés est importante pour Komax AG et offre, par exemple, des cours d'anglais internes gratuits ou l'accès à certaines plates-formes d'apprentissage attrayantes. À l'emplacement de Dierikon, il ya également des salles de pause modernes et la possibilité d'un déjeuner à prix réduit dans un restaurant partenaire voisin.\n\nVous avez des questions ?\n\nNous sommes à votre disposition pour plus d'informations:\n\nMartina Bürkle"
       },
       "location": "Dierikon",
       "canton": "LU",
-      "url": "https://jobs.komaxgroup.com/job/Dierikon-Development-Engineer-Mechanical-Engineering-80-100-%28mwd%29-6036/1458364874/",
+      "url": "https://jobs.komaxgroup.com/job/Dierikon-AI%40Operations-Program-Manager-%28mwd%29-6036/1458301374/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:34:13.496Z",
+      "crawledAt": "2026-12-23T13:08:07.679Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
       "postalCode": "6036",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Ingegneria",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
+      "experienceLevel": "senior",
       "sector": "Industria / Automazione",
       "currency": "CHF",
       "featured": false,
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.komaxgroup.com/job/Dierikon-Development-Engineer-Mechanical-Engineering-80-100-%28mwd%29-6036/1458364874/",
-      "jobReqId": "1458364874",
+      "applyUrl": "https://jobs.komaxgroup.com/job/Dierikon-AI%40Operations-Program-Manager-%28mwd%29-6036/1458301374/",
+      "jobReqId": "1458301374",
       "requirements": [],
-      "requirementsByLocale": {
+      "requirementsByLocale": {},
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
         "it": [
-          "Svilupperai e implementerai prodotti e applicazioni orientati alla pratica per diversi requisiti tecnici.",
-          "Hai esperienza nell'uso dei sistemi CAD 3D e PLM o sei motivato a familiarizzare rapidamente con essi."
+          "ai-operations-program-manager-m-w-d-komax-ch"
         ],
-        "en": [
-          "You develop and implement practice-oriented products and applications for different technical requirements.",
-          "You have a university degree in mechanical engineering at FH or ETH level or a comparable technical training.",
-          "You are experienced in using 3D CAD and PLM systems or are motivated to familiarize yourself with them quickly."
+        "fr": [
+          "ai-operations-program-manager-m-w-d-komax-ch"
         ]
       },
       "previousSlugs": [
-        "development-engineer-mechanical-engineering-80-100-m-w-d-komax-ch"
+        "ai-operations-program-manager-m-w-d-komax-ch"
       ],
-      "previousSlugsByLocale": {
-        "it": [
-          "development-engineer-mechanical-engineering-80-100-m-w-d-komax-ch"
-        ],
-        "fr": [
-          "development-engineer-mechanical-engineering-80-100-m-w-d-komax-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T22:03:04.405Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 114500,
+      "salaryMax": 195000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 114500,
+          "maxValue": 195000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:34:13.496Z",
+      "validThrough": "2027-02-24T13:08:07.679Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T09:04:21.561Z"
+      "firstSeenAt": "2026-11-25T21:52:35.160Z"
     },
     {
-      "id": "komax-f833a5b1b02c",
-      "slug": "development-ingegnere-mechanical-engineering-80-100-w-m-d-komax-dierikon",
+      "id": "komax-4bfe2e9bb6a4",
+      "slug": "automatiker-in-monteur-in-100-komax-ch",
       "slugByLocale": {
-        "it": "development-ingegnere-mechanical-engineering-80-100-w-m-d-komax-dierikon",
-        "en": "development-engineer-mechanical-engineering-80-100-w-m-d-komax-ch",
-        "de": "development-engineer-mechanical-engineering-80-100-w-m-d-komax-ch",
-        "fr": "development-ingenieur-mechanical-engineering-80-100-w-m-d-komax-dierikon"
+        "de": "automatiker-in-monteur-in-100-komax-ch",
+        "it": "automatiker-in-monteur-in-100-komax-ch",
+        "en": "automatiker-in-monteur-in-100-komax-ch",
+        "fr": "automatiker-in-monteur-in-100-komax-ch"
       },
       "company": "Komax",
       "companyKey": "komax",
       "companyDomain": "komaxgroup.com",
-      "title": "Development Engineer Mechanical Engineering 80-100% (w/m/d)",
+      "title": "Automatiker/in - Monteur/-in 100%",
       "titleByLocale": {
-        "it": "Ingegnere di sviluppo meccanico 80–100% (m/f/d)",
-        "en": "Mechanical Development Engineer 80–100% (m/f/d)",
-        "de": "Development Engineer Mechanical Engineering 80-100% (w/m/d)",
-        "fr": "Ingénieur·e en développement mécanique à 80–100 % (h/f/d)"
+        "de": "Automatiker/in - Monteur/-in 100%",
+        "it": "Tecnico di automazione - tecnico al 100%",
+        "en": "Automation technician - 100% technician",
+        "fr": "Technicien en automatisation - Technicien à 100 %"
       },
-      "description": "Ihr Aufgabengebiet:\n\n•\n Sie erarbeiten technische Konzepte und erstellen fundierte Herstellkosten- und Aufwandsschätzungen.\n\n•\n Sie entwickeln und realisieren praxisorientierte Produkte und Applikationen für unterschiedliche technische Anforderungen.\n\n•\n Sie planen und führen Prozessversuche durch, analysieren die Ergebnisse und dokumentieren diese nachvollziehbar.\n\n•\n Sie erstellen die erforderlichen Beschaffungs- und Fertigungsunterlagen und stellen eine reibungslose Umsetzung sicher.\n\n•\n Sie optimieren bestehende Produkte, übernehmen Aufgaben im Produkteunterhalt und unterstützen unsere Produktions- und Serviceabteilungen bei technischen Fragestellungen.\n\n•\n Sie arbeiten eng mit internen Fachstellen, Kunden und Lieferanten zusammen und entwickeln passende Lösungen für interdisziplinäre Aufgabenstellungen.\n\nIhr Profil:\n\n•\n Sie verfügen über einen Hochschulabschluss in Maschinenbau auf Stufe FH oder ETH oder über eine vergleichbare technische Ausbildung.\n\n•\n Sie bringen Erfahrung in der Abwicklung technischer Projekte sowie im professionellen Umgang mit internen und externen Anspruchsgruppen mit oder bringen die Motivation und Lernfähigkeit mit, sich rasch in dieses Umfeld einzuarbeiten.\n\n•\n Sie sind versiert im Umgang mit 3D-CAD- und PLM-Systemen oder sind motiviert, sich rasch in diese einzuarbeiten.\n\n•\n Sie verbinden technisches Fachwissen mit unternehmerischem Denken und einem ausgeprägten Kundenfokus.\n\n• Sie interessieren sich für KI-Tools und haben Freude daran, sie im Entwicklungsalltag auszuprobieren.\n\n•\n Sie arbeiten strukturiert und selbstorganisiert und überzeugen als engagierte, kommunikative Persönlichkeit.\n\n•\n Sie begeistern sich sowohl für Grundlagenentwicklung als auch für die Umsetzung kundenspezifischer Lösungen und kommunizieren sehr gut auf Deutsch sowie gut auf Englisch.\n\nIhre Benefits:\n\nIhr neuer Arbeitsort in Dierikon ist mit modernster Technik und Arbeitsmitteln ausgestattet. Die Komax AG bietet ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
+      "description": "Schleuniger in Thun ist ein führendes Technologieunternehmen und seit 2022 Teil der Komax Gruppe. Seit Jahrzehnten setzt das Unternehmen und ihre rund 200 Mitarbeitenden Massstäbe in der halbautomatischen Kabelverarbeitung – mit innovativen Lösungen und zukunftsweisender Technologie.\n\nMit ihren Produkten bedient Schleuniger eine Vielzahl an Kundinnen und Kunden aus der Automobilindustrie, dem Transportwesen, der Medizintechnik, Luft- und Raumfahrt, Informations- und Kommunikationstechnologie sowie Industrie- und Unterhaltungselektronik. Weitere Informationen auf komaxgroup.com/schleuniger.\n\nIhre Aufgaben\n\n• Montage, Fertigstellen und Testen von Maschinen und Baugruppen\n\n• Sicherstellung der Produktequalität, Lieferfähigkeit und Produktivität\n\n• Selbständiges Arbeiten nach Fertigungsvorschriften und Sicherheitsrichtlinien\n\n• Sie helfen mit bei der Optimierung unserer Prozesse und Abläufe in der Montage\n\n• Sie arbeiten und Handeln im Lean-Gedanken\n\nIhr Profil\n\nUnser Angebot\n\n• Flexible Arbeitszeiten\n\n• Dynamisches und offenes Team\n\n• Tolle Mitarbeiterevents\n\n• Moderne Infrastruktur / Arbeitsbedingungen\n\n• Spannende Herausforderung im QS-Aufgabengebiet eines globalen Technologieunternehmen\n\nWir freuen uns auf Ihre Bewerbung!\n\nHaben Sie Fragen?\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nReto Feller\njobs@schleuniger.ch",
       "descriptionByLocale": {
-        "it": "Le sue mansioni:\n\n- Elaborate concetti tecnici e preparate stime attendibili dei costi di produzione e dell’impegno richiesto.\n- Sviluppa e realizza prodotti e applicazioni orientati alla pratica per diverse esigenze tecniche.\n- Pianifica e conduce prove di processo, ne analizza i risultati e li documenta in modo tracciabile.\n- Redige la documentazione necessaria per gli acquisti e la produzione e garantisce un'attuazione senza intoppi.\n- Ottimizza i prodotti esistenti, si occupa della manutenzione dei prodotti e supporta i nostri reparti di produzione e assistenza nelle questioni tecniche.\n- Collabora a stretto contatto con i reparti interni, i clienti e i fornitori e sviluppa soluzioni adeguate per attività interdisciplinari.\n\nIl suo profilo:\n\n- Ha una laurea in ingegneria meccanica di livello FH o ETH, oppure una formazione tecnica equivalente.\n- Ha esperienza nella gestione di progetti tecnici e nei rapporti professionali con le parti interessate interne ed esterne, oppure ha la motivazione e la capacità di apprendere necessarie per inserirsi rapidamente in questo ambito.\n- Ha dimestichezza con i sistemi 3D-CAD e PLM, oppure è motivato/a ad apprenderne rapidamente l'utilizzo.\n- Unisce competenze tecniche, spirito imprenditoriale e una spiccata attenzione al cliente.\n- È interessato/a agli strumenti di IA e gli fa piacere sperimentarli nel lavoro quotidiano di sviluppo.\n- Lavora in modo strutturato e autonomo e si distingue per il suo impegno e le sue capacità comunicative.\n- È appassionato/a sia dello sviluppo di base sia della realizzazione di soluzioni specifiche per i clienti e comunica molto bene in tedesco e bene in inglese.\n\nI suoi vantaggi:\n\n- La sua nuova sede di lavoro a Dierikon è dotata delle più moderne tecnologie e attrezzature.\n- Komax AG offre ai propri dipendenti modelli di orario di lavoro flessibili e la possibilità di lavorare da casa.\n- Komax AG attribuisce grande importanza alla formazione continua dei dipendenti e offre, ad esempio, corsi interni di inglese gratuiti o l'accesso a piattaforme di apprendimento selezionate e interessanti.\n- Nella sede di Dierikon sono inoltre disponibili moderne sale pausa e la possibilità di pranzare a prezzi agevolati in un ristorante partner nelle vicinanze.\n\nHa domande?\n\nSiamo a sua disposizione per ulteriori informazioni:\n\nStephanie Hürlimann, Specialista Talent Acquisition & Recruiting\nstephanie.huerlimann@komaxgroup.com.",
-        "en": "Your responsibilities:\n\n- You develop technical concepts and prepare well-founded manufacturing cost and effort estimates.\n- You develop and implement practical products and applications for a range of technical requirements.\n- You plan and conduct process trials, analyze the results and document them in a clear and traceable manner.\n- You prepare the required procurement and manufacturing documents and ensure smooth implementation.\n- You optimize existing products, take on product maintenance tasks and support our production and service departments with technical questions.\n- You work closely with internal departments, customers and suppliers, and develop suitable solutions for interdisciplinary challenges.\n\nYour profile:\n\n- You have a university degree in mechanical engineering from a university of applied sciences or ETH, or equivalent technical training.\n- You have experience managing technical projects and working professionally with internal and external stakeholders, or you are motivated and able to learn quickly in order to adapt to this environment.\n- You are proficient in 3D CAD and PLM systems, or are motivated to learn them quickly.\n- You combine technical expertise with an entrepreneurial mindset and a strong customer focus.\n- You are interested in AI tools and enjoy trying them out in your day-to-day development work.\n- You work in a structured and self-organized manner and are an engaged, communicative person.\n- You are enthusiastic about both fundamental development and implementing customer-specific solutions, and communicate very well in German and well in English.\n\nYour benefits:\n\n- Your new workplace in Dierikon is equipped with state-of-the-art technology and equipment.\n- Komax AG offers its employees flexible working time models and home office.\n- Employee development is important to Komax AG. For example, it offers free internal English courses and access to selected, attractive learning platforms.\n- The Dierikon site also has modern break rooms and offers the option of discounted lunches at a nearby partner restaurant.\n\nDo you have any questions?\n\nWe would be happy to provide further information:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
-        "de": "Ihr Aufgabengebiet:\n\n•\n Sie erarbeiten technische Konzepte und erstellen fundierte Herstellkosten- und Aufwandsschätzungen.\n\n•\n Sie entwickeln und realisieren praxisorientierte Produkte und Applikationen für unterschiedliche technische Anforderungen.\n\n•\n Sie planen und führen Prozessversuche durch, analysieren die Ergebnisse und dokumentieren diese nachvollziehbar.\n\n•\n Sie erstellen die erforderlichen Beschaffungs- und Fertigungsunterlagen und stellen eine reibungslose Umsetzung sicher.\n\n•\n Sie optimieren bestehende Produkte, übernehmen Aufgaben im Produkteunterhalt und unterstützen unsere Produktions- und Serviceabteilungen bei technischen Fragestellungen.\n\n•\n Sie arbeiten eng mit internen Fachstellen, Kunden und Lieferanten zusammen und entwickeln passende Lösungen für interdisziplinäre Aufgabenstellungen.\n\nIhr Profil:\n\n•\n Sie verfügen über einen Hochschulabschluss in Maschinenbau auf Stufe FH oder ETH oder über eine vergleichbare technische Ausbildung.\n\n•\n Sie bringen Erfahrung in der Abwicklung technischer Projekte sowie im professionellen Umgang mit internen und externen Anspruchsgruppen mit oder bringen die Motivation und Lernfähigkeit mit, sich rasch in dieses Umfeld einzuarbeiten.\n\n•\n Sie sind versiert im Umgang mit 3D-CAD- und PLM-Systemen oder sind motiviert, sich rasch in diese einzuarbeiten.\n\n•\n Sie verbinden technisches Fachwissen mit unternehmerischem Denken und einem ausgeprägten Kundenfokus.\n\n• Sie interessieren sich für KI-Tools und haben Freude daran, sie im Entwicklungsalltag auszuprobieren.\n\n•\n Sie arbeiten strukturiert und selbstorganisiert und überzeugen als engagierte, kommunikative Persönlichkeit.\n\n•\n Sie begeistern sich sowohl für Grundlagenentwicklung als auch für die Umsetzung kundenspezifischer Lösungen und kommunizieren sehr gut auf Deutsch sowie gut auf Englisch.\n\nIhre Benefits:\n\nIhr neuer Arbeitsort in Dierikon ist mit modernster Technik und Arbeitsmitteln ausgestattet. Die Komax AG bietet ihren Mitarbeitenden flexible Arbeitszeitmodelle und Home-Office. Die Weiterbildung der Mitarbeitenden liegt der Komax AG am Herzen und bietet beispielsweise kostenfreie interne Englischkurse oder Zugang zu ausgewählten attraktiven Lernplattformen. Am Standort Dierikon gibt es auch moderne Pausenräume sowie die Möglichkeit von vergünstigtem Mittagessen in einem benachbarten Partnerrestaurant.\n\nHaben Sie Fragen?\n\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nStephanie Hürlimann, Talent Acquisition & Recruiting Specialist\nstephanie.huerlimann@komaxgroup.com.",
-        "fr": "Votre domaine d’activité :\n\n- Vous élaborez des concepts techniques et établissez des estimations fiables des coûts de revient et des charges de travail.\n- Vous développez et réalisez des produits et des applications pratiques répondant à différentes exigences techniques.\n- Vous planifiez et réalisez des essais de processus, analysez les résultats et les documentez de manière claire.\n- Vous préparez les documents nécessaires aux achats et à la fabrication et veillez à la bonne mise en œuvre.\n- Vous optimisez les produits existants, prenez en charge des tâches liées à leur maintenance et assistez nos services de production et de service pour les questions techniques.\n- Vous collaborez étroitement avec les services internes spécialisés, les clients et les fournisseurs, et développez des solutions adaptées à des problématiques interdisciplinaires.\n\nVotre profil :\n\n- Vous êtes titulaire d’un diplôme universitaire en génie mécanique de niveau HES ou EPF, ou d’une formation technique équivalente.\n- Vous avez de l’expérience dans la gestion de projets techniques et dans les relations professionnelles avec des parties prenantes internes et externes, ou vous êtes motivé et avez la capacité d’apprendre rapidement pour vous familiariser avec cet environnement.\n- Vous maîtrisez les systèmes de CAO 3D et de PLM, ou êtes motivé pour vous y familiariser rapidement.\n- Vous associez expertise technique, esprit entrepreneurial et sens aigu du service client.\n- Vous vous intéressez aux outils d’IA et aimez les tester au quotidien dans le cadre du développement.\n- Vous travaillez de manière structurée et autonome, et vous vous distinguez par votre engagement et vos qualités de communication.\n- Vous êtes passionné par le développement fondamental comme par la réalisation de solutions spécifiques aux clients, et vous communiquez très bien en allemand et bien en anglais.\n\nVos avantages :\n\n- Votre nouveau lieu de travail à Dierikon est équipé des technologies et des outils les plus modernes.\n- Komax AG propose à son personnel des modèles d’horaires flexibles et le télétravail.\n- La formation continue de son personnel tient à cœur à Komax AG, qui propose notamment des cours d’anglais internes gratuits ou l’accès à une sélection de plateformes d’apprentissage attrayantes.\n- Le site de Dierikon dispose également de salles de pause modernes et offre la possibilité de prendre un repas de midi à prix réduit dans un restaurant partenaire voisin.\n\nAvez-vous des questions ?\n\nNous nous tenons volontiers à votre disposition pour tout renseignement complémentaire :\n\nStephanie Hürlimann, spécialiste de l’acquisition de talents et du recrutement\nstephanie.huerlimann@komaxgroup.com."
+        "de": "Schleuniger in Thun ist ein führendes Technologieunternehmen und seit 2022 Teil der Komax Gruppe. Seit Jahrzehnten setzt das Unternehmen und ihre rund 200 Mitarbeitenden Massstäbe in der halbautomatischen Kabelverarbeitung – mit innovativen Lösungen und zukunftsweisender Technologie.\n\nMit ihren Produkten bedient Schleuniger eine Vielzahl an Kundinnen und Kunden aus der Automobilindustrie, dem Transportwesen, der Medizintechnik, Luft- und Raumfahrt, Informations- und Kommunikationstechnologie sowie Industrie- und Unterhaltungselektronik. Weitere Informationen auf komaxgroup.com/schleuniger.\n\nIhre Aufgaben\n\n• Montage, Fertigstellen und Testen von Maschinen und Baugruppen\n\n• Sicherstellung der Produktequalität, Lieferfähigkeit und Produktivität\n\n• Selbständiges Arbeiten nach Fertigungsvorschriften und Sicherheitsrichtlinien\n\n• Sie helfen mit bei der Optimierung unserer Prozesse und Abläufe in der Montage\n\n• Sie arbeiten und Handeln im Lean-Gedanken\n\nIhr Profil\n\nUnser Angebot\n\n• Flexible Arbeitszeiten\n\n• Dynamisches und offenes Team\n\n• Tolle Mitarbeiterevents\n\n• Moderne Infrastruktur / Arbeitsbedingungen\n\n• Spannende Herausforderung im QS-Aufgabengebiet eines globalen Technologieunternehmen\n\nWir freuen uns auf Ihre Bewerbung!\n\nHaben Sie Fragen?\nWir stehen Ihnen gerne für weitere Auskünfte zur Verfügung:\n\nReto Feller\njobs@schleuniger.ch",
+        "it": "Schleuniger di Thun è una società tecnologica leader e parte del Gruppo Komax dal 2022. Da decenni, l'azienda e i suoi circa 200 dipendenti hanno stabilito standard nella lavorazione dei cavi semiautomatici, con soluzioni innovative e tecnologia all'avanguardia.\n\nCon i suoi prodotti Schleuniger serve un gran numero di clienti dell'industria automobilistica, dei trasporti, della tecnologia medica, dell'aerospaziale, della tecnologia dell'informazione e della comunicazione, nonché dell'elettronica industriale e dei consumatori. Maggiori informazioni su komaxgroup.com/Accelerator.\n\nI loro compiti\n\n• Installazione, finitura e collaudo di macchine e assemblaggi\n\n• Garantire qualità, capacità di consegna e produttività del prodotto\n\n• Lavorare in modo indipendente conformemente alle norme di produzione e alle direttive di sicurezza\n\n• Aiutano a ottimizzare i nostri processi e processi in assemblaggio\n\n• Tu lavori e agisci nel pensiero magro\n\nIl tuo profilo\n\nLa nostra offerta\n\n• Ore lavorative flessibili\n\n• Team dinamico e aperto\n\n• Grandi eventi per i dipendenti\n\n• Moderne infrastrutture / condizioni di lavoro\n\n• Sfida emozionante nell'area di attività QA di una Global Technology Company\n\nAttendiamo con ansia la vostra applicazione!\n\nHai delle domande?\nSiamo a vostra disposizione per ulteriori informazioni:\n\nReto Feller\njob@Accelerator.ch",
+        "en": "Schleuniger in Thun is a leading technology company and part of the Komax Group since 2022. For decades, the company and its approximately 200 employees have been setting standards in semi-automatic cable processing – with innovative solutions and forward-looking technology.\n\nWith its products Schleuniger serves a large number of customers from the automotive industry, transport, medical technology, aerospace, information and communication technology as well as industrial and consumer electronics. More information on komaxgroup.com/Accelerator.\n\nTheir tasks\n\n• Installation, finishing and testing of machines and assemblies\n\n• Ensuring product quality, delivery capability and productivity\n\n• Working independently in accordance with production regulations and safety directives\n\n• They help to optimize our processes and processes in assembly\n\n• You work and act in the lean thought\n\nYour profile\n\nOur offer\n\n• Flexible working hours\n\n• Dynamic and open team\n\n• Great employee events\n\n• Modern infrastructure / working conditions\n\n• Exciting Challenge in the QA Task Area of a Global Technology Company\n\nWe look forward to your application!\n\nDo you have questions?\nWe are at your disposal for further information:\n\nReto Feller\njobs@Accelerator.ch",
+        "fr": "Schleuniger à Thun est une société technologique de premier plan et fait partie du groupe Komax depuis 2022. Depuis des décennies, l'entreprise et ses quelque 200 employés établissent des normes dans le traitement semi-automatique du câble, avec des solutions innovantes et une technologie tournée vers l'avenir.\n\nAvec ses produits Schleuniger dessert un grand nombre de clients de l'industrie automobile, des transports, de la technologie médicale, de l'aérospatiale, des technologies de l'information et de la communication ainsi que de l'électronique industrielle et de consommation. Plus d'informations sur komaxgroup.com/Accélérateur.\n\nLeurs tâches\n\n• Installation, finition et essais de machines et d'assemblages\n\n• Assurer la qualité des produits, la capacité de livraison et la productivité\n\n• Travail indépendant conformément aux règlements de production et aux directives de sécurité\n\n• Ils aident à optimiser nos processus et processus d'assemblage\n\n• Vous travaillez et agissez dans la pensée maigre\n\nVotre profil\n\nNotre offre\n\n• Durée de travail flexible\n\n• Équipe dynamique et ouverte\n\n• Grands événements pour les employés\n\n• Infrastructures et conditions de travail modernes\n\n• Défi passionnant dans le domaine de la QA d'une entreprise technologique mondiale\n\nNous attendons avec impatience votre candidature!\n\nVous avez des questions ?\nNous sommes à votre disposition pour plus d'informations:\n\nReto Feller\nemplois@Accélérateur.ch"
       },
-      "location": "Dierikon",
-      "canton": "LU",
-      "url": "https://jobs.komaxgroup.com/job/Dierikon-Development-Engineer-Mechanical-Engineering-80-100-%28wmd%29-6036/1458364974/",
+      "location": "Thun",
+      "canton": "BE",
+      "url": "https://jobs.komaxgroup.com/job/Thun-Automatikerin-Monteur-in-100-3608/1458512974/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:34:13.495Z",
-      "addressLocality": "Dierikon",
-      "addressRegion": "LU",
-      "streetAddress": "Industriestrasse 6",
-      "postalCode": "6036",
+      "crawledAt": "2026-12-23T13:08:07.673Z",
+      "addressLocality": "Thun",
+      "addressRegion": "BE",
+      "streetAddress": "Thun",
+      "postalCode": "3600",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Ingegneria",
+      "category": "Produzione",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -1727,49 +1733,30 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.komaxgroup.com/job/Dierikon-Development-Engineer-Mechanical-Engineering-80-100-%28wmd%29-6036/1458364974/",
-      "jobReqId": "1458364974",
+      "applyUrl": "https://jobs.komaxgroup.com/job/Thun-Automatikerin-Monteur-in-100-3608/1458512974/",
+      "jobReqId": "1458512974",
       "requirements": [],
       "requirementsByLocale": {
-        "it": [
-          "Svilupperai e implementerai prodotti e applicazioni orientati alla pratica per diversi requisiti tecnici."
-        ],
-        "en": [
-          "You develop and implement practice-oriented products and applications for different technical requirements.",
-          "You hold a university degree in mechanical engineering at FH or ETH level or a comparable technical education.",
-          "They are skilled in handling 3D CAD and PLM systems or are motivated to quickly familiarize themselves with them."
-        ]
+        "de": []
       },
-      "previousSlugs": [
-        "development-engineer-mechanical-engineering-80-100-w-m-d-komax-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "development-engineer-mechanical-engineering-80-100-w-m-d-komax-ch"
-        ],
-        "fr": [
-          "development-engineer-mechanical-engineering-80-100-w-m-d-komax-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T22:03:04.405Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "needsRetranslation": true,
+      "salaryMin": 71000,
+      "salaryMax": 95500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 71000,
+          "maxValue": 95500,
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:34:13.495Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T13:08:07.673Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T09:04:21.561Z"
+      "firstSeenAt": "2026-12-23T13:08:07.673Z"
     }
   ]
 }

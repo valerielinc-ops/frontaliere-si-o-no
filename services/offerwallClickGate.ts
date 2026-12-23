@@ -84,21 +84,17 @@ function isAdBlockConfirmed(win: Window): boolean {
 }
 
 /**
- * Time the Offerwall has to render after the release. Measured 2.0-2.8 s on
- * 25-26/09, then 1.7-4.8 s on desktop on 28-09. At 5 s the timeout cut off the
- * slow ones: 17 of 59 releases ended in `appear_timeout` with no other rewarded
- * demand to offer, since the GPT fallback has no fill. Visitors with no
- * consent decision, for whom no ad can be served, no longer reach the release
- * (services/offerwallRecovery.ts), so this wait is only for an Offerwall that
- * can still come.
+ * Time the Offerwall has to render after a release that was not prepared ahead.
+ * 6 s since 2026-12-23 (10 s before): release to ready p95 3.0 s mobile,
+ * 3.8 s desktop (GA4 12/10 → 22/11), so almost no video is lost and the
+ * visitor whom Google serves none reaches the employer 4 s sooner. 5 s had cut
+ * off the slow ones (17 of 59 releases on 28-09): do not go that low.
  */
-export const OFFERWALL_APPEAR_TIMEOUT_MS = 10_000;
+export const OFFERWALL_APPEAR_TIMEOUT_MS = 6000;
 /**
  * Appear timeout of a release staged behind the paid choice (owner decision
  * 2026-10-05). The visitor has been reading the choice meanwhile, so at the
- * free click most of it has passed: an Offerwall Google did not render in 6 s
- * (p95 of `shown_ms` 3.8 s mobile, 6.4 s desktop, 29-09 → 03-10) no longer
- * keeps the visitor waiting up to 10 s before the employer opens.
+ * free click most of it has passed.
  */
 export const OFFERWALL_STAGED_APPEAR_TIMEOUT_MS = 6000;
 /**

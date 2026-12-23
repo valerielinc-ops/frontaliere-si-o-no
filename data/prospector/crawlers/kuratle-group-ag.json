@@ -1,0 +1,23 @@
+{
+  "companyKey": "kuratle-group-ag",
+  "companyName": "Kuratle Group AG",
+  "companyHost": "app.jobportal.abaservices.ch",
+  "verifiedEmployerDomain": "kuratlegroup.com",
+  "platform": "abaservices.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://app.jobportal.abaservices.ch/application-process/106961bd-72e1-4286-8217-9bde167ca502/1075da42-5c6f-da94-44c4-c703060001eb?jp=ABACUS"
+  ],
+  "detailTemplate": "/application-process/106961bd-72e1-4286-8217-9bde167ca502/1075da42-5c6f-da94-44c4-c703060001eb",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Initiativbewerbung"
+  ],
+  "canton": "AG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-23T13:19:14.331Z",
+  "candidateKey": "kuratle@leibstadt"
+}

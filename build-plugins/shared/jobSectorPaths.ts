@@ -20,7 +20,7 @@
  */
 
 import type { JobBoardLocale } from '../jobBoardSeo';
-import { SECTION_LEGACY_TI } from './cantonSection';
+import { resolveCantonSection, SECTION_LEGACY_TI } from './cantonSection';
 import { SECTOR_HUB_SLUG as SHARED_SECTOR_HUB_SLUG } from './jobSectorSlugs.mjs';
 
 export type SectorHubKey =
@@ -156,6 +156,22 @@ export function buildSectorHubPath(locale: JobBoardLocale, sector: SectorHubKey)
   const section = SECTOR_HUB_SECTION[locale];
   const slug = SECTOR_HUB_SLUG[locale][sector];
   return `${prefix}/${section}/${slug}/`.replace(/\/+/g, '/');
+}
+
+/**
+ * Sector hub inside one canton's own section: `/cerca-lavoro-zurigo/infermieri/`.
+ * Every (canton group, sector) pair has a self-canonical page in all four
+ * locales (`jobsSeoPagesPlugin` § Per-canton sector hubs, Ticino from
+ * `jobSectorPagesPlugin`), so a page about one canton must never link the
+ * Ticino hub instead.
+ */
+export function buildCantonSectorHubPath(
+  locale: JobBoardLocale,
+  canton: string,
+  sector: SectorHubKey,
+): string {
+  const section = resolveCantonSection(locale, canton);
+  return `${SECTOR_HUB_LOCALE_PREFIX[locale]}/${section}/${SECTOR_HUB_SLUG[locale][sector]}/`;
 }
 
 /** Return the canonical base or continuation path for one sector hub. */

@@ -28,23 +28,31 @@ function stateKey(id) {
   return Buffer.from(id).toString("base64url");
 }
 
-// Fields that crawls rewrite without changing the offer (measured on 80 slice
-// pairs: validThrough alone made 1,454 of 1,910 "changed" offers). They must not
-// reset the attempts of a defective offer. They stay in the publish fingerprint:
-// removing them there would queue every published offer again.
-const HOLD_VOLATILE_FIELDS = new Set([
+// Fields that change without changing any page the fast lane renders:
+// - `validThrough`: every crawl moves it, and the full deploy reprints it on every
+//   active page (its publish key contains the deadline and the build day,
+//   incrementalManifest.mjs);
+// - the slug history: only the full deploy reads it, to emit the bridge pages.
+// `fastPublishJobFingerprint` still covers them: without them there, entries
+// published before `contentHash` existed could not be recognised.
+const DEADLINE_FIELDS = ["validThrough"];
+const SLUG_HISTORY_FIELDS = ["previousSlugs", "previousSlugsByLocale", "previousSlugCantonByLocale"];
+const CONTENT_VOLATILE_FIELDS = new Set([
   ...VOLATILE_FIELDS,
-  "validThrough",
+  ...DEADLINE_FIELDS,
+  ...SLUG_HISTORY_FIELDS,
+]);
+// First definition of `contentHash` (#23055), still found in stored entries.
+const FIRST_CONTENT_VOLATILE_FIELDS = new Set([...VOLATILE_FIELDS, ...DEADLINE_FIELDS]);
+
+// Rewritten by crawls too: they must not reset the attempts of a defective offer.
+const HOLD_VOLATILE_FIELDS = new Set([
+  ...CONTENT_VOLATILE_FIELDS,
   "crawlerMissAt",
   "crawlerMissStreak",
   "needsRetranslation",
   "retranslationAttempts",
 ]);
-
-// Every crawl moves the deadline of an active offer. Alone it is not a change of
-// the offer: the full deploy reprints it on every active page (its publish key
-// contains the deadline and the build day, incrementalManifest.mjs).
-const CONTENT_VOLATILE_FIELDS = new Set([...VOLATILE_FIELDS, "validThrough"]);
 
 /**
  * A published deadline this close is refreshed by the fast lane too, last in the
@@ -77,24 +85,24 @@ export function fastPublishJobId(job) {
   return String(job?.stableId || job?.id || job?.slug || "").trim();
 }
 
-export function fastPublishJobFingerprint(job) {
+function jobFingerprint(job, volatile) {
   return createHash("sha256")
-    .update(JSON.stringify(canonicalJobValue(job)))
+    .update(JSON.stringify(canonicalJobValue(job, volatile)))
     .digest("hex");
 }
 
-/** Same fingerprint without the deadline: equal means only the deadline can have moved. */
+export function fastPublishJobFingerprint(job) {
+  return jobFingerprint(job, VOLATILE_FIELDS);
+}
+
+/** Same fingerprint without the fields that change no page of the fast lane. */
 export function fastPublishContentFingerprint(job) {
-  return createHash("sha256")
-    .update(JSON.stringify(canonicalJobValue(job, CONTENT_VOLATILE_FIELDS)))
-    .digest("hex");
+  return jobFingerprint(job, CONTENT_VOLATILE_FIELDS);
 }
 
 /** Identity of the content that failed, for the holds of defective offers. */
 export function offerHoldFingerprint(job) {
-  return createHash("sha256")
-    .update(JSON.stringify(canonicalJobValue(job, HOLD_VOLATILE_FIELDS)))
-    .digest("hex");
+  return jobFingerprint(job, HOLD_VOLATILE_FIELDS);
 }
 
 function listingDateMs(job) {
@@ -172,10 +180,31 @@ function deadlineRefreshDue(publishedDeadline, currentDeadline, now) {
 }
 
 /**
- * The queue entry an active offer needs, or null when its published state is
- * current. `published` entries written before `contentHash` existed are compared
- * by the full fingerprint, so an offer already published is not queued again.
+ * Was `published` written for the content of this offer? Entries of the previous
+ * versions are recognised by the definition they were written with, so an offer
+ * already published is not queued again: the first `contentHash`, or the full
+ * fingerprint when there is no `contentHash`.
  */
+function isPublishedContent(published, { job, hash, contentHash }) {
+  if (!published?.contentHash) return publishedHash(published) === hash;
+  return (
+    published.contentHash === contentHash ||
+    published.contentHash === jobFingerprint(job, FIRST_CONTENT_VOLATILE_FIELDS)
+  );
+}
+
+/** `published` with the current `contentHash`; the published deadline is kept. */
+function withContentHash(published, { job, contentHash }) {
+  return {
+    ...published,
+    contentHash,
+    validThrough: published.contentHash
+      ? published.validThrough
+      : String(job?.validThrough ?? ""),
+  };
+}
+
+/** The queue entry an active offer needs, or null when its published state is current. */
 function queueEntryFor({ record, published, previous, currentPaths, cutoff, now }) {
   const previousHash = publishedHash(published);
   // Keep the latest full-build ownership set pending until its sitemap
@@ -184,11 +213,8 @@ function queueEntryFor({ record, published, previous, currentPaths, cutoff, now 
     currentPaths !== undefined && previous?.ownershipChangePending === true;
   const pathsChanged =
     currentPaths !== undefined && !samePaths(currentPaths, publishedPaths(published));
-  const sameContent = published?.contentHash
-    ? published.contentHash === record.contentHash
-    : previousHash === record.hash;
   const deadlineRefresh =
-    sameContent && !pathsChanged && !ownershipChangePending;
+    !pathsChanged && !ownershipChangePending && isPublishedContent(published, record);
   if (
     deadlineRefresh &&
     (publishedPaths(published).length === 0 ||
@@ -306,13 +332,14 @@ export async function discoverFastPublishJobs(
     const hash = fastPublishJobFingerprint(job);
     const row = {
       id,
+      job,
       hash,
       contentHash: fastPublishContentFingerprint(job),
       validThrough: String(job?.validThrough ?? ""),
       observedAtMs: listingDateMs(job) ?? now,
       crawlAtMs: crawlTimestampMs(job),
     };
-    currentById.set(id, { job, ...row });
+    currentById.set(id, row);
     if (typeof pathsForJob === "function") {
       const paths = pathsForJob(job);
       if (
@@ -389,13 +416,11 @@ export async function discoverFastPublishJobs(
             publishedAtMs: now,
           };
           changed = true;
-        } else if (typeof published[key] === "object" && !published[key].contentHash) {
-          // The full fingerprint matched: the deadline on record is the published one.
-          published[key] = {
-            ...published[key],
-            contentHash: record.contentHash,
-            validThrough: record.validThrough,
-          };
+        } else if (
+          typeof published[key] === "object" &&
+          published[key].contentHash !== record.contentHash
+        ) {
+          published[key] = withContentHash(published[key], record);
           changed = true;
         }
       }
@@ -607,44 +632,53 @@ export async function settleRefreshedDeadlines(
 }
 
 /**
- * One-time migration of entries published before `contentHash` existed, whose
- * offer has changed since. An entry is migrated only when the current offer with
- * one of its older deadlines gives exactly the published fingerprint: that proves
- * the deadline is the only change. Everything else stays queued.
+ * One-time migration of entries written by a previous version, whose offer has
+ * changed since: discovery cannot tell which fields changed from a hash alone.
+ * `versions` are assembled offers of past commits. A version that gives exactly
+ * the stored fingerprint IS the published content, so its current `contentHash`
+ * is recorded; the next discovery then compares contents and takes out of the
+ * queue the offers that differ only in a deadline or in the slug history.
+ * Entries without a matching version stay as they are.
+ *
+ * @param {Iterable<Record<string, any>>} versions
+ * @param {{ write?: boolean, db?: import('firebase-admin/firestore').Firestore }} [options]
  */
-export async function backfillPublishedDeadlines(jobs, deadlinesForId, { write = false, db } = {}) {
-  const jobsById = new Map(jobs.map((job) => [fastPublishJobId(job), job]));
-  jobsById.delete("");
+export async function backfillPublishedContent(versions, { write = false, db } = {}) {
   const firestore = db || (await getFirestoreDb());
-  let legacy = 0;
-  let proven = 0;
-  const ids = Map.groupBy([...jobsById.keys()], bucketIndex);
-  for (const bucketIds of ids.values()) {
-    const proofs = new Map();
-    const snapshot = await bucketDoc(firestore, bucketIndex(bucketIds[0])).get();
-    const published = snapshot.exists ? snapshot.data()?.published || {} : {};
-    for (const id of bucketIds) {
-      const entry = published[stateKey(id)];
-      if (!entry || typeof entry !== "object" || entry.contentHash) continue;
-      const job = jobsById.get(id);
-      if (entry.hash === fastPublishJobFingerprint(job)) continue;
-      legacy += 1;
-      const validThrough = deadlinesForId(id).find(
-        (deadline) => fastPublishJobFingerprint({ ...job, validThrough: deadline }) === entry.hash,
-      );
-      if (validThrough === undefined) continue;
-      proven += 1;
-      proofs.set(id, { hash: entry.hash, contentHash: fastPublishContentFingerprint(job), validThrough });
-    }
-    if (write && proofs.size > 0)
-      await updateBuckets([...proofs.keys()], (current, _pending, key, id) => {
-        const proof = proofs.get(id);
-        if (current[key]?.hash !== proof.hash || current[key].contentHash) return false;
-        current[key] = { ...current[key], ...proof };
-        return true;
-      }, { db: firestore });
+  const state = new Map();
+  for (let index = 0; index < BUCKET_COUNT; index++) {
+    const snapshot = await bucketDoc(firestore, index).get();
+    const { published = {}, pending = {} } = snapshot.exists ? snapshot.data() : {};
+    for (const [key, entry] of Object.entries(published))
+      if (typeof entry === "object") state.set(key, { entry, queued: pending[key] });
   }
-  return { legacy, proven };
+  const proofs = new Map();
+  let leavingQueue = 0;
+  for (const job of versions) {
+    const id = fastPublishJobId(job);
+    const { entry, queued } = state.get(stateKey(id)) || {};
+    if (!entry || proofs.has(id)) continue;
+    const version = {
+      job,
+      hash: fastPublishJobFingerprint(job),
+      contentHash: fastPublishContentFingerprint(job),
+    };
+    if (entry.contentHash === version.contentHash || !isPublishedContent(entry, version)) continue;
+    proofs.set(id, { entry, migrated: withContentHash(entry, version) });
+    // `queued.contentHash` is the current content, as the last discovery saw it.
+    if (queued?.contentHash === version.contentHash && !queued.ownershipChangePending)
+      leavingQueue += 1;
+  }
+  if (write)
+    await updateBuckets([...proofs.keys()], (published, _pending, key, id) => {
+      const { entry, migrated } = proofs.get(id);
+      // Published again in the meantime: the newer entry wins.
+      if (published[key]?.hash !== entry.hash || published[key].contentHash !== entry.contentHash)
+        return false;
+      published[key] = migrated;
+      return true;
+    }, { db: firestore });
+  return { published: state.size, proven: proofs.size, leavingQueue };
 }
 
 const HUB_RETRY_DOC = "pending-hubs";

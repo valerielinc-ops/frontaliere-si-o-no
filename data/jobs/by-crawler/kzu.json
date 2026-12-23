@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kzu",
-  "assembledAt": "2026-12-22T10:58:41.183Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T14:27:31.492Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "kzu-bd9b969abcfa",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-1251.umantis.com/Vacancies/2075/Description/1",
       "source": "KZU Kompetenzzentrum Pflege und Gesundheit Dedicated Parser (Umantis listing tenant 1251)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:58:36.008Z",
+      "crawledAt": "2026-12-23T14:27:26.094Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Embrach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:58:36.008Z",
+      "validThrough": "2027-01-22T14:27:26.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://recruitingapp-1251.umantis.com/Vacancies/2086/Description/1",
       "source": "KZU Kompetenzzentrum Pflege und Gesundheit Dedicated Parser (Umantis listing tenant 1251)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:58:35.536Z",
+      "crawledAt": "2026-12-23T14:27:25.638Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
       },
       "streetAddress": "Embrach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:58:35.536Z",
+      "validThrough": "2027-01-22T14:27:25.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "url": "https://recruitingapp-1251.umantis.com/Vacancies/2029/Description/1",
       "source": "KZU Kompetenzzentrum Pflege und Gesundheit Dedicated Parser (Umantis listing tenant 1251)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:58:35.069Z",
+      "crawledAt": "2026-12-23T14:27:25.164Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -276,11 +276,11 @@
           "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-recruiting-ch",
           "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-embrach"
         ],
-        "de": [
-          "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-kompetenzzentrum-pflege-und-gesundheit-embrach",
+        "en": [
           "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-embrach"
         ],
-        "en": [
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-kompetenzzentrum-pflege-und-gesundheit-embrach",
           "dipl-pflegefachfrau-mann-hf-fh-40-100-kzu-embrach"
         ],
         "fr": [
@@ -303,7 +303,7 @@
       },
       "streetAddress": "Embrach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:58:35.069Z",
+      "validThrough": "2027-01-22T14:27:25.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -337,7 +337,7 @@
       "url": "https://recruitingapp-1251.umantis.com/Vacancies/2011/Description/1",
       "source": "KZU Kompetenzzentrum Pflege und Gesundheit Dedicated Parser (Umantis listing tenant 1251)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:58:34.594Z",
+      "crawledAt": "2026-12-23T14:27:24.699Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -405,7 +405,7 @@
       },
       "streetAddress": "Embrach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:58:34.594Z",
+      "validThrough": "2027-01-22T14:27:24.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "url": "https://recruitingapp-1251.umantis.com/Vacancies/1949/Description/1",
       "source": "KZU Kompetenzzentrum Pflege und Gesundheit Dedicated Parser (Umantis listing tenant 1251)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:58:34.073Z",
+      "crawledAt": "2026-12-23T14:27:24.209Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -531,7 +531,7 @@
       },
       "streetAddress": "Embrach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:58:34.073Z",
+      "validThrough": "2027-01-22T14:27:24.209Z",
       "validThroughSource": "last-observed-window"
     }
   ]
