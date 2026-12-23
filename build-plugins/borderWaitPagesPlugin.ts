@@ -2454,20 +2454,18 @@ function renderLeafPage(inp: LeafInputs): string {
   // sourced from the webcam provider when available. Deferred frames are
   // intentionally omitted: their direct URL is kept in a runtime data
   // attribute for browsers, but must not become a crawler-facing ImageObject
-  // URL that reproduces the provider's egress 403.
-  const imageLd = structuredWebcams.length > 0
+  // URL that reproduces the provider's egress 403. A provider whose terms we do
+  // not know gets none either: the builder would fill in our own licence page.
+  const licensedWebcam = structuredWebcams.find((webcam) => webcam.license);
+  const imageLd = licensedWebcam
     ? inlineScriptJson(imageObjectLdDocument({
-        contentUrl: structuredWebcams[0].imageUrl,
+        contentUrl: licensedWebcam.imageUrl,
         caption: `${copy.webcamLabel} — ${crossingDisplay}`,
-        creditText: structuredWebcams[0].sourceName,
-        license: structuredWebcams[0].license,
-        acquireLicensePage: structuredWebcams[0].license,
-        creator: structuredWebcams[0].sourceName
-          ? { '@type': 'Organization', name: structuredWebcams[0].sourceName }
-          : undefined,
-        copyrightNotice: structuredWebcams[0].sourceName
-          ? `© ${structuredWebcams[0].sourceName}`
-          : undefined,
+        creditText: licensedWebcam.sourceName,
+        license: licensedWebcam.license,
+        acquireLicensePage: licensedWebcam.license,
+        creator: { '@type': 'Organization', name: licensedWebcam.sourceName },
+        copyrightNotice: `© ${licensedWebcam.sourceName}`,
         inLanguage: locale,
       }))
     : '';

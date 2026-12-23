@@ -1923,7 +1923,10 @@ function mirroredEventImageObject(event: SiteEvent): ImageObjectLd | null {
       name: event.imageAuthor.name,
       ...(event.imageAuthor.url ? { url: event.imageAuthor.url } : {}),
     }
-    : undefined;
+    // A picture that came with the event belongs to whoever credits it, not to the site.
+    : !generated && (event.imageCredit || event.sourceName)
+      ? { '@type': 'Organization' as const, name: String(event.imageCredit || event.sourceName) }
+      : undefined;
   return imageObjectLd({
     contentUrl: `${BASE_URL}${raw}`,
     caption: cleanEventText(event.title),
