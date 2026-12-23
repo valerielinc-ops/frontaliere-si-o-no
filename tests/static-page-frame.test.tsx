@@ -399,6 +399,8 @@ describe('static page frame — ownership', () => {
     act(() => mounted!.render(<header>menu</header>));
     expect(h1s()).toEqual(['Scadenze fiscali 2026']);
     expect(main?.matches('main.seo-static-content')).toBe(true);
+    // Laid out as it was served: the grid and padding of that class would move the text (CLS 0.13).
+    expect(main?.style.cssText).toBe('display: block; max-width: none; padding: 0px;');
     expect(rootElement().nextElementSibling).toBe(main);
     expect(main?.nextElementSibling?.id).toBe('footer-root');
     // The box reserved for the tool under the article: no tool comes on an overlay page.

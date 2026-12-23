@@ -307,6 +307,9 @@ export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null
   if (!main || !main.textContent?.trim()) return null;
   main.removeAttribute('id');
   main.classList.add('seo-static-content');
+  // That class is laid out as a grid with its own padding, for pages emitted
+  // next to #root: this copy already has its box inside and must not move.
+  Object.assign(main.style, { display: 'block', maxWidth: 'none', padding: '0' });
   // The space kept for a tool these pages do not have: a blank card 38rem tall.
   for (const box of main.querySelectorAll<HTMLElement>('article + div:empty')) {
     if (box.style.height) box.remove();
