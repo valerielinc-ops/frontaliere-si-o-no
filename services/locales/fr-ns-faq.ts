@@ -61,7 +61,7 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.pension.q3': 'Les cotisations AVS suisses comptent-elles pour la retraite italienne ?',
  'faq.questions.pension.a3': 'Oui, grâce aux accords bilatéraux CH-UE. Les périodes de cotisation suisses s\'ajoutent aux italiennes pour les exigences minimales.',
  'faq.questions.pension.q4': 'Le 3e pilier est-il intéressant pour un frontalier ?',
- 'faq.questions.pension.a4': 'Généralement oui : déduction directe de l\'impôt à la source (économie ~15% × CHF 7 258 ≈ CHF 1 089/an) et capital exonéré à la sortie.',
+ 'faq.questions.pension.a4': 'Cela dépend. Verser dans le pilier 3a (au maximum CHF 7 258 par an avec un deuxième pilier) ne réduit pas à lui seul l\'impôt à la source. Au Tessin, vous pouvez demander en ligne, jusqu\'au 31 mars de l\'année suivante, un nouveau calcul de l\'impôt, si au moins 90 % de vos revenus sont imposables en Suisse. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens.',
  'faq.questions.pension.q5': 'À quel âge puis-je prendre ma retraite ?',
  'faq.questions.pension.a5': 'En Suisse : 65 ans (hommes et femmes dès 2028). En Italie : 67 ans. Retraite anticipée possible avec des exigences de cotisation spécifiques.',
  'faq.questions.pension.q6': 'Comment la rente AVS est-elle calculée pour un frontalier ?',

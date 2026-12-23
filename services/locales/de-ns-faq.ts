@@ -61,7 +61,7 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.pension.q3': 'Zählen Schweizer AHV-Beiträge für die italienische Rente?',
  'faq.questions.pension.a3': 'Ja, dank bilateraler Abkommen CH-EU. Schweizer Beitragszeiten werden zu italienischen addiert für Mindestanforderungen.',
  'faq.questions.pension.q4': 'Lohnt sich die 3. Säule für einen Grenzgänger?',
- 'faq.questions.pension.a4': 'Generell ja: direkter Abzug von der Quellensteuer (Ersparnis ~15% × CHF 7.258 ≈ CHF 1.089/Jahr) und steuerfreies Kapital beim Bezug.',
+ 'faq.questions.pension.a4': 'Das kommt darauf an. Einzahlungen in die Säule 3a (mit zweiter Säule höchstens CHF 7\'258 pro Jahr) senken die Quellensteuer nicht automatisch. Im Tessin kannst du bis zum 31. März des Folgejahres online eine Neuberechnung verlangen, wenn mindestens 90 % deiner Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen.',
  'faq.questions.pension.q5': 'In welchem Alter kann ich in Pension gehen?',
  'faq.questions.pension.a5': 'In der Schweiz: 65 (Männer und Frauen ab 2028). In Italien: 67. Frühpensionierung mit spezifischen Beitragsanforderungen möglich.',
  'faq.questions.pension.q6': 'Wie wird die AHV-Rente für einen Grenzgänger berechnet?',

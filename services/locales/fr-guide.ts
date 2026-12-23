@@ -454,7 +454,7 @@ const frGuide: Record<string, string> = {
  'guide.livingIT.subtitle': 'La vie de frontalier : ce que signifie résider en Italie',
  'guide.livingIT.documentsTitle': 'Documents à soumettre',
  'guide.livingIT.doc1Title': 'Permis G',
- 'guide.livingIT.doc1': 'Délivré par la commune CH dans les 8 jours suivant l\'embauche',
+ 'guide.livingIT.doc1': 'Délivré par le canton ; l\'employeur le demande',
  'guide.livingIT.doc2Title': 'Certificat de résidence',
  'guide.livingIT.doc2': 'Extrait de la commune italienne',
  'guide.livingIT.doc3Title': 'Contrat de travail',

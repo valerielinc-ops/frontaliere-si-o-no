@@ -961,7 +961,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per un nuovo frontaliere l'omessa dichiarazione del reddito CH è evasione fiscale: scambio automatico di informazioni CRS tra CH e IT dal 2018 rende la scoperta quasi certa. Sanzioni: 120–240% dell'IRPEF non versata, più interessi legali (~3% annui), più obbligo di ravvedimento operoso. Per redditi sopra €50.000 scatta anche la denuncia penale (D.lgs 74/2000). Un vecchio frontaliere è esente dall'IRPEF ma deve comunque compilare il quadro RW se detiene conti CH."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  }
  ]
@@ -1583,7 +1583,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La mancata dichiarazione dei redditi esteri comporta sanzioni dal 120% al 240% dell'imposta dovuta, più interessi di mora. Per il quadro RW (monitoraggio conto svizzero) la sanzione va dal 3% al 15% delle somme non dichiarate."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  },
  {
