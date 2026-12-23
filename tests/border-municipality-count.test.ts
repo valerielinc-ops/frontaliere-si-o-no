@@ -15,6 +15,12 @@ import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 const COUNT = String(MUNICIPALITIES.length);
 
 describe('numero dei comuni di frontiera', () => {
+  it('ogni comune dell’elenco è nella fascia entro 20 km', () => {
+    // La lista è l’elenco fiscale dei comuni totalmente o parzialmente entro 20 km:
+    // un «2» (oltre 20 km) farebbe dare a calcolatore e simulatori esiti diversi.
+    expect(MUNICIPALITIES.filter((m) => m.fascia === '2').map((m) => m.name)).toEqual([]);
+  });
+
   it('la costante coincide col dataset e con l’elenco ufficiale in CSV', () => {
     const officialRows = readFileSync(path.resolve(__dirname, '../comuni-frontiera.csv'), 'utf-8').split('\n').filter((line) => /^\d+,/.test(line));
     expect(BORDER_MUNICIPALITY_COUNT).toBe(MUNICIPALITIES.length);
