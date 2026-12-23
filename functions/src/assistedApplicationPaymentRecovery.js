@@ -41,8 +41,11 @@ import {
 export const PAYMENT_RECOVERY_INITIAL_DELAY_MS = 2 * 60 * 60 * 1000;
 export const PAYMENT_RECOVERY_FOLLOWUP_DELAY_MS = 48 * 60 * 60 * 1000;
 export const PAYMENT_RECOVERY_CLAIM_TTL_MS = 10 * 60 * 1000;
-/** Looks at SumUp, per order, for a payment attempt nothing has recorded: at the initial delay, then 24 h later. */
-export const PAYMENT_RECOVERY_ATTEMPT_CHECKS = 2;
+/**
+ * Looks at SumUp, per order, for a payment attempt nothing has recorded: at the initial delay, then once a day for
+ * a week. SumUp calls back only when the checkout changes status, so an attempt left halfway is found only here.
+ */
+export const PAYMENT_RECOVERY_ATTEMPT_CHECKS = 7;
 export const PAYMENT_RECOVERY_ATTEMPT_RECHECK_MS = 24 * 60 * 60 * 1000;
 const PAYMENT_RECOVERY_MAX_CONCURRENCY = 4;
 const CHECKOUT_CREATING_TTL_MS = PAYMENT_RECOVERY_CLAIM_TTL_MS;

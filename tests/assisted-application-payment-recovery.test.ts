@@ -604,18 +604,30 @@ describe('payment reminders only after a payment attempt or an explicit choice',
     expect((await stateFor(db)).data()?.orders.reminded.reminderCount).toBe(1);
   });
 
-  it('asks SumUp about an unproven order twice in its life, not every hour', async () => {
+  it('asks SumUp about an unproven order once a day for a week, not every hour', async () => {
     const db = makeDb({ assisted_applications: { auto: sumUpOrder('auto', { checkoutInitiation: 'auto' }) } });
     const askedAt: number[] = [];
-    for (let hour = 0; hour < 7 * 24; hour += 1) {
+    for (let hour = 0; hour < 14 * 24; hour += 1) {
       mocks.retrieveSumUpCheckout.mockClear();
       await sweep(db, NOW + hour * HOUR);
       if (mocks.retrieveSumUpCheckout.mock.calls.length) askedAt.push(hour);
     }
 
-    expect(askedAt).toEqual([0, 24]);
-    expect(db.store.assisted_applications.auto.paymentAttemptChecks).toBe(2);
+    expect(askedAt).toEqual([0, 24, 48, 72, 96, 120, 144]);
+    expect(db.store.assisted_applications.auto.paymentAttemptChecks).toBe(7);
     expect(mocks.sendPendingPaymentDigest).not.toHaveBeenCalled();
+  });
+
+  it('reminds once about a payment left halfway days after the order was opened', async () => {
+    const db = makeDb({ assisted_applications: { auto: sumUpOrder('auto', { checkoutInitiation: 'auto' }) } });
+    const sentAt: number[] = [];
+    for (let hour = 0; hour < 72; hour += 1) {
+      if (hour === 30) checkouts['sumup-auto'].transactions = [{ status: 'PENDING' }];
+      const summary = await sweep(db, NOW + hour * HOUR);
+      if (summary.sent) sentAt.push(hour);
+    }
+
+    expect(sentAt).toEqual([48]);
   });
 
   it('keeps the proof of an attempt when the expired checkout is renewed', async () => {
