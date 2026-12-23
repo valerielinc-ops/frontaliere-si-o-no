@@ -78,12 +78,12 @@ describe('TRACE value score', () => {
   });
 
   it('serves the longest waiting candidate first and sends an attempted one to the back', () => {
-    const queue = rows(40, 'row', staleSeco);
-    queue.push({ ...staleSeco, key: 'low-and-old', adCount: 1, firstSeenAt: daysAgo(200) });
-    const pick = (pool: Row[]) => prioritizeTraceCandidates(pool, 5, now).map(({ key }) => key);
-    expect(pick(queue)).toContain('low-and-old');
+    const queue = rows(40, 'row', { ...staleSeco, traceLastAttemptAt: daysAgo(30) });
+    queue.push({ ...staleSeco, key: 'low-and-old', adCount: 1, traceLastAttemptAt: daysAgo(200) });
+    const pick = () => prioritizeTraceCandidates([...queue, ...rows(20, 'first', staleSeco)], 25, now).map(({ key }) => key);
+    expect(pick()).toContain('low-and-old');
     queue.at(-1)!.traceLastAttemptAt = daysAgo(1);
-    expect(pick(queue)).not.toContain('low-and-old');
+    expect(pick()).not.toContain('low-and-old');
   });
 
   it('does not let fresh SECO demand take the whole pool', () => {

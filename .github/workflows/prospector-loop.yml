@@ -35,6 +35,9 @@ on:
       trace_limit:
         description: 'Quanti candidati tracciare; 1.000 riduce il backlog lasciando margine al run'
         default: '1000'
+      synthesize_limit:
+        description: 'Quanti candidati sintetizzare. Il job usa già 272-296 dei 330 minuti: per una prova sopra 120 riduci trace_limit'
+        default: '120'
       expand_platforms:
         description: 'Quante piattaforme espandere'
         default: '4'
@@ -68,6 +71,7 @@ env:
   CANTONS: ${{ github.event.inputs.cantons || 'all' }}
   SOURCES: ${{ github.event.inputs.sources || 'own,seco,web,osm,zefix' }}
   TRACE_LIMIT: ${{ github.event.inputs.trace_limit || '1000' }}
+  SYNTHESIZE_LIMIT: ${{ github.event.inputs.synthesize_limit || '120' }}
   EXPAND_PLATFORMS: ${{ github.event.inputs.expand_platforms || '4' }}
   WEB_PAGES: ${{ github.event.inputs.web_pages || '40' }}
   OSM_CANTONS: ${{ github.event.inputs.osm_cantons || '3' }}
@@ -211,7 +215,7 @@ jobs:
         # minutes. A 120-candidate budget broadens synthesis intake; VALIDATE
         # remains capped at 60 per run to bound runtime, with slots reserved
         # for older employers.
-        run: node scripts/prospect-synthesize.mjs --limit=120
+        run: node scripts/prospect-synthesize.mjs --limit="$SYNTHESIZE_LIMIT"
 
       - name: Grade extraction against the live pages
         run: node scripts/prospect-validate.mjs --limit=60 --sample=3

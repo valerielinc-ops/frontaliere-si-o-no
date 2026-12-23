@@ -13,3 +13,11 @@ describe('prospector-loop PROMOTE stability lever', () => {
     expect(WORKFLOW).not.toContain('node scripts/prospect-promote.mjs --max="$PROMOTE_MAX" --min-days="$PROMOTE_MIN_DAYS" --open-pr');
   });
 });
+
+describe('prospector-loop SYNTHESIZE budget', () => {
+  it('is a manual input that leaves the scheduled run at 120', () => {
+    expect(WORKFLOW).toMatch(/synthesize_limit:\n\s+description: .+\n\s+default: '120'/);
+    expect(WORKFLOW).toContain("SYNTHESIZE_LIMIT: ${{ github.event.inputs.synthesize_limit || '120' }}");
+    expect(WORKFLOW).toContain('node scripts/prospect-synthesize.mjs --limit="$SYNTHESIZE_LIMIT"');
+  });
+});

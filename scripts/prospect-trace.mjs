@@ -54,7 +54,13 @@ import {
   PROSPECTOR_GOOGLE_PLACES_LIMIT,
 } from './lib/prospector/config.mjs';
 import { assertKnownFlags } from './lib/prospector/cli-flags.mjs';
-import { parseTraceLimit, prioritizeTraceCandidates, summarizeTraceSelection } from './lib/prospector/trace-priority.mjs';
+import {
+  parseTraceLimit,
+  prioritizeTraceCandidates,
+  summarizeLaneOutcomes,
+  summarizeTraceSelection,
+  traceLane,
+} from './lib/prospector/trace-priority.mjs';
 import { loadSourceYields } from './lib/prospector/source-yield.mjs';
 import { createAttemptObserver, traceAttemptOutcome } from './lib/prospector/attempt-telemetry.mjs';
 import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, planApplicationTenantPrepass, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
@@ -125,16 +131,20 @@ const queue = onlyKey
   // Prefer direct careers URLs, known employer domains and recent SECO
   // observations; reserve a weighted share for weaker fallback candidates.
   : prioritizeTraceCandidates(due, limit, now, sourceYields);
+// Fixed here: the registry prepass and the verdicts change the fields a lane is read from.
+const lanes = queue.map(traceLane);
 
 console.log('═══ Prospector · TRACE ═══');
 if (rechecked.length) console.log(`ricontrollo periodico: ${rechecked.length} siti senza pagina carriere (max ${NO_CAREERS_RECHECK_BATCH} per run)`);
 if (retriedDomains.length) console.log(`nuovo generatore di domini: ${retriedDomains.length} candidati rimessi in coda`);
 console.log(`in coda: ${queue.length} candidati (di ${byStatus(store, 'new').length} nuovi)\n`);
 if (!onlyKey) {
-  const { starved, ...selection } = summarizeTraceSelection(due, queue);
+  const { starved, ...selection } = summarizeTraceSelection(due, queue, limit);
   console.log(`Resa per fonte: ${JSON.stringify(sourceYields)}`);
   console.log(`Selezione TRACE: ${JSON.stringify(selection)}`);
   if (starved.length) console.warn(`::warning::TRACE: nessun posto per ${starved.join(', ')}, che hanno candidati pronti`);
+  if (selection.freeSlots) console.warn(`::warning::TRACE: ${selection.freeSlots} posti liberi, i primi tentativi sono finiti e le riprove sono al tetto`);
+  if (selection.restQuotaDeficit) console.warn(`::warning::TRACE: ${selection.restQuotaDeficit} posti in meno del previsto ai cantoni fuori confine`);
 }
 
 if (!dryRun && !onlyKey && !onlySource) {
@@ -146,6 +156,7 @@ const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
 const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
 const coverage = tenantPrepass.selected.size ? loadCoverage() : null;
 const observeTrace = createAttemptObserver('trace', appendLedger, { dryRun });
+const durations = queue.map(() => 0);
 const { result: results, metrics: overtureMetrics } = await withOvertureObservation(
   process.env.PROSPECTOR_OVERTURE_INDEX_PATH,
   async (observeOverture) => {
@@ -159,7 +170,7 @@ const { result: results, metrics: overtureMetrics } = await withOvertureObservat
         ...event, eventType: exactQuery ? 'employer_query' : 'employer_resolution', at: new Date().toISOString(),
       }),
     });
-    return mapPool(queue, CONCURRENCY, (c) => observeTrace(() => traceWithApplicationTenant(c, {
+    const traceOne = (c, lane) => observeTrace(() => traceWithApplicationTenant(c, {
       resolveDomain: (input, options) => employerResolve(c, observeOverture ? { ...input, country: c.country } : input, options),
       applicationTenant: tenantPrepass.selected.get(c.key)?.tenant,
       inheritedApplicationTenant: tenantPrepass.selected.get(c.key)?.inherited,
@@ -171,7 +182,15 @@ const { result: results, metrics: overtureMetrics } = await withOvertureObservat
       },
       knownDomainOwners,
       applyDomainHints: applicationDomainHints(c, applicationHostOwners, registry),
-    }), traceAttemptOutcome));
+    }), traceAttemptOutcome, { lane });
+    return mapPool(queue, CONCURRENCY, async (c, index) => {
+      const started = performance.now();
+      try {
+        return await traceOne(c, lanes[index]);
+      } finally {
+        durations[index] = performance.now() - started;
+      }
+    });
   },
 );
 if (overtureMetrics) {
@@ -272,6 +291,9 @@ for (const r of results) {
 }
 
 console.log(`\ntracciati: ${traced}   rimandati: ${deferred}   esauriti: ${dead}   sightings piattaforma: ${platformHits}`);
+const laneOutcomes = summarizeLaneOutcomes(lanes, results, durations);
+console.log(`Esito per corsia: ${JSON.stringify(laneOutcomes)}`);
+if (!dryRun) appendLedger({ eventType: 'trace_lanes', at: new Date().toISOString(), lanes: laneOutcomes });
 console.log(`Domini verificati da host SECO: ${applicationDomainsVerified}`);
 console.log(`Tenant verificati da host SECO: ${applicationTenantsVerified}/${tenantPrepass.selected.size - tenantPrepass.inheritedSelected} candidati selezionati`);
 const tenantMetrics = {
