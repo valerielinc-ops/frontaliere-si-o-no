@@ -3267,12 +3267,12 @@
     },
     {
       "id": "emil-frey-1c9d2605b8b9",
-      "slug": "carrosserielackierer-in-emil-frey-safenwil",
+      "slug": "verniciatore-verniciatrice-di-carrozzerie-emil-frey-safenwil",
       "slugByLocale": {
         "de": "carrosserielackierer-in-emil-frey-safenwil",
-        "it": "carrosserielackierer-in-emil-frey-safenwil",
-        "en": "carrosserielackierer-in-emil-frey-safenwil",
-        "fr": "carrosserielackierer-in-emil-frey-safenwil"
+        "it": "verniciatore-verniciatrice-di-carrozzerie-emil-frey-safenwil",
+        "en": "vehicle-bodywork-painter-emil-frey-safenwil",
+        "fr": "carrossier-peintre-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -3325,13 +3325,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "carrozzere-lackiere-emil-frey-safenwil"
+          "carrozzere-lackiere-emil-frey-safenwil",
+          "carrosserielackierer-in-emil-frey-safenwil"
         ],
         "en": [
-          "body-painter-body-painter-emil-frey-safenwil"
+          "body-painter-body-painter-emil-frey-safenwil",
+          "carrosserielackierer-in-emil-frey-safenwil"
         ],
         "fr": [
-          "peintre-en-corps-peintre-en-corps-emil-frey-safenwil"
+          "peintre-en-corps-peintre-en-corps-emil-frey-safenwil",
+          "carrosserielackierer-in-emil-frey-safenwil"
         ]
       },
       "salaryMin": 72500,
@@ -4951,7 +4954,7 @@
     },
     {
       "id": "emil-frey-937902b97066",
-      "slug": "parti-e-accessori-speciali-emil-frey-safenwil-0723cf0768",
+      "slug": "parti-e-accessori-speciali-emil-frey-safenwil",
       "slugByLocale": {
         "it": "parti-e-accessori-speciali-emil-frey-safenwil",
         "en": "specialist-parts-accessories-emil-frey-safenwil",
@@ -5008,7 +5011,7 @@
       "previousSlugsByLocale": {
         "it": [
           "spezialist-teile-zubehor-emil-frey-safenwil",
-          "parti-e-accessori-speciali-emil-frey-safenwil"
+          "parti-e-accessori-speciali-emil-frey-safenwil-0723cf0768"
         ],
         "en": [
           "parti-e-accessori-speciali-emil-frey-safenwil",
@@ -6904,8 +6907,8 @@
       "slugByLocale": {
         "de": "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil",
         "it": "automobilverkaufer-in-per-leapmotor-emil-frey-safenwil",
-        "en": "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil",
-        "fr": "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil"
+        "en": "car-salesperson-for-leapmotor-emil-frey-safenwil",
+        "fr": "vendeur-vendeuse-automobile-pour-leapmotor-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6953,6 +6956,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil"
+        ],
+        "en": [
+          "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil"
+        ],
+        "fr": [
           "automobilverkaufer-in-fur-leapmotor-emil-frey-safenwil"
         ]
       },
@@ -7316,7 +7325,7 @@
       "id": "emil-frey-00822428dbe9",
       "slug": "parti-e-accessori-speciali-emil-frey-safenwil-3a253f8f2e",
       "slugByLocale": {
-        "it": "parti-e-accessori-speciali-emil-frey-safenwil",
+        "it": "parti-e-accessori-speciali-emil-frey-safenwil-3a253f8f2e",
         "en": "specialist-parts-accessories-emil-frey-safenwil",
         "de": "spezialist-teile-zubehor-emil-frey-safenwil",
         "fr": "pieces-et-accessoires-specialises-emil-frey-safenwil"

@@ -60,7 +60,7 @@ describe('tasso CHF/EUR di riferimento', () => {
     for (const rel of [
       'build-plugins/editorialContent.ts',
       'components/fisco/NewFrontierTaxSimHub.tsx',
-      'components/shared/LeadMagnetCTA.tsx',
+      'components/shared/leadMagnetChecklists.ts',
       'services/seo/faq-translations.ts',
       'services/locales/it-comparatori.ts',
       'services/locales/en-comparatori.ts',

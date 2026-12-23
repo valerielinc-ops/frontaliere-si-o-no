@@ -1,7 +1,7 @@
 {
-  "_": "The ONE place for the length of an explainer video. Standard videos can also go out as a story (60 s at most): 135 spoken words cap the standard script for the natural Cedar voice. The rendered story still has to pass the 58 s check. The job video has its own lower cap: its roles, employers and figures are read slower (135 words came out at 59.7 s on 2026-12-23). Scripts, prompt, validator and the post-build duration check all read this file.",
+  "_": "The ONE place for the length of an explainer video. Standard videos can also go out as a story (60 s at most): 135 spoken words cap the standard script for the natural Cedar voice. The rendered story still has to pass the 58 s check. The job video has its own lower cap: its roles, employers and figures are read slower (126 words came out at 60.7 s on 2026-12-23). When it is still too long, the run builds it once more with a cap taken from the measured duration. Scripts, prompt, validator and the post-build duration check all read this file.",
   "spokenWords": { "min": 110, "max": 135 },
-  "jobMaxSpokenWords": 127,
+  "jobMaxSpokenWords": 120,
   "articleMinSpokenWords": 120,
   "storyMaxSeconds": 58,
   "longProfile": {

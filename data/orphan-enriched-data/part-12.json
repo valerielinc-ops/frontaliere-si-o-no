@@ -62356,6 +62356,63 @@
       ]
     },
     {
+      "slug": "music-therapist-60-70-clienia-ag-pfaffikon",
+      "locale": "en",
+      "path": "/en/find-jobs-zurich/music-therapist-60-70-clienia-ag-pfaffikon/",
+      "observedPaths": {
+        "en": "/en/find-jobs-zurich/music-therapist-60-70-clienia-ag-pfaffikon/"
+      },
+      "queries": [
+        {
+          "query": "music therapy jobs",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "music therapy jobs",
+      "title": "Music therapist 70 clienia ag pfaffikon",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "music-therapist-60-70-clienia-ag-pfaffikon",
+        "en": "music-therapist-60-70-clienia-ag-pfaffikon",
+        "de": "music-therapist-60-70-clienia-ag-pfaffikon",
+        "fr": "music-therapist-60-70-clienia-ag-pfaffikon"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/music-therapist-60-70-clienia-ag-pfaffikon",
+        "en": "/en/find-jobs-zurich/music-therapist-60-70-clienia-ag-pfaffikon",
+        "de": "/de/jobs-im-zurich/music-therapist-60-70-clienia-ag-pfaffikon",
+        "fr": "/fr/trouver-emploi-zurich/music-therapist-60-70-clienia-ag-pfaffikon"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "neunkirch",
       "locale": "it",
       "path": "/cerca-lavoro-sciaffusa/neunkirch/",
@@ -66067,9 +66124,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel",
-        "en": "physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel",
-        "de": "physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel",
+        "it": "fisioterapista-60-100-cercasi-per-un-team-simpatico-e-uno-studio-meraviglioso-a-basilea-physio-swiss-basel",
+        "en": "physiotherapist-60-100-wanted-for-a-friendly-team-and-beautiful-practice-in-basel-physio-swiss-basel",
+        "de": "dipl-physiotherapeut-in-50-100-mit-herz-leidenschaft-und-teamgeist-gesucht-4051-basel",
         "fr": "physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel"
       },
       "localePaths": {
@@ -66078,12 +66135,13 @@
         "de": "/de/jobs-im-basel/physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel",
         "fr": "/fr/trouver-emploi-bale/physiotherapeute-a-60-100-recherche-e-pour-une-equipe-sympathique-et-un-magnifique-cabinet-a-bale-physio-swiss-basel"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164655/dipl-physiotherapeutin-50-100-mit-herz-leidenschaft-und-teamgeist-gesucht",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]

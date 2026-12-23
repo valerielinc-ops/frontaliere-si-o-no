@@ -9,6 +9,13 @@ import YAML from 'yaml';
 import { importSpecifiers } from '../scripts/ci/check-dependency-free-import-closure.mjs';
 import { stripSourceComments } from '../scripts/lib/source-comments.mjs';
 import { buildAlertEmail } from '../scripts/send-job-alerts.mjs';
+import { buildDigestItem } from '../scripts/send-saved-jobs-digest.mjs';
+import { buildBlastEmail } from '../services/publisherBlastEmail.mjs';
+import { buildCompanyAlertEmail } from '../services/companyAlertEmail.mjs';
+import { buildDormantWinbackStage1Email } from '../services/dormantWinbackStage1Email.mjs';
+import { buildWinbackEmail } from '../services/winbackEmail.mjs';
+import { buildCandidateAutomationEmail } from '../functions/src/assistedApplicationAutomationEmails.js';
+import { buildAuthenticatedJobUrl, buildCustomerEmail } from '../functions/src/assistedApplicationNotifications.js';
 import { personalizeHtmlWithToken } from '../scripts/send-newsletter.mjs';
 import { buildNewsletter } from '../services/newsletter-template.mjs';
 import { buildConciergeNewJobsEmail } from '../functions/src/applicationConciergeLifecycleEmails.js';
@@ -17,11 +24,10 @@ import { generateAutologinCode, isOwnRewritableHref } from '../functions/src/lib
 
 const ROOT = path.resolve(__dirname, '..');
 const SLOW = 120_000;
-const NEXT = 'da fare: consegna B';
 const excluded = (reason: string) => `esclusa: ${reason}`;
 const PASSES_SENDER_ON = excluded('passa solo il mittente a un modulo registrato qui');
 
-/** `autologin` | `esclusa: <motivo>` | `da fare: consegna B`, one per sending file. */
+/** `autologin` | `esclusa: <motivo>`, one per sending file. */
 const SENDING_FILES: Record<string, string> = {
   'scripts/send-job-alerts.mjs': 'autologin',
   'scripts/send-newsletter.mjs': 'autologin',
@@ -30,22 +36,21 @@ const SENDING_FILES: Record<string, string> = {
   'functions/src/applicationConciergePaymentReminders.js': 'autologin',
   'functions/src/assistedApplicationNotifications.js': 'autologin',
 
-  // Job cards already carry the code; the primary button can still leave the perimeter.
-  'functions/src/newsletterWelcomeEmail.js': NEXT,
-  'scripts/send-company-alerts.mjs': NEXT,
-  'functions/src/assistedApplicationAutomationEffects.js': NEXT,
-  'functions/src/assistedApplicationInterviewPrep.js': NEXT,
-  'functions/src/candidateProposalEmail.js': NEXT,
-  'scripts/blast-publisher-ads.mjs': NEXT,
-  'scripts/newsletter-sunset.mjs': NEXT,
-  'scripts/newsletter-winback-campaign.mjs': NEXT,
-  'scripts/send-application-intent-reminders.mjs': NEXT,
-  'scripts/send-onboarding-drip.mjs': NEXT,
-  'scripts/send-saved-jobs-digest.mjs': NEXT,
+  'functions/src/newsletterWelcomeEmail.js': 'autologin',
+  'scripts/send-company-alerts.mjs': 'autologin',
+  'functions/src/assistedApplicationAutomationEffects.js': 'autologin',
+  'functions/src/assistedApplicationInterviewPrep.js': 'autologin',
+  'functions/src/candidateProposalEmail.js': 'autologin',
+  'scripts/blast-publisher-ads.mjs': 'autologin',
+  'scripts/newsletter-sunset.mjs': 'autologin',
+  'scripts/newsletter-winback-campaign.mjs': 'autologin',
+  'scripts/send-application-intent-reminders.mjs': 'autologin',
+  'scripts/send-onboarding-drip.mjs': 'autologin',
+  'scripts/send-saved-jobs-digest.mjs': 'autologin',
+  'functions/src/assistedApplicationFollowupSweep.js': 'autologin',
 
   'functions/src/newsletterConfirmationEmail.js': excluded('precede il consenso e il link di conferma fa già accesso'),
   'scripts/newsletter-confirmation-followups.mjs': excluded('precede il consenso e il link di conferma fa già accesso'),
-  'functions/src/assistedApplicationFollowupSweep.js': excluded('bozza con token di revisione; il follow-up va al datore'),
   'functions/src/assistedApplicationInbound.js': excluded('risposta del datore inoltrata: il replyTo è il datore'),
   'functions/src/assistedApplicationUnpaidWithdrawal.js': excluded('destinatario datore'),
   'scripts/assisted-application/lib/submit.mjs': excluded('invio della candidatura al datore'),
@@ -97,16 +102,16 @@ describe('email autologin registry', () => {
     expect(found).toEqual(Object.keys(SENDING_FILES).sort());
   }, SLOW);
 
-  it('gives each file one of the three verdicts, with a reason when excluded', () => {
+  it('gives each file one of the two verdicts, with a reason when excluded', () => {
     for (const [file, verdict] of Object.entries(SENDING_FILES)) {
-      expect(verdict, file).toMatch(/^(autologin|da fare: consegna B|esclusa: \S.{8,})$/);
+      expect(verdict, file).toMatch(/^(autologin|esclusa: \S.{8,})$/);
     }
   });
 });
 
 // ── Senders that mint must load the code policy ─────────────────────────────
 
-const MINTERS = 'generateAutologinCode|makeAuthenticatedUrl|makeAuthenticatedActionUrl|wrapAuthenticatedHrefs|mintAutologinCode';
+const MINTERS = 'generateAutologinCode|makeAuthenticatedUrl|makeAuthenticatedActionUrl|wrapAuthenticatedHrefs|signAutologinHrefs|signAutologinTextLinks|mintAutologinCode';
 const IMPORTS_MINTER = new RegExp(`(?:import|const)\\s*\\{[^}]*\\b(?:${MINTERS})\\b[^}]*\\}`);
 const MINTER_DEFINITIONS = new Set([
   'functions/src/lib/autologinCode.js',
@@ -276,5 +281,164 @@ describe('autologin emails, built with fake data', () => {
     ]) {
       expectSignedEmail(built.html, [/^\/automatizza-ricerca-lavoro-svizzera\/$/]);
     }
+  });
+});
+
+// ── The senders signed by delivery S6-B ─────────────────────────────────────
+
+const codeOf = (url: URL) => url.searchParams.get('ac');
+const linksTo = (html: string, pattern: RegExp) => hrefsOf(html)
+  .filter((url) => url.host === 'frontaliereticino.ch' && pattern.test(url.pathname));
+const CONCIERGE = /^\/automatizza-ricerca-lavoro-svizzera\/$/;
+const PREFS = /^\/preferenze-newsletter\/?$/;
+const textLinks = (text: string) => [...text.matchAll(/https:\/\/frontaliereticino\.ch[^\s()<>]*/g)]
+  .map((m) => new URL(m[0]));
+
+function expectNoCodeOnUnsubscribe(html: string) {
+  for (const url of hrefsOf(html)) {
+    const unsubscribes = /disiscri/i.test(url.pathname) || url.searchParams.get('action') === 'unsubscribe';
+    if (unsubscribes) expect(url.searchParams.has('ac'), url.pathname).toBe(false);
+  }
+}
+
+describe('autologin emails of the remaining senders, built with fake data', () => {
+  beforeEach(() => {
+    vi.stubEnv('NEWSLETTER_SECRET', 'registry-test-secret');
+    vi.stubEnv('NEWSLETTER_AC_SCHEME', 'v1');
+  });
+  afterEach(() => { vi.unstubAllEnvs(); });
+
+  it.each(['it', 'en', 'de', 'fr'])('job alert (%s): the concierge block opens signed in', (locale) => {
+    const { html } = buildAlertEmail({ id: 'alert-1', email: EMAIL, locale, keywords: ['infermiere'], locations: ['Lugano'], sectors: [] }, [job], true);
+    const links = linksTo(html, /(automatizza-ricerca|automate-job-search|arbeitssuche-schweiz|automatiser-recherche)/);
+    expect(links.length).toBeGreaterThan(0);
+    for (const url of links) expect(codeOf(url)).toMatch(/^a1\./);
+    expectNoCodeOnUnsubscribe(html);
+  });
+
+  it('win-back, both stages: preferences and concierge are signed; articles and unsubscribe are not', () => {
+    const stage1 = buildDormantWinbackStage1Email({ email: EMAIL, locale: 'it', articles: [{ title: 'Articolo', url: '/articoli-frontaliere/uno/' }] });
+    const stage2 = buildWinbackEmail({ email: EMAIL, locale: 'it' });
+    for (const built of [stage1, stage2]) {
+      expectSignedEmail(built.html, [PREFS, CONCIERGE]);
+      expectNoCodeOnUnsubscribe(built.html);
+      expect(textLinks(built.text).filter((url) => PREFS.test(url.pathname)).map(codeOf)).toEqual([expect.stringMatching(/^a1\./)]);
+    }
+    expect(linksTo(stage1.html, /^\/articoli-frontaliere\//).map(codeOf)).toEqual([null]);
+  });
+
+  it('win-back with autologin off keeps only the code the resubscribe button needs', () => {
+    const built = buildWinbackEmail({ email: EMAIL, locale: 'it', autologin: false });
+    const signed = hrefsOf(built.html).filter((url) => codeOf(url));
+    expect(signed.map((url) => url.searchParams.get('action'))).toEqual(['resubscribe']);
+    const stage1 = buildDormantWinbackStage1Email({ email: EMAIL, locale: 'it', articles: [], autologin: false });
+    expect(hrefsOf(stage1.html).filter((url) => codeOf(url))).toEqual([]);
+  });
+
+  const blast = (autologin?: boolean) => buildBlastEmail({
+    ad: { title: 'Cuoco', company: { name: 'Ristorante Prova' } },
+    recipientEmail: EMAIL,
+    locale: 'it',
+    adUrl: `${SITE}/lavoro/cuoco-lugano-ristorante-prova/?utm_source=newsletter`,
+    unsubscribeUrl: `${SITE}/?action=unsubscribe&email=reader%40example.com`,
+    preferencesUrl: `${SITE}/preferenze-newsletter/?email=reader%40example.com`,
+    locationLabel: 'Lugano',
+    ...(autologin === undefined ? {} : { autologin }),
+  }).html;
+
+  it('sponsored blast: the ad button, preferences and concierge are signed', () => {
+    const html = blast();
+    expectSignedEmail(html, [/^\/lavoro\/cuoco/, PREFS, CONCIERGE]);
+    expectNoCodeOnUnsubscribe(html);
+  });
+
+  it('sponsored blast to the owner or to a reader with autologin off carries no code', () => {
+    expect(hrefsOf(blast(false)).filter((url) => codeOf(url) || url.searchParams.has('ne'))).toEqual([]);
+  });
+
+  const digest = (autologin?: boolean) => buildDigestItem({
+    uid: 'uid-test',
+    email: EMAIL,
+    locale: 'it',
+    savedEntries: [{ id: 'job-1', title: job.title, company: job.company, location: job.location, url: job.url }],
+    applicationIntentEntries: [],
+    recommendations: [],
+    campaignId: 'saved-jobs-digest-2026-12-23',
+    ...(autologin === undefined ? {} : { autologin }),
+  }).item.payload;
+
+  it('saved-jobs digest: cards, «manage» and concierge are signed and attributed', () => {
+    const { html, text } = digest();
+    expectSignedEmail(html, [/infermiere-di-reparto/, /^\/profilo\/$/, CONCIERGE]);
+    expectNoCodeOnUnsubscribe(html);
+    for (const url of linksTo(html, /infermiere-di-reparto|^\/profilo\/$/)) {
+      expect(url.searchParams.get('utm_source')).toBe('saved_jobs_digest');
+    }
+    expect(textLinks(text).filter((url) => url.pathname === '/profilo/').every((url) => codeOf(url))).toBe(true);
+  });
+
+  it('saved-jobs digest with autologin off keeps the attribution and mints nothing', () => {
+    const { html } = digest(false);
+    expect(hrefsOf(html).filter((url) => codeOf(url))).toEqual([]);
+    expect(linksTo(html, /^\/profilo\/$/)[0].searchParams.get('utm_source')).toBe('saved_jobs_digest');
+  });
+
+  it('company alert: only the big button of the single-employer form uses the declared wrapper', () => {
+    const wrapPrimaryUrl = (url: string) => `${url}${url.includes('?') ? '&' : '?'}ac=primary`;
+    const section = (n: number) => ({ alertId: `a${n}`, companyName: `Azienda ${n}`, companySlug: `azienda-${n}`, jobs: [job], unsubscribeUrl: `${SITE}/disiscrivi-alert/?n=${n}` });
+    const build = (count: number) => buildCompanyAlertEmail({
+      sections: [section(1), section(2)].slice(0, count),
+      email: EMAIL, locale: 'it', manageUrl: `${SITE}/aziende-seguite/`, unsubscribeAllUrl: `${SITE}/disiscrivi-alert/?all=1`,
+      wrapPrimaryUrl,
+    });
+    const mono = build(1);
+    expect(hrefsOf(mono.html).filter((url) => codeOf(url) === 'primary')).toHaveLength(1);
+    expect(mono.text).toContain('ac=primary');
+    expect(build(2).html).not.toContain('ac=primary');
+    const sender = read('scripts/send-company-alerts.mjs');
+    expect(sender).toMatch(/const wrapPrimaryUrl = [\s\S]{0,300}sessionGated:/);
+    expect(sender).toMatch(/signAutologinHrefs\(built\.html, recipient, signing\)/);
+  });
+
+  const autologin = () => ({ email: EMAIL, autologinCode: generateAutologinCode(EMAIL) as string });
+  const order = (jobUrl: string, extra: Record<string, unknown> = {}) => ({
+    orderId: 'order-1', jobTitle: job.title, companyName: job.company, jobUrl, locale: 'it',
+    paymentStatus: 'paid', submissionStatus: 'awaiting_upload', amountTotal: 399, currency: 'eur',
+    customerEmail: EMAIL, ...extra,
+  });
+
+  it.each([
+    ['our job page', `${SITE}${JOB_PATH}`, true],
+    ['a publisher ad', `${SITE}/lavoro/cuoco-lugano/`, true],
+    ['an external ad', 'https://jobs.example.ch/infermiere', false],
+    ['a redirect of ours', `${SITE}/go/partner`, false],
+    ['a look-alike host', `https://frontaliereticino.ch.example.com${JOB_PATH}`, false],
+    ['plain http', `http://frontaliereticino.ch${JOB_PATH}`, false],
+  ])('assisted application: the job link of %s', (_name, jobUrl, signed) => {
+    expect(new URL(buildAuthenticatedJobUrl(jobUrl, autologin())).searchParams.has('ac')).toBe(signed);
+    expect(buildAuthenticatedJobUrl(jobUrl, null)).toBe(jobUrl);
+  });
+
+  it('assisted application order and review emails sign the ad card, not the token review link', () => {
+    const customer = buildCustomerEmail('intro', order(`${SITE}${JOB_PATH}`), 'order-1', { autologin: autologin() });
+    expectSignedEmail(customer.html, [/infermiere-di-reparto/]);
+    expect(textLinks(customer.text).filter((url) => url.pathname === JOB_PATH).map(codeOf)).toEqual([expect.stringMatching(/^a1\./)]);
+
+    const reviewUrl = `${SITE}/cerca-lavoro-ticino/?assisted_application_review=token`;
+    const review = buildCandidateAutomationEmail('candidate_review', {
+      locale: 'it', name: 'Maria', job: job.title, company: job.company, orderId: 'order-1',
+      jobUrl: `${SITE}${JOB_PATH}`, reviewUrl, deadlineAt: Date.now() + 3_600_000, autologin: autologin(),
+    });
+    expect(linksTo(review.html, /infermiere-di-reparto/).every((url) => codeOf(url))).toBe(true);
+    expect(review.html).toContain(`href="${reviewUrl}"`);
+  });
+
+  it('«paga dopo» on a closed ad: the order button signs in', () => {
+    const closed = (auto: ReturnType<typeof autologin> | null) => buildCandidateAutomationEmail('candidate_posting_closed', {
+      locale: 'it', job: job.title, company: job.company, orderId: 'order-1', payLater: true, price: '3,99 €', autologin: auto,
+    });
+    const button = (html: string) => hrefsOf(html).find((url) => url.searchParams.has('assisted_application_order_id'))!;
+    expect(codeOf(button(closed(autologin()).html))).toMatch(/^a1\./);
+    expect(codeOf(button(closed(null).html))).toBeNull();
   });
 });

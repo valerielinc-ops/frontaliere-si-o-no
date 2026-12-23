@@ -502,15 +502,12 @@ describe('buildCityHubTitle — non-TI cantonDisplay (no Ticino/Tessin leak)', (
     }
   });
 
-  it('TI callers (cantonDisplay undefined) keep legacy Ticino/Tessin copy', () => {
-    // Backward-compat: existing TI city hubs must be byte-identical pre/post-fix.
+  it('TI callers (cantonDisplay undefined) say Ticino/Tessin', () => {
     const it = buildCityHubTitle({ locale: 'it', cityDisplay: 'Lugano', count: 123, year: YEAR });
     const en = buildCityHubTitle({ locale: 'en', cityDisplay: 'Lugano', count: 123, year: YEAR });
     const de = buildCityHubTitle({ locale: 'de', cityDisplay: 'Bellinzona', count: 123, year: YEAR });
     const fr = buildCityHubTitle({ locale: 'fr', cityDisplay: 'Mendrisio', count: 123, year: YEAR });
-    // Italian title doesn't contain "Ticino" in its base form, so just verify the
-    // shape stays the same (no canton word injected).
-    expect(it).toContain('Lugano');
+    expect(it).toContain('Offerte di lavoro a Lugano (Ticino)');
     expect(en).toContain('Ticino');
     expect(de).toContain('Tessin');
     expect(fr).toContain('Tessin');

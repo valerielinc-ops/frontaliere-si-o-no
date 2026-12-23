@@ -49,22 +49,22 @@ interface EmployerCtaCopy {
 export const EMPLOYER_CTA_COPY: Record<EmployerCtaLocale, EmployerCtaCopy> = {
   it: {
     title: 'Assumete? Pubblicate il vostro annuncio',
-    body: 'Raggiungete ogni settimana migliaia di frontalieri e candidati locali: annuncio in evidenza, pagina SEO dedicata e segnalazione alla newsletter incluse.',
+    body: 'Raggiungete migliaia di persone tra Svizzera e Italia ogni settimana: annuncio in evidenza, pagina SEO dedicata e segnalazione alla newsletter incluse.',
     cta: 'Pubblica il tuo annuncio',
   },
   en: {
     title: 'Hiring? Publish your job ad',
-    body: 'Reach thousands of cross-border and local candidates every week: featured listing, dedicated SEO page and newsletter blast included.',
+    body: 'Reach thousands of people in Switzerland and Italy every week: featured listing, dedicated SEO page and newsletter blast included.',
     cta: 'Publish your ad',
   },
   de: {
     title: 'Sie stellen ein? Veröffentlichen Sie Ihre Stellenanzeige',
-    body: 'Erreichen Sie jede Woche Tausende Grenzgänger und lokale Kandidaten: hervorgehobene Anzeige, eigene SEO-Seite und Newsletter-Versand inklusive.',
+    body: 'Erreichen Sie jede Woche Tausende Menschen in der Schweiz und in Italien: hervorgehobene Anzeige, eigene SEO-Seite und Newsletter-Versand inklusive.',
     cta: 'Anzeige veröffentlichen',
   },
   fr: {
     title: 'Vous recrutez ? Publiez votre annonce',
-    body: 'Touchez chaque semaine des milliers de frontaliers et de candidats locaux : annonce mise en avant, page SEO dédiée et envoi newsletter inclus.',
+    body: 'Touchez chaque semaine des milliers de personnes en Suisse et en Italie : annonce mise en avant, page SEO dédiée et envoi newsletter inclus.',
     cta: 'Publier votre annonce',
   },
 };

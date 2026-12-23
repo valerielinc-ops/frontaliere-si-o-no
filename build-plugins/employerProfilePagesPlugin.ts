@@ -40,6 +40,7 @@
  * Namespace: distinct from publisherAdPagesPlugin (`/lavoro/<slug>/`) — no
  * collision. Gate: SKIP_EMPLOYER_PROFILE_PAGES=1 fast-exits local builds.
  */
+import { cantonPlacePhrase, capitalizeFirst, frenchTheCanton } from '../services/cantonList';
 import { reportedSalarySummary, isReportedAnnualChfSalary } from './shared/realSalaryMedian';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
 import fs from 'node:fs';
@@ -599,15 +600,15 @@ const PROSE_TEMPLATES: Record<Locale, ProseTemplate> = {
   },
   fr: {
     intro: (name, n, cantonCount) => `${name} compte actuellement ${n} postes ouverts publiés sur Frontaliere Ticino, répartis dans ${cantonCount} canton${cantonCount === 1 ? '' : 's'} suisse${cantonCount === 1 ? '' : 's'}.`,
-    cantonsSingle: (canton, count) => `Tous les postes sont concentrés dans le canton de ${canton} (${count} offres).`,
-    cantonsMulti: (first, firstCount, rest) => `Le canton de ${first} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
+    cantonsSingle: (canton, count) => `Tous les postes sont concentrés ${cantonPlacePhrase(canton, 'fr')} (${count} offres).`,
+    cantonsMulti: (first, firstCount, rest) => `${capitalizeFirst(frenchTheCanton(first))} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
     citiesSingle: (city) => `Le site principal avec des postes ouverts est ${city}.`,
     citiesMulti: (first, firstCount, rest) => `Par ville, les sites avec le plus de postes ouverts sont ${first} (${firstCount} offres), suivi de ${rest}.`,
     salary: (sal) => `La médiane des fourchettes déclarées de l’échantillon est de ${sal} brut par an.`,
     trend: (added, win) => `Au cours des ${win} derniers jours, ${added} nouvelles annonces ont été publiées.`,
     contractMix: (label, count, total) => count === total
-      ? `Tous les postes actifs sont en ${label}.`
-      : `${count} des ${total} postes actifs publiés sont en ${label}.`,
+      ? `Tous les postes actifs sont ${label.startsWith('durée') ? 'à' : 'en'} ${label}.`
+      : `${count} des ${total} postes actifs publiés sont ${label.startsWith('durée') ? 'à' : 'en'} ${label}.`,
     salaryRange: (min, max) => `Les salaires publiés pour ces postes vont de ${min} à ${max} brut par an.`,
     outro: 'Les postes actifs sont réunis sur cette page ; pour postuler, ouvrez la source originale.',
   },
@@ -650,7 +651,8 @@ function contractMixProse(jobs: CorpusJob[], locale: Locale): string {
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   if (total === 0) return '';
   const [topLabel, topCount] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
-  if (topCount / total < 0.5) return '';
+  // «Other» is no contract type to state in a sentence.
+  if (topCount / total < 0.5 || topLabel === localizedContract('other', locale)) return '';
   return PROSE_TEMPLATES[locale].contractMix(topLabel.toLowerCase(), topCount, total);
 }
 
@@ -1350,7 +1352,10 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             ...(eocIdentity ? { attestedEocIdentity: true } : {}),
           });
 
-          if (locale === 'it' && indexable) {
+          // Every indexable locale is its own <url>: an alternate that is never
+          // listed as a <loc> is not discovered from the sitemap, and
+          // sitemapAliasPlugin strips the whole group as non-reciprocal.
+          if (indexable) {
             sitemapEntries.push({ canonical: urlPath, alternates });
           }
           if (locale === 'it') employerJobCounts.set(slug, liveActive);

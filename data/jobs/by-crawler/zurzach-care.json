@@ -90,12 +90,12 @@
     },
     {
       "id": "zurzach-care-0b1f0eabaf43",
-      "slug": "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden",
+      "slug": "professionista-medico-infermiere-diplomatica-fage-mpa-60-100-zurzach-care-baden-dattwil",
       "slugByLocale": {
         "de": "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden",
-        "it": "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden",
-        "en": "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden",
-        "fr": "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden"
+        "it": "professionista-medico-infermiere-diplomatica-fage-mpa-60-100-zurzach-care-baden-dattwil",
+        "en": "medical-professional-diplomatic-nurse-fage-mpa-60-100-zurzach-care-baden-dattwil",
+        "fr": "professionnel-medical-infirmiere-diplomatique-fage-mpa-60-100-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -157,7 +157,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T23:04:57.790Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:04:57.790Z"
+      "firstSeenAt": "2026-12-22T23:04:57.790Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden"
+        ],
+        "en": [
+          "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden"
+        ],
+        "fr": [
+          "medizinische-fachperson-diplomierte-pflegefachperson-fage-mpa-60-100-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-70fdfbdcd815",
@@ -6448,12 +6459,12 @@
     },
     {
       "id": "zurzach-care-ff1ec03436ab",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil",
+      "slug": "dipl-infermieristica-professionale-dipl-professionista-imc-70-100-zurzach-care-baden-dattwil-579a56",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil",
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil",
-        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil",
-        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil"
+        "it": "dipl-infermieristica-professionale-dipl-professionista-imc-70-100-zurzach-care-baden-dattwil-579a56",
+        "en": "dipl-nursing-professional-dipl-care-professional-imc-70-100-zurzach-care-baden-dattwil",
+        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-professionnel-de-soins-imc-70-100-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6515,16 +6526,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:04:30.432Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T11:38:22.917Z"
+      "firstSeenAt": "2026-05-19T11:38:22.917Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-imc-70-100-zurzach-care-baden-dattwil"
+        ]
+      }
     },
     {
       "id": "zurzach-care-2d7419dd885e",
-      "slug": "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil",
+      "slug": "salute-professionale-60-100-zurzach-care-baden-dattwil",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil",
-        "it": "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil",
-        "en": "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil",
-        "fr": "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil"
+        "it": "salute-professionale-60-100-zurzach-care-baden-dattwil",
+        "en": "professional-health-60-100-zurzach-care-baden-dattwil",
+        "fr": "sante-professionnelle-60-100-zurzach-care-baden-dattwil"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6586,7 +6608,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:04:30.083Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-19T11:37:54.645Z"
+      "firstSeenAt": "2026-05-19T11:37:54.645Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-60-100-zurzach-care-baden-dattwil"
+        ]
+      }
     },
     {
       "id": "zurzach-care-1028e3a3fae4",
@@ -7208,9 +7241,9 @@
     },
     {
       "id": "zurzach-care-33e06bf30da7",
-      "slug": "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
+      "slug": "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil",
       "slugByLocale": {
-        "it": "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
+        "it": "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil",
         "en": "diploma-in-nursing-60-100-zurzach-care-baden-dattwil",
         "de": "diplomierte-r-pflegefachfrau-pflegefachmann-60-100-zurzach-care-baden-dattwil",
         "fr": "diplome-e-en-soins-infirmiers-60-100-zurzach-care-baden-dattwil"
@@ -7273,23 +7306,27 @@
         ]
       },
       "previousSlugs": [
+        "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
         "diplomierte-r-pflegefachfrau-pflegefachmann-60-100-zurzach-care-baden-dattwil",
         "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "diplomierte-r-pflegefachfrau-pflegefachmann-60-100-zurzach-care-baden-dattwil",
-          "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil"
+          "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254"
         ],
         "en": [
+          "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
           "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil",
           "diplomierte-r-pflegefachfrau-pflegefachmann-60-100-zurzach-care-baden-dattwil"
         ],
         "fr": [
+          "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
           "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil",
           "diplomierte-r-pflegefachfrau-pflegefachmann-60-100-zurzach-care-baden-dattwil"
         ],
         "de": [
+          "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil-6ea5768254",
           "infermiere-a-diplomato-a-60-100-zurzach-care-baden-dattwil"
         ]
       },

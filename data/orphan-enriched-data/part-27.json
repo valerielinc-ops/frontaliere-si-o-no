@@ -1053,10 +1053,10 @@
         "fr": "verkaufer-in-denner-langenthal"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/addetto-a-alle-vendite-denner-langenthal",
-        "en": "/en/find-jobs-ticino/addetto-a-alle-vendite-denner-langenthal",
-        "de": "/de/jobs-im-tessin/addetto-a-alle-vendite-denner-langenthal",
-        "fr": "/fr/trouver-emploi-tessin/addetto-a-alle-vendite-denner-langenthal"
+        "it": "/cerca-lavoro-berna/addetto-a-alle-vendite-denner-langenthal",
+        "en": "/en/find-jobs-bern/addetto-a-alle-vendite-denner-langenthal",
+        "de": "/de/jobs-in-bern/addetto-a-alle-vendite-denner-langenthal",
+        "fr": "/fr/trouver-emploi-berne/addetto-a-alle-vendite-denner-langenthal"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -11612,10 +11612,10 @@
         "fr": "boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
-        "en": "/en/find-jobs-lucerne/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
-        "de": "/de/jobs-in-luzern/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
-        "fr": "/fr/trouver-emploi-lucerne/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen"
+        "it": "/cerca-lavoro-turgovia/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
+        "en": "/en/find-jobs-thurgau/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
+        "de": "/de/jobs-im-thurgau/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen",
+        "fr": "/fr/trouver-emploi-thurgovie/boucher-specialiste-de-la-viande-coop-genossenschaft-kreuzlingen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -34220,7 +34220,7 @@
         {
           "query": "ich suche jobs in der italienischen schweiz im service oder an der bar",
           "clicks": 0,
-          "impressions": 19
+          "impressions": 20
         },
         {
           "query": "kellner jobs lugano",
@@ -34244,6 +34244,11 @@
         },
         {
           "query": "gastronom jobs lugano",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "gastronomie jobs bern",
           "clicks": 0,
           "impressions": 2
         },
@@ -34293,7 +34298,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 81,
+      "totalImpressions": 84,
       "totalClicks": 0,
       "topQuery": "gastronom jobs lugano",
       "title": "Gastronomie",
@@ -57582,7 +57587,7 @@
         {
           "query": "nursing jobs",
           "clicks": 0,
-          "impressions": 1072
+          "impressions": 1074
         },
         {
           "query": "kantonsspital aarau ksa",
@@ -57617,7 +57622,7 @@
         {
           "query": "nurse jobs",
           "clicks": 0,
-          "impressions": 19
+          "impressions": 20
         },
         {
           "query": "nursing jobs in switzerland",
@@ -57635,14 +57640,19 @@
           "impressions": 12
         },
         {
-          "query": "i am looking for senior level nurse positions in zurich hospitals with full time employment.",
+          "query": "switzerland nurses vacancy",
           "clicks": 0,
-          "impressions": 10
+          "impressions": 11
         },
         {
           "query": "switzerland nursing jobs",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 10
+        },
+        {
+          "query": "i am looking for senior level nurse positions in zurich hospitals with full time employment.",
+          "clicks": 0,
+          "impressions": 10
         },
         {
           "query": "i am searching for nurse jobs in switzerland.",
@@ -57673,14 +57683,9 @@
           "query": "i am a qualified nurse from abroad and i need nurse jobs in switzerland with recognition guidance and german language support and hospitals hiring for 80 to 100 percent.",
           "clicks": 0,
           "impressions": 6
-        },
-        {
-          "query": "what nursing jobs are open in the zurich region?",
-          "clicks": 0,
-          "impressions": 6
         }
       ],
-      "totalImpressions": 1677,
+      "totalImpressions": 1687,
       "totalClicks": 4,
       "topQuery": "nursing jobs",
       "title": "Nurses",
@@ -97876,6 +97881,64 @@
         "en": "/en/find-jobs-st-gallen/verkaufer-in-im-stundenlohn-denner-emmenbrucke-460f08db",
         "de": "/de/jobs-im-st-gallen/verkaufer-in-im-stundenlohn-denner-emmenbrucke-460f08db",
         "fr": "/fr/trouver-emploi-saint-gall/verkaufer-in-im-stundenlohn-denner-emmenbrucke-460f08db"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "verkaufer-in-im-stundenlohn-denner-rd3vdp",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/verkaufer-in-im-stundenlohn-denner-rd3vdp/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/verkaufer-in-im-stundenlohn-denner-rd3vdp/"
+      },
+      "queries": [
+        {
+          "query": "offene stellen affoltern am albis",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offene stellen affoltern am albis",
+      "title": "Verkaufer in im stundenlohn rd3vdp",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Denner",
+      "companyKey": "denner",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "en": "verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "de": "verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "fr": "verkaufer-in-im-stundenlohn-denner-rd3vdp"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "en": "/en/find-jobs-zurich/verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "de": "/de/jobs-im-zurich/verkaufer-in-im-stundenlohn-denner-rd3vdp",
+        "fr": "/fr/trouver-emploi-zurich/verkaufer-in-im-stundenlohn-denner-rd3vdp"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

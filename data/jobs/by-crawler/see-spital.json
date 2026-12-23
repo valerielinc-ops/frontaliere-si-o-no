@@ -4851,9 +4851,9 @@
     },
     {
       "id": "see-spital-7149e90aa275",
-      "slug": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+      "slug": "dipendente-dell-amministrazione-di-progetto-see-spital-horgen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+        "it": "dipendente-dell-amministrazione-di-progetto-see-spital-horgen",
         "en": "project-administration-employee-see-spital-horgen",
         "de": "mitarbeiter-in-projektadministration-see-spital-ch",
         "fr": "employe-de-l-administration-de-projet-see-spital-horgen"
@@ -4902,17 +4902,24 @@
       "department": "See-Spital",
       "contractDuration": "permanent",
       "previousSlugs": [
+        "collaboratore-trice-in-projektadministration-see-spital-horgen",
         "mitarbeiter-in-projektadministration-see-spital-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-projektadministration-see-spital-ch"
+          "mitarbeiter-in-projektadministration-see-spital-ch",
+          "collaboratore-trice-in-projektadministration-see-spital-horgen"
         ],
         "en": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen",
           "mitarbeiter-in-projektadministration-see-spital-ch"
         ],
         "fr": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen",
           "mitarbeiter-in-projektadministration-see-spital-ch"
+        ],
+        "de": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.990Z",
@@ -4951,9 +4958,9 @@
     },
     {
       "id": "see-spital-83bb1e71d022",
-      "slug": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+      "slug": "dipl-specialista-in-infermieristica-in-hf-o-endoscopia-per-assistente-medico-see-spital-horgen",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+        "it": "dipl-specialista-in-infermieristica-in-hf-o-endoscopia-per-assistente-medico-see-spital-horgen",
         "en": "dipl-nursing-specialist-hf-or-medical-practice-assistant-endoscopy-see-spital-horgen",
         "de": "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
         "fr": "dipl-specialiste-en-soins-infirmiers-en-endoscopie-hf-ou-assistant-medical-see-spital-horgen"
@@ -5002,17 +5009,24 @@
       "department": "See-Spital",
       "contractDuration": "temporary",
       "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
         "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+          "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen"
         ],
         "en": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
           "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
         ],
         "fr": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
           "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.135Z",
@@ -5053,9 +5067,9 @@
       "id": "see-spital-249dab48f18e",
       "slug": "vice-capo-del-dipartimento-eccellenza-see-spital-horgen",
       "slugByLocale": {
+        "de": "stv-abteilungsleiter-in-excellence-see-spital-ch",
         "it": "vice-capo-del-dipartimento-eccellenza-see-spital-horgen",
         "en": "deputy-head-of-department-excellence-see-spital-horgen",
-        "de": "stv-abteilungsleiter-in-excellence-see-spital-ch",
         "fr": "chef-adjoint-du-departement-excellence-see-spital-horgen"
       },
       "company": "See-Spital",
@@ -5080,7 +5094,6 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1339/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "needsRetranslation": false,
       "crawledAt": "2026-12-23T14:09:56.695Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
@@ -5134,6 +5147,7 @@
       "validThrough": "2027-03-23T14:09:56.695Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T23:40:57.609Z",
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "stv-abteilungsleiter-in-excellence-see-spital-ch"

@@ -68,6 +68,7 @@ jobs:
           npx playwright test \
             --config=playwright.live.config.ts \
             tests/e2e/article-hydration-gap-live.spec.ts \
+            tests/e2e/static-content-persistence-live.spec.ts \
             2>&1 | tee -a "$RUNNER_TEMP/live-hydration-audit.log"
 
       - name: Upload live hydration evidence

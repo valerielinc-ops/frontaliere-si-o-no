@@ -2,7 +2,11 @@
   "version": 1,
   "policy": {
     "sla_hours": 48,
-    "types": ["factual", "typo", "clarification"],
+    "types": [
+      "factual",
+      "typo",
+      "clarification"
+    ],
     "contactEmail": "redazione@frontaliereticino.ch"
   },
   "entries": [
@@ -47,6 +51,2027 @@
       "articleId": "https://frontaliereticino.ch/fr/calcola-stipendio/",
       "type": "factual",
       "description": "Prima: la FAQ dell'alias del calcolatore descriveva una ripartizione 80/20 e attribuiva il 20% al Comune italiano. Corretto: il prelievo svizzero è limitato all'80% dell'imposta ordinaria e il restante 20% non viene prelevato né trasferito. Riferimento: Accordo CH-IT art. 3 par. 1 (PR #16187)."
+    },
+    {
+      "date": "2026-12-23T18:54:27.020Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/migros-kassiererin-tessin/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:27.209Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/steuererklarung-anleitung-schweiz-2026-kanton-luzern/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:27.376Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/naspi-fuer-frontalier/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:27.517Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/frontaliere-credito-imposta-2026-famiglia-con-figli/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:27.648Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/frontalier-patisserie-chef-tessin-salary-anforderungen/",
+      "type": "factual",
+      "description": "Prima: enti, scadenze e requisiti inventati o riferiti a un altro Cantone. Corretto: passaggi riscritti sui requisiti verificabili in Ticino. Riferimento: fonti cantonali del Ticino citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:27.839Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/grenzgaenger-fruehzeitige-rentenplanung-2026-ueber-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:27.988Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/grenzgaenger-rente-avs-inps-2026-innerhalb-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:28.140Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/vorzeitige-rente-grenzganger-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:28.299Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/permesso-g-vs-b-2026-ueber-20-km/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:28.458Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/zweites-pillar-lpp-frontalier-abhebung/",
+      "type": "factual",
+      "description": "Prima: un regime transitorio del secondo pilastro fino al 2033, che non esiste. Corretto: il regime dei vecchi frontalieri riguarda solo lo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:28.608Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/schweizer-gesundheitsversicherung-fuhrer-lamal-kanton-st-gallen/",
+      "type": "factual",
+      "description": "Prima: affiliazione gratuita alla cassa malati sotto una soglia di reddito. Corretto: l'assicurazione ha un premio; regole per chi abita in Italia. Riferimento: LAMal; OAMal."
+    },
+    {
+      "date": "2026-12-23T18:54:28.745Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/terzo-pilastro-3a-vantaggi-2026-basel/",
+      "type": "factual",
+      "description": "Prima: risparmi d'imposta garantiti con il pilastro 3a per i frontalieri. Corretto: il versamento non riduce da solo l'imposta alla fonte; il ricalcolo ha condizioni. Riferimento: Cantone Ticino, direttiva sull'imposta alla fonte 2026."
+    },
+    {
+      "date": "2026-12-23T18:54:28.905Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/migros-caissiere-ticino/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:29.081Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/guidance-practical-tax-declaration-switzerland-2026-canton-lucerne/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:29.217Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/naspi-for-frontalieri/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:29.374Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontaliere-credito-imposta-2026-famiglia-con-figli/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:29.528Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontalier-pastry-chef-ticino-salary-requirements/",
+      "type": "factual",
+      "description": "Prima: enti, scadenze e requisiti inventati o riferiti a un altro Cantone. Corretto: passaggi riscritti sui requisiti verificabili in Ticino. Riferimento: fonti cantonali del Ticino citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:29.725Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontaliers-early-retirement-planning-2026-over-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:29.890Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontaliers-pension-avs-inps-2026-within-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:30.045Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/early-retirement-cross-border-workers-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:30.197Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/permesso-g-vs-b-2026-beyond-20-km/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:30.335Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/second-pillar-lpp-frontaliers-withdrawal/",
+      "type": "factual",
+      "description": "Prima: un regime transitorio del secondo pilastro fino al 2033, che non esiste. Corretto: il regime dei vecchi frontalieri riguarda solo lo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:30.475Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/swiss-health-insurance-guidance-lamal-canton-st-gallen/",
+      "type": "factual",
+      "description": "Prima: affiliazione gratuita alla cassa malati sotto una soglia di reddito. Corretto: l'assicurazione ha un premio; regole per chi abita in Italia. Riferimento: LAMal; OAMal."
+    },
+    {
+      "date": "2026-12-23T18:54:30.672Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/terzo-pilastro-3a-vantaggi-2026-basel/",
+      "type": "factual",
+      "description": "Prima: risparmi d'imposta garantiti con il pilastro 3a per i frontalieri. Corretto: il versamento non riduce da solo l'imposta alla fonte; il ricalcolo ha condizioni. Riferimento: Cantone Ticino, direttiva sull'imposta alla fonte 2026."
+    },
+    {
+      "date": "2026-12-23T18:54:30.874Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/caissiere-migros-tessin/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:31.067Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/guide-pratique-declaration-fiscale-suisse-2026-canton-de-lucerne/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:31.231Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/naspi-pour-frontaliers/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:31.382Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontaliere-credito-imposta-2026-famiglia-con-figli/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:31.548Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontalier-patissier-tessin-salaire-exigences/",
+      "type": "factual",
+      "description": "Prima: enti, scadenze e requisiti inventati o riferiti a un altro Cantone. Corretto: passaggi riscritti sui requisiti verificabili in Ticino. Riferimento: fonti cantonali del Ticino citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:31.726Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontaliers-planification-retraite-anticipee-2026-plus-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:31.886Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontaliers-retraite-avs-inps-2026-dans-un-rayon-de-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:32.034Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/retraite-anticipe-frontaliers-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:32.180Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/permesso-g-vs-b-2026-au-dela-de-20-km/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:32.320Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/deuxieme-pilier-lpp-frontalier-retrait/",
+      "type": "factual",
+      "description": "Prima: un regime transitorio del secondo pilastro fino al 2033, che non esiste. Corretto: il regime dei vecchi frontalieri riguarda solo lo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:32.468Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/assurance-sante-suisse-lamal-guide-canton-saint-gall/",
+      "type": "factual",
+      "description": "Prima: affiliazione gratuita alla cassa malati sotto una soglia di reddito. Corretto: l'assicurazione ha un premio; regole per chi abita in Italia. Riferimento: LAMal; OAMal."
+    },
+    {
+      "date": "2026-12-23T18:54:32.617Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/terzo-pilastro-3a-vantaggi-2026-bale/",
+      "type": "factual",
+      "description": "Prima: risparmi d'imposta garantiti con il pilastro 3a per i frontalieri. Corretto: il versamento non riduce da solo l'imposta alla fonte; il ricalcolo ha condizioni. Riferimento: Cantone Ticino, direttiva sull'imposta alla fonte 2026."
+    },
+    {
+      "date": "2026-12-23T18:54:32.762Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/caissiere-migros/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:32.897Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/dichiarazione-imposte-svizzera-guida-pratica-2026-canton-lucerna/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:33.043Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/disoccupazione-frontalieri-naspi/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:33.212Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontaliere-credito-imposta-2026-famiglia-con-figli/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:33.362Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontaliere-pasticciere-ticino-stipendio-requisiti/",
+      "type": "factual",
+      "description": "Prima: enti, scadenze e requisiti inventati o riferiti a un altro Cantone. Corretto: passaggi riscritti sui requisiti verificabili in Ticino. Riferimento: fonti cantonali del Ticino citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:33.489Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontaliere-pensionamento-anticipato-2026-oltre-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:33.662Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontaliere-pensione-avs-inps-2026-entro-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:33.798Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/pensionamento-anticipato-frontalieri-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:33.936Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/permesso-g-vs-b-2026-oltre-20-km/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:34.057Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/secondo-pilastro-lpp-frontalieri-prelievo/",
+      "type": "factual",
+      "description": "Prima: un regime transitorio del secondo pilastro fino al 2033, che non esiste. Corretto: il regime dei vecchi frontalieri riguarda solo lo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:34.192Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/sistema-sanitario-svizzero-lamal-guida-canton-san-gallo/",
+      "type": "factual",
+      "description": "Prima: affiliazione gratuita alla cassa malati sotto una soglia di reddito. Corretto: l'assicurazione ha un premio; regole per chi abita in Italia. Riferimento: LAMal; OAMal."
+    },
+    {
+      "date": "2026-12-23T18:54:34.329Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/terzo-pilastro-3a-vantaggi-2026-basilea/",
+      "type": "factual",
+      "description": "Prima: risparmi d'imposta garantiti con il pilastro 3a per i frontalieri. Corretto: il versamento non riduce da solo l'imposta alla fonte; il ricalcolo ha condizioni. Riferimento: Cantone Ticino, direttiva sull'imposta alla fonte 2026."
+    },
+    {
+      "date": "2026-12-23T18:54:34.469Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/eur-chf-wechselkurs-lohnt-sich/",
+      "type": "factual",
+      "description": "Prima: conversione del reddito al cambio medio annuale e altre regole fiscali sbagliate. Corretto: per la dichiarazione si usa il cambio del giorno di incasso o del giorno precedente più vicino. Riferimento: Agenzia delle Entrate, istruzioni 730/2026."
+    },
+    {
+      "date": "2026-12-23T18:54:34.598Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/caspoggio-graubuenden-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte data tra l'8 e il 22% a seconda del Cantone e della provincia italiana di residenza. Corretto: non esiste una forbice per Comune o provincia di residenza: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:34.734Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/italienisch-schweizer-grenzuebertritt-regeln-tessin/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:34.867Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/arbeitslosigkeit-grenzgaenger-ue-schweiz-2026/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:35.002Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/zollfreibetrag-schweizerische-kaufe-grenzganger/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:35.124Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/zollfreibetrag-einkaufe-schweiz/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:35.266Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaenger-steuererklarung-erstattungen-2026/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:35.411Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/frontalier-ab-55-jobs-wechsel/",
+      "type": "factual",
+      "description": "Prima: categorie di pensione inventate. Corretto: passaggi riscritti sulle regole di previdenza vigenti. Riferimento: regole svizzere di primo e secondo pilastro citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:35.560Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaenger-rente-avs-inps-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:35.718Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaenger-gehaltsabrechnung-2026-simulation/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:35.859Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/schweizer-lohn-2026-fur-frontalier/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:35.981Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/frontalier-von-zuhause-arbeitet-bei-50-mit-keinen-folgen-fuer-beitraege-und-ruhe/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:36.110Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/g-bewilligung-leitfaden-grenzgaenger-2026/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km, contratto minimo di 12 mesi e rinnovo automatico del permesso G. Corretto: nessun limite di distanza, durata legata al contratto, rinnovo su domanda. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:36.241Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/kompletter-leitfaden-grenzgaenger-schweiz/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km come requisito, rinnovo automatico del permesso G, 3a dedotto in busta paga, modelli HMO e Telmed per chi abita in Italia, termine del 730 ad aprile-maggio e citazioni attribuite a persone senza fonte. Corretto: passaggi riscritti sulle fonti ufficiali (730 entro il 30 settembre); citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Tolte inoltre le cifre senza fonte su stipendi, settori, tempi di rilascio e documenti; corretto il prelievo del secondo pilastro (art. 25f LFLP)."
+    },
+    {
+      "date": "2026-12-23T18:54:36.365Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/montegrino-valtravaglia-frontalier-tessin/",
+      "type": "factual",
+      "description": "Prima: residenza fiscale svizzera oltre 183 giorni di lavoro, secondo una legge inesistente per questo caso. Corretto: regole dell'Accordo sui frontalieri. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:36.490Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/schweizer-arbeitslosigkeit-grenzganger/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:36.614Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/neues-grenzgaenger-abkommen-2024/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:36.736Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/bewilligung-g-gegen-b-grenzgaenger-2026-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:36.862Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaengerbewilligung-g-vor-nachteile/",
+      "type": "factual",
+      "description": "Prima: aliquote e netti sbagliati, rinnovo automatico del permesso G, fascia di 20 km e citazioni attribuite a persone senza fonte. Corretto: articolo riscritto sulle fonti ufficiali; citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Il numero dei frontalieri è ora riferito al solo Ticino (USTAT)."
+    },
+    {
+      "date": "2026-12-23T18:54:36.986Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/ermessigung-g-vs-b-frontalier-2026-haufige-fehler/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:37.109Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/frontalier-tessin-steuer-neuer-vertrag/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.240Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/steuern-frontalieri-keine-gewaltsamkeit/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.365Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/umzuge-in-bizzarone-von-frontalierern/",
+      "type": "factual",
+      "description": "Prima: Bizzarone presentato come Comune del Canton Ticino e il frontaliere come residente in Svizzera. Corretto: Bizzarone è un Comune italiano in provincia di Como: il frontaliere abita in Italia e lavora in Svizzera con il permesso G, senza carte di soggiorno svizzere. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.490Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/klaino-mit-osteno-als-frontalier-vorteile-und-nachteile/",
+      "type": "factual",
+      "description": "Prima: un ufficio sanitario del Comune al quale pagare tasse per l'assistenza, che non esiste. Corretto: il Comune non riscuote tasse per l'assistenza; entro tre mesi dall'inizio del lavoro si sceglie fra la LAMal e l'esenzione, chiesta al Cantone, per restare nel Servizio sanitario italiano. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.620Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/umsiedlung-nach-domaso-als-grenzganger/",
+      "type": "factual",
+      "description": "Prima: imposte svizzere sul reddito date tra lo 0,5 e il 2,5%. Corretto: l'imposta alla fonte svizzera segue le tariffe del Cantone, non una forbice dello 0,5-2,5%; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.765Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/zu-saltrio-als-frontalier-umziehen/",
+      "type": "factual",
+      "description": "Prima: un credito d'imposta di circa 10.000 franchi su 50.000, tolto dal reddito. Corretto: i 10.000 sono euro di franchigia sul reddito del nuovo frontaliere in Italia; l'imposta pagata in Svizzera è un credito d'imposta e non si toglie dal reddito. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:37.905Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/ubernehmen-auf-sondalo-von-frontalier-pro-und-gegen/",
+      "type": "factual",
+      "description": "Prima: un esonero dall'imposta alla fonte con limiti di 7.500 euro per i vecchi frontalieri e 10.000 per i nuovi. Corretto: non esiste un esonero dall'imposta alla fonte svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.024Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/trasferirsi-la-salle-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: esempi di imposta senza fonte, con il 20% di ritenuta su 50.000 franchi. Corretto: non c'è una ritenuta fissa del 20%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.159Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/wirken-in-cham-lag-bei-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: un'agevolazione sulle imposte dei vecchi frontalieri presentata come valida solo fino al 2033. Corretto: la tassazione solo in Svizzera dei vecchi frontalieri non ha scadenza; nel 2033 finiscono i ristorni fra i due Stati. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.290Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/wohnen-in-grosio-und-arbeiten-in-graubunden-als-frontalier/",
+      "type": "factual",
+      "description": "Prima: una domanda di autorizzazione all'AFC per lavorare senza imposta alla fonte, che non esiste. Corretto: non esiste un'autorizzazione per lavorare senza imposta alla fonte: è il datore di lavoro a trattenerla dallo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.567Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-malonno-und-arbeiten-in-graubunden-as-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte indicata al 7,84% senza fonte. Corretto: non c'è un'aliquota unica del 7,84%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.691Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-re-arbeiten-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: frontalieri descritti come esenti dall'imposta in Svizzera, con imposte in Italia solo oltre 15.000 franchi. Corretto: non c'è una franchigia che esenti dall'imposta svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:38.816Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-sernio-leben-arbeiten-in-den-graubunden-grenzarbeiter/",
+      "type": "factual",
+      "description": "Prima: nessuna imposta sul reddito fino a 7.500 franchi. Corretto: in Svizzera non c'è questa soglia di esenzione per i frontalieri; in Italia la franchigia del nuovo frontaliere è di 10.000 euro. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:39.065Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/eur-chf-exchange-worth-it/",
+      "type": "factual",
+      "description": "Prima: conversione del reddito al cambio medio annuale e altre regole fiscali sbagliate. Corretto: per la dichiarazione si usa il cambio del giorno di incasso o del giorno precedente più vicino. Riferimento: Agenzia delle Entrate, istruzioni 730/2026."
+    },
+    {
+      "date": "2026-12-23T18:54:39.187Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/caspoggio-graubunden-frontier-worker/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte data tra l'8 e il 22% a seconda del Cantone e della provincia italiana di residenza. Corretto: non esiste una forbice per Comune o provincia di residenza: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:39.316Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/italy-switzerland-border-crossing-rules-ticino/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:39.437Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/unemployment-cross-border-workers-ue-switzerland-2026/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:39.562Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/customs-exemption-swiss-acquisitions-border-worker/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:39.682Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/customs-duty-acquisitions-switzerland/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:39.806Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontier-tax-return-refunds-2026/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:39.925Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontaliere-over-55-job-change/",
+      "type": "factual",
+      "description": "Prima: categorie di pensione inventate. Corretto: passaggi riscritti sulle regole di previdenza vigenti. Riferimento: regole svizzere di primo e secondo pilastro citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:40.045Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/cross-border-pension-avs-inps-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:40.178Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/cross-border-workers-payslip-2026-simulation/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:40.301Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/swiss-payroll-2026-for-frontaliers/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:40.420Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontaliers-from-remote-work-at-50-without-impact-on-contributions-and-pensions/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:40.547Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/g-permit-cross-border-workers-guide-2026/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km, contratto minimo di 12 mesi e rinnovo automatico del permesso G. Corretto: nessun limite di distanza, durata legata al contratto, rinnovo su domanda. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:40.669Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/complete-guide-becoming-cross-border-worker-switzerland/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km come requisito, rinnovo automatico del permesso G, 3a dedotto in busta paga, modelli HMO e Telmed per chi abita in Italia, termine del 730 ad aprile-maggio e citazioni attribuite a persone senza fonte. Corretto: passaggi riscritti sulle fonti ufficiali (730 entro il 30 settembre); citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Tolte inoltre le cifre senza fonte su stipendi, settori, tempi di rilascio e documenti; corretto il prelievo del secondo pilastro (art. 25f LFLP)."
+    },
+    {
+      "date": "2026-12-23T18:54:40.787Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/montegrino-valtravaglia-frontaliers-ticino/",
+      "type": "factual",
+      "description": "Prima: residenza fiscale svizzera oltre 183 giorni di lavoro, secondo una legge inesistente per questo caso. Corretto: regole dell'Accordo sui frontalieri. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:40.906Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/swiss-unemployment-frontaliers/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:41.027Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/new-cross-border-agreement-2024/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:41.150Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/permit-g-vs-b-cross-border-workers-2026-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:41.274Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/g-permit-pros-cons-cross-border-worker/",
+      "type": "factual",
+      "description": "Prima: aliquote e netti sbagliati, rinnovo automatico del permesso G, fascia di 20 km e citazioni attribuite a persone senza fonte. Corretto: articolo riscritto sulle fonti ufficiali; citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Il numero dei frontalieri è ora riferito al solo Ticino (USTAT)."
+    },
+    {
+      "date": "2026-12-23T18:54:41.402Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/permesso-g-vs-b-cross-border-workers-2026-common-errors/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:41.522Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontalier-ticino-taxation-new-agreement/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:41.645Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/taxes-frontalieri-no-rude-awakening/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:41.768Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/moving-to-bizzarone-from-frontaliers/",
+      "type": "factual",
+      "description": "Prima: frontalieri descritti come residenti in Svizzera che devono ottenere una carta di soggiorno a Bizzarone. Corretto: Bizzarone è un Comune italiano in provincia di Como: il frontaliere abita in Italia e lavora in Svizzera con il permesso G, senza carte di soggiorno svizzere. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:41.892Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/moving-to-claino-with-osteno-as-a-frontalier-pros-and-cons/",
+      "type": "factual",
+      "description": "Prima: un ufficio sanitario del Comune al quale pagare tasse per l'assistenza, che non esiste. Corretto: il Comune non riscuote tasse per l'assistenza; entro tre mesi dall'inizio del lavoro si sceglie fra la LAMal e l'esenzione, chiesta al Cantone, per restare nel Servizio sanitario italiano. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.010Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/transferring-to-domaso-as-a-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposte svizzere sul reddito date tra lo 0,5 e il 2,5%. Corretto: l'imposta alla fonte svizzera segue le tariffe del Cantone, non una forbice dello 0,5-2,5%; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.139Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/transfer-to-saltrio-as-a-frontalier/",
+      "type": "factual",
+      "description": "Prima: un credito d'imposta di circa 10.000 franchi su 50.000, tolto dal reddito. Corretto: i 10.000 sono euro di franchigia sul reddito del nuovo frontaliere in Italia; l'imposta pagata in Svizzera è un credito d'imposta e non si toglie dal reddito. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.267Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/transferring-to-sondalo-from-frontalier-pro-and-cons/",
+      "type": "factual",
+      "description": "Prima: un esonero dall'imposta alla fonte con limiti di 7.500 euro per i vecchi frontalieri e 10.000 per i nuovi. Corretto: non esiste un esonero dall'imposta alla fonte svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.386Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/trasferirsi-la-salle-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: esempi di imposta senza fonte, con il 20% di ritenuta su 50.000 franchi. Corretto: non c'è una ritenuta fissa del 20%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.511Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/living-in-carimate-working-in-ticino-as-frontalier/",
+      "type": "factual",
+      "description": "Prima: un'agevolazione sulle imposte dei vecchi frontalieri presentata come valida solo fino al 2033. Corretto: la tassazione solo in Svizzera dei vecchi frontalieri non ha scadenza; nel 2033 finiscono i ristorni fra i due Stati. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.634Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-in-grosio-work-in-graubunden-as-a-frontalier/",
+      "type": "factual",
+      "description": "Prima: una domanda di autorizzazione all'AFC per lavorare senza imposta alla fonte, che non esiste. Corretto: non esiste un'autorizzazione per lavorare senza imposta alla fonte: è il datore di lavoro a trattenerla dallo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:42.881Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-in-malonno-and-work-in-graubunden-as-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte indicata al 7,84% senza fonte. Corretto: non c'è un'aliquota unica del 7,84%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:43.002Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-re-work-ticino-frontalier/",
+      "type": "factual",
+      "description": "Prima: una franchigia che esentava dall'imposta svizzera, con imposte in Italia solo oltre 15.000 franchi. Corretto: non c'è una franchigia che esenti dall'imposta svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:43.128Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/living-in-sernio-working-in-graubunden-border-worker/",
+      "type": "factual",
+      "description": "Prima: nessuna imposta sul reddito fino a 7.500 franchi. Corretto: in Svizzera non c'è questa soglia di esenzione per i frontalieri; in Italia la franchigia del nuovo frontaliere è di 10.000 euro. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:43.368Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/change-eur-chf-vaut-il-peine/",
+      "type": "factual",
+      "description": "Prima: conversione del reddito al cambio medio annuale e altre regole fiscali sbagliate. Corretto: per la dichiarazione si usa il cambio del giorno di incasso o del giorno precedente più vicino. Riferimento: Agenzia delle Entrate, istruzioni 730/2026."
+    },
+    {
+      "date": "2026-12-23T18:54:43.487Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/caspoggio-grisons-travailleur-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte data tra l'8 e il 22% a seconda del Cantone e della provincia italiana di residenza. Corretto: non esiste una forbice per Comune o provincia di residenza: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:43.606Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/regles-frontiere-italie-suisse-tessin/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:43.737Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/chomage-travailleurs-frontaliers-ue-suisse-2026/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:43.922Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/franchise-douaniere-achats-suisse-travailleur-frontalier/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:44.051Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/franchissement-fiscal-acquisitions-suisse/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:44.178Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontalier-declaration-remboursements-2026/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:44.306Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontalier-sus-55-change-de-poste/",
+      "type": "factual",
+      "description": "Prima: categorie di pensione inventate. Corretto: passaggi riscritti sulle regole di previdenza vigenti. Riferimento: regole svizzere di primo e secondo pilastro citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:44.456Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-retraite-avs-inps-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:44.651Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/travailleurs-frontaliers-fiche-paie-2026-simulation/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:44.797Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/salaire-suisse-2026-pour-frontaliers/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:44.947Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-travaille-de-maniere-distante-au-50-sans-impact-sur-la-contribution-/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:45.105Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/permis-g-guide-frontaliers-2026/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km, contratto minimo di 12 mesi e rinnovo automatico del permesso G. Corretto: nessun limite di distanza, durata legata al contratto, rinnovo su domanda. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:45.226Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/guide-complet-devenir-frontalier-suisse/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km come requisito, rinnovo automatico del permesso G, 3a dedotto in busta paga, modelli HMO e Telmed per chi abita in Italia, termine del 730 ad aprile-maggio e citazioni attribuite a persone senza fonte. Corretto: passaggi riscritti sulle fonti ufficiali (730 entro il 30 settembre); citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Tolte inoltre le cifre senza fonte su stipendi, settori, tempi di rilascio e documenti; corretto il prelievo del secondo pilastro (art. 25f LFLP)."
+    },
+    {
+      "date": "2026-12-23T18:54:45.351Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/montegrino-valtravaglia-frontalier-tessin/",
+      "type": "factual",
+      "description": "Prima: residenza fiscale svizzera oltre 183 giorni di lavoro, secondo una legge inesistente per questo caso. Corretto: regole dell'Accordo sui frontalieri. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:45.488Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/chomage-suisse-frontaliers/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:45.624Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/nouvel-accord-frontaliers-2024/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:45.746Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/permis-g-contre-b-travailleurs-frontaliers-2026-20km/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:45.899Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/permis-g-avantages-inconvenients-frontalier/",
+      "type": "factual",
+      "description": "Prima: aliquote e netti sbagliati, rinnovo automatico del permesso G, fascia di 20 km e citazioni attribuite a persone senza fonte. Corretto: articolo riscritto sulle fonti ufficiali; citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Il numero dei frontalieri è ora riferito al solo Ticino (USTAT)."
+    },
+    {
+      "date": "2026-12-23T18:54:46.074Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/permis-g-vs-b-frontalier-2026-erreurs-communes/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:46.195Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontalier-tessin-imposition-nouveau-accord/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.312Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/impots-frontalieri-rien-de-choc/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.430Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/se-deplacer-a-bizzarone-des-frontalieres/",
+      "type": "factual",
+      "description": "Prima: Bizzarone presentato come Comune del Canton Ticino e il frontaliere come residente in Svizzera. Corretto: Bizzarone è un Comune italiano in provincia di Como: il frontaliere abita in Italia e lavora in Svizzera con il permesso G, senza carte di soggiorno svizzere. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.545Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/s-installer-a-claino-avec-osteno-comme-un-frontalier-pros-et-cons/",
+      "type": "factual",
+      "description": "Prima: un ufficio sanitario del Comune al quale pagare tasse per l'assistenza, che non esiste. Corretto: il Comune non riscuote tasse per l'assistenza; entro tre mesi dall'inizio del lavoro si sceglie fra la LAMal e l'esenzione, chiesta al Cantone, per restare nel Servizio sanitario italiano. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.662Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/transfert-a-domaso-en-qualite-de-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposte svizzere sul reddito date tra lo 0,5 e il 2,5%. Corretto: l'imposta alla fonte svizzera segue le tariffe del Cantone, non una forbice dello 0,5-2,5%; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.779Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/transfert-a-saltrio-en-tant-que-frontalier/",
+      "type": "factual",
+      "description": "Prima: un credito d'imposta di circa 10.000 franchi su 50.000, tolto dal reddito. Corretto: i 10.000 sono euro di franchigia sul reddito del nuovo frontaliere in Italia; l'imposta pagata in Svizzera è un credito d'imposta e non si toglie dal reddito. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:46.898Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/transfert-vers-sondalo-des-frontalier-pro-et-contre/",
+      "type": "factual",
+      "description": "Prima: un esonero dall'imposta alla fonte con limiti di 7.500 euro per i vecchi frontalieri e 10.000 per i nuovi. Corretto: non esiste un esonero dall'imposta alla fonte svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.017Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/trasferirsi-la-salle-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: esempi di imposta senza fonte, con il 20% di ritenuta su 50.000 franchi. Corretto: non c'è una ritenuta fissa del 20%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.134Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-carimate-travailler-en-tessin-en-fr/",
+      "type": "factual",
+      "description": "Prima: l'Accordo fiscale del 2020 presentato come non ancora in vigore e lo stipendio come esente fino a una soglia. Corretto: l'Accordo si applica dal 1° gennaio 2024; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.251Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-grosio-et-travailler-en-grisons-en-qualite-de-frontalier/",
+      "type": "factual",
+      "description": "Prima: una domanda di autorizzazione all'AFC per lavorare senza imposta alla fonte, che non esiste. Corretto: non esiste un'autorizzazione per lavorare senza imposta alla fonte: è il datore di lavoro a trattenerla dallo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.489Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-malonno-et-travailler-en-grisons-en-qualite-de-frontalier/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte indicata al 7,84% senza fonte. Corretto: non c'è un'aliquota unica del 7,84%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.612Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-re-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: una franchigia che esentava dall'imposta svizzera, con imposte in Italia solo oltre 15.000 franchi. Corretto: non c'è una franchigia che esenti dall'imposta svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.731Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-sernio-travailler-dans-les-grisons-travailleurs-frontaliers/",
+      "type": "factual",
+      "description": "Prima: nessuna imposta sul reddito fino a 7.500 franchi. Corretto: in Svizzera non c'è questa soglia di esenzione per i frontalieri; in Italia la franchigia del nuovo frontaliere è di 10.000 euro. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:47.974Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/cambio-euro-franco-conviene/",
+      "type": "factual",
+      "description": "Prima: conversione del reddito al cambio medio annuale e altre regole fiscali sbagliate. Corretto: per la dichiarazione si usa il cambio del giorno di incasso o del giorno precedente più vicino. Riferimento: Agenzia delle Entrate, istruzioni 730/2026."
+    },
+    {
+      "date": "2026-12-23T18:54:48.093Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/caspoggio-grigioni-frontaliere/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte data tra l'8 e il 22% a seconda del Cantone e della provincia italiana di residenza. Corretto: non esiste una forbice per Comune o provincia di residenza: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:48.217Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/confine-italia-svizzera-6-regole-doganali/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:48.336Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/disoccupazione-frontalieri-ue-svizzera-2026/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:48.459Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/franchigia-doganale-acquisti-svizzera-frontaliere-dogana/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:48.578Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/franchigia-doganale-acquisti-svizzera/",
+      "type": "factual",
+      "description": "Prima: limiti doganali sbagliati, con la franchigia fiscale di 10.000 o 7.500 euro presentata come franchigia doganale o con i limiti per entrare in Svizzera applicati all'ingresso in Italia. Corretto: limiti doganali distinti per i due Paesi (in Svizzera 150 franchi a persona al giorno; in Italia via terra 300 euro, 50 euro per i lavoratori frontalieri). Riferimento: Ordinanza DFF RS 641.204; D.M. 32/2009."
+    },
+    {
+      "date": "2026-12-23T18:54:48.702Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-730-ristorni-2026/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:48.822Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-over-55-ricollocamento-cambio-lavoro/",
+      "type": "factual",
+      "description": "Prima: categorie di pensione inventate. Corretto: passaggi riscritti sulle regole di previdenza vigenti. Riferimento: regole svizzere di primo e secondo pilastro citate negli articoli."
+    },
+    {
+      "date": "2026-12-23T18:54:48.948Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-pensione-avs-inps-2026/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:49.068Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-busta-paga-2026-simulazione/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:49.185Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-busta-paga-svizzera-2026/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:49.300Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-da-remoto-al-50-senza-impatto-su-contributi-e-pensioni/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:49.417Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/permesso-g-guida-frontalieri-2026/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km, contratto minimo di 12 mesi e rinnovo automatico del permesso G. Corretto: nessun limite di distanza, durata legata al contratto, rinnovo su domanda. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:49.533Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/guida-completa-diventare-frontaliere-svizzera/",
+      "type": "factual",
+      "description": "Prima: fascia di 20 km come requisito, rinnovo automatico del permesso G, 3a dedotto in busta paga, modelli HMO e Telmed per chi abita in Italia, termine del 730 ad aprile-maggio e citazioni attribuite a persone senza fonte. Corretto: passaggi riscritti sulle fonti ufficiali (730 entro il 30 settembre); citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Tolte inoltre le cifre senza fonte su stipendi, settori, tempi di rilascio e documenti; corretto il prelievo del secondo pilastro (art. 25f LFLP)."
+    },
+    {
+      "date": "2026-12-23T18:54:49.653Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/montegrino-valtravaglia-frontalieri-ticino/",
+      "type": "factual",
+      "description": "Prima: residenza fiscale svizzera oltre 183 giorni di lavoro, secondo una legge inesistente per questo caso. Corretto: regole dell'Accordo sui frontalieri. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:49.770Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/naspi-svizzera-frontalieri/",
+      "type": "factual",
+      "description": "Prima: importi, requisiti, date o norme sulla disoccupazione dei frontalieri sbagliati o inventati. Corretto: regole NASpI 2026 e coordinamento europeo vigente. Riferimento: D.Lgs. 22/2015; INPS, circolare 4/2026; Regolamento (CE) n. 883/2004."
+    },
+    {
+      "date": "2026-12-23T18:54:49.887Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/nuovo-accordo-frontalieri-2024/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.004Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/permesso-g-b-2026-20km-frontalieri/",
+      "type": "factual",
+      "description": "Prima: contributi AVS fatti dipendere dal permesso o dalla distanza di 20 km. Corretto: chi lavora in Svizzera versa i contributi svizzeri indipendentemente dal tipo di permesso e dalla distanza. Riferimento: Regolamento (CE) n. 883/2004; L. AVS."
+    },
+    {
+      "date": "2026-12-23T18:54:50.120Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/permesso-g-vantaggi-svantaggi-frontaliere/",
+      "type": "factual",
+      "description": "Prima: aliquote e netti sbagliati, rinnovo automatico del permesso G, fascia di 20 km e citazioni attribuite a persone senza fonte. Corretto: articolo riscritto sulle fonti ufficiali; citazioni tolte. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023. Il numero dei frontalieri è ora riferito al solo Ticino (USTAT)."
+    },
+    {
+      "date": "2026-12-23T18:54:50.238Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/permesso-g-vs-b-frontalieri-2026-errori-comuni/",
+      "type": "factual",
+      "description": "Prima: regole inventate o sbagliate sul permesso G (obbligo di cambiare permesso, residenza in Svizzera, contributi o soglie di ore). Corretto: regole ufficiali sul permesso G. Riferimento: Accordo sulla libera circolazione, allegato I; SEM, Istruzioni OLCP."
+    },
+    {
+      "date": "2026-12-23T18:54:50.354Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/tassazione-frontalieri-nuovo-accordo/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.475Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/tasse-frontalieri-nessuna-stangata/",
+      "type": "factual",
+      "description": "Prima: regole fiscali sbagliate (scaglioni, credito d'imposta, franchigia, ristorni o telelavoro). Corretto: passaggi riscritti sulle regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.595Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-a-bizzarone-da-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: frontalieri descritti come residenti in Svizzera che devono ottenere una carta di soggiorno a Bizzarone. Corretto: Bizzarone è un Comune italiano in provincia di Como: il frontaliere abita in Italia e lavora in Svizzera con il permesso G, senza carte di soggiorno svizzere. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.717Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-a-claino-con-osteno-da-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: un ufficio sanitario del Comune al quale pagare tasse per l'assistenza, che non esiste. Corretto: il Comune non riscuote tasse per l'assistenza; entro tre mesi dall'inizio del lavoro si sceglie fra la LAMal e l'esenzione, chiesta al Cantone, per restare nel Servizio sanitario italiano. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.839Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-a-domaso-da-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: imposte svizzere sul reddito date tra lo 0,5 e il 2,5%. Corretto: l'imposta alla fonte svizzera segue le tariffe del Cantone, non una forbice dello 0,5-2,5%; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:50.960Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-a-saltrio-da-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: un credito d'imposta di circa 10.000 franchi su 50.000, tolto dal reddito. Corretto: i 10.000 sono euro di franchigia sul reddito del nuovo frontaliere in Italia; l'imposta pagata in Svizzera è un credito d'imposta e non si toglie dal reddito. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.080Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-a-sondalo-da-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: un esonero dall'imposta alla fonte con limiti di 7.500 euro per i vecchi frontalieri e 10.000 per i nuovi. Corretto: non esiste un esonero dall'imposta alla fonte svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.201Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/trasferirsi-la-salle-frontaliere-pro-e-contro/",
+      "type": "factual",
+      "description": "Prima: esempi di imposta senza fonte, con il 20% di ritenuta su 50.000 franchi. Corretto: non c'è una ritenuta fissa del 20%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.350Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-carimate-lavorare-ticino-frontaliere/",
+      "type": "factual",
+      "description": "Prima: un'agevolazione sulle imposte dei vecchi frontalieri presentata come valida solo fino al 2033. Corretto: la tassazione solo in Svizzera dei vecchi frontalieri non ha scadenza; nel 2033 finiscono i ristorni fra i due Stati. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.481Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-grosio-lavorare-grigioni-frontaliere/",
+      "type": "factual",
+      "description": "Prima: una domanda di autorizzazione all'AFC per lavorare senza imposta alla fonte, che non esiste. Corretto: non esiste un'autorizzazione per lavorare senza imposta alla fonte: è il datore di lavoro a trattenerla dallo stipendio. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.604Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-malonno-lavorare-grigioni-frontaliere/",
+      "type": "factual",
+      "description": "Prima: imposta alla fonte indicata al 7,84% senza fonte. Corretto: non c'è un'aliquota unica del 7,84%: l'imposta alla fonte dipende dalla tariffa del Cantone, dal reddito e dalla situazione familiare. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.731Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-re-lavorare-ticino-frontaliere/",
+      "type": "factual",
+      "description": "Prima: una franchigia che esentava dall'imposta svizzera, con imposte in Italia solo oltre 15.000 franchi. Corretto: non c'è una franchigia che esenti dall'imposta svizzera: il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T18:54:51.851Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-sernio-lavorare-grigioni-frontaliere/",
+      "type": "factual",
+      "description": "Prima: nessuna imposta sul reddito fino a 7.500 franchi. Corretto: in Svizzera non c'è questa soglia di esenzione per i frontalieri; in Italia la franchigia del nuovo frontaliere è di 10.000 euro. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T19:00:56.710Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/lamal-vs-ssn-guida-scelta-frontaliere/",
+      "type": "factual",
+      "description": "Prima: la guida diceva senza eccezioni che i nuovi frontalieri non hanno un contributo sanitario e dava come acquisita un'aliquota lombarda del 3%. Corretto: il contributo riguarda anche chi sceglie l'imposta sostitutiva del 25%; aggiunto il testo approvato dalla Camera il 22 dicembre, non ancora legge; tolta l'aliquota non confermata. Riferimento: D.Lgs. 117/2026, art. 221 c. 6; L. 213/2023 art. 1 c. 237-239; A.C. 3174-bis."
+    },
+    {
+      "date": "2026-12-23T19:00:56.852Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/lamal-vs-ssn-decision-guide-cross-border/",
+      "type": "factual",
+      "description": "Prima: la guida diceva senza eccezioni che i nuovi frontalieri non hanno un contributo sanitario e dava come acquisita un'aliquota lombarda del 3%. Corretto: il contributo riguarda anche chi sceglie l'imposta sostitutiva del 25%; aggiunto il testo approvato dalla Camera il 22 dicembre, non ancora legge; tolta l'aliquota non confermata. Riferimento: D.Lgs. 117/2026, art. 221 c. 6; L. 213/2023 art. 1 c. 237-239; A.C. 3174-bis."
+    },
+    {
+      "date": "2026-12-23T19:00:56.989Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/kvg-vs-ssn-entscheidungshilfe-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: la guida diceva senza eccezioni che i nuovi frontalieri non hanno un contributo sanitario e dava come acquisita un'aliquota lombarda del 3%. Corretto: il contributo riguarda anche chi sceglie l'imposta sostitutiva del 25%; aggiunto il testo approvato dalla Camera il 22 dicembre, non ancora legge; tolta l'aliquota non confermata. Riferimento: D.Lgs. 117/2026, art. 221 c. 6; L. 213/2023 art. 1 c. 237-239; A.C. 3174-bis."
+    },
+    {
+      "date": "2026-12-23T19:00:57.119Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/lamal-vs-ssn-guide-choix-frontalier/",
+      "type": "factual",
+      "description": "Prima: la guida diceva senza eccezioni che i nuovi frontalieri non hanno un contributo sanitario e dava come acquisita un'aliquota lombarda del 3%. Corretto: il contributo riguarda anche chi sceglie l'imposta sostitutiva del 25%; aggiunto il testo approvato dalla Camera il 22 dicembre, non ancora legge; tolta l'aliquota non confermata. Riferimento: D.Lgs. 117/2026, art. 221 c. 6; L. 213/2023 art. 1 c. 237-239; A.C. 3174-bis."
+    },
+    {
+      "date": "2026-12-23T19:00:57.277Z",
+      "articleId": "https://frontaliereticino.ch/guides/guida-completa-frontaliere-2026/",
+      "type": "factual",
+      "description": "Prima: il PDF riportava regole superate o sbagliate (franchigia doganale, permesso G, termini fiscali), cifre senza fonte e citazioni attribuite a persone senza fonte. Corretto: PDF rigenerato dall'articolo rivisto sulle fonti ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020; USTAT Ticino, novembre 2026."
+    },
+    {
+      "date": "2026-12-23T19:00:57.425Z",
+      "articleId": "https://frontaliereticino.ch/guides/permesso-g-vantaggi-svantaggi/",
+      "type": "factual",
+      "description": "Prima: il PDF riportava aliquote e netti sbagliati, rinnovo automatico del permesso G, fascia di 20 km e citazioni attribuite a persone senza fonte. Corretto: PDF rigenerato dall'articolo rivisto sulle fonti ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020; Ufficio della migrazione del Cantone Ticino."
+    },
+    {
+      "date": "2026-12-23T19:00:57.554Z",
+      "articleId": "https://frontaliereticino.ch/guides/lamal-vs-ssn-frontalieri/",
+      "type": "factual",
+      "description": "Prima: la guida diceva senza eccezioni che i nuovi frontalieri non hanno un contributo sanitario e dava come acquisita un'aliquota lombarda del 3%. Corretto: il contributo riguarda anche chi sceglie l'imposta sostitutiva del 25%; aggiunto il testo approvato dalla Camera il 22 dicembre, non ancora legge; tolta l'aliquota non confermata. Riferimento: D.Lgs. 117/2026, art. 221 c. 6; L. 213/2023 art. 1 c. 237-239; A.C. 3174-bis."
+    },
+    {
+      "date": "2026-12-23T19:00:58Z",
+      "articleId": "https://frontaliereticino.ch/correzioni/",
+      "type": "factual",
+      "description": "23 dicembre 2026 — Errori su tasse, permessi, dogana e cassa malati\nUn controllo interno sulle fonti ufficiali ha trovato informazioni sbagliate in diverse pagine e articoli. Le abbiamo corrette.\n• Vecchi frontalieri. Avevamo scritto che la tassazione solo in Svizzera finisce nel 2033 o si riduce con gli anni. Non è così: non ha una data di fine. Nel 2033 finisce soltanto la quota che i Cantoni versano all'Italia.\n• Franchigia fiscale. Avevamo indicato 7.500 euro per i vecchi frontalieri. Dal 2024 la franchigia è di 10.000 euro e vale per i frontalieri che rientrano ogni giorno e pagano le imposte anche in Italia.\n• Permessi. Avevamo scritto che nel 2026 bisognava passare dal permesso G al B e che il permesso G esenta dai contributi AVS. Entrambe le cose sono false.\n• Dogana. Avevamo indicato 300 franchi per entrare in Svizzera e, in alcuni articoli, franchigie di 7.500 o 10.000 euro. In Svizzera il limite è di 150 franchi a persona al giorno. In Italia, via terra, è di 300 euro, e di 50 euro per i lavoratori frontalieri e per chi abita entro 15 km dal confine.\n• Cassa malati. Avevamo scritto che chi abita in Italia paga il premio del Ticino e può scegliere la franchigia. Paga invece un premio fissato per chi risiede in Italia, con una franchigia unica di 300 franchi. Erano sbagliati anche gli aumenti dei premi per bambini: in Ticino nel 2026 l'aumento è stato del 7,7%, non del 41,5%.\n• NASpI 2026. Il massimo è di 1.584,70 euro al mese e la riduzione parte dal sesto mese, non dal quarto.\n• Dichiarazione dei redditi. Avevamo scritto di convertire lo stipendio al cambio medio annuale e di indicare il credito d'imposta nel quadro CE del 730. Si usa invece il cambio del giorno in cui lo stipendio è stato ricevuto, e nel 730 il credito va nel rigo G4.\nSe hai preso una decisione basandoti su queste informazioni, controllala con l'autorità competente. Per segnalare un errore scrivi alla redazione.",
+      "descriptionByLocale": {
+        "en": "23 December 2026 — Errors on tax, permits, customs and health insurance\nAn internal check against official sources found incorrect information in several pages and articles. We have corrected it.\n• Old cross-border workers. We wrote that being taxed only in Switzerland ends in 2033 or shrinks over time. That is wrong: it has no end date. The only thing that ends in 2033 is the share the cantons pay to Italy.\n• Tax allowance. We gave a figure of €7,500 for old cross-border workers. Since 2024 the allowance has been €10,000, and it applies to cross-border workers who return home every day and are also taxed in Italy.\n• Permits. We wrote that G permit holders had to switch to a B permit in 2026 and that the G permit exempts you from Swiss OASI contributions. Both statements are false.\n• Customs. We gave a limit of CHF 300 for entering Switzerland and, in some articles, allowances of €7,500 or €10,000. The Swiss limit is CHF 150 per person per day. The Italian limit by land is €300, or €50 for cross-border workers and people living within 15 km of the border.\n• Health insurance. We wrote that people living in Italy pay the Ticino premium and can choose their deductible. They pay a premium set for residents of Italy, with a single deductible of CHF 300. Our figures for the rise in children's premiums were also wrong: in Ticino it was 7.7% in 2026, not 41.5%.\n• NASpI 2026. The maximum is €1,584.70 a month, and the reduction starts from the sixth month, not the fourth.\n• Tax return. We told readers to convert their salary at the annual average exchange rate and to enter the tax credit in section CE of the 730 form. The correct rate is that of the day the salary was received, and in the 730 form the credit goes in line G4.\nIf you made a decision based on this information, please check it with the relevant authority. To report an error, write to the editorial team.",
+        "de": "23. Dezember 2026 — Fehler zu Steuern, Bewilligungen, Zoll und Krankenversicherung\nBei einer internen Prüfung anhand amtlicher Quellen haben wir in mehreren Seiten und Artikeln falsche Angaben gefunden. Wir haben sie korrigiert.\n• Alte Grenzgänger. Wir hatten geschrieben, die Besteuerung nur in der Schweiz ende 2033 oder nehme mit den Jahren ab. Das stimmt nicht: Sie hat kein Enddatum. 2033 endet nur der Anteil, den die Kantone an Italien überweisen.\n• Steuerfreibetrag. Wir hatten für alte Grenzgänger 7500 Euro angegeben. Seit 2024 beträgt der Freibetrag 10'000 Euro und gilt für Grenzgänger, die täglich zurückkehren und auch in Italien Steuern zahlen.\n• Bewilligungen. Wir hatten geschrieben, man müsse 2026 vom Ausweis G zum Ausweis B wechseln, und der Ausweis G befreie von den AHV-Beiträgen. Beides ist falsch.\n• Zoll. Wir hatten für die Einreise in die Schweiz 300 Franken angegeben und in einigen Artikeln Freigrenzen von 7500 oder 10'000 Euro. In der Schweiz liegt die Grenze bei 150 Franken pro Person und Tag. In Italien sind es auf dem Landweg 300 Euro, für Grenzgänger und für Personen, die höchstens 15 km von der Grenze entfernt wohnen, 50 Euro.\n• Krankenversicherung. Wir hatten geschrieben, wer in Italien wohnt, zahle die Tessiner Prämie und könne die Franchise wählen. Tatsächlich gilt eine Prämie für Personen mit Wohnsitz in Italien, mit einer einzigen Franchise von 300 Franken. Auch die Erhöhungen der Kinderprämien waren falsch: Im Tessin waren es 2026 7,7 %, nicht 41,5 %.\n• NASpI 2026. Der Höchstbetrag liegt bei 1584,70 Euro pro Monat, und die Kürzung beginnt ab dem sechsten Monat, nicht ab dem vierten.\n• Steuererklärung. Wir hatten geschrieben, der Lohn werde zum Jahresdurchschnittskurs umgerechnet und die Steueranrechnung gehöre im Formular 730 in den Abschnitt CE. Richtig ist der Kurs des Tages, an dem der Lohn eingegangen ist; im Formular 730 gehört die Anrechnung in die Zeile G4.\nWenn du aufgrund dieser Angaben eine Entscheidung getroffen hast, prüfe sie bitte bei der zuständigen Behörde. Fehler kannst du der Redaktion melden.",
+        "fr": "23 décembre 2026 — Erreurs sur les impôts, les permis, la douane et l'assurance-maladie\nUn contrôle interne fondé sur les sources officielles a relevé des informations erronées dans plusieurs pages et articles. Nous les avons corrigées.\n• Anciens frontaliers. Nous avions écrit que l'imposition uniquement en Suisse prend fin en 2033 ou diminue avec les années. C'est faux : elle n'a pas de date de fin. En 2033, seule prend fin la part que les cantons versent à l'Italie.\n• Abattement fiscal. Nous avions indiqué 7 500 euros pour les anciens frontaliers. Depuis 2024, l'abattement est de 10 000 euros et concerne les frontaliers qui rentrent chaque jour et paient aussi l'impôt en Italie.\n• Permis. Nous avions écrit qu'il fallait passer du permis G au permis B en 2026 et que le permis G dispense des cotisations AVS. Ces deux affirmations sont fausses.\n• Douane. Nous avions indiqué 300 francs pour entrer en Suisse et, dans certains articles, des franchises de 7 500 ou 10 000 euros. En Suisse, la limite est de 150 francs par personne et par jour. En Italie, par voie terrestre, elle est de 300 euros, et de 50 euros pour les travailleurs frontaliers et les personnes habitant à moins de 15 km de la frontière.\n• Assurance-maladie. Nous avions écrit que les personnes domiciliées en Italie paient la prime du Tessin et peuvent choisir leur franchise. Elles paient en réalité une prime fixée pour les résidents d'Italie, avec une franchise unique de 300 francs. Les hausses des primes pour enfants étaient également fausses : au Tessin, la hausse a été de 7,7 % en 2026, et non de 41,5 %.\n• NASpI 2026. Le maximum est de 1 584,70 euros par mois et la réduction commence au sixième mois, et non au quatrième.\n• Déclaration d'impôts. Nous avions écrit qu'il fallait convertir le salaire au taux de change moyen annuel et indiquer le crédit d'impôt dans le cadre CE du 730. Il faut utiliser le cours du jour où le salaire a été reçu, et dans le 730 le crédit va à la ligne G4.\nSi vous avez pris une décision sur la base de ces informations, vérifiez-la auprès de l'autorité compétente. Pour signaler une erreur, écrivez à la rédaction."
+      }
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/comprare-casa-ur-prezzi-mutuo/",
+      "type": "factual",
+      "description": "Prima: prezzi al metro quadro, leggi cantonali, tassi e imposte senza fonte o inventati. Corretto: articolo riscritto breve sulle regole per le ipoteche e per l'acquisto da parte di frontalieri. Riferimento: direttive ASB sulle ipoteche; LAFE art. 7."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/kaufen-ur-haus-preise-kredit/",
+      "type": "factual",
+      "description": "Prima: prezzi al metro quadro, leggi cantonali, tassi e imposte senza fonte o inventati. Corretto: articolo riscritto breve sulle regole per le ipoteche e per l'acquisto da parte di frontalieri. Riferimento: direttive ASB sulle ipoteche; LAFE art. 7."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/buy-house-uri-prices-mortgage/",
+      "type": "factual",
+      "description": "Prima: prezzi al metro quadro, leggi cantonali, tassi e imposte senza fonte o inventati. Corretto: articolo riscritto breve sulle regole per le ipoteche e per l'acquisto da parte di frontalieri. Riferimento: direttive ASB sulle ipoteche; LAFE art. 7."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/acheter-maison-uri-prix-hypothecaire/",
+      "type": "factual",
+      "description": "Prima: prezzi al metro quadro, leggi cantonali, tassi e imposte senza fonte o inventati. Corretto: articolo riscritto breve sulle regole per le ipoteche e per l'acquisto da parte di frontalieri. Riferimento: direttive ASB sulle ipoteche; LAFE art. 7."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/caro-carburante-benzina-ticino/",
+      "type": "factual",
+      "description": "Prima: accise sui carburanti, IVA e gettito sbagliati. Corretto: articolo riscritto con le aliquote federali e la risposta del Consiglio federale. Riferimento: UDSC, tariffa T 4.2."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/teure-sprit-preise-tessin/",
+      "type": "factual",
+      "description": "Prima: accise sui carburanti, IVA e gettito sbagliati. Corretto: articolo riscritto con le aliquote federali e la risposta del Consiglio federale. Riferimento: UDSC, tariffa T 4.2."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/expensive-fuel-ticino/",
+      "type": "factual",
+      "description": "Prima: accise sui carburanti, IVA e gettito sbagliati. Corretto: articolo riscritto con le aliquote federali e la risposta del Consiglio federale. Riferimento: UDSC, tariffa T 4.2."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/carburant-cher-tessin/",
+      "type": "factual",
+      "description": "Prima: accise sui carburanti, IVA e gettito sbagliati. Corretto: articolo riscritto con le aliquote federali e la risposta del Consiglio federale. Riferimento: UDSC, tariffa T 4.2."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/iva-aumento-sicurezza/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA presentato come proposta aperta. Corretto: articolo riscritto con il rifiuto del Consiglio nazionale del 18.12.2026. Riferimento: Parlamento, resoconto della sessione invernale."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/iva-anstieg-sicherheit/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA presentato come proposta aperta. Corretto: articolo riscritto con il rifiuto del Consiglio nazionale del 18.12.2026. Riferimento: Parlamento, resoconto della sessione invernale."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/iva-increase-security/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA presentato come proposta aperta. Corretto: articolo riscritto con il rifiuto del Consiglio nazionale del 18.12.2026. Riferimento: Parlamento, resoconto della sessione invernale."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/augmentation-iva-securite/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA presentato come proposta aperta. Corretto: articolo riscritto con il rifiuto del Consiglio nazionale del 18.12.2026. Riferimento: Parlamento, resoconto della sessione invernale."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/economia-svizzera-crescita-trimestrale/",
+      "type": "factual",
+      "description": "Prima: date e spiegazioni confuse o non sostenute dalla fonte. Corretto: articolo riscritto sui dati SECO del 3.9.2026. Riferimento: comunicato della Confederazione (SECO) sul PIL del secondo trimestre, 3.9.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/schweizer-wirtschaft-wachstum-trimester/",
+      "type": "factual",
+      "description": "Prima: date e spiegazioni confuse o non sostenute dalla fonte. Corretto: articolo riscritto sui dati SECO del 3.9.2026. Riferimento: comunicato della Confederazione (SECO) sul PIL del secondo trimestre, 3.9.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/swiss-economy-growth-trimester/",
+      "type": "factual",
+      "description": "Prima: date e spiegazioni confuse o non sostenute dalla fonte. Corretto: articolo riscritto sui dati SECO del 3.9.2026. Riferimento: comunicato della Confederazione (SECO) sul PIL del secondo trimestre, 3.9.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/economie-suisse-croissance-trimestre/",
+      "type": "factual",
+      "description": "Prima: date e spiegazioni confuse o non sostenute dalla fonte. Corretto: articolo riscritto sui dati SECO del 3.9.2026. Riferimento: comunicato della Confederazione (SECO) sul PIL del secondo trimestre, 3.9.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/uss-pensionati-rendite-2027/",
+      "type": "factual",
+      "description": "Prima: esempi cantonali e percentuali inventati. Corretto: articolo riscritto sulla presa di posizione dell'USS e sul voto del 29.11.2026. Riferimento: Ticinonline, assemblea dei delegati USS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/uss-pensionare-leistungen-2027/",
+      "type": "factual",
+      "description": "Prima: esempi cantonali e percentuali inventati. Corretto: articolo riscritto sulla presa di posizione dell'USS e sul voto del 29.11.2026. Riferimento: Ticinonline, assemblea dei delegati USS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/uss-pensioners-benefits-2027/",
+      "type": "factual",
+      "description": "Prima: esempi cantonali e percentuali inventati. Corretto: articolo riscritto sulla presa di posizione dell'USS e sul voto del 29.11.2026. Riferimento: Ticinonline, assemblea dei delegati USS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/uss-pensionnes-prestations-2027/",
+      "type": "factual",
+      "description": "Prima: esempi cantonali e percentuali inventati. Corretto: articolo riscritto sulla presa di posizione dell'USS e sul voto del 29.11.2026. Riferimento: Ticinonline, assemblea dei delegati USS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-ristorni-da-record/",
+      "type": "factual",
+      "description": "Prima: regole, leggi, fondi e importi dei ristorni inventati. Corretto: articolo riscritto sui dati del Cantone riportati dalla stampa e sull'Accordo vigente. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/frontalieri-ristorni-da-record/",
+      "type": "factual",
+      "description": "Prima: regole, leggi, fondi e importi dei ristorni inventati. Corretto: articolo riscritto sui dati del Cantone riportati dalla stampa e sull'Accordo vigente. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontalieri-ristorni-da-record/",
+      "type": "factual",
+      "description": "Prima: regole, leggi, fondi e importi dei ristorni inventati. Corretto: articolo riscritto sui dati del Cantone riportati dalla stampa e sull'Accordo vigente. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontalieri-ristorni-da-record/",
+      "type": "factual",
+      "description": "Prima: regole, leggi, fondi e importi dei ristorni inventati. Corretto: articolo riscritto sui dati del Cantone riportati dalla stampa e sull'Accordo vigente. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/votazioni-federali-27-settembre-cosa-cambia/",
+      "type": "factual",
+      "description": "Prima: anteprima con temi e citazioni senza fonte. Corretto: articolo riscritto con gli oggetti votati e i risultati provvisori. Riferimento: pagina della Confederazione sulla votazione popolare del 27.9.2026; RSI sui risultati."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/schweizer-bundesabstimmungen-27-september-auswirkungen/",
+      "type": "factual",
+      "description": "Prima: anteprima con temi e citazioni senza fonte. Corretto: articolo riscritto con gli oggetti votati e i risultati provvisori. Riferimento: pagina della Confederazione sulla votazione popolare del 27.9.2026; RSI sui risultati."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/swiss-federal-votes-september-27-key-changes/",
+      "type": "factual",
+      "description": "Prima: anteprima con temi e citazioni senza fonte. Corretto: articolo riscritto con gli oggetti votati e i risultati provvisori. Riferimento: pagina della Confederazione sulla votazione popolare del 27.9.2026; RSI sui risultati."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/votations-federales-27-septembre-changements-suisse/",
+      "type": "factual",
+      "description": "Prima: anteprima con temi e citazioni senza fonte. Corretto: articolo riscritto con gli oggetti votati e i risultati provvisori. Riferimento: pagina della Confederazione sulla votazione popolare del 27.9.2026; RSI sui risultati."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/consiglio-stato-deputazione-ticino-agosto/",
+      "type": "factual",
+      "description": "Prima: data sbagliata e considerazioni senza fonte sui ristorni. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline sulla deputazione ticinese alle Camere federali."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/staatsrat-parlamentsdelegation-tessin-august/",
+      "type": "factual",
+      "description": "Prima: data sbagliata e considerazioni senza fonte sui ristorni. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline sulla deputazione ticinese alle Camere federali."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/state-council-parliament-delegation-ticino-august/",
+      "type": "factual",
+      "description": "Prima: data sbagliata e considerazioni senza fonte sui ristorni. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline sulla deputazione ticinese alle Camere federali."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/conseil-etat-delegation-parlement-tessin-aout/",
+      "type": "factual",
+      "description": "Prima: data sbagliata e considerazioni senza fonte sui ristorni. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline sulla deputazione ticinese alle Camere federali."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/sistema-sanitario-svizzero-lamal-2026-canton-zurigo/",
+      "type": "factual",
+      "description": "Prima: franchigia descritta come importo pagato a ogni visita e premi senza fonte. Corretto: articolo riscritto sulle regole federali. Riferimento: UFSP."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/schweizer-gesundheitswesen-lamal-2026-kanton-zurich/",
+      "type": "factual",
+      "description": "Prima: franchigia descritta come importo pagato a ogni visita e premi senza fonte. Corretto: articolo riscritto sulle regole federali. Riferimento: UFSP."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/swiss-healthcare-system-lamal-2026-canton-zurich/",
+      "type": "factual",
+      "description": "Prima: franchigia descritta come importo pagato a ogni visita e premi senza fonte. Corretto: articolo riscritto sulle regole federali. Riferimento: UFSP."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/systeme-de-soins-de-sante-suisse-lamal-2026-canton-de-zurich/",
+      "type": "factual",
+      "description": "Prima: franchigia descritta come importo pagato a ogni visita e premi senza fonte. Corretto: articolo riscritto sulle regole federali. Riferimento: UFSP."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-campione-italia-frontaliere-ticino/",
+      "type": "factual",
+      "description": "Prima: affermazioni sbagliate su permesso, scadenze, infortuni e imposte, testi tradotti a metà. Corretto: articolo riscritto con le regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/wohnen-campione-italia-arbeiten-tessin-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: affermazioni sbagliate su permesso, scadenze, infortuni e imposte, testi tradotti a metà. Corretto: articolo riscritto con le regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-campione-italia-work-ticino-cross-border/",
+      "type": "factual",
+      "description": "Prima: affermazioni sbagliate su permesso, scadenze, infortuni e imposte, testi tradotti a metà. Corretto: articolo riscritto con le regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-campione-italie-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: affermazioni sbagliate su permesso, scadenze, infortuni e imposte, testi tradotti a metà. Corretto: articolo riscritto con le regole ufficiali. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-lozza-arbeiten-im-tessin/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-in-lozza-work-in-ticino/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-lozza-travailler-au-tessin/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-in-valfurva-und-arbeiten-in-graubunden-als-frontalier/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-in-valfurva-and-work-in-graubunden-as-a-frontalier/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-a-valfurva-et-travailler-en-grisons-comme-frontalier/",
+      "type": "factual",
+      "description": "Prima: informazioni imprecise sul regime fiscale dei frontalieri e sulla soglia di 10.000 euro. Corretto: i 10.000 euro (art. 4 L. 83/2023) riguardano solo il calcolo dell'IRPEF di chi è tassato anche in Italia e non sono un'esenzione dall'imposta svizzera; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/porsche-arretra-elettrico-taycan/",
+      "type": "factual",
+      "description": "Prima: dati di vendita e annunci senza fonte. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/porsche-gibt-electric-taycan-auf/",
+      "type": "factual",
+      "description": "Prima: dati di vendita e annunci senza fonte. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/porsche-backs-out-of-electric-taycan/",
+      "type": "factual",
+      "description": "Prima: dati di vendita e annunci senza fonte. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/porsche-arrete-la-production-de-taycan/",
+      "type": "factual",
+      "description": "Prima: dati di vendita e annunci senza fonte. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: Ticinonline del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/accordo-smart-working-frontalieri-svizzera/",
+      "type": "factual",
+      "description": "Prima: soglia di telelavoro del 40%. Corretto: 25% per le imposte; per i contributi sociali fino al 49,9% con certificato A1. Riferimento: protocollo ratificato con L. 217/2025; UFAS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/smart-working-vereinbarung-grenzgaenger-schweiz/",
+      "type": "factual",
+      "description": "Prima: soglia di telelavoro del 40%. Corretto: 25% per le imposte; per i contributi sociali fino al 49,9% con certificato A1. Riferimento: protocollo ratificato con L. 217/2025; UFAS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/smart-working-agreement-swiss-cross-border-workers/",
+      "type": "factual",
+      "description": "Prima: soglia di telelavoro del 40%. Corretto: 25% per le imposte; per i contributi sociali fino al 49,9% con certificato A1. Riferimento: protocollo ratificato con L. 217/2025; UFAS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/accord-teletravail-frontaliers-suisse/",
+      "type": "factual",
+      "description": "Prima: soglia di telelavoro del 40%. Corretto: 25% per le imposte; per i contributi sociali fino al 49,9% con certificato A1. Riferimento: protocollo ratificato con L. 217/2025; UFAS."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/avs-ai-prospettive-finanziarie/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA dato come da votare nel 2027 e cifre inventate. Corretto: articolo riscritto con il voto del 29.11.2026 e le stime UFAS. Riferimento: RSI del 2.7.2026; Consiglio federale, spiegazioni per la votazione del 29.11.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/avs-ai-finanzielle-aussichten/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA dato come da votare nel 2027 e cifre inventate. Corretto: articolo riscritto con il voto del 29.11.2026 e le stime UFAS. Riferimento: RSI del 2.7.2026; Consiglio federale, spiegazioni per la votazione del 29.11.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/avs-ai-financial-prospects/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA dato come da votare nel 2027 e cifre inventate. Corretto: articolo riscritto con il voto del 29.11.2026 e le stime UFAS. Riferimento: RSI del 2.7.2026; Consiglio federale, spiegazioni per la votazione del 29.11.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/avs-ai-perspectives-financieres/",
+      "type": "factual",
+      "description": "Prima: aumento dell'IVA dato come da votare nel 2027 e cifre inventate. Corretto: articolo riscritto con il voto del 29.11.2026 e le stime UFAS. Riferimento: RSI del 2.7.2026; Consiglio federale, spiegazioni per la votazione del 29.11.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontaliere-adozione-affido-procedura-italia-svizzera/",
+      "type": "factual",
+      "description": "Prima: procedura di adozione attribuita all'Accordo fiscale sui frontalieri, con tassi inventati. Corretto: articolo riscritto. Riferimento: Commissione per le adozioni internazionali; promemoria AVS/AI 6.11."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/frontaliere-adozione-affido-procedura-italia-schweiz/",
+      "type": "factual",
+      "description": "Prima: procedura di adozione attribuita all'Accordo fiscale sui frontalieri, con tassi inventati. Corretto: articolo riscritto. Riferimento: Commissione per le adozioni internazionali; promemoria AVS/AI 6.11."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontaliere-adozione-affido-procedura-italia-svizzera/",
+      "type": "factual",
+      "description": "Prima: procedura di adozione attribuita all'Accordo fiscale sui frontalieri, con tassi inventati. Corretto: articolo riscritto. Riferimento: Commissione per le adozioni internazionali; promemoria AVS/AI 6.11."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontaliere-adozione-affido-procedura-italie-suisse/",
+      "type": "factual",
+      "description": "Prima: procedura di adozione attribuita all'Accordo fiscale sui frontalieri, con tassi inventati. Corretto: articolo riscritto. Riferimento: Commissione per le adozioni internazionali; promemoria AVS/AI 6.11."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/como-gera-lario-nuoto-record/",
+      "type": "factual",
+      "description": "Prima: data sbagliata, ricadute economiche e importi inventati. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: ComoZero del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/como-gera-lario-schwimm-rekord/",
+      "type": "factual",
+      "description": "Prima: data sbagliata, ricadute economiche e importi inventati. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: ComoZero del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/como-gera-lario-swimming-record/",
+      "type": "factual",
+      "description": "Prima: data sbagliata, ricadute economiche e importi inventati. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: ComoZero del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/como-gera-lario-natation-record/",
+      "type": "factual",
+      "description": "Prima: data sbagliata, ricadute economiche e importi inventati. Corretto: articolo riscritto sulla notizia di partenza. Riferimento: ComoZero del 13.8.2026."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/novita-frontalieri-legge-217-2025/",
+      "type": "factual",
+      "description": "Prima: interpelli non verificati tra cui uno riferito alla Francia. Corretto: articolo riscritto sulla legge di ratifica e sui 45 giorni. Riferimento: L. 217/2025; scheda AFC."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaenger-2026-neue-regelungen/",
+      "type": "factual",
+      "description": "Prima: interpelli non verificati tra cui uno riferito alla Francia. Corretto: articolo riscritto sulla legge di ratifica e sui 45 giorni. Riferimento: L. 217/2025; scheda AFC."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/crossborder-workers-2026-new-rules/",
+      "type": "factual",
+      "description": "Prima: interpelli non verificati tra cui uno riferito alla Francia. Corretto: articolo riscritto sulla legge di ratifica e sui 45 giorni. Riferimento: L. 217/2025; scheda AFC."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-2026-accord-suisse-italie/",
+      "type": "factual",
+      "description": "Prima: interpelli non verificati tra cui uno riferito alla Francia. Corretto: articolo riscritto sulla legge di ratifica e sui 45 giorni. Riferimento: L. 217/2025; scheda AFC."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontalieriprogettista-elettricoin-ticino/",
+      "type": "clarification",
+      "description": "Prima: passaggio in inglese incompleto sul regime fiscale. Corretto: traduzione completata. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/schweiz-artikel/frontalier-elektroingenieur-in-tessin/",
+      "type": "clarification",
+      "description": "Prima: passaggio in inglese incompleto sul regime fiscale. Corretto: traduzione completata. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/frontalierielectricalengineerin-ticino/",
+      "type": "clarification",
+      "description": "Prima: passaggio in inglese incompleto sul regime fiscale. Corretto: traduzione completata. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-suisse/frontalier-ingenieur-electrique-au-tessin/",
+      "type": "clarification",
+      "description": "Prima: passaggio in inglese incompleto sul regime fiscale. Corretto: traduzione completata. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/riforma-disoccupazione-frontalieri-francia-svizzera/",
+      "type": "factual",
+      "description": "Prima: citazione, importi e date della riforma inventati. Corretto: articolo riscritto sul resoconto dell'Assemblea nazionale francese e sul regolamento UE. Riferimento: resoconto dell'Assemblea nazionale francese, interrogazione 1540; regolamento UE, documento PE-29-2026 REV 1."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/schweiz-frankreich-arbeitslosenversicherung-grenzganger/",
+      "type": "factual",
+      "description": "Prima: citazione, importi e date della riforma inventati. Corretto: articolo riscritto sul resoconto dell'Assemblea nazionale francese e sul regolamento UE. Riferimento: resoconto dell'Assemblea nazionale francese, interrogazione 1540; regolamento UE, documento PE-29-2026 REV 1."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/switzerland-france-unemployment-reform-cross-border-workers/",
+      "type": "factual",
+      "description": "Prima: citazione, importi e date della riforma inventati. Corretto: articolo riscritto sul resoconto dell'Assemblea nazionale francese e sul regolamento UE. Riferimento: resoconto dell'Assemblea nazionale francese, interrogazione 1540; regolamento UE, documento PE-29-2026 REV 1."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/suisse-france-reforme-de-l-assurance-chomage-travailleurs-frontaliers/",
+      "type": "factual",
+      "description": "Prima: citazione, importi e date della riforma inventati. Corretto: articolo riscritto sul resoconto dell'Assemblea nazionale francese e sul regolamento UE. Riferimento: resoconto dell'Assemblea nazionale francese, interrogazione 1540; regolamento UE, documento PE-29-2026 REV 1."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-colverde-lavorare-ticino-frontaliere/",
+      "type": "factual",
+      "description": "Prima: Colverde collocata in Svizzera, ristorni pagati al lavoratore e percentuali inventate. Corretto: Colverde è un Comune italiano in provincia di Como e i ristorni sono versamenti dei Cantoni all'Italia, non del lavoratore; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-colverde-arbeiten-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: Colverde collocata in Svizzera, ristorni pagati al lavoratore e percentuali inventate. Corretto: Colverde è un Comune italiano in provincia di Como e i ristorni sono versamenti dei Cantoni all'Italia, non del lavoratore; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-colverde-work-ticino-frontalier/",
+      "type": "factual",
+      "description": "Prima: Colverde collocata in Svizzera, ristorni pagati al lavoratore e percentuali inventate. Corretto: Colverde è un Comune italiano in provincia di Como e i ristorni sono versamenti dei Cantoni all'Italia, non del lavoratore; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-colverde-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: Colverde collocata in Svizzera, ristorni pagati al lavoratore e percentuali inventate. Corretto: Colverde è un Comune italiano in provincia di Como e i ristorni sono versamenti dei Cantoni all'Italia, non del lavoratore; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 3 e art. 9; L. 83/2023."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-lurate-caccivio-lavorare-ticino/",
+      "type": "factual",
+      "description": "Prima: copertura sanitaria presso l'INPS, esclusione dalle imposte italiane e procedure inventate. Corretto: Lurate Caccivio è un Comune italiano in provincia di Como; si sceglie fra LAMal ed esenzione per restare nel Servizio sanitario italiano; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; OAMal, art. 1 cpv. 2 lett. d e art. 2 cpv. 6."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-lurate-caccivio-arbeiten-tessin-grenze/",
+      "type": "factual",
+      "description": "Prima: copertura sanitaria presso l'INPS, esclusione dalle imposte italiane e procedure inventate. Corretto: Lurate Caccivio è un Comune italiano in provincia di Como; si sceglie fra LAMal ed esenzione per restare nel Servizio sanitario italiano; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; OAMal, art. 1 cpv. 2 lett. d e art. 2 cpv. 6."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/living-lurate-caccivio-work-ticino-border/",
+      "type": "factual",
+      "description": "Prima: copertura sanitaria presso l'INPS, esclusione dalle imposte italiane e procedure inventate. Corretto: Lurate Caccivio è un Comune italiano in provincia di Como; si sceglie fra LAMal ed esenzione per restare nel Servizio sanitario italiano; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; OAMal, art. 1 cpv. 2 lett. d e art. 2 cpv. 6."
+    },
+    {
+      "date": "2026-12-23T20:19:44.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-lurate-caccivio-travailler-tessin-frontiere/",
+      "type": "factual",
+      "description": "Prima: copertura sanitaria presso l'INPS, esclusione dalle imposte italiane e procedure inventate. Corretto: Lurate Caccivio è un Comune italiano in provincia di Como; si sceglie fra LAMal ed esenzione per restare nel Servizio sanitario italiano; il vecchio frontaliere paga solo in Svizzera; il nuovo paga in Svizzera l'80% dell'imposta alla fonte e dichiara lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; OAMal, art. 1 cpv. 2 lett. d e art. 2 cpv. 6."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale/",
+      "type": "factual",
+      "description": "Prima: imposta italiana del 20% e ristorni del 10% a carico della coppia, inesistenti. Corretto: articolo riscritto. Riferimento: LIFD art. 83 cpv. 2; LStrI art. 42; Accordo Italia-Svizzera del 23.12.2020."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/italienischer-grenzganger-heiratet-schweizer-buerger-steuerregime/",
+      "type": "factual",
+      "description": "Prima: imposta italiana del 20% e ristorni del 10% a carico della coppia, inesistenti. Corretto: articolo riscritto. Riferimento: LIFD art. 83 cpv. 2; LStrI art. 42; Accordo Italia-Svizzera del 23.12.2020."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/italian-frontier-worker-marries-swiss-citizen-tax-regime/",
+      "type": "factual",
+      "description": "Prima: imposta italiana del 20% e ristorni del 10% a carico della coppia, inesistenti. Corretto: articolo riscritto. Riferimento: LIFD art. 83 cpv. 2; LStrI art. 42; Accordo Italia-Svizzera del 23.12.2020."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/travailleur-frontalier-italien-se-marie-a-un-citoyen-suisse-regime-fiscal/",
+      "type": "factual",
+      "description": "Prima: imposta italiana del 20% e ristorni del 10% a carico della coppia, inesistenti. Corretto: articolo riscritto. Riferimento: LIFD art. 83 cpv. 2; LStrI art. 42; Accordo Italia-Svizzera del 23.12.2020."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/idraulico-ticino-frontiera-guadagno/",
+      "type": "factual",
+      "description": "Prima: note di lavorazione rimaste nel testo e competenze attribuite agli enti sbagliati. Corretto: articolo riscritto su contributi, regimi fiscali e contratto collettivo. Riferimento: contratto collettivo della tecnica della costruzione (SECO, testo del 9.5.2025); scheda dell'AFC sull'Accordo Italia-Svizzera."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/was-verdient-heizungsmonteur-grenzgaenger-tessin/",
+      "type": "factual",
+      "description": "Prima: note di lavorazione rimaste nel testo e competenze attribuite agli enti sbagliati. Corretto: articolo riscritto su contributi, regimi fiscali e contratto collettivo. Riferimento: contratto collettivo della tecnica della costruzione (SECO, testo del 9.5.2025); scheda dell'AFC sull'Accordo Italia-Svizzera."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/how-much-plumber-cross-border-ticino/",
+      "type": "factual",
+      "description": "Prima: note di lavorazione rimaste nel testo e competenze attribuite agli enti sbagliati. Corretto: articolo riscritto su contributi, regimi fiscali e contratto collettivo. Riferimento: contratto collettivo della tecnica della costruzione (SECO, testo del 9.5.2025); scheda dell'AFC sull'Accordo Italia-Svizzera."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/combien-gagne-plombier-frontiere-tessin/",
+      "type": "factual",
+      "description": "Prima: note di lavorazione rimaste nel testo e competenze attribuite agli enti sbagliati. Corretto: articolo riscritto su contributi, regimi fiscali e contratto collettivo. Riferimento: contratto collettivo della tecnica della costruzione (SECO, testo del 9.5.2025); scheda dell'AFC sull'Accordo Italia-Svizzera."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-casa-zurigo/",
+      "type": "factual",
+      "description": "Prima: un presidente di associazione, una sua citazione, requisiti dell'alloggio per il permesso G e statistiche inventati. Corretto: articolo riscritto sull'analisi della Banca cantonale di Zurigo riportata da tvsvizzera.it. Riferimento: tvsvizzera.it del 23.3.2026; SEM, domande frequenti sulla libera circolazione delle persone."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzganger-wohnen-zurich/",
+      "type": "factual",
+      "description": "Prima: un presidente di associazione, una sua citazione, requisiti dell'alloggio per il permesso G e statistiche inventati. Corretto: articolo riscritto sull'analisi della Banca cantonale di Zurigo riportata da tvsvizzera.it. Riferimento: tvsvizzera.it del 23.3.2026; SEM, domande frequenti sulla libera circolazione delle persone."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/cross-border-housing-zurich/",
+      "type": "factual",
+      "description": "Prima: un presidente di associazione, una sua citazione, requisiti dell'alloggio per il permesso G e statistiche inventati. Corretto: articolo riscritto sull'analisi della Banca cantonale di Zurigo riportata da tvsvizzera.it. Riferimento: tvsvizzera.it del 23.3.2026; SEM, domande frequenti sulla libera circolazione delle persone."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-logement-zurich/",
+      "type": "factual",
+      "description": "Prima: un presidente di associazione, una sua citazione, requisiti dell'alloggio per il permesso G e statistiche inventati. Corretto: articolo riscritto sull'analisi della Banca cantonale di Zurigo riportata da tvsvizzera.it. Riferimento: tvsvizzera.it del 23.3.2026; SEM, domande frequenti sulla libera circolazione delle persone."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/incentivi-assunzioni-2026-sgravi-contributivi/",
+      "type": "factual",
+      "description": "Prima: incentivo NASpI descritto come sconto del 20% sui contributi, programma ticinese e importi inventati. Corretto: articolo riscritto. Riferimento: circolare INPS 57/2020; DL 48/2023 art. 10; L. 213/2023 comma 191."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/2026-einstellungsanreize-beitragsentlastungen/",
+      "type": "factual",
+      "description": "Prima: incentivo NASpI descritto come sconto del 20% sui contributi, programma ticinese e importi inventati. Corretto: articolo riscritto. Riferimento: circolare INPS 57/2020; DL 48/2023 art. 10; L. 213/2023 comma 191."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/2026-hiring-incentives-contribution-reliefs/",
+      "type": "factual",
+      "description": "Prima: incentivo NASpI descritto come sconto del 20% sui contributi, programma ticinese e importi inventati. Corretto: articolo riscritto. Riferimento: circolare INPS 57/2020; DL 48/2023 art. 10; L. 213/2023 comma 191."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/incitations-2026-exonerations-contributives/",
+      "type": "factual",
+      "description": "Prima: incentivo NASpI descritto come sconto del 20% sui contributi, programma ticinese e importi inventati. Corretto: articolo riscritto. Riferimento: circolare INPS 57/2020; DL 48/2023 art. 10; L. 213/2023 comma 191."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-crevoladossola-lavorare-ticino-frontalieri/",
+      "type": "factual",
+      "description": "Prima: premio di cassa malati di 120 franchi l'anno e un'iscrizione a pagamento per i ristorni, inesistenti. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese senza infortuni; i ristorni li versano i Cantoni all'Italia e il lavoratore non deve iscriversi né pagare nulla. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP; Accordo Italia-Svizzera del 23.12.2020, art. 9."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-crevoladossola-arbeiten-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio di cassa malati di 120 franchi l'anno e un'iscrizione a pagamento per i ristorni, inesistenti. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese senza infortuni; i ristorni li versano i Cantoni all'Italia e il lavoratore non deve iscriversi né pagare nulla. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP; Accordo Italia-Svizzera del 23.12.2020, art. 9."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-crevoladossola-work-ticino-frontaliers/",
+      "type": "factual",
+      "description": "Prima: premio di cassa malati di 120 franchi l'anno e un'iscrizione a pagamento per i ristorni, inesistenti. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese senza infortuni; i ristorni li versano i Cantoni all'Italia e il lavoratore non deve iscriversi né pagare nulla. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP; Accordo Italia-Svizzera del 23.12.2020, art. 9."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-crevoladossola-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio di cassa malati di 120 franchi l'anno e un'iscrizione a pagamento per i ristorni, inesistenti. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese senza infortuni; i ristorni li versano i Cantoni all'Italia e il lavoratore non deve iscriversi né pagare nulla. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP; Accordo Italia-Svizzera del 23.12.2020, art. 9."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-dongo-lavorare-ticino-frontaliere/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-dongo-wohnen-im-tessin-arbeiten-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-dongo-work-ticino-cross-border/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-dongo-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/tronzano-lago-maggiore-tessin-schweiz/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/lago-maggiore-ticino-switzerland/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/tronzano-lago-maggiore-suisse-tessin/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-galliate-lavorare-ticino-frontaliere/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-galliate-arbeiten-tessin-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-galliate-work-ticino-cross-border/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-galliate-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-solbiate-frontaliere-pratica/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/leben-solbiate-grenzgaenger-praxisleitfaden/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/living-solbiate-cross-border-practical-guide/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-solbiate-frontalier-guide-pratique/",
+      "type": "factual",
+      "description": "Prima: premio LAMal per chi abita in Italia più basso di quello reale. Corretto: nel 2026 un adulto paga tra 279,00 e 487,20 franchi al mese senza infortuni (premi approvati dall'UFSP). Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-valganna-lavorare-ticino-da-frontaliere/",
+      "type": "factual",
+      "description": "Prima: premio LAMal e contributo disoccupazione sbagliati. Corretto: LAMal 279-487 franchi al mese per un adulto nel 2026, disoccupazione 1,1%. Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026; centro d'informazione AVS/AI, opuscolo 2.08 sui contributi all'assicurazione contro la disoccupazione."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-valganna-leben-im-tessin-als-grenzgaenger-arbeiten/",
+      "type": "factual",
+      "description": "Prima: premio LAMal e contributo disoccupazione sbagliati. Corretto: LAMal 279-487 franchi al mese per un adulto nel 2026, disoccupazione 1,1%. Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026; centro d'informazione AVS/AI, opuscolo 2.08 sui contributi all'assicurazione contro la disoccupazione."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-valganna-work-ticino-frontier/",
+      "type": "factual",
+      "description": "Prima: premio LAMal e contributo disoccupazione sbagliati. Corretto: LAMal 279-487 franchi al mese per un adulto nel 2026, disoccupazione 1,1%. Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026; centro d'informazione AVS/AI, opuscolo 2.08 sui contributi all'assicurazione contro la disoccupazione."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-valganna-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio LAMal e contributo disoccupazione sbagliati. Corretto: LAMal 279-487 franchi al mese per un adulto nel 2026, disoccupazione 1,1%. Riferimento: Ufficio federale della sanità pubblica, premi LAMal UE/AELS 2026; centro d'informazione AVS/AI, opuscolo 2.08 sui contributi all'assicurazione contro la disoccupazione."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-impots-single-2026/",
+      "type": "typo",
+      "description": "Prima: caratteri illeggibili e una parola in italiano nella versione francese. Corretto: testo francese ripulito. Riferimento: versione italiana dello stesso articolo."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/swiss-articles/cross-border-mechanic-ticino-salary/",
+      "type": "clarification",
+      "description": "Prima: un paragrafo rimasto in italiano nella versione inglese. Corretto: paragrafo tradotto. Riferimento: versione italiana dello stesso articolo."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/naspi-frontaliers-anforderungen/",
+      "type": "clarification",
+      "description": "Prima: riquadri rimasti in italiano nelle versioni tedesca e inglese. Corretto: riquadri tradotti. Riferimento: versione italiana dello stesso articolo."
+    },
+    {
+      "date": "2026-12-23T20:33:52.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/naspi-frontier-worker-requirements/",
+      "type": "clarification",
+      "description": "Prima: riquadri rimasti in italiano nelle versioni tedesca e inglese. Corretto: riquadri tradotti. Riferimento: versione italiana dello stesso articolo."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/mornago-frontaliere/",
+      "type": "factual",
+      "description": "Prima: premio LAMal di 300-500 franchi e franchigie a scelta (nella versione italiana), domanda del permesso G alla SEM, servizio sanitario italiano gestito dall'INPS. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese con una sola franchigia di 300 franchi; il permesso si chiede all'autorità cantonale; l'esenzione dalla LAMal si chiede al Cantone di lavoro entro tre mesi. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-lentate-lavorare-ticino-frontaliere/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/frontaliere-tasse-single-2026/",
+      "type": "factual",
+      "description": "Prima: riduzione di 7.500 euro per i vecchi frontalieri, con scadenza nel 2033 in una versione. Corretto: i vecchi frontalieri pagano le imposte sullo stipendio solo in Svizzera, senza data di fine; la franchigia di 10.000 euro riguarda chi è tassato anche in Italia; testo riscritto. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-mornago-leben-im-tessin-arbeiten-grenzgaenger/",
+      "type": "factual",
+      "description": "Prima: premio LAMal di 300-500 franchi e franchigie a scelta (nella versione italiana), domanda del permesso G alla SEM, servizio sanitario italiano gestito dall'INPS. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese con una sola franchigia di 300 franchi; il permesso si chiede all'autorità cantonale; l'esenzione dalla LAMal si chiede al Cantone di lavoro entro tre mesi. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/in-lentate-wohnen-im-tessin-arbeiten/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/de/grenzgaenger-artikel/grenzgaenger-steuern-single-2026/",
+      "type": "factual",
+      "description": "Prima: riduzione di 7.500 euro per i vecchi frontalieri, con scadenza nel 2033 in una versione. Corretto: i vecchi frontalieri pagano le imposte sullo stipendio solo in Svizzera, senza data di fine; la franchigia di 10.000 euro riguarda chi è tassato anche in Italia; testo riscritto. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-mornago-work-ticino-cross-border/",
+      "type": "factual",
+      "description": "Prima: premio LAMal di 300-500 franchi e franchigie a scelta (nella versione italiana), domanda del permesso G alla SEM, servizio sanitario italiano gestito dall'INPS. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese con una sola franchigia di 300 franchi; il permesso si chiede all'autorità cantonale; l'esenzione dalla LAMal si chiede al Cantone di lavoro entro tre mesi. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-lentate-work-ticino-frontier-worker/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/frontaliers-taxes-single-2026/",
+      "type": "factual",
+      "description": "Prima: riduzione di 7.500 euro per i vecchi frontalieri, con scadenza nel 2033 in una versione. Corretto: i vecchi frontalieri pagano le imposte sullo stipendio solo in Svizzera, senza data di fine; la franchigia di 10.000 euro riguarda chi è tassato anche in Italia; testo riscritto. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-mornago-travailler-tessin-frontalier/",
+      "type": "factual",
+      "description": "Prima: premio LAMal di 300-500 franchi e franchigie a scelta (nella versione italiana), domanda del permesso G alla SEM, servizio sanitario italiano gestito dall'INPS. Corretto: nel 2026 un adulto che abita in Italia paga tra 279,00 e 487,20 franchi al mese con una sola franchigia di 300 franchi; il permesso si chiede all'autorità cantonale; l'esenzione dalla LAMal si chiede al Cantone di lavoro entro tre mesi. Riferimento: premi LAMal 2026 UE/AELS approvati dall'UFSP."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-lentate-travailler-tessin-frontalier/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/frontaliers-impots-single-2026/",
+      "type": "factual",
+      "description": "Prima: riduzione di 7.500 euro per i vecchi frontalieri, con scadenza nel 2033 in una versione. Corretto: i vecchi frontalieri pagano le imposte sullo stipendio solo in Svizzera, senza data di fine; la franchigia di 10.000 euro riguarda chi è tassato anche in Italia; testo riscritto. Riferimento: Accordo Italia-Svizzera del 23.12.2020, art. 9; L. 83/2023, art. 4."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/en/cross-border-articles/live-jovencan-work-valais-cross-border/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/fr/articles-frontalier/vivre-jovencan-travailler-valais-frontalier/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-jovencan-lavorare-vallese-frontaliere/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/credito-imposta-2026-calcolo-limiti/",
+      "type": "clarification",
+      "description": "Prima: un riferimento ripetuto al vecchio modello Unico nel passo sulla dichiarazione dei redditi. Corretto: riferimento tolto. Riferimento: Agenzia delle Entrate, istruzioni Redditi Persone fisiche 2026."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-frontaliere/vivere-valfurva-e-lavorare-grigioni-da-frontaliere/",
+      "type": "clarification",
+      "description": "Prima: una frase confusa sulla soglia di 10.000 euro nella scheda di Valfurva. Corretto: la frase è stata tolta. Riferimento: L. 83/2023, art. 4; Accordo Italia-Svizzera del 23.12.2020, art. 9."
+    },
+    {
+      "date": "2026-12-23T21:29:58.000Z",
+      "articleId": "https://frontaliereticino.ch/articoli-svizzera/frontalieri-ticino-omnibus-2026/",
+      "type": "clarification",
+      "description": "Prima: una ripetizione nel passo sulla dichiarazione dei redditi. Corretto: ripetizione tolta; il credito per l'imposta svizzera va nel rigo G4 del modello 730 o nel quadro CE del modello Redditi Persone fisiche. Riferimento: Agenzia delle Entrate, istruzioni 730/2026 e Redditi Persone fisiche 2026."
     }
   ]
 }

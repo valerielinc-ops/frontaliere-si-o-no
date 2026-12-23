@@ -1,7 +1,7 @@
 {
   "key": "sune-egge",
   "label": "Fachspital Sune-Egge",
-  "generatedAt": "2026-12-23T13:15:36.415Z",
+  "generatedAt": "2026-12-23T21:53:26.560Z",
   "total": 5,
   "discovered": null,
   "parsed": 3,
@@ -17,13 +17,62 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 163911,
-  "avgDurationMs": 163911,
+  "durationMs": 4263,
+  "avgDurationMs": 4263,
   "durationHistory": [
-    163911
+    4263
   ],
   "newJobs": [],
   "updatedJobs": [
+    {
+      "id": "sune-egge-affdfbd381b4",
+      "slug": "trainee-health-professional-trainee-health-professional-fachspital-sune-egge-zurich",
+      "company": "Fachspital Sune-Egge",
+      "companyKey": "sune-egge",
+      "companyDomain": "swsieber.ch",
+      "title": "Auszubildende Fachfrau Gesundheit / Auszubildender Fachmann Gesundheit",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://swsieber.jobs.personio.com/job/2763228",
+      "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:53:21.940Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-21",
+      "postedDate": "2026-08-21",
+      "postingDateSource": "reported",
+      "applyUrl": "https://swsieber.jobs.personio.com/job/2763228",
+      "needsRetranslation": false,
+      "firstSeenAt": "2026-08-21T22:11:08.964Z",
+      "salaryMin": 8900,
+      "salaryMax": 15100,
+      "salarySource": "estimated",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T21:53:21.940Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "sune-egge-ed9abf7c66ee",
       "slug": "assistente-spirituale-ospedaliero-a-60-100-fachspital-sune-egge-zurich",
@@ -36,7 +85,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2947453",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:50.973Z",
+      "crawledAt": "2026-12-23T21:53:22.239Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:12:50.973Z",
+      "validThrough": "2027-03-23T21:53:22.239Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -69,10 +118,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "sune-egge-0e1c8dca288b",
       "slug": "dipl-professionista-hf-60-100-fachspital-sune-egge-zurich",
@@ -85,7 +131,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2904410",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:50.858Z",
+      "crawledAt": "2026-12-23T21:53:22.102Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -109,7 +155,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:12:50.858Z",
+      "validThrough": "2027-03-02T21:53:22.102Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -117,52 +163,6 @@
         "richness": 22,
         "translation": 25,
         "completeness": 23
-      }
-    },
-    {
-      "id": "sune-egge-affdfbd381b4",
-      "slug": "trainee-health-professional-trainee-health-professional-fachspital-sune-egge-zurich",
-      "company": "Fachspital Sune-Egge",
-      "companyKey": "sune-egge",
-      "companyDomain": "swsieber.ch",
-      "title": "Auszubildende Fachfrau Gesundheit / Auszubildender Fachmann Gesundheit",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://swsieber.jobs.personio.com/job/2763228",
-      "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:50.687Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-21",
-      "postedDate": "2026-08-21",
-      "postingDateSource": "reported",
-      "applyUrl": "https://swsieber.jobs.personio.com/job/2763228",
-      "needsRetranslation": false,
-      "firstSeenAt": "2026-08-21T22:11:08.964Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
-      "salarySource": "estimated",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:12:50.687Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
       }
     },
     {
@@ -261,5 +261,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

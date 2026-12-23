@@ -47,6 +47,7 @@ import {
   jobMatchFeatures,
   jobMatchFeaturesByLocale,
   keywordAcrossTextJoin,
+  textHasKeyword,
   matchesSearchQuery,
   compileSearchQuery,
   paddedLocHaystack,
@@ -309,7 +310,8 @@ function lowerBoundString(sorted, value) {
  * una parola dell'haystack che inizia con `t`». Le parole che iniziano con `t`
  * sono contigue in un elenco ordinato (stesso ordine di `<` fra stringhe): le
  * trova una ricerca binaria del lower bound di `t`, poi si avanza finché
- * `startsWith(t)`. Una query è l'AND dei suoi token.
+ * `startsWith(t)`. Un token corto (`compiled.whole`) chiede `' ' + t + ' '`,
+ * cioè la parola `t` esatta. Una query è l'AND dei suoi token.
  *
  * L'haystack di riga è calcolato con la STESSA `searchHaystack(job,
  * jobMatchFeatures(job, locale), locale)` dello scorer, non con una copia: se
@@ -656,6 +658,8 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
    * dello scorer — con tre scorciatoie ESATTE:
    *   1. il titolo (breve) per primo;
    *   2. la descrizione solo se il Bloom dei trigrammi non la esclude;
+   *   2bis. il Bloom esclude solo sottostringhe assenti, quindi vale anche per
+   *      la regola di parola di `textHasKeyword`, che ne è un sottoinsieme;
    *   3. la giunzione titolo/descrizione solo per una keyword con uno spazio:
    *      il testo unito è `${titolo} ${descrizione}`, una keyword senza spazio
    *      che lo attraversa non può includere il separatore, quindi sta tutta
@@ -668,7 +672,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
     const queryBits = keyword.length >= 3 ? descriptionTrigramBloomQueryBits(keyword) : [];
     const spansJoin = keyword.includes(' ');
     return lazyMask(`kw:${locale || ''}:${keyword}`, need, (i) => {
-      if (titleTexts[i].includes(keyword)) return true;
+      if (textHasKeyword(titleTexts[i], keyword)) return true;
       const text = descriptions[i];
       let mayContain = true;
       if (queryBits.length > 0 && keyword.length <= text.length) {
@@ -677,7 +681,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
           if ((blooms[offset + (bit >>> 5)] & (1 << (bit & 31))) === 0) { mayContain = false; break; }
         }
       }
-      if (mayContain && text.includes(keyword)) return true;
+      if (mayContain && textHasKeyword(text, keyword)) return true;
       return spansJoin && keywordAcrossTextJoin(titleTexts[i], text, keyword);
     });
   };
@@ -689,12 +693,12 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
     () => fromIndices(localeData(locale).postings.get(token) || []));
   const idMask = (id) => cache.getOrBuild(`id:${id}`, () => fromIndices(idPostings().get(id) || []));
 
-  /** `jobSector.includes(s) || titleText.includes(s)` (titleText dipende dal locale). */
+  /** `textHasKeyword` su `jobSector` o `titleText` (titleText dipende dal locale). */
   const sectorMask = (locale, sector) => cache.getOrBuild(`sector:${locale || ''}:${sector}`, () => {
     const bitset = newBitset(words);
     const sectors = baseData().sectorTexts;
     const { titleTexts } = localeData(locale);
-    for (let i = 0; i < n; i++) if (sectors[i].includes(sector) || titleTexts[i].includes(sector)) setBit(bitset, i);
+    for (let i = 0; i < n; i++) if (textHasKeyword(sectors[i], sector) || textHasKeyword(titleTexts[i], sector)) setBit(bitset, i);
     return bitset;
   });
 
@@ -725,11 +729,12 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
    */
   const compiledQueries = new Map();
   const searchVocabulary = (locale) => once(`vocab:${locale || ''}`, () => buildSearchVocabulary(rows, locale));
-  const prefixTokenMask = (locale, token) => cache.getOrBuild(`stok:${locale || ''}:${token}`, () => {
+  const searchTokenMask = (locale, token, whole) => cache.getOrBuild(`stok:${locale || ''}:${whole ? '=' : ''}${token}`, () => {
     const vocabulary = searchVocabulary(locale);
     const bitset = newBitset(words);
     const { words: vocabularyWords, offsets, postings } = vocabulary;
-    for (let k = lowerBoundString(vocabularyWords, token); k < vocabularyWords.length && vocabularyWords[k].startsWith(token); k++) {
+    const fits = (word) => (whole ? word === token : word.startsWith(token));
+    for (let k = lowerBoundString(vocabularyWords, token); k < vocabularyWords.length && fits(vocabularyWords[k]); k++) {
       for (let p = offsets[k]; p < offsets[k + 1]; p++) setBit(bitset, postings[p]);
     }
     return bitset;
@@ -752,8 +757,8 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
       });
     }
     let result = null;
-    for (const token of compiled.tokens) {
-      const mask = prefixTokenMask(locale, token);
+    for (const [t, token] of compiled.tokens.entries()) {
+      const mask = searchTokenMask(locale, token, compiled.whole[t]);
       result = result ? bitsetAnd(result, mask) : mask;
       if (bitsetIsEmpty(result)) break;
     }
@@ -788,7 +793,7 @@ export function createJobAlertCandidateIndex(jobs, { nowMs, budgetBytes = DEFAUL
    *  - `canton`: `cantons.includes(jobCanton)` (senza il `jobCanton &&` del filtro
    *    geo: una stringa vuota in `cantons` combacia con un cantone vuoto) =
    *    OR(canton:c per ogni c);
-   *  - `sector`: `sectors.some(s => jobSector.includes(s) || titleText.includes(s))`
+   *  - `sector`: `sectors.some(s => textHasKeyword(jobSector, s) || textHasKeyword(titleText, s))`
    *    = OR(sector:s); `contract`: `contractTypes.some(c => jobContract.includes(c))`.
    *
    * Sono le stesse maschere che `candidateMask` compone per scegliere le righe,

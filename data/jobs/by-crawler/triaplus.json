@@ -1,7 +1,7 @@
 {
   "crawlerKey": "triaplus",
-  "assembledAt": "2026-12-23T13:46:54.310Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:03:07.518Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "triaplus-7447ca6f14b3",
@@ -34,7 +34,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-koch-koechin-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:42.030Z",
+      "crawledAt": "2026-12-23T21:03:03.347Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -72,22 +72,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:21.692Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:42.030Z",
+      "validThrough": "2027-01-22T21:03:03.347Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-fachfrau-mann-hauswirtschaft-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:40.323Z",
+      "crawledAt": "2026-12-23T21:03:02.655Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -157,22 +157,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:21.036Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:40.323Z",
+      "validThrough": "2027-01-22T21:03:02.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://karriere.triaplus.ch/jobs/lehrstelle-als-fachmann-frau-betriebsunterhalt-efz/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:38.613Z",
+      "crawledAt": "2026-12-23T21:03:01.941Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -242,22 +242,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T21:17:19.721Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 7800,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 7800,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:38.613Z",
+      "validThrough": "2027-01-22T21:03:01.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "url": "https://karriere.triaplus.ch/jobs/praktikant-pflege-m-w-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:37.928Z",
+      "crawledAt": "2026-12-23T21:03:01.117Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -328,22 +328,22 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:16:30.978Z",
-      "salaryMin": 77500,
-      "salaryMax": 108000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 108000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:37.928Z",
+      "validThrough": "2027-01-22T21:03:01.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ausbildung-zur-diplomierten-pflegefachperson-hf-psychiatrie-2/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:37.205Z",
+      "crawledAt": "2026-12-23T21:03:00.406Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:37.205Z",
+      "validThrough": "2027-01-22T21:03:00.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +462,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-w-m-d-stationaer-gerontostation-2-lebenshaelfte/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:36.490Z",
+      "crawledAt": "2026-12-23T21:02:59.715Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -542,7 +542,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:36.490Z",
+      "validThrough": "2027-01-22T21:02:59.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +577,7 @@
       "url": "https://karriere.triaplus.ch/jobs/oberaerztin-w-m-d-fuer-kinder-und-jugendpsychiatrie-ambulant-3/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:35.771Z",
+      "crawledAt": "2026-12-23T21:02:58.969Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -675,7 +675,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:35.771Z",
+      "validThrough": "2027-01-22T21:02:58.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -710,7 +710,7 @@
       "url": "https://karriere.triaplus.ch/jobs/oberpsychologin-w-m-d-kinder-und-jugendpsychiatrie-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:35.047Z",
+      "crawledAt": "2026-12-23T21:02:58.218Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -805,7 +805,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:35.047Z",
+      "validThrough": "2027-01-22T21:02:58.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -840,7 +840,7 @@
       "url": "https://karriere.triaplus.ch/jobs/fachperson-gesundheit-akut-und-allgemeinpsychiatrie/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:34.355Z",
+      "crawledAt": "2026-12-23T21:02:57.507Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -889,7 +889,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:34.355Z",
+      "validThrough": "2027-01-22T21:02:57.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -923,7 +923,7 @@
       "url": "https://karriere.triaplus.ch/jobs/stv-stationsleiterin-w-m-d-akut-und-allgemeinpsychiatrie/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:33.610Z",
+      "crawledAt": "2026-12-23T21:02:56.787Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -977,7 +977,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:33.610Z",
+      "validThrough": "2027-01-22T21:02:56.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1012,7 +1012,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ernaehrungsberaterin-w-m-d-im-stundenlohn/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:32.906Z",
+      "crawledAt": "2026-12-23T21:02:56.060Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1095,7 +1095,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:32.906Z",
+      "validThrough": "2027-01-22T21:02:56.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1130,7 +1130,7 @@
       "url": "https://karriere.triaplus.ch/jobs/fachperson-gesundheit-stationaer-gerontostation-2-lebenshaelfte/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:32.217Z",
+      "crawledAt": "2026-12-23T21:02:55.353Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1213,7 +1213,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:32.217Z",
+      "validThrough": "2027-01-22T21:02:55.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1248,7 +1248,7 @@
       "url": "https://karriere.triaplus.ch/jobs/assistenzaerztin-oder-fachaerztin-w-m-d-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:31.500Z",
+      "crawledAt": "2026-12-23T21:02:54.654Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1297,7 +1297,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T13:46:31.500Z",
+      "validThrough": "2027-02-25T21:02:54.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1332,7 +1332,7 @@
       "url": "https://karriere.triaplus.ch/jobs/leitende-aerztin-leitender-arzt-stationaer-mitglied-der-klinikleitung/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:30.791Z",
+      "crawledAt": "2026-12-23T21:02:53.974Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1382,7 +1382,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:46:30.791Z",
+      "validThrough": "2027-03-23T21:02:53.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1417,7 +1417,7 @@
       "url": "https://karriere.triaplus.ch/jobs/psychologin-oder-psychologe-mit-fachtitel-neuropsychologie-m-w-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:30.102Z",
+      "crawledAt": "2026-12-23T21:02:53.277Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1466,7 +1466,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:30.102Z",
+      "validThrough": "2027-01-22T21:02:53.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1501,7 +1501,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-w-m-d-fuer-psychiatrie-und-psychotherapie-ambulant/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:29.343Z",
+      "crawledAt": "2026-12-23T21:02:52.570Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1552,7 +1552,7 @@
       },
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:46:29.343Z",
+      "validThrough": "2027-01-22T21:02:52.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1587,7 +1587,7 @@
       "url": "https://karriere.triaplus.ch/jobs/dipl-pflegefachperson-hf-fh-spezialstation-fuer-depressionsbehandlung/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:28.611Z",
+      "crawledAt": "2026-12-23T21:02:51.886Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1638,7 +1638,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T13:46:28.611Z",
+      "validThrough": "2027-02-15T21:02:51.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1672,7 +1672,7 @@
       "url": "https://karriere.triaplus.ch/jobs/seelsorgerin-w-m-d/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:27.919Z",
+      "crawledAt": "2026-12-23T21:02:51.184Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1725,7 +1725,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T13:46:27.919Z",
+      "validThrough": "2027-02-22T21:02:51.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1760,7 +1760,7 @@
       "url": "https://karriere.triaplus.ch/jobs/stv-stationsleiterin-m-w-d-gerontostation-fuer-neurokognitive-erkrankungen/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:27.227Z",
+      "crawledAt": "2026-12-23T21:02:50.479Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1811,7 +1811,7 @@
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T13:46:27.227Z",
+      "validThrough": "2027-02-24T21:02:50.479Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1846,7 +1846,7 @@
       "url": "https://karriere.triaplus.ch/jobs/ausbildungspraktikum-sozialpaedagogik-befristet-fuer-6-12-monate-ab-dem-herbstsemester-2027/",
       "source": "Triaplus AG Dedicated Parser (WordPress career site)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:26.529Z",
+      "crawledAt": "2026-12-23T21:02:49.780Z",
       "addressLocality": "Oberwil",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1882,22 +1882,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T23:00:53.750Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:46:26.529Z",
+      "validThrough": "2027-03-18T21:02:49.780Z",
       "validThroughSource": "last-observed-window"
     },
     {

@@ -15,7 +15,7 @@ const criticalTranslations: Record<string, string> = {
  'consent.essential': 'Essential cookies',
  'consent.alwaysOn': 'Always on',
  'consent.analytics': 'Analytics cookies (Google Analytics)',
- 'consent.advertising': 'Advertising cookies (Google AdSense)',
+ 'consent.advertising': 'Advertising cookies (Google AdSense and Google Ad Manager)',
  'consent.acceptAll': 'Accept all',
  'consent.rejectAll': 'Reject non-essential',
  'consent.customize': 'Customize',
@@ -115,7 +115,7 @@ const criticalTranslations: Record<string, string> = {
  'guide.tabs.salarySurvey': 'Salaries',
  'guide.tabs.glossary': 'Glossary',
  'guide.tabs.faq': 'FAQ',
- 'guide.tabs.ristorni': 'Tax Refunds',
+ 'guide.tabs.ristorni': 'Ristorni',
  // comparators/simulator (from en-core.ts — duplicated here for sync availability)
  'comparators.exchange': 'Currency Exchange',
  'comparators.mobile': 'Mobile Plans',

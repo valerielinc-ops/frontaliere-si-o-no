@@ -6,13 +6,8 @@
  * `perCrossing[slug]` = 24 cells indexed by hour, each `null | {min, avg, max,
  * samples}` in TOTAL crossing minutes.
  *
- * TIME ZONE — the index is a UTC hour. The cell is written by
- * functions/src/trafficSchedulerCore.js (`new Date().getHours()`), which runs in
- * the traffic-scheduler.yml GitHub Actions job: a UTC runner with no TZ set, and
- * scripts/snapshot-border-wait-history.mjs falls back to `getUTCHours()` for
- * rows without the field. The site's own page shows the raw number as if it
- * were local time; here it is converted, date by date, to Europe/Zurich (UTC+1
- * in winter, UTC+2 in summer) BEFORE it is spoken. A «7» in the file is «8:00»
+ * TIME ZONE — the index is a UTC hour; `./border-wait-local-hour.mjs` converts it,
+ * date by date, to Europe/Zurich BEFORE it is spoken. A «7» in the file is «8:00»
  * on a winter morning.
  *
  * Pure module apart from reading the history directory.
@@ -20,32 +15,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { zurichHour } from './border-wait-local-hour.mjs';
 import { isAttestedWaitCell, windowFileNames } from './border-wait-ranking.mjs';
 
-export const BORDER_TIME_ZONE = 'Europe/Zurich';
+export { BORDER_TIME_ZONE, zurichHour } from './border-wait-local-hour.mjs';
 /** A cell is told only when enough readings stand behind it, on enough working days. */
 export const MIN_CELL_SAMPLES = 4;
 export const MIN_CELL_DAYS = 3;
 /** Under this worst-hour average (minutes) the week is «tranquilla»: nothing to avoid. */
 export const CALM_BELOW_MINUTES = 3;
-
-const zurichParts = new Intl.DateTimeFormat('en-GB', {
-  timeZone: BORDER_TIME_ZONE,
-  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short',
-});
-const WEEKDAY = Object.freeze({ Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 });
-
-/**
- * The Zurich wall-clock hour of a UTC history cell.
- * @param {string} dayIso UTC day of the file («YYYY-MM-DD»)
- * @param {number} utcHour 0..23
- * @returns {{ hour: number, weekday: number, date: string }} weekday 1 = Monday … 7 = Sunday
- */
-export function zurichHour(dayIso, utcHour) {
-  const [y, m, d] = String(dayIso).split('-').map(Number);
-  const parts = Object.fromEntries(zurichParts.formatToParts(new Date(Date.UTC(y, m - 1, d, utcHour))).map((p) => [p.type, p.value]));
-  return { hour: Number(parts.hour), weekday: WEEKDAY[parts.weekday], date: `${parts.year}-${parts.month}-${parts.day}` };
-}
 
 /**
  * Hourly cells of the window, by Zurich hour, working days (Mon–Fri) only.

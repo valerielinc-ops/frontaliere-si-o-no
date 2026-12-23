@@ -6,12 +6,12 @@
  * user is currently doing. The email is also subscribed to the newsletter.
  *
  * Variants adapt to context:
- * - 'tax_checklist' →"Scarica la checklist fiscale 2026"
- * - 'salary_guide' →"Guida gratuita: come negoziare lo stipendio"
+ * - 'tax_checklist' →"Checklist fiscale per frontalieri"
+ * - 'salary_guide' →"Guida allo stipendio del frontaliere"
  * - 'relocation' →"Checklist trasloco Italia→Svizzera"
- * - 'insurance' →"Guida LAMal: scegli l'assicurazione giusta"
- * - 'pension' →"Pianifica la pensione: guida AVS/LPP + INPS"
- * - 'generic' →"Guida completa del frontaliere 2026"
+ * - 'insurance' →"Guida LAMal per frontalieri"
+ * - 'pension' →"Guida alla pensione tra Svizzera e Italia"
+ * - 'generic' →"Guida essenziale per frontalieri"
  *
  * Dismissed for 14 days. Does not show if already subscribed.
  */
@@ -19,7 +19,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
  Download, Send, CheckCircle2, Loader2, AlertCircle,
- FileText, Shield, Gift, Users, X, ArrowRight, Mail,
+ FileText, Shield, Gift, X, ArrowRight, Mail,
 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
@@ -37,11 +37,6 @@ import SocialSignInButtons from '@/components/shared/SocialSignInButtons';
 import { isDismissalActive, NEWSLETTER_SUBSCRIBED_KEY as SUBSCRIBED_KEY } from '@/services/newsletterCtaState';
 import { readStorageItem, writeStorageItem } from '@/services/storageAvailability';
 import { useCaptureImpression } from '@/hooks/useCaptureImpression';
-import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '@/constants';
-
-const formatRate = DEFAULT_EXCHANGE_RATE.toFixed(4).replace('.', ',');
-const formatDate = DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/');
-const formatEuro = (value: number) => Math.round(value).toLocaleString('de-CH').replace(/[’']/g, '.');
 
 /** Last-touch attribution for a login started from this box (see authService). */
 const LEAD_MAGNET_AUTH_ATTRIBUTION = { cta: 'lead_magnet_social', component: 'LeadMagnetCTA' } as const;
@@ -144,603 +139,15 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promis
  new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`timeout: ${label} after ${ms}ms`)), ms)),
  ]);
 
-// ─── PDF Checklist Generator ─────────────────────────────────────────────
+// ─── PDF checklist (lazy) ────────────────────────────────────────────────
 
-const CHECKLIST_CONTENT: Record<LeadMagnetVariant, { title: string; subtitle: string; intro: string; sections: { heading: string; items: string[] }[]; nextSteps: string[] }> = {
- tax_checklist: {
- title: 'Checklist Fiscale Frontaliere 2026',
- subtitle: 'Scadenze, deduzioni e obblighi per lavoratori frontalieri CH-IT',
- intro: 'Questa guida riassume tutti gli obblighi fiscali di un lavoratore frontaliere con permesso G in Canton Ticino. Aggiornata al Nuovo Accordo fiscale Italia-Svizzera entrato in vigore il 17 luglio 2023 e alle aliquote IRPEF 2026.',
- sections: [
- { heading: 'Calendario Scadenze Fiscali', items: [
- 'Febbraio: Ricevi il Lohnausweis (certificato di salario) dal datore svizzero',
- 'Marzo: Scarica il CU (Certificazione Unica) se hai redditi italiani',
- 'Entro 30 aprile: Invio Modello 730 (dipendenti) o Redditi PF (autonomi)',
- 'Entro 30 giugno: Versamento IRPEF a saldo anno precedente + 1° acconto (40%)',
- 'Entro 30 settembre: Invio Modello Redditi PF per chi non usa il 730',
- 'Entro 30 novembre: Versamento 2° acconto IRPEF (60%)',
- 'Dicembre: Verifica conguaglio imposta alla fonte sul cedolino svizzero',
- ]},
- { heading: 'Deduzioni e Agevolazioni Fiscali', items: [
- 'Franchigia IRPEF: EUR 10.000 dal 2024 per il reddito tassato in Italia (L. 83/2023 art. 4; dal 2027 D.Lgs. 117/2026 art. 217)',
- 'Vecchi frontalieri ex art. 9: salario imponibile solo in Svizzera, quindi la franchigia IRPEF non serve',
- 'Credito d\'imposta estero: Art. 165 TUIR - le imposte alla fonte svizzere riducono l\'IRPEF dovuta in Italia',
- 'Contributi AVS/AI/IPG (5.3%): deducibili integralmente dal reddito imponibile italiano',
- 'Contributi AD (1.1%): deducibili dal reddito imponibile italiano',
- 'Contributi LPP (2o pilastro): deducibili fino al limite previsto dalla normativa italiana',
- 'Premio LAMal: deducibile come onere sanitario (quadro E del 730, rigo E1)',
- 'Spese di trasporto: deducibili fino a EUR 2.500/anno (abbonamento treno, pedaggi, carburante)',
- 'Pilastro 3a: i versamenti volontari (max CHF 7.258/anno) sono deducibili in Svizzera ma NON in Italia',
- ]},
- { heading: 'Imposta alla Fonte in Canton Ticino', items: [
- 'Tabella A (80%): Celibi/nubili senza figli a carico',
- 'Tabella B: Coniugati con un solo reddito (coniuge non lavora)',
- 'Tabella C (80%): Coniugati con doppio reddito',
- 'Tabella H: Famiglie monoparentali',
- 'Riduzione per figli: circa 1-1.5% di riduzione dell\'aliquota per ogni figlio a carico',
- 'Esempio: CHF 6.000/mese lordi, tabella A, 0 figli = circa 10.3% di imposta alla fonte',
- 'L\'80% dell\'imposta alla fonte viene riversato ai comuni italiani di residenza come"ristorno"',
- ]},
- { heading: 'Documenti da Conservare (min. 5 anni)', items: [
- 'Lohnausweis annuale (certificato di salario svizzero)',
- 'Cedolini paga mensili con dettaglio trattenute',
- 'Attestazione imposte alla fonte trattenute',
- 'Ricevute versamenti LPP e Pilastro 3a',
- 'Contratto di lavoro svizzero vigente',
- 'Permesso G e relative ricevute di rinnovo',
- 'Giustificativi spese di trasporto (abbonamenti, ricevute pedaggi, fatture carburante)',
- 'Polizza LAMal e ricevute premi pagati',
- 'Ricevuta dichiarazione redditi italiana con prospetto liquidazione',
- 'Estratto conto contributi INPS e AVS',
- ]},
- { heading: 'Errori Fiscali Comuni da Evitare', items: [
- 'NON dimenticare di dichiarare il reddito svizzero in Italia (e\' obbligatorio anche con il Nuovo Accordo)',
- 'NON confondere franchigia EUR 10.000 con esenzione totale: sopra EUR 10.000 si paga IRPEF',
- 'NON dimenticare di applicare il credito d\'imposta estero: senza, paghi le tasse DUE volte',
- 'NON versare il Pilastro 3a pensando di dedurlo in Italia: e\' deducibile solo in Svizzera',
- 'Verifica il codice fiscale corretto sul Lohnausweis: errori causano problemi con il 730',
- 'Conserva TUTTO per almeno 5 anni: l\'Agenzia delle Entrate puo\' controllare retroattivamente',
- ]},
- ],
- nextSteps: [
- 'Usa il calcolatore stipendio netto su frontaliereticino.ch per simulare la tua situazione',
- 'Consulta un commercialista specializzato in fiscalita\' transfrontaliera',
- 'Capisci come funzionano i ristorni su frontaliereticino.ch/tasse-e-pensione/ristorni-fiscali/',
- 'Iscriviti alla newsletter per ricevere avvisi sulle scadenze fiscali',
- ],
- },
- salary_guide: {
- title: 'Guida Stipendio Netto Frontaliere 2026',
- subtitle: 'Calcola, confronta e negozia il tuo stipendio in Svizzera',
- intro: 'Questa guida ti aiuta a capire quanto guadagnerai effettivamente come frontaliere in Canton Ticino. Include tutte le trattenute svizzere, l\'imposta alla fonte, e la tassazione italiana residua. Aggiornata alle aliquote 2026.',
- sections: [
- { heading: 'Contributi Sociali Svizzeri (a carico dipendente)', items: [
- 'AVS/AI/IPG (1o pilastro previdenza): 5.3% dello stipendio lordo',
- 'AD (Assicurazione Disoccupazione): 1.1% fino a CHF 148.200/anno',
- 'AD supplementare: 0.5% sulla parte oltre CHF 148.200',
- 'LAINF (Infortuni non professionali): 0.5-1.5% (varia per settore e azienda)',
- 'IJM (Indennita\' giornaliera malattia): 0.5-1.5% (varia per contratto collettivo)',
- 'LPP (2o pilastro - cassa pensione): varia per eta\' e piano aziendale',
- ' - 25-34 anni: circa 7% (3.5% dipendente + 3.5% datore)',
- ' - 35-44 anni: circa 10% (5% + 5%)',
- ' - 45-54 anni: circa 15% (7.5% + 7.5%)',
- ' - 55-65 anni: circa 18% (9% + 9%)',
- 'TOTALE trattenute dipendente: dal 15% al 27% circa del lordo',
- ]},
- { heading: 'Esempio Pratico: CHF 6.000/mese lordi', items: [
- 'Stipendio lordo mensile: CHF 6.000',
- 'AVS/AI/IPG (5.3%): - CHF 318',
- 'AD (1.1%): - CHF 66',
- 'LAINF (0.7%): - CHF 42',
- 'IJM (0.8%): - CHF 48',
- 'LPP 35-44 anni (5%): - CHF 300',
- 'Imposta alla fonte Tab. A (10.3%): - CHF 618',
- '= Netto svizzero: circa CHF 4.608/mese',
- `Convertito in EUR (tasso ${formatRate}, ${formatDate}): circa EUR ${formatEuro(4608 * DEFAULT_EXCHANGE_RATE)}/mese`,
- 'Meno IRPEF residua italiana (dopo credito imposta): circa - EUR 150-300/mese',
- `= Netto finale effettivo: circa EUR ${formatEuro(4608 * DEFAULT_EXCHANGE_RATE - 300)}-${formatEuro(4608 * DEFAULT_EXCHANGE_RATE - 150)}/mese`,
- ]},
- { heading: 'Tabelle Imposta alla Fonte - Aliquote Indicative', items: [
- 'CHF 4.000/mese: Tab A ~6.5%, Tab B ~2.8%, Tab C ~5.2%',
- 'CHF 5.000/mese: Tab A ~8.5%, Tab B ~4.5%, Tab C ~7.0%',
- 'CHF 6.000/mese: Tab A ~10.3%, Tab B ~6.2%, Tab C ~8.5%',
- 'CHF 7.000/mese: Tab A ~12.0%, Tab B ~7.8%, Tab C ~10.0%',
- 'CHF 8.000/mese: Tab A ~13.5%, Tab B ~9.2%, Tab C ~11.5%',
- 'CHF 10.000/mese: Tab A ~15.8%, Tab B ~11.5%, Tab C ~13.5%',
- 'NOTA: le aliquote esatte dipendono da cantone, comune, chiesa e figli a carico',
- ]},
- { heading: 'Consigli per la Negoziazione Salariale', items: [
- 'Confronta SEMPRE il netto, non il lordo: un CHF 7.000 lordo puo\' rendere meno di un CHF 6.500 con benefit migliori',
- 'Verifica la 13esima: obbligatoria in molti CCL (Contratti Collettivi di Lavoro) svizzeri',
- 'Chiedi il piano LPP aziendale: alcune aziende offrono contributi extra (sovraobbligatorio)',
- 'Negozia rimborso spese di trasporto: CHF 100-200/mese per chi abita lontano dal confine',
- 'Valuta i benefit non monetari: parcheggio aziendale, buoni pasto, formazione pagata',
- 'Stipendio minimo di riferimento in Ticino: CHF 19.75/ora (contratto tipo dal 2021)',
- 'Settori ben pagati per frontalieri: farmaceutico (mediana CHF 7.500), IT (CHF 7.000), finanza (CHF 8.000)',
- 'Usa frontaliereticino.ch/confronta-stipendi per confrontare il tuo stipendio con il mercato',
- ]},
- ],
- nextSteps: [
- 'Simula il tuo stipendio netto esatto su frontaliereticino.ch',
- 'Confronta il potere d\'acquisto CH vs IT con il comparatore costo della vita',
- 'Valuta se convenga il Permesso B (residente) vs Permesso G (frontaliere)',
- 'Scarica il tuo report PDF personalizzato dopo la simulazione',
- ],
- },
- relocation: {
- title: 'Checklist Completa: Iniziare a Lavorare in Svizzera',
- subtitle: 'Guida passo-passo per nuovi frontalieri dall\'Italia',
- intro: 'Questa checklist copre tutto cio\' che devi fare prima, durante e dopo l\'inizio del tuo lavoro come frontaliere in Canton Ticino. Segui i passi in ordine per non dimenticare nulla.',
- sections: [
- { heading: 'FASE 1: Prima dell\'Inizio (2-4 settimane prima)', items: [
- 'Firma il contratto di lavoro svizzero (verifica durata, preavviso, CCL applicato)',
- 'Richiedi il Permesso G al Comune svizzero dove lavorerai (serve contratto + documento identita\')',
- 'Verifica di risiedere in un comune di frontiera riconosciuto (entro 20 km dal confine)',
- 'Apri un conto bancario svizzero (UBS, Credit Suisse, PostFinance, Raiffeisen, BancaStato)',
- 'Documenti per il conto: passaporto/CI, permesso G, contratto di lavoro, prova di residenza italiana',
- 'Comunica al tuo Comune italiano di residenza l\'inizio dell\'attivita\' frontaliera',
- 'Richiedi la tessera TEAM (Tessera Europea Assicurazione Malattia) alla tua ASL',
- ]},
- { heading: 'FASE 2: Assicurazione Sanitaria (entro 3 mesi)', items: [
- 'SCELTA CRUCIALE: LAMal svizzera oppure SSN italiano (diritto di opzione)',
- 'Per restare al SSN serve una domanda formale di esenzione dalla LAMal entro 3 mesi; poi la scelta non si cambia liberamente',
- 'Se scegli LAMal svizzera:',
- ' - Confronta almeno 5 casse malati (i premi variano fino al 40%)',
- ' - Scegli il modello: Telmed (miglior rapporto qualita\'/prezzo, sconto 10-12%)',
- ' - Scegli la franchigia: CHF 2.500 se sei giovane e sano (risparmio max)',
- ' - Casse consigliate in Ticino: Assura, Helsana, CSS, Swica, Concordia',
- 'Se scegli SSN italiano:',
- ' - Compila il modulo di esenzione dalla LAMal (presso il Cantone)',
- ' - Mantieni l\'iscrizione al SSN e paga il ticket regionale',
- ' - Cure in Svizzera coperte solo per urgenze con la TEAM',
- 'CONSIGLIO: LAMal conviene se lavori a lungo in CH; SSN se hai famiglia in Italia',
- 'Verifica copertura LAINF (infortuni): automatica tramite il datore di lavoro',
- ]},
- { heading: 'FASE 3: Trasporto e Logistica', items: [
- 'Calcola il percorso ottimale: Google Maps al mattino alle 7:00 per tempi reali',
- 'Valico di Chiasso/Brogeda: 30-60 min di coda nelle ore di punta (7:00-8:30)',
- 'Valico di Ponte Tresa: generalmente meno trafficato',
- 'Alternativa treno TILO: S10/S40 da Como/Varese, abbonamento mensile circa CHF 200-350',
- 'Vignetta autostradale svizzera: CHF 40/anno (obbligatoria per autostrada)',
- 'Pedaggio autostradale italiano: verifica il costo annuo sulla tua tratta',
- 'Carpooling: cerca gruppi su BlaBlaCar Daily o Facebook"Frontalieri Carpooling"',
- 'Costi medi pendolarismo auto: CHF 400-600/mese (carburante + pedaggi + usura)',
- 'Parcheggio in Svizzera: CHF 100-250/mese in citta\'; gratuito in molte zone industriali',
- ]},
- { heading: 'FASE 4: Primi Giorni di Lavoro', items: [
- 'Porta il Permesso G (originale) al datore il primo giorno',
- 'Fornisci le coordinate bancarie svizzere per l\'accredito stipendio',
- 'Verifica con HR: tabella imposta alla fonte corretta (A/B/C/H), numero figli, chiesa',
- 'Chiedi il regolamento aziendale: orari, ferie, malattia, home office',
- 'Attiva l\'app SwissCovid se richiesto e SuisseID per servizi online',
- 'Conserva tutti i cedolini paga dal primo mese',
- ]},
- { heading: 'FASE 5: Dopo i Primi 3 Mesi', items: [
- 'Verifica il primo cedolino: controlla che le trattenute corrispondano alla tua tabella',
- 'Iscriviti al Pilastro 3a per il risparmio previdenziale agevolato (max CHF 7.258/anno)',
- 'Apri un conto Wise o Revolut per il cambio CHF/EUR a tassi vantaggiosi',
- 'Verifica i ristorni comunali: controlla quanto il tuo comune riceve dalla Svizzera',
- 'Inizia a raccogliere i documenti per la dichiarazione redditi italiana',
- 'Considera un commercialista specializzato per la prima dichiarazione',
- ]},
- ],
- nextSteps: [
- 'Calcola il tuo stipendio netto su frontaliereticino.ch',
- 'Confronta le casse malati con il comparatore LAMal su frontaliereticino.ch',
- 'Consulta la mappa dei valichi e del traffico in tempo reale',
- 'Leggi le esperienze di altri frontalieri nella sezione community',
- ],
- },
- insurance: {
- title: 'Guida Completa LAMal per Frontalieri 2026',
- subtitle: 'Come scegliere, confrontare e risparmiare sull\'assicurazione sanitaria svizzera',
- intro: 'La scelta dell\'assicurazione sanitaria e\' una delle decisioni piu\' importanti per un frontaliere. Questa guida ti aiuta a capire il sistema LAMal svizzero e a scegliere la soluzione migliore per la tua situazione.',
- sections: [
- { heading: 'Diritto di Opzione: LAMal vs SSN', items: [
- 'Come frontaliere hai 3 MESI dall\'inizio lavoro per scegliere',
- 'Opzione 1 - LAMal svizzera: paghi un premio mensile, copertura completa in CH',
- 'Opzione 2 - SSN italiano: mantieni il servizio sanitario nazionale, limiti in CH',
- 'ATTENZIONE: per restare al SSN serve una domanda formale di esenzione dalla LAMal entro 3 mesi; poi la scelta non si cambia liberamente',
- 'Un cambio di datore non riapre da solo l\'opzione: verifica con l\'autorità del Cantone di lavoro',
- 'Se non comunichi nulla entro 3 mesi: vieni assegnato d\'ufficio alla LAMal',
- ]},
- { heading: 'Quando Conviene la LAMal', items: [
- 'Lavori a tempo pieno in Svizzera e ci passi la maggior parte della giornata',
- 'Non hai patologie croniche che richiedono cure specialistiche in Italia',
- 'Vuoi accesso diretto a ospedali e medici svizzeri (qualita\' alta, tempi brevi)',
- 'Vuoi che anche le emergenze in Italia siano coperte (con la carta LAMal)',
- 'Il tuo datore offre un contributo al premio assicurativo',
- ]},
- { heading: 'Quando Conviene il SSN Italiano', items: [
- 'Hai figli piccoli che necessitano di pediatra e visite frequenti in Italia',
- 'Hai patologie croniche seguite da specialisti italiani',
- 'Il tuo stipendio e\' basso e il premio LAMal peserebbe troppo',
- 'Lavori part-time e passi piu\' tempo in Italia che in Svizzera',
- 'Tuo coniuge e\' gia\' iscritto al SSN e vuoi mantenere il nucleo familiare unito',
- ]},
- { heading: 'Modelli Assicurativi LAMal - Confronto Dettagliato', items: [
- 'STANDARD (libera scelta medica):',
- ' Sconto: 0% | Pro: vai da chi vuoi | Contro: premio piu\' alto',
- 'MEDICO DI FAMIGLIA (HMO):',
- ' Sconto: 10-15% | Pro: risparmio | Contro: DEVI passare dal medico base',
- 'TELMED (consulenza telefonica):',
- ' Sconto: 8-12% | Pro: comodo, risparmio | Contro: devi chiamare prima di ogni visita',
- 'FARMACIA (Rete):',
- ' Sconto: 5-10% | Pro: accesso senza appuntamento | Contro: limitato a farmacie convenzionate',
- 'CONSIGLIO PER FRONTALIERI: Telmed e\' il miglior compromesso. La consulenza telefonica',
- ' e\' veloce e nella maggior parte dei casi ti indirizza subito allo specialista.',
- ]},
- { heading: 'Franchigie - Quale Scegliere', items: [
- 'Franchigia = quanto paghi di tasca TUA prima che l\'assicurazione copra le spese',
- 'CHF 300 (minima): premio mensile piu\' alto, ma quasi tutto coperto subito',
- ' Ideale per: famiglie con bambini, persone con malattie croniche',
- 'CHF 500: leggermente meno, buon compromesso',
- 'CHF 1.000: risparmio moderato sul premio',
- 'CHF 1.500: risparmio significativo, per chi va poco dal medico',
- 'CHF 2.000: solido risparmio per persone sane',
- 'CHF 2.500 (massima): premio minimo, ma paghi tutto fino a CHF 2.500',
- ' Ideale per: giovani sani che vanno dal medico meno di 1-2 volte l\'anno',
- 'CALCOLO: se spendi meno di CHF 2.000/anno in cure, la franchigia CHF 2.500 conviene',
- 'Dopo la franchigia, paghi il 10% delle spese (aliquota) fino a max CHF 700/anno',
- ]},
- { heading: 'Casse Malati in Ticino - Premi Indicativi 2026', items: [
- 'Assura: tra le piu\' economiche, buon servizio online (premio base da CHF 280/mese)',
- 'Helsana: grande gruppo, rete capillare (premio base da CHF 310/mese)',
- 'CSS: eccellente app e servizi digitali (premio base da CHF 295/mese)',
- 'Swica: ottimo servizio clienti, in italiano (premio base da CHF 320/mese)',
- 'Concordia: cooperativa, prezzi competitivi (premio base da CHF 285/mese)',
- 'NOTA: i premi variano fino al 30-40% tra casse. Confronta SEMPRE prima di scegliere.',
- 'Puoi cambiare cassa malati ogni anno entro il 30 novembre (effetto 1 gennaio)',
- 'Usa il comparatore su frontaliereticino.ch per trovare il premio migliore per te',
- ]},
- ],
- nextSteps: [
- 'Confronta i premi con il comparatore LAMal su frontaliereticino.ch',
- 'Se hai gia\' la LAMal, verifica se puoi risparmiare cambiando cassa entro il 30 novembre',
- 'Considera un\'assicurazione complementare per cure dentarie e occhiali',
- 'Scarica il modulo di esenzione LAMal se scegli il SSN (disponibile sul sito cantonale)',
- ],
- },
- pension: {
- title: 'Guida Pensione Frontaliere: AVS + LPP + INPS',
- subtitle: 'Come funziona la previdenza tra Svizzera e Italia per lavoratori frontalieri',
- intro: 'Come frontaliere contribuisci a DUE sistemi previdenziali: quello svizzero (AVS + LPP) e quello italiano (INPS, se hai periodi lavorativi in Italia). Questa guida ti spiega come funzionano, come si coordinano, e come pianificare per la pensione.',
- sections: [
- { heading: '1o Pilastro: AVS/AI (Rendita Base Svizzera)', items: [
- 'Contributo: 5.3% del lordo a carico tuo + 5.3% a carico del datore = 10.6% totale',
- 'Rendita massima 2026: CHF 2.520/mese (per 44 anni di contributi completi)',
- 'Rendita minima completa: CHF 1.260/mese (con 44 anni di contributi; con anni mancanti la rendita è parziale)',
- 'Eta\' pensionabile: 65 anni (uomini); 64 anni e 3 mesi (donne, graduale aumento a 65 entro 2028)',
- 'Pensione anticipata: possibile a 63 anni con riduzione del 6.8% per anno',
- 'Pensione posticipata: possibile fino a 70 anni con aumento del 5.2-31.5%',
- 'Se hai lavorato meno di 44 anni in Svizzera: rendita proporzionale (scala 44)',
- 'Esempio: 20 anni di contributi AVS su scala 44 = circa CHF 1.114/mese (20/44 della rendita piena)',
- 'La rendita AVS viene pagata mensilmente sul tuo conto anche se vivi in Italia',
- ]},
- { heading: '2o Pilastro: LPP (Cassa Pensione Aziendale)', items: [
- 'Obbligatoria per stipendi > CHF 22.680/anno (soglia d\'ingresso 2026)',
- 'Contributi a carico dipendente (meta\' del totale):',
- ' - 25-34 anni: 3.5% del salario coordinato',
- ' - 35-44 anni: 5.0%',
- ' - 45-54 anni: 7.5%',
- ' - 55-65 anni: 9.0%',
- 'Il datore paga ALMENO l\'altra meta\' (molte aziende pagano di piu\')',
- 'Il capitale e\' PERSONALE: puoi vedere il saldo sul certificato di previdenza annuale',
- 'Rendimento minimo garantito: 1.25% annuo (parte obbligatoria)',
- 'Riscatto volontario: puoi versare contributi extra per riempire"lacune" e dedurre dalle tasse',
- ]},
- { heading: 'Cosa Succede alla LPP Quando Lasci la Svizzera', items: [
- 'Se torni in un paese UE/AELS (Italia):',
- ' - Parte OBBLIGATORIA: resta in Svizzera come rendita futura (non liquidabile)',
- ' - Parte SOVRAOBBLIGATORIA: puoi chiedere il versamento in contanti',
- 'Se vai in un paese FUORI dall\'UE: puoi ritirare TUTTO il capitale LPP',
- 'Il capitale viene trasferito su un conto di libero passaggio fino al momento del prelievo',
- 'Tassazione del prelievo: aliquota agevolata cantonale (circa 5-10% a seconda del cantone)',
- 'IMPORTANTE: anche la parte obbligatoria ti verra\' pagata come rendita quando raggiungi l\'eta\' pensionabile',
- 'Puoi scegliere tra rendita mensile o prelievo in capitale (dipende dal regolamento della cassa)',
- ]},
- { heading: 'Pilastro 3a: Risparmio Previdenziale Volontario', items: [
- 'Versamento massimo 2026: CHF 7.258/anno (per dipendenti con 2o pilastro)',
- 'Completamente deducibile dal reddito imponibile SVIZZERO',
- 'NON deducibile dal reddito imponibile italiano',
- 'Prelievo possibile: 5 anni prima dell\'eta\' pensionabile, per acquisto abitazione, o se lasci la CH',
- 'Investimento: puoi scegliere tra conto risparmio (tasso fisso) o fondi (rendimento variabile)',
- 'Conviene se: hai un\'aliquota alla fonte alta (>12%) e vuoi ridurre le tasse svizzere',
- 'Conti 3a consigliati: VIAC, Finpension, Frankly (basse commissioni, buoni rendimenti)',
- ]},
- { heading: 'Coordinamento con INPS Italia', items: [
- 'TOTALIZZAZIONE: gli anni lavorati in Svizzera contano per raggiungere i requisiti pensionistici INPS',
- 'Esempio: 15 anni INPS + 10 anni AVS = 25 anni totali (soddisfa il requisito di 20 anni INPS)',
- 'Le rendite restano SEPARATE: riceverai una rendita AVS + una rendita INPS',
- 'I contributi AVS NON vengono trasferiti all\'INPS (e viceversa)',
- 'Per richiedere la totalizzazione: domanda all\'INPS con documentazione dei periodi svizzeri',
- 'Richiedi ogni anno l\'estratto conto contributivo INPS per verificare la tua situazione',
- 'Il formulario E205 (CH) attesta i periodi contributivi svizzeri per l\'INPS',
- 'Attenzione: periodi sovrapposti (CH + IT) vengono contati una sola volta',
- ]},
- { heading: 'Simulazione Pensionistica - Esempio', items: [
- 'Frontaliere, 40 anni, stipendio CHF 6.000/mese, lavora in CH da 10 anni:',
- 'Se lavora in CH fino a 65 anni (totale 35 anni):',
- ' - AVS: circa CHF 1.950/mese (35/44 della rendita piena)',
- ' - LPP: capitale stimato CHF 350.000-450.000 (rendita o prelievo)',
- ' - INPS (se ha 10 anni Italia): rendita proporzionale circa EUR 300-500/mese',
- ' - Pilastro 3a (se versa CHF 7.258/anno per 25 anni): circa CHF 226.000',
- 'TOTALE STIMATO: CHF 2.500-3.500/mese di rendita + capitale 3a',
- 'Usa il simulatore pensione su frontaliereticino.ch per una stima personalizzata',
- ]},
- ],
- nextSteps: [
- 'Simula la tua pensione futura su frontaliereticino.ch/simulatore-pensione',
- 'Richiedi il certificato di previdenza LPP al tuo datore (aggiornamento annuale)',
- 'Apri un conto Pilastro 3a se non l\'hai ancora fatto',
- 'Richiedi l\'estratto conto INPS su inps.it per verificare i tuoi contributi italiani',
- 'Valuta il riscatto LPP volontario per riempire eventuali lacune previdenziali',
- ],
- },
- generic: {
- title: 'Guida Completa del Frontaliere 2026',
- subtitle: 'Tutto quello che devi sapere per lavorare in Svizzera dall\'Italia',
- intro: 'Questa guida raccoglie tutte le informazioni essenziali per chi lavora o vuole lavorare come frontaliere in Canton Ticino. Copre tasse, stipendio, assicurazione sanitaria, pensione e vita quotidiana. Aggiornata al 2026.',
- sections: [
- { heading: 'Tasse e Fiscalita\'', items: [
- 'Imposta alla fonte in Canton Ticino: dal 4% al 25%+ in base a stipendio e stato civile',
- 'Tabelle: A (celibe), B (coniugato reddito unico), C (doppio reddito), H (monoparentale)',
- 'Franchigia IRPEF: EUR 10.000 dal 2024 per il reddito tassato in Italia',
- 'Vecchi frontalieri ex art. 9: salario imponibile solo in Svizzera',
- 'Dichiarazione redditi italiana OBBLIGATORIA: Modello 730 entro il 30 aprile',
- 'Credito d\'imposta estero: le imposte svizzere riducono l\'IRPEF (Art. 165 TUIR)',
- 'I contributi AVS, AD e LPP sono deducibili dal reddito imponibile italiano',
- 'Pilastro 3a: deducibile solo in Svizzera, NON in Italia',
- 'Ristorni comunali: l\'80% dell\'imposta alla fonte viene riversato al tuo comune italiano',
- ]},
- { heading: 'Stipendio e Contributi', items: [
- 'Contributi sociali a carico dipendente: dal 15% al 27% del lordo',
- 'AVS/AI/IPG: 5.3% | AD: 1.1% | LAINF: 0.5-1.5% | IJM: 0.5-1.5%',
- 'LPP (cassa pensione): 3.5-9% in base all\'eta\' (25-65 anni)',
- 'Stipendio minimo in Ticino: CHF 19.75/ora (contratto tipo)',
- '13esima mensilita\': obbligatoria in molti Contratti Collettivi svizzeri',
- 'Esempio: CHF 6.000 lordi = circa EUR 4.000-4.200 netti finali (dopo tutte le tasse IT+CH)',
- 'Usa il calcolatore su frontaliereticino.ch per una stima precisa della tua situazione',
- ]},
- { heading: 'Assicurazione Sanitaria', items: [
- 'Diritto di opzione: per scegliere la copertura italiana, chiedi formalmente l’esenzione dalla LAMal all’autorità del Cantone di lavoro entro 3 mesi dall’inizio del contratto; l’iscrizione al SSN da sola non vale come opzione',
- 'Hai 3 mesi dall\'inizio lavoro per decidere',
- 'LAMal: premio mensile CHF 280-350, copertura completa in CH',
- 'Modello Telmed: miglior rapporto qualita\'/prezzo per frontalieri (sconto 10-12%)',
- 'Franchigia CHF 2.500: massimo risparmio per giovani sani',
- 'Puoi cambiare cassa malati ogni anno entro il 30 novembre',
- 'Confronta sempre almeno 3-5 casse prima di scegliere',
- ]},
- { heading: 'Pensione e Previdenza', items: [
- 'AVS (1o pilastro): rendita base, max CHF 2.520/mese, eta\' 65 anni',
- 'LPP (2o pilastro): cassa pensione aziendale, capitale personale e portatile',
- 'Pilastro 3a: risparmio volontario fino a CHF 7.258/anno, deducibile in CH',
- 'Se torni in Italia: la parte obbligatoria LPP resta in Svizzera come rendita futura',
- 'Totalizzazione INPS: gli anni svizzeri contano per i requisiti pensionistici italiani',
- 'Riceverai DUE pensioni separate: una AVS (dalla Svizzera) + una INPS (dall\'Italia)',
- ]},
- { heading: 'Trasporto e Vita Quotidiana', items: [
- 'Percorso e tempi: calcola con Google Maps alle 7:00 del mattino per tempi reali',
- 'Valichi principali: Chiasso (30-60 min coda), Ponte Tresa (meno trafficato)',
- 'Treno TILO: S10/S40 da Como e Varese, abbonamento CHF 200-350/mese',
- 'Vignetta autostradale svizzera: CHF 40/anno (obbligatoria)',
- 'Conto bancario svizzero: obbligatorio per accredito stipendio',
- 'Cambio CHF/EUR: usa Wise o Revolut per tassi migliori della banca',
- 'Carpooling: Facebook"Frontalieri Carpooling" o BlaBlaCar Daily',
- 'Costi medi pendolarismo auto: CHF 400-600/mese tutto incluso',
- ]},
- { heading: 'Primi Passi per Nuovi Frontalieri', items: [
- '1. Firma il contratto di lavoro svizzero',
- '2. Richiedi il Permesso G al Comune svizzero',
- '3. Apri un conto bancario svizzero',
- '4. Scegli assicurazione sanitaria entro 3 mesi (LAMal o SSN)',
- '5. Comunica al Comune italiano l\'inizio attivita\' frontaliera',
- '6. Verifica il primo cedolino (trattenute e tabella imposta alla fonte)',
- '7. Raccogli documenti per la dichiarazione redditi italiana',
- '8. Considera un commercialista specializzato per la prima dichiarazione',
- ]},
- ],
- nextSteps: [
- 'Calcola il tuo stipendio netto esatto su frontaliereticino.ch',
- 'Confronta le casse malati LAMal con il comparatore assicurazioni',
- 'Simula la tua pensione futura con il simulatore previdenziale',
- 'Leggi gli articoli aggiornati sul blog per frontalieri',
- 'Iscriviti alla newsletter per ricevere aggiornamenti settimanali',
- ],
- },
-};
-
-/** Lazy-load jsPDF and generate a branded PDF checklist for the given variant */
-async function generateChecklistPDF(variant: LeadMagnetVariant): Promise<void> {
- const { default: jsPDF } = await import('jspdf');
- const content = CHECKLIST_CONTENT[variant];
- const doc = new jsPDF();
- const pageWidth = doc.internal.pageSize.getWidth();
- const pageHeight = doc.internal.pageSize.getHeight();
- const margin = 20;
- const contentWidth = pageWidth - margin * 2;
- const footerHeight = 20;
- const maxY = pageHeight - footerHeight - 5;
- let y = 0;
-
- const ensureSpace = (needed: number) => {
- if (y + needed > maxY) {
- doc.addPage();
- y = 25;
- }
- };
-
- // ── Header ──
- doc.setFillColor(30, 41, 59); // slate-800
- doc.rect(0, 0, pageWidth, 48, 'F');
- doc.setFillColor(79, 70, 229); // stripe-600
- doc.rect(0, 48, pageWidth, 3, 'F');
-
- doc.setTextColor(255, 255, 255);
- doc.setFontSize(20);
- doc.setFont('helvetica', 'bold');
- const titleLines = doc.splitTextToSize(content.title, contentWidth);
- doc.text(titleLines, margin, 20);
- doc.setFontSize(11);
- doc.setFont('helvetica', 'normal');
- doc.text(content.subtitle, margin, 36);
-
- // Date stamp
- doc.setFontSize(8);
- const dateStr = new Date().toLocaleDateString('it-IT', { year: 'numeric', month: 'long' });
- doc.text(`Aggiornato: ${dateStr}`, pageWidth - margin - 45, 44);
- y = 62;
-
- // ── Branding line ──
- doc.setTextColor(100, 116, 139); // slate-500
- doc.setFontSize(8);
- doc.text('frontaliereticino.ch — La risorsa #1 per lavoratori frontalieri in Canton Ticino', margin, y);
- y += 10;
-
- // ── Introduction paragraph ──
- if (content.intro) {
- doc.setTextColor(51, 65, 85); // slate-700
- doc.setFontSize(10);
- doc.setFont('helvetica', 'italic');
- const introLines = doc.splitTextToSize(content.intro, contentWidth);
- doc.text(introLines, margin, y);
- y += introLines.length * 5 + 8;
- doc.setFont('helvetica', 'normal');
-
- // Divider line
- doc.setDrawColor(203, 213, 225); // slate-300
- doc.setLineWidth(0.3);
- doc.line(margin, y - 3, pageWidth - margin, y - 3);
- y += 4;
- }
-
- // ── Sections ──
- for (const section of content.sections) {
- ensureSpace(25);
-
- // Section heading with background
- doc.setFillColor(241, 245, 249); // slate-100
- doc.roundedRect(margin - 2, y - 5, contentWidth + 4, 10, 2, 2, 'F');
- doc.setTextColor(30, 41, 59); // slate-800
- doc.setFontSize(12);
- doc.setFont('helvetica', 'bold');
- doc.text(section.heading, margin, y + 2);
- y += 14;
-
- // Checklist items
- doc.setFont('helvetica', 'normal');
- doc.setFontSize(10);
- for (const item of section.items) {
- ensureSpace(12);
-
- const isIndented = item.startsWith(' ');
- const displayItem = isIndented ? item.trim() : item;
- const itemMargin = isIndented ? margin + 8 : margin;
- const itemWidth = isIndented ? contentWidth - 18 : contentWidth - 10;
-
- if (!isIndented) {
- // Checkbox square
- doc.setDrawColor(148, 163, 184); // slate-400
- doc.setLineWidth(0.4);
- doc.rect(margin, y - 3, 4, 4);
- } else {
- // Indented sub-item bullet
- doc.setTextColor(148, 163, 184);
- doc.setFontSize(8);
- doc.text('▸', itemMargin - 4, y);
- doc.setFontSize(10);
- }
-
- // Item text (with wrapping)
- doc.setTextColor(51, 65, 85); // slate-700
- const lines = doc.splitTextToSize(displayItem, itemWidth);
- doc.text(lines, isIndented ? itemMargin : margin + 8, y);
- y += lines.length * 5 + 3;
- }
-
- y += 6;
- }
-
- // ── Next Steps section ──
- if (content.nextSteps && content.nextSteps.length > 0) {
- ensureSpace(30);
-
- // Divider line
- doc.setDrawColor(79, 70, 229); // stripe-600
- doc.setLineWidth(0.5);
- doc.line(margin, y - 2, pageWidth - margin, y - 2);
- y += 6;
-
- // Heading
- doc.setFillColor(238, 242, 255); // stripe-50
- doc.roundedRect(margin - 2, y - 5, contentWidth + 4, 10, 2, 2, 'F');
- doc.setTextColor(67, 56, 202); // stripe-700
- doc.setFontSize(12);
- doc.setFont('helvetica', 'bold');
- doc.text('Prossimi Passi', margin, y + 2);
- y += 14;
-
- doc.setFont('helvetica', 'normal');
- doc.setFontSize(10);
- for (let i = 0; i < content.nextSteps.length; i++) {
- ensureSpace(12);
-
- // Numbered circle
- doc.setFillColor(79, 70, 229); // stripe-600
- doc.circle(margin + 2, y - 1, 3, 'F');
- doc.setTextColor(255, 255, 255);
- doc.setFontSize(8);
- doc.text(`${i + 1}`, margin + 0.8, y + 0.8);
-
- // Step text
- doc.setTextColor(51, 65, 85);
- doc.setFontSize(10);
- const stepLines = doc.splitTextToSize(content.nextSteps[i], contentWidth - 14);
- doc.text(stepLines, margin + 10, y);
- y += stepLines.length * 5 + 3;
- }
- }
-
- // ── CTA at the end ──
- ensureSpace(25);
- y += 5;
- doc.setFillColor(238, 242, 255); // stripe-50
- doc.roundedRect(margin - 2, y - 5, contentWidth + 4, 18, 3, 3, 'F');
- doc.setDrawColor(79, 70, 229);
- doc.setLineWidth(0.5);
- doc.roundedRect(margin - 2, y - 5, contentWidth + 4, 18, 3, 3, 'S');
- doc.setTextColor(67, 56, 202);
- doc.setFontSize(10);
- doc.setFont('helvetica', 'bold');
- doc.text('Visita frontaliereticino.ch per calcolatori, guide e strumenti gratuiti', margin + 4, y + 3);
- doc.setFont('helvetica', 'normal');
- doc.setFontSize(9);
- doc.setTextColor(100, 116, 139);
- doc.text('Confronta stipendi, pensioni, assicurazioni e costo della vita — tutto in un unico portale.', margin + 4, y + 10);
-
- // ── Footer on all pages ──
- const pageCount = doc.getNumberOfPages();
- for (let i = 1; i <= pageCount; i++) {
- doc.setPage(i);
- const ph = doc.internal.pageSize.getHeight();
- doc.setFillColor(241, 245, 249);
- doc.rect(0, ph - footerHeight, pageWidth, footerHeight, 'F');
- doc.setDrawColor(203, 213, 225);
- doc.setLineWidth(0.3);
- doc.line(0, ph - footerHeight, pageWidth, ph - footerHeight);
- doc.setTextColor(100, 116, 139);
- doc.setFontSize(8);
- doc.text(
- `© ${new Date().getFullYear()} Frontaliere Ticino — frontaliereticino.ch | Guida gratuita, non costituisce consulenza fiscale/legale`,
- margin,
- ph - 8,
+/** Texts and layout load only when someone downloads, in the language of the page. */
+async function downloadChecklist(variant: LeadMagnetVariant, locale: string): Promise<void> {
+ const { downloadChecklistPdf } = await resilientImport(
+ () => import('@/components/shared/leadMagnetChecklistPdf'),
+ (m) => typeof m.downloadChecklistPdf === 'function',
  );
- doc.text(`${i}/${pageCount}`, pageWidth - margin - 8, ph - 8);
- }
-
- // ── Download ──
- const filename = `frontaliere-${variant.replace(/_/g, '-')}-2026.pdf`;
- doc.save(filename);
+ await downloadChecklistPdf(variant, locale);
 }
 
 // ─── Component ───────────────────────────────────────────────────────────
@@ -863,7 +270,7 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  const needsConfirmation = upsert.status === 'pending' && !upsert.hadConfirmationProof;
  if (needsConfirmation) {
  setStatus('pending');
- generateChecklistPDF(variant).catch(() => {});
+ downloadChecklist(variant, locale).catch(() => {});
  Analytics.trackUIInteraction('lead_magnet', 'form', 'confirmation_pending', variant);
   return;
  }
@@ -873,14 +280,14 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  markNewsletterSubscribedLocally();
  setStatus('success');
  if (decisionSurface) Analytics.trackDecisionMomentNextAction(decisionSurface, 'lead_magnet_access');
- generateChecklistPDF(variant).catch(() => {});
+ downloadChecklist(variant, locale).catch(() => {});
  return;
  }
 
  markNewsletterSubscribedLocally();
  setStatus('success');
  if (decisionSurface) Analytics.trackDecisionMomentNextAction(decisionSurface, 'lead_magnet_access');
- generateChecklistPDF(variant).catch(() => {});
+ downloadChecklist(variant, locale).catch(() => {});
  unlockAchievement('newsletter_sub');
  Analytics.trackUIInteraction('lead_magnet', 'form', 'subscribe', `success_${variant}`);
  } catch (error: any) {
@@ -903,7 +310,7 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  <p className="text-sm text-subtle mt-1">{t('newsletter.doubleOptIn.description')}</p>
  <p className="text-xs text-muted mt-2">{t('newsletter.doubleOptIn.spamHint')}</p>
  <button
- onClick={() => generateChecklistPDF(variant).catch(() => {})}
+ onClick={() => downloadChecklist(variant, locale).catch(() => {})}
  className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-info-strong hover:bg-info-strong-hover text-on-accent text-sm font-semibold rounded-lg transition-colors"
  >
  <Download className="w-4 h-4" />
@@ -921,7 +328,7 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  <p className="font-bold text-strong">{t('leadMagnet.success.title')}</p>
  <p className="text-sm text-subtle mt-1">{t('leadMagnet.success.desc')}</p>
  <button
- onClick={() => generateChecklistPDF(variant).catch(() => {})}
+ onClick={() => downloadChecklist(variant, locale).catch(() => {})}
  className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 bg-success-strong hover:bg-success-strong-hover text-on-accent text-sm font-semibold rounded-lg transition-colors"
  >
  <Download className="w-4 h-4" />
@@ -1124,12 +531,8 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  </div>
  )}
 
- {/* Footer: social proof + privacy */}
- <div className="flex items-center justify-between mt-3">
- <div className="flex items-center gap-1.5 text-xs text-muted">
- <Users className="w-3.5 h-3.5 text-accent" />
- <span>{t('leadMagnet.socialProof')}</span>
- </div>
+ {/* Footer: privacy */}
+ <div className="flex items-center justify-end mt-3">
  <div className="flex items-center gap-1.5 text-sm text-success">
  <Shield className="w-3 h-3" />
  <span>{t('newsletter.dataPrivacy')}</span>

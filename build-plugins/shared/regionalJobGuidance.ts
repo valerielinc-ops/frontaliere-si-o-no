@@ -1,3 +1,4 @@
+import { cantonPlacePhrase, frenchCantonNoun } from '../../services/cantonList';
 import { normalizeCitySlug } from './cantonCities';
 import type { HubLocale } from '../seoHubsData';
 
@@ -122,7 +123,7 @@ const COPY: Record<TargetKey, GuidanceCopy> = {
   },
   'GE:fr': {
     heading: 'Trouver un emploi à Genève : offres, lieu de travail et déplacements',
-    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le canton de ${display}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
+    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le ${frenchCantonNoun(display)}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
     localTitle: 'Comparer le lieu de travail avec votre trajet quotidien',
     localText: 'À Genève, relevez l’adresse exacte et les heures de début et de fin du poste avant de choisir un trajet. Le planificateur des TPG permet de combiner les modes du réseau et les correspondances; vérifiez le résultat pour chaque lieu de travail.',
     mobilityTitle: 'Planifier le déplacement à l’heure du poste',
@@ -148,7 +149,7 @@ const COPY: Record<TargetKey, GuidanceCopy> = {
   },
   'VD:fr': {
     heading: 'Trouver un emploi dans le canton de Vaud : offres et trajets',
-    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le canton de ${display}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
+    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le ${frenchCantonNoun(display)}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
     localTitle: 'Comparer les trajets dans les différentes régions vaudoises',
     localText: 'Les réseaux régionaux diffèrent selon la zone de travail : l’État de Vaud distingue notamment les lignes TPN de la région nyonnaise, VMCV entre Vevey, Montreux et Villeneuve, et TPC dans le Chablais. Relevez l’adresse exacte et testez les correspondances à l’heure réelle du poste, plutôt que de prendre Lausanne comme point de départ par défaut.',
     mobilityTitle: 'Vérifier les correspondances pour le lieu et l’horaire',
@@ -167,7 +168,7 @@ const COPY: Record<TargetKey, GuidanceCopy> = {
     mobilityNetworkSourceLabel: 'Réseau régional des bus vaudois',
     jobWord: (count) => `${count} offre${count === 1 ? '' : 's'}`,
     faqs: (display) => [
-      { question: `Les annonces recueillies dans le canton de ${display} sont-elles encore disponibles ?`, answer: 'La disponibilité peut changer. Ouvrez la page d’origine et vérifiez les exigences et les modalités de candidature avant de postuler.' },
+      { question: `Les annonces recueillies ${cantonPlacePhrase(display, 'fr')} sont-elles encore disponibles ?`, answer: 'La disponibilité peut changer. Ouvrez la page d’origine et vérifiez les exigences et les modalités de candidature avant de postuler.' },
       { question: 'Comment comparer les lieux de travail dans le canton ?', answer: 'Consultez la localité ou l’adresse précise de chaque annonce. Comparez les trajets selon les heures de début et de fin du poste avant de retenir une zone de recherche.' },
       { question: 'La langue de l’annonce indique-t-elle les langues requises ?', answer: 'Non. La langue de la page ou de sa traduction ne prouve pas les exigences linguistiques. Vérifiez la rubrique correspondante dans l’annonce d’origine ou contactez l’employeur.' },
       { question: 'Où trouver un accompagnement officiel pour la recherche d’emploi ?', answer: 'La page officielle de l’État de Vaud présente les démarches et outils de recherche d’emploi proposés dans le canton.' },
@@ -175,7 +176,7 @@ const COPY: Record<TargetKey, GuidanceCopy> = {
   },
   'NE:fr': {
     heading: 'Trouver un emploi à Neuchâtel : offres, régions et trajets',
-    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le canton de ${display}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
+    opening: (display, count) => `Notre index regroupe ${count.toLocaleString('fr-CH')} annonces recueillies pour le ${frenchCantonNoun(display)}. Ce chiffre décrit les annonces recueillies par le site et ne constitue pas un recensement complet des postes vacants. Ouvrez l’annonce d’origine pour vérifier sa disponibilité et les conditions publiées par l’employeur.`,
     localTitle: 'Comparer les régions indiquées dans les offres',
     localText: 'Pour la recherche d’emploi dans le canton, comparez les localités réellement présentes dans les annonces recueillies. Le portail officiel des offres de l’État de Neuchâtel permet de filtrer ses propres postes par région, notamment Littoral, Montagnes, Val-de-Ruz et Val-de-Travers; ces filtres concernent les offres publiées sur ce portail.',
     mobilityTitle: 'Vérifier chaque déplacement selon l’horaire du poste',

@@ -33,6 +33,7 @@ jobs:
     environment: shard-secrets-overflow
     outputs:
       outcome: ${{ steps.fast-publish.outputs.outcome }}
+      blocked_sitemap_removals: ${{ steps.fast-publish.outputs.blocked_sitemap_removals }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -82,6 +83,22 @@ jobs:
       - name: Assemble current active jobs
         if: steps.gate.outputs.run == 'true'
         run: node scripts/assemble-jobs-dataset.mjs --stats
+
+      # Same gate as the prep job of deploy.yml: a dataset that lost a quarter of
+      # its jobs would take their pages out of the live sitemaps.
+      - name: Active-jobs regression check
+        if: steps.gate.outputs.run == 'true'
+        run: npm run audit:active-jobs-regression
+
+      # Same pass, same env as the prep job of deploy.yml. It repairs slugs, gives
+      # one URL per job in every language and drops duplicate postings, so without
+      # it this lane computes other addresses than the full build and removes the
+      # full build's live job pages from the sitemaps after every deploy.
+      - name: Housekeeping (cross-crawler dedup + locale hardening)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          JOBS_SKIP_URL_VALIDATION: '1'
+        run: node scripts/cleanup-jobs.mjs
 
       - name: Render and publish active-job delta
         id: fast-publish
@@ -192,6 +209,7 @@ jobs:
           JOBS_FAST_DIST_DIR: ${{ runner.temp }}/jobs-fast-dist
           JOBS_FAST_PARITY_ARTIFACT_DIR: ${{ runner.temp }}/jobs-fast-parity
           JOBS_FAST_PRIORITY_FILE: ${{ runner.temp }}/jobs-fast-priority.json
+          JOBS_FAST_REMOVALS_FILE: ${{ runner.temp }}/jobs-fast-sitemap-removals.tsv
           JOBS_FAST_HISTORY_CAP_MARKER: ${{ runner.temp }}/jobs-fast-history-cap-required
           ASSET_CDN: 'https://cdn.frontaliereticino.ch'
           STATIC_BUILD_ID_META: ${{ vars.STATIC_BUILD_ID_META == 'off' && 'off' || '' }}
@@ -202,6 +220,17 @@ jobs:
           else
             npx --no-install tsx scripts/publish-jobs-fast.mjs --publish
           fi
+
+      # R2 keeps no versions: without this list, the URLs a run took out of the
+      # sitemaps can only be rebuilt from the artifact of the previous deploy.
+      - name: Upload sitemap removal list
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: jobs-fast-sitemap-removals-${{ github.run_id }}
+          path: ${{ runner.temp }}/jobs-fast-sitemap-removals.tsv
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Upload dry-run parity mismatch
         if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run == true && steps.fast-publish.outcome == 'failure'
@@ -266,6 +295,56 @@ jobs:
       - name: Remove Firebase credentials
         if: always()
         run: rm -f "$RUNNER_TEMP/firebase-sa.json"
+
+  # The publisher adds the new jobs even when it refuses a mass removal, so the
+  # refusal needs its own signal: one issue, closed by the first run under the cap.
+  sitemap-removal-alarm:
+    needs: publish
+    if: needs.publish.outputs.outcome == 'published' && needs.publish.outputs.blocked_sitemap_removals != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      BLOCKED: ${{ needs.publish.outputs.blocked_sitemap_removals }}
+      ISSUE_TITLE: "[jobs-fast] rimozioni dalle sitemap annunci sospese"
+      RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout issue reporter
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: /scripts/lib/
+          sparse-checkout-cone-mode: false
+
+      - name: Report the blocked removals
+        if: env.BLOCKED != '0'
+        run: |
+          set -euo pipefail
+          node scripts/lib/github-issue-creator.mjs \
+            --title "$ISSUE_TITLE" \
+            --exact-title \
+            --description "La corsia veloce voleva togliere $BLOCKED URL dalle sitemap degli annunci, oltre il tetto di MAX_SITEMAP_REMOVALS_PER_RUN in scripts/publish-jobs-fast.mjs. Non ne ha tolto nessuno; gli annunci nuovi sono stati pubblicati.
+
+          La corsia toglie solo il vecchio indirizzo delle offerte che ripubblica nello stesso giro: tante rimozioni indicano un errore negli indirizzi calcolati. Il log del run riporta cinque esempi; il prossimo deploy completo riscrive le sitemap.
+
+          Run: $RUN_URL" \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"
+
+      - name: Close the alarm after a run under the cap
+        if: env.BLOCKED == '0'
+        continue-on-error: true
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "$ISSUE_TITLE" \
+            --exact-title \
+            --workflow "${{ github.workflow }}" \
+            --run-url "$RUN_URL"
 
   indexing-top-up:
     needs: publish

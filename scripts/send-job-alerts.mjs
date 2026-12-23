@@ -57,7 +57,11 @@ import {
   partitionByGeoPreference,
   freshnessBoost,
   FRESHNESS_BOOST_48H_MS,
+  GEO_PREFERENCE_MIN_LOCAL,
 } from '../services/jobAlertMatching.mjs';
+import { createTownMatcher } from '../services/jobAlertKeywordParts.mjs';
+import { frenchTheCanton } from '../services/cantonList.ts';
+import { getCantonDisplayName } from './lib/crawler-location-config.mjs';
 import {
   buildApplicationIntentJobKey,
   compareApplicationIntentJobKeys,
@@ -164,7 +168,7 @@ import { buildRankingJobsManifest, recordJobEmailImpressions, resolveRankingImpr
 import { RANKING_PERSONALIZATION_OPT_OUT_FIELD, affinityRankingContext } from '../functions/src/lib/jobEmailAffinity.js';
 import { loadJobEmailAffinityProfiles } from '../functions/src/lib/jobEmailAffinityStore.js';
 import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIdentity.js';
-import { makePreferencesUrl, generateAutologinCode, makeAuthenticatedUrl as makeAuthenticatedUrlShared } from '../services/newsletterUrls.mjs';
+import { makePreferencesUrl, generateAutologinCode, makeAuthenticatedUrl as makeAuthenticatedUrlShared, signAutologinHrefs } from '../services/newsletterUrls.mjs';
 import { makeAlertUnsubscribeUrl, makeAllAlertsUnsubscribeUrl } from './lib/job-alert-unsub-urls.mjs';
 import {
   JOB_ALERT_SUBJECT_EXPERIMENT_ID,
@@ -849,6 +853,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Lavoro',
     sectionTitle: 'Le offerte che fanno per te',
     sectionDesc: 'Selezionate in base ai tuoi filtri, aggiornate ogni giorno.',
+    townFill: (towns, cantons, some) => `${some ? 'Poche' : 'Nessuna'} novità ${/^a/i.test(towns) ? 'ad' : 'a'} ${towns}: ecco ${some ? 'anche ' : ''}quelle nel resto ${cantons.length > 1 ? 'dei cantoni' : 'del Canton'} ${cantons.join(', ')}.`,
     viewAll: 'Vedi tutte le offerte \u2192',
     closer: 'Conosci qualcuno che cerca lavoro in Ticino? Inoltra questa email.',
     closerSign: 'Alla prossima. \u2615',
@@ -878,6 +883,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Jobs',
     sectionTitle: 'Jobs that match your criteria',
     sectionDesc: 'Selected based on your filters, updated every day.',
+    townFill: (towns, cantons, some) => `${some ? 'Few' : 'No'} new jobs in ${towns}: here are ${some ? 'also ' : ''}those elsewhere in the ${cantons.length > 1 ? 'cantons' : 'canton'} of ${cantons.join(', ')}.`,
     viewAll: 'View all jobs \u2192',
     closer: 'Know someone looking for a job in Ticino? Forward this email.',
     closerSign: 'See you next time. \u2615',
@@ -907,6 +913,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Stellen',
     sectionTitle: 'Passende Stellenangebote',
     sectionDesc: 'Ausgew\u00e4hlt nach Ihren Filtern, t\u00e4glich aktualisiert.',
+    townFill: (towns, cantons, some) => `${some ? 'Wenig' : 'Nichts'} Neues in ${towns}: Hier sind ${some ? 'auch ' : ''}Stellen aus ${cantons.length > 1 ? 'den \u00fcbrigen Kantonen' : 'dem \u00fcbrigen Kanton'} ${cantons.join(', ')}.`,
     viewAll: 'Alle Stellen ansehen \u2192',
     closer: 'Kennen Sie jemanden, der im Tessin arbeiten m\u00f6chte? Leiten Sie diese E-Mail weiter.',
     closerSign: 'Bis zum n\u00e4chsten Mal. \u2615',
@@ -936,6 +943,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Emploi',
     sectionTitle: 'Les offres qui vous correspondent',
     sectionDesc: 'S\u00e9lectionn\u00e9es selon vos filtres, mises \u00e0 jour chaque jour.',
+    townFill: (towns, cantons, some) => `${some ? 'Peu' : 'Pas'} de nouveaut\u00e9s ${towns.replace(/^(?:(Le )|(Les ))?/, (_, le, les) => (le ? 'au ' : les ? 'aux ' : '\u00e0 '))}\u00a0: voici ${some ? 'aussi ' : ''}les offres ailleurs dans ${cantons.length > 1 ? `les cantons (${cantons.join(', ')})` : frenchTheCanton(cantons[0])}.`,
     viewAll: 'Voir toutes les offres \u2192',
     closer: 'Vous connaissez quelqu\'un qui cherche un emploi au Tessin? Transf\u00e9rez cet email.',
     closerSign: '\u00c0 bient\u00f4t. \u2615',
@@ -1240,7 +1248,7 @@ function buildAlertEmail(
   autologinEnabled = true,
   rankingContext = null,
   subjectExperiment = null,
-  { discoveryMode = false } = {},
+  { discoveryMode = false, townPreference = null } = {},
 ) {
   const locale = nlNormLocale(alert.locale);
   const recommendation = pickNewsletterRecommendation({ locale, interest: 'jobs', campaign: 'jobalert' });
@@ -1291,6 +1299,17 @@ function buildAlertEmail(
   // positions — the rest of shownJobs keeps its original rank order, and the
   // displaced job is NOT dropped, just no longer leads (its salary/location/
   // company data is still valid; only its fitness as a headline was in doubt).
+  // A keyword naming a town: its jobs come first (rankEmailJobs), so the
+  // headline leaves the town only when no title there is in the reader's language.
+  const inTown = townPreference ? createTownMatcher(townPreference.towns) : null;
+  const inTownCount = inTown ? shownJobs.filter(inTown).length : 0;
+  const townNote = inTown && inTownCount < shownJobs.length
+    ? s.townFill(
+      townPreference.towns.map((town) => town.label).join(', '),
+      townPreference.cantons.map((code) => getCantonDisplayName(code, locale)),
+      inTownCount > 0,
+    )
+    : '';
   const headlineIdx = selectHeadlineIndex(shownJobs, locale);
   if (headlineIdx > 0) {
     [shownJobs[0], shownJobs[headlineIdx]] = [shownJobs[headlineIdx], shownJobs[0]];
@@ -1457,6 +1476,9 @@ function buildAlertEmail(
       'job detail page — components/community/JobBoard.tsx renders the sign-in gate '
       + 'instead of the listing when hasAccess is false',
   });
+  // The shared closing blocks build their own links (the concierge page among
+  // them, which differs for a signed-in reader); sign those in the perimeter.
+  const signExtras = (block) => signAutologinHrefs(block, alert.email, { autologinCode, ...alertUtm });
   // "Manage alerts" points to the user's preferences page (which has alert controls),
   // NOT the job board landing — the job board has no alert-management UI.
   // Inside the perimeter by destination (`newsletter-preferences`), so it needs
@@ -1571,7 +1593,9 @@ function buildAlertEmail(
         <tr><td class="section-pad" style="background:${WHITE};padding:24px 28px 8px;">
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:${BRAND_ORANGE};font-weight:700;margin:0 0 2px;">${s.sectionLabel}</div>
           <div style="font-size:18px;font-weight:800;color:${BRAND_DARK};margin:0;">${s.sectionTitle}</div>
-          <div style="font-size:13px;color:${MUTED};margin:4px 0 0;">${s.sectionDesc}</div>
+          <div style="font-size:13px;color:${MUTED};margin:4px 0 0;">${s.sectionDesc}</div>${townNote
+    ? `\n          <div style="font-size:13px;color:${BRAND_DARK};margin:10px 0 0;">${escHtml(townNote)}</div>`
+    : ''}
         </td></tr>
 
         <!-- Job cards -->
@@ -1588,12 +1612,12 @@ function buildAlertEmail(
              (#4450/#4449 "every email carries a revenue block"). Job-alert
              recipients are jobs-interested by definition. Renders only when a
              partner/sponsor is active (never an empty box). -->
-        ${renderRecommendedBlock({
+        ${signExtras(renderRecommendedBlock({
           locale,
           interest: 'jobs',
           acquisitionSource: alert.acquisitionSource || alert.source || null,
           campaign: 'jobalert',
-        })}
+        }))}
 
         <!-- Closer (aligned with newsletter) -->
         <tr><td class="section-pad" style="background:${WHITE};padding:0 28px 20px;">
@@ -1603,7 +1627,7 @@ function buildAlertEmail(
           </div>
         </td></tr>
 
-        ${renderEmailEngagementBanners({ locale, includeAutomation: !recommendationOwnsAutomation })}
+        ${signExtras(renderEmailEngagementBanners({ locale, includeAutomation: !recommendationOwnsAutomation }))}
 
         <!-- Footer (dark, aligned with newsletter) -->
         <tr><td style="background:${BRAND_DARK};padding:28px;text-align:center;">
@@ -3267,6 +3291,9 @@ function planAlertMatch(alert, {
     );
   }
   const result = { alert, candidateCount, scoredRows, rankedCount: ranked.length, zeroCause: null, sentMap, matched,
+    ...(profile.preferredTowns.length > 0
+      ? { townPreference: { towns: profile.preferredTowns, cantons: profile.cantons } }
+      : {}),
     ...(discoveryMode ? { discoveryMode: true } : {}),
     ...(selection ? { indexStrategy: selection.strategy } : {}),
     ...(fastRanking ? { planningFastpath: true } : {}) };
@@ -4592,6 +4619,10 @@ async function main({ availability } = {}) {
         affinityScorer,
         config: JOB_EMAIL_RANKING_CONFIG,
         rankingMetadata: plan.rankingMetadata,
+        // «infermiere lugano»: prima la città; sotto il minimo si completa col cantone.
+        ...(plan.townPreference
+          ? { preferred: createTownMatcher(plan.townPreference.towns), preferredFloor: GEO_PREFERENCE_MIN_LOCAL }
+          : {}),
         // Tetto per datore, tranne negli alert creati per una sola azienda.
         ...(isSingleEmployerAlert(alert) ? { maxPerEmployer: null } : {}),
       };
@@ -4635,6 +4666,7 @@ async function main({ availability } = {}) {
       sentMap,
       matched,
       discoveryMode,
+      townPreference,
       rankingVariant,
       rankingAffinityProfile,
       rankingOptions,
@@ -4710,7 +4742,7 @@ async function main({ availability } = {}) {
       autologinEnabled,
       { deliveryId: rankingDeliveryId, variant: rankingVariant },
       subjectAssignment,
-      { discoveryMode },
+      { discoveryMode, townPreference },
     );
     const {
       subject,

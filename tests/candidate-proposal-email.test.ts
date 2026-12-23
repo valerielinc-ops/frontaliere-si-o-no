@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import { buildCandidateProposalEmail, sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from '../functions/src/candidateProposalEmail.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
@@ -29,6 +30,26 @@ it.each([
   expect(email.text).toContain(`${action}: ${href}`);
   expect(email.text).not.toContain(jobUrl);
   expect(email.headers['List-Unsubscribe']).toBe(`<${unsubscribeUrl}>`);
+});
+
+const autologin = { email: 'candidate@example.test', autologinCode: 'code-1' };
+
+it('signs every job link for the recipient and leaves the unsubscribe link alone', () => {
+  const unsubscribeUrl = 'https://example.test/candidate-unsubscribe/?token=test';
+  const email = buildCandidateProposalEmail({
+    locale: 'it', listingPath: '/cerca-lavoro-vaud/developer/', unsubscribeUrl, autologin,
+    proposal: { proposalId: 'ae68b6c7-51db-44cf-8467-b83ba63e0d25', title: 'Developer' },
+  })!;
+  const links = [...email.html.matchAll(/href="(https:\/\/frontaliereticino\.ch\/cerca-lavoro-vaud[^"]+)"/g)]
+    .map((match) => new URL(match[1].replace(/&amp;/g, '&')));
+  expect(links).toHaveLength(2);
+  for (const link of links) {
+    expect(link.searchParams.get('ac')).toBe('code-1');
+    expect(link.searchParams.get('candidate_proposal')).toBeTruthy();
+    expect(link.hash).toBe('#candidate-application-proposal');
+  }
+  expect(email.text).toContain('ac=code-1');
+  expect(email.html).toContain(`href="${unsubscribeUrl}"`);
 });
 
 it.each([null, 'https://example.test/job/', '//example.test/job/', '/en/find-jobs-vaud/developer/', '/cerca-lavoro-vaud/developer/?x=1'])(
@@ -79,6 +100,7 @@ it('reserves one send per local day, honors global suppression and supports one-
     },
   };
   const getUser = async () => ({ email, emailVerified: true });
+  const resolveAutologin = vi.fn(async () => autologin);
   const send = vi.fn(async (_items, options) => {
     expect(await options.beforeProviderAttempt()).toBe(true);
     return { sent: [{}] };
@@ -87,6 +109,7 @@ it('reserves one send per local day, honors global suppression and supports one-
     db, userId, proposal, scheduledAt, getUser, send, now: () => scheduledAt,
     configure: async () => {}, unsubscribeBase: 'https://example.test/unsubscribe/',
     readJobPath: async () => '/en/find-jobs-vaud/developer/',
+    resolveAutologin,
   };
   expect(await sendCandidateProposalEmail(input)).toBe(false);
   await expect(setCandidateProposalEmail({ db, userId, enabled: true, locale: 'en', getUser })).resolves.toEqual({ enabled: true });
@@ -132,4 +155,38 @@ it('reserves one send per local day, honors global suppression and supports one-
   await unsubscribeCandidateProposalEmail({ db, method: 'POST', token, locale: 'en' });
   await unsubscribeCandidateProposalEmail({ db, method: 'POST', token, locale: 'en' });
   expect(profile.proposalEmail.enabled).toBe(false);
+});
+
+it.each([[true, 'code-1'], [false, null]])('mints for the sent proposal only when autologin is on (%s)', async (enabled, code) => {
+  const userId = 'test-user';
+  const email = 'candidate@example.test';
+  const scheduledAt = Date.parse('2026-07-08T16:00:00+02:00');
+  const proposal = { proposalId: 'ae68b6c7-51db-44cf-8467-b83ba63e0d25', jobId: 'developer', title: 'Developer', company: 'Test employer', reasons: ['TypeScript'], verifiedAt: scheduledAt };
+  const records: Record<string, Record<string, any>> = {
+    ['user_cv_profiles/' + userId]: {
+      userId, currentApplicationProposal: proposal,
+      applicationImportAuthorization: { version: PROFILE_APPLICATION_IMPORT_VERSION, confirmedAt: scheduledAt },
+      proposalEmail: { enabled: true, locale: 'it', addressHash: createHash('sha256').update(email).digest('hex') },
+    },
+    ['newsletter_subscribers/' + email]: { autologin_enabled: enabled },
+  };
+  const db = {
+    collection: (name: string) => ({ doc: (id: string) => ({ path: name + '/' + id }) }),
+    runTransaction: async (run: (tx: any) => Promise<unknown>) => run({
+      get: async (ref: { path: string }) => ({ data: () => records[ref.path] }),
+      update: () => {},
+    }),
+  };
+  const resolveAutologin = vi.fn(async () => autologin);
+  const send = vi.fn(async (_items: any[]) => ({ sent: [{}] }));
+
+  await sendCandidateProposalEmail({
+    db, userId, proposal, scheduledAt, send, resolveAutologin, now: () => scheduledAt,
+    getUser: async () => ({ email, emailVerified: true }), configure: async () => {},
+    unsubscribeBase: 'https://example.test/unsubscribe/', readJobPath: async () => '/cerca-lavoro-vaud/developer/',
+  });
+
+  const html = (send.mock.calls[0][0][0] as any).payload.html as string;
+  expect(new URL(html.match(/href="(https:\/\/frontaliereticino\.ch\/cerca-lavoro-vaud[^"]+)"/)![1].replace(/&amp;/g, '&')).searchParams.get('ac')).toBe(code);
+  expect(resolveAutologin).toHaveBeenCalledTimes(enabled ? 1 : 0);
 });

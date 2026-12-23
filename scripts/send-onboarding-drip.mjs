@@ -43,7 +43,13 @@ import {
   dripStepDueAtMs,
   DRIP_STEP_COUNT,
 } from '../services/newsletter/onboardingDrip.mjs';
-import { makeOneClickUnsubscribeUrl, makePreferencesUrl } from '../services/newsletterUrls.mjs';
+import {
+  generateAutologinCode,
+  makeAuthenticatedUrl,
+  makeOneClickUnsubscribeUrl,
+  makePreferencesUrl,
+  signAutologinHrefs,
+} from '../services/newsletterUrls.mjs';
 import { buildLifecycleEmailHeaders } from '../functions/src/lib/lifecycleEmailHeaders.js';
 import {
   perUserSendTimeEnabled,
@@ -194,11 +200,17 @@ export async function buildQueue(globalHour, now, firestoreDb = db) {
     const interest = inferInterest(subscriber);
     const acquisitionSource = subscriber.source || subscriber.sourceComponent || subscriber.sourceChannel || null;
 
-    const { subject, html, cardId } = buildDripEmail({
+    const autologinCode = data.autologin_enabled !== false ? generateAutologinCode(subscriber.email) : null;
+    const { subject, html: builtHtml, cardId } = buildDripEmail({
       step: due.step,
       locale,
       interest,
       acquisitionSource,
+      signCtaUrl: (url) => makeAuthenticatedUrl(url, subscriber.email, {
+        autologinCode,
+        preserveExistingUtmMedium: true,
+        sessionGated: 'onboarding primary button: the one action the email asks its own recipient to take',
+      }),
       // Use the dedicated Cloud Function endpoint with its scoped email token:
       // the body footer must take the same primary path as the List-Unsubscribe
       // header, not an `ac`-only SPA path that the fallback-rate monitor grades
@@ -207,6 +219,12 @@ export async function buildQueue(globalHour, now, firestoreDb = db) {
       // #5684 — the drip footer carries the preference centre alongside the
       // one-way unsubscribe, same as the weekly newsletter and the job alerts.
       preferencesUrl: makePreferencesUrl(subscriber.email, locale, { fallbackUnsigned: true }),
+    });
+    // Preference centre and concierge banner; the unsubscribe link is never signed.
+    const html = signAutologinHrefs(builtHtml, subscriber.email, {
+      autologinCode,
+      utmSource: 'newsletter',
+      utmCampaign: 'drip',
     });
 
     // Per-user scheduled send (#3798): reuse the shared resolver, never a

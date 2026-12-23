@@ -14,6 +14,7 @@ import {
 } from '../../build-plugins/healthFacilitiesData';
 import { emitHealthFacilityPages, renderFacilityPage } from '../../build-plugins/healthFacilitiesPlugin';
 import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
+import { releaseJobsJson } from '../../build-plugins/shared/loadJobsJson';
 
 const tempRoots: string[] = [];
 
@@ -74,6 +75,18 @@ describe('health-facility visible inventory', () => {
     expect(snapshot?.jobs).toHaveLength(8);
     expect(snapshot?.featured).toHaveLength(6);
     expect(new Set(snapshot?.jobs.map((job) => job.id)).size).toBe(8);
+  });
+
+  it('releases the corpus once the snapshots are built, and keeps serving them', () => {
+    const root = fixtureRoot(8);
+    const now = Date.parse('2026-09-14T00:00:00.000Z');
+    const snapshots = aggregateHealthFacilityJobs(root, now);
+
+    // false: nothing was cached any more.
+    expect(releaseJobsJson(root)).toBe(false);
+    fs.rmSync(path.join(root, 'data', 'jobs.json'));
+    expect(aggregateHealthFacilityJobs(root, now)).toBe(snapshots);
+    expect(snapshots.get('usz')?.jobs).toHaveLength(8);
   });
 
   it('excludes expired and retired facility inventory before counting, while retaining an eligible same-id survivor', () => {

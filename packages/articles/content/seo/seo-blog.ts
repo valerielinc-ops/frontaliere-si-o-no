@@ -2749,16 +2749,16 @@ const BLOG_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'blog-lamal-cmi-scelta-frontaliere-2026': {
  title: 'LAMal o CMI 2026: la scelta chiave per il frontaliere',
- description: 'Guida completa 2026 per frontalieri in Ticino: confronto premi, coperture e franchigie tra LAMal (da 350 CHF) e CMI (da 180€). Scopri la scelta migliore.',
+ description: 'LAMal o servizio sanitario italiano (CMI): hai tre mesi dall’inizio del lavoro in Svizzera per scegliere. Premi, cure coperte, franchigia e famiglia.',
  keywords: 'LAMal frontaliere 2026, CMI frontaliere, assicurazione malattia svizzera italia, diritto opzione frontaliere, costo LAMal ticino, sanità frontalieri ticino, quale assicurazione scegliere',
- ogTitle: 'LAMal vs CMI 2026: la scelta che può farti risparmiare 2000€ l\'anno',
- ogDescription: 'Frontaliere in Ticino? Con premi LAMal a 350 CHF e CMI a 180€, la scelta dell\'assicurazione malattia è cruciale. Analisi e casi pratici per decidere.',
+ ogTitle: 'LAMal o CMI 2026: la scelta chiave per il frontaliere',
+ ogDescription: 'LAMal o servizio sanitario italiano (CMI): hai tre mesi dall’inizio del lavoro in Svizzera per scegliere. Premi, cure coperte, franchigia e famiglia.',
  canonicalPath: '/articoli-frontaliere/lamal-o-cmi-frontaliere-quale-conviene-2026/',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
- "headline": "LAMal vs CMI 2026: la scelta che può farti risparmiare 2000€ l'anno",
- "description": "Guida completa 2026 per frontalieri in Ticino: confronto premi, coperture e franchigie tra LAMal (da 350 CHF) e CMI (da 180€). Scopri la scelta migliore.",
+ "headline": "LAMal o CMI 2026: la scelta chiave per il frontaliere",
+ "description": "LAMal o servizio sanitario italiano (CMI): hai tre mesi dall’inizio del lavoro in Svizzera per scegliere. Premi, cure coperte, franchigia e famiglia.",
  "image": {
  "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/lamal-cmi-scelta-frontaliere-2026.webp`,
  "width": 1344,
@@ -2786,7 +2786,7 @@ const BLOG_SEO_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
  "headline": "Credito d'imposta per frontalieri: come evitare la doppia tassazione",
- "description": "Sei un 'nuovo frontaliere' in Ticino? Scopri come funziona il credito d'imposta per evitare la doppia tassazione sul tuo stipendio svizzero. Guida pratica al Quadro CE del 730 con esempi di calcolo per il 2026.",
+ "description": "Sei un 'nuovo frontaliere' in Ticino? Scopri come funziona il credito d'imposta per evitare la doppia tassazione sul tuo stipendio svizzero. Guida pratica al Quadro G (rigo G4) del 730 con esempi di calcolo per il 2026.",
  "image": {
  "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/credito-imposta-doppia-tassazione.webp`,
  "width": 1344,
@@ -2898,7 +2898,7 @@ const BLOG_SEO_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
  "headline": "Guida alla Dichiarazione dei Redditi 2026 per Frontalieri del Ticino",
- "description": "La guida completa al Modello 730/2026 per frontalieri in Ticino: come compilare il Quadro CE, calcolare il credito d'imposta e le scadenze da non perdere.",
+ "description": "La guida completa al Modello 730/2026 per frontalieri in Ticino: come compilare il Rigo G4, calcolare il credito d'imposta e le scadenze da non perdere.",
  "image": {
  "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/guida-dichiarazione-redditi-frontalieri.webp`,
  "width": 1344,

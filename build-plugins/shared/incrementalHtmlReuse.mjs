@@ -201,8 +201,8 @@ export const JOBS_SEO_FINGERPRINT_INERT_MODULES = Object.freeze({
     'build-plugins/jobsSeoPagesPlugin.ts',
     'build-plugins/shared/buildMemLog.ts',
   ]),
-  // hrtime counters and the timing summary; the renderer imports no
-  // pass-through wrapper (`timed`) from it, only start/record/print.
+  // Clock counters and the timing summaries; the renderer imports no
+  // pass-through wrapper (`timed`) from it, only start/enter/record/print.
   'build-plugins/shared/jobsSeoProfiler.ts': Object.freeze(['build-plugins/jobsSeoPagesPlugin.ts']),
   // Incremental manifest I/O and the reuse digest (buildMinimalJobInput,
   // computeInputHash). The renderer uses it to build the manifest input next

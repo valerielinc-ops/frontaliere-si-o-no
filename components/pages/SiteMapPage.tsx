@@ -3,6 +3,7 @@ import { Map, Calculator, Scale, BookOpen, Heart, BarChart3, FileText, ExternalL
 import { useTranslation } from '@/services/i18n';
 import { buildPath } from '@/services/router';
 import type { AppRoute } from '@/services/router';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 function nav(route: AppRoute) {
  const href = buildPath(route);
@@ -122,7 +123,7 @@ export default function SiteMapPage() {
  <Map className="w-4 h-4" />
  {t('sitemap.badge')}
  </div>
- <h1 className="text-2xl font-bold font-display text-heading">{t('sitemap.title')}</h1>
+ <ToolTitle className="text-2xl font-bold font-display text-heading">{t('sitemap.title')}</ToolTitle>
  <p className="text-sm text-subtle mt-1 max-w-xl mx-auto">{t('sitemap.subtitle')}</p>
  </div>
 

@@ -408,6 +408,8 @@ describe('#5645 — the cross-runner path: git-commit-data.sh must not drop the 
     const out = path.join(dir, 'o.json');
     execFileSync(process.execPath, [script, files.base, files.remote, files.local, out, 'url', 'data/jobs/by-crawler/alpha.json'], {
       encoding: 'utf8',
+      // The shell exports it; without it the merge of a slice stops.
+      env: { ...process.env, CRAWLER_COMMIT_OWNERSHIP_SCRIPT: path.resolve(__dirname, '..', 'scripts', 'lib', 'crawler-commit-ownership.mjs') },
     });
     return JSON.parse(fs.readFileSync(out, 'utf8'));
   }

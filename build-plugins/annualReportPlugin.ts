@@ -1,40 +1,28 @@
 /**
- * Annual Frontalieri Salary Report — Vite build plugin (Sprint 5.1 / Link Building).
+ * Data page «Report Frontalieri» — Vite build plugin (Sprint 5.1 / Link Building).
  *
- * Emits a linkable, citation-ready static HTML page at:
+ * Emits a citable static HTML page at:
  *   IT: /report/frontalieri-2026/
  *   EN: /en/report/cross-border-workers-2026/
  *   DE: /de/report/grenzgaenger-2026/
  *   FR: /fr/report/frontaliers-2026/
  *
- * Unlike {@link ./marketReportPlugin.ts} (volume-oriented: top employers,
- * top cities by openings), this plugin is *salary-oriented*: median salary
- * by sector, explicitly unavailable year-over-year comparisons, a regional breakdown (Lugano /
- * Chiasso / Mendrisio) and a purchasing-power-parity (PPP) snapshot of
- * Italy vs. Switzerland. The page is explicitly designed as a linkable
- * asset for digital-PR outreach to journalists and fiscal bloggers.
- *
- * Data sources (read-only at build time, degrade gracefully if missing):
- *   - data/jobs.json  (current panel — aggregated at build time)
+ * Three series, each with its table and its CSV (see shared/citableData.ts):
+ * the weekly Ticino job ads, the waits at the Ticino-Italy crossings, and the
+ * official wage median by sector next to the site estimate. A series without
+ * rows stops the build: the page never offers an empty download.
  *
  * Emitted artefacts:
  *   - dist/report/.../index.html + flat .html alias (4 locales)
- *   - dist/data/jobs-salary-aggregate.csv  (Sprint 5.2 — CC BY 4.0)
+ *   - dist/data/{ticino-job-ads-weekly,ticino-border-waits-30d,jobs-salary-aggregate}.csv
  *   - dist/sitemap-annual-report.xml (patched into master sitemap.xml)
- *   - dist/data/annual-report-link.json (sidecar for cross-plugin linking;
- *     hub plugins MAY read this to surface a "read the annual report" link)
+ *   - dist/data/annual-report-link.json (sidecar for cross-plugin linking)
  *
- * Post-processing: to satisfy the "internal link from /mercato-lavoro-ticino/"
- * requirement *without* editing {@link ./jobMarketSnapshotPlugin.ts} we
- * read the hub HTML after it has been emitted and, if present, append an
- * idempotent "annual salary report" callout block just before the closing
- * </main>. The plugin is registered *after* jobMarketSnapshotPlugin in
- * vite.config.ts so the hub file is already on disk.
+ * It also appends a callout with the link to the job-market hub pages, so it
+ * is registered after jobMarketSnapshotPlugin in vite.config.ts.
  *
- * JSON-LD: Article + Dataset + BreadcrumbList.
- *
- * Gate: SKIP_ANNUAL_REPORT=1 fast-path exits without generating pages
- * (used by local fast builds alongside the other SKIP_* gates).
+ * JSON-LD: WebPage + Dataset + BreadcrumbList.
+ * Gate: SKIP_ANNUAL_REPORT=1 exits without generating pages.
  */
 
 import path from 'node:path';
@@ -70,9 +58,26 @@ import { imageObjectLd } from '../services/seo/imageObjectLd';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { buildTitleWithBrand } from './shared/titleSuffix';
 import { guardArticleJsonLdDescription } from './shared/safeTruncate';
-import { jobSalaryMidpoint } from './shared/realSalaryMedian';
-import { isReportSalaryJob, loadReportJobPanel, type ReportJob } from './shared/reportJobPanel';
 import { ANNUAL_REPORT_SLUG } from './shared/reportRoutes';
+import {
+  adReadingRows,
+  adsCsv,
+  borderCsv,
+  csvMetadata,
+  DATA_CSV_METADATA,
+  borderWaitRows,
+  BORDER_MIN_READINGS,
+  DATA_CSV,
+  loadOfficialWages,
+  loadTicinoAds,
+  loadTicinoHistory,
+  salariesCsv,
+  sectorSalaryRows,
+  type AdReadingRow,
+  type BorderWaitRow,
+  type OfficialWages,
+  type SectorSalaryRow,
+} from './shared/citableData';
 
 // ── Types ─────────────────────────────────────────────────────────
 
@@ -98,33 +103,15 @@ const OG_LOCALE: Record<Locale, string> = {
   fr: 'fr_CH',
 };
 
-type RawJob = ReportJob;
+/** Weekly readings shown on the page; the CSV has them all. */
+const ADS_ROWS_ON_PAGE = 12;
 
-/** Aggregated bucket for a single sector. */
-interface SectorBucket {
-  sector: string;
-  count: number;
-  medianMid: number;
-  avgMid: number;
-  minMid: number;
-  maxMid: number;
-}
-
-/** Aggregated bucket for a single region / city. */
-interface RegionBucket {
-  region: string;
-  count: number;
-  medianMid: number;
-  avgMid: number;
-}
-
-interface AnnualAggregate {
-  salaryCoverageCount: number | null;
-  overallMedian: number;
-  overallAvg: number;
-  topSectors: SectorBucket[];
-  regions: RegionBucket[];
-  /** Build-time last-modified stamp (ISO date). */
+interface ReportData {
+  ads: AdReadingRow[];
+  border: BorderWaitRow[];
+  salaries: SectorSalaryRow[];
+  wages: OfficialWages | null;
+  /** Build date (ISO). */
   generatedAt: string;
 }
 
@@ -138,158 +125,17 @@ function esc(s: unknown): string {
     .replace(/"/g, '&quot;');
 }
 
-function median(values: readonly number[]): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  if (sorted.length % 2 === 0) {
-    return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
-  }
-  return sorted[mid];
-}
-
-function avg(values: readonly number[]): number {
-  if (values.length === 0) return 0;
-  const sum = values.reduce((acc, v) => acc + v, 0);
-  return Math.round(sum / values.length);
-}
-
-function formatCHF(n: number | undefined | null): string {
-  if (!n || !Number.isFinite(n)) return 'N/D';
-  return `CHF ${Math.round(n).toLocaleString('de-CH')}`;
-}
-
-function formatNumber(n: number | undefined | null): string {
-  if (n == null || !Number.isFinite(n)) return 'N/D';
+function formatNumber(n: number): string {
   return Math.round(n).toLocaleString('de-CH');
 }
 
-/**
- * Normalise a canton + city string into one of our four report regions.
- * Returns null when the job is outside the Ticino catchment we cover.
- */
-function normaliseRegion(job: RawJob): string | null {
-  const loc = (job.location ?? '').toLowerCase();
-  if (job.canton !== 'TI') return null;
-  if (loc.includes('lugano')) return 'Lugano';
-  if (loc.includes('chiasso')) return 'Chiasso';
-  if (loc.includes('mendrisio')) return 'Mendrisio';
-  if (loc.includes('bellinzona')) return 'Bellinzona';
-  if (loc.includes('locarno')) return 'Locarno';
-  return 'Altre (TI)';
+function formatCHF(n: number): string {
+  return `CHF ${formatNumber(n)}`;
 }
 
-/**
- * Aggregate the full job panel into sector/region buckets. Pure function —
- * deterministic on identical inputs so the static HTML is reproducible.
- */
-function aggregate(jobs: readonly RawJob[] | null): AnnualAggregate {
-  const generatedAt = new Date().toISOString().slice(0, 10);
-
-  // A year-labelled Ticino report must not silently mix other cantons,
-  // undated listings, inferred ranges, currencies or monthly pay periods.
-  const withSalary: Array<RawJob & { mid: number }> = [];
-  for (const j of jobs ?? []) {
-    if (!isReportSalaryJob(j)) continue;
-    const mid = jobSalaryMidpoint(j);
-    if (mid === null) continue;
-    withSalary.push({ ...j, mid });
-  }
-
-  const midValues = withSalary.map((x) => x.mid);
-  const overallMedian = median(midValues);
-  const overallAvg = avg(midValues);
-
-  // Sector aggregation — keep only sectors with >=10 observations so the
-  // medians are statistically meaningful and not citation-reputation risks.
-  const bySector = new Map<string, number[]>();
-  for (const j of withSalary) {
-    const s = j.sector?.trim();
-    if (!s) continue;
-    if (!bySector.has(s)) bySector.set(s, []);
-    bySector.get(s)!.push(j.mid);
-  }
-  const sectorBuckets: SectorBucket[] = [];
-  for (const [sector, values] of bySector.entries()) {
-    if (values.length < 10) continue;
-    sectorBuckets.push({
-      sector,
-      count: values.length,
-      medianMid: median(values),
-      avgMid: avg(values),
-      minMid: Math.min(...values),
-      maxMid: Math.max(...values),
-    });
-  }
-  sectorBuckets.sort((a, b) => b.count - a.count);
-  const topSectors = sectorBuckets.slice(0, 10);
-
-  // Regional breakdown — Lugano / Chiasso / Mendrisio / Bellinzona / Locarno.
-  const byRegion = new Map<string, number[]>();
-  for (const j of withSalary) {
-    const r = normaliseRegion(j);
-    if (!r) continue;
-    if (!byRegion.has(r)) byRegion.set(r, []);
-    byRegion.get(r)!.push(j.mid);
-  }
-  const regions: RegionBucket[] = [];
-  const REGION_ORDER = ['Lugano', 'Chiasso', 'Mendrisio', 'Bellinzona', 'Locarno', 'Altre (TI)'];
-  for (const region of REGION_ORDER) {
-    const values = byRegion.get(region);
-    if (!values || values.length === 0) continue;
-    regions.push({
-      region,
-      count: values.length,
-      medianMid: median(values),
-      avgMid: avg(values),
-    });
-  }
-
-  return {
-    salaryCoverageCount: jobs === null ? null : withSalary.length,
-    overallMedian,
-    overallAvg,
-    topSectors,
-    regions,
-    generatedAt,
-  };
-}
-
-// ── CSV emission (Sprint 5.2) ─────────────────────────────────────
-
-/**
- * Build the public salary-aggregate CSV. Includes a leading comment block
- * with a CC BY 4.0 licence line so citing sites have everything they need.
- */
-function buildCsv(agg: AnnualAggregate): string {
-  const header = [
-    `# Frontaliere Ticino — salary aggregate (${REPORT_YEAR} panel snapshot)`,
-    `# Generated: ${agg.generatedAt}`,
-    `# Source: https://frontaliereticino.ch/report/frontalieri-${REPORT_YEAR}/`,
-    '# Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)',
-    '#          https://creativecommons.org/licenses/by/4.0/',
-    '# Citation: Frontaliere Ticino (2026). Annual salary aggregate dataset.',
-    '# Currency: CHF, gross, annual. Salary midpoint = (min + max) / 2 per listing.',
-    '',
-  ].join('\n');
-
-  const rows: string[] = [];
-  rows.push('scope,label,observations,median_chf,avg_chf,min_chf,max_chf');
-  rows.push(
-    `overall,All sectors,${agg.salaryCoverageCount ?? ''},${agg.salaryCoverageCount ? agg.overallMedian : ''},${agg.salaryCoverageCount ? agg.overallAvg : ''},,`,
-  );
-  for (const s of agg.topSectors) {
-    const safeLabel = `"${s.sector.replace(/"/g, '""')}"`;
-    rows.push(
-      `sector,${safeLabel},${s.count},${s.medianMid},${s.avgMid},${s.minMid},${s.maxMid}`,
-    );
-  }
-  for (const r of agg.regions) {
-    const safeLabel = `"${r.region.replace(/"/g, '""')}"`;
-    rows.push(`region,${safeLabel},${r.count},${r.medianMid},${r.avgMid},,`);
-  }
-
-  return header + rows.join('\n') + '\n';
+function formatDay(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(`${locale}-CH`, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${iso}T00:00:00Z`));
 }
 
 // ── Localized copy ────────────────────────────────────────────────
@@ -300,36 +146,40 @@ interface Copy {
   h1: string;
   kicker: string;
   updatedLabel: string;
-  introP: string;
-  findingsH2: string;
-  findingsP: string;
-  // Functions (not literal strings) — interpolate the panel median at
-  // render time from the same `agg.overallMedian` source of truth used by
-  // the stat tile and Dataset JSON-LD, so this copy can never drift into a
-  // stale hardcoded figure again (#4394: was a hardcoded "CHF 73 000").
-  findingsBullet1: (agg: AnnualAggregate) => string;
-  findingsBullet2: string;
-  findingsBullet3: string;
-  sectorH2: string;
-  sectorP: string;
-  regionH2: string;
-  regionP: string;
-  pppH2: string;
-  pppP: string;
-  pppBullet1: (agg: AnnualAggregate) => string;
-  pppBullet2: string;
-  pppBullet3: string;
-  methodologyH2: string;
-  methodologyP: string;
-  methodologySourcesLabel: string;
-  downloadH2: string;
-  downloadP: string;
-  downloadCsvLabel: string;
-  shareH2: string;
-  shareP: string;
-  infographicAlt: string;
+  lede: string;
+  tileAds: string;
+  tileWage: string;
+  tileWageUnit: string;
+  tileBorder: string;
+  tileAdsSource: (readings: number) => string;
+  tileWageSource: (employees: string | null) => string;
+  tileBorderSource: (readings: string, until: string) => string;
+  adsH2: string;
+  adsColumns: readonly [string, string, string, string, string];
+  notMeasured: string;
+  sourcesChanged: string;
+  borderH2: string;
+  borderColumns: readonly [string, string, string];
+  borderCell: (minutes: string, readings: number) => string;
+  noReading: string;
+  collecting: (readings: number, minimum: number) => string;
+  borderPending: (from: string, minimum: number) => string;
+  salaryH2: string;
+  salaryColumns: (year: number) => readonly [string, string, string];
+  notPublished: string;
+  limitedNote: string;
+  estimateCell: (amount: string, ads: number) => string;
+  methodH2: string;
+  methodAds: string;
+  methodBorder: string;
+  methodSalary: (year: number) => string;
+  methodSourcesLabel: string;
+  csvAds: string;
+  csvBorder: string;
+  csvSalary: string;
+  csvMetadataLabel: string;
+  licence: string;
   citationH3: string;
-  citationText: string;
   relatedH2: string;
   relatedLinkReport: string;
   relatedLinkFiscal: string;
@@ -339,243 +189,213 @@ interface Copy {
   relatedCalloutCta: string;
   breadcrumbHome: string;
   breadcrumbReport: string;
-  sectorColSector: string;
-  sectorColObs: string;
-  sectorColMedian: string;
-  sectorColAvg: string;
-  regionColRegion: string;
-  regionColObs: string;
-  regionColMedian: string;
-  yoyLabel: string;
-  unavailableLabel: string;
-  medianLabel: string;
-  observationsLabel: string;
+  sectors: Record<string, string>;
 }
 
 const COPY: Record<Locale, Copy> = {
   it: {
-    title: buildTitleWithBrand(`Report Frontalieri ${REPORT_YEAR} — Stipendi per settore e regione`),
-    description: `Report ${REPORT_YEAR} degli annunci del Ticino: salari dichiarati per settore e regione, numerosità del campione e limiti dei confronti annuali e del potere d’acquisto.`,
-    h1: `Report Frontalieri ${REPORT_YEAR}: stipendi, settori, regioni`,
-    kicker: 'Studio originale · dati aggregati dal panel Frontaliere Ticino',
+    title: buildTitleWithBrand(`Report Frontalieri ${REPORT_YEAR} — Stipendi, annunci e valichi`),
+    description: `Dati del Ticino da citare: annunci di lavoro settimana per settimana, attese ai valichi con l’Italia e stipendi per settore. CSV scaricabili.`,
+    h1: `Report Frontalieri ${REPORT_YEAR}: stipendi, annunci, valichi`,
+    kicker: 'Dati Frontaliere Ticino',
     updatedLabel: 'Aggiornato',
-    introP: `Questo report descrive il campione disponibile di annunci del Ticino pubblicati nel ${REPORT_YEAR}, non tutti i salari percepiti dai frontalieri. Le osservazioni salariali ammissibili sono contate nella scheda e nel CSV: includono solo importi annuali in CHF con provenienza dichiarata. Le tabelle mostrano i settori e le località presenti nel campione; un dato assente non viene sostituito con una stima. Il confronto anno-su-anno non è disponibile senza due snapshot annuali comparabili.`,
-    findingsH2: 'I dati in sintesi',
-    findingsP: `Come leggere il campione:`,
-    findingsBullet1: (agg: AnnualAggregate) => `Mediana dei punti medi dei range annuali dichiarati: ${formatCHF(agg.overallMedian)}. Osservazioni ammissibili: ${formatNumber(agg.salaryCoverageCount)}. Non è una misura dei salari effettivamente versati né una mediana rappresentativa di tutti i frontalieri.`,
-    findingsBullet2: `Le differenze fra località dipendono anche dalle professioni e dalle aziende presenti negli annunci. Confrontare la numerosità di ogni gruppo prima di interpretare le mediane; un gruppo piccolo non dimostra un vantaggio territoriale.`,
-    findingsBullet3: `Il panel non contiene un campione italiano abbinato per ruolo, anzianità e orario. Non permette quindi di quantificare il vantaggio salariale Italia–Svizzera o la sua evoluzione.`,
-    sectorH2: 'Stipendio mediano per settore — top 10',
-    sectorP:
-      'La tabella mostra la mediana salariale (non la media: meno sensibile ai valori estremi) per i dieci settori con maggiore numero di osservazioni nel nostro panel. Sono inclusi solo i settori con almeno dieci annunci con range salariale dichiarato. Ordinamento: numero di posizioni, decrescente.',
-    regionH2: 'Ripartizione regionale — Ticino',
-    regionP: `Gli annunci del Canton Ticino sono raggruppati per località indicata: Lugano, Chiasso, Mendrisio, Bellinzona, Locarno e altre località ticinesi. La tabella descrive le osservazioni disponibili, non la copertura del mercato del lavoro cantonale. Le località senza osservazioni ammissibili non hanno una mediana pubblicabile.`,
-    pppH2: 'Potere d\'acquisto: Italia vs Svizzera',
-    pppP: `La parità di potere d’acquisto confronta beni e servizi fra paesi; il cambio converte valute. Non sono la stessa misura. Questo panel di annunci non contiene prezzi comparabili o una serie PPP documentata, quindi non viene pubblicato un coefficiente di conversione del potere d’acquisto.`,
-    pppBullet1: (agg: AnnualAggregate) => `Il dato di partenza disponibile è il salario annuo lordo del panel: mediana ${formatCHF(agg.overallMedian)}. Per confrontarlo con un’offerta italiana servono ruolo, orario, anzianità e componenti retributive equivalenti.`,
-    pppBullet2: `Il budget personale deve distinguere le spese nel paese di residenza e in quello di lavoro: abitazione, trasporti, assicurazioni e servizi possono incidere diversamente. Il report non stima un reddito italiano equivalente.`,
-    pppBullet3: `Il netto dipende dalla situazione fiscale e familiare individuale e dai contributi applicabili. Usa il simulatore e la guida fiscale collegati per uno scenario esplicito: non applicare una percentuale unica al salario lordo.`,
-    methodologyH2: 'Metodologia',
-    methodologyP: `Si selezionano dal panel gli annunci del Ticino datati nell’anno del report. Si includono solo range con provenienza reported, valuta CHF e periodo annuale espliciti, estremi finiti positivi e ordinati. Non si convertono importi mensili o valute mancanti. Il punto medio è (min+max)/2; si escludono estremi inferiori a CHF 20 000 o superiori a CHF 300 000. La mediana e la media complessive usano tutte le osservazioni ammissibili; la tabella settoriale richiede almeno dieci osservazioni per settore. Le stime e le provenienze mancanti o ambigue sono escluse. Senza snapshot comparabili di due anni non si calcola una variazione annuale. Senza osservazioni, la mediana è non disponibile e il CSV lascia vuoti i valori salariali.`,
-    methodologySourcesLabel: 'Confronto con fonti statistiche ufficiali:',
-    downloadH2: 'Download del dataset',
-    downloadP:
-      'Tutti i numeri di questa pagina sono pubblicati in formato CSV machine-readable con licenza Creative Commons Attribution 4.0 International. Puoi citare, redistribuire e riutilizzare i dati, anche a fini commerciali, a condizione di attribuire correttamente la fonte e linkare di ritorno a questa pagina.',
-    downloadCsvLabel: 'Scarica jobs-salary-aggregate.csv (CC BY 4.0)',
-    shareH2: 'Condividi e cita',
-    shareP:
-      'Il report è pensato come risorsa di riferimento per giornalisti, ricercatori, consulenti del lavoro e associazioni. Se usi questi numeri in un articolo, comunicato stampa o paper, la citazione suggerita è la seguente; un link di ritorno non è obbligatorio ma molto apprezzato.',
-    infographicAlt: 'Infografica riassuntiva del report frontalieri',
+    lede: 'Annunci di lavoro, attese ai valichi e stipendi in Ticino: tre serie con i numeri e i CSV.',
+    tileAds: 'Annunci online in Ticino',
+    tileWage: 'Mediana ufficiale dei salari in Ticino',
+    tileWageUnit: 'al mese',
+    tileBorder: 'Valichi con misure, ultimi 30 giorni',
+    tileAdsSource: (readings) => `Fonte: annunci del sito · ${readings} letture settimanali`,
+    tileWageSource: (employees) => `Fonte: UST/RSS, elaborazione Ustat · settore privato${employees ? ` · ${employees} addetti rappresentati` : ''}`,
+    tileBorderSource: (readings, until) => `Fonte: misure del sito · ${readings} rilevazioni certificate fino al ${until}`,
+    adsH2: 'Annunci di lavoro in Ticino, settimana per settimana',
+    adsColumns: ['Lettura', 'Annunci online', 'Datori', 'Nuovi', 'Chiusi'],
+    notMeasured: 'non misurato',
+    sourcesChanged: '«Non misurato»: è la prima lettura, o le fonti sono cambiate rispetto a quella precedente.',
+    borderH2: 'Attese ai valichi con l’Italia',
+    borderColumns: ['Valico', 'Mattina (6–9)', 'Sera (16–19)'],
+    borderCell: (minutes, readings) => `${minutes} min (${readings} rilevazioni)`,
+    noReading: 'nessuna misura',
+    collecting: (readings, minimum) => `in raccolta (${readings} di ${minimum})`,
+    borderPending: (from, minimum) => `Le misure certificate ai valichi si raccolgono dal ${from}. La tabella si riempie quando un valico ha almeno ${minimum} rilevazioni in una fascia. Il CSV riporta già quelle raccolte, con il loro numero.`,
+    salaryH2: 'Stipendi per settore: dato ufficiale e stima del sito',
+    salaryColumns: (year) => ['Settore', `Mediana ufficiale UST/RSS ${year}, CHF al mese`, 'Stima del sito sugli annunci, CHF all’anno'],
+    notPublished: 'non pubblicata',
+    limitedNote: '* valore pubblicato con affidabilità limitata.',
+    estimateCell: (amount, ads) => `stima ${amount} (${ads} annunci)`,
+    methodH2: 'Metodo',
+    methodAds: 'Annunci: una lettura a settimana degli annunci con sede in Ticino; nuovi e chiusi sono il confronto con la lettura precedente.',
+    methodBorder: 'Valichi: otto passaggi di raccolta nei giorni feriali e quattro nel fine settimana; media degli ultimi 30 giorni dei minuti di attesa, avvicinamento e coda al valico insieme.',
+    methodSalary: (year) => `Stipendi: la mediana ufficiale è del settore privato ticinese, a tempo pieno, anno ${year}, per divisione economica; la stima è la mediana degli intervalli che il sito calcola per gli annunci senza salario dichiarato.`,
+    methodSourcesLabel: 'Fonte ufficiale:',
+    csvAds: 'Scarica gli annunci (CSV)',
+    csvBorder: 'Scarica le attese ai valichi (CSV)',
+    csvSalary: 'Scarica gli stipendi (CSV)',
+    csvMetadataLabel: 'Metadati: fonte, metodo e licenza (JSON)',
+    licence: 'I dati del sito sono riutilizzabili con licenza CC BY 4.0, citando la fonte e questa pagina. Le mediane ufficiali restano della loro fonte.',
     citationH3: 'Formato di citazione suggerito',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Report Frontalieri ${REPORT_YEAR}: stipendi per settore, regione, potere d'acquisto. Disponibile su: https://frontaliereticino.ch/report/frontalieri-${REPORT_YEAR}/`,
     relatedH2: 'Approfondimenti correlati',
     relatedLinkReport: 'Report mercato del lavoro frontalieri (volume, aziende, città)',
     relatedLinkFiscal: 'Guida alla nuova legge fiscale frontalieri 2026',
     relatedLinkJobs: 'Tutte le offerte di lavoro per frontalieri',
     relatedCalloutTitle: 'Report annuale sugli stipendi frontalieri',
-    relatedCalloutBody: `Salari dichiarati per settore e località, numerosità del campione e limiti metodologici. Dataset aggregato con licenza CC BY 4.0.`,
+    relatedCalloutBody: 'Annunci in Ticino settimana per settimana, attese ai valichi e stipendi per settore, con i CSV da scaricare.',
     relatedCalloutCta: 'Leggi il Report Frontalieri 2026',
     breadcrumbHome: 'Home',
     breadcrumbReport: 'Report Frontalieri 2026',
-    sectorColSector: 'Settore',
-    sectorColObs: 'Osservazioni',
-    sectorColMedian: 'Mediana (CHF)',
-    sectorColAvg: 'Media (CHF)',
-    regionColRegion: 'Regione',
-    regionColObs: 'Osservazioni',
-    regionColMedian: 'Mediana (CHF)',
-    unavailableLabel: `Non disponibile`,
-    yoyLabel: 'Var. YoY',
-    medianLabel: 'Mediana panel',
-    observationsLabel: 'Annunci con salario',
+    sectors: { IT: 'Informatica', Finance: 'Finanza e banche', Insurance: 'Assicurazioni', Pharma: 'Farmaceutica e ricerca', MedicalDevices: 'Dispositivi medici', Engineering: 'Industria e ingegneria', Healthcare: 'Sanità e sociale', Retail: 'Commercio', Hospitality: 'Alberghi e ristorazione', Construction: 'Edilizia', Education: 'Istruzione', Logistics: 'Trasporti e logistica', Legal: 'Legale e contabilità', Marketing: 'Marketing e pubblicità', Consulting: 'Consulenza', Telecom: 'Telecomunicazioni', Energy: 'Energia', FoodIndustry: 'Industria alimentare', Manufacturing: 'Manifattura', RealEstate: 'Immobiliare', PersonalServices: 'Servizi alla persona' },
   },
   en: {
-    title: buildTitleWithBrand(`Frontalieri Salary Report ${REPORT_YEAR} — by sector and region`),
-    description: `${REPORT_YEAR} Ticino job-listing report: reported salaries by sector and location, sample sizes and limitations of annual and purchasing-power comparisons.`,
-    h1: `Cross-Border Workers Report ${REPORT_YEAR}: salaries, sectors, regions`,
-    kicker: 'Original research · aggregated from the Frontaliere Ticino panel',
+    title: buildTitleWithBrand(`Frontalieri Salary Report ${REPORT_YEAR} — pay, ads, crossings`),
+    description: `Citable Ticino data: job ads week by week, waiting times at the Italian border crossings and wages by sector. CSV downloads.`,
+    h1: `Cross-Border Workers Report ${REPORT_YEAR}: salaries, job ads, crossings`,
+    kicker: 'Frontaliere Ticino data',
     updatedLabel: 'Updated',
-    introP: `This report describes the available sample of Ticino listings published in ${REPORT_YEAR}, not all salaries earned by cross-border workers. Eligible salary observations are counted in the card and CSV: only explicitly annual CHF amounts with reported provenance are included. Tables describe the sectors and locations in the sample; missing data is not replaced with an estimate. Year-over-year change is unavailable without two comparable annual snapshots.`,
-    findingsH2: 'Key findings',
-    findingsP: `How to read the sample:`,
-    findingsBullet1: (agg: AnnualAggregate) => `Median of the midpoints of reported annual ranges: ${formatCHF(agg.overallMedian)}. Eligible observations: ${formatNumber(agg.salaryCoverageCount)}. This does not measure salaries actually paid or represent all cross-border workers.`,
-    findingsBullet2: `Differences between locations also reflect the occupations and employers represented in the listings. Compare group sizes before interpreting medians; a small group does not establish a geographic pay advantage.`,
-    findingsBullet3: `The panel contains no Italian sample matched by role, seniority and working hours. It therefore cannot quantify the Italy–Switzerland salary advantage or its evolution.`,
-    sectorH2: 'Median salary by sector — top 10',
-    sectorP:
-      'The table shows the median salary (not the mean: less sensitive to outliers) for the ten sectors with the most observations in our panel. Only sectors with at least ten listings with a declared salary range are included. Sorted by number of openings, descending.',
-    regionH2: 'Regional breakdown — Ticino',
-    regionP: `Ticino listings are grouped by their stated location: Lugano, Chiasso, Mendrisio, Bellinzona, Locarno and other Ticino locations. The table describes available observations, not coverage of the cantonal labour market. Locations without eligible observations have no publishable median.`,
-    pppH2: 'Purchasing power: Italy vs Switzerland',
-    pppP: `Purchasing-power parity compares goods and services between countries; exchange rates convert currencies. These are different measures. This listing panel contains neither comparable prices nor a documented PPP series, so no purchasing-power conversion coefficient is published.`,
-    pppBullet1: (agg: AnnualAggregate) => `The available starting point is annual gross pay in the panel: median ${formatCHF(agg.overallMedian)}. Comparing this with an Italian offer requires equivalent roles, hours, seniority and compensation components.`,
-    pppBullet2: `A personal budget must distinguish spending in the country of residence from spending in the country of work: housing, transport, insurance and services may affect each differently. This report does not estimate an equivalent Italian income.`,
-    pppBullet3: `Net income depends on individual tax and family circumstances and applicable contributions. Use the linked calculator and tax guide for an explicit scenario; do not apply one universal percentage to gross salary.`,
-    methodologyH2: 'Methodology',
-    methodologyP: `The panel is filtered to Ticino listings dated in the report year. Only ranges with reported provenance, explicit CHF currency and annual period, and finite positive ordered bounds are included. Monthly amounts and missing currencies are not converted. The midpoint is (min+max)/2; salary bounds below CHF 20,000 or above CHF 300,000 are excluded. Overall median and mean use all eligible observations; the sector table requires at least ten observations per sector. Estimates and missing or ambiguous provenance are excluded. No annual change is calculated without comparable snapshots for two years. With no observations, the median is unavailable and salary values in the CSV remain empty.`,
-    methodologySourcesLabel: 'Comparison with official statistical sources:',
-    downloadH2: 'Dataset download',
-    downloadP:
-      'All the numbers on this page are published as a machine-readable CSV under the Creative Commons Attribution 4.0 International licence. You may cite, redistribute and reuse the data — including for commercial purposes — provided you attribute the source correctly and link back to this page.',
-    downloadCsvLabel: 'Download jobs-salary-aggregate.csv (CC BY 4.0)',
-    shareH2: 'Share & cite',
-    shareP:
-      'The report is intended as a reference resource for journalists, researchers, labour-law consultants and associations. If you use these numbers in an article, press release or paper, the suggested citation is below; a back-link is not mandatory but very much appreciated.',
-    infographicAlt: 'Summary infographic of the cross-border worker report',
+    lede: 'Job ads, border waits and wages in Ticino: three series with their figures and CSV files.',
+    tileAds: 'Job ads online in Ticino',
+    tileWage: 'Official median wage in Ticino',
+    tileWageUnit: 'per month',
+    tileBorder: 'Crossings measured, last 30 days',
+    tileAdsSource: (readings) => `Source: job ads on this site · ${readings} weekly readings`,
+    tileWageSource: (employees) => `Source: FSO wage structure survey, Ustat · private sector${employees ? ` · ${employees} employees covered` : ''}`,
+    tileBorderSource: (readings, until) => `Source: this site’s measurements · ${readings} certified readings up to ${until}`,
+    adsH2: 'Job ads in Ticino, week by week',
+    adsColumns: ['Reading', 'Ads online', 'Employers', 'New', 'Closed'],
+    notMeasured: 'not measured',
+    sourcesChanged: '«Not measured»: first reading, or the sources changed since the previous one.',
+    borderH2: 'Waiting times at the Italian border crossings',
+    borderColumns: ['Crossing', 'Morning (6–9)', 'Evening (16–19)'],
+    borderCell: (minutes, readings) => `${minutes} min (${readings} readings)`,
+    noReading: 'no measure',
+    collecting: (readings, minimum) => `collecting (${readings} of ${minimum})`,
+    borderPending: (from, minimum) => `Certified crossing measurements are collected since ${from}. The table fills once a crossing has at least ${minimum} readings in one time slot. The CSV already lists those collected, with their count.`,
+    salaryH2: 'Wages by sector: official figure and site estimate',
+    salaryColumns: (year) => ['Sector', `Official FSO/RSS median ${year}, CHF per month`, 'Site estimate from job ads, CHF per year'],
+    notPublished: 'not published',
+    limitedNote: '* published with limited statistical reliability.',
+    estimateCell: (amount, ads) => `estimate ${amount} (${ads} ads)`,
+    methodH2: 'Method',
+    methodAds: 'Job ads: one reading a week of the ads located in Ticino; new and closed compare it with the previous reading.',
+    methodBorder: 'Crossings: eight collection runs on working days and four at weekends; mean waiting minutes over the last 30 days, approach and checkpoint queue together.',
+    methodSalary: (year) => `Wages: the official median covers the private sector in Ticino, full time, ${year}, by economic division; the estimate is the median of the ranges the site computes for ads without a declared salary.`,
+    methodSourcesLabel: 'Official source:',
+    csvAds: 'Download the job ads (CSV)',
+    csvBorder: 'Download the border waits (CSV)',
+    csvSalary: 'Download the wages (CSV)',
+    csvMetadataLabel: 'Metadata: source, method and licence (JSON)',
+    licence: 'The site’s own data may be reused under CC BY 4.0, crediting the source and this page. Official medians keep the terms of their source.',
     citationH3: 'Suggested citation format',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Cross-Border Workers Report ${REPORT_YEAR}: salaries by sector, region, purchasing power. Available at: https://frontaliereticino.ch/en/report/cross-border-workers-${REPORT_YEAR}/`,
     relatedH2: 'Related reading',
     relatedLinkReport: 'Cross-border job market report (volume, employers, cities)',
     relatedLinkFiscal: 'Guide to the 2026 new cross-border tax agreement',
     relatedLinkJobs: 'All cross-border job listings',
     relatedCalloutTitle: 'Annual cross-border salary report',
-    relatedCalloutBody: `Reported salaries by sector and location, sample sizes and methodological limitations. Aggregate dataset licensed under CC BY 4.0.`,
+    relatedCalloutBody: 'Ticino job ads week by week, border waits and wages by sector, with CSV downloads.',
     relatedCalloutCta: 'Read the Cross-Border Workers Report 2026',
     breadcrumbHome: 'Home',
     breadcrumbReport: 'Cross-Border Workers Report 2026',
-    sectorColSector: 'Sector',
-    sectorColObs: 'Observations',
-    sectorColMedian: 'Median (CHF)',
-    sectorColAvg: 'Avg (CHF)',
-    regionColRegion: 'Region',
-    regionColObs: 'Observations',
-    regionColMedian: 'Median (CHF)',
-    unavailableLabel: `Not available`,
-    yoyLabel: 'YoY change',
-    medianLabel: 'Panel median',
-    observationsLabel: 'Listings with salary',
+    sectors: { IT: 'IT', Finance: 'Finance and banking', Insurance: 'Insurance', Pharma: 'Pharma and research', MedicalDevices: 'Medical devices', Engineering: 'Industry and engineering', Healthcare: 'Health and social care', Retail: 'Trade', Hospitality: 'Hotels and restaurants', Construction: 'Construction', Education: 'Education', Logistics: 'Transport and logistics', Legal: 'Legal and accounting', Marketing: 'Marketing and advertising', Consulting: 'Consulting', Telecom: 'Telecommunications', Energy: 'Energy', FoodIndustry: 'Food industry', Manufacturing: 'Manufacturing', RealEstate: 'Real estate', PersonalServices: 'Personal services' },
   },
   de: {
-    title: buildTitleWithBrand(`Grenzgänger-Lohnreport ${REPORT_YEAR} — nach Branche und Region`),
-    description: `Tessiner Stellenanzeigen ${REPORT_YEAR}: deklarierte Löhne nach Branche und Ort, Stichprobengrössen und Grenzen von Jahres- und Kaufkraftvergleichen.`,
-    h1: `Grenzgänger-Report ${REPORT_YEAR}: Löhne, Branchen, Regionen`,
-    kicker: 'Originalstudie · aggregiert aus dem Frontaliere-Ticino-Panel',
+    title: buildTitleWithBrand(`Grenzgänger-Lohnreport ${REPORT_YEAR} — Löhne, Stellen, Grenzen`),
+    description: `Zitierbare Tessiner Daten: Stellenanzeigen Woche für Woche, Wartezeiten an den Grenzübergängen nach Italien und Löhne nach Branche. Mit CSV.`,
+    h1: `Grenzgänger-Report ${REPORT_YEAR}: Löhne, Stellen, Grenzübergänge`,
+    kicker: 'Daten von Frontaliere Ticino',
     updatedLabel: 'Aktualisiert',
-    introP: `Dieser Bericht beschreibt die verfügbare Stichprobe der ${REPORT_YEAR} veröffentlichten Tessiner Stellenanzeigen, nicht sämtliche Löhne der Grenzgänger. Die zulässigen Lohnbeobachtungen werden in der Kennzahl und im CSV gezählt: nur ausdrücklich jährliche CHF-Beträge mit deklarierter Herkunft. Tabellen zeigen die vertretenen Branchen und Orte; fehlende Daten werden nicht durch Schätzungen ersetzt. Ohne zwei vergleichbare Jahresstichproben ist keine Jahresveränderung verfügbar.`,
-    findingsH2: 'Kernergebnisse',
-    findingsP: `So ist die Stichprobe zu lesen:`,
-    findingsBullet1: (agg: AnnualAggregate) => `Median der Mittelpunkte deklarierter Jahreslohnspannen: ${formatCHF(agg.overallMedian)}. Zulässige Beobachtungen: ${formatNumber(agg.salaryCoverageCount)}. Dies misst weder tatsächlich ausbezahlte Löhne noch repräsentiert es alle Grenzgänger.`,
-    findingsBullet2: `Unterschiede zwischen Orten spiegeln auch die vertretenen Berufe und Arbeitgeber wider. Vergleichen Sie zuerst die Gruppengrössen; eine kleine Gruppe belegt keinen geografischen Lohnvorteil.`,
-    findingsBullet3: `Das Panel enthält keine nach Funktion, Erfahrung und Arbeitszeit vergleichbare italienische Stichprobe. Es erlaubt daher keine Quantifizierung des Lohnvorteils Italien–Schweiz oder seiner Entwicklung.`,
-    sectorH2: 'Medianlohn nach Branche — Top 10',
-    sectorP:
-      'Die Tabelle zeigt den Medianlohn (nicht den Durchschnitt: weniger empfindlich gegenüber Ausreissern) für die zehn Branchen mit den meisten Beobachtungen in unserem Panel. Enthalten sind nur Branchen mit mindestens zehn Anzeigen mit ausgewiesenem Lohnband. Sortierung: absteigende Stellenzahl.',
-    regionH2: 'Regionale Aufschlüsselung — Tessin',
-    regionP: `Tessiner Anzeigen werden nach ihrem angegebenen Ort gruppiert: Lugano, Chiasso, Mendrisio, Bellinzona, Locarno und weitere Tessiner Orte. Die Tabelle beschreibt verfügbare Beobachtungen, nicht die Abdeckung des kantonalen Arbeitsmarkts. Orte ohne zulässige Beobachtungen haben keinen publizierbaren Median.`,
-    pppH2: 'Kaufkraft: Italien vs. Schweiz',
-    pppP: `Kaufkraftparitäten vergleichen Güter und Dienstleistungen zwischen Ländern; Wechselkurse rechnen Währungen um. Es sind unterschiedliche Grössen. Dieses Stellenpanel enthält weder vergleichbare Preise noch eine dokumentierte Kaufkraftreihe. Deshalb wird kein Kaufkraft-Umrechnungsfaktor veröffentlicht.`,
-    pppBullet1: (agg: AnnualAggregate) => `Ausgangspunkt ist der jährliche Bruttolohn im Panel: Median ${formatCHF(agg.overallMedian)}. Für einen Vergleich mit einem italienischen Angebot müssen Funktion, Arbeitszeit, Erfahrung und Lohnbestandteile vergleichbar sein.`,
-    pppBullet2: `Ein persönliches Budget unterscheidet Ausgaben im Wohn- und Arbeitsland: Wohnen, Verkehr, Versicherungen und Dienstleistungen wirken unterschiedlich. Der Bericht schätzt kein gleichwertiges italienisches Einkommen.`,
-    pppBullet3: `Der Nettolohn hängt von der individuellen Steuer- und Familiensituation sowie den anwendbaren Beiträgen ab. Nutzen Sie Rechner und Steuerleitfaden für ein ausdrückliches Szenario statt eines pauschalen Prozentsatzes auf den Bruttolohn.`,
-    methodologyH2: 'Methodik',
-    methodologyP: `Ausgewählt werden Tessiner Anzeigen mit Datum im Berichtsjahr. Zulässig sind nur Spannen mit Herkunft reported, ausdrücklicher CHF-Währung und Jahresperiode sowie endlichen, positiven und geordneten Grenzen. Monatsbeträge und fehlende Währungen werden nicht umgerechnet. Der Mittelpunkt ist (min+max)/2; Spannengrenzen unter CHF 20 000 oder über CHF 300 000 werden ausgeschlossen. Gesamtmedian und Durchschnitt verwenden alle zulässigen Beobachtungen; die Branchentabelle verlangt mindestens zehn je Branche. Schätzungen und fehlende oder unklare Herkunft sind ausgeschlossen. Ohne vergleichbare Stichproben aus zwei Jahren wird keine Jahresveränderung berechnet. Ohne Beobachtungen ist der Median nicht verfügbar; Lohnwerte im CSV bleiben leer.`,
-    methodologySourcesLabel: 'Vergleich mit offiziellen Statistikquellen:',
-    downloadH2: 'Datensatz-Download',
-    downloadP:
-      'Alle Zahlen dieser Seite werden als maschinenlesbare CSV-Datei unter der Creative-Commons-Lizenz Attribution 4.0 International veröffentlicht. Sie dürfen die Daten zitieren, weiterverbreiten und weiterverwenden — auch kommerziell — sofern Sie die Quelle korrekt angeben und auf diese Seite zurückverlinken.',
-    downloadCsvLabel: 'Download jobs-salary-aggregate.csv (CC BY 4.0)',
-    shareH2: 'Teilen & zitieren',
-    shareP:
-      'Der Report ist als Referenz für Journalisten, Forscher, Arbeitsrechts-Berater und Verbände gedacht. Wenn Sie diese Zahlen in einem Artikel, einer Pressemitteilung oder einem Paper verwenden, finden Sie unten die empfohlene Zitation; ein Rückverweis ist nicht Pflicht, aber sehr willkommen.',
-    infographicAlt: 'Zusammenfassungs-Infografik zum Grenzgänger-Report',
+    lede: 'Stellenanzeigen, Wartezeiten und Löhne im Tessin: drei Reihen mit Zahlen und CSV-Dateien.',
+    tileAds: 'Stellenanzeigen online im Tessin',
+    tileWage: 'Amtlicher Medianlohn im Tessin',
+    tileWageUnit: 'pro Monat',
+    tileBorder: 'Gemessene Grenzübergänge, letzte 30 Tage',
+    tileAdsSource: (readings) => `Quelle: Stellenanzeigen der Website · ${readings} Wochenerhebungen`,
+    tileWageSource: (employees) => `Quelle: BFS-Lohnstrukturerhebung, Ustat · Privatsektor${employees ? ` · ${employees} erfasste Beschäftigte` : ''}`,
+    tileBorderSource: (readings, until) => `Quelle: eigene Messungen · ${readings} geprüfte Messungen bis ${until}`,
+    adsH2: 'Stellenanzeigen im Tessin, Woche für Woche',
+    adsColumns: ['Stand', 'Anzeigen online', 'Arbeitgeber', 'Neu', 'Geschlossen'],
+    notMeasured: 'nicht gemessen',
+    sourcesChanged: '«Nicht gemessen»: erste Messung, oder die Quellen haben sich seit der vorherigen geändert.',
+    borderH2: 'Wartezeiten an den Grenzübergängen nach Italien',
+    borderColumns: ['Grenzübergang', 'Morgen (6–9)', 'Abend (16–19)'],
+    borderCell: (minutes, readings) => `${minutes} Min. (${readings} Messungen)`,
+    noReading: 'keine Messung',
+    collecting: (readings, minimum) => `wird erfasst (${readings} von ${minimum})`,
+    borderPending: (from, minimum) => `Geprüfte Messungen an den Übergängen werden seit dem ${from} erfasst. Die Tabelle füllt sich, sobald ein Übergang in einem Zeitfenster mindestens ${minimum} Messungen hat. Die CSV-Datei enthält die bereits erfassten mit ihrer Anzahl.`,
+    salaryH2: 'Löhne nach Branche: amtlicher Wert und Schätzung der Website',
+    salaryColumns: (year) => ['Branche', `Amtlicher Median BFS/LSE ${year}, CHF pro Monat`, 'Schätzung der Website aus Anzeigen, CHF pro Jahr'],
+    notPublished: 'nicht veröffentlicht',
+    limitedNote: '* mit eingeschränkter statistischer Zuverlässigkeit veröffentlicht.',
+    estimateCell: (amount, ads) => `Schätzung ${amount} (${ads} Anzeigen)`,
+    methodH2: 'Methode',
+    methodAds: 'Anzeigen: eine Messung pro Woche der Anzeigen mit Arbeitsort im Tessin; neu und geschlossen im Vergleich zur vorherigen Messung.',
+    methodBorder: 'Grenzübergänge: acht Erhebungen an Werktagen und vier am Wochenende; mittlere Wartezeit der letzten 30 Tage in Minuten, Zufahrt und Schlange am Übergang zusammen.',
+    methodSalary: (year) => `Löhne: Der amtliche Median betrifft den privaten Sektor im Tessin, Vollzeit, Jahr ${year}, nach Wirtschaftsabteilung; die Schätzung ist der Median der Spannen, die die Website für Anzeigen ohne Lohnangabe berechnet.`,
+    methodSourcesLabel: 'Amtliche Quelle:',
+    csvAds: 'Stellenanzeigen herunterladen (CSV)',
+    csvBorder: 'Wartezeiten herunterladen (CSV)',
+    csvSalary: 'Löhne herunterladen (CSV)',
+    csvMetadataLabel: 'Metadaten: Quelle, Methode und Lizenz (JSON)',
+    licence: 'Die eigenen Daten der Website dürfen unter CC BY 4.0 mit Quellenangabe und Link auf diese Seite weiterverwendet werden. Für amtliche Mediane gelten die Bedingungen ihrer Quelle.',
     citationH3: 'Empfohlenes Zitierformat',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Grenzgänger-Report ${REPORT_YEAR}: Löhne nach Branche, Region, Kaufkraft. Verfügbar unter: https://frontaliereticino.ch/de/report/grenzgaenger-${REPORT_YEAR}/`,
-    relatedH2: 'Verwandte Lektüre',
+    relatedH2: 'Weiterführende Informationen',
     relatedLinkReport: 'Grenzgänger-Arbeitsmarkt-Report (Volumen, Arbeitgeber, Städte)',
     relatedLinkFiscal: 'Leitfaden zum neuen Grenzgänger-Steuerabkommen 2026',
     relatedLinkJobs: 'Alle Grenzgänger-Stellenausschreibungen',
     relatedCalloutTitle: 'Jahresbericht Grenzgänger-Löhne',
-    relatedCalloutBody: `Deklarierte Löhne nach Branche und Ort, Stichprobengrössen und methodische Grenzen. Aggregierter Datensatz unter CC BY 4.0.`,
+    relatedCalloutBody: 'Tessiner Stellenanzeigen Woche für Woche, Wartezeiten und Löhne nach Branche, mit CSV-Downloads.',
     relatedCalloutCta: 'Lesen Sie den Grenzgänger-Report 2026',
     breadcrumbHome: 'Home',
     breadcrumbReport: 'Grenzgänger-Report 2026',
-    sectorColSector: 'Branche',
-    sectorColObs: 'Beobachtungen',
-    sectorColMedian: 'Median (CHF)',
-    sectorColAvg: 'Durchschnitt (CHF)',
-    regionColRegion: 'Region',
-    regionColObs: 'Beobachtungen',
-    regionColMedian: 'Median (CHF)',
-    unavailableLabel: `Nicht verfügbar`,
-    yoyLabel: 'YoY',
-    medianLabel: 'Panel-Median',
-    observationsLabel: 'Stellen mit Lohnband',
+    sectors: { IT: 'Informatik', Finance: 'Finanzen und Banken', Insurance: 'Versicherungen', Pharma: 'Pharma und Forschung', MedicalDevices: 'Medizintechnik', Engineering: 'Industrie und Technik', Healthcare: 'Gesundheit und Soziales', Retail: 'Handel', Hospitality: 'Hotellerie und Gastronomie', Construction: 'Bau', Education: 'Bildung', Logistics: 'Transport und Logistik', Legal: 'Recht und Buchhaltung', Marketing: 'Marketing und Werbung', Consulting: 'Beratung', Telecom: 'Telekommunikation', Energy: 'Energie', FoodIndustry: 'Lebensmittelindustrie', Manufacturing: 'Verarbeitendes Gewerbe', RealEstate: 'Immobilien', PersonalServices: 'Persönliche Dienstleistungen' },
   },
   fr: {
-    title: buildTitleWithBrand(`Rapport Frontaliers ${REPORT_YEAR} — par secteur et région`),
-    description: `Annonces tessinoises ${REPORT_YEAR} : salaires déclarés par secteur et lieu, tailles des échantillons et limites des comparaisons annuelles et de pouvoir d’achat.`,
-    h1: `Rapport Frontaliers ${REPORT_YEAR} : salaires, secteurs, régions`,
-    kicker: 'Étude originale · agrégée depuis le panel Frontaliere Ticino',
+    title: buildTitleWithBrand(`Rapport Frontaliers ${REPORT_YEAR} — salaires, annonces, douanes`),
+    description: `Données du Tessin à citer : annonces d’emploi semaine après semaine, attentes aux douanes avec l’Italie et salaires par secteur. CSV.`,
+    h1: `Rapport Frontaliers ${REPORT_YEAR} : salaires, annonces, douanes`,
+    kicker: 'Données Frontaliere Ticino',
     updatedLabel: 'Mis à jour',
-    introP: `Ce rapport décrit les annonces tessinoises disponibles publiées en ${REPORT_YEAR}, et non tous les salaires perçus par les frontaliers. Les observations admissibles sont comptées dans la fiche et le CSV : seuls les montants annuels explicites en CHF de provenance déclarée sont retenus. Les tableaux décrivent les secteurs et lieux représentés ; une donnée absente n’est pas remplacée par une estimation. La variation annuelle est indisponible sans deux instantanés annuels comparables.`,
-    findingsH2: 'Constats clés',
-    findingsP: `Comment lire l’échantillon :`,
-    findingsBullet1: (agg: AnnualAggregate) => `Médiane des milieux des fourchettes annuelles déclarées : ${formatCHF(agg.overallMedian)}. Observations admissibles : ${formatNumber(agg.salaryCoverageCount)}. Ce chiffre ne mesure pas les salaires effectivement versés et ne représente pas tous les frontaliers.`,
-    findingsBullet2: `Les différences entre lieux reflètent aussi les métiers et employeurs présents dans les annonces. Comparez les effectifs avant les médianes ; un petit groupe ne démontre pas un avantage géographique.`,
-    findingsBullet3: `Le panel ne contient pas d’échantillon italien comparable par rôle, ancienneté et horaire. Il ne permet donc pas de quantifier l’avantage salarial Italie–Suisse ou son évolution.`,
-    sectorH2: 'Salaire médian par secteur — top 10',
-    sectorP:
-      'Le tableau montre le salaire médian (non la moyenne : moins sensible aux valeurs extrêmes) pour les dix secteurs avec le plus d\'observations dans notre panel. Seuls les secteurs avec au moins dix annonces à fourchette salariale déclarée sont inclus. Classement : nombre de postes, décroissant.',
-    regionH2: 'Répartition régionale — Tessin',
-    regionP: `Les annonces tessinoises sont regroupées par lieu déclaré : Lugano, Chiasso, Mendrisio, Bellinzone, Locarno et autres lieux tessinois. Le tableau décrit les observations disponibles, non la couverture du marché cantonal. Un lieu sans observation admissible n’a pas de médiane publiable.`,
-    pppH2: 'Pouvoir d\'achat : Italie vs Suisse',
-    pppP: `La parité de pouvoir d’achat compare les biens et services entre pays ; le taux de change convertit les devises. Ces mesures sont différentes. Le panel ne contient ni prix comparables ni série PPA documentée ; aucun coefficient de conversion du pouvoir d’achat n’est donc publié.`,
-    pppBullet1: (agg: AnnualAggregate) => `Le point de départ disponible est le salaire brut annuel du panel : médiane ${formatCHF(agg.overallMedian)}. Une comparaison avec une offre italienne exige des rôles, horaires, anciennetés et composantes salariales équivalents.`,
-    pppBullet2: `Le budget personnel distingue les dépenses dans le pays de résidence et dans le pays de travail : logement, transport, assurances et services ont des effets différents. Le rapport n’estime pas de revenu italien équivalent.`,
-    pppBullet3: `Le revenu net dépend de la situation fiscale et familiale et des cotisations applicables. Utilisez le simulateur et le guide fiscal liés pour un scénario explicite plutôt qu’un pourcentage universel du salaire brut.`,
-    methodologyH2: 'Méthodologie',
-    methodologyP: `Le panel est filtré sur les annonces tessinoises datées de l’année du rapport. Seules les fourchettes de provenance reported, en CHF et à période annuelle explicites, avec bornes finies positives et ordonnées, sont retenues. Les montants mensuels et devises manquantes ne sont pas convertis. Le milieu est (min+max)/2 ; les bornes inférieures à CHF 20 000 ou supérieures à CHF 300 000 sont exclues. Médiane et moyenne globales utilisent toutes les observations admissibles ; le tableau sectoriel exige au moins dix observations par secteur. Les estimations et provenances absentes ou ambiguës sont exclues. Aucune variation annuelle n’est calculée sans deux instantanés comparables. Sans observation, la médiane est indisponible et les valeurs salariales du CSV restent vides.`,
-    methodologySourcesLabel: 'Comparaison avec des sources statistiques officielles :',
-    downloadH2: 'Téléchargement du jeu de données',
-    downloadP:
-      'Tous les chiffres de cette page sont publiés en CSV lisible par machine sous licence Creative Commons Attribution 4.0 International. Vous pouvez citer, redistribuer et réutiliser les données — y compris à des fins commerciales — à condition d\'attribuer correctement la source et de créer un lien retour vers cette page.',
-    downloadCsvLabel: 'Télécharger jobs-salary-aggregate.csv (CC BY 4.0)',
-    shareH2: 'Partager & citer',
-    shareP:
-      'Le rapport est pensé comme ressource de référence pour journalistes, chercheurs, consultants en droit du travail et associations. Si vous utilisez ces chiffres dans un article, un communiqué ou une publication, la citation suggérée est ci-dessous ; un lien retour n\'est pas obligatoire mais très apprécié.',
-    infographicAlt: 'Infographie de synthèse du rapport frontaliers',
+    lede: 'Annonces d’emploi, attentes aux douanes et salaires au Tessin : trois séries avec chiffres et CSV.',
+    tileAds: 'Annonces en ligne au Tessin',
+    tileWage: 'Salaire médian officiel au Tessin',
+    tileWageUnit: 'par mois',
+    tileBorder: 'Douanes mesurées, 30 derniers jours',
+    tileAdsSource: (readings) => `Source : annonces du site · ${readings} relevés hebdomadaires`,
+    tileWageSource: (employees) => `Source : OFS, enquête sur la structure des salaires, Ustat · secteur privé${employees ? ` · ${employees} salariés couverts` : ''}`,
+    tileBorderSource: (readings, until) => `Source : mesures du site · ${readings} mesures certifiées jusqu’au ${until}`,
+    adsH2: 'Annonces d’emploi au Tessin, semaine après semaine',
+    adsColumns: ['Relevé', 'Annonces en ligne', 'Employeurs', 'Nouvelles', 'Fermées'],
+    notMeasured: 'non mesuré',
+    sourcesChanged: '«\u00a0Non mesuré\u00a0» : premier relevé, ou les sources ont changé depuis le précédent.',
+    borderH2: 'Attentes aux douanes avec l’Italie',
+    borderColumns: ['Douane', 'Matin (6–9)', 'Soir (16–19)'],
+    borderCell: (minutes, readings) => `${minutes} min (${readings} mesures)`,
+    noReading: 'aucune mesure',
+    collecting: (readings, minimum) => `en cours de collecte (${readings} sur ${minimum})`,
+    borderPending: (from, minimum) => `Les mesures certifiées aux douanes sont collectées depuis le ${from}. Le tableau se remplit dès qu’une douane a au moins ${minimum} mesures sur un créneau. Le CSV contient déjà celles collectées, avec leur nombre.`,
+    salaryH2: 'Salaires par secteur : chiffre officiel et estimation du site',
+    salaryColumns: (year) => ['Secteur', `Médiane officielle OFS/ESS ${year}, CHF par mois`, 'Estimation du site sur les annonces, CHF par an'],
+    notPublished: 'non publiée',
+    limitedNote: '* valeur publiée avec une fiabilité statistique limitée.',
+    estimateCell: (amount, ads) => `estimation ${amount} (${ads} annonces)`,
+    methodH2: 'Méthode',
+    methodAds: 'Annonces : un relevé par semaine des annonces situées au Tessin ; nouvelles et fermées par rapport au relevé précédent.',
+    methodBorder: 'Douanes : huit collectes les jours ouvrables et quatre le week-end ; attente moyenne des 30 derniers jours en minutes, approche et file à la douane ensemble.',
+    methodSalary: (year) => `Salaires : la médiane officielle porte sur le secteur privé tessinois, à plein temps, année ${year}, par division économique ; l’estimation est la médiane des fourchettes que le site calcule pour les annonces sans salaire déclaré.`,
+    methodSourcesLabel: 'Source officielle :',
+    csvAds: 'Télécharger les annonces (CSV)',
+    csvBorder: 'Télécharger les attentes aux douanes (CSV)',
+    csvSalary: 'Télécharger les salaires (CSV)',
+    csvMetadataLabel: 'Métadonnées : source, méthode et licence (JSON)',
+    licence: 'Les données propres au site sont réutilisables sous licence CC BY 4.0, en citant la source et cette page. Les médianes officielles restent soumises aux conditions de leur source.',
     citationH3: 'Format de citation suggéré',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Rapport Frontaliers ${REPORT_YEAR} : salaires par secteur, région, pouvoir d'achat. Disponible sur : https://frontaliereticino.ch/fr/report/frontaliers-${REPORT_YEAR}/`,
-    relatedH2: 'Lectures connexes',
+    relatedH2: 'À lire aussi',
     relatedLinkReport: 'Rapport marché de l\'emploi frontaliers (volume, employeurs, villes)',
     relatedLinkFiscal: 'Guide du nouvel accord fiscal frontaliers 2026',
     relatedLinkJobs: 'Toutes les offres d\'emploi frontaliers',
     relatedCalloutTitle: 'Rapport annuel sur les salaires frontaliers',
-    relatedCalloutBody: `Salaires déclarés par secteur et lieu, effectifs et limites méthodologiques. Jeu agrégé sous licence CC BY 4.0.`,
+    relatedCalloutBody: 'Annonces au Tessin semaine après semaine, attentes aux douanes et salaires par secteur, avec les CSV.',
     relatedCalloutCta: 'Lire le Rapport Frontaliers 2026',
     breadcrumbHome: 'Accueil',
     breadcrumbReport: 'Rapport Frontaliers 2026',
-    sectorColSector: 'Secteur',
-    sectorColObs: 'Observations',
-    sectorColMedian: 'Médiane (CHF)',
-    sectorColAvg: 'Moyenne (CHF)',
-    regionColRegion: 'Région',
-    regionColObs: 'Observations',
-    regionColMedian: 'Médiane (CHF)',
-    unavailableLabel: `Non disponible`,
-    yoyLabel: 'Var. YoY',
-    medianLabel: 'Médiane panel',
-    observationsLabel: 'Annonces avec salaire',
+    sectors: { IT: 'Informatique', Finance: 'Finance et banque', Insurance: 'Assurances', Pharma: 'Pharma et recherche', MedicalDevices: 'Dispositifs médicaux', Engineering: 'Industrie et ingénierie', Healthcare: 'Santé et social', Retail: 'Commerce', Hospitality: 'Hôtellerie et restauration', Construction: 'Construction', Education: 'Enseignement', Logistics: 'Transports et logistique', Legal: 'Droit et comptabilité', Marketing: 'Marketing et publicité', Consulting: 'Conseil', Telecom: 'Télécommunications', Energy: 'Énergie', FoodIndustry: 'Industrie alimentaire', Manufacturing: 'Industrie manufacturière', RealEstate: 'Immobilier', PersonalServices: 'Services à la personne' },
   },
 };
 
@@ -594,23 +414,87 @@ function renderTable(
 ): string {
   if (rows.length === 0) return '';
   const h = headers
-    .map(
-      (x) =>
-        `<th scope="col" class="s-thd">${esc(x)}</th>`,
-    )
+    .map((x) => `<th scope="col" class="s-thd">${esc(x)}</th>`)
     .join('');
   const body = rows
     .map((r) => {
       const tds = r
-        .map(
-          (c, idx) =>
-            `<td class="s-tcl"${idx === 0 ? ' style="font-weight:600"' : ''}>${c}</td>`,
-        )
+        .map((c, idx) => `<td class="s-tcl"${idx === 0 ? ' style="font-weight:600"' : ''}>${c}</td>`)
         .join('');
       return `<tr>${tds}</tr>`;
     })
     .join('');
   return `<div class="s-Itl8IE"><table class="s-wkGd-4" aria-label="${esc(accessibleName)}"><thead><tr>${h}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function csvLink(series: keyof typeof DATA_CSV, label: string, metadataLabel: string): string {
+  return `<a href="/data/${DATA_CSV[series]}" download class="s-cta">${esc(label)}</a>
+      <p class="s-pz9soM"><a href="/data/${DATA_CSV_METADATA[series]}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(metadataLabel)}</a></p>`;
+}
+
+/** Only the windows with enough readings carry a mean, on the table and on the tile. */
+function publishableBorderRows(rows: readonly BorderWaitRow[]): BorderWaitRow[] {
+  return rows.filter((r) => r.readings >= BORDER_MIN_READINGS);
+}
+
+function adsSection(data: ReportData, copy: Copy, locale: Locale): string {
+  const rows = data.ads.slice(-ADS_ROWS_ON_PAGE).reverse().map((r) => [
+    esc(formatDay(r.date, locale)),
+    formatNumber(r.active),
+    formatNumber(r.employers),
+    r.newAds === null ? esc(copy.notMeasured) : formatNumber(r.newAds),
+    r.closedAds === null ? esc(copy.notMeasured) : formatNumber(r.closedAds),
+  ]);
+  return `<section class="s-KZc0LQ">
+      <h2 style="${H2_STYLE}">${esc(copy.adsH2)}</h2>
+      ${renderTable(copy.adsColumns, rows, copy.adsH2)}
+      <p style="${BODY_STYLE}">${esc(copy.sourcesChanged)}</p>
+      ${csvLink('ads', copy.csvAds, copy.csvMetadataLabel)}
+    </section>`;
+}
+
+function borderSection(data: ReportData, copy: Copy, locale: Locale): string {
+  const enough = publishableBorderRows(data.border);
+  const names = [...new Set(enough.map((r) => r.name))];
+  const cellFor = (name: string, window: BorderWaitRow['window']): string => {
+    const row = data.border.find((r) => r.name === name && r.window === window);
+    if (!row) return esc(copy.noReading);
+    if (row.readings < BORDER_MIN_READINGS) return esc(copy.collecting(row.readings, BORDER_MIN_READINGS));
+    const minutes = row.meanMinutes.toLocaleString(`${locale}-CH`, { maximumFractionDigits: 1 });
+    return esc(copy.borderCell(minutes, row.readings));
+  };
+  const firstDay = data.border.map((r) => r.from).sort()[0];
+  const content = names.length
+    ? renderTable(copy.borderColumns, names.map((name) => [esc(name), cellFor(name, 'morning'), cellFor(name, 'evening')]), copy.borderH2)
+    : `<p style="${BODY_STYLE}">${esc(copy.borderPending(formatDay(firstDay, locale), BORDER_MIN_READINGS))}</p>`;
+  return `<section class="s-KZc0LQ">
+      <h2 style="${H2_STYLE}">${esc(copy.borderH2)}</h2>
+      ${content}
+      ${csvLink('border', copy.csvBorder, copy.csvMetadataLabel)}
+    </section>`;
+}
+
+function salarySection(data: ReportData, copy: Copy): string {
+  const year = data.wages?.year ?? REPORT_YEAR;
+  let limited = false;
+  const rows = data.salaries.map((r) => {
+    const official = r.official.map((d) => {
+      if (d.medianMonthlyChf === null) return `NOGA ${d.division}: ${copy.notPublished}`;
+      if (d.reliability === 'limited') limited = true;
+      return `NOGA ${d.division}: ${formatCHF(d.medianMonthlyChf)}${d.reliability === 'limited' ? ' *' : ''}`;
+    });
+    return [
+      esc(copy.sectors[r.sector] ?? r.sector),
+      official.map(esc).join('<br>'),
+      esc(copy.estimateCell(formatCHF(r.estimateAnnualChf), r.estimateAds)),
+    ];
+  });
+  return `<section class="s-KZc0LQ">
+      <h2 style="${H2_STYLE}">${esc(copy.salaryH2)}</h2>
+      ${renderTable(copy.salaryColumns(year), rows, copy.salaryH2)}
+      ${limited ? `<p style="${BODY_STYLE}">${esc(copy.limitedNote)}</p>` : ''}
+      ${csvLink('salaries', copy.csvSalary, copy.csvMetadataLabel)}
+    </section>`;
 }
 
 function buildHreflang(): string {
@@ -624,12 +508,11 @@ function buildHreflang(): string {
 
 function renderReport(opts: {
   locale: Locale;
-  agg: AnnualAggregate;
+  data: ReportData;
   distDir: string;
 }): RenderedReport {
-  const { locale, agg, distDir } = opts;
+  const { locale, data, distDir } = opts;
   const copy = COPY[locale];
-  const bfsHomeUrl = `https://www.bfs.admin.ch/${locale}/`;
 
   // Build canonical URL. REPORT_SLUG for non-IT locales already includes the
   // locale prefix (e.g. "en/report/..."), so we normalise on a leading "/".
@@ -637,12 +520,8 @@ function renderReport(opts: {
   const canonicalUrl = `${BASE_URL}${urlPath}`;
 
   // Related links — point at existing, stable targets.
-  // Internal related-link targets. Slugs match the static pages emitted by
-  // other plugins (see dist/ for the canonical slugs).
   // Phase 9.1 (cathedral) — "jobs hub" link routes to the CH-wide aggregator
-  // section now that the cathedral expansion covers all 26 cantons; the report
-  // itself is TI-focused, but the "see all jobs" CTA should surface the full
-  // canton-aware index, not the TI-only section.
+  // section now that the cathedral expansion covers all 26 cantons.
   const aggregatorJobsPathFor = (loc: Locale): string => {
     const section = resolveCantonSection(loc as CantonLocale, '_AGGREGATE_');
     const prefix = loc === 'it' ? '' : `/${loc}`;
@@ -673,50 +552,34 @@ function renderReport(opts: {
   const related = relatedTargets[locale];
   const homeUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
 
-  // Headline stat cards.
+  const latest = data.ads[data.ads.length - 1];
+  const shown = publishableBorderRows(data.border);
+  const measured = new Set(shown.map((r) => r.slug)).size;
+  const officialTotal = data.wages?.total.medianMonthlyChf ?? null;
+
+  // Headline figures, straight after the H1.
+  const tile = (label: string, value: string, source: string): string => `
+      <div class="s-tbase">
+        <div class="s-tlbl">${esc(label)}</div>
+        <div class="s-tval">${esc(value)}</div>
+        <p class="s-pz9soM" style="margin-top:8px">${esc(source)}</p>
+      </div>`;
+  const employees = data.wages?.total.employees;
+  const adsTile = tile(`${copy.tileAds} (${formatDay(latest.date, locale)})`, formatNumber(latest.active), copy.tileAdsSource(data.ads.length));
+  const wageTile = officialTotal === null ? '' : tile(
+    `${copy.tileWage} (${data.wages?.year}, ${copy.tileWageUnit})`,
+    formatCHF(officialTotal),
+    copy.tileWageSource(employees ? formatNumber(employees) : null),
+  );
+  // No crossing with enough readings yet: no tile, the border section says why.
+  const borderTile = measured === 0 ? '' : tile(copy.tileBorder, formatNumber(measured), copy.tileBorderSource(
+    formatNumber(shown.reduce((sum, r) => sum + r.readings, 0)),
+    formatDay(shown.map((r) => r.to).sort().at(-1) as string, locale),
+  ));
   const statCards = `
-    <section class="s-oLqKsI">
-      <div class="s-tbase">
-        <div class="s-tlbl">${esc(copy.medianLabel)}</div>
-        <div class="s-tval">${esc(formatCHF(agg.overallMedian))}</div>
-      </div>
-      <div class="s-tbase">
-        <div class="s-tlbl">${esc(copy.observationsLabel)}</div>
-        <div class="s-tval">${formatNumber(agg.salaryCoverageCount)}</div>
-      </div>
-      <div class="s-tbase">
-        <div class="s-tlbl">${esc(copy.yoyLabel)}</div>
-        <div class="s-tval">${esc(copy.unavailableLabel)}</div>
-      </div>
+    <section class="s-oLqKsI">${adsTile}${wageTile}${borderTile}
     </section>`;
 
-  // Sector table.
-  const sectorRows = agg.topSectors.map((s, i) => [
-    `#${i + 1}`,
-    esc(s.sector),
-    formatNumber(s.count),
-    esc(formatCHF(s.medianMid)),
-    esc(formatCHF(s.avgMid)),
-  ]);
-  const sectorTable = renderTable(
-    [copy.sectorColSector, copy.sectorColObs, copy.sectorColMedian, copy.sectorColAvg],
-    sectorRows.map((r) => r.slice(1)), // drop rank cell for now to keep table tight
-    copy.sectorH2,
-  );
-
-  // Region table.
-  const regionRows = agg.regions.map((r) => [
-    esc(r.region),
-    formatNumber(r.count),
-    esc(formatCHF(r.medianMid)),
-  ]);
-  const regionTable = renderTable(
-    [copy.regionColRegion, copy.regionColObs, copy.regionColMedian],
-    regionRows,
-    copy.regionH2,
-  );
-
-  // JSON-LD scripts.
   const breadcrumbLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -732,8 +595,7 @@ function renderReport(opts: {
     family: 'annual-report', key: 'report', locale, headline: copy.h1, eyebrow: copy.kicker, alt: copy.h1,
   };
 
-  // generatedAt records report generation, not publication or a panel change.
-  // Optional publication dates stay absent until an editorial history exists.
+  // Publication dates stay absent until an editorial history exists.
   const articleLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -767,26 +629,25 @@ function renderReport(opts: {
     license: 'https://creativecommons.org/licenses/by/4.0/',
     creator: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     inLanguage: locale,
-    keywords:
-      locale === 'en'
-        ? ['cross-border workers', 'salary report', 'sector medians', 'PPP', 'Ticino']
-        : locale === 'de'
-        ? ['Grenzgänger', 'Lohnreport', 'Branchenmediane', 'Kaufkraft', 'Tessin']
-        : locale === 'fr'
-        ? ['frontaliers', 'rapport salaires', 'médianes sectorielles', 'PPA', 'Tessin']
-        : ['frontalieri', 'report stipendi', 'mediane settoriali', 'PPP', 'Ticino'],
-    variableMeasured: [
-      ...(agg.salaryCoverageCount ? [{ '@type': 'PropertyValue', name: copy.medianLabel, unitCode: 'CHF', value: agg.overallMedian }] : []),
-      ...(agg.salaryCoverageCount !== null ? [{ '@type': 'PropertyValue', name: copy.observationsLabel, value: agg.salaryCoverageCount }] : []),
-    ],
-    distribution: {
+    temporalCoverage: `${data.ads[0].date}/${latest.date}`,
+    spatialCoverage: 'Ticino',
+    ...(data.wages ? { isBasedOn: data.wages.sourceUrl } : {}),
+    variableMeasured: [copy.adsH2, copy.borderH2, copy.salaryH2],
+    distribution: ([
+      [DATA_CSV.ads, copy.adsH2],
+      [DATA_CSV.border, copy.borderH2],
+      [DATA_CSV.salaries, copy.salaryH2],
+    ] as const).map(([file, name]) => ({
       '@type': 'DataDownload',
+      name,
       encodingFormat: 'text/csv',
-      contentUrl: `${BASE_URL}/data/jobs-salary-aggregate.csv`,
-    },
+      contentUrl: `${BASE_URL}/data/${file}`,
+    })),
   });
 
-  // Body.
+  const link = (href: string, label: string): string =>
+    `<li><a href="${esc(href)}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(label)}</a></li>`;
+
   const body = `
     <nav class="s-bcr">
       <a href="${esc(homeUrl)}" class="s-bcl">${esc(copy.breadcrumbHome)}</a>
@@ -794,63 +655,31 @@ function renderReport(opts: {
       <span>${esc(copy.breadcrumbReport)}</span>
     </nav>
     <header class="s-sy52lX">
-      <p style="${HERO_EYEBROW_STYLE}">${esc(copy.kicker)} · ${esc(copy.updatedLabel)} ${esc(agg.generatedAt)}</p>
+      <p style="${HERO_EYEBROW_STYLE}">${esc(copy.kicker)} · ${esc(copy.updatedLabel)} ${esc(formatDay(data.generatedAt, locale))}</p>
       <h1 style="${H1_STYLE}">${esc(copy.h1)}</h1>
-      <p style="${LEDE_STYLE}">${esc(copy.introP)}</p>
+      <p style="${LEDE_STYLE}">${esc(copy.lede)}</p>
     </header>
-    ${renderSeoHeroImage(hero)}
     ${statCards}
+    ${renderSeoHeroImage(hero)}
+    ${adsSection(data, copy, locale)}
+    ${borderSection(data, copy, locale)}
+    ${salarySection(data, copy)}
     <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.findingsH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.findingsP)}</p>
-      <ol class="s-hSOSUV">
-        <li class="s-U2-lJ-">${esc(copy.findingsBullet1(agg))}</li>
-        <li class="s-U2-lJ-">${esc(copy.findingsBullet2)}</li>
-        <li class="s-q3nqK4">${esc(copy.findingsBullet3)}</li>
-      </ol>
-    </section>
-    <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.sectorH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.sectorP)}</p>
-      ${sectorTable}
-      <p class="s-XLkmUf">[infographic placeholder — alt=${esc(copy.infographicAlt)}]</p>
-    </section>
-    <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.regionH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.regionP)}</p>
-      ${regionTable}
-    </section>
-    <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.pppH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.pppP)}</p>
-      <ul class="s-hSOSUV">
-        <li class="s-U2-lJ-">${esc(copy.pppBullet1(agg))}</li>
-        <li class="s-U2-lJ-">${esc(copy.pppBullet2)}</li>
-        <li class="s-q3nqK4">${esc(copy.pppBullet3)}</li>
-      </ul>
-    </section>
-    <section class="s-AV5A4S">
-      <h2 style="${H2_STYLE}">${esc(copy.downloadH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.downloadP)}</p>
-      <a href="/data/jobs-salary-aggregate.csv" download class="s-cta">${esc(copy.downloadCsvLabel)}</a>
-    </section>
-    <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.shareH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.shareP)}</p>
+      <h2 style="${H2_STYLE}">${esc(copy.methodH2)}</h2>
+      <p style="${BODY_STYLE}">${esc(copy.methodAds)}</p>
+      <p style="${BODY_STYLE}">${esc(copy.methodBorder)}</p>
+      <p style="${BODY_STYLE}">${esc(copy.methodSalary(data.wages?.year ?? REPORT_YEAR))}</p>
+      ${data.wages ? `<p style="${BODY_STYLE}">${esc(copy.methodSourcesLabel)} <a href="${esc(data.wages.sourceUrl)}" rel="nofollow noopener" target="_blank" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">Ustat / RSS</a></p>` : ''}
+      <p style="${BODY_STYLE}">${esc(copy.licence)}</p>
       <h3 class="s-FoC0jz">${esc(copy.citationH3)}</h3>
-      <p class="s-pz9soM">${esc(copy.citationText)}</p>
-    </section>
-    <section class="s-KZc0LQ">
-      <h2 style="${H2_STYLE}">${esc(copy.methodologyH2)}</h2>
-      <p style="${BODY_STYLE}">${esc(copy.methodologyP)}</p>
-      <p style="${BODY_STYLE}">${esc(copy.methodologySourcesLabel)} <a href="${bfsHomeUrl}" rel="nofollow noopener" target="_blank" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">BFS/UST</a> · <a href="https://www.istat.it/" rel="nofollow noopener" target="_blank" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">ISTAT</a></p>
+      <p class="s-pz9soM">${esc(`Frontaliere Ticino (${REPORT_YEAR}). ${copy.h1}. ${canonicalUrl}`)}</p>
     </section>
     <section class="s-ixDYj7">
       <h2 style="${H2_STYLE}">${esc(copy.relatedH2)}</h2>
       <ul class="s-zayQ-B">
-        <li><a href="${esc(related.report)}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(copy.relatedLinkReport)}</a></li>
-        <li><a href="${esc(related.fiscal)}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(copy.relatedLinkFiscal)}</a></li>
-        <li><a href="${esc(related.jobs)}" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">${esc(copy.relatedLinkJobs)}</a></li>
+        ${link(related.report, copy.relatedLinkReport)}
+        ${link(related.fiscal, copy.relatedLinkFiscal)}
+        ${link(related.jobs, copy.relatedLinkJobs)}
       </ul>
     </section>
   `;
@@ -972,11 +801,23 @@ export function annualReportPlugin(rootDir: string): Plugin {
       // `generatedAt` so output stays byte-identical within a build.
       const dateStamp = new Date().toISOString().slice(0, 10);
 
-      const jobs = loadReportJobPanel(rootDir, REPORT_YEAR);
-      if (!jobs?.length) {
-        console.warn('\x1b[33m[annual-report]\x1b[0m data/jobs.json missing or empty — salary observations unavailable');
-      }
-      const agg = aggregate(jobs);
+      const meta = { generatedAt: dateStamp, pageUrl: `${BASE_URL}/${REPORT_SLUG.it}/` };
+      const data: ReportData = {
+        ads: adReadingRows(loadTicinoHistory(rootDir)),
+        border: borderWaitRows(rootDir, dateStamp),
+        wages: loadOfficialWages(rootDir),
+        salaries: [],
+        generatedAt: dateStamp,
+      };
+      data.salaries = sectorSalaryRows(loadTicinoAds(rootDir), data.wages);
+      // Built before any page: a series without rows throws here.
+      const csvFiles = [
+        [DATA_CSV.ads, adsCsv(data.ads)],
+        [DATA_CSV.border, borderCsv(data.border)],
+        [DATA_CSV.salaries, salariesCsv(data.salaries, data.wages)],
+        ...(['ads', 'border', 'salaries'] as const).map((series) =>
+          [DATA_CSV_METADATA[series], csvMetadata(series, meta, data.wages)] as const),
+      ];
 
       const collector = new WriteCollector({
         distDir,
@@ -985,7 +826,7 @@ export function annualReportPlugin(rootDir: string): Plugin {
       const sitemapEntries: string[] = [];
 
       for (const locale of LOCALES) {
-        const render = renderReport({ locale, agg, distDir });
+        const render = renderReport({ locale, data, distDir });
 
         if (render.wordCount < MIN_INDEXABLE_WORDS) {
           console.warn(
@@ -1003,14 +844,12 @@ export function annualReportPlugin(rootDir: string): Plugin {
         );
       }
 
-      // CSV download (Sprint 5.2).
-      const csv = buildCsv(agg);
-      collector.add(path.join(distDir, 'data', 'jobs-salary-aggregate.csv'), csv);
+      for (const [file, content] of csvFiles) collector.add(path.join(distDir, 'data', file), content);
 
       // Sidecar link manifest — other plugins MAY read this to surface a
       // "read the annual report" link without duplicating data.
       const linkManifest = {
-        generatedAt: agg.generatedAt,
+        generatedAt: data.generatedAt,
         urls: Object.fromEntries(
           LOCALES.map((l) => [l, `${BASE_URL}/${REPORT_SLUG[l]}/`.replace(/\/+/g, '/')]),
         ),
@@ -1038,7 +877,7 @@ export function annualReportPlugin(rootDir: string): Plugin {
       const written = await collector.flush();
 
       console.log(
-        `\x1b[36m[annual-report]\x1b[0m Generated ${LOCALES.length} locale reports + CSV — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
+        `\x1b[36m[annual-report]\x1b[0m Generated ${LOCALES.length} locale reports + ${csvFiles.length} data files — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
       );
 
       // Always-run: patch sitemap.xml index `<lastmod>` for the

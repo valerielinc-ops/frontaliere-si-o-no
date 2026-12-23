@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from '@/services/i18n';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
 import {
   JOB_DETAIL_HEADER_CONTENT_RESERVE_CLASS,
@@ -237,14 +238,14 @@ export const SkeletonWeeklyFact: React.FC = () => (
 );
 
 /** Matches InputCard approximate height — tall form with 8+ fields */
-export const SkeletonInputCard: React.FC = () => (
+export const SkeletonInputCard: React.FC = () => {
+ const { t } = useTranslation();
+ return (
  <div className="bg-surface rounded-2xl border border-edge p-4 sm:p-6 space-y-4">
- {/* Real H1 text to serve as LCP: large text element renders before lazy InputCard chunk loads */}
- <h1 className="text-[30px] font-extrabold font-display text-heading leading-tight">
- Calcola Stipendio Netto Frontaliere
- <span className="block text-lg font-bold mt-1">Svizzera–Italia (Ticino)</span>
- </h1>
- <p className="text-[13px] text-muted leading-relaxed">Simulatore reddito netto, costo della vita e guida completa per frontalieri Italia-Svizzera</p>
+ {/* Real text to serve as LCP before the lazy InputCard chunk loads. Not a
+     heading: the page already has its H1, and in its own language. */}
+ <p className="text-[30px] font-extrabold font-display text-heading leading-tight">{t('seoContent.calculator.title')}</p>
+ <p className="text-[13px] text-muted leading-relaxed">{t('seoContent.calculator.subtitle')}</p>
  <div className="flex items-center gap-3">
  <SkeletonCircle size="w-8 h-8" />
  <SkeletonLine width="w-32" height="h-5" />
@@ -264,7 +265,8 @@ export const SkeletonInputCard: React.FC = () => (
  {/* Calculate button */}
  <SkeletonLine height="h-12" className="rounded-xl mt-2" />
  </div>
-);
+ );
+};
 
 /**
  * Mirror of MobileCalcLayout's SECTION 2 "Instant Result Card" (verdict banner
@@ -370,7 +372,7 @@ export const SkeletonFooterSlot: React.FC<{ height: string }> = ({ height }) => 
  * resolves and the full detail layout mounts, there is no large layout shift.
  */
 export const SkeletonJobDetail: React.FC = () => (
- <div className="space-y-4">
+ <div className="space-y-4" data-page-loading>
  {/* Back button */}
  <div className={`${pulse} w-32 h-5 rounded`} />
 
@@ -409,7 +411,7 @@ export const SkeletonJobDetail: React.FC = () => (
 );
 
 export const SkeletonJobBoard: React.FC = () => (
- <div className="space-y-4 min-h-[80vh]">
+ <div className="space-y-4 min-h-[80vh]" data-page-loading>
  {/* Header */}
  <div className="bg-gradient-to-br from-info-subtle to-accent-subtle rounded-2xl p-6">
  <h2 className="text-2xl font-bold font-display text-heading">Offerte di Lavoro Ticino</h2>
@@ -517,7 +519,7 @@ function isSeededJobDetailPath(): boolean {
  }
 }
 
-const SkeletonFallback: React.FC = () => {
+const RouteSkeleton: React.FC = () => {
  const firstSegment = getFirstSegment();
  // A job-detail URL shares its first segment with the board, but its page is
  // the detail layout. Showing the 10-card board skeleton while the JobBoard
@@ -536,6 +538,14 @@ const SkeletonFallback: React.FC = () => {
  </div>
  );
 };
+
+/** The fallback of a section still downloading, marked like the job skeletons. */
+const SkeletonFallback: React.FC = () => (
+ <>
+ <span data-page-loading hidden />
+ <RouteSkeleton />
+ </>
+);
 
 // ── Slugs for pages that have sub-tab navigation ──────────────
 const SUB_TAB_SLUGS = new Set([

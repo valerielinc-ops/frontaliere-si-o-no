@@ -21,6 +21,7 @@ import { STABIO_DOSSO_PETITION_PATHS } from './petitionRoute';
 import { EVENTS_ARCHIVE_SEGMENT } from './eventsArchivePaths';
 import { SLUG_TABLES, type SlugTable } from './routeSlugs.data';
 import { isCalculatorIndexPath } from './calculatorIndexPath';
+import { isServedStaticPage } from './servedStaticPage';
 import { isAdminSectionSlug } from '../components/admin/adminSections';
 import { cdnDataUrl } from './cdnDataBase';
 import { buildJobSlugRecord, jobSlugShardKey, jobSlugShardPath } from './jobSlugShards';
@@ -71,7 +72,7 @@ import { PROFESSION_LANDING_ROUTES, isProfessionLandingPath, parseProfessionLand
 import { FRONTALIERE_PILLAR_ROUTES, isFrontalierePillarPath, parseFrontalierePillarPath } from '../build-plugins/frontalierePillarData';
 import { isProfessionCantonPath, parseProfessionCantonPath } from '../build-plugins/professionCantonData';
 import { isSalaryProfessionCantonPath, parseSalaryProfessionCantonPath } from '../build-plugins/salaryProfessionCantonData';
-import { isProfessionCityPath, parseProfessionCityPath } from '../build-plugins/professionCityData';
+import { matchProfessionCityShape } from '../scripts/lib/professionCityShape.mjs';
 import {
   isHealthFacilityPath,
   parseHealthFacilityPath,
@@ -3180,12 +3181,13 @@ export function parsePath(pathname: string): ParseResult {
    }
  }
 
- // Profession x TI-city landings (/lavoro-{city}-{role}/ + locale variants,
- // issue #4301). Same static-overlay pattern as the per-canton family above.
- if (isProfessionCityPath(pathname)) {
-   const parsed = parseProfessionCityPath(pathname);
-   if (parsed) {
-     return { route: { activeTab: 'job-board', staticOverlay: true }, locale: parsed.locale as Locale };
+ // Profession x municipality landings (/lavoro-{city}-{role}/ + locale
+ // variants). Recognised by shape, so the browser bundle carries no city list;
+ // the legacy Ticino and canton families share the shape and are matched above.
+ {
+   const city = matchProfessionCityShape(pathname);
+   if (city) {
+     return { route: { activeTab: 'job-board', staticOverlay: true }, locale: city.locale as Locale };
    }
  }
 
@@ -3858,6 +3860,12 @@ export function parsePath(pathname: string): ParseResult {
  // OAuth callback routes are handled by App.tsx useEffect — don't flag as 404
  if (pathname.startsWith('/auth/')) {
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale };
+ }
+
+ // No pattern above knows this URL, but the document on screen IS its static
+ // page: keep it, like every other build-only landing.
+ if (isServedStaticPage(pathname)) {
+ return { route: { activeTab: 'guida', guidaSubTab: 'first-day', staticOverlay: true }, locale };
  }
 
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale, notFoundPath: pathname };

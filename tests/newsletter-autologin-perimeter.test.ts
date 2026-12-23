@@ -49,6 +49,9 @@ import {
   PREFERENCES_SLUG,
   shouldWrapAuthenticatedHref,
   wrapAuthenticatedHrefs,
+  PROFILE_SLUG,
+  signAutologinHrefs,
+  signAutologinTextLinks,
 } from '../functions/src/lib/newsletterUrls.js';
 // The REAL job-alert unsubscribe builders, imported and not re-implemented.
 // (This module is also touched by #5767; nothing here modifies it.)
@@ -138,9 +141,11 @@ describe('fail-closed: a destination the allowlist has never seen', () => {
       expect(typeof entry.matches).toBe('function');
     }
     expect(AUTOLOGIN_DESTINATIONS.map((d) => d.id).sort()).toEqual([
+      'application-concierge',
       'followed-companies',
       'job-board',
       'newsletter-preferences',
+      'profile',
       'spa-action',
     ]);
   });
@@ -545,5 +550,67 @@ describe('followed-companies slug table', () => {
     );
     const m = src.match(/const FOLLOWED_COMPANIES_SLUG = '([^']+)'/);
     expect(m?.[1]).toBe(FOLLOWED_COMPANIES_SLUG.it);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+describe('profile slug table', () => {
+  it('agrees with services/routeSlugs.data.ts in all four locales', () => {
+    for (const [locale, slug] of Object.entries(PROFILE_SLUG)) {
+      expect(SLUG_TABLES[locale as keyof typeof SLUG_TABLES].profile).toBe(slug);
+    }
+    expect(Object.keys(PROFILE_SLUG).sort()).toEqual(['de', 'en', 'fr', 'it']);
+  });
+
+  it.each(['/profilo/', '/en/profile/', '/de/profil/', '/fr/profil/'])('%s is inside the perimeter', (path) => {
+    expect(autologinDestination(`${BASE}${path}`)?.id).toBe('profile');
+  });
+
+  it('takes the profile page only, not every path ending like it', () => {
+    expect(autologinDestination(`${BASE}/guida/profilo/`)).toBeNull();
+    expect(autologinDestination(`${BASE}/en/profil/`)).toBeNull();
+  });
+});
+
+describe('application concierge page', () => {
+  it.each([
+    '/automatizza-ricerca-lavoro-svizzera/',
+    '/en/automate-job-search-switzerland/',
+    '/de/arbeitssuche-schweiz-automatisieren/',
+    '/fr/automatiser-recherche-emploi-suisse/',
+  ])('%s is inside the perimeter', (path) => {
+    expect(autologinDestination(`${BASE}${path}`)?.id).toBe('application-concierge');
+  });
+});
+
+describe('signing hand-built bodies', () => {
+  const EMAIL = 'reader@example.com';
+  const opts = { autologinCode: 'code-1', utmSource: 'sender', utmCampaign: 'campaign' };
+
+  it('signs perimeter links and leaves unsubscribe, article and external links byte-identical', () => {
+    const untouched = [
+      `${BASE}/?action=unsubscribe&email=reader%40example.com`,
+      `${BASE}/cerca-lavoro-ticino/?action=resubscribe`,
+      `${BASE}/disiscrivi-alert/?email=reader%40example.com&token=t`,
+      `${BASE}/articoli-frontaliere/un-articolo/`,
+      'https://example.com/profilo/',
+    ];
+    const html = [`${BASE}/profilo/`, ...untouched]
+      .map((href) => `<a href="${href.replace(/&/g, '&amp;')}">x</a>`)
+      .join('');
+    const out = signAutologinHrefs(html, EMAIL, opts);
+    expect(out).toContain('/profilo/?ne=reader%40example.com&amp;ac=code-1');
+    for (const href of untouched) expect(out).toContain(`href="${href.replace(/&/g, '&amp;')}"`);
+
+    const text = signAutologinTextLinks(`Apri: ${BASE}/profilo/.\n${untouched.join('\n')}`, EMAIL, opts);
+    expect(text).toMatch(/\/profilo\/\?ne=reader%40example\.com&ac=code-1\S*&utm_medium=email\S*\.\n/);
+    for (const href of untouched) expect(text).toContain(href);
+  });
+
+  it('mints nothing when the reader turned autologin off', () => {
+    const attribute = `<a data-href="${BASE}/profilo/">x</a>`;
+    expect(signAutologinHrefs(attribute, EMAIL, opts)).toBe(attribute);
+    const out = signAutologinHrefs(`<a href="${BASE}/profilo/">x</a>`, EMAIL, { ...opts, autologin: false });
+    expect(out).not.toMatch(/[?&;](ac|ne)=/);
   });
 });

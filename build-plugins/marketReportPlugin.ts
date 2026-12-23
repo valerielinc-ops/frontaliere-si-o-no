@@ -34,6 +34,7 @@ import fs from 'node:fs';
 import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
 import { loadReportJobPanel, isReportSalaryJob, type ReportJob } from './shared/reportJobPanel';
+import { adReadingRows, loadTicinoHistory, newAdsLastWeek } from './shared/citableData';
 import { jobSalaryMidpoint } from './shared/realSalaryMedian';
 import { formatSourceDate, sourceDateIso } from '../services/dataFreshness';
 import { formatUpdatedDate } from './shared/humanDate';
@@ -195,6 +196,8 @@ interface Copy {
   generatedLabel: string;
   unknownDateLabel: string;
   sourceLabel: string;
+  /** Readable name of the data behind the page. */
+  datasetName: string;
   ledeIntro: string;
   headlineActiveJobsLabel: string;
   headlineCompaniesLabel: string;
@@ -252,6 +255,7 @@ const COPY: Record<Locale, Copy> = {
     generatedLabel: 'Pagina generata',
     unknownDateLabel: 'Data di elaborazione non disponibile',
     sourceLabel: 'Fonte',
+    datasetName: 'annunci di lavoro raccolti da Frontaliere Ticino',
     ledeIntro: `Il report descrive gli annunci del Ticino pubblicati nel 2026 e ancora presenti nel panel disponibile. I conteggi indicano annunci osservati, non assunzioni concluse o posti dell’intero mercato. Le tabelle permettono di esplorare aziende e località rappresentate. Le statistiche salariali usano soltanto range annuali in CHF con provenienza dichiarata: le stime automatiche non sono salari offerti misurati. In assenza di dati il report indica N/D. Per valutare un’offerta, verifica sempre requisiti, orario e retribuzione nella fonte originale.`,
     headlineActiveJobsLabel: 'Posizioni attive',
     headlineCompaniesLabel: 'Aziende che assumono',
@@ -303,6 +307,7 @@ const COPY: Record<Locale, Copy> = {
     generatedLabel: 'Page generated',
     unknownDateLabel: 'Compilation date unavailable',
     sourceLabel: 'Source',
+    datasetName: 'job ads collected by Frontaliere Ticino',
     ledeIntro: `This report describes Ticino listings published in 2026 and still present in the available panel. Counts measure observed listings, not completed hires or the entire labour market. Tables identify represented employers and locations. Salary statistics use only explicitly annual CHF ranges with reported provenance; automated estimates are not measured offers. Missing values appear as N/D. Before evaluating an offer, check its requirements, working hours and pay in the original source.`,
     headlineActiveJobsLabel: 'Active openings',
     headlineCompaniesLabel: 'Hiring companies',
@@ -354,6 +359,7 @@ const COPY: Record<Locale, Copy> = {
     generatedLabel: 'Seite erstellt',
     unknownDateLabel: 'Aufbereitungsdatum nicht verfügbar',
     sourceLabel: 'Quelle',
+    datasetName: 'von Frontaliere Ticino erfasste Stellenanzeigen',
     ledeIntro: `Der Bericht beschreibt Tessiner Anzeigen aus dem Jahr 2026, die im verfügbaren Panel enthalten sind. Gezählt werden beobachtete Anzeigen, keine abgeschlossenen Einstellungen oder Stellen des gesamten Arbeitsmarkts. Die Tabellen zeigen vertretene Arbeitgeber und Orte. Lohnstatistiken verwenden nur ausdrücklich jährliche CHF-Spannen mit deklarierter Herkunft; automatische Schätzungen sind keine gemessenen Angebote. Fehlende Werte erscheinen als N/D. Prüfen Sie Anforderungen, Arbeitszeit und Vergütung in der Originalquelle.`,
     headlineActiveJobsLabel: 'Aktive Stellen',
     headlineCompaniesLabel: 'Einstellende Firmen',
@@ -405,6 +411,7 @@ const COPY: Record<Locale, Copy> = {
     generatedLabel: 'Page générée',
     unknownDateLabel: 'Date de compilation indisponible',
     sourceLabel: 'Source',
+    datasetName: 'annonces d’emploi collectées par Frontaliere Ticino',
     ledeIntro: `Ce rapport décrit les annonces tessinoises publiées en 2026 et encore présentes dans le panel disponible. Les effectifs mesurent des annonces observées, non des recrutements conclus ou tout le marché du travail. Les tableaux identifient les employeurs et lieux représentés. Les statistiques salariales retiennent uniquement des fourchettes annuelles explicites en CHF de provenance déclarée ; les estimations automatiques ne sont pas des offres mesurées. Les valeurs absentes apparaissent N/D. Vérifiez exigences, horaire et rémunération dans la source originale.`,
     headlineActiveJobsLabel: 'Postes ouverts',
     headlineCompaniesLabel: 'Entreprises qui recrutent',
@@ -471,9 +478,11 @@ function renderReport(opts: {
   locale: Locale;
   stats: JobsStatsFile | null;
   dateStamp: string;
+  /** From the weekly Ticino readings: the live panel has no history of its own. */
+  lastWeek: ReturnType<typeof newAdsLastWeek>;
   distDir?: string;
 }): RenderedReport {
-  const { locale, stats, dateStamp, distDir } = opts;
+  const { locale, stats, dateStamp, lastWeek, distDir } = opts;
   const copy = COPY[locale];
   const dataUpdatedAt = sourceDateIso(stats?.generatedAt);
   const dataUpdatedLabel = formatSourceDate(stats?.generatedAt, locale) ?? copy.unknownDateLabel;
@@ -490,7 +499,6 @@ function renderReport(opts: {
   // Extract data
   const activeJobs = stats?.totals?.activeJobs;
   const activeCompanies = stats?.totals?.activeCompanies;
-  const added7d = stats?.totals?.last7d?.added;
   const salaryCoverage = stats?.salary?.coverage;
   // No hardcoded fallback here (was `?? 73000`, a stale figure that made
   // the tile/embed/JSON-LD confidently assert a fabricated number whenever
@@ -524,8 +532,8 @@ function renderReport(opts: {
         <div class="s-tval">${esc(formatCHF(avgMid))}</div>
       </div>
       <div class="s-tbase">
-        <div class="s-tlbl">${esc(copy.headlineAddedLast7dLabel)}</div>
-        <div class="s-tval">${formatNumber(added7d)}</div>
+        <div class="s-tlbl">${esc(copy.headlineAddedLast7dLabel)}${lastWeek ? ` · ${esc(formatUpdatedDate(lastWeek.date, locale))}` : ''}</div>
+        <div class="s-tval">${formatNumber(lastWeek?.count)}</div>
       </div>
     </section>`;
 
@@ -674,7 +682,7 @@ function renderReport(opts: {
       <span>${esc(copy.h1)}</span>
     </nav>
     <header class="s-sy52lX">
-      <p style="${HERO_EYEBROW_STYLE}">${esc(copy.updatedLabel)} · ${esc(dataUpdatedLabel)} · ${esc(copy.sourceLabel)}: data/jobs.json<br>${esc(copy.generatedLabel)}: ${esc(formatUpdatedDate(dateStamp, locale))}</p>
+      <p style="${HERO_EYEBROW_STYLE}">${esc(copy.updatedLabel)} · ${esc(dataUpdatedLabel)} · ${esc(copy.sourceLabel)}: ${esc(copy.datasetName)}<br>${esc(copy.generatedLabel)}: ${esc(formatUpdatedDate(dateStamp, locale))}</p>
       <h1 style="${H1_STYLE}">${esc(copy.h1)}</h1>
       <p style="${LEDE_STYLE}">${esc(copy.ledeIntro)}</p>
     </header>
@@ -800,6 +808,7 @@ export function marketReportPlugin(rootDir: string): Plugin {
       const dateStamp = new Date().toISOString().slice(0, 10);
 
       const stats = loadJobsStats(rootDir);
+      const lastWeek = newAdsLastWeek(adReadingRows(loadTicinoHistory(rootDir)), dateStamp);
       if (!stats) {
         console.warn('\x1b[33m[market-report]\x1b[0m data/jobs.json unavailable — emitting report with unavailable observations');
       }
@@ -811,7 +820,7 @@ export function marketReportPlugin(rootDir: string): Plugin {
       const sitemapEntries: string[] = [];
 
       for (const locale of LOCALES) {
-        const render = renderReport({ locale, stats, dateStamp, distDir });
+        const render = renderReport({ locale, stats, dateStamp, lastWeek, distDir });
 
         if (render.wordCount < MIN_INDEXABLE_WORDS) {
           console.warn(`\x1b[33m[market-report]\x1b[0m ${locale} below MIN_INDEXABLE_WORDS (${render.wordCount}) — will be noindex`);

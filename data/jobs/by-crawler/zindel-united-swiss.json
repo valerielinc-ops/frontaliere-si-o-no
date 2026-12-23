@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zindel-united-swiss",
-  "assembledAt": "2026-12-22T11:32:11.506Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T15:05:56.464Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "zindel-united-swiss-da9acb8d958b",
@@ -34,7 +34,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/zeichnerin-fachrichtung-architektur",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.100Z",
+      "crawledAt": "2026-12-23T15:05:51.395Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -99,7 +99,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.100Z",
+      "validThrough": "2027-02-03T15:05:51.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,7 +133,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/grundbauerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.098Z",
+      "crawledAt": "2026-12-23T15:05:51.394Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.098Z",
+      "validThrough": "2027-02-03T15:05:51.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +230,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/strassentransportfachleute",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.097Z",
+      "crawledAt": "2026-12-23T15:05:51.393Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -293,7 +293,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.097Z",
+      "validThrough": "2027-02-03T15:05:51.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -327,7 +327,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/produktionsmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.096Z",
+      "crawledAt": "2026-12-23T15:05:51.391Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -390,7 +390,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.096Z",
+      "validThrough": "2027-02-03T15:05:51.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -399,7 +399,7 @@
       "slugByLocale": {
         "it": "muratore-trice-zindel-co-ag-7304-maienfeld",
         "en": "mason-zindel-co-ag-7304-maienfeld",
-        "de": "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
+        "de": "maurer-in-zindel-co-ag-maienfeld",
         "fr": "macon-ne-zindel-co-ag-7304-maienfeld"
       },
       "company": "Zindel + Co. AG",
@@ -424,7 +424,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/maurerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.095Z",
+      "crawledAt": "2026-12-23T15:05:51.390Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -446,7 +446,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maurer-in-zindel-co-ag-maienfeld"
+          "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
         ],
         "it": [
           "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
@@ -459,8 +459,7 @@
         ]
       },
       "previousSlugs": [
-        "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
-        "maurer-in-zindel-co-ag-maienfeld"
+        "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
       ],
       "firstSeenAt": "2026-11-04T21:50:33.797Z",
       "salaryMin": 67000,
@@ -491,7 +490,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.095Z",
+      "validThrough": "2027-02-03T15:05:51.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +524,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/baumaschinenmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.093Z",
+      "crawledAt": "2026-12-23T15:05:51.385Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -588,7 +587,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.093Z",
+      "validThrough": "2027-02-03T15:05:51.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -622,7 +621,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/kauffrau-kaufmann-efz-branche-bauen-und-wohnen",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:32:08.091Z",
+      "crawledAt": "2026-12-23T15:05:51.382Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -687,7 +686,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:32:08.091Z",
+      "validThrough": "2027-02-03T15:05:51.382Z",
       "validThroughSource": "last-observed-window"
     }
   ]

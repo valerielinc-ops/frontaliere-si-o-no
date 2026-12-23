@@ -2670,7 +2670,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -2715,8 +2715,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
-        "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2726,7 +2725,7 @@
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
         "de": [
-          "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
         "fr": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
@@ -3041,7 +3040,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
+        "de": "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-h-f-d-80-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3086,8 +3085,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
-        "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+        "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3097,7 +3095,7 @@
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ],
         "de": [
-          "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+          "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ],
         "fr": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
@@ -4386,12 +4384,12 @@
     },
     {
       "id": "kispi-zurich-2f6f40200e37",
-      "slug": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
+      "slug": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
-        "it": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
-        "en": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
-        "fr": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
+        "it": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "senior-physician-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "medecin-principal-orl-axe-sur-la-pedaudiologie-50-70-h-f-d-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4399,18 +4397,17 @@
       "title": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
       "titleByLocale": {
         "de": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
-        "it": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
-        "en": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
-        "fr": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)"
+        "it": "Medico senior ORL (focus on pedaudiology) 50-70% (m/f/d)",
+        "en": "Senior physician ORL (focus on pedaudiology) 50-70% (m/f/d)",
+        "fr": "Médecin principal ORL (axé sur la pédaudiologie) 50-70% (h/f/d)"
       },
       "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
       "descriptionByLocale": {
         "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+        "it": "Ospedale per bambini Zurigo Eleonorenstiftung | online dal: 23.12.2026\n\nPedaudiologia\n\nI tuoi compiti\n• A questo punto, sei attivo sia clinicamente che chirurgicamente nell'intero spettro di ORL pediatrico.\n• Con altre specialità in pediatria e chirurgia pediatrica, si mantiene una stretta cooperazione interdisciplinare.\n• Siete coinvolti nell'ulteriore istruzione dei medici assistenti.\n\nIl tuo profilo\n• Titoli specialistici per ORL e pedaudiologia\n• Flair per il trattamento di bambini e adolescenti\n• Interessi in attività indipendente e diversificata\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
+        "en": "Children's Hospital Zurich Eleonorenstiftung | online since : 23.12.2026\n\nPedaudiology\n\nYour tasks\n• At this point, you are active both clinically and surgically in the entire spectrum of pediatric ORL.\n• With other specialties in pediatrics and pediatric surgery, you maintain a close interdisciplinary cooperation.\n• You are involved in the further education of assistant doctors.\n\nYour profile\n• Specialist titles for ORL and pedaudiology\n• Flair for the treatment of children and adolescents\n• Interest in an independent and diverse activity\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nI am interested and would like to apply\n\nBack",
+        "fr": "L'hôpital des enfants Zurich Eleonorenstiftung en ligne depuis : 23.12.2026\n\nPédaudiologie\n\nVos tâches\n• À ce stade, vous êtes actif à la fois cliniquement et chirurgicalement dans tout le spectre des ORL pédiatriques.\n• Avec d'autres spécialités en pédiatrie et en chirurgie pédiatrique, vous maintenez une étroite coopération interdisciplinaire.\n• Vous participez à la formation continue des médecins adjoints.\n\nVotre profil\n• Titres de spécialistes pour l'ORL et la pédagogie\n• Flair pour le traitement des enfants et des adolescents\n• Intérêt pour une activité indépendante et diversifiée\n\nDenise Rudolf von Rohr Associée principale en RH +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
       },
-      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3798/Description/1",
@@ -4454,7 +4451,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:47:43.900Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:47:43.900Z"
+      "firstSeenAt": "2026-12-23T13:47:43.900Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
+        ],
+        "en": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
+        ]
+      }
     }
   ]
 }

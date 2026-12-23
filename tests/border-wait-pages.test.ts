@@ -39,6 +39,7 @@ import {
   generateBorderWaitArchives,
   generateBorderWaitPages,
   buildEmbedWidgetSnapshot,
+  buildBorderWaitLeafDescription,
   buildBorderWaitLeafTitle,
   renderFastestCrossingCard,
   type BorderWaitCurrent,
@@ -65,7 +66,7 @@ const MINIMAL_CURRENT: BorderWaitCurrent = {
     },
     // HERE live-routing reading — must render the 'here' source badge, NOT the
     // 'static' historical-data fallback (regression: 'here' was missing from the
-    // WaitSource union/switch and fell through to "Dati statistici").
+    // WaitSource union/switch and fell through to the missing-reading label).
     'chiasso-centro': {
       waitTimeMinutes: 8,
       source: 'here',
@@ -231,6 +232,52 @@ describe('borderWaitPagesPlugin — page generation', () => {
 
   const today = new Date('2026-04-21T06:00:00.000Z');
   const pages = generateBorderWaitPages({ current: MINIMAL_CURRENT, history: [], today });
+
+  it('describes a crossing page the same way whatever the reading of the build, in every language', () => {
+    const descriptionOf = (html: string) => /<meta name="?description"? content="([^"]*)"/.exec(html)?.[1] ?? '';
+    // A day later the same readings are out of date, and Anières has none: most crossings, when the monthly quota runs out.
+    const unmeasured = { ...MINIMAL_CURRENT, perCrossing: { ...MINIMAL_CURRENT.perCrossing, anieres: { waitTimeMinutes: null, waitQuality: 'unavailable', lastUpdate: MINIMAL_CURRENT.updatedAt } } } as BorderWaitCurrent;
+    const later = generateBorderWaitPages({ current: unmeasured, history: [], today: new Date(today.getTime() + 86_400_000) });
+    for (const locale of BORDER_WAIT_LOCALES) {
+      const seen = new Set<string>();
+      for (const crossing of BORDER_WAIT_CROSSINGS) {
+        const route = buildOggiPath(locale, crossing);
+        const description = descriptionOf(pages[route]);
+        expect(description).toBe(descriptionOf(later[route]));
+        expect(description).not.toMatch(/\d{1,2}:\d{2}|20\d{2}|scaduto|outdated|veraltet|périmée|…/i);
+        seen.add(description);
+      }
+      expect(seen.size).toBe(BORDER_WAIT_CROSSINGS.length);
+    }
+    // The lede is never updated in the browser: no date, whatever the reading. The card keeps it.
+    const route = buildOggiPath('it', 'gaggiolo');
+    const lede = (html: string) => /<h1[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
+    expect(lede(pages[route])).toContain('Tempi di attesa alla dogana Gaggiolo');
+    expect(lede(pages[route]).split('</h1>')[1]).not.toMatch(/\d{1,2}:\d{2}|20\d{2}/);
+    expect(lede(later[route])).toBe(lede(pages[route]));
+    expect(later[route]).toContain('Dato scaduto');
+    expect(pages[route]).toContain('non i controlli doganali');
+    // No minutes promised where there are none, and no filler sentence added.
+    expect(descriptionOf(later[buildOggiPath('it', 'anieres')])).toBe(
+      'Tempi di attesa alla dogana Anières: ultima misura con l’ora, se disponibile, valichi vicini a confronto e domande frequenti.',
+    );
+  }, 60_000);
+
+  it('names in the description only the sections the page has, within the length of a search result', () => {
+    const name = BORDER_CROSSING_DISPLAY['chiasso-brogeda'];
+    expect(buildBorderWaitLeafDescription('it', name, { webcam: true, hourly: true, nearby: true }))
+      .toBe('Tempi di attesa alla dogana Chiasso Brogeda: ultima misura con l’ora, se disponibile, webcam, orari più scorrevoli e valichi vicini a confronto.');
+    expect(buildBorderWaitLeafDescription('it', name, { webcam: false, hourly: false, nearby: true })).not.toMatch(/webcam|orari/);
+    for (const locale of BORDER_WAIT_LOCALES) {
+      for (const crossing of BORDER_WAIT_CROSSINGS) {
+        const text = buildBorderWaitLeafDescription(locale, BORDER_CROSSING_DISPLAY[crossing], { webcam: true, hourly: true, nearby: true });
+        expect(text.length).toBeLessThanOrEqual(150);
+        expect(text).toMatch(/\.$/);
+        // About 120 characters: below that a generic sentence is added.
+        expect(buildBorderWaitLeafDescription(locale, BORDER_CROSSING_DISPLAY[crossing], { webcam: false, hourly: false, nearby: true }).length, `${locale} ${crossing}`).toBeGreaterThanOrEqual(115);
+      }
+    }
+  });
 
   it('describes Swiss checkpoints without foreign locality or unsupported tourism/coverage claims', () => {
     let places = 0;
@@ -406,15 +453,15 @@ describe('borderWaitPagesPlugin — page generation', () => {
   it('a webcam-sourced reading renders the webcam source badge, not the static fallback', () => {
     const html = pages[buildOggiPath('it', 'san-pietro')];
     // The webcam-derived wait is live, so the snapshot badge must read the
-    // webcam estimate label and NOT degrade to the "Dati statistici" copy.
+    // webcam estimate label and NOT degrade to the missing-reading copy.
     expect(html).toContain('Stima da webcam (analisi immagine live)');
-    expect(html).not.toContain('Dati statistici — tempo reale non disponibile');
+    expect(html).not.toContain('Nessuna misura disponibile');
   });
 
   it('a HERE live-routing reading renders the HERE badge, not the static fallback', () => {
     const html = pages[buildOggiPath('it', 'chiasso-centro')];
     expect(html).toContain('Stima percorso live (HERE)');
-    expect(html).not.toContain('Dati statistici — tempo reale non disponibile');
+    expect(html).not.toContain('Nessuna misura disponibile');
   });
 
   it('the webcam source label is translated in every locale', () => {
@@ -460,10 +507,10 @@ describe('borderWaitPagesPlugin — page generation', () => {
     }
   });
 
-  it('a crossing without live data shows the static fallback banner', () => {
+  it('a crossing without live data says that there is no recent reading', () => {
     // 'crociale-dei-mulini' is not in MINIMAL_CURRENT.perCrossing
     const html = pages[buildOggiPath('it', 'crociale-dei-mulini')];
-    expect(html).toContain('Dati statistici');
+    expect(html).toContain('Per questo valico non c’è una misura recente');
     expect(html).toContain('Tempi di attesa non disponibili');
   });
 

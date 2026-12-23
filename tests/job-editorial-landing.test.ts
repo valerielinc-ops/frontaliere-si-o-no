@@ -1,3 +1,4 @@
+import { buildCityHubSeo } from '@/build-plugins/cityJobsHub';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -182,9 +183,26 @@ describe('jobEditorialLanding', () => {
     });
 
     expect(locationModel.slug).toBe('ricerca-lugano');
-    expect(locationModel.heading).toBe('Lavoro a Lugano in Ticino');
-    expect(locationModel.title).toContain('Offerte di lavoro a Lugano');
-    expect(locationModel.description).toContain('ultimi 3 giorni');
+    // The words of the static page: the app replaces that page's head with this model.
+    expect(locationModel).toMatchObject({
+      heading: buildCityHubSeo('it', 'lugano', 3, 2026).h1,
+      title: buildCityHubSeo('it', 'lugano', 3, 2026).title,
+      description: buildCityHubSeo('it', 'lugano', 3, 2026).desc,
+    });
+    expect(locationModel.heading).toBe('Offerte di lavoro a Lugano: 3 annunci attivi');
+    const loading = buildJobLocationLandingModel({
+      jobs: jobs.slice(0, 1),
+      countPending: true,
+      locale: 'it',
+      location: 'Lugano',
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+    expect(loading.heading).toBe('Offerte di lavoro a Lugano');
+    expect(`${loading.title} ${loading.description}`).not.toMatch(/\b1\b/);
     expect(locationModel.totalJobs).toBe(3);
     expect(locationModel.feed.jobs).toHaveLength(3);
     expect(locationModel.relatedTypeLinks).toEqual(
@@ -347,9 +365,63 @@ describe('jobEditorialLanding', () => {
     // latestJobs is deduped against feed.jobs by href. Both fixture jobs are
     // already in feed, so latestJobs collapses to empty here.
     expect(model.latestJobs).toHaveLength(0);
+    // The counter still says how many are new.
+    expect(model.latestCount).toBe(2);
     expect(model.feed.jobs[0]).toMatchObject({ company: 'Repubblica e Cantone Ticino' });
     expect(model.explainerCards).toHaveLength(3);
     expect(model.faq).toHaveLength(3);
+  });
+
+  it('counts only the official competitions still open and links the public competitions page', () => {
+    const official = (slug: string, extra: Record<string, unknown>) => job({
+      slug,
+      title: slug,
+      company: 'Repubblica e Cantone Ticino',
+      location: 'Bellinzona',
+      url: `https://www.concorsi.ti.ch/offerte-d-impieghi.html?yid=${slug}`,
+      postedDate: '2026-12-01',
+      ...extra,
+    });
+    const model = buildJobOfficialGazetteLandingModel({
+      jobs: [
+        official('open', { crawledAt: '2026-12-23T04:00:00Z', description: '## Scadenza\n31 gennaio 2027' }),
+        official('deadline-passed', { crawledAt: '2026-12-23T04:00:00Z', description: '## Scadenza\n9 dicembre 2026' }),
+        official('dropped-by-source', { crawledAt: '2026-11-02T04:00:00Z' }),
+        official('no-stated-deadline', { crawledAt: '2026-12-22T04:00:00Z' }),
+      ],
+      locale: 'it',
+      now: '2026-12-23T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+
+    expect(model.totalJobs).toBe(2);
+    expect(model.internalLinks[0]).toEqual({ label: 'Concorsi pubblici Ticino', href: 'https://frontaliereticino.ch/concorsi-pubblici-lugano/' });
+  });
+
+  it('closes a competition at midnight in Switzerland, not at midnight UTC', () => {
+    const modelAt = (now: string) => buildJobOfficialGazetteLandingModel({
+      jobs: [job({
+        slug: 'last-day',
+        title: 'last-day',
+        company: 'Repubblica e Cantone Ticino',
+        location: 'Bellinzona',
+        url: 'https://www.concorsi.ti.ch/offerte-d-impieghi.html?yid=last-day',
+        postedDate: '2026-12-01',
+        crawledAt: '2026-12-31T04:00:00Z',
+        description: '## Scadenza\n31 dicembre 2026',
+      })],
+      locale: 'it',
+      now,
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+    expect(modelAt('2026-12-31T23:30:00+01:00').totalJobs).toBe(1);
+    expect(modelAt('2027-01-01T00:30:00+01:00').totalJobs).toBe(0);
   });
 
   it('builds a nurses hub with care variants and localized copy', () => {

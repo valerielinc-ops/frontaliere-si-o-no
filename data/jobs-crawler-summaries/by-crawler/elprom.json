@@ -1,7 +1,7 @@
 {
   "key": "elprom",
   "label": "elprom",
-  "generatedAt": "2026-12-23T09:28:54.087Z",
+  "generatedAt": "2026-12-23T21:17:03.517Z",
   "total": 7,
   "discovered": 7,
   "parsed": 7,
@@ -63,18 +63,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 4,
   "removedCount": 0,
-  "unchangedCount": 7,
-  "durationMs": 13285,
-  "avgDurationMs": 13285,
+  "unchangedCount": 3,
+  "durationMs": 11352,
+  "avgDurationMs": 11352,
   "durationHistory": [
-    13285
+    11352
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "elprom-856e421b5e18",
       "slug": "apprendistato-progettista-elettrico-a-m-w-d-2027-elprom-wallisellen",
@@ -87,7 +85,7 @@
       "url": "https://elprom.ch/job/lehrstelle-elektroplaner-m-w-2027-wallisellen/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.712Z",
+      "crawledAt": "2026-12-23T21:17:00.430Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -105,12 +103,12 @@
       "postedDate": "2026-09-29T12:29:08+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://elprom.ch/job/lehrstelle-elektroplaner-m-w-2027-wallisellen/",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.292Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.712Z",
+      "validThrough": "2027-01-22T21:17:00.430Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -132,7 +130,7 @@
       "url": "https://elprom.ch/job/praktikum-elektroengineering-fuer-gee-studierende-der-hslu/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.711Z",
+      "crawledAt": "2026-12-23T21:17:00.429Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -150,12 +148,12 @@
       "postedDate": "2026-10-12T15:09:31+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://elprom.ch/job/praktikum-elektroengineering-fuer-gee-studierende-der-hslu/",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "reported",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.292Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.711Z",
+      "validThrough": "2027-01-22T21:17:00.429Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -177,7 +175,7 @@
       "url": "https://elprom.ch/job/projektleiter-elektroplanung-m-w-80-100-pratteln/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.710Z",
+      "crawledAt": "2026-12-23T21:17:00.428Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -195,12 +193,12 @@
       "postedDate": "2026-10-12T15:10:15+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://elprom.ch/job/projektleiter-elektroplanung-m-w-80-100-pratteln/",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "reported",
+      "salaryMin": 99500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.291Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.710Z",
+      "validThrough": "2027-01-22T21:17:00.428Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -222,7 +220,7 @@
       "url": "https://elprom.ch/job/projektleiter-elektroplanung-m-w-80-100-wallisellen/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.707Z",
+      "crawledAt": "2026-12-23T21:17:00.427Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -240,12 +238,12 @@
       "postedDate": "2026-10-12T15:11:32+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://elprom.ch/job/projektleiter-elektroplanung-m-w-80-100-wallisellen/",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "reported",
+      "salaryMin": 113500,
+      "salaryMax": 172000,
+      "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.288Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.707Z",
+      "validThrough": "2027-01-22T21:17:00.427Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -254,7 +252,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "elprom-5d4f475b6fae",
       "slug": "progettista-elettrotecnico-per-l-alimentazione-della-rete-m-f-80-100-elprom-pratteln",
@@ -267,7 +268,7 @@
       "url": "https://elprom.ch/job/elektroplaner-netzversorgung-m-w-80-100-pratteln/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.704Z",
+      "crawledAt": "2026-12-23T21:17:00.427Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -290,7 +291,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.289Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.704Z",
+      "validThrough": "2027-01-22T21:17:00.427Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -312,7 +313,7 @@
       "url": "https://elprom.ch/job/elektroplaner-3d-bim-m-w-80-100-pratteln/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.702Z",
+      "crawledAt": "2026-12-23T21:17:00.426Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -335,7 +336,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.287Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.702Z",
+      "validThrough": "2027-01-22T21:17:00.426Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -357,7 +358,7 @@
       "url": "https://elprom.ch/job/elektroplaner-3d-bim-m-w-80-100-wallisellen/",
       "source": "elprom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:28:48.700Z",
+      "crawledAt": "2026-12-23T21:17:00.424Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -380,7 +381,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T21:30:05.286Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:28:48.700Z",
+      "validThrough": "2027-01-22T21:17:00.424Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -391,5 +392,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

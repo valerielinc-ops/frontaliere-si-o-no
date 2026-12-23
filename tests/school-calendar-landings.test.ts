@@ -143,6 +143,9 @@ describe('school calendars — render', () => {
       for (const iso of [...annualDates[1], ...annualDates[2]]) {
         expect(description, `${locale}/${iso}`).toContain(compactDate.format(new Date(`${iso}T12:00:00Z`)));
       }
+      // The four breaks of the year, no generic filler and no doubled full stop.
+      expect(description, locale).toMatch(/: .+, .+, .+, .+\.$/);
+      expect(description, locale).not.toMatch(/\.\.$|guide|guides|Ratgeber/i);
     }
   });
 

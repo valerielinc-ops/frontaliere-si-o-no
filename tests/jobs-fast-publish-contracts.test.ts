@@ -19,7 +19,9 @@ import {
   normalizeJobHtmlForParity,
   prepareFastJobAssets,
   prepareOffloadedPages,
+  MAX_SITEMAP_REMOVALS_PER_RUN,
   prepareSitemapUpdates,
+  formatSitemapRemovals,
   publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
@@ -43,6 +45,7 @@ import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPa
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
 import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
+import { SITEMAP_SHARD_CAP } from "../scripts/lib/sitemap-limits.mjs";
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -357,23 +360,125 @@ describe("jobs fast-publish sitemap ownership", () => {
     }
   });
 
-  it("plans the active root update while leaving indexed legacy continuations to Pages", async () => {
-    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
-    const route = "/cerca-lavoro-zurigo/esempio/";
-    const loc = apex + route;
-    const urlset = `<?xml version="1.0"?><urlset><url><loc>${loc}</loc></url></urlset>`;
-    const fetchSitemap = vi.fn(async () => `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}/sitemap-jobs-legacy-001.xml</loc></sitemap></sitemapindex>`);
-    try {
-      const plan = await prepareSitemapUpdates(
-        { pages: [], sitemapEntries: [] }, temp, [route], new Map(), {}, new Set(),
-        new Set([loc]), urlset, fetchSitemap,
-      );
-      expect([...plan.updates.keys()]).toEqual(["/sitemap-jobs.xml"]);
-      expect(plan.updates.get("/sitemap-jobs.xml")).not.toContain(loc);
-      expect(fetchSitemap.mock.calls).toEqual([[apex + "/sitemap-index.xml"]]);
-    } finally {
-      rmSync(temp, { recursive: true, force: true });
-    }
+  describe("addresses taken out of the sitemaps", () => {
+    const urlset = (...locs: string[]) => `<?xml version="1.0"?><urlset>${locs.map((loc) => `<url><loc>${loc}</loc></url>`).join("")}</urlset>`;
+    const itOld = `${apex}/cerca-lavoro-lucerna/muratore-esempio-lucerna/`;
+    const itNew = `${apex}/cerca-lavoro-zurigo/muratore-esempio-zurigo/`;
+    const deOld = `${apex}/de/jobs-in-luzern/maurer-esempio-luzern/`;
+    const deNew = `${apex}/de/jobs-in-zurich/maurer-beispiel-zurich/`;
+    const goneIt = `${apex}/cerca-lavoro-lucerna/annuncio-sparito/`;
+    const goneDe = `${apex}/de/jobs-in-luzern/ausgeschriebene-stelle/`;
+    const oldPaths = [itOld, deOld].map((loc) => loc.slice(apex.length));
+    const offer = { id: "job-1", previousPaths: oldPaths };
+    const german = { loc: deNew, cantonSlug: "zurigo", locale: "de" };
+    const entry = (over = {}) => ({ id: "job-1", loc: itNew, urlEntry: ` <url><loc>${itNew}</loc></url>`, variants: [german], ...over });
+    const plan = async ({ offers = [offer] as any[], sitemapEntries = [] as any[], allowed = [itNew, deNew], active = [itNew, deNew],
+      root = [itOld, goneIt], zurich = [] as string[], lucerna = [deOld, goneDe], legacy = [] as string[], shard = "sitemap-jobs-zurigo-de.xml" } = {}) => {
+      const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+      const log = vi.spyOn(console, "log").mockImplementation(() => {});
+      const files: Record<string, string> = {
+        "sitemap-jobs-lucerna-de.xml": urlset(...lucerna),
+        [shard]: urlset(...zurich),
+        "sitemap-jobs-legacy-001.xml": urlset(...legacy),
+      };
+      files["sitemap-index.xml"] = `<?xml version="1.0"?><sitemapindex>${Object.keys(files).map((name) => `<sitemap><loc>${apex}/${name}</loc></sitemap>`).join("")}</sitemapindex>`;
+      try {
+        const result = await prepareSitemapUpdates(
+          { pages: [], sitemapEntries }, temp, offers, new Set(allowed), new Set(active), urlset(...root),
+          async (url: string) => files[url.slice(apex.length + 1)],
+        );
+        return {
+          removed: [...result.removalsByPath.values()].flatMap((locs) => [...locs]).sort(),
+          updates: result.updates,
+          log: log.mock.calls.flat().join("\n"),
+        };
+      } finally {
+        log.mockRestore();
+        rmSync(temp, { recursive: true, force: true });
+      }
+    };
+
+    it("keeps the URL of a job that left the dataset, in the root and in the language shards", async () => {
+      const result = await plan({ offers: [] });
+      expect(result.removed).toEqual([]);
+      expect([...result.updates.keys()]).toEqual([]);
+      // Also when the same run writes to the files that list it.
+      const busy = await plan({ offers: [], sitemapEntries: [entry({ variants: [{ loc: `${apex}/de/jobs-in-luzern/neue-stelle/`, cantonSlug: "lucerna", locale: "de" }] })] });
+      expect(busy.removed).toEqual([]);
+      expect(busy.updates.get("/sitemap-jobs.xml")).toContain(goneIt);
+      expect(busy.updates.get("/sitemap-jobs-lucerna-de.xml")).toContain(goneDe);
+    });
+
+    it("counts in the log what the next full deploy will drop", async () => {
+      expect((await plan({ offers: [] })).log).toContain("replaced by this run=0 da togliere al prossimo deploy=4");
+      expect((await plan({ sitemapEntries: [entry()] })).log).toContain("replaced by this run=2 da togliere al prossimo deploy=2");
+    });
+
+    it("swaps the old address for the new one of the same offer, one language at a time", async () => {
+      const swapped = await plan({ sitemapEntries: [entry()] });
+      expect(swapped.removed).toEqual([itOld, deOld].sort());
+      expect(swapped.updates.get("/sitemap-jobs.xml")).toContain(itNew);
+      expect(swapped.updates.get("/sitemap-jobs-zurigo-de.xml")).toContain(deNew);
+      expect(swapped.updates.get("/sitemap-jobs-lucerna-de.xml")).not.toContain(deOld);
+      expect((await plan({ sitemapEntries: [entry({ variants: [] })] })).removed).toEqual([itOld]);
+    });
+
+    it("keeps the old address when this run does not list the new one", async () => {
+      // Not published now, even if the new address is already live.
+      expect((await plan({ root: [itOld, itNew], zurich: [deNew] })).removed).toEqual([]);
+      // The shard of the new address is not in the index, or is full.
+      expect((await plan({ sitemapEntries: [entry()], shard: "sitemap-jobs-berna-de.xml" })).removed).toEqual([itOld]);
+      const full = Array.from({ length: SITEMAP_SHARD_CAP }, (_, i) => `${apex}/de/jobs-in-zurich/stelle-${i}/`);
+      expect((await plan({ sitemapEntries: [entry()], zurich: full })).removed).toEqual([itOld]);
+    });
+
+    it("leaves an old address in a sitemap file of the full deploy", async () => {
+      const result = await plan({ sitemapEntries: [entry()], root: [], legacy: [itOld] });
+      expect(result.removed).toEqual([deOld]);
+      expect(result.updates.has("/sitemap-jobs-legacy-001.xml")).toBe(false);
+    });
+
+    it("does not take an address because another offer, such as its duplicate, is published", async () => {
+      expect((await plan({ sitemapEntries: [entry({ id: "job-2" })] })).removed).toEqual([]);
+      expect((await plan({ offers: [offer, { id: "job-2", previousPaths: [] }], sitemapEntries: [entry({ id: "job-2" })] })).removed).toEqual([]);
+    });
+
+    it("keeps an old address that is now the page of another active offer, listed or not", async () => {
+      expect((await plan({ sitemapEntries: [entry()], allowed: [itNew, deNew, itOld] })).removed).toEqual([deOld]);
+      expect((await plan({ sitemapEntries: [entry()], active: [itNew, deNew, itOld] })).removed).toEqual([deOld]);
+    });
+
+    it("keeps an active address the full build refuses", async () => {
+      expect((await plan({ offers: [], active: [itOld, deOld], allowed: [] })).removed).toEqual([]);
+    });
+
+    it("swaps nothing over the cap, and still adds the new address", async () => {
+      const run = async (count: number) => {
+        const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+        const log = vi.spyOn(console, "log").mockImplementation(() => {});
+        const previousPaths = Array.from({ length: count }, (_, i) => `/cerca-lavoro-zurigo/vecchio-indirizzo-${i}/`);
+        try {
+          const result = await prepareSitemapUpdates(
+            { pages: [], sitemapEntries: [entry({ variants: [] })] }, temp, [{ id: "job-1", previousPaths }],
+            new Set([itNew]), new Set([itNew]), urlset(...previousPaths.map((route) => apex + route)),
+            async () => '<?xml version="1.0"?><sitemapindex></sitemapindex>',
+          );
+          const xml = result.updates.get("/sitemap-jobs.xml");
+          expect(xml).toContain(itNew);
+          return {
+            left: xml.split("vecchio-indirizzo-").length - 1, blocked: result.blockedRemovals, recorded: result.removalsByPath.size,
+            listed: formatSitemapRemovals(result.blockedRemovals > 0 ? result.refusedRemovals : result.removalsByPath).split("\n").length - 1,
+            alarm: log.mock.calls.flat().join("\n").includes("::error title=Job sitemap removals blocked::"),
+          };
+        } finally {
+          log.mockRestore();
+          rmSync(temp, { recursive: true, force: true });
+        }
+      };
+      const cap = MAX_SITEMAP_REMOVALS_PER_RUN;
+      expect(await run(cap)).toEqual({ left: 0, blocked: 0, recorded: 1, listed: cap, alarm: false });
+      expect(await run(cap + 1)).toEqual({ left: cap + 1, blocked: cap + 1, recorded: 0, listed: cap + 1, alarm: true });
+    });
   });
   it("does not copy a Pages continuation loc into the edge root", async () => {
     const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
@@ -386,7 +491,7 @@ describe("jobs fast-publish sitemap ownership", () => {
       : `<?xml version="1.0"?><sitemapindex><sitemap><loc>${apex}${legacy}</loc></sitemap></sitemapindex>`);
     try {
       const plan = await prepareSitemapUpdates(
-        { pages: [], sitemapEntries: [{ loc, urlEntry }] }, temp, [], new Map(), {},
+        { pages: [], sitemapEntries: [{ loc, urlEntry }] }, temp, [],
         new Set([loc]), new Set([loc]), emptyRoot, fetchSitemap,
       );
       expect([...plan.updates.keys()]).toEqual([]);
@@ -847,7 +952,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     });
   });
 
-  it("schedules zero-page ownership losses for sitemap cleanup only", async () => {
+  it("schedules zero-page ownership losses for their hubs only", async () => {
     const stalePath = "/cerca-lavoro-ticino/previous-owner/";
     const selected = await selectBatch(
       [

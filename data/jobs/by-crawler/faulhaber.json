@@ -5,9 +5,9 @@
   "jobs": [
     {
       "id": "faulhaber-028f09a2a95b",
-      "slug": "stage-croglio-faulhaber",
+      "slug": "stage-faulhaber-croglio",
       "slugByLocale": {
-        "it": "stage-croglio-faulhaber",
+        "it": "stage-faulhaber-croglio",
         "en": "stage-croglio-faulhaber",
         "de": "stage-croglio-faulhaber",
         "fr": "stage-croglio-faulhaber"
@@ -51,15 +51,9 @@
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
       "crawledAt": "2026-12-23T14:43:49.593Z",
-      "previousSlugs": [
-        "internship-faulhaber-croglio",
-        "phase-faulhaber-croglio",
-        "etape-faulhaber-croglio",
-        "stage-faulhaber-croglio"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "stage-faulhaber-croglio"
+          "stage-croglio-faulhaber"
         ],
         "en": [
           "internship-faulhaber-croglio",
@@ -74,6 +68,12 @@
           "stage-faulhaber-croglio"
         ]
       },
+      "previousSlugs": [
+        "internship-faulhaber-croglio",
+        "phase-faulhaber-croglio",
+        "etape-faulhaber-croglio",
+        "stage-faulhaber-croglio"
+      ],
       "firstSeenAt": "2026-11-25T09:19:38.566Z",
       "salaryMin": 41600,
       "salaryMax": 63000,

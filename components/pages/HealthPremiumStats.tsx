@@ -409,7 +409,7 @@ const HealthPremiumStats: React.FC = () => {
  Dati ufficiali UFSP/BAG {data.year}. Premi standard, adulti 26+, franchigia 300 CHF, senza copertura infortuni.
  </p>
  <p>
- Fonte: <a href={priminfoPremiumUrl} target="_blank" rel="noopener noreferrer" className="underline">priminfo.admin.ch</a>
+ {t('dataFreshness.source')}: <a href={priminfoPremiumUrl} target="_blank" rel="noopener noreferrer" className="underline">priminfo.admin.ch</a>
  {' · '}
  <a href="https://opendata.swiss/en/dataset/health-insurance-premiums" target="_blank" rel="noopener noreferrer" className="underline inline-flex items-center gap-1">
  OpenData Swiss <ExternalLink size={8} />

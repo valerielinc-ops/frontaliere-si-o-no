@@ -1,7 +1,7 @@
 {
   "crawlerKey": "caritas-schweiz",
-  "assembledAt": "2026-12-22T21:18:09.201Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:11:22.219Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "caritas-schweiz-a4e3bb9f8c8f",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/126757/2404/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:38.559Z",
+      "crawledAt": "2026-12-23T21:11:09.967Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "streetAddress": "Baslerstrasse 31",
@@ -73,21 +73,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:08:10.070Z",
-      "salaryMin": 26700,
-      "salaryMax": 49500,
+      "salaryMin": 20700,
+      "salaryMax": 32400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 26700,
-          "maxValue": 49500,
+          "minValue": 20700,
+          "maxValue": 32400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:16:38.559Z",
+      "validThrough": "2027-03-01T21:11:09.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://apply.refline.ch/126757/2405/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:38.224Z",
+      "crawledAt": "2026-12-23T21:11:09.632Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Laurenzenvorstadt 90",
@@ -159,21 +159,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:19:16.914Z",
-      "salaryMin": 42000,
-      "salaryMax": 77200,
+      "salaryMin": 20100,
+      "salaryMax": 21800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 42000,
-          "maxValue": 77200,
+          "minValue": 20100,
+          "maxValue": 21800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:16:38.224Z",
+      "validThrough": "2027-03-01T21:11:09.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://apply.refline.ch/126757/2412/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:37.895Z",
+      "crawledAt": "2026-12-23T21:11:09.300Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Kasinostrasse 25",
@@ -247,21 +247,21 @@
         ]
       },
       "firstSeenAt": "2026-05-19T14:36:54.374Z",
-      "salaryMin": 31500,
-      "salaryMax": 57900,
+      "salaryMin": 15100,
+      "salaryMax": 16400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 31500,
-          "maxValue": 57900,
+          "minValue": 15100,
+          "maxValue": 16400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:37.895Z",
+      "validThrough": "2027-03-02T21:11:09.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://apply.refline.ch/126757/2407/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:37.566Z",
+      "crawledAt": "2026-12-23T21:11:08.969Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Kasinostrasse 25",
@@ -343,21 +343,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:24:02.564Z",
-      "salaryMin": 44500,
-      "salaryMax": 82500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44500,
-          "maxValue": 82500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:37.566Z",
+      "validThrough": "2027-03-02T21:11:08.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -391,7 +391,7 @@
       "url": "https://apply.refline.ch/126757/2411/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:37.125Z",
+      "crawledAt": "2026-12-23T21:11:08.638Z",
       "addressLocality": "Bremgarten",
       "addressRegion": "AG",
       "streetAddress": "Zürcherstrasse 10",
@@ -429,21 +429,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:22:28.997Z",
-      "salaryMin": 31500,
-      "salaryMax": 57900,
+      "salaryMin": 15100,
+      "salaryMax": 16400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 31500,
-          "maxValue": 57900,
+          "minValue": 15100,
+          "maxValue": 16400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:37.125Z",
+      "validThrough": "2027-03-02T21:11:08.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +477,7 @@
       "url": "https://apply.refline.ch/126757/2410/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:36.782Z",
+      "crawledAt": "2026-12-23T21:11:08.303Z",
       "addressLocality": "Bremgarten",
       "addressRegion": "AG",
       "streetAddress": "Zürcherstrasse 10",
@@ -515,21 +515,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:22:28.492Z",
-      "salaryMin": 31500,
-      "salaryMax": 57900,
+      "salaryMin": 20700,
+      "salaryMax": 32400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 31500,
-          "maxValue": 57900,
+          "minValue": 20700,
+          "maxValue": 32400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:36.782Z",
+      "validThrough": "2027-03-02T21:11:08.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -563,7 +563,7 @@
       "url": "https://apply.refline.ch/126757/2409/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:36.438Z",
+      "crawledAt": "2026-12-23T21:11:07.968Z",
       "addressLocality": "Bremgarten",
       "addressRegion": "AG",
       "streetAddress": "Zürcherstrasse 10",
@@ -601,21 +601,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:22:27.997Z",
-      "salaryMin": 31500,
-      "salaryMax": 57900,
+      "salaryMin": 20700,
+      "salaryMax": 32400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 31500,
-          "maxValue": 57900,
+          "minValue": 20700,
+          "maxValue": 32400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:36.438Z",
+      "validThrough": "2027-03-02T21:11:07.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +650,7 @@
       "url": "https://apply.refline.ch/126757/2408/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:36.090Z",
+      "crawledAt": "2026-12-23T21:11:07.630Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "streetAddress": "Bahnhofplatz 1",
@@ -688,21 +688,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:22:27.472Z",
-      "salaryMin": 44500,
-      "salaryMax": 82500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44500,
-          "maxValue": 82500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:16:36.090Z",
+      "validThrough": "2027-03-02T21:11:07.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -737,7 +737,7 @@
       "url": "https://apply.refline.ch/126757/2020/pub/6/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:35.756Z",
+      "crawledAt": "2026-12-23T21:11:07.297Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Zähringerstrasse 25",
@@ -791,7 +791,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:16:35.756Z",
+      "validThrough": "2027-01-22T21:11:07.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -826,7 +826,7 @@
       "url": "https://apply.refline.ch/126757/2425/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:35.422Z",
+      "crawledAt": "2026-12-23T21:11:06.966Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Adligenswilerstrasse 15",
@@ -849,7 +849,9 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "firstSeenAt": "2026-12-22T10:04:28.905Z",
+      "previousSlugs": [
+        "hr-beratung-asylmandate-zurich-80-m-w-d-caritas-schweiz-luzern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "hr-beratung-asylmandate-zurich-80-m-w-d-caritas-schweiz-luzern"
@@ -861,9 +863,7 @@
           "hr-beratung-asylmandate-zurich-80-m-w-d-caritas-schweiz-luzern"
         ]
       },
-      "previousSlugs": [
-        "hr-beratung-asylmandate-zurich-80-m-w-d-caritas-schweiz-luzern"
-      ],
+      "firstSeenAt": "2026-12-22T10:04:28.905Z",
       "salaryMin": 47600,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -878,7 +878,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:16:35.422Z",
+      "validThrough": "2027-03-21T21:11:06.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -913,7 +913,7 @@
       "url": "https://apply.refline.ch/126757/2341/pub/7/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:35.090Z",
+      "crawledAt": "2026-12-23T21:11:06.635Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "streetAddress": "Aathalstrasse 21",
@@ -967,7 +967,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:16:35.090Z",
+      "validThrough": "2027-01-22T21:11:06.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1002,7 +1002,7 @@
       "url": "https://apply.refline.ch/126757/2424/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:34.758Z",
+      "crawledAt": "2026-12-23T21:11:06.301Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Adligenswilerstrasse 15",
@@ -1054,7 +1054,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:16:34.758Z",
+      "validThrough": "2027-03-21T21:11:06.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1089,7 +1089,7 @@
       "url": "https://apply.refline.ch/126757/2426/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:34.426Z",
+      "crawledAt": "2026-12-23T21:11:05.970Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Adligenswilerstrasse 15",
@@ -1141,7 +1141,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:16:34.426Z",
+      "validThrough": "2027-03-21T21:11:05.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1175,7 @@
       "url": "https://apply.refline.ch/126757/2380/pub/3/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:34.093Z",
+      "crawledAt": "2026-12-23T21:11:05.639Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Boulevard de Pérolles 55",
@@ -1213,7 +1213,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:16:34.093Z",
+      "validThrough": "2027-01-22T21:11:05.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1248,7 +1248,7 @@
       "url": "https://apply.refline.ch/126757/2421/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:33.755Z",
+      "crawledAt": "2026-12-23T21:11:05.304Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Adligenswilerstrasse 15",
@@ -1300,7 +1300,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:16:33.755Z",
+      "validThrough": "2027-03-16T21:11:05.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1335,7 +1335,7 @@
       "url": "https://apply.refline.ch/126757/2413/pub/3/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:33.416Z",
+      "crawledAt": "2026-12-23T21:11:04.970Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "streetAddress": "Feldmattstrasse 28",
@@ -1389,7 +1389,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:16:33.416Z",
+      "validThrough": "2027-03-03T21:11:04.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1423,7 +1423,7 @@
       "url": "https://apply.refline.ch/126757/2418/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:33.081Z",
+      "crawledAt": "2026-12-23T21:11:04.641Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "streetAddress": "Feldmattstrasse 28",
@@ -1461,21 +1461,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:01:35.527Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 10000,
+      "salaryMax": 12600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 10000,
+          "maxValue": 12600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T21:16:33.081Z",
+      "validThrough": "2027-03-14T21:11:04.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1510,7 @@
       "url": "https://apply.refline.ch/126757/2415/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:32.746Z",
+      "crawledAt": "2026-12-23T21:11:04.303Z",
       "addressLocality": "Adliswil",
       "addressRegion": "ZH",
       "streetAddress": "Sihlstrasse 25",
@@ -1562,7 +1562,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:16:32.746Z",
+      "validThrough": "2027-03-10T21:11:04.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1597,7 +1597,7 @@
       "url": "https://apply.refline.ch/126757/2419/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:32.375Z",
+      "crawledAt": "2026-12-23T21:11:03.952Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Av. de Beauregard 15",
@@ -1649,7 +1649,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:16:32.375Z",
+      "validThrough": "2027-03-15T21:11:03.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1683,7 +1683,7 @@
       "url": "https://apply.refline.ch/126757/2417/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:30.761Z",
+      "crawledAt": "2026-12-23T21:11:03.620Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Adligenswilerstrasse 15",
@@ -1735,7 +1735,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T21:16:30.761Z",
+      "validThrough": "2027-03-14T21:11:03.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1770,7 +1770,7 @@
       "url": "https://apply.refline.ch/126757/2416/pub/1/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:16:30.424Z",
+      "crawledAt": "2026-12-23T21:11:03.286Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bleicherweg 47",
@@ -1802,21 +1802,21 @@
         ]
       },
       "firstSeenAt": "2026-06-30T22:05:24.467Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T21:16:30.424Z",
+      "validThrough": "2027-03-14T21:11:03.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1851,7 +1851,7 @@
       "url": "https://apply.refline.ch/126757/2015/pub/3/index.html",
       "source": "Caritas Schweiz Dedicated Parser (Refline 126757)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:16:30.084Z",
+      "crawledAt": "2026-12-23T21:11:02.952Z",
       "addressLocality": "Fribourg, Jura et Jura bernois",
       "addressRegion": "FR",
       "streetAddress": "Fribourg, Jura et Jura bernois",
@@ -1919,7 +1919,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:16:30.084Z",
+      "validThrough": "2027-01-22T21:11:02.952Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './lib/public-log-redaction.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 /**
  * build-job-email-affinity.mjs — costruisce e aggiorna, ogni notte, il profilo

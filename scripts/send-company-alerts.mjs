@@ -119,7 +119,12 @@ import {
 import { nlNormLocale } from '../services/newsletter-template.mjs';
 import { isCrossChannelStop, isJobAlertExcluded } from '../services/emailSuppression.mjs';
 import { hasSubscriptionBasis } from '../services/subscriberConsent.mjs';
-import { generateAutologinCode, makeAuthenticatedUrl } from '../services/newsletterUrls.mjs';
+import {
+  generateAutologinCode,
+  makeAuthenticatedUrl,
+  signAutologinHrefs,
+  signAutologinTextLinks,
+} from '../services/newsletterUrls.mjs';
 import {
   normalizeSentMap,
   normalizeDeliveryLedger,
@@ -2016,6 +2021,14 @@ async function main() {
         'job detail page — components/community/JobBoard.tsx renders the sign-in gate '
         + 'instead of the listing when hasAccess is false',
     });
+    // The single-employer button opens the company page, outside the perimeter:
+    // declared for that one link only.
+    const wrapPrimaryUrl = (raw) => makeAuthenticatedUrl(raw, recipient, {
+      autologinCode,
+      ...companyAlertUtm,
+      preserveExistingUtmMedium: true,
+      sessionGated: 'company alert primary button: the one action the email asks its own recipient to take',
+    });
     // «Gestisci le aziende seguite» → the page that actually manages them.
     //
     // It used to point at /preferenze-newsletter/ because that link is
@@ -2059,9 +2072,12 @@ async function main() {
       unsubscribeAllUrl,
       wrapUrl,
       wrapJobUrl,
+      wrapPrimaryUrl,
       baseUrl: BASE_URL,
       now,
     });
+    // The shared blocks build their own links (concierge page); sign those too.
+    const signing = { autologinCode, ...companyAlertUtm };
 
     const rendered = built.sections;
     const byAlertId = new Map(sections.map((section) => [section.alert.id, section]));
@@ -2079,8 +2095,8 @@ async function main() {
       alertId: headline.alert.id,
       sectionCount: rendered.length,
       subject: built.subject,
-      html: built.html,
-      text: built.text,
+      html: signAutologinHrefs(built.html, recipient, signing),
+      text: signAutologinTextLinks(built.text, recipient, signing),
       unsubscribeUrl: oneClickUnsubscribeUrl,
       // One writeback per RENDERED section. A section the card budget dropped
       // has no entry here, so its jobs stay unsent and surface next run.

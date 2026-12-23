@@ -46,10 +46,16 @@
  *   node scripts/ci/hreflang-index-manifest.mjs [distDir]
  *     [--manifest-dir .cache/hreflang-index-manifest] [--dry-run]
  *     [--manifest-only]
- *     [--prepass-cache <path> | --reuse-prepass-cache <path>]
+ *     [--prepass-cache <path> | --reuse-prepass-cache <path>
+ *       [--prepass-run-id <build run id>]]
  *     [--require-foreign-manifests]
  *     [--base-url https://frontaliereticino.ch] [--concurrency 64]
  *     [--write-workers 8]
+ *
+ * `--prepass-run-id` is for a cache written by ANOTHER run: the non-IT publish
+ * legs reuse the pre-pass of the build whose artifact they publish. The run id
+ * is the one the cache must carry, and every page the cache lists is then read
+ * again and must still say what the cache says; see listedPageDrift.
  *
  * This file is also the entry point of its own write workers, and it must stay
  * the only file of the write path: post-build-matrix-test.yml overlays this
@@ -57,6 +63,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { performance } from 'node:perf_hooks';
 import { createInterface } from 'node:readline';
@@ -90,7 +97,7 @@ export const HREFLANG_REWRITE_BATCH_SIZE = 64;
  */
 export const HREFLANG_WRITE_WORKERS = 8;
 const WRITE_WORKER_ROLE = 'hreflang-rewrite';
-const HREFLANG_PREPASS_CACHE_VERSION = 2;
+const HREFLANG_PREPASS_CACHE_VERSION = 3;
 /**
  * The strips `decideHreflangBlock` returns before it asks any manifest: they
  * depend on the page alone, so the pre-barrier pass can settle them and the
@@ -103,6 +110,44 @@ const PAGE_ONLY_STRIP_REASONS = new Set([
   'duplicate-hreflang',
   'incomplete-locale-set',
 ]);
+
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+
+/** Decide a block and tell whether the answer needed a manifest, the own one in particular. */
+function decideBlock(page, lookup, owned) {
+  let askedManifest = false;
+  let needsOwnManifest = false;
+  const decision = decideHreflangBlock(page, (locale, urlPath) => {
+    askedManifest = true;
+    if (owned.has(locale)) needsOwnManifest = true;
+    return lookup(locale, urlPath);
+  });
+  return {
+    decision,
+    needsOwnManifest,
+    pageOnlyStrip: !askedManifest && decision.action === 'strip' ? decision.reason : undefined,
+  };
+}
+
+/**
+ * What a page listed by a pre-pass cache says today that the cache does not, or
+ * null when the two agree: same strip decided from the page alone, and the same
+ * manifest entry for an eligible page.
+ *
+ * A page the cache does not list cannot be checked here. The producer covers
+ * those: it hands the cache over only when nothing under the locale changed
+ * since the pre-pass started (scripts/ci/hreflang-prepass-handoff.sh).
+ */
+function listedPageDrift(item, page, pageOnlyStrip, entries) {
+  if (!page.hasHreflang) return 'no longer carries hreflang';
+  if (pageOnlyStrip !== item.pageOnlyStrip) {
+    return `page-only strip ${pageOnlyStrip ?? 'none'}, cached ${item.pageOnlyStrip ?? 'none'}`;
+  }
+  if (page.eligible && !item.shadowed && entries.get(item.urlPath) !== page.clusterKey) {
+    return 'cluster key differs from the cached manifest';
+  }
+  return null;
+}
 
 export function ownedLocalesFromEnv(raw = process.env.BUILD_LOCALE) {
   const wanted = String(raw || '')
@@ -175,7 +220,9 @@ async function writePrepassCache(cachePath, {
   pagesScanned,
   pagesByReason,
   withHreflang,
+  shadowed,
   manifestCounts,
+  manifestSha256,
 }) {
   const target = path.resolve(cachePath);
   const temp = `${target}.${process.pid}.tmp`;
@@ -192,6 +239,7 @@ async function writePrepassCache(cachePath, {
       pagesByReason,
       recordCount: withHreflang.length,
       manifestCounts,
+      manifestSha256,
     };
     output.write(`${JSON.stringify(header)}\n`);
     for (const item of withHreflang) {
@@ -199,6 +247,7 @@ async function writePrepassCache(cachePath, {
         file: path.relative(distDir, item.file),
         urlPath: item.urlPath,
         ...(item.pageOnlyStrip ? { pageOnlyStrip: item.pageOnlyStrip } : {}),
+        ...(shadowed.has(item.file) ? { shadowed: true } : {}),
       };
       if (!output.write(`${JSON.stringify(record)}\n`)) await once(output, 'drain');
     }
@@ -222,10 +271,13 @@ async function readPrepassCache(cachePath, {
   const owned = new Set(ownedLocales);
   const current = new Map(MANIFEST_LOCALES.map((locale) => [locale, new Map()]));
   const manifestCounts = {};
+  const manifestSha256 = {};
 
   for (const locale of owned) {
     const manifestPath = path.join(manifestDir, `${locale}.json`);
-    const parsed = parseHreflangManifest(fs.readFileSync(manifestPath, 'utf-8'), locale);
+    const text = fs.readFileSync(manifestPath, 'utf-8');
+    manifestSha256[locale] = sha256(text);
+    const parsed = parseHreflangManifest(text, locale);
     if ('error' in parsed) throw new Error(`prepass manifest ${locale} invalid: ${parsed.error}`);
     if ((parsed.runId || '') !== (runId || '')) {
       throw new Error(`prepass manifest ${locale} belongs to run ${parsed.runId || '(empty)'}, expected ${runId || '(empty)'}`);
@@ -266,7 +318,7 @@ async function readPrepassCache(cachePath, {
     if (pageOnlyStrip !== undefined && !PAGE_ONLY_STRIP_REASONS.has(pageOnlyStrip)) {
       throw new Error(`invalid hreflang prepass strip reason: ${pageOnlyStrip}`);
     }
-    withHreflang.push({ file, urlPath: record.urlPath, pageOnlyStrip });
+    withHreflang.push({ file, urlPath: record.urlPath, pageOnlyStrip, shadowed: record.shadowed === true });
   }
 
   if (
@@ -286,6 +338,11 @@ async function readPrepassCache(cachePath, {
   for (const locale of owned) {
     if (header.manifestCounts?.[locale] !== manifestCounts[locale]) {
       throw new Error(`prepass manifest count mismatch for ${locale}`);
+    }
+    // The cache and the manifest are two files of one pass: a manifest of
+    // another attempt can have the same run id and the same count.
+    if (header.manifestSha256?.[locale] !== manifestSha256[locale]) {
+      throw new Error(`prepass manifest ${locale} is not the one written with this cache`);
     }
   }
 
@@ -531,6 +588,7 @@ export async function runHreflangIndexManifest({
   requireForeignManifests = false,
   prepassCachePath = null,
   reusePrepassCachePath = null,
+  prepassRunId = null,
   concurrency = 64,
   runId = process.env.GITHUB_RUN_ID || '',
   rewriteBatchSize = HREFLANG_REWRITE_BATCH_SIZE,
@@ -564,7 +622,7 @@ export async function runHreflangIndexManifest({
         distDir,
         manifestDir,
         ownedLocales,
-        runId,
+        runId: prepassRunId ?? runId,
       }));
       prepassCache = 'reused';
     } catch (error) {
@@ -612,9 +670,9 @@ export async function runHreflangIndexManifest({
     return key === undefined ? { status: 'absent' } : { status: 'eligible', key };
   };
 
-  const blocksByDecision = {};
-  const unknownMembers = {};
-  const changes = [];
+  let blocksByDecision = {};
+  let unknownMembers = {};
+  let changes = [];
   const recordDecision = (item, decision) => {
     bump(blocksByDecision, `${decision.action}:${decision.reason}`);
     for (const reason of decision.unknown) bump(unknownMembers, reason);
@@ -622,6 +680,39 @@ export async function runHreflangIndexManifest({
       changes.push({ file: item.file, decision: { action: decision.action, reason: decision.reason, xDefault: decision.xDefault } });
     }
   };
+
+  // A cache from another run is checked page by page while its blocks are
+  // decided. Nothing has been written yet, so on the first disagreement the
+  // cache and every decision taken from it are dropped and dist is scanned.
+  const checkListedPages = prepassCache === 'reused' && prepassRunId !== null;
+  if (checkListedPages) {
+    let drift = null;
+    await mapPool(withHreflang, concurrency, async (item) => {
+      if (drift !== null) return;
+      const head = await readHeadOrAll(item.file);
+      if (head === null) {
+        drift ??= `${item.urlPath}: file missing or unreadable`;
+        return;
+      }
+      const page = classifyHreflangPage(head, item.urlPath, { baseUrl });
+      const { decision, pageOnlyStrip } = decideBlock(page, lookup, owned);
+      const difference = listedPageDrift(item, page, pageOnlyStrip, current.get(localeOfPath(page.path)));
+      if (difference !== null) drift ??= `${item.urlPath}: ${difference}`;
+      else recordDecision(item, decision);
+    });
+    phaseMs.checkListed = elapsed();
+    if (drift !== null) {
+      log(`::warning title=hreflang prepass cache is stale::${drift}; scanning dist again`);
+      prepassCache = 'fallback';
+      current = new Map(MANIFEST_LOCALES.map((l) => [l, new Map()]));
+      pagesByReason = {};
+      withHreflang = [];
+      pagesScanned = 0;
+      blocksByDecision = {};
+      unknownMembers = {};
+      changes = [];
+    }
+  }
 
   // Pages whose block cannot be decided in pass 1 and are read again in pass 2.
   let deferred = [];
@@ -662,20 +753,13 @@ export async function runHreflangIndexManifest({
       }
       if (!page.hasHreflang) return;
       withHreflang.push(item);
-      let askedManifest = false;
-      let needsOwnManifest = false;
-      const decision = decideHreflangBlock(page, (locale, urlPath) => {
-        askedManifest = true;
-        if (owned.has(locale)) {
-          needsOwnManifest = true;
-          return { status: 'unknown', reason: 'deferred' };
-        }
-        return lookup(locale, urlPath);
-      });
+      const { decision, needsOwnManifest, pageOnlyStrip } = decideBlock(page, (locale, urlPath) => (
+        owned.has(locale) ? { status: 'unknown', reason: 'deferred' } : lookup(locale, urlPath)
+      ), owned);
       if (manifestOnly) {
         // No decision is final here unless it never asked a manifest: the
         // foreign ones are not available before the barrier.
-        if (!askedManifest && decision.action === 'strip') item.pageOnlyStrip = decision.reason;
+        item.pageOnlyStrip = pageOnlyStrip;
         return;
       }
       if (needsOwnManifest) deferred.push(item);
@@ -686,9 +770,9 @@ export async function runHreflangIndexManifest({
     }
     pagesScanned = files.length;
     phaseMs.pass1 = elapsed();
-  } else {
+  } else if (!checkListedPages) {
     // Settled by the pre-pass from the page alone (see
-    // PAGE_ONLY_STRIP_REASONS); no step mutates dist in between.
+    // PAGE_ONLY_STRIP_REASONS); same job, and no step mutates dist in between.
     for (const item of withHreflang) {
       if (item.pageOnlyStrip === undefined) deferred.push(item);
       else recordDecision(item, { action: 'strip', reason: item.pageOnlyStrip, xDefault: null, unknown: [] });
@@ -736,12 +820,15 @@ export async function runHreflangIndexManifest({
 
   fs.mkdirSync(manifestDir, { recursive: true });
   const manifestCounts = {};
+  const manifestSha256 = {};
   for (const locale of owned) {
     const entries = current.get(locale);
     manifestCounts[locale] = entries.size;
     const target = path.join(manifestDir, `${locale}.json`);
     const tmp = `${target}.tmp`;
-    fs.writeFileSync(tmp, serializeHreflangManifest({ locale, entries, runId }));
+    const text = serializeHreflangManifest({ locale, entries, runId });
+    manifestSha256[locale] = sha256(text);
+    fs.writeFileSync(tmp, text);
     fs.renameSync(tmp, target);
   }
 
@@ -754,7 +841,9 @@ export async function runHreflangIndexManifest({
         pagesScanned,
         pagesByReason,
         withHreflang,
+        shadowed,
         manifestCounts,
+        manifestSha256,
       });
       prepassCache = 'written';
     } catch (error) {
@@ -812,6 +901,7 @@ function parseArgs(argv) {
     else if (a === '--manifest-dir') args.manifestDir = argv[++i];
     else if (a === '--prepass-cache') args.prepassCachePath = argv[++i];
     else if (a === '--reuse-prepass-cache') args.reusePrepassCachePath = argv[++i];
+    else if (a === '--prepass-run-id') args.prepassRunId = argv[++i];
     else if (a === '--base-url') args.baseUrl = argv[++i];
     else if (a === '--concurrency') args.concurrency = Number(argv[++i]) || 64;
     else if (a === '--write-workers') args.writeWorkers = normaliseWriteWorkers(argv[++i]);
@@ -845,6 +935,7 @@ if (invokedDirectly) {
     requireForeignManifests: args.requireForeignManifests,
     prepassCachePath: args.prepassCachePath ? path.resolve(args.prepassCachePath) : null,
     reusePrepassCachePath: args.reusePrepassCachePath ? path.resolve(args.reusePrepassCachePath) : null,
+    prepassRunId: args.prepassRunId ?? null,
     concurrency: args.concurrency,
     writeWorkers: args.writeWorkers,
   }).catch((error) => {

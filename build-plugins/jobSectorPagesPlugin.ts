@@ -1,3 +1,4 @@
+import { sectorHubEvidence } from './shared/sectorHubEvidence';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import {
@@ -36,7 +37,7 @@ import {
   FAVICON_LINKS,
   GTAG_SNIPPET,
   META_PIXEL_BASE_CODE,
-  PARTNERIZE_TAG_SNIPPET,
+  THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   ADSENSE_SNIPPET,
   CDN_PRECONNECT_HINT,
   robotsMetaEnhancedForContent,
@@ -595,7 +596,9 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
   const entryCss = opts.entryCss || '';
   const hasSpaBundle = !!(entryJs && entryCss);
 
-  const seo = buildSectorHubSeo(locale, sector, count, year);
+  // The page names the employers of its own listing (never a fixed list).
+  const evidence = sectorHubEvidence(matchingJobs);
+  const seo = buildSectorHubSeo(locale, sector, count, year, evidence);
   const pageLabel = SECTOR_PAGE_LABELS[locale].page;
   const pageTitle = page === 1
     ? seo.title
@@ -623,7 +626,7 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
       : emptyContinuationCopy[locale]}`;
   const pageSeo = { ...seo, title: pageTitle, h1: pageH1, desc: pageDescription, ogT: pageTitle, ogD: pageDescription };
   const proseDisplayName = SECTOR_HUB_DISPLAY[locale][sector];
-  const prose = buildSectorProse(sector, locale, proseDisplayName, sectorProseData);
+  const prose = buildSectorProse(sector, locale, proseDisplayName, sectorProseData, evidence);
 
   const canonicalPath = buildSectorHubPagePath(locale, sector, page);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
@@ -666,10 +669,10 @@ export function buildSectorLandingHtml(opts: BuildSectorLandingHtmlOptions): str
   });
 
   const noResultsLabel = {
-    it: 'Nessuna offerta al momento. Torna a breve — la lista si aggiorna più volte al giorno.',
-    en: 'No listings right now. Check back soon — the list refreshes multiple times per day.',
-    de: 'Aktuell keine Angebote. Schauen Sie bald wieder vorbei — die Liste wird mehrmals täglich aktualisiert.',
-    fr: "Aucune offre pour l'instant. Revenez bientôt — la liste est mise à jour plusieurs fois par jour.",
+    it: 'Nessuna offerta al momento. Torna domani: la lista si aggiorna ogni giorno.',
+    en: 'No listings right now. Check back tomorrow: the list is updated every day.',
+    de: 'Aktuell keine Angebote. Schauen Sie morgen wieder vorbei: Die Liste wird täglich aktualisiert.',
+    fr: "Aucune offre pour l'instant. Revenez demain : la liste est mise à jour chaque jour.",
   }[locale];
   const emptyStateHtml = `<p class="s-_Ig0vF">${esc(noResultsLabel)}</p>`;
   const firstResultBlock = cardItems.slice(0, 3);
@@ -971,7 +974,7 @@ ${alternates}
     ${GTAG_SNIPPET}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}
     ${jobBoardHeadTags(canonicalUrl)}
   </head>
   <body>

@@ -1,7 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { getAuth } from 'firebase-admin/auth';
 import { timestampMillis } from './applicationConciergeConstants.js';
+import { resolveCustomerAutologin } from './assistedApplicationNotifications.js';
 import { sendEmailCascade } from './emailCascade.js';
+import { makeAuthenticatedUrl } from './lib/newsletterUrls.js';
 import { bridgeEmailCascadeCredentialsToEnv } from './remoteConfigSecrets.js';
 import { isAddressSuppressed, isCrossChannelStop, isGlobalEmailOptOut } from './lib/emailSuppression.js';
 import { formatCandidateProposalReasons } from './candidateProposalReasons.js';
@@ -49,7 +51,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
 const emailFor = user => !user?.disabled && user?.emailVerified && /^[^\s/@]+@[^\s/@]+\.[^\s/@]+$/.test(user.email || '')
   ? user.email.trim().toLowerCase() : '';
 
-export function buildCandidateProposalEmail({ locale, proposal, listingPath, unsubscribeUrl }) {
+export function buildCandidateProposalEmail({ locale, proposal, listingPath, unsubscribeUrl, autologin = null }) {
   const language = Object.hasOwn(copy, locale) ? locale : 'it';
   const [subjectBase, open, stop] = localized(language);
   if (!isCandidateProposalId(proposal.proposalId) || typeof listingPath !== 'string'
@@ -59,6 +61,15 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
   const href = new URL(listingPath, BRAND_SITE_URL);
   href.searchParams.set(CANDIDATE_PROPOSAL_QUERY_PARAM, proposal.proposalId);
   href.hash = CANDIDATE_PROPOSAL_ANCHOR;
+  // `autologin: {email, autologinCode}` belongs to the recipient; without it the link is unsigned.
+  const link = autologin?.autologinCode
+    ? makeAuthenticatedUrl(href.href, autologin.email, {
+      autologinCode: autologin.autologinCode,
+      utmSource: 'candidate_proposal',
+      utmMedium: 'email',
+      sessionGated: 'CandidateProposalJobPanel asks a signed-out reader to sign in before showing the proposal',
+    })
+    : href.href;
   const company = String(proposal.company || '').replace(/\s+/g, ' ').trim();
   const subject = company && company.length <= 48 ? `${subjectBase} · ${company}` : subjectBase;
   const reasons = proposal.reasonDetails?.length
@@ -71,7 +82,7 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
     location: proposal.location,
     logoUrl: proposal.companyLogo || proposal.companyLogoUrl || proposal.logoUrl || '',
     locale: language,
-    url: href.href,
+    url: link,
     linkLabel: `${open} · ${proposal.title}`,
   });
   const explanation = reasons.length
@@ -84,7 +95,7 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
       proposal.title,
       [proposal.company, proposal.location].filter(Boolean).join(' · '),
       ...(reasons.length ? ['', reasonTitle, ...reasons] : []),
-      '', `${open}: ${href.href}`, `${stop}: ${unsubscribeUrl}`,
+      '', `${open}: ${link}`, `${stop}: ${unsubscribeUrl}`,
     ].join('\n'),
     html: renderBrandedEmail({
       locale: language,
@@ -92,7 +103,7 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
       heroTitle: heroTitles[language],
       heroSubtitle: heroSubtitles[language],
       preheader: proposal.title,
-      bodyHtml: card + explanation + brandButton(href.href, open),
+      bodyHtml: card + explanation + brandButton(link, open),
       footerLinks: [{ href: unsubscribeUrl, label: stop }],
     }),
     headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
@@ -133,7 +144,7 @@ function proposalEmailRef(db, userId, email) {
 export async function sendCandidateProposalEmail({
   db, userId, proposal, scheduledAt, unsubscribeBase,
   getUser = uid => getAuth().getUser(uid), send = sendEmailCascade, configure = bridgeEmailCascadeCredentialsToEnv,
-  now = Date.now, readJobPath = readAssistedJobListingPath,
+  now = Date.now, readJobPath = readAssistedJobListingPath, resolveAutologin = resolveCustomerAutologin,
 }) {
   const { dayKey, shouldSend } = candidateProposalDeliveryWindow(proposal, scheduledAt, now());
   if (!shouldSend) return false;
@@ -143,10 +154,12 @@ export async function sendCandidateProposalEmail({
   const token = randomBytes(32).toString('hex');
   const unsubscribeHash = sha256(token);
   const addressHash = sha256(email);
+  let autologinOff = false;
   const readEligible = async tx => {
     const [profile, subscriber, jobAlert] = await Promise.all([tx.get(profileRef), tx.get(newsletter), tx.get(alerts)]);
     const data = profile.data();
     const subscriberData = subscriber.data();
+    autologinOff = subscriberData?.autologin_enabled === false;
     const alert = jobAlert.data();
     const cutoff = now() - RECENT_EMAIL_COOLDOWN_MS;
     if (data?.userId !== userId || !hasProfileImportAuthorization(data) || data.proposalEmail?.enabled !== true
@@ -188,6 +201,7 @@ export async function sendCandidateProposalEmail({
     });
     const message = buildCandidateProposalEmail({
       locale, proposal: { ...proposal, logoUrl }, listingPath, unsubscribeUrl: unsubscribe.href,
+      autologin: autologinOff ? null : await resolveAutologin(email),
     });
     if (!message) return false;
     await configure();

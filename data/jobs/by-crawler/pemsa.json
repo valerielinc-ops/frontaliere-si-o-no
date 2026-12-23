@@ -306,9 +306,9 @@
       },
       "slugByLocale": {
         "it": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "en": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "de": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve",
-        "fr": "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        "en": "meccanico-lathe-operator-milling-operator-convenzionale-m-f-d-pemsa-geneve",
+        "de": "meccanico-dreher-fraser-convenzionale-m-f-d-pemsa-geneve",
+        "fr": "meccanico-tourneur-fraiseur-convenzionale-m-f-d-pemsa-geneve"
       },
       "id": "pemsa-d0d649b9fd41",
       "salaryMin": 71000,
@@ -331,7 +331,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ],
+        "de": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ],
+        "fr": [
+          "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
+        ]
+      }
     },
     {
       "title": "Installatore di quadri elettrici / Cablatore di officina (M/F/D)",
@@ -467,7 +478,7 @@
     },
     {
       "title": "TECNICO ELETTRONICO",
-      "slug": "tecnico-elettronico-pemsa-s-antonino",
+      "slug": "tecnico-elettronico-pemsa-s",
       "url": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "applyUrl": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "company": "PEMSA",
@@ -503,10 +514,10 @@
         "fr": "Industrie - Électronique\nTECHNIQUE ÉLECTRIQUE\nContrat à temps plein Interne à temps fixe\nCandidat\nPostulez à ce poste\nTECHNIQUE ÉLECTRIQUE\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous avons vu des centaines d'entreprises dans les domaines techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position de TECHNIQUE ÉLECTRIQUE\nMission :\n- Le mariage d'un mois, par agence, avec possibilité de prolongation.\n- Conception de cartes et câbles électroniques.\n- Création de bases de composants séparés.\nProfil :\n- Formation électronique ou électromécanique.\n- Connaissance approfondie du logiciel Altium pour la définition des câbles et des circuits imprimés.\n- Connaissance des pneumatiques.\n- Licence B – Automunito.\n- Disponibilité immédiate.\nVotre personne-ressource:\nVotre contact pour cet emplacement est Maximilian. Avec plus de 15 ans d'expérience de recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nS. Antonino\nType de travail\nTemps plein - Contrat à temps fixe - Interinale"
       },
       "slugByLocale": {
-        "it": "tecnico-elettronico-pemsa-s-antonino",
-        "en": "tecnico-elettronico-pemsa-s-antonino",
-        "de": "tecnico-elettronico-pemsa-s-antonino",
-        "fr": "tecnico-elettronico-pemsa-s-antonino"
+        "it": "tecnico-elettronico-pemsa-s",
+        "en": "technician-elettronico-pemsa-s",
+        "de": "techniker-elettronico-pemsa-s",
+        "fr": "technicien-elettronico-pemsa-s"
       },
       "id": "pemsa-9f4011263f4a",
       "salaryMin": 61000,
@@ -529,7 +540,24 @@
       "streetAddress": "S",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "en": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "de": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ],
+        "fr": [
+          "tecnico-elettronico-pemsa-s-antonino"
+        ]
+      },
+      "previousSlugs": [
+        "tecnico-elettronico-pemsa-s-antonino"
+      ]
     },
     {
       "title": "Falegname di officina (M/F)",
@@ -1895,9 +1923,9 @@
       },
       "slugByLocale": {
         "it": "rullista-pemsa-bellinzona",
-        "en": "rullista-pemsa-bellinzona",
-        "de": "rullista-pemsa-bellinzona",
-        "fr": "rullista-pemsa-bellinzona"
+        "en": "rullist-pemsa-bellinzona",
+        "de": "rullist-pemsa-bellinzona",
+        "fr": "rulliste-pemsa-bellinzona"
       },
       "id": "pemsa-2020ce472580",
       "salaryMin": 61000,
@@ -1919,7 +1947,18 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugsByLocale": {
+        "en": [
+          "rullista-pemsa-bellinzona"
+        ],
+        "fr": [
+          "rullista-pemsa-bellinzona"
+        ],
+        "de": [
+          "rullista-pemsa-bellinzona"
+        ]
+      }
     },
     {
       "title": "Giardinere",
@@ -11082,7 +11121,7 @@
     },
     {
       "title": "Idraulico Impianti Riscaldamento",
-      "slug": "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd",
+      "slug": "idraulico-impianti-riscaldamento-pemsa-agno",
       "url": "https://www.pemsa.ch/it/job/idraulico-impianti-riscaldamento-2709494/",
       "applyUrl": "https://www.pemsa.ch/it/job/idraulico-impianti-riscaldamento-2709494/",
       "company": "PEMSA",
@@ -11118,7 +11157,7 @@
         "fr": "Technique de construction RVCS - Installation de chauffage\nChauffage des systèmes hydrauliques\nInterinale à temps plein\nCandidat\nPostulez à ce poste\nChauffage des systèmes hydrauliques\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous sommes témoins de centaines d'entreprises dans les secteurs techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour l'emplacement des systèmes de chauffage hydraulique\nMission :\n- Installation de chauffage\n- Système de chauffage radical\n- Support central d'installation thermique\n- Support d'installation de la pompe à chaleur\n- Installation de tuyaux sous-muros\n- Installation de chauffage\n- Profil :\n- Expérience dans le secteur thermohydraulique d'au moins 4 ans\n- Grande connaissance des matériaux utilisés en Suisse\n- Connaissance approfondie des normes de sécurité actuelles\n- Automunicipalité\n- Maîtrise de la langue italienne\n- Résidence jusqu'à 30 km du lieu de rendez-vous\nVotre personne-ressource :\nVotre contact pour ce poste est David. Avec plus de 15 ans d'expérience en recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nAgnô\nType de travail\nTemps plein - Interinale"
       },
       "slugByLocale": {
-        "it": "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd",
+        "it": "idraulico-impianti-riscaldamento-pemsa-agno",
         "en": "hydraulic-systems-heating-pemsa-agno",
         "de": "heizung-hydraulischer-systeme-pemsa-agno",
         "fr": "chauffage-des-systemes-hydrauliques-pemsa-agno"
@@ -11156,7 +11195,7 @@
       "previousSlugsByLocale": {
         "it": [
           "idraulico-impianti-riscaldamento-pemsa-agno-90f125b347",
-          "idraulico-impianti-riscaldamento-pemsa-agno"
+          "idraulico-impianti-riscaldamento-pemsa-agno-fcffdedbbd"
         ],
         "en": [
           "idraulico-impianti-riscaldamento-pemsa-agno",

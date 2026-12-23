@@ -420,7 +420,9 @@ describe('fuel daily pages — Italian copy regressions', () => {
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       expect(title, path).toBeDefined();
       expect(title, path).toContain('CHF/l');
-      expect(title, path).toContain('TCS 20.04.2026');
+      // The date answers "today" in the title; the source is named in the snippet.
+      expect(title, path).toContain('20.04.2026');
+      expect(html.match(/<meta name="?description"? content="([^"]+)"/)?.[1], path).toContain('TCS');
       expect(title?.length, path).toBeLessThanOrEqual(TITLE_MAX_CHARS);
       expect(title, path).not.toContain('…');
       const webPage = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

@@ -55,13 +55,10 @@ import type { ProfessionJobsSnapshot } from '@/build-plugins/professionJobsAggre
 import itStats from '@/services/locales/it-stats';
 import { GLOSSARY_HUB_SEO, GLOSSARY_TERM_DEFINITIONS } from '@/services/seo/glossaryTermDefinitions';
 
-// `data/borderCrossings.ts` overlays the measured waits on the editorial values,
-// and a bot rewrites that file several times a day: with few measured crossings
-// the cards repeat the same editorial numbers and the median moves by itself
-// (31,6 % -> 27,8 % in `de` on 2026-12-22, no code change). Pin a real snapshot.
-vi.mock('@/data/border-wait-averages.json', async () => ({
-  default: (await import('./fixtures/border-wait-averages-2026-12-21.json')).default,
-}));
+// The typical waits come from a file that a bot rewrites several times a day, so
+// the median moves with no code change. Pin the state in which the cards have
+// least to say: no crossing with enough readings, hence no typical wait at all.
+vi.mock('@/data/border-wait-averages.json', () => ({ default: {} }));
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 type Rendered = { urlPath: string; html: string };
@@ -133,12 +130,12 @@ const renderCrossingGuideFamily = (locale: Locale, withDetail: boolean): Rendere
   });
 
 describe('scheda valico (staticPagesPlugin → shared/borderCrossingGuideDetail)', () => {
-  // Misurato il 2026-10-02 su questa composizione: 31,6 % (de) - 38,9 % sulle
-  // coorti gatate, 0 % senza la scheda. Sulle pagine LIVE di quel giorno, con
-  // la scheda innestata nel loro corpo reale (cromo, nav, padding editoriale
-  // compresi), 23,1-33,3 % sulle coorti gatate. Soglia = il misurato qui meno
-  // un punto.
-  const MIN = 30.5;
+  // Misurato il 2026-12-23 su questa composizione, senza nessuna attesa tipica:
+  // 27,8 % (de) - 35,3 % sulle coorti gatate, 0 % senza la scheda. Fino a quel
+  // giorno la soglia era 30,5 %, ma quei tre punti erano le fasce di attesa
+  // scritte a mano su 27 valichi: numeri senza misura, tolti. Soglia = il
+  // misurato qui meno un punto.
+  const MIN = 26.8;
 
   for (const locale of LOCALES) {
     it(`${locale}: ogni coorte gatata sta sopra ${MIN} %, senza pagine a gain zero`, () => {

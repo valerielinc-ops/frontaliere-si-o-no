@@ -51,6 +51,8 @@ export interface TiHubLatestJobsInput {
   locale: TiHubLocale;
   jobs: ReadonlyArray<{ job: JobCardJob; href: string }>;
   stats: TiHubInventoryStats;
+  /** The short answer of the hub (`renderHubJobAnswer`), first thing under the H1. */
+  answerHtml?: string;
   /** "Jobs posted today" editorial landing of the TI section. */
   todayHref: string;
   /** Full paginated archive of the TI section. */
@@ -226,6 +228,7 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
     `</div>`;
   return (
     `<section ${TI_HUB_LATEST_JOBS_MARKER}>` +
+    (input.answerHtml ?? '') +
     tileGrid +
     cta +
     `<h2 class="s-iEVPhz">${esc(c.heading)}</h2>` +

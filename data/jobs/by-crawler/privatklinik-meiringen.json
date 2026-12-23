@@ -1152,7 +1152,7 @@
       "id": "privatklinik-meiringen-7ae63225eb4d",
       "slug": "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
       "slugByLocale": {
-        "it": "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
+        "it": "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
         "en": "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen",
         "de": "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
         "fr": "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
@@ -1203,12 +1203,14 @@
       "previousSlugs": [
         "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
         "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
-        "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+        "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
+        "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh"
+          "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
         ],
         "en": [
           "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
@@ -1246,12 +1248,12 @@
     },
     {
       "id": "privatklinik-meiringen-b2a526ea2e96",
-      "slug": "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+      "slug": "psicologa-assistente-psicologo-assistente-oppure-psicologa-di-reparto-psicologo-di-reparto-80-100-privatklinik-meiringen",
       "slugByLocale": {
         "de": "stv-leitung-therapiekoordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
-        "it": "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
-        "en": "stv-head-of-therapy-coordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
-        "fr": "stv-responsable-de-la-coordination-therapeutique-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
+        "it": "psicologa-assistente-psicologo-assistente-oppure-psicologa-di-reparto-psicologo-di-reparto-80-100-privatklinik-meiringen",
+        "en": "assistant-psychologist-or-station-psychologist-80-100-privatklinik-meiringen-meiringen",
+        "fr": "psychologue-adjoint-ou-psychologue-de-poste-80-100-privatklinik-meiringen-meiringen"
       },
       "company": "Privatklinik Meiringen",
       "companyKey": "privatklinik-meiringen",
@@ -1307,24 +1309,29 @@
         "it": [
           "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80",
           "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe",
-          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31"
+          "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
+          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
         ],
         "en": [
           "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
           "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80",
-          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
+          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+          "stv-head-of-therapy-coordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
         ],
         "fr": [
           "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
           "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80",
-          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
+          "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+          "stv-responsable-de-la-coordination-therapeutique-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
         ]
       },
       "previousSlugs": [
         "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe-80",
         "assistenzpsychologin-assistenzpsychologe-oder-stationspsychologin-stationspsychologe",
         "posto-di-apprendistato-2027-cuoco-cuoca-efz-100-klinik-schonberg-ag-gunten-38be85ee31",
-        "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
+        "stv-responsabile-del-coordinamento-della-terapia-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+        "stv-head-of-therapy-coordination-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
+        "stv-responsable-de-la-coordination-therapeutique-80-100-rehaklinik-hasliberg-hasliberg-hohfluh"
       ],
       "firstSeenAt": "2026-11-05T21:52:38.676Z",
       "salaryMin": 85000,

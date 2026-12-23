@@ -377,6 +377,10 @@ const sourceTreeLintTests = new Map([
   // These guards read workflow and R2-manifest files from disk rather than
   // importing them, so keep their runtime dependencies in the related graph.
   ['tests/deploy-cdn-ordering-gate.test.ts', /^(?:\.github\/workflows\/deploy\.yml|scripts\/lib\/deploy-it-pages-prep\.sh)$/],
+  // Both run or read the fast UI publish and the deploy it must not undo from disk.
+  ['tests/ci/ui-release-lifecycle.test.ts', /^scripts\/(?:lib\/deploy-it-pages-prep\.sh|cf-purge-cache\.mjs|ci\/(?:publish-ui-release|ui-release-swap|cdn-chunk-graph)\.mjs)$/],
+  ['tests/ci/ui-fast-publish-checkout.test.ts', /^(?:\.github\/workflows\/ui-fast-publish\.yml|scripts\/(?:load-rc-env|cf-purge-cache|publish-versioned-cdn-assets|ci\/(?:publish-ui-release|ui-release-swap|cdn-chunk-graph))\.mjs)$/],
+  ['tests/ci/publish-ui-release.test.ts', /^(?:\.github\/workflows\/(?:deploy|ui-fast-publish)\.yml|scripts\/lib\/(?:deploy-it-pages-prep|upload-cdn-file|upload-cdn-json-dir)\.sh)$/],
   ['tests/job-og-cache-prewarm.test.ts', /^(?:\.github\/workflows\/(?:deploy|og-jobs-cache-prewarm|deploy-publish)\.yml|scripts\/ci\/prepare-r2-og-delta\.mjs|scripts\/lib\/push-section-shard\.sh)$/],
   ['tests/r2-og-manifest-carry.test.ts', /^\.github\/workflows\/deploy\.yml$/],
   ['tests/house-ad-image-publish.test.ts', /^(?:services\/(?:cdnImageBase|houseAdCreative)\.ts|scripts\/(?:lib\/deploy-it-pages-prep\.sh|ci\/check-house-ad-images\.mjs|offload-generated-images-cdn\.mjs|ensure-image-cdn-redirect\.mjs)|docs\/house-ad-creatives\.json|public\/images\/job-search-campaign\/.*)$/],
@@ -1400,6 +1404,57 @@ function changedLineRanges(diff) {
 }
 
 const sourceImpactCache = new Map();
+
+// Ogni `git diff` rilegge l'indice intero: con un comando per file la sonda
+// cresceva con il numero di file cambiati e su un diff di circa 2.700 file di
+// articoli ha superato i 10 minuti dello step (PR #23142, run 51424789839).
+// Qui il diff si chiede una volta per tutti e si divide per file.
+// `--no-renames` riproduce quello che vede un comando con un solo pathspec,
+// dove l'altra metà di una rinomina non compare.
+const SOURCE_DIFF_MAX_BYTES = 4 * 1024 * 1024;
+const SOURCE_DIFF_BATCH = 500;
+const sourceDiffs = new Map();
+
+function primeSourceDiffs(files) {
+  const base = relatedDiffBase();
+  if (!base) return;
+  for (let from = 0; from < files.length; from += SOURCE_DIFF_BATCH) {
+    const batch = files.slice(from, from + SOURCE_DIFF_BATCH);
+    const wanted = new Set(batch);
+    let patch;
+    try {
+      patch = execFileSync('git', [
+        '-c', 'core.quotePath=false',
+        'diff', '--unified=0', '--no-renames', '--src-prefix=a/', '--dst-prefix=b/', base, '--', ...batch,
+      ], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+    } catch {
+      continue; // quei file si chiedono uno per uno in sourceDiffFor
+    }
+    // Solo LF chiude una riga di git: con il flag `m`, `^` spezzerebbe la sezione
+    // anche dopo CR, U+2028 o U+2029 dentro una riga di codice, perdendo gli hunk.
+    for (const section of patch.split(/(?<=\n)(?=diff --git )/u)) {
+      const header = section.slice('diff --git '.length, section.indexOf('\n'));
+      // Senza rinomine l'intestazione è `a/P b/P`.
+      const file = header.slice(2, 2 + (header.length - 5) / 2);
+      if (header === `a/${file} b/${file}` && wanted.has(file)) sourceDiffs.set(file, section);
+    }
+  }
+}
+
+function sourceDiffFor(file, base) {
+  const batched = sourceDiffs.get(file);
+  if (batched !== undefined) {
+    sourceDiffs.delete(file); // letto una volta: il risultato resta in sourceImpactCache
+    if (Buffer.byteLength(batched) > SOURCE_DIFF_MAX_BYTES) throw new Error('diff too large');
+    return batched;
+  }
+  // Nessuna sezione nel diff unico (file invariato, non tracciato, nome che
+  // git mette tra virgolette): stesso comando di sempre.
+  return execFileSync('git', ['diff', '--unified=0', base, '--', file], {
+    encoding: 'utf8',
+    maxBuffer: SOURCE_DIFF_MAX_BYTES,
+  });
+}
 const identifierPattern = (name) => new RegExp(
   `\\b${name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}\\b`,
   'u',
@@ -1480,10 +1535,7 @@ function changedExportSymbols(file) {
   try {
     source = readFileSync(file, 'utf8');
     if (!base) throw new Error('no merge base');
-    diff = execFileSync('git', ['diff', '--unified=0', base, '--', file], {
-      encoding: 'utf8',
-      maxBuffer: 4 * 1024 * 1024,
-    });
+    diff = sourceDiffFor(file, base);
   } catch {
     sourceImpactCache.set(file, null);
     return null;
@@ -1826,7 +1878,9 @@ const assetScopeAllows = (test, asset) => {
 // path/dynamic contracts opt into a bounded scope above.
 if (!fullSuiteRequired) {
   const sourceQueue = [];
-  for (const file of sourceCandidates.filter((candidate) => !isRunnableTest(candidate))) {
+  const changedSources = sourceCandidates.filter((candidate) => !isRunnableTest(candidate));
+  primeSourceDiffs(changedSources.filter((file) => !sourceTestScopeFor(file)));
+  for (const file of changedSources) {
     const scope = sourceTestScopeFor(file);
     if (scope) {
       for (const test of allTests) {

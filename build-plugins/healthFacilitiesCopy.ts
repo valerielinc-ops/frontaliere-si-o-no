@@ -8,6 +8,7 @@
  * hiring near you" cross-link block injected on the nursing landings.
  */
 
+import { frenchCantonNoun } from '../services/cantonList';
 import type { HealthFacilityLocale } from './healthFacilitiesData';
 import type { HealthFacilityCategory } from './healthFacilitiesMatch';
 import type { HealthcareRole } from './healthFacilitiesMatch';
@@ -141,7 +142,7 @@ export function buildFacilityCopy(
         prose: [
           { title: `Working at ${f.name}`, paragraphs: [
             `${f.name} is ${enArticle(cat)} in ${f.city || f.cantonName}${f.siteCount > 1 ? `, operating ${f.siteCount} sites` : ''}. It regularly hires nurses, care assistants and clinical staff${rolesText ? ` — currently ${rolesText}` : ''}, and is a realistic employer for Italian cross-border workers commuting into ${f.cantonName}.`,
-            `This page tracks the ${f.liveCount} openings currently indexed for ${f.name} and refreshes as new positions are crawled. ${median ? `The median of reported ranges in its healthcare sample is around ${median} per year.` : `Its listings rarely publish a salary range, too few for a facility median. The official reference is the BFS Swiss Earnings Structure Survey ${year}: in the healthcare sector ${regionIn} the median standardised gross wage is ${bench} a year (${benchMonthly} a month, 13th salary included), and half of positions fall between ${benchP25} and ${benchP75}. Check the pay class in each original listing.`}`,
+            `This page tracks the ${f.liveCount} openings currently indexed for ${f.name} and is updated every day. ${median ? `The median of reported ranges in its healthcare sample is around ${median} per year.` : `Its listings rarely publish a salary range, too few for a facility median. The official reference is the BFS Swiss Earnings Structure Survey ${year}: in the healthcare sector ${regionIn} the median standardised gross wage is ${bench} a year (${benchMonthly} a month, 13th salary included), and half of positions fall between ${benchP25} and ${benchP75}. Check the pay class in each original listing.`}`,
           ] },
           { title: 'How to apply as a cross-border worker', paragraphs: [
             `Swiss healthcare employers hire cross-border workers with a G permit. You will typically need recognition of your qualification (SRK/MEBEKO for regulated roles) and, for patient-facing jobs, a working command of the local language. Use the salary calculator to estimate your net cross-border pay before applying.`,
@@ -177,7 +178,7 @@ export function buildFacilityCopy(
         prose: [
           { title: `Arbeiten bei ${f.name}`, paragraphs: [
             `${f.name} ist ${deArticle(cat)} in ${f.city || f.cantonName}${f.siteCount > 1 ? ` mit ${f.siteCount} Standorten` : ''}. Die Einrichtung stellt regelmässig Pflegefachpersonen, Betreuungs- und klinisches Personal ein${rolesText ? ` — aktuell ${rolesText}` : ''} und ist ein realistischer Arbeitgeber für italienische Grenzgänger im Kanton ${f.cantonName}.`,
-            `Diese Seite verfolgt die ${f.liveCount} aktuell indexierten Stellen bei ${f.name} und wird laufend aktualisiert. ${median ? `Der Median gemeldeter Lohnspannen in der Gesundheitsberufe-Stichprobe liegt bei rund ${median} pro Jahr.` : `Die Anzeigen nennen selten eine Lohnspanne, zu wenige für einen eigenen Median. Die amtliche Referenz ist die BFS-Lohnstrukturerhebung ${year}: Im Gesundheitswesen ${regionIn} liegt der standardisierte Median-Bruttolohn bei ${bench} pro Jahr (${benchMonthly} pro Monat, inkl. 13. Monatslohn); die Hälfte der Stellen liegt zwischen ${benchP25} und ${benchP75}. Die Lohnklasse in der Originalanzeige prüfen.`}`,
+            `Diese Seite verfolgt die ${f.liveCount} aktuell indexierten Stellen bei ${f.name} und wird täglich aktualisiert. ${median ? `Der Median gemeldeter Lohnspannen in der Gesundheitsberufe-Stichprobe liegt bei rund ${median} pro Jahr.` : `Die Anzeigen nennen selten eine Lohnspanne, zu wenige für einen eigenen Median. Die amtliche Referenz ist die BFS-Lohnstrukturerhebung ${year}: Im Gesundheitswesen ${regionIn} liegt der standardisierte Median-Bruttolohn bei ${bench} pro Jahr (${benchMonthly} pro Monat, inkl. 13. Monatslohn); die Hälfte der Stellen liegt zwischen ${benchP25} und ${benchP75}. Die Lohnklasse in der Originalanzeige prüfen.`}`,
           ] },
           { title: 'Bewerbung als Grenzgänger', paragraphs: [
             `Schweizer Gesundheitsarbeitgeber stellen Grenzgänger mit G-Bewilligung ein. In der Regel benötigen Sie die Anerkennung Ihres Abschlusses (SRK/MEBEKO für regulierte Berufe) und für patientennahe Stellen ausreichende Sprachkenntnisse. Nutzen Sie den Lohnrechner, um Ihren Netto-Grenzgängerlohn abzuschätzen.`,
@@ -212,8 +213,8 @@ export function buildFacilityCopy(
         relatedTitle: 'Recherches associées',
         prose: [
           { title: `Travailler chez ${f.name}`, paragraphs: [
-            `${f.name} est ${frArticle(cat)} à ${f.city || f.cantonName}${f.siteCount > 1 ? `, avec ${f.siteCount} sites` : ''}. L'établissement recrute régulièrement des infirmiers, des assistants en soins et du personnel clinique${rolesText ? ` — actuellement ${rolesText}` : ''}, et constitue un employeur réaliste pour les frontaliers italiens au canton ${f.cantonName}.`,
-            `Cette page suit les ${f.liveCount} postes actuellement indexés chez ${f.name} et se met à jour au fil des annonces. ${median ? `La médiane des fourchettes déclarées de l’échantillon sanitaire y est d'environ ${median} par an.` : `Ses annonces indiquent rarement une fourchette, trop peu pour une médiane propre. La référence officielle est l’enquête OFS sur la structure des salaires ${year} : ${regionIn}, le salaire brut médian standardisé du secteur de la santé est de ${bench} par an (${benchMonthly} par mois, 13e salaire compris), et la moitié des postes se situe entre ${benchP25} et ${benchP75}. Vérifiez la classe salariale dans chaque annonce originale.`}`,
+            `${f.name} est ${frArticle(cat)} à ${f.city || f.cantonName}${f.siteCount > 1 ? `, avec ${f.siteCount} sites` : ''}. L'établissement recrute régulièrement des infirmiers, des assistants en soins et du personnel clinique${rolesText ? ` — actuellement ${rolesText}` : ''}, et constitue un employeur réaliste pour les frontaliers italiens au ${frenchCantonNoun(f.cantonName)}.`,
+            `Cette page suit les ${f.liveCount} postes actuellement indexés chez ${f.name} et est mise à jour chaque jour. ${median ? `La médiane des fourchettes déclarées de l’échantillon sanitaire y est d'environ ${median} par an.` : `Ses annonces indiquent rarement une fourchette, trop peu pour une médiane propre. La référence officielle est l’enquête OFS sur la structure des salaires ${year} : ${regionIn}, le salaire brut médian standardisé du secteur de la santé est de ${bench} par an (${benchMonthly} par mois, 13e salaire compris), et la moitié des postes se situe entre ${benchP25} et ${benchP75}. Vérifiez la classe salariale dans chaque annonce originale.`}`,
           ] },
           { title: 'Comment postuler en tant que frontalier', paragraphs: [
             `Les employeurs de santé suisses recrutent des frontaliers avec un permis G. Il faut généralement la reconnaissance de votre diplôme (CRS/MEBEKO pour les métiers réglementés) et, pour les postes au contact des patients, une bonne maîtrise de la langue. Utilisez le calculateur pour estimer votre salaire net de frontalier.`,
@@ -222,7 +223,7 @@ export function buildFacilityCopy(
         faqTitle: 'Questions fréquentes',
         faqs: [
           { question: `Combien de postes sont ouverts chez ${f.name} ?`, answer: `${f.liveCount} postes sont actuellement indexés, dont ${f.fresh30Count} publiés au cours des 30 derniers jours.` },
-          { question: `${f.name} recrute-t-il des frontaliers ?`, answer: `Oui — comme la plupart des employeurs de santé du canton ${f.cantonName}, il recrute des frontaliers avec permis G pour les métiers infirmiers, d'assistance et cliniques, sous réserve de la reconnaissance du diplôme.` },
+          { question: `${f.name} recrute-t-il des frontaliers ?`, answer: `Oui — comme la plupart des employeurs de santé du ${frenchCantonNoun(f.cantonName)}, il recrute des frontaliers avec permis G pour les métiers infirmiers, d'assistance et cliniques, sous réserve de la reconnaissance du diplôme.` },
         ],
         commuterSentence: f.commuterLabel ? `Pratique pour les frontaliers de ${f.commuterLabel}.` : '',
       };
@@ -250,7 +251,7 @@ export function buildFacilityCopy(
         prose: [
           { title: `Lavorare presso ${f.name}`, paragraphs: [
             `${f.name} è ${itArticle(cat)} a ${f.city || f.cantonName}${f.siteCount > 1 ? `, con ${f.siteCount} sedi` : ''}. La struttura assume regolarmente infermieri, operatori socio-sanitari e personale clinico${rolesText ? ` — attualmente ${rolesText}` : ''}, ed è un datore di lavoro concreto per i frontalieri italiani che lavorano nel Cantone ${f.cantonName}.`,
-            `Questa pagina segue le ${f.liveCount} offerte attualmente indicizzate per ${f.name} e si aggiorna man mano che vengono pubblicate nuove posizioni. ${median ? `La mediana delle fasce dichiarate nel campione sanitario è di circa ${median} all'anno.` : `I suoi annunci dichiarano raramente una fascia salariale, troppo pochi per una mediana propria. Il riferimento ufficiale è la Rilevazione della struttura dei salari UST ${year}: ${regionIn} il salario lordo mediano standardizzato del settore sanitario è di ${bench} all'anno (${benchMonthly} al mese, tredicesima compresa) e metà delle posizioni si colloca tra ${benchP25} e ${benchP75}. Verifica la classe salariale in ogni annuncio originale.`}`,
+            `Questa pagina segue le ${f.liveCount} offerte attualmente indicizzate per ${f.name} e si aggiorna ogni giorno. ${median ? `La mediana delle fasce dichiarate nel campione sanitario è di circa ${median} all'anno.` : `I suoi annunci dichiarano raramente una fascia salariale, troppo pochi per una mediana propria. Il riferimento ufficiale è la Rilevazione della struttura dei salari UST ${year}: ${regionIn} il salario lordo mediano standardizzato del settore sanitario è di ${bench} all'anno (${benchMonthly} al mese, tredicesima compresa) e metà delle posizioni si colloca tra ${benchP25} e ${benchP75}. Verifica la classe salariale in ogni annuncio originale.`}`,
           ] },
           { title: 'Come candidarsi da frontaliere', paragraphs: [
             `I datori di lavoro sanitari svizzeri assumono frontalieri con permesso G. In genere serve il riconoscimento del titolo (SRK/MEBEKO per le professioni regolamentate) e, per i ruoli a contatto con i pazienti, una buona padronanza della lingua. Usa il calcolatore per stimare lo stipendio netto da frontaliere prima di candidarti.`,
@@ -402,7 +403,7 @@ export function buildBridgeCopy(
         metaTitle: `${name} jobs`,
         metaDesc: `${name} has no live openings tracked right now. Browse healthcare and nursing jobs in ${cantonName} and across Switzerland.`,
         h1: `Jobs at ${name}`,
-        body: `${name} currently has no live openings indexed on our platform. New positions are crawled continuously, so this page will fill again as ${name} posts new roles. In the meantime, browse healthcare and nursing openings across Switzerland and set up your cross-border application — thousands of care positions at Swiss employers are indexed every day.`,
+        body: `${name} currently has no live openings indexed on our platform. New positions are collected every day, so this page will fill again as ${name} posts new roles. In the meantime, browse healthcare and nursing openings across Switzerland and set up your cross-border application — thousands of care positions at Swiss employers are indexed every day.`,
         ctaLabel: `Browse nursing and healthcare jobs`,
       };
     case 'de':
@@ -410,15 +411,15 @@ export function buildBridgeCopy(
         metaTitle: `${name} Jobs`,
         metaDesc: `${name} hat aktuell keine offenen Stellen. Durchsuchen Sie Gesundheits- und Pflegestellen im Kanton ${cantonName} und in der ganzen Schweiz.`,
         h1: `Stellen bei ${name}`,
-        body: `${name} hat derzeit keine auf unserer Plattform indexierten offenen Stellen. Neue Positionen werden laufend erfasst, sodass sich diese Seite wieder füllt, sobald ${name} neue Stellen ausschreibt. Durchsuchen Sie in der Zwischenzeit Gesundheits- und Pflegestellen in der ganzen Schweiz — täglich werden tausende Pflegepositionen bei Schweizer Arbeitgebern indexiert.`,
+        body: `${name} hat derzeit keine auf unserer Plattform indexierten offenen Stellen. Neue Stellen werden täglich erfasst, sodass sich diese Seite wieder füllt, sobald ${name} neue Stellen ausschreibt. Durchsuchen Sie in der Zwischenzeit Gesundheits- und Pflegestellen in der ganzen Schweiz — täglich werden tausende Pflegepositionen bei Schweizer Arbeitgebern indexiert.`,
         ctaLabel: `Pflege- und Gesundheitsstellen durchsuchen`,
       };
     case 'fr':
       return {
         metaTitle: `${name} emplois`,
-        metaDesc: `${name} n'a aucun poste ouvert pour le moment. Parcourez les emplois de santé et de soins au canton ${cantonName} et dans toute la Suisse.`,
+        metaDesc: `${name} n'a aucun poste ouvert pour le moment. Parcourez les emplois de santé et de soins au ${frenchCantonNoun(cantonName)} et dans toute la Suisse.`,
         h1: `Emplois chez ${name}`,
-        body: `${name} n'a actuellement aucun poste ouvert indexé sur notre plateforme. De nouvelles positions sont collectées en continu, cette page se remplira donc à nouveau dès que ${name} publiera de nouveaux postes. En attendant, parcourez les emplois de santé et de soins dans toute la Suisse — des milliers de postes de soins auprès d'employeurs suisses sont indexés chaque jour.`,
+        body: `${name} n'a actuellement aucun poste ouvert indexé sur notre plateforme. Les nouvelles offres sont collectées chaque jour, cette page se remplira donc à nouveau dès que ${name} publiera de nouveaux postes. En attendant, parcourez les emplois de santé et de soins dans toute la Suisse — des milliers de postes de soins auprès d'employeurs suisses sont indexés chaque jour.`,
         ctaLabel: `Parcourir les emplois infirmiers et de santé`,
       };
     case 'it':
@@ -427,7 +428,7 @@ export function buildBridgeCopy(
         metaTitle: `${name}: offerte di lavoro`,
         metaDesc: `${name} non ha offerte attive al momento. Sfoglia le offerte sanitarie e infermieristiche nel Cantone ${cantonName} e in tutta la Svizzera.`,
         h1: `Offerte di lavoro ${name}`,
-        body: `${name} al momento non ha offerte di lavoro indicizzate sulla nostra piattaforma. Le nuove posizioni vengono raccolte di continuo, quindi questa pagina tornerà a popolarsi non appena ${name} pubblicherà nuovi ruoli. Nel frattempo, sfoglia le offerte sanitarie e infermieristiche in tutta la Svizzera e prepara la tua candidatura da frontaliere: ogni giorno indicizziamo migliaia di posizioni sanitarie presso datori di lavoro svizzeri.`,
+        body: `${name} al momento non ha offerte di lavoro indicizzate sulla nostra piattaforma. Le nuove posizioni vengono raccolte ogni giorno, quindi questa pagina tornerà a popolarsi non appena ${name} pubblicherà nuovi ruoli. Nel frattempo, sfoglia le offerte sanitarie e infermieristiche in tutta la Svizzera e prepara la tua candidatura da frontaliere: ogni giorno indicizziamo migliaia di posizioni sanitarie presso datori di lavoro svizzeri.`,
         ctaLabel: `Sfoglia le offerte per infermieri e sanitari`,
       };
   }

@@ -255,11 +255,14 @@ function workplaceStreet(address, postalCode) {
 }
 
 function employmentFields(employment = {}) {
+  const min = Number(employment.workloadPercentageMin);
   const max = Number(employment.workloadPercentageMax);
+  const declared = min > 0 && min <= max && max <= 100;
   const partTime = Number.isFinite(max) && max <= PART_TIME_MAX_WORKLOAD;
   return {
     employmentType: employment.shortEmployment === true ? 'TEMPORARY' : (partTime ? 'PART_TIME' : 'FULL_TIME'),
     contract: partTime ? 'part-time' : 'full-time',
+    ...(declared ? { pensumMin: min, pensumMax: max } : {}),
   };
 }
 

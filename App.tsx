@@ -210,6 +210,7 @@ import { installNavOverlayGuard } from '@/services/navOverlayGuard';
 import { useSeoPageTracking } from '@/hooks/useSeoPageTracking';
 import { useMetaPixelPageView } from '@/hooks/useMetaPixelPageView';
 import { useAdPageDiag } from '@/hooks/useAdPageDiag';
+import { useAdsConsentReprompt } from '@/hooks/useAdsConsentReprompt';
 import { useJobAlertReturnVisit } from '@/hooks/useJobAlertReturnVisit';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
 import { peekPendingJobAlert } from '@/services/pendingJobAlert';
@@ -331,6 +332,8 @@ import { FOOTER_LINK_GROUP_CLASS } from '@/components/footer/footerLinkGroup';
 import type { FuelStationMapPayload } from '@/components/pages/FuelStationMap';
 
 import StaticPrefooterSlot from '@/components/shared/StaticPrefooterSlot';
+import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, ToolSuspense, useServedPageFrame } from '@/components/shared/StaticPageFrame';
+import { isReleasedStaticPage } from '@/services/staticPageFrame';
 import SkeletonFallback, { SkeletonPageShell, SkeletonComparator, SkeletonGuide, SkeletonDashboard, SkeletonFisco, SkeletonStats, SkeletonBlog, SkeletonVita, SkeletonNewsTicker, SkeletonWeeklyFact, SkeletonInputCard, SkeletonFooterSlot } from '@/components/shared/Skeletons';
 
 const LazyFallback = () => <SkeletonFallback />;
@@ -434,6 +437,18 @@ const App: React.FC = () => {
   ? parsePath(window.location.pathname).route
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+ // What the served HTML of this very page already showed (H1, copy, FAQ, cards).
+ const servedPageFrame = useServedPageFrame(contextualPath, JSON.stringify([
+  activeTab,
+  ({ calculator: calcolatoreSubTab, confronti: confrontiSubTab, fisco: fiscoSubTab, guida: guidaSubTab, vita: vitaSubTab, stats: statsSubTab } as Partial<Record<ActiveTab, string>>)[activeTab],
+  activeTab === 'blog'
+   ? [blogSection, blogArticle, swissArticle, cantonArticle, cantonTopic, blogPage]
+   : [borderCrossing, taxReturnCountry, pharmacyPath, glossaryTerm],
+ ]));
+ const staticPageFrame = notFoundPath ? null : servedPageFrame;
+ // Above that copy the section menu moved the whole page down by its 70px.
+ const sectionMenuHost = staticOverlay && isReleasedStaticPage(contextualPath) ? document.getElementById('footer-root') : null;
+ const placeSectionMenu = (menu: React.ReactNode) => (sectionMenuHost ? createPortal(menu, sectionMenuHost) : menu);
  const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'
   || activeTab === 'job-board'
   || shouldWaitForJobBoardLcp(window.innerWidth);
@@ -526,6 +541,9 @@ const App: React.FC = () => {
  // One GA4 `ad_page_diag` per page view (services/adPageDiag.ts); on static
  // pages the AdSense loader owns the first one and this takes over on navigation.
  useAdPageDiag();
+ // Asks again, with Google's own message, a visitor who refused ad cookies;
+ // off unless Remote Config turns it on (services/adsConsentReprompt.ts).
+ useAdsConsentReprompt(newsletterAutologinInFlight);
  // "This person came back to the site" — the single fact a decayed job alert
  // needs to come back to life (#5705, owner's decision of 2026-08-14). Records
  // only; the sender decides, and refuses on seven grounds. One write per browser
@@ -3041,7 +3059,7 @@ const App: React.FC = () => {
   * remains visible underneath; nav + sub-tab nav + footer give the user a
   * working SPA shell on top. See CLAUDE.md rule #14.
   */}
- {(<>
+ {placeSectionMenu(<>
  {/* Sub-navigation for Calcolatore */}
  {activeTab === 'calculator' && (
  <SubTabNav
@@ -3235,7 +3253,10 @@ const App: React.FC = () => {
  <main id="main-content" tabIndex={-1} className={`flex-grow min-h-dvh mx-auto py-4 lg:py-8 scroll-mt-20 focus:outline-none transition-[max-width,padding] duration-300 ease-out relative z-10${activeTab === 'plate-auctions' ? ' plate-auctions-main' : ''} ${
  activeTab === 'admin' ? 'w-full px-3 sm:px-6' : activeTab === 'job-board' ? '!max-w-[2400px] w-full min-w-0 px-3 sm:px-4' : `!max-w-[2400px] !w-[95%] px-3 sm:px-4${(sideRailEligible || activeTab === 'plate-auctions') ? ' xlw:!w-full' : ''}`
  }`}>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <StaticPageFrameProvider value={staticPageFrame}>
+ <StaticPageHeading />
+ <Suspense fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}>
+ <StaticPageTool view={activeTab === 'calculator' ? calcolatoreSubTab : activeTab}>
  {notFoundPath ? (
  <div className="max-w-2xl mx-auto">
  <NotFoundSuggestions
@@ -3259,7 +3280,7 @@ const App: React.FC = () => {
    ? 'mt-8'
    : ''
  }>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <ToolSuspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
  <CalcolatoreTabContent />
  {calcolatoreSubTab === 'calculator' && !seoLanding && (
  <>
@@ -3274,7 +3295,7 @@ const App: React.FC = () => {
  </SafeLazy>
  </>
  )}
- </Suspense>
+ </ToolSuspense>
  </div>
  </>
  ) : activeTab === 'confronti' ? (
@@ -3587,6 +3608,8 @@ const App: React.FC = () => {
  <FeedbackSection />
  </div>
  )}
+ </StaticPageTool>
+ <StaticPageBody />
 
  {!staticOverlay && contextualConversion && (
   <SafeLazy boundary="contextual-conversion">
@@ -3623,6 +3646,7 @@ const App: React.FC = () => {
  </div>
  )}
  </Suspense>
+ </StaticPageFrameProvider>
 
  {/* Visible"last updated" date — AI freshness signal + user trust */}
  {!(['admin', 'profile', 'email-confirmed', 'newsletter-preferences', 'followed-companies', 'privacy', 'terms', 'data-deletion'] as string[]).includes(activeTab) && (

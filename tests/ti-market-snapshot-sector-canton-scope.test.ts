@@ -27,8 +27,8 @@ describe('ti-market-snapshot-sector-canton-scope', () => {
     expect(tiJobs.length).toBeGreaterThan(0);
     expect(tiJobs.length).toBeLessThan(jobs.length);
 
-    const tiOut = generateSectorSnapshotPages({ history: null, jobs: tiJobs as never });
-    const allOut = generateSectorSnapshotPages({ history: null, jobs: jobs as never });
+    const tiOut = generateSectorSnapshotPages({ jobs: tiJobs as never });
+    const allOut = generateSectorSnapshotPages({ jobs: jobs as never });
     // ^ two full generateSectorSnapshotPages passes (TI subset + all-CH) over
     // an ever-growing data/jobs.json (80+ dedicated crawlers, several updates
     // daily) — the default 15s testTimeout is no longer enough headroom; see

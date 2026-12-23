@@ -38,8 +38,8 @@ import {
 import { resolveJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
-import { jobMatchesCity, type CityHubKey } from './cityJobsHub';
-import { PROFESSION_CITY_DEFS } from './professionCityData';
+import { resolveJobMunicipality } from './shared/municipalityResolver';
+import type { ProfessionCityDef } from './professionCityData';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_RE } from './shared/architectTechQualifier';
 import {
@@ -74,6 +74,7 @@ interface JobRecord {
   addressLocality?: string;
   location?: string;
   canton?: string;
+  postalCode?: string | number;
   salaryMin?: number | null;
   salaryMax?: number | null;
   /** Salary provenance persisted by scripts/re-enrich-jobs.mjs —
@@ -100,6 +101,7 @@ export interface FeaturedJob {
   readonly companyDomain: string | null;
   readonly city: string;
   readonly addressLocality: string | null;
+  readonly location?: string | null;
   readonly canton: string | null;
   readonly contract: string | null;
   readonly salaryMin: number | null;
@@ -136,6 +138,8 @@ export interface ProfessionJobsSnapshot {
   readonly jobs?: readonly FeaturedJob[];
   /** Top 6 employers by job count for this profession. */
   readonly topEmployers: ReadonlyArray<{ name: string; count: number }>;
+  /** City snapshots only: matches the canton family does not count in the city's canton. */
+  readonly outsideCantonCount?: number;
 }
 
 // ── Matchers ─────────────────────────────────────────────────────────────────
@@ -410,6 +414,7 @@ function toFeatured(job: JobRecord, now: number): FeaturedJob | null {
     companyDomain: job.companyDomain ?? null,
     city: job.addressLocality ?? '',
     addressLocality: job.addressLocality ?? null,
+    location: job.location ?? null,
     canton: job.canton ?? null,
     contract: job.employmentType ?? job.contract ?? null,
     salaryMin: typeof job.salaryMin === 'number' ? job.salaryMin : null,
@@ -526,6 +531,19 @@ export function aggregateProfessionJobs(
 
 // ── Recently-expired counts (job floor grace window, #5322) ──────────────────
 
+/** `data/expired-jobs.json`, or `null` when missing or unparseable. */
+function readExpiredJobs(rootDir: string): JobRecord[] | null {
+  const expiredPath = np.join(rootDir, 'data', 'expired-jobs.json');
+  if (!fs.existsSync(expiredPath)) return null;
+  try {
+    const parsed: unknown = readJsonFile(expiredPath);
+    return Array.isArray(parsed) ? (parsed as JobRecord[]) : null;
+  } catch (err) {
+    console.warn('[profession-aggregate] failed to read expired-jobs.json:', err);
+    return null;
+  }
+}
+
 /**
  * Count, per profession, the TI openings that matched recently but have since
  * expired — the grace half of the legacy TI job floor
@@ -553,20 +571,11 @@ export function aggregateRecentlyExpiredProfessionCounts(
   withinDays: number,
   now: number = Date.now(),
 ): Record<ProfessionId, number> | null {
-  const expiredPath = np.join(rootDir, 'data', 'expired-jobs.json');
-  if (!fs.existsSync(expiredPath)) return null;
-
-  let parsed: unknown;
-  try {
-    parsed = readJsonFile(expiredPath);
-  } catch (err) {
-    console.warn('[profession-aggregate] failed to read expired-jobs.json:', err);
-    return null;
-  }
-  if (!Array.isArray(parsed)) return null;
+  const rows = readExpiredJobs(rootDir);
+  if (!rows) return null;
 
   const cutoff = now - withinDays * DAY_MS;
-  const recentTi = (parsed as Array<JobRecord & { expiredAt?: string }>).filter((job) => {
+  const recentTi = rows.filter((job) => {
     const ts = Date.parse(job?.expiredAt ?? '');
     if (!Number.isFinite(ts) || ts < cutoff) return false;
     return resolveJobCanton(job as { canton?: string; location?: string }) === 'TI';
@@ -640,76 +649,88 @@ export function aggregateProfessionJobsByCanton(
   return out;
 }
 
-// ── Per-city aggregation (profession × city landings, issues #4301 + #4488) ──
+// ── Per-city aggregation (profession × city landings) ────────────────────────
 
-let _citySnapshotCache: Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>> | null = null;
-let _cityCacheRootDir: string | null = null;
+/** Per municipality, then per profession; a pair with no listing is absent. */
+export type ProfessionCitySnapshots = Record<string, Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>>>;
 
-/** ASCII-fold + lowercase — makes "Zürich"/"Genève" match "zurich"/"geneve". */
-function asciiLower(s: string): string {
-  return String(s)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+interface CityMatches {
+  readonly def: ProfessionCityDef;
+  readonly byProfession: Map<AnyProfessionId, JobRecord[]>;
 }
 
 /**
- * Non-TI city location match. Unlike cityJobsHub.jobMatchesCity (raw lowercase
- * substring — safe for the ASCII TI city names) this ASCII-folds BOTH sides so
- * a job in "Zürich" / "Genève" matches the folded slug "zurich" / "geneve".
- * Callers pre-filter by canton so short needles ("bern") can't cross-match a
- * same-named town in another canton (e.g. Bernex in GE).
+ * One pass over `jobs`: the municipality of each listing comes from
+ * `shared/municipalityResolver.ts`, so a region or a canton never is a city.
  */
-function jobMatchesChCity(job: JobRecord, display: string): boolean {
-  const needle = asciiLower(display);
-  if (!needle) return false;
-  const candidates = [job.addressLocality, job.location]
-    .map((v) => (typeof v === 'string' ? asciiLower(v) : ''))
-    .filter(Boolean);
-  return candidates.some((c) => c.includes(needle));
+function groupByMunicipality(jobs: readonly JobRecord[]): Map<string, CityMatches> {
+  const out = new Map<string, CityMatches>();
+  for (const job of jobs) {
+    const ids = ALL_CANTON_PROFESSION_IDS.filter((id) => jobMatchesProfession(job, ALL_PROFESSION_MATCHERS[id]));
+    if (ids.length === 0) continue;
+    const def = resolveJobMunicipality(job);
+    if (!def) continue;
+    let city = out.get(def.key);
+    if (!city) out.set(def.key, (city = { def, byProfession: new Map() }));
+    for (const id of ids) {
+      const list = city.byProfession.get(id);
+      if (list) list.push(job);
+      else city.byProfession.set(id, [job]);
+    }
+  }
+  return out;
 }
 
 /**
- * Per-(city, profession) snapshot for the profession × city landings — the
- * same PROFESSION_IDS set aggregateProfessionJobs uses (canton-only ids from
- * #3657 are out of scope for a city page). Iterates PROFESSION_CITY_DEFS:
- * each city's jobs are those matching BOTH its canton (resolveJobCanton, which
- * collapses half-cantons to the URL group so Basel jobs resolve to 'BASILEA')
- * AND the city itself. The 5 legacy TI hubs keep the exact TI predicate
- * (resolveJobCanton === 'TI' + cityJobsHub.jobMatchesCity) so their snapshots
- * stay byte-identical to issue #4301; the 6 major CH cities (#4488) use the
- * ASCII-folding city match above.
+ * Per-(city, profession) count of the openings that expired in the last
+ * `withinDays` — the bridge half of the city floor: a pair that may have been
+ * published before the url-first-seen ledger caught up must not vanish.
  *
- * Returns `Record<CityHubKey, Record<ProfessionId, snapshot>>`. Cached per rootDir.
+ * `data/expired-jobs.json` is assembled by every build from the expired slices
+ * of all cantons, newest first and capped at 5000 rows, so a recent window is
+ * the part the cap never cuts first. `null` when it cannot be read.
+ */
+export function countRecentlyExpiredProfessionJobsByCity(
+  rootDir: string,
+  withinDays: number,
+  now: number = Date.now(),
+): Record<string, Partial<Record<AnyProfessionId, number>>> | null {
+  const rows = readExpiredJobs(rootDir);
+  if (!rows) return null;
+  const cutoff = now - withinDays * DAY_MS;
+  const recent = rows.filter((job) => Date.parse(job?.expiredAt ?? '') >= cutoff);
+
+  const out: Record<string, Partial<Record<AnyProfessionId, number>>> = {};
+  for (const [key, city] of groupByMunicipality(recent)) {
+    out[key] = Object.fromEntries([...city.byProfession].map(([id, list]) => [id, list.length]));
+  }
+  return out;
+}
+
+/**
+ * Per-(city, profession) snapshots for the profession × city landings: every
+ * municipality with a listing, every profession of the canton family.
+ * Not cached: one plugin reads it, and the build is short of memory after it.
  */
 export function aggregateProfessionJobsByCity(
   rootDir: string,
   now: number = Date.now(),
-): Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>> {
-  if (_citySnapshotCache && _cityCacheRootDir === rootDir) return _citySnapshotCache;
-
-  const allJobs = loadJobs(rootDir);
-  const liveInventory = selectLiveListingInventory(allJobs);
-
-  const out = {} as Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>>;
-  for (const def of PROFESSION_CITY_DEFS) {
-    const cityJobs = liveInventory.filter((job) =>
-      resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
-      && (def.isTi
-        ? jobMatchesCity(job, def.key)
-        : jobMatchesChCity(job, def.display)));
-    const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
-    for (const id of PROFESSION_IDS) {
+): ProfessionCitySnapshots {
+  const out: ProfessionCitySnapshots = {};
+  for (const [key, city] of groupByMunicipality(selectLiveListingInventory(loadJobs(rootDir)))) {
+    const perProfession: Partial<Record<AnyProfessionId, ProfessionJobsSnapshot>> = {};
+    for (const [id, matches] of city.byProfession) {
       // `includeAllJobs`: the city landing names its real offers
-      // (professionCityInsights.ts, #11678), so it needs more than the 3
-      // featured ones. The renderer caps what it shows.
-      perProfession[id] = buildSnapshotForProfession(cityJobs, PROFESSION_MATCHERS[id], now, true);
+      // (professionCityInsights.ts, #11678); the renderer caps what it shows.
+      const outside = matches.filter((job) => jobCantonUrlKey(job) !== city.def.cantonUrlKey).length;
+      perProfession[id] = {
+        ...buildSnapshotForProfession(matches, ALL_PROFESSION_MATCHERS[id], now, true),
+        ...(outside > 0 ? { outsideCantonCount: outside } : {}),
+      };
     }
-    out[def.key] = perProfession;
+    out[key] = perProfession;
   }
 
-  _citySnapshotCache = out;
-  _cityCacheRootDir = rootDir;
   return out;
 }
 
@@ -719,8 +740,6 @@ export function _resetProfessionJobsAggregateCache(): void {
   _cacheRootDir = null;
   _cantonSnapshotCache = null;
   _cantonCacheRootDir = null;
-  _citySnapshotCache = null;
-  _cityCacheRootDir = null;
 }
 
 // ── Job-board URL builder ────────────────────────────────────────────────────

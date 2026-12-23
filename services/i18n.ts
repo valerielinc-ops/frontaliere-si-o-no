@@ -725,7 +725,7 @@ export function useLocale(): [Locale, (l: Locale) => void] {
  return [locale, setLocale];
 }
 
-import { frenchCantonOfPhrase, getCantonLabel, type CantonLocale } from './cantonList';
+import { cantonPlacePhrase, frenchCantonOfPhrase, getCantonLabel, type CantonLocale } from './cantonList';
 // Il sentinel viveva anche qui come letterale: stessa stringa, due
 // definizioni. Ora che `services/jobBoardSlugs.ts` e' un modulo foglia
 // (niente dipendenze SPA, quindi importabile da qui senza ciclo) c'e' una
@@ -746,7 +746,7 @@ const AGGREGATE_CANTON_PREP: Record<Locale, string> = {
 // grammatically correct (just less idiomatic than these hand-tuned forms).
 const CANTON_PREP_OVERRIDES: Record<string, Partial<Record<Locale, string>>> = {
  TI: { it: 'in Ticino', en: 'in Ticino', de: 'im Tessin', fr: 'au Tessin' },
- GR: { it: 'in Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'aux Grisons' },
+ GR: { it: 'nei Grigioni', en: 'in Graubünden', de: 'in Graubünden', fr: 'aux Grisons' },
  VS: { it: 'in Vallese', en: 'in Valais', de: 'im Wallis', fr: 'en Valais' },
 };
 
@@ -756,7 +756,7 @@ function defaultCantonPrep(label: string, locale: Locale): string {
  case 'fr': return frenchCantonOfPhrase(label);
  case 'en': return `in ${label}`;
  case 'it':
- default: return `in ${label}`;
+ default: return cantonPlacePhrase(label, 'it');
  }
 }
 
@@ -888,11 +888,12 @@ export async function loadTabTranslations(tab: string): Promise<void> {
 }
 
 /**
- * Load ALL translation chunks (IT + current locale). Used by site search.
+ * Load ALL translation chunks (IT + current locale). Used by site search and,
+ * with the locale of the URL, before the first frame of a served page.
  * Never rejects: a chunk that fails to load stays unmarked, so t() falls back
  * to Italian for its keys and the next call retries it.
  */
-export async function loadAllTranslations(): Promise<void> {
+export async function loadAllTranslations(locale: Locale = currentLocale): Promise<void> {
  await itReady.catch(swallowBackgroundLoadError);
  const promises: Promise<void>[] = [];
  for (const [page, loader] of Object.entries(itPageLoaders)) {
@@ -903,14 +904,14 @@ export async function loadAllTranslations(): Promise<void> {
  }).catch(swallowBackgroundLoadError));
  }
  }
- if (currentLocale !== 'it') {
- const chunks = localeChunkLoaders[currentLocale];
+ if (locale !== 'it') {
+ const chunks = localeChunkLoaders[locale];
  if (chunks) {
  for (const [page, loader] of Object.entries(chunks)) {
- if (!loadedLocaleChunks[currentLocale].has(page)) {
+ if (!loadedLocaleChunks[locale].has(page)) {
  promises.push(loader().then(m => {
- mergeLocaleTranslations(currentLocale, m.default);
- loadedLocaleChunks[currentLocale].add(page);
+ mergeLocaleTranslations(locale, m.default);
+ loadedLocaleChunks[locale].add(page);
  }).catch(swallowBackgroundLoadError));
  }
  }

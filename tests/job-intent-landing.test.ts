@@ -410,6 +410,22 @@ describe('job intent landings', () => {
     expect(matchesJobIntent(job({ description }), 'weekend')).toBe(false);
   });
 
+  it('counts every job of the last days, also the ones its first list already shows', () => {
+    const jobs = ['2026-09-18', '2026-09-17', '2026-09-01'].map((day, i) => (
+      job({ slug: `de-${i}`, title: 'Customer advisor Deutsch', postedDate: `${day}T08:00:00.000Z` })));
+    const model = buildJobIntentLandingModel({
+      jobs,
+      locale: 'it',
+      intentKey: 'german-speaking',
+      now: '2026-09-18T12:00:00.000Z',
+      localizedSlug: (record) => String(record.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+    expect(model).toMatchObject({ totalJobs: 3, latestCount: 2, latestJobs: [] });
+  });
+
   it('uses the same five active, distinct Ticino jobs in its feed and related links', () => {
     const now = new Date();
     const dates = (days: number) => new Date(now.getTime() + days * 86_400_000).toISOString();

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -6,6 +7,7 @@ import {
   archiveLocationMatchesSlug,
   expiredSlugRank,
   hasExplicitExpiredRouteOwner,
+  ownSlugNamesPosting,
   type ExpiredArchiveRecordWithIdentity,
   type ExpiredArchiveRecord,
 } from './expiredArchiveOwner';
@@ -26,6 +28,9 @@ export class ExpiredSliceOverflow<T> {
   private cached?: { entry: Entry; job: T };
   private cacheMisses = 0;
   private diskReads = 0;
+  private readMsTotal = 0;
+  private parseMsTotal = 0;
+  private bytesReadTotal = 0;
   private closed = false;
 
   constructor(private readonly tempRoot = os.tmpdir()) {}
@@ -33,6 +38,10 @@ export class ExpiredSliceOverflow<T> {
   get size(): number { return this.entries.size; }
   get cacheMissCount(): number { return this.cacheMisses; }
   get diskReadCount(): number { return this.diskReads; }
+  /** Time inside readSync, apart from decoding and parsing the record. */
+  get readMs(): number { return this.readMsTotal; }
+  get parseMs(): number { return this.parseMsTotal; }
+  get bytesRead(): number { return this.bytesReadTotal; }
   /** Enumerate retained aliases without reading any spilled job record. */
   keys(): IterableIterator<string> { return this.entries.keys(); }
   has(slug: string): boolean { return this.entries.has(slug); }
@@ -86,13 +95,18 @@ export class ExpiredSliceOverflow<T> {
     this.cacheMisses++;
     const bytes = Buffer.allocUnsafe(entry.length);
     let read = 0;
+    const readStartedAt = performance.now();
     while (read < bytes.length) {
       const count = fs.readSync(this.fd, bytes, read, bytes.length - read, entry.offset + read);
       this.diskReads++;
       if (count === 0) throw new Error('Incomplete expired slice overflow read');
       read += count;
     }
+    const parseStartedAt = performance.now();
     const job = JSON.parse(bytes.toString('utf8')) as T;
+    this.parseMsTotal += performance.now() - parseStartedAt;
+    this.readMsTotal += parseStartedAt - readStartedAt;
+    this.bytesReadTotal += read;
     // One record only; aliases often render consecutively, but a full cache
     // would defeat the memory limit that required the spill in the first place.
     this.cached = { entry, job };
@@ -117,27 +131,81 @@ export class ExpiredSliceOverflow<T> {
 
 type ArchiveRecord = ExpiredArchiveRecordWithIdentity;
 type ArchiveClaim = {
-  rank: number; identity: string; ambiguous: boolean; verified: boolean;
+  rank: number; identity: number; ambiguous: boolean; verified: boolean;
   /** A row with a recorded canton names this slug, whether or not it won it. */
-  explicit?: boolean;
+  explicit: boolean;
 };
+
+/**
+ * One claim per tracked archive slug (1.41 M in the 2026-12 archive), kept to
+ * the end of the expired sweep. Each is a small integer inside the Map, the
+ * number of its identity and 5 bits for the rest, instead of an object of its
+ * own; `get` returns a copy, so a change must be written back with `set`.
+ */
+class ArchiveClaims {
+  private packed = new Map<string, number>();
+
+  get size(): number { return this.packed.size; }
+  has(slug: string): boolean { return this.packed.has(slug); }
+  keys(): IterableIterator<string> { return this.packed.keys(); }
+  clear(): void { this.packed.clear(); }
+
+  get(slug: string): ArchiveClaim | undefined {
+    const value = this.packed.get(slug);
+    return value === undefined ? undefined : ArchiveClaims.unpack(value);
+  }
+
+  set(slug: string, { rank, identity, ambiguous, verified, explicit }: ArchiveClaim): void {
+    this.packed.set(slug, identity * 32 + rank * 8 + (ambiguous ? 4 : 0) + (verified ? 2 : 0) + (explicit ? 1 : 0));
+  }
+
+  * [Symbol.iterator](): Generator<[string, ArchiveClaim]> {
+    for (const [slug, value] of this.packed) yield [slug, ArchiveClaims.unpack(value)];
+  }
+
+  private static unpack(value: number): ArchiveClaim {
+    return {
+      identity: Math.floor(value / 32),
+      rank: (value & 24) >> 3,
+      ambiguous: (value & 4) !== 0,
+      verified: (value & 2) !== 0,
+      explicit: (value & 1) !== 0,
+    };
+  }
+}
 type OverflowStore<T> = Pick<ExpiredSliceOverflow<T>, 'get' | 'has' | 'delete' | 'add' | 'retain'>;
 export type CantonInference<T> = {
   /** A copy of a row without `canton` carrying the canton its place proves, or null. */
   infer: (job: T) => T | null;
   /** Does the site already serve the slug, in that locale, at `path` (or nowhere when undefined)? */
   isPublishedRoute: (locale: ExpiredArchiveRouteLocale, slug: string, path: string | undefined) => boolean;
+  /**
+   * Does the registry send this slug, in that locale, to an address ending in
+   * another slug (its translation)? The sweep keeps that address, after checking
+   * that the row owns it, and never builds one from the slug itself.
+   */
+  keepsOtherSlug?: (locale: ExpiredArchiveRouteLocale, slug: string) => boolean;
+  /**
+   * The row publishes `slug` at `path`, in another section than the registry's:
+   * will the registry's address answer with one redirect to `path`?
+   */
+  redirectsTo?: (job: T, locale: ExpiredArchiveRouteLocale, slug: string, path: string, claims: readonly RouteClaim[]) => boolean;
+  /** Of `slugs`, those that another registry key also uses as an address: its page would stay there. */
+  contestedSlugs?: (slugs: ReadonlySet<string>) => ReadonlySet<string>;
 };
 const ROUTE_LOCALES: readonly ExpiredArchiveRouteLocale[] = ['it', 'en', 'de', 'fr'];
 // Overflow keys of the inferred rows until adoptInferred() renames or drops them.
 const INFERRED_KEY = '\u0001';
+// The same, for the rows known only by their own slug, until adoptOwnSlugs().
+const OWN_SLUG_KEY = '\u0002';
 type RouteClaim = ReturnType<typeof jobDetailOwnershipRouteClaimsFor>[number];
 const NO_ROUTE_CLAIMS: readonly RouteClaim[] = Object.freeze([]);
 // The current row and, on a collision, the prior owner it is compared with.
 const ROUTE_CLAIM_MEMO_SIZE = 2;
+type OwnSlug = { identity: number; named: boolean; ambiguous: boolean; moves: boolean };
 type PathScopedArchiveOwner<T> = {
   job: T;
-  identity: string;
+  identity: number;
   locale: string;
   slug: string;
   path: string;
@@ -145,19 +213,26 @@ type PathScopedArchiveOwner<T> = {
   ambiguous: boolean;
 };
 
-function archiveIdentity(job: ArchiveRecord): string {
+/**
+ * Who a posting is, only ever compared for equality: the first 53 bits of a
+ * SHA-1 of the fields that tell two postings apart. A tie decides who owns a
+ * URL, so it must not happen by chance: among the 96 thousand identities of the
+ * 2026-12 archive the odds are about 1 in 2 million.
+ */
+export function archiveIdentity(job: ArchiveRecord): number {
   // A reused board URL or slug alone is not a stable posting identity.
   const url = job.sourceIdentity || identityUrlKey(job.url);
   const company = job.companyKey || job.company || '';
   const location = job.location || job.addressLocality || '';
-  return job.id && company
+  const digest = createHash('sha1').update(job.id && company
     ? JSON.stringify([job.id, url, company, location])
-    : JSON.stringify([url, company, location, job.title || job.titleByLocale || '']);
+    : JSON.stringify([url, company, location, job.title || job.titleByLocale || ''])).digest();
+  return digest.readUInt32BE(0) * 2 ** 21 + (digest.readUInt32BE(4) >>> 11);
 }
 
 /** The current and historical spellings compete under one policy across RAM and disk. */
 export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
-  private claims = new Map<string, ArchiveClaim>();
+  private claims = new ArchiveClaims();
   // A raw slug can name several different canonical URLs when its canton
   // differs. Keep the exceptional collision set keyed by the emitted route;
   // ordinary aliases retain the compact slug index above.
@@ -170,7 +245,10 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private pathScopedPathsBySlug = new Map<string, Set<string>>();
   private pathScopedOrder = new Map<string, number>();
   private unresolvedPathClaims = new Map<string, Map<string, number>>();
-  private identities = new WeakMap<T, string>();
+  private identities = new WeakMap<T, number>();
+  // archiveIdentity() -> a small number. Shared with `inferred`, whose claims
+  // and owners move here in adoptInferred().
+  private identityNumbers = new Map<number, number>();
   private redirectClaims = new Map<string, T | null>();
   // jobDetailOwnershipRouteClaimsFor() derives every locale × alias route of a
   // record; add() needs the claims of one slug several times per variant. Group
@@ -185,6 +263,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   // Slugs some inferred row would publish at a route the site does not serve.
   private readonly unpublishedInferred = new Set<string>();
 
+  // Who carries a slug as its own without a confirmed place: see adoptOwnSlugs().
+  private readonly ownSlugs = new Map<string, OwnSlug>();
+
   constructor(
     private primary: Map<string, T>, private overflow: OverflowStore<T>,
     private readonly includes: (slug: string) => boolean,
@@ -198,6 +279,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       add: (slugs, job, recency) => overflow.add(slugs.map((slug) => INFERRED_KEY + slug), job, recency),
       retain: (slug, key) => overflow.retain(INFERRED_KEY + slug, INFERRED_KEY + key),
     }, includes);
+    this.inferred.identityNumbers = this.identityNumbers;
   }
 
   add(
@@ -210,6 +292,54 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       this.routeClaimMemo = [];
       if (this.inferred) this.inferred.routeClaimMemo = [];
     }
+  }
+
+  /**
+   * Give a slug that no confirmed row holds to the one posting that carries it
+   * as its own (ownSlugNamesPosting). Two postings that both carry it, or one
+   * already confirmed for it, leave it as it is. A slug the site serves in
+   * another section than the row's moves only when its old address redirects to
+   * the new one: with an owner the sweep drops the page the registry names.
+   * Call it once, after the last add() and before adoptInferred(): a recorded
+   * canton outranks an inferred one.
+   */
+  adoptOwnSlugs(): { adopted: number; moved: number } {
+    const free = (slug: string, own: OwnSlug): boolean => {
+      const claim = this.claims.get(slug);
+      return own.named && !own.ambiguous && Boolean(claim && !claim.verified && !claim.ambiguous) && !this.pathScopedSlugs.has(slug);
+    };
+    const moving = new Set<string>();
+    for (const [slug, own] of this.ownSlugs) if (own.moves && free(slug, own)) moving.add(slug);
+    const contested = moving.size > 0 ? this.inference?.contestedSlugs?.(moving) ?? moving : moving;
+    let adopted = 0;
+    let moved = 0;
+    for (const [slug, own] of this.ownSlugs) {
+      const claim = this.claims.get(slug);
+      if (claim && free(slug, own) && !(own.moves && contested.has(slug)) && this.overflow.retain(OWN_SLUG_KEY + slug, slug)) {
+        this.claims.set(slug, { ...claim, rank: 2, identity: own.identity, verified: true });
+        adopted++;
+        if (own.moves) moved++;
+      }
+      this.overflow.delete(OWN_SLUG_KEY + slug);
+    }
+    this.ownSlugs.clear();
+    return { adopted, moved };
+  }
+
+  /** True when `job` is the first posting whose own slug this is: its payload is worth keeping. */
+  private observeOwnSlug(job: T, slug: string, identity: number): boolean {
+    const prior = this.ownSlugs.get(slug);
+    if (prior && prior.identity !== identity) {
+      prior.ambiguous = true;
+      return false;
+    }
+    if (prior?.named) return false;
+    const claims = this.verifiedRouteClaims(job, slug);
+    const fate = hasRecordedCanton(job) && hasRecordedJobIdentity(job) && claims.every((claim) => claim.resolved)
+      && ownSlugNamesPosting(job, slug)
+      ? this.publishedRoutesFate(job, slug, claims) : 'lost';
+    this.ownSlugs.set(slug, { identity, named: fate !== 'lost', ambiguous: false, moves: fate === 'redirected' });
+    return fate !== 'lost';
   }
 
   /**
@@ -251,6 +381,8 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       this.pathScopedSlugs.add(slug);
       for (const [path, owner] of owners) {
         if (!owner || this.pathScopedOwners.has(path)) continue;
+        // An exact route is emitted as it is: here the registry's address wins.
+        if (this.inference?.keepsOtherSlug?.(owner.locale as ExpiredArchiveRouteLocale, slug)) continue;
         this.identities.set(owner.job, owner.identity);
         this.setPathScopedOwner(path, owner);
       }
@@ -277,8 +409,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     let retained = 0;
     for (const job of jobs) {
       const explicit = this.inferred !== undefined && hasRecordedCanton(job);
-      let identity: string | undefined;
+      let identity: number | undefined;
       const spill: string[] = [];
+      const ownSpill: string[] = [];
       for (const slug of expiredJobSlugVariants(job)) {
         if (!include(slug)) continue;
         observe?.(job, slug, this.verifiedRouteClaims(job, slug));
@@ -286,10 +419,14 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
         const prior = this.claims.get(slug);
         // Kept through every claims.set() below and on the paths that keep `prior`.
         const named = explicit || prior?.explicit === true;
-        if (prior) prior.explicit = named;
+        if (prior && prior.explicit !== named) {
+          prior.explicit = named;
+          this.claims.set(slug, prior);
+        }
         identity ??= this.identityOf(job);
         const verified = hasRecordedJobIdentity(job) && this.locationVerified(job, slug);
         if (!verified) this.rememberUnresolvedPathClaims(job, slug, rank);
+        if (this.inferred && !verified && rank === 2 && this.observeOwnSlug(job, slug, identity)) ownSpill.push(OWN_SLUG_KEY + slug);
 
         const ownVerifiedPathsByLocale = new Map<string, Set<string>>();
         for (const claim of this.verifiedRouteClaims(job, slug)) {
@@ -362,7 +499,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
           spill.push(slug);
         }
       }
-      this.overflow.add(spill, job, recency(job));
+      this.overflow.add([...spill, ...ownSpill], job, recency(job));
       if (this.inferred && !explicit) {
         // Rows that prove no canton compete too: a current slug of theirs still
         // makes another row's alias doubtful. Past the bounded assembled file
@@ -379,22 +516,43 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   private markUnpublishedInferred(inferred: ExpiredArchiveOwnerIndex<T>, copy: T, contested: (slug: string) => boolean): void {
     for (const slug of expiredJobSlugVariants(copy)) {
       if (!contested(slug) || this.unpublishedInferred.has(slug)) continue;
-      const claims = inferred.verifiedRouteClaims(copy, slug);
-      // Every slug and locale the sweep can emit, not only those the row claims.
-      const published = ROUTE_LOCALES.every((locale) => {
-        const route = resolveExpiredRouteForEmission(copy, locale, slug, claims);
-        return this.inference?.isPublishedRoute(locale, slug, route.kind === 'resolved' ? route.path : undefined);
-      });
-      if (!published) this.unpublishedInferred.add(slug);
+      if (!this.keepsPublishedRoutes(copy, slug, inferred.verifiedRouteClaims(copy, slug))) this.unpublishedInferred.add(slug);
     }
   }
 
-  private identityOf(job: T): string {
+  /** Would the sweep write `job` under `slug` only at addresses the site already serves? */
+  private keepsPublishedRoutes(job: T, slug: string, claims: readonly RouteClaim[]): boolean {
+    return this.publishedRoutesFate(job, slug, claims) === 'kept';
+  }
+
+  /**
+   * What happens to the addresses the site serves for `slug` once `job` owns it.
+   * Every locale the sweep can emit counts, not only those the row claims.
+   */
+  private publishedRoutesFate(job: T, slug: string, claims: readonly RouteClaim[]): 'kept' | 'redirected' | 'lost' {
+    let fate: 'kept' | 'redirected' = 'kept';
+    for (const locale of ROUTE_LOCALES) {
+      if (this.inference?.keepsOtherSlug?.(locale, slug)) continue;
+      const route = resolveExpiredRouteForEmission(job, locale, slug, claims);
+      const path = route.kind === 'resolved' ? route.path : undefined;
+      if (this.inference?.isPublishedRoute(locale, slug, path)) continue;
+      if (!path || !this.inference?.redirectsTo?.(job, locale, slug, path, claims)) return 'lost';
+      fate = 'redirected';
+    }
+    return fate;
+  }
+
+  private identityOf(job: T): number {
     // The cross-locale pass runs after compaction removes title and employer
     // fields. Keep its ownership proof without keeping the row alive.
     let identity = this.identities.get(job);
     if (identity === undefined) {
-      identity = archiveIdentity(job);
+      const key = archiveIdentity(job);
+      identity = this.identityNumbers.get(key);
+      if (identity === undefined) {
+        identity = this.identityNumbers.size;
+        this.identityNumbers.set(key, identity);
+      }
       this.identities.set(job, identity);
     }
     return identity;
@@ -469,7 +627,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     return true;
   }
 
-  private addPathScopedRecord(job: T, slug: string, identity: string, rank: number): void {
+  private addPathScopedRecord(job: T, slug: string, identity: number, rank: number): void {
     let located: boolean | undefined;
     for (const claim of this.verifiedRouteClaims(job, slug)) {
       if (!claim.resolved || !claim.path) continue;
@@ -499,7 +657,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     }
   }
 
-  private addPathScopedOwner(job: T, slug: string, identity: string, rank: number, verified: boolean): void {
+  private addPathScopedOwner(job: T, slug: string, identity: number, rank: number, verified: boolean): void {
     if (!verified) {
       this.applyUnresolvedPathClaims(slug);
       return;
@@ -603,7 +761,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     this.routeClaimMemo = [];
     this.unresolvedPathClaims.clear();
     this.redirectClaims.clear();
+    this.ownSlugs.clear();
     this.identities = new WeakMap();
+    this.identityNumbers = new Map();
   }
 }
 
@@ -718,7 +878,8 @@ export class ExpiredSweepRouteClaims {
 
 /** References to verified paths still pending after the main expired sweep. */
 export class HistoricalArchivePayloads<T extends ArchiveRecord> {
-  private owners = new Map<string, string>();
+  /** null: two postings claim the path, so nobody gets it. */
+  private owners = new Map<string, number | null>();
 
   constructor(private readonly overflow: ExpiredSliceOverflow<T>) {}
 
@@ -730,7 +891,7 @@ export class HistoricalArchivePayloads<T extends ArchiveRecord> {
       const key = `\0${path}`;
       const prior = this.owners.get(key);
       if (prior !== undefined && prior !== identity) {
-        this.owners.set(key, '');
+        this.owners.set(key, null);
         this.overflow.delete(key);
       } else if (prior === undefined) {
         this.owners.set(key, identity);

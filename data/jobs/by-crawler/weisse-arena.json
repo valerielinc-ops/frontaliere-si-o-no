@@ -1,7 +1,7 @@
 {
   "crawlerKey": "weisse-arena",
-  "assembledAt": "2026-12-22T11:45:43.989Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:40:25.034Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "weisse-arena-873df3be1b3b",
@@ -34,7 +34,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4862&jobTitle=Agent+Hospitality+Services",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:45:36.714Z",
+      "crawledAt": "2026-12-23T21:40:22.094Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:45:36.714Z",
+      "validThrough": "2027-03-02T21:40:22.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4865&jobTitle=Nachtportier",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:45:36.712Z",
+      "crawledAt": "2026-12-23T21:40:22.093Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T11:45:36.712Z",
+      "validThrough": "2027-02-01T21:40:22.093Z",
       "validThroughSource": "last-observed-window"
     }
   ]

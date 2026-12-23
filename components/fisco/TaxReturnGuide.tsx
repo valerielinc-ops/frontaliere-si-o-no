@@ -2,7 +2,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useTranslation } from '@/services/i18n';
 import { FileText, CheckCircle2, AlertCircle, Calendar, Euro, Building2, ArrowRight, Download, Info, Clock } from 'lucide-react';
 import { getHashSection, pushRoute } from '@/services/router';
-import { PILLAR_3A_MAX_WITH_LPP_CHF } from '@/services/pensionParameters';
+import { ITALIAN_TAX_DEADLINES, currentDeclarationYear, formatDeadline, isDeadlinePast } from '@/services/italianTaxDeadlines';
 import { lazyRetry } from '@/services/lazyRetry';
 
 const SwissTaxReturn = lazyRetry(() => import('@/components/fisco/SwissTaxReturn'));
@@ -13,37 +13,39 @@ type TaxStep = 'overview' | 'documents' | 'deductions' | 'timeline' | 'faq';
 
 const TAX_STEPS = ['overview', 'documents', 'deductions', 'timeline', 'faq'] as const;
 
+/** Migliaia scritte come nei testi: 4.000 in italiano, 4,000 in inglese, 4'000 in tedesco, 4 000 in francese. */
+const EUR_FORMAT: Record<string, string> = { it: 'it-IT', en: 'en-US', de: 'de-CH', fr: 'fr-FR' };
+
+/** Spesa massima su cui si calcola lo sconto (istruzioni 730/2026); null = nessun tetto fisso. */
 const DEDUCTIONS = [
- { key: 'commuting', maxCHF: 3200, maxEUR: 3200, category: 'work' },
- { key: 'meals', maxCHF: 3200, maxEUR: null, category: 'work' },
- { key: 'lpp', maxCHF: null, maxEUR: null, category: 'pension' },
- { key: 'pillar3a', maxCHF: PILLAR_3A_MAX_WITH_LPP_CHF, maxEUR: null, category: 'pension' },
- { key: 'healthInsurance', maxCHF: null, maxEUR: null, category: 'personal' },
- { key: 'childcare', maxCHF: 25000, maxEUR: null, category: 'family' },
- { key: 'alimony', maxCHF: null, maxEUR: null, category: 'family' },
- { key: 'donations', maxCHF: null, maxEUR: null, category: 'personal' },
+ { key: 'medical', maxEUR: null },
+ { key: 'transport', maxEUR: 250 },
+ { key: 'nursery', maxEUR: 632 },
+ { key: 'sport', maxEUR: 210 },
+ { key: 'mortgage', maxEUR: 4000 },
+ { key: 'donations', maxEUR: 30000 },
+ { key: 'alimony', maxEUR: null },
 ] as const;
 
-const TIMELINE_2026 = [
- { date: '2026-01-31', key: 'certificatoStipendio' },
- { date: '2026-03-31', key: 'cuPrecompilato' },
- { date: '2026-04-30', key: 'precompilataOnline' },
- { date: '2026-06-30', key: 'invio730' },
- { date: '2026-09-30', key: 'invioRedditiPF' },
- { date: '2026-11-30', key: 'accontoIrpef' },
+const TIMELINE = [
+ { deadline: 'cu', key: 'cuPrecompilato' },
+ { deadline: 'precompilata', key: 'precompilataOnline' },
+ { deadline: 'saldo', key: 'versamentoSaldo' },
+ { deadline: 'modello730', key: 'invio730' },
+ { deadline: 'redditiPF', key: 'invioRedditiPF' },
+ { deadline: 'secondoAcconto', key: 'accontoIrpef' },
 ] as const;
 
 const DOCUMENTS_CHECKLIST = [
- { key: 'lohnausweis', required: true, source: 'employer' },
- { key: 'attestatoLPP', required: true, source: 'employer' },
- { key: 'attestatoPillar3', required: false, source: 'bank' },
- { key: 'ricevuteSpeseMediche', required: false, source: 'personal' },
- { key: 'abbonamentoTrasporti', required: false, source: 'personal' },
- { key: 'attestatoAssicurazioneSanitaria', required: true, source: 'insurer' },
- { key: 'ricevuteDonazioni', required: false, source: 'personal' },
- { key: 'certificatoInteressiMutuo', required: false, source: 'bank' },
- { key: 'certificatoFigli', required: false, source: 'municipality' },
- { key: 'CU', required: true, source: 'employer' },
+ { key: 'lohnausweis', required: true },
+ { key: 'withholdingReceipt', required: true },
+ { key: 'paymentDates', required: true },
+ { key: 'CU', required: false },
+ { key: 'certificatoFigli', required: false },
+ { key: 'ricevuteSpeseMediche', required: false },
+ { key: 'abbonamentoTrasporti', required: false },
+ { key: 'certificatoInteressiMutuo', required: false },
+ { key: 'ricevuteDonazioni', required: false },
 ] as const;
 
 interface TaxReturnGuideProps {
@@ -52,7 +54,8 @@ interface TaxReturnGuideProps {
 }
 
 const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCountryChange }) => {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
+ const declarationYear = currentDeclarationYear();
  const [countryTab, setCountryTab] = useState<CountryTab>(initialCountry || 'italia');
  const [activeStep, setActiveStep] = useState<TaxStep>(() => getHashSection(TAX_STEPS, 'overview'));
  const [checkedDocs, setCheckedDocs] = useState<Set<string>>(new Set());
@@ -297,9 +300,9 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  <h4 className="font-semibold text-sm text-strong">
  {t(`taxReturn.deductions.${ded.key}`)}
  </h4>
- {ded.maxCHF && (
- <span className="text-xs font-bold text-success bg-success-subtle px-2 py-0.5 rounded-full">
- max CHF {ded.maxCHF.toLocaleString()}
+ {ded.maxEUR && (
+ <span className="text-xs font-bold text-success bg-success-subtle px-2 py-0.5 rounded-full whitespace-nowrap">
+ max {ded.maxEUR.toLocaleString(EUR_FORMAT[locale] ?? 'it-IT', { useGrouping: true })} EUR
  </span>
  )}
  </div>
@@ -317,13 +320,14 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  {activeStep === 'timeline' && (
  <div className="space-y-4 animate-fade-in">
  <div className="bg-surface rounded-2xl p-4 sm:p-6 border border-edge">
- <h3 className="text-lg font-bold font-display text-strong mb-6">{t('taxReturn.timeline.title')}</h3>
+ <h3 className="text-lg font-bold font-display text-strong mb-2">{t('taxReturn.timeline.title', { year: declarationYear })}</h3>
+ <p className="text-sm text-muted mb-6">{declarationYear === 2027 ? t('calendar.note2027') : t('calendar.disclaimerText')}</p>
  <div className="relative">
  <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-surface-raised" />
  <div className="space-y-6">
- {TIMELINE_2026.map((event, i) => {
- const eventDate = new Date(event.date);
- const isPast = eventDate < new Date();
+ {TIMELINE.map(event => {
+ const date = ITALIAN_TAX_DEADLINES[declarationYear][event.deadline];
+ const isPast = isDeadlinePast(date);
  return (
  <div key={event.key} className="relative flex items-start gap-4 ml-1">
  <div className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
@@ -336,7 +340,7 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  <div className="pb-2">
  <div className="flex items-center gap-2 mb-1">
  <span className={`text-xs font-bold ${isPast ? 'text-success' : 'text-link'}`}>
- {eventDate.toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' })}
+ {formatDeadline(date, locale)}
  </span>
  {isPast && (
  <span className="text-xs bg-success-subtle text-success px-1.5 py-0.5 rounded-full font-bold">
@@ -345,7 +349,7 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  )}
  </div>
  <h4 className="font-semibold text-sm text-strong">
- {t(`taxReturn.timeline.${event.key}`)}
+ {t(`taxReturn.timeline.${event.key}`, { year: declarationYear, prev: declarationYear - 1 })}
  </h4>
  <p className="text-sm text-muted mt-0.5">
  {t(`taxReturn.timeline.${event.key}Desc`)}
@@ -368,6 +372,7 @@ const TaxReturnGuide: React.FC<TaxReturnGuideProps> = ({ initialCountry, onCount
  <FaqItem q={t('taxReturn.faq.q3')} a={t('taxReturn.faq.a3')} />
  <FaqItem q={t('taxReturn.faq.q4')} a={t('taxReturn.faq.a4')} />
  <FaqItem q={t('taxReturn.faq.q5')} a={t('taxReturn.faq.a5')} />
+ <FaqItem q={t('taxReturn.faq.q6')} a={t('taxReturn.faq.a6')} />
  </div>
  )}
  </>

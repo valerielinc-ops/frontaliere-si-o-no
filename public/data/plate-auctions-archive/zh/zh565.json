@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43940",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43940",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "565",
+      "normalizedPlate": "ZH565",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 21600,
+      "bidCount": 46,
+      "endsAt": "2026-12-23T18:00:00.000Z",
+      "closedAt": "2026-12-23T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43940",
+      "sourceFetchedAt": "2026-12-23T13:58:46.502Z",
+      "lastVerifiedAt": "2026-12-23T13:58:46.502Z",
+      "firstSeenAt": "2026-12-17T13:08:37.961Z",
+      "lastSeenAt": "2026-12-23T13:58:46.502Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "dd47429b6b4e"
+    }
+  ]
+}

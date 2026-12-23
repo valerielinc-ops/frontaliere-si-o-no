@@ -2052,12 +2052,37 @@ export const EVENTS_SLICE_DIR = path.join(REPO_ROOT, 'data', 'events', 'by-sourc
  * Read the assembled events dataset. Returns `{ schemaVersion, generatedAt,
  * events: [] }` on missing/malformed file — never throws.
  */
+/**
+ * A start time the source did not give must not be shown (#S10). Two
+ * placeholders reach the dataset: a plain `00:00` (date-only records, mostly
+ * multi-day ones) and, for MySwitzerland, midnight UTC rendered in local time
+ * (`01:00` in winter, `02:00` in summer).
+ */
+export function isPlaceholderStartTime(event) {
+  const time = event?.startTime;
+  if (!time) return false;
+  if (time === '00:00') return true;
+  if (event.sourceKey !== 'myswitzerland') return false;
+  const utcMidnight = Date.parse(`${event.startDate}T00:00:00Z`);
+  if (!Number.isFinite(utcMidnight)) return false;
+  return time === zurichClock.format(utcMidnight);
+}
+
+const zurichClock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+/** The record without a placeholder start time; any other record unchanged. */
+export function withKnownStartTime(event) {
+  if (!isPlaceholderStartTime(event)) return event;
+  const { startTime: _startTime, ...rest } = event;
+  return rest;
+}
+
 export function loadEventsDataset(file = EVENTS_DATASET_PATH) {
   try {
     if (!existsSync(file)) return { schemaVersion: 1, generatedAt: null, events: [] };
     const raw = JSON.parse(readFileSync(file, 'utf-8'));
     if (!raw || !Array.isArray(raw.events)) return { schemaVersion: 1, generatedAt: null, events: [] };
-    return raw;
+    return { ...raw, events: raw.events.map(withKnownStartTime) };
   } catch {
     return { schemaVersion: 1, generatedAt: null, events: [] };
   }

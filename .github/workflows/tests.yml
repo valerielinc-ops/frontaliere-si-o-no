@@ -3043,6 +3043,13 @@ jobs:
             const r = JSON.parse(require('fs').readFileSync('below-floor-bridge-report.json','utf8'));
             console.log('gapFiles=' + r.gapsByFile.length);
           " >> "$GITHUB_OUTPUT"
+      # Frasi su tasse, permessi, dogana e cassa malati gia' smentite sulle fonti
+      # ufficiali, cercate solo nei file di testo toccati dalla PR. Avvisa e
+      # basta: lo script esce sempre con 0.
+      - name: Surface refuted fiscal claims (advisory)
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        continue-on-error: true
+        run: node scripts/ci/check-fiscal-facts-advisory.mjs --from-list changed-paths.txt
       - name: Post below-floor-bridge comment (advisory)
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
         # Stessa classe dello step sibling-check qui sopra, stessa fix: e'

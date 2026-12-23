@@ -10,6 +10,8 @@ import { _resetForTests as resetTrafficEvidence, GSC_DEMAND_MIN_IMPRESSED_PATHS,
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { auditPage } from '../scripts/adsense-prereview-audit.mjs';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
+import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary } from '../services/plateAuctions/cantonPage';
+import { plateSourceStates, publishedSourceRows } from '../services/plateAuctions/sourceStatus';
 
 const tempDirs: string[] = [];
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -379,7 +381,7 @@ describe('plate-auction static pages', () => {
     const rendered = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', rootDir });
     const title = rendered.html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
     const h1 = rendered.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1] || '';
-    expect(h1).toContain('(guida frontaliere)');
+    expect(h1).toBe('Asta targhe Grigioni — stato e sito ufficiale');
     expect(h1).not.toBe(title);
     expect(rendered.html).toContain('"@type":"BreadcrumbList"');
   });
@@ -572,5 +574,220 @@ describe('plate-auction static pages', () => {
     const withoutContext = renderPlateAuctionPage({ ...args, rootDir: otherRoot });
     expect(withContext.html).toBe(fromDisk.html);
     expect(withoutContext.html).not.toBe(fromDisk.html);
+  });
+});
+
+describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
+  function ticinoRoot() {
+    const rootDir = fixtureRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ti = { canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/', status: 'degraded', lastSuccessAt: '2026-09-10T10:00:00.000Z' };
+    for (const [plate, price] of [['TI100', 650], ['TI200', 1900]] as const) {
+      snapshot.history.push({ id: plate.toLowerCase(), sourceKey: 'TI', canton: 'Ticino', platePrefix: 'TI', normalizedPlate: plate, currentBidChf: price, auctionStatus: 'closed', dataConfidence: 'partial', officialAuctionUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' });
+    }
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+    const registryFile = join(rootDir, 'data', 'plate-auction-sources-registry.json');
+    const registry = JSON.parse(readFileSync(registryFile, 'utf8'));
+    registry.sources.ti = { ...registry.sources.gr, canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' };
+    writeFileSync(registryFile, JSON.stringify(registry), 'utf8');
+    return rootDir;
+  }
+
+  it('titles every canton after the search and keeps descriptions at 120-150 characters', () => {
+    const titles = { it: 'Asta targhe Grigioni', en: 'Graubünden plate auction', de: 'Kontrollschildauktion in Graubünden', fr: 'Enchères de plaques aux Grisons' } as const;
+    const rootDir = fixtureRoot();
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { html } = renderPlateAuctionPage({ locale, view: 'canton', canton: 'GR', rootDir });
+      expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toContain(titles[locale]);
+      for (const canton of allPlateAuctionCantonCodes()) {
+        const names = renderPlateAuctionPage({ locale, view: 'canton', canton, rootDir }).html;
+        const description = names.match(/<meta[^>]*\bname=["']?description["']?[^>]*\bcontent="([^"]*)"/)?.[1].replace(/&#39;|&#x27;|&rsquo;/g, '’') || '';
+        expect(description.length, `${locale}/${canton}: ${description}`).toBeGreaterThanOrEqual(120);
+        expect(description.length, `${locale}/${canton}: ${description}`).toBeLessThanOrEqual(150);
+      }
+    }
+  });
+
+  it('keeps every title within 66 and every description at 120-150, whatever the canton name', () => {
+    const rootDir = fixtureRoot();
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const canton of allPlateAuctionCantonCodes()) {
+        const { html } = renderPlateAuctionPage({ locale, view: 'canton', canton, rootDir });
+        const name = html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1] || '';
+        const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+        expect(title.length, `${locale}/${canton}: ${title}`).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+        expect(name, `${locale}/${canton}`).not.toBe(title);
+      }
+    }
+    const names = {
+      it: ['Uri', 'Appenzello Interno', 'Basilea Campagna'],
+      en: ['Uri', 'Appenzell Innerrhoden', 'Appenzell Ausserrhoden'],
+      de: ['Uri', 'Appenzell Ausserrhoden', 'Waadt'],
+      fr: ['Uri', 'Jura', 'Appenzell Rhodes-Intérieures', 'Appenzell Rhodes-Extérieures', 'Bâle-Campagne'],
+    } as const;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const name of names[locale]) {
+        for (const description of [plateCantonDescription(locale, name, true), plateCantonDescription(locale, name, false), plateCantonDescription(locale, name, true, 12)]) {
+          expect(description.length, description).toBeGreaterThanOrEqual(120);
+          expect(description.length, description).toBeLessThanOrEqual(150);
+        }
+      }
+    }
+  });
+
+  it('writes the canton with its preposition in French and German', () => {
+    expect(plateCantonTitle('fr', 'Tessin')).toBe('Enchères de plaques au Tessin');
+    expect(plateCantonTitle('fr', 'Vaud')).toBe('Enchères de plaques dans le canton de Vaud');
+    expect(plateCantonTitle('de', 'Waadt')).toBe('Kontrollschildauktion in der Waadt');
+    expect(plateCantonTitle('en', 'Ticino')).toBe('Ticino plate auction');
+  });
+
+  it('serves the H1 and the title the app computes', () => {
+    const rootDir = fixtureRoot();
+    const { html } = renderPlateAuctionPage({ locale: 'fr', view: 'canton', canton: 'GR', rootDir });
+    expect(html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]).toBe(plateCantonHeading('fr', 'Grisons'));
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toBe(plateDocumentTitle(plateCantonTitle('fr', 'Grisons')));
+    const hub = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir });
+    expect(hub.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]).toBe(PLATE_HUB_HEADING.it);
+  });
+
+  it('serves the shared H1 on rankings, catalogue and single plate, never equal to the title', () => {
+    const rootDir = fixtureRoot();
+    const read = (html: string) => ({ h1: html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]?.replace(/&#39;|&#x27;/g, '’'), title: html.match(/<title>([^<]*)<\/title>/)?.[1] });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const rankings = read(renderPlateAuctionPage({ locale, view: 'rankings', rootDir }).html);
+      expect(rankings.h1).toBe(plateRankingsHeading(locale));
+      expect(rankings.h1).not.toBe(rankings.title);
+    }
+    const directory = read(renderPlateAuctionPage({ locale: 'it', view: 'directory', canton: 'GR', rootDir }).html);
+    expect(directory.h1).toBe(plateDirectoryHeading('it', 'Grigioni'));
+    const detail = read(renderPlateAuctionPage({ locale: 'de', view: 'detail', canton: 'GR', plate: 'GR1', rootDir }).html);
+    expect(detail.h1).toBe(plateDetailHeading('de', 'GR1', 'Graubünden'));
+    expect(detail.h1).not.toBe(detail.title);
+  });
+
+  it('shows no price of a blocked source, though the snapshot still holds its rows', () => {
+    const rootDir = fixtureRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ge = { canton: 'Ginevra', plateCode: 'GE', officialUrl: 'https://ge.ch/', status: 'blocked' };
+    const geRow = { sourceKey: 'GE', canton: 'Ginevra', platePrefix: 'GE', dataConfidence: 'partial', officialAuctionUrl: 'https://ge.ch/' };
+    snapshot.auctions.push({ ...geRow, id: 'ge-live', normalizedPlate: 'GE100', currentBidChf: 4321, auctionStatus: 'active' });
+    snapshot.history.push({ ...geRow, id: 'ge-past', normalizedPlate: 'GE200', finalPriceChf: 8765, auctionStatus: 'closed' });
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+    const registryFile = join(rootDir, 'data', 'plate-auction-sources-registry.json');
+    const registry = JSON.parse(readFileSync(registryFile, 'utf8'));
+    registry.sources.ge = { ...registry.sources.gr, canton: 'Ginevra', plateCode: 'GE', officialUrl: 'https://ge.ch/', status: 'blocked' };
+    writeFileSync(registryFile, JSON.stringify(registry), 'utf8');
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { html } = renderPlateAuctionPage({ locale, view: 'canton', canton: 'GE', rootDir });
+      expect(html).not.toContain('data-plate-price-summary');
+      expect(html).not.toMatch(/GE100|GE200|4.?321|8.?765/);
+      expect(html).toContain(plateCantonDescription(locale, locale === 'it' ? 'Ginevra' : locale === 'en' ? 'Geneva' : locale === 'de' ? 'Genf' : 'Genève', false).slice(-40));
+    }
+
+    expect(platePriceSummary({ locale: 'it', current: [], past: [], source: { status: 'blocked' } })).toEqual([]);
+  });
+
+  it('keeps the rows the registry calls active when the snapshot says the last reading failed', () => {
+    const rootDir = ticinoRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ti.status = 'fetch_failed';
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'TI', rootDir });
+    const summary = html.match(/data-plate-price-summary>([^<]*)</)?.[1] || '';
+    expect(summary).toContain('da CHF');
+    expect(summary).toContain('10 set 2026');
+    expect(html).toContain('TI100');
+    const hub = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir }).html;
+    expect(hub).toContain('data-canton-status=degraded');
+  });
+
+  it('states one precedence between registry and snapshot', () => {
+    const state = (registry: string, reading?: string) => plateSourceStates(
+      [{ plateCode: 'TI', status: registry }],
+      reading ? [{ plateCode: 'TI', status: reading }] : [],
+    )[0].status;
+    expect(state('active', 'fetch_failed')).toBe('degraded');
+    expect(state('active', 'degraded')).toBe('degraded');
+    expect(state('active', 'blocked')).toBe('blocked');
+    expect(state('blocked', 'active')).toBe('blocked');
+    expect(state('unverified', 'active')).toBe('unverified');
+    expect(state('active')).toBe('active');
+    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'degraded' }])).toHaveLength(1);
+    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'blocked' }])).toHaveLength(0);
+  });
+
+  it('gives each page of the longest canton names its own title', () => {
+    for (const [locale, canton] of [['fr', 'Appenzell Rhodes-Intérieures'], ['fr', 'Appenzell Rhodes-Extérieures'], ['de', 'Appenzell Ausserrhoden']] as const) {
+      const title = plateCantonPagedTitle(locale, canton, 12);
+      expect(title).toContain('12');
+      expect(title, title).not.toBe(plateCantonTitle(locale, canton));
+      expect(title.length, title).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+    }
+  });
+
+  it('says open auctions have no price instead of saying there are none', () => {
+    const past = [{ finalPriceChf: 650 }, { finalPriceChf: 1900 }];
+    const text = platePriceSummary({ locale: 'it', current: [{}, {}], past }).join(' ');
+    expect(text).toContain('non abbiamo il prezzo: 2');
+    expect(text).not.toContain('Non abbiamo aste in corso');
+  });
+
+  it('tells a starting price from an offer and keeps an offer next to a zero final price', () => {
+    const [offers, starts] = platePriceSummary({ locale: 'it', current: [{ finalPriceChf: 0, currentBidChf: 500 }, { startingPriceChf: 300 }, { currentBidChf: 200, bidCount: 0 }], past: [] });
+    expect(offers).toMatch(/con un prezzo: 1\. Offerte da CHF\s500 a CHF\s500/);
+    expect(starts).toMatch(/senza offerte: 2, con prezzo di partenza da CHF\s200 a CHF\s300/);
+  });
+
+  it('says so when a source stopped answering and the last reading date is unknown', () => {
+    expect(platePriceSummary({ locale: 'it', current: [], past: [], source: { status: 'degraded' } }).join(' ')).toContain('non è nota');
+  });
+
+  it('takes one row per plate from the current list and the history', () => {
+    const row = (normalizedPlate: string, extra: Record<string, unknown>) => ({ sourceKey: 'TI', normalizedPlate, auctionStatus: 'active', ...extra });
+    const { current, past } = plateCantonRows(
+      [row('TI1', { currentBidChf: 100 })],
+      [row('TI1', { auctionStatus: 'closed' }), row('TI2', {}), row('TI3', { auctionStatus: 'closed' }), row('TI4', { dataConfidence: 'conflicting' })],
+      'TI',
+    );
+    expect(current.map((r) => r.normalizedPlate)).toEqual(['TI1', 'TI2']);
+    expect(past.map((r) => r.normalizedPlate)).toEqual(['TI3']);
+  });
+
+  it('summarises the prices read for the canton', () => {
+    const rootDir = fixtureRoot({ auctionCount: 3 });
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', rootDir });
+    const summary = html.match(/<p data-plate-price-summary>([^<]*)<\/p>/)?.[1] || '';
+    expect(summary).toMatch(/Aste in corso con un prezzo: 2\. Offerte da CHF\s800 a CHF\s801/);
+  });
+
+  it('puts a Ticino section above the coverage list and says when the reading stopped', () => {
+    const rootDir = ticinoRoot();
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir });
+    const ticino = html.match(/<section data-plate-ticino>[\s\S]*?<\/section>/)?.[0] || '';
+    expect(ticino).toContain('href="/aste-targhe-svizzera/ticino-ti/"');
+    expect(ticino).toContain('Asta targhe Ticino');
+    expect(ticino).toMatch(/da CHF\s650 a CHF\s1.900|da CHF\s650 a CHF\s1900/);
+    expect(ticino).toContain('non per forza quello di aggiudicazione');
+    expect(ticino).toContain('ultima lettura riuscita');
+    expect(html.indexOf('data-plate-ticino')).toBeLessThan(html.indexOf('plate-auction-coverage-title'));
+  });
+
+  it('links paginated pages back to the canton page and «Home» to the site home', () => {
+    const rootDir = fixtureRoot({ auctionCount: 200 });
+    const italian = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'GR', page: 3, rootDir });
+    const crumb = italian.html.match(/<nav aria-label=["']?breadcrumb["']?>[\s\S]*?<\/nav>/)?.[0] || '';
+    expect(crumb).toMatch(/<a href=["']?\/["']?(?:\s[^>]*)?>Home<\/a>/);
+    expect(crumb).toContain('href="/aste-targhe-svizzera/"');
+    expect(crumb).toContain('href="/aste-targhe-svizzera/grigioni-gr/"');
+    expect(italian.html).toMatch(/<li><a href="\/aste-targhe-svizzera\/grigioni-gr\/"[^>]*>Asta targhe Grigioni<\/a><\/li>/);
+    expect(italian.html).toContain(`"name":"Home","item":"https://frontaliereticino.ch/"`);
+    const english = renderPlateAuctionPage({ locale: 'en', view: 'hub', rootDir });
+    expect(english.html).toMatch(/<nav aria-label=["']?breadcrumb["']?><a href=["']?\/en\/["']?(?:\s[^>]*)?>Home<\/a>/);
   });
 });

@@ -66,6 +66,7 @@ import { SPA_ENTRY_JS_FILENAME, SPA_ENTRY_CSS_FILENAME } from './spaEntryFilenam
 import { normalizeStructuredData } from '../../services/seo/schema-normalizers';
 import { localizeBreadcrumbHome } from './breadcrumbHome';
 import { paginationPageFromPath } from './paginationIndexPolicy';
+import { assertNoSearchMetrics } from './searchMetricsGuard';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 
 // `normalizeShellTitle` vive ora in ./titleSuffix.ts (modulo foglia), cosi'
@@ -351,6 +352,15 @@ export interface SeoPageShellOpts {
    * searchbar + filters) is rendered by the SPA's JobBoard component.
    */
   seoMainClass?: string;
+
+  /**
+   * The page prints the full text of an employer's ad. An ad for a marketing
+   * role may legitimately say "200,000 impressions and 5,000 clicks", so
+   * `assertNoSearchMetrics` does not run: third-party text must never be able
+   * to stop a deploy. Listings that show only title, employer and town do not
+   * need it.
+   */
+  containsEmployerText?: boolean;
 }
 
 /**
@@ -396,6 +406,7 @@ export function buildSeoPageHtml(opts: SeoPageShellOpts): string {
     hubChrome,
     disableAutoAds = false,
     seoMainClass,
+    containsEmployerText = false,
   } = opts;
 
   const assets = distDir ? resolveEntryAssets(distDir) : { entryJs: '', entryCss: '' };
@@ -416,6 +427,13 @@ export function buildSeoPageHtml(opts: SeoPageShellOpts): string {
   const bodyWithLocaleNav = localeVariantNav
     ? `${bodyWithChrome}\n${localeVariantNav}`
     : bodyWithChrome;
+  // Search Console numbers are ours, not the reader's: a page that prints them fails the build.
+  if (!containsEmployerText) {
+    assertNoSearchMetrics(
+      [title, description, bodyWithLocaleNav, extraHeadHtml ?? '', ...(jsonLdScripts ?? [])].join('\n'),
+      canonicalUrl,
+    );
+  }
   const wrappedBody = pruneStaticInfeedAdsToContentRatio(bodyWithLocaleNav);
   const suppliedExtraHeadHtml = String(extraHeadHtml || '');
 

@@ -38,6 +38,7 @@ export const WAVE_ID_RE = /^crawler-wave-[a-z0-9]{5}$/u;
 const COMMIT_RE = /^[0-9a-f]{40}$/u;
 const IMAGE_RE = /^[a-z0-9.-]+\/[A-Za-z0-9._/-]+@sha256:[0-9a-f]{64}$/u;
 const MEMORY_RE = /^[1-9][0-9]*(m|g)$/iu;
+const ZONE_RE = /^[a-z]+-[a-z]+\d+-[a-z]$/u;
 export const TERMINAL = Object.freeze(['done', 'failed']);
 /** Lease di gruppo tenuta da un altro proprietario (p.es. un'esecuzione Cloud Run): l'entry esce 3 prima di crawlare (nel messaggio `$?` dell'acquire varia: 3 occupata, 4 stato sconosciuto, 2 uso errato). */
 export const LEASE_BUSY_RE = /gia' protetto da una lease viva/u;
@@ -65,6 +66,11 @@ export const DEFAULT_CONFIG = Object.freeze({
   // Cartella del disco della VM con il binario di CloakBrowser (214 MB), montata in ogni gruppo: si scarica una volta per
   // versione invece che a ogni container (misurato: da 60 s a 2417 s per lo stesso file, vedi containerSpec).
   cloakBrowserCache: true,
+  // Zona della VM (boot.sh la legge dal metadata server e la passa in VM_ZONE).
+  zone: 'europe-west6-a',
+  // Fuori dalla regione di questo job, i membri respinti dalla rete (crawler-egress-suspects.mjs) si
+  // rilanciano li', dalla Svizzera: un lancio per gruppo, --tasks 1. `false` lo spegne.
+  egressFallback: { job: 'crawler-wave', region: 'europe-west6' },
   env: { CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4' },
 });
 
@@ -94,6 +100,7 @@ export function buildConfig(fileConfig = {}, overrides = {}) {
   if (!IMAGE_RE.test(String(merged.image))) throw new Error('image deve essere un riferimento per digest (…@sha256:<64 hex>)');
   if (!['shadow', 'commit'].includes(merged.mode)) throw new Error(`mode non valido: ${merged.mode}`);
   if (!Number.isInteger(merged.groupConcurrency) || merged.groupConcurrency < 1 || merged.groupConcurrency > 6) throw new Error('groupConcurrency deve essere un intero 1..6');
+  if (!ZONE_RE.test(String(merged.zone))) throw new Error(`zone non valida: ${merged.zone}`);
   if (!MEMORY_RE.test(String(merged.memory))) throw new Error(`memory non valida: ${merged.memory}`);
   for (const key of ['groupTimeoutSeconds', 'maxVmSeconds', 'maxAttemptsPerGroup', 'resumeWithinHours', 'minWaveGapHours']) {
     if (!(Number.isFinite(merged[key]) && merged[key] > 0)) throw new Error(`${key} deve essere un numero positivo`);
@@ -279,7 +286,19 @@ export function parseMeasures(logText) {
   if (members) out.membersDue = `${members[1]}/${members[2]}`;
   const tooMany = /429 nei log dei membri: (\d+)/u.exec(logText);
   if (tooMany) out.http429 = Number(tooMany[1]);
+  const suspects = /^EGRESS_SOSPETTI gruppo=\d{2} membri=([a-z0-9-]+:\d+:(?:rete|calo)(?:,[a-z0-9-]+:\d+:(?:rete|calo))*)$/mu.exec(logText);
+  if (suspects) {
+    out.egressSuspects = suspects[1].split(',').map((part) => {
+      const [slug, count, trigger] = part.split(':');
+      return { slug, count: Number(count), refused: trigger === 'rete' };
+    });
+  }
   return out;
+}
+
+/** Il ripiego serve solo quando la VM sta fuori dalla regione del job svizzero. */
+export function egressFallbackActive(config) {
+  return Boolean(config.egressFallback) && !config.zone.startsWith(`${config.egressFallback.region}-`);
 }
 
 /** Variabili che `crawler-entry.sh` si aspetta da Cloud Run, per il gruppo `group` dell'ondata. */
@@ -298,8 +317,9 @@ export function taskEnv({ group, waveId, config }) {
     CRAWLER_WAVE_RUNTIME: 'vm',
     PROSPECTIVE_THROTTLE_DIR: '/prospective-throttle',
     CRAWLER_VM_INSTANCE: 'crawler-vm',
-    CRAWLER_VM_ZONE: 'europe-west6-a',
+    CRAWLER_VM_ZONE: config.zone,
   };
+  if (egressFallbackActive(config)) env.CRAWLER_EGRESS_FALLBACK = '1';
   if (config.siteCodeCommit) env.SITE_CODE_COMMIT = config.siteCodeCommit;
   return Object.entries(env).map(([key, value]) => `${key}=${value}`);
 }
@@ -346,6 +366,47 @@ export async function metadataToken(fetchImpl = fetch) {
   const body = await response.json();
   tokenCache = { value: body.access_token, expiresAt: Date.now() + body.expires_in * 1000 };
   return tokenCache.value;
+}
+
+/**
+ * Rilancia dal job Cloud Run svizzero i soli membri indicati di un gruppo (`--tasks 1`). Non aspetta la
+ * fine: l'esecuzione ha lease, commit, ledger e segnalazioni proprie, come ogni lancio mirato.
+ */
+export async function runSwissFallback({ group, members, config, siteCommit, fetchImpl = fetch, token = () => metadataToken(fetchImpl) }) {
+  const { job, region } = config.egressFallback;
+  // Lo stesso codice del sito dell'ondata, non l'ultimo main: i due lati scrivono gli stessi dati.
+  if (!COMMIT_RE.test(String(siteCommit))) throw new Error('commit del sito dell’ondata sconosciuto: nessun lancio');
+  const slugs = members.map((member) => member.slug);
+  const env = {
+    ...config.env, WAVE_MODE: 'commit', GROUP_OVERRIDE: group, CRAWLER_RUNNER_ONLY_MEMBERS: slugs.join(','), SITE_CODE_COMMIT: siteCommit,
+    // Il lancio svizzero confronta quanto legge con quanto ha letto Milano e scrive l'eventuale sosta.
+    CRAWLER_EGRESS_MILAN_COUNTS: members.map((member) => `${member.slug}:${member.count}`).join(','),
+    CRAWLER_BUCKET: config.bucket,
+  };
+  const response = await fetchImpl(`https://run.googleapis.com/v2/projects/${config.project}/locations/${region}/jobs/${job}:run`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ overrides: { taskCount: 1, containerOverrides: [{ env: Object.entries(env).map(([name, value]) => ({ name, value: String(value) })) }] } }),
+  });
+  if (!response.ok) throw new Error(`jobs.run ${job} HTTP ${response.status}`);
+  const operation = await response.json();
+  return { launched: true, members: slugs, execution: String(operation?.metadata?.name ?? '').split('/').pop() };
+}
+
+/**
+ * Toglie dal rilancio i membri in sosta: dalla Svizzera non avevano letto piu' di Milano meno di 7 giorni fa
+ * (stato scritto da `crawler-egress-suspects.mjs`). Il rifiuto di rete ignora la sosta; uno stato illeggibile
+ * non ferma il rilancio.
+ */
+export async function splitByCooldown(suspects, { gcs, now }) {
+  const due = [];
+  const cooling = [];
+  for (const suspect of suspects) {
+    const state = suspect.refused ? null : await gcs.getJson(`vm/egress/${suspect.slug}.json`).catch(() => null);
+    if (Date.parse(state?.until ?? '') > now.getTime()) cooling.push(suspect.slug);
+    else due.push(suspect);
+  }
+  return { due, cooling };
 }
 
 async function metadataAttribute(name, fetchImpl = fetch) {
@@ -613,7 +674,7 @@ async function runBoot({ env, deps, recorder, startedMs }) {
   const fileConfig = deps.fileConfig ?? JSON.parse(fs.readFileSync(path.join(stateDir, 'vm', 'config.json'), 'utf8'));
   const overridesText = deps.overridesText ?? await metadataAttribute('wave-overrides').catch(() => '');
   const overrides = overridesText ? JSON.parse(overridesText) : {};
-  const config = buildConfig(fileConfig, overrides);
+  const config = buildConfig(fileConfig, { ...(env.VM_ZONE ? { zone: env.VM_ZONE } : {}), ...overrides });
   const manual = Boolean(overridesText);
 
   const current = await gcs.getJson('vm/current.json');
@@ -692,6 +753,7 @@ async function runBoot({ env, deps, recorder, startedMs }) {
       entry.attempts += 1;
       entry.startedAt = new Date().toISOString();
       delete entry.failure;
+      delete entry.egressSuspects;
       await flush();
       log('gruppo-start', { group, attempt: entry.attempts });
       let result;
@@ -719,8 +781,19 @@ async function runBoot({ env, deps, recorder, startedMs }) {
       if (classification.status === 'failed') entry.failure = classification.summary;
       await gcs.put(`vm/waves/${waveId}/logs/${group}.log`, result.logText, 'text/plain').catch((error) => log('log-non-caricato', { group, error: error.message }));
       if (!siteCommit) {
-        siteCommit = (await readWaveDoc({ project: config.project, waveId }))?.siteCodeCommit ?? null;
+        siteCommit = (await (deps.readWaveDoc ?? readWaveDoc)({ project: config.project, waveId }))?.siteCodeCommit ?? null;
         if (siteCommit) state.siteCodeCommit = siteCommit;
+      }
+      // Un solo lancio per gruppo e per ondata; in shadow e su una lease occupata non parte niente.
+      if (egressFallbackActive(effective) && effective.mode === 'commit' && classification.status !== 'deferred'
+        && entry.egressSuspects?.length && !entry.egressFallback?.launched) {
+        const { due, cooling } = await splitByCooldown(entry.egressSuspects, { gcs, now: deps.now ?? new Date() });
+        entry.egressFallback = due.length
+          ? await (deps.runSwissFallback ?? runSwissFallback)({ group, members: due, config: effective, siteCommit })
+            .catch((error) => ({ launched: false, members: due.map((member) => member.slug), error: error.message }))
+          : { launched: false, members: [] };
+        if (cooling.length) entry.egressFallback.cooling = cooling;
+        log('ripiego-svizzero', { group, ...entry.egressFallback });
       }
       if (classification.report) {
         entry.report = await reportFault({ group, waveId, config: effective, docker, hostState, result, classification, siteCommit })

@@ -297,6 +297,7 @@ describe('class closure: module state shared by the bundle and ssg stages', () =
     'build-plugins/contentHash.ts': 'same-stage: content-hash manifest is disabled (initManifest is not called)',
     'build-plugins/shared/forceGc.ts': 'constant: caches one feature probe',
     'build-plugins/shared/clauseTail.mjs': 'constant: stopword table',
+    'build-plugins/shared/titleSuffix.ts': 'constant: word tables of the job title rules (words that leave a phrase open, qualifications)',
     'build-plugins/shared/localeEmitFilter.ts': 'constant: file allowlist',
     'build-plugins/shared/seoStaticFirstPaintReserve.ts': 'constant: CSS keyword tables',
     'build-plugins/shared/slimJobIndex.ts': 'constant: field allowlist',

@@ -144,9 +144,12 @@ export function applicationIntentDueAt(data) {
 /**
  * Eligibility for the new sender. Requiring a dueAt is the cutover guard:
  * legacy intents that were previously included in the saved digest are never
- * replayed by this separate channel.
+ * replayed by this separate channel. `minAgeMs` shortens the quiet period: the
+ * stored dueAt stays click + 48h, so it is brought forward by the same amount.
  */
-export function isApplicationIntentReminderEligible(data, nowMs = Date.now()) {
+export function isApplicationIntentReminderEligible(data, nowMs = Date.now(), {
+  minAgeMs = APPLICATION_INTENT_REMINDER_MIN_AGE_MS,
+} = {}) {
   if (!data || typeof data !== 'object' || !hasConsent(data)) return false;
   if (data.reminder?.enabled === false || data.reminder_enabled === false) return false;
   if (data.reminder?.state && data.reminder.state !== 'pending') return false;
@@ -158,9 +161,10 @@ export function isApplicationIntentReminderEligible(data, nowMs = Date.now()) {
 
   const occurredAt = applicationIntentTimestamp(data);
   const dueAt = applicationIntentDueAt(data);
-  if (occurredAt === null || dueAt === null || occurredAt > nowMs || dueAt > nowMs) return false;
-  // Quiet period: never earlier than 48 hours after the click.
-  if (nowMs < occurredAt + APPLICATION_INTENT_REMINDER_MIN_AGE_MS) return false;
+  const advanceMs = APPLICATION_INTENT_REMINDER_MIN_AGE_MS - minAgeMs;
+  if (occurredAt === null || dueAt === null || occurredAt > nowMs || dueAt - advanceMs > nowMs) return false;
+  // Quiet period: never earlier than `minAgeMs` (by default 48 hours) after the click.
+  if (nowMs < occurredAt + minAgeMs) return false;
   // Record consistency: the producer scheduled the reminder 48 hours after
   // the click. Compared exactly, the later server commit time made every
   // record the producer writes ineligible (reminder runs 2026-09-29..10-01
@@ -197,7 +201,8 @@ export function resolveApplicationIntentJob(data, documentId, jobsById) {
     documentId,
   ];
   for (const candidate of directCandidates) {
-    if (jobsById.has(candidate)) return jobsById.get(candidate);
+    // An absent field must not match a job that has no id (both read as undefined).
+    if (candidate != null && jobsById.has(candidate)) return jobsById.get(candidate);
     for (const job of jobsById.values()) if (jobMatchesIdentity(job, candidate)) return job;
   }
   const identityCandidates = [
@@ -234,9 +239,9 @@ export function applicationIntentUid(snapshot) {
   return String(data.identifier || '').trim() || null;
 }
 
-export function buildApplicationIntentEntry(snapshot, jobsById, locale, jobUrlBuilder, nowMs = Date.now()) {
+export function buildApplicationIntentEntry(snapshot, jobsById, locale, jobUrlBuilder, nowMs = Date.now(), options) {
   const data = snapshotData(snapshot);
-  if (!isApplicationIntentReminderEligible(data, nowMs)) return null;
+  if (!isApplicationIntentReminderEligible(data, nowMs, options)) return null;
   const job = resolveApplicationIntentJob(data, snapshot?.id, jobsById);
   if (!job) return null;
   return {
