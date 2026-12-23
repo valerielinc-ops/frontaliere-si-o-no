@@ -6,7 +6,8 @@
  * " (#abcdef12)" disambiguator — emitted by ogPagesPlugin.articleHashFromSlug
  * when the base title collides with another page — or " · rif. abcdef12", which
  * the job pages carried until their twins were told apart by facts of the job
- * (build-plugins/shared/jobTitleTokens.ts).
+ * (build-plugins/shared/jobTitleTokens.ts). On the job pages it also counts the
+ * codes the employer wrote in the role: «ref. 1159», «(Ref. : 2026-245)».
  *
  * Long-term goal: zero hashes in titles. Per-feature ratchet against
  * `data/title-no-disambig-hash-baseline.json`: counts can only go DOWN.
@@ -25,6 +26,7 @@ import { flatString } from './lib/flat-string.mjs';
 import { walkHtmlFiles, ROOT, DEFAULT_DIST } from './lib/audit-runner.mjs';
 import { classifyFeature, inferLocale } from './audit-title-length.mjs';
 import { evaluateMixAdjustedTotalRegression, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { stripReferenceCodes } from '../build-plugins/shared/clauseTail.mjs';
 
 // See audit-text-html-ratio.mjs's identical constant for the rationale.
 const SAMPLE_RATE = (() => {
@@ -38,13 +40,22 @@ const resolvePath = (p) => (isAbsolute(p) ? p : join(ROOT, p));
 const NOINDEX_RE = /<meta[^>]+name=["']?robots["']?[^>]+content=["']?[^"'>]*noindex/i;
 const META_REFRESH_RE = /<meta[^>]+http-equiv=["']?refresh["']?(?=[\s/>])/i;
 const TITLE_RE = /<title[^>]*>([\s\S]*?)<\/title>/i;
-// " (#abcdef12)" and " · rif. abcdef12", in the four languages. The dot before
-// the label keeps out a reference the employer wrote («(Ref. : 2026-245)»).
+// " (#abcdef12)" and " · rif. abcdef12", in the four languages.
 const HASH_RE = /\(#[0-9a-f]{8}\)/;
 const REFERENCE_RE = / · (?:rif|ref|réf)\. [0-9a-z][0-9a-z-]*/i;
 // Event pages still end colliding titles on « · rif. <token>»
 // (eventsSeoPagesPlugin.ts): their baseline is about the first form only.
 const REFERENCE_EXEMPT_FEATURE = 'eventi';
+const JOB_FEATURE = 'job-board';
+
+/** The code a title shows, or undefined. Role, employer and facts are read apart: a code is often the last word of the role. */
+function codeIn(title, feature) {
+  const code = title.match(HASH_RE) ?? (feature === REFERENCE_EXEMPT_FEATURE ? null : title.match(REFERENCE_RE));
+  if (code) return code[0];
+  return feature === JOB_FEATURE
+    ? title.split(/ [—·|] /).find((part) => stripReferenceCodes(part) !== part.trim())
+    : undefined;
+}
 
 function normalizeText(raw) {
   if (!raw) return '';
@@ -91,13 +102,13 @@ export function createAuditor(opts = {}) {
       const titleMatch = html.match(TITLE_RE);
       const title = normalizeText(titleMatch?.[1] ?? '');
       if (!title) { missingTitle++; return; }
-      const m = title.match(HASH_RE) ?? (feature === REFERENCE_EXEMPT_FEATURE ? null : title.match(REFERENCE_RE));
-      if (!m) return;
+      const code = codeIn(title, feature);
+      if (!code) return;
       if (featureFilter && feature !== featureFilter) return;
       const locale = inferLocale(rel);
       // Both `title` and `hash` are regex slices into the page. Retained in a
       // walk-long list they pin the whole document — see #7419/#7441.
-      offenders.push({ path: rel, file: rel, feature, locale, title: flatString(title), hash: flatString(m[0]), metric: 1 });
+      offenders.push({ path: rel, file: rel, feature, locale, title: flatString(title), hash: flatString(code), metric: 1 });
     },
     async report() {
       offenders.sort((a, b) => a.feature.localeCompare(b.feature) || a.file.localeCompare(b.file));

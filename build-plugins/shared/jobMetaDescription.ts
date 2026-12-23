@@ -1,4 +1,4 @@
-import { fittingRole, META_DESCRIPTION_MAX_CHARS, META_DESCRIPTION_MIN_CHARS, clampMetaDescription, shortEmployerName } from './titleSuffix';
+import { cleanRole, fittingRole, META_DESCRIPTION_MAX_CHARS, META_DESCRIPTION_MIN_CHARS, clampMetaDescription, shortEmployerName } from './titleSuffix';
 import { decodeHtmlText } from '../../packages/articles/engine/shared/htmlEntities';
 
 type JobLocale = 'it' | 'en' | 'de' | 'fr';
@@ -31,7 +31,8 @@ const INTRO_MAX_CHARS = 110;
  * form of the employer goes first, then the end of the role, then the employer.
  * The short wording ends on a word, never on an ellipsis.
  */
-export function jobMetaIntro({ title, company, place, joiner, maxChars }: {
+export function jobMetaIntro({ locale, title, company, place, joiner, maxChars }: {
+ locale: string;
  title: string;
  company: string;
  /** With its preposition: « a Lugano (Ticino)», or ''. */
@@ -40,12 +41,13 @@ export function jobMetaIntro({ title, company, place, joiner, maxChars }: {
  joiner: string;
  maxChars: number;
 }): string {
- const role = title.replace(/\s+/g, ' ').trim();
+ const role = cleanRole(title);
+ if (!role) return `${company.trim() || title.trim()}${place}`.slice(0, maxChars);
  const withEmployer = (name: string): string => `${name ? `${joiner}${name}` : ''}${place}`;
  const whole = `${role}${withEmployer(company.trim())}`;
  if (whole.length <= maxChars) return whole;
  for (const tail of [withEmployer(shortEmployerName(company)), place, '']) {
-  const name = fittingRole(role, (candidate) => candidate.length + tail.length <= maxChars);
+  const name = fittingRole(role, locale, (candidate) => candidate.length + tail.length <= maxChars);
   if (name) return `${name}${tail}`;
  }
  return role.slice(0, maxChars);
@@ -96,6 +98,7 @@ export function buildJobMetaDescription(input: {
  const { locale } = input;
  const location = decodeHtmlText(String(input.location || '')).trim();
  const intro = jobMetaIntro({
+  locale,
   title: decodeHtmlText(String(input.title || '')),
   company: decodeHtmlText(String(input.company || '')),
   place: location ? ` ${PLACE_WORD[locale]} ${location}` : '',

@@ -102,39 +102,40 @@ export function jobTitleTokens(facts: JobTitleFacts, locale: JobTitleLocale, tit
 }
 
 /**
- * First title nobody has taken: with more of the role in place of the employer
- * («Polimeccanico/a - CNC a Sursee»), with one token, with two, then numbered
- * («annuncio 2»). `compose` renders the headline with a token, leaving out the
+ * First title nobody has taken: with one token, with two, without the employer,
+ * then numbered («annuncio 2»). Of the tokens that would do, the one that leaves
+ * most of the role; the order of `tokens` decides between equals. `compose` renders the headline with a token, leaving out the
  * part the token takes the place of. `nextNumber` keeps the count per title, so
  * a long run of equal records does not start over from 2 each time.
  */
-export function distinctJobTitle({ locale, title, tokens, compose, isTaken, nextNumber }: {
+export function distinctJobTitle({ locale, tokens, compose, isTaken, nextNumber }: {
   locale: JobTitleLocale;
-  /** The title to replace. */
-  title: string;
   tokens: readonly JobTitleToken[];
   compose: (text: string, replaces: ReadonlySet<'company' | 'city'>) => string;
   isTaken: (title: string) => boolean;
   nextNumber: () => number;
 }): string {
-  const render = (...chosen: JobTitleToken[]): string => compose(
-    chosen.map(({ text }) => text).join(' · '),
+  const text = (chosen: readonly JobTitleToken[]): string => chosen.map((token) => token.text).join(' · ');
+  const render = (chosen: readonly JobTitleToken[]): string => compose(
+    text(chosen),
     new Set(chosen.flatMap(({ replaces }) => (replaces ? [replaces] : []))),
   );
-  const fullerRole = compose('', new Set(['company']));
-  if (fullerRole !== title && !isTaken(fullerRole)) return fullerRole;
-  for (const token of tokens) {
-    const candidate = render(token);
-    if (!isTaken(candidate)) return candidate;
+  /** How much of the role stays next to these tokens: a long one cuts it. */
+  const roleLeft = (chosen: readonly JobTitleToken[]): number => (
+    compose(text(chosen), new Set(['company', ...chosen.flatMap(({ replaces }) => replaces ?? [])])).lastIndexOf(` · ${text(chosen)}`));
+  const singles = tokens.map((token) => [token]);
+  const pairs = tokens.flatMap((first, i) => tokens.slice(i + 1).map((second) => [first, second]));
+  for (const group of [singles, pairs]) {
+    const best = group
+      .filter((chosen) => !isTaken(render(chosen)))
+      .map((chosen) => ({ chosen, left: roleLeft(chosen) }))
+      .sort((a, b) => b.left - a.left)[0];
+    if (best) return render(best.chosen);
   }
-  for (let first = 0; first < tokens.length; first += 1) {
-    for (let second = first + 1; second < tokens.length; second += 1) {
-      const candidate = render(tokens[first], tokens[second]);
-      if (!isTaken(candidate)) return candidate;
-    }
-  }
+  const withoutEmployer = compose('', new Set(['company']));
+  if (!isTaken(withoutEmployer)) return withoutEmployer;
   for (;;) {
-    const candidate = render(...tokens.slice(0, 1), { text: `${ORDINAL_NOUN[locale]} ${nextNumber()}` });
+    const candidate = render([...tokens.slice(0, 1), { text: `${ORDINAL_NOUN[locale]} ${nextNumber()}` }]);
     if (!isTaken(candidate)) return candidate;
   }
 }

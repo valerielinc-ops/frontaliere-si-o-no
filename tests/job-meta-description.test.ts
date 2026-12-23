@@ -53,18 +53,24 @@ describe('buildJobMetaDescription', () => {
   // one decode yields "&eacute;", a second one would wrongly yield "é".
   const description = buildJobMetaDescription({
    locale: 'en',
-   title: 'Analyst &amp;eacute;',
+   title: 'Analyst &amp;eacute; Lead',
    company: 'H&ocirc;pital',
    location: 'Citt&agrave;',
    decodedDescription: 'Capacità für 𝐀 &eacute; and R&D',
   });
 
-  expect(description).toContain('Analyst &eacute; at Hôpital in Città. Capacità für 𝐀 &eacute; and R&D');
+  expect(description).toContain('Analyst &eacute; Lead at Hôpital in Città. Capacità für 𝐀 &eacute; and R&D');
   expect(description).not.toContain('é');
  expect(buildJobMetaDescription({
    locale: 'en', title: 'Analyst', company: 'Acme', location: 'Lugano',
    cleanDescription: 'Source &amp;eacute; text',
   })).toContain('Source &eacute; text');
+ });
+
+ it('opens without the codes of the employer, and with the employer when the title says nothing', () => {
+  const opening = (title: string) => buildJobMetaDescription({ locale: 'de', title, company: 'Alfa AG', location: 'Zug' });
+  expect(opening('Produktionsleiter (SR-ECO-LO-2026-250-LD)')).toMatch(/^Produktionsleiter bei Alfa AG in Zug\./);
+  expect(opening('(m/w/d)')).toMatch(/^Alfa AG in Zug\./);
  });
 
  it('keeps localized metadata in the shared 120–150 contract with entity-heavy input', () => {

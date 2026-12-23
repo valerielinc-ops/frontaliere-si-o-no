@@ -21,7 +21,7 @@ function titlesOf(jobs: readonly JobTitleFacts[], locale: Locale): string[] {
     if (taken.has(key(title))) {
       const first = key(title);
       title = distinctJobTitle({
-        locale, title, compose, tokens: jobTitleTokens(job, locale, title), isTaken: (candidate) => taken.has(key(candidate)),
+        locale, compose, tokens: jobTitleTokens(job, locale, title), isTaken: (candidate) => taken.has(key(candidate)),
         nextNumber: () => { numbers.set(first, (numbers.get(first) ?? 1) + 1); return numbers.get(first)!; },
       });
     }
@@ -53,15 +53,15 @@ describe('jobTitleTokens', () => {
 describe('distinct job titles', () => {
   const role = 'Polimeccanico/a - Produzione CNC con infrastrutture moderne';
 
-  it('tells twins apart with more of the role first, then with a fact', () => {
+  it('tells twins apart with a fact, and keeps the role before the employer', () => {
     expect(titlesOf([
       facts({ role }),
       facts({ role }),
       facts({ role, job: { salaryMin: 60000, salaryMax: 85000 } }),
     ], 'it')).toEqual([
-      'Polimeccanico/a — STA Personal AG a Sursee | Frontaliere Ticino',
-      'Polimeccanico/a - Produzione CNC a Sursee | Frontaliere Ticino',
-      'Polimeccanico/a — STA Personal AG a Sursee · CHF 60-85k',
+      'Polimeccanico/a - Produzione CNC con infrastrutture a Sursee',
+      'Polimeccanico/a - Produzione CNC a Sursee · STA Personal',
+      'Polimeccanico/a - Produzione CNC a Sursee · CHF 60-85k',
     ]);
   });
 
@@ -82,27 +82,51 @@ describe('distinct job titles', () => {
   });
 });
 
-describe('composeSerpJobTitle on a role longer than the title', () => {
-  it.each([
-    // Brackets and workload go before the words of the role.
-    ['Infermiera (a) 80 - 100 %', 'Rega', 'Zug', 'Infermiera (a) 80 - 100 % — Rega a Zug | Frontaliere Ticino'],
-    ['Specialista in cure intensive e urgenze pediatriche (m/f/d) 80.5 - 100%', '', 'Lugano', 'Specialista in cure intensive e urgenze pediatriche a Lugano'],
-    ['Assistente di direzione tra 80 e 100% per il servizio di psichiatria', '', 'Monthey', 'Assistente di direzione per il servizio di psichiatria a Monthey'],
-    // The cut falls before a preposition, never after one or after an adjective.
-    ['Elettricista di montaggio per nuove costruzioni e ristrutturazioni', '', 'Gossau', 'Elettricista di montaggio per nuove costruzioni a Gossau'],
-    ['Ingegnere per lo sviluppo e la messa in servizio di reti di telecomunicazione', '', 'Lugano', 'Ingegnere per lo sviluppo e la messa in servizio di reti a Lugano'],
-    // The legal form of the employer goes before the employer.
-    ['Responsabile del servizio clienti', 'Consorzio Alfa e Omega AG', 'Zug', 'Responsabile del servizio clienti — Consorzio Alfa e Omega a Zug'],
-    // A town the role or the employer names is not repeated.
-    ['Consulente per l’agenzia generale Zug', '', 'Zug', 'Consulente per l’agenzia generale Zug | Frontaliere Ticino'],
-    ['Giardiniere', 'Città di Lugano', 'Lugano', 'Giardiniere — Città di Lugano | Frontaliere Ticino'],
-  ])('%s', (role, company, city, expected) => {
-    expect(composeSerpJobTitle(role, company, city, 'it')).toBe(expected);
-  });
+describe('composeSerpJobTitle', () => {
+  const headline = (role: string, company: string, city: string, locale: Locale) => composeSerpJobTitle(role, company, city, locale)
+    .replace(/ \| Frontaliere Ticino$/, '');
 
-  it('does not end on half a German compound or on an adjective', () => {
-    expect(composeSerpJobTitle('Montage-Elektriker/in für anspruchsvolle Neu- und Umbauten in der Region', '', 'Affoltern am Albis', 'de'))
-      .toBe('Montage-Elektriker/in in Affoltern am Albis | Frontaliere Ticino');
+  it.each([
+    // The employer's codes say nothing to who searches.
+    ['it', 'Customer Advisor Team Lugano - ref. 1159', 'Banca Alfa', 'Lugano', 'Customer Advisor Team Lugano — Banca Alfa'],
+    ['de', 'Kundenberater Team Zug 100% - Ref. 1116', 'Alfa Bank', 'Zug', 'Kundenberater Team Zug 100% — Alfa Bank'],
+    ['it', 'Product Manager (Ref. : 2026-245)', 'Alfa SA', 'Lugano', 'Product Manager — Alfa SA a Lugano'],
+    ['de', 'Produktionsleiter (SR-ECO-LO-2026-250-LD)', 'Labor Alfa', 'Genf', 'Produktionsleiter — Labor Alfa in Genf'],
+    ['it', 'Curatore (SR-ECO-LO-2026-250-LD)', 'Laboratorio Alfa', 'Ginevra', 'Curatore — Laboratorio Alfa a Ginevra'],
+    ['en', 'Process Engineer (m/f/d) - REF303629G', 'Alfa AG', 'Visp', 'Process Engineer (m/f/d) — Alfa AG in Visp'],
+    ['fr', 'Aide-soignant·e, spécifications 101152', 'Clinique Alfa', 'Sion', 'Aide-soignant·e — Clinique Alfa à Sion'],
+    // Years, grades, contract names and qualifications are not codes.
+    ['de', 'Sachbearbeiter/in Abt. III, Lehrstelle 2027', 'Amt Alfa', 'Zug', 'Sachbearbeiter/in Abt. III, Lehrstelle 2027 — Amt Alfa in Zug'],
+    ['it', 'Auditor ISO 9001', 'Alfa SA', 'Chiasso', 'Auditor ISO 9001 — Alfa SA a Chiasso'],
+    // Qualification, grade and part time outlive the employer's name; full time goes first.
+    ['it', 'Installatore di impianti sanitari e di riscaldamento AFC (m/f/d) 80-100%', 'Alfa Sagl', 'Zugo', 'Installatore di impianti sanitari e di riscaldamento AFC a Zugo'],
+    ['de', 'Dipl. Pflegefachfrau / Dipl. Pflegefachmann HF/FH (a) 40 - 60 %', 'Klinik Alfa', 'Zürich', 'Dipl. Pflegefachfrau HF/FH 40-60% — Klinik Alfa in Zürich'],
+    ['de', 'Fachspezialist/in Logistik, Lager und Unterhalt EFZ (100%)', 'Transporte Alfa AG', 'Altdorf', 'Fachspezialist/in Logistik, Lager und Unterhalt EFZ in Altdorf'],
+    ['fr', 'Gestionnaire du commerce de détail spécialisé CFC (h/f/d) 100%', 'Société coopérative Alfa', 'Vevey', 'Gestionnaire du commerce de détail spécialisé CFC à Vevey'],
+    ['en', 'Registered Nurse HF / FH for the interdisciplinary emergency ward 60%', 'Hospital Alfa', 'Chur', 'Registered Nurse HF/FH 60% — Hospital Alfa in Chur'],
+    ['it', 'Sviluppatore di applicazioni (Senior) per la piattaforma dei pagamenti', 'Banca Alfa', 'Zugo', 'Sviluppatore di applicazioni (Senior) — Banca Alfa a Zugo'],
+    ['de', 'Projektleiter/in (Junior) für den Ausbau und Unterhalt der Tramlinien', 'Verkehrsbetriebe Alfa', 'Basel', 'Projektleiter/in (Junior) für den Ausbau und Unterhalt in Basel'],
+    ['it', 'Medico assistente senior 50% per la medicina interna generale', 'Clinica Alfa', 'Mendrisio', 'Medico assistente senior 50% per la medicina interna a Mendrisio'],
+    // The legal form of the employer goes before the employer.
+    ['it', 'Responsabile del servizio clienti', 'Consorzio Alfa e Omega AG', 'Zug', 'Responsabile del servizio clienti — Consorzio Alfa e Omega a Zug'],
+    // A town the role or the employer names is not repeated.
+    ['it', 'Consulente per l’agenzia generale Zug', '', 'Zug', 'Consulente per l’agenzia generale Zug'],
+    ['it', 'Giardiniere', 'Città di Lugano', 'Lugano', 'Giardiniere — Città di Lugano'],
+    // No word is left waiting for the next one.
+    ['it', 'Assistente di direzione dal 1° gennaio fino a', '', 'Zofingen', 'Assistente di direzione dal 1° gennaio a Zofingen'],
+    ['de', 'Verkaufsberater/in Innendienst 100% ab', 'Alfa AG', 'Belp', 'Verkaufsberater/in Innendienst 100% — Alfa AG in Belp'],
+    ['it', 'Ingegnere ambientale per la riduzione dell’inquinamento atmosferico', '', 'Affoltern am Albis', 'Ingegnere ambientale a Affoltern am Albis'],
+    ['it', 'Elettricista di montaggio per nuove costruzioni e ristrutturazioni', '', 'Gossau', 'Elettricista di montaggio per nuove costruzioni a Gossau'],
+    ['it', 'Specialista in cure intensive e urgenze pediatriche (m/f/d) 80.5 - 100%', '', 'Lugano', 'Specialista in cure intensive e urgenze pediatriche a Lugano'],
+    ['de', 'Montage-Elektriker/in für anspruchsvolle Neu- und Umbauten in der Region', '', 'Affoltern am Albis', 'Montage-Elektriker/in in Affoltern am Albis'],
+    ['en', 'Communications Specialist with a focus on political communications', '', 'Solothurn', 'Communications Specialist in Solothurn'],
+    // Two jobs in one title: the second is whole or absent.
+    ['it', 'Specialista in economia domestica AFC oppure addetto ai servizi CFP', 'Casa Alfa', 'Küsnacht', 'Specialista in economia domestica AFC — Casa Alfa a Küsnacht'],
+    // Without a title the employer is the title.
+    ['it', '(m/f/d)', 'Alfa SA', 'Sursee', 'Alfa SA a Sursee'],
+    ['en', '', 'Alfa Ltd', 'Zug', 'Alfa Ltd in Zug'],
+  ] as const)('%s: %s', (locale, role, company, city, expected) => {
+    expect(headline(role, company, city, locale)).toBe(expected);
   });
 });
 
@@ -111,7 +135,12 @@ describe('audit-title-no-disambig-hash', () => {
     ['cerca-lavoro-ticino/a', 'Cuoco a Lugano · rif. a7fc241b', 1],
     ['fr/trouver-emploi-tessin/a', 'Cuisinier à Lugano · réf. abc1', 1],
     ['articoli-ticino/a', 'Notizia (#a7fc241b)', 1],
-    ['cerca-lavoro-ticino/a', 'Product Manager (Ref. : 2026-245) a Lugano · 80%', 0],
+    ['cerca-lavoro-ticino/a', 'Product Manager (Ref. : 2026-245) a Lugano · 80%', 1],
+    ['cerca-lavoro-ticino/a', 'Customer Advisor Team Lugano - ref. 1159 — Banca Alfa', 1],
+    ['de/jobs-im-tessin/a', 'Kundenberater Team Zug 100% - Ref. 1116 — Alfa Bank', 1],
+    ['de/jobs-im-tessin/a', 'Produktionsleiter (SR-ECO-LO-2026-250-LD) in Genf', 1],
+    ['cerca-lavoro-ticino/a', 'Impiegata AFC 60% — Alfa SA a Lugano · 12 dic 2026 · annuncio 2', 0],
+    ['articoli-ticino/a', 'Legge federale (1140)', 0],
   ])('%s: %s', async (dir, title, offenders) => {
     const audit = createAuditor();
     audit.collect(`dist/${dir}/index.html`, `<title>${title}</title>`);

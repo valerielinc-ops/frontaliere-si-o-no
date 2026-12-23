@@ -4007,7 +4007,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    if (tokens.length > 0 || mustChange === 'heading' || isTaken(title)) {
     const numberKey = `${locale}|${emittedTitleKey(title)}`;
     claimed = distinctJobTitle({
-     locale, title, tokens, isTaken,
+     locale, tokens, isTaken,
      compose: (token, replaces) => {
       distinction = token;
       return compose(token, replaces);
@@ -16467,6 +16467,7 @@ ${staticAnalyticsHtml}
   : '';
  const __descRelated = `. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
  const pageDesc = `${jobMetaIntro({
+  locale,
   title: jobTitle,
   company: jobCompany,
   place: __descPlace,
