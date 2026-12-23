@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sodexo",
-  "assembledAt": "2026-12-22T09:03:00.337Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:01:56.956Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "sodexo-c6850f7a4810",
@@ -35,7 +35,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a2232b5b6b17429cdff8ddc2f14ea8c9_0/5632/Unterhaltsreiniger_in_m_w_d_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:49.022Z",
+      "crawledAt": "2026-12-23T21:01:50.344Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -70,14 +70,14 @@
           "unterhaltsreiniger-in-m-w-d-25-sodexo-luzern",
           "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
         ],
+        "en": [
+          "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
+        ],
         "de": [
           "unterhaltsreiniger-in-m-w-d-50-sodexo-luzern"
         ],
         "fr": [
           "unterhaltsreiniger-in-m-w-d-50-sodexo-suisse-sa-luzern",
-          "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
-        ],
-        "en": [
           "unterhaltsreiniger-in-m-w-d-auf-abruf-sodexo-luzern"
         ]
       },
@@ -96,7 +96,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:49.022Z",
+      "validThrough": "2027-01-22T21:01:50.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/167ccbe15cc1664c9a63c20ac4c6a55a_0/5739/Technischer_Leiter_m_w_d_-_Facility_Management_100.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:48.537Z",
+      "crawledAt": "2026-12-23T21:01:49.892Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -182,7 +182,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:48.537Z",
+      "validThrough": "2027-01-22T21:01:49.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -217,7 +217,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/31f81674a348511b990af268ca3a8391_0/5743/HLKS-Fachmitarbeiter_m_w_d_100.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:48.059Z",
+      "crawledAt": "2026-12-23T21:01:49.434Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -266,7 +266,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:48.059Z",
+      "validThrough": "2027-01-22T21:01:49.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +301,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f7dd39d47c6f28f7877155ccffad0192_0/5703/Unterhaltsreiniger_in_m_w_d_15h_pro_Woche.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:47.580Z",
+      "crawledAt": "2026-12-23T21:01:48.990Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -350,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:47.580Z",
+      "validThrough": "2027-01-22T21:01:48.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/810462d01f318bd13e628a77fc3f92c0_0/5710/Betriebsmitarbeiter_in_Service_Attache_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:47.155Z",
+      "crawledAt": "2026-12-23T21:01:48.533Z",
       "addressLocality": "Zürich Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -434,7 +434,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:47.155Z",
+      "validThrough": "2027-01-22T21:01:48.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +443,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-di-manutenzione-m-f-d-circa-15-sodexo-suisse-sa-luzern",
         "en": "maintenance-cleaner-m-f-d-approx-15-sodexo-suisse-sa-luzern",
-        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern",
+        "de": "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
         "fr": "agent-e-de-nettoyage-d-entretien-h-f-d-env-15-sodexo-suisse-sa-luzern"
       },
       "company": "Sodexo (Suisse) SA",
@@ -469,7 +469,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/8763d72bba4a7ade23f9ae1f09f4efc7_0/5790/Unterhaltsreiniger_in_m_w_d_ca_15.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:46.705Z",
+      "crawledAt": "2026-12-23T21:01:48.100Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -491,7 +491,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern"
+          "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-suisse-sa-luzern"
         ],
         "it": [
           "unterhaltsreiniger-in-m-w-d-ca-15-sodexo-luzern",
@@ -525,7 +525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:46.705Z",
+      "validThrough": "2027-01-22T21:01:48.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +560,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/5f11b27f131494a1c014fcced2f13165_0/5795/Koch_Koechin_Premium_Lounge_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:46.253Z",
+      "crawledAt": "2026-12-23T21:01:47.668Z",
       "addressLocality": "Zürich Flughafen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -609,7 +609,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:02:46.253Z",
+      "validThrough": "2027-01-22T21:01:47.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +644,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a9e18cb5dd9d3ab420946fa19ebbbf52_0/5820/Unterhaltsreiniger_in_m_w_d_auf_Abruf.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:45.820Z",
+      "crawledAt": "2026-12-23T21:01:47.201Z",
       "addressLocality": "Deredingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -709,7 +709,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T09:02:45.820Z",
+      "validThrough": "2027-02-11T21:01:47.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -744,7 +744,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f9322b146574d9da9ad32ad879ad373b_0/5844/Mitarbeiter_in_Automaten_Sandwiches_Service_60.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:45.333Z",
+      "crawledAt": "2026-12-23T21:01:46.729Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -793,7 +793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T09:02:45.333Z",
+      "validThrough": "2027-03-02T21:01:46.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -802,7 +802,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-reception-60-80-sodexo-suisse-sa-therwil",
         "en": "receptionist-60-80-sodexo-suisse-sa-therwil",
-        "de": "rezeptionist-in-60-80-sodexo-suisse-sa-therwil",
+        "de": "rezeptionist-in-60-80-sodexo-therwil",
         "fr": "receptionniste-60-80-sodexo-suisse-sa-therwil"
       },
       "company": "Sodexo (Suisse) SA",
@@ -828,7 +828,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/f19c44d068fecac1d6d13a80df4f8e96_0/5848/Rezeptionist_in_60_-_80.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:44.880Z",
+      "crawledAt": "2026-12-23T21:01:46.289Z",
       "addressLocality": "Therwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -850,7 +850,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "rezeptionist-in-60-80-sodexo-therwil"
+          "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
         ],
         "it": [
           "rezeptionist-in-60-80-sodexo-therwil"
@@ -863,7 +863,8 @@
         ]
       },
       "previousSlugs": [
-        "rezeptionist-in-60-80-sodexo-therwil"
+        "rezeptionist-in-60-80-sodexo-therwil",
+        "rezeptionist-in-60-80-sodexo-suisse-sa-therwil"
       ],
       "firstSeenAt": "2026-12-03T21:13:13.688Z",
       "salaryMin": 49600,
@@ -880,7 +881,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:02:44.880Z",
+      "validThrough": "2027-03-03T21:01:46.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -915,7 +916,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/32508f53f24c46f685870a075eaaa29c_0/5860/Mitarbeiter_in_m_w_d_Postservice_und_Handyman_60_-_80.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:44.376Z",
+      "crawledAt": "2026-12-23T21:01:45.823Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -995,7 +996,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T09:02:44.376Z",
+      "validThrough": "2027-03-09T21:01:45.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1030,7 +1031,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/a7471fdc77b3435276507cc8f2dc2569_0/5866/Unterhaltsreiniger_in_GxP_100_oder_nach_Vereinbarung_taeglich_ab_5_Uhr.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:43.926Z",
+      "crawledAt": "2026-12-23T21:01:45.382Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1110,7 +1111,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T09:02:43.926Z",
+      "validThrough": "2027-03-11T21:01:45.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1145,7 +1146,7 @@
       "url": "https://sodexo-suisse.concludis.de/prj/shw/94f192dee566b018e0acf31e1f99a2d9_0/5872/Unterhaltsreiniger_in_m_w_d_10h_pro_Woche.htm?b=0&lang=de_DE",
       "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:02:43.479Z",
+      "crawledAt": "2026-12-23T21:01:44.947Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1194,8 +1195,160 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T09:02:43.479Z",
+      "validThrough": "2027-03-15T21:01:44.947Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sodexo-eb63a610c817",
+      "slug": "rezeptionist-in-40-60-m-w-d-sodexo-baar",
+      "slugByLocale": {
+        "de": "rezeptionist-in-40-60-m-w-d-sodexo-baar",
+        "it": "rezeptionist-in-40-60-m-w-d-sodexo-baar",
+        "en": "rezeptionist-in-40-60-m-w-d-sodexo-baar",
+        "fr": "rezeptionist-in-40-60-m-w-d-sodexo-baar"
+      },
+      "company": "Sodexo (Suisse) SA",
+      "companyKey": "sodexo",
+      "companyDomain": "sodexo.ch",
+      "title": "Rezeptionist:in 40-60% (m/w/d)",
+      "titleByLocale": {
+        "de": "Rezeptionist:in 40-60% (m/w/d)",
+        "it": "Rezeptionist:in 40-60% (m/w/d)",
+        "en": "Rezeptionist:in 40-60% (m/w/d)",
+        "fr": "Rezeptionist:in 40-60% (m/w/d)"
+      },
+      "description": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Rezeptionist:in 40-60% (m/w/d) Stellennummer 5878 am Standort Baar CH-6340 - Teilzeit Das sind deine Aufgaben\n• Kompetenter Empfang und Betreuung von Mitarbeitenden sowie von Kunden, Gästen und Lieferanten\n• Vorbereiten, Ausstellen und Kontrollieren der Besucher-Badges sowie der Besucher-Ein- und -ausgänge\n• Buchung, Vorbereitung und Koordination von Konferenz- und Besprechungsräumen\n• Sicherstellung von Ordnung und regelmässige Kontrollen der Sauberkeits-Richtlinien im Büro\n• Effiziente Bearbeitung, Beantwortung und Weiterleitung von zentralen E-Mails und allgemeinen Anfragen\n• Fachgerechte Verarbeitung des täglichen Post- und Logistikeingangs sowie -ausgangs\n• Fortlaufende, selbstständige Informationsbeschaffung (z. B. via Intranet)\n• Effiziente Bestellung von Büromaterial, Drucksachen und Pausenartikeln\n• Kontinuierliches Update und Pflege des Rezeptions-Handbuches\n• Flexible Unterstützung bei allen weiteren anfallenden Tätigkeiten im Rahmen der vertraglichen Vereinbarungen mit dem Kunden\n• Arbeitszeiten: Mittwoch und Donnerstag 08:00–18:00 Uhr\n• Zustätzlich Ferienvertretung für 7 Wochen im Jahr Das bringst du mit\n• Kaufm. Ausbildung und mehrere Jahre Berufserfahrung\n• Fröhliche Persönlichkeit mit einer proaktiven, sehr selbständigen Arbeitsweise, hoher Einsatzbereitschaft, Flexibilität und Teamfähigkeit\n• Ausgeprägte Kunden-, Service- und Qualitätsorientierung\n• Kommunikationsstark und diskret zugleich, gepflegtes Erscheinungsbild\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift\n• Gute IT-Office-Anwendungen In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, Violaine Stehli Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+      "descriptionByLocale": {
+        "de": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Rezeptionist:in 40-60% (m/w/d) Stellennummer 5878 am Standort Baar CH-6340 - Teilzeit Das sind deine Aufgaben\n• Kompetenter Empfang und Betreuung von Mitarbeitenden sowie von Kunden, Gästen und Lieferanten\n• Vorbereiten, Ausstellen und Kontrollieren der Besucher-Badges sowie der Besucher-Ein- und -ausgänge\n• Buchung, Vorbereitung und Koordination von Konferenz- und Besprechungsräumen\n• Sicherstellung von Ordnung und regelmässige Kontrollen der Sauberkeits-Richtlinien im Büro\n• Effiziente Bearbeitung, Beantwortung und Weiterleitung von zentralen E-Mails und allgemeinen Anfragen\n• Fachgerechte Verarbeitung des täglichen Post- und Logistikeingangs sowie -ausgangs\n• Fortlaufende, selbstständige Informationsbeschaffung (z. B. via Intranet)\n• Effiziente Bestellung von Büromaterial, Drucksachen und Pausenartikeln\n• Kontinuierliches Update und Pflege des Rezeptions-Handbuches\n• Flexible Unterstützung bei allen weiteren anfallenden Tätigkeiten im Rahmen der vertraglichen Vereinbarungen mit dem Kunden\n• Arbeitszeiten: Mittwoch und Donnerstag 08:00–18:00 Uhr\n• Zustätzlich Ferienvertretung für 7 Wochen im Jahr Das bringst du mit\n• Kaufm. Ausbildung und mehrere Jahre Berufserfahrung\n• Fröhliche Persönlichkeit mit einer proaktiven, sehr selbständigen Arbeitsweise, hoher Einsatzbereitschaft, Flexibilität und Teamfähigkeit\n• Ausgeprägte Kunden-, Service- und Qualitätsorientierung\n• Kommunikationsstark und diskret zugleich, gepflegtes Erscheinungsbild\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift\n• Gute IT-Office-Anwendungen In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, Violaine Stehli Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "it": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Rezeptionist:in 40-60% (m/w/d) Stellennummer 5878 am Standort Baar CH-6340 - Teilzeit Das sind deine Aufgaben\n• Kompetenter Empfang und Betreuung von Mitarbeitenden sowie von Kunden, Gästen und Lieferanten\n• Vorbereiten, Ausstellen und Kontrollieren der Besucher-Badges sowie der Besucher-Ein- und -ausgänge\n• Buchung, Vorbereitung und Koordination von Konferenz- und Besprechungsräumen\n• Sicherstellung von Ordnung und regelmässige Kontrollen der Sauberkeits-Richtlinien im Büro\n• Effiziente Bearbeitung, Beantwortung und Weiterleitung von zentralen E-Mails und allgemeinen Anfragen\n• Fachgerechte Verarbeitung des täglichen Post- und Logistikeingangs sowie -ausgangs\n• Fortlaufende, selbstständige Informationsbeschaffung (z. B. via Intranet)\n• Effiziente Bestellung von Büromaterial, Drucksachen und Pausenartikeln\n• Kontinuierliches Update und Pflege des Rezeptions-Handbuches\n• Flexible Unterstützung bei allen weiteren anfallenden Tätigkeiten im Rahmen der vertraglichen Vereinbarungen mit dem Kunden\n• Arbeitszeiten: Mittwoch und Donnerstag 08:00–18:00 Uhr\n• Zustätzlich Ferienvertretung für 7 Wochen im Jahr Das bringst du mit\n• Kaufm. Ausbildung und mehrere Jahre Berufserfahrung\n• Fröhliche Persönlichkeit mit einer proaktiven, sehr selbständigen Arbeitsweise, hoher Einsatzbereitschaft, Flexibilität und Teamfähigkeit\n• Ausgeprägte Kunden-, Service- und Qualitätsorientierung\n• Kommunikationsstark und diskret zugleich, gepflegtes Erscheinungsbild\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift\n• Gute IT-Office-Anwendungen In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, Violaine Stehli Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "en": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Rezeptionist:in 40-60% (m/w/d) Stellennummer 5878 am Standort Baar CH-6340 - Teilzeit Das sind deine Aufgaben\n• Kompetenter Empfang und Betreuung von Mitarbeitenden sowie von Kunden, Gästen und Lieferanten\n• Vorbereiten, Ausstellen und Kontrollieren der Besucher-Badges sowie der Besucher-Ein- und -ausgänge\n• Buchung, Vorbereitung und Koordination von Konferenz- und Besprechungsräumen\n• Sicherstellung von Ordnung und regelmässige Kontrollen der Sauberkeits-Richtlinien im Büro\n• Effiziente Bearbeitung, Beantwortung und Weiterleitung von zentralen E-Mails und allgemeinen Anfragen\n• Fachgerechte Verarbeitung des täglichen Post- und Logistikeingangs sowie -ausgangs\n• Fortlaufende, selbstständige Informationsbeschaffung (z. B. via Intranet)\n• Effiziente Bestellung von Büromaterial, Drucksachen und Pausenartikeln\n• Kontinuierliches Update und Pflege des Rezeptions-Handbuches\n• Flexible Unterstützung bei allen weiteren anfallenden Tätigkeiten im Rahmen der vertraglichen Vereinbarungen mit dem Kunden\n• Arbeitszeiten: Mittwoch und Donnerstag 08:00–18:00 Uhr\n• Zustätzlich Ferienvertretung für 7 Wochen im Jahr Das bringst du mit\n• Kaufm. Ausbildung und mehrere Jahre Berufserfahrung\n• Fröhliche Persönlichkeit mit einer proaktiven, sehr selbständigen Arbeitsweise, hoher Einsatzbereitschaft, Flexibilität und Teamfähigkeit\n• Ausgeprägte Kunden-, Service- und Qualitätsorientierung\n• Kommunikationsstark und diskret zugleich, gepflegtes Erscheinungsbild\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift\n• Gute IT-Office-Anwendungen In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, Violaine Stehli Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "fr": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Rezeptionist:in 40-60% (m/w/d) Stellennummer 5878 am Standort Baar CH-6340 - Teilzeit Das sind deine Aufgaben\n• Kompetenter Empfang und Betreuung von Mitarbeitenden sowie von Kunden, Gästen und Lieferanten\n• Vorbereiten, Ausstellen und Kontrollieren der Besucher-Badges sowie der Besucher-Ein- und -ausgänge\n• Buchung, Vorbereitung und Koordination von Konferenz- und Besprechungsräumen\n• Sicherstellung von Ordnung und regelmässige Kontrollen der Sauberkeits-Richtlinien im Büro\n• Effiziente Bearbeitung, Beantwortung und Weiterleitung von zentralen E-Mails und allgemeinen Anfragen\n• Fachgerechte Verarbeitung des täglichen Post- und Logistikeingangs sowie -ausgangs\n• Fortlaufende, selbstständige Informationsbeschaffung (z. B. via Intranet)\n• Effiziente Bestellung von Büromaterial, Drucksachen und Pausenartikeln\n• Kontinuierliches Update und Pflege des Rezeptions-Handbuches\n• Flexible Unterstützung bei allen weiteren anfallenden Tätigkeiten im Rahmen der vertraglichen Vereinbarungen mit dem Kunden\n• Arbeitszeiten: Mittwoch und Donnerstag 08:00–18:00 Uhr\n• Zustätzlich Ferienvertretung für 7 Wochen im Jahr Das bringst du mit\n• Kaufm. Ausbildung und mehrere Jahre Berufserfahrung\n• Fröhliche Persönlichkeit mit einer proaktiven, sehr selbständigen Arbeitsweise, hoher Einsatzbereitschaft, Flexibilität und Teamfähigkeit\n• Ausgeprägte Kunden-, Service- und Qualitätsorientierung\n• Kommunikationsstark und diskret zugleich, gepflegtes Erscheinungsbild\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift\n• Gute IT-Office-Anwendungen In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, Violaine Stehli Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern."
+      },
+      "needsRetranslation": true,
+      "location": "Baar",
+      "canton": "ZG",
+      "url": "https://sodexo-suisse.concludis.de/prj/shw/e0ae4561193dbf6e4cf7e8f4006948e3_0/5878/Rezeptionist_in_40-60_m_w_d.htm?b=0&lang=de_DE",
+      "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:01:44.494Z",
+      "addressLocality": "Baar",
+      "addressRegion": "ZG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6340",
+      "streetAddress": "Wallisellenstrasse 55",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "part-time",
+      "experienceLevel": "mid",
+      "sector": "Ristorazione collettiva / Facility Management",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://sodexo-suisse.concludis.de/prj/shw/e0ae4561193dbf6e4cf7e8f4006948e3_0/5878/Rezeptionist_in_40-60_m_w_d.htm?b=0&lang=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 41700,
+      "salaryMax": 63600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 41700,
+          "maxValue": 63600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T21:01:44.494Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:01:44.494Z"
+    },
+    {
+      "id": "sodexo-1b5ac5c8665c",
+      "slug": "collaboratore-trice-m-w-d-handyman-50-sodexo-suisse-sa-schaffhausen",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-m-w-d-handyman-50-sodexo-schaffhausen",
+        "it": "collaboratore-trice-m-w-d-handyman-50-sodexo-suisse-sa-schaffhausen",
+        "en": "mitarbeiter-in-m-w-d-handyman-50-sodexo-schaffhausen",
+        "fr": "mitarbeiter-in-m-w-d-handyman-50-sodexo-schaffhausen"
+      },
+      "company": "Sodexo (Suisse) SA",
+      "companyKey": "sodexo",
+      "companyDomain": "sodexo.ch",
+      "title": "Mitarbeiter:in (m/w/d) Handyman 50%",
+      "titleByLocale": {
+        "de": "Mitarbeiter:in (m/w/d) Handyman 50%",
+        "it": "Collaboratore/trice (m/w/d) Handyman 50%",
+        "en": "Associate (m/w/d) Handyman 50%",
+        "fr": "Collaborateur/trice (m/w/d) Handyman 50%"
+      },
+      "description": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Mitarbeiter:in (m/w/d) Handyman 50% Stellennummer 5885 am Standort Schaffhausen CH-8200 - Teilzeit Das sind deine Aufgaben\n• Zuständig für kleinere Reparaturen am Standort\n• Ad hoc Arbeiten im Bereich Facility Management\n• Durchführung von internen Transporten\n• Planung von und Umsetzung Umzugsmassnahmen\n• Technische Dienstleistungen auf dem Areal und in den Gebäuden (Bearbeitung von Kunden Tickets, Anlagenpflege)\n• Durchführen, Begleiten und/oder Koordinieren von Massnahmen\n• Raumplanung und Umzüge\n• Organisieren, Koordinieren und Überwachen der Reinigungsarbeiten von externen Unternehmen\n• Betreuen und Begleiten von externen Auftragnehmern inkl. Arbeitsbewilligung\n• Verantwortung für die Abfallentsorgung am gesamten Standort\n• Sicherstellung des ordnungsgemässen Betriebs sowie Koordination von Wartungs- und Instandhaltungsarbeiten an gebäudetechnischen Anlagen\n• Überwachung der technischen Infrastruktur und Koordination externer Fachunternehmen\n• Unterstützung bei der Umsetzung und Einhaltung von Vorgaben in den Bereichen Arbeitssicherheit, Gesundheitsschutz und Umweltschutz\n• Unterstützung bei Sicherheitsbegehungen, Gefährdungsermittlungen und der Umsetzung von Sicherheitsmassnahmen Das erwarten wir von dir\n• Abgeschlossene technische Grundausbildung\n• Gutes handwerkliches Geschick\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n• Gute Umgangsformen\n• Hohe Kunden- und Dienstleistungsorientierung\n• Flexibilität, Belastbarkeit und Teamfähigkeit\n• Strukturierte Arbeitsweise\n• Fliessende Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Gute PC-Kenntnisse In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, HR-Team, Tel.: +41 44 305 80 90 Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+      "descriptionByLocale": {
+        "de": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Mitarbeiter:in (m/w/d) Handyman 50% Stellennummer 5885 am Standort Schaffhausen CH-8200 - Teilzeit Das sind deine Aufgaben\n• Zuständig für kleinere Reparaturen am Standort\n• Ad hoc Arbeiten im Bereich Facility Management\n• Durchführung von internen Transporten\n• Planung von und Umsetzung Umzugsmassnahmen\n• Technische Dienstleistungen auf dem Areal und in den Gebäuden (Bearbeitung von Kunden Tickets, Anlagenpflege)\n• Durchführen, Begleiten und/oder Koordinieren von Massnahmen\n• Raumplanung und Umzüge\n• Organisieren, Koordinieren und Überwachen der Reinigungsarbeiten von externen Unternehmen\n• Betreuen und Begleiten von externen Auftragnehmern inkl. Arbeitsbewilligung\n• Verantwortung für die Abfallentsorgung am gesamten Standort\n• Sicherstellung des ordnungsgemässen Betriebs sowie Koordination von Wartungs- und Instandhaltungsarbeiten an gebäudetechnischen Anlagen\n• Überwachung der technischen Infrastruktur und Koordination externer Fachunternehmen\n• Unterstützung bei der Umsetzung und Einhaltung von Vorgaben in den Bereichen Arbeitssicherheit, Gesundheitsschutz und Umweltschutz\n• Unterstützung bei Sicherheitsbegehungen, Gefährdungsermittlungen und der Umsetzung von Sicherheitsmassnahmen Das erwarten wir von dir\n• Abgeschlossene technische Grundausbildung\n• Gutes handwerkliches Geschick\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n• Gute Umgangsformen\n• Hohe Kunden- und Dienstleistungsorientierung\n• Flexibilität, Belastbarkeit und Teamfähigkeit\n• Strukturierte Arbeitsweise\n• Fliessende Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Gute PC-Kenntnisse In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, HR-Team, Tel.: +41 44 305 80 90 Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "it": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Mitarbeiter:in (m/w/d) Handyman 50% Stellennummer 5885 am Standort Schaffhausen CH-8200 - Teilzeit Das sind deine Aufgaben\n• Zuständig für kleinere Reparaturen am Standort\n• Ad hoc Arbeiten im Bereich Facility Management\n• Durchführung von internen Transporten\n• Planung von und Umsetzung Umzugsmassnahmen\n• Technische Dienstleistungen auf dem Areal und in den Gebäuden (Bearbeitung von Kunden Tickets, Anlagenpflege)\n• Durchführen, Begleiten und/oder Koordinieren von Massnahmen\n• Raumplanung und Umzüge\n• Organisieren, Koordinieren und Überwachen der Reinigungsarbeiten von externen Unternehmen\n• Betreuen und Begleiten von externen Auftragnehmern inkl. Arbeitsbewilligung\n• Verantwortung für die Abfallentsorgung am gesamten Standort\n• Sicherstellung des ordnungsgemässen Betriebs sowie Koordination von Wartungs- und Instandhaltungsarbeiten an gebäudetechnischen Anlagen\n• Überwachung der technischen Infrastruktur und Koordination externer Fachunternehmen\n• Unterstützung bei der Umsetzung und Einhaltung von Vorgaben in den Bereichen Arbeitssicherheit, Gesundheitsschutz und Umweltschutz\n• Unterstützung bei Sicherheitsbegehungen, Gefährdungsermittlungen und der Umsetzung von Sicherheitsmassnahmen Das erwarten wir von dir\n• Abgeschlossene technische Grundausbildung\n• Gutes handwerkliches Geschick\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n• Gute Umgangsformen\n• Hohe Kunden- und Dienstleistungsorientierung\n• Flexibilität, Belastbarkeit und Teamfähigkeit\n• Strukturierte Arbeitsweise\n• Fliessende Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Gute PC-Kenntnisse In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, HR-Team, Tel.: +41 44 305 80 90 Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "en": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Mitarbeiter:in (m/w/d) Handyman 50% Stellennummer 5885 am Standort Schaffhausen CH-8200 - Teilzeit Das sind deine Aufgaben\n• Zuständig für kleinere Reparaturen am Standort\n• Ad hoc Arbeiten im Bereich Facility Management\n• Durchführung von internen Transporten\n• Planung von und Umsetzung Umzugsmassnahmen\n• Technische Dienstleistungen auf dem Areal und in den Gebäuden (Bearbeitung von Kunden Tickets, Anlagenpflege)\n• Durchführen, Begleiten und/oder Koordinieren von Massnahmen\n• Raumplanung und Umzüge\n• Organisieren, Koordinieren und Überwachen der Reinigungsarbeiten von externen Unternehmen\n• Betreuen und Begleiten von externen Auftragnehmern inkl. Arbeitsbewilligung\n• Verantwortung für die Abfallentsorgung am gesamten Standort\n• Sicherstellung des ordnungsgemässen Betriebs sowie Koordination von Wartungs- und Instandhaltungsarbeiten an gebäudetechnischen Anlagen\n• Überwachung der technischen Infrastruktur und Koordination externer Fachunternehmen\n• Unterstützung bei der Umsetzung und Einhaltung von Vorgaben in den Bereichen Arbeitssicherheit, Gesundheitsschutz und Umweltschutz\n• Unterstützung bei Sicherheitsbegehungen, Gefährdungsermittlungen und der Umsetzung von Sicherheitsmassnahmen Das erwarten wir von dir\n• Abgeschlossene technische Grundausbildung\n• Gutes handwerkliches Geschick\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n• Gute Umgangsformen\n• Hohe Kunden- und Dienstleistungsorientierung\n• Flexibilität, Belastbarkeit und Teamfähigkeit\n• Strukturierte Arbeitsweise\n• Fliessende Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Gute PC-Kenntnisse In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, HR-Team, Tel.: +41 44 305 80 90 Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern.",
+        "fr": "Sodexo wurde 1966 von Pierre Bellon in Marseille gegründet und ist der weltweit führende Anbieter von nachhaltiger Betriebsgastronomie und besonderen Erlebnissen in allen Lebensbereichen. Mit seinen beiden Geschäftsbereichen Food und Facilities Management Services begegnet Sodexo allen Herausforderungen des täglichen Lebens und verfolgt dabei ein doppeltes Ziel: die Lebensqualität unserer Mitarbeitenden und der Menschen, denen wir dienen, zu verbessern. Wachstum und soziales Engagement gehen dabei Hand in Hand. Das Ziel von Sodexo ist zugleich auch Leitspruch: „to create a better everyday for everyone to build a better life for all.” In der Schweiz sind wir als einziger Anbieter auf Facility Management und Catering Services spezialisiert. Wir verfolgen für unsere Kundinnen und Kunden einen ganzheitlichen Ansatz, bei dem wir die Infrastruktur, den Menschen und sein Wohlbefinden sowie die Umgebung ins Zentrum stellen. Unsere rund 650 Mitarbeitenden arbeiten in den Bereichen Reinigung, Catering, Unternehmensgastronomie, Logistik, Sicherheits- und Empfangsdienste, Konferenzservices sowie Technisches Gebäudemanagement. Wir streben stets danach, mit unserem Handeln und Denken den Alltag von Menschen vor und hinter den Kulissen besser zu machen. Hast du Lust, bei einem der grössten Familienunternehmen der Welt zu arbeiten? Dann werde Teil unseres Teams und bewirb dich für diese spannende Aufgabe. Mitarbeiter:in (m/w/d) Handyman 50% Stellennummer 5885 am Standort Schaffhausen CH-8200 - Teilzeit Das sind deine Aufgaben\n• Zuständig für kleinere Reparaturen am Standort\n• Ad hoc Arbeiten im Bereich Facility Management\n• Durchführung von internen Transporten\n• Planung von und Umsetzung Umzugsmassnahmen\n• Technische Dienstleistungen auf dem Areal und in den Gebäuden (Bearbeitung von Kunden Tickets, Anlagenpflege)\n• Durchführen, Begleiten und/oder Koordinieren von Massnahmen\n• Raumplanung und Umzüge\n• Organisieren, Koordinieren und Überwachen der Reinigungsarbeiten von externen Unternehmen\n• Betreuen und Begleiten von externen Auftragnehmern inkl. Arbeitsbewilligung\n• Verantwortung für die Abfallentsorgung am gesamten Standort\n• Sicherstellung des ordnungsgemässen Betriebs sowie Koordination von Wartungs- und Instandhaltungsarbeiten an gebäudetechnischen Anlagen\n• Überwachung der technischen Infrastruktur und Koordination externer Fachunternehmen\n• Unterstützung bei der Umsetzung und Einhaltung von Vorgaben in den Bereichen Arbeitssicherheit, Gesundheitsschutz und Umweltschutz\n• Unterstützung bei Sicherheitsbegehungen, Gefährdungsermittlungen und der Umsetzung von Sicherheitsmassnahmen Das erwarten wir von dir\n• Abgeschlossene technische Grundausbildung\n• Gutes handwerkliches Geschick\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n• Gute Umgangsformen\n• Hohe Kunden- und Dienstleistungsorientierung\n• Flexibilität, Belastbarkeit und Teamfähigkeit\n• Strukturierte Arbeitsweise\n• Fliessende Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Gute PC-Kenntnisse In dieser Position hast du viel Handlungsspielraum und Eigenverantwortung und arbeitest in einem spannenden und dynamischen Umfeld. Obwohl wir Teil eines globalen Players sind, leben wir in unserem kleinen Team eine ausgeprägte «Hands-on» Mentalität. Dein Kontakt Fühlst du dich angesprochen? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen über unser Online-Portal. Mit unseren Stelleninseraten sprechen wir alle an und setzen uns für Diversität und Vielfalt im Unternehmen ein. Sodexo (Suisse) SA, HR-Team, Tel.: +41 44 305 80 90 Bitte bewerbe dich direkt hier online. Bewerbungen per Post oder E-Mail können leider nicht berücksichtigt werden, genauso wenig wie Bewerbungen von Personalvermittlern."
+      },
+      "needsRetranslation": true,
+      "location": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://sodexo-suisse.concludis.de/prj/shw/75877cb75154206c4e65e76b88a12712_0/5885/Mitarbeiter_in_m_w_d_Handyman_50.htm?b=0&lang=de_DE",
+      "source": "Sodexo (Suisse) SA Dedicated Parser (Concludis / JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:01:44.034Z",
+      "addressLocality": "Schaffhausen",
+      "addressRegion": "SH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8200",
+      "streetAddress": "Wallisellenstrasse 55",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "part-time",
+      "experienceLevel": "mid",
+      "sector": "Ristorazione collettiva / Facility Management",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://sodexo-suisse.concludis.de/prj/shw/75877cb75154206c4e65e76b88a12712_0/5885/Mitarbeiter_in_m_w_d_Handyman_50.htm?b=0&lang=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-m-w-d-handyman-50-sodexo-schaffhausen"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-m-w-d-handyman-50-sodexo-schaffhausen"
+      ],
+      "salaryMin": 28800,
+      "salaryMax": 43500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 28800,
+          "maxValue": 43500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T21:01:44.034Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:01:44.034Z"
     }
   ]
 }

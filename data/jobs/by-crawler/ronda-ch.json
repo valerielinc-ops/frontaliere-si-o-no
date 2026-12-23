@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ronda-ch",
-  "assembledAt": "2026-12-22T09:12:00.402Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:07:19.746Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "ronda-ch-d7e476fc348e",
@@ -34,7 +34,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12171194-kaufmann-frau-kv-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:11:54.795Z",
+      "crawledAt": "2026-12-23T21:07:16.122Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -71,30 +71,30 @@
           "lehrstelle-als-kaufmann-frau-kv-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-bei-ronda-ag-in-lausen-als-kaufmann-frau-kv-efz-4415-lausen-ronda-ch-ch"
         ],
-        "fr": [
-          "lehrstelle-als-kaufmann-frau-kv-efz-lausen-bl-ronda-ch-ch",
+        "de": [
           "lehrstelle-bei-ronda-ag-in-lausen-als-kaufmann-frau-kv-efz-4415-lausen-ronda-ch-ch"
         ],
-        "de": [
+        "fr": [
+          "lehrstelle-als-kaufmann-frau-kv-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-bei-ronda-ag-in-lausen-als-kaufmann-frau-kv-efz-4415-lausen-ronda-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-08T09:15:55.492Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:11:54.795Z",
+      "validThrough": "2027-01-22T21:07:16.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12746540-produktionsmechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:11:54.793Z",
+      "crawledAt": "2026-12-23T21:07:16.120Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -163,30 +163,30 @@
           "lehrstelle-als-produktionsmechaniker-in-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-als-produktionsmechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ],
-        "fr": [
-          "lehrstelle-als-produktionsmechaniker-in-efz-lausen-bl-ronda-ch-ch",
+        "de": [
           "lehrstelle-als-produktionsmechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ],
-        "de": [
+        "fr": [
+          "lehrstelle-als-produktionsmechaniker-in-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-als-produktionsmechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-08T09:15:55.491Z",
-      "salaryMin": 50000,
-      "salaryMax": 76000,
+      "salaryMin": 6800,
+      "salaryMax": 12800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50000,
-          "maxValue": 76000,
+          "minValue": 6800,
+          "maxValue": 12800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:11:54.793Z",
+      "validThrough": "2027-01-22T21:07:16.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12645221-polymechaniker-in-efz-lausen-bl-ronda-ag",
       "source": "Ronda AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:11:54.790Z",
+      "crawledAt": "2026-12-23T21:07:16.118Z",
       "addressLocality": "Lausen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -255,30 +255,30 @@
           "lehrstelle-als-polymechaniker-in-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-als-polymechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ],
-        "fr": [
-          "lehrstelle-als-polymechaniker-in-efz-lausen-bl-ronda-ch-ch",
+        "de": [
           "lehrstelle-als-polymechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ],
-        "de": [
+        "fr": [
+          "lehrstelle-als-polymechaniker-in-efz-lausen-bl-ronda-ch-ch",
           "lehrstelle-als-polymechaniker-in-efz-4415-lausen-ronda-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-08T09:15:55.490Z",
-      "salaryMin": 50000,
-      "salaryMax": 76000,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50000,
-          "maxValue": 76000,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:11:54.790Z",
+      "validThrough": "2027-01-22T21:07:16.118Z",
       "validThroughSource": "last-observed-window"
     }
   ]
