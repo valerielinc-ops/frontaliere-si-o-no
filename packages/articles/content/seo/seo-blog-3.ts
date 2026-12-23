@@ -1201,17 +1201,17 @@ const BLOG_SEO_METADATA_3: Record<string, SEOMetadata> = {
  },
 
  'blog-frontalieri-casa-zurigo': {
- title: 'Frontalieri: a Zurigo solo avanzi | Frontaliere Ticino',
- description: 'Uno su dieci nuovi immigrati sceglie Zurigo, ma trova solo appartamenti fatiscenti o affitti esagerati. Cosa cambia per chi lavora in Ticino. Dati aggiornati.',
+ title: 'Casa a Zurigo: a chi arriva dall\'estero restano gli avanzi',
+ description: 'Secondo un\'analisi della Banca cantonale di Zurigo, riportata da tvsvizzera.it, chi arriva dall\'estero ha meno spazio e finisce più spesso in stabili datati.',
  keywords: 'frontalieri, ticino, svizzera, italia, zurigo, solo, avanzi, immobiliari',
- ogTitle: 'Frontalieri: a Zurigo solo avanzi immobiliari',
- ogDescription: 'Uno su dieci nuovi immigrati sceglie Zurigo, ma trova solo appartamenti fatiscenti o affitti esagerati. Cosa cambia per chi lavora in Ticino.',
+ ogTitle: 'Casa a Zurigo: a chi arriva dall\'estero restano gli avanzi',
+ ogDescription: 'Secondo un\'analisi della Banca cantonale di Zurigo, riportata da tvsvizzera.it, chi arriva dall\'estero ha meno spazio e finisce più spesso in stabili datati.',
  canonicalPath: '/articoli-frontaliere/frontalieri-casa-zurigo/',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "NewsArticle",
- "headline": "Frontalieri: a Zurigo solo avanzi immobiliari",
- "description": "Uno su dieci nuovi immigrati sceglie Zurigo, ma trova solo appartamenti fatiscenti o affitti esagerati. Cosa cambia per chi lavora in Ticino. Dati aggiornati.",
+ "headline": "Casa a Zurigo: a chi arriva dall'estero restano gli avanzi",
+ "description": "Secondo un'analisi della Banca cantonale di Zurigo, riportata da tvsvizzera.it, chi arriva dall'estero ha meno spazio e finisce più spesso in stabili datati.",
  "image": {
  "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/frontalieri-casa-zurigo.webp`,
  "width": 1344,
@@ -1219,7 +1219,7 @@ const BLOG_SEO_METADATA_3: Record<string, SEOMetadata> = {
  "caption": "Vista notturna di Lugano con luci degli appartamenti e traffico verso il confine"
  },
  "datePublished": "2026-03-23T12:40:56+00:00",
- "dateModified": "2026-03-23T12:40:56+00:00",
+ "dateModified": "2026-12-23T08:00:00+00:00",
  "inLanguage": "it",
  "author": {"@type": "Person", "name": "Valerie Linc", "jobTitle": "Esperta fiscale frontalieri", "url": "https://frontaliereticino.ch/chi-siamo/", "sameAs": "https://www.linkedin.com/in/valerie-linc/"},
  "publisher": {"@id": "https://frontaliereticino.ch/#organization"},

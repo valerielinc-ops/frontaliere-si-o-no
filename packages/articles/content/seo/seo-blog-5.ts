@@ -32195,17 +32195,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-incentivi-assunzioni-2026-sgravi-contributivi': {
-    title: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    description: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    title: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    description: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     keywords: 'frontalieri, ticino, svizzera, italia, incentivi, assunzioni, sgravi, contributivi',
-    ogTitle: 'Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati',
-    ogDescription: 'Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.',
+    ogTitle: 'Assunzioni 2026: tre incentivi per i datori di lavoro in Italia',
+    ogDescription: 'NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.',
     canonicalPath: '/articoli-frontaliere/incentivi-assunzioni-2026-sgravi-contributivi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Incentivi assunzioni 2026: tre sgravi contributivi poco utilizzati",
-"description": "Scopri i tre sgravi contributivi per le assunzioni nel 2026, tra cui NASpI, ADI e donne vittime di violenza, con esoneri fino al 100%.",
+      "headline": "Assunzioni 2026: tre incentivi per i datori di lavoro in Italia",
+"description": "NASpI, Assegno di inclusione e donne con il Reddito di libertà: che cosa ottiene un datore di lavoro in Italia e a quali condizioni.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -32219,7 +32219,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista del Lago di Lugano con un edificio moderno in primo piano"
       },
       "datePublished": "2026-05-08T11:21:58+00:00",
-      "dateModified": "2026-05-08T11:21:58+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53109,16 +53109,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-idraulico-ticino-frontiera-guadagno': {
     title: 'Quanto guadagna un idraulico frontaliere in Ticino',
-    description: 'Fascia salariale e contributi per l\'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.',
+    description: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, idraulico, contributi',
     ogTitle: 'Idraulico frontaliere Ticino stipendio',
-    ogDescription: 'Contributi e tassazione per l\'idraulico frontaliere in Ticino secondo accordo 2024.',
+    ogDescription: 'Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.',
     canonicalPath: '/articoli-frontaliere/idraulico-ticino-frontiera-guadagno',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un idraulico frontaliere in Ticino",
-"description": "Fascia salariale e contributi per l'idraulico frontaliere in Ticino: imposta alla fonte e convenzione doppia imposizione 1976.",
+"description": "Contributi, imposta alla fonte e contratto collettivo: come si passa dal lordo al netto per un idraulico frontaliere in Ticino.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53132,7 +53132,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Idraulico frontaliere al lavoro in Canton Ticino"
       },
       "datePublished": "2026-07-20T20:08:00+00:00",
-      "dateModified": "2026-07-20T20:08:00+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -63087,16 +63087,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-crevoladossola-lavorare-ticino-frontalieri': {
     title: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    description: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, crevoladossola, lavorare, tutti',
     ogTitle: 'Vivere a Crevoladossola e lavorare in Ticino da frontaliere',
-    ogDescription: 'Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola.',
+    ogDescription: 'Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.',
     canonicalPath: '/articoli-frontaliere/vivere-crevoladossola-lavorare-ticino-frontalieri',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Crevoladossola e lavorare in Ticino da frontaliere",
-      "description": "Tutti i fatti e le cifre della vita dei frontalieri che lavorano in Ticino e risiedono a Crevoladossola. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Le regole per chi abita a Crevoladossola e lavora in Ticino: permesso G, imposte nei due Paesi, assicurazione malattia e contributi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63110,7 +63110,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere che lavora a Lugano e risiede a Crevoladossola si affaccia sul lago di Lugano"
       },
       "datePublished": "2026-08-10T17:58:46+00:00",
-      "dateModified": "2026-08-10T17:58:46+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -65972,16 +65972,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale': {
     title: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    description: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     keywords: 'frontalieri, ticino, svizzera, italia, matrimonio, italiano, cittadino, svizzero',
     ogTitle: 'Matrimonio frontaliere italiano cittadino svizzero: regime fiscale',
-    ogDescription: 'Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero.',
+    ogDescription: 'Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.',
     canonicalPath: '/articoli-frontaliere/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Matrimonio frontaliere italiano cittadino svizzero: regime fiscale",
-      "description": "Impostazione imposta alla fonte e ristorni per i frontalieri dopo il matrimonio con un cittadino svizzero. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Cosa cambia, e cosa no, per un frontaliere italiano che sposa un cittadino svizzero: residenza, imposta alla fonte, permesso di dimora e cassa malati.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/matrimonio-frontaliere-italiano-cittadino-svizzero-regime-fiscale.webp`,
@@ -65990,7 +65990,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Un frontaliere italiano si sposa con un cittadino svizzero a Lugano."
       },
       "datePublished": "2026-08-12T06:04:30+00:00",
-      "dateModified": "2026-08-12T06:04:30+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
