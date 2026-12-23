@@ -28,7 +28,7 @@ import { hasActiveReaderNoAdsEntitlement } from '@/services/readerEntitlement';
 import { isAdSenseAllowed, onAdsConsentChange } from '@/services/adsConsent';
 import { sanitizeTelemetryProperties } from '@/services/analyticsUrlPrivacy.js';
 import { isSensitiveThirdPartyDocument } from '@/services/thirdPartyDocumentPrivacy.js';
-import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
+import { subscribeNewsletterAutologin, wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import {
  AD_BANNER_STATE_ATTR,
  AD_FILL_TIMEOUT_MS,
@@ -184,6 +184,9 @@ function AdSenseBannerInstance({
  // which is what protects the fill rate for visitors who accept.
  const [adsConsentTick, setAdsConsentTick] = useState(0);
  useEffect(() => onAdsConsentChange(() => setAdsConsentTick((t) => t + 1)), []);
+ // An email link holds ads while its params are in the URL: re-arm once they are
+ // gone. A no-op for every other arrival.
+ useEffect(() => subscribeNewsletterAutologin(() => setAdsConsentTick((t) => t + 1)), []);
  const placeholderMinHeight =
  minHeight ??
  resolvePlaceholderMinHeight(
