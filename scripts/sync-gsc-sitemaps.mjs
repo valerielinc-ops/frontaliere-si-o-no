@@ -12,10 +12,12 @@
  * its own sitemap-new-jobs.xml between two publishes; the submission date it
  * leaves in Search Console keeps this script from sending it again.
  *
- * Exit 1 only when Search Console or robots.txt cannot be read: a problem with
- * one sitemap goes into the summary and into one issue, closed when it is over.
+ * Exit 1 when Search Console or robots.txt cannot be read, or Search Console
+ * denies the submission. A problem with one sitemap, a failed request included,
+ * goes into the summary and into one issue, closed by the first run without any.
  */
 import { appendFileSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { getServiceAccountAccessToken } from './lib/google-service-account-token.mjs';
 import {
@@ -25,6 +27,7 @@ import {
   readPublishedSitemaps,
   readSitemapHead,
   registrationProblems,
+  submissionProblems,
   submitPlan,
   writeSitemap,
 } from './lib/gsc-sitemap-sync.mjs';
@@ -32,7 +35,6 @@ import {
 const WEBMASTERS_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomparse';
 const PROBE_INTERVAL_MS = 500;
-const dryRun = process.argv.includes('--dry-run');
 const name = (loc) => new URL(loc).pathname;
 const pause = () => new Promise((resolve) => setTimeout(resolve, PROBE_INTERVAL_MS));
 
@@ -46,7 +48,7 @@ async function probe(loc) {
   }
 }
 
-async function main() {
+export async function main({ dryRun = process.argv.includes('--dry-run') } = {}) {
   const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
   if (!credentialsPath) throw new Error('GOOGLE_APPLICATION_CREDENTIALS not set');
   const token = await getServiceAccountAccessToken(JSON.parse(readFileSync(credentialsPath, 'utf8')), WEBMASTERS_SCOPE);
@@ -73,13 +75,21 @@ async function main() {
     : await submitPlan(plan, (loc) => writeSitemap(token, loc));
   for (const { loc, reason } of result.submitted) console.log(`[gsc-sitemaps] sent ${name(loc)} (${reason})`);
   for (const { loc, error } of result.failed) console.warn(`::warning::[gsc-sitemaps] ${name(loc)}: ${error}`);
+  problems.push(...submissionProblems(result));
 
   // With an unread index the list is incomplete: nothing may be called gone.
   const undeclared = [];
   if (failures.length === 0) {
     for (const entry of before.filter(({ path }) => !published.has(path))) {
       const item = classifyUndeclared(entry, (await probe(entry.path)).status);
-      if (item.removable && !dryRun) await writeSitemap(token, item.loc, 'DELETE');
+      if (item.removable && !dryRun) {
+        try {
+          await writeSitemap(token, item.loc, 'DELETE');
+          item.removed = true;
+        } catch (error) {
+          problems.push({ loc: item.loc, kind: 'delete-failed', detail: `non tolta dall’elenco (${error.message})` });
+        }
+      }
       undeclared.push(item);
       if (item.gone && !item.removable && !item.expected) {
         problems.push({ loc: item.loc, kind: 'gone', detail: `HTTP ${item.httpStatus}, non più dichiarata dal sito` });
@@ -97,7 +107,7 @@ async function main() {
     '',
     `- Pubblicate: ${published.size}. Presenti in Search Console: ${present}.`,
     `- Inviate ora: ${result.submitted.length} (${result.failed.length} rifiutate, ${result.deferred} rimandate${result.stopped ? `, fermato per ${result.stopped}` : ''}).`,
-    ...undeclared.map((item) => `- Non più dichiarata: \`${name(item.loc)}\` (HTTP ${item.httpStatus ?? 'non leggibile'})${item.removable ? ', tolta dall’elenco' : ''}`),
+    ...undeclared.map((item) => `- Non più dichiarata: \`${name(item.loc)}\` (HTTP ${item.httpStatus ?? 'non leggibile'})${item.removed ? ', tolta dall’elenco' : ''}`),
     ...problems.map(({ loc, kind, detail }) => `- **${kind}** \`${name(loc)}\`: ${detail}`),
   ];
   console.log(lines.join('\n'));
@@ -111,7 +121,9 @@ async function main() {
   if (result.stopped === 'access-denied') throw new Error('Search Console denies sitemaps.submit');
 }
 
-main().catch((error) => {
-  console.error(`::error::[gsc-sitemaps] ${error.message}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(`::error::[gsc-sitemaps] ${error.message}`);
+    process.exitCode = 1;
+  });
+}

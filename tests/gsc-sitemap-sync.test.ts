@@ -1,8 +1,11 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { createGithubIssue, resolveGithubIssue } from '../scripts/lib/github-issue-creator.mjs';
 import {
   changedSince,
   classifyUndeclared,
@@ -13,6 +16,10 @@ import {
   registrationProblems,
   submitPlan,
 } from '../scripts/lib/gsc-sitemap-sync.mjs';
+import { main } from '../scripts/sync-gsc-sitemaps.mjs';
+
+vi.mock('../scripts/lib/github-issue-creator.mjs', () => ({ createGithubIssue: vi.fn(), resolveGithubIssue: vi.fn() }));
+vi.mock('../scripts/lib/google-service-account-token.mjs', () => ({ getServiceAccountAccessToken: async () => 'token' }));
 
 const BASE = 'https://frontaliereticino.ch';
 const DAY = 86_400_000;
@@ -95,6 +102,18 @@ describe('what is sent', () => {
     expect(changedSince({ lastmod: day(1), publishedAt: `${day(1)}T09:00:00.000Z` }, noon)).toBe(false);
   });
 
+  it('a sitemap without lastmod follows the publish time of its index', async () => {
+    // News and blog sitemaps carry no date: sent before the last publish, they are due.
+    const robots = `Sitemap: ${BASE}/sitemap.xml`;
+    const fetchImpl = vi.fn(async (url: string) => (url.endsWith('/robots.txt') ? new Response(robots)
+      : new Response(index([['sitemap-news.xml'], ['sitemap-pages.xml', day(9)]]), { headers: { 'last-modified': new Date(NOW - DAY).toUTCString() } })));
+    const { published } = await readPublishedSitemaps({ fetchImpl });
+    const sent = (daysAgo: number) => ['sitemap.xml', 'sitemap-news.xml', 'sitemap-pages.xml'].map((file) => row(file, iso(daysAgo)));
+    expect(planSubmissions(published, sent(2), NOW).map(({ loc, reason }) => [loc.slice(BASE.length), reason]))
+      .toEqual([['/sitemap-news.xml', 'changed'], ['/sitemap.xml', 'changed']]);
+    expect(planSubmissions(published, sent(0.5), NOW)).toEqual([]);
+  });
+
   it('asks again for a sitemap Google stopped reading, at most once per window', () => {
     const published = new Map([[`${BASE}/old.xml`, info(null)]]);
     expect(planSubmissions(published, [row('old.xml', iso(40), iso(20))], NOW)).toEqual([{ loc: `${BASE}/old.xml`, reason: 'stale-read' }]);
@@ -129,6 +148,113 @@ describe('what is reported', () => {
     expect(classifyUndeclared(month, 200, NOW)).toMatchObject({ gone: false, removable: false });
     expect(classifyUndeclared(month, null as unknown as number, NOW)).toMatchObject({ gone: false, removable: false });
     expect(classifyUndeclared(entry('sitemap-jobs-expired-005.xml', iso(1), iso(1)), 404, NOW)).toMatchObject({ expected: true, removable: false });
+  });
+});
+
+describe('the command', () => {
+  const API = 'https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Afrontaliereticino.ch/sitemaps';
+  const folder = mkdtempSync(join(tmpdir(), 'gsc-sitemap-sync-'));
+  afterAll(() => rmSync(folder, { recursive: true, force: true }));
+  beforeEach(() => {
+    writeFileSync(join(folder, 'account.json'), '{}');
+    vi.stubEnv('GOOGLE_APPLICATION_CREDENTIALS', join(folder, 'account.json'));
+    vi.stubEnv('GITHUB_ACTIONS', 'true');
+    vi.stubEnv('GITHUB_STEP_SUMMARY', join(folder, 'summary.md'));
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  const LIVE = ['sitemap.xml', 'sitemap-pages.xml', 'sitemap-news.xml', 'sitemap-new-jobs.xml', 'sitemap-cantons.xml', 'sitemap-articles-canton-ti.xml', 'sitemap-standalone.xml'];
+  const registeredAt = (submitted: string, files = LIVE) => files.map((file) => ({ path: `${BASE}/${file}`, lastSubmitted: submitted, lastDownloaded: submitted, errors: '0' }));
+
+  /** Search Console with a memory, in front of the live site: what it lists is what it accepted. */
+  async function run({ listed, live = {}, answer = () => 204 }: {
+    listed: ReturnType<typeof registeredAt>; live?: Record<string, string | number>; answer?: (method: string, file: string) => number;
+  }) {
+    const rows = new Map(listed.map((row) => [row.path, row]));
+    const writes: string[] = [];
+    const pages = site({ '/sitemap-pages.xml': URLSET, '/sitemap-new-jobs.xml': URLSET, '/sitemap-articles-canton-ti.xml': URLSET, ...live });
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
+      if (!url.startsWith(API)) return pages(url);
+      const method = init.method ?? 'GET';
+      const loc = decodeURIComponent(url.slice(API.length + 1));
+      const status = answer(method, loc.slice(BASE.length + 1));
+      if (method === 'GET') return new Response(status < 300 ? JSON.stringify({ sitemap: [...rows.values()] }) : null, { status: status < 300 ? 200 : status });
+      writes.push(`${method} ${loc.slice(BASE.length)}`);
+      if (status < 300 && method === 'PUT') rows.set(loc, registeredAt(new Date(NOW).toISOString(), [loc.slice(BASE.length + 1)])[0]);
+      if (status < 300 && method === 'DELETE') rows.delete(loc);
+      return new Response(null, { status });
+    }));
+    const outcome = main({ dryRun: false }).then(() => null, (error: Error) => error);
+    await vi.runAllTimersAsync();
+    return { error: await outcome, writes };
+  }
+  const issue = () => vi.mocked(createGithubIssue).mock.calls.map(([{ description }]) => String(description)).join('\n');
+
+  it('sends what is missing, then closes the issue', async () => {
+    const { error, writes } = await run({ listed: registeredAt(iso(0), LIVE.slice(0, -1)) });
+    expect(error).toBeNull();
+    expect(writes).toEqual(['PUT /sitemap-standalone.xml']);
+    expect(createGithubIssue).not.toHaveBeenCalled();
+    expect(resolveGithubIssue).toHaveBeenCalledOnce();
+  });
+
+  it('a failed submission opens the issue, even when Google already lists the sitemap', async () => {
+    const { error, writes } = await run({ listed: registeredAt(iso(3)), answer: (method) => (method === 'PUT' ? 503 : 200) });
+    expect(error).toBeNull();
+    expect(new Set(writes).size).toBeGreaterThan(1);
+    expect(resolveGithubIssue).not.toHaveBeenCalled();
+    expect(issue()).toContain('**submit-failed** `/sitemap-pages.xml`: invio non riuscito (HTTP 503)');
+  });
+
+  it('five failures in a row stop the run, and the issue says so', async () => {
+    const { writes } = await run({ listed: [], answer: (method) => (method === 'PUT' ? 503 : 200) });
+    expect(new Set(writes).size).toBe(5);
+    expect(resolveGithubIssue).not.toHaveBeenCalled();
+    expect(issue()).toMatch(/\*\*stopped\*\* .*consecutive-failures.*2 sitemap rimandate/u);
+  });
+
+  it('a denied submission or list fails the job', async () => {
+    const denied = await run({ listed: [], answer: (method) => (method === 'PUT' ? 403 : 200) });
+    expect(denied.error?.message).toBe('Search Console denies sitemaps.submit');
+    expect(new Set(denied.writes).size).toBe(1);
+    expect((await run({ listed: [], answer: () => 403 })).error?.message).toBe('sitemaps.list HTTP 403');
+    expect(resolveGithubIssue).not.toHaveBeenCalled();
+  });
+
+  it('does not submit a declared sitemap that does not answer, or answers with a page', async () => {
+    const { writes } = await run({
+      listed: registeredAt(iso(0), LIVE.slice(0, 3)),
+      live: { '/sitemap-new-jobs.xml': 500, '/sitemap-articles-canton-ti.xml': '<!doctype html><html><body></body></html>' },
+    });
+    expect(writes.sort()).toEqual(['PUT /sitemap-cantons.xml', 'PUT /sitemap-standalone.xml']);
+    expect(issue()).toContain('**unreachable** `/sitemap-new-jobs.xml`: HTTP 500');
+    expect(issue()).toContain('**unreachable** `/sitemap-articles-canton-ti.xml`: not a sitemap');
+  });
+
+  it('takes off the list a sitemap gone for a month; a failed removal opens the issue', async () => {
+    const listed = [...registeredAt(iso(0)), ...registeredAt(iso(45), ['sitemap-old.xml'])];
+    const removed = await run({ listed });
+    expect(removed.writes).toEqual(['DELETE /sitemap-old.xml']);
+    expect(resolveGithubIssue).toHaveBeenCalledOnce();
+    vi.clearAllMocks();
+    const refused = await run({ listed, answer: (method) => (method === 'DELETE' ? 500 : 200) });
+    expect(refused.error).toBeNull();
+    expect(resolveGithubIssue).not.toHaveBeenCalled();
+    expect(issue()).toContain('**delete-failed** `/sitemap-old.xml`');
+  });
+
+  it('exits 1 without credentials', () => {
+    const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/sync-gsc-sitemaps.mjs')], {
+      encoding: 'utf8', env: { PATH: process.env.PATH },
+    });
+    expect(status).toBe(1);
+    expect(stderr).toContain('GOOGLE_APPLICATION_CREDENTIALS not set');
   });
 });
 

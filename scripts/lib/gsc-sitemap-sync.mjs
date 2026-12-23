@@ -66,17 +66,20 @@ export function parseSitemapIndex(xml) {
 /**
  * Has a sitemap changed since it was submitted? `lastmod` in our main index is
  * a day (the newest entry of the file), so a day equal to the submission day
- * is undecided: the publish time of the index settles it.
+ * is undecided: the publish time of the index settles it. It also stands in for
+ * a missing `lastmod` (news and blog sitemaps have none): those are sent again
+ * after every publish, since nothing says they did not change.
  */
 export function changedSince({ lastmod, publishedAt }, lastSubmitted) {
   const submitted = Date.parse(lastSubmitted ?? '');
   if (!Number.isFinite(submitted)) return true;
+  const published = Date.parse(publishedAt ?? '');
   const modified = Date.parse(lastmod ?? '');
-  if (!Number.isFinite(modified)) return false;
+  if (!Number.isFinite(modified)) return published > submitted;
   if (/T/.test(lastmod)) return modified > submitted;
   const submittedDay = new Date(submitted).toISOString().slice(0, 10);
   if (lastmod > submittedDay) return true;
-  return lastmod === submittedDay && Date.parse(publishedAt ?? '') > submitted;
+  return lastmod === submittedDay && published > submitted;
 }
 
 async function getText(url, fetchImpl) {
@@ -205,6 +208,16 @@ export function registrationProblems(published, registered, now = Date.now()) {
   if (published.size > REPORT_ROW_LIMIT) {
     problems.push({ loc: `${GSC_SITE_URL}/robots.txt`, kind: 'limit', detail: `${published.size} sitemap: il rapporto ne mostra ${REPORT_ROW_LIMIT}` });
   }
+  return problems;
+}
+
+/**
+ * Problems of this run's own requests. A changed sitemap Google already lists
+ * stays listed when its PUT fails, so `registrationProblems` cannot see it.
+ */
+export function submissionProblems({ failed, stopped, deferred }) {
+  const problems = failed.map(({ loc, error }) => ({ loc, kind: 'submit-failed', detail: `invio non riuscito (${error})` }));
+  if (stopped) problems.push({ loc: `${GSC_SITE_URL}/sitemap.xml`, kind: 'stopped', detail: `invio interrotto (${stopped}), ${deferred} sitemap rimandate` });
   return problems;
 }
 
