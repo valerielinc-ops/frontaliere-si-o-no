@@ -87,7 +87,8 @@ const JOB_DETAIL_PATH_RX = new RegExp(
  * rest. Groups 1 and 2 take about 120 new jobs a day, so they fit the quota.
  */
 const cantonSectionRx = (slugs) => new RegExp(
-  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:${slugs})/`,
+  // `der-`: the German section of Vaud is `jobs-in-der-waadt`.
+  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:der-)?(?:${slugs})/`,
 );
 const PREFERRED_CANTON_PATH_RX = cantonSectionRx('ticino|tessin|grigioni|graubunden|grisons');
 const DEMANDED_CANTON_PATH_RX = cantonSectionRx(
@@ -464,7 +465,8 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     newUrls.push(job.rep);
   }
   newUrls.sort((a, b) => valueGroups.get(a) - valueGroups.get(b)
-    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || ''));
+    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || '')
+    || Number(urlLocale(b) === 'it') - Number(urlLocale(a) === 'it'));
 
   const priorityJobs = new Set();
   const priorityUrls = [...new Set(priority)].filter((url) => {
