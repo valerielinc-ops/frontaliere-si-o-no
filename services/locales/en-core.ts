@@ -3480,7 +3480,7 @@ Rules:
  'seo.companies.description': 'Companies hiring in Ticino in 2026: a list by sector (banking, pharma, industry, ICT) with offices in Lugano, Mendrisio and Chiasso and average salaries.',
  'seo.schools.description': 'Guide to schools in Canton Ticino for cross-border families: nursery, kindergarten, primary, middle and high school, with costs, hours and border proximity.',
  'seo.places.description': 'What to visit in Canton Ticino: mountains, lakes, cities, culture, family activities and shopping, with tips for cross-border workers living nearby.',
- 'seo.municipalities.description': 'List of the 146 Italian municipalities within 20 km of the Swiss border: interactive map with distances, IRPEF surtax and links to Ticino crossings.',
+ 'seo.municipalities.description': 'The {borderMunicipalityCount} Italian municipalities on the official list, wholly or partly within 20 km of the Swiss border: map with distances and IRPEF surtax.',
  'seo.calendar.description': 'Cross-border workers\' 2026 tax deadlines: withholding tax, IRPEF, Form 730 and Redditi, AVS. With a countdown, required documents and late-filing penalties.',
  'seo.morning.description': 'Morning dashboard for cross-border workers: live weather between Lugano and Como, traffic at the border crossings and an always-updated CHF-EUR exchange rate.',
  'seo.ristorni.description': 'How cross-border workers\' tax rebates (ristorni) work: the 40% compensation under the Agreement, through tax year 2033, with an estimate on your salary.',

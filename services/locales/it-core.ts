@@ -3569,7 +3569,7 @@ Regole:
  'seo.companies.description': 'Aziende che assumono in Ticino nel 2026: elenco per settore (banche, farmaceutico, industria, ICT) con sedi a Lugano, Mendrisio e Chiasso e stipendi medi.',
  'seo.schools.description': 'Guida alle scuole del Canton Ticino per frontalieri: nido, infanzia, elementare, media e liceo, con costi, orari e vicinanza ai valichi di confine.',
  'seo.places.description': 'Cosa visitare in Canton Ticino: montagne, laghi, città, cultura, attività per famiglie e shopping, con consigli per i frontalieri che vivono in zona.',
- 'seo.municipalities.description': 'Elenco dei 146 comuni italiani entro 20 km dal confine svizzero: mappa interattiva con distanze, addizionale IRPEF e collegamenti ai valichi del Ticino.',
+ 'seo.municipalities.description': 'I {borderMunicipalityCount} comuni italiani dell\'elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero: mappa con distanze e addizionale IRPEF.',
  'seo.calendar.description': 'Scadenze fiscali dei frontalieri nel 2026: imposta alla fonte, IRPEF, Modello 730 e Redditi, AVS. Countdown, documenti necessari e sanzioni per i ritardi.',
  'seo.morning.description': 'Dashboard mattutino per frontalieri: meteo in tempo reale tra Lugano e Como, traffico ai valichi di frontiera e tasso di cambio CHF-EUR sempre aggiornato.',
  'seo.ristorni.description': 'Come funzionano i ristorni fiscali dei frontalieri: compensazione del 40% prevista dall\'Accordo, fino all\'anno fiscale 2033, con stima sul tuo salario.',

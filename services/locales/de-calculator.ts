@@ -352,6 +352,7 @@ const deCalculator: Record<string, string> = {
  'calc.irpefSwissCredit': 'Schweizer Steuergutschrift (Art. 165)',
  'calc.regime.chResident': 'Tessiner Einwohner',
  'calc.regime.oldFrontier': 'Alter Grenzgänger',
+ 'calc.regime.oldFrontierOver20km': 'Alter Grenzgänger, über 20 km',
  'calc.regime.newFrontier': 'Neuer Grenzgänger',
  'calc.notes.standardRates': 'Standardsätze 2026',
  'calc.notes.taxTable': 'Steuertabelle',

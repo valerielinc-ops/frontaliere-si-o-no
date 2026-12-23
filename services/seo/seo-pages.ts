@@ -12,6 +12,7 @@ import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
+import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -2047,12 +2048,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  ]
  },
 
+ // Il conteggio nei quattro meta resta letterale, perché i parser di build leggono questi
+ // campi come testo; tests/border-municipality-count.test.ts lo confronta col dataset.
  municipalities: {
- title: '146 Comuni di Frontiera Svizzera 2026 | Mappa Interattiva',
- description: 'Elenco completo dei 146 comuni italiani entro 20 km dal confine svizzero. Mappa interattiva con distanze, addizionale IRPEF e trasporti.',
+ title: '518 Comuni di Frontiera Svizzera 2026 | Mappa Interattiva',
+ description: 'I 518 comuni italiani dell’elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero. Mappa con distanze e addizionale IRPEF.',
  keywords: 'comuni di frontiera, elenco comuni frontalieri svizzera 2026, comuni frontalieri svizzera mappa, comuni 20 km confine svizzera, comuni como varese frontiera, distanza valichi frontiera, mappa comuni frontiera',
- ogTitle: '146 Comuni di Frontiera Svizzera — Mappa e Distanze',
- ogDescription: 'Mappa interattiva dei 146 comuni italiani di frontiera. Distanze dai valichi, addizionale IRPEF e trasporti per frontalieri.',
+ ogTitle: '518 Comuni di Frontiera Svizzera — Mappa e Distanze',
+ ogDescription: 'Mappa interattiva dei 518 comuni italiani di frontiera dell’elenco ufficiale. Distanze dai valichi, addizionale IRPEF e trasporti per frontalieri.',
  canonicalPath: '/vivere-in-ticino/comuni-di-frontiera/',
  structuredData: [
  {
@@ -2078,8 +2081,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "Comuni Italiani di Frontiera",
- "description": "Elenco dei comuni italiani situati nella fascia di frontiera con la Svizzera",
- "numberOfItems": 146,
+ "description": "Comuni italiani dell’elenco ufficiale dei comuni di frontiera: territorio in tutto o in parte entro 20 km dal confine con Ticino, Grigioni o Vallese",
+ "numberOfItems": BORDER_MUNICIPALITY_COUNT,
  "itemListElement": [
  { "@type": "ListItem", "position": 1, "item": { "@type": "City", "name": "Chiasso (confine)", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
  { "@type": "ListItem", "position": 2, "item": { "@type": "City", "name": "Ponte Tresa", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
@@ -2200,7 +2203,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto prende di NASpI un frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La NASpI è pari al 75% dello stipendio medio mensile fino a €1.425,21, più il 25% della parte eccedente. Si riduce del 3% al mese dal 6° mese (8° mese per over-55). Lo stipendio svizzero viene convertito in EUR con il cambio ufficiale INPS. L'importo massimo 2026 è circa €1.550/mese."
+ "text": `La NASpI è pari al 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT}, più il 25% della parte eccedente. Si riduce del 3% al mese dal 6° mese (8° mese per over-55). Lo stipendio svizzero viene convertito in EUR con il cambio ufficiale INPS. L'importo massimo nel 2026 è €${NASPI_MAX_MONTHLY_IT} al mese (INPS, circolare 4/2026).`
  }
  },
  {
@@ -2231,7 +2234,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Disoccupazione Svizzera per frontalieri: importi e durata 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €1.425,21 + 25% dell'eccedenza, con tetto mensile di circa €1.550 lordi. La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera AD/ALV pari al 70-80% dello stipendio con tetto CHF 12.350/mese per massimo 18 mesi (fonte: SECO, art. 8 LADI). La residenza fiscale italiana non cambia la durata." }
+ "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera AD/ALV pari al 70-80% dello stipendio con tetto CHF 12.350/mese per massimo 18 mesi (fonte: SECO, art. 8 LADI). La residenza fiscale italiana non cambia la durata.` }
  },
  {
  "@type": "Question",
@@ -2488,7 +2491,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi con tempi medi d'attesa più bassi al mattino sono Zenna-Dirinella (2-5 min, Locarnese), Ponte Tresa (5-15 min, Luganese ovest), Luino-Fornasette (4-10 min, Malcantone) e Bizzarone-Novazzano (4-10 min, Mendrisiotto). Brogeda A2 e Chiasso Centro restano i più congestionati con 15-30 minuti di coda nelle fasce di punta. Verifica i tempi aggiornati sulle webcam BAZG/USTRA incorporate nelle schede di ogni valico." } },
  { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
  { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: la mappa incorpora i feed live di BAZG (Ufficio federale della dogana e della sicurezza dei confini) e di USTRA (Ufficio federale delle strade) per i valichi autostradali Chiasso-Brogeda e Gaggiolo. I feed si aggiornano ogni 60-120 secondi. Per i valichi minori senza webcam ufficiale pubblichiamo i tempi medi calcolati dai dati storici BAZG delle ultime 12 settimane per ogni fascia oraria." } },
- { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2026?", "acceptedAnswer": { "@type": "Answer", "text": "La mappa del confine Italia-Svizzera 2026 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche la fascia dei 146 comuni italiani entro 20 km in linea d'aria, requisito per lo status di frontaliere fiscale secondo il Nuovo Accordo del 17 luglio 2023." } },
+ { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2026?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2026 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
  { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Tempi ottimali dal centro di Lugano: 25-35 min via autostrada A2 verso Como, 20-25 min verso Varese via Ponte Tresa in orari non di punta. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
  { "@type": "Question", "name": "La mappa confine Svizzera-Italia mostra anche le dogane secondarie?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. La nostra mappa confine Svizzera-Italia distingue i 4 valichi principali aperti 24/7 (Chiasso-Brogeda A2, Chiasso Strada, Gaggiolo, Ponte Tresa) dalle 5 dogane secondarie con orari ridotti (Bizzarone-Novazzano 06:00-23:00, Luino-Fornasette 06:00-21:00, Zenna-Dirinella 06:00-22:00, Maslianico-Roggiana 05:00-23:00, Chiasso Centro 05:00-01:00). Per ogni valico indichiamo orari, stato attuale (aperto/chiuso/coda), tipologia di merci ammesse e restrizioni (es. Pizzamiglio/Maslianico non ammette camion > 3,5 t). Dati ufficiali UDSC/BAZG aggiornati mensilmente." } }
  ],

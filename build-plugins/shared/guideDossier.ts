@@ -233,11 +233,13 @@ const BORDER_MAP_PATHS: Record<GuideDossierLocale, string> = {
   fr: '/fr/guide-frontalier/carte-live-passages-frontaliers/',
 };
 
-const LEGACY_TOOL_PATHS: Record<GuideDossierLocale, { permit: string; car: string }> = {
-  it: { permit: '/strumenti/permesso-g-vs-b/', car: '/strumenti/costo-auto/' },
-  en: { permit: '/tools/permit-g-vs-b/', car: '/tools/car-cost/' },
-  de: { permit: '/werkzeuge/bewilligung-g-vs-b/', car: '/werkzeuge/autokosten/' },
-  fr: { permit: '/outils/permis-g-vs-b/', car: '/outils/cout-voiture/' },
+// Confronto dei permessi e costo dell'auto sono due pagine della guida: i vecchi
+// percorsi `/strumenti/…` esistono solo nel router della SPA e su CDN danno 404.
+const GUIDE_TOOL_PATHS: Record<GuideDossierLocale, { permit: string; car: string }> = {
+  it: { permit: '/guida-frontaliere/confronta-permesso-g-vs-b/', car: '/guida-frontaliere/costo-auto-pendolare/' },
+  en: { permit: '/en/cross-border-guide/compare-permit-g-vs-b/', car: '/en/cross-border-guide/commuting-car-costs/' },
+  de: { permit: '/de/grenzgaenger-ratgeber/bewilligung-g-vs-b/', car: '/de/grenzgaenger-ratgeber/pendler-autokosten/' },
+  fr: { permit: '/fr/guide-frontalier/comparer-permis-g-vs-b/', car: '/fr/guide-frontalier/cout-voiture-pendulaire/' },
 };
 
 export function isGuideDossierIndexPath(canonicalPath: string): boolean {
@@ -262,7 +264,10 @@ export function resolveStaticGuideAction(canonicalPath: string, locale: GuideDos
   if (actionKey === 'salary') href = `${LOCALE_CALC_PREFIX[locale]}/`;
   else if (actionKey === 'map') href = BORDER_MAP_PATHS[locale];
   else if (actionKey === 'health') href = HEALTH_PREMIUM_COMPARATOR_PATH[locale];
-  else href = LEGACY_TOOL_PATHS[locale][actionKey];
+  else href = GUIDE_TOOL_PATHS[locale][actionKey];
+
+  // La pagina che contiene gia' lo strumento non rimanda a se stessa.
+  if (href === `${canonicalPath.replace(/\/+$/, '')}/`) return null;
 
   return { href, label: GUIDE_ACTION_LABELS[locale][actionKey] };
 }
