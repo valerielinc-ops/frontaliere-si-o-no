@@ -149,6 +149,17 @@ export function renderHubJobAnswer({ locale, where, facts, sectors, employers, n
     + `${sentence(locale, FIELDS[locale], sectors)}${sentence(locale, EMPLOYERS[locale], employers)}</p>`;
 }
 
+/** Heading of the list, newest first; it says «posti di lavoro» and «annunci» where the H1 says «offerte». */
+export function hubListHeading(locale: HubAnswerLocale, where: string): string {
+  switch (locale) {
+    case 'it': return `Posti di lavoro ${where}: gli annunci più recenti`;
+    case 'en': return `Latest job openings ${where}`;
+    case 'de': return `Neueste offene Stellen ${where}`;
+    case 'fr':
+    default: return `Emplois ${where} : les annonces les plus récentes`;
+  }
+}
+
 const SISTER_HEADING: Record<HubAnswerLocale, string> = {
   it: 'Offerte di lavoro in altre località',
   en: 'Jobs in other towns',

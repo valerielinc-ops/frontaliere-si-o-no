@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderHubJobAnswer, renderSisterHubLinks, summarizeHubJobs } from '@/build-plugins/shared/hubJobAnswer';
+import { hubListHeading, renderHubJobAnswer, renderSisterHubLinks, summarizeHubJobs } from '@/build-plugins/shared/hubJobAnswer';
 
 const NOW = new Date('2026-12-23T09:00:00.000Z');
 const daysBefore = (n: number): string => new Date(NOW.getTime() - n * 86_400_000).toISOString();
@@ -63,6 +63,13 @@ describe('renderHubJobAnswer', () => {
       { label: 'infermieri', count: 5, href: '/cerca-lavoro-ticino/infermieri/' }, { label: 'A & B', count: 2 }, { label: 'autisti', count: 2 },
     ]);
     expect(html).toContain('<a href="/cerca-lavoro-ticino/infermieri/">infermieri</a> (5), A &amp; B (2) e autisti (2).');
+  });
+});
+
+describe('hubListHeading', () => {
+  it('uses the other words people search for', () => {
+    expect(hubListHeading('it', 'a Lugano')).toBe('Posti di lavoro a Lugano: gli annunci più recenti');
+    expect(hubListHeading('de', 'im Kanton Zürich')).toBe('Neueste offene Stellen im Kanton Zürich');
   });
 });
 
