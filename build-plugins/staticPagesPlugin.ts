@@ -2030,18 +2030,27 @@ export function visibleFaqLimit(italianPath: string): number {
  return FULL_VISIBLE_FAQ_PATHS.has(italianPath.replace(/\/+$/, '')) ? Number.POSITIVE_INFINITY : 5;
 }
 
+/**
+ * Testa del `<main>` di /calcola-stipendio/: introduzione, avvio del calcolo e
+ * gli esempi lordo -> netto (calcolati dal motore al build), fuori da
+ * `<aside>`/`<details>`. L'app mostra la stessa tabella sotto il calcolatore:
+ * qui il posto del calcolatore e' riservato, cosi' la tabella non compare nella
+ * prima schermata per poi scendere quando l'app prende la pagina.
+ */
+export function calculatorMainBlocks(locale: HpSeoLocale): string[] {
+ const copy = calculatorEntryCopy[locale];
+ return [
+  `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(locale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[locale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
+  // Inline, not a utility class: the en/de/fr pages load index.css after first
+  // paint, and a reserve that appears late pushes everything below it down.
+  '<div aria-hidden="true" data-calculator-reserve style="min-height:100vh"></div>',
+  renderFiscalExamplesTable(locale),
+ ];
+}
+
 export function injectCalculatorSeoContent(html: string, locale: HpSeoLocale): string {
  if (html.includes('id="calc-seo-block"')) return html;
- // Esempi lordo -> netto: righe calcolate dal motore al build, mai scritte a mano.
- const rawBlock = CALCULATOR_SEO_BLOCK_HTML[locale] ?? CALCULATOR_SEO_BLOCK_HTML.it;
- // Tabella prima del titolo delle FAQ (l'ultimo <h2> prima del <dl>); in coda se manca.
- const faqListAt = rawBlock.indexOf('<dl');
- const faqHeadingAt = faqListAt >= 0 ? rawBlock.lastIndexOf('<h2', faqListAt) : -1;
- const examples = renderFiscalExamplesTable(locale, { bare: true });
- const blockHtml = faqHeadingAt >= 0
-  ? `${rawBlock.slice(0, faqHeadingAt)}${examples}${rawBlock.slice(faqHeadingAt)}`
-  : rawBlock.replace('</aside>', `${examples}</aside>`);
- const block = collapsifySeoBlock(blockHtml);
+ const block = collapsifySeoBlock(CALCULATOR_SEO_BLOCK_HTML[locale] ?? CALCULATOR_SEO_BLOCK_HTML.it);
  if (!html.includes('</body>')) return html;
  // Inject orphan-pillar pill-rail next to the calc SEO block: the
  // calculator landing is a top-3 traffic page so it doubles as a
@@ -5449,12 +5458,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // For TI these are byte-identical to the previous inline strings.
  for (const block of tiHubBlocks.slice(leadingCount)) editorialBlocks.push(block);
  } else if (calculatorLocale) {
- // Submit the existing URL-state contract before the interactive controls hydrate.
- // Salary and household details are entered directly in the calculator.
- const copy = calculatorEntryCopy[calculatorLocale];
- editorialBlocks.push(
-     `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(calculatorLocale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[calculatorLocale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
- );
  // Curated-scenario navigator — closes the orphan-graph for every
  // hand-curated calcola-stipendio landing page in seo-landing.ts
  // (stipendio-netto-40000-chf, confronto-permesso-g-vs-b-entro-20km,
@@ -5924,6 +5927,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  if (italianPath.replace(/\/+$/, '') === '/compara-servizi/cambio-franco-euro') {
   editorialBlocks.unshift(renderRevenueNoteHtml(locale as 'it' | 'en' | 'de' | 'fr'));
  }
+
+ // Calculator index, all four locales: the start of the calculation and the
+ // examples table head the <main>. Added here because en/de/fr are filled by
+ // the SECTION_EDITORIAL branch above and never reach the Italian one.
+ if (calculatorLocale) editorialBlocks.unshift(...calculatorMainBlocks(calculatorLocale));
 
  // Treat a block as raw HTML when it starts with a block-level tag OR when it
  // contains any HTML tag at all (e.g. paragraphs that begin with text but
