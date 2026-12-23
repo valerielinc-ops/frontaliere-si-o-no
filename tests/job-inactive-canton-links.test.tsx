@@ -3,8 +3,8 @@
  * point at pages the build publishes; otherwise at the canton listing.
  */
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, createEvent, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import JobExpiredView from '@/components/community/JobExpiredView';
 import JobOrphanView from '@/components/community/JobOrphanView';
 import { jobCompanyTarget, jobLocationTarget } from '@/services/jobCantonListing';
@@ -12,6 +12,7 @@ import { parsePath } from '@/services/router';
 import { ALL_CANTON_CODES } from '@/build-plugins/shared/cantonSection';
 import { getCantonCities, resolveCantonCityHub } from '@/build-plugins/shared/cantonCities';
 import { setLocale } from '@/services/i18n';
+import { __resetEmployerHubCounts, fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
 import type { ExpiredJob } from '@/hooks/useExpiredJob';
 
 vi.mock(import('@/services/authService'), async (importOriginal) => ({
@@ -145,20 +146,56 @@ describe('vanished ad view', () => {
   // Nothing but the section of the URL is proven: no title, employer or place
   // read from the slug may be shown as the ad's.
   it.each([
-    ['it', 'Lavoro in Zurigo: offerte attive', '/cerca-lavoro-zurigo/cuoco-acme-uster/'],
-    ['en', 'Jobs in Zürich: open positions', '/en/find-jobs-zurich/cuoco-acme-uster/'],
+    ['it', 'Lavoro nel Canton Zurigo: offerte attive', '/cerca-lavoro-zurigo/cuoco-acme-uster/'],
+    ['en', 'Jobs in the canton of Zürich: open positions', '/en/find-jobs-zurich/cuoco-acme-uster/'],
     ['de', 'Stellen im Kanton Zürich: offene Angebote', '/de/jobs-in-zurich/cuoco-acme-uster/'],
     ['fr', 'Emploi dans le canton de Zurich : offres ouvertes', '/fr/trouver-emploi-zurich/cuoco-acme-uster/'],
   ] as const)('is the open vacancies of the canton of its URL in %s', (locale, heading, href) => {
     setLocale(locale);
     const { container } = render(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={openJobs} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading);
-    expect(container.textContent).not.toMatch(/Infermiera|Winterthur|Pizzaiolo/);
-    expect(screen.queryByRole('button', { name: 'Migros' })).toBeNull();
+    expect(container.textContent).not.toMatch(/Infermiera|Migros|Winterthur|Pizzaiolo/);
     const cards = [...container.querySelectorAll('[data-job-orphan-related-grid] a')];
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([href]);
     const gate = container.querySelector('#job-auth-gate')!;
     expect(gate.compareDocumentPosition(cards[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  describe('the employer its address suggests', () => {
+    beforeEach(() => {
+      __resetEmployerHubCounts();
+      // The build emitted a hub for Migros: only the view decides whether to link it.
+      vi.stubGlobal('fetch', vi.fn(async (url: unknown) => (
+        String(url).includes('employer-job-counts') ? { ok: true, json: async () => ({ migros: 50 }) } : { ok: false, json: async () => null })));
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      __resetEmployerHubCounts();
+    });
+    const links = (container: HTMLElement) => ({
+      follow: container.querySelector('[data-company-follow-inline]'),
+      hub: container.querySelector('a[href*="/aziende/"]'),
+    });
+
+    it('is not shown, before or after access, while no open vacancy names it', async () => {
+      const { container, rerender } = render(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={openJobs} />);
+      expect(container.querySelector('#job-auth-gate')).not.toBeNull();
+      await act(async () => { await fetchEmployerHubCounts(); });
+      expect(links(container)).toEqual({ follow: null, hub: null });
+      expect(container.textContent).not.toMatch(/Migros|non è più disponibile/i);
+      rerender(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={openJobs} hasAccess />);
+      await act(async () => { await fetchEmployerHubCounts(); });
+      expect(links(container)).toEqual({ follow: null, hub: null });
+      expect(container.textContent).not.toMatch(/Migros/i);
+    });
+
+    it('gets its hub and its alert from an open vacancy that names it', async () => {
+      const proof = { company: 'Migros', companyKey: 'migros', canton: 'ZH', location: 'Zürich', slug: 'cassa-migros-zurich', title: 'Cassa' };
+      const { container } = render(<JobOrphanView slug="infermiera-migros-winterthur" canton="ZH" activeJobs={[...openJobs, proof]} />);
+      await waitFor(() => expect(links(container).hub).not.toBeNull());
+      expect(links(container).hub!.getAttribute('href')).toBe('/aziende/migros/');
+      expect(links(container).follow!.getAttribute('data-company-follow-inline')).toBe('migros');
+    });
   });
 
   it('opens a listed vacancy in-app', () => {

@@ -30,7 +30,8 @@ import localitiesFile from '../../data/swiss-locality-postal-codes.json';
 import { splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { PROFESSION_TAXONOMY, normalizeText, stemToken } from '../../scripts/lib/profession-taxonomy.mjs';
 import { TEXT_RESCUE_AMBIGUOUS_TOKENS } from '../../scripts/lib/target-swiss-locations.mjs';
-import { CANTON_CODES, frenchCantonOfPhrase, getCantonLabel, resolveCantonGroup } from '../../services/cantonList';
+import { CANTON_CODES, getCantonLabel, resolveCantonGroup } from '../../services/cantonList';
+import { cantonScopeText, openVacanciesHeading } from '../../services/openVacanciesHeading';
 import { cantonsOfName } from './archivedRecordCanton';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { JOB_ROLE_LABELS } from './jobRoleLabels';
@@ -273,20 +274,11 @@ function whereText(locale: LandingLocale, scope: Scope): string {
     const city = CITY_EXONYMS[scope.place.slug]?.[locale] ?? scope.place.name;
     return { it: `a ${city}`, en: `in ${city}`, de: `in ${city}`, fr: frenchAt(city) }[locale];
   }
-  if (scope.canton) {
-    const name = getCantonLabel(scope.canton, locale);
-    return { it: `nel Canton ${name}`, en: `in the canton of ${name}`, de: `im Kanton ${name}`, fr: frenchCantonOfPhrase(name) }[locale];
-  }
-  return { it: 'in Svizzera', en: 'in Switzerland', de: 'in der Schweiz', fr: 'en Suisse' }[locale];
+  return cantonScopeText(scope.canton, locale);
 }
 
 function headingText(locale: LandingLocale, scope: Scope): string {
-  const where = whereText(locale, scope);
-  const role = scope.role ? JOB_ROLE_LABELS[scope.role]?.[locale] : undefined;
-  if (locale === 'it') return `Lavoro ${role ? `${role} ` : ''}${where}: offerte attive`;
-  if (locale === 'en') return `${role ? `${role} jobs` : 'Jobs'} ${where}: open positions`;
-  if (locale === 'de') return `Stellen ${role ? `${role} ` : ''}${where}: offene Angebote`;
-  return `Emploi ${role ? `${role} ` : ''}${where} : offres ouvertes`;
+  return openVacanciesHeading(whereText(locale, scope), locale, scope.role ? JOB_ROLE_LABELS[scope.role]?.[locale] : undefined);
 }
 
 const COPY: Record<LandingLocale, {

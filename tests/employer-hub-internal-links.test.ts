@@ -270,13 +270,21 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     // no such proof: making it an anchor re-opens the burkhalter-group blank
     // page through middle-click / cmd-click / "open in new tab".
     //
-    // JobOrphanView has no such control: it names no employer as the ad's.
+    // JobOrphanView has no such control: it links an employer only through the
+    // hub and the alert, and only when an open vacancy names it (next case).
     // JobBoard is excluded on purpose: its company control is an `<a>` whose
     // click handler navigates through `openCompanyFilter`, a pre-existing shape
     // this change neither introduced nor touched.
     const src = readRepoFile(rel);
     expect(src).toContain('onClick={handleCompanyClick}');
     expect(src).not.toContain('href={companyHref}');
+  });
+
+  it('the orphan view links no employer read from the address alone', () => {
+    // Behaviour, before and after access: tests/job-inactive-canton-links.test.tsx.
+    const src = readRepoFile('components/community/JobOrphanView.tsx');
+    expect(src).toContain('<EmployerHubCta company={employer?.company} companyKey={employer?.companyKey}');
+    expect(src).not.toMatch(/company=\{slugParts/);
   });
 
   it('links both active-ad layouts and the company listing to the canonical hub', () => {

@@ -169,6 +169,8 @@ describe('Offer status gated behind auth (logged-out)', () => {
    const gate = container.querySelector('#job-auth-gate')!;
    const list = container.querySelector('[data-job-orphan-related-grid]')!;
    expect(gate.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(container.textContent).not.toMatch(/non è più disponibile|supsi/i);
+   expect(container.querySelector('[data-company-follow-inline]')).toBeNull();
    rerender(<JobOrphanView slug="cuoco-supsi-lugano" hasAccess />);
    expect(container.textContent).not.toMatch(/non è più disponibile/i);
   } finally { delete seeded.__STATIC_BODY_HTML__; }
@@ -181,11 +183,17 @@ describe('Offer status gated behind auth (logged-out)', () => {
   try {
    const { container, rerender } = render(<JobOrphanView slug="annuncio-di-partenza" canton="TI" hasAccess />);
    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Annuncio di partenza');
-   window.history.pushState({}, '', '/cerca-lavoro-ticino/commessa-abbigliamento-lugano/');
-   rerender(<JobOrphanView slug="commessa-abbigliamento-lugano" canton="TI" hasAccess />);
-   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro in Ticino: offerte attive');
-   expect(container.textContent).not.toMatch(/partenza|abbigliamento/i);
-   // Before access nothing says the ad is gone; after it, the visitor may know.
+   const opened = 'commessa-abbigliamento-migros-lugano';
+   window.history.pushState({}, '', `/cerca-lavoro-ticino/${opened}/`);
+   // Before access nothing says the ad is gone, nor whose it was.
+   rerender(<JobOrphanView slug={opened} canton="TI" hasAccess={false} />);
+   expect(container.querySelector('#job-auth-gate')).not.toBeNull();
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro nel Canton Ticino: offerte attive');
+   expect(container.textContent).not.toMatch(/partenza|abbigliamento|migros|non è più disponibile/i);
+   expect(container.querySelector('[data-company-follow-inline]')).toBeNull();
+   // After it, the visitor may know the ad is gone.
+   rerender(<JobOrphanView slug={opened} canton="TI" hasAccess />);
+   expect(container.textContent).not.toMatch(/partenza|abbigliamento|migros/i);
    expect(container.textContent).toMatch(/non è più disponibile/i);
   } finally {
    window.history.replaceState({}, '', landingUrl);

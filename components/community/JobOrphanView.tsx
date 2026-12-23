@@ -15,7 +15,7 @@ import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
 
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield } from 'lucide-react';
-import { useLocale, t, getCantonI18nParams, type Locale } from '@/services/i18n';
+import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
 import { Analytics } from '@/services/analytics';
@@ -28,7 +28,7 @@ import { currentJobGateAssignment, recordJobGateExposure, shouldBypassJobGateExp
 import { getJobGateSubscriberVariant, JOBGATE_EXPERIMENT_ID } from '@/services/jobGateExperiment';
 import { jobGateSkin } from '@/components/community/jobGateSkin';
 import EmailConsentCheckbox from '@/components/shared/EmailConsentCheckbox';
-import { CRAWLED_COMPANY_LOGOS, resolveCompanyLogoUrl } from '@/services/jobDataNormalization';
+import { resolveCompanyLogoUrl } from '@/services/jobDataNormalization';
 import { handleCompanyLogoError } from '@/services/logoService';
 import { cdnImageUrl } from '@/services/cdnImageBase';
 import { AD_SLOTS, shouldPlaceInfeedAd } from '@/services/adsenseSlots';
@@ -44,6 +44,8 @@ import { AGGREGATE_KEY, SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonS
 import { jobCantonListing, resolveJobListingCanton, type ActiveEmployerJob } from '@/services/jobCantonListing';
 import { buildPath } from '@/services/router';
 import { onLandingUrl } from '@/services/seededExpiredJob';
+import { cantonScopeText, openVacanciesHeading } from '@/services/openVacanciesHeading';
+import { canonicalCompanyProfileSlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import { isSpontaneousJob } from '@/services/spontaneousApplications';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
@@ -238,13 +240,6 @@ type OpenJob = ActiveEmployerJob & {
  * the link to it was printed. Its section is all it proves, so the view is the
  * open vacancies of that canton, like the page the build writes for such a URL.
  */
-const SECTION_HEADING: Record<Locale, (where: string) => string> = {
- it: (where) => `Lavoro ${where}: offerte attive`,
- en: (where) => `Jobs ${where}: open positions`,
- de: (where) => `Stellen ${where}: offene Angebote`,
- fr: (where) => `Emploi ${where} : offres ouvertes`,
-};
-
 function openJobsOfSection(jobs: readonly OpenJob[], section: string, locale: Locale): ActiveJobLink[] {
  const links: ActiveJobLink[] = [];
  for (const job of jobs) {
@@ -344,7 +339,8 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  const sectionSlug = SECTION_BY_LOCALE[locale] ?? SECTION_BY_LOCALE.it;
  const listingPath = `${prefix}/${sectionSlug}/`.replace(/\/+/g, '/');
  const allJobs = jobCantonListing({ canton }, locale);
- const heading = staticHeading?.text ?? SECTION_HEADING[locale](getCantonI18nParams(allJobs.canton).cantonPrep);
+ const heading = staticHeading?.text
+ ?? openVacanciesHeading(cantonScopeText(allJobs.canton === AGGREGATE_KEY ? null : allJobs.canton, locale), locale);
 
  // A reading of the URL, for statistics and for prefilled fields. Never shown as
  // the title, employer or place of the ad: no record proves them.
@@ -364,23 +360,24 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  analyticsValue: `${slugParts.company ?? ''}_${slugParts.title}`,
  });
 
- // Derive companyKey from slug by matching the longest known key written in it
- // (CRAWLED_COMPANY_LOGOS is keyed by the same companyKey used in adapters/jobs).
- // The hub link and the follow CTA (#5012) share this one: a second
- // normalisation would be free to disagree about which employer the slug names.
- const derivedCompanyKey = useMemo(() => {
- const keys = Object.keys(CRAWLED_COMPANY_LOGOS).sort((a, b) => b.length - a.length);
- return keys.find((k) => `-${slug}-`.includes(`-${k}-`)) || '';
- }, [slug]);
+ /**
+  * The employer of the two header links. The address only suggests one: until an
+  * open vacancy carries the same employer no record names it, and neither link is
+  * shown. Name and key are the vacancy's own, so the hub and the alert (#5012)
+  * mean the employer the site knows.
+  */
+ const employer = useMemo(() => {
+ if (!slugParts.company) return null;
+ const wanted = canonicalCompanyProfileSlug(slugParts.company);
+ return activeJobs.find((job) => job.company && !isSpontaneousJob(job)
+  && canonicalCompanyProfileSlug(job.company, job.companyKey) === wanted) ?? null;
+ }, [activeJobs, slugParts.company]);
  // Memoized: it scans the active pool, and this view re-renders at every key
  // typed in the email field.
  const activeJobLinks = useMemo(
  () => staticBodyHtml ? extractActiveJobLinks(staticBodyHtml) : openJobsOfSection(activeJobs, allJobs.canton, locale),
  [staticBodyHtml, activeJobs, allJobs.canton, locale],
  );
-
- // The evergreen `/aziende/<slug>/` hub is resolved inside <EmployerHubCta>
- // (see `employerHubCta` below), which owns both the hook and the markup.
 
  // ── Analytics ──
 
@@ -606,15 +603,14 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
   *
   * The ad is not in the current dataset, so there is nothing left to apply to;
   * "tell me when this employer posts again" is the only offer that still helps.
-  * Only rendered when the slug actually MATCHED a known employer
-  * (`slugParts.company` is null otherwise) — a guessed name would be persisted
-  * as the alert's company key and silently never match anything.
+  * A guessed name would be persisted as the alert's company key and silently
+  * never match anything: only the employer of an open vacancy is followed.
   */
- const companyFollowCta = slugParts.company ? (
+ const companyFollowCta = employer?.company ? (
    <Suspense fallback={null}>
      <CompanyFollowCta
-       company={slugParts.company}
-       companyKey={derivedCompanyKey || null}
+       company={employer.company}
+       companyKey={employer.companyKey || null}
        locale={locale as Locale}
        surface="company_follow_orphan"
        sourceJobSlug={slug}
@@ -623,19 +619,10 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
    </Suspense>
  ) : null;
 
- /**
-  * The one permanent destination an orphan slug can still offer.
-  *
-  * Shared with JobExpiredView and with the ACTIVE ad in JobBoard — the link,
-  * the existence proof and the anchor all live in
-  * `components/community/EmployerHubCta.tsx`. `slugParts.company` is only a
-  * heuristic read of the URL, so it is passed as a CANDIDATE: the component
-  * resolves it through `canonicalCompanyProfileSlug` and renders nothing
-  * unless that slug is present, above the floor, in the map the emitter
-  * publishes for pages it actually wrote.
-  */
+ // Shared with JobExpiredView and the ACTIVE ad: `EmployerHubCta` owns the link,
+ // the anchor and the proof that the build emitted the hub.
  const employerHubCta = (
- <EmployerHubCta company={slugParts.company} companyKey={derivedCompanyKey} locale={locale as Locale} />
+ <EmployerHubCta company={employer?.company} companyKey={employer?.companyKey} locale={locale as Locale} />
  );
 
  const jobHeaderCard = (
