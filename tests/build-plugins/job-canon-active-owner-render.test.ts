@@ -103,9 +103,11 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     expect(masterBridgeHtml).toContain(`window.__BRIDGE_TARGET_SLUG__="${owner.slugByLocale.de}"`);
     // The ad page shows the trail its JSON-LD declares: home, canton, city, ad.
     const ownerHtml = read(owner.slugByLocale.de);
-    const trail = /<nav class="bn s-bcr" aria-label="breadcrumb">([\s\S]*?)<\/nav>/.exec(ownerHtml)?.[1] ?? '';
-    expect([...trail.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(['/de/', '/de/jobs-in-bern/', '/de/jobs-in-bern/bern/']);
-    expect(trail).toContain(`<span aria-current="page">${owner.title}</span>`);
+    // The page is minified: quotes around simple attribute values are optional.
+    const trail = /<nav [^>]*aria-label=["']?breadcrumb["']?[^>]*>([\s\S]*?)<\/nav>/.exec(ownerHtml)?.[1] ?? '';
+    expect([...trail.matchAll(/href=["']?([^"'\s>]+)/g)].map((match) => match[1])).toEqual(['/de/', '/de/jobs-in-bern/', '/de/jobs-in-bern/bern/']);
+    expect(trail).toMatch(/<span aria-current=["']?page["']?>/);
+    expect(trail).toContain(`>${owner.title}</span>`);
     expect(ownerHtml).toContain('"item":"https://frontaliereticino.ch/de/jobs-in-bern/bern/"');
     const archiveHtml = read(archived.slug);
     expect(archiveHtml).toContain(`href="https://frontaliereticino.ch${route(archived.slug)}"`);
