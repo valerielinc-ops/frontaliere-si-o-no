@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
 import { AGGREGATE_KEY, ALL_CANTON_CODES, resolveCantonSection, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
 import { CANTON_DISPLAY } from '@/build-plugins/shared/cantonDisplay';
-import { renderJobExploreLinks } from '@/build-plugins/shared/jobExploreLinks';
+import { renderJobExploreLinks, resolveJobCityHub } from '@/build-plugins/shared/jobExploreLinks';
 import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { SECTOR_HUB_SLUG } from '@/build-plugins/shared/jobSectorPaths';
 
@@ -32,6 +32,51 @@ describe('hub links of a job page', () => {
 
   it('adds no pill row without a city or a sector', () => {
     expect(renderJobExploreLinks({ locale: 'de', linkCanton: 'ZH' })).toBe('');
+  });
+});
+
+describe('the town link of a job page', () => {
+  const link = (canton: string, location: string) => LOCALES.map((locale) =>
+    renderJobExploreLinks({ locale, linkCanton: canton, city: resolveJobCityHub(canton, { location }) }));
+
+  it('goes to the hub of the job town, in every canton, and says what it is', () => {
+    const pages = link('ZH', 'Winterthur');
+    expect(pages.map((html) => hrefs(html)[0])).toEqual([
+      '/cerca-lavoro-zurigo/winterthur/', '/en/find-jobs-zurich/winterthur/',
+      `/de/${resolveCantonSection('de', 'ZH')}/winterthur/`, `/fr/${resolveCantonSection('fr', 'ZH')}/winterthur/`,
+    ]);
+    expect(pages[0]).toContain('Offerte di lavoro a Winterthur');
+    expect(pages[3]).toContain('Offres d’emploi à Winterthour');
+    expect(link('TI', 'Lugano')[0]).toContain('href="/cerca-lavoro-ticino/lugano/"');
+    expect(link('GE', 'Genève')[0]).toContain('Offerte di lavoro a Ginevra');
+  });
+
+  it.each([['ZH', 'Remote'], [AGGREGATE_KEY, 'Zürich'], ['LU', 'Emmenbrücke']])(
+    'adds no link when the hub is not known: %s, %s', (canton, location) => {
+      expect(resolveJobCityHub(canton, { location })).toBeUndefined();
+    });
+
+  it.each([['ZH', 'Lugano'], ['ZH', 'Sede di Lugano'], [AGGREGATE_KEY, 'Remote, Lugano'], ['VD', 'Chiasso']])(
+    'adds no link to a town of another canton: %s, %s', (canton, location) => {
+      expect(resolveJobCityHub(canton, { location, addressLocality: 'Lugano' })).toBeUndefined();
+    });
+
+  it('finds the main Ticino towns anywhere in the location of a Ticino job', () => {
+    expect(resolveJobCityHub('TI', { location: 'Sede di Lugano' })).toEqual({ canton: 'TI', slug: 'lugano', display: 'Lugano' });
+  });
+
+  it.each([
+    ['BE', 'Biel', 'biel-bienne'], ['BE', 'Bienne', 'biel-bienne'], ['BE', 'Biel (BE)', 'biel-bienne'], ['BE', 'Biel/Bienne', 'biel-bienne'],
+    ['GR', 'Ilanz', 'ilanz-glion'], ['GR', 'Disentis', 'disentis-muster'], ['GR', 'Ems', 'domat-ems'],
+    ['BASILEA', 'Biel-Benken', 'biel-benken'],
+  ])('knows a town by either of its two names: %s, %s', (canton, location, slug) => {
+    expect(resolveJobCityHub(canton, { location })?.slug).toBe(slug);
+  });
+
+  it('does not take a town of another canton for the town its name begins with', () => {
+    expect(resolveJobCityHub('BE', { location: 'Biel-Benken' })).toBeUndefined();
+    expect(resolveJobCityHub('TI', { location: 'Lugano-Paradiso' })?.slug).toBe('lugano');
+    expect(resolveJobCityHub('BASILEA', { location: 'Pratteln BL' })?.slug).toBe('pratteln');
   });
 });
 
@@ -67,6 +112,14 @@ describe('a job whose canton is not stated', () => {
   ])('reads the canton named in words: %s', (location, canton) => {
     expect(resolveJobLinkCanton({ location })).toBe(canton);
     expect(sectorLinks({ location }).map(([own]) => [own])).toEqual(sectorPage(canton));
+  });
+
+  it.each([
+    ['Emmenbrücke', 'LU'], ['Fleurier', 'NE'], ['Brunnen', 'SZ'], ['Gampel', 'VS'], ['Trübbach', 'SG'], ['Jona', 'SG'],
+  ])('places a locality that is no municipality: %s', (location, canton) => {
+    expect(resolveJobLinkCanton({ location })).toBe(canton);
+    // The address of the job page itself does not move.
+    expect(resolveJobCanton({ location })).toBe('TI');
   });
 
   it('reads every canton name in the four languages', () => {

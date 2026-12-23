@@ -114,19 +114,34 @@ const CITY_HUB_LOOKUP = new Map<string, Map<string, { slug: string; display: str
  * per municipality, and links to it must resolve the location the same way.
  */
 export function resolveCantonCityHub(canton: string, location: string): { slug: string; display: string } | null {
-  const rawSlug = normalizeCitySlug(String(location || '').split(/[,(]/)[0].trim());
+  const place = String(location || '').split(/[,(]/)[0].trim();
+  const rawSlug = normalizeCitySlug(place);
   if (!rawSlug) return null;
   let lookup = CITY_HUB_LOOKUP.get(canton);
   if (!lookup) {
     lookup = new Map();
-    for (const city of getCantonCities(canton)) {
+    const cities = getCantonCities(canton);
+    for (const city of cities) {
       const slug = normalizeCitySlug(city);
       // Strip the parenthetical disambiguator from display ("Aesch (BL)" → "Aesch").
       const display = String(city).replace(/\s*\([^)]*\)\s*$/, '').trim();
       if (slug && !lookup.has(slug)) lookup.set(slug, { slug, display });
     }
+    // «Biel» and «Bienne» are Biel/Bienne, «Ilanz» is Ilanz/Glion. After the whole
+    // names, so a half never takes the place of a municipality called like it.
+    for (const city of cities) {
+      const hub = lookup.get(normalizeCitySlug(city));
+      for (const half of city.includes('/') ? city.split('/') : []) {
+        const slug = normalizeCitySlug(half);
+        if (hub && slug && !lookup.has(slug)) lookup.set(slug, hub);
+      }
+    }
     CITY_HUB_LOOKUP.set(canton, lookup);
   }
+  const whole = lookup.get(rawSlug);
+  // The whole name is a town of another canton: a Bern job in «Biel-Benken» (BL)
+  // is not in Biel/Bienne.
+  if (whole || getCityCanton(place)) return whole ?? null;
   // Fallback: "Pratteln BL" / "Lugano-Paradiso" — the first token usually is the city.
-  return lookup.get(rawSlug) ?? lookup.get(rawSlug.split('-')[0]) ?? null;
+  return lookup.get(rawSlug.split('-')[0]) ?? null;
 }

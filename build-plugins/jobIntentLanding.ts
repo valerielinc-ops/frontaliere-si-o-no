@@ -532,6 +532,8 @@ export type JobIntentLandingModel = {
   totalJobs: number;
   feed: { label: string; jobs: LandingJobLink[] };
   latestLabel: string;
+  /** Every job of the last days, also the ones the first list already shows. */
+  latestCount: number;
   latestJobs: LandingJobLink[];
   relatedLabel: string;
   relatedLinks: Array<{ label: string; href: string; count: number }>;
@@ -580,6 +582,7 @@ export function buildJobIntentLandingModel(options: {
     totalJobs: matches.length,
     feed: { label: copy.feedLabel, jobs: feed },
     latestLabel: copy.latestLabel,
+    latestCount: latest.length,
     latestJobs,
     relatedLabel: copy.relatedLabel,
     relatedLinks,

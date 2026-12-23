@@ -16,11 +16,10 @@
  * (emitted for every municipality of every canton), else the canton job board,
  * else the Swiss one when the name exists in several cantons.
  */
-import localitiesFile from '../../data/swiss-locality-postal-codes.json';
 import { KNOWN_CANTON_CODES } from '../../scripts/lib/job-location-display.mjs';
 import { canonicalSwissCityName } from '../../scripts/lib/target-swiss-locations.mjs';
 import { BASE_URL, buildCanonicalBridgePage } from '../constants';
-import { getCantonCities, normalizeCitySlug } from './cantonCities';
+import { normalizeCitySlug } from './cantonCities';
 import { CANTON_DISPLAY, getCantonDisplayName } from './cantonDisplay';
 import {
   AGGREGATE_KEY,
@@ -31,6 +30,7 @@ import {
 } from './cantonSection';
 import { renderCantonSeoProse } from './cantonSeoProse';
 import { buildSeoPageHtml } from './seoPageShell';
+import { swissPlaces, type SwissPlace } from './swissPlaces';
 import { composePlaceTitle, escapeForBudget as esc } from './titleSuffix';
 
 const LOCALES: readonly CantonLocale[] = ['it', 'en', 'de', 'fr'];
@@ -42,12 +42,8 @@ const CANTON_TAIL_MAX_TOKENS = 3;
 
 type RouteTable = Record<string, Record<string, string>>;
 
-export interface LocationFilterPlace {
-  /** Official name, or '' when the slug names a whole canton. */
-  display: string;
-  /** Canton group -> slug of the municipality's city hub, null when the place is no municipality. */
-  cantons: ReadonlyMap<string, string | null>;
-}
+/** `display` is '' when the slug names a whole canton. */
+export type LocationFilterPlace = SwissPlace;
 
 export interface LocationFilterRoute {
   locale: CantonLocale;
@@ -61,36 +57,6 @@ export interface LocationFilterRoute {
   ownSection: boolean;
   /** Path of the live page that lists these jobs, with trailing slash. */
   destination: string;
-}
-
-let placeIndex: Map<string, { display: string; cantons: Map<string, string | null> }> | undefined;
-
-function places(): ReadonlyMap<string, LocationFilterPlace> {
-  if (placeIndex) return placeIndex;
-  const index: NonNullable<typeof placeIndex> = new Map();
-  const add = (name: string, canton: string, isMunicipality: boolean): void => {
-    const official = name.replace(/\s*\([^)]*\)\s*$/, '').trim();
-    const hubSlug = isMunicipality ? normalizeCitySlug(name) : null;
-    const group = resolveCantonGroup(canton);
-    // "Biel/Bienne" is linked as "Biel" and as "Bienne" too.
-    for (const form of new Set([official, ...official.split('/')])) {
-      const slug = normalizeCitySlug(form);
-      if (!slug) continue;
-      const place = index.get(slug) ?? { display: form.trim(), cantons: new Map<string, string | null>() };
-      if (!place.cantons.get(group) || hubSlug === slug) place.cantons.set(group, hubSlug);
-      index.set(slug, place);
-    }
-  };
-  // Localities first: they keep the official spelling ("Zürich"), while
-  // getCantonCities() is ASCII-folded.
-  for (const [canton, localities] of Object.entries(localitiesFile.cantons)) {
-    for (const name of Object.keys(localities)) add(name, canton, false);
-  }
-  for (const canton of KNOWN_CANTON_CODES) {
-    for (const name of getCantonCities(canton)) add(name, canton, true);
-  }
-  placeIndex = index;
-  return index;
 }
 
 // Whole names only: a reader that finds a canton inside a longer text also finds
@@ -109,7 +75,7 @@ const CANTON_BY_SLUG: ReadonlyMap<string, string> = new Map(
 );
 
 function resolvePlace(name: string): LocationFilterPlace | null {
-  const exact = places().get(name);
+  const exact = swissPlaces().get(name);
   if (exact) return exact;
   const bare = name.replace(COUNTRY_TAIL, '').replace(POSTAL_CODE, '');
   if (bare !== name) return bare ? resolvePlace(bare) : null;
@@ -128,7 +94,7 @@ function resolvePlace(name: string): LocationFilterPlace | null {
     }
   }
   // Names in another language ("geneva"). Last: it drops the canton of "Buchs AG".
-  const translated = places().get(normalizeCitySlug(canonicalSwissCityName(name.replace(/-/g, ' '))));
+  const translated = swissPlaces().get(normalizeCitySlug(canonicalSwissCityName(name.replace(/-/g, ' '))));
   if (translated) return translated;
   const canton = name.length > 2 ? CANTON_BY_SLUG.get(name) : undefined;
   return canton ? { display: '', cantons: new Map([[canton, null]]) } : null;

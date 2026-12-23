@@ -32,6 +32,7 @@ const INVENTORY: Record<string, ReadonlyArray<{ html: RegExp; why: string }>> = 
   'components/community/JobBoard.tsx': [
     { html: /^renderJobDescriptionContent\(/, why: 'descrizione crawler completa serializzata da jobDescriptionTextToHtml e sanitizer allowlist condiviso' },
     { html: /^renderPublisherMarkdown\(/, why: 'markdown dei publisher: escape di tutto il testo PRIMA delle trasformazioni' },
+    { html: /^hubAnswerHtml$/, why: 'innerHTML di [data-hub-answer] della pagina statica stessa, scritto dalla build con escape di ogni nome' },
   ],
   'components/comparators/HealthInsurance.tsx': [
     { html: /^t\('health\.warningText'\)$/, why: 'traduzione di prima parte con markup controllato' },
