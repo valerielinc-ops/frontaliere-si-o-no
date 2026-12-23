@@ -336,6 +336,7 @@ describe('static page frame — ownership', () => {
     ['/calcolo-tredicesima-frontaliere/', 'tool'],
     ['/buongiorno-frontaliere/', 'tool'],
     ['/glossario-frontaliere/', 'tool'],
+    ['/contattaci/', 'tool'],
     ['/pubblica-offerta-gratuita/', 'tool'],
     ['/aziende-candidature-spontanee/', 'tool'],
     ['/articoli-frontaliere/', 'article-hub'],
