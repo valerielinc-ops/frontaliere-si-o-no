@@ -370,7 +370,7 @@ export const SkeletonFooterSlot: React.FC<{ height: string }> = ({ height }) => 
  * resolves and the full detail layout mounts, there is no large layout shift.
  */
 export const SkeletonJobDetail: React.FC = () => (
- <div className="space-y-4">
+ <div className="space-y-4" data-page-loading>
  {/* Back button */}
  <div className={`${pulse} w-32 h-5 rounded`} />
 
@@ -409,7 +409,7 @@ export const SkeletonJobDetail: React.FC = () => (
 );
 
 export const SkeletonJobBoard: React.FC = () => (
- <div className="space-y-4 min-h-[80vh]">
+ <div className="space-y-4 min-h-[80vh]" data-page-loading>
  {/* Header */}
  <div className="bg-gradient-to-br from-info-subtle to-accent-subtle rounded-2xl p-6">
  <h2 className="text-2xl font-bold font-display text-heading">Offerte di Lavoro Ticino</h2>
@@ -517,7 +517,7 @@ function isSeededJobDetailPath(): boolean {
  }
 }
 
-const SkeletonFallback: React.FC = () => {
+const RouteSkeleton: React.FC = () => {
  const firstSegment = getFirstSegment();
  // A job-detail URL shares its first segment with the board, but its page is
  // the detail layout. Showing the 10-card board skeleton while the JobBoard
@@ -536,6 +536,14 @@ const SkeletonFallback: React.FC = () => {
  </div>
  );
 };
+
+/** The fallback of a section still downloading, marked like the job skeletons. */
+const SkeletonFallback: React.FC = () => (
+ <>
+ <span data-page-loading hidden />
+ <RouteSkeleton />
+ </>
+);
 
 // ── Slugs for pages that have sub-tab navigation ──────────────
 const SUB_TAB_SLUGS = new Set([

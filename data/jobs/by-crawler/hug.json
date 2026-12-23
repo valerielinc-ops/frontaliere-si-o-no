@@ -5922,12 +5922,12 @@
     },
     {
       "id": "hug-9f153fab5fd8",
-      "slug": "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve",
+      "slug": "sicurezza-e-sorveglianza-ufficiale-100-hug-geneve",
       "slugByLocale": {
         "fr": "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve",
-        "it": "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve",
-        "en": "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve",
-        "de": "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve"
+        "it": "sicurezza-e-sorveglianza-ufficiale-100-hug-geneve",
+        "en": "security-surveillance-officer-100-hug-geneve",
+        "de": "sicherheits-und-uberwachungsbeauftragte-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5990,16 +5990,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.474Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.474Z"
+      "firstSeenAt": "2026-12-23T13:44:25.474Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve"
+        ],
+        "en": [
+          "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve"
+        ],
+        "de": [
+          "agent-ou-agente-de-securite-de-surveillance-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-79f544cd9a59",
-      "slug": "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service",
+      "slug": "infermiera-laureata-presso-l-unita-di-ricerca-clinica-dfdl-del-servizio-oncologia-medica-dal-60-all-80-hug-geneve",
       "slugByLocale": {
         "fr": "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service",
-        "it": "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service",
-        "en": "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service",
-        "de": "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service"
+        "it": "infermiera-laureata-presso-l-unita-di-ricerca-clinica-dfdl-del-servizio-oncologia-medica-dal-60-all-80-hug-geneve",
+        "en": "nurse-graduated-from-the-dfdl-clinical-research-unit-of-the-medical-oncology-service-60-to-80-hug-geneve",
+        "de": "krankenschwester-absolvierte-die-dfdl-clinical-research-unit-des-medical-oncology-service-60-bis-80-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6062,16 +6073,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.470Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.470Z"
+      "firstSeenAt": "2026-12-23T13:44:25.470Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service"
+        ],
+        "en": [
+          "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service"
+        ],
+        "de": [
+          "infirmier-ou-infirmiere-diplomee-au-sein-de-l-unite-de-recherche-clinique-dfdl-du-service"
+        ]
+      }
     },
     {
       "id": "hug-d7c9fe57cc04",
-      "slug": "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve",
+      "slug": "cura-e-supporto-policlinico-di-onco-ematologia-60-hug-geneve",
       "slugByLocale": {
         "fr": "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve",
-        "it": "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve",
-        "en": "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve",
-        "de": "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve"
+        "it": "cura-e-supporto-policlinico-di-onco-ematologia-60-hug-geneve",
+        "en": "care-and-support-polyclinic-of-onco-hematology-60-hug-geneve",
+        "de": "pflege-und-unterstutzung-poliklinik-der-onko-hamatologie-60-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6134,16 +6156,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.466Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.466Z"
+      "firstSeenAt": "2026-12-23T13:44:25.466Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve"
+        ],
+        "en": [
+          "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve"
+        ],
+        "de": [
+          "aide-en-soins-et-accompagnement-polyclinique-d-onco-hematologie-60-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-64d997ba1b1c",
-      "slug": "psychologue-80-hug-chene-bourg",
+      "slug": "psicologo-80-hug-chene-bourg",
       "slugByLocale": {
         "fr": "psychologue-80-hug-chene-bourg",
-        "it": "psychologue-80-hug-chene-bourg",
-        "en": "psychologue-80-hug-chene-bourg",
-        "de": "psychologue-80-hug-chene-bourg"
+        "it": "psicologo-80-hug-chene-bourg",
+        "en": "psychologist-80-hug-chene-bourg",
+        "de": "psychologe-80-hug-chene-bourg"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6205,14 +6238,25 @@
       "streetAddress": "Chêne-Bourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.462Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-80-hug-chene-bourg"
+        ],
+        "en": [
+          "psychologue-80-hug-chene-bourg"
+        ],
+        "de": [
+          "psychologue-80-hug-chene-bourg"
+        ]
+      }
     },
     {
       "id": "hug-c7e95f938d0b",
-      "slug": "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve",
+      "slug": "rappresentante-o-rappresentante-del-contraente-100-hug-geneve",
       "slugByLocale": {
         "fr": "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve",
-        "it": "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve",
+        "it": "rappresentante-o-rappresentante-del-contraente-100-hug-geneve",
         "en": "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve",
         "de": "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve"
       },
@@ -6277,16 +6321,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.436Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.436Z"
+      "firstSeenAt": "2026-12-23T13:44:25.436Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "representant-ou-representante-du-maitre-d-ouvrage-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-d9bbdf9d0727",
-      "slug": "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve",
+      "slug": "leader-del-progetto-programma-tes-40-hug-geneve",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve",
-        "it": "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve",
-        "en": "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve",
-        "de": "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve"
+        "it": "leader-del-progetto-programma-tes-40-hug-geneve",
+        "en": "project-leader-tes-programme-40-hug-geneve",
+        "de": "projektleiter-tes-programm-40-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6348,16 +6397,27 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.433Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-projet-programme-tes-40-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-a363f6f4413f",
-      "slug": "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge",
+      "slug": "ingegnere-o-ingegnere-della-sicurezza-informatica-orientato-alla-rete-100-hug-carouge",
       "slugByLocale": {
         "fr": "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge",
-        "it": "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge",
-        "en": "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge",
-        "de": "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge"
+        "it": "ingegnere-o-ingegnere-della-sicurezza-informatica-orientato-alla-rete-100-hug-carouge",
+        "en": "cybersecurity-engineer-or-engineer-network-oriented-100-hug-carouge",
+        "de": "cybersecurity-engineer-oder-ingenieur-netzwerkorientiert-100-hug-carouge"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6420,15 +6480,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.429Z"
+      "firstSeenAt": "2026-12-23T13:44:25.429Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge"
+        ],
+        "en": [
+          "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge"
+        ],
+        "de": [
+          "ingenieur-ou-ingenieure-en-cybersecurite-orientee-reseau-100-hug-carouge"
+        ]
+      }
     },
     {
       "id": "hug-abd6d01cb49b",
-      "slug": "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve",
+      "slug": "assistente-sociale-ospedaliero-60-80-hug-geneve",
       "slugByLocale": {
         "fr": "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve",
-        "it": "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve",
-        "en": "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve",
+        "it": "assistente-sociale-ospedaliero-60-80-hug-geneve",
+        "en": "hospital-social-assistant-60-to-80-hug-geneve",
         "de": "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve"
       },
       "company": "HUG",
@@ -6492,16 +6563,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.425Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.425Z"
+      "firstSeenAt": "2026-12-23T13:44:25.425Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve"
+        ],
+        "en": [
+          "assistant-ou-assistante-sociale-en-milieu-hospitalier-60-a-80-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-aa21df97363b",
-      "slug": "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana",
+      "slug": "cuocere-o-cucinare-crans-montana-90-hug-crans-montana",
       "slugByLocale": {
         "fr": "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana",
-        "it": "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana",
-        "en": "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana",
-        "de": "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana"
+        "it": "cuocere-o-cucinare-crans-montana-90-hug-crans-montana",
+        "en": "cook-or-cook-crans-montana-90-hug-crans-montana",
+        "de": "kochen-oder-kochen-crans-montana-90-hug-crans-montana"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6564,16 +6643,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.423Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.423Z"
+      "firstSeenAt": "2026-12-23T13:44:25.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana"
+        ],
+        "en": [
+          "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana"
+        ],
+        "de": [
+          "cuisiniere-ou-cuisinier-crans-montana-90-hug-crans-montana"
+        ]
+      }
     },
     {
       "id": "hug-febd44e4a2c0",
-      "slug": "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve",
+      "slug": "ingegnere-biomedico-capo-o-leader-del-progetto-100-hug-geneve",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve",
-        "it": "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve",
-        "en": "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve",
-        "de": "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve"
+        "it": "ingegnere-biomedico-capo-o-leader-del-progetto-100-hug-geneve",
+        "en": "biomedical-engineer-head-or-project-leader-100-hug-geneve",
+        "de": "biomedizinischer-ingenieur-leiter-oder-projektleiter-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6636,16 +6726,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.419Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.419Z"
+      "firstSeenAt": "2026-12-23T13:44:25.419Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve"
+        ],
+        "en": [
+          "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve"
+        ],
+        "de": [
+          "ingenieure-ou-ingenieur-biomedicale-cheffe-ou-chef-de-projet-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-75c7da4d8b34",
-      "slug": "secretaire-medical-ou-medicale-60-hug-lancy",
+      "slug": "segreteria-medica-o-medica-60-hug-lancy",
       "slugByLocale": {
         "fr": "secretaire-medical-ou-medicale-60-hug-lancy",
-        "it": "secretaire-medical-ou-medicale-60-hug-lancy",
-        "en": "secretaire-medical-ou-medicale-60-hug-lancy",
-        "de": "secretaire-medical-ou-medicale-60-hug-lancy"
+        "it": "segreteria-medica-o-medica-60-hug-lancy",
+        "en": "medical-or-medical-secretary-60-hug-lancy",
+        "de": "medizinische-oder-medizinische-sekretarin-60-hug-lancy"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6708,16 +6809,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.415Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.415Z"
+      "firstSeenAt": "2026-12-23T13:44:25.415Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medical-ou-medicale-60-hug-lancy"
+        ],
+        "en": [
+          "secretaire-medical-ou-medicale-60-hug-lancy"
+        ],
+        "de": [
+          "secretaire-medical-ou-medicale-60-hug-lancy"
+        ]
+      }
     },
     {
       "id": "hug-418e89c0dc93",
-      "slug": "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve",
+      "slug": "ingegnere-o-flow-engineer-per-la-direzione-blocchi-operativi-100-hug-geneve",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve",
-        "it": "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve",
-        "en": "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve",
-        "de": "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve"
+        "it": "ingegnere-o-flow-engineer-per-la-direzione-blocchi-operativi-100-hug-geneve",
+        "en": "engineer-or-flow-engineer-for-the-operating-blocks-directorate-100-hug-geneve",
+        "de": "ingenieur-oder-flow-engineer-fur-die-direktion-operating-blocks-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6780,16 +6892,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.403Z"
+      "firstSeenAt": "2026-12-23T13:44:25.403Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve"
+        ],
+        "en": [
+          "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve"
+        ],
+        "de": [
+          "ingenieure-ou-ingenieur-flux-pour-la-direction-des-blocs-operatoires-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-792cd1edefc3",
-      "slug": "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et",
+      "slug": "fisioterapista-nella-riabilitazione-cardiovascolare-presso-il-dipartimento-di-riabilitazione-e-geriatria-70-hug-geneve",
       "slugByLocale": {
         "fr": "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et",
-        "it": "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et",
-        "en": "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et",
-        "de": "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et"
+        "it": "fisioterapista-nella-riabilitazione-cardiovascolare-presso-il-dipartimento-di-riabilitazione-e-geriatria-70-hug-geneve",
+        "en": "physiotherapist-in-cardiovascular-rehabilitation-at-the-rehabilitation-and-geriatric-department-70-hug-geneve",
+        "de": "physiotherapeut-in-der-kardiovaskularen-rehabilitation-in-der-rehabilitations-und-geriatrischen-abteilung-70-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6852,16 +6975,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.399Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.399Z"
+      "firstSeenAt": "2026-12-23T13:44:25.399Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et"
+        ],
+        "en": [
+          "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et"
+        ],
+        "de": [
+          "physiotherapeute-en-reeducation-cardiovasculaire-au-departement-de-readaptation-et"
+        ]
+      }
     },
     {
       "id": "hug-a6379cf7b422",
-      "slug": "gestionnaire-rh-80-a-100-hug-onex",
+      "slug": "hr-manager-80-al-100-hug-onex",
       "slugByLocale": {
         "fr": "gestionnaire-rh-80-a-100-hug-onex",
-        "it": "gestionnaire-rh-80-a-100-hug-onex",
-        "en": "gestionnaire-rh-80-a-100-hug-onex",
-        "de": "gestionnaire-rh-80-a-100-hug-onex"
+        "it": "hr-manager-80-al-100-hug-onex",
+        "en": "hr-manager-80-to-100-hug-onex",
+        "de": "hr-manager-80-bis-100-hug-onex"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6925,16 +7059,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.397Z"
+      "firstSeenAt": "2026-12-23T13:44:25.397Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-rh-80-a-100-hug-onex"
+        ],
+        "en": [
+          "gestionnaire-rh-80-a-100-hug-onex"
+        ],
+        "de": [
+          "gestionnaire-rh-80-a-100-hug-onex"
+        ]
+      }
     },
     {
       "id": "hug-342e13ce8fba",
-      "slug": "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou",
+      "slug": "mandato-amministratore-delegato-o-esecutivo-riorganizzazione-della-posizione-di-assistente-o-assistente-del-capo-del",
       "slugByLocale": {
         "fr": "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou",
-        "it": "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou",
-        "en": "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou",
-        "de": "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou"
+        "it": "mandato-amministratore-delegato-o-esecutivo-riorganizzazione-della-posizione-di-assistente-o-assistente-del-capo-del",
+        "en": "mandate-chief-or-executive-officer-reorganisation-of-the-position-of-assistant-or-assistant-of-head-of-medical-service",
+        "de": "mandat-leiter-des-sekretariats-reorganisation-der-funktion-des-assistenten-zum-leiter-des-medizinischen-dienstes-80-hug"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6979,7 +7124,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 48400,
       "salaryMax": 73200,
       "salarySource": "estimated",
@@ -6998,15 +7142,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.394Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.394Z"
+      "firstSeenAt": "2026-12-23T13:44:25.394Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou"
+        ],
+        "en": [
+          "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou"
+        ],
+        "de": [
+          "mandat-chef-ou-cheffe-de-secretariat-reorganisation-de-la-fonction-d-assistante-ou"
+        ]
+      }
     },
     {
       "id": "hug-86440fc088b7",
-      "slug": "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve",
+      "slug": "assistente-alla-ricerca-servizio-endocrinologico-30-hug-geneve",
       "slugByLocale": {
         "fr": "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve",
-        "it": "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve",
-        "en": "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve",
+        "it": "assistente-alla-ricerca-servizio-endocrinologico-30-hug-geneve",
+        "en": "research-assistant-endocrinology-service-30-hug-geneve",
         "de": "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve"
       },
       "company": "HUG",
@@ -7070,16 +7225,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.363Z"
+      "firstSeenAt": "2026-12-23T13:44:25.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve"
+        ],
+        "en": [
+          "assistant-ou-assistante-de-recherche-au-service-d-endocrinologie-30-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-4e0adaed29c0",
-      "slug": "secretaire-direction-des-soins-80-a-100-hug-geneve",
+      "slug": "segretariato-direzione-della-cura-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "secretaire-direction-des-soins-80-a-100-hug-geneve",
-        "it": "secretaire-direction-des-soins-80-a-100-hug-geneve",
-        "en": "secretaire-direction-des-soins-80-a-100-hug-geneve",
-        "de": "secretaire-direction-des-soins-80-a-100-hug-geneve"
+        "it": "segretariato-direzione-della-cura-80-al-100-hug-geneve",
+        "en": "secretary-care-directorate-80-to-100-hug-geneve",
+        "de": "secretary-care-directorate-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -7143,16 +7306,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.360Z"
+      "firstSeenAt": "2026-12-23T13:44:25.360Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-direction-des-soins-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "secretaire-direction-des-soins-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "secretaire-direction-des-soins-80-a-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-5ad7a5837857",
-      "slug": "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug",
+      "slug": "tecnologo-del-dispositivo-medico-o-tecnico-della-sterilizzazione-100-hug-geneve",
       "slugByLocale": {
         "fr": "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug",
-        "it": "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug",
-        "en": "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug",
-        "de": "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug"
+        "it": "tecnologo-del-dispositivo-medico-o-tecnico-della-sterilizzazione-100-hug-geneve",
+        "en": "medical-device-technologist-or-sterilization-technician-100-hug-geneve",
+        "de": "medizintechniker-oder-sterilisationstechniker-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -7215,16 +7389,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.356Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.356Z"
+      "firstSeenAt": "2026-12-23T13:44:25.356Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug"
+        ],
+        "en": [
+          "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug"
+        ],
+        "de": [
+          "technologue-en-dispositifs-medicaux-ou-technicienne-ou-technicien-en-sterilisation-100-hug"
+        ]
+      }
     },
     {
       "id": "hug-14b7c3e56768",
-      "slug": "specialiste-en-gestion-du-changement-100-hug-geneve",
+      "slug": "change-management-specialist-100-hug-geneve",
       "slugByLocale": {
         "fr": "specialiste-en-gestion-du-changement-100-hug-geneve",
-        "it": "specialiste-en-gestion-du-changement-100-hug-geneve",
+        "it": "change-management-specialist-100-hug-geneve",
         "en": "specialiste-en-gestion-du-changement-100-hug-geneve",
-        "de": "specialiste-en-gestion-du-changement-100-hug-geneve"
+        "de": "change-management-spezialist-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -7287,14 +7472,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.353Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.353Z"
+      "firstSeenAt": "2026-12-23T13:44:25.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-en-gestion-du-changement-100-hug-geneve"
+        ],
+        "de": [
+          "specialiste-en-gestion-du-changement-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-c116cf853545",
-      "slug": "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve",
+      "slug": "ingegnere-o-ingegnere-specializzato-in-riscaldamento-idraulico-100-hug-geneve",
       "slugByLocale": {
         "fr": "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve",
-        "it": "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve",
+        "it": "ingegnere-o-ingegnere-specializzato-in-riscaldamento-idraulico-100-hug-geneve",
         "en": "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve",
         "de": "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve"
       },
@@ -7359,14 +7552,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.349Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.349Z"
+      "firstSeenAt": "2026-12-23T13:44:25.349Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieure-ou-ingenieur-specialiste-en-chauffage-hydraulique-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-90ac523e3200",
-      "slug": "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
+      "slug": "capo-del-settore-elettrico-100-hug-geneve",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
-        "it": "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
+        "it": "capo-del-settore-elettrico-100-hug-geneve",
         "en": "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve",
         "de": "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve"
       },
@@ -7431,7 +7629,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.344Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:44:25.344Z"
+      "firstSeenAt": "2026-12-23T13:44:25.344Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-du-secteur-electricite-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-719db116696d",
@@ -7617,12 +7820,12 @@
     },
     {
       "id": "hug-af366c05ab0f",
-      "slug": "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve",
+      "slug": "igienista-dentale-presso-il-dipartimento-di-chirurgia-50-70-hug-geneve",
       "slugByLocale": {
         "fr": "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve",
-        "it": "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve",
-        "en": "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve",
-        "de": "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve"
+        "it": "igienista-dentale-presso-il-dipartimento-di-chirurgia-50-70-hug-geneve",
+        "en": "dental-hygienist-at-the-department-of-surgery-50-to-70-hug-geneve",
+        "de": "zahnhygieniker-in-der-abteilung-chirurgie-50-bis-70-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -7684,7 +7887,18 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:44:25.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve"
+        ],
+        "en": [
+          "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve"
+        ],
+        "de": [
+          "hygieniste-dentaire-au-departement-de-chirurgie-50-a-70-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-0b2e26e5ef3c",

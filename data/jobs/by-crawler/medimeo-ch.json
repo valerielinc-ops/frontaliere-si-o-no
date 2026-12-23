@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "medimeo-ch-91e3c4db5c0b",
-      "slug": "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten",
+      "slug": "specialista-in-medicina-interna-generale-60-80-medimeo-ag-olten-aargau",
       "slugByLocale": {
         "de": "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60",
-        "it": "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten",
-        "en": "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60",
-        "fr": "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60"
+        "it": "specialista-in-medicina-interna-generale-60-80-medimeo-ag-olten-aargau",
+        "en": "specialist-specialist-general-internal-medicine-or-practical-doctor-practical-doctor-60-80-medimeo-ag-olten-aargau",
+        "fr": "specialiste-specialiste-medecine-interne-generale-ou-medecin-pratique-medecin-pratique-60-80-medimeo-ag-olten-aargau"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo-ch",
@@ -55,10 +55,23 @@
       "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60",
+          "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten"
+        ],
+        "en": [
+          "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten",
           "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60"
+        ],
+        "fr": [
+          "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten",
+          "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60"
+        ],
+        "de": [
+          "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten"
         ]
       },
       "previousSlugs": [
+        "facharztin-facharzt-allgemeine-innere-medizin-o-praktische-arztin-praktischer-arzt-60-80-medimeo-ag-olten",
         "facharztin-facharzt-allgemeine-innere-medizin-oder-praktische-arztin-praktischer-arzt-60"
       ],
       "salaryMin": 68000,
@@ -251,12 +264,12 @@
     },
     {
       "id": "medimeo-ch-66d5539bc692",
-      "slug": "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+      "slug": "specialista-in-medicina-interna-generale-pratica-privata-con-una-condivisione-dei-ricavi-attraente-medimeo-ag-region",
       "slugByLocale": {
         "de": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver",
-        "it": "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
-        "en": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver",
-        "fr": "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+        "it": "specialista-in-medicina-interna-generale-pratica-privata-con-una-condivisione-dei-ricavi-attraente-medimeo-ag-region",
+        "en": "specialist-for-general-internal-medicine-individual-practice-with-an-attractive-share-of-sales-medimeo-ag-region-bern",
+        "fr": "specialiste-en-medecine-interne-generale-pratique-individuelle-avec-une-part-attrayante-des-ventes-medimeo-ag-region"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo-ch",
@@ -300,13 +313,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver",
+          "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
+        ],
+        "en": [
+          "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
           "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+        ],
+        "fr": [
+          "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+          "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
+        ],
+        "de": [
+          "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
         ]
       },
       "previousSlugs": [
+        "facharzt-facharztin-per-allgemeine-innere-medizin-einzelpraxis-con-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
         "facharzt-facharztin-fur-allgemeine-innere-medizin-einzelpraxis-mit-attraktiver"
       ],
       "salaryMin": 85000,
@@ -331,12 +356,12 @@
     },
     {
       "id": "medimeo-ch-cc450b779a10",
-      "slug": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
+      "slug": "medico-di-base-con-una-condivisione-dei-ricavi-attraente-medimeo-ag-region-bern-berner-oberland-emmental",
       "slugByLocale": {
         "de": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental",
-        "it": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
-        "en": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
-        "fr": "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
+        "it": "medico-di-base-con-una-condivisione-dei-ricavi-attraente-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "family-doctor-family-doctor-with-an-attractive-turnover-share-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "medecin-de-famille-medecin-de-famille-avec-une-part-de-chiffre-d-affaires-attrayante-medimeo-ag-region-bern-berner"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo-ch",
@@ -380,19 +405,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental",
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
         ],
         "en": [
-          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental",
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
         ],
         "fr": [
-          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental",
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
+        ],
+        "de": [
+          "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern"
         ]
       },
       "previousSlugs": [
+        "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-medimeo-ag-bern",
         "hausarzt-hausarztin-mit-attraktiver-umsatzbeteiligung-region-bern-berner-oberland-emmental"
       ],
       "salaryMin": 85000,

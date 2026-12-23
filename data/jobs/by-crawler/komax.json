@@ -1655,7 +1655,6 @@
       "jobReqId": "1458301374",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ai-operations-program-manager-m-w-d-komax-ch"
@@ -1687,12 +1686,12 @@
     },
     {
       "id": "komax-4bfe2e9bb6a4",
-      "slug": "automatiker-in-monteur-in-100-komax-ch",
+      "slug": "tecnico-di-automazione-tecnico-al-100-komax-thun",
       "slugByLocale": {
         "de": "automatiker-in-monteur-in-100-komax-ch",
-        "it": "automatiker-in-monteur-in-100-komax-ch",
-        "en": "automatiker-in-monteur-in-100-komax-ch",
-        "fr": "automatiker-in-monteur-in-100-komax-ch"
+        "it": "tecnico-di-automazione-tecnico-al-100-komax-thun",
+        "en": "automation-technician-100-technician-komax-thun",
+        "fr": "technicien-en-automatisation-technicien-a-100-komax-thun"
       },
       "company": "Komax",
       "companyKey": "komax",
@@ -1739,7 +1738,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 95500,
       "salarySource": "estimated",
@@ -1756,7 +1754,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:08:07.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:08:07.673Z"
+      "firstSeenAt": "2026-12-23T13:08:07.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-monteur-in-100-komax-ch"
+        ],
+        "en": [
+          "automatiker-in-monteur-in-100-komax-ch"
+        ],
+        "fr": [
+          "automatiker-in-monteur-in-100-komax-ch"
+        ]
+      }
     }
   ]
 }

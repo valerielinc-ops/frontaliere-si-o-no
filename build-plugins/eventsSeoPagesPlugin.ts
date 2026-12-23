@@ -90,6 +90,7 @@ import {
 } from './shared/lowYieldSitemapPolicy';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import { retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
+import { applyEditorialOverride, loadEditorialOverrides } from '../scripts/lib/event-editorial-overrides.mjs';
 // Shared with the crawler + assembler + tests (AGENTS.md §6 — one source of truth).
 import {
   loadEventsDataset,
@@ -209,6 +210,8 @@ interface SiteEvent {
   // factual title/description helpers below.
   titleByLocale?: Partial<Record<Locale, string>>;
   descriptionByLocale?: Partial<Record<Locale, string>>;
+  programmeByLocale?: Partial<Record<Locale, string>>;
+  programmeSourceUrl?: string;
   /** SHA-256 of the private source description used to select a rewrite. */
   sourceDescriptionHash?: string;
   /** True only when the assembler applied an exact, structurally valid rewrite-cache entry. */
@@ -4398,6 +4401,16 @@ function renderEventHero(event: SiteEvent, locale: Locale, title: string, catego
   </figure>`;
 }
 
+const PROGRAMME_LABEL: Record<Locale, string> = { it: 'Programma', en: 'Programme', de: 'Programm', fr: 'Programme' };
+
+/** Dates and programme as published by the organiser (data/event-editorial-overrides.json). */
+function renderEventProgramme(event: SiteEvent, locale: Locale): string {
+  const text = event.programmeByLocale?.[locale];
+  if (!text || !event.programmeSourceUrl) return '';
+  const source = new URL(event.programmeSourceUrl).hostname.replace(/^www\./, '');
+  return `<p class="ev-p" data-event-programme><strong>${esc(PROGRAMME_LABEL[locale])}:</strong> ${esc(text)} <a class="ev-lnk" href="${esc(event.programmeSourceUrl)}" rel="noopener" target="_blank">${esc(source)}</a></p>`;
+}
+
 export function renderEventDetailPage(params: {
   locale: Locale;
   event: SiteEvent;
@@ -4493,6 +4506,7 @@ export function renderEventDetailPage(params: {
       </div>
       <h1 class="ev-h1">${esc(heading)}</h1>
       <p class="ev-lede">${esc(dc.lede(when, time, venue, displayComune))}</p>
+      ${renderEventProgramme(event, locale)}
       ${description ? `<p class="ev-p-sm3">${esc(description)}</p>` : ''}
     </header>
 
@@ -5482,6 +5496,10 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       // without waiting for a crawler refresh to reach main.
       const recovery = loadEventsDataset(path.join(rootDir, 'data/events-recovery-archive.json'));
       dataset.events = retainPublishedPastEvents(dataset.events, recovery.events, dateStamp);
+      // Editorial corrections apply at build too, so they do not wait for the
+      // next assembly of data/events.json.
+      const overrides = loadEditorialOverrides(path.join(rootDir, 'data/event-editorial-overrides.json'));
+      dataset.events = dataset.events.map((event: SiteEvent) => applyEditorialOverride(event, overrides) as SiteEvent);
       dataset.totalEvents = dataset.events.length;
       const ephemeralEvents = loadEphemeralEvents({
         publicEvents: withoutPrivateEvents(dataset.events),

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "a2nails-ch-c9d676be7428",
-      "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon",
+      "slug": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
       "slugByLocale": {
-        "it": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon",
-        "en": "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon",
-        "de": "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon",
-        "fr": "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
+        "fr": "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+        "it": "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
+        "en": "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon-vaud",
+        "de": "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon-vaud"
       },
       "company": "A2 Nails Nyon",
       "companyKey": "a2nails-ch",
@@ -60,27 +60,32 @@
         "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
         "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon-vaud",
         "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon-vaud",
-        "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
+        "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+        "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon",
+        "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon",
+        "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon"
       ],
       "previousSlugsByLocale": {
         "it": [
           "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon-vaud",
-          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
+          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+          "specialista-in-manicure-e-pedicure-a2-nails-nyon-nyon"
         ],
         "en": [
           "manicure-and-pedicure-specialist-a2-nails-nyon-nyon",
           "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon-vaud",
-          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
+          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+          "specialist-in-manicure-and-pedicure-a2-nails-nyon-nyon"
         ],
         "de": [
           "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon-vaud",
-          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch"
+          "specialiste-en-manucure-et-pedicure-nyon-vaud-a2nails-ch-ch",
+          "spezialist-fur-manikure-und-pedikure-a2-nails-nyon-nyon"
         ],
         "fr": [
           "specialiste-en-manucure-et-pedicure-a2-nails-nyon-nyon"
         ]
       },
-      "firstSeenAt": "2026-11-07T09:48:11.755Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -96,7 +101,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T15:06:36.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-07T09:48:11.755Z"
     }
   ]
 }

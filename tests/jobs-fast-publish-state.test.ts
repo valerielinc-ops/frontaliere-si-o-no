@@ -579,35 +579,64 @@ describe("jobs-fast durable state", () => {
       expect(await run(db, [{ ...offer, previousSlugs: [], validThrough: at(31) }])).toEqual([]);
     });
 
-    it.each([
-      ["without contentHash", (db) => toLegacy(db)],
-      ["with the first contentHash", (db, offer) => toFirstContentHash(db, offer)],
-    ])("proves a queued entry %s with a past version of the whole offer", async (_name, downgrade) => {
-      const db = new FakeFirestore();
+    describe("migration to the offers the housekeeping step rewrites", () => {
       const offer = job("offerta", 1, {
         validThrough: at(30),
         slugByLocale: slugs,
         previousSlugs: ["offerta-ancora-prima"],
       });
-      await publish(db, offer);
-      downgrade(db, offer);
-      const current = { ...offer, ...history, validThrough: at(31) };
-      const edited = { ...current, title: "Altro titolo" };
-      expect(await run(db, [current])).toHaveLength(1);
-      const other = { ...offer, title: "Mai pubblicato" };
+      const cleaned = { ...offer, title: "Titolo ripulito" };
+      const newPaths = ["/cerca-lavoro-ticino/offerta-a1b2c/"];
+      const version = {
+        id: "offerta",
+        published: { job: offer },
+        prepared: { job: cleaned, paths },
+      };
+      const deployedBeforeMs = Date.now() + day;
+      /** What the lane sees from now on: today's crawl, after the housekeeping. */
+      const current = { ...cleaned, ...history, validThrough: at(31) };
+      const discover = (db, offerNow, currentPaths = paths) =>
+        discoverFastPublishJobs([offerNow], { db, now, write: false, pathsForJob: () => currentPaths });
 
-      expect(await backfillPublishedContent([other], { db, write: true }))
-        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
-      expect(await backfillPublishedContent([other, offer], { db }))
-        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
-      expect(await run(db, [current])).toHaveLength(1);
-      expect(await backfillPublishedContent([other, offer], { db, write: true }))
-        .toEqual({ published: 1, proven: 1, leavingQueue: 1 });
-      expect(publishedEntries(db)[0].validThrough).toBe(at(30));
-      expect(await run(db, [edited])).toHaveLength(1);
-      expect(await run(db, [current])).toEqual([]);
-      expect(await backfillPublishedContent([offer], { db, write: true }))
-        .toEqual({ published: 1, proven: 0, leavingQueue: 0 });
+      it.each([
+        ["without contentHash", (db) => toLegacy(db)],
+        ["with the first contentHash", (db) => toFirstContentHash(db, offer)],
+        ["with the current contentHash", () => {}],
+      ])("moves an entry %s to the cleaned content", async (_name, downgrade) => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        downgrade(db);
+        const never = { ...version, published: { job: { ...offer, title: "Mai pubblicato" } } };
+        const done = { published: 1, proven: 1, pathsChanged: 0, withoutPublishTime: 0, afterDeploy: 0, migrated: 1 };
+
+        expect(await backfillPublishedContent([never], { db, deployedBeforeMs, write: true }))
+          .toMatchObject({ proven: 0, migrated: 0 });
+        expect(await backfillPublishedContent([never, version], { db, deployedBeforeMs })).toEqual(done);
+        expect(await discover(db, current)).toHaveLength(1);
+        expect(await backfillPublishedContent([never, version], { db, deployedBeforeMs, write: true })).toEqual(done);
+        expect(publishedEntries(db)[0]).toMatchObject({ paths, validThrough: at(30) });
+
+        expect(await discover(db, current)).toEqual([]);
+        expect(await discover(db, { ...current, title: "Altro titolo" })).toHaveLength(1);
+        expect(await discover(db, current, newPaths)).toHaveLength(1);
+        expect(await backfillPublishedContent([version], { db, deployedBeforeMs, write: true }))
+          .toMatchObject({ migrated: 0 });
+      });
+
+      it.each([
+        ["the cleanup changes its paths", "pathsChanged", { prepared: { job: cleaned, paths: newPaths } }, () => {}],
+        ["its publish time is unknown", "withoutPublishTime", {}, (entry) => { delete entry.publishedAtMs; }],
+        ["it was published after the last full deploy", "afterDeploy", {}, (entry) => { entry.publishedAtMs = deployedBeforeMs; }],
+      ])("leaves an entry untouched and queued when %s", async (_name, count, change, prepare) => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        prepare(publishedEntries(db)[0]);
+        const before = structuredClone(publishedEntries(db));
+        expect(await backfillPublishedContent([{ ...version, ...change }], { db, deployedBeforeMs, write: true }))
+          .toMatchObject({ proven: 1, [count]: 1, migrated: 0 });
+        expect(publishedEntries(db)).toEqual(before);
+        expect(await discover(db, current, change.prepared?.paths)).toHaveLength(1);
+      });
     });
   });
 

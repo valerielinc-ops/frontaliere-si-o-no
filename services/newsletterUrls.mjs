@@ -25,7 +25,10 @@ export {
   autologinDestination,
   AUTOLOGIN_DESTINATIONS,
   wrapAuthenticatedHrefs,
+  signAutologinHrefs,
+  signAutologinTextLinks,
   makePreferencesUrl,
   PREFERENCES_SLUG,
   FOLLOWED_COMPANIES_SLUG,
+  PROFILE_SLUG,
 } from '../functions/src/lib/newsletterUrls.js';

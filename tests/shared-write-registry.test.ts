@@ -12,6 +12,8 @@ import {
  reset,
  getCollisions,
  getPathHistory,
+ getLatestClaimVersion,
+ getCollidingPathHistories,
  getOutputShapeDirCount,
  configureDumpDir,
  pruneDumpToCollidingHashes,
@@ -39,6 +41,33 @@ describe('sharedWriteRegistry', () => {
 
  afterEach(() => {
  setModeForTest(null);
+ });
+
+ it('gives back every version whole, whatever the number of paths and the build', () => {
+ setModeForTest('report');
+ for (const build of ['one', 'two']) {
+ reset();
+ // More paths than two storage blocks hold.
+ const paths = Array.from({ length: 40_000 }, (_, i) => `/dist/${build}-${i}/index.html`);
+ const contentOf = (i: number): string => `è${build}${i}`;
+ paths.forEach((file, i) => claim(file, i % 2 ? 'odd' : 'even', contentOf(i)));
+ // Claimed again in reverse: the report must stay in first-claim order.
+ for (const i of [39_999, 16_384, 0]) claim(paths[i], 'later', 'other');
+
+ for (const i of [1, 16_383, 16_385, 32_767, 32_768]) {
+ expect(getLatestClaimVersion(paths[i])).toEqual({
+ plugin: i % 2 ? 'odd' : 'even',
+ callSite: `<lazy:${i % 2 ? 'odd' : 'even'}>`,
+ contentHash: hashContent(contentOf(i)),
+ size: Buffer.byteLength(contentOf(i)),
+ timestamp: expect.any(Number),
+ });
+ }
+ expect([...getCollidingPathHistories()].map(([file, versions]) => [file, versions.map((version) => version.contentHash)]))
+ .toEqual([0, 16_384, 39_999].map((i) => [paths[i], [hashContent(contentOf(i)), hashContent('other')]]));
+ expect(getLatestClaimVersion(paths[0])?.plugin).toBe('later');
+ expect(getPathHistory().size).toBe(paths.length);
+ }
  });
 
  it('first claim of a path returns allow-write', () => {

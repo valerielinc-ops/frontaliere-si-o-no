@@ -96,6 +96,17 @@ export const HOLIDAY_CATALOGUE = [
 ];
 
 /**
+ * Official Ticino holidays that count as a Sunday for the federal Labour Act
+ * (LL art. 20a: 1 August plus at most eight days chosen by the canton). On the
+ * other official days the law does not forbid work: the contract decides.
+ * Source: SECO, «Anhang Feiertage Schweiz», 12.12.2024; law of 15.12.2009, RL 843.200.
+ */
+export const TICINO_SUNDAY_LIKE_IDS = new Set([
+  'capodanno', 'epifania', 'lunedi-angelo', 'ascensione', 'festa-nazionale',
+  'assunzione', 'ognissanti', 'natale', 'santo-stefano',
+]);
+
+/**
  * Month (1-12) from which the searched year is the NEXT one. Search Console
  * (L28 al 2026-10-23) shows the «2027» queries already outnumbering «2026»
  * ones by ~5:1 in October: from September the page leads with next year.

@@ -14,6 +14,7 @@
  * URL and passes them in.
  */
 
+import { generateAutologinCode, makeAuthenticatedUrl, signAutologinHrefs } from './newsletterUrls.mjs';
 import { renderEmailPreview } from '../functions/src/lib/emailPreview.js';
 import { peelDanglingClauseTail } from '../build-plugins/shared/clauseTail.mjs';
 import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIdentity.js';
@@ -142,7 +143,7 @@ function chip(label) {
  *   the CTA's target page consistent for bare-string / empty-first location shapes.
  * @returns {{ subject: string, html: string }}
  */
-export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsubscribeUrl, preferencesUrl, locationLabel }) {
+export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsubscribeUrl, preferencesUrl, locationLabel, autologin = true }) {
   const loc = LOCALES.includes(locale) ? locale : 'it';
   const s = STR[loc];
   const title = String(ad?.title || '').trim();
@@ -160,6 +161,18 @@ export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsu
   const initial = (company || title || '?')[0].toUpperCase();
 
   const subject = s.subject(title);
+
+  // The ad page is outside the autologin perimeter, but its apply button leads
+  // to the gated job detail: declare this one link. `autologin: false` for the
+  // owner canary and for readers who turned autologin off.
+  const autologinCode = autologin && recipientEmail ? generateAutologinCode(recipientEmail) : null;
+  const signedAdUrl = autologinCode
+    ? makeAuthenticatedUrl(adUrl, recipientEmail, {
+      autologinCode,
+      preserveExistingUtmMedium: true,
+      sessionGated: 'sponsored ad page: its apply button opens the job detail, gated by sign-in',
+    })
+    : adUrl;
 
   const chips = [];
   const sal = formatSalary(ad);
@@ -206,7 +219,7 @@ export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsu
 
         <!-- Job card -->
         <tr><td class="section-pad" style="background:${WHITE};padding:24px 28px 8px;">
-          <a target="_blank" rel="noopener noreferrer" href="${esc(adUrl)}" style="text-decoration:none;display:block;">
+          <a target="_blank" rel="noopener noreferrer" href="${esc(signedAdUrl)}" style="text-decoration:none;display:block;">
             <table width="100%" cellpadding="0" cellspacing="0" style="background:${CARD_BG};border:1px solid #e2e8f0;border-radius:14px;">
               <tr>
                 <td width="68" style="padding:18px 0 18px 18px;vertical-align:top;">${avatarHtml}</td>
@@ -223,7 +236,7 @@ export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsu
 
         <!-- CTA -->
         <tr><td class="section-pad" style="background:${WHITE};padding:18px 28px 26px;text-align:center;">
-          <a target="_blank" rel="noopener noreferrer" href="${esc(adUrl)}" style="display:inline-block;background:${BRAND_ORANGE};color:${WHITE};font-weight:800;font-size:15px;text-decoration:none;padding:14px 38px;border-radius:10px;">${esc(s.cta)}</a>
+          <a target="_blank" rel="noopener noreferrer" href="${esc(signedAdUrl)}" style="display:inline-block;background:${BRAND_ORANGE};color:${WHITE};font-weight:800;font-size:15px;text-decoration:none;padding:14px 38px;border-radius:10px;">${esc(s.cta)}</a>
         </td></tr>
 
         ${renderEmailEngagementBanners({ locale: loc })}
@@ -255,5 +268,11 @@ export function buildBlastEmail({ ad, recipientEmail, locale = 'it', adUrl, unsu
 </body>
 </html>`;
 
-  return { subject, html };
+  // Preference centre and concierge banner; the unsubscribe link is never signed.
+  return {
+    subject,
+    html: signAutologinHrefs(html, recipientEmail, {
+      autologinCode, utmSource: 'newsletter', utmCampaign: 'sponsored_blast',
+    }),
+  };
 }

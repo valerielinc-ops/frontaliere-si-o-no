@@ -117,9 +117,9 @@
     },
     {
       "id": "flury-stiftung-1e11c4dad9c4",
-      "slug": "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
+      "slug": "apprendistato-cuoco-cuoco-efz-dall-estate-2027-flury-stiftung-schiers",
       "slugByLocale": {
-        "it": "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
+        "it": "apprendistato-cuoco-cuoco-efz-dall-estate-2027-flury-stiftung-schiers",
         "en": "apprenticeship-cook-cook-efz-from-summer-2027-flury-stiftung-schiers",
         "de": "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch",
         "fr": "apprentissage-cuisinier-efz-cuisinier-a-partir-de-l-ete-2027-flury-stiftung-schiers"
@@ -170,16 +170,23 @@
       "pensumMax": 100,
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
+          "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch",
+          "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers"
         ],
         "en": [
+          "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
           "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
         ],
         "fr": [
+          "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
           "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
+        ],
+        "de": [
+          "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers"
         ]
       },
       "previousSlugs": [
+        "apprendistato-kochin-koch-cfc-ab-sommer-2027-flury-stiftung-schiers",
         "lehrstelle-kochin-koch-efz-ab-sommer-2027-flury-stiftung-ch"
       ],
       "salaryMin": 41600,
@@ -2219,12 +2226,12 @@
     },
     {
       "id": "flury-stiftung-f18eb40baa16",
-      "slug": "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch",
+      "slug": "infermiera-hf-fh-30-40-flury-stiftung-schiers",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch",
-        "it": "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch",
-        "en": "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch",
-        "fr": "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch"
+        "it": "infermiera-hf-fh-30-40-flury-stiftung-schiers",
+        "en": "dipl-nurse-hf-fh-30-40-flury-stiftung-schiers",
+        "fr": "infirmiere-diplomee-hf-fh-30-40-flury-stiftung-schiers"
       },
       "company": "Flury Stiftung",
       "companyKey": "flury-stiftung",
@@ -2301,7 +2308,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T13:21:10.373Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:21:10.373Z"
+      "firstSeenAt": "2026-12-23T13:21:10.373Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-30-40-flury-stiftung-ch"
+        ]
+      }
     }
   ]
 }

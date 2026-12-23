@@ -118,6 +118,25 @@ afterEach(async () => {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
 
+describe('jobOrphanBridgePlugin as the last reader of the corpus', () => {
+  it.each([
+    ['after writing the bridges', () => undefined],
+    ['when it has nothing to do', () => fs.rmSync(path.join(tmpDir, 'data', 'gsc-job-orphans.json'))],
+  ])('releases the cached jobs %s', async (_when, arrange) => {
+    arrange();
+    fs.writeFileSync(path.join(tmpDir, 'data', 'jobs.json'), '[]');
+    process.env.BUILD_LOCALE = 'it';
+    vi.resetModules();
+    const { loadJobsJson, releaseJobsJson } = await import('../build-plugins/shared/loadJobsJson');
+    const { jobOrphanBridgePlugin } = await import('../build-plugins/jobOrphanBridgePlugin');
+    // What legacy-redirects leaves behind.
+    loadJobsJson(tmpDir);
+    const hook = jobOrphanBridgePlugin(tmpDir, { resolveCantonForSlug: () => 'BL' }).closeBundle as { handler: () => Promise<void> };
+    await hook.handler.call({});
+    expect(releaseJobsJson(tmpDir)).toBe(false);
+  });
+});
+
 describe('jobOrphanBridgePlugin locale ownership and sitemap allowlist', () => {
   it('IT shard skips foreign DE matched orphan so reconcileSitemapJobsWithDist keeps it in sitemap-jobs-basilea-de.xml', async () => {
     writeSelfCanonicalPage(CURRENT_IT_PATH);

@@ -141115,7 +141115,7 @@
       "companyDomain": "sta.jobs",
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
-        "it": "Maler/in per Einsatz im schönen Sörenberg",
+        "it": "Pittore per l'uso nella bella Sörenberg",
         "en": "Painter for use in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
         "fr": "Peintre pour utilisation dans la belle Sörenberg"
@@ -141190,7 +141190,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T09:36:22.988Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-c2827e22bc1f",
@@ -149119,12 +149120,12 @@
     },
     {
       "id": "sta-662926efa5fc",
-      "slug": "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
+      "slug": "falegname-per-finiture-interne-e-ristrutturazioni-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-renovationen-sta-personal-ag-zofingen",
-        "it": "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
-        "en": "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
+        "it": "falegname-per-finiture-interne-e-ristrutturazioni-sta-personal-ag-zofingen-aargau",
+        "en": "carpenter-for-interior-finishing-and-renovations-sta-personal-ag-zofingen-aargau",
+        "fr": "charpentier-pour-la-finition-interieure-et-les-renovations-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149168,16 +149169,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch",
+          "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen"
         ],
         "de": [
+          "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
           "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-innenausbau-e-renovationen-sta-personal-ag-zofingen",
         "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-sta-ch"
       ],
       "salaryMin": 72500,
@@ -149199,7 +149210,7 @@
       "validThrough": "2027-03-22T09:36:24.414Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:24.414Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-a9707ffa5ff5",
@@ -149216,16 +149227,16 @@
       "title": "Polymechaniker/in - CNC Fertigung Für Festanstellung",
       "titleByLocale": {
         "de": "Polymechaniker/in - CNC Fertigung Für Festanstellung",
-        "it": "Polymechaniker/in - CNC Fertigung per Festanstellung",
-        "en": "Polymechaniker/in - CNC Fertigung Für Festanstellung",
-        "fr": "Polymechaniker/in - CNC Fertigung Für Festanstellung"
+        "it": "Polymechaniker/in - Produzione CNC Per impiego permanente",
+        "en": "Polymechaniker/in - CNC production For permanent employment",
+        "fr": "Polymechaniker/in - Production CNC Pour un emploi permanent"
       },
       "description": "Du entwickelst CNC-Programme anhand technischer Zeichnungen und optimierst bestehende Abläufe. Der Betrieb bietet dir eigenständiges Rüsten sowie das Bedienen mehrerer Maschinen. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- CNC-Programme auf Basis technischer Zeichnungen entwickeln\n- Vorhandene Bearbeitungsprogramme gezielt weiterentwickeln\n- Anlagen für Prototypen und Serien eigenständig rüsten\n- Mehrere Maschinen gleichzeitig überwachen und bedienen\n- Fertigungsabläufe und Verfahren fortlaufend verbessern\nAnforderungen\n- Abgeschlossene Lehre als Polymechanikerin oder Polymechaniker\n- Erfahrung in der CNC-Programmierung mit Siemens, Heidenhain oder Fanuc\n- Sehr gute mündliche und schriftliche Deutschkenntnisse\n- Auch bei hoher Auslastung belastbar und anpassungsfähig\n- Eigenständige und zielgerichtete Arbeitsweise\nAngebot\n- Verantwortungsreiche Aufgaben mit fachlichem Handlungsspielraum\n- Sicherer Arbeitsplatz\n- Raum für berufliche Weiterbildung",
       "descriptionByLocale": {
         "de": "Du entwickelst CNC-Programme anhand technischer Zeichnungen und optimierst bestehende Abläufe. Der Betrieb bietet dir eigenständiges Rüsten sowie das Bedienen mehrerer Maschinen. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- CNC-Programme auf Basis technischer Zeichnungen entwickeln\n- Vorhandene Bearbeitungsprogramme gezielt weiterentwickeln\n- Anlagen für Prototypen und Serien eigenständig rüsten\n- Mehrere Maschinen gleichzeitig überwachen und bedienen\n- Fertigungsabläufe und Verfahren fortlaufend verbessern\nAnforderungen\n- Abgeschlossene Lehre als Polymechanikerin oder Polymechaniker\n- Erfahrung in der CNC-Programmierung mit Siemens, Heidenhain oder Fanuc\n- Sehr gute mündliche und schriftliche Deutschkenntnisse\n- Auch bei hoher Auslastung belastbar und anpassungsfähig\n- Eigenständige und zielgerichtete Arbeitsweise\nAngebot\n- Verantwortungsreiche Aufgaben mit fachlichem Handlungsspielraum\n- Sicherer Arbeitsplatz\n- Raum für berufliche Weiterbildung",
-        "it": "Si sviluppano programmi CNC basati su disegni tecnici e ottimizzare i processi esistenti. L'operazione offre la configurazione indipendente e il funzionamento di diverse macchine. A nome del nostro cliente stiamo cercando un\nAttività\n- Sviluppare programmi CNC basati su disegni tecnici\n- Sviluppare ulteriormente i programmi di elaborazione esistenti in modo mirato\n- Apparecchiature per prototipi e serie indipendentemente\n- Monitorare e gestire diverse macchine contemporaneamente\n- Migliorare costantemente i processi e i processi produttivi\nRequisiti\n- Apprendistato completo come polimeccanico o polimeccanico\n- Esperienza nella programmazione CNC con Siemens, Heidenhain o Fanuc\n- Molto buona conoscenza orale e scritta del tedesco\n- Caricabile e adattabile anche ad alti carichi\n- Metodo di lavoro autonomo e mirato\nOfferta\n- Compiti responsabili con ambito professionale di azione\n- Posto di lavoro sicuro\n- Spazio per la formazione professionale continua",
-        "en": "You develop CNC programs based on technical drawings and optimize existing processes. The operation offers you independent setup as well as the operation of several machines. On behalf of our client we are looking for a\nActivities\n- Develop CNC programs based on technical drawings\n- Further develop existing processing programs in a targeted manner\n- Equipment for prototypes and series independently\n- Monitor and operate several machines simultaneously\n- Continuously improve production processes and processes\nRequirements\n- Completed apprenticeship as a polymechanic or polymechanic\n- Experience in CNC programming with Siemens, Heidenhain or Fanuc\n- Very good oral and written knowledge of German\n- Loadable and adaptable even at high loads\n- Independent and targeted working method\nOffer\n- Responsible tasks with professional scope for action\n- Safe workplace\n- Space for continuing vocational training",
-        "fr": "Vous développez des programmes CNC basés sur des dessins techniques et optimisez les processus existants. L'opération vous offre une configuration indépendante ainsi que le fonctionnement de plusieurs machines. Au nom de notre client, nous cherchons\nActivités\n- Élaborer des programmes CNC fondés sur des dessins techniques\n- Développer davantage les programmes de traitement existants de manière ciblée\n- Équipement pour prototypes et séries indépendamment\n- Surveiller et utiliser plusieurs machines simultanément\n- Améliorer continuellement les processus de production\nExigences\n- Achevé l'apprentissage comme polymécanique ou polymécanique\n- Expérience dans la programmation CNC avec Siemens, Heidenhain ou Fanuc\n- Très bonne connaissance orale et écrite de l'allemand\n- Chargeable et adaptable même à des charges élevées\n- Méthode de travail indépendante et ciblée\nOffre\n- Tâches responsables ayant un champ d'action professionnel\n- Un lieu de travail sûr\n- Espace de formation professionnelle continue"
+        "it": "Sviluppate programmi CNC utilizzando disegni tecnici e ottimizzando i processi esistenti. L'operazione vi offre una configurazione indipendente e il funzionamento di più macchine. Per conto del nostro cliente stiamo cercando uno o più\nAttività\n- Sviluppare programmi CNC basati su disegni tecnici\n- Sviluppare programmi di elaborazione esistenti in modo mirato\n- Attrezzature per prototipi e serie per equipaggiare indipendentemente\n- Monitorare e utilizzare più macchine contemporaneamente\n- Miglioramento continuo dei processi produttivi e dei processi produttivi\nRequisiti\n- Completato insegnamento come polimeccanico o polimeccanico\n- Esperienza nella programmazione CNC con Siemens, Heidenhain o Fanuc\n- Ottima conoscenza orale e scritta del tedesco\n- Anche ad alta capacità di capacità caricabile e adattabile\n- Metodi di lavoro indipendenti e mirati\nOfferta\n- Responsabilità con finalità professionale\n- Sicurezza del lavoro\n- Settore della formazione professionale continua",
+        "en": "You develop CNC programs using technical drawings and optimize existing processes. The operation offers you independent setup and the operation of several machines. On behalf of our customer we are looking for one or more\nActivities\n- Develop CNC programs based on technical drawings\n- Develop existing processing programs in a targeted manner\n- Equipment for prototypes and series to equip independently\n- Monitor and operate multiple machines simultaneously\n- Continuous improvement of production processes and processes\nRequirements\n- Completed teaching as a polymechanic or polymechanic\n- Experience in CNC programming with Siemens, Heidenhain or Fanuc\n- Very good oral and written German knowledge\n- Even at high capacity capacity loadable and adaptable\n- Independent and targeted working methods\nOffer\n- Responsibilities with professional scope\n- Safe work\n- Area for continuing vocational training",
+        "fr": "Vous développez des programmes CNC en utilisant des dessins techniques et optimisant les processus existants. L'opération vous offre une configuration indépendante et le fonctionnement de plusieurs machines.\nActivités\n- Élaborer des programmes de CNC fondés sur des dessins techniques\n- Élaborer les programmes de traitement existants de façon ciblée\n- Équipement pour prototypes et séries pour équiper de manière indépendante\n- Surveiller et utiliser plusieurs machines simultanément\n- Amélioration continue des procédés et procédés de production\nBesoins\n- L'enseignement terminé en tant que polymécanique ou polymécanique\n- Expérience de la programmation CNC avec Siemens, Heidenhain ou Fanuc\n- Très bonne connaissance orale et écrite allemande\n- Même à haute capacité de charge et adaptable\n- Méthodes de travail indépendantes et ciblées\nOffre\n- Responsabilités de portée professionnelle\n- Travail en toute sécurité\n- Domaine de la formation professionnelle continue"
       },
       "location": "Sursee, Luzern",
       "canton": "LU",
@@ -149296,16 +149307,17 @@
       "validThrough": "2027-03-01T09:36:24.077Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T15:34:17.730Z",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-4594bd456e2f",
-      "slug": "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch",
+      "slug": "pittore-con-un-impegno-per-la-qualita-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch",
-        "it": "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch",
-        "en": "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch",
-        "fr": "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch"
+        "it": "pittore-con-un-impegno-per-la-qualita-sta-personal-ag-zurich-zurich",
+        "en": "painter-with-a-commitment-to-quality-sta-personal-ag-zurich-zurich",
+        "fr": "peintre-engage-envers-la-qualite-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149349,7 +149361,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -149369,16 +149380,27 @@
       "validThrough": "2027-03-23T09:36:23.870Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.870Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-sta-ch"
+        ]
+      }
     },
     {
       "id": "sta-bd9ecd3eb00a",
-      "slug": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch",
+      "slug": "pittore-con-lavoro-di-pittura-per-il-cliente-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch",
-        "it": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch",
-        "en": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch",
-        "fr": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch"
+        "it": "pittore-con-lavoro-di-pittura-per-il-cliente-sta-personal-ag-zurich-zurich",
+        "en": "painter-with-client-painting-work-sta-personal-ag-zurich-zurich",
+        "fr": "peintre-avec-travail-de-peinture-client-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149422,7 +149444,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -149442,16 +149463,27 @@
       "validThrough": "2027-03-23T09:36:23.868Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.868Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-sta-ch"
+        ]
+      }
     },
     {
       "id": "sta-f1ca531d41a7",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-wil-sg",
-        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-wil-sg-st-gallen",
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149495,16 +149527,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
+          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
+          "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
           "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-wil-sg",
         "maler-in-fur-innen-und-aussenarbeiten-wil-sg-st-gallen-sta-ch"
       ],
       "salaryMin": 57500,
@@ -149526,7 +149568,7 @@
       "validThrough": "2027-03-23T09:36:23.858Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.858Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-8a3a9d34192f",
@@ -149543,16 +149585,16 @@
       "title": "Gärtner/in - Garten- und Landschaftsbau für Neuanlagen",
       "titleByLocale": {
         "de": "Gärtner/in - Garten- und Landschaftsbau für Neuanlagen",
-        "it": "Gärtner/in - Garten- e Landschaftsbau per Neuanlagen",
-        "en": "Gärtner/in - Garten- und Landschaftsbau für Neuanlagen",
-        "fr": "Gärtner/in - Garten- und Landschaftsbau für Neuanlagen"
+        "it": "Giardiniere - Giardinaggio e paesaggistica per nuove strutture",
+        "en": "Gardener - Gardening and landscaping for new facilities",
+        "fr": "Jardinier - Jardinage et aménagement paysager pour de nouvelles installations"
       },
       "description": "Du arbeitest an abwechslungsreichen Aufgaben im Garten- und Landschaftsbau. Der Betrieb bietet dir viel Eigenverantwortung und ein dynamisches Team. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Neuanlagen\n- Bepflanzungen\n- Unterhalts- und Umgebungsarbeiten\n- Baumpflege\nAnforderungen\n- Ausbildung als Landschaftsgärtner abgeschlossen\n- Erfahrung als Vorarbeiter/Polier\n- Vielseitige und langjährige Berufspraxis\n- Effiziente und selbständige Arbeitsweise\n- Aufgestellte Persönlichkeit\nAngebot\nGeboten wird Ihnen eine Aufgabe in einem zukunftsorientierten Unternehmen in einem dynamischen Team. Es erwarten Sie äußerst abwechslungsreiche Tätigkeiten und herausfordernde Aufgaben mit einem hohen Maß an Eigenverantwortung.",
       "descriptionByLocale": {
         "de": "Du arbeitest an abwechslungsreichen Aufgaben im Garten- und Landschaftsbau. Der Betrieb bietet dir viel Eigenverantwortung und ein dynamisches Team. Im Auftrag unseres Kunden suchen wir eine/n\nTätigkeiten\n- Neuanlagen\n- Bepflanzungen\n- Unterhalts- und Umgebungsarbeiten\n- Baumpflege\nAnforderungen\n- Ausbildung als Landschaftsgärtner abgeschlossen\n- Erfahrung als Vorarbeiter/Polier\n- Vielseitige und langjährige Berufspraxis\n- Effiziente und selbständige Arbeitsweise\n- Aufgestellte Persönlichkeit\nAngebot\nGeboten wird Ihnen eine Aufgabe in einem zukunftsorientierten Unternehmen in einem dynamischen Team. Es erwarten Sie äußerst abwechslungsreiche Tätigkeiten und herausfordernde Aufgaben mit einem hohen Maß an Eigenverantwortung.",
-        "it": "Lavori su vari compiti in giardinaggio e paesaggistica. La società vi offre un sacco di responsabilità personale e un team dinamico. A nome del nostro cliente stiamo cercando un\nAttività\n- Nuove piante\n- Piante\n- Manutenzione e lavoro ambientale\n- Cura degli alberi\nRequisiti\n- Allenamento completo come paesaggista\n- Esperienza come avamposto/polvere\n- Pratica professionale versatile e di lunga data\n- Metodi di lavoro efficienti e indipendenti\n- Persona formata\nOfferta\nTi verrà offerto un compito in una società orientata al futuro in un team dinamico. Si può aspettare attività estremamente varie e compiti impegnativi con un alto grado di responsabilità personale.",
-        "en": "You work on varied tasks in gardening and landscaping. The company offers you a lot of personal responsibility and a dynamic team. On behalf of our client we are looking for a\nActivities\n- New plants\n- Plantings\n- Maintenance and environmental work\n- Tree care\nRequirements\n- Completed training as a landscaper\n- Experience as foremen/polisher\n- Versatile and long-standing professional practice\n- Efficient and independent working methods\n- Formed personality\nOffer\nYou will be offered a task in a future-oriented company in a dynamic team. You can expect extremely varied activities and challenging tasks with a high degree of personal responsibility.",
-        "fr": "Vous travaillez sur des tâches variées dans le jardinage et l'aménagement paysager. L'entreprise vous offre beaucoup de responsabilité personnelle et une équipe dynamique. Au nom de notre client, nous cherchons\nActivités\n- Installations nouvelles\n- Plantations\n- Travaux d ' entretien et d ' environnement\n- Entretien des arbres\nExigences\n- Formation terminée en tant que paysagiste\n- Expérience en tant que contremaître/polisseur\n- Pratique professionnelle polyvalente et de longue date\n- Méthodes de travail efficaces et indépendantes\n- Personnalité formée\nOffre\nVous serez offert une tâche dans une entreprise orientée vers l'avenir dans une équipe dynamique. Vous pouvez vous attendre à des activités extrêmement variées et des tâches difficiles avec un haut degré de responsabilité personnelle."
+        "it": "Lavori su varie attività nel giardinaggio e paesaggistica. L'azienda ti offre un sacco di responsabilità personale e un team dinamico. A nome del nostro cliente stiamo cercando un\nAttività\n- Nuovi impianti\n- Piantaggio\n- Manutenzione e lavori ambientali\n- Manutenzione degli alberi\nRequisiti\n- Formazione come giardiniere paesaggistico completato\n- Esperienza come caposquadra/polizia\n- Pratica professionale versatile e di lunga data\n- Lavoro efficiente e indipendente\n- Stands di personalità\nOfferta\nVi sarà offerto un compito in un'azienda orientata al futuro in un team dinamico. Vi aspettate attività estremamente varie e compiti impegnativi con un alto grado di responsabilità personale.",
+        "en": "You work on varied tasks in gardening and landscaping. The company offers you a lot of personal responsibility and a dynamic team. On behalf of our customer we are looking for a\nActivities\n- New installations\n- Planting\n- Maintenance and environmental work\n- Tree maintenance\nRequirements\n- Training as landscape gardener completed\n- Experience as a foreman/policeman\n- Versatile and long-standing professional practice\n- Efficient and independent working\n- Personality Stands\nOffer\nYou will be offered a task in a future-oriented company in a dynamic team. You will be expecting extremely varied activities and challenging tasks with a high degree of personal responsibility.",
+        "fr": "Vous travaillez sur des tâches variées dans le jardinage et l'aménagement paysager. L'entreprise vous offre beaucoup de responsabilité personnelle et une équipe dynamique.\nActivités\n- Nouvelles installations\n- Plantation\n- Travaux d'entretien et d'environnement\n- Entretien des arbres\nBesoins\n- Formation de jardinier paysagiste terminée\n- Expérience de contremaître/policier\n- Pratique professionnelle polyvalente et de longue date\n- Travail efficace et indépendant\n- Personnalités\nOffre\nVous serez offert une tâche dans une entreprise orientée vers l'avenir dans une équipe dynamique. Vous vous attendez à des activités extrêmement variées et des tâches difficiles avec un haut degré de responsabilité personnelle."
       },
       "location": "Frauenfeld, Thurgau",
       "canton": "TG",
@@ -149617,7 +149659,8 @@
       "validThrough": "2027-02-23T09:36:23.649Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-25T22:00:25.626Z",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-ecf8fea4ab1b",
@@ -149625,8 +149668,8 @@
       "slugByLocale": {
         "de": "konstrukteur-in-fur-try-hire-sta-personal-ag-langenthal",
         "it": "konstrukteur-in-per-try-hire-sta-personal-ag-langenthal",
-        "en": "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch",
-        "fr": "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch"
+        "en": "designer-for-try-hire-sta-personal-ag-langenthal-bern",
+        "fr": "designer-pour-try-hire-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149670,12 +149713,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch"
         ],
         "de": [
+          "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch"
+        ],
+        "en": [
+          "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch"
+        ],
+        "fr": [
           "konstrukteur-in-fur-try-amp-hire-langenthal-bern-sta-ch"
         ]
       },
@@ -149701,16 +149749,16 @@
       "validThrough": "2027-03-22T09:36:23.087Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.087Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-fe0dd0d1c885",
-      "slug": "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
+      "slug": "falegname-per-l-assemblaggio-e-il-contatto-con-il-cliente-sta-personal-ag-kulm-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-kundenkontakt-sta-personal-ag-kulm",
-        "it": "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
-        "en": "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch",
-        "fr": "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
+        "it": "falegname-per-l-assemblaggio-e-il-contatto-con-il-cliente-sta-personal-ag-kulm-aargau",
+        "en": "carpenter-for-assembly-and-customer-contact-sta-personal-ag-kulm-aargau",
+        "fr": "charpentier-pour-l-assemblage-et-le-contact-client-sta-personal-ag-kulm-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149754,16 +149802,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch",
+          "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm"
         ],
         "de": [
+          "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
           "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-montage-e-kundenkontakt-sta-personal-ag-kulm",
         "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -149785,7 +149843,7 @@
       "validThrough": "2027-03-23T09:36:23.077Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.077Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-bcbb7dd20e86",
@@ -149838,19 +149896,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "metalworker-for-steel-construction-assemblies-sta-personal-ag-olten"
+          "metalworker-for-steel-construction-assemblies-sta-personal-ag-olten",
+          "metallbauer-in-per-stahlbau-montagen-sta-personal-ag-olten"
         ],
         "fr": [
-          "metallurgiste-pour-assemblages-de-construction-en-acier-sta-personal-ag-olten"
+          "metallurgiste-pour-assemblages-de-construction-en-acier-sta-personal-ag-olten",
+          "metallbauer-in-per-stahlbau-montagen-sta-personal-ag-olten"
         ],
         "it": [
-          "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-sta-ch"
+          "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-sta-ch",
+          "metallbauer-in-per-stahlbau-montagen-sta-personal-ag-olten"
+        ],
+        "de": [
+          "metallbauer-in-fur-stahlbau-montagen-sta-personal-ag-olten",
+          "metallbauer-in-per-stahlbau-montagen-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
         "metalworker-for-steel-construction-assemblies-sta-personal-ag-olten",
         "metallurgiste-pour-assemblages-de-construction-en-acier-sta-personal-ag-olten",
-        "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-sta-ch"
+        "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-sta-ch",
+        "metallbauer-in-per-stahlbau-montagen-sta-personal-ag-olten",
+        "metallbauer-in-fur-stahlbau-montagen-sta-personal-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -149875,12 +149942,12 @@
     },
     {
       "id": "sta-1818889ca09c",
-      "slug": "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
+      "slug": "metallamerico-per-officina-e-assemblaggio-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-montage-sta-personal-ag-olten",
-        "it": "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
+        "it": "metallamerico-per-officina-e-assemblaggio-sta-personal-ag-olten-solothurn",
+        "en": "metalworker-for-workshop-and-assembly-sta-personal-ag-olten-solothurn",
+        "fr": "metallurgiste-pour-atelier-et-assemblage-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -149924,16 +149991,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch",
+          "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten"
         ],
         "de": [
+          "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
+        ],
+        "fr": [
+          "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
           "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-werkstatt-e-montage-sta-personal-ag-olten",
         "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -149955,16 +150032,16 @@
       "validThrough": "2027-03-22T09:36:23.046Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.046Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-6d33a1c8949e",
-      "slug": "maler-in-top-stundenlohn-kulm-aargau-sta-ch",
+      "slug": "pittore-pittore-miglior-salario-orario-sta-personal-ag-kulm-aargau",
       "slugByLocale": {
         "de": "maler-in-top-stundenlohn-sta-personal-ag-kulm",
-        "it": "maler-in-top-stundenlohn-kulm-aargau-sta-ch",
-        "en": "maler-in-top-stundenlohn-kulm-aargau-sta-ch",
-        "fr": "maler-in-top-stundenlohn-kulm-aargau-sta-ch"
+        "it": "pittore-pittore-miglior-salario-orario-sta-personal-ag-kulm-aargau",
+        "en": "painter-painter-top-hourly-wage-sta-personal-ag-kulm-aargau",
+        "fr": "peintre-peintre-meilleur-salaire-horaire-sta-personal-ag-kulm-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150008,9 +150085,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-top-stundenlohn-kulm-aargau-sta-ch"
+        ],
+        "it": [
+          "maler-in-top-stundenlohn-kulm-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-top-stundenlohn-kulm-aargau-sta-ch"
+        ],
+        "fr": [
           "maler-in-top-stundenlohn-kulm-aargau-sta-ch"
         ]
       },
@@ -150036,16 +150121,16 @@
       "validThrough": "2027-03-23T09:36:23.042Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.042Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-05a475108483",
-      "slug": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch",
+      "slug": "pittore-con-possibilita-di-impiego-permanente-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-chance-auf-festanstellung-sta-personal-ag-zofingen",
-        "it": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch",
-        "en": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch",
-        "fr": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch"
+        "it": "pittore-con-possibilita-di-impiego-permanente-sta-personal-ag-zofingen-aargau",
+        "en": "painter-with-a-chance-of-permanent-employment-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-avec-une-chance-d-emploi-permanent-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150089,9 +150174,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch"
+        ],
+        "it": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
           "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-sta-ch"
         ]
       },
@@ -150117,16 +150210,16 @@
       "validThrough": "2027-03-23T09:36:23.040Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.040Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-69666d93e94f",
-      "slug": "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
+      "slug": "pittore-con-opzione-di-impiego-permanente-sta-personal-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-option-fur-festanstellung-sta-personal-ag-lenzburg",
-        "it": "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
-        "en": "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch",
-        "fr": "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
+        "it": "pittore-con-opzione-di-impiego-permanente-sta-personal-ag-lenzburg-aargau",
+        "en": "painter-with-option-for-permanent-employment-sta-personal-ag-lenzburg-aargau",
+        "fr": "peintre-avec-option-d-emploi-permanent-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150170,16 +150263,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch",
+          "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg"
         ],
         "de": [
+          "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
           "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-con-option-per-festanstellung-sta-personal-ag-lenzburg",
         "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -150201,16 +150304,16 @@
       "validThrough": "2027-03-23T09:36:23.040Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.040Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-9e6eb71c7824",
-      "slug": "maler-in-top-stundenlohn-aarau-aargau-sta-ch",
+      "slug": "pittore-pittore-miglior-salario-orario-sta-personal-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-top-stundenlohn-sta-personal-ag-aarau",
-        "it": "maler-in-top-stundenlohn-aarau-aargau-sta-ch",
-        "en": "maler-in-top-stundenlohn-aarau-aargau-sta-ch",
-        "fr": "maler-in-top-stundenlohn-aarau-aargau-sta-ch"
+        "it": "pittore-pittore-miglior-salario-orario-sta-personal-ag-aarau-aargau",
+        "en": "painter-painter-top-hourly-wage-sta-personal-ag-aarau-aargau",
+        "fr": "peintre-peintre-meilleur-salaire-horaire-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150254,9 +150357,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-top-stundenlohn-aarau-aargau-sta-ch"
+        ],
+        "it": [
+          "maler-in-top-stundenlohn-aarau-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-top-stundenlohn-aarau-aargau-sta-ch"
+        ],
+        "fr": [
           "maler-in-top-stundenlohn-aarau-aargau-sta-ch"
         ]
       },
@@ -150282,16 +150393,16 @@
       "validThrough": "2027-03-23T09:36:23.040Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.040Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-376515bc66a7",
-      "slug": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch",
+      "slug": "pittore-con-un-salario-orario-attraente-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-attraktivem-stundenlohn-sta-personal-ag-zofingen",
-        "it": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch",
-        "en": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch",
-        "fr": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
+        "it": "pittore-con-un-salario-orario-attraente-sta-personal-ag-zofingen-aargau",
+        "en": "painter-with-an-attractive-hourly-wage-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-avec-un-salaire-horaire-attractif-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150335,9 +150446,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
+        ],
+        "it": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
           "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-sta-ch"
         ]
       },
@@ -150363,16 +150482,16 @@
       "validThrough": "2027-03-23T09:36:23.039Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.039Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-88fc86f3d92f",
-      "slug": "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
+      "slug": "pittore-per-un-ottima-opera-temporanea-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
-        "it": "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
-        "en": "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch",
-        "fr": "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
+        "it": "pittore-per-un-ottima-opera-temporanea-sta-personal-ag-zofingen-aargau",
+        "en": "painter-for-great-temporary-work-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-pour-une-grande-uvre-temporaire-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150416,16 +150535,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch",
+          "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen"
         ],
         "de": [
+          "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
           "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-tollen-temporaren-einsatz-sta-personal-ag-zofingen",
         "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -150447,16 +150576,16 @@
       "validThrough": "2027-03-23T09:36:23.038Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.038Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-8477d16727f4",
-      "slug": "maler-in-per-top-firma-sta-personal-ag-aarau",
+      "slug": "pittore-per-la-migliore-azienda-sta-personal-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-top-firma-sta-personal-ag-aarau",
-        "it": "maler-in-per-top-firma-sta-personal-ag-aarau",
-        "en": "maler-in-fur-top-firma-aarau-aargau-sta-ch",
-        "fr": "maler-in-fur-top-firma-aarau-aargau-sta-ch"
+        "it": "pittore-per-la-migliore-azienda-sta-personal-ag-aarau-aargau",
+        "en": "painter-for-top-company-sta-personal-ag-aarau-aargau",
+        "fr": "peintre-pour-une-entreprise-de-premier-plan-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150500,16 +150629,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-top-firma-aarau-aargau-sta-ch"
+          "maler-in-fur-top-firma-aarau-aargau-sta-ch",
+          "maler-in-per-top-firma-sta-personal-ag-aarau"
         ],
         "de": [
+          "maler-in-per-top-firma-sta-personal-ag-aarau",
+          "maler-in-fur-top-firma-aarau-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-top-firma-sta-personal-ag-aarau",
+          "maler-in-fur-top-firma-aarau-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-top-firma-sta-personal-ag-aarau",
           "maler-in-fur-top-firma-aarau-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-top-firma-sta-personal-ag-aarau",
         "maler-in-fur-top-firma-aarau-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -150531,16 +150670,16 @@
       "validThrough": "2027-03-23T09:36:23.038Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.038Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-60df51706585",
-      "slug": "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg",
+      "slug": "pittore-con-compiti-vari-sta-personal-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg",
-        "it": "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg",
-        "en": "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg",
-        "fr": "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg"
+        "it": "pittore-con-compiti-vari-sta-personal-ag-lenzburg-aargau",
+        "en": "painter-with-varied-tasks-sta-personal-ag-lenzburg-aargau",
+        "fr": "peintre-aux-taches-variees-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150584,19 +150723,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg"
         ],
         "en": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg"
         ],
         "de": [
           "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch"
         ],
         "fr": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-sta-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-lenzburg"
         ]
       },
       "previousSlugs": [
@@ -150621,16 +150762,16 @@
       "validThrough": "2027-03-23T09:36:23.038Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.038Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-f78c38f817ac",
-      "slug": "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
+      "slug": "pittore-per-incarico-temporaneo-in-una-piccola-impresa-sta-personal-ag-langenthal-bern",
       "slugByLocale": {
         "de": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
-        "it": "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
-        "en": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch",
-        "fr": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
+        "it": "pittore-per-incarico-temporaneo-in-una-piccola-impresa-sta-personal-ag-langenthal-bern",
+        "en": "painter-for-temporary-assignment-in-a-small-business-sta-personal-ag-langenthal-bern",
+        "fr": "peintre-pour-affectation-temporaire-dans-une-petite-entreprise-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150674,16 +150815,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch",
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal"
         ],
         "de": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
           "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-sta-personal-ag-langenthal",
         "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-sta-ch"
       ],
       "salaryMin": 68500,
@@ -150705,16 +150856,16 @@
       "validThrough": "2027-03-23T09:36:23.037Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.037Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-a48e31df4c52",
-      "slug": "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
+      "slug": "pittore-per-ristrutturazioni-e-clienti-privati-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-renovationen-und-privatkundschaft-sta-personal-ag-zofingen",
-        "it": "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
-        "en": "maler-in-fur-renovationen-und-privatkundschaft-sta-personal-ag-zofingen",
-        "fr": "maler-in-fur-renovationen-und-privatkundschaft-sta-personal-ag-zofingen"
+        "it": "pittore-per-ristrutturazioni-e-clienti-privati-sta-personal-ag-zofingen-aargau",
+        "en": "painter-for-renovations-and-private-clients-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-pour-renovations-et-clients-particuliers-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150758,22 +150909,28 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch"
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch",
+          "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen"
         ],
         "en": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch"
+          "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch",
+          "maler-in-fur-renovationen-und-privatkundschaft-sta-personal-ag-zofingen"
         ],
         "de": [
+          "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
           "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch"
         ],
         "fr": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch"
+          "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch",
+          "maler-in-fur-renovationen-und-privatkundschaft-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-renovationen-e-privatkundschaft-sta-personal-ag-zofingen",
         "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -150795,16 +150952,16 @@
       "validThrough": "2027-03-23T09:36:23.036Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.036Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-01c7f70bed3a",
-      "slug": "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
+      "slug": "pittore-ricercato-per-un-incarico-temporaneo-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-temporaren-einsatz-gesucht-sta-personal-ag-olten",
-        "it": "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
-        "en": "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch",
-        "fr": "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
+        "it": "pittore-ricercato-per-un-incarico-temporaneo-sta-personal-ag-olten-solothurn",
+        "en": "painter-wanted-for-temporary-assignment-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-recherche-pour-une-affectation-temporaire-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150848,16 +151005,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch",
+          "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten"
         ],
         "de": [
+          "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
           "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-temporaren-einsatz-gesucht-sta-personal-ag-olten",
         "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -150879,16 +151046,16 @@
       "validThrough": "2027-03-23T09:36:23.036Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.036Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-202486b9eb58",
-      "slug": "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
+      "slug": "pittore-per-uso-a-lungo-termine-sta-personal-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-langfristigen-einsatz-sta-personal-ag-aarau",
-        "it": "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
-        "en": "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch",
-        "fr": "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
+        "it": "pittore-per-uso-a-lungo-termine-sta-personal-ag-aarau-aargau",
+        "en": "painter-for-long-term-use-sta-personal-ag-aarau-aargau",
+        "fr": "peintre-pour-usage-a-long-terme-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -150932,16 +151099,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch",
+          "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau"
         ],
         "de": [
+          "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
           "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-langfristigen-einsatz-sta-personal-ag-aarau",
         "maler-in-fur-langfristigen-einsatz-aarau-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -150963,16 +151140,16 @@
       "validThrough": "2027-03-23T09:36:23.035Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.035Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-93c197982e71",
-      "slug": "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
+      "slug": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-neu-und-umbauten-sta-personal-ag-olten",
-        "it": "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
-        "en": "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch",
-        "fr": "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
+        "it": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-olten-solothurn",
+        "en": "painter-for-new-builds-and-renovations-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-pour-constructions-neuves-et-transformations-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151016,16 +151193,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch",
+          "maler-in-per-neu-e-umbauten-sta-personal-ag-olten"
         ],
         "de": [
+          "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
           "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neu-e-umbauten-sta-personal-ag-olten",
         "maler-in-fur-neu-und-umbauten-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -151047,16 +151234,16 @@
       "validThrough": "2027-03-23T09:36:23.035Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.035Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-e3824b80adce",
-      "slug": "maler-in-per-privatkundschaft-sta-personal-ag-olten",
+      "slug": "pittore-per-clienti-privati-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-privatkundschaft-sta-personal-ag-olten",
-        "it": "maler-in-per-privatkundschaft-sta-personal-ag-olten",
-        "en": "maler-in-fur-privatkundschaft-sta-personal-ag-olten",
-        "fr": "maler-in-fur-privatkundschaft-sta-personal-ag-olten"
+        "it": "pittore-per-clienti-privati-sta-personal-ag-olten-solothurn",
+        "en": "painter-for-private-clients-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-pour-clients-prives-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151100,22 +151287,28 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch"
+          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch",
+          "maler-in-per-privatkundschaft-sta-personal-ag-olten"
         ],
         "en": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch"
+          "maler-in-per-privatkundschaft-sta-personal-ag-olten",
+          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch",
+          "maler-in-fur-privatkundschaft-sta-personal-ag-olten"
         ],
         "de": [
+          "maler-in-per-privatkundschaft-sta-personal-ag-olten",
           "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch"
         ],
         "fr": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch"
+          "maler-in-per-privatkundschaft-sta-personal-ag-olten",
+          "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch",
+          "maler-in-fur-privatkundschaft-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-privatkundschaft-sta-personal-ag-olten",
         "maler-in-fur-privatkundschaft-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -151137,16 +151330,16 @@
       "validThrough": "2027-03-23T09:36:23.035Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.035Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-904fc135a74b",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-zofingen",
-        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-zofingen-aargau",
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151190,16 +151383,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
+          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
+          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
           "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-zofingen",
         "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -151221,16 +151424,16 @@
       "validThrough": "2027-03-23T09:36:23.034Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.034Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-dd59f27666e3",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-entlebuch-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-entlebuch",
-        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-entlebuch-luzern",
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-entlebuch-luzern",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-entlebuch-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151274,16 +151477,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
           "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-entlebuch",
         "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-sta-ch"
       ],
       "salaryMin": 69500,
@@ -151305,16 +151518,16 @@
       "validThrough": "2027-03-23T09:36:23.033Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.033Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-fdb8a48f689b",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-aarau",
-        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-sta-personal-ag-aarau-aargau",
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-aarau-aargau",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-aarau-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151358,16 +151571,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch",
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
           "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-aarau",
         "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -151389,16 +151612,16 @@
       "validThrough": "2027-03-23T09:36:23.033Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.033Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-8b62477deaf7",
-      "slug": "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
+      "slug": "il-pittore-cercava-un-azienda-ben-nota-proveniente-dalla-regione-di-zofingen-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
-        "it": "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
-        "en": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch",
-        "fr": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
+        "it": "il-pittore-cercava-un-azienda-ben-nota-proveniente-dalla-regione-di-zofingen-sta-personal-ag-zofingen-aargau",
+        "en": "painter-wanted-for-a-well-known-company-from-the-zofingen-region-sta-personal-ag-zofingen-aargau",
+        "fr": "peintre-recherche-une-entreprise-bien-connue-de-la-region-de-zofingen-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151442,16 +151665,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch",
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen"
         ],
         "de": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
           "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-sta-personal-ag-zofingen",
         "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-sta-ch"
       ],
       "salaryMin": 62000,
@@ -151473,16 +151706,16 @@
       "validThrough": "2027-03-23T09:36:23.032Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.032Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-35f52f5d1882",
-      "slug": "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
+      "slug": "pittore-per-la-facciata-e-gli-interni-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-innenarbeiten-sta-personal-ag-olten",
-        "it": "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
-        "en": "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch",
-        "fr": "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
+        "it": "pittore-per-la-facciata-e-gli-interni-sta-personal-ag-olten-solothurn",
+        "en": "painter-for-facade-and-interior-work-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-pour-les-travaux-de-facade-et-d-interieur-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151526,16 +151759,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch",
+          "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten"
         ],
         "de": [
+          "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
           "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassaden-e-innenarbeiten-sta-personal-ag-olten",
         "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -151557,16 +151800,16 @@
       "validThrough": "2027-03-23T09:36:23.032Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.032Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-146bab639d25",
-      "slug": "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
+      "slug": "pittore-per-un-datore-di-lavoro-attraente-sta-personal-ag-egerkingen-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
-        "it": "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
-        "en": "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch",
-        "fr": "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
+        "it": "pittore-per-un-datore-di-lavoro-attraente-sta-personal-ag-egerkingen-solothurn",
+        "en": "painter-for-an-attractive-employer-sta-personal-ag-egerkingen-solothurn",
+        "fr": "peintre-pour-un-employeur-attractif-sta-personal-ag-egerkingen-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151610,16 +151853,26 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch",
+          "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen"
         ],
         "de": [
+          "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
           "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-attraktiven-arbeitgeber-sta-personal-ag-egerkingen",
         "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -151641,16 +151894,16 @@
       "validThrough": "2027-03-23T09:36:23.031Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.031Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-bbaa03f3c6f2",
-      "slug": "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
+      "slug": "pittore-per-opere-variegate-nella-pittura-architettonica-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
-        "it": "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
-        "en": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
-        "fr": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten"
+        "it": "pittore-per-opere-variegate-nella-pittura-architettonica-sta-personal-ag-olten-solothurn",
+        "en": "painter-for-varied-work-in-architectural-painting-sta-personal-ag-olten-solothurn",
+        "fr": "peintre-pour-des-uvres-variees-en-peinture-architecturale-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151694,22 +151947,28 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch"
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch",
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten"
         ],
         "en": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch"
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten"
         ],
         "de": [
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
           "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch"
         ],
         "fr": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch"
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-sta-personal-ag-olten",
         "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-sta-ch"
       ],
       "salaryMin": 68500,
@@ -151731,16 +151990,16 @@
       "validThrough": "2027-03-23T09:36:23.030Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.030Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "sta-52f81cd435b6",
-      "slug": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch",
+      "slug": "stipendio-attraente-del-pittore-spese-sta-personal-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-attraktiver-lohn-spesen-sta-personal-ag-lenzburg",
-        "it": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch",
-        "en": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch",
-        "fr": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch"
+        "it": "stipendio-attraente-del-pittore-spese-sta-personal-ag-lenzburg-aargau",
+        "en": "painter-s-attractive-salary-expenses-sta-personal-ag-lenzburg-aargau",
+        "fr": "salaire-attractif-du-peintre-depenses-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -151784,9 +152043,17 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch"
+        ],
+        "it": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch"
+        ],
+        "en": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch"
+        ],
+        "fr": [
           "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-sta-ch"
         ]
       },
@@ -151812,7 +152079,7 @@
       "validThrough": "2027-03-23T09:36:23.029Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T09:36:23.029Z",
-      "translationHoldSince": "2026-12-23T09:38:13.469Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     }
   ]
 }

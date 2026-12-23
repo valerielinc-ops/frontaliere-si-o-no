@@ -767,12 +767,12 @@
     },
     {
       "id": "klinik-im-hasel-821d8681ac1b",
-      "slug": "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
+      "slug": "segretario-a-medico-a-o-assistente-medico-a-m-f-d-80-100-klinik-im-hasel-gontenschwil",
       "slugByLocale": {
         "de": "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
-        "it": "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
-        "en": "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
-        "fr": "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
+        "it": "segretario-a-medico-a-o-assistente-medico-a-m-f-d-80-100-klinik-im-hasel-gontenschwil",
+        "en": "medical-secretary-or-medical-practice-assistant-m-f-d-80-100-klinik-im-hasel-gontenschwil",
+        "fr": "secretaire-medical-e-ou-amm-h-f-d-80-100-klinik-im-hasel-gontenschwil"
       },
       "company": "Klinik im Hasel",
       "companyKey": "klinik-im-hasel",
@@ -820,10 +820,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
+          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil"
+        ],
+        "en": [
+          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
           "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
+        ],
+        "fr": [
+          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
+          "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
+        ],
+        "de": [
+          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil"
         ]
       },
       "previousSlugs": [
+        "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
         "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
       ],
       "salaryMin": 88000,

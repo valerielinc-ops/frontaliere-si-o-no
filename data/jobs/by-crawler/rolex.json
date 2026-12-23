@@ -11001,10 +11001,10 @@
     },
     {
       "id": "rolex-ccb2267833b9",
-      "slug": "mecanicien-d-industrialisation-h-f-rolex-bienne",
+      "slug": "ingegnere-di-industrializzazione-m-f-rolex-bienne",
       "slugByLocale": {
-        "it": "mecanicien-d-industrialisation-h-f-rolex-bienne",
-        "en": "mecanicien-d-industrialisation-h-f-rolex-bienne",
+        "it": "ingegnere-di-industrializzazione-m-f-rolex-bienne",
+        "en": "industrialization-engineer-m-f-rolex-bienne",
         "de": "industrialisierungsingenieur-m-w-rolex-bienne",
         "fr": "mecanicien-d-industrialisation-h-f-rolex-ch"
       },
@@ -11048,17 +11048,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "mecanicien-d-industrialisation-h-f-rolex-bienne",
         "mecanicien-d-industrialisation-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mecanicien-d-industrialisation-h-f-rolex-ch"
+          "mecanicien-d-industrialisation-h-f-rolex-ch",
+          "mecanicien-d-industrialisation-h-f-rolex-bienne"
         ],
         "en": [
-          "mecanicien-d-industrialisation-h-f-rolex-ch"
+          "mecanicien-d-industrialisation-h-f-rolex-ch",
+          "mecanicien-d-industrialisation-h-f-rolex-bienne"
         ],
         "de": [
+          "mecanicien-d-industrialisation-h-f-rolex-bienne",
           "mecanicien-d-industrialisation-h-f-rolex-ch"
+        ],
+        "fr": [
+          "mecanicien-d-industrialisation-h-f-rolex-bienne"
         ]
       },
       "firstSeenAt": "2026-12-22T22:01:09.700Z",
@@ -11411,9 +11418,9 @@
     },
     {
       "id": "rolex-49392bd8fc13",
-      "slug": "gestionnaire-referentiel-m-w-d-rolex-geneve",
+      "slug": "responsabile-di-riferimento-m-f-rolex-geneve",
       "slugByLocale": {
-        "it": "gestionnaire-referentiel-m-w-d-rolex-geneve",
+        "it": "responsabile-di-riferimento-m-f-rolex-geneve",
         "en": "reference-manager-m-f-rolex-geneve",
         "de": "referenzmanager-m-w-rolex-geneve",
         "fr": "gestionnaire-referentiel-h-f-rolex-ch"
@@ -11459,17 +11466,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "gestionnaire-referentiel-m-w-d-rolex-geneve",
         "gestionnaire-referentiel-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-referentiel-h-f-rolex-ch"
+          "gestionnaire-referentiel-h-f-rolex-ch",
+          "gestionnaire-referentiel-m-w-d-rolex-geneve"
         ],
         "en": [
+          "gestionnaire-referentiel-m-w-d-rolex-geneve",
           "gestionnaire-referentiel-h-f-rolex-ch"
         ],
         "de": [
+          "gestionnaire-referentiel-m-w-d-rolex-geneve",
           "gestionnaire-referentiel-h-f-rolex-ch"
+        ],
+        "fr": [
+          "gestionnaire-referentiel-m-w-d-rolex-geneve"
         ]
       },
       "firstSeenAt": "2026-12-22T11:30:10.237Z",
@@ -12547,12 +12561,12 @@
     },
     {
       "id": "rolex-4b6315cc64db",
-      "slug": "coordinateur-solutions-digitales-h-f-rolex-ch",
+      "slug": "coordinatore-delle-soluzioni-digitali-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "coordinateur-solutions-digitales-h-f-rolex-ch",
-        "it": "coordinateur-solutions-digitales-h-f-rolex-ch",
-        "en": "coordinateur-solutions-digitales-h-f-rolex-ch",
-        "de": "coordinateur-solutions-digitales-h-f-rolex-ch"
+        "it": "coordinatore-delle-soluzioni-digitali-m-f-rolex-geneve",
+        "en": "digital-solutions-coordinator-m-f-rolex-geneve",
+        "de": "digital-solutions-koordinator-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12613,16 +12627,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:56:14.070Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:56:14.070Z"
+      "firstSeenAt": "2026-12-23T09:56:14.070Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-solutions-digitales-h-f-rolex-ch"
+        ],
+        "en": [
+          "coordinateur-solutions-digitales-h-f-rolex-ch"
+        ],
+        "de": [
+          "coordinateur-solutions-digitales-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-fa05a6f8284b",
-      "slug": "coordinateur-industrialisation-h-f-rolex-geneve",
+      "slug": "coordinatore-dell-industrializzazione-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "coordinateur-industrialisation-h-f-rolex-ch",
-        "it": "coordinateur-industrialisation-h-f-rolex-geneve",
-        "en": "coordinateur-industrialisation-h-f-rolex-geneve",
-        "de": "coordinateur-industrialisation-h-f-rolex-ch"
+        "it": "coordinatore-dell-industrializzazione-m-f-rolex-geneve",
+        "en": "industrialization-coordinator-m-f-rolex-geneve",
+        "de": "industrialisierungskoordinator-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -12668,13 +12693,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "coordinateur-industrialisation-h-f-rolex-ch"
+          "coordinateur-industrialisation-h-f-rolex-ch",
+          "coordinateur-industrialisation-h-f-rolex-geneve"
         ],
         "en": [
+          "coordinateur-industrialisation-h-f-rolex-ch",
+          "coordinateur-industrialisation-h-f-rolex-geneve"
+        ],
+        "de": [
+          "coordinateur-industrialisation-h-f-rolex-geneve",
           "coordinateur-industrialisation-h-f-rolex-ch"
+        ],
+        "fr": [
+          "coordinateur-industrialisation-h-f-rolex-geneve"
         ]
       },
       "previousSlugs": [
+        "coordinateur-industrialisation-h-f-rolex-geneve",
         "coordinateur-industrialisation-h-f-rolex-ch"
       ],
       "salaryMin": 71000,

@@ -43,6 +43,11 @@ export interface PublicListing<T> {
   readonly deadline: string;
 }
 
+/** The calendar day in Switzerland, where the deadlines apply: not the UTC one. */
+export function swissDay(now: number | Date): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
+}
+
 function isoDay(value: string | undefined): string {
   return /^\d{4}-\d{2}-\d{2}/.exec(value ?? '')?.[0] ?? '';
 }
@@ -100,7 +105,7 @@ export function selectPublicSectorListings<T extends PublicListingInput>(
   { canton, now }: { canton: string; now: number },
 ): { current: PublicListing<T>[]; unverified: PublicListing<T>[] } {
   const readSources = new Set(jobs.filter((job) => seenRecently(job, now)).map(sourceKey));
-  const today = new Date(now).toISOString().slice(0, 10);
+  const today = swissDay(now);
   const current: PublicListing<T>[] = [];
   const unverified: PublicListing<T>[] = [];
   let omittedUndated = 0;

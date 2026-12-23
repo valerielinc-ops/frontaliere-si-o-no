@@ -19,6 +19,7 @@
  * Google counts visible characters, not UTF-16 code units.
  */
 
+import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import type { JobPageLocale } from './job-board-titles';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 
@@ -278,12 +279,16 @@ export function buildCantonHubMeta({ locale, cantonDisplay, count, isAggregate }
   const region = isAggregate
     ? { en: place, de: place, fr: place }
     : { en: `${place}, Switzerland`, de: `${place}, Schweiz`, fr: `${place}, Suisse` };
+  // German and French need the preposition that goes with the name («in der
+  // Schweiz», «à Schaffhouse»), not a bare «in»/«en».
+  const dePlace = `${cantonPlacePhrase(place, 'de')}${isAggregate ? '' : ', Schweiz'}`;
+  const frPlace = `${cantonAtPhrase(place, 'fr')}${isAggregate ? '' : ', Suisse'}`;
   let base: string;
   switch (locale) {
     case 'it':
       base = n > 0
-        ? `Cerca lavoro in ${place}: ${n} offerte aggiornate ogni giorno per frontalieri e residenti.`
-        : `Cerca lavoro in ${place}: offerte aggiornate ogni giorno per frontalieri e residenti.`;
+        ? `Cerca lavoro ${cantonPlacePhrase(place, 'it')}: ${n} offerte aggiornate ogni giorno per frontalieri e residenti.`
+        : `Cerca lavoro ${cantonPlacePhrase(place, 'it')}: offerte aggiornate ogni giorno per frontalieri e residenti.`;
       break;
     case 'en':
       base = n > 0
@@ -292,14 +297,14 @@ export function buildCantonHubMeta({ locale, cantonDisplay, count, isAggregate }
       break;
     case 'de':
       base = n > 0
-        ? `${n} Stellenangebote in ${region.de}, täglich aktualisiert: Pflege, Banken, Büros, Handel, Technik.`
-        : `Stellenangebote in ${region.de}, täglich aktualisiert: Pflege, Banken, Büros, Handel, Technik.`;
+        ? `${n} Stellenangebote ${dePlace}, täglich aktualisiert: Pflege, Banken, Büros, Handel, Technik.`
+        : `Stellenangebote ${dePlace}, täglich aktualisiert: Pflege, Banken, Büros, Handel, Technik.`;
       break;
     case 'fr':
     default:
       base = n > 0
-        ? `${n} offres d'emploi en ${region.fr} mises à jour chaque jour : santé, banques, bureaux, commerce, technique.`
-        : `Offres d'emploi en ${region.fr} mises à jour chaque jour : santé, banques, bureaux, commerce, technique.`;
+        ? `${n} offres d'emploi ${frPlace} mises à jour chaque jour : santé, banques, bureaux, commerce, technique.`
+        : `Offres d'emploi ${frPlace} mises à jour chaque jour : santé, banques, bureaux, commerce, technique.`;
       break;
   }
   return finalizeJobHubMeta(base, locale);

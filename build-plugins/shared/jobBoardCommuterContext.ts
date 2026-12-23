@@ -200,6 +200,7 @@ const COPY: Record<CommuterLocale, CommuterCopy> = {
 // renderCantonSeoProse) that froze `CALC_HREF` to undefined at module init
 // and crashed the full build (deploy run 27401576244). See calcHref.ts.
 export { CALC_HREF } from './calcHref';
+import { frenchTheCanton } from '../../services/cantonList';
 import { CALC_HREF } from './calcHref';
 // FX_HREF / HEALTH_HREF come from the shared comparatorHref SSOT (canonical,
 // curl-verified-200). Local copies had drifted to a dead orphan scheme (#1997).
@@ -397,7 +398,7 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
         : `Non : la "zone frontalière" de l\'accord 2024 est identique dans tout le canton du Tessin — les communes italiennes dans les 20 km de la frontière suisse. Ce qui change entre Lugano et Bellinzone est le temps de trajet, pas le régime fiscal. Votre résidence italienne reste dans la même commune même si vous changez d\'employeur entre les villes tessinoises.`,
     },
     {
-      q: `Les qualifications italiennes sont-elles reconnues ${sectorOrType ? `pour le secteur ${sectorOrType}` : `pour ${safeSector}`} ${regionScope ? (CH_REGION_NAMES.has(location.trim()) ? `en ${location}` : `dans le canton de ${location}`) : `à ${location}`} ?`,
+      q: `Les qualifications italiennes sont-elles reconnues ${sectorOrType ? `pour le secteur ${sectorOrType}` : `pour ${safeSector}`} ${regionScope ? (CH_REGION_NAMES.has(location.trim()) ? `en ${location}` : `dans ${frenchTheCanton(location)}`) : `à ${location}`} ?`,
       a: `Pour les professions non réglementées, la reconnaissance formelle n’est pas un préalable à une candidature. Pour les professions réglementées, identifiez l’organisme compétent : le SEFRI ne traite pas toutes les demandes. Recherchez la profession sur <a href="https://www.recognition.swiss/en">recognition.swiss</a> et suivez les exigences documentaires et procédurales. Les délais dépendent du dossier complet et de l’organisme ; aucune durée garantie ne vaut pour toutes les professions.`,
     },
     {
