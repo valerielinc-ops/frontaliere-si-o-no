@@ -327,10 +327,14 @@ function fingerprint(text: string): number {
  * Who owns every tracked slug, decided by the index the build uses. One letter a
  * language: `O` an archived posting, `A` an active one, `P` the old address of an
  * active one, `X` the slug's archived owner in another language only, `N` nobody.
- * `pages` holds, for every slug, a fingerprint of the row and the address of each
- * language: equal fingerprints, same pages.
+ * `pages` holds, for every slug, a fingerprint of the row that owns each language:
+ * equal fingerprints, same pages. The address depends on the row alone, so it is
+ * part of the fingerprint only for the rows in `changing` (`rowKey`): deriving it
+ * costs every old slug of the row.
  */
-function evaluate(root: string, registry: Registry, active: ActiveSlugs, added: Additions, watch: ReadonlySet<string>): Evaluation {
+function evaluate(
+  root: string, registry: Registry, active: ActiveSlugs, added: Additions, watch: ReadonlySet<string>, changing: ReadonlySet<string> = new Set(),
+): Evaluation {
   const dir = path.join(root, EXPIRED);
   const files = listSliceFileNames(dir);
   const lastFile = new Map(files.map((name) => [expiredSliceKeyOf(name) as string, name]));
@@ -400,6 +404,7 @@ function evaluate(root: string, registry: Registry, active: ActiveSlugs, added: 
   for (const slug of Object.keys(registry)) {
     const scoped = owners.pathScopedRoutes(slug);
     let owner: Row | undefined;
+    let ownerKey = '';
     let loaded = false;
     let state = '';
     let byAdded = '';
@@ -421,8 +426,12 @@ function evaluate(root: string, registry: Registry, active: ActiveSlugs, added: 
       const serves = owner && verifiedExpiredArchiveRoute(owner as never, leaf, locale);
       state += !owner ? 'N' : serves ? 'O' : 'X';
       if (!serves) return;
-      const own = resolveExpiredRouteForEmission(owner as never, locale, leaf);
-      page += `${locale} ${rowKey(owner!)} ${own.kind === 'resolved' ? own.path : ''} `;
+      ownerKey ||= rowKey(owner!);
+      page += `${locale} ${ownerKey} `;
+      if (changing.has(ownerKey)) {
+        const own = resolveExpiredRouteForEmission(owner as never, locale, leaf);
+        page += `${own.kind === 'resolved' ? own.path : ''} `;
+      }
       if (owner!.__added) byAdded += `${locale} `;
     });
     if (/[XN]/u.test(state)) unresolved.set(slug, state);
@@ -814,10 +823,11 @@ export function runPick(out: string, maxMb: number, always: ReadonlySet<string>)
 /** Judge the chosen rows and slugs on the data as it is now: each gets its page, and no other page changes. */
 export function runApply(root: string, out: string, write: boolean): void {
   const { registry, active, known } = readSite(root);
-  const before = evaluate(root, registry, active, NOTHING, new Set());
-  const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   const allRows = readLines<NewRow>(path.join(out, 'chosen.jsonl'));
   const allAliases = readLines<Alias>(path.join(out, 'aliases.jsonl'));
+  const changing = new Set(allAliases.filter(({ state }) => state === 'archived').map(({ row }) => row));
+  const before = evaluate(root, registry, active, NOTHING, new Set(), changing);
+  const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   // The crawlers may have run since the plan: a posting that came back, or a slug someone owns by now, needs nothing.
   const rows = allRows.filter(({ crawler, slugs, entry }) => free(slugs) && known.find(entry, crawler).length === 0);
   const still = new Map([...rowsWithRoutes(root, allAliases.filter(({ slugs }) => free(slugs)))]
@@ -826,7 +836,7 @@ export function runApply(root: string, out: string, write: boolean): void {
   const redirected = redirectedToOpen(root, aliases.filter(({ state }) => state === 'active').map((alias) => still.get(alias)!));
 
   const moved = new Set([...rows, ...aliases].flatMap(({ slugs }) => slugs));
-  const after = evaluate(root, registry, active, additionsOf(rows, aliases), moved);
+  const after = evaluate(root, registry, active, additionsOf(rows, aliases), moved, changing);
   const result: Record<string, number> = {};
   const failures: string[] = [];
   let pages = 0;
