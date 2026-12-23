@@ -30,6 +30,7 @@ import {
   plateCantonTitle,
   plateCantonHeading,
   plateCantonRows,
+  publishedSourceRows,
   plateDocumentTitle,
   PLATE_HUB_HEADING,
   platePriceSummary,
@@ -134,7 +135,12 @@ export function PlateAuctionsPage(): React.ReactElement {
       : route?.view === 'canton' && routeCanton
         ? route.page ? plateCantonPagedTitle(locale, cantonLabel(routeCanton, locale), route.page) : plateCantonTitle(locale, cantonLabel(routeCanton, locale))
         : copy.title;
-  const cantonHasRows = Boolean(snapshot && routeCanton && Object.values(plateCantonRows(snapshot.auctions, snapshot.history || [], routeCanton)).some((list) => list.length > 0));
+  // Every listing and summary below reads these, never the raw snapshot.
+  const published = useMemo(() => {
+    const sourceList = snapshot ? Object.values(snapshot.sources) as PlateAuctionSourceSnapshot[] : [];
+    return { auctions: publishedSourceRows(snapshot?.auctions || [], sourceList), history: publishedSourceRows(snapshot?.history || [], sourceList) };
+  }, [snapshot]);
+  const cantonHasRows = Boolean(routeCanton && Object.values(plateCantonRows(published.auctions, published.history, routeCanton)).some((list) => list.length > 0));
   const metadataDescription = directoryCantonName
     ? `${copy.intro} ${directoryCantonName}.`
     : route?.view === 'canton' && routeCanton
@@ -145,18 +151,17 @@ export function PlateAuctionsPage(): React.ReactElement {
   const navigate = useCallback((href: string) => { const target = new URL(href, window.location.origin); const nextRoute = parsePlateAuctionPath(target.pathname); const returningToCurrent = nextRoute?.view === 'hub' || nextRoute?.view === 'canton' || nextRoute?.view === 'directory'; if (returningToCurrent) { target.searchParams.delete('mode'); target.searchParams.delete('period'); setMode('current'); setPeriod('all-time'); } const nextHref = `${target.pathname}${target.search}${target.hash}`; window.history.pushState({}, '', nextHref); setPathname(target.pathname); window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
   const effectiveCanton = canton || routeCanton;
   const filterAuctions = useCallback((all: readonly PlateAuction[]) => all.filter((auction) => { if (effectiveCanton && auction.sourceKey !== effectiveCanton && auction.platePrefix !== effectiveCanton) return false; if (search.trim() && !auction.normalizedPlate.toLowerCase().includes(search.trim().toLowerCase())) return false; if (listingType && (auction.listingType || 'auction') !== listingType) return false; return true; }), [effectiveCanton, listingType, search]);
-  const ranking = useMemo(() => { if (!snapshot) return []; const sourceRows = mode === 'final' ? (snapshot.history || []) : snapshot.auctions; const ranked = rankPlateAuctions(filterAuctions(sourceRows), { mode, period, now: new Date(), limit: 200 }); if (sort === 'amount') return ranked.slice(0, 50); const ordered = [...ranked].sort((left, right) => { if (sort === 'plate') return left.auction.normalizedPlate.localeCompare(right.auction.normalizedPlate); if (sort === 'bids') return (right.auction.bidCount || 0) - (left.auction.bidCount || 0) || right.amountChf - left.amountChf; const leftEnd = Date.parse(left.auction.endsAt || left.auction.closedAt || '') || Number.POSITIVE_INFINITY; const rightEnd = Date.parse(right.auction.endsAt || right.auction.closedAt || '') || Number.POSITIVE_INFINITY; return leftEnd - rightEnd || right.amountChf - left.amountChf; }); return ordered.slice(0, 50).map((row, index) => ({ ...row, rank: index + 1 })); }, [filterAuctions, mode, period, snapshot, sort]);
+  const ranking = useMemo(() => { if (!snapshot) return []; const sourceRows = mode === 'final' ? published.history : published.auctions; const ranked = rankPlateAuctions(filterAuctions(sourceRows), { mode, period, now: new Date(), limit: 200 }); if (sort === 'amount') return ranked.slice(0, 50); const ordered = [...ranked].sort((left, right) => { if (sort === 'plate') return left.auction.normalizedPlate.localeCompare(right.auction.normalizedPlate); if (sort === 'bids') return (right.auction.bidCount || 0) - (left.auction.bidCount || 0) || right.amountChf - left.amountChf; const leftEnd = Date.parse(left.auction.endsAt || left.auction.closedAt || '') || Number.POSITIVE_INFINITY; const rightEnd = Date.parse(right.auction.endsAt || right.auction.closedAt || '') || Number.POSITIVE_INFINITY; return leftEnd - rightEnd || right.amountChf - left.amountChf; }); return ordered.slice(0, 50).map((row, index) => ({ ...row, rank: index + 1 })); }, [filterAuctions, mode, period, published, snapshot, sort]);
   const detail = useMemo(() => { if (route?.view !== 'detail' || !snapshot) return undefined; const matches = [...snapshot.auctions, ...(snapshot.history || [])].filter((auction) => auction.dataConfidence !== 'conflicting' && (auction.normalizedPlate.toLowerCase() === route.plate?.toLowerCase() || auction.id.toLowerCase() === route.plate?.toLowerCase()) && (!route.canton || auction.sourceKey === route.canton || auction.platePrefix === route.canton) && (route.vehicleType ? auction.vehicleType === route.vehicleType : (auction.vehicleType || 'car') === 'car')).sort((left, right) => Date.parse(right.sourceFetchedAt) - Date.parse(left.sourceFetchedAt)); return matches[0] ? normalizeExpired(matches[0]) : undefined; }, [route?.canton, route?.plate, route?.vehicleType, route?.view, snapshot]);
   const detailHistory = useMemo(() => detail && snapshot?.history ? snapshot.history.filter((row) => row.id === detail.id && row.dataConfidence !== 'conflicting').sort((left, right) => Date.parse(left.sourceFetchedAt) - Date.parse(right.sourceFetchedAt)).slice(-20) : [], [detail, snapshot?.history]);
   const currentCount = snapshot?.auctions.filter((auction) => isPlateAuctionLive(auction) && auction.dataConfidence !== 'conflicting').length || 0; const finalCount = snapshot?.counts.finalsVerified || 0; const weeklyEditorial = editorial?.weekly[locale] || editorial?.weekly.it; const evergreenEditorial = editorial?.evergreen[locale] || editorial?.evergreen.it; const sources = useMemo(() => snapshot ? (Object.values(snapshot.sources) as PlateAuctionSourceSnapshot[]).sort((left, right) => left.plateCode.localeCompare(right.plateCode)) : [], [snapshot]);
   const highlightedRows = useMemo(() => { const active = new Set((snapshot?.auctions || []).filter((row) => isPlateAuctionLive(row) && row.dataConfidence !== 'conflicting').map((row) => row.normalizedPlate)); return (weeklyEditorial?.highlights || []).filter((highlight) => active.has(highlight.plate.replace(/\s+/g, '').toUpperCase())).slice(0, 4); }, [snapshot?.auctions, weeklyEditorial?.highlights]); const editorialParagraphs = weeklyEditorial?.paragraphs.filter((paragraph) => paragraph !== weeklyEditorial.excerpt).slice(0, 2) || []; const maxHistoryPrice = Math.max(1, ...detailHistory.map((row) => amountFor(row) || 0));
   const directoryRows = useMemo(() => {
     if (!directoryRequested || !snapshot || !routeCanton) return [];
-    const activeSourceCodes = new Set((Object.values(snapshot.sources) as PlateAuctionSourceSnapshot[]).filter((source) => source.status === 'active').map((source) => source.plateCode.toUpperCase()));
     const seen = new Set<string>();
-    return [...snapshot.auctions, ...(snapshot.history || [])]
+    return [...published.auctions, ...published.history]
       .map(normalizeExpired)
-      .filter((auction) => auction.dataConfidence !== 'conflicting' && auction.normalizedPlate && activeSourceCodes.has((auction.sourceKey || auction.platePrefix).toUpperCase()) && (auction.sourceKey === routeCanton || auction.platePrefix === routeCanton))
+      .filter((auction) => auction.dataConfidence !== 'conflicting' && auction.normalizedPlate && (auction.sourceKey === routeCanton || auction.platePrefix === routeCanton))
       .filter((auction) => {
         const href = buildPlateAuctionPath({ locale, view: 'detail', canton: auction.sourceKey || auction.platePrefix, plate: auction.normalizedPlate, vehicleType: auction.vehicleType });
         if (seen.has(href)) return false;
@@ -164,7 +169,7 @@ export function PlateAuctionsPage(): React.ReactElement {
         return true;
       })
       .sort((left, right) => left.normalizedPlate.localeCompare(right.normalizedPlate));
-  }, [directoryRequested, locale, routeCanton, snapshot]);
+  }, [directoryRequested, locale, published, routeCanton, snapshot]);
   const setSearchFilter = (value: string) => { setSearch(value); updateQuery('q', value.trim()); }; const setCantonFilter = (value: string) => { setCanton(value); updateQuery('canton', value); }; const setTypeFilter = (value: PlateAuctionListingType | '') => { setListingType(value); updateQuery('type', value); }; const setModeFilter = (value: PlateAuctionRankingMode) => { setMode(value); updateQuery('mode', value === 'current' ? '' : value); }; const setPeriodFilter = (value: PlateAuctionRankingPeriod) => { setPeriod(value); updateQuery('period', value === 'all-time' ? '' : value); }; const setSortFilter = (value: SortKey) => { setSort(value); updateQuery('sort', value === 'amount' ? '' : value); };
   const toggleWatch = useCallback((plate: string) => { setWatchlist((current) => { const next = current.includes(plate) ? current.filter((item) => item !== plate) : [...current, plate].slice(-50); try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* storage is optional */ } Analytics.trackUIInteraction('plate_auctions', 'watchlist', 'plate', current.includes(plate) ? 'remove' : 'add', plate); return next; }); }, []);
   const downloadCsv = useCallback(() => {
@@ -199,8 +204,8 @@ export function PlateAuctionsPage(): React.ReactElement {
     const code = route?.view === 'canton' && !route.page ? routeCanton : route?.view === 'hub' ? 'TI' : '';
     if (!snapshot || !code) return [];
     const source = (Object.values(snapshot.sources) as PlateAuctionSourceSnapshot[]).find((entry) => entry.plateCode.toUpperCase() === code);
-    return platePriceSummary({ locale, ...plateCantonRows(snapshot.auctions, snapshot.history || [], code), source });
-  }, [locale, route?.page, route?.view, routeCanton, snapshot]);
+    return platePriceSummary({ locale, ...plateCantonRows(published.auctions, published.history, code), source });
+  }, [locale, published, route?.page, route?.view, routeCanton, snapshot]);
   if (loading && hasStaticFallback) return <div className="sr-only" role="status">{copy.updated}</div>;
   if (loading) return <div className="rounded-[2rem] border border-edge bg-surface p-10 text-center" role="status"><Loader2 className="mx-auto h-6 w-6 animate-spin text-accent" aria-hidden="true" /><span className="sr-only">Loading</span></div>;
   if (!snapshot) return <div className="rounded-[2rem] border border-warning-border bg-warning-subtle p-6 text-sm text-body" role="alert"><div className="flex items-start gap-3"><CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true" /><div><p className="font-semibold text-heading">{copy.unavailable}</p><button type="button" onClick={() => void load(true)} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-edge bg-surface px-4 py-2 font-semibold text-link hover:border-accent"><RefreshCw className="h-4 w-4" aria-hidden="true" />{copy.refresh}</button></div></div></div>;

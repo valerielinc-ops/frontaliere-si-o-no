@@ -25,6 +25,7 @@ import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from './shared/plateAuctionNoinde
 import {
   PLATE_HUB_HEADING,
   plateCantonRows,
+  publishedSourceRows,
   plateCantonHeading,
   plateCantonDescription,
   plateCantonPagedTitle,
@@ -274,12 +275,8 @@ export type PlateAuctionContext = {
 export function loadPlateAuctionContext(rootDir: string): PlateAuctionContext {
   const snapshot = readSnapshot(rootDir);
   const coverage = readSourceCoverage(rootDir, snapshot);
-  const activeSourceCodes = new Set(coverage.entries.filter((entry) => entry.status === 'active').map((entry) => entry.plateCode.toUpperCase()));
-  const auctionRows = (snapshot.auctions || [])
-    .map(normalizeExpiredRow)
-    .filter((row) => activeSourceCodes.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
-  const activeHistoryRows = (snapshot.history || [])
-    .filter((row) => activeSourceCodes.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
+  const auctionRows = publishedSourceRows((snapshot.auctions || []).map(normalizeExpiredRow), coverage.entries);
+  const activeHistoryRows = publishedSourceRows(snapshot.history || [], coverage.entries);
   const detailRows = detailRowsForSnapshot({ ...snapshot, history: activeHistoryRows }, auctionRows);
   const detailRowsByPlate = new Map<string, SnapshotRow[]>();
   const detailRowsByCanton = new Map<string, SnapshotRow[]>();
@@ -349,7 +346,7 @@ const DETAIL_GUIDE: Record<PlateLocale, { heading: string; fields: string; verif
 
 export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehicleType, rootDir, distDir, context, detailIndexable = true }: { locale: PlateLocale; view: 'hub' | 'rankings' | 'canton' | 'directory' | 'detail'; canton?: string; page?: number; plate?: string; vehicleType?: PlateVehicleType; rootDir: string; distDir?: string; context?: PlateAuctionContext; /** P1 noindex plan: false ships a single-plate page as `noindex,follow` (200, links unchanged). Ignored for every other view. */ detailIndexable?: boolean }): { urlPath: string; html: string } {
   const copy = COPY[locale];
-  const { snapshot, coverage, auctionRows, detailRows, detailRowsByPlate, publishedDetailRowsByLocaleAndCanton, rankingRows } = context ?? loadPlateAuctionContext(rootDir);
+  const { snapshot, coverage, auctionRows, activeHistoryRows, detailRows, detailRowsByPlate, publishedDetailRowsByLocaleAndCanton, rankingRows } = context ?? loadPlateAuctionContext(rootDir);
   const pageNumber = Number.isSafeInteger(page) && page >= 2 ? page : undefined;
   const publishedRowsByCanton = publishedDetailRowsByLocaleAndCanton.get(locale) || new Map<string, SnapshotRow[]>();
   const publishedCantonDetailRows = canton ? (publishedRowsByCanton.get(canton.toUpperCase()) || []) : [];
@@ -414,7 +411,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     }
     return bounded([copy.title, copy.shortTitle]);
   })();
-  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, Object.values(plateCantonRows(snapshot.auctions || [], snapshot.history || [], canton!.toUpperCase())).some((list) => list.length > 0), pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
+  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, Object.values(plateCantonRows(auctionRows, activeHistoryRows, canton!.toUpperCase())).some((list) => list.length > 0), pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
   const urlPath = pathFor(locale, view, canton, detailRow?.normalizedPlate || plate, detailRow?.vehicleType || vehicleType, pageNumber);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const links = allPlateAuctionCantonCodes().map((code) => {
@@ -471,7 +468,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   const coverageSection = view === 'hub' ? renderCoverageSection(coverage.registry, coverage.entries, locale, copy) : '';
   const summaryFor = (code: string): string => {
     const source = Object.values(snapshot.sources || {}).find((entry) => entry.plateCode.toUpperCase() === code.toUpperCase());
-    const sentences = platePriceSummary({ locale, ...plateCantonRows(snapshot.auctions || [], snapshot.history || [], code.toUpperCase()), source });
+    const sentences = platePriceSummary({ locale, ...plateCantonRows(auctionRows, activeHistoryRows, code.toUpperCase()), source });
     return sentences.length > 0 ? `<p data-plate-price-summary>${esc(sentences.join(' '))}</p>` : '';
   };
   const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton) : '';

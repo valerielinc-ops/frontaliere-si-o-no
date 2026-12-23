@@ -10,7 +10,7 @@ import { _resetForTests as resetTrafficEvidence, GSC_DEMAND_MIN_IMPRESSED_PATHS,
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { auditPage } from '../scripts/adsense-prereview-audit.mjs';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
-import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary } from '../services/plateAuctions/cantonPage';
+import { PLATE_HUB_HEADING, plateCantonDescription, plateCantonHeading, plateCantonPagedTitle, plateCantonRows, plateCantonTitle, plateDocumentTitle, platePriceSummary, publishedSourceRows } from '../services/plateAuctions/cantonPage';
 
 const tempDirs: string[] = [];
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -649,6 +649,45 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
     expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toBe(plateDocumentTitle(plateCantonTitle('fr', 'Grisons')));
     const hub = renderPlateAuctionPage({ locale: 'it', view: 'hub', rootDir });
     expect(hub.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1]).toBe(PLATE_HUB_HEADING.it);
+  });
+
+  it('shows no price of a blocked source, though the snapshot still holds its rows', () => {
+    const rootDir = fixtureRoot();
+    const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
+    const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
+    snapshot.sources.ge = { canton: 'Ginevra', plateCode: 'GE', officialUrl: 'https://ge.ch/', status: 'blocked' };
+    const geRow = { sourceKey: 'GE', canton: 'Ginevra', platePrefix: 'GE', dataConfidence: 'partial', officialAuctionUrl: 'https://ge.ch/' };
+    snapshot.auctions.push({ ...geRow, id: 'ge-live', normalizedPlate: 'GE100', currentBidChf: 4321, auctionStatus: 'active' });
+    snapshot.history.push({ ...geRow, id: 'ge-past', normalizedPlate: 'GE200', finalPriceChf: 8765, auctionStatus: 'closed' });
+    writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
+    const registryFile = join(rootDir, 'data', 'plate-auction-sources-registry.json');
+    const registry = JSON.parse(readFileSync(registryFile, 'utf8'));
+    registry.sources.ge = { ...registry.sources.gr, canton: 'Ginevra', plateCode: 'GE', officialUrl: 'https://ge.ch/', status: 'blocked' };
+    writeFileSync(registryFile, JSON.stringify(registry), 'utf8');
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const { html } = renderPlateAuctionPage({ locale, view: 'canton', canton: 'GE', rootDir });
+      expect(html).not.toContain('data-plate-price-summary');
+      expect(html).not.toMatch(/GE100|GE200|4.?321|8.?765/);
+      expect(html).toContain(plateCantonDescription(locale, locale === 'it' ? 'Ginevra' : locale === 'en' ? 'Geneva' : locale === 'de' ? 'Genf' : 'Genève', false).slice(-40));
+    }
+
+    // The app feeds its listing and summary from the same function, with the snapshot's source states.
+    const sources = Object.values(snapshot.sources) as Array<{ plateCode: string; status: string }>;
+    const auctions = publishedSourceRows(snapshot.auctions as Array<{ sourceKey: string; normalizedPlate: string; auctionStatus: string }>, sources);
+    expect(auctions.map((row) => row.sourceKey)).not.toContain('GE');
+    expect(plateCantonRows(auctions, publishedSourceRows(snapshot.history, sources), 'GE')).toEqual({ current: [], past: [] });
+    // A source that stopped answering is still a verified one.
+    expect(publishedSourceRows([{ sourceKey: 'TI' }], [{ plateCode: 'TI', status: 'degraded' }])).toHaveLength(1);
+    expect(platePriceSummary({ locale: 'it', current: [], past: [], source: { status: 'blocked' } })).toEqual([]);
+  });
+
+  it('gives each page of the longest canton names its own title', () => {
+    for (const [locale, canton] of [['fr', 'Appenzell Rhodes-Intérieures'], ['fr', 'Appenzell Rhodes-Extérieures'], ['de', 'Appenzell Ausserrhoden']] as const) {
+      const title = plateCantonPagedTitle(locale, canton, 12);
+      expect(title).toContain('12');
+      expect(title.length, title).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+    }
   });
 
   it('says open auctions have no price instead of saying there are none', () => {

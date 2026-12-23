@@ -32,7 +32,10 @@ export function plateCantonTitle(locale: PlateCantonLocale, canton: string): str
 
 export function plateCantonPagedTitle(locale: PlateCantonLocale, canton: string, page: number): string {
   const title = plateCantonTitle(locale, canton);
-  return fitTitle([`${title} — ${PAGE_LABEL[locale]} ${page}`, title]);
+  const suffix = ` — ${PAGE_LABEL[locale]} ${page}`;
+  // The longest names drop the preposition rather than the page number, so two pages never share a title.
+  const compact = locale === 'de' ? `Kontrollschildauktion ${canton}` : locale === 'fr' ? `Enchères de plaques : ${canton}` : title;
+  return fitTitle([`${title}${suffix}`, `${compact}${suffix}`, title]);
 }
 
 const HEADING_TAIL: Record<PlateCantonLocale, string> = {
@@ -138,6 +141,21 @@ export interface PlateSnapshotRow extends PlatePriceRow {
   auctionStatus: string;
   endsAt?: string;
   sourceFetchedAt?: string;
+}
+
+/**
+ * Rows of verified sources only: the one rule of the listing, the price summary
+ * and the meta description, on the static page and in the app. `degraded` is a
+ * verified source whose last reading failed: its rows stay, with that reading
+ * dated. `blocked`, `no-public-auction` and `not-discovered` show nothing, even
+ * when the snapshot still holds rows of theirs.
+ */
+export function publishedSourceRows<Row extends { sourceKey?: string; platePrefix?: string }>(
+  rows: readonly Row[],
+  sources: ReadonlyArray<{ plateCode: string; status?: string }>,
+): Row[] {
+  const published = new Set(sources.filter((source) => source.status === 'active' || source.status === 'degraded').map((source) => source.plateCode.toUpperCase()));
+  return rows.filter((row) => published.has(String(row.sourceKey || row.platePrefix).toUpperCase()));
 }
 
 const isOpen = (row: PlateSnapshotRow, now: number): boolean => ['active', 'upcoming'].includes(row.auctionStatus)
@@ -253,7 +271,8 @@ export function platePriceSummary({ locale, current, past, source }: PlateSummar
       fr: `Aucune enchère en cours dans nos relevés. Plaques d’enchères passées avec un prix : ${closed.count}, de ${from} à ${to}, médiane ${chf(closed.median, locale)}. Il s’agit du dernier prix lu, pas forcément du prix d’adjudication.`,
     }[locale]);
   }
-  if (source?.status && source.status !== 'active') {
+  // Only a verified source that stopped answering has a last reading to date.
+  if (source?.status === 'degraded') {
     const read = source.lastSuccessAt && !Number.isNaN(Date.parse(source.lastSuccessAt)) ? day(source.lastSuccessAt, locale) : '';
     sentences.push(read ? {
       it: `L’ultima lettura riuscita del sito d’asta è del ${read}: per le aste di oggi controlla il sito ufficiale.`,
