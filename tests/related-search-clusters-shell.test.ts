@@ -518,7 +518,9 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     });
 
     expect(page.html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
-    expect(page.html).not.toContain('ricerca-floor-test');
+    // The bridge, not the full page: the short intro is not rendered.
+    expect(page.html).toContain('<!--REDIRECT_STUB-->');
+    expect(page.html).not.toContain('Non-empty AI intro.');
   });
 
   it('is true below floor when the enriched intro is present but blank', () => {
