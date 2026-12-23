@@ -94,7 +94,7 @@ import { HEALTH_HREF } from './shared/comparatorHref';
 import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euComparisonYears, isCurrentEuPremiumSnapshot, italianPremiumCopy, italianPremiumRange, summarizeItalianAdultPremiums, type ItalianAdultPremiumSummary } from '../services/healthPremiumResidency';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { renderPermitComparison } from './comparisons/permitComparison';
-import { renderTransportComparison } from './comparisons/transportComparison';
+import { renderTransportComparison } from './comparisons/transportCarFuel';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';

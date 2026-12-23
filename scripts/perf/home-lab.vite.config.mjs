@@ -22,6 +22,7 @@ export default defineConfig({
   resolveId(id, importer) {
    if (id.endsWith('/data/blog-articles-data') || id === '@/data/blog-articles-data') return path.join(common, 'packages/articles/content/blog-articles-data.ts');
    if (id === 'virtual:seo-blog-shard-index') return '\0empty-blog-index';
+   if (id === 'virtual:transport-car-fuel') return '\0no-car-fuel';
    if (!importer || (!id.startsWith('.') && !id.startsWith('@/') && !id.startsWith(root + '/'))) return;
    const candidate = id.startsWith('@/') ? path.join(root, id.slice(2)) : path.resolve(path.dirname(importer), id);
    if (!candidate.startsWith(root + '/')) return;
@@ -35,6 +36,7 @@ export default defineConfig({
    const baseline = baselineFiles.find(file => id === path.join(root, file));
    if (process.env.PERF_HOME_REF && baseline) return execFileSync('git', ['show', `${process.env.PERF_HOME_REF}:${baseline}`], { encoding: 'utf8', cwd: root });
    if (id === '\0empty-blog-index') return 'export default {}';
+   if (id === '\0no-car-fuel') return 'export default null';
   },
  }],
  resolve: { alias: { '@': root } }, publicDir: path.join(common, 'public'),

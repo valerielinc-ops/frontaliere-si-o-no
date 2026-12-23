@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
+import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
 import {
   carFuelFromDataset,
   fuelVersusAnnualPass,
-  renderTransportComparison,
   renderTransportComparisonBlocks,
 } from '../build-plugins/comparisons/transportComparison';
+import { renderTransportComparison } from '../build-plugins/comparisons/transportCarFuel';
 import { ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
 import { formatInteger } from '../services/seo/simulationFaq';
 import { emitStaticPages } from './utils/emitStaticPages';
@@ -72,5 +73,18 @@ describe('confronto treno / auto Como–Lugano', () => {
       // Vecchie cifre senza fonte, in contraddizione con il listino.
       expect(html, locale).not.toMatch(/150-280|300-500|1\.450|3\.995|4\.500-6\.000/);
     }
+  });
+
+  it('i moduli dei confronti usati dal browser non portano con sé Node', async () => {
+    const bundle = await build({
+      stdin: {
+        contents: ['permitComparison', 'unemploymentComparison', 'transportComparison']
+          .map((name) => `export * from './build-plugins/comparisons/${name}';`).join('\n'),
+        resolveDir: process.cwd(),
+      },
+      alias: { '@': process.cwd() },
+      bundle: true, write: false, metafile: true, platform: 'browser', format: 'esm', logLevel: 'silent',
+    });
+    expect(Object.keys(bundle.metafile.inputs).filter((file) => /^node:|fuel-prices/.test(file))).toEqual([]);
   });
 });

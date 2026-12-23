@@ -8,6 +8,8 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
+import ComparisonBlocks from '@/components/shared/ComparisonBlocks';
+import { PERMIT_COMPARISON_PATH, renderPermitComparison } from '@/build-plugins/comparisons/permitComparison';
 import { MUNICIPALITIES, type Municipality } from '@/data/municipalities';
 import { Users, TrendingUp, TrendingDown, Minus, AlertTriangle, Download, Info, Sparkles, CheckSquare, ExternalLink, FileText } from 'lucide-react';
 import { useExchangeRate } from '@/services/exchangeRateService';
@@ -243,7 +245,7 @@ function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typ
 }
 
 export default function PermitCompare({ userProfile }: { userProfile?: UserProfileData | null }) {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const { rate: exchangeRate } = useExchangeRate();
  const [grossSalary, setGrossSalary] = useState(100000);
  const [wizardStep, setWizardStep] = useState(1);
@@ -304,6 +306,7 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  const muni = MUNICIPALITIES[municipalityIdx];
  const swissCity = SWISS_CITIES[swissCityIdx];
 
+ const comparison = useMemo(() => renderPermitComparison(PERMIT_COMPARISON_PATH, locale), [locale]);
  const result = useMemo(() => compare(grossSalary, muni, swissCity, exchangeRate, gType), [grossSalary, muni, swissCity, exchangeRate, gType]);
 
  const wizardDecision = useMemo<WizardDecision>(() => {
@@ -467,6 +470,8 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  {t('guide.permitCompare.intro.p1')}
  </p>
  </div>
+
+ <ComparisonBlocks blocks={comparison} />
 
  <div className="grid lg:grid-cols-5 gap-6">
  {/* Inputs */}

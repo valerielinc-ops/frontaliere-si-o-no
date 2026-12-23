@@ -36,3 +36,10 @@ declare module 'virtual:seo-blog-shard-index' {
  const shardIndex: Record<string, number>;
  export default shardIndex;
 }
+
+// Benzina di un mese di tragitti, scritta dalla build da data/fuel-prices.json:
+// build-plugins/comparisons/transportCarFuel.ts. Nei test: tests/stubs/transport-car-fuel.ts.
+declare module 'virtual:transport-car-fuel' {
+ const fuel: import('./build-plugins/comparisons/transportComparison').CarFuel | null;
+ export default fuel;
+}

@@ -10,6 +10,8 @@ import { requestSlot, releaseSlot, isActive, subscribe, markSlotShown, POPUP_PRI
 // NaspiCalculator pulls Recharts (~vendor-charts ~150KB gzip). Lazy-load it so the
 // FrontierGuide chunk stays chart-free until the unemployment section is rendered.
 const NaspiCalculator = lazyRetry(() => import('@/components/calculator/NaspiCalculator'));
+// Senza un Suspense proprio: aspetta insieme alla guida, così il verdetto non spinge giù la pagina.
+const UnemploymentComparison = lazyRetry(() => import('./UnemploymentComparison'));
 // Keep the Leaflet shell out of the eager guide chunk; load it with the map tab.
 const LazyMapCanvas = lazyRetry(() => import('@/components/shared/MapCanvas'));
 // Shown inside the reserved map box while Leaflet loads — same height, no shift.
@@ -2703,6 +2705,8 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  subtitle={t('guide.unemployment.description')}
  />
 
+ <UnemploymentComparison />
+
  {/* Introduction */}
  <InfoCard icon={AlertCircle} title={t('guide.unemployment.intro.title')} color="orange">
  <p className="text-subtle text-sm leading-relaxed mb-3">{t('guide.unemployment.intro.text')}</p>
@@ -2860,29 +2864,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  <li className="flex items-start gap-2"><ArrowRight size={14} className="text-accent mt-0.5 shrink-0" />{t('guide.unemployment.it.frontalieri3')}</li>
  </ul>
  </div>
- </div>
- </InfoCard>
-
- {/* Comparison Table */}
- <InfoCard icon={BarChart3} title={t('guide.unemployment.comparison.title')} color="purple">
- <div className="overflow-x-auto">
- <table className="w-full text-sm">
- <thead>
- <tr className="bg-surface-raised">
- <th className="p-3 text-left rounded-tl-lg"></th>
- <th className="p-3 text-center text-danger font-bold">🇨🇭 {t('guide.unemployment.comparison.switzerland')}</th>
- <th className="p-3 text-center text-success font-bold rounded-tr-lg">🇮🇹 {t('guide.unemployment.comparison.italy')}</th>
- </tr>
- </thead>
- <tbody className="divide-y divide-edge">
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.name')}</td><td className="p-3 text-center">AD / ALV</td><td className="p-3 text-center">NASpI</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.amount')}</td><td className="p-3 text-center">70-80%</td><td className="p-3 text-center">75% → 25%</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.maxDuration')}</td><td className="p-3 text-center">520 {t('guide.unemployment.ch.days')}</td><td className="p-3 text-center">24 {t('guide.unemployment.ch.months')}</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.deadline')}</td><td className="p-3 text-center">{t('guide.unemployment.comparison.chDeadline')}</td><td className="p-3 text-center">68 {t('guide.unemployment.ch.days')}</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.body')}</td><td className="p-3 text-center">SECO / URC</td><td className="p-3 text-center">INPS</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.waitingPeriod')}</td><td className="p-3 text-center">5 {t('guide.unemployment.ch.days')}</td><td className="p-3 text-center">8 {t('guide.unemployment.ch.days')}</td></tr>
- </tbody>
- </table>
  </div>
  </InfoCard>
 

@@ -1,12 +1,9 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_SOURCE_URL, ARCOBALENO_LUGANO_COMO } from '../../services/arcobalenoFares';
 import { formatInteger } from '../../services/seo/simulationFaq';
 import { formatUpdatedDate } from '../shared/humanDate';
 import {
   comparisonHeading,
   comparisonParagraph,
-  isComparisonPath,
   renderComparisonSources,
   renderComparisonTable,
   type ComparisonLocale,
@@ -29,7 +26,7 @@ export interface CarFuel {
   readonly monthlyCHF: number;
 }
 
-interface FuelDataset {
+export interface FuelDataset {
   readonly municipalities?: readonly { readonly municipality: string; readonly italy?: { readonly avgPriceEur?: number } }[];
   readonly sources?: {
     readonly italy?: { readonly priceSnapshotDate?: string };
@@ -46,16 +43,6 @@ export function carFuelFromDataset(dataset: FuelDataset): CarFuel | null {
   const litres = (CAR_SCENARIO.oneWayKm * 2 * CAR_SCENARIO.daysPerMonth * CAR_SCENARIO.litresPer100Km) / 100;
   const monthlyEUR = litres * pricePerLitreEUR;
   return { pricePerLitreEUR, priceDate, chfPerEur, monthlyEUR, monthlyCHF: monthlyEUR * chfPerEur };
-}
-
-function readCarFuel(rootDir: string): CarFuel | null {
-  try {
-    return carFuelFromDataset(JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'fuel-prices.json'), 'utf8')) as FuelDataset);
-  } catch (error) {
-    // La pagina resta valida senza la benzina: il testo lo dice, nessun prezzo sostitutivo.
-    console.warn('[static-pages] confronto treno/auto senza prezzo della benzina:', error);
-    return null;
-  }
 }
 
 interface Figures {
@@ -225,12 +212,10 @@ export function fuelVersusAnnualPass(monthlyFuelCHF: number): FuelVersusAnnualPa
   return monthlyFuelCHF < pass ? 'lower' : 'higher';
 }
 
-/** Confronto treno / auto in testa alla guida ai trasporti; null sulle altre pagine. */
-export function renderTransportComparison(italianPath: string, locale: ComparisonLocale, rootDir: string): string[] | null {
-  if (!isComparisonPath(italianPath, TRANSPORT_COMPARISON_PATH)) return null;
-  return renderTransportComparisonBlocks(locale, readCarFuel(rootDir));
-}
-
+/**
+ * Blocchi del confronto treno / auto. Funzione pura: la usano la pagina emessa
+ * (transportCarFuel.ts legge il dataset) e la SPA (TransportCalculator.tsx).
+ */
 export function renderTransportComparisonBlocks(locale: ComparisonLocale, fuel: CarFuel | null): string[] {
   const copy = COPY[locale];
   const whole = (value: number): string => formatInteger(value, locale);
