@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { expect, it, vi } from 'vitest';
+import { htmlHasIndexableRobots } from '../../build-plugins/shared/incrementalHtmlReuse.mjs';
 import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 
@@ -44,7 +45,7 @@ it('lists a recently closed job once per language, at its current address, and n
     description: TEXT.de, descriptionByLocale: TEXT,
     datePosted: daysAgo(18), crawledAt: daysAgo(3), expiredAt: daysAgo(2), postingDateSource: 'reported',
   };
-  const build = async (locale: typeof LOCALES[number]): Promise<Map<string, string>> => {
+  const build = async (locale: typeof LOCALES[number]): Promise<Map<string, boolean>> => {
     fs.rmSync(dist, { recursive: true, force: true });
     fs.mkdirSync(dist);
     fs.writeFileSync(path.join(dist, 'index.html'),
@@ -58,13 +59,12 @@ it('lists a recently closed job once per language, at its current address, and n
     await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
-    // The robots directive of every page of ours this language build wrote.
+    // Every page of ours this language build wrote: is it indexable?
     return new Map(Object.keys(rows).flatMap((slug) => {
       const address = buildCanonicalJobDetailPath(locale, 'VS', slug);
       const file = path.join(dist, address, 'index.html');
       if (!fs.existsSync(file)) return [];
-      const robots = /<meta name="?robots"? content="([^"]+)"/u.exec(fs.readFileSync(file, 'utf8'));
-      return [[address, robots?.[1] ?? 'missing'] as const];
+      return [[address, htmlHasIndexableRobots(fs.readFileSync(file, 'utf8'))] as const];
     }));
   };
   try {
@@ -86,7 +86,7 @@ it('lists a recently closed job once per language, at its current address, and n
       windowDays: 90, gsc: { pages: { ...pages, [impressed]: 3 } },
     }));
 
-    const robots = await build('it');
+    const indexable = await build('it');
     // The Italian build writes the expired sitemap for all four languages.
     const listed = fs.readdirSync(dist)
       .filter((file) => /^sitemap-jobs-expired.*\.xml$/u.test(file))
@@ -96,12 +96,12 @@ it('lists a recently closed job once per language, at its current address, and n
       impressed,
     ].sort());
     // Membership only: the page of a former slug is still written.
-    expect(robots.has(buildCanonicalJobDetailPath('it', 'VS', former))).toBe(true);
+    expect(indexable.has(buildCanonicalJobDetailPath('it', 'VS', former))).toBe(true);
 
     // Each language writes its own pages: what the sitemap lists is indexable there.
-    for (const locale of ['en', 'de', 'fr'] as const) for (const [address, value] of await build(locale)) robots.set(address, value);
-    for (const address of listed) expect(robots.get(address), address).toMatch(/^index\b/u);
-    const noindex = [...robots].filter(([, value]) => value.includes('noindex')).map(([address]) => address);
+    for (const locale of ['en', 'de', 'fr'] as const) for (const [address, value] of await build(locale)) indexable.set(address, value);
+    for (const address of listed) expect(indexable.get(address), address).toBe(true);
+    const noindex = [...indexable].filter(([, value]) => !value).map(([address]) => address);
     for (const locale of LOCALES) for (const slug of [dormant, unknown]) {
       expect(noindex).toContain(buildCanonicalJobDetailPath(locale, 'VS', slug));
     }
