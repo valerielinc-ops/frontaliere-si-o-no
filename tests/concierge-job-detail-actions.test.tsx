@@ -37,6 +37,7 @@ function renderBranch(expression: string, active: boolean, applyMode: string, la
     isInHouseApply: applyMode === 'in_house' || applyMode === 'forward_email',
     handleApply, t: (key: string) => key, renderApplicationIntentConsent: () => null,
     rewardedCtaDisclosure: null,
+    warmAssistedCheckout: () => {},
   };
   const compiled = ts.transpileModule(`return (${expression});`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, module: ts.ModuleKind.None },
