@@ -17,7 +17,6 @@
  * goes into the summary and into one issue, closed by the first run without any.
  */
 import { appendFileSync, readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import { createGithubIssue, resolveGithubIssue } from './lib/github-issue-creator.mjs';
 import { getServiceAccountAccessToken } from './lib/google-service-account-token.mjs';
 import {
@@ -31,6 +30,7 @@ import {
   submitPlan,
   writeSitemap,
 } from './lib/gsc-sitemap-sync.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const WEBMASTERS_SCOPE = 'https://www.googleapis.com/auth/webmasters';
 const ISSUE_TITLE = 'Search Console: sitemap non registrate, illeggibili o scomparse';
@@ -121,7 +121,7 @@ export async function main({ dryRun = process.argv.includes('--dry-run') } = {})
   if (result.stopped === 'access-denied') throw new Error('Search Console denies sitemaps.submit');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   main().catch((error) => {
     console.error(`::error::[gsc-sitemaps] ${error.message}`);
     process.exitCode = 1;
