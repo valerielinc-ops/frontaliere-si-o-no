@@ -332,6 +332,18 @@ describe('Terms 6.5.1: the price of paying once the application is sent', () => 
     for (const amount of amounts) expect(clause).toContain(amount);
     expect(clause).not.toMatch(/5[.,]99|2[.,]99/);
   });
+
+  // A card saved at an earlier price is charged that price: the clause must not contradict it.
+  it.each([
+    ['it', 'Se il prezzo cambia, per un ordine già aperto o una carta già registrata vale l’importo indicato nella pagina dell’ordine.'],
+    ['en', 'If the price changes, an order you have already opened or a card you have already saved keeps the amount shown on the order page.'],
+    ['de', 'Ändert sich der Preis, gilt für eine bereits eröffnete Bestellung oder eine bereits hinterlegte Karte der Betrag, der auf der Bestellseite steht.'],
+    ['fr', 'Si le prix change, une commande déjà ouverte ou une carte déjà enregistrée garde le montant indiqué sur la page de commande.'],
+  ])('%s: keeps the amount of an open order or a saved card', (locale, sentence) => {
+    const section = getTermsLegalDocument(locale as any).sections.find((item) => item.id === 'candidatura-assistita');
+    const clause = (section?.blocks || []).map((block: any) => String(block.html || '')).find((html) => html.includes('6.5.1')) || '';
+    expect(clause).toContain(sentence);
+  });
 });
 
 describe('Terms 6.5: an ad that closes while the application waits for the candidate', () => {
