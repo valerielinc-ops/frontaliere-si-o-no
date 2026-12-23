@@ -215,6 +215,26 @@ export function buildJobGroups(entries, datasetOnly = null) {
   return groups;
 }
 
+/**
+ * Give a source language to the entries the dataset does not know yet.
+ * `sourceUrls` (indexing-priority-file.mjs) are the pages a fast publish put
+ * live in the language of their job; the ledger keeps the mark (`l: 1`) for the
+ * later runs, until a full publish brings the job into the dataset.
+ * @param {object} ledger mutated in place
+ * @param {Array<{loc: string, sourceLang?: string|null}>} entries mutated in place
+ * @param {string[]} [sourceUrls]
+ */
+export function applySourceUrls(ledger, entries, sourceUrls = []) {
+  const published = new Set(sourceUrls);
+  for (const entry of entries) {
+    const e = ledger.urls[entry.loc];
+    if (!e) continue;
+    if (entry.sourceLang) { delete e.l; continue; }
+    if (published.has(entry.loc)) e.l = 1;
+    if (e.l) entry.sourceLang = urlLocale(entry.loc);
+  }
+}
+
 /** Sub-sitemap URLs of the job family listed in a sitemap index. */
 export function parseJobSitemapIndex(xml) {
   const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
@@ -433,10 +453,13 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   const isEligible = (job, url) => !job.anyListed || isListed(url);
   const jobOfUrl = new Map();
   for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
+  const preferredOf = (job, candidates) => {
+    const listedIn = (lang) => candidates.find((u) => isListed(u) && urlLocale(u) === lang);
+    return (inPreferredCanton(job.urls) && listedIn('it')) || (job.sourceLang && listedIn(job.sourceLang));
+  };
   const representativeOf = (job) => {
     const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
-    const listedIn = (lang) => candidates.find((u) => isListed(u) && urlLocale(u) === lang);
-    const preferred = (inPreferredCanton(job.urls) && listedIn('it')) || (job.sourceLang && listedIn(job.sourceLang));
+    const preferred = preferredOf(job, candidates);
     if (preferred) return preferred;
     for (const lang of LOCALE_ORDER) {
       const hit = candidates.find((u) => urlLocale(u) === lang);
@@ -469,15 +492,17 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || '')
     || Number(urlLocale(b) === 'it') - Number(urlLocale(a) === 'it'));
 
-  const priorityJobs = new Set();
-  const priorityUrls = [...new Set(priority)].filter((url) => {
+  // One URL per job here too: the fast lane lists every locale of an offer,
+  // Italian first, so among several the preferred page wins, not the first.
+  const priorityJobs = new Map();
+  for (const url of new Set(priority)) {
     const e = ledger.urls[url];
-    if (!e || !fresh(e) || !isPriorityDue(e, today)) return false;
+    if (!e || !fresh(e) || !isPriorityDue(e, today)) continue;
     const key = jobKeyOf(url);
-    if (priorityJobs.has(key)) return false;
-    priorityJobs.add(key);
-    return true;
-  });
+    if (priorityJobs.has(key)) priorityJobs.get(key).push(url);
+    else priorityJobs.set(key, [url]);
+  }
+  const priorityUrls = [...priorityJobs.values()].map((urls) => preferredOf(jobOfUrl.get(urls[0]), urls) || urls[0]);
   const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
   const newHead = Math.max(0, max - reserved);
   newUrls.slice(0, newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));

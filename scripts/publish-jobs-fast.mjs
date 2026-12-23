@@ -50,6 +50,7 @@ import {
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
+import { fastPublishPriority } from "./lib/indexing-priority-file.mjs";
 import {
   acquireShardWriterLeases,
   releaseShardWriterLeases,
@@ -2788,18 +2789,12 @@ export async function runJobsFastPublish({
       });
       const verifiedAtMs = Date.now();
       if (process.env.JOBS_FAST_PRIORITY_FILE) {
-        const priorityUrls = (receipt.sitemapEntries || [])
-          .flatMap((entry) => [
-            entry.loc,
-            ...(entry.variants || []).map((variant) => variant.loc),
-          ])
-          .filter((url) => typeof url === "string");
         fs.mkdirSync(path.dirname(process.env.JOBS_FAST_PRIORITY_FILE), {
           recursive: true,
         });
         fs.writeFileSync(
           process.env.JOBS_FAST_PRIORITY_FILE,
-          `${JSON.stringify({ urls: [...new Set(priorityUrls)] })}\n`,
+          `${JSON.stringify(fastPublishPriority(receipt.sitemapEntries || [], candidates))}\n`,
         );
       }
       await publishNewJobsSitemap({
