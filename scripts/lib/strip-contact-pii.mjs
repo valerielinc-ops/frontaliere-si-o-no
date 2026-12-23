@@ -39,13 +39,17 @@ const SWISS_PHONE_RX =
   /(?:\+41[\s./-]?|0)\d{1,2}[\s./-]?\d{3}[\s./-]?\d{2}[\s./-]?\d{2}\b/g;
 
 // A phone parenthetical: a telephone label with a number behind it, either a full
-// one (seven digits or more) or a short extension right after the label.
+// one (seven digits or more) or a short extension right after a «tel.» label.
 // «(Telearbeit möglich)», «(telelavoro)» or «(Telefon, Schalter)» start the same
 // way and are job text; «mobile» is no label for the same reason («mobile Arbeit»).
-const PHONE_LABEL = '(?:[Tt](?:el|EL|él)(?:[eé](?:f|ph)on\\p{L}*)?|[Nn]atel|[Hh]andy|[Cc]ell(?:ulare)?)(?!\\p{L})';
-const PHONE_NUMBER = '\\+?\\d(?:[\\s./()|·‑–—-]{0,3}\\d){6,}';
-const PHONE_EXTENSION = '[.:\\s]{0,3}(?:[Ii]nt(?:ern[oe]?)?\\.?\\s*)?\\d{3,5}(?!\\d|\\s*%)';
-const PHONE_PAREN = `\\(\\s*${PHONE_LABEL}(?:[^)\\d+]{0,40}${PHONE_NUMBER}|${PHONE_EXTENSION})[^)]{0,40}\\)`;
+const TEL_LABEL = '[Tt](?:el|EL|él)(?:[eé](?:f|ph)on\\p{L}*)?(?!\\p{L})';
+const PHONE_LABEL = `(?:${TEL_LABEL}|(?:[Nn]atel|[Hh]andy|[Cc]ell(?:ulare)?)(?!\\p{L}))`;
+// Dates («01.03.2027») and hours («08.00–12.00», «8-12») have as many digits.
+const DATE_OR_HOURS = '\\d{1,2}(?:\\.\\s?\\d{1,2}\\.\\s?\\d{2,4}(?![\\d.]*\\d)|[.:]\\d{2}\\s*(?:Uhr|h|bis|\\p{Pd})|\\s*(?:bis|\\p{Pd})\\s*\\d{1,2}(?![./\\p{Pd}]?\\d))';
+const PHONE_NUMBER = `(?!${DATE_OR_HOURS})\\+?\\d(?:[\\s./()|·\\p{Pd}]{0,3}\\d){6,}`;
+// Three to five digits that close the item; a year, a postcode or a share do not.
+const PHONE_EXTENSION = '[.:\\s]{0,3}(?:[Ii]nt(?:ern[oe]?)?\\.?\\s*)?(?!(?:19|20)\\d{2}(?!\\d))\\d{3,5}(?=\\s*[),;/])';
+const PHONE_PAREN = `\\(\\s*(?:${PHONE_LABEL}[^)\\d+]{0,40}${PHONE_NUMBER}|${TEL_LABEL}${PHONE_EXTENSION})[^)]{0,40}\\)`;
 
 // A person name: 2–3 capitalized tokens. Each token is a single capital letter
 // followed by a run of LOWERCASE letters (plus apostrophe/hyphen/dot). Using a
