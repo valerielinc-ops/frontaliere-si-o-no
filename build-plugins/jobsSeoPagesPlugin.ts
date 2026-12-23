@@ -361,6 +361,7 @@ import {
 import { hasExactCanonicalHref } from './shared/headLinkPatterns';
 import { EMPLOYER_BRANDS, type EmployerBrand } from '../services/employerBrands';
 import { isLocationMatch } from '../services/textUtils';
+import { frenchCantonOfPhrase } from '../services/cantonList';
 import {
  BRAND_CANONICAL_MAP,
  isBrandAlias,
@@ -3294,7 +3295,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (['Tessin', 'Jura'].includes(dc)) return `au ${dc}`;
  if (dc === 'Grisons') return `aux ${dc}`;
  if (dc === 'Valais') return `en ${dc}`;
- return `dans le canton de ${dc}`;
+ return frenchCantonOfPhrase(dc);
  };
  const germanCantonPrep = (dc: string): string => {
  if (['Tessin', 'Wallis', 'Jura'].includes(dc)) return `im ${dc}`;

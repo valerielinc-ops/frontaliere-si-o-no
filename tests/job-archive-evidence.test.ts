@@ -11,6 +11,7 @@ import { ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugin
 import { verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
 import { demandRouteSlug } from '../build-plugins/shared/expiredDemandRoutes';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
+import { frenchCantonOfPhrase } from '@/services/cantonList';
 
 describe('recorded versus URL-inferred job identity', () => {
   it('uses the original German alias key for archived identity while rendering at the canonical path', () => {
@@ -173,7 +174,7 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(breadcrumbEnd).toBeGreaterThan(breadcrumbStart);
     const labelHelpers = source.slice(source.indexOf('function getCantonDisplayLabel('), source.indexOf('const CANTON_FALLBACK_POSTAL'))
       + source.slice(source.indexOf('const frenchCantonPrep ='), source.indexOf('// Canton-aware breadcrumb label.'));
-    const labels = execute(`${labelHelpers}\nreturn { getCantonDisplayLabel, cantonSectionName };`, { AGGREGATE_KEY: '_AGGREGATE_' });
+    const labels = execute(`${labelHelpers}\nreturn { getCantonDisplayLabel, cantonSectionName };`, { AGGREGATE_KEY: '_AGGREGATE_', frenchCantonOfPhrase });
     const search = normal.slice(normal.indexOf('// --- Search suggestions ---'), normal.indexOf('// --- Frontalier info section:'));
     const nationalLabel = { it: 'Cerca lavoro in Svizzera', en: 'Find jobs in Switzerland', de: 'Jobs in der Schweiz', fr: 'Trouver un emploi en Suisse' }[locale];
     const bindings = {

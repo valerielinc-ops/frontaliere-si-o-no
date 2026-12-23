@@ -142,8 +142,8 @@ describe('«all jobs» of the ad canton', () => {
       'Alle offenen Stellen im Tessin', "Toutes les offres d'emploi au Tessin",
     ]);
     expect(label('ZH')).toEqual([
-      'Tutte le offerte di lavoro in Zurigo', 'All job openings in Zurich',
-      'Alle offenen Stellen im Kanton Zurich', "Toutes les offres d'emploi dans le canton de Zurich",
+      'Tutte le offerte di lavoro in Zurigo', 'All job openings in Zürich',
+      'Alle offenen Stellen im Kanton Zürich', "Toutes les offres d'emploi dans le canton de Zurich",
     ]);
     expect(listing({}, 'de').label).toBe('Alle offenen Stellen in der Schweiz');
     expect(listing({ canton: 'BS' }, 'it').href).toBe('/cerca-lavoro-basilea/');
@@ -153,7 +153,7 @@ describe('«all jobs» of the ad canton', () => {
     setLocale('fr');
     expect(getCantonI18nParams('AG').cantonPrep).toBe("dans le canton d'Argovie");
     expect(getCantonI18nParams('UR').cantonPrep).toBe("dans le canton d'Uri");
-    expect(getCantonI18nParams('GE').cantonPrep).toBe('dans le canton de Geneve');
+    expect(getCantonI18nParams('GE').cantonPrep).toBe('dans le canton de Genève');
     expect(getCantonI18nParams('JU').cantonPrep).toBe('dans le canton du Jura');
   });
 });

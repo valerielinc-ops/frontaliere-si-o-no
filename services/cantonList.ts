@@ -3,7 +3,9 @@
  * display labels.
  *
  * URL slugs are sourced from `data/canton-url-slugs.json` (single source of
- * truth used by the URL router + every SEO build plugin). That file collapses
+ * truth used by the URL router + every SEO build plugin); display names come
+ * from `CANTON_DISPLAY_NAMES`, the table of the static pages, because a slug
+ * has lost its diacritics. The slug file collapses
  * AI/AR onto "APPENZELLO" and BL/BS onto "BASILEA" so the URL/shard emission
  * layer can group half-cantons, but the UI still surfaces the 26 individual
  * codes — when the user picks AI we expand it to a full "Appenzello Interno"
@@ -14,6 +16,7 @@
  */
 
 import CANTON_URL_SLUGS_RAW from '../data/canton-url-slugs.json' with { type: 'json' };
+import { CANTON_DISPLAY_NAMES } from '../packages/articles/engine/shared/cantonDisplayNames.mjs';
 
 export type CantonLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -143,31 +146,49 @@ function slugToLabel(slug: string): string {
     .join(' ');
 }
 
+/** URL group key of a code (`ZH` → `ZH`, `BL` → `BASILEA`), or undefined. */
+function cantonEntryKey(upper: string): string | undefined {
+  return RAW.cantons[upper] ? upper : MEMBER_TO_GROUP.get(upper);
+}
+
 /**
- * Localised display label for a canton (e.g. `TI` + `it` → "Ticino", `TI` +
- * `de` → "Tessin"). Falls back to the canton code if no localized label is
- * available.
+ * Localised display label for a canton (e.g. `TI` + `it` → "Ticino", `ZH` +
+ * `de` → "Zürich"). Falls back to the canton code if no localized label is
+ * available. Display only: search matching goes through `cantonSearchTokens`.
  */
 export function getCantonLabel(code: string, locale: CantonLocale): string {
   const upper = String(code || '').toUpperCase();
   const halfCanton = HALF_CANTON_LABELS[upper];
   if (halfCanton) return halfCanton[locale] || halfCanton.it || upper;
 
-  const directEntry = RAW.cantons[upper];
-  if (directEntry) {
-    const slug = directEntry[locale] || directEntry.it || upper;
-    return slugToLabel(slug);
-  }
+  const key = cantonEntryKey(upper);
+  const names = key
+    ? (CANTON_DISPLAY_NAMES as Readonly<Record<string, Record<CantonLocale, string>>>)[key]
+    : undefined;
+  return names?.[locale] || names?.it || upper;
+}
 
-  const groupKey = MEMBER_TO_GROUP.get(upper);
-  if (groupKey) {
-    const groupEntry = RAW.cantons[groupKey];
-    if (groupEntry) {
-      const slug = groupEntry[locale] || groupEntry.it || groupKey;
-      return slugToLabel(slug);
-    }
-  }
-  return upper;
+/**
+ * Search spelling of a canton: the URL-slug words, not the display name. The
+ * cluster haystacks do not strip punctuation, so "St. Gallen" or "Saint-Gall"
+ * would stop matching the tokens "st" and "gall".
+ */
+function cantonSearchName(upper: string, locale: CantonLocale): string {
+  const halfCanton = HALF_CANTON_LABELS[upper];
+  if (halfCanton) return halfCanton[locale] || halfCanton.it;
+  const key = cantonEntryKey(upper);
+  const slug = key ? RAW.cantons[key][locale] || RAW.cantons[key].it : '';
+  return slug ? slugToLabel(slug) : upper;
+}
+
+/**
+ * French "in the canton of X" phrase: elision before a vowel, "du Jura". The one
+ * home of the rule, shared by the SPA (`services/i18n.ts`) and the static job
+ * pages; their idiomatic forms ("au Tessin", "en Valais"…) stay with them.
+ */
+export function frenchCantonOfPhrase(name: string): string {
+  if (name === 'Jura') return 'dans le canton du Jura';
+  return `dans le canton ${/^[aeiou]/i.test(name) ? "d'" : 'de '}${name}`;
 }
 
 const SEARCH_TOKEN_LOCALES: ReadonlyArray<CantonLocale> = ['it', 'en', 'de', 'fr'];
@@ -196,8 +217,8 @@ export function cantonSearchTokens(code: string): string {
   if (!upper) return '';
   const names = new Set<string>();
   for (const loc of SEARCH_TOKEN_LOCALES) {
-    const label = getCantonLabel(upper, loc);
-    // getCantonLabel echoes the code back when no localized name exists; skip
+    const label = cantonSearchName(upper, loc);
+    // cantonSearchName echoes the code back when no localized name exists; skip
     // that so an unknown code contributes no junk token.
     if (label && label.toUpperCase() !== upper) names.add(label.toLowerCase());
   }
