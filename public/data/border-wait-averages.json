@@ -23,10 +23,6 @@
     "evening": "1-5 min",
     "eveningSamples": 2
   },
-  "chiasso-strada": {
-    "morning": "0-5 min",
-    "morningSamples": 3
-  },
   "diepoldsau-hohenems": {
     "evening": "0-2 min",
     "eveningSamples": 2
@@ -36,8 +32,6 @@
     "eveningSamples": 2
   },
   "gaggiolo": {
-    "morning": "0-3 min",
-    "morningSamples": 3,
     "evening": "0-5 min",
     "eveningSamples": 2
   },
@@ -66,8 +60,6 @@
     "eveningSamples": 2
   },
   "ponte-tresa": {
-    "morning": "0-7 min",
-    "morningSamples": 3,
     "evening": "3 min",
     "eveningSamples": 2
   }
