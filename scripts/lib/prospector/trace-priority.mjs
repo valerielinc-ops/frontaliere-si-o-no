@@ -11,6 +11,12 @@
  * canton x freshness x measured source yield. A missing signal is neutral, and
  * one slot in five goes to the longest-waiting candidates, source by source,
  * so a low score delays a candidate without excluding it.
+ *
+ * Lanes sit on top of the buckets. A: the site is known, only the careers page
+ * is missing. B: the employer still has to be resolved to a domain. C: TRACE
+ * already tried and the cooldown is over. C holds at most one slot for every
+ * four of A and B, because a repeated attempt settles far fewer candidates than
+ * a first one. When A and B run out the remaining slots stay free.
  */
 
 import { hasUntriedEmailDomainHint } from './candidate-store.mjs';
@@ -20,9 +26,12 @@ import {
   compareValuePriority,
   hasRecentSecoDemand,
   isDirectRecentSeco,
+  isFrontierCanton,
+  restQuotaSlots,
   selectWithRestCantonQuota,
   SECO_RECENT_DAYS,
 } from './coverage-priority.mjs';
+import { registrableDomain } from './registrable.mjs';
 import { sourceKinds, sourceWeightFor } from './source-yield.mjs';
 
 export const TRACE_SECO_FRESHNESS_DAYS = SECO_RECENT_DAYS;
@@ -35,6 +44,9 @@ export const TRACE_UNKNOWN_VACANCIES = 1;
 /** The third slot of every five in a bucket is an aged one. */
 export const TRACE_AGED_EVERY = 5;
 const TRACE_AGED_SLOT = 3;
+export const TRACE_LANES = Object.freeze(['A', 'B', 'C']);
+/** Lane C invariant: 4 x C <= A + B, for the batch and for each of its prefixes. */
+export const TRACE_FIRST_ATTEMPTS_PER_RETRY = 4;
 export { hasRecentSecoDemand };
 const TRACE_BUCKETS = Object.freeze([
   { key: 'careersUrl', weight: 5, matches: (candidate) => Boolean(candidate?.careersUrl) },
@@ -45,6 +57,23 @@ const TRACE_BUCKETS = Object.freeze([
 
 function hasDomainLead(candidate) {
   return Boolean(candidate?.domain) || hasUntriedEmailDomainHint(candidate);
+}
+
+/**
+ * Every field here is written by a TRACE verdict or by a requeue of one. The
+ * requeues clear `traceRetryAt` to null, so the presence of the field counts.
+ */
+function hasTraceHistory(candidate) {
+  return Number(candidate?.traceAttempts) > 0
+    || Boolean(candidate?.traceLastAttemptAt || candidate?.noCareersVerdictAt)
+    || typeof candidate?.traceRetryable === 'boolean'
+    || candidate?.traceRetryAt !== undefined;
+}
+
+/** The only lane of a candidate; the site test is the one `traceCandidate` applies. */
+export function traceLane(candidate) {
+  if (hasTraceHistory(candidate)) return 'C';
+  return candidate?.careersUrl || (candidate?.domain && registrableDomain(candidate.domain)) ? 'A' : 'B';
 }
 
 /** Parse a user-supplied budget before it reaches the queue allocator. */
@@ -178,6 +207,20 @@ function selectTracePool(candidates, max, now, compare) {
 }
 
 /**
+ * One retry after every four first attempts. Downstream budgets that follow the
+ * queue order (registry lookups, tenant prepass, Places) then reach every lane.
+ */
+function interleaveRetries(first, retries) {
+  const queue = [];
+  let next = 0;
+  first.forEach((candidate, index) => {
+    queue.push(candidate);
+    if ((index + 1) % TRACE_FIRST_ATTEMPTS_PER_RETRY === 0 && next < retries.length) queue.push(retries[next++]);
+  });
+  return queue;
+}
+
+/**
  * @param {Record<string, any>[]} candidates
  * @param {number} limit
  * @param {number} [now]
@@ -190,23 +233,57 @@ export function prioritizeTraceCandidates(candidates, limit, now = Date.now(), s
 
   const scores = new Map(candidates.map((candidate) => [candidate, traceValue(candidate, now, sourceYields).score]));
   const compare = (a, b) => compareTraceCandidates(a, b, now, (candidate) => scores.get(candidate));
-  return selectWithRestCantonQuota(candidates, max, {
+  const select = (pool, total, reserved = []) => selectWithRestCantonQuota(pool, total, {
     compare,
-    selectPool: (pool, budget) => selectTracePool(pool, budget, now, compare),
+    reserved,
+    selectPool: (items, budget) => selectTracePool(items, budget, now, compare),
   });
+
+  const retryPool = candidates.filter(hasTraceHistory);
+  const firstPool = candidates.filter((candidate) => !hasTraceHistory(candidate));
+  const retrySlots = Math.min(
+    retryPool.length,
+    Math.floor(max / (TRACE_FIRST_ATTEMPTS_PER_RETRY + 1)),
+    Math.floor(firstPool.length / TRACE_FIRST_ATTEMPTS_PER_RETRY),
+  );
+  const total = retrySlots + Math.min(firstPool.length, max - retrySlots);
+  let retries = select(retryPool, retrySlots);
+  const first = select(firstPool, total, retries);
+  // First attempts can lack other-canton candidates: retries then cover what
+  // they can of that quota inside their own cap.
+  if (restQuotaDeficit(candidates, [...first, ...retries])) retries = select(retryPool, total, first);
+  return interleaveRetries(first, retries);
+}
+
+/** Slots missing from the quota reserved to the cantons outside the frontier. */
+function restQuotaDeficit(due, selected) {
+  const restCount = (items) => items.filter((candidate) => !isFrontierCanton(candidate)).length;
+  return Math.max(0, restQuotaSlots(selected.length, restCount(due)) - restCount(selected));
 }
 
 /**
  * Distribution of one TRACE batch. `starved` lists the sources and cantons
  * left without a slot although their share of the queue is worth at least one.
+ * `freeSlots` counts the slots the retry cap left empty with candidates waiting.
  */
-export function summarizeTraceSelection(due, selected) {
+export function summarizeTraceSelection(due, selected, limit = selected.length) {
   const chosen = new Set(selected.map(({ key }) => key));
-  const summary = { due: due.length, selected: selected.length, knownVacancies: 0, sources: {}, cantons: {}, starved: [] };
+  const summary = {
+    due: due.length,
+    selected: selected.length,
+    freeSlots: Math.max(0, Math.min(limit, due.length) - selected.length),
+    restQuotaDeficit: restQuotaDeficit(due, selected),
+    knownVacancies: 0,
+    lanes: Object.fromEntries(TRACE_LANES.map((lane) => [lane, { due: 0, selected: 0 }])),
+    sources: {},
+    cantons: {},
+    starved: [],
+  };
   for (const candidate of due) {
     const taken = chosen.has(candidate.key);
     if (taken) summary.knownVacancies += candidateValue(candidate).count;
     for (const [group, names] of [
+      ['lanes', [traceLane(candidate)]],
       ['sources', sourceKinds(candidate)],
       ['cantons', [candidateCanton(candidate) || 'unknown']],
     ]) {
@@ -222,5 +299,31 @@ export function summarizeTraceSelection(due, selected) {
       if (!entry.selected && entry.due * selected.length >= due.length) summary.starved.push(name);
     }
   }
+  return summary;
+}
+
+/**
+ * Outcome of each lane. `lanes`, `results` and `durations` follow the queue
+ * order; a missing result is an attempt that threw.
+ *
+ * @param {string[]} lanes
+ * @param {(Record<string, any>|null)[]} results
+ * @param {number[]} durations milliseconds
+ */
+export function summarizeLaneOutcomes(lanes, results, durations = []) {
+  const summary = Object.fromEntries(TRACE_LANES.map((lane) => [lane, {
+    attempted: 0, traced: 0, retry: 0, dead: 0, failed: 0, durationMs: 0, reasons: {},
+  }]));
+  lanes.forEach((lane, index) => {
+    const entry = summary[lane];
+    const result = results[index];
+    entry.attempted += 1;
+    entry.durationMs += Math.round(durations[index] || 0);
+    if (!result) entry.failed += 1;
+    else if (result.verdict === 'retry' || result.verdict === 'dead') {
+      entry[result.verdict] += 1;
+      entry.reasons[result.reason] = (entry.reasons[result.reason] || 0) + 1;
+    } else entry.traced += 1;
+  });
   return summary;
 }

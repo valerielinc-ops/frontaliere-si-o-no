@@ -56,8 +56,9 @@ for (const status of ['new', 'traced', 'synthesized', 'validated', 'promoting', 
   out.push(row(status, counts[status] || 0));
 }
 const traceLimit = process.env.TRACE_LIMIT || '1000';
+const synthesizeLimit = process.env.SYNTHESIZE_LIMIT || '120';
 const promoteLimit = process.env.PROMOTE_MAX || '15 (default)';
-out.push(row('capacità TRACE / sintesi / validazione / promozione', `${traceLimit} / 120 / 60 / ${promoteLimit}`));
+out.push(row('capacità TRACE / sintesi / validazione / promozione', `${traceLimit} / ${synthesizeLimit} / 60 / ${promoteLimit}`));
 const traceQueue = summarizeTraceQueue(all);
 out.push(row('mai tentati / in coda / cooldown / esauriti', Object.values(traceQueue.retry).join(' / ')));
 out.push(row('esclusi da TRACE per rumore di discovery', traceQueue.excluded));
@@ -69,6 +70,11 @@ try {
   const validated = recent.filter((event) => event.eventType === 'candidate_transition' && event.to === 'validated').length;
   const syntheses = recent.filter((event) => event.eventType === 'phase_finished' && event.phase === 'synthesize' && Number.isSafeInteger(event.inputCount));
   const attempts = syntheses.reduce((sum, event) => sum + event.inputCount, 0);
+  const lanes = recent.findLast((event) => event.eventType === 'trace_lanes')?.lanes;
+  if (lanes) {
+    out.push(row('corsie TRACE, ultimo giro (tentati / tracciati / riprova / esauriti / errori)', Object.entries(lanes)
+      .map(([lane, entry]) => `${lane} ${[entry.attempted, entry.traced, entry.retry, entry.dead, entry.failed].join('/')}`).join(' · ')));
+  }
   out.push(row('transizioni a validated negli ultimi 7 giorni', validated));
   out.push(row('transizioni a validated / 100 sintesi negli ultimi 7 giorni', attempts ? `${(100 * validated / attempts).toFixed(1)} (${validated}/${attempts})` : 'non disponibile · nessuna sintesi registrata'));
 } catch {
