@@ -11,6 +11,10 @@
  *    dell'ultimo giro accettato. Vale qualunque sia l'uscita: un rifiuto puo' presentarsi come pagina
  *    vuota, filtro a zero o elenco monco, con uscita 0 e senza errori di rete nel log.
  *
+ * Sosta: il lancio svizzero confronta quanto ha letto con quanto aveva letto Milano. Se non legge di piu',
+ * il membro non si rilancia per il solo calo per 7 giorni (un oggetto per membro in `vm/egress/`, cosi'
+ * lanci contemporanei non si sovrascrivono). Il rifiuto di rete ignora la sosta.
+ *
  * Un membro nuovo, bloccato dal primo giorno e senza annunci, resta fuori: lo coprono le segnalazioni di
  * guasto del crawler.
  */
@@ -42,6 +46,23 @@ const dataFiles = (member, workDir) => {
   };
 };
 
+export const EGRESS_COOLDOWN_DAYS = 7;
+
+/** Oggetto GCS dello stato di sosta; `run-wave.mjs` legge lo stesso percorso. */
+export const egressStateObject = (slug) => `vm/egress/${slug}.json`;
+
+const memberStatus = (member, memberStateDir) => readText(path.join(memberStateDir, `${member.slug}.status`)).trim();
+
+/**
+ * Annunci letti in questo giro. Un riepilogo non riscritto non dice nulla: con un'uscita buona il conteggio
+ * resta ignoto (`null`), altrimenti (watchdog, crash) il membro non ha letto niente.
+ */
+function observedThisRun(member, { memberStateDir, workDir, before }) {
+  const summary = readJson(dataFiles(member, workDir).summary);
+  const rewritten = summary !== null && (summary.generatedAt ?? null) !== before?.generatedAt;
+  return rewritten ? observedCount(summary) : memberStatus(member, memberStateDir) === '0' ? null : 0;
+}
+
 /** Da chiamare PRIMA di lanciare i membri: i crawler riscrivono riepilogo e slice sul posto. */
 export function snapshotBaselines(members, workDir) {
   return new Map(members.map((member) => {
@@ -51,29 +72,67 @@ export function snapshotBaselines(members, workDir) {
   }));
 }
 
-/** @returns {string[]} gli slug (quelli che `CRAWLER_RUNNER_ONLY_MEMBERS` accetta) */
+/** @returns {{slug: string, count: number, refused: boolean}[]} `slug` e' quello che `CRAWLER_RUNNER_ONLY_MEMBERS` accetta */
 export function egressSuspects({ members, memberStateDir, workDir, baselines }) {
-  return members.filter((member) => {
+  return members.flatMap((member) => {
     const files = dataFiles(member, workDir);
-    const status = readText(path.join(memberStateDir, `${member.slug}.status`)).trim();
+    const status = memberStatus(member, memberStateDir);
     const summary = readJson(files.summary);
     const before = baselines.get(member.slug);
+    const observed = observedThisRun(member, { memberStateDir, workDir, before });
 
     const failed = (status !== '' && status !== '0') || CRAWLER_FETCH_FAILURE_OUTCOMES.has(summary?.lastFetchOutcome);
-    if (failed && NETWORK_REFUSAL_RE.test(readText(path.join(memberStateDir, `${member.slug}.log`))) && jobCount(readJson(files.slice)) > 0) return true;
+    const refused = failed && NETWORK_REFUSAL_RE.test(readText(path.join(memberStateDir, `${member.slug}.log`))) && jobCount(readJson(files.slice)) > 0;
 
     // L'ultimo giro accettato: il suo conteggio, o gli annunci pubblicati se quel giro non ne aveva letti.
     const accepted = before?.observed > 0 ? before.observed : before?.published ?? 0;
-    if (!(accepted > 0)) return false;
-    // Un riepilogo non riscritto non dice nulla di questo giro: con un'uscita buona il conteggio resta ignoto,
-    // altrimenti (watchdog, crash) il membro non ha letto niente.
-    const rewritten = summary !== null && (summary.generatedAt ?? null) !== before.generatedAt;
-    const observed = rewritten ? observedCount(summary) : status === '0' ? null : 0;
-    return observed !== null && observed <= accepted / 2;
-  }).map((member) => member.slug);
+    const dropped = accepted > 0 && observed !== null && observed <= accepted / 2;
+
+    return refused || dropped ? [{ slug: member.slug, count: observed ?? 0, refused }] : [];
+  });
 }
 
 /** Riga che `run-wave.mjs` cerca nei log del container. */
-export function egressSuspectsLine(group, slugs) {
-  return `EGRESS_SOSPETTI gruppo=${group} membri=${slugs.join(',')}`;
+export function egressSuspectsLine(group, suspects) {
+  return `EGRESS_SOSPETTI gruppo=${group} membri=${suspects.map((s) => `${s.slug}:${s.count}:${s.refused ? 'rete' : 'calo'}`).join(',')}`;
+}
+
+/** `CRAWLER_EGRESS_MILAN_COUNTS` (`slug:n,slug:n`), presente solo nel lancio di ripiego. */
+export function parseMilanCounts(value) {
+  const pairs = String(value ?? '').split(',').map((part) => /^([a-z0-9-]+):(\d+)$/u.exec(part.trim())).filter(Boolean);
+  return pairs.length ? new Map(pairs.map(([, slug, count]) => [slug, Number(count)])) : null;
+}
+
+async function putEgressState(object, body, { bucket, fetchImpl = fetch }) {
+  const token = await fetchImpl('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', { headers: { 'Metadata-Flavor': 'Google' } });
+  if (!token.ok) throw new Error(`metadata token HTTP ${token.status}`);
+  const response = await fetchImpl(`https://storage.googleapis.com/upload/storage/v1/b/${bucket}/o?uploadType=media&name=${encodeURIComponent(object)}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${(await token.json()).access_token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`GCS put ${object} HTTP ${response.status}`);
+}
+
+/**
+ * Nel lancio svizzero: per ogni membro rilanciato scrive se ha letto piu' di Milano (`until: null`) o no
+ * (`until` fra 7 giorni). Un errore di scrittura non fa fallire il gruppo: al massimo si rilancia ancora.
+ */
+export async function recordSwissOutcomes({
+  milanCounts, members, memberStateDir, workDir, baselines, bucket, now = new Date(), log = () => {},
+  write = (object, body) => putEgressState(object, body, { bucket }),
+}) {
+  for (const member of members) {
+    if (!milanCounts.has(member.slug)) continue;
+    const milan = milanCounts.get(member.slug);
+    const swiss = observedThisRun(member, { memberStateDir, workDir, before: baselines.get(member.slug) });
+    const useful = swiss !== null && swiss > milan;
+    const until = useful ? null : new Date(now.getTime() + EGRESS_COOLDOWN_DAYS * 86_400_000).toISOString();
+    try {
+      await write(egressStateObject(member.slug), { slug: member.slug, milan, swiss, until, checkedAt: now.toISOString() });
+      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss ?? 'ignoto'}${until ? `, niente rilancio per calo fino al ${until}` : ''}`);
+    } catch (error) {
+      log(`[egress] ${member.slug}: stato non scritto (${error.message})`);
+    }
+  }
 }

@@ -286,8 +286,13 @@ export function parseMeasures(logText) {
   if (members) out.membersDue = `${members[1]}/${members[2]}`;
   const tooMany = /429 nei log dei membri: (\d+)/u.exec(logText);
   if (tooMany) out.http429 = Number(tooMany[1]);
-  const suspects = /^EGRESS_SOSPETTI gruppo=\d{2} membri=([a-z0-9-]+(?:,[a-z0-9-]+)*)$/mu.exec(logText);
-  if (suspects) out.egressSuspects = suspects[1].split(',');
+  const suspects = /^EGRESS_SOSPETTI gruppo=\d{2} membri=([a-z0-9-]+:\d+:(?:rete|calo)(?:,[a-z0-9-]+:\d+:(?:rete|calo))*)$/mu.exec(logText);
+  if (suspects) {
+    out.egressSuspects = suspects[1].split(',').map((part) => {
+      const [slug, count, trigger] = part.split(':');
+      return { slug, count: Number(count), refused: trigger === 'rete' };
+    });
+  }
   return out;
 }
 
@@ -371,7 +376,13 @@ export async function runSwissFallback({ group, members, config, siteCommit, fet
   const { job, region } = config.egressFallback;
   // Lo stesso codice del sito dell'ondata, non l'ultimo main: i due lati scrivono gli stessi dati.
   if (!COMMIT_RE.test(String(siteCommit))) throw new Error('commit del sito dell’ondata sconosciuto: nessun lancio');
-  const env = { ...config.env, WAVE_MODE: 'commit', GROUP_OVERRIDE: group, CRAWLER_RUNNER_ONLY_MEMBERS: members.join(','), SITE_CODE_COMMIT: siteCommit };
+  const slugs = members.map((member) => member.slug);
+  const env = {
+    ...config.env, WAVE_MODE: 'commit', GROUP_OVERRIDE: group, CRAWLER_RUNNER_ONLY_MEMBERS: slugs.join(','), SITE_CODE_COMMIT: siteCommit,
+    // Il lancio svizzero confronta quanto legge con quanto ha letto Milano e scrive l'eventuale sosta.
+    CRAWLER_EGRESS_MILAN_COUNTS: members.map((member) => `${member.slug}:${member.count}`).join(','),
+    CRAWLER_BUCKET: config.bucket,
+  };
   const response = await fetchImpl(`https://run.googleapis.com/v2/projects/${config.project}/locations/${region}/jobs/${job}:run`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' },
@@ -379,7 +390,23 @@ export async function runSwissFallback({ group, members, config, siteCommit, fet
   });
   if (!response.ok) throw new Error(`jobs.run ${job} HTTP ${response.status}`);
   const operation = await response.json();
-  return { launched: true, members, execution: String(operation?.metadata?.name ?? '').split('/').pop() };
+  return { launched: true, members: slugs, execution: String(operation?.metadata?.name ?? '').split('/').pop() };
+}
+
+/**
+ * Toglie dal rilancio i membri in sosta: dalla Svizzera non avevano letto piu' di Milano meno di 7 giorni fa
+ * (stato scritto da `crawler-egress-suspects.mjs`). Il rifiuto di rete ignora la sosta; uno stato illeggibile
+ * non ferma il rilancio.
+ */
+export async function splitByCooldown(suspects, { gcs, now }) {
+  const due = [];
+  const cooling = [];
+  for (const suspect of suspects) {
+    const state = suspect.refused ? null : await gcs.getJson(`vm/egress/${suspect.slug}.json`).catch(() => null);
+    if (Date.parse(state?.until ?? '') > now.getTime()) cooling.push(suspect.slug);
+    else due.push(suspect);
+  }
+  return { due, cooling };
 }
 
 async function metadataAttribute(name, fetchImpl = fetch) {
@@ -760,8 +787,12 @@ async function runBoot({ env, deps, recorder, startedMs }) {
       // Un solo lancio per gruppo e per ondata; in shadow e su una lease occupata non parte niente.
       if (egressFallbackActive(effective) && effective.mode === 'commit' && classification.status !== 'deferred'
         && entry.egressSuspects?.length && !entry.egressFallback?.launched) {
-        entry.egressFallback = await (deps.runSwissFallback ?? runSwissFallback)({ group, members: entry.egressSuspects, config: effective, siteCommit })
-          .catch((error) => ({ launched: false, members: entry.egressSuspects, error: error.message }));
+        const { due, cooling } = await splitByCooldown(entry.egressSuspects, { gcs, now: deps.now ?? new Date() });
+        entry.egressFallback = due.length
+          ? await (deps.runSwissFallback ?? runSwissFallback)({ group, members: due, config: effective, siteCommit })
+            .catch((error) => ({ launched: false, members: due.map((member) => member.slug), error: error.message }))
+          : { launched: false, members: [] };
+        if (cooling.length) entry.egressFallback.cooling = cooling;
         log('ripiego-svizzero', { group, ...entry.egressFallback });
       }
       if (classification.report) {

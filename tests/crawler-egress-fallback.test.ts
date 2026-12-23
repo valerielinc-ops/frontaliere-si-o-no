@@ -8,9 +8,11 @@ import {
   main,
   parseMeasures,
   runSwissFallback,
+  splitByCooldown,
   taskEnv,
 } from '../infra/crawler-runner/vm/run-wave.mjs';
-import { egressSuspects, egressSuspectsLine, snapshotBaselines } from '../scripts/lib/crawler-egress-suspects.mjs';
+import { runGroup } from '../scripts/ci/crawler-group-launcher.mjs';
+import { egressStateObject, egressSuspects, egressSuspectsLine, parseMilanCounts, recordSwissOutcomes, snapshotBaselines } from '../scripts/lib/crawler-egress-suspects.mjs';
 
 const IMAGE = `europe-west6-docker.pkg.dev/frontaliere-ticino/crawler/crawler-runner@sha256:${'a'.repeat(64)}`;
 const milan = buildConfig({ image: IMAGE, zone: 'europe-west8-c' });
@@ -46,12 +48,15 @@ const run = (members: Record<string, Member>) => {
     fs.writeFileSync(path.join(memberStateDir, `${slug}.log`), m.log ?? '');
     if (m.after) fs.writeFileSync(summaryFile(slug), JSON.stringify({ generatedAt: 'dopo', parsed: m.after.parsed, total: m.after.total, lastFetchOutcome: m.after.outcome ?? null }));
   }
-  return egressSuspects({ members: list, memberStateDir, workDir, baselines });
+  return { members: list, memberStateDir, workDir, baselines };
 };
+
+const flagged = (members: Record<string, Member>) => egressSuspects(run(members));
+const slugs = (members: Record<string, Member>) => flagged(members).map((s) => s.slug);
 
 describe('membri da rilanciare', () => {
   it('rifiuto di rete: guasto, riga di rete nel log e annunci pubblicati', () => {
-    expect(run({
+    expect(slugs({
       // conteggio invariato: scatta solo il primo innesco
       'esito-403': { status: '0', log: 'robots.txt HTTP 403', jobs: 4, after: { parsed: 4, outcome: 'source_extraction_failed' } },
       riuscito: { status: '0', log: 'HTTP 403 su una scheda, poi ok', jobs: 9, after: { parsed: 9 } },
@@ -62,7 +67,7 @@ describe('membri da rilanciare', () => {
   });
 
   it('calo del conteggio: le forme della shadow del 23-12, senza righe di rete nel log', () => {
-    expect(run({
+    expect(slugs({
       equans: { status: '124', log: 'watchdog timeout 1800s', jobs: 145, before: 142, after: null },
       'brack-alltron': { status: '1', log: 'Recruitee feed does not cover the official board', jobs: 33, before: 31, after: null },
       'clinique-generale-ste-anne': { status: '0', jobs: 1, after: { parsed: 0, total: 0, outcome: 'ok' } },
@@ -75,7 +80,7 @@ describe('membri da rilanciare', () => {
   });
 
   it('calo del conteggio: non scatta sopra la meta, senza riepilogo nuovo o senza storia', () => {
-    expect(run({
+    expect(slugs({
       stabile: { status: '0', jobs: 40, after: { parsed: 40 } },
       // medimeo: 13 -> 8 non e' un dimezzamento
       medimeo: { status: '0', jobs: 16, before: 13, after: { parsed: 8 } },
@@ -86,10 +91,94 @@ describe('membri da rilanciare', () => {
     })).toEqual([]);
   });
 
-  it('la riga del launcher torna nelle misure del gruppo', () => {
-    const line = egressSuspectsLine('22', ['stadt-zuerich', 'altro-1']);
-    expect(parseMeasures(`prima\n${line}\ndopo`).egressSuspects).toEqual(['stadt-zuerich', 'altro-1']);
+  it('porta il conteggio di questo giro e quale innesco e scattato, e torna nelle misure del gruppo', () => {
+    const suspects = flagged({
+      'stadt-zuerich': { status: '124', log: 'page.goto: Timeout 60000ms', jobs: 340, after: null },
+      'srg-ssr': { status: '0', jobs: 50, before: 46, after: { parsed: 16 } },
+    });
+    expect(suspects).toEqual([{ slug: 'stadt-zuerich', count: 0, refused: true }, { slug: 'srg-ssr', count: 16, refused: false }]);
+    const line = egressSuspectsLine('22', suspects);
+    expect(line).toBe('EGRESS_SOSPETTI gruppo=22 membri=stadt-zuerich:0:rete,srg-ssr:16:calo');
+    expect(parseMeasures(`prima\n${line}\ndopo`).egressSuspects).toEqual(suspects);
     expect(parseMeasures(`testo di un annuncio: ${line}`).egressSuspects).toBeUndefined();
+  });
+});
+
+describe('sosta di 7 giorni', () => {
+  const now = new Date('2026-12-24T09:00:00Z');
+  const IN_SEVEN_DAYS = '2026-12-31T09:00:00.000Z';
+
+  it('il lancio svizzero mette in sosta chi non legge piu di Milano', async () => {
+    const input = run({
+      // letto quanto Milano: cronico
+      cronico: { status: '0', jobs: 4, before: 0, after: { parsed: 0, outcome: 'selector_miss' } },
+      // Milano 0, Svizzera 83: utile, nessuna sosta
+      'kanton-aargau': { status: '0', jobs: 98, before: 0, after: { parsed: 83 } },
+      // morto anche in Svizzera
+      caduto: { status: '124', jobs: 5, after: null },
+      'non-rilanciato': { status: '0', jobs: 5, after: { parsed: 0 } },
+    });
+    const written = new Map<string, any>();
+    await recordSwissOutcomes({
+      ...input, now, milanCounts: parseMilanCounts('cronico:0,kanton-aargau:0,caduto:0')!,
+      write: async (object: string, body: any) => { written.set(object, body); },
+    });
+    expect([...written.keys()]).toEqual(['vm/egress/cronico.json', 'vm/egress/kanton-aargau.json', 'vm/egress/caduto.json']);
+    expect(written.get(egressStateObject('cronico'))).toMatchObject({ milan: 0, swiss: 0, until: IN_SEVEN_DAYS });
+    expect(written.get(egressStateObject('kanton-aargau'))).toMatchObject({ milan: 0, swiss: 83, until: null });
+    expect(written.get(egressStateObject('caduto'))).toMatchObject({ swiss: 0, until: IN_SEVEN_DAYS });
+    // uno stato che non si scrive non fa fallire il gruppo
+    await expect(recordSwissOutcomes({ ...input, now, milanCounts: parseMilanCounts('cronico:0')!, write: async () => { throw new Error('HTTP 503'); } })).resolves.toBeUndefined();
+  });
+
+  it('la VM salta solo il calo di un membro in sosta: il rifiuto di rete parte sempre', async () => {
+    const objects: Record<string, any> = {
+      'vm/egress/cronico.json': { until: IN_SEVEN_DAYS },
+      'vm/egress/bloccato.json': { until: IN_SEVEN_DAYS },
+      'vm/egress/scaduto.json': { until: '2026-12-23T00:00:00Z' },
+      'vm/egress/utile.json': { until: null },
+    };
+    const gcs = { getJson: async (object: string) => { if (object === 'vm/egress/illeggibile.json') throw new Error('HTTP 500'); return objects[object] ?? null; } };
+    const s = (slug: string, refused = false) => ({ slug, count: 0, refused });
+    const { due, cooling } = await splitByCooldown(
+      [s('cronico'), s('bloccato', true), s('scaduto'), s('utile'), s('mai-visto'), s('illeggibile')], { gcs, now },
+    );
+    expect(cooling).toEqual(['cronico']);
+    expect(due.map((m) => m.slug)).toEqual(['bloccato', 'scaduto', 'utile', 'mai-visto', 'illeggibile']);
+  });
+
+  it('il launcher segnala in Milano e, nel lancio di ripiego, scrive l\'esito', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-egress-launcher-'));
+    const summary = 'data/jobs-crawler-summaries/by-crawler/uno.json';
+    for (const rel of [summary, 'data/jobs/by-crawler/uno.json']) fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'data/jobs/by-crawler/uno.json'), '[{},{},{},{}]');
+    const step = (script: string) => ({ run: script });
+    const member = `mkdir -p "$RUNNER_TEMP/crawler-generation/group-07"
+echo '{"generatedAt":"dopo","parsed":1}' > ${summary}
+echo 0 > "$RUNNER_TEMP/crawler-generation/group-07/uno.status"`;
+    const plan = {
+      group: '07', jobEnv: {},
+      members: [{ slug: 'uno', crawlerId: 'uno', minutes: 5, relayInYaml: false, command: 'true', launch: step(member), result: step('true') }],
+      sharedLauncher: step('true'), aggregate: step('echo wait_outcome=success >> "$GITHUB_OUTPUT"'),
+      commit: step('true'), finalizer: { run: 'true', env: { CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[]' } }, ledger: step('true'), failGate: step('true'),
+    };
+    const launch = async (extra: Record<string, string>) => {
+      fs.writeFileSync(path.join(dir, summary), '{"generatedAt":"prima","parsed":4}');
+      const lines: string[] = [];
+      const written: any[] = [];
+      await runGroup({
+        group: '07', mode: 'commit', waveId: '1', token: '1-1', stateDir: fs.mkdtempSync(path.join(dir, 'state-')), workDir: dir,
+        plan: plan as never, env: { ...(process.env as Record<string, string>), ...extra }, log: (line: string) => { lines.push(line); },
+        hooks: { writeEgressState: async (_object: string, body: any) => { written.push(body); } },
+      });
+      return { line: lines.find((l) => l.startsWith('EGRESS_SOSPETTI')), written };
+    };
+    expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1' })).toEqual({ line: 'EGRESS_SOSPETTI gruppo=07 membri=uno:1:calo', written: [] });
+    const swiss = await launch({ CRAWLER_EGRESS_MILAN_COUNTS: 'uno:1' });
+    expect(swiss.line).toBeUndefined();
+    expect(swiss.written).toMatchObject([{ slug: 'uno', milan: 1, swiss: 1 }]);
+    expect(swiss.written[0].until).toMatch(/^\d{4}-/);
+    expect(await launch({})).toEqual({ line: undefined, written: [] });
   });
 });
 
@@ -119,22 +208,26 @@ describe('ripiego svizzero', () => {
       request = { url, body: JSON.parse(init.body) };
       return { ok: true, json: async () => ({ metadata: { name: 'projects/p/locations/europe-west6/jobs/crawler-wave/executions/crawler-wave-abcde' } }) };
     };
-    const result = await runSwissFallback({ group: '22', members: ['stadt-zuerich'], config: milan, siteCommit: SHA, fetchImpl, token: async () => 't' });
-    expect(result).toEqual({ launched: true, members: ['stadt-zuerich'], execution: 'crawler-wave-abcde' });
+    const members = [{ slug: 'stadt-zuerich', count: 0, refused: true }, { slug: 'srg-ssr', count: 16, refused: false }];
+    const result = await runSwissFallback({ group: '22', members, config: milan, siteCommit: SHA, fetchImpl, token: async () => 't' });
+    expect(result).toEqual({ launched: true, members: ['stadt-zuerich', 'srg-ssr'], execution: 'crawler-wave-abcde' });
     expect(request?.url).toBe('https://run.googleapis.com/v2/projects/frontaliere-ticino/locations/europe-west6/jobs/crawler-wave:run');
     expect(request?.body.overrides.taskCount).toBe(1);
     expect(request?.body.overrides.containerOverrides[0].env).toEqual(expect.arrayContaining([
       { name: 'GROUP_OVERRIDE', value: '22' },
-      { name: 'CRAWLER_RUNNER_ONLY_MEMBERS', value: 'stadt-zuerich' },
+      { name: 'CRAWLER_RUNNER_ONLY_MEMBERS', value: 'stadt-zuerich,srg-ssr' },
+      { name: 'CRAWLER_EGRESS_MILAN_COUNTS', value: 'stadt-zuerich:0,srg-ssr:16' },
+      { name: 'CRAWLER_BUCKET', value: 'frontaliere-ticino-crawler' },
       { name: 'WAVE_MODE', value: 'commit' },
       { name: 'SITE_CODE_COMMIT', value: SHA },
     ]));
-    await expect(runSwissFallback({ group: '22', members: ['x'], config: milan, siteCommit: null, fetchImpl, token: async () => 't' })).rejects.toThrow(/sconosciuto/);
+    await expect(runSwissFallback({ group: '22', members: [], config: milan, siteCommit: null, fetchImpl, token: async () => 't' })).rejects.toThrow(/sconosciuto/);
   });
 
-  const wave = async ({ zone, mode, fail = false }: { zone: string; mode: string; fail?: boolean }) => {
+  const wave = async ({ zone, mode, fail = false, trigger = 'rete', pause = false }: { zone: string; mode: string; fail?: boolean; trigger?: 'rete' | 'calo'; pause?: boolean }) => {
     const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-egress-wave-'));
     const objects = new Map<string, any>();
+    if (pause) objects.set('vm/egress/stadt-zuerich.json', JSON.stringify({ until: '2026-12-30T00:00:00Z' }));
     const gcs = {
       getJson: async (object: string) => (objects.has(object) ? JSON.parse(objects.get(object)) : null),
       put: async (object: string, body: any) => { objects.set(object, typeof body === 'string' ? body : JSON.stringify(body)); },
@@ -142,7 +235,7 @@ describe('ripiego svizzero', () => {
     const docker = {
       remove: async () => {}, create: async () => ({ Id: 'c' }), start: async () => {}, stop: async () => {},
       wait: async () => ({ StatusCode: 0 }), inspect: async () => ({ State: { OOMKilled: false } }),
-      logs: async () => egressSuspectsLine('22', ['stadt-zuerich']),
+      logs: async () => egressSuspectsLine('22', [{ slug: 'stadt-zuerich', count: 0, refused: trigger === 'rete' }]),
     };
     const calls: any[] = [];
     await main({
@@ -151,7 +244,7 @@ describe('ripiego svizzero', () => {
         gcs, docker, fileConfig: { image: IMAGE, mode }, overridesText: JSON.stringify({ forceNew: true, groups: ['22'] }),
         sleep: async () => {}, backoffMs: 0, noSignals: true, now: new Date('2026-12-24T09:05:00Z'),
         readWaveDoc: async () => ({ siteCodeCommit: SHA, numericId: '1' }),
-        runSwissFallback: async (input: any) => { calls.push(input); if (fail) throw new Error('jobs.run crawler-wave HTTP 403'); return { launched: true, members: input.members, execution: 'e' }; },
+        runSwissFallback: async (input: any) => { calls.push(input); if (fail) throw new Error('jobs.run crawler-wave HTTP 403'); return { launched: true, members: input.members.map((m: any) => m.slug), execution: 'e' }; },
       },
     });
     const state = [...objects.entries()].filter(([k]) => /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(k)).map(([, v]) => JSON.parse(v))[0];
@@ -160,11 +253,18 @@ describe('ripiego svizzero', () => {
 
   it('parte una volta dal gruppo con sospetti, solo da Milano e solo in commit', async () => {
     const run = await wave({ zone: 'europe-west8-c', mode: 'commit' });
-    expect(run.calls.map((c) => [c.group, c.members])).toEqual([['22', ['stadt-zuerich']]]);
+    expect(run.calls.map((c) => [c.group, c.members.map((m: any) => m.slug)])).toEqual([['22', ['stadt-zuerich']]]);
     expect(run.calls[0].siteCommit).toBe(SHA);
     expect(run.entry.egressFallback).toMatchObject({ launched: true });
     expect((await wave({ zone: 'europe-west6-a', mode: 'commit' })).calls).toEqual([]);
     expect((await wave({ zone: 'europe-west8-c', mode: 'shadow' })).calls).toEqual([]);
+  });
+
+  it('un membro in sosta col solo calo non fa partire nessun lancio', async () => {
+    const paused = await wave({ zone: 'europe-west8-c', mode: 'commit', trigger: 'calo', pause: true });
+    expect(paused.calls).toEqual([]);
+    expect(paused.entry.egressFallback).toEqual({ launched: false, members: [], cooling: ['stadt-zuerich'] });
+    expect((await wave({ zone: 'europe-west8-c', mode: 'commit', trigger: 'rete', pause: true })).calls).toHaveLength(1);
   });
 
   it('un lancio rifiutato resta scritto nello stato e non ferma l’ondata', async () => {
