@@ -15,7 +15,7 @@
 # one request to the zone's Workers, priced by the cost monitor. The ~3,900
 # calculators, border crossings, premium pages, FAQ and job hubs are NOT fetched
 # at runtime: scripts/agent-search-site-pages.mjs reads them once per deploy into
-# site-pages.js (~650 KB).
+# site-pages.js (~950 KB, 130 KB compressed).
 
 name = "frontaliere-agent-search"
 main = "agent-search.js"

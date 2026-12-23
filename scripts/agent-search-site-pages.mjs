@@ -7,7 +7,7 @@
  * The agent search indexed articles, glossary and guides only, so an action
  * query («calcola stipendio netto», «tempi di attesa Chiasso Brogeda») answered
  * with articles about the tool instead of the tool. Those pages change title a
- * few times a year: reading ~2,500 of them at every index build would be
+ * few times a year: reading ~3,900 of them at every index build would be
  * thousands of Worker requests a day, so they are read once per deploy (and
  * once a week, same workflow) and shipped inside the Worker.
  *
@@ -62,12 +62,19 @@ const locs = (xml) => [...xml.matchAll(/<url>\s*<loc>\s*([^<\s]+)\s*<\/loc>/g)].
 const DAILY_KINDS = new Set(['border', 'jobs']);
 const YEAR_RX = /\b20\d{2}\b/g;
 const hasFigure = (text) => /\d/.test(text.replace(YEAR_RX, ''));
+/** In place of a crossing's timestamped reading: what the page shows whenever it is opened. */
+const LIVE_READING = {
+  it: 'Tempi di attesa in diretta al valico di confine.',
+  en: 'Live wait time at this border crossing.',
+  de: 'Aktuelle Wartezeit an diesem Grenzübergang.',
+  fr: 'Temps d’attente en direct à ce poste-frontière.',
+};
 
 /**
  * «Lavoro in Zurigo 2026 — 7426 posti oggi» → «Lavoro in Zurigo 2026»; «22 offerte per Cuoco: …» →
  * «Offerte per Cuoco: …»; a sentence with a figure anywhere else goes.
  */
-export function withoutDailyFigures({ title, excerpt }) {
+export function withoutDailyFigures({ title, excerpt }, lang = 'it') {
   const sentences = excerpt.split(/(?<=[.!?…])\s+/).map((sentence) => {
     if (!hasFigure(sentence)) return sentence;
     const rest = sentence.replace(/^\d[\d.,'’\s]*\s(?=\p{L})/u, '');
@@ -77,7 +84,7 @@ export function withoutDailyFigures({ title, excerpt }) {
   const reading = /\b\d{1,2}:\d{2}\b/.test(excerpt);
   return {
     title: title.replace(/\s*(?:\s[—–-]|:)\s*\d[\d.,'’\s]*\s\p{L}.*$/u, '') || title,
-    excerpt: reading ? '' : sentences.filter(Boolean).join(' '),
+    excerpt: reading ? LIVE_READING[lang] : sentences.filter(Boolean).join(' '),
   };
 }
 
@@ -162,7 +169,7 @@ export async function collectSitePages({ fetchImpl = fetch, log = console.log } 
         const html = await readText(fetchImpl, url);
         const head = html.split(/<\/head>/i)[0];
         const texts = html ? parsePageHead(head, url) : null;
-        answers.push({ url, kind, texts: texts && DAILY_KINDS.has(kind) ? withoutDailyFigures(texts) : texts, alternates: headAlternates(head, url) });
+        answers.push({ url, kind, texts: texts && DAILY_KINDS.has(kind) ? withoutDailyFigures(texts, localeOf(url)) : texts, alternates: headAlternates(head, url) });
         // The hreflang versions a sitemap does not list are pages of the family too.
         for (const alternate of html ? Object.values(headAlternates(head, url)) : []) {
           if (!wanted.has(alternate) && alternate.startsWith(`${SITE_ORIGIN}/`)) {

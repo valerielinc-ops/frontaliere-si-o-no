@@ -56,10 +56,13 @@ describe('figures of the day', () => {
     expect(withoutDailyFigures({ title, excerpt: '' }).title).toBe(expected);
   });
 
-  it('drops the leading count, the sentences built on a figure and any timestamped reading', () => {
+  it('drops the leading count, the sentences built on a figure and replaces a timestamped reading', () => {
     expect(withoutDailyFigures({ title: 'x', excerpt: '4 offerte per Cuoco: datori reali e candidatura diretta. Sfoglia 19 offerte. Aggiornato nel 2026.' }).excerpt)
       .toBe('Offerte per Cuoco: datori reali e candidatura diretta. Aggiornato nel 2026.');
-    expect(withoutDailyFigures({ title: 'x', excerpt: 'Gaggiolo: Snapshot osservato: 22 dicembre 2026 alle ore 21:46 CET · Dato scaduto.' }).excerpt).toBe('');
+    expect(withoutDailyFigures({ title: 'x', excerpt: 'Gaggiolo: Snapshot osservato: 22 dicembre 2026 alle ore 21:46 CET · Dato scaduto.' }).excerpt)
+      .toBe('Tempi di attesa in diretta al valico di confine.');
+    expect(withoutDailyFigures({ title: 'x', excerpt: 'Gaggiolo: Observed snapshot: December 22, 2026 at 09:46 PM GMT+1.' }, 'en').excerpt)
+      .toBe('Live wait time at this border crossing.');
   });
 });
 
