@@ -207,7 +207,7 @@ export const CITY_ONLY_ROLES: Readonly<Record<CityOnlyProfessionId, CityOnlyRole
     per('meccatronico-auto', 'car-mechatronics-technician', 'automobil-mechatroniker', 'mecatronicien-automobile'),
     per('Meccatronico d’auto', 'Car mechatronics technician', 'Automobil-Mechatroniker', 'Mécatronicien d’automobiles'),
     per('meccatronico', 'mechatronics', 'automobil-mechatroniker', 'mécatronicien'),
-    /auto(?:mobil)?[- ]?(?:mechatronik|mechaniker)|automobil[- ]?(?:fachm|fachfrau|fach\/|assistent)|fahrzeugmechan|kfz[- ]?mechatronik|mécatronicien\S* (?:d.|en )automobiles?|mécanicien\S* (?:en maintenance )?(?:d.)?automobiles?|meccatronico (?:d.)?(?:auto|di auto|di veicoli)|meccanico (?:d.)?auto(?!ma)|automotive technician/iu,
+    /auto(?:mobil)?[- ]?(?:mechatronik|mechaniker)|automobil[- ]?(?:fachm|fachfrau|fach\/|assistent)|fahrzeugmechan|kfz[- ]?mechatronik|mécatronicien\S* (?:d.|en )automobiles?|mécanicien\S* (?:en maintenance )?(?:d.)?automobiles?|meccatronic[oi] (?:d.)?(?:auto|di auto|di veicoli)|meccanico (?:d.)?auto(?!ma)|automotive technician/iu,
     /luftfahr|schienenfahr/iu,
   ),
   'consulente-vendita': role(
@@ -235,7 +235,9 @@ export const CITY_ONLY_ROLES: Readonly<Record<CityOnlyProfessionId, CityOnlyRole
     per('carpentiere-in-legno', 'carpenter', 'zimmermann', 'charpentier'),
     per('Carpentiere in legno', 'Carpenter', 'Zimmermann', 'Charpentier'),
     per('carpentiere', 'carpenter', 'zimmermann', 'charpentier'),
-    /zimmermann|zimmerin(?![a-z])|zimmerinnen|zimmerleute|zimmerer|holzbau(?:er|[- ]?vorarbeiter|[- ]?monteur|[- ]?polier)|charpentier|(?<!\p{L})carpenter|carpentiere (?:in |del )?legno/iu,
+    /zimmermann|zimmerin(?![a-z])|zimmerinnen|zimmerleute|zimmerer|holzbau(?:er|[- ]?vorarbeiter|[- ]?monteur|[- ]?polier|bearbeiter)|charpentier|(?<!\p{L})carpenter|(?<!\p{L})carpentier[ei](?!\p{L})/iu,
+    // In Italian «carpentiere» alone is also the metal and the formwork trade.
+    /metallic|(?<!\p{L})in ferro(?!\p{L})|casser/iu,
   ),
   'operatore-di-impianti': role(
     per('operatore-di-impianti', 'machine-operator', 'anlagenfuehrer', 'conducteur-de-machines'),
@@ -294,7 +296,7 @@ export const CITY_ONLY_ROLES: Readonly<Record<CityOnlyProfessionId, CityOnlyRole
     per('gruista', 'crane-operator', 'kranfuehrer', 'grutier'),
     per('Gruista e macchinista', 'Crane and plant operator', 'Kran- und Baumaschinenführer', 'Grutier et machiniste'),
     per('gruista', 'crane operator', 'kranführer', 'grutier'),
-    /kranführer|baumaschinenführer|baumaschinist|maschinist(?=.*(?:\bM[1-7]\b|bagger|belag|walze|tiefbau|kran))|grutier|gruista|(?<!\p{L})machiniste|operatore (?:di )?macchine (?:da cantiere|edili)|crane operator/iu,
+    /kranführer|pneukranfahrer|camion[- ]grue(?!\p{L})|baumaschinenführer|baumaschinist|maschinist(?:(?!maschinist).)*(?:\bM[1-7]\b|bagger|belag|walze|tiefbau|kran)|grutier|gruista|(?<!\p{L})machiniste|operatore (?:di )?macchine (?:da cantiere|edili)|crane operator/iu,
     /schreiner|menuisier|falegnam|offset|imprim|th[ée][âa]tre/iu,
   ),
   progettista: role(
@@ -369,7 +371,7 @@ export const CITY_ONLY_ROLES: Readonly<Record<CityOnlyProfessionId, CityOnlyRole
     per('Controller', 'Financial controller', 'Controller', 'Contrôleur de gestion'),
     per('controller', 'controller', 'controller', 'controller'),
     // «Leiter Controlling» names the department, not a controller.
-    /(?<!\p{L})(?:controller(?!\p{L})|contrôleu\S*(?:\s*\/\s*\S+)? de gestion|controllore di gestione|controlling[- ]?(?:fach(?:person|mann|frau)|spezialist|specialist|expert))/iu,
+    /(?<!\p{L})(?:(?:bereichs|produktions)?controller(?!\p{L})|contrôleu\S*(?:\s*\/\s*\S+)? de gestion|controllore di gestione|controlling[- ]?(?:fach(?:person|mann|frau)|spezialist|specialist|expert))/iu,
     /domain controller|document|qualit|quality|software|hardware|firmware|engineer|entwickler|developer|flight|traffic/iu,
   ),
   ergoterapista: role(

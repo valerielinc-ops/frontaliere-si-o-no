@@ -128,6 +128,39 @@ describe('city-only professions: the title has to name the person', () => {
     expect(matches(id, no)).toBe(false);
   });
 
+  it.each([
+    'Carpentiere (M/F)',
+    'Carpentiere AFC – Officina e posa (M/F/D)',
+    'Aiuto carpentiere',
+    'Carpentiere/trice (m/f/d)',
+    'Squadra di carpentieri',
+    'Holzbaubearbeiter/in für Systembau und Innenausbau',
+  ])('carpentiere: %s', (title) => {
+    expect(matches('carpentiere', title)).toBe(true);
+  });
+
+  it('leaves the metal and formwork «carpentiere» out', () => {
+    for (const title of ['Carpentiere metallico', 'Carpentieri in ferro', 'Carpentiere casserista', 'Carpentiere edile – casseri']) {
+      expect(matches('carpentiere', title), title).toBe(false);
+    }
+  });
+
+  it.each([
+    ['meccatronico', 'Apprendisti meccatronici d\'automobili AFC (m/f)'],
+    ['gruista', 'Pneukranfahrer / in 100%'],
+    ['gruista', 'Chauffeur camion-grue (h/f)'],
+    ['controller', '(Senior) Bereichscontroller:in 80–100 %'],
+    ['controller', 'Produktionscontroller (m/w/d)'],
+  ] as const)('reads the other wordings of %s: %s', (id, title) => {
+    expect(matches(id, title)).toBe(true);
+  });
+
+  it('counts a «Maschinist» only when the site word follows', () => {
+    expect(matches('gruista', 'Maschinist / Maschinistin Tiefbau')).toBe(true);
+    expect(matches('gruista', 'Maschinist M3')).toBe(true);
+    expect(matches('gruista', 'Kranbahn Verpackung: Maschinist')).toBe(false);
+  });
+
   it('reads a title sent with decomposed accents', () => {
     const root = temporaryRoot([rawJob(1, 'Ga\u0308rtner/in EFZ')]);
     expect(aggregateProfessionJobsByCity(root).winterthur?.giardiniere?.liveCount).toBe(1);
