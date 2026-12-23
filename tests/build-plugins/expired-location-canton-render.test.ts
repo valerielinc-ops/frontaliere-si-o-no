@@ -39,6 +39,7 @@ it('renders the archived text of rows without canton only when the place names o
   const wilSg = 'metzgerin-fleisch-beispiel-wil-sg';
   const wil = 'metzgerin-fleisch-beispiel-wil';
   const moved = 'metzgerin-fleisch-beispiel-aesch-bl';
+  const visp = 'metzgerin-fleisch-beispiel-visp';
   const route = (canton: string, slug: string) => buildCanonicalJobDetailPath('de', canton, slug);
   const routes = (canton: string, slug: string) => Object.fromEntries(
     (['it', 'en', 'de', 'fr'] as const).map((locale) => [locale, buildCanonicalJobDetailPath(locale, canton, slug)]),
@@ -58,13 +59,15 @@ it('renders the archived text of rows without canton only when the place names o
     // with no memory budget, so their pages come from the disk overflow.
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archivedRow(sion, 'Sion', 'SITTENTEXT')]));
     const slice = path.join(slices, 'example.json');
-    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT'), archivedRow(moved, 'Aesch BL', 'AESCHTEXT')]);
+    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT'), archivedRow(moved, 'Aesch BL', 'AESCHTEXT'), archivedRow(visp, 'Visp', 'VISPTEXT')]);
     fs.writeFileSync(slice, sliceBody);
     writeAllKnownJobSlugs({
       [sion]: routes('VS', sion),
       [wilSg]: routes('SG', wilSg),
       [wil]: routes('SG', wil),
       [moved]: routes('ZH', moved),
+      // Registered in German: the other languages point to a translated address.
+      [visp]: { ...routes('VS', 'macellaia-fleisch-beispiel-visp'), de: route('VS', visp) },
     }, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', 'de');
@@ -77,7 +80,7 @@ it('renders the archived text of rows without canton only when the place names o
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
     const file = (canton: string, slug: string): string => path.join(dist, route(canton, slug), 'index.html');
 
-    for (const [canton, slug, marker] of [['VS', sion, 'SITTENTEXT'], ['SG', wilSg, 'WILSGTEXT']] as const) {
+    for (const [canton, slug, marker] of [['VS', sion, 'SITTENTEXT'], ['SG', wilSg, 'WILSGTEXT'], ['VS', visp, 'VISPTEXT']] as const) {
       const html = fs.readFileSync(file(canton, slug), 'utf8');
       expect(html).toContain(`Metzgerin ${marker}`);
       expect(html).toContain('Einhaltung der Hygienevorschriften');
