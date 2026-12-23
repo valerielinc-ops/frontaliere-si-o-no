@@ -121,6 +121,7 @@ const SIGNUP_COPY: Record<string, string> = {
 };
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
+const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
 
 /** Well-known company suffixes found in job slugs. */
 const KNOWN_COMPANIES = [
@@ -245,7 +246,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
  return links;
 }
 
-export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = [], onNavigateToJob }: JobOrphanViewProps) {
+export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopXl = useMediaQuery('(min-width: 1280px)');
@@ -320,9 +321,11 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  [staticBodyHtml],
  );
 
- const companyTarget = slugParts.company
+ // Memoized: it scans the whole active pool, and this view re-renders at every
+ // key typed in the email field.
+ const companyTarget = useMemo(() => (slugParts.company
  ? jobCompanyTarget({ company: slugParts.company, canton }, activeJobs, locale)
- : null;
+ : null), [slugParts.company, canton, activeJobs, locale]);
 
  // The evergreen `/aziende/<slug>/` hub is resolved inside <EmployerHubCta>
  // (see `employerHubCta` below), which owns both the hook and the markup.

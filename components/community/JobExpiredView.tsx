@@ -9,7 +9,7 @@ import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.m
  * replace application actions without changing AuthGate or crawler access.
  */
 
-import { Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield, Users } from 'lucide-react';
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
@@ -150,9 +150,10 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 }
 
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
+const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
 const TOP_SIMILAR_ROW_CLASS = 'flex w-full items-center gap-3 rounded-xl border border-edge bg-surface px-3 py-2 hover:border-accent-border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPending = false, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = [], onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
+export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPending = false, onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const isDesktopLg = useMediaQuery('(min-width: 1024px)');
@@ -217,9 +218,11 @@ export default function JobExpiredView({ job, relatedJobs = [], relatedJobsPendi
  category: job.sector || null,
  };
 
- const companyTarget = job.company
+ // Memoized: it scans the whole active pool, and this view re-renders at every
+ // key typed in the email field.
+ const companyTarget = useMemo(() => (job.company
   ? jobCompanyTarget({ company: job.company, companyKey: job.companyKey, canton: job.canton, location: jobLocation }, activeJobs, locale)
-  : null;
+  : null), [job.company, job.companyKey, job.canton, jobLocation, activeJobs, locale]);
  // The evergreen `/aziende/<slug>/` hub for THIS employer is resolved inside
  // <EmployerHubCta> (see `employerHubCta` below): the hook lives with the
  // markup so no surface can hold the hub without rendering it the shared way.
