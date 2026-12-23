@@ -4,8 +4,9 @@
  * URL now gets a list of open vacancies (`unresolvedJobLanding.ts`), or its
  * posting back when a record proves it.
  *
- * `WriteCollector` calls this for every page of every plugin and the edge dataset
- * for every record, so the build stops at the first one instead of publishing it.
+ * The jobs plugin calls this for every page it writes, reused HTML included, and
+ * for every edge record, so the build stops at the first one instead of
+ * publishing it.
  */
 export const RETIRED_JOB_TITLES = [
   'Offerta non verificata',

@@ -19,8 +19,8 @@ describe('original content retained by orphan enrichment', () => {
       postingDateSource: 'employer', descriptionByLocale: { en: 'Original source description' },
     };
     const entries = [original, { slug: original.slug, queries: ['stronger search signal'], totalImpressions: 100 }];
-    const run = new Function('jobsSeoMemContext', 'readOrphanEnriched', 'rootDir', 'hasRecordedJobIdentity', 'console', code);
-    const retained = run({}, () => entries, '.', hasRecordedJobIdentity, { log() {} }).get(original.slug);
+    const run = new Function('jobsSeoMemContext', 'readOrphanEnriched', 'rootDir', 'hasRecordedJobIdentity', 'RETIRED_JOB_ROUTE_PATHS', 'console', code);
+    const retained = run({}, () => entries, '.', hasRecordedJobIdentity, [], { log() {} }).get(original.slug);
     expect(retained).toMatchObject({
       recordedIdentity: true, requirements: original.requirements,
       requirementsByLocale: original.requirementsByLocale, postingDateSource: original.postingDateSource,

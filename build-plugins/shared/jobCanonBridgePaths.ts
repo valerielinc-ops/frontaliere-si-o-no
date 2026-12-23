@@ -601,7 +601,7 @@ export function demandedPreviousSlugKey(jobIdentifier: string, locale: string, s
  * cross-locale pass writes only to the TI section, while the persisted
  * registry tracks the same old slug in all four locales under the job's canton
  * (`tracking[job.slug][locale]`). Without this, `/de/<canton>/<it-slug>` gets
- * an "unverified job reference" stub instead of a bridge. Extending the same
+ * a page without its posting instead of a bridge. Extending the same
  * list the plan and the emitters already read keeps the winner election
  * (`resolveWinner`, per canton + locale + slug), the Worker classification and
  * the retained-bridge gate untouched: the added slug is an ordinary previous

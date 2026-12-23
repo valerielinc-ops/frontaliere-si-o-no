@@ -2623,9 +2623,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const pathIsClaimedOrReserved = (filePath: string): boolean => hasClaimedOrReservedPath(filePath);
  const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);
  function _qw(filePath: string, content: string) {
+ if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
  collector.add(filePath, filePath.endsWith('.html') && !__SKIP_MINIFY ? minifyHtml(content) : content);
  }
  function _qwRetainedJobBridge(filePath: string, content: string) {
+ if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
  collector.addRetainedJobBridgeOutput(
   filePath,
   filePath.endsWith('.html') && !__SKIP_MINIFY ? minifyHtml(content) : content,
