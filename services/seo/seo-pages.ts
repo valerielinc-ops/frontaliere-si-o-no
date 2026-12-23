@@ -1805,7 +1805,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  shopping: {
  title: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  description: 'Confronta i prezzi della spesa tra Migros, Coop, Aldi in Svizzera e Esselunga, Lidl, Eurospin in Italia. Mappa interattiva di 40+ supermercati di frontiera.',
- keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 300, indice convenienza zona confine',
+ keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 150, indice convenienza zona confine',
  ogTitle: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona: risparmio fino al 42%!',
  canonicalPath: '/compara-servizi/confronta-prezzi-spesa/',
@@ -1837,7 +1837,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Quali sono i limiti doganali per la spesa in Italia?",
- "acceptedAnswer": { "@type": "Answer", "text": "Il limite di franchigia doganale è di CHF 300 per persona al giorno. Oltre questa soglia, si applicano dazi e IVA svizzera (8.1%). Per carne e latticini esistono limiti quantitativi specifici: max 1 kg di carne, 1 kg di burro. L'alcol è soggetto a limiti separati." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Per riportare in Svizzera la spesa fatta in Italia: la franchigia è di 150 franchi a persona al giorno e vale anche per i bambini. Se il totale supera 150 franchi, l'IVA svizzera si paga su tutto il valore: 2,6% per gli alimenti, 8,1% per il resto. Ci sono anche limiti di quantità a persona: 1 kg di carne, 1 kg o litro di burro e panna, 5 litri di bevande fino a 18% vol e 1 litro oltre 18% vol. Oltre queste quantità si paga il dazio." }
  },
  {
  "@type": "Question",
@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Serve la carta di credito o si paga in euro a Fox Town?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (7,7%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
+ "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Chi non abita in Svizzera può chiedere al banco Tax Refund il rimborso dell'IVA svizzera (aliquota 8,1%) per acquisti oltre CHF 300; il servizio trattiene una commissione."
  }
  },
  {

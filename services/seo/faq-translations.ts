@@ -692,15 +692,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono i limiti doganali per la spesa in Italia?": {
  en: {
  q: "What are the customs limits for shopping in Italy?",
- a: "The customs duty-free limit is CHF 300 per person per day. Above this threshold, duties and Swiss VAT (8.1%) apply. Meat and dairy have specific quantity limits: max 1 kg of meat, 1 kg of butter. Alcohol is subject to separate limits."
+ a: "To bring shopping from Italy into Switzerland: the allowance is CHF 150 per person per day and also applies to children. If the total exceeds CHF 150, Swiss VAT is due on the full value: 2.6% for food, 8.1% for everything else. There are also quantity limits per person: 1 kg of meat, 1 kg or litre of butter and cream, 5 litres of drinks up to 18% ABV and 1 litre above 18% ABV. Above these quantities customs duty applies."
  },
  de: {
  q: "Was sind die Zollfreigrenzen beim Einkauf in Italien?",
- a: "Die Zollfreigrenze beträgt CHF 300 pro Person und Tag. Über diesem Betrag fallen Zölle und Schweizer Mehrwertsteuer (8,1 %) an. Fleisch und Milchprodukte haben spezifische Mengenlimits: max. 1 kg Fleisch, 1 kg Butter. Alkohol unterliegt separaten Grenzen."
+ a: "Für Einkäufe aus Italien bei der Einreise in die Schweiz: Die Freigrenze beträgt 150 Franken pro Person und Tag und gilt auch für Kinder. Übersteigt der Gesamtwert 150 Franken, ist die Schweizer Mehrwertsteuer auf dem ganzen Wert geschuldet: 2,6 % für Lebensmittel, 8,1 % für den Rest. Zusätzlich gelten Mengengrenzen pro Person: 1 kg Fleisch, 1 kg oder Liter Butter und Rahm, 5 Liter Getränke bis 18 % Vol. und 1 Liter über 18 % Vol. Darüber fallen Zollabgaben an."
  },
  fr: {
  q: "Quelles sont les limites douanières pour les achats en Italie ?",
- a: "La franchise douanière est de CHF 300 par personne et par jour. Au-delà, les droits de douane et la TVA suisse (8,1 %) s'appliquent. La viande et les produits laitiers ont des limites spécifiques : max. 1 kg de viande, 1 kg de beurre. L'alcool est soumis à des limites séparées."
+ a: "Pour ramener en Suisse des achats faits en Italie : la franchise est de 150 francs par personne et par jour et vaut aussi pour les enfants. Si le total dépasse 150 francs, la TVA suisse est due sur la valeur entière : 2,6 % pour les aliments, 8,1 % pour le reste. Il existe aussi des limites de quantité par personne : 1 kg de viande, 1 kg ou litre de beurre et de crème, 5 litres de boissons jusqu'à 18 % vol. et 1 litre au-delà de 18 % vol. Au-delà de ces quantités, des droits de douane s'appliquent."
  }
  },
 
@@ -4197,9 +4197,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Faut-il une carte de credit ou peut-on payer en euros a Fox Town ?", a: "Vous pouvez payer en euros, en francs suisses ou par carte (Visa, Mastercard, American Express). Le taux de change applique est moins favorable que l'interbancaire ; pour les gros achats, privilegiez une carte sans frais de conversion (Revolut, Wise)." }
  },
  "I frontalieri hanno sconti particolari a Fox Town?": {
- en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request VAT refund (Global Blue / Planet Tax Free) on purchases of CHF 300+, getting back about 7.7% of the price when re-entering Italy." },
- de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie koennen ab Einkaeufen von CHF 300 die MwSt-Rueckerstattung (Global Blue / Planet Tax Free) beantragen und erhalten rund 7,7 % des Preises beim Grenzuebertritt nach Italien zurueck." },
- fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA (Global Blue / Planet Tax Free) sur les achats a partir de CHF 300, soit environ 7,7 % du prix au passage de la frontiere italienne." }
+ en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request a refund of Swiss VAT (8.1% rate) through Global Blue or Planet Tax Free on purchases over CHF 300. The service keeps a fee, so you get back less than the full VAT." },
+ de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie können bei Einkäufen über CHF 300 die Rückerstattung der Schweizer Mehrwertsteuer (Satz 8,1 %) über Global Blue oder Planet Tax Free beantragen. Der Dienst behält eine Gebühr ein, Sie erhalten also weniger als die volle Mehrwertsteuer zurück." },
+ fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA suisse (taux de 8,1 %) via Global Blue ou Planet Tax Free pour les achats de plus de CHF 300. Le service retient une commission : vous récupérez donc moins que la TVA entière." }
  },
 
  // ── Sprint 4 F4-E1 — PAA additions on 6 existing pages ──
