@@ -130,6 +130,21 @@ describe('rowsFromPublicApiRelay', () => {
     expect(isExplicitlyEmptyCatalogue(empty)).toBe(true);
   });
 
+  it('reads the ended auctions kept next to a zero rowCount as history, not as a contradiction', () => {
+    // Ticino fra due aste, 2026-12-16 → 23: active, rowCount 0 e 21 righe
+    // chiuse nello stesso payload. Ogni giro finiva in `fetch_failed`.
+    const source = { status: 'active', rowCount: 0, lastSuccessAt: FRESH };
+    const ended = ['closed', 'sold', 'unsold'].map((auctionStatus, i) => ({ ...row('FR', `fr-${i}`), auctionStatus }));
+    expect(isExplicitlyEmptyCatalogue(rowsFromPublicApiRelay(relayPayload({ fr: source }, ended), options))).toBe(true);
+    // Una riga ancora aperta, o di stato ignoto, resta una contraddizione.
+    for (const auctionStatus of ['active', 'upcoming', undefined]) {
+      expect(() => rowsFromPublicApiRelay(relayPayload(
+        { fr: source },
+        [...ended, { ...row('FR', 'fr-9'), auctionStatus }],
+      ), options)).toThrow('FR API relay returned no current rows');
+    }
+  });
+
   it('never turns a broken or stale empty source into an empty catalogue', () => {
     // Un fetch rotto e' degraded / zero_rows: resta un errore.
     expect(() => rowsFromPublicApiRelay(relayPayload(
