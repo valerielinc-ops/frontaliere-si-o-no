@@ -271,7 +271,7 @@ describe('emitted employer pages', () => {
 
   afterAll(() => {
     if (root) fs.rmSync(root, { recursive: true, force: true });
-  });
+  }, 60000);
 
   it.each([
     ['it', 'Concorsi e lavoro Stadt Zürich: 6 posti aperti', 'Posti aperti: Stadt Zürich'],
