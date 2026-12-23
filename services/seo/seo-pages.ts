@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Serve la carta di credito o si paga in euro a Fox Town?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (8,1%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
+ "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (7,7%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
  }
  },
  {

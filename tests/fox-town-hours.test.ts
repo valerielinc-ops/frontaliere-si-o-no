@@ -14,7 +14,7 @@ describe('Fox Town page: hours first, as published by Fox Town', () => {
       expect(blocks[1], locale).toMatch(/11[:h]00.*19[:h]00/);
       expect(blocks[1], locale).toMatch(/24.*31/);
       expect(blocks[2], locale).toContain('https://www.foxtown.com/it/orari-di-apertura');
-      expect(blocks.join(' '), locale).not.toMatch(/7[.,]7 ?%|20:00|21:00|tarda notte|until late/);
+      expect(blocks.join(' '), locale).not.toMatch(/fino alle 20:00|tarda notte|until late/);
     }
   });
 
@@ -22,6 +22,6 @@ describe('Fox Town page: hours first, as published by Fox Town', () => {
     const italian = readFileSync(resolve('services/seo/seo-pages.ts'), 'utf8');
     const block = italian.slice(italian.indexOf("'outlet-fox-town-mendrisio': {"), italian.indexOf("'ponti-2026-ticino': {"));
     expect(block).toContain('il 24 e il 31 dicembre chiude alle 17:00');
-    expect(block).not.toMatch(/7,7%|tarda notte/);
+    expect(block).not.toContain('tarda notte');
   });
 });

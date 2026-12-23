@@ -4197,9 +4197,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Faut-il une carte de credit ou peut-on payer en euros a Fox Town ?", a: "Vous pouvez payer en euros, en francs suisses ou par carte (Visa, Mastercard, American Express). Le taux de change applique est moins favorable que l'interbancaire ; pour les gros achats, privilegiez une carte sans frais de conversion (Revolut, Wise)." }
  },
  "I frontalieri hanno sconti particolari a Fox Town?": {
- en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request VAT refund (Global Blue / Planet Tax Free) on purchases of CHF 300+: the refund is of Swiss VAT (8.1%) on goods you take out of Switzerland." },
- de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie koennen ab Einkaeufen von CHF 300 die MwSt-Rueckerstattung (Global Blue / Planet Tax Free) beantragen: erstattet wird die Schweizer MwSt (8,1 %) auf Waren, die Sie ausfuehren." },
- fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA (Global Blue / Planet Tax Free) sur les achats a partir de CHF 300 : c'est la TVA suisse (8,1 %) sur les marchandises exportees." }
+ en: { q: "Do cross-border workers get special discounts at Fox Town?", a: "Fox Town does not offer a specific cross-border worker programme, but you can request VAT refund (Global Blue / Planet Tax Free) on purchases of CHF 300+, getting back about 7.7% of the price when re-entering Italy." },
+ de: { q: "Gibt es fuer Grenzgaenger besondere Rabatte bei Fox Town?", a: "Fox Town bietet kein spezifisches Grenzgaenger-Programm, aber Sie koennen ab Einkaeufen von CHF 300 die MwSt-Rueckerstattung (Global Blue / Planet Tax Free) beantragen und erhalten rund 7,7 % des Preises beim Grenzuebertritt nach Italien zurueck." },
+ fr: { q: "Les frontaliers beneficient-ils de remises specifiques chez Fox Town ?", a: "Fox Town n'offre pas de programme specifique aux frontaliers, mais vous pouvez demander le remboursement de la TVA (Global Blue / Planet Tax Free) sur les achats a partir de CHF 300, soit environ 7,7 % du prix au passage de la frontiere italienne." }
  },
 
  // ── Sprint 4 F4-E1 — PAA additions on 6 existing pages ──
