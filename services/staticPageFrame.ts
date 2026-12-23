@@ -57,7 +57,7 @@ const normalizePath = (path: string): string => (path.endsWith('/') ? path : `${
 const STANDALONE_TOOL_TABS: ReadonlySet<AppRoute['activeTab']> = new Set([
   'morning', 'dialetto', 'contracts', 'tfr-calculator', 'permit-quiz', 'frontaliere-wizard',
   'tredicesima', 'weekly-digest', 'tool-of-week', 'sindacati', 'gamification', 'forum', 'feedback',
-  'sitemap', 'glossario',
+  'sitemap', 'glossario', 'direct-employers', 'permanent-employers',
 ]);
 
 /** Served blocks a view prints from the same records: keeping them would show them twice. */

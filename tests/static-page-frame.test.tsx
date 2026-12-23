@@ -336,6 +336,8 @@ describe('static page frame — ownership', () => {
     ['/calcolo-tredicesima-frontaliere/', 'tool'],
     ['/buongiorno-frontaliere/', 'tool'],
     ['/glossario-frontaliere/', 'tool'],
+    ['/pubblica-offerta-gratuita/', 'tool'],
+    ['/aziende-candidature-spontanee/', 'tool'],
     ['/articoli-frontaliere/', 'article-hub'],
     ['/articoli-svizzera/', 'article-hub'],
     // No frame: own handoff, own copy in React, or nothing served to keep.
