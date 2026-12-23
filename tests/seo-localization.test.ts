@@ -178,7 +178,7 @@ describe('SEO localization', () => {
     window.history.replaceState({}, '', path);
     await updateMetaTags(section);
 
-    expect(document.title).toContain('Zurich');
+    expect(document.title).toContain('Zürich');
     expect(document.title).not.toContain('Tessin');
 
     const structuredDataScripts = Array.from(document.querySelectorAll('script[data-dynamic-ld]'));
@@ -187,7 +187,7 @@ describe('SEO localization', () => {
       .find((schema) => schema['@type'] === 'BreadcrumbList');
     const breadcrumbCrumb = breadcrumbList.itemListElement.find((item: any) => item.position === 2);
     expect(breadcrumbCrumb.item).toBe(`https://frontaliereticino.ch${path}`);
-    expect(breadcrumbCrumb.name).toContain('Zurich');
+    expect(breadcrumbCrumb.name).toContain('Zürich');
     expect(breadcrumbCrumb.item).not.toContain('/cerca-lavoro-ticino');
     expect(breadcrumbCrumb.name).not.toContain('Tessin');
   });

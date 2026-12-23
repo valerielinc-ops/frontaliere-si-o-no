@@ -51,7 +51,7 @@ describe('getCantonLabel', () => {
 
   it('returns the English label for EN locale', () => {
     expect(getCantonLabel('TI', 'en')).toBe('Ticino');
-    expect(getCantonLabel('ZH', 'en')).toBe('Zurich');
+    expect(getCantonLabel('ZH', 'en')).toBe('Zürich');
   });
 
   it('preserves multi-segment slugs by re-casing each segment', () => {
