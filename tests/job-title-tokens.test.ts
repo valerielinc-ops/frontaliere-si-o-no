@@ -98,6 +98,24 @@ describe('composeSerpJobTitle', () => {
     ['en', 'M365 Engineer (80-100%)', 'Alfa AG', 'Bern', 'M365 Engineer (80-100%) — Alfa AG in Bern'],
     ['fr', '2027 - Apprentissage employé de commerce CFC', 'Banque Alfa', 'Sion', '2027 - Apprentissage employé de commerce CFC — Banque Alfa à Sion'],
     ['de', 'Kundenberater Team Zug 100% - Ref. 1116', 'Alfa Bank', 'Zug', 'Kundenberater Team Zug 100% — Alfa Bank'],
+    // A word the source says twice is said once, also when the whole role fits.
+    ['en', 'Junior Project Manager Heating EFZ EFZ', 'Alfa AG', 'Luzern', 'Junior Project Manager Heating EFZ — Alfa AG in Luzern'],
+    ['fr', 'Gestionnaire de projet Chauffage CFC CFC', 'Alfa SA', 'Sion', 'Gestionnaire de projet Chauffage CFC — Alfa SA à Sion'],
+    // The filler goes before the qualification does; it stays when both fit.
+    ['de', 'Lehrstelle als Detailhandelsassistent/in EBA Lebensmittel 2027', 'Laden Alfa', 'Escholzmatt-Marbach', 'Lehrstelle Detailhandelsassistent/in EBA in Escholzmatt-Marbach'],
+    ['it', 'Apprendistato come installatore di impianti sanitari AFC (da agosto 2027)', 'Impianti Alfa', 'Kirchlindach', 'Apprendistato installatore di impianti sanitari AFC a Kirchlindach'],
+    ['en', 'Apprenticeship as a retail assistant EBA Lebensmittel 2027', 'Shop Alfa', 'Welschenrohr-Gänsbrunnen', 'Apprenticeship retail assistant EBA in Welschenrohr-Gänsbrunnen'],
+    ['fr', 'Apprentissage en tant que spécialiste du transport routier CFC (dès août)', 'Transports Alfa', 'Emmen', 'Apprentissage spécialiste du transport routier CFC à Emmen'],
+    ['de', 'Lehrstelle als Koch/Köchin EFZ', 'Hotel Alfa', 'Bern', 'Lehrstelle als Koch/Köchin EFZ — Hotel Alfa in Bern'],
+    ['de', 'Lehrstelle als Detailhandelsassistent/in EBA Lebensmittel 2027', 'VOLG', 'Bonaduz', 'Lehrstelle als Detailhandelsassistent/in EBA — VOLG in Bonaduz'],
+    // «am» waits for its noun.
+    ['de', 'Physiotherapeut/in 40 – 80% gesucht, 8008 Seefeld ZH am Zürichsee', 'Praxis Alfa', 'Zürich', 'Physiotherapeut/in 40-80% gesucht, 8008 Seefeld ZH in Zürich'],
+    // Past the place, what follows a dash is the slogan of the ad: whole or absent.
+    ['de', 'Stellenanzeige Physiotherapeut/in (50–100%) in Liestal – Genug Zeit für deine Patienten, volle Entlastung', 'Praxis Alfa', 'Liestal', 'Stellenanzeige Physiotherapeut/in 50-100% in Liestal — Praxis Alfa'],
+    ['en', 'Job posting for a physiotherapist (50–100%) in Liestal (near Basel) – Enough time for your patients', 'Practice Alfa', 'Liestal', 'Job posting for a physiotherapist 50-100% in Liestal'],
+    ['it', 'Fisioterapista (40–80%) a Lugano – aiuta a plasmare il nostro team in crescita', 'Studio Alfa', 'Lugano', 'Fisioterapista 40-80% a Lugano — Studio Alfa'],
+    ['fr', 'Physiothérapeute (60–100%) à Sion – aider à façonner notre équipe en pleine croissance', 'Cabinet Alfa', 'Sion', 'Physiothérapeute 60-100% à Sion — Cabinet Alfa'],
+    ['de', 'Koch in Bern – Hotel am See', 'Hotel Alfa', 'Bern', 'Koch in Bern – Hotel am See — Hotel Alfa'],
     ['it', 'Product Manager (Ref. : 2026-245)', 'Alfa SA', 'Lugano', 'Product Manager — Alfa SA a Lugano'],
     ['de', 'Produktionsleiter (SR-ECO-LO-2026-250-LD)', 'Labor Alfa', 'Genf', 'Produktionsleiter — Labor Alfa in Genf'],
     ['it', 'Curatore (SR-ECO-LO-2026-250-LD)', 'Laboratorio Alfa', 'Ginevra', 'Curatore — Laboratorio Alfa a Ginevra'],

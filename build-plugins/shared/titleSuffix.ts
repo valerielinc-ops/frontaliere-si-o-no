@@ -673,7 +673,7 @@ const AWAITS_MORE = new Set([
   'as', 'oppure', 'incluso', 'inclusa', 'inklusive', 'including', 'incluant', 'dipl', 'presso', 'vicino', 'près', 'near', 'nahe',
   'tant', 'tempo', 'resp', 'specializing', 'region', 'regione', 'région', 'e/o', 'and/or', 'und/oder', 'et/ou',
   "un'ottima", "un'interessante", 'fino', 'circa', 'ca', 'max', 'min', 'entro', 'partire', 'decorrere', 'ogni',
-  'bis', 'ab', 'etwa', 'rund', 'inkl', 'bzw', 'sowie',
+  'bis', 'ab', 'am', 'etwa', 'rund', 'inkl', 'bzw', 'sowie',
   'until', 'up', 'about', 'approx', 'starting', 'incl',
   'jusqu', 'environ', 'env', 'dès', 'partir', 'compter',
 ]);
@@ -699,7 +699,11 @@ function leavesOpen(word: string, previous = ''): boolean {
   return plain.endsWith("'") || AWAITS_MORE.has(plain) || TRAILING_STOPWORDS.has(plain);
 }
 
-/** A whole-word prefix without what it leaves open: «reti di», «diplomato/», «- fino a», one lone quote. */
+/**
+ * A whole-word prefix without what it leaves open («reti di», «diplomato/», «-
+ * fino a», one lone quote) and without a word said twice in a row («EFZ EFZ»).
+ * Every wording of the role passes from here: whole, lean, cut.
+ */
 function closedPhrase(text: string): string {
   let out = (text.match(/"/g) ?? []).length % 2 ? text.replace(/"(?=[^"]*$)/, '') : text;
   for (;;) {
@@ -707,7 +711,7 @@ function closedPhrase(text: string): string {
     const [, previous = '', last = ''] = /(?:(\S+)\s+)?(\S+)$/.exec(bare) ?? [];
     // «à temps partiel/à»: the word before the slash stays.
     const next = last && leavesOpen(last, previous) ? bare.slice(0, -last.length) : bare.replace(/\/(?:à|au|aux|zu|to)$/i, '');
-    if (next === out) return out;
+    if (next === out) return dedupeAdjacentTitleWords(out);
     out = next;
   }
 }
@@ -814,8 +818,7 @@ function leanRole(role: string): string {
     .replace(/(?:\s+[-–—|])+(?=\s+[-–—|])/g, '')
     .replace(/\s+(?=[,;])/g, '')
     .trim());
-  // «EFZ (Heizungsplaner EFZ)» leaves «EFZ EFZ».
-  return dedupeAdjacentTitleWords(closedPhrase(lean).replace(/^[\s,;:–—|/-]+/, '')) || role;
+  return closedPhrase(lean).replace(/^[\s,;:–—|/-]+/, '') || role;
 }
 
 /** An adjective that comes first: the noun is still missing. */
@@ -878,7 +881,7 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
     // A second qualification belongs to a second job: «Sozialpädagoge HF oder Fachperson Betreuung EFZ».
     const qualified = before.some(isCredential);
     const kept = [...new Set(words.slice(end).filter((word) => keep(word) && !(qualified && isCredential(word))).map(bareWord))];
-    const beginning = dedupeAdjacentTitleWords([start, ...kept].join(' '));
+    const beginning = closedPhrase([start, ...kept].join(' '));
     if (!fits(beginning)) continue;
     if (start.length < Math.max(wholeWords[0].length * (2 / 3), Math.min(anyWords[0].length * 0.4, 16))) break;
     if (PHRASE_OPENER.test(next) || leavesOpen(next, last) || /[,;:/]$/.test(last) || isCredential(last) || isPartTime(last)) return [start, beginning];
@@ -889,11 +892,23 @@ function roleBeginning(role: string, locale: string, fits: (beginning: string) =
   return wholeWords[0] ? wholeWords : anyWords;
 }
 
-/**
- * The role cut to size. Qualification and part time stay as long as the words
- * before them do not shrink by more than a third.
- */
+/** «Lehrstelle als», «Apprendistato come», «Apprenticeship as a»: the trade reads the same without the filler. */
+const TRAINEE_FILLER = /^((?:\S+ ){0,3}?\S*(?:lehr|ausbildung|apprendist|tirocini|orientamento|apprenti|découverte)\S*(?: \d{4})?) (?:als|come|as an?|as|en tant que|comme)(?= )/iu;
+
+/** The role cut to size, without the filler when that saves its qualification or the words of the trade before it. */
 function cutRole(role: string, locale: string, fits: (role: string) => boolean): string {
+  const cut = cutWords(role, locale, fits);
+  const trade = (name: string): number => name.replace(TRAINEE_FILLER, '$1').split(' ').findIndex(isCredential);
+  if (cut === role || trade(role) < 0) return cut;
+  const terse = cutWords(role.replace(TRAINEE_FILLER, '$1'), locale, fits);
+  return trade(terse) > trade(cut) ? terse : cut;
+}
+
+/**
+ * Qualification and part time stay as long as the words before them do not
+ * shrink by more than a third.
+ */
+function cutWords(role: string, locale: string, fits: (role: string) => boolean): string {
   const [plain] = roleBeginning(role, locale, fits, () => false);
   for (const keep of [(word: string) => isCredential(word) || isPartTime(word), isCredential, isPartTime]) {
     const [start, full] = roleBeginning(role, locale, fits, keep);
@@ -962,6 +977,17 @@ export function fittingRole(title: string, locale: string, fits: (role: string) 
   if (fits(role)) return role;
   const lean = leanRole(role);
   return fits(lean) ? lean : cutRole(lean, locale, fits);
+}
+
+/**
+ * «Physiotherapeut/in 50-100% in Liestal – Genug Zeit für deine Patienten»: once
+ * the title has said the place, what follows a dash is no longer the role. It
+ * stays whole or not at all.
+ */
+function withoutSlogan(role: string, city: string, connector: string): string {
+  if (!city) return role;
+  const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu').exec(role)?.[1] ?? role;
 }
 
 const UNNAMED_JOB: Record<string, string> = { it: 'Offerta di lavoro', en: 'Job', de: 'Stelle', fr: 'Offre d’emploi' };
@@ -1065,8 +1091,9 @@ export function composeSerpJobTitle(
   if (chosen) return finish(chosen);
   // A malformed city (crawler body text leaked into the field) leaves nothing to
   // the role: the second pass drops it.
+  const roleOnly = withoutSlogan(lean, cleanCity, connector);
   for (const withTail of [placed, (name: string): string => name]) {
-    const beginning = cutRole(lean, locale, (name) => usable(withTail(name)));
+    const beginning = cutRole(roleOnly, locale, (name) => usable(withTail(name)));
     if (beginning) return finish([...withEmployer(beginning), withTail(beginning)].find(usable) as string);
   }
   // One word too long for the space: «Installateur-électricien/installatrice-électricienne».
