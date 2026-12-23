@@ -21,7 +21,6 @@ import { AdminButton } from './ui/AdminButton';
 import { AdminConfirmProvider } from './ui/AdminConfirmDialog';
 import { AdminShell, type AdminPaletteItem } from './ui/AdminShell';
 import { useAuth } from '@/services/authService';
-import { cdnDataUrl } from '@/services/cdnDataBase';
 import { loadCrawlerData } from './lib/jobsCrawlerConfig';
 import { fetchAdminEmployerInsights } from '@/services/adminInsights';
 import { fetchAssistedApplicationOrders, type AssistedApplicationAdminStatus } from '@/services/assistedApplicationAdminService';
@@ -174,7 +173,7 @@ function AdminAppContent({ requestedSection, shellVariant }: { requestedSection?
 
   useEffect(() => {
     let mounted = true;
-    void loadCrawlerData(cdnDataUrl).then(({ summaries }) => {
+    void loadCrawlerData().then(({ summaries }) => {
       if (!mounted) return;
       setPaletteItems(summaries.map((summary) => ({ id: `crawler-${summary.key}`, label: summary.label, kind: 'crawler', group: 'lavoro', description: `${summary.total.toLocaleString('it-IT')} offerte attive`, onSelect: () => { navigateAdminSection('crawler'); replaceAdminQuery({ q: summary.label }); } })));
     }).catch(() => undefined);

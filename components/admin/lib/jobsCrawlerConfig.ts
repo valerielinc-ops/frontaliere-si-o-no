@@ -9,6 +9,7 @@ import {
   DEFAULT_WORKFLOW_EXPECTED_DURATION,
   isExpectedWorkflowDuration,
 } from '@/services/adminWorkflowTimeout';
+import { cdnDataUrl } from '@/services/cdnDataBase';
 
 export const ADMIN_JOBS_CRAWLER_CONFIG_ENDPOINT = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/adminJobsCrawlerConfig/';
 
@@ -137,10 +138,10 @@ async function safeFetchJson(url: string): Promise<any | null> {
   }
 }
 
-export async function loadCrawlerData(dataUrl: (path: string) => string): Promise<LoadedCrawlerData> {
+export async function loadCrawlerData(): Promise<LoadedCrawlerData> {
   const [summaryJson, workflowJson] = await Promise.all([
-    safeFetchJson(dataUrl('/data/jobs-crawler-summaries.json')),
-    safeFetchJson(dataUrl('/data/jobs-crawler-workflows.json')),
+    safeFetchJson(cdnDataUrl('/data/jobs-crawler-summaries.json')),
+    safeFetchJson(cdnDataUrl('/data/jobs-crawler-workflows.json')),
   ]);
   const summaries = Array.isArray(summaryJson?.summaries) ? summaryJson.summaries.map((entry: any): CrawlerSummaryRow => ({
     key: String(entry?.key || ''),
