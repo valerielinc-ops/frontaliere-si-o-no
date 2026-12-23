@@ -1,0 +1,131 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import {
+  aggregateCareerLandings,
+  _resetCareerJobsAggregateCache,
+} from '../build-plugins/careerJobsAggregate';
+import { renderCareerPageForTest } from '../build-plugins/careerLandingsPlugin';
+import { CAREER_LOCALES } from '../build-plugins/careerLandingsData';
+
+const DAY_MS = 86_400_000;
+const at = (days: number) => new Date(Date.now() + days * DAY_MS).toISOString();
+const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const written = (days: number) => {
+  const date = new Date(Date.now() + days * DAY_MS);
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+};
+
+function job(id: string, over: Record<string, unknown> = {}) {
+  return {
+    id,
+    slug: `bando-${id}`,
+    title: `Bando ${id}`,
+    company: 'Amministrazione Cantonale Ticino',
+    companyKey: 'amministrazione-cantonale-ti',
+    canton: 'TI',
+    addressLocality: 'Bellinzona',
+    url: `https://www.concorsi.ti.ch/offerte.html?yid=${id}`,
+    crawledAt: at(-1),
+    description: `## Scadenza\n\n${written(20)}\n\nUlteriori informazioni.`,
+    validThrough: at(29),
+    validThroughSource: 'last-observed-window',
+    ...over,
+  };
+}
+
+const roots: string[] = [];
+function snapshotFor(jobs: unknown[]) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'public-listings-'));
+  roots.push(root);
+  fs.mkdirSync(path.join(root, 'data', 'seo'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'data', 'jobs.json'), JSON.stringify(jobs));
+  // A leftover hand-made snapshot must not reach the page any more.
+  fs.writeFileSync(path.join(root, 'data', 'seo', 'concorsi-ti.json'), JSON.stringify({
+    fetchedAt: at(-200),
+    concorsi: [{ title: 'Riga del file fermo', deadline: at(30).slice(0, 10), url: 'https://www.concorsi.ti.ch/' }],
+  }));
+  _resetCareerJobsAggregateCache();
+  return aggregateCareerLandings(root)['concorsi-pubblici-lugano'];
+}
+
+function render(locale: (typeof CAREER_LOCALES)[number], snapshot: ReturnType<typeof snapshotFor>) {
+  return renderCareerPageForTest({
+    locale,
+    id: 'concorsi-pubblici-lugano',
+    dateStamp: at(0).slice(0, 10),
+    snapshot,
+    agencyCount: 0,
+    concorsiCount: snapshot.liveCount,
+  });
+}
+
+const tableRows = (html: string) => (html.match(/<tbody>[\s\S]*?<\/tbody>/g) ?? []).join('').match(/<tr>/g)?.length ?? 0;
+
+afterEach(() => {
+  _resetCareerJobsAggregateCache();
+  for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
+
+describe('public-body listings on the competitions landing', () => {
+  const jobs = () => [
+    job('1'),
+    job('2'),
+    job('3'),
+    job('4'),
+    job('5'),
+    // Closed according to the notice, though the crawl window still looks open.
+    job('closed', { description: `## Scadenza\n\n${written(-2)}\n` }),
+    // Dropped by a source that was read since.
+    job('gone', { crawledAt: at(-9), description: '' }),
+    job('bern', { canton: 'BE' }),
+    job('private', { company: 'Banca Esempio SA', companyKey: 'banca-esempio' }),
+  ];
+
+  it('lists every open listing it counts, and nothing closed, dropped or out of canton', () => {
+    const snapshot = snapshotFor(jobs());
+    expect(snapshot.competitionNotices?.map((notice) => notice.title).sort())
+      .toEqual(['Bando 1', 'Bando 2', 'Bando 3', 'Bando 4', 'Bando 5']);
+    expect(snapshot.liveCount).toBe(5);
+    expect(snapshot.unverifiedNotices).toEqual([]);
+  });
+
+  it.each(CAREER_LOCALES)('puts the same number in the title as rows in the table (%s)', (locale) => {
+    const snapshot = snapshotFor(jobs());
+    const { html } = render(locale, snapshot);
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toContain('5');
+    expect(tableRows(html)).toBe(5);
+    expect(html).not.toContain('Riga del file fermo');
+    expect(html).not.toContain('Bando closed');
+    expect(html).toContain('https://www.concorsi.ti.ch/offerte.html?yid=5');
+    expect(html).toContain('/bando-5/');
+  });
+
+  it.each(CAREER_LOCALES)('keeps the last list, dated and uncounted, when a source stops being read (%s)', (locale) => {
+    const snapshot = snapshotFor([job('old', { crawledAt: at(-10) })]);
+    expect(snapshot.liveCount).toBe(0);
+    expect(snapshot.dataCollectedAt).toBeNull();
+    const { html, wordCount } = render(locale, snapshot);
+    const [year, month, day] = at(-10).slice(0, 10).split('-');
+    expect(html).toContain('Bando old');
+    expect(html).toContain(locale === 'en' ? `${month}/${day}/${year}` : `${day}.${month}.${year}`);
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).not.toMatch(/\d/);
+    expect(wordCount).toBeGreaterThanOrEqual(50);
+  });
+
+  it('reads the deadline the source states, not the computed crawl window', () => {
+    const snapshot = snapshotFor([
+      job('text'),
+      job('none', { description: 'Nessuna data.' }),
+      job('source', { description: '', validThroughSource: 'source', validThrough: `${at(5).slice(0, 10)}T00:00:00.000Z` }),
+      job('expired-source', { description: '', validThroughSource: 'source', validThrough: at(-3) }),
+    ]);
+    expect(snapshot.competitionNotices?.map((notice) => [notice.title, notice.deadline])).toEqual([
+      ['Bando source', at(5).slice(0, 10)],
+      ['Bando text', at(20).slice(0, 10)],
+      ['Bando none', ''],
+    ]);
+  });
+});
