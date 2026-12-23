@@ -850,7 +850,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  const handleMunicipalityClick = useCallback((municipality: Municipality) => {
  const opening = selectedMunicipalityRef.current?.name !== municipality.name;
  setSelectedMunicipality(opening ? municipality : null);
- Analytics.trackMunicipalityView(municipality.name, municipality.type);
+ Analytics.trackMunicipalityView(municipality.name);
  if (opening) {
  Analytics.trackUIInteraction('guida', 'municipalities', 'card', 'detail_opened', municipality.name);
  }

@@ -61,6 +61,8 @@ const MUST_SAY: ReadonlyArray<{ keys: string[]; says: RegExp[] }> = [
   // The two groups are taxed with different tables, at different rates.
   { keys: ['calc.faq.a3', 'firstday.tax_sub1'], says: [/A, B, C [a-zà-ü]+ H/, /R, S, T [a-zà-ü]+ U/] },
   { keys: ['calc.faq.a3'], says: [/8[.,]4 ?%/, /6[.,]7 ?%/] },
+  // IRPEF brackets in force for 2026 (art. 11 TUIR): 23% up to 28,000, 33% up to 50,000, 43% above.
+  { keys: ['faq.questions.taxes.a8'], says: [/23 ?%/, /33 ?%/, /43 ?%/] },
 ];
 
 /** Claims that were on the site and are false. */
@@ -108,6 +110,8 @@ describe('municipalities in the guide', () => {
 
   it('never derives the tax status of a worker from the distance to the border', () => {
     expect(source).not.toMatch(/getAgreementType|distanceKm\s*<=?\s*20/);
+    // The field with the wrong status is gone: nothing may still read it.
+    expect(source).not.toMatch(/municipality\.type\b/);
     expect(source).toContain("t('guide.listed')");
   });
 });
