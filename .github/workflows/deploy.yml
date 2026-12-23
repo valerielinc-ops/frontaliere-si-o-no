@@ -462,10 +462,17 @@ jobs:
         env:
           JOBS_SKIP_URL_VALIDATION: '1'
         run: node scripts/cleanup-jobs.mjs
-      - name: Refresh employer-profiles snapshot from live corpus
-        run: node scripts/build-employer-profiles.mjs
-      - name: Refresh weekly-employers footer link list
-        run: node scripts/refresh-weekly-employers-top-pairs.mjs
+      - name: Refresh employer-profiles snapshot and weekly-employers link list
+        # Both only read data/jobs.json, each writes its own file and neither
+        # reads the other's: they overlap instead of adding 22-30 s each (runs
+        # of 2026-12-23). The step waits for both and fails if either fails.
+        run: |
+          set -euo pipefail
+          bash scripts/ci/background-step.sh start weekly-employers -- node scripts/refresh-weekly-employers-top-pairs.mjs
+          rc=0
+          node scripts/build-employer-profiles.mjs || rc=$?
+          bash scripts/ci/background-step.sh wait weekly-employers || rc=$?
+          exit "$rc"
       - name: Mine all job slugs for 404 coverage
         env:
           NODE_OPTIONS: --max-old-space-size=12288
