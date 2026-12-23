@@ -54,7 +54,6 @@ import {
   PROFESSION_IDS,
   PROFESSION_LOCALES,
   PROFESSION_LOCALE_PREFIX,
-  professionRoleKeyword,
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
@@ -84,6 +83,7 @@ import {
   professionCityName,
   professionCityRoleInSentence,
   professionCityRoleName,
+  professionCitySearchRole,
 } from './professionCityNames';
 import { formatUpdatedSentence } from './shared/humanDate';
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
@@ -142,13 +142,6 @@ export function decideProfessionCityPair(input: {
   return 'none';
 }
 
-const JOB_BOARD_LOCATION_FILTER_PREFIX: Record<ProfessionLocale, string> = {
-  it: 'localita',
-  en: 'location',
-  de: 'standort',
-  fr: 'localite',
-};
-
 const OG_LOCALE: Record<ProfessionLocale, string> = {
   it: 'it_CH', en: 'en_US', de: 'de_CH', fr: 'fr_CH',
 };
@@ -162,8 +155,11 @@ interface Copy {
   employersHeading: (city: string) => string;
   /** Lead sentence of the employer list, so the names read as prose and not only as pills. */
   employersLead: (role: string, city: string, list: string) => string;
-  /** Link under the offer list to the filtered job board. */
-  allOffers: (count: number) => string;
+  /**
+   * Link under the offer list to the text search of the canton list; `role` is
+   * the in-sentence form. No number: the search also finds nearby openings.
+   */
+  moreOffers: (role: string, city: string) => string;
   cta: (city: string) => string;
   breadcrumbHome: string;
   breadcrumbTicino: string;
@@ -186,7 +182,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileFresh: 'Pubblicate (30 gg)',
     employersHeading: (c) => `Chi assume a ${c}`,
     employersLead: (r, c, list) => `Datori di lavoro con più offerte attive per ${r} a ${c}: ${list}.`,
-    allOffers: (n) => (n === 1 ? 'Vedi l’offerta nella ricerca lavoro' : `Vedi tutte le ${n} offerte`),
+    moreOffers: (r, c) => `Cerca altre offerte da ${r} a ${c}`,
     cta: (c) => `Vedi tutte le offerte a ${c}`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
@@ -211,7 +207,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileFresh: 'Posted (30 days)',
     employersHeading: (c) => `Who is hiring in ${c}`,
     employersLead: (r, c, list) => `Employers with the most active ${r} openings in ${c}: ${list}.`,
-    allOffers: (n) => (n === 1 ? 'See the opening in the job search' : `See all ${n} openings`),
+    moreOffers: (r, c) => `Search more ${r} jobs in ${c}`,
     cta: (c) => `See all openings in ${c}`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
@@ -233,7 +229,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileFresh: 'Veröffentlicht (30 Tage)',
     employersHeading: (c) => `Wer in ${c} einstellt`,
     employersLead: (r, c, list) => `Arbeitgeber mit den meisten aktiven Stellen als ${r} in ${c}: ${list}.`,
-    allOffers: (n) => (n === 1 ? 'Die Stelle in der Jobsuche ansehen' : `Alle ${n} Stellen ansehen`),
+    moreOffers: (r, c) => `Weitere Stellen als ${r} in ${c} suchen`,
     cta: (c) => `Alle Stellen in ${c} ansehen`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Tessin',
@@ -257,7 +253,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileFresh: 'Publiées (30 j)',
     employersHeading: (c) => `Qui recrute à ${c}`,
     employersLead: (r, c, list) => `Employeurs avec le plus d'offres actives pour ${r} à ${c} : ${list}.`,
-    allOffers: (n) => (n === 1 ? 'Voir l’offre dans la recherche d’emploi' : `Voir les ${n} offres`),
+    moreOffers: (r, c) => `Chercher d’autres offres ${/^[aeioué]/i.test(r) ? 'd’' : 'de '}${r} à ${c}`,
     cta: (c) => `Voir toutes les offres à ${c}`,
     breadcrumbHome: 'Accueil',
     breadcrumbTicino: 'Tessin',
@@ -444,13 +440,19 @@ export function renderProfessionCityPage(opts: {
   const employerList = employerNames.length <= 1
     ? employerNames.join('')
     : `${employerNames.slice(0, -1).join(', ')}${andWord}${employerNames[employerNames.length - 1]}`;
-  // The `location-*` second segment is the interactive JobBoard route filter
-  // (`parseLocationSlugFilter`), unlike the bare city hub path, which is a
-  // static overlay and cannot consume q/alert query parameters.
-  const jobBoardPath = `${PROFESSION_LOCALE_PREFIX[locale]}/${getJobBoardSlugForCanton(def.cantonUrlKey, locale)}/${JOB_BOARD_LOCATION_FILTER_PREFIX[locale]}-${def.key}/`
+  // The canton list consumes q/alert; the city hub is a static overlay and does
+  // not. No `location-*` segment: those URLs are served as archived job ads
+  // (data/orphan-indexed-job-slugs.json), so the city goes into the search text,
+  // spelled as the listings write it.
+  const jobBoardPath = `${PROFESSION_LOCALE_PREFIX[locale]}/${getJobBoardSlugForCanton(def.cantonUrlKey, locale)}/`
     .replace(/\/{2,}/g, '/');
-  const roleKeyword = professionRoleKeyword(locale, id);
-  const roleSearchHref = buildProfessionJourneySearchHref(jobBoardPath, roleKeyword);
+  const roleSearchHref = buildProfessionJourneySearchHref(
+    jobBoardPath,
+    `${professionCitySearchRole(locale, id)} ${def.display.toLowerCase()}`,
+  );
+  // The alert keeps the role alone: its sender matches the keyword as one
+  // phrase, so «role city» would hardly ever fire.
+  const alertHref = buildProfessionJourneyAlertHref(jobBoardPath, role.toLowerCase());
   const employers = snapshot.topEmployers.length > 0
     ? `<section id="${PROFESSION_JOURNEY_ANCHORS.companies}"><h2 class="s-h2">${esc(c.employersHeading(cityDisplay))}</h2>
 <p class="my-2">${esc(c.employersLead(sentenceRole, cityDisplay, employerList))}</p>
@@ -467,8 +469,8 @@ export function renderProfessionCityPage(opts: {
   // stessa professione nelle altre città e le altre professioni della città
   // (#11678). Vuoto quando non c'è dato: niente sezione.
   const offers = renderProfessionCityOffers(locale, snapshot.jobs ?? snapshot.featured, def.cantonUrlKey);
-  const allOffers = total > 0
-    ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-3 font-semibold text-accent hover:underline">${esc(c.allOffers(total))} →</a></p>`
+  const moreOffers = total > 0
+    ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-3 font-semibold text-accent hover:underline">${esc(c.moreOffers(sentenceRole, cityDisplay))} →</a></p>`
     : '';
   const insights = renderProfessionCityInsights({ locale, cityKey, id, byCity, minJobs: MIN_JOBS });
 
@@ -490,7 +492,7 @@ export function renderProfessionCityPage(opts: {
       requirements: roleSearchHref,
       net: buildProfessionJourneyNetHrefForLocale(locale, reportedGrossChf),
       companies: `#${PROFESSION_JOURNEY_ANCHORS.companies}`,
-      alert: buildProfessionJourneyAlertHref(jobBoardPath, roleKeyword),
+      alert: alertHref,
     },
     requirementsInListings: true,
     compactNetScope: true,
@@ -515,7 +517,7 @@ export function renderProfessionCityPage(opts: {
   const mainContent = `<div class="cl-fun">${breadcrumb}
 ${header}
 ${offers}
-${allOffers}
+${moreOffers}
 ${DRIVEBY_AD_SNIPPET}
 ${tiles}
 ${salary.noteHtml}

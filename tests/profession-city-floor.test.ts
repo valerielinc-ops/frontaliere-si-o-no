@@ -14,7 +14,7 @@ import {
   renderProfessionCityPage,
 } from '../build-plugins/professionCityLandings';
 import { buildProfessionCityPath, PROFESSION_CITY_DEFS } from '../build-plugins/professionCityData';
-import { professionCityName } from '../build-plugins/professionCityNames';
+import { professionCityName, professionCitySearchRole } from '../build-plugins/professionCityNames';
 import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { INFEED_AD_EXPERIMENT_RC_KILL_KEY, INFEED_AD_TREATMENT_CANTONS } from '../services/adExperiment';
 import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
@@ -317,8 +317,9 @@ describe('offer rows say only what the listing says', () => {
     expect(between.match(/<p[\s>]/g)).toHaveLength(1);
     expect(between).toContain('Aggiornato');
     expect(offerSection(html).match(/<li[\s>]/g)).toHaveLength(3);
-    expect(html.indexOf('Vedi tutte le 3 offerte')).toBeGreaterThan(first);
-    expect(html.indexOf('Offerte attive</')).toBeGreaterThan(html.indexOf('Vedi tutte le 3 offerte'));
+    const link = html.indexOf('Cerca altre offerte da infermiere a Lugano');
+    expect(link).toBeGreaterThan(first);
+    expect(html.indexOf('Offerte attive</')).toBeGreaterThan(link);
     expect(offerSection(html)).not.toContain('adsbygoogle');
   });
 });
@@ -366,6 +367,32 @@ describe('title and H1 carry the number of offers', () => {
     expect(headline('it', 'bern', 2).title).toBe('Infermiere a Berna: 2 offerte di lavoro');
     // Running text uses the Italian name without the qualifier.
     expect(headline('it', 'zurich', 2).html).toContain('Infermiere · Zurigo</span>');
+  });
+});
+
+describe('search words and link text of every role', () => {
+  it('reads as a phrase in the four languages, and elides in French before a vowel', async () => {
+    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
+      '../build-plugins/professionLandingsData',
+    );
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
+    };
+    const text = (locale: ProfessionLocale, id: (typeof allIds)[number]): string => {
+      const { html } = renderProfessionCityPage({ locale, cityKey: 'lugano', id, snapshot, distDir: '' });
+      return />([^<]*) →<\/a><\/p>/.exec(html)?.[1] ?? '';
+    };
+    for (const id of allIds) {
+      expect(text('it', id), id).toMatch(/^Cerca altre offerte da [^ ].* a Lugano$/);
+      expect(text('en', id), id).toMatch(/^Search more [^ ].* jobs in Lugano$/);
+      expect(text('de', id), id).toMatch(/^Weitere Stellen als \p{Lu}.* in Lugano suchen$/u);
+      expect(text('fr', id), id).toMatch(/^Chercher d’autres offres (?:d’[aeioué]|de (?![aeioué]))[^ ].* à Lugano$/);
+    }
+    expect(text('it', 'oss')).toBe('Cerca altre offerte da OSS a Lugano');
+    expect(text('fr', 'autista')).toBe('Chercher d’autres offres de chauffeur à Lugano');
+    expect(professionCitySearchRole('it', 'tecnico-radiologia')).toBe('tecnico radiologia');
+    expect(professionCitySearchRole('fr', 'oss')).toBe('assistant soins');
+    expect(professionCitySearchRole('de', 'logopedista')).toBe('logopäde');
   });
 });
 
@@ -497,20 +524,20 @@ describe('ad units and update date', () => {
     }
   });
 
-  it.each([3, 4, 5, 12, 13, 30])('with %i offers has one drive-by, after the list and the link to all of them', (count) => {
+  it.each([3, 4, 5, 12, 13, 30])('with %i offers has one drive-by, after the list and the search link', (count) => {
     const html = render('it', count);
     const units = slots(html);
     const driveby = AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot;
     expect(units.filter((unit) => unit === driveby)).toHaveLength(1);
     expect(list(html)).not.toContain('ft-driveby-ad');
-    const link = html.indexOf(`Vedi tutte le ${count} offerte`);
+    const link = html.indexOf('Cerca altre offerte da infermiere a ');
     const at = html.indexOf('ft-driveby-ad');
     expect(link).toBeGreaterThan(html.indexOf(list(html)) + list(html).length);
     expect(at).toBeGreaterThan(link);
     expect(html.slice(link, at)).not.toContain('<ins');
     expect(at).toBeLessThan(html.indexOf('Offerte attive</'));
     // 48 px of tap height for the link that follows the list.
-    expect(html).toMatch(/class="inline-block py-3 [^"]*">Vedi tutte/);
+    expect(html).toMatch(/class="inline-block py-3 [^"]*">Cerca altre offerte/);
     // The other units keep their order behind the drive-by.
     const rest = units.slice(units.indexOf(driveby));
     expect(rest.slice(0, 2)).toEqual([driveby, AD_SLOTS.ARTICLE_INLINE_MOBILE.slot]);

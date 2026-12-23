@@ -1,8 +1,9 @@
 /**
  * Visible names of the profession × city family, per locale.
  *
- * URL slugs and `?q=` keywords stay in professionLandingsData (ASCII, frozen):
- * these are only what a reader sees, so they carry accents and natural forms.
+ * URL slugs stay in professionLandingsData (ASCII, frozen): these are what a
+ * reader sees and what the job-board search is asked for, so they carry accents
+ * and natural forms.
  */
 import type { ProfessionId, ProfessionLocale } from './professionLandingsData';
 import type { CityHubKey } from './cityJobsHub';
@@ -48,6 +49,14 @@ export function professionCityRoleInSentence(locale: ProfessionLocale, id: Profe
   const name = ROLE_NAMES[id][locale];
   if (locale === 'de' || /^\p{Lu}{2}/u.test(name)) return name;
   return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
+/**
+ * The role as job-board search text. The board requires every word, so the
+ * connector goes; slug words would miss ads («logopaede» is not «Logopäde»).
+ */
+export function professionCitySearchRole(locale: ProfessionLocale, id: ProfessionId): string {
+  return ROLE_NAMES[id][locale].toLowerCase().replace(/ (?:di|en) /, ' ');
 }
 
 const CITY_NAMES: Readonly<Record<string, LocaleNames>> = {
