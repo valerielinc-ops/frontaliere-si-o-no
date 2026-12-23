@@ -275,6 +275,7 @@ describe('git-commit-data.sh same-slice route hand-over', () => {
   const keeper = (extra: Job = {}): Job => ({
     url: 'https://jobs.example.test/posting/first',
     title: 'Verkäufer:in',
+    company: 'Coop',
     canton: 'GR',
     slug: 'verkaufer-in-coop-musterdorf',
     slugByLocale: everyLocale('verkaufer-in-coop-musterdorf'),
@@ -296,6 +297,7 @@ describe('git-commit-data.sh same-slice route hand-over', () => {
   const returnedCopy = (extra: Job = {}): Job => ({
     url: 'https://jobs.example.test/posting/second',
     title: 'Verkäufer:in',
+    company: 'Coop',
     canton: 'GR',
     slug: COPY_ROUTE,
     slugByLocale: everyLocale(COPY_ROUTE),
@@ -408,6 +410,10 @@ describe('git-commit-data.sh same-slice route hand-over', () => {
     expect(release('Muster Elektro AG', 'Beispiel Solar AG')).toBe(0);
     expect(release('Muster', 'Muster Pronto')).toBe(0);
     expect(release('Muster', 'MUSTER  Genossenschaft')).toBe(2);
+    // Nobody named on either side is no proof of the same employer.
+    expect(release('', '')).toBe(0);
+    expect(release('Confidential', 'Confidential')).toBe(0);
+    expect(release('Non specificato', 'non specificato')).toBe(0);
   });
 
   // Two writers moved one route in opposite directions. The slice order must

@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { removePreviousSlugRoutes } from './slug-history-journal.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import { isUnknownEmployer } from './unknown-employer.mjs';
 
 import {
   dropForeignOwnedVacancies,
@@ -302,7 +303,7 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
     const url = normalizeJobUrl(job.url || '');
     const ownerUrl = normalizeJobUrl(owner.url || '');
     if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) return false;
-    if (employerName(job) !== employerName(owner)) return false;
+    if (isUnknownEmployer(employerName(job)) || employerName(job) !== employerName(owner)) return false;
     const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
     if (own.length === 0
       || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) return false;
