@@ -26,6 +26,15 @@ describe('rendita AVS nella voce previdenza', () => {
   });
 });
 
+describe('rendita AVS massima nelle FAQ', () => {
+  it('dà il massimo singolo a una persona e il 150% alla coppia sposata', () => {
+    const texts = JSON.stringify(SEO_PAGES_METADATA);
+    expect(texts).not.toMatch(/2\.520\/mese per coppie/);
+    expect(texts).toContain(`rendita massima CHF ${formatInteger(AVS_MAX_MONTHLY_CHF, 'it')}/mese per una persona`);
+    expect(texts).toContain(`150% della massima: CHF ${formatInteger(AVS_MAX_MONTHLY_CHF * 1.5, 'it')}/mese`);
+  });
+});
+
 describe('prezzo dell’abbonamento transfrontaliero', () => {
   it('fissa le cifre lette sul listino Arcobaleno', () => {
     expect(ARCOBALENO_LUGANO_COMO).toEqual({ validFrom: '2026-12-13', monthlyCHF: 177, annualCHF: 1677 });
@@ -40,6 +49,17 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     expect(answer).toContain(`${day}.${month}.${year}`);
     expect(answer).not.toMatch(/2[.,’ ]500|abzugsfähig|[Dd]educ|Déductible/);
   });
+
+  it('usa il listino nel confronto tra offerte di lavoro e il netto torna con le voci', async () => {
+    const route = '/compara-servizi/confronta-offerte-lavoro/';
+    const html = (await emitStaticPages(route, [route]))[route];
+    expect(html).toContain('Arcobaleno Como-Mendrisio CHF 765,');
+    // 70.400 − 765 − 4.620 e 70.400 − 4.200 € − 1.800 − 15.400, arrotondati a 100.
+    expect(html).toContain('~CHF 65.000/anno');
+    expect(html).toContain('~CHF 49.300/anno');
+    expect(html).toContain('CHF 15.700 in più');
+    expect(html).not.toMatch(/CHF 1\.450|64\.300/);
+  }, 120_000);
 
   it('usa il listino nella pagina del costo dell’auto e non inventa le altre tratte', async () => {
     const route = '/guida-frontaliere/costo-auto-pendolare/';
