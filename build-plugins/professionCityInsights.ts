@@ -54,6 +54,9 @@ import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs'
 
 /** Offers listed per page; the link below them opens every offer. */
 export const MAX_OFFER_ROWS = 30;
+/** A list longer than AD_INSIDE_LIST_ABOVE takes the ad after its AD_AFTER_ROW-th row. */
+const AD_INSIDE_LIST_ABOVE = 4;
+const AD_AFTER_ROW = 3;
 /** Other professions named per page. */
 export const MAX_OTHER_PROFESSIONS = 8;
 
@@ -164,10 +167,24 @@ function offerRow(job: FeaturedJob, locale: ProfessionLocale): string {
   return `<li class="border-b border-edge"><a class="block py-3" href="${esc(href)}"><span class="block font-semibold text-heading">${esc(title)}</span><span class="block text-sm text-muted">${meta}</span></a></li>`;
 }
 
-/** The offers of one (city, profession) pair; empty when there are none. */
-export function renderProfessionCityOffers(locale: ProfessionLocale, jobs: readonly FeaturedJob[]): string {
+/**
+ * The offers of one (city, profession) pair, together with the page's first ad
+ * unit: inside a long list, right after a short one. The ad is emitted even with
+ * no row to show, so the number of units never depends on the offers.
+ */
+export function renderProfessionCityOffers(
+  locale: ProfessionLocale,
+  jobs: readonly FeaturedJob[],
+  adHtml = '',
+): string {
   const rows = distinctOffers(jobs, locale).map((job) => offerRow(job, locale));
-  return rows.length > 0 ? `<ul role="list" class="list-none p-0 m-0">${rows.join('')}</ul>` : '';
+  const adInside = adHtml !== '' && rows.length > AD_INSIDE_LIST_ABOVE;
+  // An `<li>` wrapper, like the in-feed ads of the shared job-card list.
+  if (adInside) rows.splice(AD_AFTER_ROW, 0, `<li>${adHtml}</li>`);
+  const list = rows.length > 0
+    ? `<section data-profession-city-offers="1" class="mt-4"><ul role="list" class="list-none p-0 m-0">${rows.join('')}</ul></section>`
+    : '';
+  return [list, adInside ? '' : adHtml].filter(Boolean).join('\n');
 }
 
 interface Ranked {

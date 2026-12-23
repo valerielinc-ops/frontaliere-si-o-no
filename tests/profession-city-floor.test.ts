@@ -26,6 +26,7 @@ import {
   _resetForTests as resetTrafficEvidence,
   getTrafficEvidenceFilter,
 } from '../build-plugins/shared/trafficEvidenceFilter';
+import { AD_SLOTS } from '../services/adsenseSlots';
 import { URL_FIRST_SEEN_SHARD_IDS } from '../scripts/lib/url-first-seen-store.mjs';
 
 vi.mock('../build-plugins/professionCityData', async (importOriginal) => {
@@ -359,5 +360,82 @@ describe('title and H1 carry the number of offers', () => {
     expect(headline('de', 'zurich', 2).title).not.toContain('(');
     // Running text uses the Italian name without the qualifier.
     expect(headline('it', 'zurich', 2).html).toContain('Infermiere · Zurigo</span>');
+  });
+});
+
+describe('first ad unit and update date', () => {
+  const job = (n: number): FeaturedJob => ({
+    id: `a${n}`, title: `Offer ${n}`, titleByLocale: {}, company: `ACME ${n}`, companyKey: null, companyDomain: null,
+    city: 'Lugano', addressLocality: 'Lugano', canton: 'TI', contract: null, salaryMin: null, salaryMax: null,
+    postedDate: '', daysAgo: 9999, slug: `a${n}`, slugByLocale: {}, employmentType: null, url: null,
+  });
+  const render = (locale: ProfessionLocale, count: number): string => {
+    const jobs = Array.from({ length: count }, (_, i) => job(i));
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: count, fresh30Count: 0, medianSalaryChf: null, featured: jobs.slice(0, 3), jobs, topEmployers: [],
+    };
+    return renderProfessionCityPage({ locale, cityKey: 'lugano', id: 'infermiere', snapshot, distDir: '' }).html;
+  };
+  const slots = (html: string): string[] =>
+    [...html.matchAll(/<ins\b[^>]*\bdata-ad-slot="?(\d+)/g)].map((m) => m[1]);
+  const insAt = (html: string): number => html.search(/<ins\b[^>]*data-ad-slot/);
+  const offerRows = (html: string): number => html.match(/\/cerca-lavoro-ticino\/a\d+\//g)?.length ?? 0;
+  const list = (html: string): string => /<section data-profession-city-offers[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+
+  it.each([3, 4])('with %i offers the ad follows the whole list, before the link to all of them', (count) => {
+    const html = render('it', count);
+    expect(list(html)).not.toContain('<ins');
+    expect(offerRows(list(html))).toBe(count);
+    expect(insAt(html)).toBeGreaterThan(html.indexOf(list(html)) + list(html).length);
+    expect(insAt(html)).toBeLessThan(html.indexOf(`Vedi tutte le ${count} offerte`));
+    // 48 px of tap height for the link that follows the list.
+    expect(html).toMatch(/class="inline-block py-3 [^"]*">Vedi tutte/);
+  });
+
+  it.each([5, 30])('with %i offers the ad sits in its own list item after the third', (count) => {
+    const html = render('it', count);
+    const section = list(html);
+    expect(offerRows(section)).toBe(count);
+    expect(offerRows(section.slice(0, insAt(section)))).toBe(3);
+    // Every <ins> is inside an <li>: the list has no other kind of child.
+    const items = section.match(/<li\b[\s\S]*?<\/li>/g) ?? [];
+    expect(items).toHaveLength(count + 1);
+    expect(items[3]).toContain('<ins');
+    expect(items[3]).toContain('ft-driveby-ad');
+    expect(section.replace(/<li\b[\s\S]*?<\/li>/g, '')).not.toMatch(/<(?:ins|div|a)\b/);
+  });
+
+  // Same sequences the renderer produced with the ad under the list; the end
+  // multiplex is content-gated and appears only on the long list.
+  it.each([
+    [3, false],
+    [4, false],
+    [5, false],
+    [30, true],
+  ] as const)('with %i offers keeps the same units in the same order', (count, multiplex) => {
+    expect(slots(render('it', count))).toEqual([
+      AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot,
+      AD_SLOTS.ARTICLE_INLINE_MOBILE.slot,
+      ...(multiplex ? [AD_SLOTS.SSG_END_MULTIPLEX.slot] : []),
+    ]);
+  });
+
+  it.each([
+    ['it', 'Aggiornato il 23 dicembre 2026'],
+    ['en', 'Updated 23 December 2026'],
+    ['de', 'Aktualisiert am 23. Dezember 2026'],
+    ['fr', 'Mis à jour le 23 décembre 2026'],
+  ] as const)('%s writes the update date in words and no raw date anywhere', (locale, sentence) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-23T10:00:00Z'));
+    try {
+      const html = render(locale, 5);
+      expect(html).toContain(sentence);
+      expect(html).toMatch(/<time datetime="?2026-12-23"?>/);
+      const visible = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+      expect(visible).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

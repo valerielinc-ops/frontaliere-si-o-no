@@ -421,10 +421,9 @@ export function renderProfessionCityPage(opts: {
   // Il contenuto che solo questa coppia ha: le sue offerte reali, poi la
   // stessa professione nelle altre città e le altre professioni della città
   // (#11678). Vuoto quando non c'è dato: niente sezione.
-  const offerList = renderProfessionCityOffers(locale, snapshot.jobs ?? snapshot.featured);
-  const offers = offerList ? `<section data-profession-city-offers="1" class="mt-4">${offerList}</section>` : '';
+  const offers = renderProfessionCityOffers(locale, snapshot.jobs ?? snapshot.featured, DRIVEBY_AD_SNIPPET);
   const allOffers = total > 0
-    ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-2 font-semibold text-accent hover:underline">${esc(c.allOffers(total))} →</a></p>`
+    ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-3 font-semibold text-accent hover:underline">${esc(c.allOffers(total))} →</a></p>`
     : '';
   const insights = renderProfessionCityInsights({ locale, cityKey, id, byCity, minJobs: MIN_JOBS });
 
@@ -458,7 +457,9 @@ export function renderProfessionCityPage(opts: {
   );
   const h1Display = differentiateH1FromTitle(c.h1(sentenceRole, headlineCity, total), pageTitle, locale);
 
-  const header = `<header class="sx-hero"><p class="sx-kick text-sm font-semibold text-accent"><span class="lh-emoji" aria-hidden="true">💼</span>${esc(c.eyebrow)} · ${esc(cityDisplay)}</p><h1 class="text-2xl sm:text-3xl font-display font-bold text-heading mt-2">${esc(h1Display)}</h1><p class="text-sm text-muted mt-2">${esc(formatUpdatedSentence(buildDayStampIso(), locale))}</p></header>`;
+  // `formatUpdatedSentence` takes a calendar day, not the full ISO stamp.
+  const updatedDay = buildDayStampIso().slice(0, 10);
+  const header = `<header class="sx-hero"><p class="sx-kick text-sm font-semibold text-accent"><span class="lh-emoji" aria-hidden="true">💼</span>${esc(c.eyebrow)} · ${esc(cityDisplay)}</p><h1 class="text-2xl sm:text-3xl font-display font-bold text-heading mt-2">${esc(h1Display)}</h1><p class="text-sm text-muted mt-2"><time datetime="${updatedDay}">${esc(formatUpdatedSentence(updatedDay, locale))}</time></p></header>`;
 
   const mainContent = `<div class="cl-fun">${breadcrumb}
 ${header}
@@ -466,7 +467,6 @@ ${offers}
 ${allOffers}
 ${tiles}
 ${salary.noteHtml}
-${DRIVEBY_AD_SNIPPET}
 ${employers}
 ${journeyHtml}
 ${insights}
