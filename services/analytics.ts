@@ -1331,10 +1331,11 @@ export const Analytics = {
  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
  if (docHeight <= 0) return;
  const scrollPercent = Math.round((window.scrollY / docHeight) * 100);
- if (scrollPercent > _maxScrollDepth) {
- _maxScrollDepth = scrollPercent;
- // Log at quarters: 25%, 50%, 75%, 100%
- if ([25, 50, 75, 100].includes(_maxScrollDepth)) {
+ // Quarters, once each per page: a scroll event rarely lands on the exact
+ // value, and one jump can cross several of them.
+ for (const threshold of [25, 50, 75, 100]) {
+ if (scrollPercent >= threshold && threshold > _maxScrollDepth) {
+ _maxScrollDepth = threshold;
  const pageCtx = deriveAnalyticsPageContext(currentScreen);
  const isMobile = (window.innerWidth || screen.width) < 768 && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
  log('scroll_depth', {

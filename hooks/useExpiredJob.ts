@@ -14,6 +14,9 @@ import { expiredJobMatchesSlug, onSeededExpiredDocument } from '@/services/seede
 
 export interface ExpiredJob {
  slug: string;
+ /** Present on index entries only: the build-seeded page omits both. */
+ id?: string;
+ canton?: string;
  title: string;
  titleByLocale?: Record<string, string>;
  company: string;

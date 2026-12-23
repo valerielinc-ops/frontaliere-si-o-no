@@ -1,11 +1,11 @@
 import JobBridgeView from '@/components/community/JobBridgeView';
 /**
- * Offer status is gated behind the auth-gate.
+ * What a logged-out visitor of an expired / archived offer is told.
  *
- * Goal: a user who is NOT logged in (auth-gate level) must not see that an offer
- * is "no longer active" (JobExpiredView) or "no longer available / archived"
- * (JobOrphanView). That status is revealed only once the user signs in. The
- * auth gate itself stays fully visible to drive sign-up.
+ * JobExpiredView says up front that the position is closed (S3, 2026-12-23: the
+ * static page already did). JobOrphanView ("no longer available / archived")
+ * still reveals it only after sign-in. In both the auth gate stays fully
+ * visible to drive sign-up.
  *
  * Logged-in coverage lives in job-expired-view-logged-in.test.tsx; this file
  * locks the logged-out (gated) behavior for both sibling views.
@@ -57,17 +57,16 @@ describe('Offer status gated behind auth (logged-out)', () => {
   vi.restoreAllMocks();
  });
 
- it('JobExpiredView hides "no longer active" banner and expiry until sign-in', () => {
+ it('JobExpiredView says the position is closed, but keeps the expiry date for signed-in visitors', () => {
   render(<JobExpiredView job={expiredJob} />);
 
-  // Status reveal must be deferred for logged-out visitors.
-  expect(screen.queryByText(/non è più attiva/i)).not.toBeInTheDocument();
+  expect(screen.getByText(/non è più attiva/i)).toBeInTheDocument();
   expect(screen.queryByText(/Scaduta il/i)).not.toBeInTheDocument();
 
   // The auth gate is still presented to drive sign-up.
   expect(screen.getByRole('region', { name: /come candidarti/i })).toBeInTheDocument();
 
-  // The job title still renders (information scent), just not the dead-status.
+  // The job title still renders (information scent).
   expect(
    screen.getByRole('heading', { level: 1, name: /Software Engineer Frontaliere/i }),
   ).toBeInTheDocument();

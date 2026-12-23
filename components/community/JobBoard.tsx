@@ -269,10 +269,13 @@ import AdSenseBanner from '@/components/shared/AdSenseBanner';
 import { resolveHouseAdImageSector, sanitizeHouseAdContextLabel, type HouseAdCreativeContext } from '@/services/houseAdContext';
 import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
-import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug } from '@/hooks/useExpiredJob';
+import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
 import JobExpiredView from '@/components/community/JobExpiredView';
+import JobNetWidgetImpression from '@/components/community/JobNetWidgetImpression';
+import { matchProfessionTitle } from '../../scripts/lib/profession-taxonomy.mjs';
+import { expiredJobMatchesSlug } from '@/services/seededExpiredJob';
 import JobOrphanView from '@/components/community/JobOrphanView';
 import {
  JobDetailHeaderCard,
@@ -2314,24 +2317,60 @@ export function dedupeJobsForListing(jobs: JobListing[]): JobListing[] {
  return candidates.sort((a, b) => a.firstIndex - b.firstIndex).map(({ job }) => job);
 }
 
+const professionByJob = new WeakMap<object, string | null>();
+
+/** Taxonomy match of the title, cached: the pool is re-scored on every job open. */
+function jobProfession(job: JobListing): string | null {
+ let profession = professionByJob.get(job);
+ if (profession === undefined) {
+  profession = matchProfessionTitle(job.title) ?? null;
+  professionByJob.set(job, profession);
+ }
+ return profession;
+}
+
+/** 2 = same profession, 1 = same specific category, 0 = another trade. */
+function similarTradeRank(source: JobListing, target: JobListing): 0 | 1 | 2 {
+ const profession = jobProfession(source);
+ if (profession && jobProfession(target) === profession) return 2;
+ // `other` is the bucket of the unclassified, not a shared trade.
+ return target.category === source.category && source.category !== 'other' ? 1 : 0;
+}
+
+function similarPlaceKey(job: JobListing): string {
+ return normalizeCitySlug(String(job.location || '').split(',')[0]);
+}
+
+function isSamePlace(source: JobListing, target: JobListing): boolean {
+ const place = similarPlaceKey(source);
+ return !!place && similarPlaceKey(target) === place;
+}
+
+function isSameEmployer(source: JobListing, target: JobListing): boolean {
+ const company = normalizeSearchText(source.company);
+ return !!company && normalizeSearchText(target.company) === company;
+}
+
 /** Why a job was surfaced as "similar" to the currently-viewed job, in priority order. */
 export type SimilarJobMatchReason = 'category' | 'location' | 'company' | 'other';
 
 /**
- * Explains *why* a related job matched, mirroring the same category/location/
- * company priority used by the scoring pass in computeSimilarJobs below. Used
+ * Explains *why* a related job matched, mirroring the same trade/location/
+ * company priority used by the scoring pass in computeSimilarJobs below
+ * (`category` stands for both profession and category match). Used
  * for analytics attribution (job_match_similar_click).
  */
 export function describeSimilarJobMatchReason(source: JobListing, target: JobListing): SimilarJobMatchReason {
- if (target.category === source.category) return 'category';
- if (target.location === source.location) return 'location';
- if (target.company === source.company) return 'company';
+ if (similarTradeRank(source, target) > 0) return 'category';
+ if (isSamePlace(source, target)) return 'location';
+ if (isSameEmployer(source, target)) return 'company';
  return 'other';
 }
 
 /**
- * "Similar jobs" cluster for the JobDetail view — same sector/canton/company
- * heuristic already used elsewhere in the listing, scoped to a single source job.
+ * "Similar jobs" cluster for one ad: same trade first, then place, then
+ * employer. A job sharing none of the three, or already past its
+ * `validThrough`, is left out: a shorter list beats an arbitrary one.
  *
  * Self-exclusion compares `buildListingDedupKey`, NOT raw `.id`: several
  * crawlers ship jobs with `id: undefined` (see scripts/lib/job-match-key.mjs,
@@ -2342,20 +2381,69 @@ export function describeSimilarJobMatchReason(source: JobListing, target: JobLis
  */
 export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit = 6): JobListing[] {
  const sourceKey = buildListingDedupKey(source);
+ const now = Date.now();
  const withScore = pool
- .filter((j) => j.slug && buildListingDedupKey(j) !== sourceKey)
+ .filter((j) => j.slug && j.slug !== source.slug && buildListingDedupKey(j) !== sourceKey
+  && !(Date.parse(j.validThrough || '') < now))
  .map((j) => {
- let score = 0;
- if (j.category === source.category) score += 3;
- if (j.location === source.location) score += 2;
- if (j.company === source.company) score += 1;
+ // Weights keep the order lexicographic: trade > place > employer.
+ const score = similarTradeRank(source, j) * 4
+  + (isSamePlace(source, j) ? 2 : 0)
+  + (isSameEmployer(source, j) ? 1 : 0);
  const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
  return { job: j, score, freshness };
- });
+ })
+ .filter((x) => x.score > 0);
  return withScore
  .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.freshness - a.freshness))
  .slice(0, limit)
  .map((x) => x.job);
+}
+
+/**
+ * Active jobs offered on an expired ad. The archive record carries a free-text
+ * `sector` and no category, so both are derived the way the active pool is.
+ * `href` is the page the build emits: the job's own canton and locale slug.
+ */
+export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[], locale: Locale, limit = 9) {
+ const source = {
+  id: expired.id,
+  slug: expired.slug,
+  title: expired.title,
+  company: expired.company,
+  location: expired.addressLocality || expired.location || '',
+  category: normalizeJobCategory(expired.sector, expired.title),
+ } as JobListing;
+ const candidates = pool.filter((j) => !isSpontaneousJob(j) && !expiredJobMatchesSlug(expired, j.slug || ''));
+ return computeSimilarJobs(source, candidates, limit).map((job) => ({
+  id: job.id,
+  category: job.category,
+  slug: job.slug!,
+  href: buildPath({
+   activeTab: 'job-board' as any,
+   jobBoardCanton: resolveJobCanton(job),
+   jobSlug: deriveLocalizedJobSlug(job, locale),
+  }, locale),
+  title: job.title,
+  titleByLocale: job.titleByLocale,
+  company: job.company,
+  companyKey: job.companyKey,
+  companyDomain: job.companyDomain,
+  url: job.url,
+  location: job.location,
+  canton: job.canton,
+  contract: job.contract,
+  postingDateSource: job.postingDateSource,
+  datePosted: job.datePosted,
+  postedDate: job.postedDate,
+  firstSeenAt: job.firstSeenAt,
+  crawledAt: job.crawledAt,
+  salaryMin: job.salaryMin,
+  salaryMax: job.salaryMax,
+  currency: job.currency,
+  salarySource: job.salarySource,
+  featured: job.featured,
+ }));
 }
 
 // NOTE: currently unreferenced elsewhere in this file (pre-existing —
@@ -6983,49 +7071,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : undefined;
  const { expiredJob, loading: expiredJobLoading } = useExpiredJob(notFoundSlug);
 
- // Related jobs for expired/bridge views — score by category/location from jobs store
- const relatedJobsForNotFound = useMemo(() => {
- const category = expiredJob?.sector;
- const company = expiredJob?.company;
- return sortedJobs
- .filter((j) => j.slug)
- .map((j) => {
- let score = 0;
- if (category && j.category === category) score += 3;
- if (company && j.company === company) score += 2;
- const freshness = new Date(j.crawledAt || j.displayPostingDate).getTime();
- return { job: j, score, freshness };
- })
- .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.freshness - a.freshness))
- .slice(0, 6)
- .map((x) => {
- const job = x.job;
- return {
- id: job.id,
- category: job.category,
- slug: job.slug!,
- title: job.title,
- titleByLocale: job.titleByLocale,
- company: job.company,
- companyKey: job.companyKey,
- companyDomain: job.companyDomain,
- url: job.url,
- location: job.location,
- canton: job.canton,
- contract: job.contract,
- postingDateSource: job.postingDateSource,
- datePosted: job.datePosted,
- postedDate: job.postedDate,
- firstSeenAt: job.firstSeenAt,
- crawledAt: job.crawledAt,
- salaryMin: job.salaryMin,
- salaryMax: job.salaryMax,
- currency: job.currency,
- salarySource: job.salarySource,
- featured: job.featured,
- };
- });
- }, [expiredJob, sortedJobs]);
+ // Related jobs for the expired view: active, same trade/place/employer.
+ const relatedJobsForNotFound = useMemo(
+  () => (expiredJob ? computeExpiredSimilarJobs(expiredJob, sortedJobs, locale) : []),
+  [expiredJob, sortedJobs, locale],
+ );
 
  // The related-article section is below the fold and is absent from the gated
  // detail. Do not pay for its 2 MB metadata chunk (or article registry) until
@@ -9305,7 +9355,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (cancelled) return;
  const estimate = estimateJobNetSalary(minRaw, maxRaw);
  setSalaryEstimates(estimate);
- if (estimate) Analytics.trackJobNetWidgetImpression(selectedJob.id);
  }).catch(() => setSalaryEstimates(null));
  return () => { cancelled = true; };
  }, [selectedJob]);
@@ -9330,7 +9379,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  };
 
- const salaryEstimateWidget = salaryEstimates ? (
+ const salaryEstimateWidget = salaryEstimates && selectedJob ? (
+ <JobNetWidgetImpression jobId={selectedJob.id} jobKey={buildListingDedupKey(selectedJob)}>
  <Callout status="warning" icon={<Calculator size={15} />} className="rounded-xl">
  <div className="text-sm font-bold text-heading mb-3">
  {t('jobBoard.salaryEstimate.cta')}
@@ -9377,6 +9427,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {t('jobBoard.salaryEstimate.cta')}
  </a>
  </Callout>
+ </JobNetWidgetImpression>
  ) : null;
 
  // ── Sector salary context (USTAT metadata) ──────────────────────────────
@@ -10123,6 +10174,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <JobExpiredView
  job={expiredJob}
  relatedJobs={[]}
+ relatedJobsPending
  onBack={backToList}
  hasAccess={hasAccess}
  />
@@ -11078,13 +11130,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return (
  <JobExpiredView
  job={expiredJob}
- relatedJobs={relatedJobsForNotFound}
+ /* The first-page sample that paints before the full pool would offer other
+    jobs and swap them under the finger: wait for the authoritative index. */
+ relatedJobs={fullLoadPending ? [] : relatedJobsForNotFound}
+ relatedJobsPending={fullLoadPending}
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
  onNavigateToCompany={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  onNavigateToLocation={(slug) => { onJobRouteChange?.(slug); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
- onNavigateToJob={(slug) => { onJobRouteChange?.(slug, getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+ onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  />
  );
  }
