@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T14:26:32.466Z",
+  "updatedAt": "2026-12-23T14:27:33.270Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1255619,12 +1255619,12 @@
     },
     "p4b@liebefeld": {
       "key": "p4b@liebefeld",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:26:03.343Z",
-      "updatedAt": "2026-12-22T14:54:49.710Z",
+      "updatedAt": "2026-12-23T14:27:33.198Z",
       "name": "p4b ag",
       "city": "Liebefeld",
       "zip": "3097",
@@ -1256142,7 +1256142,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "22941",
-      "promotionBranch": "prospector/promote-2026-12-22"
+      "promotionBranch": "prospector/promote-2026-12-22",
+      "promotedAt": "2026-12-22T21:11:06Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2026-12-23T10:10:38.328Z",
+      "firstCrawlerJobCount": 20
     },
     "p4b@solothurn": {
       "key": "p4b@solothurn",
@@ -1393553,7 +1393559,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-08-25T04:15:54.914Z",
-      "updatedAt": "2026-12-21T15:39:15.456Z",
+      "updatedAt": "2026-12-23T14:27:33.198Z",
       "name": "RERO AG",
       "domain": "rero-ag.ch",
       "careersUrl": "https://www.rero-ag.ch/karriere",
@@ -1394266,10 +1394272,11 @@
       "promotionBranch": "prospector/promote-2026-12-20",
       "promotedAt": "2026-12-20T19:10:19Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-23T14:27:33.161Z"
     },
     "rero-tex.ch": {
       "key": "rero-tex.ch",
@@ -1556161,7 +1556168,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2026-12-22T14:54:15.254Z",
+      "updatedAt": "2026-12-23T14:27:33.198Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1556382,7 +1556389,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-21T23:21:49.724Z",
+      "firstCrawlerOutputAt": "2026-12-22T23:55:31.169Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
@@ -2515579,7 +2515586,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-12-03T02:32:41.981Z",
-      "updatedAt": "2026-12-21T15:39:15.457Z",
+      "updatedAt": "2026-12-23T14:27:33.198Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2516024,10 +2516031,11 @@
       "promotionBranch": "prospector/promote-2026-12-20",
       "promotedAt": "2026-12-20T19:10:19Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-23T14:27:33.161Z"
     },
     "laufen": {
       "key": "laufen",
@@ -2522022,7 +2522030,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-12-04T04:28:54.487Z",
-      "updatedAt": "2026-12-21T15:39:15.457Z",
+      "updatedAt": "2026-12-23T14:27:33.198Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2522463,10 +2522471,11 @@
       "promotionBranch": "prospector/promote-2026-12-20",
       "promotedAt": "2026-12-20T19:10:19Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-23T14:27:33.161Z"
     },
     "kaltewerk@liestal": {
       "key": "kaltewerk@liestal",
@@ -2536468,7 +2536477,7 @@
         "seco"
       ],
       "firstSeenAt": "2026-12-07T13:45:18.609Z",
-      "updatedAt": "2026-12-21T15:39:15.457Z",
+      "updatedAt": "2026-12-23T14:27:33.199Z",
       "name": "DEKRA Arbeit Schweiz AG",
       "secoEmployerName": "DEKRA Arbeit Schweiz AG",
       "secoEmployerClassification": "direct",
@@ -2536912,10 +2536921,11 @@
       "promotionBranch": "prospector/promote-2026-12-20",
       "promotedAt": "2026-12-20T19:10:19Z",
       "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
       "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAttentionAt": "2026-12-23T14:27:33.161Z"
     },
     "salon-naef@basel": {
       "key": "salon-naef@basel",
