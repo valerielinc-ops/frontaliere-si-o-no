@@ -14261,6 +14261,14 @@ ${staticAnalyticsHtml}
   const path = tracking[slug]?.[locale];
   return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
  };
+ // Same safety predicate the sitemap candidate set applies: a route the
+ // writer would refuse is never handed to the job-canon map.
+ const expiredRouteWritable = (relPath: string): boolean => {
+  const fullPath = withSlash(relPath);
+  return !isDistPathOverFilesystemLimits(fullPath)
+   && isSafeDistPath(fullPath)
+   && getSafeDistPageTargets(distDir, fullPath) !== null;
+ };
  // Most archive rows record a place and no canton: they may fill the slugs that
  // no explicit row names, once every row has been read (adoptInferred below).
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug, {
@@ -14272,6 +14280,25 @@ ${staticAnalyticsHtml}
   keepsOtherSlug: (locale, slug) => {
    const route = registryRoute(locale, slug);
    return route !== undefined && demandRouteSlug(route) !== slug;
+  },
+  // The conditions under which the sweep records the page in expiredRouteLedger.
+  redirectsTo: (job, locale, slug, path, routeClaims) => expiredArchiveRouteReplacesRegistry(
+   locale, slug, path, tracking, nativeJobPrefixByLocaleAndSlug,
+   archiveOwnedRoutePath({ locale, slug, path, archive: job, identityRecorded: hasRecordedJobIdentity(job), routeClaims }),
+  ) && expiredRouteWritable(path),
+  // The job-canon map has one entry per slug and language, and the self-healing
+  // pass keeps the page of every other key: one more key there, no redirect.
+  contestedSlugs: (slugs) => {
+   const contested = new Set<string>();
+   for (const key in tracking) {
+    if (!Object.prototype.hasOwnProperty.call(tracking, key)) continue;
+    for (const locale of localeList) {
+     const path = tracking[key]?.[locale];
+     const leaf = path ? demandRouteSlug(path) : key;
+     if (leaf !== key && slugs.has(leaf)) contested.add(leaf);
+    }
+   }
+   return contested;
   },
  });
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
@@ -14337,7 +14364,7 @@ ${staticAnalyticsHtml}
  }
  }
  const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
- console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs}`);
+ console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs.adopted}, of which ${ownSlugs.moved} redirected to the section of the posting`);
  const inferredCantonSlugs = expiredArchiveOwners.adoptInferred();
  console.log(`[jobs-seo-pages] archive slugs filled by an inferred canton: ${inferredCantonSlugs}`);
  previousAliasLeaves.clear();
@@ -16131,15 +16158,6 @@ ${staticAnalyticsHtml}
    progressiveExpiredTrackingRowsReleased++;
   }
   expiredSweepTasks[expiredSlugIndex].slug = '';
- };
-
- // Same safety predicate the sitemap candidate set applies: a route the
- // writer would refuse is never handed to the job-canon map.
- const expiredRouteWritable = (relPath: string): boolean => {
-  const fullPath = withSlash(relPath);
-  return !isDistPathOverFilesystemLimits(fullPath)
-   && isSafeDistPath(fullPath)
-   && getSafeDistPageTargets(distDir, fullPath) !== null;
  };
 
  // One path-claim set covers active job pages and the recency-ordered
