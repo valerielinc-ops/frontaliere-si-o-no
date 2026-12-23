@@ -592,6 +592,20 @@ describe('interview prep (career-ops modes/interview-prep.md)', () => {
         sendCascade: async (items: any[]) => { mails.push(...items); return { failed: [], sent: [{}] }; },
       });
       expect(mails[0].payload.html).toMatch(/cerca-lavoro-ticino\/infermiera-ospedale\/\?ne=maria\.rossi%40example\.com&amp;ac=a1\./);
+
+      // The follow-up draft goes to the candidate (signed card); what reaches the employer never is.
+      const quiet = followupStore({ jobUrl }); // no employer message: an invitation would stop the follow-ups
+      await scheduleFollowups(quiet.db, ORDER, { to: 'hr@ospedale.ch', subject: 'Candidatura infermiera', messageId: '<aa-1@candidature.frontaliereticino.ch>', sentAt: T0 });
+      const sweep = {
+        db: quiet.db, codex: async () => ({ body: GOOD_FOLLOWUP }), getSecret: async () => SECRET, isEnabled: async () => true,
+        sendCascade: async (items: any[]) => { mails.push(...items); return { failed: [], sent: [{ provider: 'maileroo' }] }; },
+      };
+      await runFollowupSweep({ ...sweep, nowMs: T0 + 7 * DAY_MS });
+      expect(mails.at(-1).payload.to).toEqual(['maria.rossi@example.com']);
+      expect(mails.at(-1).payload.html).toMatch(/infermiera-ospedale\/\?ne=maria\.rossi%40example\.com&amp;ac=a1\./);
+      await runFollowupSweep({ ...sweep, nowMs: T0 + 7 * DAY_MS + 13 * 60 * 60 * 1000 });
+      expect(mails.at(-1).payload.to).toEqual(['hr@ospedale.ch']);
+      expect(JSON.stringify(mails.at(-1).payload)).not.toMatch(/[?&;]ac=/);
     } finally {
       newsletterSecrets.newsletterSecret = '';
     }
