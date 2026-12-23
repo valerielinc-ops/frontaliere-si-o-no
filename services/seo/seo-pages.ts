@@ -7039,7 +7039,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono gli orari di Fox Town Mendrisio nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
+ "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00; il 24 e il 31 dicembre chiude alle 17:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. Verifica sempre sul sito ufficiale prima della visita."
  }
  },
  {

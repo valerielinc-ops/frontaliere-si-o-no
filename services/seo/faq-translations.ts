@@ -4177,9 +4177,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
 
  // ── Fox Town outlet FAQ ──
  "Quali sono gli orari di Fox Town Mendrisio nel 2027?": {
- en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
- de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
- fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
+ en: { q: "What are Fox Town Mendrisio's 2027 opening hours?", a: "Fox Town Outlet Mendrisio is open 11:00-19:00 every day, Sundays included; on 24 and 31 December it closes at 17:00. It closes five days a year: in 2027 on 1 January, Easter Sunday (28 March), 1 August, 25 and 26 December. Check the official foxtown.com website before visiting." },
+ de: { q: "Welche Öffnungszeiten hat Fox Town Mendrisio 2027?", a: "Das Fox Town Outlet Mendrisio ist täglich von 11:00 bis 19:00 Uhr geöffnet, auch sonntags; am 24. und 31. Dezember schliesst es um 17:00 Uhr. An fünf Tagen im Jahr bleibt es geschlossen: 2027 am 1. Januar, am Ostersonntag (28. März), am 1. August sowie am 25. und 26. Dezember. Prüfen Sie vor Ihrem Besuch foxtown.com." },
+ fr: { q: "Quels sont les horaires de Fox Town Mendrisio en 2027 ?", a: "L'outlet Fox Town Mendrisio est ouvert de 11h00 à 19h00 tous les jours, dimanche compris ; les 24 et 31 décembre, il ferme à 17h00. Il ferme cinq jours par an : en 2027, le 1er janvier, le dimanche de Pâques (28 mars), le 1er août, les 25 et 26 décembre. Consultez foxtown.com avant votre visite." }
  },
  "Quanti marchi ci sono a Fox Town e che sconti si trovano?": {
  en: { q: "How many brands are at Fox Town and what discounts can you find?", a: "Fox Town hosts about 160 brands (Gucci, Prada, Armani, Nike, Levi's, Tod's and many more). Typical discounts run 30-70% off the full price, rising to 80% during seasonal sales." },
