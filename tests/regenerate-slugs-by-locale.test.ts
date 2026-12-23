@@ -9,11 +9,14 @@ import {
   servedSlugCandidates,
   selfBridgeRowsOfJob,
   servedSlugSliceWriter,
+  MAX_ROUTE_REPAIRS_PER_RUN,
+  flatLengthReport,
   repairMissingRoutes,
   slugProofFailureDiagnostics,
   syncItalianMasterSlug,
 } from '../scripts/regenerate-slugs-by-locale.mjs';
 import { assertSlugRegenerationPostRun, snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
+import { denylistKey } from '../scripts/lib/slug-preservation-guard.mjs';
 import { cleanPreviousSlugsPerLocale, getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { getEvents, clear as clearSlugJournal } from '../scripts/lib/slug-history-journal.mjs';
 import { jobDetailPathsFor } from '../scripts/lib/published-slug-stability.mjs';
@@ -548,14 +551,14 @@ describe('post-run proof failure diagnostics', () => {
 // save of the whole fleet.
 describe('routes lost by the run are put back before the proof', () => {
   const ownership = { moved: 0, emptyLocaleBucketsPruned: 0 };
-  const run = (beforeJobs: any[], afterJobs: any[]) => {
+  const run = (beforeJobs: any[], afterJobs: any[], options: any = {}) => {
     const disk = new Map<string, any>([['slice', { jobs: structuredClone(beforeJobs) }]]);
     const read = (file: string) => structuredClone(disk.get(file));
     const before = snapshotSlugCorpus(['slice'], { read });
     disk.set('slice', { jobs: structuredClone(afterJobs) });
     const after = snapshotSlugCorpus(['slice'], { read });
     const result = repairMissingRoutes({
-      before, after, read, write: (file: string, value: any) => disk.set(file, structuredClone(value)),
+      before, after, read, write: (file: string, value: any) => disk.set(file, structuredClone(value)), denylist: new Set<string>(), ...options,
     });
     const settled = snapshotSlugCorpus(['slice'], { read });
     return { before, after, settled, result, jobs: disk.get('slice').jobs };
@@ -594,8 +597,57 @@ describe('routes lost by the run are put back before the proof', () => {
   it('does not write anything when no route is missing', () => {
     const job = { id: 'esempio-ok', slug: 'master', previousSlugs: ['storico'] };
     const { result, jobs } = run([job], [job]);
-    expect(result).toEqual({ repaired: [], unresolved: [] });
+    expect(result).toEqual({ repaired: [], unresolved: [], overLimit: false });
     expect(jobs).toEqual([job]);
+  });
+
+  it('repairs up to the limit and, one route above it, writes nothing and stays red', () => {
+    const lossOf = (count: number) => {
+      const jobs = Array.from({ length: count }, (_, i) => ({ id: `esempio-${i}`, slug: `master-${i}` }));
+      return run(jobs.map((job, i) => ({ ...job, previousSlugs: [`storico-${i}`] })), jobs);
+    };
+
+    const within = lossOf(MAX_ROUTE_REPAIRS_PER_RUN);
+    expect(within.result.repaired).toHaveLength(MAX_ROUTE_REPAIRS_PER_RUN);
+    expect(assertSlugRegenerationPostRun({ before: within.before, after: within.settled, ownership })).toMatchObject({ pass: true });
+
+    const above = lossOf(MAX_ROUTE_REPAIRS_PER_RUN + 1);
+    expect(above.result).toMatchObject({ repaired: [], overLimit: true });
+    expect(above.jobs.every((job: any) => job.previousSlugs === undefined)).toBe(true);
+    expect(() => assertSlugRegenerationPostRun({ before: above.before, after: above.settled, ownership }))
+      .toThrow(new RegExp(`missing_bridge_count=${MAX_ROUTE_REPAIRS_PER_RUN + 1}`));
+  });
+
+  it('does not bring back a slug on the restore denylist', () => {
+    const { before, settled, result } = run(
+      [{ id: 'esempio-negato', slug: 'master', previousSlugs: ['tolto-apposta'] }],
+      [{ id: 'esempio-negato', slug: 'master' }],
+      { denylist: new Set([denylistKey('slice', 'tolto-apposta')]) },
+    );
+    expect(result.repaired).toEqual([]);
+    expect(result.unresolved).toHaveLength(1);
+    expect(() => assertSlugRegenerationPostRun({ before, after: settled, ownership })).toThrow(/missing_bridge_count=1/);
+  });
+
+  it('exempts only the flat route the hard cap evicted from that very job', () => {
+    const lost = [{ id: 'esempio-cap', slug: 'master', previousSlugs: ['sfrattato'] }];
+    const kept = [{ id: 'esempio-cap', slug: 'master' }];
+    const own = [{ jobId: 'esempio-cap', file: 'slice', slug: 'sfrattato' }];
+    const evicted = run(lost, kept, { declaredEvictions: own });
+    expect(evicted.result.repaired).toEqual([]);
+    expect(assertSlugRegenerationPostRun({ before: evicted.before, after: evicted.settled, ownership, declaredEvictions: own }))
+      .toMatchObject({ pass: true, declaredEvictionCount: 1 });
+    expect(() => assertSlugRegenerationPostRun({
+      before: evicted.before, after: evicted.settled, ownership, declaredEvictions: [{ ...own[0], jobId: 'esempio-diverso' }],
+    })).toThrow(/missing_bridge_count=1/);
+  });
+
+  it('reports how many flat lists are above the soft cap and the longest one', () => {
+    const jobs = [81, 90, 3].map((length, i) => ({
+      id: `esempio-${i}`, slug: `master-${i}`, previousSlugs: Array.from({ length }, (_, n) => `s-${i}-${n}`),
+    }));
+    expect(flatLengthReport(snapshotSlugCorpus(['slice'], { read: () => ({ jobs }) })))
+      .toMatch(/2 job\(s\) above 80, longest 90 \(esempio-1\), hard cap 200/);
   });
 
   it('leaves the proof red when the job that held the route is gone', () => {

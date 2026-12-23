@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,6 +8,9 @@ import {
   isGuardedSlicePath,
   GUARD_PER_LOCALE_CAP,
   GUARD_LEGACY_CAP,
+  GUARD_LEGACY_HARD_CAP,
+  flatHardCapEvictions,
+  _resetFlatHardCapEvictions,
   loadGuardDenylist,
   _resetDenylistCache,
   _resetGscIndexedSlugsCache,
@@ -850,6 +853,35 @@ describe('slug-preservation-guard never narrows a flat-only route', () => {
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
       _resetGscIndexedSlugsCache();
+    }
+  });
+
+  it('lets the flat list grow to the hard cap and evicts the oldest route, with a warning, only past it', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    _resetFlatHardCapEvictions();
+    try {
+      const mirrored = 'rotta-con-bucket-acme-lugano';
+      const flat = Array.from({ length: GUARD_LEGACY_HARD_CAP }, (_, i) => `vecchio-ruolo-${i}`);
+      const atCap = record({ previousSlugs: [...flat] });
+      guard(record({ previousSlugs: [...flat] }), atCap);
+      expect((atCap.jobs[0] as any).previousSlugs).toEqual(flat);
+      expect(warn).not.toHaveBeenCalled();
+
+      // A copy a bucket also holds leaves first: its route stays served.
+      const withCopy = record({ previousSlugs: [...flat, mirrored], previousSlugsByLocale: { it: [mirrored] } });
+      guard(structuredClone(withCopy), withCopy);
+      expect((withCopy.jobs[0] as any).previousSlugs).toEqual(flat);
+      expect(flatHardCapEvictions()).toEqual([]);
+
+      const past = record({ previousSlugs: [...flat, 'ultimo-ruolo'] });
+      guard(record({ previousSlugs: [...flat] }), past);
+      expect((past.jobs[0] as any).previousSlugs).toEqual([...flat.slice(1), 'ultimo-ruolo']);
+      expect(flatHardCapEvictions()).toEqual([{ jobId: 'company-flat1', file: 'acme.json', slug: 'vecchio-ruolo-0' }]);
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).toMatch(/^::warning .*acme\.json company-flat1: evicted vecchio-ruolo-0 /);
+    } finally {
+      warn.mockRestore();
+      _resetFlatHardCapEvictions();
     }
   });
 

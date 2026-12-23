@@ -57,6 +57,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
   let bridgeCount = 0;
   let selfBridgeCount = 0;
   let missingCanonicalCount = 0;
+  const flatLengths = [];
 
   for (const filePath of [...filePaths].sort()) {
     const payload = read(filePath);
@@ -115,6 +116,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
       }
 
       if (Array.isArray(job.previousSlugs)) {
+        flatLengths.push({ length: job.previousSlugs.length, ...holder });
         const localeAwareHistory = new Set(
           Object.values(job.previousSlugsByLocale || {})
             .flatMap((slugs) => (Array.isArray(slugs) ? slugs : []))
@@ -157,6 +159,7 @@ export function snapshotSlugCorpus(filePaths, { root = process.cwd(), read = rea
     flatHistory,
     activeRouteRefs,
     bridgeRefs,
+    flatLengths,
   };
 }
 
@@ -172,18 +175,31 @@ function bridgeIsCovered(reference, after) {
 }
 
 /**
+ * A flat route the preservation guard evicted past its declared hard cap, on
+ * the very job that held it. Nothing else is exempt from the proof.
+ */
+function isDeclaredEviction(reference, declaredEvictions) {
+  return reference.kind === 'flat' && declaredEvictions.some((eviction) => (
+    eviction.jobId === reference.jobId && eviction.slug === reference.slug
+  ));
+}
+
+/**
  * Every route the pre-run corpus held and the post-run one lost, each with the
  * job (`jobId`, `filePath`) that held it. Same predicate as the proof.
  */
-export function missingRouteReferences(before, after) {
+export function missingRouteReferences(before, after, declaredEvictions = []) {
   return [...before.activeRouteRefs, ...before.bridgeRefs]
-    .filter((reference) => !bridgeIsCovered(reference, after));
+    .filter((reference) => !bridgeIsCovered(reference, after)
+      && !isDeclaredEviction(reference, declaredEvictions));
 }
 
-export function compareSlugBridgeCoverage(before, after) {
-  const missing = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, after));
+export function compareSlugBridgeCoverage(before, after, declaredEvictions = []) {
+  const uncovered = before.bridgeRefs.filter((reference) => !bridgeIsCovered(reference, after));
+  const missing = uncovered.filter((reference) => !isDeclaredEviction(reference, declaredEvictions));
   return {
     beforeBridgeRefs: before.bridgeRefs.length,
+    declaredEvictionCount: uncovered.length - missing.length,
     missingBridgeCount: missing.length,
     missingBridgeSamples: missing.slice(0, 10),
   };
@@ -198,8 +214,8 @@ export function compareActiveRouteCoverage(before, after) {
   };
 }
 
-export function assertSlugRegenerationPostRun({ before, after, ownership }) {
-  const bridgeCoverage = compareSlugBridgeCoverage(before, after);
+export function assertSlugRegenerationPostRun({ before, after, ownership, declaredEvictions = [] }) {
+  const bridgeCoverage = compareSlugBridgeCoverage(before, after, declaredEvictions);
   const activeRouteCoverage = compareActiveRouteCoverage(before, after);
   const ownershipResiduals = {
     moved: Number(ownership?.moved || 0),
