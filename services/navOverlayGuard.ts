@@ -115,6 +115,7 @@ export function installNavOverlayGuard(nav: HTMLElement): () => void {
 
  const shifted = new Map<HTMLElement, number>();
  let frame: number | null = null;
+ let discoveryTask: number | undefined;
  let pendingDiscovery = false;
  let lastDiscovery = 0;
  let followUps: number[] = [];
@@ -180,7 +181,14 @@ export function installNavOverlayGuard(nav: HTMLElement): () => void {
  refresh();
  return;
  }
- frame = window.requestAnimationFrame(refresh);
+ frame = window.requestAnimationFrame(() => {
+ // INP: the search hit-tests the nav band. Inside the frame that follows a
+ // tap it forced the layout of what the tap had just changed; in the task
+ // after that frame it reads the layout already computed. An overlay already
+ // moved is still followed frame by frame.
+ if (!pendingDiscovery || shifted.size > 0) refresh();
+ else discoveryTask = window.setTimeout(refresh, 0);
+ });
  };
 
  const appRoots = APP_ROOT_IDS
@@ -217,6 +225,7 @@ export function installNavOverlayGuard(nav: HTMLElement): () => void {
  window.removeEventListener('scroll', onScroll);
  window.removeEventListener('resize', onResize);
  if (frame !== null) window.cancelAnimationFrame(frame);
+ window.clearTimeout(discoveryTask);
  frame = null;
  [...shifted.keys()].forEach((element) => apply(element, 0));
  };
