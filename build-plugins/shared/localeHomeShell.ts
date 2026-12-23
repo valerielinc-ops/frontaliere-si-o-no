@@ -13,6 +13,7 @@
  */
 import { buildCareerLandingPath, CAREER_LANDING_IDS, type CareerLandingId } from '../careerLandingsData';
 import { buildComparisonsHubPath } from '../comparisonsHubData';
+import { SECTION_LEGACY_TI_PATH } from './cantonSection';
 
 export type ShellLocale = 'en' | 'de' | 'fr';
 
@@ -25,7 +26,7 @@ export const SHELL_LINK_EQUIVALENTS: Readonly<Record<string, Localized>> = {
   '/calcola-stipendio/simula-busta-paga/': { en: '/en/calculate-salary/estimate-payslip/', de: '/de/gehalt-berechnen/lohnabrechnung-simulieren/', fr: '/fr/calculer-salaire/simuler-fiche-de-paie/' },
   '/calcola-stipendio/confronta-retribuzione-ral/': { en: '/en/calculate-salary/compare-gross-salary/', de: '/de/gehalt-berechnen/bruttogehalt-vergleichen/', fr: '/fr/calculer-salaire/comparer-salaire-brut/' },
   '/calcola-stipendio/simula-cambio-residenza/': { en: '/en/calculate-salary/simulate-residency-change/', de: '/de/gehalt-berechnen/wohnsitzwechsel-simulieren/', fr: '/fr/calculer-salaire/simuler-changement-residence/' },
-  '/cerca-lavoro-ticino/': { en: '/en/find-jobs-ticino/', de: '/de/jobs-im-tessin/', fr: '/fr/trouver-emploi-tessin/' },
+  [SECTION_LEGACY_TI_PATH.it]: { en: SECTION_LEGACY_TI_PATH.en, de: SECTION_LEGACY_TI_PATH.de, fr: SECTION_LEGACY_TI_PATH.fr },
   '/compara-servizi/': { en: '/en/service-comparison/', de: '/de/service-vergleich/', fr: '/fr/comparaison-services/' },
   '/compara-servizi/cambio-franco-euro/': { en: '/en/service-comparison/chf-eur-exchange-rate/', de: '/de/service-vergleich/chf-eur-wechselkurs/', fr: '/fr/comparaison-services/taux-change-chf-eur/' },
   '/compara-servizi/confronta-banche/': { en: '/en/service-comparison/compare-banks/', de: '/de/service-vergleich/banken-vergleichen/', fr: '/fr/comparaison-services/comparer-banques/' },
