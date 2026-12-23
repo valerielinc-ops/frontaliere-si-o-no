@@ -129,6 +129,21 @@ describe('computeSimilarJobs — scoring and cap', () => {
     expect(computeSimilarJobs(zurichSource, [elsewhere, sameCantonNoMatch, sameCanton]).map((j) => j.id)).toEqual(['zh', 'be']);
   });
 
+  it('does not take an ad without a known canton for a Ticino one', () => {
+    const ticino = makeJob({ id: 'ti', slug: 'ti', category: 'tech', location: 'Bellinzona', canton: 'TI', company: 'Other' });
+    const bern = makeJob({ id: 'be', slug: 'be', category: 'tech', location: 'Bern', canton: 'BE', company: 'Other', crawledAt: '2026-02-01' });
+    for (const location of ['Svizzera', 'Remote', '']) {
+      const national = makeJob({ id: 'ch', slug: 'ch', category: 'tech', location, canton: '', company: 'Beta', crawledAt: '2026-03-01' });
+      // As the ad in view: no Ticino bonus, so the fresher ad of the same trade wins.
+      expect(computeSimilarJobs(national, [ticino, bern]).map((j) => j.id)).toEqual(['be', 'ti']);
+      // As a candidate: after the ads of the canton in view, however fresh it is.
+      expect(computeSimilarJobs(source, [national, ticino]).map((j) => j.id)).toEqual(['ti', 'ch']);
+    }
+    const vaud = makeJob({ id: 'vd', slug: 'vd', category: 'tech', location: 'Lausanne', canton: 'VD', company: 'Other' });
+    const named = makeJob({ id: 'named', slug: 'named', category: 'tech', location: 'Canton Vaud', canton: '', company: 'Beta' });
+    expect(computeSimilarJobs(named, [bern, vaud]).map((j) => j.id)).toEqual(['vd', 'be']);
+  });
+
   it('breaks ties by freshness (crawledAt/postedDate) descending', () => {
     const older = makeJob({ id: 'job-2', slug: 'older', category: 'tech', crawledAt: '2026-01-01' });
     const newer = makeJob({ id: 'job-3', slug: 'newer', category: 'tech', crawledAt: '2026-06-01' });

@@ -1,16 +1,20 @@
+import { AGGREGATE_KEY } from './cantonSection';
+
 export interface RelatedJobCandidate {
   readonly slug?: unknown;
   readonly location?: unknown;
 }
 
 export interface RelatedJobTraits {
-  /** Canton URL group of the page the job lives under. */
+  /** Canton URL group of the workplace, or AGGREGATE_KEY when unknown. */
   readonly canton: string;
   /** Trade of the job, or null when the source does not say it. */
   readonly sector: string | null;
 }
 
 const RELATED_JOB_LIMIT = 6;
+/** Places given to the town of a job without a known sector. */
+const UNCLASSIFIED_TOWN_LIMIT = 3;
 // Knuth's multiplicative constant: spreads consecutive picks over the pool, so
 // deep listings receive links too instead of the same first jobs every time.
 const PICK_STRIDE = 2654435761;
@@ -19,7 +23,14 @@ const PICK_STRIDE = 2654435761;
  * Index the active jobs once and pick up to six related jobs per page, nearest
  * first: same canton and sector, then same canton and place, then same canton.
  * Another canton is the last resort, only for the same sector and only when the
- * job's own canton cannot fill the list.
+ * job's own canton cannot fill the list. A job without a known canton has the
+ * whole country as its area: its sector anywhere comes before unrelated jobs
+ * that merely share the missing canton.
+ *
+ * A job without a known sector shares no trade with anyone: it gets its town,
+ * then its canton. The canton picks start from the other jobs without a sector,
+ * which no sector list ever links: without that start one in three of them
+ * would receive no link at all.
  *
  * Picks probe the shared buckets directly: no per-job candidate array is built,
  * so the cost is a handful of lookups per page whatever the corpus size.
@@ -32,6 +43,7 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
   const byLocation = new Map<string, T[]>();
   const byCanton = new Map<string, T[]>();
   const bySectorAnywhere = new Map<string, T[]>();
+  const unclassifiedByCanton = new Map<string, T[]>();
 
   const bucketKeys = (job: T) => {
     const { canton, sector } = traitsOf(job);
@@ -39,9 +51,7 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
     return {
       canton,
       sector,
-      // Jobs without a known trade share one bucket per canton: they are no
-      // trade, but without it nothing would link most of them.
-      category: `${canton}|${sector ?? ''}`,
+      category: sector === null ? null : `${canton}|${sector}`,
       location: location ? `${canton}|${location}` : null,
     };
   };
@@ -58,6 +68,7 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
     add(byLocation, keys.location, job);
     add(byCanton, keys.canton, job);
     add(bySectorAnywhere, keys.sector, job);
+    if (keys.sector === null) add(unclassifiedByCanton, keys.canton, job);
   }
 
   return {
@@ -68,24 +79,32 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
       const keys = bucketKeys(job);
       const out: T[] = [];
       const seen = new Set<unknown>([job.slug]);
-      const fillFrom = (pool: readonly T[] | undefined): void => {
+      const fillFrom = (pool: readonly T[] | undefined, limit = RELATED_JOB_LIMIT): void => {
         if (!pool) return;
         const take = (candidate: T): void => {
           if (seen.has(candidate.slug)) return;
           seen.add(candidate.slug);
           out.push(candidate);
         };
-        for (let index = 0; index < RELATED_JOB_LIMIT && out.length < RELATED_JOB_LIMIT; index += 1) {
+        for (let index = 0; index < limit && out.length < limit; index += 1) {
           take(pool[(seed + index * PICK_STRIDE) % pool.length]);
         }
-        for (let index = 0; index < pool.length && out.length < RELATED_JOB_LIMIT; index += 1) {
+        for (let index = 0; index < pool.length && out.length < limit; index += 1) {
           take(pool[(seed + index) % pool.length]);
         }
       };
-      fillFrom(byCategory.get(keys.category));
-      fillFrom(keys.location === null ? undefined : byLocation.get(keys.location));
+      const sameTown = keys.location === null ? undefined : byLocation.get(keys.location);
+      const sameSectorAnywhere = keys.sector === null ? undefined : bySectorAnywhere.get(keys.sector);
+      if (keys.category === null) {
+        fillFrom(sameTown, UNCLASSIFIED_TOWN_LIMIT);
+        fillFrom(unclassifiedByCanton.get(keys.canton));
+      } else {
+        fillFrom(byCategory.get(keys.category));
+      }
+      fillFrom(sameTown);
+      if (keys.canton === AGGREGATE_KEY) fillFrom(sameSectorAnywhere);
       fillFrom(byCanton.get(keys.canton));
-      fillFrom(keys.sector === null ? undefined : bySectorAnywhere.get(keys.sector));
+      fillFrom(sameSectorAnywhere);
       return out;
     },
     clear(): void {
@@ -93,6 +112,7 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
       byLocation.clear();
       byCanton.clear();
       bySectorAnywhere.clear();
+      unclassifiedByCanton.clear();
     },
   };
 }

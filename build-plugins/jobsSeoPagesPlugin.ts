@@ -289,6 +289,7 @@ export { writeExpiredCrossLocaleBridgeHtml };
 import { nearbyEventsBlockForJobPage } from './shared/jobEventsCrosslink';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
 import { renderJobExploreLinks } from './shared/jobExploreLinks';
+import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
 import { buildFlatBridgeFromSibling } from './flatHtmlRedirectPlugin';
@@ -4013,7 +4014,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const relatedJobSelector = createRelatedJobSelector(validJobs, (job: any) => {
   const category = normalizeJobCategory(job.category, String(job.title || ''));
   return {
-   canton: sharedResolveJobCanton(job as { canton?: string; location?: string }),
+   canton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
    sector: SECTOR_HUB_KEYS.find((sector) => jobMatchesSector(job as never, sector, 'it' as never))
     ?? (category === 'other' ? null : `category:${category}`),
   };
@@ -5824,7 +5825,7 @@ ${staticAnalyticsHtml}
  const faqSection: Record<string, string> = { it: faqSectionHtml, en: faqSectionHtml, de: faqSectionHtml, fr: faqSectionHtml };
  const hubLinks = renderJobExploreLinks({
   locale,
-  jobCanton,
+  linkCanton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
   city: perJob_matchedCity,
   sector: SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never)),
  });

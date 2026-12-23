@@ -23,7 +23,8 @@ const COPY: Record<JobBoardLocale, {
 const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
 
 /**
- * Hub links of one job page: its city, its sector inside the job's OWN canton,
+ * Hub links of one job page: its city, its sector inside the job's OWN canton
+ * (`resolveJobLinkCanton`: the national sector page when the canton is unknown),
  * and, from Ticino only, the same sector in three large markets.
  *
  * The sector page always exists: `jobsSeoPagesPlugin` emits every (canton,
@@ -31,9 +32,9 @@ const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
  * job that matches no sector gets no sector pill; the canton hub is already
  * linked at the top and at the bottom of the page.
  */
-export function renderJobExploreLinks({ locale, jobCanton, city, sector }: {
+export function renderJobExploreLinks({ locale, linkCanton, city, sector }: {
   locale: JobBoardLocale;
-  jobCanton: string;
+  linkCanton: string;
   city?: CityHubKey;
   sector?: SectorHubKey;
 }): string {
@@ -49,8 +50,8 @@ export function renderJobExploreLinks({ locale, jobCanton, city, sector }: {
   const links: string[] = [];
   if (city) links.push(pill(buildCityHubPath(locale, city), 'pill-a', `${copy.city} ${CITY_HUB_DISPLAY_NAME[city]}`));
   if (sector) {
-    links.push(sectorPill(sector, jobCanton, 'pill-w'));
-    if (jobCanton === 'TI') {
+    links.push(sectorPill(sector, linkCanton, 'pill-w'));
+    if (linkCanton === 'TI') {
       for (const canton of CROSS_CANTON_PROMO_CANTONS) links.push(sectorPill(sector, canton, 'pill-a'));
     }
   }

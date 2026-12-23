@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { AGGREGATE_KEY } from '@/build-plugins/shared/cantonSection';
 import { createRelatedJobSelector } from '@/build-plugins/shared/relatedJobSelection';
 
 type Job = { slug: string; canton: string; sector: string | null; location: string };
@@ -56,6 +57,41 @@ describe('related jobs of a job page', () => {
     const source = job('source', 'ZG', null, 'Zug');
     const related = selectorFor([source, ...many(8, 'GE', null, 'Genève')]).select(source, 3);
     expect(related).toEqual([]);
+  });
+
+  it('starts an unclassified job from its town, then from its canton', () => {
+    const source = job('source', 'ZG', null, 'Zug');
+    const related = selectorFor([
+      source,
+      ...many(20, 'ZG', null, 'Baar'),
+      ...many(6, 'ZG', 'banca', 'Zug'),
+      ...many(20, 'ZG', 'banca', 'Cham'),
+    ]).select(source, 3);
+    expect(related.map((entry) => entry.location)).toEqual(['Zug', 'Zug', 'Zug', 'Baar', 'Baar', 'Baar']);
+  });
+
+  it('keeps the unclassified jobs of a large canton reachable', () => {
+    const unclassified = many(60, 'ZH', null, 'Zürich');
+    const selector = selectorFor([...unclassified, ...many(400, 'ZH', 'banca', 'Zürich')]);
+    const linked = new Set<string>();
+    unclassified.forEach((entry, index) => {
+      selector.select(entry, Math.imul(index + 1, 2654435761) >>> 0).forEach(({ slug }) => linked.add(slug));
+    });
+    expect(unclassified.filter(({ slug }) => linked.has(slug)).length).toBeGreaterThan(50);
+  });
+
+  it('gives a job without a known canton its own trade anywhere, before other such jobs', () => {
+    const source = job('source', AGGREGATE_KEY, 'infermieri', 'Svizzera');
+    const pool = [
+      source,
+      ...many(9, AGGREGATE_KEY, 'banca', 'Remote'),
+      ...many(4, 'ZH', 'infermieri', 'Zürich'),
+      ...many(4, 'TI', 'infermieri', 'Lugano'),
+    ];
+    expect(selectorFor(pool).select(source, 5).map((entry) => entry.sector)).toEqual(Array(6).fill('infermieri'));
+    // Nor does it take a place among the jobs of a canton that can fill its list.
+    const lugano = many(8, 'TI', 'banca', 'Lugano');
+    expect(selectorFor([...pool, ...lugano]).select(lugano[0], 5).every((entry) => entry.canton === 'TI')).toBe(true);
   });
 
   it('spreads links over the whole pool and repeats the pick for the same seed', () => {
