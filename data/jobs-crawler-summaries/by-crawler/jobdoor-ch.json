@@ -1,7 +1,7 @@
 {
   "key": "jobdoor-ch",
   "label": "Jobdoor AG",
-  "generatedAt": "2026-12-22T11:30:52.297Z",
+  "generatedAt": "2026-12-22T23:56:16.056Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 3695,
-  "avgDurationMs": 3695,
+  "durationMs": 7345,
+  "avgDurationMs": 7345,
   "durationHistory": [
-    3695
+    7345
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://jobdoor.ch/job/fage-efz-100",
       "source": "Jobdoor AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:30:49.248Z",
+      "crawledAt": "2026-12-22T23:56:08.747Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:30:49.248Z",
+      "validThrough": "2027-02-02T23:56:08.747Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "321ec1a4c88c9bd5ea1c0d7ad4be0fc876e30480"
+  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
 }

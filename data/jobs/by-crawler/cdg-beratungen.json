@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cdg-beratungen",
-  "assembledAt": "2026-12-21T23:24:26.495Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-22T23:57:52.685Z",
+  "runId": "179797323929966220",
   "jobs": [
     {
       "id": "cdg-beratungen-8a6a6d42e096",
@@ -34,7 +34,7 @@
       "url": "https://cdg-beratungen.softgarden.io/job/67261350?l=de",
       "source": "cdg Beratungen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:24:20.069Z",
+      "crawledAt": "2026-12-22T23:57:47.034Z",
       "addressLocality": "Opfikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T23:24:20.069Z",
+      "validThrough": "2027-01-21T23:57:47.034Z",
       "validThroughSource": "last-observed-window"
     }
   ]
