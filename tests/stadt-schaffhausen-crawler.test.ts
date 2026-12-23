@@ -58,6 +58,16 @@ describe('Stadt Schaffhausen', () => {
     expect(new Set(jobs.map((job) => job.id)).size).toBe(4);
   });
 
+  it('keeps percent-encoded characters out of the id', async () => {
+    const jobs = await fetchAllStadtSchaffhausenJobs({
+      read: pagesReader({
+        [stadtSchaffhausenListingUrl(1)]: listing(1, item(wordpress('g%C3%A4rtner-in-2027'), 'Muster', '50 %')),
+        [wordpress('g%C3%A4rtner-in-2027')]: wordpressAd('Schaffhausen', 'x'),
+      }),
+    });
+    expect(jobs.map((job) => [job.externalId, job.id])).toEqual([['gartner-in-2027', 'stadt-schaffhausen-gartner-in-2027']]);
+  });
+
   it('publishes SH POWER ads under the employer they declare, still as public sector', async () => {
     const block = `<p class="customdatablock" id="customdatablock_1">${SAMPLE_BODY}</p>`;
     const other = umantis.replace('5003', '5004');

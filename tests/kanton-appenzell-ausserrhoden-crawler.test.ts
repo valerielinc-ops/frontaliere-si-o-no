@@ -55,6 +55,28 @@ describe('Kanton Appenzell Ausserrhoden', () => {
     await expect(run('<li class="nextbtn" onclick="nextPage()"><a href="#">&gt;</a></li>')).rejects.toThrow('next page');
     await expect(run('<li class="links" onclick="toPage(2)"><a href="/seite/2">2</a></li>')).rejects.toThrow('next page');
     await expect(run('<li class="lastbtn"><a href="?page=5">&raquo;</a></li>')).rejects.toThrow('next page');
+    await expect(run('<li class="nextbtn active"><a href="#">&gt;</a></li>')).rejects.toThrow('next page');
+  });
+
+  it('reads a switched-off «next» button as the last page', async () => {
+    for (const state of ['hide', 'disabled']) {
+      const jobs = await fetchAllKantonAppenzellArJobs({
+        read: pagesReader({
+          [kantonAppenzellArListingUrl(1)]: `${tile(11, 'Musterleitung', 'Herisau', 80, 100)}<li class="links active" onclick="toPage(1)"><a href="./">1</a></li>
+            <li class="nextbtn ${state}" onclick="nextPage()"><a><i></i></a></li><li class="lastbtn ${state}" onclick="lastPage()"><a><i></i></a></li>`,
+          [ad(11)]: detail('Herisau'),
+        }),
+      });
+      expect(jobs).toHaveLength(1);
+    }
+  });
+
+  it('stops with an error at the page cap', async () => {
+    const read = async (url: string) => {
+      const page = Number(new URL(url).searchParams.get('page') || 1);
+      return { body: `${tile(page, 'Musterleitung', 'Herisau', 80, 100)}<a href="?page=${page + 1}">&gt;</a>` };
+    };
+    await expect(fetchAllKantonAppenzellArJobs({ read })).rejects.toThrow('more than 20 listing pages');
   });
 
   it('fails on an error or an empty linked page and proves nothing with an empty board', async () => {

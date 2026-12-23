@@ -69,6 +69,6 @@ export function fetchAllKantonBernJobs(options = {}) {
         places: posting?.places,
         listed: entry.location,
       });
-    });
+    }, options);
   });
 }

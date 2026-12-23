@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fetchAllStadtWinterthurJobs, STADT_WINTERTHUR_LISTING_URL } from '../scripts/lib/stadt-winterthur-job-parser.mjs';
 import { jobPostingPage, pagesReader, place } from './helpers/publicEmployerPages';
 
@@ -33,14 +33,26 @@ describe('Stadt Winterthur', () => {
     expect(jobs.locationSources).toEqual({ ad: 1, fallback: 1 });
   });
 
-  it('drops only a vacancy page that is gone and fails on anything else', async () => {
-    const run = (listing: string | number, second: number) => fetchAllStadtWinterthurJobs({
-      read: pagesReader({ [STADT_WINTERTHUR_LISTING_URL]: listing, [ad(1)]: jobPostingPage({}), [ad(2)]: second }),
+  it('leaves out a page that is gone, keeps the stored record of one it cannot read, and fails on a broken table', async () => {
+    const ids = [1, 2, 3, 4, 5, 6, 7];
+    const all = table(...ids.map((id) => row(id, `Muster ${id}`)));
+    const run = (listing: string | number, second: number, existingJobs: object[] = []) => fetchAllStadtWinterthurJobs({
+      existingJobs,
+      read: pagesReader({
+        [STADT_WINTERTHUR_LISTING_URL]: listing,
+        ...Object.fromEntries(ids.map((id) => [ad(id), jobPostingPage({})])),
+        [ad(2)]: second,
+      }),
     });
-    const both = table(row(1, 'Muster A'), row(2, 'Muster B'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    await expect(run(both, 410)).resolves.toHaveLength(1);
-    await expect(run(both, 500)).rejects.toThrow('500');
+    await expect(run(all, 410)).resolves.toHaveLength(6);
+    await expect(run(all, 500)).resolves.toHaveLength(6);
+    const kept = await run(all, 500, [{ url: ad(2), title: 'Muster 2 wie gestern' }]);
+    expect(kept.map((job) => job.title)).toContain('Muster 2 wie gestern');
+    expect(kept).toHaveLength(7);
+    // One of two is far above the grace.
+    await expect(run(table(row(1, 'Muster A'), row(2, 'Muster B')), 500)).rejects.toThrow('1/2 vacancies could not be read');
     await expect(run(503, 410)).rejects.toThrow('503');
     await expect(run(table(row(1, 'Muster A'), '<tr class="alternative_0"><td>neu</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
     // A vacancy row in a class nobody expected still counts.
@@ -49,5 +61,6 @@ describe('Stadt Winterthur', () => {
     const empty = await run('<html>Wartung</html>', 410);
     expect(empty).toHaveLength(0);
     expect(empty.discoveredCount).toBe(0);
+    warn.mockRestore();
   });
 });

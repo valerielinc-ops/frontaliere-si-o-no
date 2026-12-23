@@ -70,6 +70,6 @@ export function fetchAllKantonLuzernJobs(options = {}) {
         places: posting?.places,
         listed: entry.location,
       });
-    });
+    }, options);
   });
 }

@@ -45,6 +45,6 @@ export function fetchAllStadtWinterthurJobs(options = {}) {
     return collectPublicVacancies(STADT_WINTERTHUR_EMPLOYER, entries, async (entry) => {
       const posting = readJobPosting((await read(entry.url)).body);
       return buildPublicVacancy(STADT_WINTERTHUR_EMPLOYER, { ...posting, ...entry, description: posting?.description });
-    });
+    }, options);
   });
 }

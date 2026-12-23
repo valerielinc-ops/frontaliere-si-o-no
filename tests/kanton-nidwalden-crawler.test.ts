@@ -53,10 +53,12 @@ describe('Kanton Nidwalden', () => {
 
   it('reads a PDF ad from the bytes of the same paced request and drops only one without text', async () => {
     const calls: Array<[string, boolean]> = [];
+    // One unreadable ad in seven stays below the failure grace.
+    const others = ['b', 'c', 'd', 'e', 'f', 'g'];
     const pages = pagesReader({
-      [kantonNidwaldenListingUrl(1)]: listing(2, post(1, 'a', 'Musterverwaltung'), post(2, 'b', 'Mustersachbearbeitung')),
+      [kantonNidwaldenListingUrl(1)]: listing(7, post(1, 'a', 'Musterverwaltung'), ...others.map((slug, i) => post(i + 2, slug, `Muster ${slug}`))),
       [ad('a')]: '%PDF-1.7 Bild',
-      [ad('b')]: '%PDF-1.7 Text',
+      ...Object.fromEntries(others.map((slug) => [ad(slug), '%PDF-1.7 Text'])),
     });
     const warned: string[] = [];
     const warn = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => { warned.push(String(message)); });
@@ -72,8 +74,8 @@ describe('Kanton Nidwalden', () => {
     });
     warn.mockRestore();
 
-    expect(jobs.map((job) => job.externalId)).toEqual(['2']);
-    expect(jobs.discoveredCount).toBe(2);
+    expect(jobs.map((job) => job.externalId)).toEqual(['2', '3', '4', '5', '6', '7']);
+    expect(jobs.discoveredCount).toBe(7);
     expect(calls.filter(([url]) => url === ad('a'))).toEqual([[ad('a'), true]]);
     expect(warned.join('\n')).toMatch(/PDF without text.*stelle\/a\//);
   });
@@ -90,6 +92,18 @@ describe('Kanton Nidwalden', () => {
     expect([...new Uint8Array(page.bytes as ArrayBuffer)]).toEqual([...bytes]);
     await expect(reader.read('https://example.org/anhang.pdf', { captureBytes: true })).rejects.toThrow('fetch failed');
     await reader.close();
+  });
+
+  it('counts a post once when it shifts onto the next page', async () => {
+    const jobs = await fetchAllKantonNidwaldenJobs({
+      read: pagesReader({
+        [kantonNidwaldenListingUrl(1)]: listing(3, post(1, 'a', 'Muster A'), post(2, 'b', 'Muster B')),
+        [kantonNidwaldenListingUrl(2)]: listing(3, post(2, 'b', 'Muster B'), post(3, 'c', 'Muster C')),
+        ...Object.fromEntries(['a', 'b', 'c'].map((slug) => [ad(slug), detail('80 % | per sofort | Schulamt', 'Du prüfst Muster.')])),
+      }),
+    });
+    expect(jobs.map((job) => job.externalId)).toEqual(['1', '2', '3']);
+    expect(jobs.discoveredCount).toBe(3);
   });
 
   it('fails on an error, a short list or an unreadable ad, so the stored jobs stay', async () => {

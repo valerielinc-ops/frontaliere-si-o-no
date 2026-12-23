@@ -11,6 +11,7 @@ import {
   publicEmployerMatchers, readJobPosting, withPublicReader,
 } from './public-employer-source.mjs';
 import { htmlToText } from './hospital-custom-html-helpers.mjs';
+import { slugify } from './slugify.mjs';
 import { extractUmantisDetailContent } from './umantis-listing-common.mjs';
 
 export const STADT_SCHAFFHAUSEN_KEY = 'stadt-schaffhausen';
@@ -53,7 +54,8 @@ export function parseStadtSchaffhausenListing(html = '') {
 function vacancyId(url, html) {
   const umantis = /\/Vacancies\/(\d+)\//.exec(url)?.[1];
   if (umantis) return umantis;
-  const segment = new URL(url).pathname.split('/').filter(Boolean).pop() || '';
+  // A name with special characters comes percent-encoded; the id takes letters, digits and dashes.
+  const segment = slugify(decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop() || ''), 200);
   const applied = [...html.matchAll(/umantis\.com\/Vacancies\/(\d+)\/Application/g)]
     .map((match) => match[1])
     .find((id) => new RegExp(`-${id}(?:-|$)`).test(segment));
@@ -109,6 +111,6 @@ export function fetchAllStadtSchaffhausenJobs(options = {}) {
         places: posting?.places,
         description: extractStadtSchaffhausenBody(html) || posting?.description,
       });
-    });
+    }, options);
   });
 }

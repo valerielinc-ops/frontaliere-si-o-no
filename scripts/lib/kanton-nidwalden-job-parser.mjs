@@ -67,27 +67,26 @@ export function fetchAllKantonNidwaldenJobs(options = {}) {
   const config = { origins: KANTON_NIDWALDEN_EMPLOYER.origins };
   const readPdf = options.readPdf || readPdfBytes;
   return withPublicReader(options, config, async (read) => {
-    const listing = [];
+    const listing = new Map();
     let declared = NaN;
     for (let page = 1; ; page += 1) {
       const result = await read(kantonNidwaldenListingUrl(page), { captureHeaders: ['x-wp-total'] });
       const posts = parseKantonNidwaldenListing(result.body);
       declared = Number(result.headers?.['x-wp-total'] || NaN);
       if (!Number.isFinite(declared)) throw new Error('kanton-nidwalden: listing without its declared total');
-      listing.push(...posts);
-      if (!posts.length || !(listing.length < declared)) break;
+      const before = listing.size;
+      // A post published while the pages are read shifts one onto the next page.
+      for (const post of posts) listing.set(post.id, post);
+      if (listing.size >= declared || listing.size === before) break;
     }
-    assertListingComplete(KANTON_NIDWALDEN_EMPLOYER, listing, declared);
-    const entries = listing.filter((entry) => !NOT_A_VACANCY_RE.test(entry.title));
+    assertListingComplete(KANTON_NIDWALDEN_EMPLOYER, [...listing.values()], declared);
+    const entries = [...listing.values()].filter((entry) => !NOT_A_VACANCY_RE.test(entry.title));
     return collectPublicVacancies(KANTON_NIDWALDEN_EMPLOYER, entries, async (entry) => {
       const page = await read(entry.url, { captureBytes: true });
       let body;
       if (page.body.startsWith('%PDF')) {
         const pdf = await readPdf(page.url, page.bytes);
-        if (!pdf.text) {
-          console.warn(`  ⚠️ kanton-nidwalden: PDF without text, not published: ${entry.url} ${pdf.error || pdf.warning || ''}`.trim());
-          return null;
-        }
+        if (!pdf.text) throw new Error(`PDF without text ${pdf.error || pdf.warning || ''}`.trim());
         body = { meta: '', description: pdf.text };
       } else {
         body = extractKantonNidwaldenBody(page.body);
@@ -98,6 +97,6 @@ export function fetchAllKantonNidwaldenJobs(options = {}) {
         term: body.meta,
         description: body.description,
       });
-    });
+    }, options);
   });
 }

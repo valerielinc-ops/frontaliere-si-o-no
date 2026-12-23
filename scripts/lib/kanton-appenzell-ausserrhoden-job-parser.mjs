@@ -27,7 +27,10 @@ export const { isCompanyJob: isKantonAppenzellArJob, isTrustedDomain } = publicE
 export const kantonAppenzellArListingUrl = (page) => (page > 1 ? `${BOARD}?page=${page}` : BOARD);
 
 const PAGE_LINK_RE = /href="[^"]*?[?&](?:amp;)?page=(\d+)(?=["&#])/g;
-const NAVIGATION_RE = /onclick="(?:toPage\(\d+\)|nextPage\(\)|lastPage\(\))|class="(?:nextbtn|lastbtn)"/;
+const NAVIGATION_RE = /onclick="(?:toPage\(\d+\)|nextPage\(\)|lastPage\(\))|class="(?:[^"]*\s)?(?:nextbtn|lastbtn)[\s"]/;
+// On its last page the board keeps the «next» button and switches it off («nextbtn hide»).
+const NEXT_OFF_RE = /class="(?=[^"]*(?<![\w-])nextbtn(?![\w-]))[^"]*(?<![\w-])(?:hide|disabled)(?![\w-])/;
+const MAX_PAGES = 20;
 
 /**
  * Whether the board links a page after `page`. Navigation that cannot tell is
@@ -38,6 +41,8 @@ function hasNextPage(html, page) {
   if (linked.includes(page + 1)) return true;
   const named = [...html.matchAll(/toPage\((\d+)\)/g)].map((match) => Number(match[1]));
   const readable = linked.length && Math.max(...linked, ...named) <= page;
+  const beyond = [...linked, ...named].some((number) => number > page);
+  if (!beyond && NEXT_OFF_RE.test(html)) return false;
   if (!readable && (linked.length || NAVIGATION_RE.test(html))) {
     throw new Error(`kanton-appenzell-ausserrhoden: page ${page} has navigation but no readable next page`);
   }
@@ -65,6 +70,8 @@ export function fetchAllKantonAppenzellArJobs(options = {}) {
       if (page > 1 && !entries.length) throw new Error(`kanton-appenzell-ausserrhoden: listing page ${page} is empty`);
       for (const entry of entries) listing.set(entry.id, entry);
       if (!hasNext) break;
+      // A board that keeps linking a next page is not the one we read.
+      if (page >= MAX_PAGES) throw new Error(`kanton-appenzell-ausserrhoden: more than ${MAX_PAGES} listing pages`);
     }
     return collectPublicVacancies(KANTON_APPENZELL_AR_EMPLOYER, [...listing.values()], async (entry) => {
       const html = (await read(entry.url)).body;
@@ -75,6 +82,6 @@ export function fetchAllKantonAppenzellArJobs(options = {}) {
         description: extractSoliqueDetailContent(html),
         listed: entry.location,
       });
-    });
+    }, options);
   });
 }

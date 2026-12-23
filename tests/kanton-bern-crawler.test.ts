@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fetchAllKantonBernJobs, kantonBernListingUrl } from '../scripts/lib/kanton-bern-job-parser.mjs';
-import { buildPublicVacancy, collectPublicVacancies, resolvePublicWorkplace, statedPensum } from '../scripts/lib/public-employer-source.mjs';
+import { buildPublicVacancy, collectPublicVacancies, removeContactPersons, resolvePublicWorkplace, statedPensum } from '../scripts/lib/public-employer-source.mjs';
 import { jobPostingPage, pagesReader, place, SAMPLE_BODY } from './helpers/publicEmployerPages';
 
 const ad = (slug: string) => `https://www.jobs.apps.be.ch/offene-stellen/${slug}/00000000-0000-0000-0000-${slug}`;
@@ -168,13 +168,89 @@ describe('public employers: what every one of the six shares', () => {
       SAMPLE_BODY,
       'Ihre Fragen beantwortet Ihnen gerne Erika Beispiel, Schulleiterin Primar',
       'erika.beispiel@example.ch Telefon 052 267 00 00 Mehr erfahren? Schule Musterfeld',
-    ])).toBe(`${SAMPLE_BODY}\nSchule Musterfeld`);
+    ])).toBe(`${SAMPLE_BODY}\nMehr erfahren? Schule Musterfeld`);
     // A sentence that follows a bare web address is not part of the contact.
     expect(clean([SAMPLE_BODY, 'Telefon 052 267 00 00 oder www.example.ch/stellen Ein Motivationsschreiben ist nicht nötig.']))
-      .toBe(`${SAMPLE_BODY}\nEin Motivationsschreiben ist nicht nötig.`);
+      .toBe(`${SAMPLE_BODY}\nwww.example.ch/stellen Ein Motivationsschreiben ist nicht nötig.`);
     // «(Telefon, Schalter)» is job text, even in an ad that also has a number.
     const desk = '• Sie beraten die Kundschaft (Telefon, Schalter, E-Mail).';
     expect(clean([SAMPLE_BODY, desk, 'Tel. 031 633 00 00'])).toBe(`${SAMPLE_BODY}\n${desk}`);
+  });
+
+  it('takes out the contact detail and keeps what the sentence says about the job', () => {
+    expect(removeContactPersons('Pensum 60–80 %, Eintritt 01.08.2027, Tel. 031 000 00 00'))
+      .toBe('Pensum 60–80 %, Eintritt 01.08.2027');
+    expect(removeContactPersons('Pensum 80–100 %, Auskunft: Tel. 031 000 00 00')).toBe('Pensum 80–100 %');
+    expect(removeContactPersons('Max Muster\nWir freuen uns auf Ihre Bewerbung.\n031 000 00 00'))
+      .toBe('Wir freuen uns auf Ihre Bewerbung.');
+    expect(removeContactPersons('Arbeitsort Stans (Telefon: 2 Tage Homeoffice)'))
+      .toBe('Arbeitsort Stans (Telefon: 2 Tage Homeoffice)');
+    expect(removeContactPersons('Arbeitsort Stans (Telefon: 2 Tage Homeoffice)\nTel. 031 000 00 00'))
+      .toBe('Arbeitsort Stans (Telefon: 2 Tage Homeoffice)');
+    expect(removeContactPersons('Bewerbungen bis 31. Januar 2027 an stellen.bern@example.ch.'))
+      .toBe('Bewerbungen bis 31. Januar 2027 an stellen.bern@example.ch.');
+    expect(removeContactPersons('Bewerbung bis 31.01.2027 an erika.beispiel@example.ch oder 031 000 00 00.'))
+      .toBe('Bewerbung bis 31.01.2027.');
+  });
+
+  it('knows a signature with a role, and a date of availability from a date of the job', () => {
+    for (const signature of ['Anna Keller, Stv. Leitung', 'Anna Keller - Koordinationsstelle Muster', 'Frau A. Keller']) {
+      const request = signature.startsWith('Frau') ? `Auskünfte erteilt Ihnen gerne ${signature}.` : signature;
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${request}\nTel. 031 000 00 00`)).toBe(SAMPLE_BODY);
+    }
+    expect(removeContactPersons(`${SAMPLE_BODY}\nIhre Fragen beantwortet Ihnen ab 4. Januar 2027 gerne Max Muster, Leiter Musterdienste. Telefon 052 267 00 00 Mehr erfahren?`))
+      .toBe(`${SAMPLE_BODY}\nMehr erfahren?`);
+    expect(removeContactPersons(`${SAMPLE_BODY}\nAuskünfte erteilt Ihnen gerne Max Muster, des. Chef Musterabteilung. Tel. 031 000 00 00`)).toBe(SAMPLE_BODY);
+    expect(removeContactPersons(`${SAMPLE_BODY}\n• bis zum 24.12.2026 Max Muster, Bereichsleiter Vollzug, Tel. 031 000 00 00; und\n• ab dem 28.12.2026 Anna Keller, designierte Leiterin Musterabteilung, 031 000 00 00`)).toBe(SAMPLE_BODY);
+    expect(removeContactPersons(`${SAMPLE_BODY}\nPour plus d'informations, vous pouvez vous adresser à Jean Exemple, inspecteur, par téléphone au 031 000 00 00.`)).toBe(SAMPLE_BODY);
+    expect(removeContactPersons('Arbeitsort Stans, Tel. 031 000 00 00')).toBe('Arbeitsort Stans');
+    expect(removeContactPersons('Arbeitsort Stans\n031 000 00 00')).toBe('Arbeitsort Stans');
+    expect(removeContactPersons('Stellenantritt per 1. März 2027, Auskunft: Tel. 031 000 00 00'))
+      .toBe('Stellenantritt per 1. März 2027');
+  });
+
+  it('takes out a labelled contact person also when the number is on the next line, or absent', () => {
+    for (const named of ['Ansprechperson: Max Muster', 'Ihr Ansprechpartner: Max Muster', 'Ihre Ansprechpartnerin Anna Keller', 'Auskunft: Frau Anna Keller, Leiterin Musteramt']) {
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${named}\nTel. 031 000 00 00`)).toBe(SAMPLE_BODY);
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${named}`)).toBe(SAMPLE_BODY);
+    }
+    // A duty that uses the same word names nobody.
+    const duty = 'Du bist Ansprechperson für Kinder und Eltern.';
+    expect(removeContactPersons(duty)).toBe(duty);
+  });
+
+  it('skips a vacancy it cannot read, keeps the stored record and fails above the failure grace', async () => {
+    const entries = Array.from({ length: 20 }, (_, i) => ({ id: String(i), url: `https://jobs.example.ch/${i}` }));
+    const stored = [
+      { ...buildPublicVacancy(employer, vacancy({ id: '0', url: entries[0].url }))!, crawledAt: '2026-12-01T00:00:00.000Z', crawlerMissStreak: 1 },
+      { ...buildPublicVacancy(employer, vacancy({ id: '1', url: entries[1].url }))! },
+    ];
+    const run = (failing: Record<string, () => unknown>) => collectPublicVacancies(
+      employer, entries,
+      async (entry: { id: string; url: string }) => (failing[entry.id]
+        ? failing[entry.id]()
+        : buildPublicVacancy(employer, vacancy({ id: entry.id, url: entry.url }))),
+      { existingJobs: stored },
+    );
+    const status = (code: number) => () => { throw Object.assign(new Error(`Source page unavailable (${code})`), { status: code }); };
+    const empty = () => buildPublicVacancy(employer, vacancy({ description: 'Tel. 031 000 00 00' }));
+    const warned: string[] = [];
+    const warn = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => { warned.push(String(message)); });
+
+    // 0: read error on a published ad. 1: published ad the source removed. 2: new ad left without text.
+    const jobs = await run({ 0: status(503), 1: status(404), 2: empty });
+    expect(jobs.map((job) => job.externalId)).toEqual(['0', ...entries.slice(3).map((entry) => entry.id)]);
+    expect(jobs[0].crawledAt > '2026-12-01T00:00:00.000Z').toBe(true);
+    expect(jobs[0]).not.toHaveProperty('crawlerMissStreak');
+    expect(jobs.detailDrop).toEqual({ candidates: 20, gone: 1, rejected: 1 });
+    expect(warned.join('\n')).toMatch(/503.*stored record kept.*\/0$/m);
+    expect(warned.join('\n')).toContain('3/20 vacancies skipped');
+
+    await expect(run({ 0: status(503), 3: status(503), 4: empty, 5: status(410) })).rejects.toThrow('4/20 vacancies could not be read (limit 15%)');
+    // Only an outage keeps its own error, which the pipeline reads as transient.
+    const offline = () => { throw new Error('fetch failed: https://jobs.example.ch'); };
+    await expect(run({ 0: offline, 3: offline, 4: offline, 5: offline })).rejects.toThrow(/^fetch failed/);
+    warn.mockRestore();
   });
 
   it('gives each vacancy the same slug in whatever order the list comes', async () => {

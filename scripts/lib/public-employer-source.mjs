@@ -5,14 +5,17 @@
  * the publication date and deadline, the removal of contact persons, and the
  * job record.
  *
- * Failure contract: a page that cannot be read throws, so the standard
- * pipeline keeps the stored jobs. Only a vacancy page the source itself
- * answers 404/410 for is left out of the run.
+ * Failure contract: a listing that cannot be read throws, so the standard
+ * pipeline keeps the stored jobs. A single vacancy that cannot be read is
+ * skipped, and its stored record kept unless the source says it is gone; more
+ * skipped than the shared detail-failure grace fails the run.
  */
 import { createHash } from 'node:crypto';
 import POSTAL_DATA from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
 import { slugify } from './crawler-template.mjs';
 import { appendSlugDisambiguator, detectLang } from './dedicated-crawler-common.mjs';
+import { isDetailPageGone } from './crawler-detail-drop.mjs';
+import { DETAIL_FAILURE_MAX_RATIO, isDetailFailureWithinGrace } from './detail-failure-reuse-policy.mjs';
 import { decodeEntities, detectHealthcareExperienceLevel, htmlToText } from './hospital-custom-html-helpers.mjs';
 import { isPlaceholderStreetAddress } from './jobposting-field-provenance.mjs';
 import { jsonLdBlocks } from './prospector/extract.mjs';
@@ -21,12 +24,12 @@ import { politeFetch } from './prospector/polite-fetch.mjs';
 import { createSpecUrlPolicy, resolveProspectorFetch } from './prospector/public-fetch-policy.mjs';
 import { isStoreFronted, markStoreFronted } from './residential-store-gate.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
-import { stripContactPII } from './strip-contact-pii.mjs';
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import {
   inferAnyCanton, normalizeSwissCantonCode, normalizeSwissTargetLocationText,
   swissCityFromLocationField, swissMunicipalityCantons,
 } from './target-swiss-locations.mjs';
+import { isConnectionLevelFetchError } from './transient-fetch.mjs';
 import { settleVacancyLocations, VacancyLocationError } from './vacancy-location-exclusion.mjs';
 
 export const PUBLIC_SECTOR = 'Amministrazione Pubblica';
@@ -131,70 +134,109 @@ export function readJobPosting(html = '') {
 
 /* ── Contact persons ───────────────────────────────────────── */
 
-const PHONE_RE = /(?:(?:\+|00)41[\s./-]*(?:\(0\)[\s./-]*)?|\b0)\d{2}[\s./-]*\d{3}[\s./-]*\d{2}[\s./-]*\d{2}(?!\d)/;
-// «vorname.nachname@»; the office mailboxes an application goes to are not a person.
-const PERSONAL_EMAIL_RE = /(?<![\w.+-])(?!(?:jobs?|bewerbung\p{L}*|hr|personal\p{L}*|recruiting|rekrutierung|info|kontakt|karriere|office|admin)[._-])\p{L}[\p{L}'’]*(?:[._-]\p{L}[\p{L}'’]*)+@[\w.-]+\.\p{L}{2,}/iu;
-// Words that only introduce a number or an address: without them nothing is left.
-const CONTACT_LABEL_RE = /(?<!\p{L})(?:tel|telefon|tél|téléphone|mobile?|natel|direkt|t|m|d|e-?mail|mail|kontakt|unter|oder|ou|per|via)(?!\p{L})/giu;
-const CONTACT_CUE_RE = /Fragen|Auskunft|Auskünfte|Kontakt|renseignement|question/i;
-const FULL_NAME_RE = /\p{Lu}\p{Ll}+\s+\p{Lu}\p{Ll}+/u;
-const NAME_LINE_RE = /^(?:(?:Herr|Frau|Dr\.|Prof\.|M\.|Mme|Monsieur|Madame)\s+)*\p{Lu}[\p{L}'’-]+(?:\s+(?:von|van|de|del|da|di|le))?(?:\s+\p{Lu}[\p{L}'’-]+){1,2}(?:\s*,[^.!?:]*)?$/u;
+const PHONE = String.raw`(?:(?:\+|00)41[\s./-]*(?:\(0\)[\s./-]*)?|\b0)\d{2}[\s./-]*\d{3}[\s./-]*\d{2}[\s./-]*\d{2}(?!\d)`;
+// «vorname.nachname@»; an office mailbox («stellen.bern@») is not a person.
+const OFFICE_WORD = String.raw`(?:jobs?|stellen?|bewerbung\p{L}*|hr|personal\p{L}*|recruiting|rekrutierung|info|kontakt|karriere|office|admin)`;
+const PERSONAL_EMAIL = String.raw`(?<![\w.+-])(?!(?:[\p{L}'’]+[._-])*${OFFICE_WORD}[._@-])\p{L}[\p{L}'’]*(?:[._-]\p{L}[\p{L}'’]*)+@[\w.-]+\.\p{L}{2,}`;
+// Words that only introduce a number or an address: they go with it.
+const LABEL = String.raw`(?<!\p{L})(?:(?:tel|telefon(?:nummer)?|tél|téléphone|mobile?|natel|direkt(?:wahl)?|t|m|d|e-?mail|mail|unter|oder|und|ou|per|via|an|au|der|die)(?!\p{L})|(?:auskunft|auskünfte|kontakt|rückfragen)(?=\s*:))[\s.:]*`;
+const RECAPITO_RE = new RegExp(String.raw`(?:[\s,;|·/–-]*${LABEL})*[\s,;|·/–-]*(?:${PHONE}|${PERSONAL_EMAIL})`, 'giu');
+const CARRIES_RECAPITO_RE = new RegExp(`${PHONE}|${PERSONAL_EMAIL}`, 'iu');
 // A number or address that opens its line: the signature under a name.
-const OPENS_WITH_CONTACT_RE = new RegExp(`^(?:(?:tel|telefon|tél|mobile?|natel|direkt|t|m|d|e-?mail|mail)(?!\\p{L})[\\s.:]*)?(?:${PHONE_RE.source}|${PERSONAL_EMAIL_RE.source})`, 'iu');
+const OPENS_WITH_CONTACT_RE = new RegExp(`^(?:${LABEL})*(?:${PHONE}|${PERSONAL_EMAIL})`, 'iu');
+
+// A contact person announced by a label goes with it, with or without a number.
+const PERSON = String.raw`(?:(?:Herrn?|Frau|Dr\.|Prof\.|M\.|Mme|Monsieur|Madame)\s+)*\p{Lu}[\p{L}'’-]+(?:\s+(?:von|van|de|del|da|di|le))?(?:\s+\p{Lu}[\p{L}'’-]+){1,2}`;
+const CONTACT_TITLE = String.raw`(?:Ansprechpartner(?:in)?|Ansprechperson|Kontaktperson|Personne de contact|Persona di contatto)`;
+const NAMED_CONTACT_RE = new RegExp(String.raw`(?<!\p{L})(?:(?:[Ii]hre?|[Dd]eine?|[Uu]nsere?)\s+(?:${CONTACT_TITLE}|Kontakt)\s*:?|(?:${CONTACT_TITLE}|Kontakt|Auskunft|Auskünfte|Contact|(?:bei|für) Fragen)\s*:)\s*${PERSON}(?:\s*,[^.!?:;\d%()]*)?`, 'gu');
+
+const CONTACT_CUE_RE = /Fragen|Auskunft|Auskünfte|Kontakt|Ansprech|Anruf|erreich|beantwort|Verfügung|(?:[Mm]elden?|[Ww]enden?) (?:dich|Sie sich)|für (?:Sie|dich) da|renseigne|[Ii]nformation|adresse[rz]|question|contact/u;
+// What a sentence may say about the job besides whom to call. A date alone is
+// not it: contact sentences say from when the person can be reached.
+const JOB_DATA_RE = /\d\s*%|(?<!\p{L})(?:Arbeitsort|Dienstort|Einsatzort|Lieu de travail|(?:per|Eintritt|Stellenantritt|Bewerbungsfrist|Bewerbung(?:en)? bis)(?!\p{L})[^.]{0,20}\d)/u;
+const FULL_NAME_RE = /\p{Lu}\p{Ll}+\s+\p{Lu}\p{Ll}+|(?<!\p{L})(?:Herrn?|Frau)\s+\p{Lu}/u;
+// A name, alone or with the role after a comma or a dash.
+const NAME_LINE_RE = /^(?:(?:Herr|Frau|Dr\.|Prof\.|M\.|Mme|Monsieur|Madame)\s+)*\p{Lu}[\p{L}'’-]+(?:\s+(?:von|van|de|del|da|di|le))?(?:\s+\p{Lu}[\p{L}'’-]+){1,2}(?:(?:\s*,|\s+[-–|])(?:[^.!?:]|(?<=Stv|Dr)\.)*)?$/u;
+// «Max Muster, Bereichsleiter …» beside a number is a person to call, wherever it stands.
+const PERSON_WITH_ROLE_RE = /\p{Lu}\p{Ll}+\s+\p{Lu}[\p{L}'’-]+\s*,\s*(?:\p{Ll}+\.?\s+)?[\p{L}-]*(?:[Ll]eiter|[Cc]hef|[Vv]erantwortlich)/u;
 // «Beide sind unter … erreichbar»: the persons are named one sentence earlier.
 const BACK_REFERENCE_RE = /^(?:Er|Sie|Beide|Diese[rs]?)(?!\p{L})[^.!?]*erreich/u;
 // A sentence ends here, except after an abbreviation or in a date («1. März»).
 // It also ends after a bare web address followed by a capital.
-const SENTENCE_BREAK_RE = /(?<=[.!?])(?<!(?<!\p{L})(?:Stv|Stellv|abw|Dr|Prof|Hr|Fr|Tel|tél|Nr|St|lic|iur|phil|dipl|med|Mme|M|bzw|ca|inkl|z|B)\.)(?!(?<=\b\d{1,2}\.)\s+(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?!\p{L}))\s+(?=["«(•]?\p{Lu})|(?<=(?:https?:\/\/|www\.)\S*[\p{L}\d/])\s+(?=\p{Lu})/u;
+const SENTENCE_BREAK_RE = /(?<=[.!?])(?<!(?<!\p{L})(?:Stv|Stellv|abw|Dr|Prof|Hr|Fr|Tel|tél|Nr|St|lic|iur|phil|dipl|med|Mme|M|bzw|ca|inkl|des|z|\p{Lu})\.)(?!(?<=\b\d{1,2}\.)\s+(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?!\p{L}))\s+(?=["«(•]?\p{Lu})|(?<=(?:https?:\/\/|www\.)\S*[\p{L}\d/])\s+(?=\p{Lu})/u;
 
-const carriesContact = (text) => PHONE_RE.test(text) || PERSONAL_EMAIL_RE.test(text);
+/** Punctuation a removal leaves behind. */
+const tidy = (text) => text
+  .replace(/\(\s*[,;:/|-]*\s*\)/g, '')
+  .replace(/[,;]\s*(?=\))/g, '')
+  .replace(/[ \t]{2,}/g, ' ')
+  .replace(/\s+([.,;!?])/g, '$1')
+  .replace(/[,;:]+(?=[.!?])/g, '')
+  .replace(/^[\s,;:.|·/–-]+|[\s,;:|·/–-]+$/g, '')
+  .replace(/^(?:oder|und|ou)\s+/, '');
 
-const isContactOnly = (text) => !/\p{L}/u.test(text
-  .replace(new RegExp(PHONE_RE, 'g'), ' ')
-  .replace(new RegExp(PERSONAL_EMAIL_RE, 'giu'), ' ')
-  .replace(CONTACT_LABEL_RE, ' '));
-
-/** Drop what introduced a bare number: a name (and role) line, or the sentence asking to get in touch. */
-function dropIntroduction(kept) {
-  const isName = (unit) => unit && unit.text.length <= 80 && NAME_LINE_RE.test(unit.text);
-  if (isName(kept.at(-2))) kept.splice(-2);
-  else if (isName(kept.at(-1)) || (kept.length && CONTACT_CUE_RE.test(kept.at(-1).text) && FULL_NAME_RE.test(kept.at(-1).text))) kept.pop();
+/**
+ * One sentence without its contact details. `bare`: it held nothing else. It
+ * goes whole only then, or when it asks to get in touch and says nothing about
+ * the job.
+ */
+function withoutContact(text) {
+  const stripped = text.replace(RECAPITO_RE, '').replace(NAMED_CONTACT_RE, '');
+  if (stripped === text) return { left: text, bare: false };
+  const left = tidy(stripped);
+  if (!/\p{L}/u.test(left)) return { left: '', bare: true };
+  const onlyContact = (CONTACT_CUE_RE.test(text) && !JOB_DATA_RE.test(left))
+    || (CARRIES_RECAPITO_RE.test(text) && !JOB_DATA_RE.test(left)
+      && (NAME_LINE_RE.test(left.replace(/\.$/, '')) || PERSON_WITH_ROLE_RE.test(left)));
+  return { left: onlyContact ? '' : left, bare: false };
 }
 
 /**
- * The ad without its contact persons: every sentence carrying a phone number or
- * a personal e-mail address goes, with the name that introduces it. The job
- * text around it stays as it was.
+ * Drop what introduced a bare number: the name line above it (and a role line
+ * between them), or the sentence asking to get in touch, and that one's label.
+ */
+function dropIntroduction(kept) {
+  const isName = (unit) => unit && unit.text.length <= 80 && NAME_LINE_RE.test(unit.text)
+    && !JOB_DATA_RE.test(unit.text);
+  const isRequest = (unit) => unit && CONTACT_CUE_RE.test(unit.text) && FULL_NAME_RE.test(unit.text)
+    && !JOB_DATA_RE.test(unit.text);
+  if (isName(kept.at(-2))) {
+    const between = kept.at(-1).text;
+    kept.splice(-2, /[.!?]$/.test(between) || JOB_DATA_RE.test(between) ? 1 : 2);
+  } else if (isName(kept.at(-1)) || isRequest(kept.at(-1))) kept.pop();
+  const label = kept.at(-1)?.text || '';
+  if (label.endsWith(':') && CONTACT_CUE_RE.test(label) && !JOB_DATA_RE.test(label)) kept.pop();
+}
+
+/**
+ * The ad without its contact persons: phone numbers, personal e-mail addresses
+ * and the person's name go. The rest of the sentence that carried them stays.
  */
 export function removeContactPersons(description = '') {
   const lines = String(description).split('\n');
-  let out = String(description);
-  if (lines.some(carriesContact)) {
-    const sentences = lines.map((line) => line.trim().split(SENTENCE_BREAK_RE).filter(Boolean));
-    const kept = [];
-    let afterContact = false;
-    sentences.forEach((texts, index) => {
-      for (const text of texts) {
-        const contact = carriesContact(text);
-        if (contact && !afterContact && (isContactOnly(text) || OPENS_WITH_CONTACT_RE.test(text) || BACK_REFERENCE_RE.test(text))) {
-          dropIntroduction(kept);
-        }
-        if (!contact) kept.push({ index, text });
-        afterContact = contact;
+  const sentences = lines.map((line) => line.trim().split(SENTENCE_BREAK_RE).filter(Boolean));
+  const kept = [];
+  let afterContact = false;
+  let changed = false;
+  sentences.forEach((texts, index) => {
+    for (const text of texts) {
+      const contact = CARRIES_RECAPITO_RE.test(text);
+      const { left, bare } = withoutContact(text);
+      if (contact && !afterContact && (bare || OPENS_WITH_CONTACT_RE.test(text) || BACK_REFERENCE_RE.test(text))) {
+        dropIntroduction(kept);
       }
-    });
-    out = lines.map((line, index) => {
-      const left = kept.filter((unit) => unit.index === index).map((unit) => unit.text);
-      // A line that lost nothing stays exactly as written.
-      if (left.length === sentences[index].length) return line;
-      return left.length ? left.join(' ') : null;
-    }).filter((line) => line !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-  }
-  // The shared helper writes Italian over «Name (Tel…)», and «(Telearbeit)» or
-  // «(Telefon, Schalter)» match that too: only lines holding a number go through it.
-  return out.split('\n')
-    .map((line) => (PHONE_RE.test(line) || /\(\s*tel(?:\.|efon(?!\p{L}))[^)]*\d/iu.test(line) ? stripContactPII(line) : line))
-    .join('\n');
+      if (left) kept.push({ index, text: left });
+      changed ||= left !== text;
+      afterContact = contact;
+    }
+  });
+  if (!changed) return String(description);
+  return lines.map((line, index) => {
+    const left = kept.filter((unit) => unit.index === index).map((unit) => unit.text);
+    // A line that lost nothing stays exactly as written.
+    if (left.length === sentences[index].length && left.every((text, i) => text === sentences[index][i])) return line;
+    return left.length ? left.join(' ') : null;
+  }).filter((line) => line !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 /* ── Workplace ─────────────────────────────────────────────── */
@@ -418,35 +460,58 @@ export function buildPublicVacancy(employer, vacancy) {
 
 /**
  * Read every listed vacancy, one at a time. The returned array carries
- * `discoveredCount`, `locationSources` (ad / fallback) and the exclusions.
+ * `discoveredCount`, `locationSources` (ad / fallback), the exclusions and
+ * `detailDrop` for the skipped ones. `existingJobs` are the stored records.
  */
-export async function collectPublicVacancies(employer, entries, readVacancy) {
+export async function collectPublicVacancies(employer, entries, readVacancy, { existingJobs = [] } = {}) {
+  const stored = new Map(existingJobs.map((job) => [job.url, job]));
   const settled = [];
+  const failures = [];
+  const detailDrop = { candidates: entries.length, gone: 0, rejected: 0 };
   for (const entry of entries) {
     try {
       settled.push({ status: 'fulfilled', value: await readVacancy(entry) });
     } catch (error) {
-      if (error?.status === 404 || error?.status === 410) {
-        console.warn(`  ⚠️ ${employer.key}: vacancy page gone (${error.status}), not published: ${entry.url}`);
+      if (error instanceof VacancyLocationError) {
+        settled.push({ status: 'rejected', reason: error });
         continue;
       }
-      if (!(error instanceof VacancyLocationError)) throw error;
-      settled.push({ status: 'rejected', reason: error });
+      failures.push(error);
+      const gone = isDetailPageGone(error);
+      // A read that failed says nothing about the vacancy: what is online stays.
+      const previous = gone ? null : stored.get(entry.url);
+      console.warn(`  ⚠️ ${employer.key}: vacancy skipped (${error?.message || error}), ${previous ? 'stored record kept' : 'not published'}: ${entry.url}`);
+      if (!isDetailFailureWithinGrace(failures.length, entries.length)) {
+        // An outage keeps its own error, which the pipeline treats as transient.
+        if (failures.every(isConnectionLevelFetchError)) throw error;
+        throw new Error(
+          `${employer.key}: ${failures.length}/${entries.length} vacancies could not be read `
+          + `(limit ${DETAIL_FAILURE_MAX_RATIO * 100}%), the source may have changed. Last: ${error?.message || error}`,
+        );
+      }
+      if (gone) detailDrop.gone += 1;
+      else if (!previous) detailDrop.rejected += 1;
+      else {
+        const { crawlerMissStreak, crawlerMissAt, ...record } = previous;
+        settled.push({ status: 'fulfilled', value: { ...record, crawledAt: new Date().toISOString() } });
+      }
     }
   }
-  // Nothing listed or every page gone: no proof of an empty board, so the
-  // pipeline keeps the stored jobs.
-  if (!settled.length) return Object.assign([], { discoveredCount: entries.length });
+  if (failures.length) console.warn(`  ⚠️ ${employer.key}: ${failures.length}/${entries.length} vacancies skipped`);
+  // Nothing listed: no proof of an empty board, so the pipeline keeps the stored jobs.
+  if (!settled.length) return Object.assign([], { discoveredCount: entries.length, detailDrop });
   const { values, locationExclusions } = settleVacancyLocations(employer.key, settled);
   const locationSources = { ad: 0, fallback: 0 };
   const jobs = values.filter(Boolean).map(({ locationOrigin, ...job }) => {
-    locationSources[locationOrigin] += 1;
+    // A kept stored record was placed in an earlier run.
+    if (locationOrigin) locationSources[locationOrigin] += 1;
     return job;
   });
   console.log(`📋 ${employer.name}: ${jobs.length}/${entries.length} vacancies; workplace from the ad ${locationSources.ad}, from the seat ${locationSources.fallback}`);
   return Object.assign(jobs, {
     discoveredCount: entries.length,
     locationSources,
+    detailDrop,
     ...(locationExclusions.count ? { locationExclusions } : {}),
   });
 }
