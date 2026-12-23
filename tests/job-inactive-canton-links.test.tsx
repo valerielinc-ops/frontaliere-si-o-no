@@ -8,8 +8,9 @@ import { act, cleanup, createEvent, fireEvent, render, screen, waitFor } from '@
 import JobExpiredView from '@/components/community/JobExpiredView';
 import JobOrphanView from '@/components/community/JobOrphanView';
 import { jobCompanyTarget, jobLocationTarget } from '@/services/jobCantonListing';
-import { parsePath } from '@/services/router';
-import { ALL_CANTON_CODES } from '@/build-plugins/shared/cantonSection';
+import { buildPath, parsePath } from '@/services/router';
+import { AGGREGATE_KEY, ALL_CANTON_CODES, resolveCantonSection, resolveKnownJobCanton } from '@/build-plugins/shared/cantonSection';
+import { landingRoute, UnresolvedJobLandings } from '@/build-plugins/shared/unresolvedJobLanding';
 import { getCantonCities, resolveCantonCityHub } from '@/build-plugins/shared/cantonCities';
 import { setLocale } from '@/services/i18n';
 import { __resetEmployerHubCounts, fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
@@ -196,6 +197,67 @@ describe('vanished ad view', () => {
       expect(links(container).hub!.getAttribute('href')).toBe('/aziende/migros/');
       expect(links(container).follow!.getAttribute('data-company-follow-inline')).toBe('migros');
     });
+  });
+
+  // One URL, two writers: the build when it has a page, the view when it is opened
+  // in the app. Same heading, same «all jobs» page, and a list inside that scope.
+  describe.each(LOCALES)('has the scope the build gives the same URL in %s', (locale) => {
+    const pool = ['TI', 'ZH', 'BE'].flatMap((canton) => [1, 2, 3].map((n) => ({
+      company: `Ditta ${canton}${n}`, canton, location: '', slug: `posto-${canton.toLowerCase()}-${n}`, title: `Posto ${canton} ${n}`,
+    })));
+    const boardPath = (canton: string | null) => buildPath({ activeTab: 'job-board', jobBoardCanton: canton ?? AGGREGATE_KEY }, locale);
+    const landings = new UnresolvedJobLandings({
+      locales: [locale],
+      jobs: pool,
+      titleFor: (job) => job.title,
+      hrefFor: (job) => buildPath({ activeTab: 'job-board', jobBoardCanton: job.canton, jobSlug: job.slug }, locale),
+      linkAttrsFor: () => '',
+      cantonFor: (job) => resolveKnownJobCanton(job),
+      boardPathFor: (_, canton) => boardPath(canton),
+      esc: String,
+    });
+
+    it.each([
+      // The historic Ticino section once held every canton: it proves none.
+      ['Ticino', 'TI', null],
+      ['a canton', 'ZH', 'ZH'],
+      ['Switzerland', AGGREGATE_KEY, null],
+    ])('for the section of %s', (_, section, scope) => {
+      setLocale(locale);
+      const slug = 'annuncio-senza-ruolo-e-luogo';
+      const url = buildPath({ activeTab: 'job-board', jobBoardCanton: section, jobSlug: slug }, locale);
+      expect(url).toContain(`/${resolveCantonSection(locale, section)}/${slug}/`);
+      const route = landingRoute(locale, url);
+      expect(route).toEqual({ slug, routeCanton: scope });
+      const built = landings.page(locale, slug, { routeCanton: route.routeCanton, hasDemand: true });
+
+      const { container } = render(<JobOrphanView slug={slug} canton={parsePath(url).route.jobBoardCanton} activeJobs={pool} />);
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(built.heading);
+      expect(container.querySelector(`a[href="${built.boardPath}"]`)).not.toBeNull();
+      expect(built.boardPath).toBe(boardPath(scope));
+      const listed = [...container.querySelectorAll('[data-job-orphan-related-grid] a')].map((card) => card.getAttribute('href')!);
+      const inScope = pool.filter((job) => !scope || job.canton === scope)
+        .map((job) => buildPath({ activeTab: 'job-board', jobBoardCanton: job.canton, jobSlug: job.slug }, locale));
+      expect(listed).toEqual(inScope.slice(0, 6));
+      for (const href of listed) expect(built.sectionsHtml).toContain(`href="${href}"`);
+    });
+  });
+
+  it('takes the canton of a page the build wrote from that page', () => {
+    const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
+    const listing = (h1: string) => {
+      seeded.__STATIC_BODY_HTML__ = `${h1}<section><ul><li><a href="/cerca-lavoro-ticino/x/">X</a> — Lugano</li></ul></section>`;
+      const { container, unmount } = render(<JobOrphanView slug="cuoco-lugano" canton="TI" />);
+      const hrefs = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+      unmount();
+      return hrefs;
+    };
+    try {
+      expect(listing('<h1 data-job-landing="TI">Lavoro da cuoco a Lugano: offerte attive</h1>')).toContain('/cerca-lavoro-ticino/');
+      expect(listing('<h1 data-job-landing="">Lavoro in Svizzera: offerte attive</h1>')).toContain('/cerca-lavoro-svizzera/');
+      // The page of a proven ad keeps the listing of its section.
+      expect(listing('<h1>Cuoco, Osteria Uno</h1>')).toContain('/cerca-lavoro-ticino/');
+    } finally { delete seeded.__STATIC_BODY_HTML__; }
   });
 
   it('opens a listed vacancy in-app', () => {

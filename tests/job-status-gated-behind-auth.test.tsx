@@ -162,7 +162,7 @@ describe('Offer status gated behind auth (logged-out)', () => {
 
  it('presents an unproven job URL as the list of open vacancies the build wrote, never above the gate', () => {
   const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
-  seeded.__STATIC_BODY_HTML__ = '<h1 data-job-landing>Lavoro da cuoco a Lugano: offerte attive</h1><section><h2>Annunci aperti</h2><ul><li><a href="/cerca-lavoro-ticino/cuoco-osteria-lugano/">Cuoco</a> — Osteria Uno, Lugano</li></ul></section>';
+  seeded.__STATIC_BODY_HTML__ = '<h1 data-job-landing="TI">Lavoro da cuoco a Lugano: offerte attive</h1><section><h2>Annunci aperti</h2><ul><li><a href="/cerca-lavoro-ticino/cuoco-osteria-lugano/">Cuoco</a> — Osteria Uno, Lugano</li></ul></section>';
   try {
    const { container, rerender } = render(<JobOrphanView slug="cuoco-supsi-lugano" hasAccess={false} />);
    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro da cuoco a Lugano: offerte attive');
@@ -188,7 +188,7 @@ describe('Offer status gated behind auth (logged-out)', () => {
    // Before access nothing says the ad is gone, nor whose it was.
    rerender(<JobOrphanView slug={opened} canton="TI" hasAccess={false} />);
    expect(container.querySelector('#job-auth-gate')).not.toBeNull();
-   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro nel Canton Ticino: offerte attive');
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro in Svizzera: offerte attive');
    expect(container.textContent).not.toMatch(/partenza|abbigliamento|migros|non è più disponibile/i);
    expect(container.querySelector('[data-company-follow-inline]')).toBeNull();
    // After it, the visitor may know the ad is gone.

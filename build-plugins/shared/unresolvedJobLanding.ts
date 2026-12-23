@@ -10,8 +10,8 @@
  *
  * Two rules keep it honest:
  *  - a fact comes from the shared taxonomy or the official locality list, never
- *    from re-capitalised slug words; an employer appears only as the heading of
- *    its own open vacancies;
+ *    from re-capitalised slug words; the employer of the URL appears only when
+ *    one of its vacancies is open, above that list;
  *  - the heading names only what the list below it contains. When no open cashier
  *    job exists in Lugano the page is about cashiers in Ticino, or jobs in
  *    Lugano, whichever list is not empty.
@@ -31,8 +31,9 @@ import { splitJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { PROFESSION_TAXONOMY, normalizeText, stemToken } from '../../scripts/lib/profession-taxonomy.mjs';
 import { TEXT_RESCUE_AMBIGUOUS_TOKENS } from '../../scripts/lib/target-swiss-locations.mjs';
 import { CANTON_CODES, getCantonLabel, resolveCantonGroup } from '../../services/cantonList';
-import { cantonScopeText, openVacanciesHeading } from '../../services/openVacanciesHeading';
+import { cantonScopeText, openVacanciesHeading, provenSectionCanton } from '../../services/openVacanciesHeading';
 import { cantonsOfName } from './archivedRecordCanton';
+import { resolveCantonFromSection } from './cantonSection';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { JOB_ROLE_LABELS } from './jobRoleLabels';
 
@@ -344,12 +345,18 @@ export interface LandingJobSource<T> {
 }
 
 export interface LandingRequest {
-  /** Canton of the URL's section; null when the section once held every canton. */
+  /** Canton the URL's section proves (`landingRoute`). */
   routeCanton: string | null;
   /** Employer recognised in the slug: shown only through its open vacancies. */
   employer?: string;
   /** Someone reached this URL from search: print the long list. */
   hasDemand: boolean;
+}
+
+/** What `page` reads from a published path: its slug, and the canton its section proves. */
+export function landingRoute(locale: LandingLocale, relPath: string): { slug: string; routeCanton: string | null } {
+  const [section, slug] = relPath.split('/').filter(Boolean).slice(-2);
+  return { slug, routeCanton: provenSectionCanton(resolveCantonFromSection(locale, section)) };
 }
 
 export interface UnresolvedJobLanding {

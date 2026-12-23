@@ -44,7 +44,7 @@ import { AGGREGATE_KEY, SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonS
 import { jobCantonListing, resolveJobListingCanton, type ActiveEmployerJob } from '@/services/jobCantonListing';
 import { buildPath } from '@/services/router';
 import { onLandingUrl } from '@/services/seededExpiredJob';
-import { cantonScopeText, openVacanciesHeading } from '@/services/openVacanciesHeading';
+import { cantonScopeText, openVacanciesHeading, provenSectionCanton } from '@/services/openVacanciesHeading';
 import { canonicalCompanyProfileSlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import { isSpontaneousJob } from '@/services/spontaneousApplications';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
@@ -206,16 +206,17 @@ function getStaticBodyHtml(): string | null {
 /**
  * The H1 the build wrote for this URL: the proven title of a posting, or the
  * heading of the open-vacancies page of a URL no record proves
- * (`unresolvedJobLanding.ts`). Null when the URL was opened inside the app.
+ * (`unresolvedJobLanding.ts`), with the canton of its list ('' for the whole
+ * country). Null when the URL was opened inside the app.
  */
-function getStaticHeading(): { text: string; isLanding: boolean } | null {
+function getStaticHeading(): { text: string; landingCanton: string | null } | null {
  try {
  if (!onLandingUrl()) return null;
  const html = (window as unknown as Record<string, unknown>).__STATIC_BODY_HTML__;
  if (typeof html !== 'string') return null;
  const heading = new DOMParser().parseFromString(html, 'text/html').querySelector('h1');
  const text = heading?.textContent?.trim();
- return heading && text ? { text, isLanding: heading.hasAttribute('data-job-landing') } : null;
+ return heading && text ? { text, landingCanton: heading.getAttribute('data-job-landing') } : null;
  } catch { return null; }
 }
 
@@ -237,8 +238,8 @@ type OpenJob = ActiveEmployerJob & {
 
 /**
  * A URL opened inside the app has no page of its own: the ad left the data after
- * the link to it was printed. Its section is all it proves, so the view is the
- * open vacancies of that canton, like the page the build writes for such a URL.
+ * the link to it was printed. The canton its section proves is all that is left,
+ * so the view is the open vacancies there, or anywhere in Switzerland without one.
  */
 function openJobsOfSection(jobs: readonly OpenJob[], section: string, locale: Locale): ActiveJobLink[] {
  const links: ActiveJobLink[] = [];
@@ -338,7 +339,11 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  const prefix = PREFIX_BY_LOCALE[locale] ?? '';
  const sectionSlug = SECTION_BY_LOCALE[locale] ?? SECTION_BY_LOCALE.it;
  const listingPath = `${prefix}/${sectionSlug}/`.replace(/\/+/g, '/');
- const allJobs = jobCantonListing({ canton }, locale);
+ // Canton of the heading, of the list and of the «all jobs» link. The build chose
+ // it for its page of open vacancies; the page of a proven ad keeps its section; a
+ // URL opened in the app has only what its section proves.
+ const scopeCanton = staticHeading ? staticHeading.landingCanton ?? canton : provenSectionCanton(canton) ?? undefined;
+ const allJobs = jobCantonListing({ canton: scopeCanton }, locale);
  const heading = staticHeading?.text
  ?? openVacanciesHeading(cantonScopeText(allJobs.canton === AGGREGATE_KEY ? null : allJobs.canton, locale), locale);
 
@@ -635,7 +640,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  <h1 className={JOB_DETAIL_HEADER_TITLE_CLASS}>{heading}</h1>
  </div>
  </div>
- {alreadySignedIn && !staticHeading?.isLanding && (
+ {alreadySignedIn && staticHeading?.landingCanton == null && (
  <JobDetailMetadataRow>
   <JobDetailMetaPill tone="warning" icon={<Briefcase className="w-3 h-3" aria-hidden="true" />}>
    {BANNER_COPY[locale] ?? BANNER_COPY.it}

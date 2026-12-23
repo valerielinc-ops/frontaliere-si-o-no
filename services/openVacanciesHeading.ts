@@ -6,7 +6,16 @@
  * opened inside the app. The words live here so both name the same scope the same
  * way: «in Zurigo» reads as the city, and the list holds the whole canton.
  */
+import { AGGREGATE_KEY } from '../build-plugins/shared/cantonSection';
 import { frenchCantonOfPhrase, getCantonLabel, type CantonLocale } from './cantonList';
+
+/**
+ * Canton the section of a job URL proves on its own; null for the whole country.
+ * The Ticino section once held the ads of every canton, so it proves none.
+ */
+export function provenSectionCanton(section: string | null | undefined): string | null {
+  return !section || section === 'TI' || section === AGGREGATE_KEY ? null : section;
+}
 
 /** «nel Canton Zurigo»; the whole country without a canton. */
 export function cantonScopeText(canton: string | null, locale: CantonLocale): string {

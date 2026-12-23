@@ -142,7 +142,7 @@ import {
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
-import { UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
+import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
 import { withInferredCanton } from './shared/archivedRecordCanton';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
@@ -15757,17 +15757,15 @@ ${staticAnalyticsHtml}
  });
  console.log(`[jobs-seo-pages] open-vacancy pages for unproven job URLs: index ready in ${Math.round(performance.now() - jobLandingsStartedAt)} ms`);
  const landingForRoute = (locale: JobSeoLocale, relPath: string, employer?: string): UnresolvedJobLanding => {
-  const [section, leaf] = relPath.split('/').filter(Boolean).slice(-2);
-  // The Ticino section once held every canton, so it proves none.
-  const sectionCanton = resolveCantonFromSection(locale, section);
-  return jobLandings.page(locale, leaf, {
-   routeCanton: sectionCanton === 'TI' || sectionCanton === AGGREGATE_KEY ? null : sectionCanton,
+  const { slug, routeCanton } = landingRoute(locale, relPath);
+  return jobLandings.page(locale, slug, {
+   routeCanton,
    employer,
    hasDemand: trafficFilter.hasTrafficEvidence([relPath]),
   });
  };
  const landingBodyHtml = (landing: UnresolvedJobLanding): string =>
-  `<div class="ft-expired-shell"><header class="ft-expired-intro"><h1 data-job-landing>${esc(landing.heading)}</h1></header>\n${landing.sectionsHtml}</div>`;
+  `<div class="ft-expired-shell"><header class="ft-expired-intro"><h1 data-job-landing="${landing.canton ?? ''}">${esc(landing.heading)}</h1></header>\n${landing.sectionsHtml}</div>`;
  // No late archive reader needs the full active records after this projection.
  // Clearing the shared array also severs the reference held by the memory
  // context; the compact bridge records remain bounded to route/title fields.
