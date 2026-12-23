@@ -60,6 +60,7 @@ import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
+import { followsTariffYear, withYear } from '../services/seo/tariffYearTitle';
 import { EDITORIAL_TEAM_ID } from '../services/seo/organizationLd';
 import { localizeOfficialSourceRootLinks } from './shared/officialSourceRootLinks';
 import { countItalianFrontaliereArticleDetails, formatArticleCountEvidence } from './shared/publishedMeasurements.mjs';
@@ -3421,7 +3422,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  }
  }
- seoMap.set(seoKey(cp), { title, desc, ogT, ogD, h1: h1 || undefined, sd });
+ const dated = (text: string) => (followsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
+ seoMap.set(seoKey(cp), { title: dated(title), desc: dated(desc), ogT: dated(ogT), ogD: dated(ogD), h1: h1 ? dated(h1) : undefined, sd });
  }
  }
 
@@ -3551,16 +3553,16 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // URL slug instead of falling back to Italian metadata.
  const LOCALE_HOME: Record<string, { title: string; desc: string }> = {
  en: {
- title: 'Cross-Border Worker Tax Simulator 2026 | Frontaliere Ticino',
- desc: 'Free tax simulation for cross-border workers Switzerland-Italy 2026: calculate net salary, Swiss withholding tax, Italian IRPEF, AVS/LPP pensions.',
+ title: `Cross-Border Worker Tax Simulator ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
+ desc: `Free tax simulation for cross-border workers Switzerland-Italy ${BUILD_TARIFF_YEAR}: calculate net salary, Swiss withholding tax, Italian IRPEF, AVS/LPP pensions.`,
  },
  de: {
- title: 'Grenzgänger Steuersimulator 2026 | Frontaliere Ticino',
- desc: 'Kostenlose Steuersimulation für Grenzgänger Schweiz-Italien 2026: Nettolohn berechnen, Quellensteuer Tessin, IRPEF Italien, AHV/BVG.',
+ title: `Grenzgänger Steuersimulator ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
+ desc: `Kostenlose Steuersimulation für Grenzgänger Schweiz-Italien ${BUILD_TARIFF_YEAR}: Nettolohn berechnen, Quellensteuer Tessin, IRPEF Italien, AHV/BVG.`,
  },
  fr: {
- title: 'Simulateur Fiscal Frontalier 2026 | Frontaliere Ticino',
- desc: 'Simulation fiscale gratuite pour frontaliers Suisse-Italie 2026 : calcul salaire net, impôt à la source Tessin, IRPEF Italie, AVS/LPP.',
+ title: `Simulateur Fiscal Frontalier ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
+ desc: `Simulation fiscale gratuite pour frontaliers Suisse-Italie ${BUILD_TARIFF_YEAR} : calcul salaire net, impôt à la source Tessin, IRPEF Italie, AVS/LPP.`,
  },
  };
 
