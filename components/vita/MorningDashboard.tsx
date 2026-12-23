@@ -534,22 +534,24 @@ const MorningDashboard: React.FC = () => {
  </div>
 
  {/* 3-Day Forecast */}
- {(weatherLoading || weather.lugano || weather.como) && (
  <div className="bg-surface/60 rounded-2xl border border-edge p-3 sm:p-5 space-y-4">
  <h3 className="font-bold text-heading flex items-center gap-2 text-sm sm:text-base">
  <Cloud className="w-4 h-4 text-info" />
  {t('morning.forecast.title')}
  </h3>
- <Pending when={weatherLoading} className="grid grid-cols-1 sm:grid-cols-2 gap-4" cover={<Spinner tone="border-info" />}>
- {(weatherLoading || weather.lugano) && (
- <ForecastStrip location={weather.lugano ?? PENDING_WEATHER} flag="🇨🇭" t={t} />
- )}
- {(weatherLoading || weather.como) && (
- <ForecastStrip location={weather.como ?? PENDING_WEATHER} flag="🇮🇹" t={t} />
- )}
+ <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+ {([['lugano', '🇨🇭'], ['como', '🇮🇹']] as const).map(([city, flag]) => (
+ <Pending
+ key={city}
+ when={weatherLoading || !weather[city]}
+ className="space-y-2"
+ cover={weatherLoading ? <Spinner tone="border-info" /> : <p className="text-sm text-muted">{t('morning.weather.unavailable')}</p>}
+ >
+ <ForecastStrip location={weather[city] ?? PENDING_WEATHER} flag={flag} t={t} />
  </Pending>
+ ))}
  </div>
- )}
+ </div>
  </div>
  );
 };
@@ -652,7 +654,7 @@ interface ForecastStripProps {
 }
 
 const ForecastStrip: React.FC<ForecastStripProps> = ({ location, flag, t }) => (
- <div className="space-y-2">
+ <>
  <div className="text-sm font-semibold text-body flex items-center gap-1.5">
  <span>{flag}</span> {location.name}
  </div>
@@ -683,7 +685,7 @@ const ForecastStrip: React.FC<ForecastStripProps> = ({ location, flag, t }) => (
  );
  })}
  </div>
- </div>
+ </>
 );
 
 export default MorningDashboard;
