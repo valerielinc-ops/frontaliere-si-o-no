@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T13:03:35.823Z",
+  "updatedAt": "2026-12-23T12:47:33.140Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -2129,105 +2129,6 @@
         ]
       }
     },
-    "workable:guess-europe-b99d2f27b054:9d00992b0e78": {
-      "provider": "workable",
-      "jobId": "guess-europe-b99d2f27b054",
-      "jobSlug": "outlet-di-design-guess-europe-sagl-bioggio",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/714E573B01/apply",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/714E573B01/apply/",
-        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/714E573B01/apply/",
-        "checkedAt": "2026-12-17T18:21:01.120Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Headline",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Photo",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Education",
-            "type": "group",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Experience",
-            "type": "group",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Summary",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "workable:guess-europe-c1cf935f8ad7:5ab308c877b6": {
       "provider": "workable",
       "jobId": "guess-europe-c1cf935f8ad7",
@@ -2285,70 +2186,6 @@
           {
             "label": "Are you currently enrolled in a study program? Please note that this is mandatory in order to be eligible for an internship contract",
             "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
-    "workable:guess-europe-caf5e0fdd364:6252149370df": {
-      "provider": "workable",
-      "jobId": "guess-europe-caf5e0fdd364",
-      "jobSlug": "senior-content-specialista-guess-europe-sagl-bioggio",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/8B6EACA7AF/apply",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/8B6EACA7AF/apply/",
-        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/8B6EACA7AF/apply/",
-        "checkedAt": "2026-12-17T18:21:04.245Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "A portfolio demonstrating relevant creative development and hands-on art direction experience across different formats is required.",
-            "type": "file",
             "required": true,
             "kind": "question",
             "section": "Details"
@@ -5413,135 +5250,6 @@
         "jobUrl": "https://jobs.lever.co/sonarsource/5fb545c6-9c83-4abf-a83b-36c6b4491e18",
         "checkedAt": "2026-12-17T18:21:26.635Z",
         "stage": "Technical Product Manager - Code Quality",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-3b0f6bcba4d5:a5195a742fda": {
-      "provider": "lever",
-      "jobId": "sonarsource-3b0f6bcba4d5",
-      "jobSlug": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec",
-        "checkedAt": "2026-12-18T11:43:22.118Z",
-        "stage": "Engineering Manager",
         "fields": [
           {
             "label": "Resume/CV",
@@ -24311,7 +24019,7 @@
         "provider": "workable",
         "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/37E3AB3E36/apply/",
         "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/37E3AB3E36/apply/",
-        "checkedAt": "2026-11-22T13:41:24.532Z",
+        "checkedAt": "2026-12-23T12:47:32.926Z",
         "stage": "",
         "fields": [
           {
@@ -33003,91 +32711,6 @@
         ]
       }
     },
-    "workable:sophia-genetics-e06aeafbd4fa:076577fe4fee": {
-      "provider": "workable",
-      "jobId": "sophia-genetics-e06aeafbd4fa",
-      "jobSlug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/0865763833/",
-        "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833/",
-        "checkedAt": "2026-12-16T01:38:52.191Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you legally authorized to work in Switzerland without requiring visa sponsorship?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Are you looking for 6-months internship starting from February ?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "This position is a hybrid role that requires 3 days onsite our Rolle, Switzerland office. Are you living near Rolle OR are you planning to relocate?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "lever:tsmg-2d2283cb9788:498178ac5f4b": {
       "provider": "lever",
       "jobId": "tsmg-2d2283cb9788",
@@ -39217,6 +38840,660 @@
           }
         ]
       }
+    },
+    "workable:guess-europe-55e103f10872:f9bd32db05e8": {
+      "provider": "workable",
+      "jobId": "guess-europe-55e103f10872",
+      "jobSlug": "sales-associate-shonenwerd-fashion-fish-hourly-40-60p-guess-europe-sagl-schonenwerd-switzerland",
+      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/5AA576D535/apply",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/5AA576D535/apply/",
+        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/5AA576D535/apply/",
+        "checkedAt": "2026-12-23T12:47:32.762Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Vorname",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Persönliche Angaben"
+          },
+          {
+            "label": "Nachname",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Persönliche Angaben"
+          },
+          {
+            "label": "E-Mail-Adresse",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Persönliche Angaben"
+          },
+          {
+            "label": "Adresse",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Persönliche Angaben"
+          },
+          {
+            "label": "Foto",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Persönliche Angaben"
+          },
+          {
+            "label": "Lebenslauf",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profil"
+          },
+          {
+            "label": "Anschreiben",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-d8914d9b7217:f963d777d565": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-d8914d9b7217",
+      "jobSlug": "ngs-lab-technician-qc-6m-contract-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/687CEC4C2A",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/687CEC4C2A/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/687CEC4C2A/",
+        "checkedAt": "2026-12-23T12:47:32.782Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland? Are you a Swiss citizen or an EU citizen with a permit?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience working within a molecular biology laboratory and proficient in the use of lab equipment?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have hands on experience with NGS techniques?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your most significant or interesting exposure or utilisation with NGS techniques? (Maybe tell us about your most interesting study, the volume of experiments or even an exciting story where something went wrong!)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As an international organisation, English is our primary language and you CV will be reviewed by English-Only speakers. Are you a fluent English speaker, and have you remembered to include your CV in English?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2886701:8d61bc34812a": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2886701",
+      "jobSlug": "deputy-teamlead-outbound-parcels-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-outbound-parcels/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-outbound-parcels/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-outbound-parcels/c/new",
+        "checkedAt": "2026-12-23T12:47:32.780Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Die Tätigkeit beinhaltet viel Gehen, Stehen sowie das Bewegen von Waren. Kannst du diese Anforderungen uneingeschränkt erfüllen?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Unsere Schichten finden zwischen 05:00 und 23:00 Uhr statt. Dabei wird im Zweischichtbetrieb gearbeitet, und es können gelegentlich Samstagseinsätze (ca. 1x pro Monat) anfallen. Bist du damit einverstanden?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie planst du die Anreise nach Willisau, damit du unsere Arbeitszeiten im Schichtbetrieb zuverlässig einhalten kannst?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Eigenes Auto / Motorrad / Roller",
+              "Öffentliche Verkehrsmittel",
+              "Sonstiges z.B. Fahrgemeinschaft",
+              "Ich kann die Anreise zu den gewünschten Schichtzeiten nicht sicherstellen."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2887625:e6a3142c2a39": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2887625",
+      "jobSlug": "business-owner-shop-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/business-owner-shop/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/business-owner-shop/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/business-owner-shop/c/new",
+        "checkedAt": "2026-12-23T12:47:32.783Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Was ist dein gewünschtes Arbeitspensum?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "80 %",
+              "90 %",
+              "100 %"
+            ]
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2887653:d7d06f4550c5": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2887653",
+      "jobSlug": "commercial-analyst-in-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/commercial-analystin/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/commercial-analystin/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/commercial-analystin/c/new",
+        "checkedAt": "2026-12-23T12:47:32.928Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Was ist dein gewünschtes Arbeitspensum?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "80 %",
+              "90%",
+              "100 %"
+            ]
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Berufserfahrung bringst du im Handel oder E-Commerce mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Branchenerfahrung",
+              "Erfahrung in einer vergleichbaren Branche",
+              "Direkte Berufserfahrung im Handel oder E-Commerce"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der Erstellung von Business Cases, Simulationen und der Ableitung datenbasierter Handlungsempfehlungen für Entscheidungsträger:innen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine praktische Erfahrung",
+              "Mitwirkung bei entsprechenden Analysen",
+              "Eigenständige Erstellung von Analysen und Ableitung konkreter Handlungsempfehlungen"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2888129:44adb2abed92": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2888129",
+      "jobSlug": "senior-software-engineer-logistics-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-logistics/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-logistics/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-logistics/c/new",
+        "checkedAt": "2026-12-23T12:47:33.009Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viele Jahre praktische Berufserfahrung bringst du in der Backend-Softwareentwicklung mit Java oder einer vergleichbaren Sprache (z. B. Kotlin, C#) mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "1 bis unter 3 Jahre",
+              "Erste Erfahrung (unter 1 Jahr)",
+              "Keine Erfahrung / keine Kenntnisse",
+              "3 bis 5 Jahre",
+              "Mehr als 5 Jahre"
+            ]
+          },
+          {
+            "label": "Wie sicher bist du im produktiven Umgang mit SQL und Datenmodellierung?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Sicher – regelmässige Arbeit mit SQL und relationalen Datenbanken im Projektalltag",
+              "Sehr sicher – regelmässiger produktiver Einsatz (komplexe Abfragen, Schema-Design, Performance)",
+              "Keine praktische Erfahrung mit SQL und Datenmodellierung",
+              "Grundkenntnisse – bisher nur einfache Abfragen oder sporadischer Einsatz"
+            ]
+          },
+          {
+            "label": "Bist du bereit, mindestens zwei Tage pro Woche vor Ort am Standort Mägenwil zu arbeiten?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja",
+              "Nein"
+            ]
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -39435,27 +39712,11 @@
       "attemptCount": 2,
       "outcome": "empty"
     },
-    "workable:guess-europe-b99d2f27b054:9d00992b0e78": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/714E573B01/apply",
-      "attemptedAt": "2026-12-17T18:21:01.120Z",
-      "nextAttemptAt": "2027-01-16T18:21:03.113Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "workable:guess-europe-c1cf935f8ad7:5ab308c877b6": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/D08822164A/apply",
       "attemptedAt": "2026-12-17T18:21:03.346Z",
       "nextAttemptAt": "2027-01-16T18:21:03.517Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "workable:guess-europe-caf5e0fdd364:6252149370df": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/8B6EACA7AF/apply",
-      "attemptedAt": "2026-12-17T18:21:04.245Z",
-      "nextAttemptAt": "2027-01-16T18:21:04.441Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -39689,14 +39950,6 @@
       "attemptedAt": "2026-12-17T18:21:26.635Z",
       "nextAttemptAt": "2027-01-16T18:21:36.288Z",
       "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-3b0f6bcba4d5:a5195a742fda": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/0be36184-e735-42ba-8195-050c848a4fec",
-      "attemptedAt": "2026-12-18T11:43:22.118Z",
-      "nextAttemptAt": "2027-01-17T11:43:25.859Z",
-      "attemptCount": 3,
       "outcome": "captured"
     },
     "lever:sonarsource-1c5213613180:17f97b1e38d4": {
@@ -40958,9 +41211,9 @@
     "workable:guess-europe-2d652c3a8d95:7a3f2a2cada6": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/37E3AB3E36/apply",
-      "attemptedAt": "2026-11-22T13:41:24.532Z",
-      "nextAttemptAt": "2026-12-22T13:41:24.701Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-23T12:47:32.926Z",
+      "nextAttemptAt": "2027-01-22T12:47:33.009Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "greenhouse:proton-a30d2dfd8406:d5876e480332": {
@@ -41579,14 +41832,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "workable:sophia-genetics-e06aeafbd4fa:076577fe4fee": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833",
-      "attemptedAt": "2026-12-16T01:38:52.191Z",
-      "nextAttemptAt": "2027-01-15T01:38:52.384Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "lever:tsmg-2d2283cb9788:498178ac5f4b": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
@@ -42000,6 +42245,54 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
       "attemptedAt": "2026-12-22T13:03:30.603Z",
       "nextAttemptAt": "2027-01-21T13:03:35.819Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:guess-europe-55e103f10872:f9bd32db05e8": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/5AA576D535/apply",
+      "attemptedAt": "2026-12-23T12:47:32.762Z",
+      "nextAttemptAt": "2027-01-22T12:47:32.926Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-d8914d9b7217:f963d777d565": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/687CEC4C2A",
+      "attemptedAt": "2026-12-23T12:47:32.782Z",
+      "nextAttemptAt": "2027-01-22T12:47:32.928Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2886701:8d61bc34812a": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-outbound-parcels/c/new",
+      "attemptedAt": "2026-12-23T12:47:32.780Z",
+      "nextAttemptAt": "2027-01-22T12:47:33.136Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2887625:e6a3142c2a39": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/business-owner-shop/c/new",
+      "attemptedAt": "2026-12-23T12:47:32.783Z",
+      "nextAttemptAt": "2027-01-22T12:47:33.136Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2887653:d7d06f4550c5": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/commercial-analystin/c/new",
+      "attemptedAt": "2026-12-23T12:47:32.928Z",
+      "nextAttemptAt": "2027-01-22T12:47:33.136Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2888129:44adb2abed92": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-logistics/c/new",
+      "attemptedAt": "2026-12-23T12:47:33.009Z",
+      "nextAttemptAt": "2027-01-22T12:47:33.137Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

@@ -27,7 +27,12 @@
  */
 
 import { ADS_CONSENT_DENIED, ADS_CONSENT_GRANTED, getAdsConsent } from './adsConsent';
-import { offerwallGateStatus, type OfferwallGateStatus } from './offerwallClickGate';
+import {
+  isOfferwallStaged,
+  offerwallGateStatus,
+  parkedOfferwallRoot,
+  type OfferwallGateStatus,
+} from './offerwallClickGate';
 
 export type OfferwallConsentState = 'granted' | 'denied' | 'none';
 
@@ -61,6 +66,51 @@ export function planOfferwallClick(
   if (consent === 'none') return 'consent';
   if (status === 'held') return 'offerwall';
   return canReload ? 'reload' : 'gpt';
+}
+
+export interface OfferwallPageState {
+  status: OfferwallGateStatus;
+  consent: OfferwallConsentState;
+  /** An Offerwall released on this page view is still parked or off screen, ready for a click. */
+  pendingOfferwall: boolean;
+  adBlocked: boolean;
+}
+
+/** What this page view can still do with the Offerwall. */
+export function readOfferwallPageState(win: Window = window): OfferwallPageState {
+  const signals = win as Window & {
+    __ftAdBlock?: { blocked?: boolean; adsAllowed?: boolean };
+    __ftAdBlockProbe?: string;
+  };
+  return {
+    status: offerwallGateStatus(win),
+    consent: offerwallConsentState(),
+    pendingOfferwall: parkedOfferwallRoot(win.document) !== null || isOfferwallStaged(win.document),
+    adBlocked: (signals.__ftAdBlock?.blocked === true || signals.__ftAdBlockProbe === 'blocked')
+      && signals.__ftAdBlock?.adsAllowed !== true,
+  };
+}
+
+/**
+ * Whether opening another job must be a real page load: this page view can no
+ * longer serve an Offerwall and a fresh one can hold it before "Candidati" is
+ * clicked (GA4 12/10 → 22/11: a reload at the free click shows the video half
+ * the time, after a long wait). `directOpen`: the visitor is just opening the
+ * job, not continuing "Candidati", a sign-in or an unlock, whose open offer a
+ * page load would drop. `offersOfferwall`: "Candidati" on that job would open
+ * the rewarded offer.
+ */
+export function shouldOpenJobWithPageLoad(
+  { status, consent, pendingOfferwall, adBlocked, directOpen, offersOfferwall, bot }: OfferwallPageState & {
+    directOpen: boolean;
+    offersOfferwall: boolean;
+    bot: boolean;
+  },
+): boolean {
+  if (!directOpen || !offersOfferwall || bot || adBlocked || pendingOfferwall) return false;
+  if (status === 'released' || status === 'off_board') return true;
+  // Suppressed for want of a decision that has arrived since.
+  return status === 'suppressed' && consent !== 'none';
 }
 
 /**
