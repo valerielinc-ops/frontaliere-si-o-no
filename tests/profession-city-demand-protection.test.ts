@@ -150,7 +150,7 @@ describe('profession-city 90-day GSC demand protection', () => {
     expect(page.html).toContain('Infermiere specializzato in assistenza 0');
     expect(page.html).toContain('Infermiere specializzato in assistenza 1');
     expect(page.html).not.toMatch(/(?:almeno|at least|mindestens|au moins)\s+3\s+(?:annunci|offerte|jobs|Stellen|offres)/i);
-    const insights = renderProfessionCityOffers('it', snapshot(2).jobs!);
+    const insights = renderProfessionCityOffers('it', snapshot(2).jobs!, 'TI');
     expect(insights).toContain('Infermiere specializzato in assistenza 0');
     expect(insights).not.toMatch(/(?:almeno|at least|mindestens|au moins)\s+3\s+(?:annunci|offerte|jobs|Stellen|offres)/i);
 

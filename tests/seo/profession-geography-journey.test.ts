@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { renderProfessionCantonPage } from '../../build-plugins/professionCantonLandings';
 import { renderProfessionCityPage } from '../../build-plugins/professionCityLandings';
-import { buildProfessionCityPath, getProfessionCityDef } from '../../build-plugins/professionCityData';
+import { buildProfessionCityPath } from '../../build-plugins/professionCityData';
 import {
   PROFESSION_JOURNEY_ANCHORS,
   buildProfessionJourneyAlertHref,
@@ -200,9 +200,9 @@ describe('profession canton journey', () => {
 
 describe('profession city journey', () => {
   const CITY_CASES = [
-    { city: 'lugano', canton: 'TI', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
-    { city: 'zurich', canton: 'ZH', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
-    { city: 'basel', canton: 'BASILEA', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
+    { city: 'lugano', canton: 'TI', names: { it: 'Lugano', en: 'Lugano', de: 'Lugano', fr: 'Lugano' }, locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
+    { city: 'zurich', canton: 'ZH', names: { it: 'Zurigo', en: 'Zurich', de: 'Zürich', fr: 'Zurich' }, locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
+    { city: 'basel', canton: 'BASILEA', names: { it: 'Basilea', en: 'Basel', de: 'Basel', fr: 'Bâle' }, locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
   ] as const;
 
   it.each(CITY_CASES.flatMap((city) => LOCALES.map((locale) => [city, locale] as const)))(
@@ -241,11 +241,10 @@ describe('profession city journey', () => {
       expect(html).not.toContain(`href="${boardPath}"`);
       expect(html).toContain(NET_TICINO_SCOPE_COPY[locale]);
       expect(html).toContain(NET_TICINO_VISIBLE_COPY[locale]);
-      const cityDef = getProfessionCityDef(city.city);
       const cityRole = professionRoleKeyword(locale, 'infermiere').replace(/-/g, ' ');
       const localizedCityRole = cityRole.charAt(0).toUpperCase() + cityRole.slice(1);
       expect(professionJourneyAriaLabel(html)).toBe(
-        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${locale === 'it' && city.city === 'zurich' ? 'Zurigo' : cityDef?.display}`,
+        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${city.names[locale]}`,
       );
     },
   );

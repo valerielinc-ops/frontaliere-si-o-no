@@ -421,7 +421,7 @@ export function renderProfessionCityPage(opts: {
   // Il contenuto che solo questa coppia ha: le sue offerte reali, poi la
   // stessa professione nelle altre città e le altre professioni della città
   // (#11678). Vuoto quando non c'è dato: niente sezione.
-  const offers = renderProfessionCityOffers(locale, snapshot.jobs ?? snapshot.featured, DRIVEBY_AD_SNIPPET);
+  const offers = renderProfessionCityOffers(locale, snapshot.jobs ?? snapshot.featured, def.cantonUrlKey);
   const allOffers = total > 0
     ? `<p class="my-3"><a href="${esc(roleSearchHref)}" class="inline-block py-3 font-semibold text-accent hover:underline">${esc(c.allOffers(total))} →</a></p>`
     : '';
@@ -465,6 +465,7 @@ export function renderProfessionCityPage(opts: {
 ${header}
 ${offers}
 ${allOffers}
+${DRIVEBY_AD_SNIPPET}
 ${tiles}
 ${salary.noteHtml}
 ${employers}
@@ -472,9 +473,12 @@ ${journeyHtml}
 ${insights}
 <p class="my-4"><a href="${esc(ctaHref)}" class="${CTA_PRIMARY_CLASS}">${esc(c.cta(cityDisplay))} →</a></p>
 ${professionCityInlineAd}</div>`;
+  // The end multiplex is gated without the in-feed items, so they never displace
+  // it: the shell prunes them from the end when the page cannot carry every unit.
+  const gateContent = mainContent.replace(/<li class="ft-infeed-ad\b[\s\S]*?<\/li>/g, '');
   const main = mainContent.replace(
     /<\/div>$/,
-    `${endOfContentMultiplexHtml({ indexable: true, contentHtml: mainContent })}</div>`,
+    `${endOfContentMultiplexHtml({ indexable: true, contentHtml: gateContent })}</div>`,
   );
 
   const breadcrumbLd = {

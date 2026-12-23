@@ -7,11 +7,11 @@
 import type { ProfessionId, ProfessionLocale } from './professionLandingsData';
 import type { CityHubKey } from './cityJobsHub';
 
-type RoleNames = Readonly<Record<ProfessionLocale, string>>;
+type LocaleNames = Readonly<Record<ProfessionLocale, string>>;
 
-const names = (it: string, en: string, de: string, fr: string): RoleNames => ({ it, en, de, fr });
+const names = (it: string, en: string, de: string, fr: string): LocaleNames => ({ it, en, de, fr });
 
-const ROLE_NAMES: Readonly<Record<ProfessionId, RoleNames>> = {
+const ROLE_NAMES: Readonly<Record<ProfessionId, LocaleNames>> = {
   infermiere: names('Infermiere', 'Nurse', 'Krankenpfleger', 'Infirmier'),
   operaio: names('Operaio', 'Worker', 'Arbeiter', 'Ouvrier'),
   impiegato: names('Impiegato', 'Clerk', 'Sachbearbeiter', 'Employé'),
@@ -50,18 +50,30 @@ export function professionCityRoleInSentence(locale: ProfessionLocale, id: Profe
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
 
-const IT_CITY_NAMES: Readonly<Record<string, string>> = { zurich: 'Zurigo', geneve: 'Ginevra' };
+const CITY_NAMES: Readonly<Record<string, LocaleNames>> = {
+  lugano: names('Lugano', 'Lugano', 'Lugano', 'Lugano'),
+  mendrisio: names('Mendrisio', 'Mendrisio', 'Mendrisio', 'Mendrisio'),
+  bellinzona: names('Bellinzona', 'Bellinzona', 'Bellinzona', 'Bellinzona'),
+  locarno: names('Locarno', 'Locarno', 'Locarno', 'Locarno'),
+  chiasso: names('Chiasso', 'Chiasso', 'Chiasso', 'Chiasso'),
+  zurich: names('Zurigo', 'Zurich', 'Zürich', 'Zurich'),
+  basel: names('Basilea', 'Basel', 'Basel', 'Bâle'),
+  bern: names('Berna', 'Bern', 'Bern', 'Berne'),
+  luzern: names('Lucerna', 'Lucerne', 'Luzern', 'Lucerne'),
+  geneve: names('Ginevra', 'Geneva', 'Genf', 'Genève'),
+  lausanne: names('Losanna', 'Lausanne', 'Lausanne', 'Lausanne'),
+};
 
-/** City name in running text; `display` is the native spelling used by default. */
+/** City name as the reader's language writes it; `display` covers an unlisted key. */
 export function professionCityName(locale: ProfessionLocale, cityKey: CityHubKey, display: string): string {
-  return (locale === 'it' && IT_CITY_NAMES[cityKey]) || display;
+  return CITY_NAMES[cityKey]?.[locale] ?? display;
 }
 
-/**
- * City name in the `<title>` and `<h1>`. In Italian «Zurigo» and «Ginevra» also
- * name the canton (its own landing family), so the city page says so.
- */
+/** In Italian these two also name the canton, which has its own landing family. */
+const IT_MARKED_AS_CITY: ReadonlySet<string> = new Set(['zurich', 'geneve']);
+
+/** City name in the `<title>` and `<h1>`: «Zurigo (città)», «Ginevra (città)». */
 export function professionCityHeadlineName(locale: ProfessionLocale, cityKey: CityHubKey, display: string): string {
   const name = professionCityName(locale, cityKey, display);
-  return locale === 'it' && IT_CITY_NAMES[cityKey] ? `${name} (città)` : name;
+  return locale === 'it' && IT_MARKED_AS_CITY.has(cityKey) ? `${name} (città)` : name;
 }

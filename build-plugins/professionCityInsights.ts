@@ -48,15 +48,20 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { renderPostedDateTime } from './shared/jobPostedDate';
 import { sanitizeJobTitleForDisplay, stripLiteralMarkdown } from './shared/stripLiteralMarkdown';
 import { isReportedAnnualChfSalary } from './shared/realSalaryMedian';
+import { infeedAdListItemHtml } from './lib/adSlotHtml';
+import { isInfeedAdExperimentActiveFromEnv, shouldSuppressManualInfeedAd } from '../services/adExperiment';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs';
 
 /** Offers listed per page; the link below them opens every offer. */
 export const MAX_OFFER_ROWS = 30;
-/** A list longer than AD_INSIDE_LIST_ABOVE takes the ad after its AD_AFTER_ROW-th row. */
-const AD_INSIDE_LIST_ABOVE = 4;
-const AD_AFTER_ROW = 3;
+/**
+ * In-feed ads of a list longer than INFEED_AD_ABOVE_ROWS: after the 3rd, 12th
+ * and 21st row. Wider than `shouldPlaceInfeedAd` because these rows are compact.
+ */
+const INFEED_AD_ABOVE_ROWS = 4;
+const INFEED_AD_ROWS = [3, 12, 21] as const;
 /** Other professions named per page. */
 export const MAX_OTHER_PROFESSIONS = 8;
 
@@ -168,23 +173,23 @@ function offerRow(job: FeaturedJob, locale: ProfessionLocale): string {
 }
 
 /**
- * The offers of one (city, profession) pair, together with the page's first ad
- * unit: inside a long list, right after a short one. The ad is emitted even with
- * no row to show, so the number of units never depends on the offers.
+ * The offers of one (city, profession) pair, with the in-feed ads of a long
+ * list: never after the last row, and suppressed on the same canton surfaces as
+ * every other job list.
  */
 export function renderProfessionCityOffers(
   locale: ProfessionLocale,
   jobs: readonly FeaturedJob[],
-  adHtml = '',
+  canton: string,
 ): string {
   const rows = distinctOffers(jobs, locale).map((job) => offerRow(job, locale));
-  const adInside = adHtml !== '' && rows.length > AD_INSIDE_LIST_ABOVE;
-  // An `<li>` wrapper, like the in-feed ads of the shared job-card list.
-  if (adInside) rows.splice(AD_AFTER_ROW, 0, `<li>${adHtml}</li>`);
-  const list = rows.length > 0
-    ? `<section data-profession-city-offers="1" class="mt-4"><ul role="list" class="list-none p-0 m-0">${rows.join('')}</ul></section>`
-    : '';
-  return [list, adInside ? '' : adHtml].filter(Boolean).join('\n');
+  if (rows.length === 0) return '';
+  const adsAllowed = rows.length > INFEED_AD_ABOVE_ROWS
+    && !shouldSuppressManualInfeedAd(canton, { active: isInfeedAdExperimentActiveFromEnv(process.env) });
+  const positions = adsAllowed ? INFEED_AD_ROWS.filter((row) => row < rows.length) : [];
+  // Last position first, so the earlier ones keep their row index.
+  for (const row of [...positions].reverse()) rows.splice(row, 0, infeedAdListItemHtml());
+  return `<section data-profession-city-offers="1" class="mt-4"><ul role="list" class="list-none p-0 m-0">${rows.join('')}</ul></section>`;
 }
 
 interface Ranked {

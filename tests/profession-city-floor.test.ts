@@ -13,7 +13,11 @@ import {
   professionCityLandings,
   renderProfessionCityPage,
 } from '../build-plugins/professionCityLandings';
-import { buildProfessionCityPath } from '../build-plugins/professionCityData';
+import { buildProfessionCityPath, PROFESSION_CITY_DEFS } from '../build-plugins/professionCityData';
+import { professionCityName } from '../build-plugins/professionCityNames';
+import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
+import { INFEED_AD_EXPERIMENT_RC_KILL_KEY, INFEED_AD_TREATMENT_CANTONS } from '../services/adExperiment';
+import { hasEnoughContentForStaticAd } from '../scripts/adsense-prereview-thresholds.mjs';
 import { isProfessionCantonPath } from '../build-plugins/professionCantonData';
 import { PROFESSION_LOCALES, type ProfessionLocale } from '../build-plugins/professionLandingsData';
 import {
@@ -358,66 +362,195 @@ describe('title and H1 carry the number of offers', () => {
     expect(headline('it', 'zurich', 2).h1).toContain('Zurigo (città)');
     expect(headline('it', 'geneve', 2).h1).toContain('Ginevra (città)');
     expect(headline('de', 'zurich', 2).title).not.toContain('(');
+    expect(headline('it', 'bern', 2).title).toBe('Infermiere a Berna: 2 offerte di lavoro');
     // Running text uses the Italian name without the qualifier.
     expect(headline('it', 'zurich', 2).html).toContain('Infermiere · Zurigo</span>');
   });
 });
 
-describe('first ad unit and update date', () => {
-  const job = (n: number): FeaturedJob => ({
-    id: `a${n}`, title: `Offer ${n}`, titleByLocale: {}, company: `ACME ${n}`, companyKey: null, companyDomain: null,
-    city: 'Lugano', addressLocality: 'Lugano', canton: 'TI', contract: null, salaryMin: null, salaryMax: null,
-    postedDate: '', daysAgo: 9999, slug: `a${n}`, slugByLocale: {}, employmentType: null, url: null,
+describe('city names follow the language of the page', () => {
+  const NAMES: Record<string, Record<ProfessionLocale, string>> = {
+    lugano: { it: 'Lugano', en: 'Lugano', de: 'Lugano', fr: 'Lugano' },
+    mendrisio: { it: 'Mendrisio', en: 'Mendrisio', de: 'Mendrisio', fr: 'Mendrisio' },
+    bellinzona: { it: 'Bellinzona', en: 'Bellinzona', de: 'Bellinzona', fr: 'Bellinzona' },
+    locarno: { it: 'Locarno', en: 'Locarno', de: 'Locarno', fr: 'Locarno' },
+    chiasso: { it: 'Chiasso', en: 'Chiasso', de: 'Chiasso', fr: 'Chiasso' },
+    zurich: { it: 'Zurigo', en: 'Zurich', de: 'Zürich', fr: 'Zurich' },
+    basel: { it: 'Basilea', en: 'Basel', de: 'Basel', fr: 'Bâle' },
+    bern: { it: 'Berna', en: 'Bern', de: 'Bern', fr: 'Berne' },
+    luzern: { it: 'Lucerna', en: 'Lucerne', de: 'Luzern', fr: 'Lucerne' },
+    geneve: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' },
+    lausanne: { it: 'Losanna', en: 'Lausanne', de: 'Lausanne', fr: 'Lausanne' },
+  };
+  const cases = PROFESSION_CITY_DEFS.flatMap((def) =>
+    PROFESSION_LOCALES.map((locale) => [def.key, locale, def.display] as const),
+  );
+
+  it('covers the eleven cities', () => {
+    expect(PROFESSION_CITY_DEFS.map((def) => def.key).sort()).toEqual(Object.keys(NAMES).sort());
   });
-  const render = (locale: ProfessionLocale, count: number): string => {
-    const jobs = Array.from({ length: count }, (_, i) => job(i));
+
+  it.each(cases)('%s in %s', (key, locale, display) => {
+    expect(professionCityName(locale, key, display)).toBe(NAMES[key][locale]);
+  });
+
+  const snapshot: ProfessionJobsSnapshot = {
+    liveCount: 3, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [{ name: 'ACME', count: 3 }],
+  };
+
+  it.each(PROFESSION_LOCALES.flatMap((locale) => ['bern', 'basel', 'luzern', 'lausanne'].map((key) => [locale, key] as const)))(
+    '%s %s: the same name in title, H1, breadcrumb, headings and link to the hub',
+    (locale, cityKey) => {
+      const { html } = renderProfessionCityPage({ locale, cityKey, id: 'infermiere', snapshot, distDir: '' });
+      const name = NAMES[cityKey][locale];
+      const of = (re: RegExp): string => re.exec(html)?.[0] ?? '';
+      expect(of(/<title>[^<]*<\/title>/)).toContain(name);
+      expect(of(/<h1[^>]*>[^<]*<\/h1>/)).toContain(name);
+      expect(of(/<nav aria-label="?breadcrumb"?[\s\S]*?<\/nav>/)).toContain(`· ${name}</span>`);
+      expect(of(/<h2[^>]*>(?:Chi assume|Who is hiring|Wer |Qui recrute)[^<]*<\/h2>/)).toContain(name);
+      expect(html).toMatch(new RegExp(`(?:offerte a|openings in|Stellen in|offres à) ${name}(?: ansehen)? →`));
+      // The address keeps the city key in every language.
+      expect(buildProfessionCityPath(locale, cityKey, 'infermiere')).toContain(`-${cityKey}-`);
+    },
+  );
+
+  it('keeps every title of the family within the limit', async () => {
+    const { PROFESSION_IDS: allIds } = await vi.importActual<typeof import('../build-plugins/professionLandingsData')>(
+      '../build-plugins/professionLandingsData',
+    );
+    const { professionCityRoleInSentence, professionCityRoleName, professionCityHeadlineName } =
+      await import('../build-plugins/professionCityNames');
+    const tooLong: string[] = [];
+    for (const def of PROFESSION_CITY_DEFS) {
+      for (const locale of PROFESSION_LOCALES) {
+        const city = professionCityHeadlineName(locale, def.key, def.display);
+        for (const id of allIds) {
+          // The shortest candidate of the cascade must fit, or the title is cut.
+          const shortest = {
+            it: `${professionCityRoleName(locale, id)} a ${city}`,
+            en: `${professionCityRoleName(locale, id)} jobs in ${city}`,
+            de: `${professionCityRoleName(locale, id)} Jobs in ${city}`,
+            fr: `Emploi ${professionCityRoleInSentence(locale, id)} à ${city}`,
+          }[locale];
+          if (shortest.length > TITLE_MAX_CHARS) tooLong.push(shortest);
+        }
+      }
+    }
+    expect(tooLong).toEqual([]);
+    const page = renderProfessionCityPage({
+      locale: 'it', cityKey: 'geneve', id: 'assistente-dentale', snapshot: { ...snapshot, liveCount: 308 }, distDir: '',
+    });
+    const title = /<title>([^<]*)<\/title>/.exec(page.html)?.[1].replace(/\s*\|\s*Frontaliere Ticino$/, '') ?? '';
+    expect(title).toContain('Assistente dentale a Ginevra (città): 308');
+    expect(title.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+  });
+});
+
+describe('ad units and update date', () => {
+  // Long enough titles that the page carries every ad it declares.
+  const LONG = 'for a registered nurse in the surgical ward and the day clinic, permanent position with shift work, '.repeat(3).trim();
+  const job = (n: number, tail: string): FeaturedJob => ({
+    id: `a${n}`, title: `Offer ${n} ${tail}`.trim(), titleByLocale: {}, company: `ACME ${n}`,
+    companyKey: null, companyDomain: null, city: 'Lugano', addressLocality: 'Lugano', canton: 'TI', contract: null,
+    salaryMin: null, salaryMax: null, postedDate: '', daysAgo: 9999, slug: `a${n}`, slugByLocale: {}, employmentType: null, url: null,
+  });
+  const render = (locale: ProfessionLocale, count: number, cityKey = 'lugano', tail = LONG): string => {
+    const jobs = Array.from({ length: count }, (_, i) => job(i, tail));
     const snapshot: ProfessionJobsSnapshot = {
       liveCount: count, fresh30Count: 0, medianSalaryChf: null, featured: jobs.slice(0, 3), jobs, topEmployers: [],
     };
-    return renderProfessionCityPage({ locale, cityKey: 'lugano', id: 'infermiere', snapshot, distDir: '' }).html;
+    return renderProfessionCityPage({ locale, cityKey, id: 'infermiere', snapshot, distDir: '' }).html;
   };
   const slots = (html: string): string[] =>
     [...html.matchAll(/<ins\b[^>]*\bdata-ad-slot="?(\d+)/g)].map((m) => m[1]);
-  const insAt = (html: string): number => html.search(/<ins\b[^>]*data-ad-slot/);
-  const offerRows = (html: string): number => html.match(/\/cerca-lavoro-ticino\/a\d+\//g)?.length ?? 0;
   const list = (html: string): string => /<section data-profession-city-offers[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+  const items = (html: string): string[] => list(html).match(/<li\b[\s\S]*?<\/li>/g) ?? [];
+  /** How many offer rows precede each in-feed ad of the list. */
+  const adsAfter = (html: string): number[] => {
+    let offers = 0;
+    const out: number[] = [];
+    for (const item of items(html)) {
+      if (item.includes('ft-infeed-ad')) out.push(offers);
+      else offers++;
+    }
+    return out;
+  };
 
-  it.each([3, 4])('with %i offers the ad follows the whole list, before the link to all of them', (count) => {
+  it.each([
+    [3, []],
+    [4, []],
+    [5, [3]],
+    [12, [3]],
+    [13, [3, 12]],
+    [21, [3, 12]],
+    [30, [3, 12, 21]],
+  ] as const)('with %i offers places the in-feed ads after rows %j, never after the last', (count, after) => {
     const html = render('it', count);
-    expect(list(html)).not.toContain('<ins');
-    expect(offerRows(list(html))).toBe(count);
-    expect(insAt(html)).toBeGreaterThan(html.indexOf(list(html)) + list(html).length);
-    expect(insAt(html)).toBeLessThan(html.indexOf(`Vedi tutte le ${count} offerte`));
+    expect(adsAfter(html)).toEqual(after);
+    expect(items(html)).toHaveLength(count + after.length);
+    expect(items(html).at(-1)).not.toContain('<ins');
+    // Every <ins> of the list is inside an <li>: the list has no other kind of child.
+    expect(list(html).replace(/<li\b[\s\S]*?<\/li>/g, '')).not.toMatch(/<(?:ins|div|a)\b/);
+    for (const item of items(html).filter((entry) => entry.includes('<ins'))) {
+      expect(slots(item)).toEqual([AD_SLOTS.JOBLIST_INFEED_DESKTOP.slot]);
+    }
+  });
+
+  it.each([3, 4, 5, 12, 13, 30])('with %i offers has one drive-by, after the list and the link to all of them', (count) => {
+    const html = render('it', count);
+    const units = slots(html);
+    const driveby = AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot;
+    expect(units.filter((unit) => unit === driveby)).toHaveLength(1);
+    expect(list(html)).not.toContain('ft-driveby-ad');
+    const link = html.indexOf(`Vedi tutte le ${count} offerte`);
+    const at = html.indexOf('ft-driveby-ad');
+    expect(link).toBeGreaterThan(html.indexOf(list(html)) + list(html).length);
+    expect(at).toBeGreaterThan(link);
+    expect(html.slice(link, at)).not.toContain('<ins');
+    expect(at).toBeLessThan(html.indexOf('Offerte attive</'));
     // 48 px of tap height for the link that follows the list.
     expect(html).toMatch(/class="inline-block py-3 [^"]*">Vedi tutte/);
+    // The other units keep their order behind the drive-by.
+    const rest = units.slice(units.indexOf(driveby));
+    expect(rest.slice(0, 2)).toEqual([driveby, AD_SLOTS.ARTICLE_INLINE_MOBILE.slot]);
+    expect(rest.slice(2).every((unit) => unit === AD_SLOTS.SSG_END_MULTIPLEX.slot)).toBe(true);
+    expect(hasEnoughContentForStaticAd(/<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? '', 0)).toBe(true);
   });
 
-  it.each([5, 30])('with %i offers the ad sits in its own list item after the third', (count) => {
-    const html = render('it', count);
-    const section = list(html);
-    expect(offerRows(section)).toBe(count);
-    expect(offerRows(section.slice(0, insAt(section)))).toBe(3);
-    // Every <ins> is inside an <li>: the list has no other kind of child.
-    const items = section.match(/<li\b[\s\S]*?<\/li>/g) ?? [];
-    expect(items).toHaveLength(count + 1);
-    expect(items[3]).toContain('<ins');
-    expect(items[3]).toContain('ft-driveby-ad');
-    expect(section.replace(/<li\b[\s\S]*?<\/li>/g, '')).not.toMatch(/<(?:ins|div|a)\b/);
+  it('drops the in-feed ads a thin page cannot carry, from the end', () => {
+    const short = 'x'.repeat(80);
+    // Text for four units: the second in-feed goes, the first stays.
+    expect(adsAfter(render('it', 13, 'lugano', short))).toEqual([3]);
+    expect(adsAfter(render('it', 5, 'lugano', short))).toEqual([]);
+    expect(slots(render('it', 5, 'lugano', short))).toContain(AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot);
   });
 
-  // Same sequences the renderer produced with the ad under the list; the end
-  // multiplex is content-gated and appears only on the long list.
-  it.each([
-    [3, false],
-    [4, false],
-    [5, false],
-    [30, true],
-  ] as const)('with %i offers keeps the same units in the same order', (count, multiplex) => {
-    expect(slots(render('it', count))).toEqual([
-      AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot,
-      AD_SLOTS.ARTICLE_INLINE_MOBILE.slot,
-      ...(multiplex ? [AD_SLOTS.SSG_END_MULTIPLEX.slot] : []),
-    ]);
+  it('never gives up the end multiplex to make room for an in-feed ad', () => {
+    const seen = new Set<string>();
+    for (let length = 0; length <= 400; length += 20) {
+      const units = slots(render('it', 5, 'lugano', 'x'.repeat(length)));
+      const infeed = units.includes(AD_SLOTS.JOBLIST_INFEED_DESKTOP.slot);
+      const multiplex = units.includes(AD_SLOTS.SSG_END_MULTIPLEX.slot);
+      seen.add(`${infeed}/${multiplex}`);
+    }
+    // Short page: neither. Longer: the multiplex first. Longest: both.
+    expect([...seen]).toEqual(['false/false', 'false/true', 'true/true']);
+  });
+
+  it('suppresses the in-feed ads on a treatment canton, and the kill switch restores them', () => {
+    const treatment = INFEED_AD_TREATMENT_CANTONS as Set<string>;
+    treatment.add('BASILEA');
+    try {
+      expect(adsAfter(render('it', 30, 'basel'))).toEqual([]);
+      expect(slots(render('it', 30, 'basel'))).toContain(AD_SLOTS.FT_DRIVEBY_ATF_DISPLAY.slot);
+      // Other cantons are not touched.
+      expect(adsAfter(render('it', 30, 'zurich'))).toEqual([3, 12, 21]);
+      vi.stubEnv(INFEED_AD_EXPERIMENT_RC_KILL_KEY, 'true');
+      expect(adsAfter(render('it', 30, 'basel'))).toEqual([3, 12, 21]);
+    } finally {
+      treatment.delete('BASILEA');
+      vi.unstubAllEnvs();
+    }
   });
 
   it.each([

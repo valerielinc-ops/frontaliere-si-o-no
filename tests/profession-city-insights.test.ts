@@ -198,8 +198,9 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
     const many = Array.from({ length: MAX_OFFER_ROWS + 5 }, (_, i) => ({ ...fakeJob('many', i), title: `Offerta ${i}` }));
     expect(distinctOffers(many, 'it')).toHaveLength(MAX_OFFER_ROWS);
     const shown = distinctOffers(snap.jobs!, 'it');
-    const html = renderProfessionCityOffers('it', snap.jobs!);
-    expect(html.match(/<li /g)).toHaveLength(shown.length);
+    const html = renderProfessionCityOffers('it', snap.jobs!, 'ZH');
+    // The in-feed ads have their own list items.
+    expect(html.match(/<li class="border-b/g)).toHaveLength(shown.length);
     for (const job of shown) expect(html).toContain(job.title);
   });
 
