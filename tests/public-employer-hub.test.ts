@@ -168,6 +168,12 @@ describe('description', () => {
     expect(description).not.toMatch(/pubblicata/);
   });
 
+  it('writes the first of the month as an ordinal where the language does', () => {
+    const first = (locale: 'it' | 'fr') => copyFor('stadt-zuerich', locale, 'ZH', 6, { deadline: '2999-01-01' }).description;
+    expect(first('fr')).toContain('Prochain délai de candidature : 1er janvier 2999.');
+    expect(first('it')).toContain('Prossima scadenza: 1° gennaio 2999.');
+  });
+
   it('never announces a past deadline', () => {
     const { description } = copyFor('stadt-zuerich', 'it', 'ZH', 6, { deadline: '2000-01-15' });
     expect(description).not.toMatch(/2000|scadenza/i);
@@ -184,6 +190,8 @@ describe('stated deadline in a row', () => {
     expect(openListingDeadline({ deadline: dayFromNow(-1) }, now)).toBe('');
     expect(openListingDeadline({ validThrough: dayFromNow(30) }, now)).toBe('');
     expect(openListingDeadline({ validThrough: dayFromNow(30), validThroughSource: 'source' }, now)).toBe(dayFromNow(30));
+    // Not calendar dates: printing them, or the day they roll over to, would invent a deadline.
+    for (const deadline of ['2999-02-30', '2999-13-45']) expect(openListingDeadline({ deadline }, now)).toBe('');
   });
 
   it('adds one chip and leaves the row byte-identical without it', () => {

@@ -9,7 +9,7 @@ import { cantonAtPhrase } from '../../services/cantonList';
 import { TITLE_MAX_CHARS, visibleLength } from '../../services/seo/job-board-titles';
 import { resolveJobCanton } from './cantonSection';
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
-import { formatPostingDay } from './jobPostedDate';
+import { formatDeadlineDay } from './jobPostedDate';
 import { formatLatestPostingSentence, latestReportedPostingDay } from './latestPostingDate';
 import { titleCaseLocalityIfLowercase } from './jobCardHtml';
 import { openListingDeadline, type PublicListingInput } from './publicSectorListings';
@@ -120,7 +120,7 @@ function describe(input: PublicEmployerHubInput, name: string, at: string): stri
   };
 
   const deadline = jobs.map((job) => openListingDeadline(job, now)).filter(Boolean).sort()[0];
-  if (deadline) add(`${DEADLINE_LABEL[locale]} ${formatPostingDay(deadline, locale)}.`);
+  if (deadline) add(`${DEADLINE_LABEL[locale]} ${formatDeadlineDay(deadline, locale)}.`);
 
   const places = topValues(
     jobs.map((job) => titleCaseLocalityIfLowercase(

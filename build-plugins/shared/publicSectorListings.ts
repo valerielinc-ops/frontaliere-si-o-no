@@ -8,6 +8,7 @@
 
 import { extractDeadline } from '../../scripts/lib/ticino-comuni-notice.mjs';
 import { resolveKnownJobCanton } from './cantonSection';
+import { postingCalendarDay } from './jobPostedDate';
 import { publicEmployerOf } from './publicEmployers';
 
 /** Public-sector employer matcher — covers cantonal, communal, parastatal entities. */
@@ -50,8 +51,9 @@ export function swissDay(now: number | Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
 }
 
+/** The ISO day a source states, or `''` when it is not a real calendar date. */
 function isoDay(value: string | undefined): string {
-  return /^\d{4}-\d{2}-\d{2}/.exec(value ?? '')?.[0] ?? '';
+  return /^\d{4}-/.test(value ?? '') ? postingCalendarDay(value) ?? '' : '';
 }
 
 /**

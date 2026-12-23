@@ -74,20 +74,26 @@ export function formatPostedOnSentence(day: string, locale: LandingLocale): stri
   }
 }
 
+/** Deadline date: Italian and French write the first of the month as an ordinal. */
+export function formatDeadlineDay(day: string, locale: LandingLocale): string {
+  const date = formatPostingDay(day, locale);
+  if (locale !== 'it' && locale !== 'fr') return date;
+  return date.replace(/^1 /, locale === 'it' ? '1° ' : '1er ');
+}
+
 /** "Candidature entro il 15 gennaio 2027" and its three siblings. */
 export function formatDeadlineSentence(day: string, locale: LandingLocale): string {
-  const dayOfMonth = Number(day.slice(8, 10));
-  const date = formatPostingDay(day, locale);
+  const date = formatDeadlineDay(day, locale);
   switch (locale) {
     case 'it':
       // «il 1°» is read «il primo», so only l’8 and l’11 elide.
-      return `Candidature entro ${[8, 11].includes(dayOfMonth) ? 'l’' : 'il '}${dayOfMonth === 1 ? date.replace(/^1 /, '1° ') : date}`;
+      return `Candidature entro ${[8, 11].includes(Number(day.slice(8, 10))) ? 'l’' : 'il '}${date}`;
     case 'en':
       return `Apply by ${date}`;
     case 'de':
       return `Bewerbung bis ${date}`;
     case 'fr':
-      return `Candidature jusqu’au ${dayOfMonth === 1 ? date.replace(/^1 /, '1er ') : date}`;
+      return `Candidature jusqu’au ${date}`;
   }
 }
 
