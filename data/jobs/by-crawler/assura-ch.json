@@ -1,7 +1,7 @@
 {
   "crawlerKey": "assura-ch",
-  "assembledAt": "2026-12-23T15:06:46.409Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:34:45.363Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "assura-ch-3bbdf9f3a33f",
@@ -123,7 +123,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:06:41.186Z",
+      "crawledAt": "2026-12-23T23:34:42.414Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T15:06:41.186Z",
+      "validThrough": "2027-02-06T23:34:42.414Z",
       "validThroughSource": "last-observed-window"
     }
   ]
