@@ -8475,8 +8475,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return eventId;
  };
 
- // Set only while a held tap is answered too late for a new tab (useHeldApplyTap).
- const applyInThisTabRef = useRef(false);
  const redirectExternalApplication = async (
   job: JobListing,
   surface: string,
@@ -8493,8 +8491,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    { ...assistedApplicationJobContext(job, assistedApplicationVariant), surface, ...extraParams },
   );
   try {
-   if (applyInThisTabRef.current) window.location.assign(applyDestination);
-   else window.open(applyDestination, '_blank', 'noopener,noreferrer');
+   window.open(applyDestination, '_blank', 'noopener,noreferrer');
   } catch {
    Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'handoff_error');
    setAuthError(t('jobBoard.authFailed'));
@@ -9250,6 +9247,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   openDetail(rewardedApplicationJob, true);
  }, [rewardedApplicationJob, authResolved, isJobDetailView]);
 
+ // True only while a held tap is answered too late for a new tab (useHeldApplyTap below).
+ const heldTapExpiredRef = useRef(false);
  const handleApply = (job: JobListing, surface = 'job_board_apply') => {
   if (candidateProposalId && job.id === selectedJob?.id) {
    const panel = document.getElementById(CANDIDATE_PROPOSAL_ANCHOR);
@@ -9311,6 +9310,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
      'rewarded_application_access_used',
      { ...assistedApplicationJobContext(job, assistedApplicationVariant), surface, access_expires_at: rewardedAccessExpiresAt, access_ttl_hours: REWARDED_APPLICATION_ACCESS_TTL_HOURS },
     );
+   }
+   if (heldTapExpiredRef.current) {
+    // A new tab would be blocked: as for a resumed click, the offer shows only
+    // its "open" card, whose click opens it.
+    applicationOfferOpenRef.current = true;
+    setRewardedApplicationOpenCardOnly(true);
+    setRewardedApplicationResumed(true);
+    setRewardedApplicationJob(job);
+    return;
    }
    void redirectExternalApplication(
     job,
@@ -9412,11 +9420,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   opensEmployer: Boolean(selectedJob) && isExternalApplicationJob(selectedJob!) && !conciergeAction.active
    && assistedApplicationVariant !== 'assisted_application'
    && !(assistedApplicationVariant === 'rewarded_ad' && !killSwitches.rewardedApplicationAd && getRewardedApplicationAccessExpiresAt() === null),
-  apply: (inThisTab) => {
-   if (!selectedJob) return;
-   applyInThisTabRef.current = inThisTab;
+  apply: (tapExpired) => {
+   // Without the rewarded offer there is no card to show, and a hand-off that
+   // cannot open must not be counted: the visitor has the commands of this view.
+   if (!selectedJob || (tapExpired && (assistedApplicationVariant !== 'rewarded_ad' || killSwitches.rewardedApplicationAd))) return;
+   heldTapExpiredRef.current = tapExpired;
    handleApply(selectedJob);
-   applyInThisTabRef.current = false;
+   heldTapExpiredRef.current = false;
   },
  });
 
