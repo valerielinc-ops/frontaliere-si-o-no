@@ -211,6 +211,7 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     const longDescArticle = { ...taxHub, descriptions: { ...taxHub.descriptions, it: 'a'.repeat(6000) } };
     const html = generateArticleHtml(longDescArticle, 'it', EMPTY_DATA, NO_DIST);
     const schema = pageSchemaOf(html)!;
+    // cron-count-ok: tetto fisso della descrizione JSON-LD, applicato a un testo di prova
     expect((schema.description as string).length).toBe(5000);
   });
 });
@@ -265,6 +266,7 @@ describe('old vs new cross-border worker guide (2027)', () => {
     }
 
     const faqs = guide.faqItems(locale, data);
+    // cron-count-ok: le quattro domande sono scritte nel generatore, non nel cambio
     expect(faqs).toHaveLength(4);
     const schema = extractJsonLd(html).find((s) => s['@type'] === 'FAQPage')!;
     const entries = schema.mainEntity as Array<{ name: string; acceptedAnswer: { text: string } }>;
