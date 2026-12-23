@@ -80,6 +80,9 @@ async function main() {
   // advertising-only reactivation exception without re-enabling newsletter,
   // JobAlert, brief or digest delivery.
   const sendableSubscribers = subscribers.filter((subscriber) => !isAdvertisingSuppressed(subscriber));
+  const autologinOff = new Set(subsSnap.docs
+    .filter((d) => d.data().autologin_enabled === false)
+    .map((d) => String(d.data().email || d.id).toLowerCase()));
   console.log(`[blast] ${ads.length} ad(s), ${subscribers.length} subscribers. mode=${SEND ? 'SEND' : 'DRY-RUN'}`);
 
   if (SEND) {
@@ -157,6 +160,8 @@ async function main() {
         preferencesUrl: makePreferencesUrl(r.email, locale, { fallbackUnsigned: true }),
         // Same label the CTA slug is built from → card city and linked page agree.
         locationLabel: firstLocationLabel,
+        // The canary goes to the owner: no sign-in code for that one.
+        autologin: !isCanaryJob(ad) && !autologinOff.has(String(r.email).toLowerCase()),
       });
       try {
         const { failed } = await sendEmailCascade([{

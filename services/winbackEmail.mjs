@@ -30,7 +30,13 @@
  * testable. Table-based inline-styled HTML for email-client compatibility.
  */
 import { renderEmailPreview } from '../functions/src/lib/emailPreview.js';
-import { makeAuthenticatedActionUrl, makeOneClickUnsubscribeUrl, makePreferencesUrl } from './newsletterUrls.mjs';
+import {
+  makeAuthenticatedActionUrl,
+  makeOneClickUnsubscribeUrl,
+  makePreferencesUrl,
+  signAutologinHrefs,
+  signAutologinTextLinks,
+} from './newsletterUrls.mjs';
 import { dataControllerFooterLine } from '../functions/src/lib/dataControllerIdentity.js';
 import { emailEngagementBannersText, renderEmailEngagementBanners } from '../functions/src/lib/emailEngagementBanners.js';
 
@@ -106,10 +112,12 @@ function norm(locale) {
 }
 
 /**
- * @param {{ email: string, locale?: string }} args
+ * @param {{ email: string, locale?: string, autologin?: boolean }} args `autologin: false`
+ *   leaves the preference and concierge links without a code (the resubscribe
+ *   button keeps its own: App.tsx refuses the action without it).
  * @returns {{ subject: string, html: string, text: string, unsubscribeUrl: string }}
  */
-export function buildWinbackEmail({ email, locale = 'it' }) {
+export function buildWinbackEmail({ email, locale = 'it', autologin = true }) {
   const l = norm(locale);
   const s = COPY[l];
   // Authenticated links (carry the `ac` autologin code) so the SPA accepts the
@@ -180,5 +188,11 @@ ${renderEmailPreview(s.preheader)}
   // Plain-text part mirrors the message (emoji stripped from the CTA label).
   const text = `${s.heading}\n\n${s.body.replace(/<[^>]+>/g, '')}\n\n${s.cta.replace(/^[^\w]+/, '').trim()}: ${stayUrl}\n\n${s.keepNote}\n\n${emailEngagementBannersText({ locale: l })}\n\n${s.unsub}: ${footerUnsubUrl}\n${s.prefs}: ${preferencesUrl}\n\nFrontaliere Ticino · frontaliereticino.ch\n${dataControllerFooterLine(l)}\n`;
 
-  return { subject: s.subject, html, text, unsubscribeUrl };
+  const signing = { autologin, utmSource: 'newsletter', utmCampaign: 'winback_stage2' };
+  return {
+    subject: s.subject,
+    html: signAutologinHrefs(html, email, signing),
+    text: signAutologinTextLinks(text, email, signing),
+    unsubscribeUrl,
+  };
 }

@@ -11,7 +11,10 @@
  * the employer withdrew (no refund).
  */
 
-import { buildOrderPageUrl } from './assistedApplicationNotifications.js';
+import {
+  buildAuthenticatedJobUrl,
+  buildAuthenticatedOrderPageUrl,
+} from './assistedApplicationNotifications.js';
 import { isCaptchaHandoffReason, isInfrastructureRetryHold, isRateLimitRetryHold } from './assistedApplicationPortalRetryPolicy.js';
 import { isPortalNeedsCandidateHold, portalStopContract } from './lib/portalStopCodes.js';
 import {
@@ -759,7 +762,9 @@ export function describeTakeover({ reason, stage, attempts, portalAutoRetryAt })
  * @param {{locale:string, name:string, job:string, company:string, jobUrl:string, reviewUrl:string,
  *   deadlineAt?:number, held?:boolean, fit?:'low'|'partial'|'far'|null, fitVia?:'answers'|'edit'|null,
  *   openQuestions?:number, reason?:string, price?:string, orderId:string, postalSubmission?:boolean,
- *   noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean, payLater?:boolean}} vars `fit` and `fitVia` as fitNoticeWording
+ *   noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean, payLater?:boolean,
+ *   autologin?:{email:string, autologinCode:string}|null}} vars `autologin`: the candidate's own, for the ad and
+ *   order links (never the token review link). `fit` and `fitVia` as fitNoticeWording
  *   (assistedApplicationFitNotice.js) gives them; production uses `noRefundAfterStartConsent` for accepted terms.
  *   `refundEndsAtStart` remains as a backwards-compatible alias for direct builder callers. `payLater`: the card is
  *   registered and nothing was charged («paga dopo»): every sentence about a refund becomes «non ti addebitiamo / non ti
@@ -812,7 +817,8 @@ export function buildCandidateAutomationEmail(kind, vars) {
   const postingGone = kind === 'candidate_posting_closed' || kind === 'candidate_posting_withdrawn'
     || kind === 'candidate_requirements_expired' || kind === 'candidate_requirements_expired_refunded';
   if (vars.job && !postingGone) {
-    html.push(brandJobCard({ title: values.job, company: values.company, url: vars.jobUrl || '', linkLabel: copy.jobLink }));
+    const jobUrl = buildAuthenticatedJobUrl(vars.jobUrl, vars.autologin);
+    html.push(brandJobCard({ title: values.job, company: values.company, url: jobUrl || '', linkLabel: copy.jobLink }));
   }
   if (kind === 'candidate_review') {
     const clock = vars.held ? fill(section.held, values) : fill(section.auto, values);
@@ -857,7 +863,7 @@ export function buildCandidateAutomationEmail(kind, vars) {
     text.push(waitTerms);
   }
   if (payLaterCopy && postingGone && vars.orderId) {
-    const pageUrl = buildOrderPageUrl(vars, vars.orderId, locale);
+    const pageUrl = buildAuthenticatedOrderPageUrl(vars, vars.orderId, locale, vars.autologin);
     const cta = fill(payLaterCopy.chargeFailed.cta, values);
     html.push(brandButton(pageUrl, cta));
     text.push(`${cta}: ${pageUrl}`);
