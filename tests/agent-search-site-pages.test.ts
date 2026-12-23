@@ -65,6 +65,7 @@ describe('figures of the day', () => {
   it.each([
     ['4 offerte per Cuoco: datori reali e candidatura diretta. Sfoglia 19 offerte. Aggiornato nel 2026.', 'Offerte per Cuoco: datori reali e candidatura diretta. Aggiornato nel 2026.'],
     ['1’329 offene Stellen im Tessin mit Lohn. Heute aktualisiert.', 'Offene Stellen im Tessin mit Lohn. Heute aktualisiert.'],
+    ['7 Apotheker-Stellen im Kanton Graubünden: echte Arbeitgeber. Täglich aktualisiert.', 'Apotheker-Stellen im Kanton Graubünden: echte Arbeitgeber. Täglich aktualisiert.'],
     ['Aggiornato il 23 dicembre 2026. Più di 60 aziende. Turni e contratti.', 'Turni e contratti.'],
     ['Stipendio medio a Lugano: 6.200 CHF lordi nel 2026. Contratto di 3 anni.', 'Stipendio medio a Lugano: 6.200 CHF lordi nel 2026. Contratto di 3 anni.'],
     // A clock time on a job page is the moment of the build, not a border reading.

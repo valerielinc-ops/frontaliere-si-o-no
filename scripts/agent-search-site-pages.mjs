@@ -69,9 +69,9 @@ const locs = (xml) => [...xml.matchAll(/<url>\s*<loc>\s*([^<\s]+)\s*<\/loc>/g)].
 const DAILY_KINDS = new Set(['border', 'jobs']);
 const NUMBER = "\\d[\\d.,'’\\s]*";
 const COUNTED = 'posti|offert[ae]|annunci|annuncio|lavori|posizioni|aziende|datori|openings?|positions?|jobs?|vacanc(?:y|ies)|ads|offers?|employers|companies|Stellen|Stellenangebote|Jobs|Arbeitgeber|Firmen|postes?|offres?|emplois?|annonces?|employeurs|entreprises';
-/** «7426 posti», «26 offene Stellen»: one word may stand between the number and the noun. */
-const COUNT_RX = new RegExp(`(?<![\\p{L}\\d])${NUMBER}(?:\\s?\\p{L}+\\s)?(?:${COUNTED})(?![\\p{L}])`, 'iu');
-const TITLE_COUNT_RX = new RegExp(`(\\s*(?:\\s[—–-]|:))\\s*${NUMBER}((?:\\p{L}+\\s)?(?:${COUNTED}))(?![\\p{L}])(\\s(?:per|for|as|für|als|pour|comme)\\s.+)?.*$`, 'iu');
+/** «7426 posti», «26 offene Stellen», «7 Apotheker-Stellen»: one word may stand between the number and the noun. */
+const COUNT_RX = new RegExp(`(?<![\\p{L}\\d])${NUMBER}(?:[\\p{L}-]+[\\s-])?(?:${COUNTED})(?![\\p{L}])`, 'iu');
+const TITLE_COUNT_RX = new RegExp(`(\\s*(?:\\s[—–-]|:))\\s*${NUMBER}((?:[\\p{L}-]+[\\s-])?(?:${COUNTED}))(?![\\p{L}])(\\s(?:per|for|as|für|als|pour|comme)\\s.+)?.*$`, 'iu');
 /** A clock time or a full date: when the page was built. */
 const BUILD_MOMENT_RX = /\b\d{1,2}:\d{2}\b|\b\d{1,2}(?:\.|er)?\s\p{L}+\s20\d{2}\b|\b\p{L}+\s\d{1,2},\s20\d{2}\b|\b\d{1,2}[./]\d{1,2}[./]20\d{2}\b/u;
 /** In place of a crossing's timestamped reading: what the page shows whenever it is opened. */
