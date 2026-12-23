@@ -28,6 +28,10 @@ import {
   plateCantonDescription,
   plateCantonPagedTitle,
   plateCantonTitle,
+  plateCantonHeading,
+  plateCantonRows,
+  plateDocumentTitle,
+  PLATE_HUB_HEADING,
   platePriceSummary,
   TICINO_PLATE_COPY,
 } from '@/services/plateAuctions/cantonPage';
@@ -130,13 +134,14 @@ export function PlateAuctionsPage(): React.ReactElement {
       : route?.view === 'canton' && routeCanton
         ? route.page ? plateCantonPagedTitle(locale, cantonLabel(routeCanton, locale), route.page) : plateCantonTitle(locale, cantonLabel(routeCanton, locale))
         : copy.title;
-  const cantonHasRows = Boolean(snapshot && routeCanton && [...snapshot.auctions, ...(snapshot.history || [])].some((auction) => auction.sourceKey === routeCanton || auction.platePrefix === routeCanton));
+  const cantonHasRows = Boolean(snapshot && routeCanton && Object.values(plateCantonRows(snapshot.auctions, snapshot.history || [], routeCanton)).some((list) => list.length > 0));
   const metadataDescription = directoryCantonName
     ? `${copy.intro} ${directoryCantonName}.`
     : route?.view === 'canton' && routeCanton
       ? plateCantonDescription(locale, cantonLabel(routeCanton, locale), cantonHasRows || !snapshot, route.page)
       : copy.intro;
-  useEffect(() => { document.title = metadataTitle; const description = document.querySelector('meta[name="description"]'); if (description) description.setAttribute('content', metadataDescription); }, [metadataDescription, metadataTitle]);
+  const descriptionReady = Boolean(snapshot) || route?.view !== 'canton';
+  useEffect(() => { document.title = plateDocumentTitle(metadataTitle); const description = document.querySelector('meta[name="description"]'); if (description && descriptionReady) description.setAttribute('content', metadataDescription); }, [descriptionReady, metadataDescription, metadataTitle]);
   const navigate = useCallback((href: string) => { const target = new URL(href, window.location.origin); const nextRoute = parsePlateAuctionPath(target.pathname); const returningToCurrent = nextRoute?.view === 'hub' || nextRoute?.view === 'canton' || nextRoute?.view === 'directory'; if (returningToCurrent) { target.searchParams.delete('mode'); target.searchParams.delete('period'); setMode('current'); setPeriod('all-time'); } const nextHref = `${target.pathname}${target.search}${target.hash}`; window.history.pushState({}, '', nextHref); setPathname(target.pathname); window.scrollTo({ top: 0, behavior: 'instant' }); }, []);
   const effectiveCanton = canton || routeCanton;
   const filterAuctions = useCallback((all: readonly PlateAuction[]) => all.filter((auction) => { if (effectiveCanton && auction.sourceKey !== effectiveCanton && auction.platePrefix !== effectiveCanton) return false; if (search.trim() && !auction.normalizedPlate.toLowerCase().includes(search.trim().toLowerCase())) return false; if (listingType && (auction.listingType || 'auction') !== listingType) return false; return true; }), [effectiveCanton, listingType, search]);
@@ -180,7 +185,7 @@ export function PlateAuctionsPage(): React.ReactElement {
     }
     Analytics.trackUIInteraction('plate_auctions', 'results', 'csv', 'download', mode);
   }, [copy, locale, mode, ranking]);
-  const pageTitle = detail ? detail.normalizedPlate : route?.view === 'rankings' ? `${copy.title} — ${copy.final}` : directoryRequested ? `${copy.title}: ${cantonLabel(routeCanton, locale)} — ${copy.directory}` : routeCanton ? metadataTitle : copy.title; const detailRequested = route?.view === 'detail'; const liveReady = Boolean(snapshot);
+  const pageTitle = detail ? detail.normalizedPlate : route?.view === 'rankings' ? `${copy.title} — ${copy.final}` : directoryRequested ? `${copy.title}: ${cantonLabel(routeCanton, locale)} — ${copy.directory}` : route?.view === 'canton' && routeCanton ? plateCantonHeading(locale, cantonLabel(routeCanton, locale), route.page) : routeCanton ? metadataTitle : !route || route.view === 'hub' ? PLATE_HUB_HEADING[locale] : copy.title; const detailRequested = route?.view === 'detail'; const liveReady = Boolean(snapshot);
 
   const historicalNotice = detail ? recoveredPlateObservationNotice(detail, locale) : '';
   const mobileRows = useMemo(() => ranking.map((row) => (
@@ -193,16 +198,8 @@ export function PlateAuctionsPage(): React.ReactElement {
   const priceSummary = useMemo(() => {
     const code = route?.view === 'canton' && !route.page ? routeCanton : route?.view === 'hub' ? 'TI' : '';
     if (!snapshot || !code) return [];
-    const seen = new Set<string>();
-    const rows = [...snapshot.auctions, ...(snapshot.history || [])].filter((auction) => {
-      if (auction.dataConfidence === 'conflicting' || (auction.sourceKey !== code && auction.platePrefix !== code)) return false;
-      const key = `${auction.vehicleType || 'car'}:${auction.normalizedPlate}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
     const source = (Object.values(snapshot.sources) as PlateAuctionSourceSnapshot[]).find((entry) => entry.plateCode.toUpperCase() === code);
-    return platePriceSummary({ locale, current: rows.filter((row) => isPlateAuctionLive(row)), past: rows.filter((row) => !isPlateAuctionLive(row)), source });
+    return platePriceSummary({ locale, ...plateCantonRows(snapshot.auctions, snapshot.history || [], code), source });
   }, [locale, route?.page, route?.view, routeCanton, snapshot]);
   if (loading && hasStaticFallback) return <div className="sr-only" role="status">{copy.updated}</div>;
   if (loading) return <div className="rounded-[2rem] border border-edge bg-surface p-10 text-center" role="status"><Loader2 className="mx-auto h-6 w-6 animate-spin text-accent" aria-hidden="true" /><span className="sr-only">Loading</span></div>;

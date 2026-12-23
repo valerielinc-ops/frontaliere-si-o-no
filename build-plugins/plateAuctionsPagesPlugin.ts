@@ -23,6 +23,9 @@ import { buildPlateAuctionPath, allPlateAuctionCantonCodes, PLATE_AUCTION_INDEX_
 import { paginationRobots } from './shared/paginationIndexPolicy';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from './shared/plateAuctionNoindexTargetMarker.mjs';
 import {
+  PLATE_HUB_HEADING,
+  plateCantonRows,
+  plateCantonHeading,
   plateCantonDescription,
   plateCantonPagedTitle,
   plateCantonTitle,
@@ -411,7 +414,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     }
     return bounded([copy.title, copy.shortTitle]);
   })();
-  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, publishedCantonDetailRows.length > 0, pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
+  const description = view === 'detail' ? `${copy.intro} ${detailRow?.normalizedPlate || plate || copy.detail}, ${name || detailRow?.canton || copy.title}.` : view === 'canton' && name ? plateCantonDescription(locale, name, Object.values(plateCantonRows(snapshot.auctions || [], snapshot.history || [], canton!.toUpperCase())).some((list) => list.length > 0), pageNumber) : name ? `${copy.intro} ${name}.` : copy.intro;
   const urlPath = pathFor(locale, view, canton, detailRow?.normalizedPlate || plate, detailRow?.vehicleType || vehicleType, pageNumber);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const links = allPlateAuctionCantonCodes().map((code) => {
@@ -443,9 +446,15 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   // directory keeps its fuller descriptive heading even though its SERP title
   // is intentionally compact: this preserves visible context for large
   // catalogues without putting the redundant listing suffix back in `<title>`.
+  // Hub and canton pages take their heading from the module the app renders
+  // from, so it does not change when the feed arrives.
   const h1Source = view === 'directory'
     ? `${copy.title}: ${name || canton || copy.title} — ${copy.allListings}`
-    : title;
+    : view === 'hub'
+      ? PLATE_HUB_HEADING[locale]
+      : view === 'canton' && name
+        ? plateCantonHeading(locale, name, pageNumber)
+        : title;
   const h1 = differentiateH1FromTitle(h1Source, title, locale);
   // Home is the site home, not the auction hub. Every level above the current
   // page is listed once, in the visible trail and in the BreadcrumbList.
@@ -460,16 +469,15 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     .join(' / ');
   const topAdHtml = `<section class="ft-plate-auction-top-ad" aria-label="advertisement">${adSlotHtml('JOBDETAIL_TOP_BANNER')}</section>`;
   const coverageSection = view === 'hub' ? renderCoverageSection(coverage.registry, coverage.entries, locale, copy) : '';
-  const summaryFor = (code: string, open: SnapshotRow[]): string => {
-    const published = publishedRowsByCanton.get(code.toUpperCase()) || [];
+  const summaryFor = (code: string): string => {
     const source = Object.values(snapshot.sources || {}).find((entry) => entry.plateCode.toUpperCase() === code.toUpperCase());
-    const sentences = platePriceSummary({ locale, current: open, past: published.filter((row) => !isCurrentRow(row)), source });
+    const sentences = platePriceSummary({ locale, ...plateCantonRows(snapshot.auctions || [], snapshot.history || [], code.toUpperCase()), source });
     return sentences.length > 0 ? `<p data-plate-price-summary>${esc(sentences.join(' '))}</p>` : '';
   };
-  const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton, candidateRows) : '';
+  const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton) : '';
   const ticinoEntry = view === 'hub' ? coverage.entries.find((entry) => entry.plateCode.toUpperCase() === 'TI') : undefined;
   const ticinoSection = ticinoEntry
-    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI', candidateRows.filter((row) => row.sourceKey === 'TI' || row.platePrefix === 'TI'))}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
+    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI')}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
     : '';
   const hasActiveSource = coverage.entries.some((entry) => entry.status === 'active');
   const listingHeading = view === 'rankings' ? copy.rankings : view === 'detail' ? copy.detail : pageNumber ? copy.allListings : copy.current;
