@@ -7,7 +7,7 @@
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import TicinoCompanies from '@/components/vita/TicinoCompanies';
 
 vi.mock('@/data/crawler-companies-auto.json', () => ({
@@ -39,8 +39,13 @@ vi.mock('@/services/errorReporter', () => ({ reportCaughtError: vi.fn() }));
 vi.mock('@/components/shared/MapCanvas', () => ({
   default: ({ children }: { children?: React.ReactNode }) => <div data-testid="map">{children}</div>,
 }));
+/** L'icona data a ogni marker, a ogni disegno: un oggetto nuovo fa ricostruire il marker a Leaflet. */
+const drawnMarkers = vi.hoisted(() => [] as unknown[]);
 vi.mock('react-leaflet', () => ({
-  Marker: ({ children }: { children?: React.ReactNode }) => <div data-testid="marker">{children}</div>,
+  Marker: ({ children, icon }: { children?: React.ReactNode; icon: unknown }) => {
+    drawnMarkers.push(icon);
+    return <div data-testid="marker">{children}</div>;
+  },
   Popup: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -49,6 +54,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  drawnMarkers.length = 0;
   vi.unstubAllGlobals();
 });
 
@@ -109,6 +115,26 @@ describe('TicinoCompanies con una voce senza sede', () => {
     expect(link.getAttribute('href')).toMatch(/azienda-prova-bernese$/);
     search('Prova Estera');
     expect(screen.getAllByRole('link', { name: 'companies.jobsPublishedSingle 1' }).length).toBeGreaterThan(0);
+  });
+
+  it('mentre l’elenco cresce la mappa non si ridisegna, e il puntatore cambia una sola icona', () => {
+    vi.useFakeTimers();
+    try {
+      render(<TicinoCompanies />);
+      const markers = screen.getAllByTestId('marker').length;
+      const cards = () => document.querySelectorAll('h3').length - markers;
+      const before = cards();
+      const icons = drawnMarkers.splice(0).slice(-markers);
+      for (let i = 0; i < 5; i += 1) act(() => { vi.advanceTimersByTime(0); });
+      expect(cards()).toBeGreaterThan(before);
+      expect(drawnMarkers).toHaveLength(0);
+
+      const onMap = new Set(Array.from(document.querySelectorAll('[data-testid="marker"] h3'), (h) => h.textContent));
+      const card = Array.from(document.querySelectorAll('h3')).find((h) => !h.closest('[data-testid="marker"]') && onMap.has(h.textContent))!;
+      fireEvent.mouseEnter(card.closest('.cursor-pointer')!);
+      expect(drawnMarkers).toHaveLength(markers);
+      expect(drawnMarkers.filter((icon, i) => icon !== icons[i])).toHaveLength(1);
+    } finally { vi.useRealTimers(); }
   });
 
   it('una voce curata fuori dal Ticino dichiara il proprio cantone', () => {

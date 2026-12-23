@@ -564,10 +564,20 @@ const SECTOR_ICONS: Record<string, string> = {
  'Altro': '🏭',
 };
 
-const createCompanyIcon = (sector: string, employees: number, isHovered = false) => {
+const companyIcons = new Map<string, L.DivIcon>();
+
+/** One icon per look: a new object makes Leaflet rebuild the marker it is given to. */
+const companyIcon = (sector: string, employees: number, isHovered = false): L.DivIcon => {
+ const size = employees > 1000 ? 44 : employees > 500 ? 38 : employees > 200 ? 32 : 28;
+ const key = `${sector}|${size}|${isHovered}`;
+ let icon = companyIcons.get(key);
+ if (!icon) companyIcons.set(key, icon = createCompanyIcon(sector, size, isHovered));
+ return icon;
+};
+
+const createCompanyIcon = (sector: string, size: number, isHovered: boolean) => {
  const color = SECTOR_COLORS[sector] || '#6b7280';
  const icon = SECTOR_ICONS[sector] || '🏢';
- const size = employees > 1000 ? 44 : employees > 500 ? 38 : employees > 200 ? 32 : 28;
  return L.divIcon({
  className: 'company-marker',
  html: `
@@ -594,8 +604,8 @@ type SortKey = 'employees' | 'name' | 'city';
 
 /**
  * Memoised: a new step of the list, or the pointer on another card, draws only
- * the cards that change. It takes text already translated: `t` keeps the same
- * identity when the language changes.
+ * the cards that change. Labels and links arrive as plain strings, equal from
+ * one draw to the next.
  */
 const CompanyCard = memo(function CompanyCard({ company, hovered, jobsLabel, jobsHref, onHover }: {
  company: (typeof allCompanies)[number];
@@ -664,6 +674,36 @@ const CompanyCard = memo(function CompanyCard({ company, hovered, jobsLabel, job
  </div>
  );
 });
+
+/**
+ * Almost nine hundred cards: drawn all together they were one 3s task on a phone
+ * (CPU 6x). How many are drawn is state of this component: in the page it
+ * would redraw the map and all its markers at every step. The cards out of the
+ * screen keep a placeholder height.
+ */
+function CompanyList({ companies, listKey, hoveredCompany, jobsLabel, jobsHref, onHover }: {
+ companies: typeof allCompanies;
+ listKey: string;
+ hoveredCompany: string | null;
+ jobsLabel: (name: string) => string | undefined;
+ jobsHref: (name: string) => string;
+ onHover: (name: string | null) => void;
+}) {
+ const drawn = useGrowingList(companies.length, 40, listKey);
+ return <>{companies.slice(0, drawn).map((company) => {
+ const label = jobsLabel(company.name);
+ return (
+ <CompanyCard
+ key={company.name}
+ company={company}
+ hovered={hoveredCompany === company.name}
+ jobsLabel={label}
+ jobsHref={label ? jobsHref(company.name) : undefined}
+ onHover={onHover}
+ />
+ );
+ })}</>;
+}
 
 const TicinoCompanies: React.FC = () => {
  const { t } = useTranslation();
@@ -820,11 +860,10 @@ const TicinoCompanies: React.FC = () => {
  return result;
  }, [searchQuery, selectedSector, sortBy, sortDesc, minEmployees, onlyWithPublishedJobs, jobsByCompany]);
 
- // Over a thousand cards: drawn all together they were one 3s task on a phone
- // (CPU 6x). The cards out of the screen keep a placeholder height.
- const drawnCompanies = useGrowingList(
- filtered.length, 40, JSON.stringify([searchQuery, selectedSector, sortBy, sortDesc, minEmployees, onlyWithPublishedJobs]),
- );
+ const jobsLabel = (name: string) => {
+ const count = companyJobsCount(name);
+ return count > 0 ? t(count === 1 ? 'companies.jobsPublishedSingle' : 'companies.jobsPublishedPlural', { count }) : undefined;
+ };
 
  const totalEmployees = useMemo(() => filtered.reduce((sum, c) => sum + c.employees, 0), [filtered]);
  const mapCenter: [number, number] = [46.02, 8.96];
@@ -944,19 +983,14 @@ const TicinoCompanies: React.FC = () => {
  <p className="text-sm">{t('companies.tryModifyFilters')}</p>
  </div>
  ) : (
- filtered.slice(0, drawnCompanies).map((company) => {
- const jobsCount = companyJobsCount(company.name);
- return (
- <CompanyCard
- key={company.name}
- company={company}
- hovered={hoveredCompany === company.name}
- jobsLabel={jobsCount > 0 ? t(jobsCount === 1 ? 'companies.jobsPublishedSingle' : 'companies.jobsPublishedPlural', { count: jobsCount }) : undefined}
- jobsHref={jobsCount > 0 ? companyJobsHref(company.name) : undefined}
+ <CompanyList
+ companies={filtered}
+ listKey={JSON.stringify([searchQuery, selectedSector, sortBy, sortDesc, minEmployees, onlyWithPublishedJobs])}
+ hoveredCompany={hoveredCompany}
+ jobsLabel={jobsLabel}
+ jobsHref={companyJobsHref}
  onHover={setHoveredCompany}
  />
- );
- })
  )}
  </div>
 
@@ -966,7 +1000,7 @@ const TicinoCompanies: React.FC = () => {
  <WhenNear height="min(600px,70vh)">
  <MapCanvas center={mapCenter} zoom={10} height="min(600px,70vh)">
  {filtered.map((company) => company.coordinates && (
- <Marker key={company.name} position={company.coordinates} icon={createCompanyIcon(company.sector, company.employees, hoveredCompany === company.name)}>
+ <Marker key={company.name} position={company.coordinates} icon={companyIcon(company.sector, company.employees, hoveredCompany === company.name)}>
  <Popup maxWidth={300}>
  <div className="p-1">
  <div className="flex items-center gap-2 mb-2">

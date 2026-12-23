@@ -33,5 +33,5 @@ export function RotatingItems<T>({ items, listKey, size, children }: {
   const visible = rotates
     ? Array.from({ length: size }, (_, offset) => items[(index + offset) % items.length])
     : items;
-  return <>{visible.map(children)}</>;
+  return <>{visible.map((item) => children(item))}</>;
 }

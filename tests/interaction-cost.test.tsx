@@ -149,21 +149,50 @@ describe('long lists', () => {
   const List = ({ total, listKey }: { total: number; listKey: string }) => <output>{useGrowingList(total, 40, listKey)}</output>;
   const count = () => Number(screen.getByRole('status').textContent);
 
-  it.each(['with an idle callback', 'without it (Safari)'])('are drawn whole, a step at a time while the browser is free, %s', (browser) => {
+  const idleCallback = (browser: string) => {
+    if (browser !== 'with an idle callback') return;
+    vi.stubGlobal('requestIdleCallback', (run: () => void) => window.setTimeout(run, 1));
+    vi.stubGlobal('cancelIdleCallback', (handle: number) => window.clearTimeout(handle));
+  };
+  const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+  const browsers = ['with an idle callback', 'without it (Safari)'];
+
+  it.each(browsers)('are drawn whole, a step per task, when nobody touches the page: %s', (browser) => {
     vi.useFakeTimers();
-    if (browser.startsWith('with an')) {
-      vi.stubGlobal('requestIdleCallback', (run: () => void) => window.setTimeout(run, 1));
-      vi.stubGlobal('cancelIdleCallback', (handle: number) => window.clearTimeout(handle));
-    }
+    idleCallback(browser);
     const { rerender } = render(<List total={100} listKey="tutte" />);
     expect(count()).toBe(40);
-    act(() => { vi.advanceTimersToNextTimer(); });
+    advance(0);
     expect(count()).toBe(80);
-    act(() => { vi.advanceTimersToNextTimer(); });
+    advance(0);
     expect(count()).toBe(100);
     expect(vi.getTimerCount()).toBe(0);
     rerender(<List total={90} listKey="banche" />);
     expect(count()).toBe(40);
+  });
+
+  it.each(browsers)('leave a tap alone, then go on: %s', (browser) => {
+    vi.useFakeTimers();
+    idleCallback(browser);
+    render(<List total={200} listKey="tutte" />);
+    act(() => { window.dispatchEvent(new Event('pointerdown')); });
+    advance(400);
+    expect(count()).toBe(40);
+    act(() => { window.dispatchEvent(new Event('click')); });
+    advance(450);
+    expect(count()).toBe(40);
+    advance(60);
+    expect(count()).toBeGreaterThan(40);
+  });
+
+  it('are not starved by a reader who never stops tapping', () => {
+    vi.useFakeTimers();
+    render(<List total={80} listKey="tutte" />);
+    for (let i = 0; i < 11; i += 1) {
+      act(() => { window.dispatchEvent(new Event('pointerdown')); });
+      advance(200);
+    }
+    expect(count()).toBe(80);
   });
 });
 
