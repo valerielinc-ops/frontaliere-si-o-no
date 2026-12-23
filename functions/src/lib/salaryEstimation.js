@@ -9,6 +9,11 @@
  * 3. Official BFS Grossregion medians (data/swiss-canton-salary-index.json) scaling across all 26 cantons.
  */
 
+// training-pay.mjs and training-role.mjs are verbatim copies of scripts/lib (the
+// parity test compares the files): an apprenticeship or internship takes the
+// training band, never the sector medians.
+import { trainingPayBand } from './training-pay.mjs';
+import { originalJobTitle } from './training-role.mjs';
 import SWISS_CANTON_SALARY_INDEX from '../data/salary-benchmarks/swiss-canton-salary-index.json' with { type: 'json' };
 
 const TI_MEDIAN = Number(SWISS_CANTON_SALARY_INDEX.ticinoMedianMonthly) || 5708;
@@ -275,6 +280,20 @@ export function estimateSwissSalary(job, options = {}) {
   const rawCat = job?.category || job?.sector || job?.industry || 'other';
   const cat = normalizeCategoryKey(rawCat);
   const sectorName = NORMALIZED_CATEGORY_TO_SECTOR[cat] || 'Unclassified';
+
+  const training = trainingPayBand(originalJobTitle(job), canton);
+  if (training) {
+    return {
+      minValue: training.min,
+      maxValue: training.max,
+      median: roundTo500((training.min + training.max) / 2),
+      level: 'training',
+      sectorName,
+      frontialieriAdjusted: false,
+      canton,
+      cantonFactor: 1,
+    };
+  }
   const sector = TICINO_SECTOR_MEDIANS[sectorName] || TICINO_SECTOR_MEDIANS.Logistics;
 
   const title = String(job?.title || '') + ' ' + String(job?.roleTitle || '');

@@ -5,15 +5,24 @@
  * difference is deliberate: a briefing for a negotiation does not lower the
  * figure by the cross-border pay ratio unless asked to.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as site from '../scripts/lib/salary-estimation.mjs';
 import * as functions from '../functions/src/lib/salaryEstimation.js';
-import { matchRoleKey } from '../functions/src/services/salaryBenchmarkService.js';
+import {
+  formatSalaryInterviewBriefing,
+  lookupSalaryBenchmark,
+  matchRoleKey,
+} from '../functions/src/services/salaryBenchmarkService.js';
 
 const CANTONS = ['TI', 'ZH', 'GE', 'BS', 'GR', 'VD', 'ZG', 'JU'];
 const TITLES = [
   'Consulente', 'Junior Consulente', 'Senior Consulente', 'Communications Manager',
   'Responsabile di reparto', 'General Manager', 'Head of Sales', 'Chef de Rang',
+  // Training posts: apprenticeships and internships in the site's languages.
+  'Lehrstelle als Fachfrau Gesundheit', 'Apprendista elettricista', 'Apprenti employé de commerce',
+  'Strategic Projects Intern', 'Hochschulpraktikant/-in', 'Stage in marketing',
 ];
 
 describe('salary engine of the site and of Cloud Functions', () => {
@@ -47,5 +56,18 @@ describe('salary engine of the site and of Cloud Functions', () => {
 
   it('files an insurance role under insurance in the interview briefing', () => {
     expect(matchRoleKey('Consulente assicurativo')).toBe('insurance');
+  });
+
+  it.each(['training-pay.mjs', 'training-role.mjs'])('carries %s as the site has it', (file) => {
+    const read = (dir: string) => readFileSync(resolve(__dirname, '..', dir, file), 'utf8');
+    expect(read('functions/src/lib')).toBe(read('scripts/lib'));
+  });
+
+  it('briefs an apprentice on the training band, without the negotiation script', () => {
+    const benchmark = lookupSalaryBenchmark({ roleTitle: 'Lehrstelle als Fachfrau Gesundheit', canton: 'ZH' });
+    expect(benchmark.seniority).toBe('training');
+    expect(benchmark.annual.p75).toBeLessThan(30_000);
+    expect(benchmark.annual.median).toBeGreaterThanOrEqual(benchmark.annual.p25);
+    expect(formatSalaryInterviewBriefing(benchmark, 'Lehrstelle').advice).toContain('posto di formazione');
   });
 });
