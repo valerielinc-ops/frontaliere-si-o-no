@@ -18663,7 +18663,7 @@ ${staticAnalyticsHtml}
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-     { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: `${BASE_URL}/` },
+     { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
      { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(landing.canton ?? AGGREGATE_KEY, locale)), item: `${BASE_URL}${withSlash(landing.boardPath)}` },
      { '@type': 'ListItem', position: 3, name: landing.heading },
     ],
