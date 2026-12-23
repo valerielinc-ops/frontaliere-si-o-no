@@ -3216,9 +3216,215 @@
       "evidence": "Catene percorribili in entrambi i versi: way 71439373 e 71439373; manca conferma indipendente del nome del valico."
     },
     "blumberg-bargen-sh-autostrasse-h4": {
-      "status": "unavailable",
-      "reason": "tracciato-non-trovato",
-      "evidence": "Nessun attraversamento carrabile confermato nel raggio esplorato dal ritaglio OSM."
+      "status": "verified",
+      "method": "manual",
+      "evidence": "Riesame del corridoio passante B27/H4. I due sensi attraversano il membro di confine 29412903 v24 sulla B 27 OSM 1445270298 v1, a circa 0,2 m dal nodo 323700452 che la congiunge alla H4 147233735 v17. Usano carreggiate distinte della Zollstraße fra i nodi 150543810 e 300610672, verso CH 15219194 v33 e verso DE 472149487 v4. La catena passante esclude il ritorno al nodo 300610672 da una carreggiata all’altra. Identità attestata dalle ref B 27 e H4 e dalla loro continuità.",
+      "manualReview": true,
+      "toSwitzerland": {
+        "origin": [
+          8.5858322,
+          47.8067745
+        ],
+        "border": [
+          8.5756829,
+          47.8018785
+        ],
+        "destination": [
+          8.5816972,
+          47.7961031
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1014908727,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 410324450,
+            "version": 3,
+            "orientation": -1
+          },
+          {
+            "id": 753426008,
+            "version": 4,
+            "orientation": -1
+          },
+          {
+            "id": 1445246449,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 1445246448,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 15219194,
+            "version": 33,
+            "orientation": 1
+          },
+          {
+            "id": 645974819,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 645974818,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1445246447,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 27384136,
+            "version": 20,
+            "orientation": 1
+          },
+          {
+            "id": 1445270297,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 318653647,
+            "version": 11,
+            "orientation": 1
+          },
+          {
+            "id": 1445270298,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 147233735,
+            "version": 17,
+            "orientation": 1
+          },
+          {
+            "id": 1445246446,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 1000333557,
+            "version": 5,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          29412903
+        ]
+      },
+      "fromSwitzerland": {
+        "origin": [
+          8.5816972,
+          47.7961031
+        ],
+        "border": [
+          8.5756829,
+          47.8018785
+        ],
+        "destination": [
+          8.5858375,
+          47.8067513
+        ],
+        "distanceMeters": 1000,
+        "ways": [
+          {
+            "id": 1000333557,
+            "version": 5,
+            "orientation": -1
+          },
+          {
+            "id": 1445246446,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 147233735,
+            "version": 17,
+            "orientation": -1
+          },
+          {
+            "id": 1445270298,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 318653647,
+            "version": 11,
+            "orientation": -1
+          },
+          {
+            "id": 1445270297,
+            "version": 1,
+            "orientation": -1
+          },
+          {
+            "id": 27384136,
+            "version": 20,
+            "orientation": -1
+          },
+          {
+            "id": 472149487,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 1445270296,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 645974821,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 645974820,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1445270295,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 472149488,
+            "version": 5,
+            "orientation": 1
+          },
+          {
+            "id": 1445246449,
+            "version": 1,
+            "orientation": 1
+          },
+          {
+            "id": 753426008,
+            "version": 4,
+            "orientation": 1
+          },
+          {
+            "id": 410324450,
+            "version": 3,
+            "orientation": 1
+          },
+          {
+            "id": 1014908727,
+            "version": 1,
+            "orientation": 1
+          }
+        ],
+        "boundaryWays": [
+          29412903
+        ]
+      }
     },
     "tengen-thayngen-l188": {
       "status": "unavailable",
