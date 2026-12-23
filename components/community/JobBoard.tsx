@@ -8475,6 +8475,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return eventId;
  };
 
+ // Set only while a held tap is answered too late for a new tab (useHeldApplyTap).
+ const applyInThisTabRef = useRef(false);
  const redirectExternalApplication = async (
   job: JobListing,
   surface: string,
@@ -8491,7 +8493,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    { ...assistedApplicationJobContext(job, assistedApplicationVariant), surface, ...extraParams },
   );
   try {
-   window.open(applyDestination, '_blank', 'noopener,noreferrer');
+   if (applyInThisTabRef.current) window.location.assign(applyDestination);
+   else window.open(applyDestination, '_blank', 'noopener,noreferrer');
   } catch {
    Analytics.trackJobApplicationStep({ jobId: String(job.id), jobSlug: job.slugByLocale?.it || job.slug || '', employerKey: job.companyKey || undefined }, 'handoff_error');
    setAuthError(t('jobBoard.authFailed'));
@@ -9406,10 +9409,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   hasAccess,
   applyReady: assistedApplicationVariantReady,
   // The cases in which handleApply goes straight to the employer.
-  opensNewTab: Boolean(selectedJob) && isExternalApplicationJob(selectedJob!) && !conciergeAction.active
+  opensEmployer: Boolean(selectedJob) && isExternalApplicationJob(selectedJob!) && !conciergeAction.active
    && assistedApplicationVariant !== 'assisted_application'
    && !(assistedApplicationVariant === 'rewarded_ad' && !killSwitches.rewardedApplicationAd && getRewardedApplicationAccessExpiresAt() === null),
-  apply: () => { if (selectedJob) handleApply(selectedJob); },
+  apply: (inThisTab) => {
+   if (!selectedJob) return;
+   applyInThisTabRef.current = inThisTab;
+   handleApply(selectedJob);
+   applyInThisTabRef.current = false;
+  },
  });
 
  // After «Accedi e paga» the board comes back with the account (remounted by App's key, or reloaded by the
@@ -12733,7 +12741,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  aria-label={t('jobBoard.snapshotTitle')}
  className="lg:hidden rounded-2xl border border-edge bg-surface p-4 space-y-3"
  >
- <button data-apply-command
+ <button
  onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-base font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors"
  >

@@ -14,14 +14,14 @@ let HELD_APPLY_MAX_MS: number;
 let Provider: typeof StaticPageFrameProvider;
 let View: typeof StaticPageView;
 
-type State = { decided: boolean; hasAccess: boolean; applyReady: boolean; opensNewTab?: boolean };
+type State = { decided: boolean; hasAccess: boolean; applyReady: boolean; opensEmployer?: boolean };
 
 /** The job view as JobBoard composes it. */
 function Offer({ frame, ...state }: State & { frame: StaticPageFrame }) {
-  useHeldApplyTap({ opensNewTab: false, ...state, apply });
+  useHeldApplyTap({ opensEmployer: false, ...state, apply });
   if (!state.decided) return <Provider value={frame}><View fallback={null} /></Provider>;
   return state.hasAccess
-    ? <button type="button" className="hybrid-ab-cta">Candidati</button>
+    ? <button type="button">Candidati</button>
     : <div id="job-auth-gate">Accedi</div>;
 }
 
@@ -87,14 +87,16 @@ describe('a tap on the served apply link during the session check', () => {
     expect(apply).not.toHaveBeenCalled();
   });
 
-  it('opens the employer only while the browser still allows the tab, else shows the command', () => {
-    vi.stubGlobal('navigator', { ...navigator, userActivation: { isActive: false } });
+  it.each([
+    ['a new tab while the browser still allows it', true, true, false],
+    ['this tab when the tap is too old for a new one, as the served link does', false, true, true],
+    ['the page, whatever the age of the tap, when applying stays on it', false, false, false],
+  ])('applies in %s', (_where, isActive, opensEmployer, inThisTab) => {
+    vi.stubGlobal('navigator', { ...navigator, userActivation: { isActive } });
     const show = open();
     tap();
-    show({ decided: true, hasAccess: true, applyReady: true, opensNewTab: true });
-    expect(apply).not.toHaveBeenCalled();
-    expect(scrolled).toEqual(['Candidati']);
-    expect(document.activeElement?.textContent).toBe('Candidati');
+    show({ decided: true, hasAccess: true, applyReady: true, opensEmployer });
+    expect(apply.mock.calls).toEqual([[inThisTab]]);
   });
 
   it('gives the link back when the view does not come in time, and forgets the tap', () => {
