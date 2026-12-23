@@ -119,6 +119,14 @@ it('the build publishes a location filter as a job list, not as an archived job'
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     // The GSC import wrote all of them, places and real postings alike.
     fs.writeFileSync(path.join(data, 'orphan-indexed-job-slugs.json'), JSON.stringify(['localita-lugano', 'localita-zurich', lostJob]));
+    // The older bridge publishes the same kind of URL from its own GSC export.
+    const bridgeHub = (citySlug: string, displayName: string) => ({
+      locale: 'it', citySlug, displayName, kind: 'matched', jobCount: 7,
+      url: `https://frontaliereticino.ch${section}/localita-${citySlug}/`,
+    });
+    fs.writeFileSync(path.join(data, 'gsc-location-hubs.json'), JSON.stringify({
+      generatedAt: daysAgo(1), sources: [], counts: {}, hubs: [bridgeHub('lugano', 'Lugano'), bridgeHub('orselina', 'Orselina')],
+    }));
     writeAllKnownJobSlugs({ 'localita-lugano': paths('localita-lugano'), [lostJob]: paths(lostJob) }, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', 'it');
@@ -145,6 +153,13 @@ it('the build publishes a location filter as a job list, not as an archived job'
     for (const hub of [`${section}/lugano`, '/cerca-lavoro-zurigo/zurich']) expect(read(hub)).toBeTruthy();
     // A lost posting whose title starts with "Standort" stays in the archive.
     expect(read(`${section}/${lostJob}`)).toContain('noindex');
+    // One owner per URL. The page is claimed when it is queued, so the bridge
+    // stays away even while the file is not on disk; it keeps its own URLs.
+    fs.rmSync(path.join(dist, section, 'localita-lugano/index.html'));
+    const { locationHubBridgePlugin } = await import('../../build-plugins/locationHubBridgePlugin');
+    await (locationHubBridgePlugin(root).closeBundle as unknown as { handler: () => Promise<void> }).handler();
+    expect(fs.existsSync(path.join(dist, section, 'localita-lugano/index.html'))).toBe(false);
+    expect(read(`${section}/localita-orselina`)).toContain('Orselina');
   } finally {
     vi.unstubAllEnvs();
     fs.rmSync(root, { recursive: true, force: true });
