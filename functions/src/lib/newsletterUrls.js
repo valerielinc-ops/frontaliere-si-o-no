@@ -554,7 +554,7 @@ const JOB_BOARD_SECTIONS = Object.freeze(Object.fromEntries(
       ),
       `${prefix}${CANTON_URL_SLUGS.aggregate[locale]}`,
       // The German Ticino board keeps its historical «jobs-im-» preposition.
-      ...(locale === 'de' ? ['jobs-im-tessin'] : []),
+      ...(locale === 'de' ? ['jobs-im-tessin'] : []), // cathedral-allow: legacy DE section, still linked by older emails
     ])]),
 ));
 
