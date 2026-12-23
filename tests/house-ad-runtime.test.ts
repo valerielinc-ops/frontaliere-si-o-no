@@ -129,7 +129,6 @@ describe('per-slot first-party creative delivery', () => {
     w.localStorage.setItem(config.consentKey, 'denied');
     return { el, ins };
   }
-  const refusedFallback = () => expect.objectContaining({ fallback_reason: 'ads_consent_denied', placement: 'article-atf' });
   it.each([500, 5000, 10000])('shows no fallback to a visitor who refused while the ad takes %ims to arrive', async (delay) => {
     const { el, ins } = refusedStaticSlot();
     await start(() => true, config, delay);
@@ -139,13 +138,41 @@ describe('per-slot first-party creative delivery', () => {
     expect(el.querySelector('ins')).toBe(ins);
     expect(emit).not.toHaveBeenCalledWith('house_ad_rendered', expect.anything());
   });
-  it('fills a static slot when a visitor who refused gets no ad, and still reports the refusal', async () => {
+  it('reports a no-fill for a visitor who refused as a no-fill, with the consent state apart', async () => {
     const { el, ins } = refusedStaticSlot();
     await start(() => true, config, 3000);
     delete ins.dataset.ftAdRequestPending; ins.dataset.adStatus = 'unfilled';
     await vi.advanceTimersByTimeAsync(2000);
     expect(el.querySelector('[data-ft-house-host] a')).not.toBeNull();
-    expect(emit).toHaveBeenCalledWith('house_ad_rendered', refusedFallback());
+    expect(emit).toHaveBeenCalledWith('house_ad_fallback_rendered', expect.objectContaining({ fallback_reason: 'google_no_fill', action: 'google_no_fill', consent_state: 'denied', placement: 'article-atf' }));
+  });
+  it.each([
+    ['unfilled', 'ad_unavailable'],
+    ['collapsed', 'ad_collapsed'],
+  ])('reports a GPT slot %s for a visitor who refused as %s', async (state, reason) => {
+    const empty = frame(state); empty.el.dataset.ftHouseLibrary = 'gpt';
+    w.localStorage.setItem(config.consentKey, 'denied');
+    await start();
+    expect(emit).toHaveBeenCalledWith('house_ad_fallback_rendered', expect.objectContaining({ fallback_reason: reason, consent_state: 'denied' }));
+  });
+  it('reports a failed script for a visitor who refused as a failed script', async () => {
+    const empty = frame('unavailable'); empty.el.dataset.ftHouseLibrary = 'gpt';
+    const script = w.document.createElement('script'); script.src = 'https://pagead2.googlesyndication.com/tag/js/gpt.js'; script.dataset.failed = '1'; script.dataset.ftScriptState = 'failed'; w.document.head.append(script);
+    w.localStorage.setItem(config.consentKey, 'denied');
+    await start();
+    expect(emit).toHaveBeenCalledWith('house_ad_fallback_rendered', expect.objectContaining({ fallback_reason: 'script_failed', consent_state: 'denied' }));
+  });
+  it('keeps ads_consent_denied for the slot the refusal really leaves without a request', async () => {
+    const empty = frame('unavailable'); empty.el.dataset.ftHouseLibrary = 'gpt'; empty.google.setAttribute('data-ft-ad-refused', 'true');
+    w.localStorage.setItem(config.consentKey, 'denied');
+    await start();
+    expect(emit).toHaveBeenCalledWith('house_ad_fallback_rendered', expect.objectContaining({ fallback_reason: 'ads_consent_denied', consent_state: 'denied' }));
+  });
+  it.each([['granted', 'granted'], [null, 'none']])('reports the consent state %s as %s', async (stored, consentState) => {
+    if (stored) w.localStorage.setItem(config.consentKey, stored);
+    frame('unfilled');
+    await start();
+    expect(emit).toHaveBeenCalledWith('house_ad_fallback_rendered', expect.objectContaining({ consent_state: consentState }));
   });
   it('fills the slot of a visitor who refused once the request has been blocked for 15s', async () => {
     const { el, ins } = refusedStaticSlot();

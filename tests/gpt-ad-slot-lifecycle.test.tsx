@@ -258,7 +258,29 @@ describe('GPT slot after a consent refusal: Limited Ads', () => {
     expect(display).toHaveBeenCalledOnce();
     expect((window as any).googletag.destroySlots).toHaveBeenCalledOnce();
     expect(box.dataset.adState).toBe('unavailable');
+    expect(box.hasAttribute('data-ft-ad-refused')).toBe(true);
     expect(document.querySelector(LIMITED_GPT)).toBeNull();
+  });
+  it('does not blame the refusal for a slot whose library failed', () => {
+    const { box } = mount();
+    (window as any).__ftAdBlock = { blocked: true };
+    act(() => document.querySelector(LIMITED_GPT)!.dispatchEvent(new Event('error')));
+    expect(box.dataset.adState).toBe('unavailable');
+    expect(box.hasAttribute('data-ft-ad-refused')).toBe(false);
+    delete (window as any).__ftAdBlock;
+  });
+  it('limits the library again as soon as consent is withdrawn, with or without a mounted slot', async () => {
+    const { unmount } = mount(); loadGpt(); await response(false);
+    answer('granted'); loadGpt();
+    expect(setPrivacySettings).toHaveBeenLastCalledWith({ limitedAds: false });
+    answer('denied'); loadGpt();
+    expect(setPrivacySettings).toHaveBeenLastCalledWith({ limitedAds: true });
+    expect(display).toHaveBeenCalledOnce();
+    unmount();
+    answer('granted'); loadGpt();
+    answer('denied'); loadGpt();
+    expect(setPrivacySettings).toHaveBeenLastCalledWith({ limitedAds: true });
+    expect(display).toHaveBeenCalledOnce();
   });
   it('asks nothing for a reader with the no-ads subscription', () => {
     reader.noAds = true;

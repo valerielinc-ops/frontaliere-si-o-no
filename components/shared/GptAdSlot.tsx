@@ -94,11 +94,18 @@ function canUseGpt(): boolean {
 }
 
 function gptLoader() {
-  const src = ((window as GptWindow).__ftGptSrc = gptScriptSrc());
+  const w = window as GptWindow;
+  const first = !w.__ftGptSrc;
+  const src = (w.__ftGptSrc = gptScriptSrc());
+  // The limited library keeps the last setting, so it follows every answer at
+  // once, for the whole document: the slot may be gone when consent changes.
+  if (first && src === GPT_LIMITED_SCRIPT_SRC) {
+    onAdsConsentChange(() => { const gt = gtag(); gt.cmd.push(() => applyGptPrivacy(gt)); });
+  }
   return createAdScriptLoader('gpt', src, canUseGpt, emitAdDiagnostic);
 }
 
-/** Run inside `gt.cmd`, right before a request: the answer can change between two slots. */
+/** Run inside `gt.cmd`: before every request, and as soon as the answer changes. */
 function applyGptPrivacy(gt: any): void {
   if (gptScriptSrc() !== GPT_LIMITED_SCRIPT_SRC) return;
   gt.pubads().setPrivacySettings({ limitedAds: !isAdsConsentGranted() });
@@ -249,7 +256,8 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
       // A refusal that cannot be served (standard library already loaded) makes
       // GPT unavailable, while an unanswered CMP remains idle. The first-party
       // layer never treats idle as no-fill.
-      setAdState(active && getAdsConsent() === 'denied' ? 'unavailable' : 'idle');
+      const refused = active && getAdsConsent() === 'denied' && gptScriptSrc() === GPT_SCRIPT_SRC;
+      setAdState(refused ? 'refused' : 'idle');
       if (collapseOnEmpty) {
         setCollapsed(true);
         notifyEmpty(true);
@@ -457,7 +465,9 @@ const GptAdSlot: React.FC<GptAdSlotProps> = ({
       ref={wrapperRef}
       data-ft-house-google=""
       aria-hidden={!rendered || adState !== 'filled'}
-      data-ad-state={adState}
+      data-ad-state={adState === 'refused' ? 'unavailable' : adState}
+      // Tells the house layer the refusal itself left this slot without a request.
+      data-ft-ad-refused={adState === 'refused' || undefined}
       // Only an explicit terminal response may release the reserve offscreen.
       style={collapsed ? { display: 'none' } : { minHeight, contain: 'layout', ...style }}
     >

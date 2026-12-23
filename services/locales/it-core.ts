@@ -26,7 +26,7 @@ const translations: Record<string, string> = {
  'consent.essential': 'Cookie essenziali',
  'consent.alwaysOn': 'Sempre attivi',
  'consent.analytics': 'Cookie analitici (Google Analytics)',
- 'consent.advertising': 'Cookie pubblicitari (Google AdSense)',
+ 'consent.advertising': 'Cookie pubblicitari (Google AdSense e Google Ad Manager)',
  'consent.acceptAll': 'Accetta tutti',
  'consent.rejectAll': 'Rifiuta non essenziali',
  'consent.customize': 'Personalizza',
