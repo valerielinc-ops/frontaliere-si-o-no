@@ -10857,17 +10857,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-avs-ai-prospettive-finanziarie': {
-    title: 'AVS e AI: nuove previsioni sui conti previdenziali',
-    description: 'L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.',
+    title: 'AVS e AI: conti in peggioramento, bocciata l\'IVA aggiuntiva',
+    description: 'L\'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l\'aumento dell\'IVA che doveva finanziare la 13ª rendita.',
     keywords: 'frontalieri, ticino, svizzera, italia, peggiorano, prospettive, finanziarie, secondo',
-    ogTitle: 'AVS e AI: nuove previsioni sui conti previdenziali',
-    ogDescription: 'L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.',
+    ogTitle: 'AVS e AI: conti in peggioramento, bocciata l\'IVA aggiuntiva',
+    ogDescription: 'L\'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l\'aumento dell\'IVA che doveva finanziare la 13ª rendita.',
     canonicalPath: '/articoli-svizzera/avs-ai-prospettive-finanziarie/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "AVS e AI: nuove previsioni sui conti previdenziali",
-      "description": "L’UFAS ha pubblicato dati aggiornati che mostrano un peggioramento delle prospettive finanziarie di AVS e AI. Scopri di più.",
+      "headline": "AVS e AI: conti in peggioramento, bocciata l'IVA aggiuntiva",
+      "description": "L'UFAS prevede deficit in crescita per AVS e AI. Il 29 novembre 2026 il popolo ha respinto l'aumento dell'IVA che doveva finanziare la 13ª rendita.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -10881,7 +10881,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Vista aerea del Lago di Lugano con le Alpi Svizzere sullo sfondo"
       },
       "datePublished": "2026-07-02T10:25:21+00:00",
-      "dateModified": "2026-07-02T10:25:21+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -12407,17 +12407,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-adozione-affido-procedura-italia-svizzera': {
-    title: 'Adozione e affido per una famiglia frontaliera: enti competenti in Italia e Svizzera',
-    description: 'La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere. L\'Italia evita la doppia imposizione con il credito.',
+    title: 'Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta',
+    description: 'Chi vive in Italia avvia l\'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all\'AVS può avere diritto a 14 indennità giornaliere di adozione.',
     keywords: 'frontalieri, ticino, svizzera, italia, adozione, affido, famiglia, frontaliera',
-    ogTitle: 'La procedura di adozione o affido per una famiglia frontaliera: enti competenti tra Italia e Svizzera',
-    ogDescription: 'La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere.',
+    ogTitle: 'Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta',
+    ogDescription: 'Chi vive in Italia avvia l\'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all\'AVS può avere diritto a 14 indennità giornaliere di adozione.',
     canonicalPath: '/articoli-svizzera/frontaliere-adozione-affido-procedura-italia-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Adozione e affido per una famiglia frontaliera: enti competenti in Italia e Svizzera",
-      "description": "La procedura di adozione o affido per una famiglia frontaliera è regolata dalle leggi italiane e svizzere. L'Italia evita la doppia imposizione con il credito.",
+      "headline": "Adozione per una famiglia frontaliera: a chi rivolgersi e quale congedo spetta",
+      "description": "Chi vive in Italia avvia l'adozione al Tribunale per i minorenni. In Svizzera chi è assicurato all'AVS può avere diritto a 14 indennità giornaliere di adozione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/frontaliere-adozione-affido-procedura-italia-svizzera.webp`,
@@ -12426,7 +12426,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Un padre frontaliero che attende con ansia la nascita del proprio figlio in un ospedale svizzero."
       },
       "datePublished": "2026-07-11T09:58:18+00:00",
-      "dateModified": "2026-07-11T09:58:18+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -14873,17 +14873,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-accordo-smart-working-frontalieri-svizzera': {
-    title: 'Smart working frontalieri: cosa prevede l\'accordo',
-    description: 'Guida ufficiale sull\'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024. Dati aggiornati 2026.',
+    title: 'Telelavoro dei frontalieri: le soglie del 25% e del 50%',
+    description: 'Per le imposte il limite del telelavoro dall\'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.',
     keywords: 'frontalieri, ticino, svizzera, italia, smart, working, cosa, prevede',
-    ogTitle: 'Smart working frontalieri: regole e limiti 2024',
-    ogDescription: 'Guida ufficiale sull\'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024.',
+    ogTitle: 'Telelavoro dei frontalieri: le soglie del 25% e del 50%',
+    ogDescription: 'Per le imposte il limite del telelavoro dall\'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.',
     canonicalPath: '/articoli-svizzera/accordo-smart-working-frontalieri-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Smart working frontalieri: cosa prevede l'accordo",
-      "description": "Guida ufficiale sull'accordo di smart working per i frontalieri in Svizzera: soglie, fiscalità e adempimenti per il telelavoro dal 2024. Dati aggiornati 2026.",
+      "headline": "Telelavoro dei frontalieri: le soglie del 25% e del 50%",
+      "description": "Per le imposte il limite del telelavoro dall'Italia è il 25% del tempo. Per i contributi sociali si resta in Svizzera fino al 49,9%, con il certificato A1.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -14897,7 +14897,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Veduta del lungolago di Lugano con edifici moderni"
       },
       "datePublished": "2026-07-16T10:40:48+00:00",
-      "dateModified": "2026-07-16T10:40:48+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -17900,17 +17900,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-votazioni-federali-27-settembre-cosa-cambia': {
-    title: 'Votazioni federali 27 settembre: cosa cambia per chi vive e lavora in Svizzera',
-    description: 'Scopri i temi chiave delle prossime votazioni svizzere e come influenzeranno fiscalità, salari, sanità e pensioni.',
+    title: 'Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato',
+    description: 'Il popolo svizzero ha respinto l\'iniziativa sulla neutralità e quella «Per un\'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.',
     keywords: 'frontalieri, ticino, svizzera, italia, votazioni, federali, settembre, cosa',
-    ogTitle: 'Votazioni federali 27 settembre: cosa cambia per residenti e frontalieri',
-    ogDescription: 'Guida pratica alle implicazioni delle votazioni svizzere su fiscalità, lavoro e sanità. Informati e prepara le tue scelte.',
+    ogTitle: 'Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato',
+    ogDescription: 'Il popolo svizzero ha respinto l\'iniziativa sulla neutralità e quella «Per un\'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.',
     canonicalPath: '/articoli-svizzera/votazioni-federali-27-settembre-cosa-cambia/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Votazioni federali 27 settembre: cosa cambia per chi vive e lavora in Svizzera",
-      "description": "Scopri i temi chiave delle prossime votazioni svizzere e come influenzeranno fiscalità, salari, sanità e pensioni.",
+      "headline": "Votazioni del 27 settembre 2026: due no, ecco che cosa resta invariato",
+      "description": "Il popolo svizzero ha respinto l'iniziativa sulla neutralità e quella «Per un'alimentazione sicura». Per chi vive o lavora in Svizzera le regole non cambiano.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -17924,7 +17924,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Urna elettorale svizzera con schede di voto durante le votazioni federali"
       },
       "datePublished": "2026-07-21T07:41:36+00:00",
-      "dateModified": "2026-07-21T07:41:36+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -30359,17 +30359,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-iva-aumento-sicurezza': {
-    title: 'Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali',
-    description: 'Il Governo svizzero propone un aumento dell\'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa.',
+    title: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
+    description: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
     keywords: 'frontalieri, ticino, svizzera, italia, aumento, sicurezza, proposto, punti',
-    ogTitle: 'Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali | Frontaliere Ticino',
-    ogDescription: 'Il Governo svizzero propone un aumento dell\'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa per la Svizzera.',
+    ogTitle: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
+    ogDescription: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
     canonicalPath: '/articoli-svizzera/iva-aumento-sicurezza/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Aumento IVA per sicurezza: proposto aumento di 0,5 punti percentuali",
-      "description": "Il Governo svizzero propone un aumento dell'IVA di 0,5 punti percentuali per finanziare gli acquisti di armamenti. Scopri come si applicherà e cosa significa.",
+      "headline": "IVA per l'armamento: il Nazionale boccia l'aumento",
+      "description": "Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l'aumento: le aliquote non cambiano.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iva-aumento-sicurezza.webp`,
@@ -30378,7 +30378,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Aumento IVA per sicurezza: come si applicherà e cosa significa per la Svizzera."
       },
       "datePublished": "2026-08-13T01:33:58+00:00",
-      "dateModified": "2026-08-13T01:33:58+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -32711,17 +32711,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-porsche-arretra-elettrico-taycan': {
-    title: 'Porsche arretra sull\'elettrico, interrotta la produzione della Taycan',
-    description: 'La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Porsche arretra sull\'elettrico: la Taycan uscirà di produzione entro il 2030',
+    description: 'La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41\'000 unità vendute nel 2023 a 16\'000 nel 2025.',
     keywords: 'frontalieri, ticino, svizzera, italia, porsche, arretra, sull, elettrico',
-    ogTitle: 'Porsche arretra sull\'elettrico, interrotta la produzione della Taycan',
-    ogDescription: 'La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda.',
+    ogTitle: 'Porsche arretra sull\'elettrico: la Taycan uscirà di produzione entro il 2030',
+    ogDescription: 'La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41\'000 unità vendute nel 2023 a 16\'000 nel 2025.',
     canonicalPath: '/articoli-svizzera/porsche-arretra-elettrico-taycan/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Porsche arretra sull'elettrico, interrotta la produzione della Taycan",
-      "description": "La produzione della Taycan sarà interrotta entro il 2030 a causa del calo della domanda. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Porsche arretra sull'elettrico: la Taycan uscirà di produzione entro il 2030",
+      "description": "La domanda per il modello elettrico di punta di Porsche è calata molto: da quasi 41'000 unità vendute nel 2023 a 16'000 nel 2025.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -32735,7 +32735,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Porsche Taycan"
       },
       "datePublished": "2026-08-13T21:46:25+00:00",
-      "dateModified": "2026-08-13T21:46:25+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -33589,17 +33589,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-economia-svizzera-crescita-trimestrale': {
-    title: 'Crescita dell\'economia svizzera: +1,5% nel 2° trimestre 2026',
-    description: 'La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.',
+    title: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
+    description: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
-    ogTitle: 'Crescita dell\'economia svizzera: +1,5% nel 2° trimestre 2026',
-    ogDescription: 'La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.',
+    ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
+    ogDescription: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
     canonicalPath: '/articoli-svizzera/economia-svizzera-crescita-trimestrale/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Crescita dell'economia svizzera: +1,5% nel 2° trimestre 2026",
-      "description": "La stima rapida del PIL reale della Svizzera ha rilevato un aumento del 1,5% nel secondo trimestre 2026, grazie al settore industriale e al terziario.",
+      "headline": "PIL svizzero: +1,5% nel secondo trimestre 2026",
+      "description": "Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria e in particolare dalla chimica e farmaceutica.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -33613,7 +33613,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Lago di Lugano con vista sulle montagne svizzere"
       },
       "datePublished": "2026-08-15T07:05:40+00:00",
-      "dateModified": "2026-08-15T07:05:40+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -35357,17 +35357,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-comprare-casa-ur-prezzi-mutuo': {
-    title: 'Comprare casa in Canton Uri: prezzi e mutuo ipotecario',
-    description: 'Impostazioni fiscali e finanziarie per l\'acquisto di una casa in Canton Uri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Comprare casa nel Canton Uri: ipoteca e regole per frontalieri',
+    description: 'Quanto capitale proprio serve per un\'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.',
     keywords: 'frontalieri, ticino, svizzera, italia, comprare, casa, canton, prezzi',
-    ogTitle: 'Comprare casa in Canton Uri: prezzi e mutuo ipotecario',
-    ogDescription: 'Impostazioni fiscali e finanziarie per l\'acquisto di una casa in Canton Uri. Prezzi, fondi propri e durata del mutuo ipotecario.',
+    ogTitle: 'Comprare casa nel Canton Uri: ipoteca e regole per frontalieri',
+    ogDescription: 'Quanto capitale proprio serve per un\'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.',
     canonicalPath: '/articoli-svizzera/comprare-casa-ur-prezzi-mutuo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Comprare casa in Canton Uri: prezzi e mutuo ipotecario",
-      "description": "Impostazioni fiscali e finanziarie per l'acquisto di una casa in Canton Uri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Comprare casa nel Canton Uri: ipoteca e regole per frontalieri",
+      "description": "Quanto capitale proprio serve per un'ipoteca in Svizzera, entro quando va ammortizzata e quando un frontaliere può comprare una casa senza autorizzazione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/comprare-casa-ur-prezzi-mutuo.webp`,
@@ -35376,7 +35376,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Immagine di una casa in stile svizzero con un giardino ben curato in primavera"
       },
       "datePublished": "2026-08-16T07:38:32+00:00",
-      "dateModified": "2026-08-16T07:38:32+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -43869,17 +43869,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-sistema-sanitario-svizzero-lamal-2026-canton-zurigo': {
-    title: 'Sanità in Svizzera: LAMal, franchigie e rimborsi',
-    description: 'Il sistema sanitario svizzero è basato sull\'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione.',
+    title: 'LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze',
+    description: 'Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l\'anno.',
     keywords: 'frontalieri, ticino, svizzera, italia, sanità, lamal, franchigie, rimborsi',
-    ogTitle: 'Guida al sistema sanitario svizzero: obbligo LAMal, scelta della cassa, franchigie e rimborsi.',
-    ogDescription: 'Il sistema sanitario svizzero è basato sull\'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione. Il canton Zurigo offre franchigie per adulti da CHF 300 a CHF 2500.',
+    ogTitle: 'LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze',
+    ogDescription: 'Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l\'anno.',
     canonicalPath: '/articoli-svizzera/sistema-sanitario-svizzero-lamal-2026-canton-zurigo/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Sanità in Svizzera: LAMal, franchigie e rimborsi",
-      "description": "Il sistema sanitario svizzero è basato sull'assicurazione malattia LAMal obbligatoria per residenti. I premi variano a seconda del cantone e della regione.",
+      "headline": "LAMal nel Canton Zurigo: franchigie, aliquota percentuale e scadenze",
+      "description": "Chi si trasferisce nel Canton Zurigo ha tre mesi per assicurarsi. La franchigia ordinaria per gli adulti è di 300 franchi, poi si paga il 10% fino a 700 franchi l'anno.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -43893,7 +43893,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Immagine di un medico svizzero"
       },
       "datePublished": "2026-08-20T01:43:20+00:00",
-      "dateModified": "2026-08-20T01:43:20+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -44873,17 +44873,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-uss-pensionati-rendite-2027': {
-    title: 'L\'USS chiede rendite più alte per i pensionati svizzeri',
-    description: 'L\'Unione Sindacale Svizzera (USS) chiede un tasso d\'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri. Dati aggiornati 2026.',
+    title: 'Secondo pilastro: l\'USS chiede una «tredicesima» e il 3% per il 2027',
+    description: 'L\'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d\'interesse minimo del 3% per il 2027, contro l\'1,25% in vigore.',
     keywords: 'frontalieri, ticino, svizzera, italia, chiede, rendite, alte, pensionati',
-    ogTitle: 'L\'USS chiede rendite più alte per i pensionati svizzeri',
-    ogDescription: 'L\'Unione Sindacale Svizzera (USS) chiede un tasso d\'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri.',
+    ogTitle: 'Secondo pilastro: l\'USS chiede una «tredicesima» e il 3% per il 2027',
+    ogDescription: 'L\'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d\'interesse minimo del 3% per il 2027, contro l\'1,25% in vigore.',
     canonicalPath: '/articoli-svizzera/uss-pensionati-rendite-2027/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "L'USS chiede rendite più alte per i pensionati svizzeri",
-      "description": "L'Unione Sindacale Svizzera (USS) chiede un tasso d'interesse minimo del 3% per il 2027 e rendite più alte per i pensionati svizzeri. Dati aggiornati 2026.",
+      "headline": "Secondo pilastro: l'USS chiede una «tredicesima» e il 3% per il 2027",
+      "description": "L'Unione sindacale svizzera chiede rendite più alte dalle casse pensioni e un tasso d'interesse minimo del 3% per il 2027, contro l'1,25% in vigore.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -44897,7 +44897,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Una donna svizzera con un passaporto in mano guarda fuori dalla finestra con un'espressione seria"
       },
       "datePublished": "2026-08-20T13:02:28+00:00",
-      "dateModified": "2026-08-20T13:02:28+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
