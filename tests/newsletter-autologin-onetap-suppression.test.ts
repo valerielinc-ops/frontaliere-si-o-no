@@ -109,6 +109,34 @@ describe('newsletter autologin → sign-in affordance suppression', () => {
  });
 });
 
+describe('8 s backstop on a hung exchange', () => {
+ const signed = '/cerca-lavoro-ticino/?ne=a%40b.com&ac=deadbeef&utm_medium=email';
+
+ async function arrive(claim: boolean) {
+  vi.useFakeTimers();
+  window.history.replaceState(null, '', signed);
+  vi.resetModules();
+  const sig = await import('@/services/newsletterAutologinSignal');
+  if (claim) sig.claimNewsletterAutologinAttempt(sig.newsletterAutologinAttemptKey(window.location.search)!, () => new Promise(() => {}));
+  await vi.advanceTimersByTimeAsync(8000);
+  vi.useRealTimers();
+  return sig;
+ }
+
+ afterEach(() => { window.history.replaceState(null, '', '/'); });
+
+ it('removes the credential and the address from the URL once the attempt is claimed', async () => {
+  const sig = await arrive(true);
+  expect(window.location.search).toBe('?utm_medium=email');
+  expect(sig.isNewsletterAutologinInFlight()).toBe(false);
+ });
+
+ it('leaves the URL alone when nobody has read the params yet', async () => {
+  await arrive(false);
+  expect(window.location.pathname + window.location.search).toBe(signed);
+ });
+});
+
 describe('parseNewsletterAutologin (shared source of truth)', () => {
  it('extracts ac code + ne email and flags autologin', async () => {
  const sig = await freshSignal();

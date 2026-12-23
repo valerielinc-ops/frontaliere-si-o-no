@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import nodePath from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildAlertProfile,
@@ -1113,6 +1115,18 @@ describe('B3 — consent is read only after planning, for recipients with someth
     ].sort());
     expect(out.recipients).toEqual([withJob.email]);
     expect(out.plannedByRecipient.get(withJob.email)?.[0].jobs.map((j: any) => j.id)).toEqual(['b3-acme-job']);
+  });
+
+  it('names the recipients who turned autologin off, so no code is minted for them', async () => {
+    const off = alert('autologin-off', 'Acme');
+    const acmeJob = job('autologin-off-job', 'Acme', 'acme');
+    const docs = sendableConsent(off.email) as Record<string, Record<string, unknown>>;
+    const key = `newsletter_subscribers/${off.email}`;
+    docs[key] = { ...docs[key], autologin_enabled: false };
+    const out = await resolveSendableRecipients(consentDb(docs), [off], { newJobs: [acmeJob], allJobs: [acmeJob], now: NOW });
+    expect([...out.autologinDisabled]).toEqual([off.email]);
+    const sender = fs.readFileSync(nodePath.join(__dirname, '..', 'scripts', 'send-company-alerts.mjs'), 'utf8');
+    expect(sender).toContain('const autologinCode = autologinDisabled.has(recipient) ? null : generateAutologinCode(recipient);');
   });
 
   it('a denied consent never reaches the claim: the recipient is not sendable', async () => {

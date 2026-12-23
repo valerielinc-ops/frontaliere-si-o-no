@@ -343,6 +343,7 @@ export async function sendNewsletterWelcomeEmail({ email, locale, db: injectedDb
     utmCampaign: `welcome_${ctx.segment}`,
     preserveExistingUtmMedium: true,
     scheme: mintScheme,
+    autologin: data.autologin_enabled !== false,
   });
   const text = built.text;
 

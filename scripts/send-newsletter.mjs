@@ -1031,7 +1031,7 @@ async function personalizeHtmlForRecipient(email, html, campaignId = weeklyCampa
  * Synchronous HTML personalization using a pre-generated autologin code.
  * Used by the optimized pipeline where codes are generated in bulk beforehand.
  */
-function personalizeHtmlWithToken(email, html, autologinCode, rankingContext = null) {
+export function personalizeHtmlWithToken(email, html, autologinCode, rankingContext = null) {
   const hrefMatches = [...html.matchAll(/href="([^"]+)"/g)];
   if (!hrefMatches.length) return html;
 
@@ -3420,7 +3420,7 @@ async function main() {
       // autologin code. That code is normally injected a few lines below by
       // personalizeHtmlWithToken — but `codeMap` holds NULL for any subscriber
       // with autologinEnabled === false, and makeAuthenticatedUrl with a null
-      // code adds `ne`/`utm_medium` and no `ac`. Those recipients were getting a
+      // code adds no `ne` and no `ac`. Those recipients were getting a
       // footer unsubscribe link that cannot work: the exact #5672 shape, on the
       // exact link the LPD art. 25/32 complaint was about. For them use the
       // one-click endpoint instead — it goes straight to the Cloud Function and

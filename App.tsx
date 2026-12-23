@@ -268,6 +268,7 @@ import {
  promptOneTap,
  cancelOneTap,
  getAuthEmail,
+ getRestoredAuthUser,
  eagerAuth,
  renderGoogleButtonWithReadiness,
  signInWithCustomAuthToken,
@@ -284,7 +285,9 @@ import {
  parseNewsletterAutologin,
  claimNewsletterAutologinAttempt,
  newsletterAutologinAttemptKey,
+ NEWSLETTER_LINK_PARAMS,
 } from '@/services/newsletterAutologinSignal';
+import { decideAutologinSession } from '@/services/newsletterAutologinSession';
 import { claimOneTapPrompt, ONETAP_PENDING_KEY, ONETAP_PROMPTED_KEY } from '@/services/oneTapPromptGate';
 import { loadStoredUserProfile } from '@/services/userProfileStorage';
 import { subscribeReaderEntitlement } from '@/services/readerEntitlement';
@@ -871,7 +874,6 @@ const App: React.FC = () => {
  // preserves them and the autologin retries on the next load instead of
  // dropping the user as anonymous, which silently kills the job-alert toast
  // (a logged-out visitor fails the prompt's `userId`/`userEmail` guard).
- const NEWSLETTER_PARAMS = ['ac', 'at', 'ne', 'authToken', 'newsletter_email', 'newsletter_autologin', 'newsletter_source', 'subscriber_key'];
  let shouldStripNewsletterParams = false;
  let ownsAutologinAttempt = false;
  let cleanupBlocked = false;
@@ -890,7 +892,7 @@ const App: React.FC = () => {
 
  // From here this effect owns the URL cleanup; defer the strip to `finally`
  // so it never races the async exchange below.
- shouldStripNewsletterParams = NEWSLETTER_PARAMS.some(p => url.searchParams.has(p));
+ shouldStripNewsletterParams = NEWSLETTER_LINK_PARAMS.some(p => url.searchParams.has(p));
 
  // Normalize the recipient email read by the shared parser.
  const email = normalizeNewsletterEmail(rawEmail);
@@ -907,6 +909,15 @@ const App: React.FC = () => {
  if (!attemptKey) return;
  claimedAttemptKey = attemptKey;
  const autologinAttempt = claimNewsletterAutologinAttempt(attemptKey, async () => {
+  if (!assistedApplicationOrderId && !applicationConciergeServiceId) {
+   const session = decideAutologinSession({
+    pathname: url.pathname,
+    currentUser: await getRestoredAuthUser(),
+    linkEmail: email,
+    code: autologinCode,
+   });
+   if (session !== 'exchange') return session;
+  }
   let user = null;
   if (autologinCode) {
    // New flow: exchange HMAC code for a fresh custom token via Cloud Function
@@ -931,7 +942,9 @@ const App: React.FC = () => {
  }
 
  const user = await autologinAttempt.promise;
- if (autologinAttempt.owner) {
+ if (autologinAttempt.owner && (user === 'kept_session' || user === 'already_signed_in')) {
+  Analytics.trackUIInteraction('newsletter', 'autologin', autologinCode ? 'hmac_code' : 'legacy_token', user);
+ } else if (autologinAttempt.owner) {
   // The outcome is telemetry-only and must not be dropped when the effect's
   // component is remounted while Firebase finishes the auth exchange. The
   // single-flight claim above prevents duplicate terminal markers.
@@ -952,7 +965,7 @@ const App: React.FC = () => {
  const u = new URL(window.location.href);
  const currentAttemptKey = newsletterAutologinAttemptKey(u.searchParams);
   if (!claimedAttemptKey || currentAttemptKey === claimedAttemptKey) {
-   for (const p of NEWSLETTER_PARAMS) u.searchParams.delete(p);
+   for (const p of NEWSLETTER_LINK_PARAMS) u.searchParams.delete(p);
    window.history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
   }
  } catch { /* replaceState unavailable */ }
