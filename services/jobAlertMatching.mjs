@@ -39,10 +39,8 @@ import { normalizeJobCategory } from './jobCategoryNormalization.mjs';
 import { buildStemmedHaystack, normalizeSearchText, stemSearchToken } from './textUtils.ts';
 import { cantonSearchTokens } from './cantonList.ts';
 import { STOPWORDS } from '../scripts/lib/query-tokenizer.mjs';
-import {
-  expandKeywordsWithSynonymPhrases,
-  professionSynonymText,
-} from './professionSynonymsCore.mjs';
+import { professionSynonymText } from './professionSynonymsCore.mjs';
+import { expandAlertKeywords } from './jobAlertProfessionNames.mjs';
 import {
   canonicalCompanyProfileSlug,
   companyDisplayIdentityKeys,
@@ -588,7 +586,7 @@ export function buildAlertProfile(alert, subscriber = null, extras = {}) {
   // profession. Without this, an English "nurse" alert could never match an
   // Italian "infermiere" listing even though the shared job-search taxonomy
   // already knows both terms.
-  const hardKeywords = new Set(expandKeywordsWithSynonymPhrases(hardKeywordInputs));
+  const hardKeywords = new Set(expandAlertKeywords(hardKeywordInputs));
   const hardCategoryKeys = new Set(
     hardKeywordInputs.map(alertCategoryKey).filter(Boolean),
   );
