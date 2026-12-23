@@ -64,6 +64,7 @@ import {
 import { loadSourceYields } from './lib/prospector/source-yield.mjs';
 import { createAttemptObserver, traceAttemptOutcome } from './lib/prospector/attempt-telemetry.mjs';
 import { applicationDomainHints, attributableTraceHosts, indexApplicationHostOwners, planApplicationTenantPrepass, traceWithApplicationTenant } from './lib/prospector/trace-candidate.mjs';
+import { isUnnamedDiscoveryTenant } from './lib/prospector/discovery-tenants.mjs';
 import { createPersistentGooglePlacesBudget } from './lib/google-places-budget.mjs';
 import {
   appendDiscoveryHealth,
@@ -154,7 +155,8 @@ if (!dryRun && !onlyKey && !onlySource) {
 const employerRegistry = reconcileEmployerRegistry(store, registry.platforms);
 // A bounded prepass uses the EXPAND probe and the existing TRACE batch.
 const tenantPrepass = planApplicationTenantPrepass(queue, Object.values(store.candidates), registry, employerRegistry);
-const coverage = tenantPrepass.selected.size ? loadCoverage() : null;
+const discoveryTenants = queue.filter(isUnnamedDiscoveryTenant).length;
+const coverage = tenantPrepass.selected.size || discoveryTenants ? loadCoverage() : null;
 const observeTrace = createAttemptObserver('trace', appendLedger, { dryRun });
 const durations = queue.map(() => 0);
 const { result: results, metrics: overtureMetrics } = await withOvertureObservation(
@@ -202,6 +204,7 @@ let traced = 0;
 let applicationDomainsVerified = 0;
 let applicationTenantsVerified = 0;
 let inheritedTenantsVerified = 0;
+let discoveryTenantsVerified = 0;
 let dead = 0;
 let deferred = 0;
 let platformHits = 0;
@@ -212,7 +215,7 @@ for (const r of results) {
   const { c } = r;
   const stored = store.candidates[c.key];
   const documentSignal = c === stored ? {} : { discoveryDocumentUrl: c.discoveryDocumentUrl };
-  if (r.verdict === 'application_tenant') {
+  if (r.verdict === 'application_tenant' || r.verdict === 'discovery_tenant') {
     if (store.candidates[c.key]?.status !== 'new') continue;
     setStatus(store, c.key, 'traced', {
       ...r.tenantPatch,
@@ -222,7 +225,8 @@ for (const r of results) {
       traceRetryAt: null,
     });
     traced++;
-    if (r.tenantPatch.employerTenantInherited) inheritedTenantsVerified++;
+    if (r.verdict === 'discovery_tenant') discoveryTenantsVerified++;
+    else if (r.tenantPatch.employerTenantInherited) inheritedTenantsVerified++;
     else applicationTenantsVerified++;
     continue;
   }
@@ -238,7 +242,7 @@ for (const r of results) {
   if (r.verdict === 'retry') {
     deferred++;
     setStatus(store, c.key, 'new', scheduleEmployerTraceRetry(stored, r.reason, r.resolution?.employerRetryAt));
-    console.log(`  ↻ ${String(c.name).slice(0, 32).padEnd(34)} ${r.reason} — riprovo dopo ${store.candidates[c.key].traceRetryAt}`);
+    console.log(`  ↻ ${String(c.name || c.key).slice(0, 32).padEnd(34)} ${r.reason} — riprovo dopo ${store.candidates[c.key].traceRetryAt}`);
     continue;
   }
   if (r.verdict === 'dead') {
@@ -296,6 +300,7 @@ console.log(`Esito per corsia: ${JSON.stringify(laneOutcomes)}`);
 if (!dryRun) appendLedger({ eventType: 'trace_lanes', at: new Date().toISOString(), lanes: laneOutcomes });
 console.log(`Domini verificati da host SECO: ${applicationDomainsVerified}`);
 console.log(`Tenant verificati da host SECO: ${applicationTenantsVerified}/${tenantPrepass.selected.size - tenantPrepass.inheritedSelected} candidati selezionati`);
+console.log(`Tenant verificati dall'indice web: ${discoveryTenantsVerified}/${discoveryTenants} candidati selezionati`);
 const tenantMetrics = {
   proposed: tenantPrepass.inheritedProposed,
   verified: inheritedTenantsVerified,
