@@ -23,12 +23,9 @@ export const PUBLIC_ADMIN_CANTONS: readonly string[] = ALL_CANTON_CODES.filter((
 const RESERVED: ReadonlySet<string> = new Set(Object.values(PUBLIC_ADMIN_SEGMENT));
 
 /** No job may publish under one of these slugs: the address belongs to the canton page. */
-export function takesPublicAdminSlug(job: {
-  slug?: unknown;
-  slugByLocale?: Record<string, unknown> | null;
-}): boolean {
-  return [job.slug, ...Object.values(job.slugByLocale ?? {})]
-    .some((slug) => RESERVED.has(String(slug ?? '').trim()));
+export function takesPublicAdminSlug(job: { slug?: unknown; slugByLocale?: unknown }): boolean {
+  const localized = job.slugByLocale && typeof job.slugByLocale === 'object' ? Object.values(job.slugByLocale) : [];
+  return [job.slug, ...localized].some((slug) => RESERVED.has(String(slug ?? '').trim()));
 }
 
 export function buildPublicAdminPath(locale: CantonLocale, canton: string): string {
