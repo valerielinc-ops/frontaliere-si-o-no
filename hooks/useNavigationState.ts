@@ -896,6 +896,12 @@ export function useNavigationState(): NavigationState {
  if (route.staticOverlay && !onSamePath) {
  return;
  }
+ // L'indice del calcolatore è una pagina prerenderizzata con pannello, titolo e
+ // canonical propri. In SPA pushRoute la riporterebbe alla radice e, partendo
+ // dalla home, nessuno stato cambierebbe per ridisegnare la vista.
+ if (isCalculatorIndexPath(pathname) && !onSamePath) {
+ return;
+ }
 
  // A trusted click departing an archive can sponsor a one-time recovery
  // for an exact article route. Deferred slugs still need a matching resolved ID.
@@ -909,18 +915,7 @@ export function useNavigationState(): NavigationState {
  e.preventDefault();
 
  // Push the new URL and apply the route via SPA navigation
- const previousHref = window.location.href;
  pushRoute(route);
-
- // buildPath() riporta il calcolatore alla radice: l'indice con canonical
- // proprio, dove vive il pannello dell'imposta alla fonte, va conservato.
- const trimSlash = (path: string) => path.replace(/\/+$/, '');
- if (isCalculatorIndexPath(pathname) && trimSlash(window.location.pathname) !== trimSlash(pathname)) {
- const keptUrl = pathname + window.location.search + window.location.hash;
- // Partendo da una radice pushRoute non crea una voce di cronologia.
- if (window.location.href === previousHref) history.pushState({ route }, '', keptUrl);
- else history.replaceState(history.state, '', keptUrl);
- }
 
  // If the href included a query string, preserve it
  if (search) {

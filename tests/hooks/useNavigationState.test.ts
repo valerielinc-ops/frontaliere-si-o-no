@@ -224,34 +224,35 @@ describe('useNavigationState', () => {
   });
 
   describe('clicks to a calculator index page', () => {
-    it.each([
-      ['/articoli-frontaliere/fixture/', '/calcola-stipendio/', '/'],
-      ['/en/cross-border-articles/fixture/', '/en/calculate-salary/', '/en/'],
-      ['/de/grenzgaenger-artikel/fixture/', '/de/gehalt-berechnen/', '/de/'],
-      ['/fr/articles-frontalier/fixture/', '/fr/calculer-salaire/', '/fr/'],
-      ['/', '/calcola-stipendio/', null],
-    ])('keeps the index URL when clicking from %s to %s', (start, target, rebuiltByPushRoute) => {
+    function clickFrom(start: string, href: string) {
       window.history.replaceState({}, '', start);
-      // The real pushRoute rebuilds the calculator as the locale home, and adds
-      // no entry at all when it starts from a root.
-      if (rebuiltByPushRoute) {
-        vi.mocked(pushRoute).mockImplementationOnce((route) => {
-          window.history.pushState({ route }, '', rebuiltByPushRoute);
-        });
-      }
-      renderHook(() => useNavigationState());
-      const entries = window.history.length;
+      const listen = vi.spyOn(document, 'addEventListener');
       const link = document.createElement('a');
-      link.href = `${target}?utm_source=test`;
-      document.body.appendChild(link);
+      link.href = href;
+      const preventDefault = vi.fn();
       try {
-        act(() => { link.click(); });
-        expect(window.location.pathname).toBe(target);
-        expect(window.location.search).toBe('?utm_source=test');
-        expect(window.history.length).toBe(entries + 1);
+        renderHook(() => useNavigationState());
+        const click = [...listen.mock.calls].reverse().find(([event]) => event === 'click')?.[1] as EventListener;
+        act(() => click({ target: link, button: 0, isTrusted: true, preventDefault } as unknown as Event));
       } finally {
-        link.remove();
+        listen.mockRestore();
       }
+      return preventDefault;
+    }
+
+    it.each([
+      ['/', '/calcola-stipendio/'],
+      ['/articoli-frontaliere/fixture/', '/calcola-stipendio/'],
+      ['/en/cross-border-articles/fixture/', '/en/calculate-salary/'],
+      ['/de/grenzgaenger-artikel/fixture/', '/de/gehalt-berechnen/'],
+      ['/fr/articles-frontalier/fixture/', '/fr/calculer-salaire/'],
+    ])('leaves the click from %s to %s to the browser', (start, target) => {
+      expect(clickFrom(start, `${target}?utm_source=test`)).not.toHaveBeenCalled();
+      expect(window.location.pathname).toBe(start);
+    });
+
+    it('keeps in-page clicks on the index inside the app', () => {
+      expect(clickFrom('/calcola-stipendio/', '/calcola-stipendio/')).toHaveBeenCalledOnce();
     });
   });
 
