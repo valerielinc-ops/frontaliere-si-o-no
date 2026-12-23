@@ -35,7 +35,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     guide: {
       title: 'Complete Cross-Border Guide',
-      description: 'Complete guide for cross-border workers: everything you need to know to work in Switzerland from Italy in 2026.',
+      description: 'Complete guide for cross-border workers: everything you need to know to work in Switzerland from Italy in 2027.',
     },
     firstDay: {
       title: 'First Day as Cross-border Worker Guide',
@@ -77,7 +77,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     guide: {
       title: 'Vollständiger Grenzgänger-Leitfaden',
-      description: 'Kompletter Leitfaden für Grenzgänger: alles Wissenswerte zum Arbeiten in der Schweiz aus Italien im Jahr 2026.',
+      description: 'Kompletter Leitfaden für Grenzgänger: alles Wissenswerte zum Arbeiten in der Schweiz aus Italien im Jahr 2027.',
     },
     firstDay: {
       title: 'Leitfaden Erster Tag als Grenzgänger',
@@ -119,7 +119,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     guide: {
       title: 'Guide complet du frontalier',
-      description: 'Guide complet pour frontaliers : tout ce qu\'il faut savoir pour travailler en Suisse depuis l\'Italie en 2026.',
+      description: 'Guide complet pour frontaliers : tout ce qu\'il faut savoir pour travailler en Suisse depuis l\'Italie en 2027.',
     },
     firstDay: {
       title: 'Guide Premier Jour de Frontalier',

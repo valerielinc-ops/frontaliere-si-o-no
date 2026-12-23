@@ -600,6 +600,16 @@ describe('articleBodyPartsFromStaticArticle', () => {
     }
   });
 
+  it('still drops the labels emitted before #23007, which cached pages carry', () => {
+    for (const label of ['Operative Details', 'Details pratiques', 'Points cles']) {
+      document.body.innerHTML = renderStaticArticle([]).replace(
+        '<nav>',
+        `<section><h2>${label}</h2><p>Testo.</p></section><nav>`,
+      );
+      expect(articleBodyPartsFromStaticArticle(staticArticle()), label).toEqual(['Testo.']);
+    }
+  });
+
   it('keeps inline markup inside recovered table cells', () => {
     document.body.innerHTML = renderStaticArticle([
       '| Voce | Valore |\n|---|---|\n| **Cambio** | [1.07](/cambio-chf-eur/) |',

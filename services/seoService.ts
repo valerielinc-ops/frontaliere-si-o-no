@@ -1336,7 +1336,7 @@ const SEO_SECTION_DESCRIPTION_KEY_MAP: Record<string, string> = {
 
 function translateIfExists(key: string | undefined, cantonCode?: string): string | null {
  if (!key) return null;
- const value = t(key, { ...getCantonI18nParams(cantonCode), borderMunicipalityCount: BORDER_MUNICIPALITY_COUNT });
+ const value = t(key, { ...getCantonI18nParams(cantonCode), borderMunicipalityCount: BORDER_MUNICIPALITY_COUNT, year: new Date().getFullYear() });
  return value && value !== key ? value : null;
 }
 

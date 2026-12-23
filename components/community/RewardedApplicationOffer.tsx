@@ -86,7 +86,7 @@ export const CONSENT_DECISION_GRACE_MS = 2000;
  * the job detail opens, so by the "Candidati" click it is usually ready
  * already and this only bounds a slow auction. 4 s keeps the unexplained
  * spinner well within the budget the Offerwall path accepts
- * (OFFERWALL_APPEAR_TIMEOUT_MS = 10 s); a slower slot costs one impression,
+ * (OFFERWALL_APPEAR_TIMEOUT_MS = 6 s); a slower slot costs one impression,
  * never a visitor staring at a spinner. The service's own
  * REWARDED_READY_TIMEOUT_MS (15 s) stays as the backstop behind it.
  */

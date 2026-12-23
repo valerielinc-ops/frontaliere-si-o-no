@@ -233,6 +233,7 @@ import {
   readArticleSectionBodyIds,
 } from './shared/articleArchiveUnion';
 import { buildCantonHubEditorial } from './shared/cantonHubEditorial';
+import { HUB_DEMAND_LINKS_SLOT } from './shared/hubDemandLinks';
 import { TI_HUB_LATEST_JOBS_SLOT } from './shared/tiHubLatestJobs';
 import { buildSalaryLandingBody, tierNetMonthly, tierSocialAnnual } from './shared/salaryLandingShell';
 import { ALL_CANTON_CODES, AGGREGATE_KEY, resolveCantonSection, type CantonLocale } from './shared/cantonSection';
@@ -1749,6 +1750,8 @@ const HOMEPAGE_DIRECTORY_LINKS: ReadonlyArray<{ href: string; label: string }> =
  { href: `${EVENTS_INDEX_PATH.en}/`, label: 'Events' },
  { href: `${EVENTS_INDEX_PATH.de}/`, label: 'Veranstaltungen' },
  { href: `${EVENTS_INDEX_PATH.fr}/`, label: 'Événements' },
+ // «Statistiche» è uscita dal menu principale: il link statico vive qui.
+ { href: '/statistiche/', label: 'Statistiche' },
  { href: '/prezzi-benzina/oggi/', label: 'Prezzi benzina oggi' },
  { href: '/en/gasoline-price-switzerland/today/', label: 'Today’s gasoline prices' },
  { href: '/de/benzinpreis-schweiz/heute/', label: 'Benzinpreise heute' },
@@ -1794,6 +1797,7 @@ function buildHomepageDirectoryHubsBlock(locale: HpSeoLocale): string {
 // entries went to depth 5 with it. Run 31342536200, issue #5428.
 export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: string; label: string }>>> = {
  it: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.it, label: 'Lavoro' },
  { href: '/', label: 'Simulatore Fiscale' },
  { href: '/compara-servizi/', label: 'Confronta Servizi' },
  { href: PHARMACY_HUB_PATH.it, label: 'Farmacie e turni' },
@@ -1817,6 +1821,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/en/privacy/', label: 'Privacy Policy' },
  ]),
  en: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.en, label: 'Jobs' },
  { href: '/en/', label: 'Tax Simulator' },
  { href: '/en/service-comparison/', label: 'Compare Services' },
  { href: PHARMACY_HUB_PATH.en, label: 'Pharmacies and duties' },
@@ -1836,6 +1841,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/en/privacy/', label: 'Privacy Policy' },
  ]),
  de: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.de, label: 'Jobs' },
  { href: '/de/', label: 'Steuersimulator' },
  { href: '/de/service-vergleich/', label: 'Dienste Vergleichen' },
  { href: PHARMACY_HUB_PATH.de, label: 'Apotheken und Notdienst' },
@@ -1855,6 +1861,7 @@ export const NAV_LABELS: Readonly<Record<HpSeoLocale, ReadonlyArray<{ href: stri
  { href: '/de/datenschutz/', label: 'Datenschutz' },
  ]),
  fr: Object.freeze([
+ { href: SECTION_LEGACY_TI_PATH.fr, label: 'Emploi' },
  { href: '/fr/', label: 'Simulateur Fiscal' },
  { href: '/fr/comparaison-services/', label: 'Comparer les Services' },
  { href: PHARMACY_HUB_PATH.fr, label: 'Pharmacies et gardes' },
@@ -2558,43 +2565,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    .slice(0, 20)
    .map(([slug, v]) => ({ slug, label: v.name }));
 
- // 3. Top TI search-cluster bridge slugs. Sourced from
- //    data/related-search-enriched.json (the same file
- //    relatedSearchClustersPlugin uses to emit the pages). We pick the entries
- //    that have a `city` field set — those are the canton-specific bridges
- //    most likely to be deep-orphan from the TI hub. Cap at 30 per locale
- //    to keep the shortcut list focused.
- const tiSearchClusters: Record<TiNavLocale, Array<{ slug: string; label: string }>> = {
-   it: [], en: [], de: [], fr: [],
- };
- try {
-   const enrichedRaw = JSON.parse(fs.readFileSync(np.resolve(rootDir, 'data/related-search-enriched.json'), 'utf-8'));
-   const entries = enrichedRaw && typeof enrichedRaw === 'object' && enrichedRaw.entries
-     ? Object.values(enrichedRaw.entries as Record<string, unknown>)
-     : [];
-   const prefixByLocale: Record<TiNavLocale, string> = {
-     it: 'ricerca-', en: 'search-', de: 'suche-', fr: 'recherche-',
-   };
-   const MAX_PER_LOCALE = 30;
-   // Deterministic sort: city-bearing first, then alpha by slug. Provides
-   // stable per-build navigator content (no jitter across runs).
-   for (const loc of ['it', 'en', 'de', 'fr'] as const) {
-     const pfx = prefixByLocale[loc];
-     const filt = (entries as Array<{ slug?: string; locale?: string; keyword?: string; city?: string | null }>)
-       .filter((e) => e && e.locale === loc && typeof e.slug === 'string' && e.slug.startsWith(pfx));
-     const withCity = filt.filter((e) => e.city);
-     withCity.sort((a, b) => String(a.slug).localeCompare(String(b.slug)));
-     for (const e of withCity.slice(0, MAX_PER_LOCALE)) {
-       const slug = String(e.slug);
-       const label = e.keyword ? `${e.keyword} — ${e.city}` : slug.slice(pfx.length).replace(/-/g, ' ');
-       tiSearchClusters[loc].push({ slug, label });
-     }
-   }
- } catch (e) {
-   console.warn('[static-pages] Could not compute tiSearchClusters from related-search-enriched.json:', e);
- }
-
- console.log(`\x1b[36m[static-pages]\x1b[0m TI hub navigators: pagination=${tiPaginationPages} pages, companies=${tiTopCompanies.length}, search-clusters it=${tiSearchClusters.it.length}/en=${tiSearchClusters.en.length}/de=${tiSearchClusters.de.length}/fr=${tiSearchClusters.fr.length}`);
+ console.log(`\x1b[36m[static-pages]\x1b[0m TI hub navigators: pagination=${tiPaginationPages} pages, companies=${tiTopCompanies.length}`);
 
  /* ── BFS-depth closure (May 2026, run 25739076601) — non-TI canton deep navigators ──
   *
@@ -4646,7 +4617,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Comuni italiani entro 20 km: chi ha diritto al regime "vecchi frontalieri"</h2>`,
  `La fascia fiscale si verifica attraverso l’elenco ufficiale dei comuni italiani ammessi, non misurando il percorso stradale o la distanza della casa da un valico. Per essere frontaliere fiscale occorrono anche lavoro in Ticino, Grigioni o Vallese e rientro quotidiano in linea di principio. La sola residenza entro 20 km non attribuisce il regime dei vecchi frontalieri: l’articolo 9 richiede attività qualificata tra il 31 dicembre 2018 e il 17 luglio 2023. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">ESTV / AFC</a>.`,
  `<h2 class="s-o3IET6">Scegliere il valico giusto: tempi e addizionali IRPEF</h2>`,
- `La scelta del valico impatta sul tempo di pendolarismo medio: Chiasso-Brogeda ha code di 25-40 minuti in fascia 6:30-8:00 ma è l'unico con corsia preferenziale frontalieri attiva dal 2024; Ponte Tresa scende a 10-15 minuti in fascia diurna ma satura tra 17:00-18:30; Stabio è il più scorrevole ma richiede un tragitto più lungo da Varese. Oltre al tempo, pesano le addizionali IRPEF del comune di residenza: Como città applica 0,80% addizionale comunale + 1,73% regionale Lombardia, Varese 0,80% + 1,73%, Verbania 0,70% + 1,73%. Per un nuovo frontaliere con reddito CHF 75.000 la differenza annua tra i comuni con addizionale massima e minima della fascia di 20 km può raggiungere EUR 900.`,
+ `La scelta del valico impatta sul tempo di pendolarismo medio: Chiasso-Brogeda ha code di 25-40 minuti in fascia 6:30-8:00 ma è l'unico con corsia preferenziale frontalieri attiva dal 2024; Ponte Tresa scende a 10-15 minuti in fascia diurna ma satura tra 17:00-18:30; Stabio è il più scorrevole ma richiede un tragitto più lungo da Varese. Oltre al tempo, pesano le addizionali IRPEF del comune di residenza (valori 2026): Como città applica 0,80% addizionale comunale + 1,73% regionale Lombardia, Varese 0,80% + 1,73%, Verbania 0,70% + 1,73%. Per un nuovo frontaliere con reddito CHF 75.000 la differenza annua tra i comuni con addizionale massima e minima della fascia di 20 km può raggiungere EUR 900.`,
  `Tutti i dati su valichi, tempi di attesa e addizionali sono integrati con il <a href="/calcola-stipendio/">simulatore stipendio netto</a>, il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> e il <a href="/statistiche/migliori-comuni-frontiera/">ranking migliori comuni di frontiera</a> per valutare quale comune + valico produca il miglior saldo netto disponibile.`,
  `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="${bazgHomeUrl}" rel="noopener">BAZG - Amministrazione federale delle dogane</a> · <a class="s-OsohZU" href="https://www.gdf.gov.it/it" rel="noopener">Guardia di Finanza</a> · <a class="s-OsohZU" href="https://www.finanze.gov.it/it/" rel="noopener">MEF - Dipartimento delle Finanze</a></p>`,
  );
@@ -5203,6 +5174,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // 12 latest active Ticino job cards once jobsSeoPagesPlugin has decided
  // which detail URLs are active. The hub used to ship zero job links.
  editorialBlocks.push(TI_HUB_LATEST_JOBS_SLOT);
+ // Then the pages of this hub people search for (hubDemandLinksPlugin).
+ editorialBlocks.push(HUB_DEMAND_LINKS_SLOT);
  for (const block of tiHubBlocks.slice(0, leadingCount)) editorialBlocks.push(block);
  // Cathedral canton navigator \u2014 closes the +909 sitemap-jobs.xml offenders
  // (audit-max-bfs-depth) by linking every cathedral canton hub + per-canton
@@ -5336,15 +5309,14 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  }
  // ── BFS-depth closure (May 2026) — TI hub deep navigators ─────────
- // Push four additional collapsibles linking the long-tail TI internal
+ // Push the collapsibles linking the long-tail TI internal
  // pages so each one moves to BFS depth 2 from `/`:
  //   (a) 7 editorial slot pages (today/nurses/clinics/care-homes/oss/
  //       educators/part-time) per locale
  //   (b) Native pagination ladder `/cerca-lavoro-ticino/pagina-N/`
  //       (NOT the `tutti/page-N` chain — those are linked from
  //       buildCantonHubEditorial above).
- //   (c) Top TI search-cluster bridges (~30 per locale, deterministic).
- //   (d) Top TI company hubs (`azienda-{slug}` etc., capped 20).
+ //   (c) Top TI company hubs (`azienda-{slug}` etc., capped 20).
  // Each block is wrapped in <details> (mobile-fold); anchor styling is
  // shared .jbx-* classes in seo-static.css (no Tailwind utility classes).
  {
@@ -5399,22 +5371,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
      );
    }
 
-   // (c) Search-cluster bridges — pre-computed per locale at closeBundle scope.
-   const localeClusters = tiSearchClusters[navLocale];
-   if (localeClusters.length > 0) {
-     const clustersNavLabel = navLocale === 'en' ? 'Top job searches in Ticino'
-       : navLocale === 'de' ? 'Top-Stellensuchen im Tessin'
-       : navLocale === 'fr' ? 'Recherches d\'emploi populaires au Tessin'
-       : 'Ricerche di lavoro più popolari in Ticino';
-     const clusterAnchors = localeClusters
-       .map((c) => `<a href="${tiBase}${c.slug}/" class="jbx-m">${esc(c.label)}</a>`)
-       .join('');
-     editorialBlocks.push(
-       `<details class="s-01GpQM"><summary class="s-DhA4PZ">${esc(clustersNavLabel)} (${localeClusters.length})</summary><nav class="s-6_t7LY" aria-label="${esc(clustersNavLabel)}">${clusterAnchors}</nav></details>`,
-     );
-   }
-
-   // (d) Top company hubs — language-prefix differs per locale, but slugs are
+   // (c) Top company hubs — language-prefix differs per locale, but slugs are
    // a single canonical company id (e.g. `migros`) shared across locales.
    if (tiTopCompanies.length > 0) {
      const companyPrefix = TI_COMPANY_PREFIX[navLocale];
@@ -5430,7 +5387,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
      );
    }
 
-   // (e) TI city hubs — the 5 legacy clean city hubs (lugano/bellinzona/
+   // (d) TI city hubs — the 5 legacy clean city hubs (lugano/bellinzona/
    // mendrisio/chiasso/locarno) were BFS-orphaned from the TI root: the
    // non-TI canton navigator above links every OTHER canton's city hubs
    // (nonTiCantonNavEntries skips TI), and jobsSeoPagesPlugin's "Esplora"
@@ -5439,7 +5396,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    // cluster (offerte di lavoro lugano/bellinzona/…) is high-intent. This
    // links each clean city hub from the root at BFS depth 1, with an
    // exact-match anchor and trailing-slash href by construction
-   // (buildCityHubPath). Mirrors the (a)-(d) chrome; open by default since
+   // (buildCityHubPath). Mirrors the (a)-(c) chrome; open by default since
    // these are primary geo-intent destinations.
    {
      const cityNavLabel = navLocale === 'en' ? 'Jobs by city in Ticino'
@@ -5929,6 +5886,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // LOCALE_EDITORIAL branches above and never reach the isJobsIndex branch
  // that pushes the slot, so tiHubLatestJobsPlugin found no slot there and
  // failed deploy 40087494526 (de/fr/en=no-slot). Data area first, every locale.
+ if (isJobsIndex && !editorialBlocks.includes(HUB_DEMAND_LINKS_SLOT)) editorialBlocks.unshift(HUB_DEMAND_LINKS_SLOT);
  if (isJobsIndex && !editorialBlocks.includes(TI_HUB_LATEST_JOBS_SLOT)) editorialBlocks.unshift(TI_HUB_LATEST_JOBS_SLOT);
 
  // Partner links render after hydration here, so the note belongs in the static body too.
@@ -5985,30 +5943,21 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  { key: 'body2', text: localizedBody?.body2 },
  { key: 'body3', text: localizedBody?.body3 },
  ], { resolveHref: resolveArticleHref });
- const blogFallbackSections = buildArticleSeoSections(
- localeKey as 'it' | 'en' | 'de' | 'fr',
- seoData.ogT,
- seoData.desc,
- '',
- );
  // blogBodySections are already-rendered HTML (headings/lists/links) from cleanupArticleBodySections;
- // blogFallbackSections carry plain prose paragraphs that still need escaping + <p> wrapping.
- const bodyWordCount = blogBodySections.map((s) => s.html).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
  // Pair each rendered body with its heading by stable key (not post-filter array
  // index) — an empty body2 must not shift body3's html onto body2's heading.
  const blogBodyDerivedSections = blogBodySections.map(({ key, html }) => ({
  heading: articleBodySectionLabel(localeKey, parseInt(key.replace(/^body/, ''), 10)),
  html,
  }));
- const blogFallbackDerivedSections = blogFallbackSections.map((section) => ({
+ // Same rule as ogPagesPlugin: generic prose only without any body (#23007).
+ const blogSectionData = blogBodyDerivedSections.length
+ ? blogBodyDerivedSections
+ : buildArticleSeoSections(localeKey as 'it' | 'en' | 'de' | 'fr', seoData.ogT, seoData.desc, '')
+ .map((section) => ({
  heading: section.heading,
  html: section.paragraphs.map((paragraph) => `<p class="s-F2hp6o">${esc(paragraph)}</p>`).join(''),
  }));
- const blogSectionData = !blogBodySections.length
- ? blogFallbackDerivedSections
- : (bodyWordCount < 360
- ? [...blogBodyDerivedSections, ...blogFallbackDerivedSections]
- : blogBodyDerivedSections);
  // Duplicate generic headings collapse to one visible <h2>; repeats keep
  // content + aria-label (#3521).
  const blogArticleHtml = renderArticleDerivedSectionsHtml(blogSectionData, { sectionClass: 's-Zua2Uq', headingClass: 's-pIiivc' });

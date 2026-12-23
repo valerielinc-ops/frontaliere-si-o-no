@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:05:02.134Z",
+  "generatedAt": "2026-12-23T11:45:13.689Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "partial",
-      "fetchedAt": "2026-12-23T11:04:13.480Z",
+      "fetchedAt": "2026-12-23T11:44:23.150Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [],
@@ -20,7 +20,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-23T11:05:00.948Z",
+      "fetchedAt": "2026-12-23T11:45:12.366Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -115,7 +115,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-23T11:05:02.134Z",
+      "fetchedAt": "2026-12-23T11:45:13.689Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -199,7 +199,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-23T11:05:02.134Z",
+      "fetchedAt": "2026-12-23T11:45:13.689Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -283,7 +283,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-23T11:05:02.134Z",
+      "fetchedAt": "2026-12-23T11:45:13.689Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [

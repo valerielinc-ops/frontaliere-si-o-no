@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kulm-hotel",
-  "assembledAt": "2026-12-22T22:09:14.413Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T13:48:53.782Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "kulm-hotel-e033c6a0f08d",
@@ -34,7 +34,7 @@
       "url": "https://careers.kulm.com/en/vacancies/756",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:06:16.817Z",
+      "crawledAt": "2026-12-23T13:48:43.586Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -57,7 +57,9 @@
       "requirementsByLocale": {},
       "department": "Grand Hotel Kronenhof",
       "pensum": "100%",
-      "firstSeenAt": "2026-12-22T11:48:51.567Z",
+      "previousSlugs": [
+        "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d"
@@ -69,9 +71,7 @@
           "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d"
         ]
       },
-      "previousSlugs": [
-        "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d"
-      ],
+      "firstSeenAt": "2026-12-22T11:48:51.567Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:06:16.817Z",
+      "validThrough": "2027-02-05T13:48:43.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://careers.kulm.com/en/vacancies/762",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:06:16.681Z",
+      "crawledAt": "2026-12-23T13:48:43.484Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -144,7 +144,9 @@
       "requirementsByLocale": {},
       "department": "Grand Hotel Kronenhof",
       "pensum": "100%",
-      "firstSeenAt": "2026-12-22T11:48:51.473Z",
+      "previousSlugs": [
+        "office-employee-steward-m-w-d-kulm-hotel-st-moritz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "office-employee-steward-m-w-d-kulm-hotel-st-moritz"
@@ -156,9 +158,7 @@
           "office-employee-steward-m-w-d-kulm-hotel-st-moritz"
         ]
       },
-      "previousSlugs": [
-        "office-employee-steward-m-w-d-kulm-hotel-st-moritz"
-      ],
+      "firstSeenAt": "2026-12-22T11:48:51.473Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -174,8 +174,84 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:06:16.681Z",
+      "validThrough": "2027-03-22T13:48:43.484Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kulm-hotel-190e59d73285",
+      "slug": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz",
+      "slugByLocale": {
+        "en": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz",
+        "it": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz",
+        "de": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz",
+        "fr": "kitchen-director-chef-de-cuisine-new-all-day-dining-outlet-m-w-d-kulm-hotel-st-moritz"
+      },
+      "company": "Kulm Hotel St. Moritz",
+      "companyKey": "kulm-hotel",
+      "companyDomain": "kulm.com",
+      "title": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d)",
+      "titleByLocale": {
+        "en": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d)",
+        "it": "Kitchen Direttore/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d)",
+        "de": "Kitchen Direktor/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d)",
+        "fr": "Kitchen Directeur/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d)"
+      },
+      "description": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d) — Kulm Hotel St. Moritz (Kulm Hotel), St. Moritz (Engadin, Graubünden). Workload: 100%. Contract: Unbefristet / Permanent. Start: 2027-02-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture: | Something new is taking shape. And you will write the first chapter.: In the winter of 2027/28, Kulm Hotel St. Moritz will open a new all-day dining restaurant: French in style (offering refined yet relaxed dining), generous in spirit, and built with the clear ambition to become a new culinary benchmark in the Engadin from day one. We aren't revealing all the details just yet—but for the person chosen to shape this kitchen, we are happy to lift the curtain just a bit. We are looking for a Kitchen Director who doesn't just accompany an opening, but leads it with vision, a strong hands-on mindset, and active leadership at the pass.What you will achieve with us:\n• Strategic & Operational Setup: From the initial concept idea to the grand opening night and beyond—you will drive the project from A to Z.\n\n• A Distinct Culinary Signature: You will develop a culinary profile that delights our discerning guests from their first morning coffee late into the evening.\n\n• Team Building & Leadership: Together with us, you will assemble a high-performing brigade of around 20 chefs, leading them inspiringly and fostering their growth.\n\n• Internal Hub: Working in close alignment with hotel management, Culinary Management, and the F&B team, you will actively shape operational workflows, supplier networks, and purchasing.\n\n• Uncompromising Standards & Control: Quality, flawless HACCP procedures, food cost control, stock management, and sustainable waste reduction are your daily benchmark. | This is you::\n• Proven Opening Expert: You have already managed a high-profile restaurant opening or significantly contributed to one in a senior role (e.g., as Executive Sous-Chef or Chef de Cuisine) – ideally within bistro-style or upscale café-restaurant operations.\n\n• High-End Background: You bring solid experience from luxury hospitality and/or fine dining (comparable to a level of around 16 GaultMillau points).\n\n• Passion for France: You are passionate about French cuisine—and you know how to interpret it in a modern, light, contemporary way, while remaining open to international influences.\n\n• Leadership & Integrity (\"Leader at the Pass\"): You are actively involved in day-to-day kitchen operations. Clear communication, leading by example, and mutual respect define your management style. Teams naturally follow your lead.\n\n• Language Skills: An international background is welcome. Business-fluent English and/or Italian are required; good knowledge of German is a strong advantage.\nWhy Kulm Hotel?\n• Creative Autonomy: The rare opportunity to help shape a new culinary concept right from the very beginning.\n\n• Tradition Meets Future: Winter tourism once began at Kulm Hotel St. Moritz—now write the next great chapter.\n\n• Strong Environment: A highly professional, appreciative team and full backing from the executive management. | Benefits: At the Kulm Group, our employees are at the heart of our success. Alongside a forward-looking workplace in one of the world’s most beautiful destinations, we offer attractive career development opportunities, comfortable staff accommodation, excellent dining in our staff restaurant, and exclusive benefits. Curious? We look forward to receiving your compelling application, including your CV and a brief note on what excites you most about this entrepreneurial role. Naturally, all inquiries will be treated with strict confidentiality.",
+      "descriptionByLocale": {
+        "en": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d) — Kulm Hotel St. Moritz (Kulm Hotel), St. Moritz (Engadin, Graubünden). Workload: 100%. Contract: Unbefristet / Permanent. Start: 2027-02-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture: | Something new is taking shape. And you will write the first chapter.: In the winter of 2027/28, Kulm Hotel St. Moritz will open a new all-day dining restaurant: French in style (offering refined yet relaxed dining), generous in spirit, and built with the clear ambition to become a new culinary benchmark in the Engadin from day one. We aren't revealing all the details just yet—but for the person chosen to shape this kitchen, we are happy to lift the curtain just a bit. We are looking for a Kitchen Director who doesn't just accompany an opening, but leads it with vision, a strong hands-on mindset, and active leadership at the pass.What you will achieve with us:\n• Strategic & Operational Setup: From the initial concept idea to the grand opening night and beyond—you will drive the project from A to Z.\n\n• A Distinct Culinary Signature: You will develop a culinary profile that delights our discerning guests from their first morning coffee late into the evening.\n\n• Team Building & Leadership: Together with us, you will assemble a high-performing brigade of around 20 chefs, leading them inspiringly and fostering their growth.\n\n• Internal Hub: Working in close alignment with hotel management, Culinary Management, and the F&B team, you will actively shape operational workflows, supplier networks, and purchasing.\n\n• Uncompromising Standards & Control: Quality, flawless HACCP procedures, food cost control, stock management, and sustainable waste reduction are your daily benchmark. | This is you::\n• Proven Opening Expert: You have already managed a high-profile restaurant opening or significantly contributed to one in a senior role (e.g., as Executive Sous-Chef or Chef de Cuisine) – ideally within bistro-style or upscale café-restaurant operations.\n\n• High-End Background: You bring solid experience from luxury hospitality and/or fine dining (comparable to a level of around 16 GaultMillau points).\n\n• Passion for France: You are passionate about French cuisine—and you know how to interpret it in a modern, light, contemporary way, while remaining open to international influences.\n\n• Leadership & Integrity (\"Leader at the Pass\"): You are actively involved in day-to-day kitchen operations. Clear communication, leading by example, and mutual respect define your management style. Teams naturally follow your lead.\n\n• Language Skills: An international background is welcome. Business-fluent English and/or Italian are required; good knowledge of German is a strong advantage.\nWhy Kulm Hotel?\n• Creative Autonomy: The rare opportunity to help shape a new culinary concept right from the very beginning.\n\n• Tradition Meets Future: Winter tourism once began at Kulm Hotel St. Moritz—now write the next great chapter.\n\n• Strong Environment: A highly professional, appreciative team and full backing from the executive management. | Benefits: At the Kulm Group, our employees are at the heart of our success. Alongside a forward-looking workplace in one of the world’s most beautiful destinations, we offer attractive career development opportunities, comfortable staff accommodation, excellent dining in our staff restaurant, and exclusive benefits. Curious? We look forward to receiving your compelling application, including your CV and a brief note on what excites you most about this entrepreneurial role. Naturally, all inquiries will be treated with strict confidentiality.",
+        "it": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d) — Kulm Hotel St. Moritz (Kulm Hotel), St. Moritz (Engadin, Graubünden). Workload: 100%. Contract: Unbefristet / Permanent. Start: 2027-02-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture: | Something new is taking shape. And you will write the first chapter.: In the winter of 2027/28, Kulm Hotel St. Moritz will open a new all-day dining restaurant: French in style (offering refined yet relaxed dining), generous in spirit, and built with the clear ambition to become a new culinary benchmark in the Engadin from day one. We aren't revealing all the details just yet—but for the person chosen to shape this kitchen, we are happy to lift the curtain just a bit. We are looking for a Kitchen Director who doesn't just accompany an opening, but leads it with vision, a strong hands-on mindset, and active leadership at the pass.What you will achieve with us:\n• Strategic & Operational Setup: From the initial concept idea to the grand opening night and beyond—you will drive the project from A to Z.\n\n• A Distinct Culinary Signature: You will develop a culinary profile that delights our discerning guests from their first morning coffee late into the evening.\n\n• Team Building & Leadership: Together with us, you will assemble a high-performing brigade of around 20 chefs, leading them inspiringly and fostering their growth.\n\n• Internal Hub: Working in close alignment with hotel management, Culinary Management, and the F&B team, you will actively shape operational workflows, supplier networks, and purchasing.\n\n• Uncompromising Standards & Control: Quality, flawless HACCP procedures, food cost control, stock management, and sustainable waste reduction are your daily benchmark. | This is you::\n• Proven Opening Expert: You have already managed a high-profile restaurant opening or significantly contributed to one in a senior role (e.g., as Executive Sous-Chef or Chef de Cuisine) – ideally within bistro-style or upscale café-restaurant operations.\n\n• High-End Background: You bring solid experience from luxury hospitality and/or fine dining (comparable to a level of around 16 GaultMillau points).\n\n• Passion for France: You are passionate about French cuisine—and you know how to interpret it in a modern, light, contemporary way, while remaining open to international influences.\n\n• Leadership & Integrity (\"Leader at the Pass\"): You are actively involved in day-to-day kitchen operations. Clear communication, leading by example, and mutual respect define your management style. Teams naturally follow your lead.\n\n• Language Skills: An international background is welcome. Business-fluent English and/or Italian are required; good knowledge of German is a strong advantage.\nWhy Kulm Hotel?\n• Creative Autonomy: The rare opportunity to help shape a new culinary concept right from the very beginning.\n\n• Tradition Meets Future: Winter tourism once began at Kulm Hotel St. Moritz—now write the next great chapter.\n\n• Strong Environment: A highly professional, appreciative team and full backing from the executive management. | Benefits: At the Kulm Group, our employees are at the heart of our success. Alongside a forward-looking workplace in one of the world’s most beautiful destinations, we offer attractive career development opportunities, comfortable staff accommodation, excellent dining in our staff restaurant, and exclusive benefits. Curious? We look forward to receiving your compelling application, including your CV and a brief note on what excites you most about this entrepreneurial role. Naturally, all inquiries will be treated with strict confidentiality.",
+        "de": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d) — Kulm Hotel St. Moritz (Kulm Hotel), St. Moritz (Engadin, Graubünden). Workload: 100%. Contract: Unbefristet / Permanent. Start: 2027-02-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture: | Something new is taking shape. And you will write the first chapter.: In the winter of 2027/28, Kulm Hotel St. Moritz will open a new all-day dining restaurant: French in style (offering refined yet relaxed dining), generous in spirit, and built with the clear ambition to become a new culinary benchmark in the Engadin from day one. We aren't revealing all the details just yet—but for the person chosen to shape this kitchen, we are happy to lift the curtain just a bit. We are looking for a Kitchen Director who doesn't just accompany an opening, but leads it with vision, a strong hands-on mindset, and active leadership at the pass.What you will achieve with us:\n• Strategic & Operational Setup: From the initial concept idea to the grand opening night and beyond—you will drive the project from A to Z.\n\n• A Distinct Culinary Signature: You will develop a culinary profile that delights our discerning guests from their first morning coffee late into the evening.\n\n• Team Building & Leadership: Together with us, you will assemble a high-performing brigade of around 20 chefs, leading them inspiringly and fostering their growth.\n\n• Internal Hub: Working in close alignment with hotel management, Culinary Management, and the F&B team, you will actively shape operational workflows, supplier networks, and purchasing.\n\n• Uncompromising Standards & Control: Quality, flawless HACCP procedures, food cost control, stock management, and sustainable waste reduction are your daily benchmark. | This is you::\n• Proven Opening Expert: You have already managed a high-profile restaurant opening or significantly contributed to one in a senior role (e.g., as Executive Sous-Chef or Chef de Cuisine) – ideally within bistro-style or upscale café-restaurant operations.\n\n• High-End Background: You bring solid experience from luxury hospitality and/or fine dining (comparable to a level of around 16 GaultMillau points).\n\n• Passion for France: You are passionate about French cuisine—and you know how to interpret it in a modern, light, contemporary way, while remaining open to international influences.\n\n• Leadership & Integrity (\"Leader at the Pass\"): You are actively involved in day-to-day kitchen operations. Clear communication, leading by example, and mutual respect define your management style. Teams naturally follow your lead.\n\n• Language Skills: An international background is welcome. Business-fluent English and/or Italian are required; good knowledge of German is a strong advantage.\nWhy Kulm Hotel?\n• Creative Autonomy: The rare opportunity to help shape a new culinary concept right from the very beginning.\n\n• Tradition Meets Future: Winter tourism once began at Kulm Hotel St. Moritz—now write the next great chapter.\n\n• Strong Environment: A highly professional, appreciative team and full backing from the executive management. | Benefits: At the Kulm Group, our employees are at the heart of our success. Alongside a forward-looking workplace in one of the world’s most beautiful destinations, we offer attractive career development opportunities, comfortable staff accommodation, excellent dining in our staff restaurant, and exclusive benefits. Curious? We look forward to receiving your compelling application, including your CV and a brief note on what excites you most about this entrepreneurial role. Naturally, all inquiries will be treated with strict confidentiality.",
+        "fr": "Kitchen Director/ Chef de Cuisine - new All-Day Dining Outlet (m/w/d) — Kulm Hotel St. Moritz (Kulm Hotel), St. Moritz (Engadin, Graubünden). Workload: 100%. Contract: Unbefristet / Permanent. Start: 2027-02-01.\n\nPeople at 1800m above sea level are shaping the Luxury Mountain Travel. Our dynamic and international community offers our guests smart Luxury for an inimitable holiday experience. As a member of the Luxury Kulm Group you are part of the key to our success. Together, we make every stay deeply inspiring, unique and distinctive. And as such, we embrace our culture: understated luxury, inspiration, and a life experience. Together, we make it happen. This is your chance to be a member of our shaping culture: | Something new is taking shape. And you will write the first chapter.: In the winter of 2027/28, Kulm Hotel St. Moritz will open a new all-day dining restaurant: French in style (offering refined yet relaxed dining), generous in spirit, and built with the clear ambition to become a new culinary benchmark in the Engadin from day one. We aren't revealing all the details just yet—but for the person chosen to shape this kitchen, we are happy to lift the curtain just a bit. We are looking for a Kitchen Director who doesn't just accompany an opening, but leads it with vision, a strong hands-on mindset, and active leadership at the pass.What you will achieve with us:\n• Strategic & Operational Setup: From the initial concept idea to the grand opening night and beyond—you will drive the project from A to Z.\n\n• A Distinct Culinary Signature: You will develop a culinary profile that delights our discerning guests from their first morning coffee late into the evening.\n\n• Team Building & Leadership: Together with us, you will assemble a high-performing brigade of around 20 chefs, leading them inspiringly and fostering their growth.\n\n• Internal Hub: Working in close alignment with hotel management, Culinary Management, and the F&B team, you will actively shape operational workflows, supplier networks, and purchasing.\n\n• Uncompromising Standards & Control: Quality, flawless HACCP procedures, food cost control, stock management, and sustainable waste reduction are your daily benchmark. | This is you::\n• Proven Opening Expert: You have already managed a high-profile restaurant opening or significantly contributed to one in a senior role (e.g., as Executive Sous-Chef or Chef de Cuisine) – ideally within bistro-style or upscale café-restaurant operations.\n\n• High-End Background: You bring solid experience from luxury hospitality and/or fine dining (comparable to a level of around 16 GaultMillau points).\n\n• Passion for France: You are passionate about French cuisine—and you know how to interpret it in a modern, light, contemporary way, while remaining open to international influences.\n\n• Leadership & Integrity (\"Leader at the Pass\"): You are actively involved in day-to-day kitchen operations. Clear communication, leading by example, and mutual respect define your management style. Teams naturally follow your lead.\n\n• Language Skills: An international background is welcome. Business-fluent English and/or Italian are required; good knowledge of German is a strong advantage.\nWhy Kulm Hotel?\n• Creative Autonomy: The rare opportunity to help shape a new culinary concept right from the very beginning.\n\n• Tradition Meets Future: Winter tourism once began at Kulm Hotel St. Moritz—now write the next great chapter.\n\n• Strong Environment: A highly professional, appreciative team and full backing from the executive management. | Benefits: At the Kulm Group, our employees are at the heart of our success. Alongside a forward-looking workplace in one of the world’s most beautiful destinations, we offer attractive career development opportunities, comfortable staff accommodation, excellent dining in our staff restaurant, and exclusive benefits. Curious? We look forward to receiving your compelling application, including your CV and a brief note on what excites you most about this entrepreneurial role. Naturally, all inquiries will be treated with strict confidentiality."
+      },
+      "location": "St. Moritz",
+      "canton": "GR",
+      "url": "https://careers.kulm.com/en/vacancies/749",
+      "source": "Kulm Hotel St. Moritz Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-23T13:48:42.584Z",
+      "addressLocality": "St. Moritz",
+      "postalCode": "7500",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Cucina",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "contractType": "indefinite",
+      "experienceLevel": "senior",
+      "sector": "Ospitalità / Hotellerie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "jobStartDate": "2027-02-01T00:00:00.000000Z",
+      "applyUrl": "https://careers.kulm.com/en/vacancies/749",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "department": "Kulm Hotel",
+      "pensum": "100%",
+      "needsRetranslation": true,
+      "salaryMin": 83500,
+      "salaryMax": 105000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83500,
+          "maxValue": 105000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "St. Moritz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T13:48:42.584Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-13T21:24:19.101Z"
     },
     {
       "id": "kulm-hotel-435470f943ce",
@@ -208,7 +284,7 @@
       "url": "https://careers.kulm.com/en/vacancies/742",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T22:06:15.746Z",
+      "crawledAt": "2026-12-23T13:48:41.666Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -261,7 +337,7 @@
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T22:06:15.746Z",
+      "validThrough": "2027-03-21T13:48:41.666Z",
       "validThroughSource": "last-observed-window"
     }
   ]
