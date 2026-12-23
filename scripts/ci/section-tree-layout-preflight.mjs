@@ -9,7 +9,10 @@ import {
   readSectionTreeLayoutRegistry,
   registerSectionTreeFanout,
 } from '../lib/section-tree-layout-registry.mjs';
-import { requireWorkerSectionTreeLayout } from '../lib/section-tree-layout-stage.mjs';
+import {
+  requireWorkerSectionTreeLayout,
+  waitForSectionTreeLayoutSettled,
+} from '../lib/section-tree-layout-stage.mjs';
 import { sectionTreeLayoutSections } from '../../infra/cloudflare-worker/section-tree-layout-schema.js';
 
 const LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -121,6 +124,7 @@ export async function runSectionTreeLayoutPreflight({
   readRegistry = readSectionTreeLayoutRegistry,
   register = registerSectionTreeFanout,
   probeWorker = requireWorkerSectionTreeLayout,
+  waitSettled = waitForSectionTreeLayoutSettled,
   stderr = console.error,
 } = {}) {
   const pushLocales = normalizeLocales(locales);
@@ -134,6 +138,7 @@ export async function runSectionTreeLayoutPreflight({
 
   if (metricsByLocale === null) {
     stderr('[section-tree-layout] legacy source without metrics: sticky registry only');
+    await waitSettled(registry, registeredSections, { stderr });
     await Promise.all(registeredSections.flatMap((section) => pushLocales.map(async (locale) => {
       await probeWorker(section, sectionSubPath(sectionSlugs, section, locale));
     })));
@@ -188,6 +193,9 @@ export async function runSectionTreeLayoutPreflight({
   // leaving sticky sections to fail later in parallel shard jobs while the
   // Worker rollout was still propagating.
   const sectionsToProbe = registeredSections.filter((section) => sectionNames.includes(section));
+  // One wait for all of them, also when a previous attempt registered a section
+  // and stopped before its window was over.
+  await waitSettled(registry, sectionsToProbe, { stderr });
   await Promise.all(sectionsToProbe.flatMap((section) => pushLocales.map(async (locale) => {
     await probeWorker(section, sectionSubPath(sectionSlugs, section, locale));
   })));

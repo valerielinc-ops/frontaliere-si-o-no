@@ -1,17 +1,14 @@
 import { SECTION_TREE_FANOUT_SECTIONS } from './ticino-tree-bucket.js';
 import {
   parseSectionTreeLayoutRegistry,
+  SECTION_TREE_LAYOUT_CACHE_TTL_MS,
+  SECTION_TREE_LAYOUT_EDGE_TTL_SECONDS,
   SECTION_TREE_LAYOUT_REGISTRY_KEY,
 } from './section-tree-layout-schema.js';
 
-export { SECTION_TREE_LAYOUT_REGISTRY_KEY };
-export const SECTION_TREE_LAYOUT_CACHE_TTL_MS = 5 * 60 * 1000;
+export { SECTION_TREE_LAYOUT_CACHE_TTL_MS, SECTION_TREE_LAYOUT_REGISTRY_KEY };
 const SECTION_TREE_LAYOUT_RETRY_MS = 30 * 1000;
 const SECTION_TREE_LAYOUT_MAX_BYTES = 64 * 1024;
-// Cloudflare edge cache for the registry subrequest. The registry changes when a
-// publisher run promotes a section (days apart), so a minute at the edge is
-// invisible next to the 5 minute isolate TTL above.
-const SECTION_TREE_LAYOUT_EDGE_TTL_SECONDS = 60;
 // A background refresh that has not settled after this long is presumed lost
 // (its request was cancelled) and may be started again. Above the 3 s timeout.
 const SECTION_TREE_LAYOUT_REFRESH_GUARD_MS = 5 * 1000;

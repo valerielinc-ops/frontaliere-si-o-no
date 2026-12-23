@@ -37,6 +37,9 @@ import {
   sectionTreeBucket,
   ticinoTreeBucket,
 } from '../infra/cloudflare-worker/ticino-tree-bucket.js';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error — executable CI helpers have no separate declarations.
+import { runSectionTreeLayoutPreflight } from '../scripts/ci/section-tree-layout-preflight.mjs';
 
 const APEX = 'https://frontaliereticino.ch';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
@@ -617,6 +620,62 @@ describe('locale-router Berna-section shard routing', () => {
         expect(sectionTreeLayoutFetches).toBe(2);
       } finally {
         Date.now = realNow;
+      }
+    });
+
+    // The page moves to `_tree` only when the preflight lets the publishers go.
+    // The isolate is the unluckiest one: it read the registry through an edge
+    // copy a minute old, taken just before the registration.
+    it.each([
+      ['registers the section', false],
+      ['is a rerun after the registration', true],
+      ['has a source without metrics', null],
+    ])('no isolate hides a page of a section promoted by a preflight that %s', async (_label, registered) => {
+      vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+      try {
+        const since = Date.parse('2026-12-23T08:00:00.000Z');
+        const sourceRunId = '4321';
+        const sourceSha = 'a'.repeat(40);
+        const promoted = {
+          version: 1,
+          sections: { grigioni: { layout: 'hash-v1', since: new Date(since).toISOString(), reason: { locale: 'de', pct: 44 } } },
+        };
+        vi.setSystemTime(since + 60_000);
+        upstreamHandler = () => new Response(null, { status: 404 });
+        expect((await send('unknown')).status).toBe(404);
+        expect(sectionTreeLayoutFetches).toBe(1);
+        sectionTreeLayoutResponse = () => Response.json(promoted);
+
+        vi.setSystemTime(since);
+        let ready = false;
+        const preflight = runSectionTreeLayoutPreflight({
+          metricsByLocale: registered === null ? null : Object.fromEntries(['it', 'en', 'de', 'fr'].map((locale) => [locale, {
+            version: 1, locale, sourceRunId, sourceRunAttempt: 1, sourceSha, treeLimitBytes: 1000,
+            sections: { grigioni: { bytes: 440, pct: 44 } },
+          }])),
+          sourceRunId,
+          sourceSha,
+          treeLimitBytes: 1000,
+          threshold: 40,
+          slugs: Object.fromEntries(['grigioni', ...SECTION_TREE_FANOUT_SECTIONS]
+            .filter((name) => registered === null || name === 'grigioni')
+            .map((name) => [name, { it: name, en: name, de: name, fr: name }])),
+          readRegistry: async () => (registered === false ? { version: 1, sections: {} } : promoted),
+          register: async () => ({ added: true, registry: promoted }),
+          probeWorker: async () => {},
+          stderr: () => {},
+        }).then(() => { ready = true; });
+        while (!ready) await vi.advanceTimersToNextTimerAsync();
+        await preflight;
+
+        upstreamHandler = (url) => new Response(url.pathname.includes('/_tree/') ? 'tree' : null, {
+          status: url.pathname.includes('/_tree/') ? 200 : 404,
+        });
+        const response = await send('job-new');
+        expect(response.status).toBe(200);
+        expect(await response.text()).toBe('tree');
+      } finally {
+        vi.useRealTimers();
       }
     });
 

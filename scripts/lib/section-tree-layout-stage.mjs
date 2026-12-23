@@ -4,7 +4,10 @@ import { fanoutSectionTree, rewriteSectionTreeIndex } from './ticino-tree-fanout
 import { parseFanoutAutoThreshold, decideSectionTreeFanout } from './section-tree-fanout-policy.mjs';
 import { readSectionTreeLayoutRegistry } from './section-tree-layout-registry.mjs';
 import { DEFAULT_LIVE_CHECK_USER_AGENT } from './live-link-check.mjs';
-import { sectionTreeLayoutSections } from '../../infra/cloudflare-worker/section-tree-layout-schema.js';
+import {
+  sectionTreeLayoutSections,
+  SECTION_TREE_LAYOUT_SETTLE_MS,
+} from '../../infra/cloudflare-worker/section-tree-layout-schema.js';
 
 export const WORKER_LAYOUT_PROBE_ATTEMPTS = 18;
 export const WORKER_LAYOUT_PROBE_RETRY_MS = 20_000;
@@ -22,6 +25,35 @@ function workerProbeUrl(sub, section) {
   url.searchParams.set('__frontaliere_section_tree_layout', 'hash-v1');
   url.searchParams.set('section', section);
   return url.toString();
+}
+
+/**
+ * Wait until every Worker isolate must know that `sections` are promoted. A
+ * probe cannot tell: it reaches one isolate, while another may still hold the
+ * registry it read before the registration and answer 404 for pages that exist
+ * only in `_tree`. The wait counts from the durable `since`, so a rerun or
+ * another publisher waits only for what is left, and an old section never waits.
+ */
+export async function waitForSectionTreeLayoutSettled(registry, sections, {
+  now = () => Date.now(),
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  stderr = console.error,
+} = {}) {
+  const startedAt = now();
+  const left = sections
+    .map((section) => ({ section, since: registry?.sections?.[section]?.since }))
+    .filter(({ since }) => since !== undefined)
+    // A `since` ahead of this clock waits one full window, never more.
+    .map(({ section, since }) => ({
+      section,
+      ms: Math.min(SECTION_TREE_LAYOUT_SETTLE_MS, Date.parse(since) + SECTION_TREE_LAYOUT_SETTLE_MS - startedAt),
+    }))
+    .filter(({ ms }) => ms > 0);
+  if (left.length === 0) return 0;
+  const waitMs = Math.max(...left.map(({ ms }) => ms));
+  stderr(`[section-tree-layout] waiting ${Math.ceil(waitMs / 1000)} s for every Worker isolate to learn hash-v1 of ${left.map(({ section }) => section).join(', ')}`);
+  await sleep(waitMs);
+  return waitMs;
 }
 
 export async function requireWorkerSectionTreeLayout(section, sub, {
@@ -64,6 +96,7 @@ export async function stageSectionTreeLayout({
   mode = 'filesystem',
   readRegistry = readSectionTreeLayoutRegistry,
   probeWorker = requireWorkerSectionTreeLayout,
+  waitSettled = waitForSectionTreeLayoutSettled,
   workerLayoutConfirmed = false,
   applyFilesystemFanout = fanoutSectionTree,
   applyIndexFanout = rewriteSectionTreeIndex,
@@ -91,6 +124,9 @@ export async function stageSectionTreeLayout({
     throw new Error(`[section-tree-layout:preflight-required] ${section} crosses the automatic fan-out threshold in ${locale}, but is not in the durable registry; the cross-locale preflight must register and probe it before any section push`);
   }
   const sections = initialSections;
+  // Normally over already in the preflight. It is left for a publisher that has
+  // no preflight (jobs-fast-publish) and meets a section registered just now.
+  await waitSettled(registry, [section], { stderr });
   // The section publisher probes the active Worker before its expensive
   // canonical-tree measurement. It may consume that exact confirmation here
   // after the measurement; direct callers keep the fail-closed probe default.
