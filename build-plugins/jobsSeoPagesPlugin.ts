@@ -543,7 +543,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
-import { dominant } from './shared/employerProfileRecords.mjs';
+import { dominant, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -6303,6 +6303,7 @@ ${staticAnalyticsHtml}
  if (isBrandAlias(cSlug)) continue;
  const canAttestEocIdentity = cSlug === EOC_COMPANY_KEY && !companyJobs.some(hasConflictingEocJobIdentity);
  const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
  for (const locale of localeList) {
   const prefix = companyRoutePrefix[locale];
   const section = sectionByLocale[locale];
@@ -6848,6 +6849,7 @@ ${companyFollowHtml}
  slug: cSlug,
  path: canonicalPath,
  companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
  ...(eocJobsCopy ? { attestedEocIdentity: true } : {}),
  });
  }
@@ -10573,6 +10575,7 @@ ${staticAnalyticsHtml}
  // cards and ItemList so structured data describes every visible card.
  const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);
  const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
  const attestedEocIdentity = cSlug === EOC_COMPANY_KEY
   && cappedJobs.some(isAttestedEocJob) && !companyJobs.some(hasConflictingEocJobIdentity);
  for (const locale of localeList) {
@@ -10770,6 +10773,7 @@ ${staticAnalyticsHtml}
  slug: cSlug,
  path: canonicalPath,
  companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
  ...(attestedEocIdentity ? { attestedEocIdentity: true } : {}),
  });
  companyCantonPagesCount++;

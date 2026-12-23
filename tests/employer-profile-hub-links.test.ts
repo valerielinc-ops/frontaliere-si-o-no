@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { linkEmployerProfilesAndHubs } from '../build-plugins/employerProfileJobLinksPlugin';
+import { hasMixedEmployerKeys } from '../build-plugins/shared/employerProfileRecords.mjs';
 import type { EmittedEmployerJobHub, EmittedEmployerProfile } from '../build-plugins/shared/buildSignals';
 import { readAttr, scanMarkupStartTags } from '../scripts/lib/html-attr.mjs';
 
@@ -115,6 +116,8 @@ describe('links between an employer profile and its own job pages', () => {
     }> = [
       // Same name, another employer: the slug matches, the crawler key does not.
       { reason: 'companyKeyMismatch', owner: profile('studio-faro', 'Studio Faro'), page: hub('studio-faro', 'ZH', '/zh/studio-faro/', { companyKey: 'studio-faro-zurigo' }) },
+      // Same name and same canton: one page lists the ads of both employers.
+      { reason: 'companyKeyMixed', owner: profile('bottega-nera', 'Bottega Nera'), page: hub('bottega-nera', 'TI', '/ti/bottega-nera/', { companyKeyMixed: true }) },
       { reason: 'companyKeyMissing', owner: profile('senza-chiave', 'Senza Chiave', { companyKey: null }), page: hub('senza-chiave', 'ZH', '/zh/senza-chiave/', { companyKey: null }) },
       { reason: 'profileNotIndexable', owner: profile('profilo-sottile', 'Profilo Sottile', { indexable: false }), page: hub('profilo-sottile', 'ZH', '/zh/profilo-sottile/') },
       // The profile exists in Italian only, the job page in German.
@@ -153,7 +156,18 @@ describe('links between an employer profile and its own job pages', () => {
   });
 });
 
-it('records the pairs from the real producers: two cantons, a homonym and a below-floor page', async () => {
+it('a job board key is not another employer, a second crawler key is', () => {
+  const ads = (...keys: Array<string | null>) => keys.map((companyKey) => ({ companyKey }));
+  expect(hasMixedEmployerKeys(ads('officine-brentano', 'studio-faro'))).toBe(true);
+  expect(hasMixedEmployerKeys(ads('seco-jobroom', 'officine-brentano', 'ksml', 'studio-faro'))).toBe(true);
+  for (const board of ['seco-jobroom', 'ksml', 'spitex-ch']) {
+    expect(hasMixedEmployerKeys(ads(board, 'officine-brentano', board)), board).toBe(false);
+  }
+  expect(hasMixedEmployerKeys(ads('officine-brentano', null, ' ', 'officine-brentano'))).toBe(false);
+  expect(hasMixedEmployerKeys([])).toBe(false);
+});
+
+it('records the pairs from the real producers: two cantons, homonyms in and across cantons, a job board and a below-floor page', async () => {
   const root = dist;
   dist = path.join(root, 'dist');
   const data = path.join(root, 'data');
@@ -183,6 +197,14 @@ it('records the pairs from the real producers: two cantons, a homonym and a belo
     ...jobsFor('Studio Faro', 'studio-faro-zurigo', 'ZH', 3),
     ...jobsFor('Fonderia Sella', 'fonderia-sella', 'TI', 5),
     ...jobsFor('Fonderia Sella', 'fonderia-sella', 'ZH', 2),
+    // Homonyms in the same canton, once per producer loop (Ticino, other cantons).
+    ...jobsFor('Bottega Nera', 'bottega-nera', 'TI', 5),
+    ...jobsFor('Bottega Nera', 'bottega-nera-lugano', 'TI', 3),
+    ...jobsFor('Cantiere Lodi', 'cantiere-lodi', 'ZH', 5),
+    ...jobsFor('Cantiere Lodi', 'cantiere-lodi-winterthur', 'ZH', 3),
+    // Its own ads plus some read on the federal job board: one employer.
+    ...jobsFor('Vetreria Alta', 'vetreria-alta', 'ZH', 4),
+    ...jobsFor('Vetreria Alta', 'seco-jobroom', 'ZH', 2),
   ];
   try {
     fs.mkdirSync(data);
@@ -214,15 +236,18 @@ it('records the pairs from the real producers: two cantons, a homonym and a belo
 
     const hubs = signals.getEmittedEmployerJobHubs();
     const recorded = hubs.filter(({ locale }) => locale === 'it')
-      .map(({ canton, slug, companyKey }) => `${canton} ${slug} ${companyKey}`).sort();
+      .map(({ canton, slug, companyKey, companyKeyMixed }) => `${canton} ${slug} ${companyKey}${companyKeyMixed ? ' mixed' : ''}`).sort();
     // The two-job Zurich page of Fonderia Sella is a noindex bridge, and the
     // company × city pages are not job pages of the employer: neither is here.
     expect(recorded).toEqual([
+      'TI bottega-nera bottega-nera mixed',
       'TI fonderia-sella fonderia-sella',
       'TI officine-brentano officine-brentano',
       'TI studio-faro studio-faro',
+      'ZH cantiere-lodi cantiere-lodi mixed',
       'ZH officine-brentano officine-brentano',
       'ZH studio-faro studio-faro-zurigo',
+      'ZH vetreria-alta vetreria-alta',
     ]);
     expect(hubs).toHaveLength(recorded.length * LOCALES.length);
 
@@ -230,8 +255,9 @@ it('records the pairs from the real producers: two cantons, a homonym and a belo
     await (employerProfileJobLinksPlugin(root).closeBundle as () => Promise<void>)();
     const summary = log.mock.calls.flat().join('\n');
     log.mockRestore();
-    expect(summary).toContain('Profile and job page pairs: 16 linked, 4 excluded');
+    expect(summary).toContain('Profile and job page pairs: 20 linked, 12 excluded');
     expect(summary).toContain('companyKeyMismatch 4');
+    expect(summary).toContain('companyKeyMixed 8');
 
     const profiles = await signals.employerProfilesFlushed;
     const pathsOf = (slug: string, locale: Locale) => ({
@@ -248,6 +274,13 @@ it('records the pairs from the real producers: two cantons, a homonym and a belo
       const [homonym] = faro.hubs.filter(({ canton }) => canton === 'ZH');
       expect(hrefs(block(faro.profile))).toEqual([ticino.path]);
       expect(read(homonym.path)).not.toMatch(MARKER);
+      for (const slug of ['bottega-nera', 'cantiere-lodi']) {
+        const mixed = pathsOf(slug, locale);
+        expect(mixed.hubs, slug).toHaveLength(1);
+        for (const route of [mixed.profile, mixed.hubs[0].path]) expect(read(route), route).not.toMatch(MARKER);
+      }
+      const glass = pathsOf('vetreria-alta', locale);
+      expect(hrefs(block(glass.profile))).toEqual([glass.hubs[0].path]);
     }
   } finally {
     vi.unstubAllEnvs();

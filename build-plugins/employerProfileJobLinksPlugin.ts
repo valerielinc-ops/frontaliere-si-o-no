@@ -75,6 +75,8 @@ export interface ReciprocalLinkStats {
     /** No indexable `/aziende/{slug}/` in this locale. */
     profileNotIndexable: number;
     companyKeyMissing: number;
+    /** The job page itself lists ads of two employer keys under one name. */
+    companyKeyMixed: number;
     companyKeyMismatch: number;
     eocNotAttested: number;
     /** File missing, noindex, foreign canonical or without the static main. */
@@ -139,7 +141,8 @@ function profileSlug(path: string): string | null {
  * Link every employer profile to its own canton job pages, and each of those
  * pages back to the profile. The pairs come from what this build wrote: same
  * locale, same canonical slug, same crawler key on both sides. A shared slug
- * alone is not enough, because two employers can have the same name.
+ * alone is not enough, because two employers can have the same name; when they
+ * share a canton too, their ads share one job page and that page gets no link.
  */
 export function linkEmployerProfilesAndHubs(
   distDir: string,
@@ -152,6 +155,7 @@ export function linkEmployerProfilesAndHubs(
     excluded: {
       profileNotIndexable: 0,
       companyKeyMissing: 0,
+      companyKeyMixed: 0,
       companyKeyMismatch: 0,
       eocNotAttested: 0,
       pageNotLinkable: 0,
@@ -168,6 +172,7 @@ export function linkEmployerProfilesAndHubs(
     const profile = profilesByKey.get(pairKey(hub.locale, hub.slug));
     if (!profile) stats.excluded.profileNotIndexable++;
     else if (!hub.companyKey || !profile.companyKey) stats.excluded.companyKeyMissing++;
+    else if (hub.companyKeyMixed) stats.excluded.companyKeyMixed++;
     else if (hub.companyKey !== profile.companyKey) stats.excluded.companyKeyMismatch++;
     // The EOC key is an attribution boundary: only the employer's domain proves it.
     else if ([hub.slug, hub.companyKey].includes(EOC_COMPANY_KEY) && !(hub.attestedEocIdentity && profile.attestedEocIdentity)) {

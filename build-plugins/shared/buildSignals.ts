@@ -147,6 +147,8 @@ export interface EmittedEmployerJobHub {
   readonly path: string;
   /** Dominant crawler key of the jobs listed on the hub, never the profile's. */
   readonly companyKey: string | null;
+  /** The hub lists ads of two different employer keys: possibly two homonyms. */
+  readonly companyKeyMixed?: boolean;
   /** EOC only: the hub's own jobs carry the employer's domain and no conflict. */
   readonly attestedEocIdentity?: boolean;
 }
