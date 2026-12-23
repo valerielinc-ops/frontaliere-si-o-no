@@ -637,7 +637,7 @@ function italyPremiumRange(
 const GUIDE_SOURCE_LABELS: Record<keyof typeof HEALTH_PREMIUM_GUIDE_SOURCES, string> = {
   residencePremium: 'UFSP / BAG / FOPH / OFSP — UE / EU',
   crossBorder: 'UFSP / BAG / FOPH / OFSP — permesso G / Ausweis G / permit G / permis G',
-  option: 'Istituzione comune LAMal / Gemeinsame Einrichtung KVG / Institution commune LAMal',
+  choiceLeaflet: 'Istituzione comune LAMal / Gemeinsame Einrichtung KVG / Institution commune LAMal',
   switching: 'Priminfo',
 };
 

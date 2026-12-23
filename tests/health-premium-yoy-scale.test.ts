@@ -164,12 +164,12 @@ describe('dati pubblicati', () => {
       expect(found, String(pathPattern)).toBeDefined();
       expect(visible(found![1]), found![0]).toMatch(claim);
     }
-    // Contributo sanitario: al 23.12.2026 nessuna Regione lo riscuote e la manovra non e' legge.
+    // Contributo sanitario: al 23.12.2026 non risulta attuato dalle Regioni e la manovra non e' legge.
     for (const [path, claim] of [
-      ['/premi-cassa-malati/', 'non è ancora riscosso'],
-      ['/en/health-insurance-premiums/', 'not yet being collected'],
-      ['/de/krankenkassenpraemien/', 'noch nicht erhoben'],
-      ['/fr/primes-assurance-maladie/', 'pas encore perçue'],
+      ['/premi-cassa-malati/', 'non risulta ancora attuato dalle Regioni'],
+      ['/en/health-insurance-premiums/', 'had not yet implemented the health contribution'],
+      ['/de/krankenkassenpraemien/', 'noch nicht umgesetzt'],
+      ['/fr/primes-assurance-maladie/', 'n’avaient pas encore mis en œuvre'],
     ]) expect(visible(pages[path]), path).toContain(claim);
     // Un aumento a doppia cifra dei minorenni era il sintomo del confronto sbagliato.
     for (const [path, html] of entries.filter(([p]) => p.endsWith('/bambini-0-18/'))) {
