@@ -15406,7 +15406,7 @@ ${staticAnalyticsHtml}
 
  // A previous slug is bridged only in the locale whose list names it, while the
  // registry tracks it in all four under the job's canton section, so the other
- // locales serve an "unverified job reference" stub there. Add the locales whose
+ // locales serve an open-vacancies page there. Add the locales whose
  // canton path had Search Console impressions in 90 days to the same lists the
  // plan, the Worker map reconciliation below and the emitter read. Dormant
  // evidence adds nothing (today's behaviour); P1 is not consulted or changed.
