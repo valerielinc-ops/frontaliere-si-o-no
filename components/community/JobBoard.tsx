@@ -2387,7 +2387,7 @@ export function computeSimilarJobs(source: JobListing, pool: JobListing[], limit
  * `sector` and no category, so both are derived the way the active pool is.
  * `href` is the page the build emits: the job's own canton and locale slug.
  */
-export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[], locale: Locale, limit = 9) {
+export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[], locale: Locale) {
  const source = {
   id: expired.id,
   slug: expired.slug,
@@ -2397,7 +2397,7 @@ export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[
   category: normalizeJobCategory(expired.sector, expired.title),
  } as JobListing;
  const candidates = pool.filter((j) => !isSpontaneousJob(j) && !expiredJobMatchesSlug(expired, j.slug || ''));
- return computeSimilarJobs(source, candidates, limit).map((job) => ({
+ return computeSimilarJobs(source, candidates).map((job) => ({
   id: job.id,
   category: job.category,
   slug: job.slug!,
@@ -10302,7 +10302,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <JobExpiredView
  job={expiredJob}
  relatedJobs={[]}
- relatedJobsPending
  onBack={backToList}
  hasAccess={hasAccess}
  />
@@ -11261,7 +11260,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  /* The first-page sample that paints before the full pool would offer other
     jobs and swap them under the finger: wait for the authoritative index. */
  relatedJobs={fullLoadPending ? [] : relatedJobsForNotFound}
- relatedJobsPending={fullLoadPending}
  onBack={backToList}
  hasAccess={hasAccess}
  totalActiveJobs={jobs.length}
