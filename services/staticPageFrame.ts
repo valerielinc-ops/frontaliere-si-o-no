@@ -114,6 +114,8 @@ const STATIC_SITE_NAV_SELECTOR = 'nav.s-eazYqN';
 const ARTICLE_GRID_SELECTOR = '.ssg-article-grid';
 /** The last one is a unit the static loader parks, class off, until it nears the screen. */
 const AD_SELECTOR = '.google-auto-placed, ins.adsbygoogle, ins[data-ft-static-ad-pending]';
+/** Already asked for at Google: moving it reloads its iframe empty. The others can move. */
+const REQUESTED_AD_SELECTOR = '.google-auto-placed, ins[data-adsbygoogle-status]';
 const MEDIA_SELECTOR = 'img, picture, svg, video, iframe, canvas, input, button';
 
 /** Empty boxes the build emits to reserve the space of the interactive tool. */
@@ -256,6 +258,18 @@ export function measureStaticAds(): void {
   }
 }
 
+/** Take an ad unit away and leave its height, so that nothing around it moves. */
+function leaveAdSpace(ad: HTMLElement, height: number | undefined): void {
+  if (!height) {
+    ad.remove();
+    return;
+  }
+  const reserve = ad.ownerDocument.createElement('div');
+  reserve.setAttribute('aria-hidden', 'true');
+  reserve.style.minHeight = `${height}px`;
+  ad.replaceWith(reserve);
+}
+
 /**
  * Move the captured nodes into a container React renders empty, without the ad
  * units of the served page. They leave here, in the commit that clears `#root`
@@ -267,17 +281,7 @@ export function measureStaticAds(): void {
 export function mountStaticPagePart(container: HTMLElement, staticPart: StaticPagePart): void {
   const fragment = container.ownerDocument.createDocumentFragment();
   fragment.append(...staticPart.nodes);
-  for (const ad of fragment.querySelectorAll<HTMLElement>(AD_SELECTOR)) {
-    const height = viewAdHeights.get(ad);
-    if (!height) {
-      ad.remove();
-      continue;
-    }
-    const reserve = container.ownerDocument.createElement('div');
-    reserve.setAttribute('aria-hidden', 'true');
-    reserve.style.minHeight = `${height}px`;
-    ad.replaceWith(reserve);
-  }
+  for (const ad of fragment.querySelectorAll<HTMLElement>(AD_SELECTOR)) leaveAdSpace(ad, viewAdHeights.get(ad));
   container.replaceChildren(fragment);
 }
 
@@ -318,12 +322,15 @@ export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null
   reserve.className = 'ft-hdr-reserve';
   reserve.setAttribute('aria-hidden', 'true');
   root.prepend(reserve);
-  // `moveBefore` keeps the ad iframes alive; a plain move reloads them empty.
+  // `moveBefore` keeps the ad iframes alive; a plain move (Safari) reloads them
+  // empty: there the units already requested leave their space instead.
   const parent = root.parentNode as (ParentNode & Node & { moveBefore?: (node: Node, child: Node | null) => void }) | null;
   if (parent?.moveBefore) {
     parent.moveBefore(main, root.nextSibling);
   } else {
-    for (const ad of main.querySelectorAll(AD_SELECTOR)) ad.remove();
+    const requested = Array.from(main.querySelectorAll<HTMLElement>(REQUESTED_AD_SELECTOR));
+    const heights = requested.map((ad) => ad.offsetHeight);
+    requested.forEach((ad, index) => leaveAdSpace(ad, heights[index]));
     root.after(main);
   }
   releasedPath = normalizePath(root.ownerDocument.location.pathname);

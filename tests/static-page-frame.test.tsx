@@ -14,7 +14,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import FrontierGuide from '@/components/guide/FrontierGuide';
 import {
-  StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageView,
+  StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, StaticPageView,
   TitledSection, ToolSuspense, ToolTitle, useServedPageFrame,
 } from '@/components/shared/StaticPageFrame';
 import {
@@ -22,6 +22,7 @@ import {
   staticPageFrameFor, staticPageFrameKind, type StaticPageFrame,
 } from '@/services/staticPageFrame';
 import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
+import { isAdsRepromptPageLoading } from '@/services/adsConsentReprompt';
 import { buildPath, parsePath } from '@/services/router';
 import * as popupQueue from '@/services/popupQueue';
 
@@ -108,6 +109,34 @@ describe('static page frame — tool pages', () => {
     // Heading, then the tool, then the copy.
     const order = Array.from(document.querySelectorAll('h1, h2.t, .s-body'), (node) => node.className);
     expect(order).toEqual(['s-lHdmvf', 't', 's-body']);
+  });
+
+  it('counts as a page still loading, like the skeleton it replaces', async () => {
+    // The consent message must not open over an access form about to appear.
+    document.body.innerHTML = toolPage;
+    const ready = takeOver(captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/'), null);
+    expect(isAdsRepromptPageLoading(document)).toBe(true);
+    await ready();
+    expect(isAdsRepromptPageLoading(document)).toBe(false);
+  });
+
+  it('keeps most of a screen for a tool, and only its own height for a short one', () => {
+    document.body.innerHTML = toolPage;
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/');
+    const space = (view: string, on: StaticPageFrame | null = frame) => {
+      act(() => mounted?.unmount());
+      mounted = createRoot(document.body.appendChild(document.createElement('div')));
+      act(() => mounted!.render(
+        <StaticPageFrameProvider value={on}><StaticPageTool view={view}><i data-tool /></StaticPageTool></StaticPageFrameProvider>,
+      ));
+      return document.querySelector('[data-tool]')!.parentElement!.className;
+    };
+    expect(space('stats')).toBe('min-h-[70svh]');
+    // Never more than the others: 70svh on a small window, its own height on a tall one.
+    for (const short of ['forum', 'tool-of-week', 'salary-quiz', 'weekly-digest', 'frontaliere-wizard', 'permit-quiz', 'direct-employers']) {
+      expect(space(short), short).toMatch(/^min-h-\[min\(70svh,\d+px\)\] sm:min-h-\[min\(70svh,\d+px\)\]$/);
+    }
+    expect(space('forum', null)).toBe('contents');
   });
 
   it('drops the space reserved for the tool and the page-wide link dump', () => {
@@ -408,6 +437,25 @@ describe('static page frame — ownership', () => {
     // App.tsx puts the section menu after that copy, on this page only.
     expect(isReleasedStaticPage(window.location.pathname)).toBe(true);
     expect(isReleasedStaticPage('/altra-pagina/')).toBe(false);
+  });
+
+  it.each([
+    ['moves every unit alive where the browser can', true],
+    ['keeps the unit not yet requested, and the space of the others, where it cannot (Safari)', false],
+  ])('%s', (_case, canMoveAlive) => {
+    document.body.innerHTML = `${toolPage}<div id="footer-root"></div>`;
+    document.querySelector('.s-body')!.insertAdjacentHTML('beforeend', '<ins class="adsbygoogle" data-adsbygoogle-status="done" id="riempita"></ins><ins class="adsbygoogle" data-adsbygoogle-status="done" id="vuota"></ins><ins class="adsbygoogle" id="in-attesa"></ins>');
+    Object.defineProperty(document.getElementById('riempita')!, 'offsetHeight', { value: 280 });
+    if (canMoveAlive) Object.assign(document.body, { moveBefore: (node: Node, child: Node | null) => document.body.insertBefore(node, child) });
+    const waiting = document.getElementById('in-attesa');
+    try {
+      const main = releaseStaticMainFromRoot(rootElement())!;
+      expect(document.getElementById('in-attesa')).toBe(waiting);
+      expect(main.querySelectorAll('ins')).toHaveLength(canMoveAlive ? 3 : 1);
+      expect(main.querySelectorAll('[aria-hidden="true"][style*="min-height: 280px"]')).toHaveLength(canMoveAlive ? 0 : 1);
+    } finally {
+      Reflect.deleteProperty(document.body, 'moveBefore');
+    }
   });
 
   it('gives the tools a title that yields to the H1 of the page', () => {

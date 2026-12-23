@@ -54,6 +54,9 @@ function StaticPart({ part, name, className, onClickCapture }: {
       ref={mount}
       className={`${part.className} ${className}`}
       data-static-page={name}
+      // In place of a skeleton, and marked like one: the consent message waits
+      // for the view that may bring the access form (services/adsConsentReprompt.ts).
+      data-page-loading={name === 'heading' ? undefined : ''}
       onClickCapture={onClickCapture}
     />
   );
@@ -98,6 +101,7 @@ export function StaticPagePending({ fallback }: { fallback: ReactNode }) {
   if (!frame) return <>{fallback}</>;
   return (
     <>
+      <span data-page-loading hidden />
       <StaticPageView fallback={null} />
       {frame.body && <StaticPart part={frame.body} name="pending-body" className={`${FRAME_GUTTERS} !pt-0`} />}
     </>
@@ -105,13 +109,28 @@ export function StaticPagePending({ fallback }: { fallback: ReactNode }) {
 }
 
 /**
+ * Tools shorter than most of a tall screen, by tab or calculator sub-tab: the
+ * height they really have on a phone (360 to 412 px, the shortest) and from 768
+ * to 1920 px, where it does not change. No hole stays above the copy.
+ */
+const SHORT_TOOL_SPACE: Partial<Record<string, string>> = {
+  forum: 'min-h-[min(70svh,510px)] sm:min-h-[min(70svh,410px)]',
+  'tool-of-week': 'min-h-[min(70svh,564px)] sm:min-h-[min(70svh,502px)]',
+  'salary-quiz': 'min-h-[min(70svh,760px)] sm:min-h-[min(70svh,540px)]',
+  'weekly-digest': 'min-h-[min(70svh,712px)] sm:min-h-[min(70svh,550px)]',
+  'frontaliere-wizard': 'min-h-[min(70svh,702px)] sm:min-h-[min(70svh,594px)]',
+  'permit-quiz': 'min-h-[min(70svh,658px)] sm:min-h-[min(70svh,618px)]',
+  'direct-employers': 'min-h-[min(70svh,697px)] sm:min-h-[min(70svh,674px)]',
+};
+
+/**
  * Box of the interactive view. A tool starts short and grows when its own data
  * arrives: with the served copy right below, that copy would be on screen and
- * jump away. It gets most of a screen from the start, so the copy begins below.
+ * jump away. It gets its space from the start, so the copy begins below.
  */
-export function StaticPageTool({ children }: { children: ReactNode }) {
+export function StaticPageTool({ view, children }: { view: string; children: ReactNode }) {
   const isTool = useStaticPageFrame()?.kind === 'tool';
-  return <div className={isTool ? 'min-h-[70svh]' : 'contents'}>{children}</div>;
+  return <div className={isTool ? SHORT_TOOL_SPACE[view] ?? 'min-h-[70svh]' : 'contents'}>{children}</div>;
 }
 
 /** Copy, FAQ and links of the served page, after the interactive view. */

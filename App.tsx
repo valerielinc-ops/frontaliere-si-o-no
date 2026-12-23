@@ -3256,7 +3256,7 @@ const App: React.FC = () => {
  <StaticPageFrameProvider value={staticPageFrame}>
  <StaticPageHeading />
  <Suspense fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}>
- <StaticPageTool>
+ <StaticPageTool view={activeTab === 'calculator' ? calcolatoreSubTab : activeTab}>
  {notFoundPath ? (
  <div className="max-w-2xl mx-auto">
  <NotFoundSuggestions
