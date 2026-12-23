@@ -1,21 +1,22 @@
 {
   "key": "grand-hotel-kronenhof",
   "label": "kronenhof",
-  "generatedAt": "2026-12-22T21:02:08.944Z",
+  "generatedAt": "2026-12-23T09:03:19.967Z",
   "total": 3,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4534,
-  "avgDurationMs": 4534,
+  "durationMs": 90688,
+  "avgDurationMs": 90688,
   "durationHistory": [
-    4534
+    90688
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "title": "Office Employee - Steward (m/w/d)",
-      "slug": "office-employee-steward-m-w-d-grand-hotel-kronenhof-pontresina-762",
+      "slug": "ufficio-dipendente-steward-m-f-d-grand-hotel-kronenhof-pontresina",
       "url": "https://careers.kronenhof.com/en/vacancies/762",
       "applyUrl": "https://careers.kronenhof.com/en/vacancies/762",
       "company": "Grand Hotel Kronenhof",
@@ -35,13 +36,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-22T21:02:06.198Z",
+      "validThrough": "2027-03-23T09:01:50.581Z",
       "contract": "seasonal",
       "employmentType": "full-time",
       "contractType": "seasonal",
-      "crawledAt": "2026-12-22T21:02:06.198Z",
+      "crawledAt": "2026-12-23T09:01:50.581Z",
       "id": "grand-hotel-kronenhof-89df2eaa3225",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 78000,
       "currency": "CHF",
@@ -51,17 +51,17 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T21:02:06.198Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
     {
       "title": "Receptionist / Front Office Agent – Night Shift Cover (Mid-January to End of March 2027) (m/w/d)",
-      "slug": "receptionist-front-office-agent-night-shift-cover-mid-january-to-end-of-march-2027-m-w-d-grand-hotel-kronenhof",
+      "slug": "addetto-alla-reception-front-office-agent-copertura-turno-di-notte-da-meta-gennaio-a-fine-marzo-2027-m-f-d-grand-hotel",
       "url": "https://careers.kronenhof.com/en/vacancies/756",
       "applyUrl": "https://careers.kronenhof.com/en/vacancies/756",
       "company": "Grand Hotel Kronenhof",
@@ -81,13 +81,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-15T00:00:00.000000Z",
-      "validThrough": "2027-02-05T21:02:06.200Z",
+      "validThrough": "2027-02-06T09:01:50.583Z",
       "contract": "temporary",
       "employmentType": "full-time",
       "contractType": "temporary",
-      "crawledAt": "2026-12-22T21:02:06.200Z",
+      "crawledAt": "2026-12-23T09:01:50.583Z",
       "id": "grand-hotel-kronenhof-cb29ff7653cd",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 78000,
       "currency": "CHF",
@@ -97,16 +96,15 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-22T21:02:06.200Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -131,11 +129,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "jobStartDate": "2027-01-01T00:00:00.000000Z",
-      "validThrough": "2027-03-07T21:02:06.196Z",
+      "validThrough": "2027-03-07T09:01:50.579Z",
       "contract": "permanent",
       "employmentType": "full-time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-22T21:02:06.196Z",
+      "crawledAt": "2026-12-23T09:01:50.579Z",
       "id": "grand-hotel-kronenhof-06be0a2da9b8",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -175,5 +173,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }

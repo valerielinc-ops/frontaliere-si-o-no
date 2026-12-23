@@ -318,6 +318,9 @@
       "fr": [
         "leiter-in-rechtsdienst-smv-80-100-kanton-solothurn-solothurn-64871d89",
         "leiter-in-rechtsdienst-smv-80-100-kanton-solothurn-solothurn"
+      ],
+      "de": [
+        "leiter-in-rechtsdienst-smv-80-100-kanton-solothurn-solothurn-64871d89"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -919,6 +922,9 @@
       "fr": [
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4",
         "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn"
+      ],
+      "de": [
+        "fachbereichsleiter-in-aufsichtsbehorde-kesb-40-50-kanton-solothurn-solothurn-1030e7e4"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1256,11 +1262,13 @@
       ],
       "fr": [
         "sachbearbeiter-in-100-kanton-solothurn-solothurn-68fe3410",
+        "employe-e-administratif-ve-100-kanton-solothurn-solothurn-45600be4",
         "sachbearbeiter-in-100-kanton-solothurn-solothurn",
         "employe-e-administratif-ve-100-kanton-solothurn-solothurn"
       ],
       "de": [
-        "employe-e-administratif-ve-100-kanton-solothurn-solothurn"
+        "employe-e-administratif-ve-100-kanton-solothurn-solothurn",
+        "sachbearbeiter-in-100-kanton-solothurn-solothurn-68fe3410"
       ]
     },
     "postalCode": "4500",
@@ -3653,7 +3661,7 @@
     "slugByLocale": {
       "it": "personale-legale-80-100-kanton-solothurn-thal-gau",
       "en": "legal-staff-80-100-kanton-solothurn-thal-gau",
-      "de": "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau",
+      "de": "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b",
       "fr": "personnel-juridique-80-100-kanton-solothurn-thal-gau"
     },
     "sector": "Amministrazione pubblica",
@@ -3665,7 +3673,17 @@
     "previousSlugsByLocale": {
       "it": [
         "juristische-r-collaboratore-trice-in-80-100-kanton-solothurn-thal-gau",
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b",
         "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau"
+      ],
+      "en": [
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b"
+      ],
+      "de": [
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b"
+      ],
+      "fr": [
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b"
       ]
     },
     "postalCode": "9425",
@@ -3679,7 +3697,16 @@
     "previousSlugCantonByLocale": {
       "it": {
         "juristische-r-collaboratore-trice-in-80-100-kanton-solothurn-thal-gau": "SG",
-        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau": "SG"
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b": "SG"
+      },
+      "de": {
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b": "SG"
+      },
+      "en": {
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b": "SG"
+      },
+      "fr": {
+        "juristische-r-mitarbeiter-in-80-100-kanton-solothurn-thal-gau-c7fa083b": "SG"
       }
     }
   },
