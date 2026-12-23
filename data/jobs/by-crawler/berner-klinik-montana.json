@@ -1,7 +1,7 @@
 {
   "crawlerKey": "berner-klinik-montana",
-  "assembledAt": "2026-12-23T14:48:02.956Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:03:04.792Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "berner-klinik-montana-948e968fed3d",
@@ -35,7 +35,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/stagiaire-mpe-3014/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:49.809Z",
+      "crawledAt": "2026-12-23T23:03:01.359Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -69,22 +69,22 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:17:54.537Z",
-      "salaryMin": 57000,
-      "salaryMax": 97000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 97000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T14:47:49.809Z",
+      "validThrough": "2027-02-09T23:03:01.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/un-e-charge-e-de-communication-a-40-50-2917/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:48.529Z",
+      "crawledAt": "2026-12-23T23:03:00.483Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T14:47:48.529Z",
+      "validThrough": "2027-01-26T23:03:00.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/comptable-junior-2338/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:47.592Z",
+      "crawledAt": "2026-12-23T23:02:59.580Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T14:47:47.592Z",
+      "validThrough": "2027-02-09T23:02:59.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/receptionniste-a-50-en-cdd-3144/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:46.466Z",
+      "crawledAt": "2026-12-23T23:02:58.751Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -329,7 +329,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:47:46.466Z",
+      "validThrough": "2027-03-02T23:02:58.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +364,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/pooliste-assc-et-ou-infirmier-ere-30-60-3183/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:45.563Z",
+      "crawledAt": "2026-12-23T23:02:57.847Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -413,7 +413,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:47:45.563Z",
+      "validThrough": "2027-03-19T23:02:57.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +447,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/assistant-e-en-soins-et-sante-communautaire-80-100-2095/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:44.639Z",
+      "crawledAt": "2026-12-23T23:02:56.979Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -527,7 +527,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:47:44.639Z",
+      "validThrough": "2027-01-22T23:02:56.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -562,7 +562,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/infirmier-ere-de-nuit-a-80-100-3164/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:43.273Z",
+      "crawledAt": "2026-12-23T23:02:56.032Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -642,7 +642,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:47:43.273Z",
+      "validThrough": "2027-03-15T23:02:56.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +676,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/infirmier-ere-100-2074/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:42.344Z",
+      "crawledAt": "2026-12-23T23:02:55.114Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -758,7 +758,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:47:42.344Z",
+      "validThrough": "2027-01-22T23:02:55.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/un-e-medecin-chef-de-clinique-ou-chef-de-clinique-adjoint-e-2475/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:41.483Z",
+      "crawledAt": "2026-12-23T23:02:54.203Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -842,7 +842,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:47:41.483Z",
+      "validThrough": "2027-01-22T23:02:54.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -876,7 +876,7 @@
       "url": "https://www.bernerklinik.ch/fr/carriere/offres-d-emploi/medecin-chef-fe-adjoint-e-en-readaptation-neurologique-2852/",
       "source": "Berner Klinik Montana Dedicated Parser (WordPress bmg-page-list)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:47:40.410Z",
+      "crawledAt": "2026-12-23T23:02:53.246Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -925,7 +925,7 @@
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:47:40.410Z",
+      "validThrough": "2027-01-22T23:02:53.246Z",
       "validThroughSource": "last-observed-window"
     }
   ]
