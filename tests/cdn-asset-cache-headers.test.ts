@@ -291,7 +291,7 @@ describe('purge-changed-cdn-assets — rclone json log parsing', () => {
     // Both the batcher and the enforcer must read one constant: a drifting copy
     // would have the batcher build lists cf-purge-cache.mjs rejects outright.
     const enforcer = readFileSync(resolve(ROOT, 'scripts/cf-purge-cache.mjs'), 'utf-8');
-    expect(enforcer).toMatch(/import \{ MAX_TARGETED_FILES \} from '\.\/lib\/cf-purge-limits\.mjs'/);
+    expect(enforcer).toMatch(/import \{(?:[^}]*,)?\s*MAX_TARGETED_FILES\s*(?:,[^}]*)?\} from '\.\/lib\/cf-purge-limits\.mjs'/);
     expect(enforcer).not.toMatch(/const MAX_TARGETED_FILES\s*=/);
     const batcher = readFileSync(resolve(ROOT, 'scripts/ci/purge-changed-cdn-assets.mjs'), 'utf-8');
     expect(batcher).toMatch(/from '\.\.\/lib\/cf-purge-limits\.mjs'/);
