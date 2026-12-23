@@ -1,7 +1,10 @@
-import { buildCityHubPath, CITY_HUB_DISPLAY_NAME, type CityHubKey } from '../cityJobsHub';
 import type { JobBoardLocale } from '../jobBoardSeo';
 import { buildCantonSectorHubPath, SECTOR_HUB_DISPLAY, type SectorHubKey } from '../jobSectorLanding';
+import { resolveCantonCityHub } from './cantonCities';
 import { cantonLocative } from './cantonLocative';
+import { AGGREGATE_KEY, resolveCantonSection } from './cantonSection';
+import { localizedCityName } from './cityDisplayName';
+import { cityAtPhrase } from './cityPhrases';
 import { escHtml } from './htmlEscape';
 
 const COPY: Record<JobBoardLocale, {
@@ -9,10 +12,10 @@ const COPY: Record<JobBoardLocale, {
   city: string;
   sector: (label: string, where: string) => string;
 }> = {
-  it: { heading: 'Esplora annunci simili', city: 'Tutti i lavori a', sector: (label, where) => `Offerte ${label} ${where}` },
-  en: { heading: 'Explore similar jobs', city: 'All jobs in', sector: (label, where) => `${label} jobs ${where}` },
-  de: { heading: 'Ähnliche Stellen entdecken', city: 'Alle Jobs in', sector: (label, where) => `${label}: Stellen ${where}` },
-  fr: { heading: 'Explorer des offres similaires', city: 'Tous les emplois à', sector: (label, where) => `Offres ${label} ${where}` },
+  it: { heading: 'Esplora annunci simili', city: 'Offerte di lavoro', sector: (label, where) => `Offerte ${label} ${where}` },
+  en: { heading: 'Explore similar jobs', city: 'Jobs', sector: (label, where) => `${label} jobs ${where}` },
+  de: { heading: 'Ähnliche Stellen entdecken', city: 'Stellenangebote', sector: (label, where) => `${label}: Stellen ${where}` },
+  fr: { heading: 'Explorer des offres similaires', city: 'Offres d’emploi', sector: (label, where) => `Offres ${label} ${where}` },
 };
 
 /**
@@ -21,6 +24,32 @@ const COPY: Record<JobBoardLocale, {
  * matter.
  */
 const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
+
+/** The town hub of a job: the build emits one for every municipality of every canton. */
+export interface JobCityHub {
+  canton: string;
+  slug: string;
+  display: string;
+}
+
+/**
+ * Town hub of a job, or undefined when its canton or its municipality is not
+ * known: «Svizzera», «Remote», a locality that is no municipality.
+ */
+export function resolveJobCityHub(linkCanton: string, location: unknown): JobCityHub | undefined {
+  if (linkCanton === AGGREGATE_KEY) return undefined;
+  const hub = resolveCantonCityHub(linkCanton, String(location ?? ''));
+  return hub ? { canton: linkCanton, ...hub } : undefined;
+}
+
+export function cityHubPath(locale: JobBoardLocale, city: Pick<JobCityHub, 'canton' | 'slug'>): string {
+  return `${locale === 'it' ? '' : `/${locale}`}/${resolveCantonSection(locale, city.canton)}/${city.slug}/`;
+}
+
+/** «Offerte di lavoro a Lugano»: the query the linked hub answers. */
+export function cityHubLinkText(locale: JobBoardLocale, city: JobCityHub): string {
+  return `${COPY[locale].city} ${cityAtPhrase(localizedCityName(city.slug, city.canton, locale, city.display), locale)}`;
+}
 
 /**
  * Hub links of one job page: its city, its sector inside the job's OWN canton
@@ -35,7 +64,7 @@ const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
 export function renderJobExploreLinks({ locale, linkCanton, city, sector }: {
   locale: JobBoardLocale;
   linkCanton: string;
-  city?: CityHubKey;
+  city?: JobCityHub;
   sector?: SectorHubKey;
 }): string {
   if (!city && !sector) return '';
@@ -48,7 +77,7 @@ export function renderJobExploreLinks({ locale, linkCanton, city, sector }: {
     copy.sector(SECTOR_HUB_DISPLAY[locale][key], cantonLocative(locale, canton)),
   );
   const links: string[] = [];
-  if (city) links.push(pill(buildCityHubPath(locale, city), 'pill-a', `${copy.city} ${CITY_HUB_DISPLAY_NAME[city]}`));
+  if (city) links.push(pill(cityHubPath(locale, city), 'pill-a', cityHubLinkText(locale, city)));
   if (sector) {
     links.push(sectorPill(sector, linkCanton, 'pill-w'));
     if (linkCanton === 'TI') {

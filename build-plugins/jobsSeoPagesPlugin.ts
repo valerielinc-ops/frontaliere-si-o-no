@@ -296,7 +296,11 @@ export { writeExpiredCrossLocaleBridgeHtml };
 // primitives (AGENTS.md §6); see build-plugins/shared/jobEventsCrosslink.ts.
 import { nearbyEventsBlockForJobPage } from './shared/jobEventsCrosslink';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
-import { renderJobExploreLinks } from './shared/jobExploreLinks';
+import { cantonLocative } from './shared/cantonLocative';
+import { localizedCityName } from './shared/cityDisplayName';
+import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from './shared/cityPhrases';
+import { type HubJobFacts, renderHubJobAnswer, renderSisterHubLinks, summarizeHubJobs } from './shared/hubJobAnswer';
+import { cityHubLinkText, cityHubPath, renderJobExploreLinks, resolveJobCityHub, type JobCityHub } from './shared/jobExploreLinks';
 import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
@@ -443,6 +447,7 @@ import {
  SECTOR_HUB_KEYS,
  SECTOR_HUB_DISPLAY,
  SECTOR_HUB_SLUG,
+ buildCantonSectorHubPath,
  buildSectorHubPath,
  buildSectorHubSeo,
  jobMatchesSector as jobMatchesSectorUncached,
@@ -4061,6 +4066,39 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  return canonicalCompanyProfileSlug(company, companyKey);
  };
 
+ /** Indexable employer pages by `locale|slug`; filled once their producer has reported (below). */
+ const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
+
+ // The short answer at the top of a job hub: numbers counted on the jobs of that
+ // hub, fields and employers linked to the pages this build emits for them.
+ type HubLocale = 'it' | 'en' | 'de' | 'fr';
+ const hubJobFacts = (jobs: readonly any[], locale: HubLocale): HubJobFacts => summarizeHubJobs(jobs, {
+  fieldsOf: (job) => SECTOR_HUB_KEYS.filter((sector) => jobMatchesSector(job as never, sector, locale as never)),
+  employerIdOf: (job) => companyHubSlugBuild(String(job.company || ''), job.companyKey || undefined),
+ });
+ const hubFieldLabel = (locale: HubLocale, key: string): string => SECTOR_HUB_DISPLAY[locale][key as SectorHubKey];
+ /** The same names inside a sentence: «infermieri, IT», but «Pflegefachpersonen». */
+ const hubFieldNames = (locale: HubLocale, facts: HubJobFacts): string[] => facts.sectors.map(({ key }) => {
+  const label = hubFieldLabel(locale, key);
+  return locale === 'de' ? label : label.replace(/\S+/g, (word) => (word === word.toUpperCase() ? word : word.toLowerCase()));
+ });
+ const hubJobAnswerHtml = (locale: HubLocale, canton: string, where: string, facts: HubJobFacts): string => renderHubJobAnswer({
+  locale,
+  where,
+  facts,
+  sectors: facts.sectors.map(({ key, count }) => ({
+   label: hubFieldLabel(locale, key), count, href: buildCantonSectorHubPath(locale, canton, key as SectorHubKey),
+  })),
+  employers: facts.employers.map(({ id, name, count }) => ({
+   label: name, count, href: emittedEmployerHubs.get(`${locale}|${id}`)?.path,
+  })),
+ });
+ /** Links from one town hub to the others of its canton. */
+ const sisterHubLinks = (locale: HubLocale, cities: readonly JobCityHub[]): string => renderSisterHubLinks(
+  locale,
+  cities.map((city) => ({ href: cityHubPath(locale, city), label: cityHubLinkText(locale, city) })),
+ );
+
  // ── Pre-compute title-collision map per locale ──
  // The base <title> formula (role + company + city) collapses to identical
  // strings whenever two jobs differ only by slug suffix (AFC vs CFP variants),
@@ -4412,6 +4450,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
     allHref: hubSlugFor('TI', locale, 'tutti'),
     recencyHref: recencyHubPath(locale),
+    answerHtml: hubJobAnswerHtml(locale, 'TI', cantonLocative(locale, 'TI'), hubJobFacts(tiPool, locale)),
    });
   }
   setTiHubLatestJobsBlocks(tiBlocks);
@@ -4672,7 +4711,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // employerProfilePagesPlugin is now registered immediately before this
  // plugin, and tests/build-plugin-order.test.ts derives that constraint from
  // these very imports so the next cross-plugin `await` is covered on sight.
- const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
  const emittedEmployerProfilesBySlug = new Map<string, EmittedEmployerProfile>();
  for (const emitted of await employerProfilesFlushed) {
  const m = /^(?:\/(en|de|fr))?\/aziende\/([^/]+)\/$/.exec(emitted.path);
@@ -4774,7 +4812,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   job,
   stripLiteralMarkdownFromTitle(String(job?.titleByLocale?.[loc] || job.title || '')),
  );
+ const perJob_linkCanton = resolveJobLinkCanton(job as { canton?: string; location?: string });
+ // A location the municipality list does not know falls back to the five
+ // Ticino towns, matched anywhere in it.
  const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
+ const perJob_cityHub: JobCityHub | undefined = resolveJobCityHub(perJob_linkCanton, job.location)
+  ?? (perJob_matchedCity
+   ? { canton: 'TI', slug: normalizeCitySlug(perJob_matchedCity), display: CITY_HUB_DISPLAY_NAME[perJob_matchedCity] }
+   : undefined);
  const perJob_logoUrl = companyLogo(job);
  // Read the time here, not once per build: a build lasts hours, and a deadline
  // can pass between its start and the render of this job.
@@ -5833,8 +5878,8 @@ ${staticAnalyticsHtml}
  const faqSection: Record<string, string> = { it: faqSectionHtml, en: faqSectionHtml, de: faqSectionHtml, fr: faqSectionHtml };
  const hubLinks = renderJobExploreLinks({
   locale,
-  linkCanton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
-  city: perJob_matchedCity,
+  linkCanton: perJob_linkCanton,
+  city: perJob_cityHub,
   sector: SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never)),
  });
  // STRIP_ACTIVE_JOB_PROSE: when on, drop the two prose sections and emit the
@@ -7896,7 +7941,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  <div class="s-Fy0wEh"><div class="s-aoTYtA">${esc(model.officialSourceLabel)}</div><div class="s-ahW6q9"><a class="s-U9K6Vf" href="${model.officialSourceUrl}">concorsi.ti.ch</a></div></div>
  </section>
  <nav class="s-BqBw0X">${internalLinks}</nav>
@@ -7911,10 +7956,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8060,7 +8105,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.variantTitle)}</div><div class="s-9UotdJ">${model.variants.length}</div></div>
  </section>
  <section class="s-KZc0LQ">
@@ -8077,10 +8122,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8235,7 +8280,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(model.cityHubLabel)}</h2>
@@ -8248,10 +8293,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8390,8 +8435,8 @@ ${staticAnalyticsHtml}
  <p class="s-rDKEKn">${esc(model.intro)}</p>
  </header>
  <section class="s-S6PRaY">
- <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestJobs.length > 0 ? `
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>` : ''}
+ <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestCount > 0 ? `
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>` : ''}
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -8560,8 +8605,8 @@ ${staticAnalyticsHtml}
  <p class="s-drFGhf"><a class="s-YszcPD" href="${model.parentHubHref}">${esc(backLabel)}</a></p>
  </header>
  <section class="s-S6PRaY">
- <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestJobs.length > 0 ? `
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>` : ''}
+ <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestCount > 0 ? `
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>` : ''}
  </section>
  <p class="s-O3JTly"><a href="${CALC_HREF[locale]}" class="s-cta">${esc(careCtaLabel[locale])} →</a></p>
  <section class="s-KZc0LQ">
@@ -8674,6 +8719,10 @@ ${staticAnalyticsHtml}
  continue;
  }
 
+ const locationSisterHubs: JobCityHub[] = CITY_HUB_KEYS
+  .filter((key) => key.toLowerCase() !== location.toLowerCase()
+   && (locationPartition.byLocation.get(CITY_HUB_DISPLAY_NAME[key])?.length ?? 0) > 0)
+  .map((key) => ({ canton: 'TI', slug: normalizeCitySlug(key), display: CITY_HUB_DISPLAY_NAME[key] }));
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, locationIndexableLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const __tEdLocation = startTimer();
@@ -8728,8 +8777,10 @@ ${staticAnalyticsHtml}
  : '<p class="s-heE-6f">—</p>';
  // For geo-hub cities, override title/description with boosted count+fire
  // copy to target high-intent queries like "lavoro lugano".
+ const locationFacts = hubJobFacts(locationPartition.byLocation.get(location) ?? [], locale);
+ const locationAnswer = hubJobAnswerHtml(locale, 'TI', cityAtPhrase(location, locale), locationFacts);
  const cityHubSeo = cityHubKey
- ? buildCityHubSeo(locale, cityHubKey, model.totalJobs, new Date().getFullYear())
+ ? buildCityHubSeo(locale, cityHubKey, model.totalJobs, new Date().getFullYear(), { fields: hubFieldNames(locale, locationFacts) })
  : null;
  const pageTitle = cityHubSeo ? cityHubSeo.title : model.title;
  const pageDesc = cityHubSeo ? cityHubSeo.desc : model.description;
@@ -8784,11 +8835,11 @@ ${staticAnalyticsHtml}
  ${renderLatestPostingKicker([...model.feed.jobs, ...model.latestJobs], locale, 'class="s-zNiFzy sx-kick"')}
  <h1 class="s-P0Hs0W">${esc(pageH1)}</h1>
  <p class="s-wU5Nrr">${esc(pageDesc)}</p>
- <p class="s-rDKEKn">${esc(model.intro)}</p>
+ ${locationAnswer || `<p class="s-rDKEKn">${esc(model.intro)}</p>`}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -8797,18 +8848,19 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Tipi di lavoro a ${location}` : locale === 'en' ? `Job types in ${location}` : locale === 'de' ? `Jobtypen in ${location}` : `Types d'emploi a ${location}`)}</h2>
+ <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Tipi di lavoro a ${location}` : locale === 'en' ? `Job types in ${location}` : locale === 'de' ? `Jobtypen in ${location}` : `Types d'emploi à ${location}`)}</h2>
  <div class="s-J2fKgL">${typeLinks}</div>
  </section>
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Settori a ${location}` : locale === 'en' ? `Sectors in ${location}` : locale === 'de' ? `Branchen in ${location}` : `Secteurs a ${location}`)}</h2>
+ <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Settori a ${location}` : locale === 'en' ? `Sectors in ${location}` : locale === 'de' ? `Branchen in ${location}` : `Secteurs à ${location}`)}</h2>
  <div class="s-J2fKgL">${sectorLinks}</div>
  </section>
+ ${sisterHubLinks(locale, locationSisterHubs)}
  ${nearbyEventsBlockForJobPage(locale, 'TI', location, getCantonDisplayLabel('TI', locale))}
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location }))}
  </main>${railGutters(true).close}
@@ -8990,7 +9042,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -8999,10 +9051,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  ${renderLocationTypeFrontalierContext({ locale, typeKey, typeLabel: model.typeLabel, location, jobsCount: model.totalJobs })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri tipi di lavoro a ${location}` : locale === 'en' ? `Other job types in ${location}` : locale === 'de' ? `Weitere Jobtypen in ${location}` : `Autres types d'emploi a ${location}`)}</h2>
@@ -9128,7 +9180,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -9137,10 +9189,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  ${renderLocationSectorFrontalierContext({ locale, sectorLabel: model.sectorLabel, location, jobsCount: model.totalJobs })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri settori a ${location}` : locale === 'en' ? `Other sectors in ${location}` : locale === 'de' ? `Weitere Branchen in ${location}` : `Autres secteurs a ${location}`)}</h2>
@@ -9268,6 +9320,7 @@ ${staticAnalyticsHtml}
  const cityHubIndexableLocales = indexableLocalePageSet(localeList, () => true);
  let cityHubCantonPagesCount = 0;
  const CITY_HUB_JOB_LIST_CAP = 30;
+ const SISTER_HUB_LINKS = 8;
  const legacyTiCityHubSlugs = new Set(CITY_HUB_KEYS.map((city) => normalizeCitySlug(city)));
  for (const canton of SHARED_ALL_CANTON_CODES) {
  const byCity = jobsByCantonCity.get(canton) ?? new Map<string, typeof validJobs>();
@@ -9304,9 +9357,15 @@ ${staticAnalyticsHtml}
  // Record the exact emitted city-hub set (job-desc + alpha order) so the
  // canton-hub navigator links every one of them (BFS-depth closure above).
  emittedCantonCityHubs.set(canton, cantonCityList.map((c) => ({ slug: c.citySlug, label: c.cityDisplay })));
+ // Towns of the canton with the most jobs, one more than linked: a page skips itself.
+ const busiestCityHubs: JobCityHub[] = [...byCity]
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+  .slice(0, SISTER_HUB_LINKS + 1)
+  .map(([slug]) => ({ canton, slug, display: cityDisplayByCantonCity.get(canton)?.get(slug) ?? slug }));
  for (const { citySlug, cityDisplay: canonCityDisplay } of cantonCityList) {
  const cityJobs = byCity.get(citySlug) ?? ([] as typeof validJobs);
- const cityDisplay = cityDisplayByCantonCity.get(canton)?.get(citySlug) ?? canonCityDisplay;
+ /** Name in the municipality list: what events and commuter data are keyed by. */
+ const cityListName = cityDisplayByCantonCity.get(canton)?.get(citySlug) ?? canonCityDisplay;
  // Every emitted company × city hub of this city, from ALL its jobs (not
  // the capped card list), so none of them is left without a parent link.
  const cityCompanyCityLinks = companyCityLinksForJobs(companyCityPlan, cityJobs, companyCityDeps);
@@ -9326,7 +9385,13 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalCity(canton, locale);
  const year = new Date().getFullYear();
- const cityHubSeo = buildCityHubSeo(locale as never, citySlug, cityJobs.length, year, cDisplay);
+ const cityDisplay = localizedCityName(citySlug, canton, locale, cityListName);
+ const cityFacts = hubJobFacts(cityJobs, locale);
+ const cityHubSeo = buildCityHubSeo(locale as never, citySlug, cityJobs.length, year, {
+  cantonDisplay: cDisplay,
+  cityDisplay,
+  fields: isCityEmpty ? undefined : hubFieldNames(locale, cityFacts),
+ });
  const pageTitle = cityHubSeo.title;
  const pageDesc = cityHubSeo.desc;
  // Build hreflang including x-default
@@ -9380,10 +9445,9 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<p>Derzeit <strong>keine offenen Stellen in ${esc(cityDisplay)}</strong>. Wir haben die Suche auf den gesamten Kanton ${esc(cDisplay)} erweitert: unten finden Sie die neuesten <strong>${fallbackCount} Stellenangebote</strong> im Kanton, täglich aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
  return `<p>Actuellement <strong>aucune offre active à ${esc(cityDisplay)}</strong>. Nous avons étendu la recherche à tout le Canton de ${esc(cDisplay)} : voici les dernières <strong>${fallbackCount} offres d'emploi</strong> dans le canton, mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
  }
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${cityJobs.length} offerte di lavoro</strong> a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte vengono aggiornate quotidianamente dal nostro crawler automatico. Per i lavoratori frontalieri con Permesso G, il canton ${esc(cDisplay)} applica l'imposta alla fonte sul reddito lordo: usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${cityJobs.length} job openings</strong> in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler. For cross-border workers with a G Permit, the Canton of ${esc(cDisplay)} applies withholding tax on gross income: use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${cityJobs.length} Stellenangebote</strong> in ${esc(cityDisplay)} (Kanton ${esc(cDisplay)}) verfügbar. Die Anzeigen werden täglich von unserem automatischen Crawler aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
- return `<p>${cityJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles à ${esc(cityDisplay)} (Canton de ${esc(cDisplay)}). Les annonces sont mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
+ // A town named like its canton says it is the town: the canton hub has another number.
+ const where = cityNamesItsCanton(cityDisplay, cDisplay) ? townAtPhrase(cityDisplay, locale) : cityAtPhrase(cityDisplay, locale);
+ return hubJobAnswerHtml(locale, canton, where, cityFacts);
  })();
  // SEO-landing template (CLAUDE.md rule #17) shared with TI city hubs:
  // <header> eyebrow + H1 + lede → <section> stat tiles → <section> data
@@ -9408,9 +9472,9 @@ ${staticAnalyticsHtml}
  const listHeading = locale === 'it' ? `Offerte di lavoro a ${cityDisplay}`
    : locale === 'en' ? `Job openings in ${cityDisplay}`
    : locale === 'de' ? `Stellenangebote in ${cityDisplay}`
-   : `Offres d'emploi à ${cityDisplay}`;
+   : `Offres d'emploi ${cityAtPhrase(cityDisplay, 'fr')}`;
  const tilesHtml = `<section class="s-S6PRaY"><div class="s-CGuDZg"><div class="s-JFi4vt">${esc(jobCountLabel)}</div><div class="s-9UotdJ">${cityJobs.length}</div></div><div class="s-3kP_AL"><div class="s-z4q8yI">${esc(cantonTileLabel)}</div><div class="s-9UotdJ">${esc(canton)}</div></div><div class="s-3kP_AL"><div class="s-z4q8yI">${esc(permitTileLabel)}</div><div class="s-9UotdJ">G</div></div></section>`;
- const bodyHtml = `<header class="s-S_0cal sx-hero">${renderLatestPostingKicker(cityJobs, locale, 'class="s-zNiFzy sx-kick"')}<h1 class="s-P0Hs0W">${esc(cityHubSeo.h1)}</h1><p class="s-wU5Nrr">${esc(pageDesc)}</p>${intro}</header>${tilesHtml}<section class="s-KZc0LQ"><div class="s-r2QmTP"><h2 class="s-CqexyJ">${esc(listHeading)}</h2><a class="s-YszcPD" href="${sectionRootUrl}">${esc(backLabel)}</a></div><ul class="s-0WjlyL">${listHtml}</ul></section>${renderCompanyCityLinks(cityCompanyCityLinks, locale, companyCityCityHubHeading(locale, cityDisplay), (l) => companyCityLinkLabel(locale, l.companyName, l.cityDisplay), (l) => `${BASE_URL}${companyCityHubPath(locale, canton, l.companySlug, l.citySlug)}`)}${nearbyEventsBlockForJobPage(locale, canton, cityDisplay, cDisplay)}${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cityDisplay, cantonDisplay: cDisplay, cantonSlot: 'city-landing', cantonEntityName: cityDisplay }))}`;
+ const bodyHtml = `<header class="s-S_0cal sx-hero">${renderLatestPostingKicker(cityJobs, locale, 'class="s-zNiFzy sx-kick"')}<h1 class="s-P0Hs0W">${esc(cityHubSeo.h1)}</h1><p class="s-wU5Nrr">${esc(pageDesc)}</p>${intro}</header>${tilesHtml}<section class="s-KZc0LQ"><div class="s-r2QmTP"><h2 class="s-CqexyJ">${esc(listHeading)}</h2><a class="s-YszcPD" href="${sectionRootUrl}">${esc(backLabel)}</a></div><ul class="s-0WjlyL">${listHtml}</ul></section>${renderCompanyCityLinks(cityCompanyCityLinks, locale, companyCityCityHubHeading(locale, cityDisplay), (l) => companyCityLinkLabel(locale, l.companyName, l.cityDisplay), (l) => `${BASE_URL}${companyCityHubPath(locale, canton, l.companySlug, l.citySlug)}`)}${sisterHubLinks(locale, busiestCityHubs.filter(({ slug }) => slug !== citySlug).slice(0, SISTER_HUB_LINKS))}${nearbyEventsBlockForJobPage(locale, canton, cityListName, cDisplay)}${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cityListName, cantonDisplay: cDisplay, cantonSlot: 'city-landing', cantonEntityName: cityListName }))}`;
  const cityHubIndexable = isIndexableLocalePage(locale, cityHubIndexableLocales);
  // Use buildSeoPageHtml (NOT buildSimplePage) so the page emits
  // `<main class="seo-static-content">` OUTSIDE `<div id="root">` +
@@ -13059,16 +13123,16 @@ ${staticAnalyticsHtml}
 
      // Aggregate stats for the tile grid.
      const totalJobs = cantonCount;
-     const sectorCounts = new Map<string, number>();
      const cityCounts = new Map<string, number>();
      for (const j of cantonJobsAll) {
-       const sec = String((j as { sector?: string }).sector || '').trim() || '—';
-       sectorCounts.set(sec, (sectorCounts.get(sec) ?? 0) + 1);
        const city = String((j as { location?: string }).location || '').split(',')[0].trim();
        if (city) cityCounts.set(city, (cityCounts.get(city) ?? 0) + 1);
      }
-     const topSector = [...sectorCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '—';
-     const topCity = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
+     const cantonFacts = hubJobFacts(cantonJobsAll, entry.locale);
+     const topSector = cantonFacts.sectors.length > 0 ? hubFieldLabel(entry.locale, cantonFacts.sectors[0].key) : '';
+     const topCityName = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
+     const topCityHub = resolveJobCityHub(entry.key, topCityName);
+     const topCity = topCityHub ? localizedCityName(topCityHub.slug, entry.key, entry.locale, topCityName) : topCityName;
      const avgSalary: number | null = (() => {
        const sals = cantonJobsAll
          .map((j) => Number((j as { salaryMin?: number }).salaryMin))
@@ -13097,10 +13161,12 @@ ${staticAnalyticsHtml}
        `<div class="s-hr1jx1">${esc(tileLabels.open)}</div>` +
        `<div class="s-I_TRkF">${totalJobs.toLocaleString('de-CH')}</div>` +
        `</div>` +
-       `<div class="s-ZeLwIZ" data-stat-tile="success">` +
-       `<div class="s-hr1jx1">${esc(tileLabels.topSector)}</div>` +
-       `<div class="s-9is_7q">${esc(topSector)}</div>` +
-       `</div>` +
+       (topSector
+         ? `<div class="s-ZeLwIZ" data-stat-tile="success">` +
+           `<div class="s-hr1jx1">${esc(tileLabels.topSector)}</div>` +
+           `<div class="s-9is_7q">${esc(topSector)}</div>` +
+           `</div>`
+         : '') +
        `<div class="s-RWhR1p" data-stat-tile="warning">` +
        `<div class="s-hr1jx1">${esc(tileLabels.topCity)}</div>` +
        `<div class="s-9is_7q">${esc(topCity)}</div>` +
@@ -13441,7 +13507,7 @@ ${staticAnalyticsHtml}
        const blocks: string[] = [];
        if (allCityHubs.length > 0) {
          const cityIndexLinks = allCityHubs
-           .map((it) => `<a href="${exploreSectionBase}${it.slug}/">${esc(it.label)}</a>`)
+           .map((it) => `<a href="${exploreSectionBase}${it.slug}/">${esc(localizedCityName(it.slug, entry.key, entry.locale, it.label))}</a>`)
            .join(' · ');
          blocks.push(
            `<div class="s-h0CoDf" data-explore-cities>` +
@@ -13607,7 +13673,7 @@ ${staticAnalyticsHtml}
        // staticOverlay handoff preserved).
        `<div class="s-LFxJYv">`,
        `<nav class="s-ZVaIKh"><a class="s-t_pXue" href="/">${esc(homeLabel[entry.locale])}</a> &rarr; <span aria-current="page">${esc(display)}</span></nav>`,
-       `<header class="s-TYF4UK"><h1 class="s-Wb8ho2">${esc(labels.h1)}</h1><p class="s-b7cYUf">${esc(labels.lede)}</p></header>`,
+       `<header class="s-TYF4UK"><h1 class="s-Wb8ho2">${esc(labels.h1)}</h1><p class="s-b7cYUf">${esc(labels.lede)}</p>${hubJobAnswerHtml(entry.locale, entry.key, cantonLocative(entry.locale, entry.key), { ...cantonFacts, active: cantonCount })}</header>`,
        tileGrid,
        `<p class="s-ziawP1"><a class="s-yy370N" data-primary-cta href="${legacyJobBoardHref}">${esc(labels.ctaLabel)}</a></p>`,
        subPageNav,

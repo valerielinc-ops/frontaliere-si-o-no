@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { cantonLocative } from '@/build-plugins/shared/cantonLocative';
 import { AGGREGATE_KEY, ALL_CANTON_CODES, resolveCantonSection, resolveJobCanton } from '@/build-plugins/shared/cantonSection';
 import { CANTON_DISPLAY } from '@/build-plugins/shared/cantonDisplay';
-import { renderJobExploreLinks } from '@/build-plugins/shared/jobExploreLinks';
+import { renderJobExploreLinks, resolveJobCityHub } from '@/build-plugins/shared/jobExploreLinks';
 import { resolveJobLinkCanton } from '@/build-plugins/shared/jobLinkCanton';
 import { SECTOR_HUB_SLUG } from '@/build-plugins/shared/jobSectorPaths';
 
@@ -33,6 +33,28 @@ describe('hub links of a job page', () => {
   it('adds no pill row without a city or a sector', () => {
     expect(renderJobExploreLinks({ locale: 'de', linkCanton: 'ZH' })).toBe('');
   });
+});
+
+describe('the town link of a job page', () => {
+  const link = (canton: string, location: string) => LOCALES.map((locale) =>
+    renderJobExploreLinks({ locale, linkCanton: canton, city: resolveJobCityHub(canton, location) }));
+
+  it('goes to the hub of the job town, in every canton, and says what it is', () => {
+    const pages = link('ZH', 'Winterthur');
+    expect(pages.map((html) => hrefs(html)[0])).toEqual([
+      '/cerca-lavoro-zurigo/winterthur/', '/en/find-jobs-zurich/winterthur/',
+      `/de/${resolveCantonSection('de', 'ZH')}/winterthur/`, `/fr/${resolveCantonSection('fr', 'ZH')}/winterthur/`,
+    ]);
+    expect(pages[0]).toContain('Offerte di lavoro a Winterthur');
+    expect(pages[3]).toContain('Offres d’emploi à Winterthour');
+    expect(link('TI', 'Lugano')[0]).toContain('href="/cerca-lavoro-ticino/lugano/"');
+    expect(link('GE', 'Genève')[0]).toContain('Offerte di lavoro a Ginevra');
+  });
+
+  it.each([['ZH', 'Remote'], ['ZH', 'Lugano'], [AGGREGATE_KEY, 'Zürich'], ['LU', 'Emmenbrücke']])(
+    'adds no link when the hub is not known: %s, %s', (canton, location) => {
+      expect(resolveJobCityHub(canton, location)).toBeUndefined();
+    });
 });
 
 describe('a job whose canton is not stated', () => {
@@ -67,6 +89,14 @@ describe('a job whose canton is not stated', () => {
   ])('reads the canton named in words: %s', (location, canton) => {
     expect(resolveJobLinkCanton({ location })).toBe(canton);
     expect(sectorLinks({ location }).map(([own]) => [own])).toEqual(sectorPage(canton));
+  });
+
+  it.each([
+    ['Emmenbrücke', 'LU'], ['Fleurier', 'NE'], ['Brunnen', 'SZ'], ['Gampel', 'VS'], ['Trübbach', 'SG'], ['Jona', 'SG'],
+  ])('places a locality that is no municipality: %s', (location, canton) => {
+    expect(resolveJobLinkCanton({ location })).toBe(canton);
+    // The address of the job page itself does not move.
+    expect(resolveJobCanton({ location })).toBe('TI');
   });
 
   it('reads every canton name in the four languages', () => {

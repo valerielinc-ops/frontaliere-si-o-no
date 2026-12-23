@@ -368,6 +368,8 @@ export type JobLocationLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  relatedTypeLinks: TypeLink[];
  relatedSectorLinks: SectorLink[];
@@ -389,6 +391,8 @@ export type JobLocationTypeLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  parentLocationHref: string;
  siblingTypeLinks: TypeLink[];
@@ -410,6 +414,8 @@ export type JobLocationSectorLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  parentLocationHref: string;
  siblingSectorLinks: SectorLink[];
@@ -429,6 +435,8 @@ export type JobSectorRegionLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  siblingSectorLinks: SectorLink[];
  openAllLabel: string;
@@ -446,6 +454,8 @@ export type JobOfficialGazetteLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  explainerTitle: string;
  explainerCards: Array<{ title: string; body: string }>;
@@ -475,6 +485,8 @@ export type JobNursesHubLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  variantTitle: string;
  variants: CareVariantLink[];
@@ -496,6 +508,8 @@ export type JobCareVariantLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  parentHubHref: string;
  siblingLinks: CareVariantLink[];
@@ -514,6 +528,8 @@ export type JobPartTimeLandingModel = {
  totalJobs: number;
  feed: LandingSection;
  latestLabel: string;
+ /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
+ latestCount: number;
  latestJobs: LandingJobLink[];
  cityLinks: CityLeader[];
  cityHubLabel: string;
@@ -1862,6 +1878,7 @@ export function buildJobOfficialGazetteLandingModel(options: {
  totalJobs: officialJobs.length,
  feed: { label: copy.feedLabel, jobs: feedJobs },
  latestLabel: copy.latestLabel,
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLinked,
  explainerTitle: copy.explainerTitle,
  explainerCards: copy.explainerCards,
@@ -2002,6 +2019,7 @@ export function buildJobNursesHubLandingModel(options: {
  totalJobs: matches.length,
  feed: { label: copy.feedLabel, jobs: feedJobs },
  latestLabel: copy.latestLabel,
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLinked,
  variantTitle: copy.variantTitle,
  variants: buildCareVariantLinks({ jobs: options.jobs, locale, now, baseUrl, localePrefix: options.localePrefix, sectionSlug: options.sectionSlug, partition: options.partition, canton: cantonCode }),
@@ -2102,6 +2120,7 @@ export function buildJobCareVariantLandingModel(options: {
  jobs: feedJobs,
  },
  latestLabel: locale === 'it' ? `Nuove offerte ${labelLower} negli ultimi 3 giorni` : locale === 'en' ? `Newest ${labelLower} jobs in the last 3 days` : locale === 'de' ? `Neueste ${labelLower} der letzten 3 Tage` : `Nouvelles offres ${labelLower} des 3 derniers jours`,
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLinked,
  parentHubHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${(JOB_NURSES_HUB_SLUGS_BY_CANTON[cantonCode] || JOB_NURSES_HUB_SLUGS)[locale]}`.replace(/\/+/g, '/')}`),
  siblingLinks,
@@ -2238,6 +2257,7 @@ export function buildJobLocationLandingModel(options: {
  // not by packing more cards onto the city hub itself.
  feed: { label: copy.feedLabel(location), jobs: feedJobsLocCity },
  latestLabel: copy.latestLabel(location),
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLocCity,
  relatedTypeLinks: buildLocationTypeLinks({ ...options, location, now, baseUrl, partition: options.partition }),
  relatedSectorLinks: buildLocationSectorLinks({ ...options, location, now, baseUrl, partition: options.partition }),
@@ -2288,6 +2308,7 @@ export function buildJobLocationTypeLandingModel(options: {
  totalJobs: matches.length,
  feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocType },
  latestLabel: copy.latestLabel(label, location),
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLocType,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
  siblingTypeLinks,
@@ -2338,6 +2359,7 @@ export function buildJobLocationSectorLandingModel(options: {
  totalJobs: matches.length,
  feed: { label: copy.feedLabel(label, location), jobs: feedJobsLocSector },
  latestLabel: copy.latestLabel(label, location),
+ latestCount: latestJobs.length,
  latestJobs: latestJobsLocSector,
  parentLocationHref: ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${buildLocationSlug(locale, location)}`.replace(/\/+/g, '/')}`),
  siblingSectorLinks,
@@ -2463,6 +2485,7 @@ export function buildJobSectorRegionLandingModel(options: {
  totalJobs: matches.length,
  feed: { label: copy.feedLabel(label), jobs: feedJobsSectorRegion },
  latestLabel: copy.latestLabel(label),
+ latestCount: latestJobs.length,
  latestJobs: latestJobsSectorRegion,
  siblingSectorLinks,
  openAllLabel: copy.openAll,
@@ -2647,6 +2670,7 @@ export function buildJobPartTimeLandingModel(options: {
  totalJobs: matches.length,
  feed: { label: copy.feedLabel, jobs: feedJobsPartTime },
  latestLabel: copy.latestLabel,
+ latestCount: latestJobs.length,
  latestJobs: latestJobsPartTime,
  cityLinks,
  cityHubLabel: copy.cityHub,

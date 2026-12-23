@@ -347,6 +347,8 @@ describe('jobEditorialLanding', () => {
     // latestJobs is deduped against feed.jobs by href. Both fixture jobs are
     // already in feed, so latestJobs collapses to empty here.
     expect(model.latestJobs).toHaveLength(0);
+    // The counter still says how many are new.
+    expect(model.latestCount).toBe(2);
     expect(model.feed.jobs[0]).toMatchObject({ company: 'Repubblica e Cantone Ticino' });
     expect(model.explainerCards).toHaveLength(3);
     expect(model.faq).toHaveLength(3);
