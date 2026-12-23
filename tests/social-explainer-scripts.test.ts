@@ -762,6 +762,25 @@ describe('job script', () => {
     }
   });
 
+  // 2026-12-23: 135 words of long roles and employers came out at 59.7 s and the video was not built.
+  it('shortens the courtesy lines, never the facts, when long roles push the job script over its own cap', () => {
+    const long = items.map((item) => ({ ...item, role: `${item.role} per la manutenzione degli impianti`, spokenCompany: `${item.spokenCompany} Servizi Generali del Ticino` }));
+    let shortened = 0;
+    for (const discovery of [false, true]) {
+      for (let d = 1; d <= 30; d += 1) {
+        const day = `2026-11-${String(d).padStart(2, '0')}`;
+        const { script } = buildJobScript({ items: long, day, viewsSource: 'ga4-yesterday', discovery });
+        const recap = script.scenes.find((scene) => scene.type === 'recap')!;
+        if (recap.say === 'Ecco il podio.') shortened += 1;
+        expect(scriptWordCount(script), `${day} ${discovery}`).toBeGreaterThanOrEqual(VIDEO_LIMITS.spokenWords.min);
+        expect(validateScriptStructure(script).errors, `${day} ${discovery}`).toEqual([]);
+        const countdown = script.scenes.find((scene) => scene.type === 'ranking')!.say;
+        for (const item of long.slice(0, 5)) expect(countdown).toContain(item.role);
+      }
+    }
+    expect(shortened).toBeGreaterThan(0);
+  });
+
   it('needs at least three jobs', () => {
     expect(() => buildJobScript({ items: items.slice(0, 2), day: '2026-12-16' })).toThrow(/almeno 3/);
   });

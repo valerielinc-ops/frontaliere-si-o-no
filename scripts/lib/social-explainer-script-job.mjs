@@ -31,7 +31,7 @@ import {
   speakablePlace,
   speakable,
 } from './social-explainer-speech.mjs';
-import { SCRIPT_WORDS, scriptEnvelope } from './social-explainer-script.mjs';
+import { SCRIPT_WORDS, VIDEO_LIMITS, scriptEnvelope } from './social-explainer-script.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const ORDINALS = Object.freeze(['primo', 'secondo', 'terzo', 'quarto', 'quinto']);
@@ -334,6 +334,21 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
     const snapshot = scenes.map((scene) => scene.say);
     restore();
     if (total() > SCRIPT_WORDS.max || scenes.some((scene) => countWords(scene.say) > MAX_SAY_WORDS)) scenes.forEach((scene, i) => { scene.say = snapshot[i]; });
+  }
+
+  // Long role and employer names push the base script over what the voice reads inside a story: shorten the courtesy
+  // lines, one at a time, never the facts.
+  const shorten = [
+    () => { sceneOf('recap').say = 'Ecco il podio.'; },
+    () => { sceneOf('follow').say = 'Segui il profilo per le prossime.'; },
+    () => { const o = sceneOf('outro'); o.say = o.say.match(/^[^.?!]*[.?!]/u)?.[0] ?? o.say; },
+    () => { const d = sceneOf('document'); d.say = d.say.replace(/ È il più visto(?: ieri| sul sito)\.$/u, ''); },
+  ];
+  for (const cut of shorten) {
+    if (total() <= VIDEO_LIMITS.jobMaxSpokenWords) break;
+    const snapshot = scenes.map((scene) => scene.say);
+    cut();
+    if (total() < SCRIPT_WORDS.min) scenes.forEach((scene, i) => { scene.say = snapshot[i]; });
   }
 
   for (const scene of scenes) {
