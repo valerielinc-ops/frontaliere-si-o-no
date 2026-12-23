@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amag-group",
-  "assembledAt": "2026-12-23T14:11:29.639Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:25:10.255Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "title": "Apprendista meccanico/a di manutenzione d'auto AFC (m/f) - AMAG Sopraceneri e Coldrerio - estate 2027",
@@ -47,8 +47,8 @@
         "fr": "apprenti-e-meccanico-a-di-maintenance-d-auto-afc-m-f-amag-sopraceneri-e-coldrerio-estate-2027-amag-group-tutti"
       },
       "id": "amag-group-7759f313a006",
-      "salaryMin": 50500,
-      "salaryMax": 77000,
+      "salaryMin": 7800,
+      "salaryMax": 13200,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -56,12 +56,12 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50500,
-          "maxValue": 77000,
+          "minValue": 7800,
+          "maxValue": 13200,
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
@@ -158,7 +158,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -241,7 +241,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -307,7 +307,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -384,7 +384,7 @@
         }
       },
       "postalCode": "6596",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
@@ -446,8 +446,8 @@
         "fr": "apprenti-e-employe-e-in-logistique-afc-2027-amag-group-bioggio"
       },
       "id": "amag-group-45c44c92a0e0",
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 9600,
+      "salaryMax": 18900,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -455,8 +455,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 9600,
+          "maxValue": 18900,
           "unitText": "YEAR"
         }
       },
@@ -465,7 +465,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html"
     },
@@ -513,8 +513,8 @@
         "fr": "apprendista-carrozziere-a-verniciatore-trice-afc-m-f-estate-2027-amag-lugano"
       },
       "id": "amag-group-6157920fea33",
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 9800,
+      "salaryMax": 16900,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -522,8 +522,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 9800,
+          "maxValue": 16900,
           "unitText": "YEAR"
         }
       },
@@ -532,7 +532,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html"
     },
@@ -578,8 +578,8 @@
         "fr": "afc-h-f-amag-tessin-ete-2027-amag-group-tutti"
       },
       "id": "amag-group-078b29e50992",
-      "salaryMin": 50500,
-      "salaryMax": 77000,
+      "salaryMin": 8400,
+      "salaryMax": 15600,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -587,8 +587,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50500,
-          "maxValue": 77000,
+          "minValue": 8400,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
@@ -599,7 +599,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-23T14:11:29.149Z",
+      "crawledAt": "2026-12-23T22:25:09.950Z",
       "crawledAtSource": "slice-writer"
     }
   ]

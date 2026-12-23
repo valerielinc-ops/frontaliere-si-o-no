@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stiftung-ilgenhalde",
-  "assembledAt": "2026-12-23T14:11:46.016Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:25:15.992Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "stiftung-ilgenhalde-7c9989692085",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/lehre-als-fachperson-betreuung-efz/a0mjlsqqam67iioffat4y0weoja7oq5l2ar13kl2xeopjec7aljti675vk37jhry",
       "source": "Stiftung Ilgenhalde Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:11:41.982Z",
+      "crawledAt": "2026-12-23T22:25:13.800Z",
       "addressLocality": "Fehraltorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:22:48.074Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 10000,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 10000,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:11:41.982Z",
+      "validThrough": "2027-01-22T22:25:13.800Z",
       "validThroughSource": "last-observed-window"
     }
   ]
