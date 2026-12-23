@@ -495,7 +495,20 @@ const PROBE_IDENTITY_KEYS = new Set([
   'companyDomain',
   'expiredAt',
   'datePosted',
+  // Free text or a per-employer/per-job value: the renderer prints it, it does
+  // not pick a template with it. The one location shape that does (several
+  // places) has its own hint, `multiLocation`.
+  'location',
+  'employerHubPath',
+  'employerHubAnchor',
+  'socialImage',
 ]);
+// Opaque fingerprints of page data (`hreflangDigest`, `sourceInputHash`, …).
+// By value they are unique to almost every page, so each page became its own
+// stratum and `perStratum` never filled: on 2026-12-22 the DE leg spread 7,504
+// probes over 7,465 strata and could reuse only 61 pages. A digest cannot
+// select a branch by itself; the call sites pass the branch it hides as a hint.
+const PROBE_OPAQUE_KEY_RE = /(?:Digest|Hash)$/;
 const PROBE_SHAPE_VALUE_MAX = 64;
 
 function probeCardinality(length) {
@@ -511,7 +524,7 @@ function probeValueShape(key, value) {
   if (typeof value === 'number') return 'n';
   if (typeof value === 'string') {
     if (value.length === 0) return 'e';
-    if (PROBE_IDENTITY_KEYS.has(key)) return 's';
+    if (PROBE_IDENTITY_KEYS.has(key) || PROBE_OPAQUE_KEY_RE.test(key)) return 's';
     return `=${value.length > PROBE_SHAPE_VALUE_MAX ? sha256(value).slice(0, 16) : value}`;
   }
   if (Array.isArray(value)) return `a${probeCardinality(value.length)}`;
@@ -1149,6 +1162,15 @@ export function normalizeHtmlForReuse(html) {
       /((?:data-)?(?:build|generated)-(?:id|at)\s*=\s*["'])[^"']*(["'])/gi,
       '$1__GENERATED_VALUE__$2',
     );
+}
+
+/**
+ * Key of an alias page copied from a canonical page's HTML: the bytes it
+ * copies, minus the values that change at every build. Exact by construction,
+ * so an alias is reused only while its source prints the same page.
+ */
+export function jobsSeoSourceHtmlDigest(html) {
+  return sha256(normalizeHtmlForReuse(html));
 }
 
 const JOB_POSTING_DESCRIPTION_REUSE_SENTINEL = '__jobs_seo_reuse_job_posting_description__';

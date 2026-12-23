@@ -593,6 +593,25 @@ export interface BuildCompanyOrganizationOptions {
   readonly knownSlugs?: ReadonlySet<string>;
 }
 
+type CompanyProfileFields = Pick<JobInput, 'company' | 'companySlug' | 'companyKey'>;
+
+function companyProfileSlugFor(job: CompanyProfileFields): string {
+  const rawCompany = String(job.company || job.companySlug || job.companyKey || '').trim();
+  return rawCompany
+    ? canonicalCompanyProfileSlug(String(job.company || job.companySlug || rawCompany), String(job.companyKey || ''))
+    : '';
+}
+
+/**
+ * Whether `buildCompanyOrganization` links this employer's profile page. The
+ * registry is read from disk at build time, so a page that reuses cached HTML
+ * must carry this answer in its input hash.
+ */
+export function hasKnownEmployerProfile(job: CompanyProfileFields, knownSlugs: ReadonlySet<string>): boolean {
+  const slug = companyProfileSlugFor(job);
+  return slug !== '' && knownSlugs.has(slug);
+}
+
 /**
  * Build one stable Organization identity for every job/company emitter.
  *
@@ -613,10 +632,7 @@ export function buildCompanyOrganization(
 
   const baseUrl = String(opts.baseUrl || CANONICAL_ORIGIN).replace(/\/+$/, '');
   const companyName = resolveCompanyName(job, opts.locale);
-  const rawCompany = String(job.company || job.companySlug || job.companyKey || '').trim();
-  const companySlug = rawCompany
-    ? canonicalCompanyProfileSlug(String(job.company || job.companySlug || rawCompany), String(job.companyKey || ''))
-    : '';
+  const companySlug = companyProfileSlugFor(job);
   const profileUrl = companySlug && opts.knownSlugs?.has(companySlug)
     ? `${baseUrl}${buildEmployerProfilePath('it', companySlug)}`
     : '';

@@ -401,17 +401,30 @@ describe('jobs SEO disk HTML reuse', () => {
     })).toBe(expected);
   });
 
-  it('fails closed when a cached JobPosting has no crawledAt field to refresh', () => {
+  it('leaves out a crawledAt the cached JobPosting never carried, like the renderer does', () => {
     const fragment = '<script type="application/ld+json">'
       + '{"@type":"JobPosting","datePosted":"2026-10-20T08:00:00.000Z",'
       + '"validThrough":"2026-12-20T08:00:00.000Z"}'
       + '</script>';
-    expect(() => replaceActiveJobPostingDates(
+    // `buildJobPostingSchema` does not emit the heartbeat. Demanding it here
+    // rejected every cached active page of the 2026-12-22 production builds.
+    const expected = fragment.replace('2026-12-20T08:00:00.000Z', '2026-12-21T08:00:00.000Z');
+    expect(replaceActiveJobPostingDates(
       fragment,
       '2026-10-20T08:00:00.000Z',
       '2026-12-21T08:00:00.000Z',
       '2026-10-24T08:00:00.000Z',
-    )).toThrow('missing JobPosting JSON-LD field: crawledAt');
+    )).toBe(expected);
+    const withDescription = fragment.replace('"validThrough"', '"description":"old","validThrough"');
+    const rewritten = replaceActiveJobPostingDates(
+      withDescription,
+      '2026-10-20T08:00:00.000Z',
+      '2026-12-21T08:00:00.000Z',
+      '2026-10-24T08:00:00.000Z',
+      'new',
+    );
+    expect(rewritten).toContain('"description":"new"');
+    expect(rewritten).not.toContain('crawledAt');
   });
 
   it('removes a stale cached crawledAt when the current job has no heartbeat', () => {
