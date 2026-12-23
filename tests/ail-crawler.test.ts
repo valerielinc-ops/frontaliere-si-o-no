@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { buildPdfBackedDescription } from '../scripts/lib/pdf-job-content.mjs';
+import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { buildStableJobIdentity } from '../scripts/lib/job-identity.mjs';
 import {
+  ailJobMatchKey,
+  ailPostingUrls,
   buildAilDescriptionFields,
   classifyAilListingHtml,
   dropAilFabricatedText,
@@ -285,5 +289,30 @@ describe('AIL crawler listing classification', () => {
       applyUrl: 'https://www.ail.ch/AIL/risorse-umane/concorsi.html?applicationId=972d6f71-cb83-44f6-817b-a9b9617e00c2',
       uuid: '972d6f71-cb83-44f6-817b-a9b9617e00c2',
     }]);
+  });
+});
+
+// Issue 22758: every AIL posting carried the careers page as its address, so
+// each new vacancy inherited the slug and the history of the previous one.
+describe('AIL posting identity', () => {
+  const article = (title: string, id: string) => `<article class="job-position"><h4>${title}</h4>
+    <a href="/AIL/risorse-umane/concorsi.html?applicationId=${id}">Candidati</a></article>`;
+  const FIRST = '11111111-aaaa-4bbb-8ccc-000000000001';
+  const SECOND = '22222222-aaaa-4bbb-8ccc-000000000002';
+  const postings = parseListingPage(article('Capo progetto', FIRST) + article('Contabile', SECOND))
+    .map((listing) => ({ ...ailPostingUrls(listing), title: listing.title }));
+
+  it('gives two postings two addresses, two identities and two slug hashes', () => {
+    expect(postings).toHaveLength(2);
+    expect(new Set(postings.map((job) => job.url)).size).toBe(2);
+    expect(new Set(postings.map((job) => buildStableJobIdentity(job))).size).toBe(2);
+    expect(new Set(postings.map((job) => stableSlugHash(job))).size).toBe(2);
+  });
+
+  it('recognises a stored posting by its application id, not by its slug', () => {
+    const careersPage = 'https://www.ail.ch/AIL/risorse-umane/offerte-di-lavoro.html';
+    const stored = { url: careersPage, applyUrl: postings[0].applyUrl, slug: 'capo-progetto-ail-lugano' };
+    expect(ailJobMatchKey(stored)).toBe(ailJobMatchKey(postings[0]));
+    expect(ailJobMatchKey({ ...postings[1], slug: 'capo-progetto-ail-lugano' })).not.toBe(ailJobMatchKey(stored));
   });
 });

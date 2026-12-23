@@ -189,6 +189,118 @@ function historicalRoutesMissingFromRemote(payload, remotePayload) {
   return [...candidates];
 }
 
+function heldSlugs(job) {
+  const slugs = new Set();
+  const note = (value) => {
+    const slug = String(value ?? '').trim();
+    if (slug) slugs.add(slug);
+  };
+  note(job?.slug);
+  for (const value of Object.values(job?.slugByLocale || {})) note(value);
+  for (const value of Array.isArray(job?.previousSlugs) ? job.previousSlugs : []) note(value);
+  for (const values of Object.values(job?.previousSlugsByLocale || {})) {
+    if (Array.isArray(values)) for (const value of values) note(value);
+  }
+  return slugs;
+}
+
+/** Postings of one snapshot by URL. A URL shared by several postings names none of them. */
+function jobsByOwnUrl(payload) {
+  const byUrl = new Map();
+  if (payload === undefined || payload === null) return byUrl;
+  const shared = new Set();
+  for (const job of jobsFromPayload(payload, 'slice')) {
+    const url = normalizeJobUrl(job?.url || '');
+    if (!url) continue;
+    if (byUrl.has(url)) shared.add(url);
+    byUrl.set(url, job);
+  }
+  for (const url of shared) byUrl.delete(url);
+  return byUrl;
+}
+
+/**
+ * Release the routes the append-only merge gave back to a posting after a
+ * writer had moved them to another posting of the SAME slice.
+ *
+ * `dropForeignOwnedHistoricalSlugs` covers a route owned by another crawler.
+ * Inside one slice nothing did: Coop republishes a vacancy under a new UUID,
+ * the older record absorbs the routes of the copy it replaces, and when the
+ * copy returns as a live posting the crawler hands its routes back. The merge
+ * then read the hand-over as a loss and banked the routes on the older record
+ * again, on every crawl (issue 22758; replaying the merge of 2026-12-22 10:28
+ * on the Coop slice returns the same 11 wrong routes that were published).
+ *
+ * A route leaves a posting only when all of this holds:
+ *  - the posting carries it as history, never as its current address;
+ *  - exactly one other posting of the merged slice holds the same slug, and
+ *    serves it in every locale where this one does;
+ *  - a writer's own snapshot proves the hand-over. Either it holds the posting
+ *    without the route while the other posting is live at that very URL, or it
+ *    removed the route from the posting it had checked out and serves it from
+ *    the other one, which is what the write-time identity check
+ *    (`decontaminateJobs`, by URL-derived hash) leaves behind.
+ * Everything else keeps both copies. Mutates `mergedPayload`.
+ *
+ * @param {unknown} mergedPayload
+ * @param {{ base?: unknown, remote?: unknown, local?: unknown }} snapshots
+ * @returns {{ slug: string, from: string, owner: string }[]}
+ */
+export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local } = {}) {
+  const holders = new Map();
+  for (const job of jobsFromPayload(mergedPayload, 'merged slice')) {
+    if (!job || typeof job !== 'object') continue;
+    for (const slug of heldSlugs(job)) {
+      if (!holders.has(slug)) holders.set(slug, new Set());
+      holders.get(slug).add(job);
+    }
+  }
+  const contested = [...holders].filter(([, jobs]) => jobs.size === 2);
+  if (contested.length === 0) return [];
+
+  const baseByUrl = jobsByOwnUrl(base);
+  const writers = [remote, local].map(jobsByOwnUrl);
+  const mergedByUrl = jobsByOwnUrl(mergedPayload);
+  const holds = (byUrl, url, slug) => byUrl.has(url) && heldSlugs(byUrl.get(url)).has(slug);
+  const active = new Map();
+  const activeRoutesOf = (job) => {
+    if (!active.has(job)) active.set(job, new Set(activeRouteClaims(job).map((claim) => claim.routeKey)));
+    return active.get(job);
+  };
+
+  const released = [];
+  const routesByJob = new Map();
+  for (const [slug, pair] of contested) {
+    for (const [job, owner] of [[...pair], [...pair].reverse()]) {
+      const url = normalizeJobUrl(job.url || '');
+      const ownerUrl = normalizeJobUrl(owner.url || '');
+      if (mergedByUrl.get(url) !== job || mergedByUrl.get(ownerUrl) !== owner) continue;
+      const own = historicalRouteClaims(job).filter((claim) => claim.slug === slug);
+      if (own.length === 0
+        || own.some((claim) => !claim.resolved || activeRoutesOf(job).has(claim.routeKey))) continue;
+      const ownerLocales = new Set(
+        routeClaims(owner).filter((claim) => claim.slug === slug).map((claim) => claim.locale),
+      );
+      if (own.some((claim) => !ownerLocales.has(claim.locale))) continue;
+
+      const ownerIsLive = own.every((claim) => activeRoutesOf(owner).has(claim.routeKey));
+      const handedOver = writers.some((writer) => writer.has(url) && !holds(writer, url, slug)
+        && (ownerIsLive || (holds(baseByUrl, url, slug) && holds(writer, ownerUrl, slug))));
+      if (!handedOver) continue;
+      if (!routesByJob.has(job)) routesByJob.set(job, new Map());
+      routesByJob.get(job).set(slug, ownerUrl);
+      released.push({ slug, from: url, owner: ownerUrl });
+      break; // One holder is left: it keeps the route.
+    }
+  }
+  for (const [job, routes] of routesByJob) {
+    removePreviousSlugRoutes(job, routes, {
+      source: 'crawler-commit-ownership.releaseSiblingOwnedRoutes',
+    });
+  }
+  return released;
+}
+
 /**
  * @param {string} crawlerKey
  * @param {unknown} payload

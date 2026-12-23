@@ -497,10 +497,7 @@ export async function fetchAilJobs() {
       location: 'Lugano',
       canton: HQ.canton,
       country: 'CH',
-      // Use the careers page URL (HTML) as the job URL for audit compatibility.
-      // The PDF URL is preserved as applyUrl and in the description footer.
-      url: CAREERS_URL,
-      applyUrl: listing.applyUrl,
+      ...ailPostingUrls(listing),
       description,
       category: detectCategory(title),
       sector: 'Energia / Servizi pubblici',
@@ -525,6 +522,21 @@ export async function fetchAilJobs() {
 
   SUMMARY_COUNTS.parsed = jobs.length;
   return jobs;
+}
+
+/**
+ * Addresses of one AIL posting. Its own page is the application page, which
+ * carries the application id: the shared writer keys slugs, history and dates
+ * on `url`, so with the careers page there every new vacancy took over the
+ * address of the one before it. From June to November 2026 one address,
+ * `project-manager-delle-comunicazione-ail-lugano`, showed in turn five
+ * different vacancies, none of them a project manager in communication
+ * (issue 22758).
+ *
+ * @param {{ applyUrl: string }} listing
+ */
+export function ailPostingUrls({ applyUrl }) {
+  return { url: applyUrl, applyUrl };
 }
 
 /**
@@ -577,11 +589,18 @@ function canonicalizeUrl(url = '') {
   }
 }
 
-function jobMatchKey(job) {
-  // Match by UUID from PDF URL or by slug
-  const url = String(job?.url || '');
-  const uuidMatch = url.match(/uuid=([a-f0-9-]+)/i);
-  if (uuidMatch) return `uuid:${uuidMatch[1].toLowerCase()}`;
+/**
+ * Identity of one AIL posting: the application id of its page. Rows stored
+ * before the posting had an address of its own carry it on `applyUrl`. The slug
+ * is the last resort only: two postings without an id and one title are one.
+ *
+ * @param {{ url?: string, applyUrl?: string, slug?: string }} job
+ */
+export function ailJobMatchKey(job) {
+  for (const value of [job?.url, job?.applyUrl]) {
+    const id = String(value || '').match(/[?&](?:applicationId|uuid)=([a-f0-9-]{8,})/i);
+    if (id) return `uuid:${id[1].toLowerCase()}`;
+  }
   return `slug:${normalize(job?.slug || '')}`;
 }
 
@@ -596,12 +615,12 @@ async function mergeJobs(discoveredJobs) {
 
   const existingByKey = new Map();
   for (const job of existingTargetJobs) {
-    existingByKey.set(jobMatchKey(job), job);
+    existingByKey.set(ailJobMatchKey(job), job);
   }
 
   const discoveredByKey = new Map();
   for (const job of discoveredJobs) {
-    discoveredByKey.set(jobMatchKey(job), job);
+    discoveredByKey.set(ailJobMatchKey(job), job);
   }
 
   // Intra-run dedup (same class as banca-cler, PR #4056): a source that
@@ -619,7 +638,7 @@ async function mergeJobs(discoveredJobs) {
   const merged = [];
 
   for (const discovered of dedupedDiscovered) {
-    const key = jobMatchKey(discovered);
+    const key = ailJobMatchKey(discovered);
     const ex = existingByKey.get(key);
 
     if (ex) {
@@ -633,6 +652,7 @@ async function mergeJobs(discoveredJobs) {
         location: discovered.location || ex.location,
         canton: HQ.canton,
         country: 'CH',
+        url: discovered.url || ex.url,
         applyUrl: discovered.applyUrl || ex.applyUrl,
         category: discovered.category || ex.category,
         sector: discovered.sector || ex.sector,
