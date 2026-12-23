@@ -16,11 +16,21 @@ describe('untouched searches captured by the newsletter backfill', () => {
   }, { job_search_query: query });
 
   it('requires every search term across role and geography, with cached/uncached parity', () => {
-    const profile = backfillProfile('pharmaceutical mendrisio');
-    const job = listing({ title: 'Pharmaceutical specialist', location: 'Mendrisio' });
+    const profile = backfillProfile('pharmaceutical specialist ticino');
+    const job = listing({ title: 'Pharmaceutical specialist', location: 'Mendrisio', canton: 'TI' });
     for (const cache of [null, createJobFeatureCache()]) {
       expect(scoreJobForAlert(job, profile, 'it', cache)).toBeGreaterThan(0);
-      expect(scoreJobForAlert({ ...job, location: 'Lugano' }, profile, 'it', cache)).toBe(0);
+      expect(scoreJobForAlert({ ...job, location: 'Basel', canton: 'BS' }, profile, 'it', cache)).toBe(0);
+      expect(scoreJobForAlert({ ...job, title: 'Magazziniere' }, profile, 'it', cache)).toBe(0);
+    }
+  });
+
+  it('reads a town in the search as a canton scope, not as a required word', () => {
+    const profile = backfillProfile('pharmaceutical mendrisio');
+    const job = listing({ title: 'Pharmaceutical specialist', location: 'Mendrisio', canton: 'TI' });
+    for (const cache of [null, createJobFeatureCache()]) {
+      expect(scoreJobForAlert({ ...job, location: 'Lugano' }, profile, 'it', cache)).toBeGreaterThan(0);
+      expect(scoreJobForAlert({ ...job, location: 'Basel', canton: 'BS' }, profile, 'it', cache)).toBe(0);
       expect(scoreJobForAlert({ ...job, title: 'Magazziniere' }, profile, 'it', cache)).toBe(0);
     }
   });
@@ -33,7 +43,9 @@ describe('untouched searches captured by the newsletter backfill', () => {
 
   it('does not apply board search semantics to explicit or edited alert keywords', () => {
     const job = listing({ title: 'Pharmaceutical specialist', location: 'Mendrisio' });
-    expect(scoreJobForAlert(job, buildAlertProfile({ keywords: ['pharmaceutical mendrisio'] }), 'it')).toBe(0);
+    // The board would match these two words in any order; an explicit keyword is a phrase.
+    expect(scoreJobForAlert(job, backfillProfile('specialist pharmaceutical'), 'it')).toBeGreaterThan(0);
+    expect(scoreJobForAlert(job, buildAlertProfile({ keywords: ['specialist pharmaceutical'] }), 'it')).toBe(0);
     const edited = backfillProfile('pharmaceutical mendrisio', { keywords: ['pharmaceutical mendrisio', 'astrofisico'] });
     expect(edited.hardSearchQueries).toEqual([]);
     expect(scoreJobForAlert(job, edited, 'it')).toBe(0);
