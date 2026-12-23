@@ -1101,20 +1101,23 @@ main.seo-static-content.static-job-page {
 }
 
 /* Plate auctions, served snapshot → live page. The snapshot sits after #root:
-   until the app has its data (or an error to show), its own column adds nothing
-   below the header, or it would push the snapshot off screen and then swap it
-   (CLS 0.93). Out of flow, not `display: none`: the page stays mounted. */
-body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready], #main-content [role="alert"])) {
+   until the app has its data, its own column adds nothing below the header, or
+   it would push the snapshot off screen and then swap it (CLS 0.93). Out of
+   flow, not `display: none`: the page stays mounted. If the feed fails, the
+   message and its retry take their own height only, above the snapshot. */
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready])) {
   min-height: 0;
 }
-body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready], #main-content [role="alert"])) > footer {
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready])) > footer {
   display: none;
+}
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready])) #main-content.plate-auctions-main {
+  min-height: 0;
 }
 body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready], #main-content [role="alert"])) #main-content.plate-auctions-main {
   position: absolute;
   visibility: hidden;
   height: 0;
-  min-height: 0;
   overflow: hidden;
 }
 
