@@ -395,8 +395,21 @@ describe('search words and link text of every role', () => {
     expect(text('it', 'oss')).toBe('Cerca altre offerte da OSS a Lugano');
     expect(text('fr', 'autista')).toBe('Chercher d’autres offres de chauffeur à Lugano');
     expect(professionCitySearchRole('it', 'tecnico-radiologia')).toBe('tecnico radiologia');
+    expect(professionCitySearchRole('de', 'oss')).toBe('fage');
     expect(professionCitySearchRole('fr', 'oss')).toBe('assistant soins');
     expect(professionCitySearchRole('de', 'logopedista')).toBe('logopäde');
+  });
+});
+
+describe('the Italian search for OSS', () => {
+  it('spells the role out, in the link to the list only', () => {
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
+    };
+    const { html } = renderProfessionCityPage({ locale: 'it', cityKey: 'lugano', id: 'oss', snapshot, distDir: '' });
+    expect(html).toContain('href="/cerca-lavoro-ticino/?q=operatore+socio+sanitario+lugano"');
+    expect(html).not.toContain('?q=oss+lugano');
+    expect(html).toContain('?q=oss&amp;alert=1');
   });
 });
 
@@ -614,8 +627,9 @@ describe('ad units and update date', () => {
   });
 });
 
-describe('the rest of the canton and the note under the list', () => {
-  const nurseIn = (id: string, place: string) => rawJob(id, { addressLocality: place, location: place });
+describe('the canton total and the note under the list', () => {
+  const nurseIn = (id: string, place: string, over: Record<string, unknown> = {}) =>
+    rawJob(id, { addressLocality: place, location: place, ...over });
   const page = async (jobs: readonly object[]): Promise<string> => {
     const root = temporaryRoot(jobs);
     writeLedger(root, []);
@@ -623,14 +637,70 @@ describe('the rest of the canton and the note under the list', () => {
     return read(root, buildProfessionCityPath('it', 'lugano', 'infermiere'));
   };
   const lugano = [1, 2, 3].map((n) => nurseIn(`lu${n}`, 'Lugano'));
+  const total = (n: number) =>
+    `Nell’intero cantone gli annunci attivi per infermiere sono ${n}, comprese le ripubblicazioni.`;
 
-  it('counts the openings of the canton outside the city', async () => {
-    expect(await page(lugano)).toContain('Nel resto del cantone oggi non risultano altre offerte attive per infermiere.');
-    _resetProfessionJobsAggregateCache();
-    expect(await page([...lugano, nurseIn('ch1', 'Chiasso')])).toContain('Nel cantone c’è anche un’altra offerta attiva per infermiere fuori da Lugano.');
-    _resetProfessionJobsAggregateCache();
-    expect(await page([...lugano, nurseIn('ch1', 'Chiasso'), nurseIn('lo1', 'Locarno')]))
-      .toContain('Nel cantone ci sono anche altre 2 offerte attive per infermiere fuori da Lugano.');
+  it('does not place a neighbourhood listing outside the city', async () => {
+    const html = await page([...lugano, nurseIn('ca1', 'Castagnola')]);
+    expect(html).toContain(total(4));
+    expect(html).not.toContain('fuori da Lugano');
+  });
+
+  it('counts a repost as one more listing, not as one more opening', async () => {
+    const repost = { title: 'Infermiere diplomato', company: 'Clinica' };
+    const html = await page([...lugano, nurseIn('ch1', 'Chiasso', repost), nurseIn('ch2', 'Chiasso', repost)]);
+    expect(html).toContain(total(5));
+    expect(html).not.toContain('altre 2 offerte');
+  });
+
+  it.each([
+    ['it', 'infermiere',
+      'Nell’intero cantone c’è un solo annuncio attivo per infermiere.',
+      'Nell’intero cantone gli annunci attivi per infermiere sono 12, comprese le ripubblicazioni.',
+      'Nei due cantoni di Basilea c’è un solo annuncio attivo per infermiere.',
+      'Nei due cantoni di Basilea gli annunci attivi per infermiere sono 12, comprese le ripubblicazioni.'],
+    ['en', 'nurse',
+      'Across the whole canton there is only one active nurse listing.',
+      'Across the whole canton there are 12 active nurse listings, reposts included.',
+      'Across the two Basel cantons there is only one active nurse listing.',
+      'Across the two Basel cantons there are 12 active nurse listings, reposts included.'],
+    ['de', 'Krankenpfleger',
+      'Im ganzen Kanton gibt es nur ein aktives Inserat als Krankenpfleger.',
+      'Im ganzen Kanton gibt es 12 aktive Inserate als Krankenpfleger, erneute Ausschreibungen mitgezählt.',
+      'In den beiden Basler Kantonen gibt es nur ein aktives Inserat als Krankenpfleger.',
+      'In den beiden Basler Kantonen gibt es 12 aktive Inserate als Krankenpfleger, erneute Ausschreibungen mitgezählt.'],
+    ['fr', 'infirmier',
+      'Dans l’ensemble du canton, on compte une seule annonce active pour infirmier.',
+      'Dans l’ensemble du canton, on compte 12 annonces actives pour infirmier, republications comprises.',
+      'Dans les deux cantons de Bâle, on compte une seule annonce active pour infirmier.',
+      'Dans les deux cantons de Bâle, on compte 12 annonces actives pour infirmier, republications comprises.'],
+  ] as const)('writes the total in %s, naming both Basel cantons, and nothing without a number', (locale, role, one, many, baselOne, baselMany) => {
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
+    };
+    const render = (cityKey: 'lugano' | 'basel', cantonCount?: number): string =>
+      renderProfessionCityPage({ locale, cityKey, id: 'infermiere', snapshot, cantonCount, distDir: '' }).html;
+    expect(render('lugano', 1)).toContain(one);
+    expect(render('lugano', 12)).toContain(many);
+    expect(render('basel', 1)).toContain(baselOne);
+    expect(render('basel', 12)).toContain(baselMany);
+    for (const html of [render('lugano'), render('lugano', 0), render('basel', 0)]) {
+      for (const sentence of [one, many, baselOne, baselMany]) {
+        expect(html).not.toContain(sentence.slice(0, sentence.indexOf(role)));
+      }
+    }
+  });
+
+  it('names both Appenzell cantons, counted together', () => {
+    const snapshot: ProfessionJobsSnapshot = {
+      liveCount: 1, fresh30Count: 0, medianSalaryChf: null, featured: [], jobs: [], topEmployers: [],
+    };
+    const render = (locale: 'it' | 'en' | 'de' | 'fr'): string =>
+      renderProfessionCityPage({ locale, cityKey: 'herisau', id: 'infermiere', snapshot, cantonCount: 12, distDir: '' }).html;
+    expect(render('it')).toContain('Nei due cantoni di Appenzello gli annunci attivi per infermiere sono 12');
+    expect(render('en')).toContain('Across the two Appenzell cantons there are 12 active nurse listings');
+    expect(render('de')).toContain('In den beiden Appenzeller Kantonen gibt es 12 aktive Inserate');
+    expect(render('fr')).toContain('Dans les deux cantons d’Appenzell, on compte 12 annonces actives');
   });
 
   it('suggests the job alert only under a short list', async () => {

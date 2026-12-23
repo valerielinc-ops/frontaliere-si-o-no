@@ -60,6 +60,8 @@ export function professionCityRoleInSentence(locale: ProfessionLocale, id: AnyPr
  * connector goes; slug words would miss ads («logopaede» is not «Logopäde»).
  */
 export function professionCitySearchRole(locale: ProfessionLocale, id: AnyProfessionId): string {
+  // The Italian acronym also matches unrelated ads; the spelled-out role does not.
+  if (locale === 'it' && id === 'oss') return 'operatore socio sanitario';
   return ROLE_NAMES[id][locale].toLowerCase().replace(/ (?:di|alle|en|de) /, ' ');
 }
 
