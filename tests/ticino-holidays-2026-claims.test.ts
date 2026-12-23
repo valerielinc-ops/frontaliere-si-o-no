@@ -89,5 +89,6 @@ describe('Ticino 2027 holiday pages (linked from the 2026 page)', () => {
 
   it('show every question of the 2026 page in the visible text', () => {
     expect(visibleFaqLimit(`${PAGE}/`)).toBeGreaterThanOrEqual(questions('holidays').length);
+    expect(visibleFaqLimit('/de/steuern-und-vorsorge/tessin-feiertage/')).toBeGreaterThanOrEqual(questions('holidaysDe').length);
   });
 });

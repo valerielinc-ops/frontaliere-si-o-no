@@ -2014,6 +2014,8 @@ const CALCULATOR_SEO_BLOCK_HTML: Record<HpSeoLocale, string> = {
 const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set([
   '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri',
   '/tasse-e-pensione/festivita-ticino',
+  // Pagina tedesca propria, non una traduzione: il suo percorso e' quello sorgente.
+  '/de/steuern-und-vorsorge/tessin-feiertage',
 ]);
 
 /**
