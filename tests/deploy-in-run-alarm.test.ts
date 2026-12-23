@@ -188,6 +188,7 @@ function matrixResult(legs: string[]): string {
 const JOB_ID_BY_NAME: Record<string, string> = {
   'validate production promotion trigger': 'validate-promotion-trigger',
   'matrix-setup': 'matrix-setup',
+  'seo-source-gate': 'seo-source-gate',
   prep: 'prep',
 };
 
@@ -222,6 +223,7 @@ function runCtx(run: any, over: Partial<Ctx> = {}): Ctx {
 const allGreen = () => ({
   'validate-promotion-trigger': { result: 'success' },
   'matrix-setup': { result: 'success' },
+  'seo-source-gate': { result: 'success' },
   prep: { result: 'success' },
   'build-locale': { result: 'success' },
 });

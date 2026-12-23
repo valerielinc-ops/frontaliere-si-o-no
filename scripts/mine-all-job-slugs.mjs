@@ -442,8 +442,31 @@ function heldOnlySlugsInBlob(blob, cwd) {
   }
 }
 
+/**
+ * True when the clone holds exactly one commit, as every `fetch-depth: 1`
+ * checkout does. `git log -p` prints that commit as a root commit: only added
+ * lines, so no slug can have been removed and the whole diff of the slice tree
+ * (20-30 s in the deploy prep) is read to find nothing. A clone that cannot
+ * answer returns false and takes the normal path, with its own error handling.
+ */
+function hasSingleCommit(cwd) {
+  try {
+    const commits = execFileSync('git', ['rev-list', '--all', '--max-count=2'], {
+      cwd, encoding: 'utf8', timeout: 60_000, stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return commits.split('\n').filter(Boolean).length === 1;
+  } catch {
+    return false;
+  }
+}
+
 async function mineGitRemovedSlugs({ cwd = ROOT } = {}) {
   const slugs = new Map();
+  if (hasSingleCommit(cwd)) {
+    // Complete, not incomplete: there is no removed line this clone could show.
+    console.log('  ⏭️  Git history: single-commit clone, no removed lines to mine');
+    return slugs;
+  }
   let historyComplete = true;
   // Removed slug lines of an agency slice are judged on the slice version the
   // commit removed them FROM (its pre-image blob): a slug that belonged only to

@@ -199,9 +199,11 @@ function makeSandbox(jobs: Job[], slices: Record<string, Job[]>) {
   fs.symlinkSync(path.resolve(process.cwd(), 'packages'), path.join(sandbox, 'packages'));
   fs.symlinkSync(path.resolve(process.cwd(), 'functions'), path.join(sandbox, 'functions'));
   // cleanup-jobs.mjs reaches these through JSON import attributes
-  // (target-swiss-locations.mjs): a missing file is a link-time error.
+  // (target-swiss-locations.mjs): a missing file is a link-time error. The
+  // canton slugs are read when a removed job is archived (published-slug-stability.mjs).
   for (const file of [
     'canton-municipalities.json',
+    'canton-url-slugs.json',
     'swiss-locality-postal-codes.json',
     'swiss-postal-code-index.json',
   ]) {
@@ -222,11 +224,12 @@ function makeSandbox(jobs: Job[], slices: Record<string, Job[]>) {
     dir,
     sandbox,
     dataJobsPath: path.join(sandbox, 'data', 'jobs.json'),
+    publicJobsPath: path.join(sandbox, 'public', 'data', 'jobs.json'),
     summaryPath: path.join(dir, 'step-summary.md'),
   };
 }
 
-function runCleanup(sb: ReturnType<typeof makeSandbox>): Promise<RunResult> {
+function runCleanup(sb: ReturnType<typeof makeSandbox>, env: Record<string, string> = {}): Promise<RunResult> {
   return new Promise<RunResult>((resolveRun, rejectRun) => {
     const child = spawn(
       process.execPath,
@@ -245,6 +248,7 @@ function runCleanup(sb: ReturnType<typeof makeSandbox>): Promise<RunResult> {
           GITHUB_SHA: 'test-locale-slot-sha',
           GITHUB_RUN_ID: 'test-locale-slot-run',
           GITHUB_RUN_ATTEMPT: '1',
+          ...env,
         },
       },
     );
@@ -331,5 +335,41 @@ describe('cleanup-jobs.mjs dataset mode — names the blocking records on every 
     expect(written.length).toBe(jobs.length - 1);
     expect(result.output).toContain(`Locale slots (cleanup-jobs): 1/${written.length} jobs would fail`);
     expect(result.output).toContain('rtr-titleless-second');
+  }, 60000);
+});
+
+describe('cleanup-jobs.mjs dataset mode — padded descriptions reach both files on every exit path', () => {
+  // The dataset is serialized once, at the exit, and copied to public/data: a
+  // path that forgets the pending repair would publish the short description.
+  const shortFr = (over: Partial<Job> = {}) => completeJob({
+    id: 'short-1',
+    slug: 'short-posting',
+    title: 'Contabile senior',
+    descriptionByLocale: { ...Object.fromEntries(LOCALES.map((l) => [l, LONG_DESCRIPTION])), fr: 'court' },
+    ...over,
+  });
+  const other = () => completeJob({ id: 'ok-2', slug: 'ok-posting-2', title: 'Infermiere diplomato' });
+  const sameUrl = { url: 'https://careers.example.test/jobs/same' };
+
+  it.each([
+    ['nothing removed', [shortFr(), other()], {}, 'Nessun job da rimuovere'],
+    ['scope without matches', [shortFr(), other()], { JOBS_HOUSEKEEPING_SCOPE: 'no-such-company' }, 'skip housekeeping scoped'],
+    ['a duplicate removed', [
+      shortFr({ ...sameUrl, crawledAt: daysAgo(1) }),
+      shortFr({ ...sameUrl, id: 'short-old', crawledAt: daysAgo(9) }),
+      other(),
+    ], {}, 'jobs.json aggiornati'],
+  ] as Array<[string, Job[], Record<string, string>, string]>)('%s', async (_name, jobs, env, exitLine) => {
+    const sb = makeSandbox(jobs, {});
+
+    const result = await runCleanup(sb, env);
+
+    expect(result.code, result.output).toBe(0);
+    expect(result.output).toContain(exitLine);
+    expect(result.output).toContain('Description enrichment: padded');
+    const padded = readJobs(sb.dataJobsPath).find((job) => job.id === 'short-1') as any;
+    expect(padded.descriptionByLocale.fr.length).toBeGreaterThan(100);
+    expect(fs.readFileSync(sb.publicJobsPath, 'utf8')).toBe(fs.readFileSync(sb.dataJobsPath, 'utf8'));
+    expect(fs.readdirSync(path.dirname(sb.publicJobsPath))).toEqual(['jobs.json']);
   }, 60000);
 });
