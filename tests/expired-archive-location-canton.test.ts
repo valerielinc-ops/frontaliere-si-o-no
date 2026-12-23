@@ -301,7 +301,8 @@ describe('alias storici di una riga col cantone ricavato', () => {
   it('il plugin applica l\'inferenza dopo aver letto tutto l\'archivio', () => {
     const source = fs.readFileSync(path.resolve(process.cwd(), 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
     expect(source).toContain('new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug, {\n  infer: withInferredCanton,');
-    expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeGreaterThan(source.lastIndexOf('expiredArchiveOwners.add('));
+    expect(source.indexOf('expiredArchiveOwners.adoptOwnSlugs()')).toBeGreaterThan(source.lastIndexOf('expiredArchiveOwners.add('));
+    expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeGreaterThan(source.indexOf('expiredArchiveOwners.adoptOwnSlugs()'));
     expect(source.indexOf('expiredArchiveOwners.adoptInferred()')).toBeLessThan(source.indexOf('expiredArchiveOwners.exactClaimStats()'));
   });
 });

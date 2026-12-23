@@ -14416,6 +14416,8 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
  }
+ const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
+ console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs}`);
  const inferredCantonSlugs = expiredArchiveOwners.adoptInferred();
  console.log(`[jobs-seo-pages] archive slugs filled by an inferred canton: ${inferredCantonSlugs}`);
  previousAliasLeaves.clear();

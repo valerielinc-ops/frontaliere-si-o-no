@@ -51,6 +51,53 @@ export function expiredSlugRank(job: ExpiredJobSlugs, slug: string, locale?: str
   return hasSlug(job.previousSlugs) || localizedHistory.some(hasSlug) ? 1 : 0;
 }
 
+const COUNTRY_NAMES = new Set(['svizzera', 'switzerland', 'schweiz', 'suisse']);
+const withoutCollisionSuffix = (slug: string): string => slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
+const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
+
+function withoutEmployerSuffix(leaf: string, job: ExpiredArchiveRecord): string {
+  let companySuffix = '';
+  for (const candidate of [
+    normalizeCitySlug(job.companyKey || ''),
+    normalizeCitySlug(job.company || ''),
+    ...companyDisplayIdentityKeys(job.company || ''),
+  ]) {
+    if (candidate.length > companySuffix.length && endsWith(leaf, candidate)) companySuffix = candidate;
+  }
+  return companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
+}
+
+/**
+ * The slug a row carries as its own is the address its posting was published
+ * at. A place written in a way the official register does not know («Biel»,
+ * «Geneva», «HFR Tafers», «Ticino») is no reason to lose that posting: only a
+ * slug that names a town of another canton is, because one row may have
+ * absorbed two postings. Weaker than archiveLocationMatchesSlug(): the owner
+ * index uses it only for a slug that no confirmed row holds.
+ */
+export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): boolean {
+  if (job.slug !== slug && !Object.values(job.slugByLocale || {}).includes(slug)) return false;
+  if (introducesOffensiveTerm(slug, '', jobOffensiveSourceTitle(job))) return false;
+  const raw = job.location || job.addressLocality || '';
+  const location = splitJobLocation(raw, job.canton);
+  if (!raw || location.conflict || !location.canton) return false;
+  // Every place the source lists: «Biel/Bienne», «Bern, Bellinzona, Renens VD».
+  for (const part of [location.city, raw, ...raw.split(/[/,()]/)]) {
+    const place = normalizeCitySlug(part.trim().replace(/^\d{4}\s+/, ''));
+    // «Au» is also a French preposition: three letters prove nothing inside a slug.
+    if (place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`)) return true;
+  }
+  // The longest official name wins: «st-gallen» before «gallen».
+  const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
+  for (let size = Math.min(4, segments.length); size >= 1; size--) {
+    const cantons = swissMunicipalityCantons(
+      canonicalSwissCityName(segments.slice(-size).join(' ')), { includeOfficialLocalities: true },
+    );
+    if (cantons.length > 0) return cantons.includes(location.canton);
+  }
+  return true;
+}
+
 /** Validate the recorded location, using a slug only to detect contradictory locality evidence. */
 export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: string): boolean {
   if (introducesOffensiveTerm(slug, '', jobOffensiveSourceTitle(job))) return false;
@@ -80,20 +127,10 @@ export function archiveLocationMatchesSlug(job: ExpiredArchiveRecord, slug: stri
     const split = splitJobLocation(job.addressLocality, location.canton);
     if (split.conflict || ![locality, normalizeCitySlug(city)].includes(normalizeCitySlug(canonicalSwissCityName(split.city.replace(/^\d{4}\s+/, ''))))) return false;
   }
-  const leaf = slug.replace(/-(?:[0-9a-f]{6,12}|\d{1,5})$/i, '');
-  const endsWith = (value: string, suffix: string): boolean => Boolean(suffix) && (value === suffix || value.endsWith(`-${suffix}`));
+  const leaf = withoutCollisionSuffix(slug);
   const locations = new Set([locality, normalizeCitySlug(city), normalizeCitySlug(raw)]);
   if ([...locations].some((candidate) => endsWith(leaf, candidate))) return true;
-  const companySlugs = [
-    normalizeCitySlug(job.companyKey || ''),
-    normalizeCitySlug(job.company || ''),
-    ...companyDisplayIdentityKeys(job.company || ''),
-  ];
-  let companySuffix = '';
-  for (const candidate of companySlugs) {
-    if (candidate.length > companySuffix.length && endsWith(leaf, candidate)) companySuffix = candidate;
-  }
-  const locationLeaf = companySuffix ? leaf.slice(0, -(companySuffix.length + 1)) : leaf;
+  const locationLeaf = withoutEmployerSuffix(leaf, job);
   if ([...locations].some((candidate) => endsWith(locationLeaf, candidate))) return true;
   // Legacy employer/numeric leaves often contain no locality. A recognizable
   // but different municipality before the employer still makes the claim unsafe.
@@ -128,5 +165,6 @@ export function verifiedExpiredArchiveRoute(
 ): boolean {
   return Boolean(job && hasRecordedJobIdentity(job)
     && expiredSlugRank(job, slug, locale) >= (exactOnly ? 2 : 1)
-    && (archiveLocationMatchesSlug(job, slug) || hasExplicitExpiredRouteOwner(job, slug, locale, routeClaims)));
+    && (archiveLocationMatchesSlug(job, slug) || ownSlugNamesPosting(job, slug)
+      || hasExplicitExpiredRouteOwner(job, slug, locale, routeClaims)));
 }

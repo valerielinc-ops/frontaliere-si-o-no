@@ -1,0 +1,107 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+import { withInferredCanton } from '../build-plugins/shared/archivedRecordCanton';
+import {
+  archiveLocationMatchesSlug, ownSlugNamesPosting, verifiedExpiredArchiveRoute,
+  type ExpiredArchiveRecordWithIdentity,
+} from '../build-plugins/shared/expiredArchiveOwner';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
+
+// A posting is archived with the slug its page was published at. Until
+// 2026-12-23 that page still lost its title and text whenever the place was
+// written in a way the municipality register does not list.
+type Row = ExpiredArchiveRecordWithIdentity;
+const row = (slug: string, location: string, canton: string, extra: Partial<Row> = {}): Row => ({
+  id: `id-${slug}`,
+  slug,
+  slugByLocale: { de: slug },
+  title: 'Reinigung 100%',
+  company: 'Putz Beispiel AG',
+  companyKey: 'putz-beispiel',
+  url: `https://ats.example/${slug}`,
+  location,
+  canton,
+  ...extra,
+} as Row);
+
+/** slug -> id of the posting that owns it once the whole archive is read. */
+function owners(rows: Row[], memoryLimit: number): Record<string, string | undefined> {
+  const primary = new Map<string, Row>();
+  const overflow = new ExpiredSliceOverflow<Row>();
+  try {
+    const index = new ExpiredArchiveOwnerIndex<Row>(primary, overflow, () => true, { infer: withInferredCanton, isPublishedRoute: () => true });
+    index.add(rows, memoryLimit, () => 0);
+    index.adoptOwnSlugs();
+    index.adoptInferred();
+    const found: Record<string, string | undefined> = {};
+    for (const slug of index.keys()) {
+      const owner = primary.get(slug) ?? overflow.get(slug);
+      if (owner && index.matches(owner, slug) && verifiedExpiredArchiveRoute(owner, slug, 'de')) found[slug] = owner.id;
+    }
+    expect([...overflow.keys()].filter((key) => /^[\u0001\u0002]/u.test(key))).toEqual([]);
+    return found;
+  } finally {
+    overflow.close();
+  }
+}
+
+describe('ownSlugNamesPosting()', () => {
+  it.each([
+    ['reinigung-putz-beispiel-biel', 'Biel', 'BE'],
+    ['reinigung-putz-beispiel-thayngen', 'SH Thayngen', 'SH'],
+    ['reinigung-putz-beispiel-luzern', 'Luzern / hybrid', 'LU'],
+    ['reinigung-putz-beispiel-ticino', 'Ticino', 'TI'],
+    ['reinigung-putz-beispiel-biel', 'Biel/Bienne', 'BE'],
+    ['reinigung-putz-beispiel-bellinzona', 'Renens VD, Bellinzona, Bern', 'VD'],
+    ['reinigung-putz-beispiel-tafers', 'HFR Tafers', 'FR'],
+    ['reinigung-putz-beispiel', 'Visp HR', 'VS'],
+  ])('accepts %s for a posting in %s', (slug, location, canton) => {
+    const posting = row(slug, location, canton);
+    expect(archiveLocationMatchesSlug(posting, slug)).toBe(false);
+    expect(ownSlugNamesPosting(posting, slug)).toBe(true);
+  });
+
+  it('refuses a slug that names a town of another canton', () => {
+    expect(ownSlugNamesPosting(row('reinigung-putz-beispiel-winterthur', 'Rapperswil Center', 'SG'), 'reinigung-putz-beispiel-winterthur')).toBe(false);
+  });
+
+  it('does not take the country for a place', () => {
+    const slug = 'reinigung-putz-beispiel-switzerland-winterthur';
+    expect(ownSlugNamesPosting(row(slug, 'Pratteln Center, Switzerland', 'BL'), slug)).toBe(false);
+  });
+
+  it('does not take a French preposition for the town of Au', () => {
+    const slug = 'nettoyage-au-centre-winterthur';
+    expect(ownSlugNamesPosting(row(slug, 'Au', 'SG'), slug)).toBe(false);
+  });
+
+  it('proves nothing for a former slug or without a canton', () => {
+    const former = row('reinigung-putz-beispiel-biel', 'Biel', 'BE', { previousSlugs: ['putzkraft-biel'] });
+    expect(ownSlugNamesPosting(former, 'putzkraft-biel')).toBe(false);
+    expect(ownSlugNamesPosting(row('reinigung-penzberg', 'Penzberg', ''), 'reinigung-penzberg')).toBe(false);
+  });
+});
+
+describe.each([[Infinity], [0]])('adoptOwnSlugs(), memory limit %s', (memoryLimit) => {
+  const slug = 'reinigung-putz-beispiel-biel';
+
+  it('gives the page back to the posting that carries the slug', () => {
+    expect(owners([row(slug, 'Biel', 'BE')], memoryLimit)).toEqual({ [slug]: `id-${slug}` });
+  });
+
+  it('never takes a slug from a posting with a confirmed place, whatever the order', () => {
+    const confirmed = row(slug, 'Bern', 'BE', { id: 'confirmed', slug: 'reinigung-putz-beispiel-bern', slugByLocale: { de: slug } });
+    const plain = 'reinigung-putz-beispiel';
+    const sure = row(plain, 'Bern', 'BE', { id: 'sure' });
+    const loose = row(plain, 'HFR Tafers', 'FR', { id: 'loose' });
+    expect(owners([sure, loose], memoryLimit)).toEqual({ [plain]: 'sure' });
+    expect(owners([loose, sure], memoryLimit)).toEqual({ [plain]: 'sure' });
+    expect(owners([confirmed], memoryLimit)['reinigung-putz-beispiel-bern']).toBe('confirmed');
+  });
+
+  it('leaves a slug that two postings carry to neither', () => {
+    const twin = row(slug, 'Biel', 'BE', { id: 'twin', url: 'https://ats.example/twin' });
+    expect(owners([row(slug, 'Biel', 'BE'), twin], memoryLimit)).toEqual({});
+    expect(owners([twin, row(slug, 'Biel', 'BE')], memoryLimit)).toEqual({});
+  });
+});
