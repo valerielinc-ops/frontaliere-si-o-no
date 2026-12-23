@@ -109,14 +109,16 @@ async function renderFastFiles(job: Record<string, unknown> & { id: string }): P
   const receiptFile = path.join(root, 'tmp', 'render-receipt.json');
   process.env.JOBS_FAST_DIST_DIR = distDir;
   process.env.JOBS_FAST_RESULT_FILE = receiptFile;
-  const { jobRenderer, inventory, canton } = await loadBuildModules();
+  const { jobRenderer, employerRenderer, inventory, canton } = await loadBuildModules();
+  // As in the publisher: the job renderer waits for the employer metadata.
+  await employerRenderer.employerProfilePagesPlugin(root, { metadataOnlySlugs: [] }).closeBundle();
   const visible = buildFastLaneHubVisibleJobIdsByLocale(
     [inventory.normalizeListingIdentity(job)], [job.id], '',
     { buildCanonicalJobDetailPath, resolveJobCanton: canton.resolveJobCanton },
   );
   const renderer = jobRenderer.jobsSeoPagesPlugin(root, {
     activeJobIds: [job.id],
-    fastLaneRetryHubs: [],
+    fastLaneRetryHubs: [{ path: '/cerca-lavoro-zurigo/', canton: 'ZH', locale: 'it' }],
     fastLaneVisibleJobIdsByLocale: visible,
     fastLaneDistDir: distDir,
     fastLane: true,
@@ -173,8 +175,12 @@ describe('fast publisher isolated renderer dist', () => {
         previousSlugsByLocale: { it: ['storico-vecchio-it'], en: ['storico-vecchio-en'], de: ['storico-vecchio-de'] },
         previousSlugCantonByLocale: { en: { 'storico-vecchio-en': 'TI' } },
       });
-      expect(JSON.parse(without.receipt).pages).toHaveLength(4);
-      expect(Object.keys(without).length).toBeGreaterThan(4);
+      const receipt = JSON.parse(without.receipt);
+      expect(receipt.pages).toHaveLength(4);
+      // Job lists travel in the receipt, so the comparison covers them too.
+      expect(receipt.hubUpdates).toContainEqual(
+        expect.objectContaining({ path: '/cerca-lavoro-zurigo/', grid: expect.stringContaining('storico-attuale-it') }),
+      );
       expect(withHistory).toEqual(without);
       expect(JSON.stringify(withHistory)).not.toContain('storico-vecchio');
       // The comparison does see a field that is rendered.
@@ -183,7 +189,7 @@ describe('fast publisher isolated renderer dist', () => {
     } finally {
       vi.useRealTimers();
     }
-  });
+  }, 60_000); // three full renders
 
   it.each([false, true])('validates a publisher batch without a full slug map (pending German translation: %s)', async (pendingGerman) => {
     previousEnv = Object.fromEntries(controlledEnvNames.map((name) => [name, process.env[name]])) as typeof previousEnv;
