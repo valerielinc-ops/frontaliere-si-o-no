@@ -83,7 +83,6 @@ interface SubscribeCopy {
   price: string;
   priceNote: string;
   benefits: { icon: 'zap' | 'ban' | 'refresh'; title: string; body: string }[];
-  socialProof: string;
   testimonial: string;
   testimonialAuthor: string;
   faq: FaqItem[];
@@ -117,7 +116,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Attivo all’istante', body: 'Il tuo account smette di vedere pubblicità nel momento stesso in cui il pagamento è confermato.' },
       { icon: 'refresh', title: 'Nessun vincolo', body: 'Disdici quando vuoi dal portale Stripe: l’addebito si ferma a fine periodo già pagato, senza penali.' },
     ],
-    socialProof: 'Sostenuto da una community di oltre 2.500 frontalieri',
     testimonial: 'Uso il calcolatore ogni mese per il conguaglio: vale la pena pagare per non vedere più pubblicità mentre lo faccio.',
     testimonialAuthor: 'Frontaliere, Canton Ticino',
     faq: [
@@ -155,7 +153,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Active instantly', body: 'Your account stops seeing ads the moment payment is confirmed.' },
       { icon: 'refresh', title: 'No lock-in', body: 'Cancel anytime from Stripe’s portal: billing stops at the end of the period you already paid for, no penalties.' },
     ],
-    socialProof: 'Backed by a community of 2,500+ cross-border workers',
     testimonial: 'I use the calculator every month for my tax reconciliation — worth paying to stop seeing ads while I do it.',
     testimonialAuthor: 'Cross-border worker, Ticino',
     faq: [
@@ -192,7 +189,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Sofort aktiv', body: 'Ihr Konto sieht ab dem Moment der Zahlungsbestätigung keine Werbung mehr.' },
       { icon: 'refresh', title: 'Keine Mindestlaufzeit', body: 'Jederzeit über das Stripe-Portal kündbar: die Abbuchung endet am Ende des bereits bezahlten Zeitraums, ohne Strafgebühren.' },
     ],
-    socialProof: 'Unterstützt von einer Community von über 2.500 Grenzgängern',
     testimonial: 'Ich nutze den Rechner jeden Monat für meinen Lohnausgleich — es lohnt sich, dafür keine Werbung mehr zu sehen.',
     testimonialAuthor: 'Grenzgänger, Kanton Tessin',
     faq: [
@@ -230,7 +226,6 @@ const COPY: Record<PageLocale, SubscribeCopy> = {
       { icon: 'ban', title: 'Actif instantanément', body: 'Votre compte cesse de voir de la publicité dès que le paiement est confirmé.' },
       { icon: 'refresh', title: 'Aucun engagement', body: 'Résiliable à tout moment depuis le portail Stripe : le prélèvement s’arrête à la fin de la période déjà payée, sans pénalité.' },
     ],
-    socialProof: 'Soutenu par une communauté de plus de 2 500 frontaliers',
     testimonial: 'J’utilise le calculateur chaque mois pour ma régularisation fiscale — ça vaut le coup de payer pour ne plus voir de pub en le faisant.',
     testimonialAuthor: 'Frontalier, Tessin',
     faq: [
@@ -502,7 +497,6 @@ const SubscribePage: React.FC = () => {
             {copy.subscribeCta}
           </button>
 
-          <p className="mt-4 text-xs text-on-accent/50">{copy.socialProof}</p>
         </div>
       </section>
 

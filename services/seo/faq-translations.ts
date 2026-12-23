@@ -3024,15 +3024,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "I contributi AVS e LPP sono deducibili in Italia?": {
  en: {
  q: "Are AVS and LPP contributions deductible in Italy?",
- a: "Yes. Mandatory Swiss social security contributions AVS/AI/IPG (5.3%) and LPP (2nd pillar) withheld in Switzerland are deductible from the IRPEF taxable income of new cross-border workers when they file their Italian tax return, effectively lowering the Italian taxable base. Keep the annual Swiss salary certificate (Lohnausweis) for your accountant."
+ a: "Italian Law 83/2023 (art. 5) makes contributions to Swiss sector early-retirement schemes deductible. For AVS and the second pillar, being withheld or deductible in Switzerland is not enough: take your Swiss salary certificate (Lohnausweis) to a tax adviser or CAF and ask how to report them in your return. Payments into pillar 3a are voluntary and are assessed separately."
  },
  de: {
- q: "Sind AHV- und BVG-Beitraege in Italien abzugsfaehig?",
- a: "Ja. Die obligatorischen Schweizer Sozialversicherungsbeitraege AHV/IV/EO (5,3%) und BVG (2. Saeule), die in der Schweiz einbehalten werden, sind vom IRPEF-steuerpflichtigen Einkommen neuer Grenzgaenger in der italienischen Steuererklaerung abzugsfaehig und senken damit die italienische Bemessungsgrundlage. Bewahren Sie den jaehrlichen Schweizer Lohnausweis fuer Ihren Steuerberater auf."
+ q: "Sind AHV- und BVG-Beiträge in Italien abzugsfähig?",
+ a: "Das italienische Gesetz 83/2023 (Art. 5) erlaubt den Abzug der Beiträge an Schweizer Branchenlösungen für die Frühpensionierung. Bei AHV und zweiter Säule genügt es nicht, dass sie in der Schweiz abgezogen werden oder abzugsfähig sind: Zeigen Sie den Lohnausweis Ihrem Steuerberater oder einem CAF und fragen Sie, wie die Beiträge in Ihrer Erklärung anzugeben sind. Einzahlungen in die Säule 3a sind freiwillig und werden separat beurteilt."
  },
  fr: {
- q: "Les cotisations AVS et LPP sont-elles deductibles en Italie ?",
- a: "Oui. Les cotisations suisses obligatoires AVS/AI/APG (5,3%) et LPP (2e pilier) retenues en Suisse sont deductibles du revenu imposable IRPEF des nouveaux frontaliers dans la declaration fiscale italienne, ce qui reduit la base imposable italienne. Conservez le certificat de salaire annuel suisse (Lohnausweis) pour votre comptable."
+ q: "Les cotisations AVS et LPP sont-elles déductibles en Italie ?",
+ a: "La loi italienne 83/2023 (art. 5) rend déductibles les cotisations aux régimes suisses de préretraite de branche. Pour l'AVS et le deuxième pilier, il ne suffit pas qu'elles soient retenues ou déductibles en Suisse : montrez votre certificat de salaire (Lohnausweis) à un conseiller fiscal ou à un CAF et demandez comment les indiquer dans votre déclaration. Les versements au pilier 3a sont volontaires et s'évaluent à part."
  }
  },
 

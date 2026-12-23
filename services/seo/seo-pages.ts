@@ -34,7 +34,7 @@ const HOWTO_CALCULATOR = {
  "totalTime": "PT1M",
  "step": [
  { "@type": "HowToStep", "position": 1, "name": "Inserisci il salario lordo annuo", "text": "Inserisci il tuo salario lordo annuo in CHF nel campo dedicato.", "url": `${BASE_URL}/calcola-stipendio/` },
- { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e figli", "text": "Scegli stato civile (single, coniugato, genitore solo) e numero di figli per determinare la tabella d'imposta corretta (A, B, C o H).", "url": `${BASE_URL}/calcola-stipendio/` },
+ { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e figli", "text": "Scegli stato civile (celibe o nubile, coniugato, genitore solo) e numero di figli. Da questi dati dipende la tabella d'imposta: A, B, C o H per i vecchi frontalieri, R, S, T o U per i nuovi.", "url": `${BASE_URL}/calcola-stipendio/` },
  { "@type": "HowToStep", "position": 3, "name": "Scegli vecchio o nuovo frontaliere", "text": "Indica lo status fiscale verificato: attività qualificante come frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023, Comune nell’elenco ufficiale e rientro in principio quotidiano. La data dell’ultimo contratto da sola non basta.", "url": `${BASE_URL}/calcola-stipendio/` },
  { "@type": "HowToStep", "position": 4, "name": "Analizza i risultati", "text": "Visualizza il dettaglio di imposta alla fonte, contributi sociali (AVS, AC, LAA, LPP), eventuale IRPEF italiana e stipendio netto mensile in CHF e EUR.", "url": `${BASE_URL}/calcola-stipendio/` }
  ]
@@ -2821,13 +2821,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 2,
  "name": "Indica età, stato civile e figli a carico",
- "text": "Seleziona età (determina l'aliquota LPP), stato civile (barème A celibe o B coniugato) e numero di figli a carico. Ogni figlio riduce l'imposta alla fonte di circa 1 punto percentuale."
+ "text": "Seleziona età (determina l'aliquota LPP), stato civile e numero di figli a carico. Stato civile e figli decidono la tabella d'imposta, quindi l'aliquota."
  },
  {
  "@type": "HowToStep",
  "position": 3,
- "name": "Scegli la zona di residenza (entro o oltre 20 km)",
- "text": "Indica la residenza fiscale. Il Comune può incidere sulle addizionali e sull'applicazione dell'accordo, ma il regime dipende anche dai criteri ufficiali, dalla storia lavorativa e dal rientro abituale; oltre 20 km non significa automaticamente ritenuta svizzera del 100%."
+ "name": "Indica dove abiti",
+ "text": "Indica se il tuo comune è nell'elenco ufficiale dei comuni di confine. Un nuovo frontaliere che abita in un comune dell'elenco e rientra di regola ogni giorno paga l'80% dell'imposta alla fonte ordinaria svizzera. La distanza da sola non decide l'aliquota."
  },
  {
  "@type": "HowToStep",
@@ -2840,7 +2840,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 5,
  "name": "Visualizza la simulazione dell'imposta alla fonte",
- "text": "Consulta il calcolo dell'imposta alla fonte applicata secondo il barème cantonale ticinese A/B/C/H 2026, con la percentuale e l'importo in CHF su base mensile."
+ "text": "Consulta l'imposta alla fonte calcolata sulle tabelle ticinesi 2026 (R, S, T o U per i nuovi frontalieri), con la percentuale e l'importo mensile in CHF."
  },
  {
  "@type": "HowToStep",
@@ -2898,7 +2898,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I contributi AVS e LPP sono deducibili in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. I contributi previdenziali obbligatori AVS/AI/IPG (5,3%) e LPP (2° pilastro) trattenuti in Svizzera sono deducibili dal reddito imponibile IRPEF nella dichiarazione italiana dei nuovi frontalieri, riducendo di fatto la base imponibile italiana. Conserva il certificato di salario annuale svizzero (Lohnausweis) per il commercialista."
+ "text": "La legge italiana 83/2023 (art. 5) rende deducibili i contributi di prepensionamento di categoria pagati in Svizzera. Per AVS e secondo pilastro non basta che siano trattenuti o deducibili in Svizzera: porta il certificato di salario (Lohnausweis) al CAF o al commercialista e chiedi come indicarli nella tua dichiarazione. I versamenti al pilastro 3a sono volontari e vanno valutati a parte."
  }
  },
  {
@@ -3031,14 +3031,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 3,
  "name": "Aprire un Conto Bancario Svizzero",
- "text": "Apri un conto corrente in Svizzera (PostFinance, Raiffeisen, UBS o Credit Suisse) per ricevere lo stipendio in CHF.",
+ "text": "Apri un conto corrente in Svizzera (per esempio PostFinance, Raiffeisen o UBS) per ricevere lo stipendio in CHF.",
  "url": `${BASE_URL}/compara-servizi/confronta-banche/`
  },
  {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scegliere l'Assicurazione Sanitaria",
- "text": "Scegli tra LAMal svizzera e SSN italiano (diritto d'opzione). Confronta i premi tra le 14 casse malati disponibili per il Canton Ticino.",
+ "text": "Hai tre mesi dall'inizio del lavoro per chiedere al Cantone in cui lavori l'esenzione dalla LAMal e restare nel servizio sanitario italiano. Se scegli la LAMal, confronta i premi per chi abita in Italia.",
  "url": `${BASE_URL}/compara-servizi/confronta-casse-malati/`
  },
  {
@@ -3052,7 +3052,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 6,
  "name": "Comprendere il Regime Fiscale",
- "text": "Informati sul regime fiscale applicabile: imposta alla fonte in Svizzera e, per i nuovi frontalieri (dal 17/07/2023), anche IRPEF in Italia con franchigia di €10.000.",
+ "text": "Tutti pagano l'imposta alla fonte in Svizzera. I nuovi frontalieri dichiarano lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. I vecchi frontalieri sono tassati solo in Svizzera.",
  "url": `${BASE_URL}/calcola-stipendio/`
  }
  ]
@@ -4052,7 +4052,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT1H30M",
  "estimatedCost": { "@type": "MonetaryAmount", "currency": "CHF", "value": "0" },
  "step": [
- { "@type": "HowToStep", "position": 1, "name": "Verifica imposta alla fonte", "text": "Controlla la percentuale applicata dal datore di lavoro sulla base della tabella A/B/C/H del Canton Ticino.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
+ { "@type": "HowToStep", "position": 1, "name": "Verifica imposta alla fonte", "text": "Confronta la percentuale applicata dal datore di lavoro con le tabelle del Canton Ticino: A, B, C o H per i vecchi frontalieri, R, S, T o U per i nuovi.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 2, "name": "Verifica la procedura applicabile", "text": "Distingui una trattenuta errata dalla tassazione ordinaria ulteriore. La FAQ 5.3 AFC esclude la TOU per i frontalieri fiscali dell’accordo Italia–Svizzera.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 3, "name": "Deduzioni cantonali", "text": "Per le categorie fuori dall’accordo verifica con l’autorità fiscale l’eventuale accesso alla procedura ordinaria e alle deduzioni. Non presumere che il permesso G dia accesso alla TOU.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 4, "name": "Presenta la richiesta e attendi la decisione", "text": "Segui la procedura e i termini indicati dall’autorità cantonale per il tuo caso. La presentazione della domanda non garantisce un rimborso.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` }

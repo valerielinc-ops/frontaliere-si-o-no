@@ -65,11 +65,11 @@ export const GLOSSARY_HUB_SEO: Readonly<Record<GlossaryLocale, { title: string; 
 export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
   // ── Fiscalità CH-IT ────────────────────────────────────────────────
   'imposta-alla-fonte':
-    'Imposta alla fonte (Quellensteuer): trattenuta fiscale mensile applicata dal datore di lavoro svizzero direttamente sullo stipendio lordo dei frontalieri, con aliquote 2026 progressive da circa 0% a oltre il 24% secondo la tabella A, B, C o H.',
+    'Imposta alla fonte (Quellensteuer): trattenuta fiscale mensile applicata dal datore di lavoro svizzero sullo stipendio lordo. In Ticino l\'aliquota dipende da reddito e famiglia: tabelle A, B, C e H per i vecchi frontalieri, R, S, T e U per i nuovi.',
   irpef:
     'IRPEF: imposta sul reddito delle persone fisiche in Italia. Per i frontalieri 2026, scaglioni dal 23% al 43% con franchigia di €10.000.',
   franchigia:
-    'Franchigia fiscale €10.000 per nuovi frontalieri dal 2024: reddito svizzero esente IRPEF fino a questa soglia. Nuovo accordo CH-IT.',
+    'Franchigia fiscale €10.000 per nuovi frontalieri dal 2024: reddito svizzero esente IRPEF fino a questa soglia. La prevede la legge italiana 83/2023.',
   ristorni:
     'Ristorni fiscali: compensazione del 40% dell\'imposta lorda dei frontalieri dell\'art. 9, versata dai Cantoni all\'Italia fino all\'anno fiscale 2033.',
   doppiaimposizione:
@@ -81,7 +81,7 @@ export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
   deduzioni:
     'Deduzioni: importi che riducono il reddito imponibile IRPEF di un frontaliere, ad esempio i contributi previdenziali svizzeri (AVS, LPP) e la franchigia di €10.000 per i nuovi frontalieri, abbassando l\'imposta dovuta in Italia.',
   'nuovo-accordo-2024':
-    'Nuovo Accordo 2024: regime fiscale in vigore per i frontalieri assunti in Svizzera dal 17 luglio 2023, con tassazione concorrente (imposta alla fonte + IRPEF con credito d\'imposta) e franchigia annua di €10.000.',
+    'Nuovo Accordo: regola la tassazione dei frontalieri dal 1° gennaio 2024. I vecchi frontalieri sono tassati solo in Svizzera; i nuovi in entrambi i Paesi, con franchigia di €10.000 e credito per l\'imposta svizzera.',
   'accordo-frontalieri':
     'Accordo frontalieri: intesa bilaterale tra Svizzera e Italia che regola la tassazione dei lavoratori transfrontalieri. Il testo del 23 dicembre 2020, ratificato con Legge 83/2023, ha introdotto dal 2024 il regime dei nuovi frontalieri con franchigia €10.000.',
 
@@ -99,17 +99,17 @@ export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
 
   // ── Sanità ─────────────────────────────────────────────────────────
   lamal:
-    'LAMal: assicurazione malattia obbligatoria svizzera. Copre le cure a carico del salario coordinato.',
+    'LAMal: assicurazione malattia obbligatoria svizzera. Chi abita in Italia può chiedere l\'esenzione entro tre mesi dall\'inizio del lavoro e restare nel servizio sanitario italiano.',
   cmu:
-    'CMU (Copertura Malattia Universale): contribuzione sanitaria italiana dovuta da chi sceglie il SSN invece della LAMal svizzera, calcolata su base reddituale dall\'Agenzia delle Entrate.',
+    'CMU: nome con cui si indica ancora la copertura sanitaria francese dei frontalieri che abitano in Francia. Chi abita in Italia sceglie invece tra LAMal e servizio sanitario italiano.',
   ssn:
-    'SSN (Servizio Sanitario Nazionale): sistema sanitario pubblico italiano, alternativa alla LAMal svizzera per i frontalieri, che possono scegliere l\'iscrizione entro 3 mesi dall\'inizio del rapporto di lavoro in Svizzera.',
+    'SSN (Servizio Sanitario Nazionale): sistema sanitario pubblico italiano, alternativa alla LAMal per i frontalieri che chiedono l\'esenzione al Cantone di lavoro entro 3 mesi dall\'inizio del lavoro in Svizzera.',
   'franchigia-assicurativa':
-    'Franchigia assicurativa: importo annuo che l\'assicurato LAMal paga di tasca propria prima che l\'assicurazione malattia svizzera copra le spese. Le fasce vanno da CHF 300 a CHF 2.500: più alta la franchigia, più basso il premio mensile.',
+    'Franchigia assicurativa: importo annuo che l\'assicurato LAMal paga di tasca propria prima che l\'assicurazione copra le spese. Per gli adulti che abitano in Italia è una sola, CHF 300; quelle fino a CHF 2.500 sono riservate a chi abita in Svizzera.',
   'modelli-assicurativi':
-    'Modelli assicurativi: varianti del piano LAMal che riducono il premio del 15-25% in cambio di vincoli di accesso alle cure — medico di famiglia, HMO (rete di medici) o telemedicina — rispetto al modello standard a libera scelta.',
+    'Modelli assicurativi: varianti della LAMal con premio più basso e accesso alle cure più limitato, come medico di famiglia, HMO o Telmed. Sono riservati a chi abita in Svizzera: chi abita in Italia ha solo il modello standard.',
   ainp:
-    'AINP (Assicurazione contro gli Infortuni Non Professionali): copertura obbligatoria inclusa nel pacchetto LAA per i lavoratori svizzeri con almeno 8 ore settimanali, finanziata dal datore di lavoro, copre gli incidenti fuori dall\'orario lavorativo.',
+    'AINP (Assicurazione contro gli Infortuni Non Professionali): copre gli infortuni nel tempo libero di chi lavora in Svizzera almeno 8 ore alla settimana per lo stesso datore. Di regola il premio è trattenuto dallo stipendio.',
 
   // ── Permessi di soggiorno ──────────────────────────────────────────
   'permesso-g':
@@ -125,13 +125,13 @@ export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
   avs:
     'AVS (Assicurazione Vecchiaia e Superstiti): primo pilastro previdenziale svizzero. Contributo del 5,3% sullo stipendio dei frontalieri.',
   lpp:
-    'LPP: secondo pilastro previdenziale svizzero (cassa pensione aziendale obbligatoria). Contributo dal 7% al 18% dello stipendio coordinato secondo la fascia d\'età.',
+    'LPP: secondo pilastro previdenziale svizzero (cassa pensione aziendale obbligatoria). Accrediti dal 7% al 18% dello stipendio coordinato secondo l\'età; almeno metà dei contributi è a carico del datore.',
   'terzo-pilastro':
-    'Terzo pilastro (3a/3b): previdenza privata svizzera con vantaggi fiscali. Il pilastro 3a è deducibile fino a CHF 7.258 annui per dipendenti.',
+    'Terzo pilastro (3a/3b): previdenza privata svizzera. Versare nel 3a non riduce da solo l\'imposta alla fonte dei frontalieri: in Ticino il ricalcolo va chiesto entro il 31 marzo dell\'anno dopo.',
   rendita:
     'Rendita: pensione periodica erogata dal 1° pilastro AVS o dal 2° pilastro LPP svizzero al raggiungimento dell\'età pensionabile, in alternativa al prelievo del capitale in un\'unica soluzione.',
   'capitale-lpp':
-    'Capitale LPP: somma unica del 2° pilastro svizzero che il frontaliere può prelevare, in tutto o in parte, al rientro definitivo in Italia; tassata in Svizzera con aliquota agevolata separata (4-12% secondo cantone e importo).',
+    'Capitale LPP: somma unica del 2° pilastro svizzero, alternativa alla rendita. Per chi abita in Italia si applica di norma un\'imposta sostitutiva del 5%.',
   'prestazione-libero-passaggio':
     'Prestazione di libero passaggio: capitale della cassa pensione LPP accumulato da un frontaliere UE/AELS che lascia definitivamente la Svizzera. La parte sovraobbligatoria è riscuotibile subito, la parte obbligatoria resta vincolata su un conto di libero passaggio fino all\'età pensionabile.',
 
@@ -151,13 +151,13 @@ export const GLOSSARY_TERM_DEFINITIONS: Readonly<Record<string, string>> = {
   ipg:
     'IPG (Indennità di Perdita di Guadagno): prestazione svizzera del 1° pilastro che compensa la perdita di reddito durante servizio militare, civile o maternità/paternità, finanziata con lo stesso contributo AVS/AI/IPG del 5,3% dello stipendio.',
   ac:
-    'AC (Assicurazione contro la Disoccupazione): contributo obbligatorio svizzero pari all\'1,1% dello stipendio lordo fino a un tetto salariale, che dà diritto all\'indennità di disoccupazione in caso di licenziamento durante il rapporto di lavoro in Svizzera.',
+    'AC (Assicurazione contro la Disoccupazione): contributo obbligatorio svizzero, 1,1% dello stipendio fino a CHF 148.200 l\'anno. Chi abita in Italia e perde il lavoro chiede la NASpI all\'INPS, con il documento U1.',
   naspi:
     'NASpI (Nuova Assicurazione Sociale per l\'Impiego): indennità di disoccupazione italiana, fino a 24 mesi, richiedibile dal frontaliere licenziato tramite il formulario PD U1 che totalizza i contributi versati alla cassa AC svizzera.',
   'assegni-familiari':
     'Assegni familiari: prestazione erogata dal datore di lavoro svizzero indipendentemente dalla residenza dei figli; in Ticino ammontano a CHF 215 al mese per figlio fino a 16 anni e CHF 268 al mese per figli in formazione fino a 25 anni.',
   tredicesima:
-    'Tredicesima: mensilità aggiuntiva pari a un dodicesimo dello stipendio annuo lordo, obbligatoria in Svizzera nei settori coperti da CCL (industria, edilizia, commercio, ospitalità in Ticino) e sempre dovuta in Italia.',
+    'Tredicesima: mensilità aggiuntiva pari a un dodicesimo dello stipendio annuo lordo, sempre dovuta in Italia. In Svizzera spetta solo se la prevede il contratto di lavoro o il contratto collettivo.',
 };
 
 /** Look up the shared definition for a glossario term by its IT URL slug. */
