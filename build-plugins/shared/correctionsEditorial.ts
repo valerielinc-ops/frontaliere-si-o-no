@@ -14,6 +14,6 @@ export function renderCorrectionsEditorial(locale: CorrectionsLocale, log: Corre
     `<ul>${copy.requirements.map((text) => `<li>${escapeHtml(text)}</li>`).join('')}</ul>`,
     h2(copy.handling), p(copy.handlingText), h2(copy.typesTitle),
     ...Object.entries(copy.labels).map(([key, label]) => `<h3>${escapeHtml(label)}</h3>${p(copy.types[key as keyof typeof copy.types])}`),
-    h2(copy.log), entries.length === 0 ? p(copy.empty) : p(copy.sourceNote) + `<ol>${entries.map((entry) => `<li><time datetime="${escapeHtml(entry.date)}">${escapeHtml(entry.date.slice(0, 10))}</time> — ${escapeHtml(copy.labels[entry.type as keyof typeof copy.labels] || entry.type)} — ${escapeHtml(copy.article)}: ${escapeHtml(entry.articleId)}${p(entry.description)}</li>`).join('')}</ol>`,
+    h2(copy.log), entries.length === 0 ? p(copy.empty) : p(copy.sourceNote) + `<ol>${entries.map((entry) => `<li><time datetime="${escapeHtml(entry.date)}">${escapeHtml(entry.date.slice(0, 10))}</time> — ${escapeHtml(copy.labels[entry.type as keyof typeof copy.labels] || entry.type)} — ${escapeHtml(copy.article)}: ${escapeHtml(entry.articleId)}${(entry.descriptionByLocale?.[locale] ?? entry.description).split('\n').map(p).join('')}</li>`).join('')}</ol>`,
   ];
 }

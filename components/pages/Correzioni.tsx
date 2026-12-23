@@ -52,7 +52,7 @@ export const Correzioni: React.FC = () => {
                 <time dateTime={entry.date}>{Number.isNaN(Date.parse(entry.date)) ? entry.date : new Date(entry.date).toLocaleDateString(DATE_LOCALES[locale], { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>
                 <span>{copy.labels[entry.type as CorrectionType] || entry.type}</span>
                 <span>{copy.article}: {entry.articleId}</span>
-              </div><p className="text-sm text-subtle leading-relaxed">{entry.description}</p>
+              </div><p className="text-sm text-subtle leading-relaxed whitespace-pre-line">{entry.descriptionByLocale?.[locale] ?? entry.description}</p>
             </li>)}</ol>
           </>}
         </Section>

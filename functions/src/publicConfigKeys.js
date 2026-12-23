@@ -15,6 +15,10 @@ export const PUBLIC_CONFIG_KEYS = [
   'ADS_CONSENT_REPROMPT',
   'ADS_CONSENT_REPROMPT_FIRST_HOURS',
   'ADS_CONSENT_REPROMPT_REPEAT_HOURS',
+  // nav-v1: phone test of how a job ad opens (services/navExperiment.ts). Off by default.
+  'ADS_NAV_EXPERIMENT_ARMS',
+  'ADS_NAV_EXPERIMENT_ENABLED',
+  'ADS_NAV_EXPERIMENT_FORCE',
   'APPLICATION_INTENT_RANKING_ENABLED',
   // «Chi contattare in azienda»: `on` shows the promise line in the offers. Off by default; the page follows APPLICATION_CONTACTS.
   'APPLICATION_CONTACTS_PROMISE',

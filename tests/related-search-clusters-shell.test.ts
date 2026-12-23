@@ -6,6 +6,7 @@ import {
   getRelatedSearchClusterFamilyKey,
   renderClusterPage,
   isClusterBelowFloor,
+  markReachedSitemap,
   selectRelatedClusterLinks,
   stripHreflangForClusterMirror,
 } from '../build-plugins/relatedSearchClustersPlugin';
@@ -14,6 +15,7 @@ import { buildFlatBridgeFromSibling } from '../build-plugins/flatHtmlRedirectPlu
 import { countHreflangLinks } from '../build-plugins/shared/headLinkPatterns';
 import { SPA_ENTRY_JS_FILENAME, SPA_ENTRY_CSS_FILENAME } from '../build-plugins/shared/spaEntryFilenames';
 import { AD_SLOTS } from '../services/adsenseSlots';
+import { _resetForTests, getTrafficEvidenceFilter } from '../build-plugins/shared/trafficEvidenceFilter';
 
 const tmpDirs: string[] = [];
 
@@ -517,7 +519,9 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     });
 
     expect(page.html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
-    expect(page.html).not.toContain('ricerca-floor-test');
+    // The bridge, not the full page: the short intro is not rendered.
+    expect(page.html).toContain('<!--REDIRECT_STUB-->');
+    expect(page.html).not.toContain('Non-empty AI intro.');
   });
 
   it('is true below floor when the enriched intro is present but blank', () => {
@@ -525,7 +529,7 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     expect(isClusterBelowFloor(belowFloorCtx, enriched)).toBe(true);
   });
 
-  it('renderClusterPage emits a noindex hub bridge, not self-canonical, when below floor', () => {
+  it('renderClusterPage emits a noindex self-canonical bridge with the real ads, when below floor', () => {
     const distDir = makeDist();
     const page = renderClusterPage({
       distDir,
@@ -537,10 +541,76 @@ describe('below-floor bridge floor decision (issue #4303 item 4 / run 2963670705
     });
 
     expect(page.html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
-    // `page.loc` is always the cluster's own URL (bridge or not) — a bridge's
-    // HTML canonical must point elsewhere (the hub), never back at itself.
-    expect(page.html).not.toContain(`<link rel=canonical href="${page.loc}"`);
-    expect(page.html).not.toContain('ricerca-floor-test');
+    // One signal: noindex. The canonical names the page itself, not the hub.
+    expect(page.html).toMatch(new RegExp(`<link rel="?canonical"? href="${page.loc}"`));
+    expect(page.html).not.toContain('<ul>');
+  });
+
+  it('a bridge lists the matching ads it has, and links them', () => {
+    const page = renderClusterPage({
+      distDir: makeDist(),
+      dateStamp: '2026-07-18',
+      ctx: { ...aboveFloorCtx, matchingJobs: aboveFloorCtx.matchingJobs.slice(0, 2) },
+      enriched: undefined,
+      hreflang: [],
+      related: [],
+    });
+    expect(page.html).toContain('Annunci trovati');
+    expect(page.html).toContain('/cerca-lavoro-ticino/job-a/');
+    expect(page.html).toContain('Job B · Co · Lugano');
+  });
+
+  it('keeps a once-published page at two ads and drops it below that', () => {
+    const jobs = aboveFloorCtx.matchingJobs;
+    const at = (count: number, reachedSitemap: boolean) =>
+      isClusterBelowFloor({ ...belowFloorCtx, matchingJobs: jobs.slice(0, count), reachedSitemap }, undefined);
+    expect(at(2, false)).toBe(true);
+    expect(at(2, true)).toBe(false);
+    expect(at(1, true)).toBe(true);
+    expect(at(3, false)).toBe(false);
+  });
+
+  describe('the «already in a sitemap» floor reads the URL ledger fail-closed', () => {
+    const twoAds = () => ({
+      ...aboveFloorCtx,
+      cantonGroup: '_AGGREGATE_',
+      matchingJobs: aboveFloorCtx.matchingJobs.slice(0, 2),
+    });
+    const render = (ctx: any) => renderClusterPage({
+      distDir: makeDist(),
+      dateStamp: '2026-07-18',
+      ctx,
+      enriched: undefined,
+      hreflang: [],
+      related: [],
+    });
+    const ledgerWith = (paths: string[]) => {
+      const root = makeDist();
+      mkdirSync(join(root, 'data'), { recursive: true });
+      writeFileSync(
+        join(root, 'data', 'url-first-seen.json'),
+        JSON.stringify(Object.fromEntries(paths.map((path) => [path, '2026-01-01']))),
+      );
+      _resetForTests();
+      return getTrafficEvidenceFilter(root);
+    };
+    afterEach(() => _resetForTests());
+
+    it('aborts on an empty ledger instead of dropping indexed pages', () => {
+      expect(() => markReachedSitemap(twoAds(), ledgerWith([]))).toThrow(/ledger is empty/);
+    });
+
+    it('keeps a two-ad cluster indexable when its URL is in the ledger', () => {
+      const ctx = twoAds();
+      markReachedSitemap(ctx, ledgerWith([new URL(render(twoAds()).loc).pathname]));
+      expect(render(ctx).html).toMatch(/<meta name="?robots"? content="?index, follow/);
+    });
+
+    it('makes a two-ad cluster noindex when the ledger has no entry for it', () => {
+      const ctx = twoAds();
+      markReachedSitemap(ctx, ledgerWith(['/un-altra-pagina/']));
+      expect(render(ctx).html).toMatch(/<meta name="?robots"? content="?noindex,follow"?/);
+    });
   });
 
   it('renderClusterPage emits a self-canonical index,follow page at/above floor', () => {

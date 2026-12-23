@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
 import { parsePlateAuctionApiSnapshot } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
+import { plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
 
 const row = (sourceKey: string, plate: string, price: number) => ({
   id: plate.toLowerCase(), sourceKey, canton: sourceKey, platePrefix: sourceKey, normalizedPlate: plate, currentBidChf: price,
@@ -87,6 +88,19 @@ describe('plate auctions page and source states', () => {
     expect(screen.getByText('Andamento delle letture')).toBeTruthy();
     expect(text).toContain('20 dic 2026');
     unmount();
+  });
+
+  it('shows the H1 the static page serves on rankings, catalogue and single plate', async () => {
+    const cases = [
+      [{ locale: 'it', view: 'rankings' }, plateRankingsHeading('it')],
+      [{ locale: 'it', view: 'directory', canton: 'GR' }, plateDirectoryHeading('it', 'Grigioni')],
+      [{ locale: 'it', view: 'detail', canton: 'GR', plate: 'GR100' }, plateDetailHeading('it', 'GR100', 'Grigioni')],
+    ] as const;
+    for (const [path, heading] of cases) {
+      const view = await open(path);
+      await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading));
+      view.unmount();
+    }
   });
 
   it('reads a status outside the vocabulary as degraded instead of dropping the source', () => {

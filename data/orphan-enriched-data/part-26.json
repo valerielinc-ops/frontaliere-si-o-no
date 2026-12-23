@@ -28592,10 +28592,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
-        "en": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
+        "it": "fisioterapista-diplomato-a-nel-team-di-medicina-interna-40-100-physio-swiss-vallese",
+        "en": "qualified-physiotherapist-team-internal-medicine-40-100-physio-swiss-vallese",
         "de": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
-        "fr": "dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese"
+        "fr": "physiotherapeute-diplome-e-equipe-de-medecine-interne-40-100-physio-swiss-vallese"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vallese/dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
@@ -28603,12 +28603,13 @@
         "de": "/de/jobs-im-wallis/dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese",
         "fr": "/fr/trouver-emploi-valais/dipl-physiotherapeutin-en-team-innere-medizin-40-100-physio-swiss-vallese"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164784/dipl-physiotherapeutin-en-team-innere-medizin-40-100",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -64315,9 +64316,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully",
-        "en": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully",
-        "de": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully",
+        "it": "fisioterapia-per-80-tasso-di-attivita-per-discutere-physio-swiss-1926-fully",
+        "en": "physiotherapy-for-80-activity-rate-to-discuss-physio-swiss-1926-fully",
+        "de": "physiotherapie-fur-80-aktivitatsrate-zu-diskutieren-physio-swiss-1926-fully",
         "fr": "physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully"
       },
       "localePaths": {
@@ -64326,12 +64327,13 @@
         "de": "/de/jobs-im-wallis/physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully",
         "fr": "/fr/trouver-emploi-valais/physiotherapeute-pour-un-taux-d-activite-a-80-a-discuter-physio-swiss-fully"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164276/physiotherapeute-pour-un-taux-dactivite-a-80-a-discuter",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -88480,6 +88482,64 @@
       ]
     },
     {
+      "slug": "stv-filialleiter-in-denner-gqthkh",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/stv-filialleiter-in-denner-gqthkh/",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/stv-filialleiter-in-denner-gqthkh/"
+      },
+      "queries": [
+        {
+          "query": "lohn stellvertretender filialleiter denner",
+          "clicks": 0,
+          "impressions": 5
+        }
+      ],
+      "totalImpressions": 5,
+      "totalClicks": 0,
+      "topQuery": "lohn stellvertretender filialleiter denner",
+      "title": "Stv filialleiter in gqthkh",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Denner",
+      "companyKey": "denner",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "stv-filialleiter-in-denner-gqthkh",
+        "en": "stv-filialleiter-in-denner-gqthkh",
+        "de": "stv-filialleiter-in-denner-gqthkh",
+        "fr": "stv-filialleiter-in-denner-gqthkh"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/stv-filialleiter-in-denner-gqthkh",
+        "en": "/en/find-jobs-ticino/stv-filialleiter-in-denner-gqthkh",
+        "de": "/de/jobs-im-tessin/stv-filialleiter-in-denner-gqthkh",
+        "fr": "/fr/trouver-emploi-tessin/stv-filialleiter-in-denner-gqthkh"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "stv-leiter-finanzen-a-100-opus-personal-ag-zweigniederlassung-altdorf-bern",
       "locale": "de",
       "path": "/de/jobs-in-bern/stv-leiter-finanzen-a-100-opus-personal-ag-zweigniederlassung-altdorf-bern",
@@ -97838,7 +97898,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "de": "verkaufer-in-denner"
+        "de": "verkaufer-in-denner",
+        "it": "verkaufer-in-denner-kappel-am-albis",
+        "en": "verkaufer-in-denner-kappel-am-albis",
+        "fr": "verkaufer-in-denner-kappel-am-albis"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/verkaufer-in-denner-kappel-am-albis",

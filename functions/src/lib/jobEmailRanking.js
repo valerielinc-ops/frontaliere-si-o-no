@@ -384,6 +384,11 @@ function orderByNewnessWithinRelevanceBands(candidates, nowMs) {
  * tail, so a short list stays short and the dropped ones remain eligible for
  * the next email (callers mark as sent only the jobs they render). `null`
  * turns it off (alert created for a single company).
+ *
+ * `preferred` puts the jobs it accepts before every other one, in every
+ * variant: each of the two groups is ordered on its own. When the capped
+ * preferred group reaches `preferredFloor` cards, the others are left out;
+ * below it they complete the list (job alert naming a town).
  */
 export function rankEmailJobs(jobs, {
   variant = JOB_EMAIL_RANKING_VARIANTS.control,
@@ -393,6 +398,8 @@ export function rankEmailJobs(jobs, {
   now = Date.now(),
   rankingMetadata = null,
   maxPerEmployer = MAX_JOBS_PER_EMPLOYER,
+  preferred = null,
+  preferredFloor = 0,
 } = {}) {
   const source = Array.isArray(jobs) ? jobs : [];
   const safeLimit = Math.max(0, Math.trunc(limit));
@@ -433,23 +440,35 @@ export function rankEmailJobs(jobs, {
     };
   });
 
-  const ordered = affinityOrdering
-    ? diversifyEqualRankGroups(
-      // Array.prototype.sort is stable: equal scores keep the matcher order.
-      [...candidates].sort((a, b) => b.ranking.rankingScore - a.ranking.rankingScore),
-      (candidate) => candidate.ranking.rankingScore,
-    )
-    : newnessOrdering
-      ? diversifyEqualRankGroups(
-        orderByNewnessWithinRelevanceBands(candidates, nowMs),
-        (candidate) => candidate.ranking.relevanceScore,
-      )
-    : diversifyEqualRankGroups(candidates, (candidate) => candidate.ranking.relevanceScore);
+  const order = (group) => {
+    if (affinityOrdering) {
+      return diversifyEqualRankGroups(
+        // Array.prototype.sort is stable: equal scores keep the matcher order.
+        [...group].sort((a, b) => b.ranking.rankingScore - a.ranking.rankingScore),
+        (candidate) => candidate.ranking.rankingScore,
+      );
+    }
+    return diversifyEqualRankGroups(
+      newnessOrdering ? orderByNewnessWithinRelevanceBands(group, nowMs) : group,
+      (candidate) => candidate.ranking.relevanceScore,
+    );
+  };
+  const first = typeof preferred === 'function'
+    ? new Set(candidates.filter((candidate) => preferred(candidate.job)))
+    : null;
+  const ordered = first
+    ? [...order([...first]), ...order(candidates.filter((candidate) => !first.has(candidate)))]
+    : order(candidates);
 
-  const capped = capJobsPerEmployer(ordered, {
+  // The cap runs on the final order, so the preferred jobs take its places first.
+  let capped = capJobsPerEmployer(ordered, {
     max: maxPerEmployer,
     keyOf: (candidate) => employerCapKey(candidate.job),
   });
+  if (first && preferredFloor > 0) {
+    const local = capped.filter((candidate) => first.has(candidate));
+    if (local.length >= preferredFloor) capped = local;
+  }
 
   return capped.slice(0, safeLimit).map((candidate, index) => {
     const job = candidate.job || candidate;

@@ -71,7 +71,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.pension.q8': 'How is the 2nd pillar withdrawal taxed?',
  'faq.questions.pension.a8': 'In Switzerland: reduced withholding tax (approximately 5-8% in Ticino). In Italy: taxed as capital income at 5% (preferential rate for foreign pension benefits). Must be declared in Quadro RM of the Modello Redditi. The tax credit for Swiss taxes paid is deductible.',
  'faq.questions.daily.q1': 'How long does it take to cross the border?',
- 'faq.questions.daily.a1': 'During peak hours (7:00-8:30 and 17:00-18:30): 20-60 minutes at main crossings. Off-peak: 5-10 minutes.',
+ 'faq.questions.daily.a1': 'It depends on the crossing and the hour: the longest waits tend to come when commuters enter Ticino in the morning and return in the late afternoon. Before leaving, check the latest measured wait on the border traffic page.',
  'faq.questions.daily.q2': 'Which border crossing is fastest?',
  'faq.questions.daily.a2': 'Depends on destination. Brogeda/Chiasso for Lugano, Ponte Tresa for western Lugano area, Stabio for Mendrisio. Check real-time traffic.',
  'faq.questions.daily.q3': 'Is the train or car better?',

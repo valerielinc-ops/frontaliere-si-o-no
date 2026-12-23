@@ -7,7 +7,7 @@ import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-sto
 
 vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
-  return { ...actual, ALL_CANTON_CODES: ['TI', 'VS', 'SG', 'ZH', 'BL'] };
+  return { ...actual, ALL_CANTON_CODES: ['TI', 'VS', 'SG', 'ZH', 'BL', 'BE'] };
 });
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -39,6 +39,10 @@ it('renders the archived text of rows without canton only when the place names o
   const wilSg = 'metzgerin-fleisch-beispiel-wil-sg';
   const wil = 'metzgerin-fleisch-beispiel-wil';
   const moved = 'metzgerin-fleisch-beispiel-aesch-bl';
+  const visp = 'metzgerin-fleisch-beispiel-visp';
+  // «Biel» is not the register's name for the town: only their own slug proves these rows.
+  const biel = 'metzgerin-fleisch-beispiel-biel';
+  const bielMoved = 'fleischfachkraft-fleisch-beispiel-biel';
   const route = (canton: string, slug: string) => buildCanonicalJobDetailPath('de', canton, slug);
   const routes = (canton: string, slug: string) => Object.fromEntries(
     (['it', 'en', 'de', 'fr'] as const).map((locale) => [locale, buildCanonicalJobDetailPath(locale, canton, slug)]),
@@ -62,13 +66,18 @@ it('renders the archived text of rows without canton only when the place names o
     // with no memory budget, so their pages come from the disk overflow.
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archivedRow(sion, 'Sion', 'SITTENTEXT')]));
     const slice = path.join(slices, 'example.json');
-    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT'), archivedRow(moved, 'Aesch BL', 'AESCHTEXT')]);
+    const sliceBody = JSON.stringify([archivedRow(wilSg, 'Wil SG', 'WILSGTEXT'), archivedRow(wil, 'Wil', 'WILTEXT'), archivedRow(moved, 'Aesch BL', 'AESCHTEXT'), archivedRow(visp, 'Visp', 'VISPTEXT'),
+      { ...archivedRow(biel, 'Biel', 'BIELTEXT'), canton: 'BE' }, { ...archivedRow(bielMoved, 'Biel', 'BIELMOVEDTEXT'), canton: 'BE' }]);
     fs.writeFileSync(slice, sliceBody);
     writeAllKnownJobSlugs({
       [sion]: routes('VS', sion),
       [wilSg]: routes('SG', wilSg),
       [wil]: routes('SG', wil),
       [moved]: routes('ZH', moved),
+      [biel]: routes('BE', biel),
+      [bielMoved]: routes('ZH', bielMoved),
+      // Registered in German: the other languages point to a translated address.
+      [visp]: { ...routes('VS', 'macellaia-fleisch-beispiel-visp'), de: route('VS', visp) },
     }, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', 'de');
@@ -81,7 +90,7 @@ it('renders the archived text of rows without canton only when the place names o
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
     const file = (canton: string, slug: string): string => path.join(dist, route(canton, slug), 'index.html');
 
-    for (const [canton, slug, marker] of [['VS', sion, 'SITTENTEXT'], ['SG', wilSg, 'WILSGTEXT']] as const) {
+    for (const [canton, slug, marker] of [['VS', sion, 'SITTENTEXT'], ['SG', wilSg, 'WILSGTEXT'], ['VS', visp, 'VISPTEXT'], ['BE', biel, 'BIELTEXT']] as const) {
       const html = fs.readFileSync(file(canton, slug), 'utf8');
       expect(html).toContain(`Metzgerin ${marker}`);
       expect(html).toContain('Einhaltung der Hygienevorschriften');
@@ -100,6 +109,9 @@ it('renders the archived text of rows without canton only when the place names o
     // The registry serves this slug in another section: its page stays there.
     expect(fs.existsSync(file('BL', moved))).toBe(false);
     expect(fs.readFileSync(file('ZH', moved), 'utf8')).not.toContain('AESCHTEXT');
+    // A recorded canton does move it: the old address redirects (expired-own-slug-served-routes).
+    expect(fs.existsSync(file('ZH', bielMoved))).toBe(false);
+    expect(fs.readFileSync(file('BE', bielMoved), 'utf8')).toContain('BIELMOVEDTEXT');
     // The build fills the canton in memory only.
     expect(fs.readFileSync(slice, 'utf8')).toBe(sliceBody);
   } finally {

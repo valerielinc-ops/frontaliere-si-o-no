@@ -11,7 +11,6 @@ import { parseSfsGroupDetail } from '../scripts/lib/sfs-group-job-parser.mjs';
 import { parseHoneggerDetailPage } from '../scripts/lib/honegger-job-parser.mjs';
 import { buildFallbackCanonicalContent } from '../services/jobs/canonicalFallback';
 import { buildJobMetaDescription } from '../build-plugins/shared/jobMetaDescription';
-import { clampMetaDescription } from '../build-plugins/shared/titleSuffix';
 
 const encoded = 'Kenntnisse f&uuml;r Qualit&agrave; &lpar;R&amp;D&rpar; &#128640; &#x1F9EA; &lt;SQL&gt; &amp;lt;literal&amp;gt;';
 const decoded = 'Kenntnisse für Qualità (R&D) 🚀 🧪 <SQL> &lt;literal&gt;';
@@ -106,9 +105,8 @@ describe('HTML entity publication boundaries', () => {
     // the already-decoded body. The assembly must not decode anything twice.
     const description = boundary<string>(file, 'description', {
       buildJobMetaDescription, locale: 'en', localizedTitle: 'Analyst &amp;eacute; &#x1D400;',
-      job: { company: 'H&ocirc;pital', location: 'Citt&agrave;' }, cleanDesc,
+      job: { company: 'H&ocirc;pital', location: 'Citt&agrave;' }, cleanDesc, titleDistinction: '',
     }, 'buildJobMetaDescription');
-    expect(description).toContain(`${metaIntro} ${cleanDesc}`);
-    expect(description).toBe(clampMetaDescription(`${metaIntro} ${cleanDesc} Apply now on Frontaliere Ticino.`, undefined, 'en'));
+    expect(description).toBe(`${metaIntro} ${cleanDesc}. Apply now on Frontaliere Ticino. Read duties and requirements.`);
   });
 });

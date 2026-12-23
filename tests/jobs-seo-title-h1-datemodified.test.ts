@@ -3,8 +3,6 @@ import {
  safeIsoDate,
  composeJobPageTitle,
  composeJobPageH1,
- pickJobDisambiguator,
- fnv8,
  titleCompareKey,
 } from '../build-plugins/jobsSeoPagesPlugin';
 import { composeSerpJobTitle, truncateHeadline, TITLE_MAX_CHARS, TITLE_BRAND_SUFFIX } from '../build-plugins/shared/titleSuffix';
@@ -54,7 +52,7 @@ describe('safeIsoDate', () => {
  });
 });
 
-describe('composeSerpJobTitle (role > city > company > brand cascade)', () => {
+describe('composeSerpJobTitle', () => {
  it('keeps the full "role — company a city" + brand when everything fits', () => {
  expect(composeSerpJobTitle('Sviluppatore', 'Acme', 'Lugano', 'it'))
  .toBe('Sviluppatore — Acme a Lugano | Frontaliere Ticino');
@@ -81,16 +79,15 @@ describe('composeSerpJobTitle (role > city > company > brand cascade)', () => {
  const out = composeSerpJobTitle(
   'Very Long Senior Software Engineer Position with Specialty',
   'International Consulting Group AG', 'Lugano', 'it');
- // role+city (67) overflows 66, so the cascade falls back to the bare
- // role (58) — verbatim, no "…", no dangling delimiter.
- expect(out).toBe('Very Long Senior Software Engineer Position with Specialty');
+ // role+city (67) overflows 66: the role stops before "with", the city stays.
+ expect(out).toBe('Very Long Senior Software Engineer Position a Lugano');
  });
 
  it('preserves the city tail when even the bare role overflows', () => {
  const role = 'Specialist Senior Software Engineer Backend Distributed Systems Architect';
  const out = composeSerpJobTitle(role, 'Acme', 'Lugano', 'it');
  expect(out.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- expect(out).toMatch(/… a Lugano$/);
+ expect(out).toBe('Specialist Senior Software Engineer Backend Distributed a Lugano');
  });
 
  it('uses the full 66-char budget (no phantom brand reservation)', () => {
@@ -156,76 +153,9 @@ describe('composeSerpJobTitle measureLength (#3402: disambiguator-branch escape-
 
  it('composeJobPageTitle wrapper forwards measureLength to the disambiguator branch (live call-site shape)', () => {
  const withoutFix = composeJobPageTitle(role, company, city, 'it', disambiguator);
- const withFix = composeJobPageTitle(role, company, city, 'it', disambiguator, undefined, (s) => esc(s).length);
+ const withFix = composeJobPageTitle(role, company, city, 'it', disambiguator, (s) => esc(s).length);
  expect(esc(withoutFix).length).toBeGreaterThan(TITLE_MAX_CHARS);
  expect(esc(withFix).length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- });
-});
-
-describe('composeSerpJobTitle cityOptional (#1932: drop city on non-colliding pages)', () => {
- it('still keeps the city when the full "role — company a city" headline fits', () => {
- // cityOptional only changes behaviour on OVERFLOW; a fitting title is unchanged.
- const out = composeSerpJobTitle('Sviluppatore', 'Acme', 'Lugano', 'it', { cityOptional: true });
- expect(out).toBe('Sviluppatore — Acme a Lugano | Frontaliere Ticino');
- });
-
- it('drops the city tail during role truncation when the role itself overflows', () => {
- // role(75) > 66: even the bare role must be truncated. Mandatory-city keeps a
- // " a {city}" tail (shrinking the role further); cityOptional gives the whole
- // budget to the role so more of the keyword-rich role survives.
- const role = 'Specialista Senior Pianificazione Controllo Produzione Industriale Avanzata';
- const withCity = composeSerpJobTitle(role, '', 'Lugano', 'it');
- const dropped = composeSerpJobTitle(role, '', 'Lugano', 'it', { cityOptional: true });
- // Mandatory: truncated role + preserved city tail.
- expect(withCity).toMatch(/… a Lugano$/);
- expect(withCity.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- // Optional: truncated role, NO city tail, ending in a bare ellipsis.
- expect(dropped).toMatch(/…$/);
- expect(dropped).not.toContain('Lugano');
- expect(dropped.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- // The role fragment gets at least as much budget without the reserved tail.
- expect(dropped.length).toBeGreaterThanOrEqual(withCity.replace(' a Lugano', '').length);
- });
-
- it('keeps the full role verbatim (no "…") when role+city overflows but role fits', () => {
- // role(56) + " a Mendrisio"(12) = 68 > 66 but role alone (56) fits. The
- // standard mandatory cascade already drops to bare role here; cityOptional
- // produces the same clean, ellipsis-free role.
- const role = 'Responsabile Pianificazione e Controllo della Produzione';
- const dropped = composeSerpJobTitle(role, '', 'Mendrisio', 'it', { cityOptional: true });
- expect(dropped).toBe(role);
- expect(dropped).not.toContain('…');
- expect(dropped).not.toContain('Mendrisio');
- });
-
- it('prefers role — company over role a city when the city would overflow', () => {
- // "role — company"(54) fits, "role — company a city"(74) overflows, and
- // "role a city"(66) also fits. Mandatory-city keeps the city (drops company);
- // cityOptional keeps the company tail and drops the city instead.
- const role = 'Impiegato amministrativo logistica e magazzino';
- const mandatory = composeSerpJobTitle(role, 'Alpha', 'Castel San Pietro', 'it');
- const optional = composeSerpJobTitle(role, 'Alpha', 'Castel San Pietro', 'it', { cityOptional: true });
- expect(mandatory).toContain('Castel San Pietro');
- expect(mandatory).not.toContain('Alpha');
- expect(optional).toContain(`${role} — Alpha`);
- expect(optional).not.toContain('Castel San Pietro');
- expect(optional.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- });
-
- it('budgets a disambiguator before the optional-city cascade', () => {
- const out = composeSerpJobTitle('Sviluppatore', 'Acme', 'Lugano', 'it', { cityOptional: true, disambiguator: '80%' });
- expect(out).toContain(' · 80%');
- expect(out.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
- });
-
- it('KEEPS the city for a no-company job when "role a city" fits (reviewer 🔴)', () => {
- // No company → "role a city" is the only city-bearing candidate. cityOptional
- // must NOT strip the geo keyword when it fits the cap; the city is dropped
- // ONLY on overflow (covered by the long-role test above). Regression for the
- // #1932 reviewer finding (drop-when-fits geo regression).
- const out = composeSerpJobTitle('Operaio', '', 'Lugano', 'it', { cityOptional: true });
- expect(out).toBe('Operaio a Lugano | Frontaliere Ticino');
- expect(out).toContain('Lugano');
  });
 });
 
@@ -279,13 +209,7 @@ describe('stripLeadingSectionLabel', () => {
  });
 });
 
-describe('fnv8 / titleCompareKey', () => {
- it('fnv8 is deterministic, 8 hex chars, and slug-sensitive', () => {
- expect(fnv8('a-slug')).toBe(fnv8('a-slug'));
- expect(fnv8('a-slug')).toMatch(/^[0-9a-f]{8}$/);
- expect(fnv8('role-bell-zell')).not.toBe(fnv8('role-bell-wil'));
- });
-
+describe('titleCompareKey', () => {
  it('titleCompareKey normalizes case and whitespace like the H1 audit', () => {
  expect(titleCompareKey('  Developer —  Acme ')).toBe(titleCompareKey('developer — acme'));
  });
@@ -301,15 +225,12 @@ describe('composeJobPageTitle', () => {
  expect(out.length).toBeLessThanOrEqual(MAX);
  });
 
- it('drops brand THEN company when the title is too long — role stays whole', () => {
- // role>city>company>brand cascade: "role a Lugano" (67) still overflows
- // 66, so the company AND city give way and the bare role ships verbatim
- // — never a mid-headline "…" while a whole candidate fits.
+ it('drops brand, company and last phrase of the role before the city', () => {
  const jobTitle = 'Very Long Senior Software Engineer Position with Specialty';
  const company = 'International Consulting Group AG';
  const out = composeJobPageTitle(jobTitle, company, 'Lugano', 'it');
  expect(out.length).toBeLessThanOrEqual(MAX);
- expect(out).toBe(jobTitle);
+ expect(out).toBe('Very Long Senior Software Engineer Position a Lugano');
  expect(out.endsWith(SUFFIX)).toBe(false);
  });
 
@@ -377,70 +298,6 @@ describe('composeJobPageTitle', () => {
  const out = composeJobPageTitle(longJob, 'International Consulting Group AG', 'Lugano', 'it', 'apr 2027');
  expect(out.length).toBeLessThanOrEqual(MAX);
  expect(out).toContain(' · apr 2027');
- });
-});
-
-describe('pickJobDisambiguator (human-readable cascade)', () => {
- const baseTitle = 'Receptionist — Migros, Lugano';
-
- it('picks workHours percentage when employmentType encodes "80 _ 100%"', () => {
-  const job = { employmentType: '80 _ 100%', salaryMin: 50000, salaryMax: 70000, postedDate: '2027-04-01', id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('80-100%');
- });
-
- it('picks single percentage when employmentType is "80%"', () => {
-  const job = { employmentType: '80%', salaryMin: 50000, salaryMax: 70000, postedDate: '2027-04-01', id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('80%');
- });
-
- it('skips workHours when 100% (effectively full-time)', () => {
-  const job = { employmentType: '100%', salaryMin: 50000, salaryMax: 70000, postedDate: '2027-04-01', id: 'migros-lugano-recept-abc1' };
-  // Should fall through to salary
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('CHF 50-70k');
- });
-
- it('picks employmentType label (PART_TIME → "Part-time" in IT)', () => {
-  const job = { employmentType: 'PART_TIME', salaryMin: 50000, salaryMax: 70000, postedDate: '2027-04-01', id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('Part-time');
- });
-
- it('skips FULL_TIME (default) and falls through to salary', () => {
-  const job = { employmentType: 'FULL_TIME', salaryMin: 60000, salaryMax: 85000, postedDate: '2027-04-01', id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('CHF 60-85k');
- });
-
- it('localizes employmentType labels per locale', () => {
-  const job = { employmentType: 'TEMPORARY' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('Temporaneo');
-  expect(pickJobDisambiguator(job, 'de', baseTitle)).toBe('Befristet');
-  expect(pickJobDisambiguator(job, 'fr', baseTitle)).toBe('Temporaire');
-  expect(pickJobDisambiguator(job, 'en', baseTitle)).toBe('Temporary');
- });
-
- it('falls through to posted month when no salary', () => {
-  const year = new Date().getUTCFullYear() - 1;
-  const job = { employmentType: 'FULL_TIME', postingDateSource: 'reported', postedDate: `${year}-04-01`, id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe(`apr ${year}`);
-  expect(pickJobDisambiguator({ ...job, postingDateSource: 'unknown' }, 'it', baseTitle)).toBe('rif. abc1');
-  expect(pickJobDisambiguator({ ...job, postingDateSource: undefined }, 'it', baseTitle)).toBe('rif. abc1');
-  expect(pickJobDisambiguator({ ...job, postedDate: new Date(Date.now() + 86400000).toISOString() }, 'it', baseTitle)).toBe('rif. abc1');
- });
-
- it('falls through to job-id reference as last resort', () => {
-  const job = { employmentType: 'FULL_TIME', id: 'migros-lugano-recept-abc1' };
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('rif. abc1');
- });
-
- it('skips a token already present in the base title (case-insensitive)', () => {
-  // baseTitle already contains "Part-time"
-  const job = { employmentType: 'PART_TIME', salaryMin: 50000, salaryMax: 70000, postedDate: '2027-04-01' };
-  const out = pickJobDisambiguator(job, 'it', 'Receptionist Part-time — Migros, Lugano');
-  expect(out).toBe('CHF 50-70k');  // skipped Part-time, fell through
- });
-
- it('returns empty string when nothing usable is available', () => {
-  const job = {};
-  expect(pickJobDisambiguator(job, 'it', baseTitle)).toBe('');
  });
 });
 

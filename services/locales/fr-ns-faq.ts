@@ -71,7 +71,7 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.pension.q8': 'Comment le retrait du 2e pilier est-il imposé ?',
  'faq.questions.pension.a8': 'En Suisse : impôt à la source réduit (environ 5-8% au Tessin). En Italie : imposé comme revenu du capital à 5% (taux préférentiel pour les prestations de prévoyance étrangères). Doit être déclaré dans le Quadro RM du Modello Redditi. Le crédit d\'impôt pour les impôts suisses payés est déductible.',
  'faq.questions.daily.q1': 'Combien de temps faut-il pour traverser la frontière ?',
- 'faq.questions.daily.a1': 'Aux heures de pointe (7h-8h30 et 17h-18h30) : 20-60 minutes aux passages principaux. Hors pointe : 5-10 minutes.',
+ 'faq.questions.daily.a1': 'Cela dépend du passage et de l’heure : les attentes les plus longues tombent souvent quand les pendulaires entrent au Tessin le matin et repartent en fin d’après-midi. Avant de partir, regardez la dernière attente mesurée sur la page du trafic aux douanes.',
  'faq.questions.daily.q2': 'Quel passage frontière est le plus rapide ?',
  'faq.questions.daily.a2': 'Dépend de la destination. Brogeda/Chiasso pour Lugano, Ponte Tresa pour le Luganese ouest, Stabio pour Mendrisio. Vérifiez le trafic en temps réel.',
  'faq.questions.daily.q3': 'Train ou voiture ?',

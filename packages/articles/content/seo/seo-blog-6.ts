@@ -2164,10 +2164,10 @@ const BLOG_SEO_METADATA_6: Record<string, SEOMetadata> = {
 
   'blog-g-bewilligung-leitfaden-grenzgaenger-2026': {
     title: 'Permesso G 2026: rinnovo, costi e obblighi per frontalieri',
-    description: 'Permesso G 2026: validità 5 anni, rinnovo automatico se il contratto continua, costi in Ticino, rientro settimanale, telelavoro e imposta alla fonte.',
+    description: 'Permesso G 2026: validità 5 anni, rinnovo da chiedere prima della scadenza, costi in Ticino, rientro settimanale, telelavoro e imposta alla fonte.',
     keywords: 'permesso g, frontalieri, ticino, 2026, rientro settimanale, 25 telelavoro, 45 giorni, imposta alla fonte, guida permesso g, permesso g vs permesso b',
     ogTitle: 'Permesso G 2026: rinnovo, costi e obblighi per frontalieri',
-    ogDescription: 'Permesso G 2026: validità 5 anni, rinnovo automatico se il contratto continua, costi in Ticino, rientro settimanale, telelavoro e imposta alla fonte.',
+    ogDescription: 'Permesso G 2026: validità 5 anni, rinnovo da chiedere prima della scadenza, costi in Ticino, rientro settimanale, telelavoro e imposta alla fonte.',
     canonicalPath: '/articoli-frontaliere/permesso-g-guida-frontalieri-2026/',
     structuredData: {
       "@context": "https://schema.org",

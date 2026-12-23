@@ -18,8 +18,9 @@ import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
 import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExamplesTable';
-import { calculatorLocaleForPath, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
+import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
+import { emitStaticPages } from './utils/emitStaticPages';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];
@@ -75,15 +76,44 @@ describe('tabella degli otto esempi', () => {
     expect(html).not.toMatch(/#[0-9a-f]{6}/i);
   });
 
-  it.each(LOCALES)('/calcola-stipendio/ (%s) mostra la tabella e non parla piu di tabella F', (locale) => {
+  it.each(LOCALES)('/calcola-stipendio/ (%s): la tabella sta nel main dopo l introduzione, una volta sola', (locale) => {
+    const main = calculatorMainBlocks(locale);
+    expect(main[0]).toContain('<form method="get"');
+    // Il posto del calcolatore sta prima: la tabella non compare nella prima schermata.
+    expect(main[1]).toMatch(/^<div aria-hidden="true" data-calculator-reserve style="min-height:100vh">/);
+    expect(main[2]).toBe(renderFiscalExamplesTable(locale));
+    expect(main[2]).toMatch(/^<section id="fiscal-examples-2026">/);
+    expect(main.join('')).not.toMatch(/<(?:aside|details)\b/);
     const out = injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
     expect(out).toContain('id="calc-seo-block"');
-    expect(out).toContain('R0');
-    expect(out).toContain('T2');
+    expect(out).not.toContain(renderFiscalExamplesTable(locale, { bare: true }));
     expect(out).not.toMatch(/A\/B\/C\/F/);
     expect(out).not.toMatch(/\bF \((?:frontaliere italiano|Italian cross-border|italienischer Grenzgänger|frontalier italien)/);
     expect(out).not.toMatch(/(?:tabella ridotta|reduced table|reduzierten Tabelle|barème réduit)/);
   });
+});
+
+describe('/calcola-stipendio/: la pagina emessa', () => {
+  const ROUTES: Record<Locale, string> = {
+    it: 'calcola-stipendio', en: 'en/calculate-salary', de: 'de/gehalt-berechnen', fr: 'fr/calculer-salaire',
+  };
+
+  it('porta la tabella, con le tariffe R0 e T2, dentro il main dopo l introduzione, in quattro lingue', async () => {
+    const pages = await emitStaticPages('/calcola-stipendio/', Object.values(ROUTES));
+    for (const locale of LOCALES) {
+      const html = pages[ROUTES[locale]];
+      const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+      const table = main.indexOf('fiscal-examples-2026');
+      expect(table, locale).toBeGreaterThan(main.indexOf('<form method'));
+      expect(table, locale).toBeGreaterThan(main.indexOf('data-calculator-reserve'));
+      const section = main.slice(table, main.indexOf('</section>', table));
+      expect(section, locale).toContain('R0');
+      expect(section, locale).toContain('T2');
+      expect(html.split('<table').length - 1, locale).toBeGreaterThanOrEqual(1);
+      expect(html.split('fiscal-examples-2026').length - 1, locale).toBe(1);
+      expect(main, locale).not.toMatch(/<aside[^>]*>(?:(?!<\/aside>)[\s\S])*fiscal-examples-2026/);
+    }
+  }, 120_000);
 });
 
 describe('FAQ della simulazione nuovi frontalieri', () => {

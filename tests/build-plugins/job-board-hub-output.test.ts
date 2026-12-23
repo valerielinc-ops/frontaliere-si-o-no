@@ -1,4 +1,4 @@
-import { SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
+import { SECTOR_HUB_DISPLAY, SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import { jobsSeoPagesPlugin } from '../../build-plugins/jobsSeoPagesPlugin';
 import { emitSeoHubs } from '../../build-plugins/seoHubsPlugin';
 import { hubSlugFor } from '../../build-plugins/seoHubsData';
 import { normalizeCitySlug } from '../../build-plugins/shared/cantonCities';
+import { buildJobLocationLandingModel } from '../../build-plugins/jobEditorialLanding';
 import { employerProfilePagesPlugin } from '../../build-plugins/employerProfilePagesPlugin';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
 import { getActiveJobCountsByLocale } from '../../build-plugins/jobBoardSeo';
@@ -42,7 +43,7 @@ const jobs = Array.from({ length: 8 }, (_, i) => ({
   previousSlugs: i === 0 ? ['old-audit-position'] : [],
   requirements: ['IT', 'Go', ...Array.from({ length: 15 }, (_, item) => `Requisito originale ${item}`)],
   postingDateSource: i === 1 ? undefined : 'reported', datePosted: daysAgo(2), postedDate: daysAgo(2), crawledAt: daysAgo(1),
-  tags: i === 4 ? ['infermiere'] : [],
+  tags: i === 4 || i >= 6 ? ['infermiere'] : [],
   employmentType: 'FULL_TIME', contract: 'full-time', salaryMin: 70000, salaryMax: 90000,
   url: `https://example.test/careers/${i}/`,
 }));
@@ -248,6 +249,73 @@ describe('job-board emitted output', () => {
     expect(eyebrow?.textContent).toBe(formatLatestPostingSentence(day, locale));
     expect(eyebrow?.textContent).not.toContain(generated);
     expect(eyebrow?.textContent).not.toContain(updated);
+  });
+
+  it.each([
+    ['it', 'Zurigo città', 'a Zurigo'],
+    ['en', 'Zurich city', 'in Zurich'],
+    ['de', 'der Stadt Zürich', 'in Zürich'],
+    ['fr', 'Zurich ville', 'à Zurich'],
+  ] as const)('answers at the top of every job hub with its own numbers and links its towns, in %s', (locale, town, atTown) => {
+    const emitted = (href: string) => fs.existsSync(path.join(root, 'dist', href.slice(1), 'index.html'));
+    const cityPath = `${hubPath(locale, 'ZH')}zurich/`;
+    const city = htmlDoc(cityPath);
+    expect(city.querySelector('h1')?.textContent).toContain(town);
+    const open = city.querySelector('main .s-9UotdJ')!.textContent!;
+    expect(Number(open)).toBeGreaterThan(6);
+    for (const [document, count] of [
+      [city, open],
+      [htmlDoc(hubPath(locale, 'ZH')), htmlDoc(hubPath(locale, 'ZH')).querySelector('[data-stat-tile="accent"] .s-I_TRkF')!.textContent!],
+    ] as const) {
+      const answer = document.querySelector('header [data-hub-answer]');
+      expect(answer?.querySelector('strong')?.textContent).toMatch(new RegExp(`^${count}\\b`));
+      expect(answer?.textContent).toContain('Audit Example SA (');
+      const links = [...answer!.querySelectorAll('a')].map((link) => link.getAttribute('href')!);
+      expect(links.length).toBeGreaterThan(0);
+      for (const href of links) expect(emitted(href), href).toBe(true);
+    }
+    // A town without jobs has no numbers to give: it links the towns that have them.
+    const empty = htmlDoc(`${hubPath(locale, 'ZH')}winterthur/`);
+    expect(empty.querySelector('[data-hub-answer]')).toBeNull();
+    expect(empty.querySelector(`[data-sister-hubs] a[href="${cityPath}"]`)?.textContent).toContain(atTown);
+    expect(city.querySelector(`[data-sister-hubs] a[href="${cityPath}"]`)).toBeNull();
+    // And every job page links the hub of its own town.
+    expect(htmlDoc(`${hubPath(locale, 'ZH')}audit-position-0/`).querySelector(`.pillrow a[href="${cityPath}"]`)?.textContent).toContain(atTown);
+    // The newest-jobs counter counts them all, not the few left out of the first list.
+    const lugano = htmlDoc(`${hubPath(locale, 'TI')}lugano/`);
+    const [active, newest] = [...lugano.querySelectorAll('main .s-9UotdJ')].map((tile) => Number(tile.textContent));
+    expect(newest).toBeGreaterThan(0);
+    expect(newest).toBeLessThanOrEqual(active);
+    expect(lugano.querySelector('header [data-hub-answer]')?.textContent).toContain('Lugano');
+  });
+
+  it.each(locales)('keeps the words of the town page when the app takes over in %s', async (locale) => {
+    const luganoPath = `${hubPath(locale, 'TI')}lugano/`;
+    const page = htmlDoc(luganoPath);
+    const described = page.querySelector('meta[name="description"]')!.getAttribute('content')!;
+    const heading = page.querySelector('main h1')!.textContent!;
+    expect(page.querySelector('[data-hub-lede]')?.textContent).toBe(described);
+    // It names a field of the town, which the app does not count.
+    const field = SECTOR_HUB_DISPLAY[locale].infermieri;
+    expect(page.querySelector('[data-hub-answer]')?.textContent).toContain(field);
+    expect(described.toLowerCase()).toContain(field.toLowerCase());
+
+    vi.resetModules();
+    vi.stubGlobal('document', page);
+    vi.stubGlobal('window', { location: { pathname: luganoPath } });
+    const { staticHubHead } = await import('../../services/staticHubAnswer');
+    vi.unstubAllGlobals();
+    const inApp = (location: string, countPending: boolean) => buildJobLocationLandingModel({
+      jobs: countPending ? [] : jobs.filter((job) => job.canton === 'TI'),
+      locale, location, countPending, served: staticHubHead(), localizedSlug: (job) => String(job.slug),
+      baseUrl: 'https://example.test', sectionSlug: buildCantonAwareSection(locale, 'TI'), localePrefix: prefix(locale),
+    });
+    expect(inApp('Lugano', true)).toMatchObject({ heading, description: described });
+    expect(inApp('Lugano', false).description).toBe(described);
+    // The next town opened in the app has words of its own, without fields nobody counted.
+    const next = inApp('Mendrisio', false);
+    expect(`${next.heading} ${next.description}`).not.toContain('Lugano');
+    expect(next.description.toLowerCase()).not.toContain(field.toLowerCase());
   });
 
   it('uses the loaded listing snapshot for all hub counts and geographic metadata', () => {

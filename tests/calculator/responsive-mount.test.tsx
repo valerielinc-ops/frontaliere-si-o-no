@@ -35,6 +35,22 @@ describe('calculator responsive mounting', () => {
   await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
  });
 
+ it.each([false, true])('carries the examples table from the first commit and never unmounts it (desktop=%s)', async desktop => {
+  await itReady;
+  history.replaceState(null, '', '/calcola-stipendio/');
+  viewport.desktop = desktop;
+  const { container, rerender } = render(<CalcolatoreTabContent />);
+  // Synchronous on purpose: a lazy chunk here would blank the table the static page shows.
+  const table = container.querySelector('#fiscal-examples-2026 table');
+  expect(table).not.toBeNull();
+  await screen.findByTestId(desktop ? 'desktop-input' : 'mobile-calculator');
+  viewport.desktop = !desktop;
+  rerender(<CalcolatoreTabContent />);
+  await screen.findByTestId(desktop ? 'mobile-calculator' : 'desktop-input');
+  expect(container.querySelector('#fiscal-examples-2026 table')).toBe(table);
+  await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
+ });
+
  it('links the homepage to the dedicated calculator index', async () => {
   history.replaceState(null, '', '/');
   const { container } = render(

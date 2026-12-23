@@ -68,6 +68,10 @@ export const SITE_ONLY_RC_KEYS = new Set([
   'STEALTH_BROWSER_CRAWLER',
   'STEALTH_BROWSER_PROXY',
   'CRAWLER_RESPECT_ROBOTS',
+  // Non-secret switches read by the application-intent reminder.
+  'APPLICATION_INTENT_FINISH_EMAIL_ENABLED',
+  'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
+  'KILL_ASSISTED_APPLICATION_REWARDED_AD',
 ]);
 
 // ─── RC Param → Env Var Mapping ──────────────────────────────────────────
@@ -600,6 +604,9 @@ export const RC_TO_ENV = {
   EVENTFROG_PUBLIC_API_KEY_EXPIRES_AT: ['EVENTFROG_PUBLIC_API_KEY_EXPIRES_AT'],
   // Exact-job application-intent ranking (#9934); absent/false stays control.
   APPLICATION_INTENT_RANKING_ENABLED: ['APPLICATION_INTENT_RANKING_ENABLED'],
+  APPLICATION_INTENT_FINISH_EMAIL_ENABLED: ['APPLICATION_INTENT_FINISH_EMAIL_ENABLED'],
+  ASSISTED_APPLICATION_OFFERWALL_FALLBACK: ['ASSISTED_APPLICATION_OFFERWALL_FALLBACK'],
+  KILL_ASSISTED_APPLICATION_REWARDED_AD: ['KILL_ASSISTED_APPLICATION_REWARDED_AD'],
   // Job-email ranking (#7922): kill switch, treatment share, treatment name,
   // and the legacy affinity weight (functions/src/lib/jobEmailRanking.js).
   // Absent = code defaults.

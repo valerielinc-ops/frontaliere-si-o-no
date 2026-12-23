@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-22",
+  "builtAt": "2026-12-23T21:12:20.089Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-22",
+    "kind": "job",
+    "day": "2026-12-22",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/portierato-custode-condominiale-lugano-arbeit-swiss/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quali offerte di lavoro sono più viste ieri? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quali offerte di lavoro sono più viste ieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Partiamo dal quinto posto. Quinto: cuoco, a Locarno. Quarto: assicurazione qualità e farmacovigilanza, a Bellinzona. Terzo: il/la responsabile contenuti e campagne, a Lugano. Secondo: Accademia SRG SSR: Praticantato giornalistico Informazione, a Lugano. Primo: portierato, a Lugano.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Portierato",
+              "subtitle": "Arbeit.Swiss · Lugano"
+            },
+            {
+              "rank": 2,
+              "title": "Accademia SRG SSR: Praticantato",
+              "subtitle": "SRG SSR · Lugano"
+            },
+            {
+              "rank": 3,
+              "title": "Il/la responsabile contenuti",
+              "subtitle": "Città di Lugano · Lugano"
+            },
+            {
+              "rank": 4,
+              "title": "Assicurazione qualità",
+              "subtitle": "MADDOX Pharma Swiss · Bellinzona"
+            },
+            {
+              "rank": 5,
+              "title": "Cuoco",
+              "subtitle": "Ostello per la Gioventu · Locarno"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Arbeit.Swiss cerca un portierato a Lugano. È il più visto ieri. Guarda bene i requisiti prima di candidarti.",
+        "show": {
+          "title": "Portierato",
+          "lines": [
+            "Arbeit.Swiss",
+            "a Lugano"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 35 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 35,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Portierato"
+            },
+            {
+              "badge": "2",
+              "text": "Accademia SRG SSR: Praticantato"
+            },
+            {
+              "badge": "3",
+              "text": "Il/la responsabile contenuti"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito. Il link è in bio.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "portierato-custode-condominiale-lugano-arbeit-swiss",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/portierato-custode-condominiale-lugano-arbeit-swiss/",
+      "views": 35
+    },
+    {
+      "id": "accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/accademia-srg-ssr-praticantato-giornalistico-br-informazione-rsi-cultura-societa-amp/",
+      "views": 22
+    },
+    {
+      "id": "il-la-responsabile-contenuti-e-campagne-di-comunicazione-80-100-presso-la-divisione-amministrazione-generale-citta-di-lugano",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/il-la-responsabile-contenuti-e-campagne-di-comunicazione-80-100-presso-la-divisione-amministrazione-generale-citta-di-lugano/",
+      "views": 22
+    },
+    {
+      "id": "assicurazione-qualita-e-farmacovigilanza-maddox-pharma-swiss-gmbh-bellinzona-2f79e264",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/assicurazione-qualita-e-farmacovigilanza-maddox-pharma-swiss-gmbh-bellinzona-2f79e264/",
+      "views": 20
+    },
+    {
+      "id": "cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/cuoco-ostello-per-la-gioventu-palagiovani-locarno-6c549cd0/",
+      "views": 19
+    }
+  ],
+  "lines": [
+    "1. Portierato — Arbeit.Swiss",
+    "2. Accademia SRG SSR: Praticantato — SRG SSR",
+    "3. Il/la responsabile contenuti — Città di Lugano",
+    "4. Assicurazione qualità — MADDOX Pharma Swiss",
+    "5. Cuoco — Ostello per la Gioventu"
+  ],
+  "video": {
+    "bytes": 11653656,
+    "sha256": "6f16c70f2c5076a4028c49c6a3271d7879ae7c99d50f132c182752e40d61bf13",
+    "durationMs": 55466,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-22.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-22-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-22.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-22-0.jpg"
+    }
+  }
+}

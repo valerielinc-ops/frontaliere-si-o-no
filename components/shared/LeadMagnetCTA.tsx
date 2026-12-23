@@ -298,7 +298,7 @@ const CHECKLIST_CONTENT: Record<LeadMagnetVariant, { title: string; subtitle: st
  ]},
  { heading: 'FASE 3: Trasporto e Logistica', items: [
  'Calcola il percorso ottimale: Google Maps al mattino alle 7:00 per tempi reali',
- 'Valico di Chiasso/Brogeda: 30-60 min di coda nelle ore di punta (7:00-8:30)',
+ 'Valico di Chiasso/Brogeda: molto trafficato, attese misurate su frontaliereticino.ch/traffico-dogane',
  'Valico di Ponte Tresa: generalmente meno trafficato',
  'Alternativa treno TILO: S10/S40 da Como/Varese, abbonamento mensile circa CHF 200-350',
  'Vignetta autostradale svizzera: CHF 40/anno (obbligatoria per autostrada)',
@@ -521,7 +521,7 @@ const CHECKLIST_CONTENT: Record<LeadMagnetVariant, { title: string; subtitle: st
  ]},
  { heading: 'Trasporto e Vita Quotidiana', items: [
  'Percorso e tempi: calcola con Google Maps alle 7:00 del mattino per tempi reali',
- 'Valichi principali: Chiasso (30-60 min coda), Ponte Tresa (meno trafficato)',
+ 'Valichi principali: Chiasso-Brogeda, Gaggiolo, Ponte Tresa (attese misurate su frontaliereticino.ch/traffico-dogane)',
  'Treno TILO: S10/S40 da Como e Varese, abbonamento CHF 200-350/mese',
  'Vignetta autostradale svizzera: CHF 40/anno (obbligatoria)',
  'Conto bancario svizzero: obbligatorio per accredito stipendio',

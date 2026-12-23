@@ -6,6 +6,7 @@ import {
   createApplicationIntentReminderFeatureCache,
   isApplicationIntentReminderEligible,
   rankSimilarApplicationJobs,
+  resolveApplicationIntentJob,
 } from '../scripts/lib/applicationIntentReminder.mjs';
 import {
   buildApplicationIntentReminderEmailHtml,
@@ -183,6 +184,16 @@ describe('application-intent reminder eligibility and recommendations', () => {
     const cachedSimilarity = featureCache.similarity(candidateJobs[0]);
     expect(rank(featureCache)).toEqual(expected);
     expect(featureCache.similarity(candidateJobs[0])).toBe(cachedSimilarity);
+  });
+});
+
+describe('the job behind a click', () => {
+  it('is the clicked one also when another listing has no id', () => {
+    const clicked = { id: 'job-1', companyKey: 'acme', slug: 'falegname-acme-lugano' };
+    const withoutId = { companyKey: 'altra', slug: 'medico-altra-lugano' };
+    const jobsById = new Map([clicked, withoutId].map((job) => [(job as { id?: string }).id, job]));
+    expect(resolveApplicationIntentJob({ jobKey: 'acme:falegname-acme-lugano' }, 'intent-1', jobsById)).toBe(clicked);
+    expect(resolveApplicationIntentJob({ jobKey: 'acme:annuncio-tolto' }, 'intent-2', jobsById)).toBeNull();
   });
 });
 

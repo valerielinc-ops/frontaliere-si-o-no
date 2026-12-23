@@ -147,7 +147,7 @@ const COPY: Record<
     breadcrumbSnapshot: 'Snapshot',
     methodologyHeading: 'Come leggere questo snapshot',
     methodologyP1: (canton, jobs) =>
-      `I dati riportano le ${jobs} offerte di lavoro attualmente attive nel canton ${canton}, raccolte da oltre 80 crawler dedicati ai principali datori di lavoro svizzeri. Le offerte scadute o in fase di ritraduzione sono escluse dal conteggio.`,
+      `I dati riportano le ${jobs} offerte di lavoro attualmente attive nel canton ${canton}, raccolte sui siti dei datori di lavoro e sui portali di annunci. Le offerte scadute non sono contate.`,
     methodologyP2:
       'La classifica per città usa il comune di pubblicazione dell\'annuncio; la classifica per settore raggruppa i ruoli per categoria principale (sanità, amministrazione, vendite, edilizia, logistica, ecc.). Lo snapshot è uno strumento di lettura rapida: per la lista completa delle offerte attive utilizza la pagina di ricerca cantonale.',
   },
@@ -170,7 +170,7 @@ const COPY: Record<
     breadcrumbSnapshot: 'Snapshot',
     methodologyHeading: 'How to read this snapshot',
     methodologyP1: (canton, jobs) =>
-      `The data covers the ${jobs} job postings currently active in canton ${canton}, gathered from 80+ crawlers tracking the main Swiss employers. Expired or pending-retranslation listings are excluded from the count.`,
+      `The data covers the ${jobs} job postings currently active in canton ${canton}, gathered from employers' websites and job portals. Expired listings are not counted.`,
     methodologyP2:
       'The cities ranking uses the publication city of each posting; the sectors ranking groups roles into top-level categories (healthcare, administration, sales, construction, logistics, etc.). The snapshot is a quick-read tool — for the full list of active openings, use the cantonal search page.',
   },
@@ -193,7 +193,7 @@ const COPY: Record<
     breadcrumbSnapshot: 'Snapshot',
     methodologyHeading: 'So lesen Sie diesen Snapshot',
     methodologyP1: (canton, jobs) =>
-      `Die Daten umfassen die ${jobs} derzeit aktiven Stellenangebote im Kanton ${canton}, erfasst durch über 80 Crawler bei den wichtigsten Schweizer Arbeitgebern. Abgelaufene oder zur Neuübersetzung markierte Inserate sind ausgeschlossen.`,
+      `Die Daten umfassen die ${jobs} derzeit aktiven Stellenangebote im Kanton ${canton}, erfasst auf den Websites der Arbeitgeber und auf Stellenportalen. Abgelaufene Inserate werden nicht gezählt.`,
     methodologyP2:
       'Die Städte-Rangliste verwendet den Veröffentlichungsort jedes Inserats; die Branchen-Rangliste fasst Rollen zu Kategorien zusammen (Gesundheit, Administration, Verkauf, Bau, Logistik usw.). Der Snapshot ist ein Schnellüberblick — die vollständige Liste finden Sie auf der kantonalen Suchseite.',
   },
@@ -216,7 +216,7 @@ const COPY: Record<
     breadcrumbSnapshot: 'Aperçu',
     methodologyHeading: 'Lire cet aperçu',
     methodologyP1: (canton, jobs) =>
-      `Les données portent sur les ${jobs} offres d'emploi actuellement actives ${cantonPlacePhrase(canton, 'fr')}, recueillies par plus de 80 crawlers ciblant les principaux employeurs suisses. Les offres expirées ou en attente de retraduction sont exclues du décompte.`,
+      `Les données portent sur les ${jobs} offres d'emploi actuellement actives ${cantonPlacePhrase(canton, 'fr')}, recueillies sur les sites des employeurs et les portails d'emploi. Les offres expirées ne sont pas comptées.`,
     methodologyP2:
       'Le classement par ville utilise le lieu de publication de l\'annonce ; le classement par secteur regroupe les rôles par catégorie (santé, administration, ventes, bâtiment, logistique, etc.). L\'aperçu est un outil de lecture rapide — pour la liste complète, utilisez la page de recherche cantonale.',
   },

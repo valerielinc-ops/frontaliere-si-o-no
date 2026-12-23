@@ -496,9 +496,9 @@ const enCore: Record<string, string> = {
  // Striking-distance editorial for Chiasso / Brogeda deep-links (SEO: "chiasso brogeda border crossing wait times")
  'traffic.chiassoEditorial.title': 'Chiasso and Brogeda border crossings: peak hours, queues and alternatives',
  'traffic.chiassoEditorial.p1': 'The <strong>Chiasso Brogeda</strong> crossing on the A2 motorway is the main freight and trucking border between Italy and Ticino, while <strong>Chiasso Strada</strong> (Chiasso Centro) is the urban customs point for cars on the old Gaggiolo road, reached from the Como Monte Olimpino motorway exit. For cross-border commuters the difference matters: Brogeda has more lanes but is clogged with HGVs, Chiasso Centro is leaner but constrained by the Como and Chiasso city traffic lights.',
- 'traffic.chiassoEditorial.p2': '<strong>Peak hours</strong> for entering Switzerland are 7:00\u20139:00 (morning, towards Ticino) and 17:00\u201319:00 (evening, back to Italy). Friday afternoon and Sunday evening combine commuter and tourist traffic: in those windows queues at Brogeda easily reach 20\u201330 minutes and 10\u201315 minutes at Chiasso Centro. Outside rush hours both crossings are open 24/7 and the wait drops below 5 minutes.',
- 'traffic.chiassoEditorial.p3': 'To <strong>skip the queue</strong>, the alternative crossings most used by frontalieri near Chiasso are <strong>Ponte Chiasso\u2013Pedrinate</strong> (residents only, but usually free), <strong>Bizzarone\u2013Novazzano</strong> (via Gaggiolo, great when the A2 is jammed) and <strong>Ronago\u2013Novazzano</strong> (small secondary crossing, rarely congested). Heading to Lugano with queues at Brogeda over 15 minutes, the Novazzano detour adds 5\u20138 km but typically saves 20\u201330 minutes of waiting.',
- 'traffic.chiassoEditorial.p4': 'Live traffic status is shown in the map below (refreshed hourly) and on the official Swiss customs portals; webcams along the A2 are available on the Astra site to check conditions before leaving.',
+ 'traffic.chiassoEditorial.p2': 'At <strong>peak times</strong>, commuter traffic heads <strong>into Ticino in the morning</strong> and <strong>back to Italy in the late afternoon</strong>. On Friday afternoons and Sunday evenings tourist traffic comes on top. Both crossings are open around the clock. The wait changes from one hour to the next: see below for the latest measured wait and when it was taken.',
+ 'traffic.chiassoEditorial.p3': 'To <strong>skip the queue</strong>, near Chiasso you can compare <strong>Drezzo–Pedrinate</strong>, <strong>Bizzarone–Novazzano</strong> and <strong>Ronago–Novazzano</strong>. These are smaller local crossings: before you divert, compare their measured wait with Brogeda’s and count the extra distance, because a detour only pays off if the queue you avoid is longer than the drive you add.',
+ 'traffic.chiassoEditorial.p4': 'The map below shows the latest reading for each crossing. Waits are measured up to eight times a day from Monday to Friday and up to four times a day at weekends. The webcams along the A2 are on the Canton Ticino website: use them to check conditions before leaving.',
 
  'stats.title': 'Real Data Observatory',
  'stats.source': 'Official source: Federal Statistical Office (BFS) • Cross-border workers (STAF)',
@@ -3456,7 +3456,7 @@ Rules:
  'seo.shopping.description': 'Cross-border shopping calculator: price comparison, customs allowance and tips to save between Italy and Switzerland.',
  'seo.guide.description': 'Complete guide for cross-border workers: everything you need to know to work in Switzerland from Italy in 2027.',
  'seo.fisco.description': 'Tax section for cross-border workers: withholding tax, IRPEF, 2026 new agreement, tax simulator and pension planning.',
- 'seo.stats.description': 'Real-time cross-border worker statistics: salaries, employment, traffic, fuel prices and job market observatory.',
+ 'seo.stats.description': 'Cross-border worker statistics for Ticino: salaries, employment, border traffic, fuel prices and the job market observatory.',
  'seo.vita.description': 'Living as a cross-border worker: best municipalities, schools, Ticino companies, events and quality of life in Canton Ticino.',
  'seo.blog.description': 'Articles and guides for cross-border workers: taxation, pensions, job market, insurance and 2027 regulatory updates.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)
@@ -3484,7 +3484,7 @@ Rules:
  'seo.calendar.description': 'Cross-border workers\' 2026 tax deadlines: withholding tax, IRPEF, Form 730 and Redditi, AVS. With a countdown, required documents and late-filing penalties.',
  'seo.morning.description': 'Morning dashboard for cross-border workers: live weather between Lugano and Como, traffic at the border crossings and an always-updated CHF-EUR exchange rate.',
  'seo.ristorni.description': 'How cross-border workers\' tax rebates (ristorni) work: the 40% compensation under the Agreement, through tax year 2033, with an estimate on your salary.',
- 'seo.trafficHistory.description': 'Historical traffic at the Switzerland-Italy border crossings: charts, weekly and monthly trends and a comparison between customs posts to plan your commute.',
+ 'seo.trafficHistory.description': 'Waits at the border crossings between Switzerland and Italy by day of the week and Swiss time: averages of the readings, to choose when to leave.',
  'seo.unemploymentStats.description': 'Switzerland\'s unemployment rate from SECO: a 10-year monthly trend, annual average, historical low and high, with figures sourced from arbeit.swiss.',
  'seo.mortgageComparison.description': 'Compare an Italian mortgage with a Swiss one for cross-border buyers: monthly payment, total interest and tax perks, with affordability and 20% equity.',
  'seo.glossario.description': 'Glossary for cross-border workers: 52 tax, pension, insurance and legal terms explained simply, from AVS and LPP to LAMal and withholding tax. Updated 2026.',
