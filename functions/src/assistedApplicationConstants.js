@@ -36,7 +36,15 @@ export const CV_PORTRAIT_RECOVERY_BACKOFF_MS = Object.freeze([5 * 60 * 1000, 30 
 export const FOLLOWUP_DOC_ID = 'followup';
 
 /** One-off price in EUR cents, shared by checkout validation and analytics. */
-export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 299;
+export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 399;
+/** A request without `quotedPriceEurCents` comes from a page built before 2026-12-23, which shows 2,99 €. */
+export const ASSISTED_APPLICATION_UNQUOTED_PRICE_EUR_CENTS = 299;
+/**
+ * The prices a browser may say it showed. 299 is transitional: 30 days after this goes live, once no request
+ * without `quotedPriceEurCents` arrives any more, drop it here and answer 400 to a request without the field
+ * (never charge it the current price: that page showed a lower one).
+ */
+export const ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS = Object.freeze([299, ASSISTED_APPLICATION_PRICE_EUR_CENTS]);
 /** Price already quoted to checkouts created before the 2026-12-08 increase. */
 export const ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS = 199;
 
@@ -92,7 +100,7 @@ export function canStartAssistedApplicationWork(order) {
 }
 
 /**
- * «Paga dopo» (pay when the application is sent). The 2.99 € at checkout becomes 5.99 € charged once, on the
+ * «Paga dopo» (pay when the application is sent). The fee at checkout becomes 5.99 € charged once, on the
  * saved card, after the application went out. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`,
  * anything else is off) only gates NEW card registrations: orders already authorized are charged either way.
  */
@@ -109,6 +117,20 @@ export function assistedApplicationExpectedAmountCents(order) {
   return Number.isSafeInteger(expected) && expected > 0
     ? expected
     : ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS;
+}
+
+/** The price the browser says it showed before this request; `null` when it is not one we ever offered. */
+export function assistedApplicationQuotedAmountCents(body) {
+  const quoted = body?.quotedPriceEurCents;
+  if (quoted === undefined) return ASSISTED_APPLICATION_UNQUOTED_PRICE_EUR_CENTS;
+  return ASSISTED_APPLICATION_QUOTED_PRICES_EUR_CENTS.includes(quoted) ? quoted : null;
+}
+
+/** The amount to name for an order: what was collected, else what its checkout quoted (never today's price). */
+export function assistedApplicationOrderAmountCents(order) {
+  return order?.amountTotal != null && Number.isFinite(Number(order.amountTotal))
+    ? Number(order.amountTotal)
+    : assistedApplicationExpectedAmountCents(order);
 }
 
 // `awaiting_upload` is a paid order whose materials have not arrived yet: it

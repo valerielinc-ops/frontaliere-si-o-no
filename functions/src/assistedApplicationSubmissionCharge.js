@@ -305,7 +305,7 @@ export async function purgePaymentSecrets({ db, orderId, sumup = defaultSumUpCli
   return { deleted: true };
 }
 
-/** A payment taken twice for one order (the 2.99 € checkout paid next to the card charge): flagged, never hidden. */
+/** A payment taken twice for one order (the immediate-payment checkout paid next to the card charge): flagged, never hidden. */
 export async function flagDuplicatePayment({ db, orderId, source, checkoutId = '', transactionId = '', amountCents = null, nowMs = Date.now() }) {
   const orderRef = orderRefFor(db, orderId);
   return db.runTransaction(async (transaction) => {
@@ -518,7 +518,7 @@ async function recordOutcome({ db, orderId, attempt, outcome, nowMs }) {
     const clearLease = { charge: { leaseUntil: 0 } };
 
     if (outcome.kind === 'succeeded') {
-      // The money moved. If the order is no longer `authorized` (the 2.99 € checkout was paid meanwhile) the
+      // The money moved. If the order is no longer `authorized` (the immediate-payment checkout was paid meanwhile) the
       // order is left as it is and the double payment is flagged for the owner instead.
       if (order.paymentStatus !== 'authorized' && order.unpaidWithdrawal?.status !== 'sending') {
         coordinateUnpaidWithdrawalPayment(transaction, orderRef, order, nowMs, null);

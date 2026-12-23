@@ -1,5 +1,5 @@
 /**
- * Email concierge for the one-off assisted-application service (2,99 €).
+ * Email concierge for the one-off assisted-application service.
  *
  * The product is email-first: the moment Stripe confirms the payment, the
  * customer receives a personal email FROM valerie@frontaliereticino.ch that
@@ -34,7 +34,7 @@ import {
   ASSISTED_APPLICATION_PAYMENT_OPTIONS,
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
   ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES,
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  assistedApplicationOrderAmountCents,
   hasNoRefundAfterStartConsent,
   hasUnpaidSubmissionDecline,
   DAILY_DUNNING_SCHEDULE,
@@ -347,13 +347,11 @@ async function orderAccountEmail(order) {
   }
 }
 
-/** The price is in EUR: format it the euro-area way ("2,99 €"), not the Swiss one. */
+/** The price is in EUR: format it the euro-area way ("3,99 €"), not the Swiss one. */
 const INTL_LOCALE = { it: 'it-IT', fr: 'fr-FR', de: 'de-DE', en: 'en-IE' };
 
 function formatPrice(order, locale) {
-  const cents = Number.isFinite(Number(order?.amountTotal))
-    ? Number(order.amountTotal)
-    : ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+  const cents = assistedApplicationOrderAmountCents(order);
   const currency = String(order?.currency || 'eur').toUpperCase();
   try {
     return new Intl.NumberFormat(INTL_LOCALE[locale] || 'it-IT', { style: 'currency', currency }).format(cents / 100);

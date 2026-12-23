@@ -17,6 +17,7 @@ import {
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
   ASSISTED_APPLICATION_CHECKOUT_INITIATIONS,
   assistedApplicationExpectedAmountCents,
+  assistedApplicationQuotedAmountCents,
 } from './assistedApplicationConstants.js';
 import {
   ASSISTED_APPLICATION_CURRENCY,
@@ -803,6 +804,8 @@ export async function handleResumeAssistedApplicationPayment(
   if (!decoded) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
   const orderId = boundedString(req.body?.orderId, 200);
   if (!orderId) return { status: 400, body: { ok: false, error: 'order_id_missing' } };
+  const quotedAmountCents = assistedApplicationQuotedAmountCents(req.body);
+  if (quotedAmountCents === null) return { status: 400, body: { ok: false, error: 'invalid_quoted_price' } };
   const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const snapshot = await ref.get();
   if (!snapshot.exists) return { status: 404, body: { ok: false, error: 'order_not_found' } };
@@ -830,18 +833,24 @@ export async function handleResumeAssistedApplicationPayment(
   if (result.status === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
   }
+  // The amount of this order, shown by the order page. A page built before the price change shows its own lower
+  // figure instead, so it gets no payment form for a dearer order. A failed charge is named by the order itself.
+  const amountCents = assistedApplicationExpectedAmountCents(order);
+  if (!failedCharge && amountCents > quotedAmountCents && (result.status === 'open' || result.status === 'renewed')) {
+    return { status: 409, body: { ok: false, error: 'assisted_application_price_changed' } };
+  }
   if (result.status === 'open') {
     const provider = paymentProviderFor(order);
     if (provider === SUMUP_PAYMENT_PROVIDER) {
-      return { status: 200, body: { ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: checkoutIdFor(order), orderId } };
+      return { status: 200, body: { ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: checkoutIdFor(order), orderId, amountCents } };
     }
-    if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId } };
+    if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId, amountCents } };
   }
   if (result.status === 'renewed') {
     if (paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER) {
-      return { status: 200, body: { ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: result.checkoutId, orderId } };
+      return { status: 200, body: { ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: result.checkoutId, orderId, amountCents } };
     }
-    if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId } };
+    if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId, amountCents } };
   }
   if (result.status === 'withdrawal_in_progress') return { status: 409, body: { ok: false, error: 'withdrawal_in_progress' } };
   if (result.status === 'in_progress') return { status: 409, body: { ok: false, error: 'payment_session_in_progress' } };

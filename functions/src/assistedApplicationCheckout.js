@@ -15,8 +15,8 @@ import { db, getStripe, verifyCaller } from './stripePublisherCore.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   unpaidWithdrawalBlocksPayment,
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   assistedApplicationExpectedAmountCents,
+  assistedApplicationQuotedAmountCents,
   ASSISTED_APPLICATION_CHECKOUT_INITIATIONS,
 } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
@@ -40,7 +40,6 @@ import {
 import { SPONTANEOUS_APPLICATION_KIND, isSpontaneousJobId } from './lib/spontaneousApplication.js';
 
 export const ASSISTED_APPLICATION_PRODUCT = 'assisted_application';
-export const ASSISTED_APPLICATION_PRICE_CENTS = ASSISTED_APPLICATION_PRICE_EUR_CENTS;
 export const ASSISTED_APPLICATION_CURRENCY = 'eur';
 // v2 (2026-09-30): the mandate names the employer's terms accepted on the candidate's behalf.
 // The version an application of the automated search records (applicationConciergeCore.js): its candidate gave
@@ -59,6 +58,9 @@ const VALID_LOCALES = new Set(['it', 'en', 'de', 'fr']);
 const VALID_SALARY_SOURCES = new Set(['reported', 'existing', 'estimated']);
 const VALID_CHECKOUT_INITIATIONS = new Set(Object.values(ASSISTED_APPLICATION_CHECKOUT_INITIATIONS));
 const REQUEST_KEY_RE = /^[A-Za-z0-9_-]{16,128}$/;
+
+/** The open order asks more than this page showed: no payment form for it, and the order stays as it is. */
+class AssistedApplicationPriceChangedError extends Error {}
 
 class AssistedApplicationRequestConflictError extends Error {
   constructor() {
@@ -214,7 +216,7 @@ function shouldIgnoreAssistedApplicationWebhook(currentOrder, sessionId, payment
 /**
  * «Paga dopo»: a card is registered (`authorized`) or its charge failed (`charge_failed`) and the fee is not paid
  * yet. Such an order is still worked on and must never be sent back to `awaiting_payment` / `failed` by a late
- * or negative callback of its 2.99 € checkout; a confirmed payment, though, always wins (the fee is paid).
+ * or negative callback of its immediate-payment checkout; a confirmed payment, though, always wins (the fee is paid).
  */
 function payOnSubmissionOpen(order) {
   return order?.paymentOption === 'on_submission' && ['authorized', 'charge_failed'].includes(order?.paymentStatus);
@@ -278,7 +280,7 @@ function stripeRequestKeyFor(requestRecord, requestKeyHash, checkoutAttempt) {
   return checkoutAttempt === 1 ? requestKeyHash : requestKeyHash + ':' + checkoutAttempt;
 }
 
-function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttempt, presentation, paymentProvider) {
+function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttempt, presentation, paymentProvider, amountCents) {
   return {
     orderId,
     userId,
@@ -291,7 +293,7 @@ function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttemp
     checkoutAttempt,
     checkoutSessionStatus: 'creating',
     ...order,
-    expectedAmountCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+    expectedAmountCents: amountCents,
     paymentStatus: 'pending',
     candidateProposalEmailDefault: true,
     submissionStatus: 'awaiting_payment',
@@ -367,6 +369,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const userId = String(decoded.uid || '');
   // Read before the proposal, external-posting and spontaneous branches rebuild `body`. Not checkout identity.
   const checkoutInitiation = VALID_CHECKOUT_INITIATIONS.has(body.checkoutInitiation) ? body.checkoutInitiation : null;
+  // What the page showed: it prices a new order and caps the order this request may be handed.
+  const quotedAmountCents = assistedApplicationQuotedAmountCents(body);
+  if (quotedAmountCents === null) return { status: 400, body: { ok: false, error: 'invalid_quoted_price' } };
   const proposalCheckout = Object.hasOwn(body, 'proposalId');
   const requestKey = validRequestKey(proposalCheckout ? body.proposalId : body.requestKey);
   if (!userId || !requestKey) {
@@ -476,6 +481,8 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   let stripeRequestKey = requestKeyHash;
   let paidOrderResumeId = null;
   let paidOrderAlreadyExists = false;
+  // The amount of the order this request ends up on: the provider and the page get this one.
+  let orderAmountCents = quotedAmountCents;
   let staleCheckout = null;
   let verifiedSumUpCheckout = null;
   let verifiedStripeCheckout = null;
@@ -730,6 +737,10 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           && staleCheckout?.orderId === existingRecord.orderId
           && staleCheckout.checkoutId === checkoutIdForRecord(existingOrder);
         if (existingOrderSnapshot.exists && (!isTerminalCheckoutOrder(existingOrder) || verifiedSumUpReusable || verifiedStripeReusable) && !stalePersistedCheckout) {
+          orderAmountCents = assistedApplicationExpectedAmountCents(existingOrder);
+          if (existingOrder.paymentStatus !== 'paid' && orderAmountCents > quotedAmountCents) {
+            throw new AssistedApplicationPriceChangedError();
+          }
           requestRecord = { ...existingRecord, payloadHash };
           if (verifiedSumUpReusable) {
             // Recovery can replace the provider ID without changing the order
@@ -795,6 +806,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         }
 
         checkoutAttempt = checkoutAttemptFor(existingRecord.checkoutAttempt) + 1;
+        orderAmountCents = quotedAmountCents;
         orderRef = orderCollection.doc();
         stripeRequestKey = stripeRequestKeyFor(null, requestKeyHash, checkoutAttempt);
         requestRecord = {
@@ -822,12 +834,14 @@ export async function handleCreateAssistedApplicationCheckout(req) {
             checkoutAttempt,
             { locale, successUrl, customerEmail, checkoutInitiation },
             configuredPaymentProvider,
+            orderAmountCents,
           ),
         );
         return;
       }
 
       orderRef = orderCollection.doc();
+      orderAmountCents = quotedAmountCents;
       checkoutAttempt = 1;
       stripeRequestKey = requestKeyHash;
       requestRecord = {
@@ -854,10 +868,14 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           checkoutAttempt,
           { locale, successUrl, customerEmail, checkoutInitiation },
           configuredPaymentProvider,
+          orderAmountCents,
         ),
       );
     });
   } catch (error) {
+    if (error instanceof AssistedApplicationPriceChangedError) {
+      return { status: 409, body: { ok: false, error: 'assisted_application_price_changed' } };
+    }
     if (error instanceof AssistedApplicationRequestConflictError) {
       return { status: 409, body: { ok: false, error: 'assisted_application_request_conflict' } };
     }
@@ -894,12 +912,13 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           paymentProvider: SUMUP_PAYMENT_PROVIDER,
           checkoutId: savedCheckoutId,
           orderId: requestRecord.orderId,
+          amountCents: orderAmountCents,
         },
       };
     }
     return {
       status: 200,
-      body: { ok: true, url: requestRecord.checkoutUrl, orderId: requestRecord.orderId },
+      body: { ok: true, url: requestRecord.checkoutUrl, orderId: requestRecord.orderId, amountCents: orderAmountCents },
     };
   }
 
@@ -945,6 +964,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     const checkout = await createSumUpAssistedApplicationCheckout({
       orderId,
       redirectUrl: appendOrderId(successUrl, orderId),
+      amountCents: orderAmountCents,
     });
     checkoutId = checkout.id;
     publication = await publishCheckout({
@@ -972,7 +992,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       line_items: [{
         price_data: {
           currency: ASSISTED_APPLICATION_CURRENCY,
-          unit_amount: ASSISTED_APPLICATION_PRICE_CENTS,
+          unit_amount: orderAmountCents,
           product_data: { name: 'Candidatura assistita' },
         },
         quantity: 1,
@@ -1024,8 +1044,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
         paymentProvider: SUMUP_PAYMENT_PROVIDER,
         checkoutId,
         orderId,
+        amountCents: orderAmountCents,
       }
-      : { ok: true, url: checkoutUrl, orderId },
+      : { ok: true, url: checkoutUrl, orderId, amountCents: orderAmountCents },
   };
 }
 

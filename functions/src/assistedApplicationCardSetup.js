@@ -1,6 +1,6 @@
 import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
 /**
- * «Paga dopo»: the candidate registers a card instead of paying 2.99 € now; 5.99 € is charged once, after the
+ * «Paga dopo»: the candidate registers a card instead of paying now; 5.99 € is charged once, after the
  * application was sent (assistedApplicationSubmissionCharge.js).
  *
  * `createAssistedApplicationCardSetup` (this file) opens a 0 € SumUp checkout (`SETUP_RECURRING_PAYMENT`) that
@@ -9,7 +9,7 @@ import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
  * `inactive` mandate, and proves nothing. The webhook and the periodic reconciliation both end in
  * `applyCardSetupCheckout`, which is idempotent.
  *
- * The order keeps its 2.99 € checkout as it is; if that one is paid after all, the order is `paid` and nothing
+ * The order keeps its immediate-payment checkout as it is; if that one is paid after all, the order is `paid` and nothing
  * else is charged.
  */
 
@@ -39,7 +39,7 @@ import { defaultSumUpClient } from './assistedApplicationSubmissionCharge.js';
 const { ON_SUBMISSION } = ASSISTED_APPLICATION_PAYMENT_OPTIONS;
 const VALID_LOCALES = new Set(['it', 'en', 'de', 'fr']);
 const TEXT_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$/;
-// A 2.99 € checkout that expired or was never confirmed leaves the order retryable; anything else (an amount
+// An immediate-payment checkout that expired or was never confirmed leaves the order retryable; anything else (an amount
 // mismatch, a refund) does not become a card registration.
 const RETRYABLE_FAILURES = new Set(['checkout_session_expired', 'payment_not_confirmed']);
 /** Orders of the same candidate that count against the cap: authorized and not yet sent, withdrawn or closed. */
@@ -263,7 +263,7 @@ function setupVerdict(checkout, { customerId }) {
 
 /**
  * Apply one provider-verified card-registration checkout (webhook and reconciliation). Idempotent: a second
- * delivery, or the 2.99 € payment arriving first, changes nothing.
+ * delivery, or the immediate payment arriving first, changes nothing.
  */
 export async function applyCardSetupCheckout(checkout, { db: dbOption = defaultDb, ts = FieldValue.serverTimestamp(), sumup = defaultSumUpClient } = {}) {
   const parsed = parseSumUpCheckoutReference(checkout?.checkout_reference);
