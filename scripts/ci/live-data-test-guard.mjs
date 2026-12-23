@@ -530,6 +530,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
+    file: 'tests/hub-demand-links.test.ts',
+    roots: ['data/evidence-index.json'],
+    since: '2026-12-23',
+    evidence: 'review',
+    reason: 'the evidence index is a fixture the test writes under its own mkdtemp root and hands to the plugin as rootDir; the only checkout files it opens are plugin sources under build-plugins',
+  },
+  {
     file: 'tests/build-plugins/jobsSeoReuseInputs.test.ts',
     roots: ['data/exchange-rate-snapshot.json', 'public/data/'],
     since: '2026-12-23',
