@@ -3236,7 +3236,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   /** The request that opened the order, repeated to promote an automatic one (same identity, same order). */
   input: AssistedApplicationCheckoutInput;
   user: { uid?: string; getIdToken: () => Promise<string> };
-  eventContext: ReturnType<typeof buildAssistedApplicationJobContext>;
+  eventContext: ReturnType<typeof buildAssistedApplicationJobContext> & { price_eur_cents: number };
  } | null>(null);
  // «Accedi e paga» (services/assistedApplicationAuthResume.ts): the job whose offer reopened after the
  // sign-in, and the way to pay that was chosen before it.
