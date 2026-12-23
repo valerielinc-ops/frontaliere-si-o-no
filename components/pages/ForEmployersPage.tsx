@@ -188,7 +188,7 @@ const ForEmployersPage: React.FC = () => {
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-accent px-4 py-2.5 text-sm font-semibold text-link no-underline transition-colors hover:bg-surface"
               onClick={() => Analytics.trackUIInteraction('publisher', 'cta', 'direct_employer', 'click')}
             >
-              {t('directEmployer.submit')}
+              {t('publisherLanding.plan.free.cta')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

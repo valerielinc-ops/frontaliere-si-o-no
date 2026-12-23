@@ -3485,7 +3485,7 @@ Règles :
  // Publisher portal — publier une offre d'emploi
  'publisher.title': 'Publier une offre d\'emploi',
  'seo.directEmployer.title': 'Publier gratuitement une offre | Frontaliere Ticino',
- 'seo.directEmployer.description': 'Les petites entreprises et commerces locaux peuvent publier gratuitement une offre au Tessin via le flux publisher : accès sécurisé, vérification reCAPTCHA, modération et expiration automatique.',
+ 'seo.directEmployer.description': 'Petites entreprises et commerces : publiez gratuitement une offre au Tessin. Connexion Google, LinkedIn ou e-mail. En ligne jusqu’à ce que vous la retiriez.',
  'seo.permanentEmployer.title': 'Employeurs ouverts aux candidatures spontanées | Frontaliere Ticino',
  'seo.permanentEmployer.description': 'Liste publique d’employeurs trouvés par le prospector parce qu’ils recueillent des candidatures spontanées. Les signalements des candidats sont secondaires et ce ne sont pas des postes ouverts.',
 
