@@ -80,6 +80,27 @@ describe('ownSlugNamesPosting()', () => {
     expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(false);
   });
 
+  // Wil and Buchs exist in more than one canton: the slug says which one.
+  it.each([
+    ['wil-sg', 'Wil', 'ZH', false],
+    ['wil-sg', 'Wil', 'SG', true],
+    ['wil-zh', 'Wil', 'SG', false],
+    ['buchs-sg', 'Buchs', 'ZH', false],
+    ['buchs-zh', 'Buchs', 'ZH', true],
+  ])('reads the canton written after a town: %s for a posting in %s %s', (ending, location, canton, expected) => {
+    const slug = `reinigung-putz-beispiel-${ending}`;
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(expected);
+  });
+
+  it.each([
+    ['Wil', 'SG'],
+    ['Lugano', 'TI'],
+  ])('takes a final «ag» after a company name for its legal form (%s %s)', (location, canton) => {
+    const slug = 'reinigung-muster-ag';
+    expect(ownSlugNamesPosting(row(slug, location, canton, { company: 'Muster AG', companyKey: 'muster' }), slug)).toBe(true);
+    expect(ownSlugNamesPosting(row(slug, location, canton), slug)).toBe(true);
+  });
+
   it('does not take the country for a place', () => {
     const slug = 'reinigung-putz-beispiel-switzerland-winterthur';
     expect(ownSlugNamesPosting(row(slug, 'Pratteln Center, Switzerland', 'BL'), slug)).toBe(false);

@@ -2,6 +2,7 @@ import { isSlashSeparatedMultiLocation, splitJobLocation } from '../../scripts/l
 import { canonicalSwissCityName, swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
 import { resolveSwissPostalCodeCanton, resolveSwissPostalCodePlace } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from '../../scripts/lib/offensive-term-guard.mjs';
+import { CANTON_CODES, resolveCantonGroup } from '../../services/cantonList';
 import { cantonsOfName } from './archivedRecordCanton';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
 import { companyDisplayIdentityKeys } from './companyProfileSlug.mjs';
@@ -69,6 +70,21 @@ function withoutEmployerSuffix(leaf: string, job: ExpiredArchiveRecord): string 
 }
 
 /**
+ * «wil-sg»: the canton code a slug writes after a town of that canton. After any
+ * other word the letters are something else: a final «-ag» is nearly always a
+ * company, and «muster» is a town, but not in Aargau.
+ */
+function cantonCodeAfterTown(segments: readonly string[]): string | null {
+  const code = (segments[segments.length - 1] ?? '').toUpperCase();
+  if (!CANTON_CODES.includes(code)) return null;
+  for (let size = Math.min(4, segments.length - 1); size >= 1; size--) {
+    const town = segments.slice(-size - 1, -1).join(' ');
+    if (cantonsOfName(canonicalSwissCityName(town)).has(code)) return code;
+  }
+  return null;
+}
+
+/**
  * The slug a row carries as its own is the address its posting was published
  * at. A place written in a way the official register does not know («Biel»,
  * «Geneva», «HFR Tafers», «Ticino») is no reason to lose that posting: only a
@@ -98,9 +114,11 @@ export function ownSlugNamesPosting(job: ExpiredArchiveRecord, slug: string): bo
     // «Au» is also a French preposition: three letters prove nothing inside a slug.
     named ||= place.length > 3 && !COUNTRY_NAMES.has(place) && `-${slug}-`.includes(`-${place}-`);
   }
+  const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
+  const code = cantonCodeAfterTown(segments);
+  if (code && resolveCantonGroup(code) !== resolveCantonGroup(location.canton)) return false;
   if (named) return true;
   // The longest official name wins: «st-gallen» before «gallen».
-  const segments = withoutEmployerSuffix(withoutCollisionSuffix(slug), job).split('-');
   for (let size = Math.min(4, segments.length); size >= 1; size--) {
     const town = segments.slice(-size).join('-');
     const cantons = cantonsOfName(canonicalSwissCityName(town.replaceAll('-', ' ')));
