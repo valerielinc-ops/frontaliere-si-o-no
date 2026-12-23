@@ -3,7 +3,7 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { CANTON_DISPLAY } from '@/build-plugins/shared/cantonDisplay';
 import { buildJobNursesHubLandingModel } from '@/build-plugins/jobEditorialLanding';
-import { CANTON_CODES, cantonSearchTokens, frenchCantonOfPhrase, getCantonLabel } from '@/services/cantonList';
+import { CANTON_CODES, cantonSearchTokens, frenchCantonOfPhrase, getCantonLabel, cantonPlacePhrase } from '@/services/cantonList';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const HALF_CANTONS = ['AI', 'AR', 'BL', 'BS'];
@@ -60,7 +60,7 @@ describe('French «in the canton of»', () => {
     const start = source.indexOf('const frenchCantonPrep =');
     const end = source.indexOf('const germanCantonPrep =', start);
     const js = ts.transpileModule(source.slice(start, end), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-    const prep = new Function('frenchCantonOfPhrase', `${js}\nreturn frenchCantonPrep;`)(frenchCantonOfPhrase) as (name: string) => string;
+    const prep = new Function('cantonPlacePhrase', `${js}\nreturn frenchCantonPrep;`)(cantonPlacePhrase) as (name: string) => string;
     expect(['Argovie', 'Uri', 'Tessin', 'Jura', 'Grisons', 'Valais', 'Suisse', 'Berne'].map(prep)).toEqual([
       "dans le canton d'Argovie", "dans le canton d'Uri", 'au Tessin', 'au Jura', 'aux Grisons', 'en Valais',
       'en Suisse', 'dans le canton de Berne',

@@ -11,7 +11,8 @@ import { ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugin
 import { verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
 import { demandRouteSlug } from '../build-plugins/shared/expiredDemandRoutes';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
-import { frenchCantonOfPhrase } from '@/services/cantonList';
+import { cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun, frenchCantonOfPhrase } from '@/services/cantonList';
+import { localeHomeUrl } from '../build-plugins/shared/breadcrumbHome';
 
 describe('recorded versus URL-inferred job identity', () => {
   it('uses the original German alias key for archived identity while rendering at the canonical path', () => {
@@ -103,7 +104,7 @@ describe('recorded versus URL-inferred job identity', () => {
       'getCantonDisplayLabel', 'buildArchivedJobPosting', 'resolveArchivedEmployer', 'knownEmployerProfileSlugs',
       'countHtmlBodyWords', 'MIN_INDEXABLE_WORDS', 'ROBOTS_INDEX_ENHANCED',
       'ROBOTS_NOINDEX_FOLLOW', 'buildSoftLandingHtml', 'hasOffensiveTerm', 'introducesOffensiveTerm',
-      'jobOffensiveSourceTitle', 'safeJobDisplayTitle', rendererCode,
+      'jobOffensiveSourceTitle', 'safeJobDisplayTitle', 'localeHomeUrl', rendererCode,
     )(
       { de: { notice: 'Archiviert', original: 'Originalanzeige', next: 'Weitere Angebote', cta: 'Alle Angebote', details: 'Details', headingQualifier: '', noDescription: 'Keine Beschreibung', nextBody: 'Weitere Anzeigen.' } },
       unverifiedJobCopy,
@@ -136,7 +137,7 @@ describe('recorded versus URL-inferred job identity', () => {
       'index,follow',
       'noindex,follow',
       (...parts: unknown[]) => parts.join('\n'),
-      hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle,
+      hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle, localeHomeUrl,
     );
     const html = renderHistoricalArchive(slug, resolution.path, 'de', archive);
 
@@ -174,7 +175,7 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(breadcrumbEnd).toBeGreaterThan(breadcrumbStart);
     const labelHelpers = source.slice(source.indexOf('function getCantonDisplayLabel('), source.indexOf('const CANTON_FALLBACK_POSTAL'))
       + source.slice(source.indexOf('const frenchCantonPrep ='), source.indexOf('// Canton-aware breadcrumb label.'));
-    const labels = execute(`${labelHelpers}\nreturn { getCantonDisplayLabel, cantonSectionName };`, { AGGREGATE_KEY: '_AGGREGATE_', frenchCantonOfPhrase });
+    const labels = execute(`${labelHelpers}\nreturn { getCantonDisplayLabel, cantonSectionName };`, { AGGREGATE_KEY: '_AGGREGATE_', cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun, frenchCantonOfPhrase });
     const search = normal.slice(normal.indexOf('// --- Search suggestions ---'), normal.indexOf('// --- Frontalier info section:'));
     const nationalLabel = { it: 'Cerca lavoro in Svizzera', en: 'Find jobs in Switzerland', de: 'Jobs in der Schweiz', fr: 'Trouver un emploi en Suisse' }[locale];
     const bindings = {
@@ -182,7 +183,7 @@ describe('recorded versus URL-inferred job identity', () => {
       localePrefix: { it: '', en: '/en', de: '/de', fr: '/fr' },
       BASE_URL: 'https://frontaliereticino.ch',
       sharedResolveJobCanton: resolveJobCanton, buildCantonAwareSection: resolveCantonSection,
-      ...labels,
+      ...labels, localeHomeUrl, cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun,
       inlineScriptJson: JSON.stringify, esc: String, jobLocation: '', jobCompany: '', jobTitle: 'Reference',
     };
     for (const recordedIdentity of [false, true]) {
