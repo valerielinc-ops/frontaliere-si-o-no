@@ -86,40 +86,6 @@ export function isUnresolvedRouteOwnershipRefusal(error) {
   return error?.code === UNRESOLVED_ROUTE_OWNERSHIP_CODE;
 }
 
-const DAY_MS = 86_400_000;
-
-/** Epoch ms of an ISO date; a date without a time is its last instant. NaN when unusable. */
-function lastInstantMs(value) {
-  if (typeof value !== 'string' || !value) return Number.NaN;
-  const ms = Date.parse(value);
-  return /^\d{4}-\d{2}-\d{2}$/u.test(value) ? ms + DAY_MS - 1 : ms;
-}
-
-/**
- * When a posting closed, never later than the evidence says. The run that
- * archives it can come days after: crawlers stop (9-15 December 2026) and a
- * miss is only charged after its interval, so "now" dated 450 of 7,869
- * closures after the deadline the employer had declared, up to 9 days.
- *
- * Candidates: now, the miss that started the retirement (`crawlerMissAt`) and
- * the employer's own deadline (`validThroughSource: 'source'`; a window we
- * estimated proves nothing). Never before the last time the crawl vouched for
- * the posting: a job still listed past its deadline was open until then.
- *
- * @param {object} job
- * @param {number} [nowMs]
- * @returns {string} ISO timestamp
- */
-export function jobClosedAt(job, nowMs = Date.now()) {
-  const evidence = [lastInstantMs(job?.crawlerMissAt)];
-  if (job?.validThroughSource === 'source') evidence.push(lastInstantMs(job.validThrough));
-  const closedMs = Math.min(nowMs, ...evidence.filter(Number.isFinite));
-  const lastSeenMs = Math.max(
-    0, ...[job?.crawledAt, job?.firstSeenAt].map((value) => Date.parse(value ?? '')).filter(Number.isFinite),
-  );
-  return new Date(Math.min(nowMs, Math.max(closedMs, lastSeenMs))).toISOString();
-}
-
 /**
  * Build an expired-job archive entry from a job object. Preserves the fields
  * the build plugin needs to render an enriched JobExpiredView under any
@@ -150,7 +116,7 @@ export function buildExpiredEntry(job) {
     descriptionByLocale: job.descriptionByLocale || {},
     slugByLocale: job.slugByLocale || {},
     sector: job.sector || '',
-    expiredAt: jobClosedAt(job),
+    expiredAt: new Date().toISOString(),
     previousSlugs:
       Array.isArray(job.previousSlugs) && job.previousSlugs.length > 0
         ? [...job.previousSlugs]
