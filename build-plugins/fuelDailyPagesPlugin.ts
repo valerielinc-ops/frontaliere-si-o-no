@@ -965,7 +965,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'Da dove arrivano i prezzi delle stazioni elencate?',
         a: () =>
-          "I prezzi sono raccolti da TCS Benzinpreis (Touring Club Svizzero), che raccoglie prezzi segnalati dagli utenti nelle stazioni svizzere. La nostra pipeline li mappa per zona ticinese e li pubblica ogni giorno.",
+          "I prezzi sono raccolti da TCS Benzinpreis (Touring Club Svizzero), che raccoglie prezzi segnalati dagli utenti nelle stazioni svizzere. Li raggruppiamo per zona del Ticino e li pubblichiamo ogni giorno.",
       },
     ],
   },
@@ -1014,7 +1014,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'Where do the listed station prices come from?',
         a: () =>
-          'Prices are collected from TCS Benzinpreis (Touring Club Switzerland), which collects user-reported prices in Switzerland. Our pipeline maps them by Ticino zone and publishes them every day.',
+          'Prices are collected from TCS Benzinpreis (Touring Club Switzerland), which collects user-reported prices in Switzerland. We group them by Ticino zone and publish them every day.',
       },
     ],
   },
@@ -1063,7 +1063,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'Woher kommen die aufgeführten Tankstellenpreise?',
         a: () =>
-          'Die Preise werden von TCS Benzinpreis (Touring Club Schweiz) erhoben, das von Nutzern gemeldete Preise in der Schweiz bündelt. Unsere Pipeline ordnet sie nach Tessiner Zone zu und publiziert sie täglich.',
+          'Die Preise werden von TCS Benzinpreis (Touring Club Schweiz) erhoben, das von Nutzern gemeldete Preise in der Schweiz bündelt. Wir ordnen sie nach Tessiner Zonen und veröffentlichen sie täglich.',
       },
     ],
   },
@@ -1112,7 +1112,7 @@ const COPY: Record<FuelDailyLocale, FuelCopy> = {
       {
         q: 'D\'où proviennent les prix des stations ?',
         a: () =>
-          "Les prix proviennent de TCS Benzinpreis (Touring Club Suisse), qui recueille les prix signalés par les utilisateurs en Suisse. Notre pipeline les regroupe par zone tessinoise et les publie chaque jour.",
+          "Les prix proviennent de TCS Benzinpreis (Touring Club Suisse), qui recueille les prix signalés par les utilisateurs en Suisse. Nous les regroupons par zone tessinoise et les publions chaque jour.",
       },
     ],
   },
