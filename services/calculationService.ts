@@ -135,7 +135,12 @@ export function calculateTicinoWithholdingEstimate(input: TicinoWithholdingEstim
  const { year, profile, family, confirmedPayrollCode, annualTaxableIncomeCHF } = input;
  if (profile?.subjectToSourceTax === false) return { status: 'outside-scope', year };
  if (!profile?.subjectToSourceTax) return { status: 'incomplete', year };
- const regime = ticinoWithholdingRegime(profile);
+ const profileRegime = ticinoWithholdingRegime(profile);
+ // Dal 2027 chi sceglie in Italia l'imposta sostitutiva del 25% ha un codice W, X, Y o Z
+ // pur rientrando ogni giorno da un comune dell'elenco (direttiva DFE 2027, n. 2.3.3).
+ const optsForSubstituteTax = profileRegime === 'NEW_FRONTIER' && year === 2027
+  && /^[WXYZ]/i.test(confirmedPayrollCode?.trim() ?? '');
+ const regime = optsForSubstituteTax ? 'FOREIGN_NON_AGREEMENT' : profileRegime;
  if (!regime || annualTaxableIncomeCHF === undefined) return { status: 'incomplete', year };
  if (!Number.isFinite(annualTaxableIncomeCHF) || annualTaxableIncomeCHF < 0 || annualTaxableIncomeCHF > 1_200_000) {
   return { status: 'invalid-income', year };

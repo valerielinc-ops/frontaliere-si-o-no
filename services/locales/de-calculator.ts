@@ -28,6 +28,7 @@ const deCalculator: Record<string, string> = {
  'calc.ticinoWithholding.weekly': "Wöchentlich",
  'calc.ticinoWithholding.eligible': "Haben Sie einen Ausweis G, eine Kurzaufenthaltsmeldung oder das Schweizer Bürgerrecht?",
  'calc.ticinoWithholding.transitional': "Ist Ihr Anspruch auf die Übergangsregelung bestätigt, einschliesslich Zeitraum und Gemeinde auf Liste 1A?",
+ 'calc.ticinoWithholding.substituteTax': "Wenn Sie in Italien die Ersatzsteuer von 25 % wählen, gilt der Tarif W, X, Y oder Z.",
  'calc.ticinoWithholding.monthlyTaxable': "Steuerbarer Monatslohn (CHF)",
  'calc.ticinoWithholding.method': "Wie soll der Tarifcode ermittelt werden?",
  'calc.ticinoWithholding.family': "Anhand der familiären Verhältnisse",

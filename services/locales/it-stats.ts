@@ -462,7 +462,7 @@ const translations: Record<string, string> = {
  'weeklyFact.facts.25': 'Il ristorno non è un rimborso per chi lavora: è la somma che i Cantoni versano all\'Italia per i comuni di confine.',
  'weeklyFact.facts.26': 'Le vacanze minime in Svizzera sono 4 settimane (5 sotto i 20 anni).',
  'weeklyFact.facts.27': 'Dal 1° gennaio 2027 il salario minimo in Ticino va da 20.50 a 21.00 franchi lordi l\'ora, secondo il settore.',
- 'weeklyFact.facts.28': 'Dal 2027 in Ticino la deduzione cantonale per i figli spetta solo a chi risiede fiscalmente in Svizzera.',
+ 'weeklyFact.facts.28': 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
  'weeklyFact.facts.29': 'La pensione AVS massima è di CHF 2.520/mese per chi ha contribuito 44 anni.',
  'weeklyFact.facts.30': 'Nel modello 730 lo stipendio svizzero va per intero nel quadro C con il codice 4: i 10.000 euro li toglie chi calcola l\'imposta.',
  'weeklyFact.facts.31': 'Dei 26 Cantoni svizzeri, tre confinano con l\'Italia: Ticino, Grigioni e Vallese.',

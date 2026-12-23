@@ -169,6 +169,7 @@ export default function TicinoWithholdingPanel({ comparisonInputs }: { compariso
        {needsTransitional && (
         <Choice label={t(prefix + 'transitional')} value={transitional} options={yesNo} onChange={value => updateProfileField(setTransitional, value)} />
        )}
+       {year === 2027 && <p className="sm:col-span-2">{t(prefix + 'substituteTax')}</p>}
       </>
      )}
      {showPersonalData && (

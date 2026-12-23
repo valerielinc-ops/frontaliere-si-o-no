@@ -2890,7 +2890,7 @@ Regole:
  'contracts.keyDifferences.ch2': 'Meno burocrazia: contratto scritto non obbligatorio (ma raccomandato)',
  'contracts.keyDifferences.ch3': 'Flessibilità: preavviso breve, mercato del lavoro dinamico',
  'contracts.keyDifferences.ch4': 'Contributi sociali inferiori rispetto all\'Italia (~15% vs ~33% a carico del lavoratore)',
- 'contracts.keyDifferences.ch5': 'Salario minimo cantonale garantito in Ticino: CHF 19.75/h (2026)',
+ 'contracts.keyDifferences.ch5': 'Salario minimo cantonale in Ticino: da 20.00 a 20.50 franchi l\'ora nel 2026, da 20.50 a 21.00 dal 1° gennaio 2027',
  'contracts.keyDifferences.itTitle': 'Italia — Punti di forza',
  'contracts.keyDifferences.it1': 'Protezione dal licenziamento molto più forte (art. 18 Statuto dei Lavoratori)',
  'contracts.keyDifferences.it2': '14ª mensilità in molti settori (commercio, turismo)',

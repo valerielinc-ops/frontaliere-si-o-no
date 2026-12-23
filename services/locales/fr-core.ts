@@ -2778,7 +2778,7 @@ Règles :
  'contracts.keyDifferences.ch2': 'Moins de bureaucratie : contrat écrit non obligatoire (mais recommandé)',
  'contracts.keyDifferences.ch3': 'Flexibilité : délais de congé courts, marché du travail dynamique',
  'contracts.keyDifferences.ch4': 'Cotisations sociales inférieures à l\'Italie (~15% vs ~33% part salarié)',
- 'contracts.keyDifferences.ch5': 'Salaire minimum cantonal garanti au Tessin : CHF 19.75/h (2026)',
+ 'contracts.keyDifferences.ch5': 'Salaire minimum cantonal au Tessin : de 20.00 à 20.50 francs de l\'heure en 2026, de 20.50 à 21.00 dès le 1er janvier 2027',
  'contracts.keyDifferences.itTitle': 'Italie — Points forts',
  'contracts.keyDifferences.it1': 'Protection contre le licenciement beaucoup plus forte (art. 18 Statut des travailleurs)',
  'contracts.keyDifferences.it2': '14e mois dans de nombreux secteurs (commerce, tourisme)',

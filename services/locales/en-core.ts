@@ -2801,7 +2801,7 @@ Rules:
  'contracts.keyDifferences.ch2': 'Less bureaucracy: written contract not mandatory (but recommended)',
  'contracts.keyDifferences.ch3': 'Flexibility: short notice periods, dynamic labor market',
  'contracts.keyDifferences.ch4': 'Lower social contributions compared to Italy (~15% vs ~33% employee share)',
- 'contracts.keyDifferences.ch5': 'Guaranteed cantonal minimum wage in Ticino: CHF 19.75/h (2026)',
+ 'contracts.keyDifferences.ch5': 'Cantonal minimum wage in Ticino: CHF 20.00 to 20.50 an hour in 2026, 20.50 to 21.00 from 1 January 2027',
  'contracts.keyDifferences.itTitle': 'Italy — Strengths',
  'contracts.keyDifferences.it1': 'Much stronger dismissal protection (Art. 18 Workers\' Statute)',
  'contracts.keyDifferences.it2': '14th month salary in many sectors (commerce, tourism)',
