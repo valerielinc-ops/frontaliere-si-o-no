@@ -2680,12 +2680,21 @@ describe('normalizeContract — whole words only', () => {
     expect(normalizeContract(raw, title, description)).toBe('full-time');
   });
 
+  // The site prints "internship" as Stage / Praktikum: an apprenticeship is neither.
+  it.each([
+    ['Lehrstelle Logistik EFZ', ''],
+    ['3 Lernende Logistiker/-innen EFZ', ''],
+    ['Apprendista panettiere AFC', 'Frequenza a tempo pieno la Scuola professionale.'],
+    ['Apprentissage de gestionnaire du commerce de détail', ''],
+  ])('keeps the apprenticeship %j out of internship and temporary', (title, description) => {
+    expect(normalizeContract('', title, description)).toBe('full-time');
+  });
+
   it.each([
     ['', 'Stage in contabilità', '', 'internship'],
     ['', 'Praktikum Marketing', '', 'internship'],
     ['', 'Hochschulpraktikum HR', '', 'internship'],
-    ['', 'Lehrstelle Logistik EFZ', '', 'internship'],
-    ['', 'Apprendista panettiere AFC', '', 'internship'],
+    ['', 'Stage o apprendistato in falegnameria', '', 'internship'],
     ['', 'Marketing', 'Offriamo uno stage di sei mesi.', 'internship'],
     ['', 'Young Talent', 'Join our internship program.', 'internship'],
     ['', 'Young Talent', 'Rejoignez notre programme de stage.', 'internship'],

@@ -5648,7 +5648,7 @@ export function validateDedicatedLocaleCoverage({
 // Job classification utilities (migrated from shared-jobs-crawler — FRO-188)
 // ---------------------------------------------------------------------------
 
-// A source value is matched against these keys as a WHOLE value (#S11): as
+// A source value is matched against these keys as a WHOLE value: as
 // substrings, "intern" hit "internazionale" and "temp" hit "tempo pieno".
 const CONTRACT_MAP = {
   full_time: 'full-time',
@@ -5699,11 +5699,7 @@ const LABEL_CONTRACT_PATTERNS = [
     contractWords('(?<!(?:early|late|growth|seed|concept|multi)[\\s-])stages?(?![\\s-](?:manager|management|gate))'),
     // German compounds: "Hochschulpraktikum", "Praktikumsstelle".
     /praktik(?:um|ant|a(?![\p{L}]))/u,
-    // Apprenticeships. The position nouns count anywhere; the person nouns only
-    // where they name the job, not who is trained ("Betreuung der Lernenden").
-    contractWords('(?<!ma[iî]tre d[\'’])(?:apprentissage|apprenticeship|apprendistato|lehrstelle|lehrstellen)'),
-    /^(?:\p{L}{2,5} [-–|] )?[^\p{L}]*(?:apprendist[aeio]|apprenti[·.-]?e?s?|apprentice|apprentices|lernende[nr]?|lehrling)(?![\p{L}\p{N}])/u,
-    contractWords('assunzione (?:di )?apprendist[aeio]'),
+    // Apprenticeships are deliberately absent: the site prints this type as "Stage".
   ]],
   ['temporary', [
     contractWords('temp|temporary|temporaneo|temporanea|temporaire|temporaires|temporär|temporäre|temporären|temporärer|temporäres|determinato|fixed[\\s-]term'),
