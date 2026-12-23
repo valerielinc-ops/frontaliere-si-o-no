@@ -497,6 +497,7 @@ import { COMPANY_HQ_ADDRESSES, CANTON_CAPITAL_ADDRESSES, localityMatchesHq } fro
 import { normalizePostalCityKey } from './shared/postalCodes';
 import {
   buildCompanyOrganization,
+  employerWebsite,
   buildJobPostingFacts,
   buildJobPostingSchema,
   hasKnownEmployerProfile,
@@ -10557,8 +10558,7 @@ ${staticAnalyticsHtml}
  const resolveCompanyHubOrgExtras = (
  jobs: ReadonlyArray<any>,
  ): { sameAs?: string; logo?: string } => {
- const withDomain = jobs.find((j: any) => String(j?.companyDomain || '').trim().length > 0);
- const sameAs = withDomain ? `https://${String((withDomain as any).companyDomain).replace(/^https?:\/\//, '').trim()}` : undefined;
+ const sameAs = jobs.map((j: any) => employerWebsite(j?.companyDomain)).find(Boolean);
  const sampleJob = jobs[0];
  const rawLogo = sampleJob ? companyLogo(sampleJob) : COMPANY_LOGO_JSONLD_FALLBACK;
  const logo = rawLogo && rawLogo !== COMPANY_LOGO_JSONLD_FALLBACK

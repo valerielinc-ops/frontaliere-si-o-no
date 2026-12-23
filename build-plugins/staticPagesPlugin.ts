@@ -111,7 +111,7 @@ import { formatUpdatedDate } from './shared/humanDate';
 import type { CorrectionsLocale } from '../services/editorialCorrections';
 import { routeAwarePreloadChunksFor } from './staticPagePreloadMap';
 import { normalizeArticleStructuredData, normalizeStructuredData } from '../services/seo/schema-normalizers';
-import { ORGANIZATION_LD_JSON } from '../services/seo/organizationLd';
+import { ORGANIZATION_ID, ORGANIZATION_LD_JSON } from '../services/seo/organizationLd';
 import { GLOSSARY_HUB_SEO, GLOSSARY_TERM_DEFINITIONS, truncateForMetaDescription } from '../services/seo/glossaryTermDefinitions';
 import { parseStaticArticleBodyPreviews } from './shared/staticArticleBodyPreviews';
 import { EVENTS_INDEX_PATH } from '../scripts/lib/events-utils.mjs';
@@ -140,6 +140,17 @@ const GLOSSARY_HERO_EYEBROW: Record<'it' | 'en' | 'de' | 'fr', string> = {
  fr: 'Glossaire frontaliers',
 };
 import { isArticleLocaleEmitted, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+
+/** Does a page's JSON-LD (one or more documents) already describe the site organization, not just point at it? */
+export function definesSiteOrganization(sd: string): boolean {
+ return sd.split(/<\/script>\s*<script type="application\/ld\+json">/).some((part) => {
+ try {
+ return [JSON.parse(part)].flat().flatMap((doc) => doc?.['@graph'] ?? doc).some((node) => node?.['@id'] === ORGANIZATION_ID && node.name && node.logo);
+ } catch {
+ return false;
+ }
+ });
+}
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -5845,8 +5856,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // page is a standalone document — the rich Organization block lives in
  // index.html only — so page-local structured-data parsers cannot resolve
  // the entity. Append the compact canonical node whenever the page graph
- // references it; the includes() guard keeps the append idempotent.
- if (seoData.sd && seoData.sd.includes('/#organization') && !seoData.sd.includes(ORGANIZATION_LD_JSON)) {
+ // references it without defining it: /chi-siamo/ carries its own node.
+ if (seoData.sd && seoData.sd.includes('/#organization') && !definesSiteOrganization(seoData.sd)) {
  seoData.sd = `${seoData.sd}</script>\n <script type="application/ld+json">${ORGANIZATION_LD_JSON}`;
  }
 
