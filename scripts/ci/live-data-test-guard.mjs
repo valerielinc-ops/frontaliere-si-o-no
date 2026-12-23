@@ -530,6 +530,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
   {
+    file: 'tests/build-plugins/jobsSeoReuseInputs.test.ts',
+    roots: ['data/exchange-rate-snapshot.json', 'public/data/'],
+    since: '2026-12-23',
+    evidence: 'review',
+    reason: 'the two literals are only paths asserted absent from the list of JSON modules the jobs page imports; the import walker opens the imported exchange-rate file just to look for further imports, so no value reaches an assertion (same result with every JSON body replaced), and fuel-prices.json is never opened. The exchange-rate exemption case matches identifiers in source files; every page and table that is built lives under mkdtemp',
+  },
+  {
     file: 'tests/git-commit-data-job-slice-ceiling.test.ts',
     roots: ['data/jobs/'],
     since: '2026-11-28',
