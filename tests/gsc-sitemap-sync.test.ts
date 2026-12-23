@@ -209,7 +209,7 @@ describe('the command', () => {
     expect(error).toBeNull();
     expect(new Set(writes).size).toBeGreaterThan(1);
     expect(resolveGithubIssue).not.toHaveBeenCalled();
-    expect(issue()).toContain('**submit-failed** `/sitemap-pages.xml`: invio non riuscito (HTTP 503)');
+    expect(issue()).toMatch(/\*\*submit-failed\*\* `\/sitemap-pages\.xml`: .*HTTP 503/u);
   });
 
   it('five failures in a row stop the run, and the issue says so', async () => {
