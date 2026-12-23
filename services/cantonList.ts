@@ -182,12 +182,13 @@ function cantonSearchName(upper: string, locale: CantonLocale): string {
 }
 
 /**
- * French "in the canton of X" phrase: elision before a vowel, "du Jura". The one
+ * French "in the canton of X" phrase: elision before a vowel, "du Jura", "des Grisons". The one
  * home of the rule, shared by the SPA (`services/i18n.ts`) and the static job
  * pages; their idiomatic forms ("au Tessin", "en Valais"…) stay with them.
  */
 export function frenchCantonOfPhrase(name: string): string {
-  if (name === 'Jura') return 'dans le canton du Jura';
+  if (['Jura', 'Tessin', 'Valais'].includes(name)) return `dans le canton du ${name}`;
+  if (name === 'Grisons') return 'dans le canton des Grisons';
   return `dans le canton ${/^[aeiou]/i.test(name) ? "d'" : 'de '}${name}`;
 }
 
