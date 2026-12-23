@@ -227,6 +227,17 @@ describe('ui-fast-publish.yml', () => {
     expect(checkouts.map((step) => step.with?.['persist-credentials'])).toEqual([false, false]);
   });
 
+  it('checks the same rclone archive in every script that installs it', () => {
+    const read = (file: string) => readFileSync(path.join(ROOT, 'scripts', file), 'utf8');
+    const pinned = read('ci/install-pinned-rclone.sh');
+    const version = /^VERSION=(\S+)$/m.exec(pinned)![1];
+    const sha = /^SHA256=([0-9a-f]{64})$/m.exec(pinned)![1];
+    for (const file of ['lib/upload-cdn-file.sh', 'lib/upload-cdn-json-dir.sh']) {
+      expect(read(file), file).toContain(`https://downloads.rclone.org/${version}/rclone-${version}-linux-amd64.zip`);
+      expect(read(file), file).toContain(`echo "${sha}  $rtmp/rclone.zip" | sha256sum -c -`);
+    }
+  });
+
   it('gives the live pair the cache policy of the full deploy', () => {
     const prep = readFileSync(path.join(ROOT, 'scripts/lib/deploy-it-pages-prep.sh'), 'utf8');
     expect(prep).toContain(`_r2_sync 420 "$stage/assets" assets "${LIVE_CACHE_CONTROL}"`);
