@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   acquireShardWriterLeases,
+  readHeldShardWriterScopes,
   releaseShardWriterLeases,
   renewShardWriterLeases,
 } from "../scripts/lib/shard-writer-lease.mjs";
@@ -42,7 +43,12 @@ class Transaction {
 class FakeFirestore {
   documents = new Map<string, Document>();
   collection() {
-    return { doc: (id: string) => ({ id }) };
+    return {
+      doc: (id: string) => ({ id }),
+      get: async () => ({
+        docs: [...this.documents].map(([id, value]) => new Snapshot(id, value)),
+      }),
+    };
   }
   async runTransaction<T>(callback: (tx: Transaction) => T | Promise<T>) {
     return callback(new Transaction(this));
@@ -50,6 +56,16 @@ class FakeFirestore {
 }
 
 describe("shared shard writer lease", () => {
+  it("lists the scopes held now, without the expired and the released ones", async () => {
+    const db = new FakeFirestore();
+    const acquire = (section: string, now: number) =>
+      acquireShardWriterLeases([{ section, locale: "it" }], { db, leaseMs: 1_000, now: () => now });
+    await acquire("ticino", 100);
+    await acquire("zurigo", 5_000);
+    await releaseShardWriterLeases(await acquire("berna", 5_000));
+    expect(await readHeldShardWriterScopes({ db, now: () => 5_500 })).toEqual(new Set(["zurigo:it"]));
+  });
+
   it("lets one writer own a section/locale and makes the fast lane skip a busy scope", async () => {
     const db = new FakeFirestore();
     const scope = { section: "ticino", locale: "it" };

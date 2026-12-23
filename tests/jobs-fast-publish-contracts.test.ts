@@ -1,5 +1,6 @@
 import { AGENT_SEARCH_HEAD_HTML, articlesApiBaseScriptTag, setAgentSearchMetaForTests } from "../infra/cloudflare-worker/locale-router.js";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { EventEmitter } from "node:events";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,6 +29,10 @@ import {
   selectBatch,
   selectFastLaneRetryHubs,
   renderFastBatchWithinCap,
+  runShardPushes,
+  FAST_LANE_HISTORY_CAP,
+  SHARD_PUSH_CONCURRENCY,
+  startLeaseHeartbeat,
   validateFirstPartyAssets,
   validateFullBuildActiveJobAlternates,
   writeDryRunParityDiff,
@@ -856,6 +861,51 @@ describe("jobs fast-publish HTML asset contract", () => {
     }
   });
 
+  // Run 51455123942 rendered 47 offers and dropped 37 of them: the full publish
+  // was writing Zurich and the national section.
+  it("gives the places of offers on shards another writer holds to the next ones", async () => {
+    const offer = (section: string) => (_: unknown, i: number) => ({ id: `${section}-${i}`, job: { section } });
+    const free = Array.from({ length: 60 }, offer("vallese"));
+    const readHistory = vi.fn(async () => 1);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const selected = await selectBatch(
+        [...Array.from({ length: 37 }, offer("zurigo")), ...free], () => 4, () => [], {
+          cap: 50,
+          readHistory,
+          heldScopes: new Set(["zurigo:en", "ticino:it"]),
+          routesForCandidate: ({ job }: (typeof free)[number]) => [`${job.section}:it`, `${job.section}:en`],
+          scopeForRoute: (route: string) => {
+            const [section, locale] = route.split(":");
+            return { section, locale };
+          },
+        },
+      );
+      expect(selected).toEqual(free.slice(0, 50));
+      expect(log).toHaveBeenCalledWith(
+        "[jobs-fast] skipped-at-selection offers=37 reason=shard-writer-busy shards=zurigo-en",
+      );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it("stops on a shard only well after the full publish would flatten it", async () => {
+    const flattenAt = Number(
+      /SHARD_HISTORY_CAP="\$\{SHARD_HISTORY_CAP:-(\d+)\}"/u.exec(
+        readFileSync(resolve("scripts/lib/push-section-shard.sh"), "utf8"),
+      )?.[1],
+    );
+    expect(flattenAt).toBeGreaterThan(0);
+    // The lane adds about 10 commits a day to a busy shard, the full publish 5.
+    expect(FAST_LANE_HISTORY_CAP).toBeGreaterThanOrEqual(flattenAt + 30);
+    const receipt = { pages: [{ id: "gr", path: "/fr/grigioni/offer/" }], sitemapEntries: [], hubUpdates: [] };
+    const plan = await deferFastShardHistoryCap(receipt, () => ({ section: "grigioni", locale: "fr" }), {
+      readHistory: async () => flattenAt,
+    });
+    expect([...plan.deferredIds]).toEqual([]);
+  });
+
   it("keeps publishing when only the national hub shard is at the history cap", async () => {
     const offers = [
       { id: "sg", job: { canton: "SG" }, path: "/fr/sangallo/offer/" },
@@ -1258,5 +1308,64 @@ describe("fast publisher output cap", () => {
     await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
       .rejects.toThrow("output page cap exceeded (201 > 200)");
     expect(render).toHaveBeenCalledOnce();
+  });
+});
+
+describe("shard pushes of one batch", () => {
+  // One at a time they took 22-27 minutes of a 34-39 minute publish (2026-12-23).
+  it("keeps several pushes in flight, never more than the slots, and returns them in input order", async () => {
+    const shards = Array.from({ length: 11 }, (_, index) => `shard-${index}`);
+    let running = 0;
+    let peak = 0;
+    const results = await runShardPushes(shards, async (shard: string) => {
+      running += 1;
+      peak = Math.max(peak, running);
+      // Later shards finish first.
+      await new Promise((resolve) => setTimeout(resolve, 24 - 2 * Number(shard.slice(6))));
+      running -= 1;
+      return `pushed ${shard}`;
+    });
+    expect(SHARD_PUSH_CONCURRENCY).toBeGreaterThan(1);
+    expect(peak).toBe(SHARD_PUSH_CONCURRENCY);
+    expect(results).toEqual(shards.map((shard) => `pushed ${shard}`));
+  });
+
+  it("starts nothing after a failure, but waits for the pushes still running before it throws", async () => {
+    const started: number[] = [];
+    const settled: number[] = [];
+    await expect(runShardPushes([0, 1, 2, 3, 4, 5], async (shard: number) => {
+      started.push(shard);
+      if (shard === 1) throw new Error("push rejected");
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      settled.push(shard);
+      return shard;
+    }, 3)).rejects.toThrow("push rejected");
+    expect(started).toEqual([0, 1, 2]);
+    // The writer leases are released right after: no push may outlive them.
+    expect(settled).toEqual([0, 2]);
+  });
+
+  it("stops every running push when the writer lease is lost", async () => {
+    const child = () => Object.assign(new EventEmitter(), { exitCode: null as number | null, kill: vi.fn() });
+    const [first, second, finished, late] = [child(), child(), child(), child()];
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const heartbeat = startLeaseHeartbeat({}, {
+      intervalMs: 5,
+      renew: async () => { throw new Error("lease lost"); },
+    });
+    try {
+      for (const push of [first, second, finished]) heartbeat.addShardPush(push);
+      finished.exitCode = 0;
+      finished.emit("exit", 0);
+      await vi.waitFor(() => expect(first.kill).toHaveBeenCalledWith("SIGTERM"));
+      expect(second.kill).toHaveBeenCalledWith("SIGTERM");
+      expect(finished.kill).not.toHaveBeenCalled();
+      heartbeat.addShardPush(late);
+      expect(late.kill).toHaveBeenCalledWith("SIGTERM");
+      expect(() => heartbeat.assertHealthy()).toThrow("lease lost");
+    } finally {
+      await heartbeat.close().catch(() => {});
+      log.mockRestore();
+    }
   });
 });
