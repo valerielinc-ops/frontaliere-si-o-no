@@ -80,6 +80,8 @@ describe('data page: three series and their CSV', () => {
       expect(page.order.slice(0, 3)).toEqual(['H1', 'SECTION', 'TABLE']);
       expect(page.text).not.toContain('placeholder');
       expect(page.text).not.toContain('jobs.json');
+      // The citation quotes the page's own address.
+      expect(page.text).toContain(`${page.h1}. https://frontaliereticino.ch${page.url}`);
       // Ads, borders, salaries.
       expect(page.tables).toHaveLength(3);
       // Latest reading first: 41 online, 3 new, 2 closed; the first one has nothing to compare with.

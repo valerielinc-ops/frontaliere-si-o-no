@@ -180,7 +180,6 @@ interface Copy {
   csvMetadataLabel: string;
   licence: string;
   citationH3: string;
-  citationText: string;
   relatedH2: string;
   relatedLinkReport: string;
   relatedLinkFiscal: string;
@@ -217,7 +216,7 @@ const COPY: Record<Locale, Copy> = {
     borderCell: (minutes, readings) => `${minutes} min (${readings} rilevazioni)`,
     noReading: 'nessuna misura',
     collecting: (readings, minimum) => `in raccolta (${readings} di ${minimum})`,
-    borderPending: (from, minimum) => `Le misure certificate ai valichi si raccolgono dal ${from}. La tabella si riempie quando un valico ha almeno ${minimum} rilevazioni in una fascia: con i passaggi dei giorni feriali bastano di solito tre giorni. Il CSV riporta già quelle raccolte, con il loro numero.`,
+    borderPending: (from, minimum) => `Le misure certificate ai valichi si raccolgono dal ${from}. La tabella si riempie quando un valico ha almeno ${minimum} rilevazioni in una fascia. Il CSV riporta già quelle raccolte, con il loro numero.`,
     salaryH2: 'Stipendi per settore: dato ufficiale e stima del sito',
     salaryColumns: (year) => ['Settore', `Mediana ufficiale UST/RSS ${year}, CHF al mese`, 'Stima del sito sugli annunci, CHF all’anno'],
     notPublished: 'non pubblicata',
@@ -234,7 +233,6 @@ const COPY: Record<Locale, Copy> = {
     csvMetadataLabel: 'Metadati: fonte, metodo e licenza (JSON)',
     licence: 'I dati del sito sono riutilizzabili con licenza CC BY 4.0, citando la fonte e questa pagina. Le mediane ufficiali restano della loro fonte.',
     citationH3: 'Formato di citazione suggerito',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Report Frontalieri ${REPORT_YEAR}: stipendi, annunci, valichi. https://frontaliereticino.ch/report/frontalieri-${REPORT_YEAR}/`,
     relatedH2: 'Approfondimenti correlati',
     relatedLinkReport: 'Report mercato del lavoro frontalieri (volume, aziende, città)',
     relatedLinkFiscal: 'Guida alla nuova legge fiscale frontalieri 2026',
@@ -269,7 +267,7 @@ const COPY: Record<Locale, Copy> = {
     borderCell: (minutes, readings) => `${minutes} min (${readings} readings)`,
     noReading: 'no measure',
     collecting: (readings, minimum) => `collecting (${readings} of ${minimum})`,
-    borderPending: (from, minimum) => `Certified crossing measurements are collected since ${from}. The table fills once a crossing has at least ${minimum} readings in one time slot: with the weekday rounds three days are usually enough. The CSV already lists those collected, with their count.`,
+    borderPending: (from, minimum) => `Certified crossing measurements are collected since ${from}. The table fills once a crossing has at least ${minimum} readings in one time slot. The CSV already lists those collected, with their count.`,
     salaryH2: 'Wages by sector: official figure and site estimate',
     salaryColumns: (year) => ['Sector', `Official FSO/RSS median ${year}, CHF per month`, 'Site estimate from job ads, CHF per year'],
     notPublished: 'not published',
@@ -286,7 +284,6 @@ const COPY: Record<Locale, Copy> = {
     csvMetadataLabel: 'Metadata: source, method and licence (JSON)',
     licence: 'The site’s own data may be reused under CC BY 4.0, crediting the source and this page. Official medians keep the terms of their source.',
     citationH3: 'Suggested citation format',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Cross-Border Workers Report ${REPORT_YEAR}: salaries, job ads, crossings. https://frontaliereticino.ch/en/report/cross-border-workers-${REPORT_YEAR}/`,
     relatedH2: 'Related reading',
     relatedLinkReport: 'Cross-border job market report (volume, employers, cities)',
     relatedLinkFiscal: 'Guide to the 2026 new cross-border tax agreement',
@@ -321,7 +318,7 @@ const COPY: Record<Locale, Copy> = {
     borderCell: (minutes, readings) => `${minutes} Min. (${readings} Messungen)`,
     noReading: 'keine Messung',
     collecting: (readings, minimum) => `wird erfasst (${readings} von ${minimum})`,
-    borderPending: (from, minimum) => `Geprüfte Messungen an den Übergängen werden seit dem ${from} erfasst. Die Tabelle füllt sich, sobald ein Übergang in einem Zeitfenster mindestens ${minimum} Messungen hat: An Werktagen genügen dafür meist drei Tage. Die CSV-Datei enthält die bereits erfassten mit ihrer Anzahl.`,
+    borderPending: (from, minimum) => `Geprüfte Messungen an den Übergängen werden seit dem ${from} erfasst. Die Tabelle füllt sich, sobald ein Übergang in einem Zeitfenster mindestens ${minimum} Messungen hat. Die CSV-Datei enthält die bereits erfassten mit ihrer Anzahl.`,
     salaryH2: 'Löhne nach Branche: amtlicher Wert und Schätzung der Website',
     salaryColumns: (year) => ['Branche', `Amtlicher Median BFS/LSE ${year}, CHF pro Monat`, 'Schätzung der Website aus Anzeigen, CHF pro Jahr'],
     notPublished: 'nicht veröffentlicht',
@@ -338,7 +335,6 @@ const COPY: Record<Locale, Copy> = {
     csvMetadataLabel: 'Metadaten: Quelle, Methode und Lizenz (JSON)',
     licence: 'Die eigenen Daten der Website dürfen unter CC BY 4.0 mit Quellenangabe und Link auf diese Seite weiterverwendet werden. Für amtliche Mediane gelten die Bedingungen ihrer Quelle.',
     citationH3: 'Empfohlenes Zitierformat',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Grenzgänger-Report ${REPORT_YEAR}: Löhne, Stellen, Grenzübergänge. https://frontaliereticino.ch/de/report/grenzgaenger-${REPORT_YEAR}/`,
     relatedH2: 'Weiterführende Informationen',
     relatedLinkReport: 'Grenzgänger-Arbeitsmarkt-Report (Volumen, Arbeitgeber, Städte)',
     relatedLinkFiscal: 'Leitfaden zum neuen Grenzgänger-Steuerabkommen 2026',
@@ -373,7 +369,7 @@ const COPY: Record<Locale, Copy> = {
     borderCell: (minutes, readings) => `${minutes} min (${readings} mesures)`,
     noReading: 'aucune mesure',
     collecting: (readings, minimum) => `en cours de collecte (${readings} sur ${minimum})`,
-    borderPending: (from, minimum) => `Les mesures certifiées aux douanes sont collectées depuis le ${from}. Le tableau se remplit dès qu’une douane a au moins ${minimum} mesures sur un créneau : avec les passages des jours ouvrables, trois jours suffisent en général. Le CSV contient déjà celles collectées, avec leur nombre.`,
+    borderPending: (from, minimum) => `Les mesures certifiées aux douanes sont collectées depuis le ${from}. Le tableau se remplit dès qu’une douane a au moins ${minimum} mesures sur un créneau. Le CSV contient déjà celles collectées, avec leur nombre.`,
     salaryH2: 'Salaires par secteur : chiffre officiel et estimation du site',
     salaryColumns: (year) => ['Secteur', `Médiane officielle OFS/ESS ${year}, CHF par mois`, 'Estimation du site sur les annonces, CHF par an'],
     notPublished: 'non publiée',
@@ -390,7 +386,6 @@ const COPY: Record<Locale, Copy> = {
     csvMetadataLabel: 'Métadonnées : source, méthode et licence (JSON)',
     licence: 'Les données propres au site sont réutilisables sous licence CC BY 4.0, en citant la source et cette page. Les médianes officielles restent soumises aux conditions de leur source.',
     citationH3: 'Format de citation suggéré',
-    citationText: `Frontaliere Ticino (${REPORT_YEAR}). Rapport Frontaliers ${REPORT_YEAR} : salaires, annonces, douanes. https://frontaliereticino.ch/fr/report/frontaliers-${REPORT_YEAR}/`,
     relatedH2: 'À lire aussi',
     relatedLinkReport: 'Rapport marché de l\'emploi frontaliers (volume, employeurs, villes)',
     relatedLinkFiscal: 'Guide du nouvel accord fiscal frontaliers 2026',
@@ -677,7 +672,7 @@ function renderReport(opts: {
       ${data.wages ? `<p style="${BODY_STYLE}">${esc(copy.methodSourcesLabel)} <a href="${esc(data.wages.sourceUrl)}" rel="nofollow noopener" target="_blank" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">Ustat / RSS</a></p>` : ''}
       <p style="${BODY_STYLE}">${esc(copy.licence)}</p>
       <h3 class="s-FoC0jz">${esc(copy.citationH3)}</h3>
-      <p class="s-pz9soM">${esc(copy.citationText)}</p>
+      <p class="s-pz9soM">${esc(`Frontaliere Ticino (${REPORT_YEAR}). ${copy.h1}. ${canonicalUrl}`)}</p>
     </section>
     <section class="s-ixDYj7">
       <h2 style="${H2_STYLE}">${esc(copy.relatedH2)}</h2>
