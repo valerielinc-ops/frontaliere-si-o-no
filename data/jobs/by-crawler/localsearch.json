@@ -1,7 +1,7 @@
 {
   "crawlerKey": "localsearch",
-  "assembledAt": "2026-12-23T09:03:33.342Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:40:13.892Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "localsearch-6d1ddda45eca",
@@ -34,7 +34,7 @@
       "url": "https://emp.jobylon.com/jobs/360117-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:51.966Z",
+      "crawledAt": "2026-12-23T21:40:10.009Z",
       "addressLocality": "Graubünden, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -77,7 +77,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-aussendienst-localsearch-aargau-schweiz",
           "verkaufsberater-aussendienst-localsearch-ch",
           "verkaufsberater-aussendienst-localsearch-ch-2",
           "verkaufsberater-in-aussendienst-localsearch-ch-4",
@@ -96,7 +95,8 @@
           "conseiller-commercial-terrain-localsearch-zurich",
           "consulente-di-vendita-servizio-esterno-localsearch-graubunden-schweiz",
           "verkaufsberater-in-aussendienst-localsearch-ch",
-          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz"
+          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz",
+          "verkaufsberater-in-aussendienst-localsearch-aargau-schweiz"
         ],
         "en": [
           "verkaufsberater-in-aussendienst-localsearch-graubunden-schweiz",
@@ -128,7 +128,7 @@
       "addressRegion": "GR",
       "streetAddress": "Graubünden, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:01:51.966Z",
+      "validThrough": "2027-01-22T21:40:10.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "url": "https://emp.jobylon.com/jobs/360110-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:51.322Z",
+      "crawledAt": "2026-12-23T21:40:09.397Z",
       "addressLocality": "Baselland, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -217,7 +217,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Baselland, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:01:51.322Z",
+      "validThrough": "2027-01-22T21:40:09.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -251,7 +251,7 @@
       "url": "https://emp.jobylon.com/jobs/393356-localsearch-outbound-sales-agent-60-100/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:50.723Z",
+      "crawledAt": "2026-12-23T21:40:08.775Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -334,7 +334,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T09:01:50.723Z",
+      "validThrough": "2027-02-07T21:40:08.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://emp.jobylon.com/jobs/396122-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:50.385Z",
+      "crawledAt": "2026-12-23T21:40:08.127Z",
       "addressLocality": "Urdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -421,7 +421,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:01:50.385Z",
+      "validThrough": "2027-02-08T21:40:08.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://emp.jobylon.com/jobs/396167-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:49.637Z",
+      "crawledAt": "2026-12-23T21:40:07.398Z",
       "addressLocality": "Unterentfelden",
       "addressCountry": "CH",
       "country": "CH",
@@ -510,7 +510,7 @@
       "addressRegion": "AG",
       "streetAddress": "Unterentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:49.637Z",
+      "validThrough": "2027-02-08T21:40:07.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -544,7 +544,7 @@
       "url": "https://emp.jobylon.com/jobs/396184-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:48.976Z",
+      "crawledAt": "2026-12-23T21:40:06.715Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -595,7 +595,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:48.976Z",
+      "validThrough": "2027-02-08T21:40:06.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://emp.jobylon.com/jobs/396188-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:48.294Z",
+      "crawledAt": "2026-12-23T21:40:06.030Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -680,7 +680,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:48.294Z",
+      "validThrough": "2027-02-08T21:40:06.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -714,7 +714,7 @@
       "url": "https://emp.jobylon.com/jobs/396191-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:47.612Z",
+      "crawledAt": "2026-12-23T21:40:05.344Z",
       "addressLocality": "Muttenz",
       "addressCountry": "CH",
       "country": "CH",
@@ -765,7 +765,7 @@
       "addressRegion": "BL",
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:47.612Z",
+      "validThrough": "2027-02-08T21:40:05.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -799,7 +799,7 @@
       "url": "https://emp.jobylon.com/jobs/396200-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:46.993Z",
+      "crawledAt": "2026-12-23T21:40:04.674Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -850,7 +850,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:46.993Z",
+      "validThrough": "2027-02-08T21:40:04.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -884,7 +884,7 @@
       "url": "https://emp.jobylon.com/jobs/396208-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:46.343Z",
+      "crawledAt": "2026-12-23T21:40:04.055Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -935,7 +935,7 @@
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:46.343Z",
+      "validThrough": "2027-02-08T21:40:04.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -969,7 +969,7 @@
       "url": "https://emp.jobylon.com/jobs/396214-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:45.638Z",
+      "crawledAt": "2026-12-23T21:40:03.390Z",
       "addressLocality": "Visp",
       "addressCountry": "CH",
       "country": "CH",
@@ -1020,7 +1020,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:45.638Z",
+      "validThrough": "2027-02-08T21:40:03.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1054,7 +1054,7 @@
       "url": "https://emp.jobylon.com/jobs/396219-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:44.932Z",
+      "crawledAt": "2026-12-23T21:40:02.667Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1121,7 +1121,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:44.932Z",
+      "validThrough": "2027-02-08T21:40:02.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1155,7 @@
       "url": "https://emp.jobylon.com/jobs/396222-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:44.254Z",
+      "crawledAt": "2026-12-23T21:40:01.892Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1204,7 +1204,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:44.254Z",
+      "validThrough": "2027-02-08T21:40:01.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://emp.jobylon.com/jobs/396224-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:43.641Z",
+      "crawledAt": "2026-12-23T21:40:01.273Z",
       "addressLocality": "Volketswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -1289,7 +1289,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:43.641Z",
+      "validThrough": "2027-02-08T21:40:01.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://emp.jobylon.com/jobs/396228-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:43.024Z",
+      "crawledAt": "2026-12-23T21:40:00.634Z",
       "addressLocality": "Landquart",
       "addressCountry": "CH",
       "country": "CH",
@@ -1374,7 +1374,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:43.024Z",
+      "validThrough": "2027-02-08T21:40:00.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1408,7 +1408,7 @@
       "url": "https://emp.jobylon.com/jobs/396231-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:42.318Z",
+      "crawledAt": "2026-12-23T21:39:59.949Z",
       "addressLocality": "Horgen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1459,7 +1459,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:42.318Z",
+      "validThrough": "2027-02-08T21:39:59.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1493,7 +1493,7 @@
       "url": "https://emp.jobylon.com/jobs/396234-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:41.660Z",
+      "crawledAt": "2026-12-23T21:39:59.273Z",
       "addressLocality": "Buchrain",
       "addressCountry": "CH",
       "country": "CH",
@@ -1544,7 +1544,7 @@
       "addressRegion": "LU",
       "streetAddress": "Buchrain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:41.660Z",
+      "validThrough": "2027-02-08T21:39:59.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1578,7 +1578,7 @@
       "url": "https://emp.jobylon.com/jobs/396236-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:40.938Z",
+      "crawledAt": "2026-12-23T21:39:58.627Z",
       "addressLocality": "Bremgarten",
       "addressCountry": "CH",
       "country": "CH",
@@ -1629,7 +1629,7 @@
       "addressRegion": "AG",
       "streetAddress": "Bremgarten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:40.938Z",
+      "validThrough": "2027-02-08T21:39:58.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1663,7 @@
       "url": "https://emp.jobylon.com/jobs/396250-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:40.190Z",
+      "crawledAt": "2026-12-23T21:39:57.895Z",
       "addressLocality": "Rapperswil-Jona",
       "addressCountry": "CH",
       "country": "CH",
@@ -1716,7 +1716,7 @@
       "addressRegion": "SG",
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:40.190Z",
+      "validThrough": "2027-02-08T21:39:57.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1750,7 +1750,7 @@
       "url": "https://emp.jobylon.com/jobs/396261-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:39.449Z",
+      "crawledAt": "2026-12-23T21:39:57.194Z",
       "addressLocality": "Regensdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -1803,7 +1803,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:39.449Z",
+      "validThrough": "2027-02-08T21:39:57.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1837,7 +1837,7 @@
       "url": "https://emp.jobylon.com/jobs/396272-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:39.056Z",
+      "crawledAt": "2026-12-23T21:39:56.476Z",
       "addressLocality": "Lyssach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1890,7 +1890,7 @@
       "addressRegion": "BE",
       "streetAddress": "Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:01:39.056Z",
+      "validThrough": "2027-02-08T21:39:56.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1924,7 +1924,7 @@
       "url": "https://emp.jobylon.com/jobs/403654-localsearch-communications-manager-100/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:38.353Z",
+      "crawledAt": "2026-12-23T21:39:55.790Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1997,7 +1997,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:01:38.353Z",
+      "validThrough": "2027-03-14T21:39:55.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2031,7 +2031,7 @@
       "url": "https://emp.jobylon.com/jobs/405891-localsearch-hr-service-partner-80/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:01:37.704Z",
+      "crawledAt": "2026-12-23T21:39:55.212Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2048,8 +2048,9 @@
       "applyUrl": "https://emp.jobylon.com/jobs/405891-localsearch-hr-service-partner-80/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T21:59:28.011Z",
+      "previousSlugs": [
+        "hr-service-partner-80-localsearch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "hr-service-partner-80-localsearch-ch"
@@ -2061,9 +2062,8 @@
           "hr-service-partner-80-localsearch-ch"
         ]
       },
-      "previousSlugs": [
-        "hr-service-partner-80-localsearch-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T21:59:28.011Z",
       "salaryMin": 58800,
       "salaryMax": 89200,
       "salarySource": "estimated",
@@ -2081,8 +2081,80 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:01:37.704Z",
+      "validThrough": "2027-03-22T21:39:55.212Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "localsearch-471becbb0ca3",
+      "slug": "sales-coach-80-100-localsearch-ch",
+      "slugByLocale": {
+        "de": "sales-coach-80-100-localsearch-ch",
+        "it": "sales-coach-80-100-localsearch-ch",
+        "en": "sales-coach-80-100-localsearch-ch",
+        "fr": "sales-coach-80-100-localsearch-ch"
+      },
+      "company": "localsearch",
+      "companyKey": "localsearch",
+      "companyDomain": "localsearch.ch",
+      "title": "Sales Coach 80-100%",
+      "titleByLocale": {
+        "de": "Sales Coach 80-100%",
+        "it": "Sales Coach 80-100%",
+        "en": "Sales Coach 80-100%",
+        "fr": "Sales Coach 80-100%"
+      },
+      "description": "Coaching und Training im Aussendienst · Deutsch und Französisch oder Deutsch und Italienisch\n 80 bis 100 % · ab April 2027 · Zürich, Bern, Lausanne oder Lugano, hybrid\n Verkaufen lernt man im Kundentermin. Am schnellsten mit einer Begleitung, die hinschaut und ehrlich sagt, was sie sieht. Diese Begleitung suchen wir. Als Field Sales Coach entwickelst du unsere Digital Marketing Consultants direkt dort weiter, wo der Umsatz entsteht.\n Über localsearch\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Rund 250 Digital Marketing Consultants (DMC) sind dafür in allen Sprachregionen unterwegs.\n Deine Aufgaben\n\n• Du begleitest neue DMC in ihren ersten Monaten im Termin und im Gebiet. Du coachst sie in Wochenplanung, Kundenfokus und Neukundengewinnung und merkst früh, wenn ein Start ins Stocken gerät.\n\n• Du unterstützt unsere Sales Directors und Sales Manager in den Regionen und entwickelst ihre Teams direkt beim Kunden weiter.\n\n• Du gibst konkretes Feedback und sorgst dafür, dass unser Beratungsstandard im Termin gelebt wird.\n\n• Du liest Verkaufs- und Leistungszahlen, erkennst Potenziale und leitest wirksame Massnahmen ab.\n\n• Du konzipierst praxisnahe Trainings und führst sie selbst durch, gemeinsam mit unserer Sales Academy.\n Das bringst du mit\n\n• Sprachen: Du sprichst Deutsch und Französisch oder Deutsch und Italienisch verhandlungssicher. Das ist Voraussetzung. Eine dritte Sprache ist ein Plus.\n\n• Verkauf: Du hast mehrere Jahre erfolgreich im Aussendienst verkauft, idealerweise B2B mit KMU.\n\n• Coaching und Training: Du hast Verkaufsteams begleitet, trainiert oder geführt und entwickelst Trainings selbst. Eine Trainer- oder Coachingausbildung ist ein Plus.\n\n• Zahlen: Du verstehst Verkaufszahlen und arbeitest sicher mit CRM-Systemen und Auswertungen, idealerweise mit Salesforce.\n\n• Mobilität: Du bist gerne unterwegs und hast den Führerausweis Kategorie B.\n Was uns wichtig ist:\n\n• Du trittst souverän auf und bist im Feld glaubwürdig.\n\n• Du freust dich am Erfolg anderer.\n\n• Du hast die Gabe, andere zu inspirieren, begeistern, motivieren und aufzubauen\n\n• Du sagst auch Unbequemes, respektvoll und konkret.\n Das bieten wir dir\n\n• Nähe zur Führung. Du berichtest direkt an den Head of Sales Excellence.\n\n• Messbare Wirkung: Du siehst, wie deine DMC starten und wachsen.\n\n• Enge Zusammenarbeit mit Sales Academy, Führung und Sales Steering.\n Gut zu wissen\n Die Rolle ist neu, wir bauen sie mit dir gemeinsam auf. Du bist oft mehrere Tage pro Woche in den Regionen und bei Kunden. Der Schwerpunkt liegt auf der Begleitung neuer DMC. Ist gerade keine Klasse im Start, bist du mit den Teams in den Regionen unterwegs.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+      "descriptionByLocale": {
+        "de": "Coaching und Training im Aussendienst · Deutsch und Französisch oder Deutsch und Italienisch\n 80 bis 100 % · ab April 2027 · Zürich, Bern, Lausanne oder Lugano, hybrid\n Verkaufen lernt man im Kundentermin. Am schnellsten mit einer Begleitung, die hinschaut und ehrlich sagt, was sie sieht. Diese Begleitung suchen wir. Als Field Sales Coach entwickelst du unsere Digital Marketing Consultants direkt dort weiter, wo der Umsatz entsteht.\n Über localsearch\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Rund 250 Digital Marketing Consultants (DMC) sind dafür in allen Sprachregionen unterwegs.\n Deine Aufgaben\n\n• Du begleitest neue DMC in ihren ersten Monaten im Termin und im Gebiet. Du coachst sie in Wochenplanung, Kundenfokus und Neukundengewinnung und merkst früh, wenn ein Start ins Stocken gerät.\n\n• Du unterstützt unsere Sales Directors und Sales Manager in den Regionen und entwickelst ihre Teams direkt beim Kunden weiter.\n\n• Du gibst konkretes Feedback und sorgst dafür, dass unser Beratungsstandard im Termin gelebt wird.\n\n• Du liest Verkaufs- und Leistungszahlen, erkennst Potenziale und leitest wirksame Massnahmen ab.\n\n• Du konzipierst praxisnahe Trainings und führst sie selbst durch, gemeinsam mit unserer Sales Academy.\n Das bringst du mit\n\n• Sprachen: Du sprichst Deutsch und Französisch oder Deutsch und Italienisch verhandlungssicher. Das ist Voraussetzung. Eine dritte Sprache ist ein Plus.\n\n• Verkauf: Du hast mehrere Jahre erfolgreich im Aussendienst verkauft, idealerweise B2B mit KMU.\n\n• Coaching und Training: Du hast Verkaufsteams begleitet, trainiert oder geführt und entwickelst Trainings selbst. Eine Trainer- oder Coachingausbildung ist ein Plus.\n\n• Zahlen: Du verstehst Verkaufszahlen und arbeitest sicher mit CRM-Systemen und Auswertungen, idealerweise mit Salesforce.\n\n• Mobilität: Du bist gerne unterwegs und hast den Führerausweis Kategorie B.\n Was uns wichtig ist:\n\n• Du trittst souverän auf und bist im Feld glaubwürdig.\n\n• Du freust dich am Erfolg anderer.\n\n• Du hast die Gabe, andere zu inspirieren, begeistern, motivieren und aufzubauen\n\n• Du sagst auch Unbequemes, respektvoll und konkret.\n Das bieten wir dir\n\n• Nähe zur Führung. Du berichtest direkt an den Head of Sales Excellence.\n\n• Messbare Wirkung: Du siehst, wie deine DMC starten und wachsen.\n\n• Enge Zusammenarbeit mit Sales Academy, Führung und Sales Steering.\n Gut zu wissen\n Die Rolle ist neu, wir bauen sie mit dir gemeinsam auf. Du bist oft mehrere Tage pro Woche in den Regionen und bei Kunden. Der Schwerpunkt liegt auf der Begleitung neuer DMC. Ist gerade keine Klasse im Start, bist du mit den Teams in den Regionen unterwegs.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+        "it": "Coaching und Training im Aussendienst · Deutsch und Französisch oder Deutsch und Italienisch\n 80 bis 100 % · ab April 2027 · Zürich, Bern, Lausanne oder Lugano, hybrid\n Verkaufen lernt man im Kundentermin. Am schnellsten mit einer Begleitung, die hinschaut und ehrlich sagt, was sie sieht. Diese Begleitung suchen wir. Als Field Sales Coach entwickelst du unsere Digital Marketing Consultants direkt dort weiter, wo der Umsatz entsteht.\n Über localsearch\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Rund 250 Digital Marketing Consultants (DMC) sind dafür in allen Sprachregionen unterwegs.\n Deine Aufgaben\n\n• Du begleitest neue DMC in ihren ersten Monaten im Termin und im Gebiet. Du coachst sie in Wochenplanung, Kundenfokus und Neukundengewinnung und merkst früh, wenn ein Start ins Stocken gerät.\n\n• Du unterstützt unsere Sales Directors und Sales Manager in den Regionen und entwickelst ihre Teams direkt beim Kunden weiter.\n\n• Du gibst konkretes Feedback und sorgst dafür, dass unser Beratungsstandard im Termin gelebt wird.\n\n• Du liest Verkaufs- und Leistungszahlen, erkennst Potenziale und leitest wirksame Massnahmen ab.\n\n• Du konzipierst praxisnahe Trainings und führst sie selbst durch, gemeinsam mit unserer Sales Academy.\n Das bringst du mit\n\n• Sprachen: Du sprichst Deutsch und Französisch oder Deutsch und Italienisch verhandlungssicher. Das ist Voraussetzung. Eine dritte Sprache ist ein Plus.\n\n• Verkauf: Du hast mehrere Jahre erfolgreich im Aussendienst verkauft, idealerweise B2B mit KMU.\n\n• Coaching und Training: Du hast Verkaufsteams begleitet, trainiert oder geführt und entwickelst Trainings selbst. Eine Trainer- oder Coachingausbildung ist ein Plus.\n\n• Zahlen: Du verstehst Verkaufszahlen und arbeitest sicher mit CRM-Systemen und Auswertungen, idealerweise mit Salesforce.\n\n• Mobilität: Du bist gerne unterwegs und hast den Führerausweis Kategorie B.\n Was uns wichtig ist:\n\n• Du trittst souverän auf und bist im Feld glaubwürdig.\n\n• Du freust dich am Erfolg anderer.\n\n• Du hast die Gabe, andere zu inspirieren, begeistern, motivieren und aufzubauen\n\n• Du sagst auch Unbequemes, respektvoll und konkret.\n Das bieten wir dir\n\n• Nähe zur Führung. Du berichtest direkt an den Head of Sales Excellence.\n\n• Messbare Wirkung: Du siehst, wie deine DMC starten und wachsen.\n\n• Enge Zusammenarbeit mit Sales Academy, Führung und Sales Steering.\n Gut zu wissen\n Die Rolle ist neu, wir bauen sie mit dir gemeinsam auf. Du bist oft mehrere Tage pro Woche in den Regionen und bei Kunden. Der Schwerpunkt liegt auf der Begleitung neuer DMC. Ist gerade keine Klasse im Start, bist du mit den Teams in den Regionen unterwegs.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+        "en": "Coaching und Training im Aussendienst · Deutsch und Französisch oder Deutsch und Italienisch\n 80 bis 100 % · ab April 2027 · Zürich, Bern, Lausanne oder Lugano, hybrid\n Verkaufen lernt man im Kundentermin. Am schnellsten mit einer Begleitung, die hinschaut und ehrlich sagt, was sie sieht. Diese Begleitung suchen wir. Als Field Sales Coach entwickelst du unsere Digital Marketing Consultants direkt dort weiter, wo der Umsatz entsteht.\n Über localsearch\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Rund 250 Digital Marketing Consultants (DMC) sind dafür in allen Sprachregionen unterwegs.\n Deine Aufgaben\n\n• Du begleitest neue DMC in ihren ersten Monaten im Termin und im Gebiet. Du coachst sie in Wochenplanung, Kundenfokus und Neukundengewinnung und merkst früh, wenn ein Start ins Stocken gerät.\n\n• Du unterstützt unsere Sales Directors und Sales Manager in den Regionen und entwickelst ihre Teams direkt beim Kunden weiter.\n\n• Du gibst konkretes Feedback und sorgst dafür, dass unser Beratungsstandard im Termin gelebt wird.\n\n• Du liest Verkaufs- und Leistungszahlen, erkennst Potenziale und leitest wirksame Massnahmen ab.\n\n• Du konzipierst praxisnahe Trainings und führst sie selbst durch, gemeinsam mit unserer Sales Academy.\n Das bringst du mit\n\n• Sprachen: Du sprichst Deutsch und Französisch oder Deutsch und Italienisch verhandlungssicher. Das ist Voraussetzung. Eine dritte Sprache ist ein Plus.\n\n• Verkauf: Du hast mehrere Jahre erfolgreich im Aussendienst verkauft, idealerweise B2B mit KMU.\n\n• Coaching und Training: Du hast Verkaufsteams begleitet, trainiert oder geführt und entwickelst Trainings selbst. Eine Trainer- oder Coachingausbildung ist ein Plus.\n\n• Zahlen: Du verstehst Verkaufszahlen und arbeitest sicher mit CRM-Systemen und Auswertungen, idealerweise mit Salesforce.\n\n• Mobilität: Du bist gerne unterwegs und hast den Führerausweis Kategorie B.\n Was uns wichtig ist:\n\n• Du trittst souverän auf und bist im Feld glaubwürdig.\n\n• Du freust dich am Erfolg anderer.\n\n• Du hast die Gabe, andere zu inspirieren, begeistern, motivieren und aufzubauen\n\n• Du sagst auch Unbequemes, respektvoll und konkret.\n Das bieten wir dir\n\n• Nähe zur Führung. Du berichtest direkt an den Head of Sales Excellence.\n\n• Messbare Wirkung: Du siehst, wie deine DMC starten und wachsen.\n\n• Enge Zusammenarbeit mit Sales Academy, Führung und Sales Steering.\n Gut zu wissen\n Die Rolle ist neu, wir bauen sie mit dir gemeinsam auf. Du bist oft mehrere Tage pro Woche in den Regionen und bei Kunden. Der Schwerpunkt liegt auf der Begleitung neuer DMC. Ist gerade keine Klasse im Start, bist du mit den Teams in den Regionen unterwegs.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+        "fr": "Coaching und Training im Aussendienst · Deutsch und Französisch oder Deutsch und Italienisch\n 80 bis 100 % · ab April 2027 · Zürich, Bern, Lausanne oder Lugano, hybrid\n Verkaufen lernt man im Kundentermin. Am schnellsten mit einer Begleitung, die hinschaut und ehrlich sagt, was sie sieht. Diese Begleitung suchen wir. Als Field Sales Coach entwickelst du unsere Digital Marketing Consultants direkt dort weiter, wo der Umsatz entsteht.\n Über localsearch\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Rund 250 Digital Marketing Consultants (DMC) sind dafür in allen Sprachregionen unterwegs.\n Deine Aufgaben\n\n• Du begleitest neue DMC in ihren ersten Monaten im Termin und im Gebiet. Du coachst sie in Wochenplanung, Kundenfokus und Neukundengewinnung und merkst früh, wenn ein Start ins Stocken gerät.\n\n• Du unterstützt unsere Sales Directors und Sales Manager in den Regionen und entwickelst ihre Teams direkt beim Kunden weiter.\n\n• Du gibst konkretes Feedback und sorgst dafür, dass unser Beratungsstandard im Termin gelebt wird.\n\n• Du liest Verkaufs- und Leistungszahlen, erkennst Potenziale und leitest wirksame Massnahmen ab.\n\n• Du konzipierst praxisnahe Trainings und führst sie selbst durch, gemeinsam mit unserer Sales Academy.\n Das bringst du mit\n\n• Sprachen: Du sprichst Deutsch und Französisch oder Deutsch und Italienisch verhandlungssicher. Das ist Voraussetzung. Eine dritte Sprache ist ein Plus.\n\n• Verkauf: Du hast mehrere Jahre erfolgreich im Aussendienst verkauft, idealerweise B2B mit KMU.\n\n• Coaching und Training: Du hast Verkaufsteams begleitet, trainiert oder geführt und entwickelst Trainings selbst. Eine Trainer- oder Coachingausbildung ist ein Plus.\n\n• Zahlen: Du verstehst Verkaufszahlen und arbeitest sicher mit CRM-Systemen und Auswertungen, idealerweise mit Salesforce.\n\n• Mobilität: Du bist gerne unterwegs und hast den Führerausweis Kategorie B.\n Was uns wichtig ist:\n\n• Du trittst souverän auf und bist im Feld glaubwürdig.\n\n• Du freust dich am Erfolg anderer.\n\n• Du hast die Gabe, andere zu inspirieren, begeistern, motivieren und aufzubauen\n\n• Du sagst auch Unbequemes, respektvoll und konkret.\n Das bieten wir dir\n\n• Nähe zur Führung. Du berichtest direkt an den Head of Sales Excellence.\n\n• Messbare Wirkung: Du siehst, wie deine DMC starten und wachsen.\n\n• Enge Zusammenarbeit mit Sales Academy, Führung und Sales Steering.\n Gut zu wissen\n Die Rolle ist neu, wir bauen sie mit dir gemeinsam auf. Du bist oft mehrere Tage pro Woche in den Regionen und bei Kunden. Der Schwerpunkt liegt auf der Begleitung neuer DMC. Ist gerade keine Klasse im Start, bist du mit den Teams in den Regionen unterwegs.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://emp.jobylon.com/jobs/406185-localsearch-sales-coach-80-100/",
+      "source": "localsearch Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:39:54.577Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Marketing digitale / Tecnologia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23T16:16:57+00:00",
+      "postedDate": "2026-12-23T16:16:57+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://emp.jobylon.com/jobs/406185-localsearch-sales-coach-80-100/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 127500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T21:39:54.577Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:39:54.577Z"
     }
   ]
 }
