@@ -113,7 +113,7 @@ describe('LinkedIn reauthorization', () => {
     expect(legacyFetch).toHaveBeenCalledTimes(1);
 
     const verifiedFetch = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(introspection('openid w_member_social'))
+      .mockResolvedValueOnce(introspection('openid profile w_member_social'))
       .mockResolvedValueOnce(Response.json({ sub: 'member-test' }));
     expect(await inspectLinkedInMember('token-new', {
       clientId: env.LINKEDIN_MEMBER_CLIENT_ID, clientSecret: env.LINKEDIN_MEMBER_CLIENT_SECRET,
@@ -132,6 +132,7 @@ describe('LinkedIn reauthorization', () => {
   it.each([
     ['openid profile w_member_social', expiry],
     ['openid profile', null],
+    ['openid w_member_social', null],
     ['openid profile w_member_social email', null],
   ])('checks the member grant %s', async (scope, expected) => {
     const fetchImpl = vi.fn<typeof fetch>()
@@ -155,7 +156,7 @@ describe('LinkedIn reauthorization', () => {
   it.each([403, 200])('rejects unavailable or wrong userinfo identity (%s)', async (status) => {
     const fetchImpl = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(Response.json({
-        client_id: env.LINKEDIN_MEMBER_CLIENT_ID, active: true, scope: 'openid w_member_social',
+        client_id: env.LINKEDIN_MEMBER_CLIENT_ID, active: true, scope: 'openid profile w_member_social',
         expires_at: Date.parse(expiry) / 1000,
       })).mockResolvedValueOnce(Response.json({ sub: 'different' }, { status }));
     expect(await inspectLinkedInMember('token-test', {

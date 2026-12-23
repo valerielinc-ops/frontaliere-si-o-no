@@ -35,9 +35,10 @@ export async function getMemberAuthorizationCode(page, clientId, state, waitMs =
   try {
     await page.goto(memberAuthorizationUrl(clientId, state), { timeout: waitMs, waitUntil: 'domcontentloaded' });
   } catch {
-    if (!callback) {
-      const pending = ['about:blank', 'chrome-error://chromewebdata/'].includes(page.url());
-      return { status: pending ? 'navigation-failed' : 'owner-required' };
+    // An interrupted navigation can still be on its way to the callback: only a
+    // page that never left the start is given up at once.
+    if (!callback && ['about:blank', 'chrome-error://chromewebdata/'].includes(page.url())) {
+      return { status: 'navigation-failed' };
     }
   }
   // With consent already granted LinkedIn redirects from script, after the document has loaded.
