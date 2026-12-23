@@ -1,5 +1,83 @@
 [
   {
+    "id": "talan-40abaf746fa8",
+    "slug": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+    "title": "Data Engineer / Développeur Datawarehouse",
+    "titleByLocale": {
+      "it": "Data Ingegnere / Développeur Datawarehouse",
+      "en": "Data Engineer / Data Warehouse Developer",
+      "de": "Data Ingenieur / Développeur Datawarehouse",
+      "fr": "Data Engineer / Développeur Datawarehouse"
+    },
+    "company": "Talan",
+    "companyKey": "talan",
+    "location": "Geneva, GE, Switzerland",
+    "canton": "GE",
+    "addressLocality": "Geneva",
+    "descriptionByLocale": {
+      "it": "Stiamo cercando un Data Engineer / Sviluppatore Datawarehouse per unire un team Agile orientato ai dati.\nParteciperai all'evoluzione e alla manutenzione di un Datawarehouse (DWH):\n\n• Progettazione, sviluppo e manutenzione di datadotti e datawarehouse modelli analitici.\n\n• Applicare gli standard di ingegneria del software e dei dati (test di unità, IC/CD, versione, documentazione tecnica).\n\n• Contribuisci all'implementazione e alla gestione dei diritti di accesso ai dati per garantire un livello ottimale di sicurezza.\n\n• Partecipa all'applicazione dei requisiti della legge sulla protezione dei dati (DPA) e di altre regole di conformità dei dati.\n\n• Esperienza confermata nello sviluppo di datawarehouse, nella costruzione di data pipeline e nella modellazione dei dati.\n\n• Mastery di Oracle e database relazionali.\n\n• Conoscenza della modellazione analitica (modello stellare) e tecniche di storicizzazione/modello temporale.\n\n• Ottimo comando di SQL e PL/SQL.\n\n• Conoscenza in Java/Spring o Python/Spark, Kafka,\n\n• Buona comprensione delle tubazioni CI/CD e Git.\n\n• Inglese comune e francese.",
+      "en": "We are looking for a Data Engineer / Developer Datawarehouse to join a Data-oriented Agile team.\nYou will participate in the evolution and maintenance of a Datawarehouse (DWH):\n\n• Design, develop and maintain data pipelines and datawarehouse analytical models.\n\n• Apply software and data engineering standards (unit tests, IC/CD, versioning, technical documentation).\n\n• Contribute to the implementation and management of data access rights to ensure an optimal level of security.\n\n• Participate in the application of the requirements of the Data Protection Act (DPA) and other data compliance rules.\n\n• Confirmed experience in datawarehouse development, data pipeline construction and data modelling.\n\n• Mastery of Oracle and relational databases.\n\n• Knowledge of analytical modelling (star model) and techniques of historicalization/temporal modelling.\n\n• Very good command of SQL and PL/SQL.\n\n• Knowledge in Java/Spring or Python/Spark, Kafka,\n\n• Good understanding of CI/CD and Git pipelines.\n\n• Common English and French.",
+      "de": "Wir suchen ein Data Engineer / Developer Datawarehouse, um einem datenorientierten Agile-Team beizutreten.\nSie beteiligen sich an der Entwicklung und Pflege eines Datawarehouse (DWH):\n\n• Entwurf, Entwicklung und Wartung von Datenpipelines und Analysemodellen für Datawarehouses.\n\n• Anwendung von Software- und Data Engineering-Standards (Einheitentests, IC/CD, Versionierung, technische Dokumentation).\n\n• Beitrag zur Implementierung und Verwaltung von Datenzugriffsrechten, um ein optimales Sicherheitsniveau zu gewährleisten.\n\n• Beteiligen Sie sich an der Anwendung der Anforderungen des Datenschutzgesetzes (DPA) und anderer Datenkonformitätsregeln.\n\n• Bestätigte Erfahrung in Datawarehouse-Entwicklung, Datenpipeline-Konstruktion und Datenmodellierung.\n\n• Beherrschung von Oracle und relationalen Datenbanken.\n\n• Kenntnisse der analytischen Modellierung (Sternenmodell) und Techniken der Historisierung / Zeitmodellierung.\n\n• Sehr gute Beherrschung von SQL und PL/SQL.\n\n• Kenntnisse in Java/Spring oder Python/Spark, Kafka,\n\n• Gutes Verständnis von CI/CD und Git Pipelines.\n\n• Englisch und Französisch.",
+      "fr": "Nous recherchons un(e) Data Engineer / Développeur Datawarehouse afin de rejoindre une équipe Agile orientée Data.\nVous participerez à l’évolution et à la maintenance d’un Datawarehouse (DWH):\n\n• Concevoir, développer et maintenir les pipelines de données ainsi que les modèles analytiques du Datawarehouse.\n\n• Appliquer les standards d’ingénierie logicielle et Data (tests unitaires, CI/CD, versioning, documentation technique).\n\n• Contribuer à la mise en place et à la gestion des droits d’accès aux données afin d’assurer un niveau de sécurité optimal.\n\n• Participer à l’application des exigences de la Loi sur la protection des données (LPD) et des autres règles de compliance liées aux données.\n\n• Expérience confirmée en développement de Datawarehouse, construction de pipelines de données et modélisation de données.\n\n• Maîtrise d’Oracle et des bases de données relationnelles.\n\n• Connaissances de la modélisation analytique (modèle en étoile) et des techniques d’historisation / modélisation temporelle.\n\n• Très bonne maîtrise de SQL et PL/SQL.\n\n• Connaissances en Java/Spring ou Python/Spark, Kafka,\n\n• Bonne compréhension des pipelines CI/CD et de Git.\n\n• Français et anglais courants."
+    },
+    "slugByLocale": {
+      "it": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+      "en": "data-engineer-data-warehouse-developer-talan-geneva-ge-switzerland",
+      "de": "data-ingenieur-developpeur-datawarehouse-talan-geneva",
+      "fr": "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+    },
+    "sector": "IT / SAP / AI Consulting",
+    "expiredAt": "2026-12-23T23:01:58.546Z",
+    "previousSlugs": [
+      "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+      ],
+      "en": [
+        "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+      ],
+      "de": [
+        "data-engineer-developpeur-datawarehouse-talan-geneva-ge-switzerland"
+      ]
+    },
+    "postalCode": "1201",
+    "streetAddress": "Place Ruth-Bösiger 6",
+    "salaryMin": 63000,
+    "salaryMax": 107500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.smartrecruiters.com/talan/744000167620539-data-engineer-developpeur-datawarehouse?oga=true",
+    "firstSeenAt": "2026-12-19T01:37:57.026Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "path": "/cerca-lavoro-ticino/data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "path": "/en/find-jobs-geneva/data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "canton": "GE"
+      },
+      {
+        "locale": "de",
+        "slug": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "path": "/de/jobs-in-genf/data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "canton": "GE"
+      },
+      {
+        "locale": "fr",
+        "slug": "data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "path": "/fr/trouver-emploi-geneve/data-ingegnere-developpeur-datawarehouse-talan-geneva",
+        "canton": "GE"
+      }
+    ]
+  },
+  {
     "id": "talan-98dcf41af7e6",
     "slug": "consulente-e-ia-agentique-plugins-skills-mcp-talan-geneva",
     "title": "Consultant.e IA Agentique – Plugins, Skills & MCP",

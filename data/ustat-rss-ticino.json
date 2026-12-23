@@ -10,393 +10,2121 @@
     "label": "Totale",
     "medianMonthlyChf": 5393,
     "reliability": "ok",
-    "employees": 153987
+    "employees": 153987,
+    "p25MonthlyChf": 4310,
+    "p75MonthlyChf": 6973,
+    "frontierMedianMonthlyChf": 4800,
+    "byPosition": {
+      "nonManagement": {
+        "medianMonthlyChf": 4923,
+        "reliability": "ok"
+      },
+      "supervisor": {
+        "medianMonthlyChf": 5853,
+        "reliability": "ok"
+      },
+      "lowerManagement": {
+        "medianMonthlyChf": 6882,
+        "reliability": "ok"
+      },
+      "upperManagement": {
+        "medianMonthlyChf": 8742,
+        "reliability": "ok"
+      }
+    }
   },
   "divisions": {
     "10": {
       "label": "Ind. alimentari",
       "medianMonthlyChf": 4344,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 2246,
+      "p25MonthlyChf": 3800,
+      "p75MonthlyChf": 5160,
+      "frontierMedianMonthlyChf": 4151,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4214,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4848,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5062,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 5956,
+          "reliability": "limited"
+        }
+      }
     },
     "11": {
       "label": "Prod. di bevande",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "12": {
       "label": "Ind. del tabacco",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "13": {
       "label": "Ind. tessili",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "14": {
       "label": "Conf. di articoli di abbigliamento",
       "medianMonthlyChf": 3649,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 1806,
+      "p25MonthlyChf": 3304,
+      "p75MonthlyChf": 4506,
+      "frontierMedianMonthlyChf": 3572,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3503,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 8355,
+          "reliability": "limited"
+        }
+      }
     },
     "15": {
       "label": "Conf. di articoli in pelle e simili",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "16": {
       "label": "Ind. del legno e dei prod. in legno",
       "medianMonthlyChf": 6086,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 462,
+      "p25MonthlyChf": 5161,
+      "p75MonthlyChf": 6703,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5451,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "17": {
       "label": "F. di carta e di prodotti di carta",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "18": {
       "label": "Stampa e riprod. su supporti registrati",
       "medianMonthlyChf": 5174,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 594,
+      "p25MonthlyChf": 4023,
+      "p75MonthlyChf": 6189,
+      "frontierMedianMonthlyChf": 3991,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4874,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "19": {
       "label": "F. di coke",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "20": {
       "label": "F. di prodotti chimici",
       "medianMonthlyChf": 5568,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 510,
+      "p25MonthlyChf": 3860,
+      "p75MonthlyChf": 7357,
+      "frontierMedianMonthlyChf": 3870,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5081,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "21": {
       "label": "F. di prodotti farmaceutici di base",
       "medianMonthlyChf": 5369,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 2287,
+      "p25MonthlyChf": 4455,
+      "p75MonthlyChf": 7149,
+      "frontierMedianMonthlyChf": 4875,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4917,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5805,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 8317,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 11308,
+          "reliability": "limited"
+        }
+      }
     },
     "22": {
       "label": "F. di art. in gomma e mat. plastiche",
       "medianMonthlyChf": 4805,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 1038,
+      "p25MonthlyChf": 4149,
+      "p75MonthlyChf": 6240,
+      "frontierMedianMonthlyChf": 4415,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4637,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4642,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9806,
+          "reliability": "limited"
+        }
+      }
     },
     "23": {
       "label": "F. di a. prod. d. lav. di min. non met.",
       "medianMonthlyChf": 5740,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 528,
+      "p25MonthlyChf": 5119,
+      "p75MonthlyChf": 6305,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5673,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "24": {
       "label": "Att. metallurgiche",
       "medianMonthlyChf": 4648,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 2318,
+      "p25MonthlyChf": 4093,
+      "p75MonthlyChf": 5590,
+      "frontierMedianMonthlyChf": 4530,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4455,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5425,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7499,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 11053,
+          "reliability": "ok"
+        }
+      }
     },
     "25": {
       "label": "F. di prod. in met., escl. macch.",
       "medianMonthlyChf": 4668,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3739,
+      "p25MonthlyChf": 3915,
+      "p75MonthlyChf": 5470,
+      "frontierMedianMonthlyChf": 4384,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4387,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5404,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5442,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7225,
+          "reliability": "limited"
+        }
+      }
     },
     "26": {
       "label": "F. di computer e prod. di el. e ottica",
       "medianMonthlyChf": 4020,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3024,
+      "p25MonthlyChf": 3700,
+      "p75MonthlyChf": 5374,
+      "frontierMedianMonthlyChf": 3880,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3885,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6036,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6520,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 13878,
+          "reliability": "ok"
+        }
+      }
     },
     "27": {
       "label": "F. di app. elettriche",
       "medianMonthlyChf": 4389,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 1378,
+      "p25MonthlyChf": 3490,
+      "p75MonthlyChf": 5588,
+      "frontierMedianMonthlyChf": 3861,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3997,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "28": {
       "label": "F. di macch. e apparechiature nca",
       "medianMonthlyChf": 5740,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 1679,
+      "p25MonthlyChf": 4750,
+      "p75MonthlyChf": 7498,
+      "frontierMedianMonthlyChf": 5036,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5166,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 7190,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7365,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 10076,
+          "reliability": "limited"
+        }
+      }
     },
     "29": {
       "label": "F. di autoveicoli, rimorchi",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "30": {
       "label": "F. di altri mezzi di trasp.",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "31": {
       "label": "F. di mobili",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "32": {
       "label": "Altre ind. manifatturiere",
       "medianMonthlyChf": 4087,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4154,
+      "p25MonthlyChf": 3636,
+      "p75MonthlyChf": 4914,
+      "frontierMedianMonthlyChf": 3940,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3921,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4506,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6374,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9554,
+          "reliability": "limited"
+        }
+      }
     },
     "33": {
       "label": "Ripar. e inst. di macchine e app.",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "35": {
       "label": "Fornitura di energia el., gas, vapore",
       "medianMonthlyChf": 7542,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 901,
+      "p25MonthlyChf": 6174,
+      "p75MonthlyChf": 9405,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 6836,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "37": {
       "label": "Gestione delle reti fognarie",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "38": {
       "label": "Att. di racc., tratt. e smalt. rifiuti",
       "medianMonthlyChf": 4632,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 565,
+      "p25MonthlyChf": 4178,
+      "p75MonthlyChf": 5562,
+      "frontierMedianMonthlyChf": 4420,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4470,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "39": {
       "label": "Att. di risanamento",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "41": {
       "label": "Costruzione di edifici",
       "medianMonthlyChf": 6043,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 5862,
+      "p25MonthlyChf": 5413,
+      "p75MonthlyChf": 6806,
+      "frontierMedianMonthlyChf": 5842,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5819,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6214,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5459,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 8012,
+          "reliability": "limited"
+        }
+      }
     },
     "42": {
       "label": "Ingegneria civile",
       "medianMonthlyChf": 6149,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 542,
+      "p25MonthlyChf": 5580,
+      "p75MonthlyChf": 6875,
+      "frontierMedianMonthlyChf": 6044,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5974,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "43": {
       "label": "Lav. di costruzione specializzati",
       "medianMonthlyChf": 5653,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 7923,
+      "p25MonthlyChf": 5087,
+      "p75MonthlyChf": 6568,
+      "frontierMedianMonthlyChf": 5503,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5504,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5574,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5853,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7595,
+          "reliability": "ok"
+        }
+      }
     },
     "45": {
       "label": "Ci. e cd. e ripar. di autov. e motoci.",
       "medianMonthlyChf": 5784,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3976,
+      "p25MonthlyChf": 4828,
+      "p75MonthlyChf": 7114,
+      "frontierMedianMonthlyChf": 5289,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5307,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6245,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6190,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 8665,
+          "reliability": "limited"
+        }
+      }
     },
     "46": {
       "label": "Ci., escl. quello d. autoveicoli",
       "medianMonthlyChf": 5551,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 10499,
+      "p25MonthlyChf": 4442,
+      "p75MonthlyChf": 8015,
+      "frontierMedianMonthlyChf": 5149,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5000,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6250,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 8548,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 10576,
+          "reliability": "limited"
+        }
+      }
     },
     "47": {
       "label": "Cd. escl. quello di autov. e di motoci.",
       "medianMonthlyChf": 4736,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 9307,
+      "p25MonthlyChf": 4181,
+      "p75MonthlyChf": 5638,
+      "frontierMedianMonthlyChf": 4420,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4536,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5080,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5339,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7221,
+          "reliability": "limited"
+        }
+      }
     },
     "49": {
       "label": "Trasp. terrestre e trasp. mediante cond.",
       "medianMonthlyChf": 5587,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3345,
+      "p25MonthlyChf": 4643,
+      "p75MonthlyChf": 6776,
+      "frontierMedianMonthlyChf": 4480,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5445,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5935,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7589,
+          "reliability": "limited"
+        }
+      }
     },
     "50": {
       "label": "Trasp. marittimi e per vie d'acqua",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "51": {
       "label": "Trasporto aereo",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "52": {
       "label": "Magaz. e att. di supporto ai trasporti",
       "medianMonthlyChf": 4557,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 1647,
+      "p25MonthlyChf": 3911,
+      "p75MonthlyChf": 6601,
+      "frontierMedianMonthlyChf": 4224,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4263,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5106,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "53": {
       "label": "Serv. postali e att. di corriere",
       "medianMonthlyChf": 3794,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 253,
+      "p25MonthlyChf": 3584,
+      "p75MonthlyChf": 4254,
+      "frontierMedianMonthlyChf": 3747,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3747,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "55": {
       "label": "Servizi di alloggio",
       "medianMonthlyChf": 4414,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4709,
+      "p25MonthlyChf": 3891,
+      "p75MonthlyChf": 4981,
+      "frontierMedianMonthlyChf": 4233,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4223,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4454,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5833,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 6086,
+          "reliability": "ok"
+        }
+      }
     },
     "56": {
       "label": "Att. di serv. di ristorazione",
       "medianMonthlyChf": 4066,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 7702,
+      "p25MonthlyChf": 3748,
+      "p75MonthlyChf": 4600,
+      "frontierMedianMonthlyChf": 4023,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3935,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 3970,
+          "reliability": "limited"
+        }
+      }
     },
     "58": {
       "label": "Att. editoriali",
       "medianMonthlyChf": 5951,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 445,
+      "p25MonthlyChf": 4693,
+      "p75MonthlyChf": 7280,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5673,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "59": {
       "label": "Att. di prod. cinematografica",
       "medianMonthlyChf": 4952,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 423,
+      "p25MonthlyChf": 3737,
+      "p75MonthlyChf": 6856,
+      "frontierMedianMonthlyChf": 3780,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4772,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "60": {
       "label": "Att. di progr. e trasmissione",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "61": {
       "label": "Telecomunicazioni",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "62": {
       "label": "Progr., consulenza informatica",
       "medianMonthlyChf": 7083,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4161,
+      "p25MonthlyChf": 5429,
+      "p75MonthlyChf": 9298,
+      "frontierMedianMonthlyChf": 6121,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 6912,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6500,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6513,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9997,
+          "reliability": "limited"
+        }
+      }
     },
     "63": {
       "label": "Att. dei serv. di informazione",
       "medianMonthlyChf": 4864,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 612,
+      "p25MonthlyChf": 3914,
+      "p75MonthlyChf": 6901,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4762,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "64": {
       "label": "Prestazione di servizi fin.",
       "medianMonthlyChf": 8431,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3636,
+      "p25MonthlyChf": 6589,
+      "p75MonthlyChf": 11577,
+      "frontierMedianMonthlyChf": 8334,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 6664,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 8189,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 10939,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 16028,
+          "reliability": "ok"
+        }
+      }
     },
     "65": {
       "label": "Assic., riassicurazioni e fondi pensione",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "66": {
       "label": "Att. aus. d. serv. fin. e d. att. assic.",
       "medianMonthlyChf": 8167,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3810,
+      "p25MonthlyChf": 5555,
+      "p75MonthlyChf": 14048,
+      "frontierMedianMonthlyChf": 5952,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 6133,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 7100,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 10616,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 14670,
+          "reliability": "ok"
+        }
+      }
     },
     "68": {
       "label": "Attività immobiliari",
       "medianMonthlyChf": 5851,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 1922,
+      "p25MonthlyChf": 4706,
+      "p75MonthlyChf": 7809,
+      "frontierMedianMonthlyChf": 5200,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5093,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6047,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6438,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 8565,
+          "reliability": "ok"
+        }
+      }
     },
     "69": {
       "label": "Attività legali e contabilità",
       "medianMonthlyChf": 6308,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4339,
+      "p25MonthlyChf": 5050,
+      "p75MonthlyChf": 8665,
+      "frontierMedianMonthlyChf": 5499,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5393,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 7065,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6347,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 10419,
+          "reliability": "limited"
+        }
+      }
     },
     "71": {
       "label": "Att. d. studi di architettura e d'ing.",
       "medianMonthlyChf": 6320,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 5850,
+      "p25MonthlyChf": 5181,
+      "p75MonthlyChf": 8199,
+      "frontierMedianMonthlyChf": 5708,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5526,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6625,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7605,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9748,
+          "reliability": "ok"
+        }
+      }
     },
     "72": {
       "label": "Ricerca scientifica e sviluppo",
       "medianMonthlyChf": 6367,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 999,
+      "p25MonthlyChf": 4766,
+      "p75MonthlyChf": 8432,
+      "frontierMedianMonthlyChf": 6162,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5513,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 8575,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 11909,
+          "reliability": "limited"
+        }
+      }
     },
     "73": {
       "label": "Pubblicità e ricerche di mercato",
       "medianMonthlyChf": 5506,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 653,
+      "p25MonthlyChf": 4232,
+      "p75MonthlyChf": 8423,
+      "frontierMedianMonthlyChf": 4762,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4676,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 11859,
+          "reliability": "limited"
+        }
+      }
     },
     "74": {
       "label": "A. att. prof., scientifiche e tecniche",
       "medianMonthlyChf": 5093,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 766,
+      "p25MonthlyChf": 4116,
+      "p75MonthlyChf": 6531,
+      "frontierMedianMonthlyChf": 4250,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4539,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 6750,
+          "reliability": "limited"
+        }
+      }
     },
     "75": {
       "label": "Servizi veterinari",
       "medianMonthlyChf": 4674,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 216,
+      "p25MonthlyChf": 4000,
+      "p75MonthlyChf": 6667,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "77": {
       "label": "Att. di noleggio e leasing",
       "medianMonthlyChf": 4912,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 335,
+      "p25MonthlyChf": 3875,
+      "p75MonthlyChf": 6443,
+      "frontierMedianMonthlyChf": 4780,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3849,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "78": {
       "label": "Att. di ricerca, selez. fornit. di pers.",
       "medianMonthlyChf": 4894,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4279,
+      "p25MonthlyChf": 3946,
+      "p75MonthlyChf": 6046,
+      "frontierMedianMonthlyChf": 4784,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4808,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "79": {
       "label": "Att. dei serv. delle agenzie di viaggio",
       "medianMonthlyChf": 4621,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 623,
+      "p25MonthlyChf": 4055,
+      "p75MonthlyChf": 6217,
+      "frontierMedianMonthlyChf": 4208,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4332,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "80": {
       "label": "Serv. di investigazione e vigilanza",
       "medianMonthlyChf": 4561,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 746,
+      "p25MonthlyChf": 4384,
+      "p75MonthlyChf": 5200,
+      "frontierMedianMonthlyChf": 4516,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4551,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "81": {
       "label": "Att. di serv. per edif. e per paesaggio",
       "medianMonthlyChf": 4212,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3584,
+      "p25MonthlyChf": 3724,
+      "p75MonthlyChf": 5054,
+      "frontierMedianMonthlyChf": 4093,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4071,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 6006,
+          "reliability": "ok"
+        }
+      }
     },
     "82": {
       "label": "Att. amm. e di supporto",
       "medianMonthlyChf": 4345,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 648,
+      "p25MonthlyChf": 3816,
+      "p75MonthlyChf": 5230,
+      "frontierMedianMonthlyChf": 4157,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4164,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "85": {
       "label": "Istruzione",
       "medianMonthlyChf": 5410,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 2310,
+      "p25MonthlyChf": 4160,
+      "p75MonthlyChf": 7706,
+      "frontierMedianMonthlyChf": 4692,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5167,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4714,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5737,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7831,
+          "reliability": "limited"
+        }
+      }
     },
     "86": {
       "label": "Att. dei servizi sanitari",
       "medianMonthlyChf": 5878,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 11315,
+      "p25MonthlyChf": 5091,
+      "p75MonthlyChf": 7144,
+      "frontierMedianMonthlyChf": 5867,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5689,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 5993,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 6869,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9229,
+          "reliability": "limited"
+        }
+      }
     },
     "87": {
       "label": "Serv. di assistenza residenziale",
       "medianMonthlyChf": 5876,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 4620,
+      "p25MonthlyChf": 5119,
+      "p75MonthlyChf": 7356,
+      "frontierMedianMonthlyChf": 5984,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5637,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6635,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7406,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 8682,
+          "reliability": "ok"
+        }
+      }
     },
     "88": {
       "label": "Assist. sociale non residenziale",
       "medianMonthlyChf": 6759,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 3447,
+      "p25MonthlyChf": 5412,
+      "p75MonthlyChf": 7884,
+      "frontierMedianMonthlyChf": 7066,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 6400,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6589,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7500,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9003,
+          "reliability": "ok"
+        }
+      }
     },
     "90": {
       "label": "Att. creative, artistiche e di intratt.",
       "medianMonthlyChf": 8141,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 497,
+      "p25MonthlyChf": 6507,
+      "p75MonthlyChf": 9748,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 8432,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "91": {
       "label": "Att. di biblioteche, archivi, musei",
       "medianMonthlyChf": 5872,
-      "reliability": "limited"
+      "reliability": "limited",
+      "employees": 313,
+      "p25MonthlyChf": 4333,
+      "p75MonthlyChf": 7295,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5033,
+          "reliability": "limited"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "92": {
       "label": "Att. riguardanti scommesse",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "93": {
       "label": "Att. sportive, di intrattenimento",
       "medianMonthlyChf": 4584,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 2495,
+      "p25MonthlyChf": 3810,
+      "p75MonthlyChf": 6071,
+      "frontierMedianMonthlyChf": 3889,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4144,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 4923,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 5746,
+          "reliability": "limited"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 7221,
+          "reliability": "limited"
+        }
+      }
     },
     "94": {
       "label": "Att. di organ. associative",
       "medianMonthlyChf": 6615,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 2009,
+      "p25MonthlyChf": 5066,
+      "p75MonthlyChf": 8216,
+      "frontierMedianMonthlyChf": 5838,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 5864,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 6250,
+          "reliability": "limited"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": 7341,
+          "reliability": "ok"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 9237,
+          "reliability": "ok"
+        }
+      }
     },
     "95": {
       "label": "Ripar. di computer, e beni per uso pers.",
       "medianMonthlyChf": 4980,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 126,
+      "p25MonthlyChf": 4308,
+      "p75MonthlyChf": 5988,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 4622,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "96": {
       "label": "Altre att. di servizi personali",
       "medianMonthlyChf": 3881,
-      "reliability": "ok"
+      "reliability": "ok",
+      "employees": 1539,
+      "p25MonthlyChf": 3486,
+      "p75MonthlyChf": 4715,
+      "frontierMedianMonthlyChf": 3691,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": 3721,
+          "reliability": "ok"
+        },
+        "supervisor": {
+          "medianMonthlyChf": 3950,
+          "reliability": "ok"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": 5115,
+          "reliability": "limited"
+        }
+      }
     },
     "01": {
       "label": "Prod. vegetali e animali, caccia",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "02": {
       "label": "Silvicolt. e utilizzo di aree forestali",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
     },
     "08": {
       "label": "Altre att. estrattive",
       "medianMonthlyChf": null,
-      "reliability": "not-published"
+      "reliability": "not-published",
+      "employees": null,
+      "p25MonthlyChf": null,
+      "p75MonthlyChf": null,
+      "frontierMedianMonthlyChf": null,
+      "byPosition": {
+        "nonManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "supervisor": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "lowerManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        },
+        "upperManagement": {
+          "medianMonthlyChf": null,
+          "reliability": "not-published"
+        }
+      }
+    }
+  },
+  "federal": {
+    "source": "Federal Statistical Office (FSO), Swiss wage structure survey, STAT-TAB, major region Ticino, public and private sector",
+    "sourceUrl": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_201/-/px-x-0304010000_201.px/",
+    "population": "public and private sector",
+    "divisions": {
+      "65": {
+        "label": "Versicherungen",
+        "medianMonthlyChf": 7582,
+        "p25MonthlyChf": 5361,
+        "p75MonthlyChf": 9685
+      }
     }
   }
 }

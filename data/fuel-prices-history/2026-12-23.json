@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generatedAt": "2026-12-23T14:14:33.330Z",
+  "generatedAt": "2026-12-23T23:15:10.760Z",
   "zones": {
     "chiasso": {
       "diesel": 2.12,
@@ -24,14 +24,14 @@
     }
   },
   "regional": {
-    "diesel": 2.087,
-    "benzina": 1.746
+    "diesel": 2.083,
+    "benzina": 1.744
   },
   "diesel": {
     "source": "api",
-    "realCoveragePct": 96.6,
+    "realCoveragePct": 95.5,
     "realStationCount": 85,
-    "totalStationCount": 88
+    "totalStationCount": 89
   },
   "italianCities": {
     "como": {
@@ -205,7 +205,11 @@
       "diesel": 1.99,
       "benzina": 1.69
     },
-    "righetti-via-pian-scairolo": {
+    "righetti-via-circonvallazione": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "avia-via-pian-scairolo": {
       "diesel": 1.98,
       "benzina": 1.68
     },
@@ -217,9 +221,9 @@
       "diesel": 1.98,
       "benzina": 1.68
     },
-    "avia-via-pian-scairolo": {
-      "diesel": 1.98,
-      "benzina": 1.68
+    "coop-via-pian-scairolo": {
+      "diesel": 1.99,
+      "benzina": 1.69
     },
     "garage-viale-c-olgiati": {
       "diesel": 1.98,
@@ -244,10 +248,6 @@
     "coop-via-monte-ceneri": {
       "diesel": 1.99,
       "benzina": 1.69
-    },
-    "righetti-via-circonvallazione": {
-      "diesel": 1.98,
-      "benzina": 1.68
     },
     "coop-via-sonvico": {
       "diesel": 1.99,
@@ -282,14 +282,17 @@
       "benzina": 1.67
     },
     "ecsa-via-valmara": {
-      "diesel": 1.99,
+      "diesel": 1.96,
       "benzina": 1.67
     },
-    "avia-via-casate": {
-      "diesel": 2.13,
-      "benzina": 1.77
-    },
     "bp-via-adorna": {
+      "diesel": 2.09,
+      "benzina": 1.75
+    },
+    "tamoil-giulia": {
+      "benzina": 1.76
+    },
+    "avia-via-casate": {
       "diesel": 2.13,
       "benzina": 1.77
     },
@@ -305,41 +308,41 @@
       "diesel": 2.33,
       "benzina": 2.05
     },
-    "eni-via-cios": {
-      "diesel": 2.33,
-      "benzina": 2.09
+    "eni-cassinone": {
+      "diesel": 2.02,
+      "benzina": 1.69
     },
     "avia-via-campagna-adorna": {
       "diesel": 2.22,
       "benzina": 1.77
     },
-    "eni-cassinone": {
-      "diesel": 2.02,
-      "benzina": 1.69
-    },
     "texon-via-cantonale": {
       "diesel": 1.99,
       "benzina": 1.68
+    },
+    "eni-via-cios": {
+      "diesel": 2.33,
+      "benzina": 2.09
+    },
+    "coop-nagereija": {
+      "diesel": 2.08,
+      "benzina": 1.73
     },
     "garage-furkastrasse": {
       "diesel": 2.1,
       "benzina": 1.74
     },
-    "tamoil-furkastrasse": {
+    "tamoil-fuergangen": {
       "diesel": 2.11,
       "benzina": 1.75
     },
-    "tamoil-fuergangen": {
-      "diesel": 2.22,
-      "benzina": 1.82
+    "tamoil-furkastrasse": {
+      "diesel": 2.16,
+      "benzina": 1.81
     },
     "agrola-furkastrasse": {
       "diesel": 2.13,
       "benzina": 1.88
-    },
-    "fahrzeug-furkastrasse": {
-      "diesel": 2.32,
-      "benzina": 1.93
     },
     "shell-via-ferrera": {
       "diesel": 1.97,

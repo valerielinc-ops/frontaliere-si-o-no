@@ -3510,7 +3510,7 @@ Regeln:
  // Publisher portal — Stelleninserat aufgeben
  'publisher.title': 'Stelleninserat aufgeben',
  'seo.directEmployer.title': 'Kostenloses Stellenangebot veröffentlichen | Frontaliere Ticino',
- 'seo.directEmployer.description': 'Kleine Betriebe und lokale Geschäfte können über den Publisher-Ablauf kostenlos eine Stelle im Tessin veröffentlichen: sicherer Zugang, reCAPTCHA-Prüfung, Moderation und automatische Löschung.',
+ 'seo.directEmployer.description': 'Kleine Betriebe und Geschäfte veröffentlichen Stellen im Tessin kostenlos: Anmeldung mit Google, LinkedIn oder E-Mail. Online, bis Sie das Inserat entfernen.',
  'seo.permanentEmployer.title': 'Arbeitgeber für Spontanbewerbungen | Frontaliere Ticino',
  'seo.permanentEmployer.description': 'Öffentliche Liste von Arbeitgebern, die der Prospector gefunden hat, weil sie Spontanbewerbungen sammeln. Meldungen von Bewerbenden sind zweitrangig; dies sind keine offenen Stellen.',
 

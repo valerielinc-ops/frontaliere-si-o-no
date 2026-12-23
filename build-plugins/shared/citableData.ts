@@ -16,7 +16,7 @@ import { borderCrossings } from '../../data/borderCrossings';
 import { slugifyCrossingName } from '../../services/borderCrossingSlug';
 import { zurichHour } from '../../scripts/lib/border-wait-local-hour.mjs';
 import { isAttestedWaitCell } from '../../scripts/lib/border-wait-ranking.mjs';
-import { namedSalarySector } from '../../scripts/lib/salary-estimation.mjs';
+import { namedSalarySector, SECTOR_NOGA_DIVISIONS } from '../../scripts/lib/salary-estimation.mjs';
 import { isTrainingJob } from '../../scripts/lib/training-role.mjs';
 import { readJsonFile } from '../../scripts/lib/read-large-json.mjs';
 import { selectLiveListingInventory } from '../../scripts/lib/active-job-liveness.mjs';
@@ -155,37 +155,14 @@ export function borderWaitRows(rootDir: string, todayIso: string): BorderWaitRow
  * A sector with several divisions lists the official median of each: medians
  * cannot be merged.
  */
-export const SECTOR_DIVISIONS: Readonly<Record<string, readonly string[]>> = {
-  IT: ['62', '63'],
-  Finance: ['64', '66'],
-  Insurance: ['65'],
-  Pharma: ['21', '72'],
-  MedicalDevices: ['32'],
-  Engineering: ['25', '26', '27', '28'],
-  Healthcare: ['86', '87', '88'],
-  Retail: ['45', '46', '47'],
-  Hospitality: ['55', '56'],
-  Construction: ['41', '42', '43'],
-  Education: ['85'],
-  Logistics: ['49', '52'],
-  Legal: ['69'],
-  Marketing: ['73'],
-  Consulting: ['70', '71'],
-  Telecom: ['61'],
-  Energy: ['35'],
-  FoodIndustry: ['10'],
-  Manufacturing: ['24', '32'],
-  RealEstate: ['68'],
-  PersonalServices: ['96'],
-};
-
 /** Fewer ads than this describe single offers, not a sector. */
 export const ESTIMATE_MIN_ADS = 10;
 
 export interface OfficialDivision {
   readonly label: string;
   readonly medianMonthlyChf: number | null;
-  readonly reliability: 'ok' | 'limited' | 'not-published';
+  /** `fso-public-and-private`: withheld by Ustat, taken from the federal office for Ticino. */
+  readonly reliability: 'ok' | 'limited' | 'not-published' | 'fso-public-and-private';
 }
 
 export interface OfficialWages {
@@ -195,6 +172,11 @@ export interface OfficialWages {
   /** `employees`: people the survey figure stands for. */
   readonly total: OfficialDivision & { readonly employees?: number };
   readonly divisions: Readonly<Record<string, OfficialDivision>>;
+  readonly federal?: {
+    readonly source: string;
+    readonly sourceUrl: string;
+    readonly divisions: Readonly<Record<string, { readonly medianMonthlyChf: number }>>;
+  };
 }
 
 export function loadOfficialWages(rootDir: string): OfficialWages | null {
@@ -210,6 +192,24 @@ export function loadTicinoAds(rootDir: string): AdJob[] {
   if (!fs.existsSync(file)) return [];
   const raw = readJsonFile(file) as AdJob[];
   return (selectLiveListingInventory(raw) as AdJob[]).filter((job) => resolveJobCanton(job) === 'TI');
+}
+
+/**
+ * The published medians of a sector's divisions; when none is published, its
+ * divisions as «not published», so that the page says so instead of going quiet.
+ */
+function officialOfSector(sector: string, wages: OfficialWages): SectorSalaryRow['official'] {
+  const all = SECTOR_NOGA_DIVISIONS[sector].divisions
+    .filter((division) => wages.divisions[division])
+    .map((division) => {
+      const { label, medianMonthlyChf, reliability } = wages.divisions[division];
+      const federal = wages.federal?.divisions[division];
+      return medianMonthlyChf === null && federal
+        ? { division, label, medianMonthlyChf: federal.medianMonthlyChf, reliability: 'fso-public-and-private' as const }
+        : { division, label, medianMonthlyChf, reliability };
+    });
+  const published = all.filter((d) => d.medianMonthlyChf !== null);
+  return published.length ? published : all;
 }
 
 export interface SectorSalaryRow {
@@ -232,15 +232,13 @@ export function sectorSalaryRows(jobs: readonly AdJob[], wages: OfficialWages | 
     bySector.set(sector, [...(bySector.get(sector) ?? []), mid]);
   }
   return [...bySector.entries()]
-    .filter(([sector, mids]) => mids.length >= ESTIMATE_MIN_ADS && SECTOR_DIVISIONS[sector])
+    .filter(([sector, mids]) => mids.length >= ESTIMATE_MIN_ADS && SECTOR_NOGA_DIVISIONS[sector])
     .map(([sector, mids]) => {
       const sorted = mids.sort((a, b) => a - b);
       const half = Math.floor(sorted.length / 2);
       return {
         sector,
-        official: SECTOR_DIVISIONS[sector]
-          .filter((division) => wages.divisions[division])
-          .map((division) => ({ division, ...wages.divisions[division] })),
+        official: officialOfSector(sector, wages),
         estimateAnnualChf: sorted.length % 2 ? sorted[half] : Math.round((sorted[half - 1] + sorted[half]) / 2),
         estimateAds: sorted.length,
       };
@@ -288,8 +286,8 @@ const SALARY_COLUMNS: readonly Column[] = [
   ['sector', 'string', 'Sector as the site groups the ads'],
   ['noga_division', 'string', 'NOGA 2008 division'],
   ['official_label_it', 'string', 'Name of the division in the official source (Italian)'],
-  ['official_median_monthly_chf', 'integer', 'Official median: gross monthly wage, full-time standardised, private sector'],
-  ['official_reliability', 'string', 'ok, limited or not-published'],
+  ['official_median_monthly_chf', 'integer', 'Official median: gross monthly wage, full-time standardised, private sector (public and private sector where official_reliability is fso-public-and-private)'],
+  ['official_reliability', 'string', 'ok, limited, not-published, or fso-public-and-private (federal figure for Ticino, public and private sector)'],
   ['official_year', 'integer', 'Survey year of the official median'],
   ['site_estimate_median_annual_chf', 'integer', 'Site estimate, gross annual: median of the midpoints of the ranges estimated for the ads of the sector'],
   ['site_estimate_ads', 'integer', 'Ads behind the site estimate'],
@@ -354,7 +352,7 @@ export function csvMetadata(series: keyof typeof DATA_CSV, meta: CsvMeta, wages:
       notes: [
         'The CC BY 4.0 licence covers the site estimate.',
         wages
-          ? `official_* columns: ${wages.source}, survey year ${wages.year}, ${wages.sourceUrl}. Quote that source.`
+          ? `official_* columns: ${wages.source}, survey year ${wages.year}, ${wages.sourceUrl}. Quote that source.${wages.federal ? ` Rows marked fso-public-and-private: ${wages.federal.source}, ${wages.federal.sourceUrl}.` : ''}`
           : 'official_* columns: not available.',
       ],
     },

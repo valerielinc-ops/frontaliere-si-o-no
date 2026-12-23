@@ -44,7 +44,7 @@ const frSeoLinks: Record<string, string> = {
   'seoLinks.stats.fuelBannerCta': 'Ouvrir la page du jour',
   'seoLinks.stats.healthBanner': 'Comparez les primes d\'assurance-maladie 2026 par canton et tranche d\'âge.',
   'seoLinks.stats.healthBannerCta': 'Ouvrir les pages par canton',
-  'seoLinks.stats.jobsBanner': 'Instantané hebdomadaire du marché du travail tessinois — nouvelles offres, employeurs les plus actifs, rôles les plus demandés.',
+  'seoLinks.stats.jobsBanner': 'Le point hebdomadaire sur le marché du travail tessinois — nouvelles offres, employeurs les plus actifs, rôles les plus demandés.',
   'seoLinks.stats.jobsBannerCta': 'Ouvrir le rapport hebdomadaire',
 
   // JobBoard sidebar

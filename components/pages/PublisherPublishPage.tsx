@@ -1091,7 +1091,7 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  ...(ad.apply.privacyPolicyUrl.trim() ? { privacyPolicyUrl: ad.apply.privacyPolicyUrl.trim() } : {}),
  },
  // Marks the ad as edited — the dashboard shows a "changes pending publication"
- // hint on live ads until the next slice sync (~1–2h) picks the edit up.
+ // hint on live ads until the next slice sync and deploy pick the edit up.
  contentEditedAt: serverTimestamp(),
  updatedAt: serverTimestamp(),
  },
@@ -1590,7 +1590,7 @@ const PublisherPublishPage: React.FC<PublisherPublishPageProps> = ({ entry = 'st
  <ToolTitle className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2">
  {isEdit ? t('publisher.editTitle') : t('publisher.title')}
  </ToolTitle>
- <p className="text-subtle max-w-lg mx-auto">{t('publisher.subtitle')}</p>
+ <p className="text-subtle max-w-lg mx-auto">{t(isFree ? 'publisher.subtitle.free' : 'publisher.subtitle')}</p>
  </div>
 
  <form onSubmit={handleSubmit} className="space-y-8">

@@ -82,38 +82,41 @@
     },
     "slugByLocale": {
       "it": "assistente-amministrativo-a-universitat-zurich-zurich-362d775842",
-      "en": "administrative-assistant-universitat-zurich-zurich",
-      "de": "verwaltungsassistent-in-uzh-zurich",
-      "fr": "assistant-e-administratif-ve-universitat-zurich-zurich"
+      "en": "administrative-assistant-universitat-zurich-zurich-c84484f5",
+      "de": "verwaltungsassistent-in-uzh-zurich-33c39482",
+      "fr": "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-23T13:50:28.082Z",
     "previousSlugs": [
-      "verwaltungsassistent-in-uzh-zurich",
       "verwaltungsassistent-in-universitat-zurich-zurich",
       "verwaltungsassistent-in-universitat-zurich-zurich-462ab1ecc7",
       "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
-      "assistente-amministrativo-a-universitat-zurich-zurich",
       "verwaltungsassistent-in-uzh-zurich-33c39482",
       "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0",
       "administrative-assistant-universitat-zurich-zurich-c84484f5",
-      "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff"
+      "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff",
+      "verwaltungsassistent-in-uzh-zurich",
+      "assistente-amministrativo-a-universitat-zurich-zurich",
+      "administrative-assistant-universitat-zurich-zurich",
+      "assistant-e-administratif-ve-universitat-zurich-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verwaltungsassistent-in-uzh-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich-462ab1ecc7",
-        "assistente-amministrativo-a-universitat-zurich-zurich",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0"
+        "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0",
+        "verwaltungsassistent-in-uzh-zurich",
+        "assistente-amministrativo-a-universitat-zurich-zurich"
       ],
       "en": [
         "verwaltungsassistent-in-universitat-zurich-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
         "administrative-assistant-universitat-zurich-zurich-c84484f5",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich"
+        "assistente-amministrativo-a-universitat-zurich-zurich",
+        "administrative-assistant-universitat-zurich-zurich"
       ],
       "de": [
         "verwaltungsassistent-in-universitat-zurich-zurich",
@@ -126,7 +129,8 @@
         "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
         "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich"
+        "assistente-amministrativo-a-universitat-zurich-zurich",
+        "assistant-e-administratif-ve-universitat-zurich-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -305,6 +309,8 @@
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich-1bee9f04",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
+        "scientific-assistance-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-uzh-zurich",
         "assistenza-scientifica-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich"
@@ -313,6 +319,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich",
+        "scientific-assistance-universitat-zurich-zurich-f17773cf",
+        "assistance-scientifique-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich",
         "scientific-assistance-universitat-zurich-zurich"
       ],
@@ -320,12 +328,16 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich-ee1e0465",
+        "scientific-assistance-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich",
         "assistance-scientifique-universitat-zurich-zurich"
       ],
       "de": [
         "assistenza-scientifica-universitat-zurich-zurich",
-        "wissenschaftliche-assistenz-universitat-zurich-zurich"
+        "wissenschaftliche-assistenz-universitat-zurich-zurich",
+        "scientific-assistance-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5511,8 +5523,6 @@
       "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
       "scientific-assistance-universitat-zurich-zurich-11612699",
       "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc",
-      "scientific-assistance-universitat-zurich-zurich",
-      "assistance-scientifique-universitat-zurich-zurich",
       "wissenschaftliche-assistenz-uzh-zurich"
     ],
     "previousSlugsByLocale": {
@@ -5531,9 +5541,7 @@
         "assistenza-scientifica-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "en": [
         "scientific-assistance-universitat-zurich-zurich-11612699",
@@ -5545,16 +5553,13 @@
         "scientific-assistance-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "de": [
         "wissenschaftliche-assistenz-uzh-zurich-4m9ykj",
         "wissenschaftliche-assistenz-uzh-zurich-85ibdk",
         "wissenschaftliche-assistenz-uzh-zurich-ngruom",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "fr": [
         "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc",
@@ -5566,8 +5571,7 @@
         "assistance-scientifique-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5587,7 +5591,9 @@
         "wissenschaftliche-assistenz-uzh-zurich-4m9ykj": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       },
       "en": {
         "scientific-assistance-universitat-zurich-zurich-6efc07": "ZH",
@@ -5600,7 +5606,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-mfmk9b": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       },
       "fr": {
         "assistance-scientifique-universitat-zurich-zurich-6efc07": "ZH",
@@ -5613,7 +5620,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-mfmk9b": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH"
       },
       "de": {
         "wissenschaftliche-assistenz-uzh-zurich-2": "ZH",
@@ -5622,7 +5630,9 @@
         "wissenschaftliche-assistenz-uzh-zurich-ngruom": "ZH",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       }
     },
     "postalCode": "8001",

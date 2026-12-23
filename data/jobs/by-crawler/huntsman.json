@@ -1,7 +1,7 @@
 {
   "crawlerKey": "huntsman",
-  "assembledAt": "2026-12-22T10:16:49.371Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:49:29.043Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "huntsman-24b5023af669",
@@ -50,7 +50,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Basel/Measurement-Engineer_J-019405",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T10:16:43.929Z",
+      "crawledAt": "2026-12-23T21:49:25.266Z",
       "jobReqId": "J-019405",
       "previousSlugs": [
         "engineer-measurement-technology-electrical-physical-testing-of-plastics-huntsman-corporati",
@@ -61,11 +61,11 @@
         "it": [
           "engineer-measurement-technology-electrical-physical-testing-of-plastics-huntsman-ch"
         ],
-        "fr": [
-          "technologie-de-mesure-de-l-ingenieur-essais-electriques-et-physiques-des-plastiques-huntsman-corporation-basel",
+        "de": [
           "engineer-measurement-technology-electrical-physical-testing-of-plastics-huntsman-ch"
         ],
-        "de": [
+        "fr": [
+          "technologie-de-mesure-de-l-ingenieur-essais-electriques-et-physiques-des-plastiques-huntsman-corporation-basel",
           "engineer-measurement-technology-electrical-physical-testing-of-plastics-huntsman-ch"
         ]
       },
@@ -87,7 +87,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:16:43.929Z",
+      "validThrough": "2027-01-22T21:49:25.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -137,7 +137,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Electricien-ou-automaticien--Mtrologie-_J-019937",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:43.625Z",
+      "crawledAt": "2026-12-23T21:49:24.964Z",
       "jobReqId": "J-019937",
       "previousSlugs": [
         "electricien-ou-automaticien-metrologie-huntsman-ch",
@@ -179,7 +179,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T10:16:43.625Z",
+      "validThrough": "2027-01-22T21:49:24.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -229,7 +229,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Production-Operator_J-019940",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:43.321Z",
+      "crawledAt": "2026-12-23T21:49:24.659Z",
       "jobReqId": "J-019940",
       "previousSlugs": [
         "technologue-s-en-production-5-equipes-huntsman-ch"
@@ -263,7 +263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:16:43.321Z",
+      "validThrough": "2027-02-04T21:49:24.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +313,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chemical-Technician_J-020479",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:43.016Z",
+      "crawledAt": "2026-12-23T21:49:24.353Z",
       "jobReqId": "J-020479",
       "previousSlugs": [
         "chemical-technician-huntsman-ch",
@@ -356,7 +356,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:16:43.016Z",
+      "validThrough": "2027-02-15T21:49:24.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
         "it": "chimico-di-produzione-huntsman-corporation-monthey",
         "en": "production-chemist-huntsman-corporation-monthey",
         "de": "produktionschemiker-huntsman-corporation-monthey",
-        "fr": "chimiste-de-production-huntsman-corporation-monthey"
+        "fr": "chimiste-de-production-huntsman-ch"
       },
       "company": "Huntsman Corporation",
       "companyKey": "huntsman",
@@ -406,11 +406,11 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chimiste-de-Production_J-020476-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:42.712Z",
+      "crawledAt": "2026-12-23T21:49:24.050Z",
       "jobReqId": "J-020476",
       "previousSlugsByLocale": {
         "fr": [
-          "chimiste-de-production-huntsman-ch"
+          "chimiste-de-production-huntsman-corporation-monthey"
         ],
         "it": [
           "chimiste-de-production-huntsman-ch"
@@ -423,7 +423,8 @@
         ]
       },
       "previousSlugs": [
-        "chimiste-de-production-huntsman-ch"
+        "chimiste-de-production-huntsman-ch",
+        "chimiste-de-production-huntsman-corporation-monthey"
       ],
       "firstSeenAt": "2026-12-18T23:03:24.290Z",
       "salaryMin": 71000,
@@ -443,7 +444,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:16:42.712Z",
+      "validThrough": "2027-02-24T21:49:24.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -493,7 +494,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Senior-Procurement-Specialist_J-020336",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:42.408Z",
+      "crawledAt": "2026-12-23T21:49:23.744Z",
       "jobReqId": "J-020336",
       "previousSlugs": [
         "senior-procurement-specialist-huntsman-ch"
@@ -525,7 +526,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:16:42.408Z",
+      "validThrough": "2027-02-11T21:49:23.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +534,7 @@
       "slug": "responsabile-qualita-huntsman-corporation-monthey",
       "slugByLocale": {
         "it": "responsabile-qualita-huntsman-corporation-monthey",
-        "en": "quality-manager-huntsman-corporation-monthey",
+        "en": "quality-manager-huntsman-ch",
         "de": "qualitat-manager-huntsman-corporation-monthey",
         "fr": "qualite-manager-huntsman-corporation-monthey"
       },
@@ -575,11 +576,11 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Quality-Manager_J-020344",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T10:16:42.104Z",
+      "crawledAt": "2026-12-23T21:49:23.439Z",
       "jobReqId": "J-020344",
       "previousSlugsByLocale": {
         "en": [
-          "quality-manager-huntsman-ch"
+          "quality-manager-huntsman-corporation-monthey"
         ],
         "it": [
           "quality-manager-huntsman-ch"
@@ -592,7 +593,8 @@
         ]
       },
       "previousSlugs": [
-        "quality-manager-huntsman-ch"
+        "quality-manager-huntsman-ch",
+        "quality-manager-huntsman-corporation-monthey"
       ],
       "firstSeenAt": "2026-12-18T23:03:23.666Z",
       "salaryMin": 83500,
@@ -612,7 +614,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:16:42.104Z",
+      "validThrough": "2027-03-09T21:49:23.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -622,7 +624,7 @@
         "it": "responsabile-tecnico-huntsman-corporation-monthey",
         "en": "technical-officer-huntsman-corporation-monthey",
         "de": "technischer-offizier-huntsman-corporation-monthey",
-        "fr": "agent-technique-huntsman-corporation-monthey"
+        "fr": "agent-technique-huntsman-ch"
       },
       "company": "Huntsman Corporation",
       "companyKey": "huntsman",
@@ -662,11 +664,11 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Agent-Technique_J-020477-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:41.799Z",
+      "crawledAt": "2026-12-23T21:49:23.135Z",
       "jobReqId": "J-020477",
       "previousSlugsByLocale": {
         "fr": [
-          "agent-technique-huntsman-ch"
+          "agent-technique-huntsman-corporation-monthey"
         ],
         "it": [
           "agent-technique-huntsman-ch"
@@ -679,7 +681,8 @@
         ]
       },
       "previousSlugs": [
-        "agent-technique-huntsman-ch"
+        "agent-technique-huntsman-ch",
+        "agent-technique-huntsman-corporation-monthey"
       ],
       "firstSeenAt": "2026-11-13T21:51:10.600Z",
       "salaryMin": 97500,
@@ -699,7 +702,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:16:41.799Z",
+      "validThrough": "2027-02-11T21:49:23.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +710,7 @@
       "slug": "responsabile-ehs-huntsman-corporation-monthey",
       "slugByLocale": {
         "it": "responsabile-ehs-huntsman-corporation-monthey",
-        "en": "ehs-manager-huntsman-corporation-monthey",
+        "en": "ehs-manager-huntsman-ch",
         "de": "ehs-manager-huntsman-ch",
         "fr": "responsable-ehs-huntsman-corporation-monthey"
       },
@@ -749,11 +752,11 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/EHS-Manager_J-020546",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T10:16:41.494Z",
+      "crawledAt": "2026-12-23T21:49:22.831Z",
       "jobReqId": "J-020546",
       "previousSlugsByLocale": {
         "en": [
-          "ehs-manager-huntsman-ch"
+          "ehs-manager-huntsman-corporation-monthey"
         ],
         "it": [
           "ehs-manager-huntsman-ch"
@@ -763,7 +766,8 @@
         ]
       },
       "previousSlugs": [
-        "ehs-manager-huntsman-ch"
+        "ehs-manager-huntsman-ch",
+        "ehs-manager-huntsman-corporation-monthey"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:03:22.996Z",
@@ -784,7 +788,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:16:41.494Z",
+      "validThrough": "2027-03-10T21:49:22.831Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -794,7 +798,7 @@
         "it": "un-una-tecnico-a-di-laboratorio-huntsman-corporation-monthey",
         "en": "a-laboratory-technician-huntsman-corporation-monthey",
         "de": "ein-e-laborant-in-huntsman-corporation-monthey",
-        "fr": "un-e-laborantin-e-huntsman-corporation-monthey"
+        "fr": "un-e-laborantin-e-huntsman-ch"
       },
       "company": "Huntsman Corporation",
       "companyKey": "huntsman",
@@ -834,11 +838,11 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Un-e--Laborantin-e-_J-019785",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:16:41.169Z",
+      "crawledAt": "2026-12-23T21:49:22.506Z",
       "jobReqId": "J-019785",
       "previousSlugsByLocale": {
         "fr": [
-          "un-e-laborantin-e-huntsman-ch"
+          "un-e-laborantin-e-huntsman-corporation-monthey"
         ],
         "it": [
           "un-e-laborantin-e-huntsman-ch"
@@ -851,7 +855,8 @@
         ]
       },
       "previousSlugs": [
-        "un-e-laborantin-e-huntsman-ch"
+        "un-e-laborantin-e-huntsman-ch",
+        "un-e-laborantin-e-huntsman-corporation-monthey"
       ],
       "firstSeenAt": "2026-12-19T22:21:34.153Z",
       "salaryMin": 60500,
@@ -871,7 +876,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:16:41.169Z",
+      "validThrough": "2027-03-18T21:49:22.506Z",
       "validThroughSource": "last-observed-window"
     }
   ]

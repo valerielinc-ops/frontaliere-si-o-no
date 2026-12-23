@@ -38,6 +38,7 @@ import {
   topInpSelectors,
   missingInpSelectorCount,
   inpUnknownShare,
+  inpPhasesByTemplate,
   inpTargetsByTemplate,
   valuedInpTargets,
 } from './lib/cwv-attribution.mjs';
@@ -153,6 +154,18 @@ export function renderReport(report, { runUrl } = {}) {
       lines.push(`| \`${cell(row.selector)}\` | ${cell(row.template)} | ${cell(row.device)} | ${fmtMs(row.inpP75)} | ${row.count} |`);
     }
     lines.push('', '_Il template e\' derivato da `pagePath` con il classificatore del client._');
+  }
+  lines.push('', '#### INP per fase', '');
+  const phases = inpPhasesByTemplate(valuedSelectors);
+  if (!phases.length) {
+    lines.push('_Nessun evento INP con la fase nella finestra._');
+  } else {
+    const PHASE_LABELS = { in: 'attesa prima del codice', pr: 'codice', pd: 'disegno' };
+    const LOAD_LABELS = { l: 'in caricamento', i: 'HTML letto', d: 'script pronti', c: 'caricata' };
+    lines.push('| template | device | fase più lunga | pagina | INP p75 | n |', '|---|---|---|---|---:|---:|');
+    for (const row of phases) {
+      lines.push(`| ${cell(row.template)} | ${cell(row.device)} | ${PHASE_LABELS[row.phase]} | ${LOAD_LABELS[row.loadState] ?? 'n/d'} | ${fmtMs(row.inpP75)} | ${row.count} |`);
+    }
   }
   lines.push('', '#### p75 INP per bersaglio e device', '');
   const valuedTargets = valuedInpTargets(valuedSelectors);

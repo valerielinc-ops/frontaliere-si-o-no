@@ -1,7 +1,7 @@
 {
   "key": "kudelski-nagra",
   "label": "Kudelski NAGRA",
-  "generatedAt": "2026-12-23T09:31:15.346Z",
+  "generatedAt": "2026-12-23T21:50:20.026Z",
   "total": 2,
   "discovered": 6,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 7210,
-  "avgDurationMs": 7210,
+  "unchangedCount": 0,
+  "durationMs": 5184,
+  "avgDurationMs": 5184,
   "durationHistory": [
-    7210
+    5184
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "kudelski-nagra-61d77bbe9be2",
       "slug": "apprentice-trade-employee-route-2-kudelski-nagra-cheseaux-sur-lausanne",
@@ -38,7 +36,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15882",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:31:09.484Z",
+      "crawledAt": "2026-12-23T21:50:16.538Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -57,11 +55,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://careers.nagra.com/?page=advertisement_display&id=15882",
       "firstSeenAt": "2026-11-09T09:51:15.562Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:31:09.484Z",
+      "validThrough": "2027-02-07T21:50:16.538Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,7 +81,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15881",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:31:08.829Z",
+      "crawledAt": "2026-12-23T21:50:15.896Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -102,11 +100,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://careers.nagra.com/?page=advertisement_display&id=15881",
       "firstSeenAt": "2026-11-09T09:51:14.838Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:31:08.829Z",
+      "validThrough": "2027-02-07T21:50:15.896Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -117,5 +115,7 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

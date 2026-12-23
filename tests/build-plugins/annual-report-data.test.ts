@@ -9,8 +9,9 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { annualReportPlugin } from '../../build-plugins/annualReportPlugin';
-import { adsCsv, borderCsv, DATA_CSV, DATA_CSV_METADATA, salariesCsv } from '../../build-plugins/shared/citableData';
+import { adsCsv, borderCsv, DATA_CSV, DATA_CSV_METADATA, salariesCsv, sectorSalaryRows } from '../../build-plugins/shared/citableData';
 import { estimatedItAds, ticinoCrossings, writeBorderHistory, writeReportData } from '../helpers/annualReportFixture';
+import { BASE_URL } from '../../build-plugins/constants';
 
 // jsdom is an existing dependency without bundled TypeScript declarations.
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
@@ -81,7 +82,7 @@ describe('data page: three series and their CSV', () => {
       expect(page.text).not.toContain('placeholder');
       expect(page.text).not.toContain('jobs.json');
       // The citation quotes the page's own address.
-      expect(page.text).toContain(`${page.h1}. https://frontaliereticino.ch${page.url}`);
+      expect(page.text).toContain(`${page.h1}. ${BASE_URL}${page.url}`);
       // Ads, borders, salaries.
       expect(page.tables).toHaveLength(3);
       // Latest reading first: 41 online, 3 new, 2 closed; the first one has nothing to compare with.
@@ -154,10 +155,8 @@ describe('data page: three series and their CSV', () => {
     expect(rowsOf(root, DATA_CSV.border).map((row) => row.split(',').filter((_, i) => i !== 4 && i !== 5).join(','))).toEqual([
       `${name},morning,12,9,no`, `${name},evening,20,2,yes`,
     ]);
-    expect(rowsOf(root, DATA_CSV.salaries)).toEqual([
-      'IT,62,Informatica,7083,ok,2024,85500,12',
-      'IT,63,Servizi di informazione,,not-published,2024,85500,12',
-    ]);
+    // Division 63 has no published median here: the sector is described by the one that has.
+    expect(rowsOf(root, DATA_CSV.salaries)).toEqual(['IT,62,Informatica,7083,ok,2024,85500,12']);
   });
 
   it.each([
@@ -176,6 +175,25 @@ describe('data page: three series and their CSV', () => {
     expect(() => adsCsv([])).toThrow('no rows');
     expect(() => borderCsv([])).toThrow('no rows');
     expect(() => salariesCsv([], null)).toThrow('no rows');
+  });
+
+  it('takes a withheld division from the federal figure and says «not published» when there is none', () => {
+    const ads = (category: string) => estimatedItAds.map((job) => ({ ...job, category }));
+    const wages = {
+      year: 2024, source: 'Ustat', sourceUrl: 'https://www3.ti.ch/DFE/DR/USTAT/',
+      total: { label: 'Totale', medianMonthlyChf: 5393, reliability: 'ok' as const },
+      divisions: {
+        61: { label: 'Telecomunicazioni', medianMonthlyChf: null, reliability: 'not-published' as const },
+        65: { label: 'Assicurazioni', medianMonthlyChf: null, reliability: 'not-published' as const },
+      },
+      federal: { source: 'FSO', sourceUrl: 'https://www.pxweb.bfs.admin.ch/', divisions: { 65: { medianMonthlyChf: 7582 } } },
+    };
+    expect(sectorSalaryRows(ads('insurance'), wages)[0].official).toEqual([
+      { division: '65', label: 'Assicurazioni', medianMonthlyChf: 7582, reliability: 'fso-public-and-private' },
+    ]);
+    expect(sectorSalaryRows(ads('telecom'), wages)[0].official).toEqual([
+      { division: '61', label: 'Telecomunicazioni', medianMonthlyChf: null, reliability: 'not-published' },
+    ]);
   });
 
   it('computes no estimate for a sector below ten ads or for declared salaries', async () => {

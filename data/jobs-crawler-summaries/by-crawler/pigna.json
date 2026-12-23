@@ -1,7 +1,7 @@
 {
   "key": "pigna",
   "label": "Stiftung Pigna",
-  "generatedAt": "2026-12-23T13:44:14.182Z",
+  "generatedAt": "2026-12-23T23:23:00.960Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 8,
-  "durationMs": 87084,
-  "avgDurationMs": 87084,
+  "unchangedCount": 9,
+  "durationMs": 14312,
+  "avgDurationMs": 14312,
   "durationHistory": [
-    87084
+    14312
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "pigna-2d9a1db1f809",
       "slug": "diritto-di-servizio-40-60-stiftung-pigna-kloten",
@@ -37,7 +39,7 @@
       "url": "https://app.reflinejobs.io/1531/0342/pub/590/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:50.775Z",
+      "crawledAt": "2026-12-23T23:22:51.008Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:42:50.775Z",
+      "validThrough": "2027-03-22T23:22:51.008Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -69,10 +71,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "pigna-2dba33b29fe9",
       "slug": "direzione-pedagogica-di-gruppo-laboratorio-100-stiftung-pigna-kloten",
@@ -86,7 +85,7 @@
       "url": "https://app.reflinejobs.io/1531/0336/pub/580/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:50.351Z",
+      "crawledAt": "2026-12-23T23:22:50.583Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -109,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:42:50.351Z",
+      "validThrough": "2027-03-17T23:22:50.583Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -132,7 +131,7 @@
       "url": "https://app.reflinejobs.io/1531/0333/pub/577/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.917Z",
+      "crawledAt": "2026-12-23T23:22:50.153Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -155,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:42:49.917Z",
+      "validThrough": "2027-03-16T23:22:50.153Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -178,7 +177,7 @@
       "url": "https://app.reflinejobs.io/1531/0327/pub/568/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.480Z",
+      "crawledAt": "2026-12-23T23:22:49.708Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -201,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T13:42:49.480Z",
+      "validThrough": "2027-02-17T23:22:49.708Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -224,7 +223,7 @@
       "url": "https://app.reflinejobs.io/1531/0306/pub/524/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:49.044Z",
+      "crawledAt": "2026-12-23T23:22:49.280Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -247,7 +246,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:42:49.044Z",
+      "validThrough": "2027-01-22T23:22:49.280Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -270,7 +269,7 @@
       "url": "https://app.reflinejobs.io/1531/0297/pub/575/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:48.571Z",
+      "crawledAt": "2026-12-23T23:22:48.408Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -293,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:42:48.571Z",
+      "validThrough": "2027-03-03T23:22:48.408Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -316,7 +315,7 @@
       "url": "https://app.reflinejobs.io/1531/0201/pub/553/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:48.110Z",
+      "crawledAt": "2026-12-23T23:22:47.947Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -339,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T13:42:48.110Z",
+      "validThrough": "2027-02-02T23:22:47.947Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -362,7 +361,7 @@
       "url": "https://app.reflinejobs.io/1531/0156/pub/583/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:47.636Z",
+      "crawledAt": "2026-12-23T23:22:47.479Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -385,7 +384,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:42:47.636Z",
+      "validThrough": "2027-03-17T23:22:47.479Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -408,7 +407,7 @@
       "url": "https://app.reflinejobs.io/1531/0138/pub/586/index.html",
       "source": "Pigna Dedicated Parser (Refline 1531)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:42:47.026Z",
+      "crawledAt": "2026-12-23T23:22:46.877Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -431,7 +430,7 @@
       "salarySource": "estimated",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:42:47.026Z",
+      "validThrough": "2027-03-17T23:22:46.877Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -442,5 +441,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

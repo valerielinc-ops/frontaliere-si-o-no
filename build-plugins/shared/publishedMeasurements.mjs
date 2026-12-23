@@ -50,10 +50,10 @@ export function formatArticleCountEvidence(count, date, locale = 'it') {
 /** Source and observation day to display next to a rate without repeating its value. */
 export function formatExchangeRateAttribution(date, locale = 'it') {
   const labels = {
-    it: `fonte TwelveData, snapshot Firestore · rilevato il ${date}`,
-    en: `TwelveData source, Firestore snapshot · observed ${date}`,
-    de: `Quelle TwelveData, Firestore-Snapshot · Stand ${date}`,
-    fr: `source TwelveData, instantané Firestore · relevé le ${date}`,
+    it: `fonte TwelveData · rilevato il ${date}`,
+    en: `TwelveData source · observed ${date}`,
+    de: `Quelle TwelveData · Stand ${date}`,
+    fr: `source TwelveData · relevé le ${date}`,
   };
   return labels[locale] ?? labels.it;
 }

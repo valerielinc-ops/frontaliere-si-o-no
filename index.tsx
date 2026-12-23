@@ -236,7 +236,6 @@ const bootstrapApp = async () => {
  let staticPage = hasStaticContent();
  let keepStaticRootVisible = false;
  let hasStaticFrame = false;
- let toolTexts: Promise<void> | null = null;
  // Let the browser present the static HTML once before anything below can
  // hide it (adoption into #root + opacity crossfade). Started now so the wait
  // overlaps the App chunk download; awaited right before the first hide.
@@ -244,6 +243,17 @@ const bootstrapApp = async () => {
  // page stayed blank until React rendered (issue 11666).
  const staticFirstPaint = staticHandoff.waitForStaticFirstPaint();
  const bodyFont = loadBodyFont();
+ // The texts a tool page waits for before its first React frame: asked for as
+ // soon as the router knows the page, while the rest of App is on its way.
+ // Other pages, offers and articles first of all, do not fetch them ahead.
+ const toolTexts = homeCritical ? null : Promise.all([import('./services/router'), import('./services/staticPageFrame')])
+   .then(([{ parsePath }, { staticPageFrameKind }]) => (
+     staticPageFrameKind(parsePath(window.location.pathname).route) === 'tool'
+       ? pageTextsReady(window.location.pathname)
+       : undefined
+   ))
+   // App imports the same chunks: a missing one is reported there.
+   .catch(() => undefined);
 
  const [{ default: RootPage }, { ChunkLoadErrorBoundary }, i18n] = await Promise.all([
  import('./App'),
@@ -364,7 +374,6 @@ const bootstrapApp = async () => {
      );
      if (frame) {
        hasStaticFrame = true;
-       if (frame.kind === 'tool') toolTexts = pageTextsReady(window.location.pathname);
        keepStaticRootVisible = true;
      } else if (parsedRoute.staticOverlay) {
        const released = staticPageFrame.releaseStaticMainFromRoot(rootElement);

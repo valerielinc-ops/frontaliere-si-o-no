@@ -22,32 +22,38 @@
     },
     "slugByLocale": {
       "it": "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4",
-      "en": "auxiliary-security-agent-time-contract-protectas-sa-lugano",
-      "de": "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano",
-      "fr": "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
+      "en": "auxiliary-security-agent-time-contract-protectas-sa-lugano-42f22a08",
+      "de": "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano-691a955a",
+      "fr": "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano-b7e5ff6e"
     },
     "sector": "Sicurezza fisica",
     "expiredAt": "2026-12-18T23:50:41.332Z",
     "previousSlugsByLocale": {
       "en": [
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4",
+        "auxiliary-security-agent-time-contract-protectas-sa-lugano"
       ],
       "de": [
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4",
+        "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano"
       ],
       "fr": [
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4",
+        "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
       ]
     },
     "previousSlugCantonByLocale": {
       "en": {
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI",
+        "auxiliary-security-agent-time-contract-protectas-sa-lugano-42f22a08": "TI"
       },
       "de": {
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI",
+        "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano-691a955a": "TI"
       },
       "fr": {
-        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI"
+        "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI",
+        "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano-b7e5ff6e": "TI"
       },
       "it": {
         "agente-di-sicurezza-ausiliario-contratto-orario-lugano-protectas-ch-8524d4d4": "TI"
@@ -60,7 +66,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.protectas.com/it-ch/carriere/offerte-di-lavoro/744000161747400",
-    "firstSeenAt": "2026-11-17T21:53:23.806Z"
+    "firstSeenAt": "2026-11-17T21:53:23.806Z",
+    "previousSlugs": [
+      "auxiliary-security-agent-time-contract-protectas-sa-lugano",
+      "auxiliary-security-agent-zeitvertrag-protectas-sa-lugano",
+      "agent-auxiliaire-de-securite-contrat-de-temps-protectas-sa-lugano"
+    ]
   },
   {
     "slug": "agente-di-sicurezza-ausiliario-luganese-contratto-orario-ronde-sorveglianza-lugano",

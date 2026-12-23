@@ -37,8 +37,22 @@ export function isSensitiveThirdPartyDocument(sanitize, win, doc, attempted = fa
    // URL can still expose the signed URL. Inspect live, decoded URL fields without
    // rewriting it, and retain the initial-origin fact for every later retry.
    if (typeof doc?.querySelectorAll !== 'function') return deny();
+   // This runs on every DOM change, over every element. Two shortcuts keep the
+   // same verdict: a path of this site without query, fragment, escape or
+   // userinfo is what the sanitizer returns as it is...
+   const plainPath = /^(?:https:\/\/(?:cdn\.)?frontaliereticino\.ch)?\/(?!\/)[\w./-]*$/;
    /** @param {string} value */
-   const unchanged = (value) => sanitize({ page_location: value }).page_location === value;
+   const unchanged = (value) => plainPath.test(value) || sanitize({ page_location: value }).page_location === value;
+   const isSrcset = /^(?:srcset|imagesrcset)$/i;
+   // Attribute semantics identify URL inputs. CSS, JavaScript and ordinary
+   // prose can contain #/?/% syntax but are not whole URL references.
+   const isUrl = /^(?:href|src|action|formaction|poster|data|cite|background|longdesc|manifest|xlink:href)$/i;
+   const endsWithUrl = /(?:^|[-_:])(?:url|href|src)$/i;
+   // ...and only an element with a URL attribute pays for its attribute nodes.
+   /** @type {Record<string, boolean>} */
+   const carriers = Object.create(null);
+   /** @param {string} name */
+   const carriesUrl = (name) => carriers[name] ?? (carriers[name] = isSrcset.test(name) || isUrl.test(name) || endsWithUrl.test(name));
    /** @param {any} value @param {string} [key] @returns {boolean} */
    const structuredUrlsClean = (value, key = '') => {
     if (Array.isArray(value)) return value.every((entry) => structuredUrlsClean(entry, key));
@@ -92,9 +106,10 @@ export function isSensitiveThirdPartyDocument(sanitize, win, doc, attempted = fa
     return target;
    };
    for (const element of doc.querySelectorAll('*')) {
-    for (const attribute of element.attributes) {
-     if (/^(?:srcset|imagesrcset)$/i.test(attribute.name) && !srcsetUrlsClean(attribute.value)) return deny();
-     if (element.tagName === 'META' && attribute.name.toLowerCase() === 'content') {
+    const meta = element.tagName === 'META';
+    if (meta || element.getAttributeNames().some(carriesUrl)) for (const attribute of element.attributes) {
+     if (isSrcset.test(attribute.name) && !srcsetUrlsClean(attribute.value)) return deny();
+     if (meta && attribute.name.toLowerCase() === 'content') {
       const key = (element.getAttribute('property') || element.getAttribute('name') || element.getAttribute('itemprop') || '').split(':').pop();
       if (!structuredUrlsClean(attribute.value, key)) return deny();
       if ((element.getAttribute('http-equiv') || '').toLowerCase() === 'refresh') {
@@ -102,11 +117,7 @@ export function isSensitiveThirdPartyDocument(sanitize, win, doc, attempted = fa
        if (target && !unchanged(target)) return deny();
       }
      }
-     // Attribute semantics identify URL inputs. CSS, JavaScript and ordinary
-     // prose can contain #/?/% syntax but are not whole URL references.
-     if (/^(?:href|src|action|formaction|poster|data|cite|background|longdesc|manifest|xlink:href)$/i.test(attribute.name) || /(?:^|[-_:])(?:url|href|src)$/i.test(attribute.name)) {
-      if (!unchanged(attribute.value)) return deny();
-     }
+     if ((isUrl.test(attribute.name) || endsWithUrl.test(attribute.name)) && !unchanged(attribute.value)) return deny();
     }
     if (element.tagName === 'SCRIPT' && element.getAttribute('type') === 'application/ld+json') {
      const data = JSON.parse(element.textContent || '');

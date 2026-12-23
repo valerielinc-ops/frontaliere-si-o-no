@@ -3507,7 +3507,7 @@ Rules:
  // Publisher portal — post a job ad
  'publisher.title': 'Post a job ad',
  'seo.directEmployer.title': 'Post a free job offer | Frontaliere Ticino',
-'seo.directEmployer.description': 'Small businesses and local shops can post a free Ticino job through the publisher flow: secure access, reCAPTCHA verification, moderation and automatic expiry.',
+'seo.directEmployer.description': 'Small businesses and shops can post a Ticino job for free: sign in with Google, LinkedIn or email. The ad stays online until you remove it.',
  'seo.permanentEmployer.title': 'Employers open to spontaneous applications | Frontaliere Ticino',
   'seo.permanentEmployer.description': 'Public list of employers found by the prospector because they collect spontaneous applications. Candidate signals are secondary, and these are not open jobs.',
 

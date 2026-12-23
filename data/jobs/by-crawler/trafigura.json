@@ -1,7 +1,7 @@
 {
   "crawlerKey": "trafigura",
-  "assembledAt": "2026-12-23T14:27:52.718Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:45:49.398Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "trafigura-fec554f5b2cc",
@@ -35,7 +35,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/CTRM-Business-Architect_R-018081",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:46.843Z",
+      "crawledAt": "2026-12-23T22:45:45.670Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:27:46.843Z",
+      "validThrough": "2027-01-22T22:45:45.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Commercial-Manager--Carbon-Upstream_R-018926",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:46.483Z",
+      "crawledAt": "2026-12-23T22:45:45.312Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -170,7 +170,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T14:27:46.483Z",
+      "validThrough": "2027-01-25T22:45:45.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -178,7 +178,7 @@
       "slug": "addetto-alle-fusioni-e-acquisizioni-trafigura-geneva",
       "slugByLocale": {
         "it": "addetto-alle-fusioni-e-acquisizioni-trafigura-geneva",
-        "en": "m-a-associate-trafigura-geneva",
+        "en": "m-a-associate-trafigura-ch",
         "de": "m-a-assoziiert-trafigura-geneva",
         "fr": "m-a-associe-trafigura-geneva"
       },
@@ -205,7 +205,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/M-A-Associate_R-019003",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:46.126Z",
+      "crawledAt": "2026-12-23T22:45:44.953Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -226,7 +226,7 @@
       "jobReqId": "R-019003",
       "previousSlugsByLocale": {
         "en": [
-          "m-a-associate-trafigura-ch"
+          "m-a-associate-trafigura-geneva"
         ],
         "it": [
           "m-a-associate-trafigura-ch"
@@ -239,7 +239,8 @@
         ]
       },
       "previousSlugs": [
-        "m-a-associate-trafigura-ch"
+        "m-a-associate-trafigura-ch",
+        "m-a-associate-trafigura-geneva"
       ],
       "firstSeenAt": "2026-11-11T21:19:17.951Z",
       "salaryMin": 104500,
@@ -258,7 +259,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T14:27:46.126Z",
+      "validThrough": "2027-02-09T22:45:44.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +293,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Onboarding-Global-Manager_R-019001",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:45.768Z",
+      "crawledAt": "2026-12-23T22:45:44.593Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -339,7 +340,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T14:27:45.768Z",
+      "validThrough": "2027-02-09T22:45:44.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -347,7 +348,7 @@
       "slug": "originatore-di-carbonio-trafigura-geneva",
       "slugByLocale": {
         "it": "originatore-di-carbonio-trafigura-geneva",
-        "en": "carbon-originator-trafigura-geneva",
+        "en": "carbon-originator-trafigura-ch",
         "de": "originator-fur-co-zertifikate-trafigura-geneva",
         "fr": "responsable-de-l-origination-carbone-trafigura-geneva"
       },
@@ -373,7 +374,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Carbon-Originator_R-019144-1",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:45.409Z",
+      "crawledAt": "2026-12-23T22:45:44.236Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -394,7 +395,7 @@
       "jobReqId": "R-019144",
       "previousSlugsByLocale": {
         "en": [
-          "carbon-originator-trafigura-ch"
+          "carbon-originator-trafigura-geneva"
         ],
         "it": [
           "carbon-originator-trafigura-ch"
@@ -407,7 +408,8 @@
         ]
       },
       "previousSlugs": [
-        "carbon-originator-trafigura-ch"
+        "carbon-originator-trafigura-ch",
+        "carbon-originator-trafigura-geneva"
       ],
       "firstSeenAt": "2026-12-19T00:03:20.791Z",
       "salaryMin": 60500,
@@ -426,7 +428,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T14:27:45.409Z",
+      "validThrough": "2027-03-08T22:45:44.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -461,7 +463,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Geneva-Development-Graduate-Programme_R-019195",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:45.051Z",
+      "crawledAt": "2026-12-23T22:45:43.875Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -511,7 +513,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:27:45.051Z",
+      "validThrough": "2027-03-15T22:45:43.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -519,7 +521,7 @@
       "slug": "trader-di-benzina-trafigura-geneva",
       "slugByLocale": {
         "it": "trader-di-benzina-trafigura-geneva",
-        "en": "gasoline-trader-trafigura-geneva",
+        "en": "gasoline-trader-trafigura-ch",
         "de": "benzinhandler-trafigura-geneva",
         "fr": "negociant-e-en-essence-trafigura-geneva"
       },
@@ -545,7 +547,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Gasoline-Trader_R-019200",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:44.692Z",
+      "crawledAt": "2026-12-23T22:45:43.515Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -566,7 +568,7 @@
       "jobReqId": "R-019200",
       "previousSlugsByLocale": {
         "en": [
-          "gasoline-trader-trafigura-ch"
+          "gasoline-trader-trafigura-geneva"
         ],
         "it": [
           "gasoline-trader-trafigura-ch"
@@ -579,7 +581,8 @@
         ]
       },
       "previousSlugs": [
-        "gasoline-trader-trafigura-ch"
+        "gasoline-trader-trafigura-ch",
+        "gasoline-trader-trafigura-geneva"
       ],
       "firstSeenAt": "2026-12-19T00:03:20.064Z",
       "salaryMin": 60500,
@@ -598,7 +601,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T14:27:44.692Z",
+      "validThrough": "2027-03-15T22:45:43.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +635,7 @@
       "url": "https://trafigura.wd3.myworkdayjobs.com/en-US/TrafiguraCareerSite/job/Geneva-Switzerland/Associate-Forward-Deployed-Engineer---Geneva_R-019224",
       "source": "Trafigura Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:27:44.325Z",
+      "crawledAt": "2026-12-23T22:45:43.155Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -682,7 +685,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T14:27:44.325Z",
+      "validThrough": "2027-03-18T22:45:43.155Z",
       "validThroughSource": "last-observed-window"
     }
   ]

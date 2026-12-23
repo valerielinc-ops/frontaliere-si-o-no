@@ -9,7 +9,7 @@
  * writeJobsCrawlerSlice() funnel (same write-time normalization as every crawler).
  *
  * The assemble pipeline then emits a static SEO page per (ad × location) exactly
- * like a crawled job — this is the "disponibile tra 1–2 ore" path (deploy latency).
+ * like a crawled job — this is the latency the UI states as "within 24 hours".
  *
  * Run by .github/workflows/publisher-jobs-sync.yml (scheduled), which commits the
  * regenerated slice to main (test-gated) → deploy → live page.

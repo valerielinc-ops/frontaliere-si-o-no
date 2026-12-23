@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kudelski-nagra",
-  "assembledAt": "2026-12-22T10:17:57.441Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:50:19.696Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "kudelski-nagra-61d77bbe9be2",
@@ -34,7 +34,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15882",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:17:53.554Z",
+      "crawledAt": "2026-12-23T21:50:16.538Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-11-09T09:51:15.562Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 87500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T10:17:53.554Z",
+      "validThrough": "2027-02-07T21:50:16.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.nagra.com/?page=advertisement_display&id=15881",
       "source": "Kudelski NAGRA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T10:17:52.890Z",
+      "crawledAt": "2026-12-23T21:50:15.896Z",
       "addressLocality": "Cheseaux-sur-Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -152,21 +152,21 @@
         ]
       },
       "firstSeenAt": "2026-11-09T09:51:14.838Z",
-      "salaryMin": 57000,
-      "salaryMax": 87500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 87500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T10:17:52.890Z",
+      "validThrough": "2027-02-07T21:50:15.896Z",
       "validThroughSource": "last-observed-window"
     }
   ]

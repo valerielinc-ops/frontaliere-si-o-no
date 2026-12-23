@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-la-tour",
-  "assembledAt": "2026-12-23T14:49:17.952Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:15:52.940Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "hopital-la-tour-861b7c049de5",
@@ -34,7 +34,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/medecin-urgentiste-senior-1506",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.108Z",
+      "crawledAt": "2026-12-23T23:15:40.823Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T14:49:01.108Z",
+      "validThrough": "2027-02-21T23:15:40.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/business-intelligence-manager-a-100-1555",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.102Z",
+      "crawledAt": "2026-12-23T23:15:40.822Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -147,6 +147,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/business-intelligence-manager-a-100-1555",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
@@ -155,9 +158,6 @@
           "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "business-intelligence-manager-a-100-en-cdi-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.324Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
@@ -185,7 +185,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.102Z",
+      "validThrough": "2027-03-18T23:15:40.822Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-au-pool-80-fixe-et-20-flex-cdi-1575",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.098Z",
+      "crawledAt": "2026-12-23T23:15:40.821Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -279,7 +279,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T14:49:01.098Z",
+      "validThrough": "2027-02-04T23:15:40.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +313,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-au-pool-cdm-11-mois-a-90-1572",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.092Z",
+      "crawledAt": "2026-12-23T23:15:40.820Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -373,7 +373,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T14:49:01.092Z",
+      "validThrough": "2027-02-04T23:15:40.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-au-pool-cdm-3-mois-a-90-1573",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.085Z",
+      "crawledAt": "2026-12-23T23:15:40.819Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -467,7 +467,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T14:49:01.085Z",
+      "validThrough": "2027-02-04T23:15:40.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +502,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/developpeureuse-senior-ia-1571",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.079Z",
+      "crawledAt": "2026-12-23T23:15:40.818Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -562,7 +562,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T14:49:01.079Z",
+      "validThrough": "2027-02-04T23:15:40.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/coordinateurtrice-projet-rh-gestion-des-temps-et-planification-a-80-1580",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.072Z",
+      "crawledAt": "2026-12-23T23:15:40.817Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -656,7 +656,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T14:49:01.072Z",
+      "validThrough": "2027-02-09T23:15:40.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -691,7 +691,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/lingere-cdmax-3-mois-a-50-des-que-possible-1582",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.063Z",
+      "crawledAt": "2026-12-23T23:15:40.815Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -751,7 +751,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T14:49:01.063Z",
+      "validThrough": "2027-02-11T23:15:40.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -786,7 +786,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/neurologue-a-80-100-1586",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.057Z",
+      "crawledAt": "2026-12-23T23:15:40.814Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -846,7 +846,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T14:49:01.057Z",
+      "validThrough": "2027-02-21T23:15:40.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -880,7 +880,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/aide-hospitalierere-en-medecine-interne-cdi-a-60-1590",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.053Z",
+      "crawledAt": "2026-12-23T23:15:40.812Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -940,7 +940,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T14:49:01.053Z",
+      "validThrough": "2027-03-02T23:15:40.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/physiotherapeute-cardio-respiratoire-cdm-12-mois-a-90-1592",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.044Z",
+      "crawledAt": "2026-12-23T23:15:40.810Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1042,7 +1042,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T14:49:01.044Z",
+      "validThrough": "2027-03-02T23:15:40.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1076,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmiere-en-chirurgie-unite-orthopedique-cdm-6-mois-a-75-1594",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.041Z",
+      "crawledAt": "2026-12-23T23:15:40.809Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1136,7 +1136,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T14:49:01.041Z",
+      "validThrough": "2027-03-03T23:15:40.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1170,7 +1170,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/assistant-e-medical-e-en-pediatrie-cdi-80-1602",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.038Z",
+      "crawledAt": "2026-12-23T23:15:40.808Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1224,7 +1224,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:49:01.038Z",
+      "validThrough": "2027-01-22T23:15:40.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1259,7 +1259,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-1600",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.035Z",
+      "crawledAt": "2026-12-23T23:15:40.807Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1319,7 +1319,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T14:49:01.035Z",
+      "validThrough": "2027-03-04T23:15:40.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1354,7 +1354,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-1598",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.029Z",
+      "crawledAt": "2026-12-23T23:15:40.806Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1414,7 +1414,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T14:49:01.029Z",
+      "validThrough": "2027-03-04T23:15:40.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1449,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-au-service-des-urgences-cdi-a-80-1608",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.026Z",
+      "crawledAt": "2026-12-23T23:15:40.805Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1468,6 +1468,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-au-service-des-urgences-cdi-a-80-1608",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
@@ -1479,9 +1482,6 @@
           "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "infirmier-iere-au-service-des-urgences-cdi-a-80-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.289Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -1509,7 +1509,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.026Z",
+      "validThrough": "2027-03-18T23:15:40.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1544,7 +1544,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/pharmacien-ne-clinicien-ne-et-logistique-100-1606",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.023Z",
+      "crawledAt": "2026-12-23T23:15:40.804Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1563,6 +1563,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/pharmacien-ne-clinicien-ne-et-logistique-100-1606",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
@@ -1574,9 +1577,6 @@
           "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "pharmacien-ne-clinicien-ne-et-logistique-100-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.287Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -1604,7 +1604,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.023Z",
+      "validThrough": "2027-03-18T23:15:40.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1639,7 +1639,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/pharmacien-ne-production-et-logistique-cdi-100-1604",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.020Z",
+      "crawledAt": "2026-12-23T23:15:40.803Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1658,6 +1658,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/pharmacien-ne-production-et-logistique-cdi-100-1604",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
@@ -1669,9 +1672,6 @@
           "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "pharmacien-ne-production-et-logistique-cdi-100-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.282Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -1699,7 +1699,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.020Z",
+      "validThrough": "2027-03-18T23:15:40.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1734,7 +1734,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/transporteur-hf-cdi-a-50-1610",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.016Z",
+      "crawledAt": "2026-12-23T23:15:40.802Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1753,6 +1753,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/transporteur-hf-cdi-a-50-1610",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
@@ -1764,9 +1767,6 @@
           "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "transporteur-h-f-cdi-a-50-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.279Z",
       "salaryMin": 43300,
       "salaryMax": 60300,
@@ -1794,7 +1794,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.016Z",
+      "validThrough": "2027-03-18T23:15:40.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1828,7 +1828,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-1613",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.012Z",
+      "crawledAt": "2026-12-23T23:15:40.800Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1847,6 +1847,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-1613",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
@@ -1858,9 +1861,6 @@
           "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "secretaire-medicale-en-radiologie-cdmax-2-mois-a-100-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.277Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -1888,7 +1888,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.012Z",
+      "validThrough": "2027-03-18T23:15:40.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1923,7 +1923,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-1612",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.009Z",
+      "crawledAt": "2026-12-23T23:15:40.799Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1942,6 +1942,9 @@
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-1612",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
@@ -1953,9 +1956,6 @@
           "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
         ]
       },
-      "previousSlugs": [
-        "infirmier-iere-puericultrice-en-pediatrie-cdm-a-90-8-mois-hopital-la-tour-meyrin"
-      ],
       "firstSeenAt": "2026-12-18T02:24:38.272Z",
       "salaryMin": 77900,
       "salaryMax": 108500,
@@ -1983,17 +1983,17 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:49:01.009Z",
+      "validThrough": "2027-03-18T23:15:40.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hopital-la-tour-8d50781dc369",
       "slug": "fisioterapista-resident-contratto-di-12-mesi-dal-2027-aprile-hopital-de-la-tour-meyrin",
       "slugByLocale": {
-        "fr": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin",
         "it": "fisioterapista-resident-contratto-di-12-mesi-dal-2027-aprile-hopital-de-la-tour-meyrin",
         "en": "physiotherapists-resident-12-month-contract-from-april-2027-hopital-de-la-tour-meyrin",
-        "de": "physiotherapeuten-resident-12-monate-vertrag-ab-april-2027-hopital-de-la-tour-meyrin"
+        "de": "physiotherapeuten-resident-12-monate-vertrag-ab-april-2027-hopital-de-la-tour-meyrin",
+        "fr": "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2007,10 +2007,10 @@
       },
       "description": "Au sein de l’Hôpital de La Tour, notre département de Physiothérapie Mouvement réunit plus de 45 physiothérapeutes et développe une pratique clinique spécialisée, fondée sur les données scientifiques et le partage des expertises.\n\nVous souhaitez enrichir votre pratique, développer votre raisonnement clinique et gagner en autonomie auprès de physiothérapeutes expérimentés ? Rejoignez notre nouveau programme de résidence clinique !\n\nPour notre première volée, nous recrutons deux\n\nPhysiothérapeutes Résident à 90% – Contrat de 12 mois – Dès avril 2027 (ref : 2128)\n\nVotre mission :\n\n•\n Prendre en charge des patients en ambulatoire et en milieu hospitalier, principalement dans le domaine musculosquelettique.\n\n•\n Développer vos compétences cliniques au contact de plusieurs physiothérapeutes experts.\n\n•\n Participer à des formations, discussions de cas et échanges interdisciplinaires.\n\n•\n Approfondir votre raisonnement clinique et votre maîtrise des outils d'évaluation.\n\n•\n Contribuer à un projet concret en lien avec la pratique clinique ou le développement du département.\n\nVotre profil\n\n•\n Diplôme de physiothérapeute obtenu entre 2024 et 2027.\n\n•\n Intérêt marqué pour la physiothérapie musculosquelettique.\n\n•\n Envie d'apprendre, de progresser et de développer votre autonomie.\n\n•\n Esprit d'équipe, curiosité et engagement dans une pratique fondée sur les preuves scientifiques.\n\n•\n Maîtrise du français.\n\n•\n Pour les diplômes étrangers, PreCheck positif de la Croix-Rouge suisse et démarches de reconnaissance engagées.\n\nNous vous proposons\n\n•\n Un programme rémunéré de 12 mois associant pratique clinique, formation et mentorat.\n\n•\n L'accompagnement de plusieurs physiothérapeutes expérimentés et un coordinateur dédié.\n\n•\n Du temps protégé pour apprendre, échanger et développer vos compétences.\n\n•\n Un environnement clinique spécialisé, des équipements avancés et des opportunités d'immersion interdisciplinaire.\n\n•\n Un budget de formation externe\n\n•\n Une attestation institutionnelle à l'issue du programme, sous réserve de validation.\n\nUne année pour apprendre, partager et faire évoluer votre pratique au sein d'une équipe engagée dans l'excellence clinique.\n\nPour découvrir en détail les objectifs, le contenu et les modalités du programme, nous vous invitons à consulter le référentiel du programme de Résidence clinique en physiothérapie : https://s.latour.ch/referentielResidence27\n\nPour déposer votre candidature, nous vous invitons à compléter le formulaire de candidature à partir du lien ci-dessous et à téléverser votre CV sur cette plateforme: Remplir | Candidature 2027 | Résidence clinique en physiothérapie | Hôpital de La Tour\n\nforms.cloud.microsoft\n\ndate limite de soumission : 10 janvier à 23h59",
       "descriptionByLocale": {
-        "fr": "Au sein de l’Hôpital de La Tour, notre département de Physiothérapie Mouvement réunit plus de 45 physiothérapeutes et développe une pratique clinique spécialisée, fondée sur les données scientifiques et le partage des expertises.\n\nVous souhaitez enrichir votre pratique, développer votre raisonnement clinique et gagner en autonomie auprès de physiothérapeutes expérimentés ? Rejoignez notre nouveau programme de résidence clinique !\n\nPour notre première volée, nous recrutons deux\n\nPhysiothérapeutes Résident à 90% – Contrat de 12 mois – Dès avril 2027 (ref : 2128)\n\nVotre mission :\n\n•\n Prendre en charge des patients en ambulatoire et en milieu hospitalier, principalement dans le domaine musculosquelettique.\n\n•\n Développer vos compétences cliniques au contact de plusieurs physiothérapeutes experts.\n\n•\n Participer à des formations, discussions de cas et échanges interdisciplinaires.\n\n•\n Approfondir votre raisonnement clinique et votre maîtrise des outils d'évaluation.\n\n•\n Contribuer à un projet concret en lien avec la pratique clinique ou le développement du département.\n\nVotre profil\n\n•\n Diplôme de physiothérapeute obtenu entre 2024 et 2027.\n\n•\n Intérêt marqué pour la physiothérapie musculosquelettique.\n\n•\n Envie d'apprendre, de progresser et de développer votre autonomie.\n\n•\n Esprit d'équipe, curiosité et engagement dans une pratique fondée sur les preuves scientifiques.\n\n•\n Maîtrise du français.\n\n•\n Pour les diplômes étrangers, PreCheck positif de la Croix-Rouge suisse et démarches de reconnaissance engagées.\n\nNous vous proposons\n\n•\n Un programme rémunéré de 12 mois associant pratique clinique, formation et mentorat.\n\n•\n L'accompagnement de plusieurs physiothérapeutes expérimentés et un coordinateur dédié.\n\n•\n Du temps protégé pour apprendre, échanger et développer vos compétences.\n\n•\n Un environnement clinique spécialisé, des équipements avancés et des opportunités d'immersion interdisciplinaire.\n\n•\n Un budget de formation externe\n\n•\n Une attestation institutionnelle à l'issue du programme, sous réserve de validation.\n\nUne année pour apprendre, partager et faire évoluer votre pratique au sein d'une équipe engagée dans l'excellence clinique.\n\nPour découvrir en détail les objectifs, le contenu et les modalités du programme, nous vous invitons à consulter le référentiel du programme de Résidence clinique en physiothérapie : https://s.latour.ch/referentielResidence27\n\nPour déposer votre candidature, nous vous invitons à compléter le formulaire de candidature à partir du lien ci-dessous et à téléverser votre CV sur cette plateforme: Remplir | Candidature 2027 | Résidence clinique en physiothérapie | Hôpital de La Tour\n\nforms.cloud.microsoft\n\ndate limite de soumission : 10 janvier à 23h59",
-        "it": "All'interno dell'Ospedale di La Tour, il nostro Dipartimento di Fisioterapia Movimento riunisce più di 45 fisioterapisti e sviluppa una pratica clinica specializzata, basata su dati scientifici e la condivisione di competenze.\n\nVuoi arricchire la tua pratica, sviluppare il tuo ragionamento clinico e ottenere autonomia con fisioterapisti esperti? Iscriviti al nostro nuovo programma di residenza clinica!\n\nPer il nostro primo volo, reclutamo due\n\nFisioterapista 90% residente – contratto di 12 mesi – Già aprile 2027 (ref: 2128)\n\nLa vostra missione:\n\n•\n Cura per i pazienti in ambienti ambulatoriali e ospedalieri, principalmente nel campo muscoloscheletrico.\n\n•\n Sviluppa le tue capacità cliniche contattando diversi fisioterapisti esperti.\n\n•\n Partecipare alla formazione, alle discussioni sui casi e agli scambi interdisciplinari.\n\n•\n Profonda il ragionamento clinico e la padronanza degli strumenti di valutazione.\n\n•\n Contribuire a un progetto concreto legato alla pratica clinica o allo sviluppo del dipartimento.\n\nIl tuo profilo\n\n•\n Diploma in fisioterapista ottenuto tra il 2024 e il 2027.\n\n•\n Interessi nella fisioterapia muscolo-schelerica.\n\n•\n Vuoi imparare, progredire e sviluppare la tua autonomia.\n\n•\n Spirito di squadra, curiosità e impegno per una pratica basata sulla scienza.\n\n•\n Mastery of French.\n\n•\n Per i diplomi stranieri, PreCheck positivo della Croce Rossa svizzera e le procedure di riconoscimento avviate.\n\nVi offriamo\n\n•\n Un programma a pagamento di 12 mesi che combina la pratica clinica, formazione e mentoring.\n\n•\n Il sostegno di diversi fisioterapisti esperti e di un coordinatore dedicato.\n\n•\n Tempo protetto per imparare, scambiare e sviluppare le tue abilità.\n\n•\n Un ambiente clinico specializzato, attrezzature avanzate e opportunità di immersione interdisciplinare.\n\n•\n Bilancio di formazione\n\n•\n Un certificato istituzionale alla fine del programma, previa convalida.\n\nUn anno per imparare, condividere ed evolvere la tua pratica in un team impegnato nell'eccellenza clinica.\n\nPer saperne di più sugli obiettivi, i contenuti e le modalità del programma, consultare il programma Physiotherapy Clinical Residence Riferimento: https://s.latour.ch/referentialResidence27\n\nPer presentare la tua candidatura, ti invitiamo a compilare il modulo di richiesta dal link sottostante e a caricare il tuo CV su questa piattaforma: Inserire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire\n\nforme.cloud.microsoft\n\nTermine per la presentazione: 10 gennaio alle 11:59",
-        "en": "Within the Hospital of La Tour, our Department of Physiotherapy Movement brings together more than 45 physiotherapists and develops a specialized clinical practice, based on scientific data and the sharing of expertise.\n\nDo you want to enrich your practice, develop your clinical reasoning and gain autonomy with experienced physiotherapists? Join our new clinical residency program!\n\nFor our first flight, we recruit two\n\nPhysiotherapists 90% resident – 12 month contract – As early as April 2027 (ref: 2128)\n\nYour mission:\n\n•\n Care for patients in outpatient and hospital settings, mainly in the musculoskeletal field.\n\n•\n Develop your clinical skills by contacting several expert physiotherapists.\n\n•\n Participate in training, case discussions and interdisciplinary exchanges.\n\n•\n Deepen your clinical reasoning and mastery of evaluation tools.\n\n•\n Contribute to a concrete project related to the clinical practice or development of the department.\n\nYour profile\n\n•\n Diploma in physiotherapist obtained between 2024 and 2027.\n\n•\n Interest in musculoskeletal physiotherapy.\n\n•\n Want to learn, progress and develop your autonomy.\n\n•\n Team spirit, curiosity and commitment to a science-based practice.\n\n•\n Mastery of French.\n\n•\n For foreign diplomas, PreCheck positive of the Swiss Red Cross and recognition procedures initiated.\n\nWe offer you\n\n•\n A 12-month paid program combining clinical practice, training and mentoring.\n\n•\n The support of several experienced physiotherapists and a dedicated coordinator.\n\n•\n Protected time to learn, exchange and develop your skills.\n\n•\n A specialized clinical environment, advanced equipment and interdisciplinary immersion opportunities.\n\n•\n External training budget\n\n•\n An institutional certificate at the end of the programme, subject to validation.\n\nOne year to learn, share and evolve your practice in a team committed to clinical excellence.\n\nTo learn more about the objectives, content and modalities of the program, please consult the Physiotherapy Clinical Residence Program Reference: https://s.latour.ch/referentialResidence27\n\nTo submit your application, we invite you to complete the application form from the link below and to upload your CV to this platform: Fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in:\n\nforms.cloud.microsoft\n\ndeadline for submission: 10 January at 11:59 p.m.",
-        "de": "Im Krankenhaus von La Tour bringt unsere Abteilung für Physiotherapie-Bewegung mehr als 45 Physiotherapeuten zusammen und entwickelt eine spezialisierte klinische Praxis, die auf wissenschaftlichen Daten und dem Austausch von Fachwissen basiert.\n\nMöchten Sie Ihre Praxis bereichern, Ihr klinisches Denken entwickeln und mit erfahrenen Physiotherapeuten Autonomie erlangen? Nehmen Sie an unserem neuen klinischen Residenzprogramm teil!\n\nFür unseren ersten Flug rekrutieren wir zwei\n\nPhysiotherapeuten 90% wohnhaft - 12-Monats-Vertrag - Bereits im April 2027 (ref: 2128)\n\nIhre Mission:\n\n•\n Pflege von Patienten in ambulanten und Krankenhausumgebungen, hauptsächlich im Bereich des Bewegungsapparats.\n\n•\n Entwickeln Sie Ihre klinischen Fähigkeiten, indem Sie mehrere erfahrene Physiotherapeuten kontaktieren.\n\n•\n Beteiligen Sie sich an Schulungen, Falldiskussionen und interdisziplinärem Austausch.\n\n•\n Vertiefen Sie Ihre klinische Argumentation und Beherrschung der Bewertungswerkzeuge.\n\n•\n Tragen Sie zu einem konkreten Projekt bei, das sich auf die klinische Praxis oder Entwicklung der Abteilung bezieht.\n\nDein Profil\n\n•\n Diplom in Physiotherapeut erhalten zwischen 2024 und 2027.\n\n•\n Interesse an muskuloskelettaler Physiotherapie.\n\n•\n Möchten Sie lernen, Fortschritte machen und Ihre Autonomie entwickeln.\n\n•\n Teamgeist, Neugier und Engagement für eine wissenschaftsbasierte Praxis.\n\n•\n Französisch beherrschen.\n\n•\n Für ausländische Diplome, PreCheck positiv des Schweizerischen Roten Kreuzes und Anerkennungsverfahren eingeleitet.\n\nWir bieten Ihnen\n\n•\n Ein 12-monatiges bezahltes Programm, das klinische Praxis, Training und Mentoring kombiniert.\n\n•\n Die Unterstützung mehrerer erfahrener Physiotherapeuten und eines engagierten Koordinators.\n\n•\n Geschützte Zeit zum Lernen, Austauschen und Entwickeln Ihrer Fähigkeiten.\n\n•\n Ein spezialisiertes klinisches Umfeld, fortschrittliche Ausrüstung und interdisziplinäre Immersionsmöglichkeiten.\n\n•\n Externes Ausbildungsbudget\n\n•\n Eine institutionelle Bescheinigung am Ende des Programms, vorbehaltlich der Validierung.\n\nEin Jahr, um Ihre Praxis in einem Team zu lernen, zu teilen und weiterzuentwickeln, das sich der klinischen Exzellenz verschrieben hat.\n\nUm mehr über die Ziele, Inhalte und Modalitäten des Programms zu erfahren, konsultieren Sie bitte die Physiotherapy Clinical Residence Program Referenz: https://s.latour.ch/referentialResidence27\n\nUm Ihre Bewerbung einzureichen, laden wir Sie ein, das Bewerbungsformular über den unten stehenden Link auszufüllen und Ihren Lebenslauf auf diese Plattform hochzuladen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füll\n\nforms.cloud.microsoft\n\nFrist für die Einreichung: 10. Januar um 23.59 Uhr."
+        "it": "All'interno dell'Ospedale di La Tour, il nostro Dipartimento di Fisioterapia Movimento riunisce più di 45 fisioterapisti e sviluppa una pratica clinica specializzata, basata su dati scientifici e la condivisione di competenze.\n\nVuoi arricchire la tua pratica, sviluppare il tuo ragionamento clinico e ottenere autonomia con fisioterapisti esperti? Iscriviti al nostro nuovo programma di residenza clinica!\n\nPer il nostro primo volo, reclutamo due\n\nFisioterapista 90% residente – contratto di 12 mesi – Già aprile 2027 (ref: 2128)\n\nLa vostra missione:\n\n•\nCura per i pazienti in ambienti ambulatoriali e ospedalieri, principalmente nel campo muscoloscheletrico.\n\n•\nSviluppa le tue capacità cliniche contattando diversi fisioterapisti esperti.\n\n•\nPartecipare alla formazione, alle discussioni sui casi e agli scambi interdisciplinari.\n\n•\nProfonda il ragionamento clinico e la padronanza degli strumenti di valutazione.\n\n•\nContribuire a un progetto concreto legato alla pratica clinica o allo sviluppo del dipartimento.\n\nIl tuo profilo\n\n•\nDiploma in fisioterapista ottenuto tra il 2024 e il 2027.\n\n•\nInteressi nella fisioterapia muscolo-schelerica.\n\n•\nVuoi imparare, progredire e sviluppare la tua autonomia.\n\n•\nSpirito di squadra, curiosità e impegno per una pratica basata sulla scienza.\n\n•\nMastery of French.\n\n•\nPer i diplomi stranieri, PreCheck positivo della Croce Rossa svizzera e le procedure di riconoscimento avviate.\n\nVi offriamo\n\n•\nUn programma a pagamento di 12 mesi che combina la pratica clinica, formazione e mentoring.\n\n•\nIl sostegno di diversi fisioterapisti esperti e di un coordinatore dedicato.\n\n•\nTempo protetto per imparare, scambiare e sviluppare le tue abilità.\n\n•\nUn ambiente clinico specializzato, attrezzature avanzate e opportunità di immersione interdisciplinare.\n\n•\nBilancio di formazione\n\n•\nUn certificato istituzionale alla fine del programma, previa convalida.\n\nUn anno per imparare, condividere ed evolvere la tua pratica in un team impegnato nell'eccellenza clinica.\n\nPer saperne di più sugli obiettivi, i contenuti e le modalità del programma, consultare il programma Physiotherapy Clinical Residence Riferimento: https://s.latour.ch/referentialResidence27\n\nPer presentare la tua candidatura, ti invitiamo a compilare il modulo di richiesta dal link sottostante e a caricare il tuo CV su questa piattaforma: Inserire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire in: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire: riempire\n\nforme.cloud.microsoft\n\nTermine per la presentazione: 10 gennaio alle 11:59",
+        "en": "Within the Hospital of La Tour, our Department of Physiotherapy Movement brings together more than 45 physiotherapists and develops a specialized clinical practice, based on scientific data and the sharing of expertise.\n\nDo you want to enrich your practice, develop your clinical reasoning and gain autonomy with experienced physiotherapists? Join our new clinical residency program!\n\nFor our first flight, we recruit two\n\nPhysiotherapists 90% resident – 12 month contract – As early as April 2027 (ref: 2128)\n\nYour mission:\n\n•\nCare for patients in outpatient and hospital settings, mainly in the musculoskeletal field.\n\n•\nDevelop your clinical skills by contacting several expert physiotherapists.\n\n•\nParticipate in training, case discussions and interdisciplinary exchanges.\n\n•\nDeepen your clinical reasoning and mastery of evaluation tools.\n\n•\nContribute to a concrete project related to the clinical practice or development of the department.\n\nYour profile\n\n•\nDiploma in physiotherapist obtained between 2024 and 2027.\n\n•\nInterest in musculoskeletal physiotherapy.\n\n•\nWant to learn, progress and develop your autonomy.\n\n•\nTeam spirit, curiosity and commitment to a science-based practice.\n\n•\nMastery of French.\n\n•\nFor foreign diplomas, PreCheck positive of the Swiss Red Cross and recognition procedures initiated.\n\nWe offer you\n\n•\nA 12-month paid program combining clinical practice, training and mentoring.\n\n•\nThe support of several experienced physiotherapists and a dedicated coordinator.\n\n•\nProtected time to learn, exchange and develop your skills.\n\n•\nA specialized clinical environment, advanced equipment and interdisciplinary immersion opportunities.\n\n•\nExternal training budget\n\n•\nAn institutional certificate at the end of the programme, subject to validation.\n\nOne year to learn, share and evolve your practice in a team committed to clinical excellence.\n\nTo learn more about the objectives, content and modalities of the program, please consult the Physiotherapy Clinical Residence Program Reference: https://s.latour.ch/referentialResidence27\n\nTo submit your application, we invite you to complete the application form from the link below and to upload your CV to this platform: Fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in: fill in:\n\nforms.cloud.microsoft\n\ndeadline for submission: 10 January at 11:59 p.m.",
+        "de": "Im Krankenhaus von La Tour bringt unsere Abteilung für Physiotherapie-Bewegung mehr als 45 Physiotherapeuten zusammen und entwickelt eine spezialisierte klinische Praxis, die auf wissenschaftlichen Daten und dem Austausch von Fachwissen basiert.\n\nMöchten Sie Ihre Praxis bereichern, Ihr klinisches Denken entwickeln und mit erfahrenen Physiotherapeuten Autonomie erlangen? Nehmen Sie an unserem neuen klinischen Residenzprogramm teil!\n\nFür unseren ersten Flug rekrutieren wir zwei\n\nPhysiotherapeuten 90% wohnhaft - 12-Monats-Vertrag - Bereits im April 2027 (ref: 2128)\n\nIhre Mission:\n\n•\nPflege von Patienten in ambulanten und Krankenhausumgebungen, hauptsächlich im Bereich des Bewegungsapparats.\n\n•\nEntwickeln Sie Ihre klinischen Fähigkeiten, indem Sie mehrere erfahrene Physiotherapeuten kontaktieren.\n\n•\nBeteiligen Sie sich an Schulungen, Falldiskussionen und interdisziplinärem Austausch.\n\n•\nVertiefen Sie Ihre klinische Argumentation und Beherrschung der Bewertungswerkzeuge.\n\n•\nTragen Sie zu einem konkreten Projekt bei, das sich auf die klinische Praxis oder Entwicklung der Abteilung bezieht.\n\nDein Profil\n\n•\nDiplom in Physiotherapeut erhalten zwischen 2024 und 2027.\n\n•\nInteresse an muskuloskelettaler Physiotherapie.\n\n•\nMöchten Sie lernen, Fortschritte machen und Ihre Autonomie entwickeln.\n\n•\nTeamgeist, Neugier und Engagement für eine wissenschaftsbasierte Praxis.\n\n•\nFranzösisch beherrschen.\n\n•\nFür ausländische Diplome, PreCheck positiv des Schweizerischen Roten Kreuzes und Anerkennungsverfahren eingeleitet.\n\nWir bieten Ihnen\n\n•\nEin 12-monatiges bezahltes Programm, das klinische Praxis, Training und Mentoring kombiniert.\n\n•\nDie Unterstützung mehrerer erfahrener Physiotherapeuten und eines engagierten Koordinators.\n\n•\nGeschützte Zeit zum Lernen, Austauschen und Entwickeln Ihrer Fähigkeiten.\n\n•\nEin spezialisiertes klinisches Umfeld, fortschrittliche Ausrüstung und interdisziplinäre Immersionsmöglichkeiten.\n\n•\nExternes Ausbildungsbudget\n\n•\nEine institutionelle Bescheinigung am Ende des Programms, vorbehaltlich der Validierung.\n\nEin Jahr, um Ihre Praxis in einem Team zu lernen, zu teilen und weiterzuentwickeln, das sich der klinischen Exzellenz verschrieben hat.\n\nUm mehr über die Ziele, Inhalte und Modalitäten des Programms zu erfahren, konsultieren Sie bitte die Physiotherapy Clinical Residence Program Referenz: https://s.latour.ch/referentialResidence27\n\nUm Ihre Bewerbung einzureichen, laden wir Sie ein, das Bewerbungsformular über den unten stehenden Link auszufüllen und Ihren Lebenslauf auf diese Plattform hochzuladen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füllen: Füll\n\nforms.cloud.microsoft\n\nFrist für die Einreichung: 10. Januar um 23.59 Uhr.",
+        "fr": "Au sein de l’Hôpital de La Tour, notre département de Physiothérapie Mouvement réunit plus de 45 physiothérapeutes et développe une pratique clinique spécialisée, fondée sur les données scientifiques et le partage des expertises.\n\nVous souhaitez enrichir votre pratique, développer votre raisonnement clinique et gagner en autonomie auprès de physiothérapeutes expérimentés ? Rejoignez notre nouveau programme de résidence clinique !\n\nPour notre première volée, nous recrutons deux\n\nPhysiothérapeutes Résident à 90% – Contrat de 12 mois – Dès avril 2027 (ref : 2128)\n\nVotre mission :\n\n•\n Prendre en charge des patients en ambulatoire et en milieu hospitalier, principalement dans le domaine musculosquelettique.\n\n•\n Développer vos compétences cliniques au contact de plusieurs physiothérapeutes experts.\n\n•\n Participer à des formations, discussions de cas et échanges interdisciplinaires.\n\n•\n Approfondir votre raisonnement clinique et votre maîtrise des outils d'évaluation.\n\n•\n Contribuer à un projet concret en lien avec la pratique clinique ou le développement du département.\n\nVotre profil\n\n•\n Diplôme de physiothérapeute obtenu entre 2024 et 2027.\n\n•\n Intérêt marqué pour la physiothérapie musculosquelettique.\n\n•\n Envie d'apprendre, de progresser et de développer votre autonomie.\n\n•\n Esprit d'équipe, curiosité et engagement dans une pratique fondée sur les preuves scientifiques.\n\n•\n Maîtrise du français.\n\n•\n Pour les diplômes étrangers, PreCheck positif de la Croix-Rouge suisse et démarches de reconnaissance engagées.\n\nNous vous proposons\n\n•\n Un programme rémunéré de 12 mois associant pratique clinique, formation et mentorat.\n\n•\n L'accompagnement de plusieurs physiothérapeutes expérimentés et un coordinateur dédié.\n\n•\n Du temps protégé pour apprendre, échanger et développer vos compétences.\n\n•\n Un environnement clinique spécialisé, des équipements avancés et des opportunités d'immersion interdisciplinaire.\n\n•\n Un budget de formation externe\n\n•\n Une attestation institutionnelle à l'issue du programme, sous réserve de validation.\n\nUne année pour apprendre, partager et faire évoluer votre pratique au sein d'une équipe engagée dans l'excellence clinique.\n\nPour découvrir en détail les objectifs, le contenu et les modalités du programme, nous vous invitons à consulter le référentiel du programme de Résidence clinique en physiothérapie : https://s.latour.ch/referentielResidence27\n\nPour déposer votre candidature, nous vous invitons à compléter le formulaire de candidature à partir du lien ci-dessous et à téléverser votre CV sur cette plateforme: Remplir | Candidature 2027 | Résidence clinique en physiothérapie | Hôpital de La Tour\n\nforms.cloud.microsoft\n\ndate limite de soumission : 10 janvier à 23h59"
       },
       "needsRetranslation": true,
       "location": "Meyrin",
@@ -2018,7 +2018,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-1614",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:01.005Z",
+      "crawledAt": "2026-12-23T23:15:40.798Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2036,9 +2036,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-1614",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -2065,7 +2063,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T14:49:01.005Z",
+      "validThrough": "2027-03-23T23:15:40.798Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:49:01.005Z",
       "previousSlugsByLocale": {
@@ -2078,16 +2076,19 @@
         "de": [
           "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
         ]
-      }
+      },
+      "previousSlugs": [
+        "physiotherapeutes-resident-contrat-de-12-mois-des-avril-2027-hopital-la-tour-meyrin"
+      ]
     },
     {
       "id": "hopital-la-tour-f85735e06c0e",
       "slug": "responsabile-dei-dati-governance-interoperabilita-hopital-de-la-tour-meyrin",
       "slugByLocale": {
-        "fr": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin",
         "it": "responsabile-dei-dati-governance-interoperabilita-hopital-de-la-tour-meyrin",
         "en": "data-manager-governance-interoperability-hopital-de-la-tour-meyrin",
-        "de": "datenmanager-governance-interoperabilitat-hopital-de-la-tour-meyrin"
+        "de": "datenmanager-governance-interoperabilitat-hopital-de-la-tour-meyrin",
+        "fr": "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -2111,7 +2112,7 @@
       "url": "https://recrutement.latour.ch/fr/nos-offres/responsable-data-gouvernance-interoperabilite-1616",
       "source": "Hôpital de La Tour Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:49:00.994Z",
+      "crawledAt": "2026-12-23T23:15:40.794Z",
       "addressLocality": "Meyrin",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2129,19 +2130,17 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recrutement.latour.ch/fr/nos-offres/responsable-data-gouvernance-interoperabilite-1616",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "requirementsByLocale": {},
+      "salaryMin": 116500,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 116500,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
@@ -2158,7 +2157,7 @@
       },
       "streetAddress": "Avenue Jacob-Daniel-MAILLARD 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T14:49:00.994Z",
+      "validThrough": "2027-03-23T23:15:40.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:49:00.994Z",
       "previousSlugsByLocale": {
@@ -2171,7 +2170,11 @@
         "de": [
           "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
         ]
-      }
+      },
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "responsable-data-gouvernance-interoperabilite-hopital-la-tour-meyrin"
+      ]
     },
     {
       "id": "hopital-la-tour-882b6ff457f2",

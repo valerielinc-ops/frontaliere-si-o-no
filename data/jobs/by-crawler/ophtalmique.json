@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ophtalmique",
-  "assembledAt": "2026-12-23T13:45:01.246Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:23:37.429Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "ophtalmique-bed96ef0af5c",
@@ -34,7 +34,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1945",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:44:53.805Z",
+      "crawledAt": "2026-12-23T23:23:34.105Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T13:44:53.805Z",
+      "validThrough": "2027-03-08T23:23:34.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1942",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:44:53.524Z",
+      "crawledAt": "2026-12-23T23:23:33.825Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -170,7 +170,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T13:44:53.524Z",
+      "validThrough": "2027-03-08T23:23:33.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1923",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:44:53.243Z",
+      "crawledAt": "2026-12-23T23:23:33.546Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -240,22 +240,22 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:28:03.602Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 10000,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 10000,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T13:44:53.243Z",
+      "validThrough": "2027-02-11T23:23:33.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1888",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:44:52.963Z",
+      "crawledAt": "2026-12-23T23:23:33.219Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -343,7 +343,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:44:52.963Z",
+      "validThrough": "2027-01-22T23:23:33.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "url": "https://emploi.ophtalmique.ch/?page=advertisement_display&id=1746",
       "source": "Ophtalmique Dedicated Parser (eRecruit RSS + advertisement_display detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:44:52.673Z",
+      "crawledAt": "2026-12-23T23:23:32.934Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:44:52.673Z",
+      "validThrough": "2027-01-22T23:23:32.934Z",
       "validThroughSource": "last-observed-window"
     }
   ]

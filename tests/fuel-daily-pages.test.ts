@@ -70,6 +70,20 @@ const DATASET = {
   ],
 };
 
+/** The same stations, each price with the day it was reported to TCS. */
+const REPORTED_DATASET = {
+  ...DATASET,
+  municipalities: DATASET.municipalities.map((municipality) => ({
+    ...municipality,
+    swiss: {
+      ...municipality.swiss,
+      nearbyStations: municipality.swiss.nearbyStations.map((station) => ({
+        ...station, updatedAt: DATASET.generatedAt, dieselUpdatedAt: DATASET.generatedAt,
+      })),
+    },
+  })),
+};
+
 describe('fuelDailyData — slug tables', () => {
   it('exposes exactly 4 locales and 2 fuel types', () => {
     expect(FUEL_DAILY_LOCALES).toEqual(['it', 'en', 'de', 'fr']);
@@ -178,6 +192,12 @@ describe('fuel-daily page generation — content quality', () => {
   const pages = generateFuelDailyPages({
     rootDir: '/tmp/frontaliere-fuel-daily-test',
     dataset: DATASET,
+    history: [],
+    today,
+  });
+  const reportedPages = generateFuelDailyPages({
+    rootDir: '/tmp/frontaliere-fuel-daily-reported-test',
+    dataset: REPORTED_DATASET,
     history: [],
     today,
   });
@@ -492,11 +512,11 @@ describe('fuel-daily page generation — content quality', () => {
       ['/fr/prix-gasoil-suisse/aujourd-hui/', /<title>Prix gasoil Suisse aujourd(?:'|&#39;|&#x27;)hui : Tessin [\d,]+ CHF\/l \(\d{2}\.\d{2}\.\d{4}\)<\/title>/, /<h1[^>]*>Prix du gasoil en Suisse aujourd(?:'|&#39;|&#x27;)hui — Tessin/],
     ];
     for (const [path, title, h1] of regional) {
-      expect(pages[path], path).toMatch(title);
-      expect(pages[path], path).toMatch(h1);
+      expect(reportedPages[path], path).toMatch(title);
+      expect(reportedPages[path], path).toMatch(h1);
     }
-    expect(pages['/prezzi-benzina/oggi/']).toContain('"name":"Prezzo benzina in Svizzera oggi — Ticino"');
-    for (const [path, html] of Object.entries(pages)) {
+    expect(reportedPages['/prezzi-benzina/oggi/']).toContain('"name":"Prezzo benzina in Svizzera oggi — Ticino"');
+    for (const [path, html] of [...Object.entries(pages), ...Object.entries(reportedPages)]) {
       const title = html.match(/<title>([^<]*)<\/title>/)![1].replace(/&#(?:39|x27);/g, "'");
       expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(66);
       expect(title, path).not.toMatch(/^(?:diesel|benzin)preis/);
@@ -513,7 +533,7 @@ describe('fuel-daily page generation — content quality', () => {
   });
 
   it('uses fuel-specific H1/H2/H3 language on the Italian benzina zone page', () => {
-    const bellinzona = pages['/prezzi-benzina/bellinzona/oggi/'];
+    const bellinzona = reportedPages['/prezzi-benzina/bellinzona/oggi/'];
     expect(bellinzona).toMatch(/<h1[^>]*>.*Prezzo benzina oggi a Bellinzona: stazioni di servizio/);
     expect(bellinzona).toContain('Valutazione editoriale del prezzo della benzina a Bellinzona');
     expect(bellinzona).toContain('2 stazioni monitorate a Bellinzona');
@@ -740,7 +760,7 @@ describe('fuel-daily page generation — unchanged-delta UX', () => {
     ],
   };
   const history = [
-    { date: '2026-04-19', zones: { chiasso: { benzina: 1.8 } }, regional: {} },
+    { date: '2026-04-19', zones: { chiasso: { benzina: 1.8 } }, regional: {}, stations: { 'test-via-test': { benzina: 1.8 } } },
   ];
 
   it('IT: zero delta reads grammatically across tile, tagline and paragraph', () => {
@@ -892,7 +912,7 @@ describe('fuel-daily page generation — observation date', () => {
   it('does not turn an absent snapshot into an unchanged price', () => {
     const withoutHistory = generateFuelDailyPages({ rootDir: '/tmp/frontaliere-fuel-no-snapshot', dataset, history: [], today: observedAt });
     const html = withoutHistory['/prezzi-benzina/chiasso/oggi/'];
-    expect(html).toContain('il confronto richiede almeno due snapshot giornalieri');
+    expect(html).toContain('servono i prezzi delle stesse stazioni nei due giorni');
     expect(html).not.toContain('Il delta rispetto a ieri è stabile');
     expect(html).not.toContain('stabile vs ieri');
   });
@@ -1156,6 +1176,8 @@ describe('regional fuel pages answer "price in Switzerland today"', () => {
         id: `ch-${index}`, name: `CH ${index}`, canton: index ? 'TI' : 'ZH',
         address: index ? 'Via Pioda 2, 6900 Lugano' : 'Bahnhofstrasse 1, 8001 Zürich', source, observedAt: observedAt.toISOString(),
         sp95PriceChf: price, dieselPriceChf: price + 0.3, priceStatus: { sp95: 'available', diesel: 'available' },
+        // TCS dates are read for Ticino only.
+        ...(index ? { updatedAt: observedAt.toISOString(), dieselUpdatedAt: observedAt.toISOString() } : {}),
       })),
     };
     return generateFuelDailyPages({
@@ -1181,8 +1203,8 @@ describe('regional fuel pages answer "price in Switzerland today"', () => {
 
   it('never prints an empty price when no Ticino station has one', () => {
     const { title, description } = head(pagesAt(20, false)['/prezzi-benzina/oggi/']);
-    expect(title).toMatch(/^Prezzo benzina in Svizzera oggi: 1,600 CHF\/l \(22\.12\.2026\)/);
-    expect(description).toMatch(/^Prezzo benzina in Svizzera oggi: media 1,600 CHF\/l\. Campione TCS/);
+    expect(title).toMatch(/^Prezzo benzina in Svizzera: 1,600 CHF\/l \(letto il 22\.12\.2026\)/);
+    expect(description).toMatch(/^Prezzo benzina in Svizzera: media 1,600 CHF\/l\. Prezzi TCS letti da noi: 22.12.2026/);
   });
 
   it('drops "today" once the sample is older than 48 hours', () => {

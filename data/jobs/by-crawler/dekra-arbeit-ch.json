@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dekra-arbeit-ch",
-  "assembledAt": "2026-12-22T10:22:28.114Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:55:55.953Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "dekra-arbeit-ch-b7ec4c4549c1",
@@ -34,7 +34,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.853Z",
+      "crawledAt": "2026-12-23T21:55:52.815Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:22:23.853Z",
+      "validThrough": "2027-03-08T21:55:52.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +94,7 @@
       "slugByLocale": {
         "it": "cooperazione-con-la-manutenzione-del-giardino-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
         "en": "cooperation-with-garden-maintenance-m-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen",
-        "de": "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet",
+        "de": "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
         "fr": "cooperation-avec-l-entretien-du-jardin-h-f-d-dekra-arbeit-schweiz-ag-oberriet-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -119,7 +119,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.852Z",
+      "crawledAt": "2026-12-23T21:55:52.814Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -141,7 +141,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch"
+          "mitarbeit-gartenunterhalt-m-w-d-dekra-arbeit-schweiz-ag-oberriet"
         ],
         "it": [
           "mitarbeit-gartenunterhalt-m-w-d-oberriet-sankt-gallen-dekra-arbeit-ch-ch",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:22:23.852Z",
+      "validThrough": "2027-03-18T21:55:52.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -184,7 +184,7 @@
       "slugByLocale": {
         "it": "installatore-di-impianti-di-riscaldamento-afc-impianti-sanitari-e-riscaldamento-100-m-f-d-dekra-arbeit-schweiz-ag-grabs",
         "en": "heating-installer-efz-sanitary-heating-100-m-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen",
-        "de": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs",
+        "de": "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
         "fr": "installation-de-chauffage-efz-sanitaire-et-chauffage-100-h-f-d-dekra-arbeit-schweiz-ag-grabs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -209,7 +209,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.851Z",
+      "crawledAt": "2026-12-23T21:55:52.813Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -231,7 +231,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch"
+          "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-dekra-arbeit-schweiz-ag-grabs"
         ],
         "it": [
           "heizungsinstallateur-efz-sanitar-heizung-100-m-w-d-grabs-sankt-gallen-dekra-arbeit-ch-ch",
@@ -265,97 +265,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:22:23.851Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "dekra-arbeit-ch-462c9d1cfad5",
-      "slug": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
-      "slugByLocale": {
-        "it": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
-        "en": "operational-mechanic-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
-        "de": "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
-        "fr": "mecanicien-operationnel-h-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen"
-      },
-      "company": "DEKRA Arbeit Schweiz AG",
-      "companyKey": "dekra-arbeit-ch",
-      "companyDomain": "dekra-arbeit.ch",
-      "title": "Betriebsmechaniker (m/w/d) 100%",
-      "titleByLocale": {
-        "it": "Meccanico operativo (m/f/d) 100%",
-        "en": "Operational mechanic (m/f/d) 100%",
-        "de": "Betriebsmechaniker (m/w/d) 100%",
-        "fr": "Mécanicien opérationnel (h/f/d) 100%"
-      },
-      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineBetriebsmechaniker (m/w/d) \n• Ihre Aufgaben:Wartung und Reparatur von Maschinen und ProduktionsanlagenStörungen erkennen und selbständig behebenDurchführung von Unterhalts- und InstandhaltungsarbeitenOptimierung und Verbesserung bestehender AnlagenIhre Qualifikationen:Ausbildung als Polymechaniker, Produktionsmechaniker oder vergleichbare QualifikationErfahrung in der Instandhaltung von VorteilKenntnisse in Mechanik, Pneumatik und HydraulikSelbständige, zuverlässige und teamorientierte Arbeitsweise \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-      "descriptionByLocale": {
-        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi stiamo cercando un meccanico operativo (m/f/d) per i nostri clienti\n• I vostri compiti: Manutenzione e riparazione di macchine e impianti di produzioneRiconosci e malfunzionamenti corretti indipendentementeImplementazione del lavoro di manutenzione e manutenzioneOttimizzazione e miglioramento degli impianti esistentiLe vostre qualifiche:Training come polimeccanico, meccanico di produzione o simile esperienza di qualificazione nel mantenimento dei vantaggiConsiglio in meccanica, pneumatica e idraulica Metodo di lavoro indipendente, affidabile e orientato al team\n• Vi offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa del bilanciamento della vita lavorativa dei suoi dipendenti? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
-        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application.From now on we are looking for an operating mechanic (m/f/d) for our customers\n• Your tasks: Maintenance and repair of machines and production plantsRecognize and independently correct malfunctionsImplementation of maintenance and maintenance workOptimization and improvement of existing plantsYour qualifications:Training as a polymechanic, production mechanic or comparable qualification experience in maintenance of advantagesKnowledge in mechanics, pneumatics and hydraulicsIndependent, reliable and team-oriented working method\n• We offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
-        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineBetriebsmechaniker (m/w/d) \n• Ihre Aufgaben:Wartung und Reparatur von Maschinen und ProduktionsanlagenStörungen erkennen und selbständig behebenDurchführung von Unterhalts- und InstandhaltungsarbeitenOptimierung und Verbesserung bestehender AnlagenIhre Qualifikationen:Ausbildung als Polymechaniker, Produktionsmechaniker oder vergleichbare QualifikationErfahrung in der Instandhaltung von VorteilKenntnisse in Mechanik, Pneumatik und HydraulikSelbständige, zuverlässige und teamorientierte Arbeitsweise \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. Désormais, nous recherchons un mécanicien d'exploitation (h/f/d) pour nos clients\n• Vos tâches: Entretien et réparation des machines et des usines de productionReconnaissez et corrigez indépendamment les dysfonctionnementsMise en œuvre des travaux d'entretien et d'entretienOptimisation et amélioration des installations existantesVos qualifications:Formation en polymécanique, mécanicien de production ou expérience de qualification comparable dans l'entretien des avantagesConnaissance en mécanique, pneumatique et hydrauliqueMéthode de travail indépendante, fiable et axée sur l'équipe\n• Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
-      },
-      "location": "Sargans, Sankt Gallen",
-      "canton": "SG",
-      "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
-      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.850Z",
-      "addressLocality": "Sargans",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7320",
-      "streetAddress": "Sargans",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-05T19:00:01.942Z",
-      "postedDate": "2026-12-05T19:00:01.942Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "de": [
-          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
-        ],
-        "it": [
-          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
-          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
-        ],
-        "en": [
-          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
-          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
-        ],
-        "fr": [
-          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
-          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
-        "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
-      ],
-      "firstSeenAt": "2026-12-20T23:03:35.796Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-06T10:22:23.850Z",
+      "validThrough": "2027-03-07T21:55:52.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +274,7 @@
       "slugByLocale": {
         "it": "installatore-sanitario-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
         "en": "sanitary-installer-m-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen",
-        "de": "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen",
+        "de": "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
         "fr": "installateur-sanitaire-h-f-d-dekra-arbeit-schweiz-ag-sevelen-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -389,7 +299,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.849Z",
+      "crawledAt": "2026-12-23T21:55:52.812Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -411,7 +321,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch"
+          "sanitarinstallateur-m-w-d-dekra-arbeit-schweiz-ag-sevelen"
         ],
         "it": [
           "sanitarinstallateur-m-w-d-sevelen-sankt-gallen-dekra-arbeit-ch-ch",
@@ -445,7 +355,97 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:22:23.849Z",
+      "validThrough": "2027-03-20T21:55:52.812Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "dekra-arbeit-ch-462c9d1cfad5",
+      "slug": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
+      "slugByLocale": {
+        "it": "meccanico-operativo-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
+        "en": "operational-mechanic-m-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen",
+        "de": "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+        "fr": "mecanicien-operationnel-h-f-d-100-dekra-arbeit-schweiz-ag-sargans-sankt-gallen"
+      },
+      "company": "DEKRA Arbeit Schweiz AG",
+      "companyKey": "dekra-arbeit-ch",
+      "companyDomain": "dekra-arbeit.ch",
+      "title": "Betriebsmechaniker (m/w/d) 100%",
+      "titleByLocale": {
+        "it": "Meccanico operativo (m/f/d) 100%",
+        "en": "Operational mechanic (m/f/d) 100%",
+        "de": "Betriebsmechaniker (m/w/d) 100%",
+        "fr": "Mécanicien opérationnel (h/f/d) 100%"
+      },
+      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineBetriebsmechaniker (m/w/d) \n• Ihre Aufgaben:Wartung und Reparatur von Maschinen und ProduktionsanlagenStörungen erkennen und selbständig behebenDurchführung von Unterhalts- und InstandhaltungsarbeitenOptimierung und Verbesserung bestehender AnlagenIhre Qualifikationen:Ausbildung als Polymechaniker, Produktionsmechaniker oder vergleichbare QualifikationErfahrung in der Instandhaltung von VorteilKenntnisse in Mechanik, Pneumatik und HydraulikSelbständige, zuverlässige und teamorientierte Arbeitsweise \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+      "descriptionByLocale": {
+        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi stiamo cercando un meccanico operativo (m/f/d) per i nostri clienti\n• I vostri compiti: Manutenzione e riparazione di macchine e impianti di produzioneRiconosci e malfunzionamenti corretti indipendentementeImplementazione del lavoro di manutenzione e manutenzioneOttimizzazione e miglioramento degli impianti esistentiLe vostre qualifiche:Training come polimeccanico, meccanico di produzione o simile esperienza di qualificazione nel mantenimento dei vantaggiConsiglio in meccanica, pneumatica e idraulica Metodo di lavoro indipendente, affidabile e orientato al team\n• Vi offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa del bilanciamento della vita lavorativa dei suoi dipendenti? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
+        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application.From now on we are looking for an operating mechanic (m/f/d) for our customers\n• Your tasks: Maintenance and repair of machines and production plantsRecognize and independently correct malfunctionsImplementation of maintenance and maintenance workOptimization and improvement of existing plantsYour qualifications:Training as a polymechanic, production mechanic or comparable qualification experience in maintenance of advantagesKnowledge in mechanics, pneumatics and hydraulicsIndependent, reliable and team-oriented working method\n• We offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
+        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung.Ab sofort suchen wir für unsere Kunden einen/eineBetriebsmechaniker (m/w/d) \n• Ihre Aufgaben:Wartung und Reparatur von Maschinen und ProduktionsanlagenStörungen erkennen und selbständig behebenDurchführung von Unterhalts- und InstandhaltungsarbeitenOptimierung und Verbesserung bestehender AnlagenIhre Qualifikationen:Ausbildung als Polymechaniker, Produktionsmechaniker oder vergleichbare QualifikationErfahrung in der Instandhaltung von VorteilKenntnisse in Mechanik, Pneumatik und HydraulikSelbständige, zuverlässige und teamorientierte Arbeitsweise \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. Désormais, nous recherchons un mécanicien d'exploitation (h/f/d) pour nos clients\n• Vos tâches: Entretien et réparation des machines et des usines de productionReconnaissez et corrigez indépendamment les dysfonctionnementsMise en œuvre des travaux d'entretien et d'entretienOptimisation et amélioration des installations existantesVos qualifications:Formation en polymécanique, mécanicien de production ou expérience de qualification comparable dans l'entretien des avantagesConnaissance en mécanique, pneumatique et hydrauliqueMéthode de travail indépendante, fiable et axée sur l'équipe\n• Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
+      },
+      "location": "Sargans, Sankt Gallen",
+      "canton": "SG",
+      "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
+      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:55:52.812Z",
+      "addressLocality": "Sargans",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7320",
+      "streetAddress": "Sargans",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-05T19:00:01.942Z",
+      "postedDate": "2026-12-05T19:00:01.942Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+        ],
+        "it": [
+          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+        ],
+        "en": [
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
+          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
+        ],
+        "fr": [
+          "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans",
+          "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "betriebsmechaniker-m-w-d-100-sargans-sankt-gallen-dekra-arbeit-ch-ch",
+        "betriebsmechaniker-m-w-d-100-dekra-arbeit-schweiz-ag-sargans"
+      ],
+      "firstSeenAt": "2026-12-20T23:03:35.796Z",
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-05T21:55:52.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +454,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-come-tecnico-di-assistenza-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
         "en": "electrical-installer-as-service-technician-m-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich",
-        "de": "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf",
+        "de": "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
         "fr": "installation-electrique-en-tant-que-technicien-de-service-h-f-d-dekra-arbeit-schweiz-ag-dubendorf-zurich"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -479,7 +479,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.848Z",
+      "crawledAt": "2026-12-23T21:55:52.811Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -501,7 +501,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch"
+          "elektroinstallateur-als-servicetechniker-m-w-d-dekra-arbeit-schweiz-ag-dubendorf"
         ],
         "it": [
           "elektroinstallateur-als-servicetechniker-m-w-d-dubendorf-zurich-dekra-arbeit-ch-ch",
@@ -536,7 +536,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:22:23.848Z",
+      "validThrough": "2027-03-07T21:55:52.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +545,7 @@
       "slugByLocale": {
         "it": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
         "en": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
-        "de": "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein",
+        "de": "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
         "fr": "zimmermann-h-f-d-dekra-arbeit-schweiz-ag-munchenstein"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -570,7 +570,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.847Z",
+      "crawledAt": "2026-12-23T21:55:52.810Z",
       "addressLocality": "Münchenstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -592,7 +592,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+          "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein"
         ],
         "it": [
           "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
@@ -605,7 +605,8 @@
         ]
       },
       "previousSlugs": [
-        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch",
+        "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.791Z",
       "salaryMin": 72500,
@@ -622,7 +623,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T10:22:23.847Z",
+      "validThrough": "2027-03-13T21:55:52.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -631,7 +632,7 @@
       "slugByLocale": {
         "it": "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
         "en": "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen",
-        "de": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs",
+        "de": "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
         "fr": "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs-sankt-gallen"
       },
       "company": "DEKRA Arbeit Schweiz AG",
@@ -656,7 +657,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:22:23.844Z",
+      "crawledAt": "2026-12-23T21:55:52.807Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -678,7 +679,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch"
+          "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs"
         ],
         "it": [
           "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
@@ -697,7 +698,8 @@
         "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-buchs-sankt-gallen-dekra-arbeit-ch-ch",
         "specialista-per-la-commissione-e-l-assemblea-ingegneria-meccanica-m-f-d-dekra-arbeit-schweiz-ag-buchs",
         "commissioning-assembly-specialist-mechanical-engineering-m-f-d-dekra-arbeit-schweiz-ag-buchs",
-        "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs"
+        "specialiste-de-la-mise-en-service-et-de-l-assemblage-genie-mecanique-h-f-d-dekra-arbeit-schweiz-ag-buchs",
+        "inbetriebnahme-montage-spezialist-maschinenbau-m-w-d-dekra-arbeit-schweiz-ag-buchs"
       ],
       "firstSeenAt": "2026-12-20T23:03:35.787Z",
       "salaryMin": 67000,
@@ -714,7 +716,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:22:23.844Z",
+      "validThrough": "2027-03-11T21:55:52.807Z",
       "validThroughSource": "last-observed-window"
     }
   ]

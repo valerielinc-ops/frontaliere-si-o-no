@@ -462,7 +462,7 @@ describe('static page frame — ownership', () => {
       expect(unit.isConnected).toBe(true);
       expect(removed.some((node) => node.contains(unit))).toBe(false);
     }
-    // One header space, in the new root until React fills it.
+    // Neither header space is left: the served one went with the old root, the new one when React drew the header.
     expect(document.querySelectorAll('.ft-hdr-reserve')).toHaveLength(0);
   });
 
