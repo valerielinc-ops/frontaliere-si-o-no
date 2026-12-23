@@ -27,6 +27,7 @@ import {
   slugifyComune,
   eventsBasePathForCanton,
 } from '../../scripts/lib/events-utils.mjs';
+import { cantonPlacePhrase } from '../../services/cantonList';
 import { escHtml } from './htmlEscape';
 import { BUILD_DATE_STAMP } from '../constants';
 
@@ -101,12 +102,12 @@ function cantonLabel(locale: CrosslinkLocale, cantonDisplay: string): string {
     case 'en':
       return `See events in ${cantonDisplay}`;
     case 'de':
-      return `Veranstaltungen in ${cantonDisplay} entdecken`;
+      return `Veranstaltungen ${cantonPlacePhrase(cantonDisplay, 'de')} entdecken`;
     case 'fr':
-      return `Découvrir les événements en ${cantonDisplay}`;
+      return `Découvrir les événements ${cantonPlacePhrase(cantonDisplay, 'fr')}`;
     case 'it':
     default:
-      return `Scopri gli eventi in ${cantonDisplay}`;
+      return `Scopri gli eventi ${cantonPlacePhrase(cantonDisplay, 'it')}`;
   }
 }
 

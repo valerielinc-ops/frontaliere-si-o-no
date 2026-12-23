@@ -101,6 +101,7 @@ import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_RE
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import { JOB_BOARD_HEAD_TAGS } from './jobBoardGpt';
 import { firstParsableMs } from './shared/firstParsableDate';
 import {
@@ -378,7 +379,7 @@ import {
 import { hasExactCanonicalHref } from './shared/headLinkPatterns';
 import { EMPLOYER_BRANDS, type EmployerBrand } from '../services/employerBrands';
 import { isLocationMatch } from '../services/textUtils';
-import { frenchCantonOfPhrase } from '../services/cantonList';
+import { cantonAtPhrase, cantonPlacePhrase, capitalizeFirst, frenchCantonNoun, frenchCantonOfPhrase, frenchTheCanton } from '../services/cantonList';
 import { normalizeNationalCantonPhrases } from './shared/nationalCantonPhrase';
 import {
  BRAND_CANONICAL_MAP,
@@ -3258,29 +3259,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // ── Canton-aware text helpers ────────────────────────────────
  // These produce locale-correct text for any Swiss canton,
  // used wherever SEO copy references the job's region.
- const frenchCantonPrep = (dc: string): string => {
- if (dc === 'Suisse') return 'en Suisse';
- if (['Tessin', 'Jura'].includes(dc)) return `au ${dc}`;
- if (dc === 'Grisons') return `aux ${dc}`;
- if (dc === 'Valais') return `en ${dc}`;
- return frenchCantonOfPhrase(dc);
- };
- const germanCantonPrep = (dc: string): string => {
- if (['Tessin', 'Wallis', 'Jura'].includes(dc)) return `im ${dc}`;
- // 'Schweiz' (the AGGREGATE_KEY / national-hub display label, see
- // getCantonDisplayLabel) needs the feminine article — "in Schweiz" is
- // ungrammatical. Every caller of this shared helper benefits (title/lede
- // generators, breadcrumbs, editorial headers), not just the item-3 canton
- // hub title fixed alongside this. jobEditorialLanding.ts has its own
- // independent copy of this helper but never receives 'Schweiz' (that
- // plugin has no AGGREGATE_KEY branch — verified, not a sibling to fix).
- if (dc === 'Schweiz') return 'in der Schweiz';
- return `in ${dc}`;
- };
+ const frenchCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'fr');
+ const germanCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'de');
  const cantonSectionName = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const map: Record<string, string> = {
- it: `Cerca lavoro in ${cantonDisplay}`,
- en: `Find jobs in ${cantonDisplay}`,
+ it: `Cerca lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
+ en: `Find jobs ${cantonPlacePhrase(cantonDisplay, locale)}`,
  de: `Jobs ${germanCantonPrep(cantonDisplay)}`,
  fr: `Trouver un emploi ${frenchCantonPrep(cantonDisplay)}`,
  };
@@ -3294,8 +3278,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // /cerca-lavoro-appenzello/ — a visible inconsistency for the user.
  const allJobsLinkLabel = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const map: Record<string, string> = {
- it: `Tutte le offerte di lavoro in ${cantonDisplay}`,
- en: `All job offers in ${cantonDisplay}`,
+ it: `Tutte le offerte di lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
+ en: `All job offers ${cantonPlacePhrase(cantonDisplay, locale)}`,
  de: `Alle Stellenangebote ${germanCantonPrep(cantonDisplay)}`,
  fr: `Toutes les offres d'emploi ${frenchCantonPrep(cantonDisplay)}`,
  };
@@ -3305,7 +3289,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const dePrep = germanCantonPrep(cantonDisplay);
  const frPrep = frenchCantonPrep(cantonDisplay);
  const map: Record<string, string> = {
- it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro in ${cantonDisplay}.`,
+ it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro ${cantonPlacePhrase(cantonDisplay, locale)}.`,
  en: `This page consolidates the key details of the listing and presents them in a structured format for cross-border candidates targeting ${cantonDisplay}.`,
  de: `Diese Seite bündelt die wichtigsten Informationen der Stelle in einer klaren Struktur für Grenzgängerinnen und Grenzgänger ${dePrep}.`,
  fr: `Cette fiche regroupe les informations essentielles de l'offre et les présente de manière structurée pour les frontaliers visant ${frPrep === frenchCantonPrep(cantonDisplay) ? frPrep : `le ${cantonDisplay}`}.`,
@@ -5694,7 +5678,7 @@ ${staticAnalyticsHtml}
  `<p>Diese Seite untersucht die Chance <strong>${safeTitle}</strong>${co ? ` bei ${co}` : ''} in ${loc}${sectorName ? ` (Branche ${sectorName})` : ''}, mit Fokus auf den steuerlichen Aspekten für Grenzgänger ${esc(deCantonPrep)}.</p>`,
  ],
  fr: [
- `<p>Le poste <strong>${safeTitle}</strong>${co ? ` proposé par ${co}` : ''} se situe à ${loc}, dans le Canton du ${esc(dc)}${sectorName ? ` (secteur ${sectorName})` : ''}.</p>`,
+ `<p>Le poste <strong>${safeTitle}</strong>${co ? ` proposé par ${co}` : ''} se situe à ${loc}, ${esc(cantonPlacePhrase(dc, 'fr'))}${sectorName ? ` (secteur ${sectorName})` : ''}.</p>`,
  `<p>Vous envisagez le rôle <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} à ${loc} (${esc(dc)})${contractLabelLocal ? ` en ${contractLabelLocal.toLowerCase()}` : ''} ?</p>`,
  `<p>Cette page examine l'opportunité <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} à ${loc}${sectorName ? ` (secteur ${sectorName})` : ''}, avec un focus sur la fiscalité des frontaliers ${esc(frCantonPrep)}.</p>`,
  ],
@@ -5717,7 +5701,7 @@ ${staticAnalyticsHtml}
  it: [
  `Qual è lo stipendio netto per un frontaliere in Canton ${esc(dc)}?`,
  `Quanto guadagna netto un <strong>${safeTitle}</strong>${co ? ` in ${co}` : ''} a ${loc}?`,
- `Che stipendio netto aspettarsi per il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} in ${esc(dc)}?`,
+ `Che stipendio netto aspettarsi per il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} ${esc(cantonPlacePhrase(dc, 'it'))}?`,
  ],
  en: [
  `What is the net salary for a cross-border worker in the Canton of ${esc(dc)}?`,
@@ -5737,7 +5721,7 @@ ${staticAnalyticsHtml}
  };
  const faqA1Templates: Record<string, string[]> = {
  it: [
- `Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${esc(dc)} l'imposta alla fonte varia dal 2% al 15% circa.${sectorName ? ` Nel settore ${sectorName} in ${esc(dc)},` : ''} usa il nostro simulatore per un calcolo personalizzato.`,
+ `Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${esc(dc)} l'imposta alla fonte varia dal 2% al 15% circa.${sectorName ? ` Nel settore ${sectorName} ${esc(cantonPlacePhrase(dc, 'it'))},` : ''} usa il nostro simulatore per un calcolo personalizzato.`,
  `Per <strong>${safeTitle}</strong>${co ? ` in ${co}` : ''} il netto dipende da lordo, imposta alla fonte ${esc(dc)} (2-15%), AVS/AD/LPP e deduzioni familiari.${contractLabelLocal ? ` Contratto: ${contractLabelLocal.toLowerCase()}.` : ''} Il nostro simulatore stima il netto personalizzato.`,
  `Il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (settore ${sectorName})` : ''} a ${loc} è soggetto a imposta alla fonte del Canton ${esc(dc)} più contributi AVS/LPP. Simula il tuo netto con i dati reali di ${co ? co : 'questo annuncio'}.`,
  ],
@@ -5754,7 +5738,7 @@ ${staticAnalyticsHtml}
  fr: [
  `Le salaire net dépend du revenu brut, de l'état civil et du nombre d'enfants. ${esc(frCantonPrep)}, l'impôt à la source varie d'environ 2% à 15%.${sectorName ? ` Dans le secteur ${sectorName},` : ''} utilisez notre simulateur pour un calcul personnalisé.`,
  `Pour <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} le net dépend du brut, de la retenue ${esc(frCantonPrep)} (2-15%), AVS/LPP et déductions familiales.${contractLabelLocal ? ` Contrat : ${contractLabelLocal.toLowerCase()}.` : ''} Notre simulateur donne une estimation personnalisée.`,
- `Le poste <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} à ${loc} est imposé à la source par le Canton du ${esc(dc)} plus cotisations AVS/LPP. Simulez le net avec les chiffres réels de ${co ? co : 'cette annonce'}.`,
+ `Le poste <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} à ${loc} est imposé à la source par ${esc(frenchTheCanton(dc))} plus cotisations AVS/LPP. Simulez le net avec les chiffres réels de ${co ? co : 'cette annonce'}.`,
  ],
  };
  // Second FAQ — mixes LAMal (stable factual content) with per-role flavoring.
@@ -5790,7 +5774,7 @@ ${staticAnalyticsHtml}
  const faqA2Templates: Record<string, string[]> = {
  it: [
  `I nuovi frontalieri dal 2024 devono iscriversi alla LAMal svizzera entro 3 mesi dall'inizio del lavoro. I premi variano per cantone, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
- `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio in ${esc(dc)} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
+ `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio ${esc(cantonPlacePhrase(dc, 'it'))} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
  `Il ruolo <strong>${safeTitle}</strong> a ${loc} richiede la scelta tra LAMal (obbligatoria per nuovi frontalieri dal 2024) e diritto di opzione. Confronta i premi con il ${lamalLink.it}.`,
  ],
  en: [
@@ -6204,11 +6188,11 @@ ${staticAnalyticsHtml}
  it: {
  title: ctrTitle('it'),
  description: ctrDesc('it'),
- heading: (companyName: string) => `${companyName} — posizioni aperte in ${itDisplay}`,
+ heading: (companyName: string) => `${companyName} — posizioni aperte ${cantonPlacePhrase(itDisplay, 'it')}`,
  viewAll: 'Vedi tutte le offerte',
- allJobsLink: `Tutte le offerte di lavoro in ${itDisplay}`,
- sectionName: `Cerca lavoro in ${itDisplay}`,
- editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti in ${itDisplay} al momento — salva la pagina per ricevere aggiornamenti.`,
+ allJobsLink: `Tutte le offerte di lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ sectionName: `Cerca lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti ${cantonPlacePhrase(itDisplay, 'it')} al momento — salva la pagina per ricevere aggiornamenti.`,
  },
  en: {
  title: ctrTitle('en'),
@@ -6542,6 +6526,8 @@ ${staticAnalyticsHtml}
  companyDisplay: companyName,
  count: companyJobs.length,
  year: new Date().getFullYear(),
+ // This hub lists Ticino jobs only (`companyMap` is filtered on 'TI').
+ region: cantonPlacePhrase(getCantonDisplayLabel('TI', locale), locale),
  });
  let description = copy.description(companyName, companyJobs.length);
 
@@ -6866,7 +6852,7 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Tipologie di contratto disponibili: ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Quando il nostro crawler non rileva ancora una sede di lavoro o un settore esplicito per ${esc(companyName)}, significa di solito che l'azienda è di dimensioni contenute o che pubblica le offerte tramite un ATS che non espone esplicitamente la classificazione: in questi casi apri il singolo annuncio per leggere mansionario, requisiti, sede di lavoro e tipologia contrattuale dichiarata. Per i frontalieri, i datori di lavoro nel Canton ${esc(displayCanton)} si suddividono tipicamente in tre categorie — multinazionali (sanitario, farmaceutico, finanziario) con processi HR strutturati e benefit estesi (LPP gold, formazione continua, mensa); PMI ticinesi (commercio, edilizia, servizi professionali) con flessibilità contrattuale e un percorso di carriera più rapido; e enti pubblici/parapubblici (cantone, scuole, sanità) con stabilità del posto e regole di residenza più stringenti. Se ${esc(companyName)} non ha ancora una scheda dettagliata sul nostro sito, leggi le sezioni qui sotto sui meccanismi del Permesso G e sull'imposta alla fonte cantonale: si applicano a qualunque rapporto di lavoro frontaliero in ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Quando il nostro crawler non rileva ancora una sede di lavoro o un settore esplicito per ${esc(companyName)}, significa di solito che l'azienda è di dimensioni contenute o che pubblica le offerte tramite un ATS che non espone esplicitamente la classificazione: in questi casi apri il singolo annuncio per leggere mansionario, requisiti, sede di lavoro e tipologia contrattuale dichiarata. Per i frontalieri, i datori di lavoro nel Canton ${esc(displayCanton)} si suddividono tipicamente in tre categorie — multinazionali (sanitario, farmaceutico, finanziario) con processi HR strutturati e benefit estesi (LPP gold, formazione continua, mensa); PMI ticinesi (commercio, edilizia, servizi professionali) con flessibilità contrattuale e un percorso di carriera più rapido; e enti pubblici/parapubblici (cantone, scuole, sanità) con stabilità del posto e regole di residenza più stringenti. Se ${esc(companyName)} non ha ancora una scheda dettagliata sul nostro sito, leggi le sezioni qui sotto sui meccanismi del Permesso G e sull'imposta alla fonte cantonale: si applicano a qualunque rapporto di lavoro frontaliero ${esc(cantonPlacePhrase(displayCanton, 'it'))}.</p>`);
  }
  parts.push('</section>');
  } else if (locale === 'en') {
@@ -6888,18 +6874,18 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Verf\u00fcgbare Vertragsarten: ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Wenn unser Crawler noch keinen Arbeitsort oder keine explizite Branche f\u00fcr ${esc(companyName)} erfasst hat, ist das Unternehmen meist kleiner oder ver\u00f6ffentlicht \u00fcber ein ATS, das die Klassifikation nicht offenlegt: In solchen F\u00e4llen \u00f6ffnen Sie die einzelne Ausschreibung f\u00fcr Stellenbeschreibung, Anforderungen, Arbeitsort und Vertragsart. F\u00fcr Grenzg\u00e4nger lassen sich die Arbeitgeber im Kanton ${esc(displayCanton)} typischerweise in drei Gruppen einteilen — Multinationals (Gesundheit, Pharma, Finanzen) mit strukturierten HR-Prozessen und umfangreichen Benefits (Gold-BVG, Weiterbildungsbudget, Personalrestaurant); Tessiner KMU (Detailhandel, Bau, Dienstleistungen) mit vertraglicher Flexibilit\u00e4t und schnelleren Karrierepfaden; und \u00f6ffentliche/parastaatliche Stellen (Kanton, Schulen, Gesundheit) mit hoher Anstellungssicherheit und strengeren Wohnsitzregeln. Falls ${esc(companyName)} noch kein detailliertes Profil auf unserer Seite hat, gelten die unten stehenden Abschnitte zu G-Bewilligung und kantonaler Quellensteuer dennoch f\u00fcr jedes Grenzg\u00e4ngerverh\u00e4ltnis im ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Wenn unser Crawler noch keinen Arbeitsort oder keine explizite Branche f\u00fcr ${esc(companyName)} erfasst hat, ist das Unternehmen meist kleiner oder ver\u00f6ffentlicht \u00fcber ein ATS, das die Klassifikation nicht offenlegt: In solchen F\u00e4llen \u00f6ffnen Sie die einzelne Ausschreibung f\u00fcr Stellenbeschreibung, Anforderungen, Arbeitsort und Vertragsart. F\u00fcr Grenzg\u00e4nger lassen sich die Arbeitgeber im Kanton ${esc(displayCanton)} typischerweise in drei Gruppen einteilen — Multinationals (Gesundheit, Pharma, Finanzen) mit strukturierten HR-Prozessen und umfangreichen Benefits (Gold-BVG, Weiterbildungsbudget, Personalrestaurant); Tessiner KMU (Detailhandel, Bau, Dienstleistungen) mit vertraglicher Flexibilit\u00e4t und schnelleren Karrierepfaden; und \u00f6ffentliche/parastaatliche Stellen (Kanton, Schulen, Gesundheit) mit hoher Anstellungssicherheit und strengeren Wohnsitzregeln. Falls ${esc(companyName)} noch kein detailliertes Profil auf unserer Seite hat, gelten die unten stehenden Abschnitte zu G-Bewilligung und kantonaler Quellensteuer dennoch f\u00fcr jedes Grenzg\u00e4ngerverh\u00e4ltnis ${esc(cantonPlacePhrase(displayCanton, 'de'))}.</p>`);
  }
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>\u00c0 propos de ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} propose actuellement <strong>${companyJobs.length} postes ouverts</strong> dans le Canton du ${esc(displayCanton)}.`);
+ parts.push(`<p>${esc(companyName)} propose actuellement <strong>${companyJobs.length} postes ouverts</strong> ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.`);
  if (locationListStr) parts[parts.length - 1] += ` Les lieux de travail incluent : ${locationListLinkedHtml}.`;
  if (companySectors.length > 0) parts[parts.length - 1] += ` L'entreprise op\u00e8re dans le secteur ${esc(companySectors.slice(0, 3).join(', '))}.`;
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Types de contrat disponibles : ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Quand notre crawler n'a pas encore identifi\u00e9 de lieu de travail ou de secteur explicite pour ${esc(companyName)}, l'entreprise est en g\u00e9n\u00e9ral de petite taille ou publie via un ATS qui n'expose pas la classification : dans ce cas, ouvrez l'annonce individuelle pour le descriptif, les exigences, le lieu et le type de contrat. Pour les frontaliers, les employeurs du Canton du ${esc(displayCanton)} se r\u00e9partissent typiquement en trois cat\u00e9gories — multinationales (sant\u00e9, pharma, finance) aux processus RH structur\u00e9s et aux benefits \u00e9tendus (LPP de premier ordre, budget formation, cantine d'entreprise) ; PME tessinoises (commerce, construction, services professionnels) offrant flexibilit\u00e9 contractuelle et carri\u00e8re plus rapide ; et entit\u00e9s publiques/parapubliques (canton, \u00e9coles, sant\u00e9) avec une grande s\u00e9curit\u00e9 d'emploi et des r\u00e8gles de r\u00e9sidence plus strictes. Si ${esc(companyName)} n'a pas encore de fiche d\u00e9taill\u00e9e sur notre site, les sections ci-dessous sur le permis G et l'imp\u00f4t \u00e0 la source cantonal s'appliquent \u00e0 tout emploi frontalier dans le ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Quand notre crawler n'a pas encore identifi\u00e9 de lieu de travail ou de secteur explicite pour ${esc(companyName)}, l'entreprise est en g\u00e9n\u00e9ral de petite taille ou publie via un ATS qui n'expose pas la classification : dans ce cas, ouvrez l'annonce individuelle pour le descriptif, les exigences, le lieu et le type de contrat. Pour les frontaliers, les employeurs du ${esc(frenchCantonNoun(displayCanton))} se r\u00e9partissent typiquement en trois cat\u00e9gories — multinationales (sant\u00e9, pharma, finance) aux processus RH structur\u00e9s et aux benefits \u00e9tendus (LPP de premier ordre, budget formation, cantine d'entreprise) ; PME tessinoises (commerce, construction, services professionnels) offrant flexibilit\u00e9 contractuelle et carri\u00e8re plus rapide ; et entit\u00e9s publiques/parapubliques (canton, \u00e9coles, sant\u00e9) avec une grande s\u00e9curit\u00e9 d'emploi et des r\u00e8gles de r\u00e9sidence plus strictes. Si ${esc(companyName)} n'a pas encore de fiche d\u00e9taill\u00e9e sur notre site, les sections ci-dessous sur le permis G et l'imp\u00f4t \u00e0 la source cantonal s'appliquent \u00e0 tout emploi frontalier ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.</p>`);
  }
  parts.push('</section>');
  }
@@ -6939,7 +6925,7 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>Informations pour les frontaliers</h2>`);
- parts.push(`<p>${esc(companyName)} a son si\u00e8ge${primaryLocation ? ` \u00e0 ${esc(primaryLocation)}` : ''} dans le Canton du ${esc(displayCanton)}, en Suisse. Les travailleurs frontaliers ont besoin d'un permis G pour travailler dans cette entreprise. Le Canton du ${esc(displayCanton)} applique un imp\u00f4t \u00e0 la source \u00e0 taux variable sur le revenu brut des frontaliers. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p>`);
+ parts.push(`<p>${esc(companyName)} a son si\u00e8ge${primaryLocation ? ` \u00e0 ${esc(primaryLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}, en Suisse. Les travailleurs frontaliers ont besoin d'un permis G pour travailler dans cette entreprise. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un imp\u00f4t \u00e0 la source \u00e0 taux variable sur le revenu brut des frontaliers. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p>`);
  parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
  parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
  parts.push(`<p><strong>Charges sociales suisses.</strong> Le salaire brut annonc\u00e9 dans les offres ${esc(companyName)} est soumis \u00e0 l'AVS-AI-APG (5,3 % salari\u00e9, 5,3 % employeur), \u00e0 l'assurance ch\u00f4mage (1,1 % jusqu'\u00e0 CHF 148'200/an) et \u00e0 la LPP — la pr\u00e9voyance professionnelle obligatoire — avec des taux qui passent de 7 % \u00e0 25 ans \u00e0 18 % au-del\u00e0 de 55 ans. Imp\u00f4t \u00e0 la source et charges sociales additionn\u00e9s, l'\u00e9cart brut-net typique est de 18 \u00e0 28 %. Pour un calcul exact sur la ville de travail de l'offre et vos param\u00e8tres personnels utilisez le <a href="/fr/calculer-salaire/">calculateur de salaire</a>.</p>`);
@@ -6954,9 +6940,9 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  // companyName / displayCanton so Google sees page-specific copy.
  if (locale === 'it') {
  parts.push(`<section class="s-7uP4UM"><h2>Contesto economico per chi valuta ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Range salariali tipici nel Canton ${esc(displayCanton)}.</strong> Le buste paga lorde in ${esc(displayCanton)} per i frontalieri si distribuiscono tipicamente in tre fasce: profili junior e mansioni operative tra CHF 4'200 e CHF 5'400 al mese (13ª inclusa); ruoli intermedi e tecnici qualificati tra CHF 5'500 e CHF 8'200; ruoli specialistici, manageriali e regolamentati tra CHF 8'500 e CHF 14'000. Per ${esc(companyName)} la collocazione concreta dipende dal CCL applicato (CCNL nazionale, CCL ramo, contratto aziendale), dall'anzianità e dalla certificazione richiesta. Confronta sempre il lordo svizzero con il netto italiano equivalente: a parità di mansione, in Ticino il netto resta superiore del 25-45 % grazie alla pressione fiscale e contributiva ridotta.</p>`);
+ parts.push(`<p><strong>Range salariali tipici nel Canton ${esc(displayCanton)}.</strong> Le buste paga lorde ${esc(cantonPlacePhrase(displayCanton, 'it'))} per i frontalieri si distribuiscono tipicamente in tre fasce: profili junior e mansioni operative tra CHF 4'200 e CHF 5'400 al mese (13ª inclusa); ruoli intermedi e tecnici qualificati tra CHF 5'500 e CHF 8'200; ruoli specialistici, manageriali e regolamentati tra CHF 8'500 e CHF 14'000. Per ${esc(companyName)} la collocazione concreta dipende dal CCL applicato (CCNL nazionale, CCL ramo, contratto aziendale), dall'anzianità e dalla certificazione richiesta. Confronta sempre il lordo svizzero con il netto italiano equivalente: a parità di mansione, in Ticino il netto resta superiore del 25-45 % grazie alla pressione fiscale e contributiva ridotta.</p>`);
  parts.push(`<p><strong>Impatto del cambio CHF/EUR sul potere d'acquisto.</strong> Lo stipendio in franchi va riconvertito in euro per le spese italiane (mutuo, scuola, spesa, utenze): un CHF/EUR a 1,06 vs 0,95 cambia il netto in euro fino al 12 % a parità di lordo svizzero. I frontalieri che lavorano per aziende come ${esc(companyName)} possono ridurre questo rischio cambio aprendo un conto multivaluta in Italia, mantenendo una riserva CHF per le spese svizzere (parking, mensa, eventuale spesa nei valichi) e cambiando in EUR solo la quota destinata alle uscite italiane. Le commissioni di cambio bancarie tradizionali (1,5-3 %) erodono il vantaggio: usa fornitori specializzati (Wise, Revolut Premium) o accordi di cambio negoziato con la propria banca italiana per massimizzare il netto effettivo.</p>`);
- parts.push(`<p><strong>Benefit accessori da chiedere in colloquio.</strong> Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ricevi un'offerta da ${esc(companyName)}: contributo LPP sopra il minimo legale (8-12 % del lordo è il benchmark per ruoli qualificati nel ${esc(displayCanton)}), 13ª e 14ª mensilità, bonus annuale legato a obiettivi (tipicamente 5-15 % del lordo), giorni di vacanza oltre i 4 settimane minime di legge (le aziende competitive offrono 5-6 settimane), formazione continua (budget di CHF 1'500-3'500/anno per ruoli senior), copertura assicurativa malattia LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico: dal 1° gennaio 2024 i frontalieri possono telelavorare fino al 25 % del tempo senza perdere lo status fiscale, ma il datore di lavoro deve esplicitarlo nel contratto.</p>`);
+ parts.push(`<p><strong>Benefit accessori da chiedere in colloquio.</strong> Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ricevi un'offerta da ${esc(companyName)}: contributo LPP sopra il minimo legale (8-12 % del lordo è il benchmark per ruoli qualificati ${esc(cantonPlacePhrase(displayCanton, 'it'))}), 13ª e 14ª mensilità, bonus annuale legato a obiettivi (tipicamente 5-15 % del lordo), giorni di vacanza oltre i 4 settimane minime di legge (le aziende competitive offrono 5-6 settimane), formazione continua (budget di CHF 1'500-3'500/anno per ruoli senior), copertura assicurativa malattia LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico: dal 1° gennaio 2024 i frontalieri possono telelavorare fino al 25 % del tempo senza perdere lo status fiscale, ma il datore di lavoro deve esplicitarlo nel contratto.</p>`);
  parts.push('</section>');
  } else if (locale === 'en') {
  parts.push(`<section class="s-7uP4UM"><h2>Economic context for evaluating ${esc(companyName)}</h2>`);
@@ -6966,15 +6952,15 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts.push('</section>');
  } else if (locale === 'de') {
  parts.push(`<section class="s-7uP4UM"><h2>Wirtschaftlicher Kontext zur Bewertung von ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Typische Lohnbandbreiten im Kanton ${esc(displayCanton)}.</strong> Bruttogeh\u00e4lter f\u00fcr Grenzg\u00e4nger im ${esc(displayCanton)} verteilen sich typischerweise auf drei Bereiche: Junior- und operative Rollen zwischen CHF 4'200 und CHF 5'400 pro Monat (13. inbegriffen); mittlere und qualifiziert-technische Rollen zwischen CHF 5'500 und CHF 8'200; Spezialisten, Kader und regulierte Rollen zwischen CHF 8'500 und CHF 14'000. F\u00fcr ${esc(companyName)} h\u00e4ngt die konkrete Eingruppierung vom anwendbaren GAV (Branchen-GAV, Firmenvertrag), der Anstellungsdauer und den geforderten Zertifizierungen ab. Vergleichen Sie immer das Schweizer Brutto mit dem italienischen Netto-\u00c4quivalent: f\u00fcr dieselbe Stelle ist das Tessiner Netto typischerweise 25-45 % h\u00f6her als die italienische Alternative, dank tieferer Steuer- und Soziallast.</p>`);
+ parts.push(`<p><strong>Typische Lohnbandbreiten im Kanton ${esc(displayCanton)}.</strong> Bruttogeh\u00e4lter f\u00fcr Grenzg\u00e4nger ${esc(cantonPlacePhrase(displayCanton, 'de'))} verteilen sich typischerweise auf drei Bereiche: Junior- und operative Rollen zwischen CHF 4'200 und CHF 5'400 pro Monat (13. inbegriffen); mittlere und qualifiziert-technische Rollen zwischen CHF 5'500 und CHF 8'200; Spezialisten, Kader und regulierte Rollen zwischen CHF 8'500 und CHF 14'000. F\u00fcr ${esc(companyName)} h\u00e4ngt die konkrete Eingruppierung vom anwendbaren GAV (Branchen-GAV, Firmenvertrag), der Anstellungsdauer und den geforderten Zertifizierungen ab. Vergleichen Sie immer das Schweizer Brutto mit dem italienischen Netto-\u00c4quivalent: f\u00fcr dieselbe Stelle ist das Tessiner Netto typischerweise 25-45 % h\u00f6her als die italienische Alternative, dank tieferer Steuer- und Soziallast.</p>`);
  parts.push(`<p><strong>Auswirkungen des CHF/EUR-Kurses auf die Kaufkraft.</strong> Ihr CHF-Lohn muss f\u00fcr italienische Ausgaben (Hypothek, Schule, Eink\u00e4ufe, Nebenkosten) in EUR umgerechnet werden: ein CHF/EUR-Kurs von 1,06 vs 0,95 \u00e4ndert den Nettobetrag in EUR bei gleichem Schweizer Brutto um bis zu 12 %. Grenzg\u00e4nger bei Unternehmen wie ${esc(companyName)} k\u00f6nnen dieses Wechselkursrisiko absichern, indem sie ein Multiw\u00e4hrungskonto in Italien er\u00f6ffnen, eine CHF-Reserve f\u00fcr Schweizer Ausgaben halten (Parking, Personalrestaurant, gelegentliche Eink\u00e4ufe nahe der Grenze) und nur den Anteil f\u00fcr italienische Ausgaben in EUR konvertieren. Traditionelle Bankgeb\u00fchren (1,5-3 %) zehren am Vorteil: spezialisierte Anbieter (Wise, Revolut Premium) oder ein verhandelter FX-Deal mit Ihrer italienischen Bank maximieren das effektive Netto.</p>`);
- parts.push(`<p><strong>Verhandelbare Zusatzleistungen.</strong> \u00dcber das Bruttogehalt hinaus pr\u00fcfen Sie bei einem Angebot von ${esc(companyName)} stets die nicht monet\u00e4ren Leistungen: BVG-Beitrag \u00fcber dem gesetzlichen Minimum (8-12 % des Brutto sind der Benchmark f\u00fcr qualifizierte Rollen im ${esc(displayCanton)}), 13. und 14. Monatslohn, Bonus an Zielvereinbarungen gekoppelt (typischerweise 5-15 % des Brutto), Ferienanspruch \u00fcber dem gesetzlichen Minimum von 4 Wochen (kompetitive Arbeitgeber bieten 5-6 Wochen), Weiterbildung (CHF 1'500-3'500/Jahr f\u00fcr Senior-Rollen), erg\u00e4nzende LCA-Krankenversicherung und Telearbeit-Flexibilit\u00e4t. Letzteres ist entscheidend: seit dem 1. Januar 2024 d\u00fcrfen Grenzg\u00e4nger bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln.</p>`);
+ parts.push(`<p><strong>Verhandelbare Zusatzleistungen.</strong> \u00dcber das Bruttogehalt hinaus pr\u00fcfen Sie bei einem Angebot von ${esc(companyName)} stets die nicht monet\u00e4ren Leistungen: BVG-Beitrag \u00fcber dem gesetzlichen Minimum (8-12 % des Brutto sind der Benchmark f\u00fcr qualifizierte Rollen ${esc(cantonPlacePhrase(displayCanton, 'de'))}), 13. und 14. Monatslohn, Bonus an Zielvereinbarungen gekoppelt (typischerweise 5-15 % des Brutto), Ferienanspruch \u00fcber dem gesetzlichen Minimum von 4 Wochen (kompetitive Arbeitgeber bieten 5-6 Wochen), Weiterbildung (CHF 1'500-3'500/Jahr f\u00fcr Senior-Rollen), erg\u00e4nzende LCA-Krankenversicherung und Telearbeit-Flexibilit\u00e4t. Letzteres ist entscheidend: seit dem 1. Januar 2024 d\u00fcrfen Grenzg\u00e4nger bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln.</p>`);
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>Contexte \u00e9conomique pour \u00e9valuer ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Fourchettes salariales typiques dans le Canton du ${esc(displayCanton)}.</strong> Les salaires bruts mensuels pour les frontaliers dans le ${esc(displayCanton)} se r\u00e9partissent g\u00e9n\u00e9ralement en trois fourchettes : postes juniors et op\u00e9rationnels entre CHF 4'200 et CHF 5'400 par mois (13e inclus) ; postes interm\u00e9diaires et techniques qualifi\u00e9s entre CHF 5'500 et CHF 8'200 ; postes sp\u00e9cialis\u00e9s, cadres et r\u00e9glement\u00e9s entre CHF 8'500 et CHF 14'000. Pour ${esc(companyName)} le positionnement concret d\u00e9pend de la convention collective applicable (CCL national, CCL de branche, contrat d'entreprise), de l'anciennet\u00e9 et des certifications requises. Comparez toujours le brut suisse avec le net italien \u00e9quivalent : pour le m\u00eame poste au Tessin, le net est g\u00e9n\u00e9ralement 25-45 % sup\u00e9rieur \u00e0 l'\u00e9quivalent italien gr\u00e2ce \u00e0 une charge fiscale et sociale plus faible.</p>`);
+ parts.push(`<p><strong>Fourchettes salariales typiques ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.</strong> Les salaires bruts mensuels pour les frontaliers ${esc(cantonPlacePhrase(displayCanton, 'fr'))} se r\u00e9partissent g\u00e9n\u00e9ralement en trois fourchettes : postes juniors et op\u00e9rationnels entre CHF 4'200 et CHF 5'400 par mois (13e inclus) ; postes interm\u00e9diaires et techniques qualifi\u00e9s entre CHF 5'500 et CHF 8'200 ; postes sp\u00e9cialis\u00e9s, cadres et r\u00e9glement\u00e9s entre CHF 8'500 et CHF 14'000. Pour ${esc(companyName)} le positionnement concret d\u00e9pend de la convention collective applicable (CCL national, CCL de branche, contrat d'entreprise), de l'anciennet\u00e9 et des certifications requises. Comparez toujours le brut suisse avec le net italien \u00e9quivalent : pour le m\u00eame poste au Tessin, le net est g\u00e9n\u00e9ralement 25-45 % sup\u00e9rieur \u00e0 l'\u00e9quivalent italien gr\u00e2ce \u00e0 une charge fiscale et sociale plus faible.</p>`);
  parts.push(`<p><strong>Impact du taux de change CHF/EUR sur le pouvoir d'achat.</strong> Votre salaire en CHF doit \u00eatre converti en EUR pour les d\u00e9penses italiennes (hypoth\u00e8que, \u00e9cole, courses, charges) : un taux CHF/EUR \u00e0 1,06 vs 0,95 modifie le net en EUR jusqu'\u00e0 12 % \u00e0 brut suisse \u00e9gal. Les frontaliers chez des entreprises comme ${esc(companyName)} peuvent couvrir ce risque de change en ouvrant un compte multi-devises en Italie, en gardant une r\u00e9serve CHF pour les d\u00e9penses suisses (parking, cantine, achats occasionnels pr\u00e8s de la fronti\u00e8re) et en convertissant en EUR seulement la part destin\u00e9e aux d\u00e9penses italiennes. Les frais de change bancaires traditionnels (1,5-3 %) r\u00e9duisent l'avantage : utilisez des prestataires sp\u00e9cialis\u00e9s (Wise, Revolut Premium) ou un accord de change n\u00e9goci\u00e9 avec votre banque italienne pour maximiser le net effectif.</p>`);
- parts.push(`<p><strong>Avantages \u00e0 n\u00e9gocier au moment de l'offre.</strong> Au-del\u00e0 du salaire brut, \u00e9valuez toujours les avantages non mon\u00e9taires lorsque ${esc(companyName)} fait une offre : cotisation LPP au-del\u00e0 du minimum l\u00e9gal (8-12 % du brut est le benchmark pour les postes qualifi\u00e9s dans le ${esc(displayCanton)}), 13e et 14e mois, bonus annuel index\u00e9 sur des objectifs (typiquement 5-15 % du brut), cong\u00e9s au-del\u00e0 du minimum l\u00e9gal de 4 semaines (les employeurs comp\u00e9titifs offrent 5-6 semaines), formation continue (budget CHF 1'500-3'500/an pour les postes seniors), assurance maladie compl\u00e9mentaire LCA et flexibilit\u00e9 du t\u00e9l\u00e9travail. Ce dernier point est critique : depuis le 1er janvier 2024, les frontaliers peuvent t\u00e9l\u00e9travailler jusqu'\u00e0 25 % du temps sans perdre leur statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat.</p>`);
+ parts.push(`<p><strong>Avantages \u00e0 n\u00e9gocier au moment de l'offre.</strong> Au-del\u00e0 du salaire brut, \u00e9valuez toujours les avantages non mon\u00e9taires lorsque ${esc(companyName)} fait une offre : cotisation LPP au-del\u00e0 du minimum l\u00e9gal (8-12 % du brut est le benchmark pour les postes qualifi\u00e9s ${esc(cantonPlacePhrase(displayCanton, 'fr'))}), 13e et 14e mois, bonus annuel index\u00e9 sur des objectifs (typiquement 5-15 % du brut), cong\u00e9s au-del\u00e0 du minimum l\u00e9gal de 4 semaines (les employeurs comp\u00e9titifs offrent 5-6 semaines), formation continue (budget CHF 1'500-3'500/an pour les postes seniors), assurance maladie compl\u00e9mentaire LCA et flexibilit\u00e9 du t\u00e9l\u00e9travail. Ce dernier point est critique : depuis le 1er janvier 2024, les frontaliers peuvent t\u00e9l\u00e9travailler jusqu'\u00e0 25 % du temps sans perdre leur statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat.</p>`);
  parts.push('</section>');
  }
 
@@ -8492,7 +8478,7 @@ ${staticAnalyticsHtml}
  breadcrumbs: [
  { name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { name: cantonSectionName(locale, getCantonDisplayLabel(editorialCanton, locale)), item: sectionRootUrl },
- { name: locale === 'it' ? `Sanità in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'en' ? `Healthcare jobs in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'de' ? `Gesundheits-Jobs ${germanCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}` : `Santé ${frenchCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}`, item: model.parentHubHref },
+ { name: locale === 'it' ? `Sanità ${cantonPlacePhrase(getCantonDisplayLabel(editorialCanton, locale), 'it')}` : locale === 'en' ? `Healthcare jobs in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'de' ? `Gesundheits-Jobs ${germanCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}` : `Santé ${frenchCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}`, item: model.parentHubHref },
  { name: model.heading, item: canonicalUrl },
  ],
  items: [...model.feed.jobs, ...model.latestJobs],
@@ -8501,7 +8487,7 @@ ${staticAnalyticsHtml}
  // The parent hub covers the whole care cluster (nurses, OSS, educators,
  // clinics, care homes), so the back-link must say "healthcare hub", not
  // "nurses" - on the educators page "Torna all'hub infermieri" was wrong.
- const backLabel = locale === 'it' ? `Torna all\u2019hub sanit\u00E0 in ${edc}` : locale === 'en' ? `Back to healthcare jobs in ${edc}` : locale === 'de' ? `Zur\u00FCck zum Gesundheits-Hub ${germanCantonPrep(edc)}` : `Retour au hub sant\u00E9 ${frenchCantonPrep(edc)}`;
+ const backLabel = locale === 'it' ? `Torna all\u2019hub sanit\u00E0 ${cantonPlacePhrase(edc, 'it')}` : locale === 'en' ? `Back to healthcare jobs in ${edc}` : locale === 'de' ? `Zur\u00FCck zum Gesundheits-Hub ${germanCantonPrep(edc)}` : `Retour au hub sant\u00E9 ${frenchCantonPrep(edc)}`;
  const html = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -9328,7 +9314,7 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -9357,7 +9343,7 @@ ${staticAnalyticsHtml}
  itemListElement: itemListItems,
  });
  const listHtml = jobCardListBody(cappedJobs, locale);
- const backLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const backLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const intro = (() => {
  if (isCityEmpty) {
  // 0-jobs city: explain the expansion to canton scope so the visible
@@ -9365,12 +9351,12 @@ ${staticAnalyticsHtml}
  if (locale === 'it') return `<p>Al momento <strong>nessuna offerta attiva a ${esc(cityDisplay)}</strong>. Abbiamo esteso la ricerca all'intero Canton ${esc(cDisplay)}: qui sotto trovi le ultime <strong>${fallbackCount} offerte di lavoro</strong> nel cantone, aggiornate quotidianamente. Per i lavoratori frontalieri con Permesso G, il canton ${esc(cDisplay)} applica l'imposta alla fonte sul reddito lordo: usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p>`;
  if (locale === 'en') return `<p>Currently <strong>no active openings in ${esc(cityDisplay)}</strong>. We expanded the search to the whole Canton of ${esc(cDisplay)} — the latest <strong>${fallbackCount} jobs</strong> in the canton are listed below, refreshed daily. For cross-border workers with a G Permit, the Canton of ${esc(cDisplay)} applies withholding tax on gross income: use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p>`;
  if (locale === 'de') return `<p>Derzeit <strong>keine offenen Stellen in ${esc(cityDisplay)}</strong>. Wir haben die Suche auf den gesamten Kanton ${esc(cDisplay)} erweitert: unten finden Sie die neuesten <strong>${fallbackCount} Stellenangebote</strong> im Kanton, täglich aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
- return `<p>Actuellement <strong>aucune offre active à ${esc(cityDisplay)}</strong>. Nous avons étendu la recherche à tout le Canton de ${esc(cDisplay)} : voici les dernières <strong>${fallbackCount} offres d'emploi</strong> dans le canton, mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
+ return `<p>Actuellement <strong>aucune offre active à ${esc(cityDisplay)}</strong>. Nous avons étendu la recherche à tout ${esc(frenchTheCanton(cDisplay))} : voici les dernières <strong>${fallbackCount} offres d'emploi</strong> dans le canton, mises à jour quotidiennement. Pour les frontaliers avec un permis G, ${esc(frenchTheCanton(cDisplay))} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
  }
  if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${cityJobs.length} offerte di lavoro</strong> a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte vengono aggiornate quotidianamente dal nostro crawler automatico. Per i lavoratori frontalieri con Permesso G, il canton ${esc(cDisplay)} applica l'imposta alla fonte sul reddito lordo: usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${cityJobs.length} job openings</strong> in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler. For cross-border workers with a G Permit, the Canton of ${esc(cDisplay)} applies withholding tax on gross income: use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p>`;
  if (locale === 'de') return `<p>Derzeit sind <strong>${cityJobs.length} Stellenangebote</strong> in ${esc(cityDisplay)} (Kanton ${esc(cDisplay)}) verfügbar. Die Anzeigen werden täglich von unserem automatischen Crawler aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
- return `<p>${cityJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles à ${esc(cityDisplay)} (Canton de ${esc(cDisplay)}). Les annonces sont mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
+ return `<p>${cityJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles à ${esc(cityDisplay)} (${esc(frenchCantonNoun(cDisplay))}). Les annonces sont mises à jour quotidiennement. Pour les frontaliers avec un permis G, ${esc(frenchTheCanton(cDisplay))} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
  })();
  // SEO-landing template (CLAUDE.md rule #17) shared with TI city hubs:
  // <header> eyebrow + H1 + lede → <section> stat tiles → <section> data
@@ -9658,19 +9644,19 @@ ${staticAnalyticsHtml}
  const cDisplay = cantonDisplayLocal(canton, locale);
  const pgFrom = startIdx + 1;
  const pgTo = Math.min(startIdx + JOBS_PER_LISTING_PAGE, cSorted.length);
- const pgTitleBase = locale === 'it' ? `Lavoro in ${cDisplay} - Pagina ${pageNum}`
- : locale === 'en' ? `Jobs in ${cDisplay} - Page ${pageNum}`
- : locale === 'de' ? `Stellen ${cDisplay} - Seite ${pageNum}`
- : `Emploi \u00e0 ${cDisplay} - Page ${pageNum}`;
+ const pgTitleBase = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)} - Pagina ${pageNum}`
+ : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)} - Page ${pageNum}`
+ : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)} - Seite ${pageNum}`
+ : `Emploi ${cantonAtPhrase(cDisplay, locale)} - Page ${pageNum}`;
  const pgTitle = buildTitleWithBrand(pgTitleBase);
- const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} in ${cDisplay}. Offerte aggiornate quotidianamente.`
- : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} in ${cDisplay}. Updated daily from Swiss career portals.`
- : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} in ${cDisplay}. T\u00e4glich aktualisiert.`
- : `Page ${pageNum}: offres d'emploi ${pgFrom}\u2013${pgTo} \u00e0 ${cDisplay}. Mises \u00e0 jour quotidiennement.`;
- const pgHeading = locale === 'it' ? `Offerte di lavoro in ${cDisplay} \u2014 Pagina ${pageNum}`
- : locale === 'en' ? `Job openings in ${cDisplay} \u2014 Page ${pageNum}`
- : locale === 'de' ? `Stellenangebote ${cDisplay} \u2014 Seite ${pageNum}`
- : `Offres d'emploi \u00e0 ${cDisplay} \u2014 Page ${pageNum}`;
+ const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Offerte aggiornate quotidianamente.`
+ : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Updated daily from Swiss career portals.`
+ : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. T\u00e4glich aktualisiert.`
+ : `Page ${pageNum}: offres d'emploi ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Mises \u00e0 jour quotidiennement.`;
+ const pgHeading = locale === 'it' ? `Offerte di lavoro ${cantonAtPhrase(cDisplay, locale)} \u2014 Pagina ${pageNum}`
+ : locale === 'en' ? `Job openings ${cantonAtPhrase(cDisplay, locale)} \u2014 Page ${pageNum}`
+ : locale === 'de' ? `Stellenangebote ${cantonAtPhrase(cDisplay, locale)} \u2014 Seite ${pageNum}`
+ : `Offres d'emploi ${cantonAtPhrase(cDisplay, locale)} \u2014 Page ${pageNum}`;
  const pgAlternates = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alSlug = `${paginationSlugs[al]}-${pageNum}`;
@@ -9696,7 +9682,7 @@ ${staticAnalyticsHtml}
  const pgItemLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'ItemList', name: pgTitle, numberOfItems: pgItemListItems.length, itemListElement: pgItemListItems });
  const pgMainUrl = `${BASE_URL}${withSlash(pgSectionPath)}`;
  const pgHomeUrl = `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}`;
- const pgListName = locale === 'it' ? `Lavoro in ${cDisplay}` : locale === 'en' ? `Jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Emploi \u00e0 ${cDisplay}`;
+ const pgListName = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const pgBreadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -9986,7 +9972,7 @@ ${staticAnalyticsHtml}
   .map((k) => `<a class="s-gcEaMI" href="${buildJobCategoryPath(locale, sectionSlug, k)}">${catLabels[k][locale]}</a>`);
  const catCollLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: catTitle, url: catCanonicalUrl, description: catDescription, inLanguage: locale, isPartOf: { '@type': 'WebSite', name: 'Frontaliere Ticino', url: `${BASE_URL}/` } });
  const catSectionUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const catBreadcrumbLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: sectionLabel, item: catSectionUrl },
@@ -9994,16 +9980,16 @@ ${staticAnalyticsHtml}
  ] });
  const catTopCompanies = catUniqueCompanies.slice(0, 5).map((c) => esc(c)).join(', ');
  const catIntro = (() => {
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} in ${cDisplay}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector in ${cDisplay}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} in ${cDisplay} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
- return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
+ if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector ${cantonAtPhrase(cDisplay, locale)}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
+ return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
  })();
  const catMarketSection = (() => {
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
- if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} in ${cDisplay}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}</h2><p>Le Canton de ${cDisplay} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
+ if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Le ${frenchCantonNoun(cDisplay)} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
  const catOpenAllLabel = locale === 'it' ? 'Apri il job board completo' : locale === 'en' ? 'Open the full job board' : locale === 'de' ? 'Komplettes Job Board öffnen' : 'Ouvrir le job board complet';
  const catNavLabel = locale === 'it' ? 'Altre categorie' : locale === 'en' ? 'Other categories' : locale === 'de' ? 'Weitere Kategorien' : 'Autres catégories';
@@ -10189,26 +10175,26 @@ ${staticAnalyticsHtml}
  // so the old templates collapsed two alternate URLs to the same `<title>`.
  // The preposition/role marker is natural copy and is also the stable
  // discriminator required by the duplicate-title audit.
- : locale === 'de' ? `${sectorDisplay} Jobs in ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`
- : `Emploi ${sectorDisplay} à ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`;
+ : locale === 'de' ? `${sectorDisplay} Jobs ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`
+ : `Emploi ${sectorDisplay} ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`;
  const pageDesc = isAggregate
  ? locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in Svizzera. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
  : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings across Switzerland. Listings updated daily. Find your next cross-border job.`
  : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in der Schweiz. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
  : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} en Suisse. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`
- : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in ${cDisplay}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
- : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings in ${cDisplay}. Listings updated daily. Find your next cross-border job in Switzerland.`
- : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in ${cDisplay}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
- : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} à ${cDisplay}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
+ : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
+ : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily. Find your next cross-border job in Switzerland.`
+ : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
+ : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
  const pageHeading = isAggregate
  ? locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in Svizzera`
  : locale === 'en' ? `${sectorDisplay} jobs in Switzerland`
  : locale === 'de' ? `${sectorDisplay} Stellen in der Schweiz`
  : `Offres ${sectorDisplay.toLowerCase()} en Suisse`
- : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in ${cDisplay}`
- : locale === 'en' ? `${sectorDisplay} jobs in ${cDisplay}`
- : locale === 'de' ? `${sectorDisplay} Stellen ${cDisplay}`
- : `Offres ${sectorDisplay.toLowerCase()} à ${cDisplay}`;
+ : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `${sectorDisplay} jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `${sectorDisplay} Stellen ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`;
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alSlug = SECTOR_HUB_SLUG[al][sector];
@@ -10223,7 +10209,7 @@ ${staticAnalyticsHtml}
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const sectionLabel = isAggregate
  ? locale === 'it' ? 'Cerca lavoro in Svizzera' : locale === 'en' ? 'Find jobs in Switzerland' : locale === 'de' ? 'Stellen in der Schweiz' : 'Trouver un emploi en Suisse'
- : locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ : locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10278,10 +10264,10 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} in der ganzen Schweiz verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
  return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} dans toute la Suisse, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
  }
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${sJobs.length} offerte di lavoro</strong> per ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}, pubblicate da ${sUniqueCompanies.length} aziende in ${sUniqueLocations.length} località. Tra le aziende che assumono: ${sTopCompanies || '—'}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler.</p>`;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${sJobs.length} offerte di lavoro</strong> per ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'it'))}, pubblicate da ${sUniqueCompanies.length} aziende in ${sUniqueLocations.length} località. Tra le aziende che assumono: ${sTopCompanies || '—'}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${sJobs.length} job openings</strong> for ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}, published by ${sUniqueCompanies.length} companies across ${sUniqueLocations.length} locations. Hiring companies include: ${sTopCompanies || '—'}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} in ${esc(cDisplay)} verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
- return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} à ${esc(cDisplay)}, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} ${esc(cantonPlacePhrase(cDisplay, 'de'))} verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
+ return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
  })();
  const marketSection = (() => {
  if (isAggregate) {
@@ -10290,14 +10276,14 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} in der Schweiz</h2><p>Die Schweiz bietet in dieser Branche Chancen in Kantonen mit unterschiedlichen Arbeitsmärkten. Für Grenzgänger mit G-Bewilligung hängen Steuer- und Sozialversicherungsregeln vom Arbeitskanton ab. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
  return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} en Suisse</h2><p>La Suisse offre des opportunités dans ce secteur au sein de cantons aux marchés du travail différents. Pour les frontaliers avec un permis G, les règles fiscales et sociales dépendent du canton de travail. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  }
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare come ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}</h2><p>Il Canton ${esc(cDisplay)} è parte del mercato svizzero del lavoro. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare come ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'it'))}</h2><p>Il Canton ${esc(cDisplay)} è parte del mercato svizzero del lavoro. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
  if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working as ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}</h2><p>The Canton of ${esc(cDisplay)} is part of the Swiss labour market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} in ${esc(cDisplay)}</h2><p>Der Kanton ${esc(cDisplay)} ist Teil des schweizerischen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} à ${esc(cDisplay)}</h2><p>Le Canton de ${esc(cDisplay)} fait partie du marché du travail suisse. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} ${esc(cantonPlacePhrase(cDisplay, 'de'))}</h2><p>Der Kanton ${esc(cDisplay)} ist Teil des schweizerischen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}</h2><p>${esc(capitalizeFirst(frenchTheCanton(cDisplay)))} fait partie du marché du travail suisse. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
  const openAllLabel = isAggregate
  ? locale === 'it' ? 'Apri tutte le offerte in Svizzera' : locale === 'en' ? 'View all jobs in Switzerland' : locale === 'de' ? 'Alle Stellen in der Schweiz' : 'Voir toutes les offres en Suisse'
- : locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ : locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const listHtml = jobCardListBody(cappedJobs, locale);
  const similarHtml = similar?.jobs.length
    ? renderSimilarSectorJobs(locale, similar.source, jobCardListBody(
@@ -10639,17 +10625,18 @@ ${staticAnalyticsHtml}
  locale,
  companyDisplay: companyName,
  location: cDisplay,
+ locationIsCanton: true,
  count: companyJobs.length,
  year: new Date().getFullYear(),
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Listings updated daily.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Annonces mises à jour quotidiennement.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`;
+ const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const itemListItems = mapCantonJobsToListItems(companyJobs, locale);
  const itemListLd = inlineScriptJson({
@@ -10659,10 +10646,10 @@ ${staticAnalyticsHtml}
  numberOfItems: itemListItems.length,
  itemListElement: itemListItems,
  });
- const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte in ${cDisplay}`
- : locale === 'en' ? `View all jobs in ${cDisplay}`
- : locale === 'de' ? `Alle Stellen in ${cDisplay} ansehen`
- : `Voir toutes les offres à ${cDisplay}`;
+ const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)} ansehen`
+ : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>`;
  const html = buildSeoPageHtml({
  locale,
@@ -10738,17 +10725,18 @@ ${staticAnalyticsHtml}
  locale,
  companyDisplay: companyName,
  location: cDisplay,
+ locationIsCanton: true,
  count: companyJobs.length,
  year,
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Updated daily. Apply as cross-border worker or resident.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
+ const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alPrefix = companyRoutePrefix[al];
@@ -10762,7 +10750,7 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10825,12 +10813,12 @@ ${staticAnalyticsHtml}
  const organizationLd = inlineScriptJson(orgLdObj);
  const listHtml = jobCardListBody(cappedJobs, locale);
  const marketSection = (() => {
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare presso ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} è una delle aziende che assumono in ${esc(cDisplay)}. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare presso ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'it'))}</h2><p>${esc(companyName)} è una delle aziende che assumono ${esc(cantonPlacePhrase(cDisplay, 'it'))}. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
  if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working at ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} is among the hiring companies in ${esc(cDisplay)}. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten bei ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} gehört zu den einstellenden Unternehmen in ${esc(cDisplay)}. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler chez ${esc(companyName)} à ${esc(cDisplay)}</h2><p>${esc(companyName)} fait partie des entreprises qui recrutent à ${esc(cDisplay)}. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten bei ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'de'))}</h2><p>${esc(companyName)} gehört zu den einstellenden Unternehmen ${esc(cantonPlacePhrase(cDisplay, 'de'))}. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler chez ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}</h2><p>${esc(companyName)} fait partie des entreprises qui recrutent ${esc(cantonPlacePhrase(cDisplay, 'fr'))}. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
- const openAllLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const openAllLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  // Company hub v2 data blocks (issue #4306): salary range + cross-canton
  // "also hiring" + FAQ, all real-data-derived — placed after the primary
  // open-positions list (already above the fold) and before the longer
@@ -11073,7 +11061,7 @@ ${staticAnalyticsHtml}
  // Pointer back to the per-canton company hub (Phase 3.3) for navigation
  const companyHubPath = `${localePrefix[locale]}/${sectionSlug}/${prefix}-${cSlug}`.replace(/\/+/g, '/');
  const companyHubUrl = `${BASE_URL}${withSlash(companyHubPath)}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -11136,7 +11124,7 @@ ${staticAnalyticsHtml}
  if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${ccJobs.length} offerte di lavoro</strong> presso ${esc(companyName)} a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte sono aggiornate quotidianamente dal nostro crawler automatico.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${ccJobs.length} job openings</strong> at ${esc(companyName)} in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler.</p>`;
  if (locale === 'de') return `<p>Derzeit sind <strong>${ccJobs.length} Stellenangebote</strong> bei ${esc(companyName)} in ${esc(cityDisplay)} (Kanton ${esc(cDisplay)}) verfügbar. Täglich aktualisiert.</p>`;
- return `<p>${ccJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles chez ${esc(companyName)} à ${esc(cityDisplay)} (Canton de ${esc(cDisplay)}). Mises à jour quotidiennement.</p>`;
+ return `<p>${ccJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles chez ${esc(companyName)} à ${esc(cityDisplay)} (${esc(frenchCantonNoun(cDisplay))}). Mises à jour quotidiennement.</p>`;
  })();
  const openAllLabel = locale === 'it' ? `Vedi tutte le offerte presso ${companyName}` : locale === 'en' ? `View all jobs at ${companyName}` : locale === 'de' ? `Alle Stellen bei ${companyName}` : `Voir toutes les offres chez ${companyName}`;
  // Company hub v2 data blocks (issue #4306) — same shared helpers as
@@ -12884,7 +12872,7 @@ ${staticAnalyticsHtml}
        case 'it':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Valutare un’offerta in ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Valutare un’offerta ${esc(cantonPlacePhrase(display, 'it'))}</h2>`,
            `<p>Usa gli annunci raccolti come punto di partenza e verifica sulla pagina originale disponibilità, sede, orari, mansioni e requisiti. Le informazioni possono variare da un’offerta all’altra.</p>`,
            `<p>La lingua di questa pagina o della traduzione non indica quali lingue richieda il ruolo. Controlla i requisiti espliciti nell’annuncio originale o chiedi conferma al datore di lavoro.</p>`,
            `</section>`,
@@ -12900,7 +12888,7 @@ ${staticAnalyticsHtml}
        case 'de':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Eine Stellenausschreibung in ${name} beurteilen</h2>`,
+           `<h2 class="s-iZTOT1">Eine Stellenausschreibung ${esc(cantonPlacePhrase(display, 'de'))} beurteilen</h2>`,
            `<p>Nutzen Sie die gesammelten Ausschreibungen als Ausgangspunkt und prüfen Sie Verfügbarkeit, Arbeitsort, Arbeitszeiten, Aufgaben und Anforderungen auf der Originalseite. Die Angaben können sich je nach Stelle unterscheiden.</p>`,
            `<p>Die Sprache dieser Seite oder ihrer Übersetzung zeigt nicht, welche Sprachen für die Stelle verlangt werden. Prüfen Sie die ausdrücklichen Anforderungen in der ursprünglichen Ausschreibung oder fragen Sie beim Arbeitgeber nach.</p>`,
            `</section>`,
@@ -12909,7 +12897,7 @@ ${staticAnalyticsHtml}
        default:
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Évaluer une annonce dans le canton de ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Évaluer une annonce ${esc(cantonPlacePhrase(display, 'fr'))}</h2>`,
            `<p>Utilisez les annonces recueillies comme point de départ et vérifiez la disponibilité, le lieu, les horaires, les tâches et les exigences sur la page d’origine. Les informations peuvent varier d’une offre à l’autre.</p>`,
            `<p>La langue de cette page ou de sa traduction n’indique pas quelles langues le poste exige. Consultez les exigences explicites dans l’annonce d’origine ou demandez confirmation à l’employeur.</p>`,
            `</section>`,
@@ -13391,18 +13379,19 @@ ${staticAnalyticsHtml}
          }
        }
 
+       const inPlace = cantonAtPhrase(display, entry.locale);
        const exploreTitle = (() => {
          switch (entry.locale) {
-           case 'en': return `Explore more jobs in ${display}`;
-           case 'de': return `Mehr Stellen in ${display}`;
-           case 'fr': return `Plus d'offres en ${display}`;
-           default: return `Esplora più offerte in ${display}`;
+           case 'en': return `Explore more jobs ${inPlace}`;
+           case 'de': return `Mehr Stellen ${inPlace}`;
+           case 'fr': return `Plus d'offres ${inPlace}`;
+           default: return `Esplora più offerte ${inPlace}`;
          }
        })();
-       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities in ${display}`
-         : entry.locale === 'de' ? `Alle Gemeinden in ${display}`
-         : entry.locale === 'fr' ? `Toutes les communes en ${display}`
-         : `Tutti i comuni in ${display}`;
+       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities ${inPlace}`
+         : entry.locale === 'de' ? `Alle Gemeinden ${inPlace}`
+         : entry.locale === 'fr' ? `Toutes les communes ${inPlace}`
+         : `Tutti i comuni ${inPlace}`;
        const colByCategoryLabel = entry.locale === 'en' ? 'Top sectors'
          : entry.locale === 'de' ? 'Top-Branchen'
          : entry.locale === 'fr' ? 'Secteurs principaux'
@@ -15906,13 +15895,13 @@ ${staticAnalyticsHtml}
  if (cached !== undefined) return cached;
  let html: string;
  if (locale === 'it') {
- html = `<section><h2>Domande frequenti</h2><dl><dt><strong>Qual \u00e8 lo stipendio netto per un frontaliere in ${escDisplayCantonArg}?</strong></dt><dd>Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${escDisplayCantonArg} l'imposta alla fonte varia dal 2% al 15% circa. Sommando AVS-AI-IPG (5,3%), assicurazione disoccupazione (1,1% fino a CHF 148.200/anno) e LPP (7-18% in base all'et\u00e0), la differenza fra lordo e netto \u00e8 tipicamente del 18-28%. Usa il nostro simulatore per un calcolo personalizzato sui dati di questa offerta.</dd><dt><strong>Serve la cassa malati svizzera LAMal come frontaliere?</strong></dt><dd>Chi abita in Italia e lavora in Svizzera deve assicurarsi con la LAMal entro 3 mesi dall'inizio del lavoro, salvo esercizio del diritto d'opzione per restare nel SSN italiano. Il premio \u00e8 quello che ogni cassa fissa per chi abita in Italia, uguale in tutti i cantoni di lavoro, con modello standard e franchigia ordinaria (CHF 300 per gli adulti): <a href="${lamalHrefArg}">confronta i premi LAMal</a>.</dd><dt><strong>Come si ottiene il Permesso G per lavorare in Canton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>Tredicesima, ferie e straordinari: cosa prevede la legge svizzera?</strong></dt><dd>La tredicesima non \u00e8 obbligatoria per legge ma \u00e8 prassi consolidata in Ticino e quasi sempre menzionata nel contratto: viene pagata in dicembre o ripartita in due tranche (giugno + novembre). Le ferie minime di legge sono 4 settimane (5 sotto i 20 anni o sopra i 50 con anzianit\u00e0). Gli straordinari oltre le 40-45 ore settimanali, secondo la Legge sul lavoro (LL), sono compensati con un supplemento del 25% o con tempo libero equivalente entro 14 settimane.</dd><dt><strong>Quali documenti servono per candidarsi a un'offerta in Svizzera?</strong></dt><dd>Per la candidatura iniziale bastano CV (formato europeo o svizzero, una lingua del cantone), lettera di motivazione e un certificato di lavoro recente. Dopo la firma del contratto servono carta d'identit\u00e0 valida (passaporto consigliato), certificato di residenza italiano, atto di nascita per la richiesta di Permesso G e — per i settori regolamentati (sanit\u00e0, scuole, sicurezza) — il riconoscimento del titolo italiano da parte di SBFI/SEFRI o dell'autorit\u00e0 cantonale competente, processo che richiede 3-6 mesi.</dd></dl></section>`;
+ html = `<section><h2>Domande frequenti</h2><dl><dt><strong>Qual \u00e8 lo stipendio netto per un frontaliere ${cantonPlacePhrase(escDisplayCantonArg, 'it')}?</strong></dt><dd>Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${escDisplayCantonArg} l'imposta alla fonte varia dal 2% al 15% circa. Sommando AVS-AI-IPG (5,3%), assicurazione disoccupazione (1,1% fino a CHF 148.200/anno) e LPP (7-18% in base all'et\u00e0), la differenza fra lordo e netto \u00e8 tipicamente del 18-28%. Usa il nostro simulatore per un calcolo personalizzato sui dati di questa offerta.</dd><dt><strong>Serve la cassa malati svizzera LAMal come frontaliere?</strong></dt><dd>Chi abita in Italia e lavora in Svizzera deve assicurarsi con la LAMal entro 3 mesi dall'inizio del lavoro, salvo esercizio del diritto d'opzione per restare nel SSN italiano. Il premio \u00e8 quello che ogni cassa fissa per chi abita in Italia, uguale in tutti i cantoni di lavoro, con modello standard e franchigia ordinaria (CHF 300 per gli adulti): <a href="${lamalHrefArg}">confronta i premi LAMal</a>.</dd><dt><strong>Come si ottiene il Permesso G per lavorare in Canton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>Tredicesima, ferie e straordinari: cosa prevede la legge svizzera?</strong></dt><dd>La tredicesima non \u00e8 obbligatoria per legge ma \u00e8 prassi consolidata in Ticino e quasi sempre menzionata nel contratto: viene pagata in dicembre o ripartita in due tranche (giugno + novembre). Le ferie minime di legge sono 4 settimane (5 sotto i 20 anni o sopra i 50 con anzianit\u00e0). Gli straordinari oltre le 40-45 ore settimanali, secondo la Legge sul lavoro (LL), sono compensati con un supplemento del 25% o con tempo libero equivalente entro 14 settimane.</dd><dt><strong>Quali documenti servono per candidarsi a un'offerta in Svizzera?</strong></dt><dd>Per la candidatura iniziale bastano CV (formato europeo o svizzero, una lingua del cantone), lettera di motivazione e un certificato di lavoro recente. Dopo la firma del contratto servono carta d'identit\u00e0 valida (passaporto consigliato), certificato di residenza italiano, atto di nascita per la richiesta di Permesso G e — per i settori regolamentati (sanit\u00e0, scuole, sicurezza) — il riconoscimento del titolo italiano da parte di SBFI/SEFRI o dell'autorit\u00e0 cantonale competente, processo che richiede 3-6 mesi.</dd></dl></section>`;
  } else if (locale === 'en') {
  html = `<section><h2>Frequently asked questions</h2><dl><dt><strong>What is the net salary for a cross-border worker in ${escDisplayCantonArg}?</strong></dt><dd>Net salary depends on gross income, marital status and number of children. In the Canton of ${escDisplayCantonArg}, withholding tax ranges from about 2% to 15%. Together with AVS-AI-IPG (5.3%), unemployment insurance (1.1% up to CHF 148,200/year) and LPP (7-18% by age), the typical gross-to-net gap is 18-28%. Use our simulator for a personalised calculation against this listing.</dd><dt><strong>Do cross-border workers need Swiss LAMal health insurance?</strong></dt><dd>People who live in Italy and work in Switzerland must take out Swiss LAMal cover within 3 months of starting work, unless they exercise the right of option to stay in the Italian SSN. The premium is the one each insurer sets for residents of Italy, the same in every canton of work, with the standard model and the ordinary deductible (CHF 300 for adults): <a href="${lamalHrefArg}">compare LAMal premiums</a>.</dd><dt><strong>How do I get a G permit to work in the Canton of ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13th-month salary, vacation and overtime: what does Swiss law say?</strong></dt><dd>The 13th salary is not statutory but is standard practice in Ticino and almost always specified in the contract: paid in December or split into two tranches (June + November). Minimum statutory holiday is 4 weeks (5 weeks for under-20s and over-50s with seniority). Overtime above 40-45 weekly hours, under the Labour Act (LL), is compensated with a 25% premium or equivalent time off within 14 weeks.</dd><dt><strong>What documents do I need to apply for a Swiss job?</strong></dt><dd>For the initial application: CV (European or Swiss format, in a cantonal language), cover letter, and a recent work certificate. After the contract is signed: valid ID card (passport recommended), Italian residence certificate, birth certificate for the G-permit filing, and — for regulated sectors (healthcare, schools, security) — recognition of the Italian degree by SBFI/SEFRI or the relevant cantonal authority, a process that takes 3-6 months.</dd></dl></section>`;
  } else if (locale === 'de') {
- html = `<section><h2>H\u00e4ufig gestellte Fragen</h2><dl><dt><strong>Wie hoch ist das Nettogehalt f\u00fcr Grenzg\u00e4nger im ${escDisplayCantonArg}?</strong></dt><dd>Das Nettogehalt h\u00e4ngt vom Bruttoeinkommen, Familienstand und der Kinderzahl ab. Im Kanton ${escDisplayCantonArg} liegt die Quellensteuer zwischen ca. 2% und 15%. Zusammen mit AHV-IV-EO (5,3%), Arbeitslosenversicherung (1,1% bis CHF 148'200/Jahr) und BVG (7-18% je nach Alter) betr\u00e4gt der typische Brutto-Netto-Abstand 18-28%. Nutzen Sie unseren Simulator f\u00fcr eine personalisierte Berechnung zu diesem Inserat.</dd><dt><strong>Brauchen Grenzg\u00e4nger eine Schweizer KVG-Versicherung?</strong></dt><dd>Wer in Italien wohnt und in der Schweiz arbeitet, muss sich innerhalb von 3 Monaten nach Arbeitsbeginn nach KVG versichern, ausser er nutzt das Optionsrecht zugunsten des italienischen SSN. Es gilt die Pr\u00e4mie, die jede Kasse f\u00fcr Personen mit Wohnsitz in Italien festlegt, in jedem Arbeitskanton gleich, mit Standardmodell und ordentlicher Franchise (CHF 300 f\u00fcr Erwachsene): <a href="${lamalHrefArg}">KVG-Pr\u00e4mien vergleichen</a>.</dd><dt><strong>Wie erhalte ich die G-Bewilligung f\u00fcr eine Anstellung im Kanton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13. Monatslohn, Ferien und \u00dcberzeit: was schreibt das Schweizer Recht vor?</strong></dt><dd>Der 13. Monatslohn ist nicht gesetzlich vorgeschrieben, aber im Tessin Standardpraxis und fast immer im Vertrag spezifiziert: ausgezahlt im Dezember oder in zwei Tranchen (Juni + November) aufgeteilt. Der gesetzliche Ferienanspruch betr\u00e4gt mindestens 4 Wochen (5 Wochen f\u00fcr Unter-20-J\u00e4hrige und \u00dcber-50-J\u00e4hrige mit Anstellungsdauer). \u00dcberzeit \u00fcber die 40-45 Wochenstunden hinaus wird gem\u00e4ss Arbeitsgesetz (ArG) mit 25% Zuschlag oder Freizeitausgleich innerhalb von 14 Wochen kompensiert.</dd><dt><strong>Welche Unterlagen brauche ich f\u00fcr eine Bewerbung in der Schweiz?</strong></dt><dd>F\u00fcr die Erstbewerbung: Lebenslauf (europ\u00e4isches oder Schweizer Format, in einer Kantonssprache), Motivationsschreiben und ein aktuelles Arbeitszeugnis. Nach Vertragsunterzeichnung: g\u00fcltige Identit\u00e4tskarte (Pass empfohlen), italienische Wohnsitzbescheinigung, Geburtsurkunde f\u00fcr die G-Bewilligung und — bei regulierten Branchen (Gesundheit, Schulen, Sicherheit) — die Anerkennung des italienischen Titels durch SBFI/SEFRI oder die zust\u00e4ndige kantonale Beh\u00f6rde, ein Verfahren von 3-6 Monaten.</dd></dl></section>`;
+ html = `<section><h2>H\u00e4ufig gestellte Fragen</h2><dl><dt><strong>Wie hoch ist das Nettogehalt f\u00fcr Grenzg\u00e4nger ${cantonPlacePhrase(escDisplayCantonArg, 'de')}?</strong></dt><dd>Das Nettogehalt h\u00e4ngt vom Bruttoeinkommen, Familienstand und der Kinderzahl ab. Im Kanton ${escDisplayCantonArg} liegt die Quellensteuer zwischen ca. 2% und 15%. Zusammen mit AHV-IV-EO (5,3%), Arbeitslosenversicherung (1,1% bis CHF 148'200/Jahr) und BVG (7-18% je nach Alter) betr\u00e4gt der typische Brutto-Netto-Abstand 18-28%. Nutzen Sie unseren Simulator f\u00fcr eine personalisierte Berechnung zu diesem Inserat.</dd><dt><strong>Brauchen Grenzg\u00e4nger eine Schweizer KVG-Versicherung?</strong></dt><dd>Wer in Italien wohnt und in der Schweiz arbeitet, muss sich innerhalb von 3 Monaten nach Arbeitsbeginn nach KVG versichern, ausser er nutzt das Optionsrecht zugunsten des italienischen SSN. Es gilt die Pr\u00e4mie, die jede Kasse f\u00fcr Personen mit Wohnsitz in Italien festlegt, in jedem Arbeitskanton gleich, mit Standardmodell und ordentlicher Franchise (CHF 300 f\u00fcr Erwachsene): <a href="${lamalHrefArg}">KVG-Pr\u00e4mien vergleichen</a>.</dd><dt><strong>Wie erhalte ich die G-Bewilligung f\u00fcr eine Anstellung im Kanton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13. Monatslohn, Ferien und \u00dcberzeit: was schreibt das Schweizer Recht vor?</strong></dt><dd>Der 13. Monatslohn ist nicht gesetzlich vorgeschrieben, aber im Tessin Standardpraxis und fast immer im Vertrag spezifiziert: ausgezahlt im Dezember oder in zwei Tranchen (Juni + November) aufgeteilt. Der gesetzliche Ferienanspruch betr\u00e4gt mindestens 4 Wochen (5 Wochen f\u00fcr Unter-20-J\u00e4hrige und \u00dcber-50-J\u00e4hrige mit Anstellungsdauer). \u00dcberzeit \u00fcber die 40-45 Wochenstunden hinaus wird gem\u00e4ss Arbeitsgesetz (ArG) mit 25% Zuschlag oder Freizeitausgleich innerhalb von 14 Wochen kompensiert.</dd><dt><strong>Welche Unterlagen brauche ich f\u00fcr eine Bewerbung in der Schweiz?</strong></dt><dd>F\u00fcr die Erstbewerbung: Lebenslauf (europ\u00e4isches oder Schweizer Format, in einer Kantonssprache), Motivationsschreiben und ein aktuelles Arbeitszeugnis. Nach Vertragsunterzeichnung: g\u00fcltige Identit\u00e4tskarte (Pass empfohlen), italienische Wohnsitzbescheinigung, Geburtsurkunde f\u00fcr die G-Bewilligung und — bei regulierten Branchen (Gesundheit, Schulen, Sicherheit) — die Anerkennung des italienischen Titels durch SBFI/SEFRI oder die zust\u00e4ndige kantonale Beh\u00f6rde, ein Verfahren von 3-6 Monaten.</dd></dl></section>`;
  } else {
- html = `<section><h2>Questions fr\u00e9quentes</h2><dl><dt><strong>Quel est le salaire net pour un frontalier au ${escDisplayCantonArg} ?</strong></dt><dd>Le salaire net d\u00e9pend du revenu brut, de l'\u00e9tat civil et du nombre d'enfants. Dans le Canton du ${escDisplayCantonArg}, l'imp\u00f4t \u00e0 la source varie d'environ 2% \u00e0 15%. En ajoutant l'AVS-AI-APG (5,3%), l'assurance ch\u00f4mage (1,1% jusqu'\u00e0 CHF 148'200/an) et la LPP (7-18% selon l'\u00e2ge), l'\u00e9cart brut-net typique est de 18-28%. Utilisez notre simulateur pour un calcul personnalis\u00e9 sur cette offre.</dd><dt><strong>Les frontaliers doivent-ils souscrire \u00e0 la LAMal suisse ?</strong></dt><dd>Les personnes qui habitent en Italie et travaillent en Suisse doivent s'assurer selon la LAMal dans les 3 mois suivant le d\u00e9but du travail, sauf si elles exercent le droit d'option pour rester au SSN italien. La prime est celle que chaque caisse fixe pour les personnes domicili\u00e9es en Italie, identique dans tous les cantons de travail, avec le mod\u00e8le standard et la franchise ordinaire (CHF 300 pour les adultes) : <a href="${lamalHrefArg}">comparer les primes LAMal</a>.</dd><dt><strong>Comment obtenir le permis G pour travailler au Canton du ${escDisplayCantonArg} ?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13e mois, vacances et heures suppl\u00e9mentaires : que pr\u00e9voit le droit suisse ?</strong></dt><dd>Le 13e mois n'est pas obligatoire mais c'est une pratique courante au Tessin et presque toujours mentionn\u00e9e dans le contrat : il est pay\u00e9 en d\u00e9cembre ou r\u00e9parti en deux tranches (juin + novembre). Les vacances l\u00e9gales minimales sont de 4 semaines (5 pour les moins de 20 ans et plus de 50 ans avec anciennet\u00e9). Les heures suppl\u00e9mentaires au-del\u00e0 de 40-45 heures hebdomadaires, selon la loi sur le travail (LTr), sont compens\u00e9es par une majoration de 25% ou par du temps libre \u00e9quivalent dans les 14 semaines.</dd><dt><strong>Quels documents pour postuler \u00e0 un emploi en Suisse ?</strong></dt><dd>Pour la candidature initiale : CV (format europ\u00e9en ou suisse, dans une langue cantonale), lettre de motivation et un certificat de travail r\u00e9cent. Apr\u00e8s la signature du contrat : carte d'identit\u00e9 valable (passeport recommand\u00e9), certificat de r\u00e9sidence italien, acte de naissance pour le d\u00e9p\u00f4t du permis G, et — pour les secteurs r\u00e9glement\u00e9s (sant\u00e9, \u00e9coles, s\u00e9curit\u00e9) — la reconnaissance du titre italien par le SBFI/SEFRI ou l'autorit\u00e9 cantonale comp\u00e9tente, une proc\u00e9dure de 3-6 mois.</dd></dl></section>`;
+ html = `<section><h2>Questions fr\u00e9quentes</h2><dl><dt><strong>Quel est le salaire net pour un frontalier ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>Le salaire net d\u00e9pend du revenu brut, de l'\u00e9tat civil et du nombre d'enfants. ${capitalizeFirst(cantonPlacePhrase(escDisplayCantonArg, 'fr'))}, l'imp\u00f4t \u00e0 la source varie d'environ 2% \u00e0 15%. En ajoutant l'AVS-AI-APG (5,3%), l'assurance ch\u00f4mage (1,1% jusqu'\u00e0 CHF 148'200/an) et la LPP (7-18% selon l'\u00e2ge), l'\u00e9cart brut-net typique est de 18-28%. Utilisez notre simulateur pour un calcul personnalis\u00e9 sur cette offre.</dd><dt><strong>Les frontaliers doivent-ils souscrire \u00e0 la LAMal suisse ?</strong></dt><dd>Les personnes qui habitent en Italie et travaillent en Suisse doivent s'assurer selon la LAMal dans les 3 mois suivant le d\u00e9but du travail, sauf si elles exercent le droit d'option pour rester au SSN italien. La prime est celle que chaque caisse fixe pour les personnes domicili\u00e9es en Italie, identique dans tous les cantons de travail, avec le mod\u00e8le standard et la franchise ordinaire (CHF 300 pour les adultes) : <a href="${lamalHrefArg}">comparer les primes LAMal</a>.</dd><dt><strong>Comment obtenir le permis G pour travailler ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13e mois, vacances et heures suppl\u00e9mentaires : que pr\u00e9voit le droit suisse ?</strong></dt><dd>Le 13e mois n'est pas obligatoire mais c'est une pratique courante au Tessin et presque toujours mentionn\u00e9e dans le contrat : il est pay\u00e9 en d\u00e9cembre ou r\u00e9parti en deux tranches (juin + novembre). Les vacances l\u00e9gales minimales sont de 4 semaines (5 pour les moins de 20 ans et plus de 50 ans avec anciennet\u00e9). Les heures suppl\u00e9mentaires au-del\u00e0 de 40-45 heures hebdomadaires, selon la loi sur le travail (LTr), sont compens\u00e9es par une majoration de 25% ou par du temps libre \u00e9quivalent dans les 14 semaines.</dd><dt><strong>Quels documents pour postuler \u00e0 un emploi en Suisse ?</strong></dt><dd>Pour la candidature initiale : CV (format europ\u00e9en ou suisse, dans une langue cantonale), lettre de motivation et un certificat de travail r\u00e9cent. Apr\u00e8s la signature du contrat : carte d'identit\u00e9 valable (passeport recommand\u00e9), certificat de r\u00e9sidence italien, acte de naissance pour le d\u00e9p\u00f4t du permis G, et — pour les secteurs r\u00e9glement\u00e9s (sant\u00e9, \u00e9coles, s\u00e9curit\u00e9) — la reconnaissance du titre italien par le SBFI/SEFRI ou l'autorit\u00e9 cantonale comp\u00e9tente, une proc\u00e9dure de 3-6 mois.</dd></dl></section>`;
  }
  expiredFaqCache.set(key, html);
  return html;
@@ -16868,7 +16857,7 @@ ${staticAnalyticsHtml}
     hasTrafficAdSnippet: __slKeepProse,
     alternates,
     breadcrumbs: [
-     { name: 'Frontaliere Ticino', href: `${BASE_URL}/` },
+     { name: 'Frontaliere Ticino', href: localeHomeUrl(locale, BASE_URL) },
      { name: cantonSectionName(locale, displayCanton), href: `${BASE_URL}${listingPath}` },
      { name: jobTitle, href: selfUrl },
     ],
@@ -17123,15 +17112,15 @@ ${staticAnalyticsHtml}
  if (locale === 'it') {
  const searchSugParts: string[] = [];
  if (jobCompany) searchSugParts.push(`<p>Scopri tutte le <a href="${listingPath}">posizioni aperte</a> sul nostro job board.</p>`);
- if (hasRealTitle && jobLocation) searchSugParts.push(`<p>Cerca altre offerte nella zona: <a href="${listingPath}">Lavoro in ${esc(displayCanton)}</a></p>`);
+ if (hasRealTitle && jobLocation) searchSugParts.push(`<p>Cerca altre offerte nella zona: <a href="${listingPath}">Lavoro ${esc(cantonPlacePhrase(displayCanton, 'it'))}</a></p>`);
  searchSugParts.push(`<p>Torna alla <a href="${listingPath}">Job Board completa</a> per trovare la tua prossima opportunit\u00e0 lavorativa come frontaliere in Svizzera.</p>`);
- staticBodyParts.push(`<section><h2>Cerca offerte in ${esc(displayCanton)}</h2>${searchSugParts.join('\n')}</section>`);
+ staticBodyParts.push(`<section><h2>Cerca offerte ${esc(cantonPlacePhrase(displayCanton, 'it'))}</h2>${searchSugParts.join('\n')}</section>`);
  } else if (locale === 'en') {
  staticBodyParts.push(`<section><h2>Find jobs in ${esc(displayCanton)}</h2><p>Browse our <a href="${listingPath}">complete job board</a>.</p>${hasRealTitle && jobLocation ? `<p>Search for more jobs near ${esc(jobLocation)}: <a href="${listingPath}">Jobs in ${esc(displayCanton)}</a></p>` : ''}<p>Find your next opportunity as a cross-border worker in Switzerland.</p></section>`);
  } else if (locale === 'de') {
- staticBodyParts.push(`<section><h2>${hasRealTitle ? `Stellen suchen im ${esc(displayCanton)}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Durchsuchen Sie unser <a href="${listingPath}">komplettes Job Board</a>.</p>${hasRealTitle && jobLocation ? `<p>Weitere Stellen in der N\u00e4he von ${esc(jobLocation)}: <a href="${listingPath}">Jobs im ${esc(displayCanton)}</a></p>` : ''}<p>Finden Sie Ihre n\u00e4chste Stelle als Grenzg\u00e4nger in der Schweiz.</p></section>`);
+ staticBodyParts.push(`<section><h2>${hasRealTitle ? `Stellen suchen ${esc(cantonPlacePhrase(displayCanton, 'de'))}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Durchsuchen Sie unser <a href="${listingPath}">komplettes Job Board</a>.</p>${hasRealTitle && jobLocation ? `<p>Weitere Stellen in der N\u00e4he von ${esc(jobLocation)}: <a href="${listingPath}">Jobs ${esc(cantonPlacePhrase(displayCanton, 'de'))}</a></p>` : ''}<p>Finden Sie Ihre n\u00e4chste Stelle als Grenzg\u00e4nger in der Schweiz.</p></section>`);
  } else {
- staticBodyParts.push(`<section><h2>${hasRealTitle ? `Chercher des offres au ${esc(displayCanton)}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Parcourez notre <a href="${listingPath}">job board complet</a>.</p>${hasRealTitle && jobLocation ? `<p>Recherchez d'autres offres pr\u00e8s de ${esc(jobLocation)}: <a href="${listingPath}">Emplois au ${esc(displayCanton)}</a></p>` : ''}<p>Trouvez votre prochaine opportunit\u00e9 en tant que frontalier en Suisse.</p></section>`);
+ staticBodyParts.push(`<section><h2>${hasRealTitle ? `Chercher des offres ${esc(cantonPlacePhrase(displayCanton, 'fr'))}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Parcourez notre <a href="${listingPath}">job board complet</a>.</p>${hasRealTitle && jobLocation ? `<p>Recherchez d'autres offres pr\u00e8s de ${esc(jobLocation)}: <a href="${listingPath}">Emplois ${esc(cantonPlacePhrase(displayCanton, 'fr'))}</a></p>` : ''}<p>Trouvez votre prochaine opportunit\u00e9 en tant que frontalier en Suisse.</p></section>`);
  }
 
  // --- Frontalier info section: extended with permit-mechanics, gross-to-net
@@ -17151,7 +17140,7 @@ ${staticAnalyticsHtml}
  } else if (locale === 'de') {
  staticBodyParts.push(`<section><h2>Informationen f\u00fcr Grenzg\u00e4nger</h2><p>${jobCompany ? `${esc(jobCompany)} befindet sich` : 'Diese Stelle befand sich'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} im Kanton ${esc(displayCanton)}. Grenzg\u00e4nger ben\u00f6tigen eine <strong>G-Bewilligung</strong> (j\u00e4hrlich erneuerbar), um in der Schweiz zu arbeiten. Der Kanton ${esc(displayCanton)} erhebt eine <strong>Quellensteuer</strong> mit variablen S\u00e4tzen auf das Bruttoeinkommen. Seit 2024 gilt das <strong>Neue Steuerabkommen</strong> mit konkurrierender Besteuerung zwischen Italien und der Schweiz.</p><p>Die Schweizer Sozialabgaben umfassen AHV (5,3%), Arbeitslosenversicherung (1,1%) und BVG (berufliche Vorsorge). Nutzen Sie unseren <a href="${taxUrl}">kostenlosen Steuersimulator</a>, um Ihr Nettogehalt zu berechnen und die Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendelweg und Lebensqualit\u00e4t.</strong> ${jobLocation ? `Arbeiten in ${esc(jobLocation)} bedeutet ` : `Arbeiten im Kanton ${esc(displayCanton)} bedeutet `}einen t\u00e4glichen Pendelweg, der von der Wahl des Grenz\u00fcbergangs abh\u00e4ngt: Brogeda (Autobahn A2) und Chiasso-Strasse decken das Mendrisiotto und das Luganese ab; Stabio und Gaggiolo bedienen Pendler aus der Provinz Varese; Ponte Tresa ist der historische Zugang f\u00fcr Luino und die Region Verbano. In Stosszeiten dauert eine Strecke Como-Lugano 25-50 Minuten; Varese-Lugano typischerweise 35-60 Minuten. F\u00fcr alle, die einen Umzug ins Tessin erw\u00e4gen, betr\u00e4gt die durchschnittliche Miete f\u00fcr eine 3,5-Zimmer-Wohnung in Lugano CHF 1'500-2'200/Monat, gegen\u00fcber EUR 600-900 f\u00fcr eine vergleichbare Wohnung in der Provinz Como. Das schweizerische Gesundheitsnetz (KVG) bietet k\u00fcrzere Zugangszeiten als der italienische SSN, kostet aber: 2026 liegt die mittlere Pr\u00e4mie im Tessin bei CHF 681 pro Monat f\u00fcr Erwachsene mit Franchise CHF 300 — ein erheblicher Posten in jedem Netto-zu-Netto-Vergleich.</p></section>`);
  } else {
- staticBodyParts.push(`<section><h2>Informations pour les frontaliers</h2><p>${jobCompany ? `${esc(jobCompany)} se trouve` : 'Ce poste se trouvait'}${jobLocation ? ` \u00e0 ${esc(jobLocation)}` : ''} dans le Canton du ${esc(displayCanton)}. Les travailleurs frontaliers ont besoin d'un <strong>permis G</strong> (renouvelable annuellement) pour travailler en Suisse. Le Canton du ${esc(displayCanton)} applique un <strong>imp\u00f4t \u00e0 la source</strong> \u00e0 taux variable sur le revenu brut. Depuis 2024, le <strong>Nouvel Accord fiscal</strong> introduit une imposition concurrente entre l'Italie et la Suisse.</p><p>Les cotisations sociales suisses comprennent l'AVS (5,3%), l'assurance ch\u00f4mage (1,1%) et la LPP (pr\u00e9voyance professionnelle). Utilisez notre <a href="${taxUrl}">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Trajet et qualit\u00e9 de vie.</strong> ${jobLocation ? `Travailler \u00e0 ${esc(jobLocation)} signifie ` : `Travailler dans le Canton du ${esc(displayCanton)} signifie `}un trajet quotidien qui d\u00e9pend du poste-fronti\u00e8re choisi : Brogeda (autoroute A2) et Chiasso-route couvrent le Mendrisiotto et le Luganese ; Stabio et Gaggiolo desservent les pendulaires partant de la province de Var\u00e8se ; Ponte Tresa est l'acc\u00e8s historique pour Luino et la r\u00e9gion du Verbano. En heure de pointe, un trajet C\u00f4me-Lugano dure 25-50 minutes ; Var\u00e8se-Lugano typiquement 35-60. Pour qui envisage un d\u00e9m\u00e9nagement au Tessin, le loyer moyen d'un 3,5 pi\u00e8ces \u00e0 Lugano est de CHF 1'500-2'200/mois, contre EUR 600-900 pour un appartement \u00e9quivalent en province de C\u00f4me. Le r\u00e9seau de soins suisse (LAMal) offre des temps d'acc\u00e8s plus courts que le SSN italien, mais avec une prime dont la m\u00e9diane 2026 au Tessin est de CHF 681 par mois pour un adulte avec une franchise de CHF 300 — un poste de d\u00e9pense significatif \u00e0 int\u00e9grer dans toute comparaison net-net.</p></section>`);
+ staticBodyParts.push(`<section><h2>Informations pour les frontaliers</h2><p>${jobCompany ? `${esc(jobCompany)} se trouve` : 'Ce poste se trouvait'}${jobLocation ? ` \u00e0 ${esc(jobLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}. Les travailleurs frontaliers ont besoin d'un <strong>permis G</strong> (renouvelable annuellement) pour travailler en Suisse. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un <strong>imp\u00f4t \u00e0 la source</strong> \u00e0 taux variable sur le revenu brut. Depuis 2024, le <strong>Nouvel Accord fiscal</strong> introduit une imposition concurrente entre l'Italie et la Suisse.</p><p>Les cotisations sociales suisses comprennent l'AVS (5,3%), l'assurance ch\u00f4mage (1,1%) et la LPP (pr\u00e9voyance professionnelle). Utilisez notre <a href="${taxUrl}">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Trajet et qualit\u00e9 de vie.</strong> ${jobLocation ? `Travailler \u00e0 ${esc(jobLocation)} signifie ` : `Travailler ${esc(cantonPlacePhrase(displayCanton, 'fr'))} signifie `}un trajet quotidien qui d\u00e9pend du poste-fronti\u00e8re choisi : Brogeda (autoroute A2) et Chiasso-route couvrent le Mendrisiotto et le Luganese ; Stabio et Gaggiolo desservent les pendulaires partant de la province de Var\u00e8se ; Ponte Tresa est l'acc\u00e8s historique pour Luino et la r\u00e9gion du Verbano. En heure de pointe, un trajet C\u00f4me-Lugano dure 25-50 minutes ; Var\u00e8se-Lugano typiquement 35-60. Pour qui envisage un d\u00e9m\u00e9nagement au Tessin, le loyer moyen d'un 3,5 pi\u00e8ces \u00e0 Lugano est de CHF 1'500-2'200/mois, contre EUR 600-900 pour un appartement \u00e9quivalent en province de C\u00f4me. Le r\u00e9seau de soins suisse (LAMal) offre des temps d'acc\u00e8s plus courts que le SSN italien, mais avec une prime dont la m\u00e9diane 2026 au Tessin est de CHF 681 par mois pour un adulte avec une franchise de CHF 300 — un poste de d\u00e9pense significatif \u00e0 int\u00e9grer dans toute comparaison net-net.</p></section>`);
  }
 
  } // end STRIP_EXPIRED_JOB_PROSE guard (Informazioni per frontalieri)
@@ -17258,7 +17247,7 @@ ${staticAnalyticsHtml}
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: BASE_URL + '/' },
+ { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
  { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, displayCanton), item: `${BASE_URL}${listingPath}` },
  { '@type': 'ListItem', position: 3, name: jobTitle },
  ],
@@ -18759,7 +18748,7 @@ ${staticAnalyticsHtml}
    '@context': 'https://schema.org',
    '@type': 'BreadcrumbList',
    itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: `${BASE_URL}/` },
+    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
     { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(canton, locale)), item: `${BASE_URL}${withSlash(listingPath)}` },
     { '@type': 'ListItem', position: 3, name: titleRaw },
    ],
