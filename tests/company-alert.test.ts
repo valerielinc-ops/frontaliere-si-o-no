@@ -1445,16 +1445,15 @@ describe('the CTA reaches every job-detail surface (#5012)', () => {
     }
   });
 
-  it('the orphan view follows only an employer the slug actually matched', () => {
-    // slugParts.company is null when no known employer matched. Following a
-    // guessed name would persist an alert key that never matches a job — an
-    // subscription that silently never fires.
+  it('the orphan view follows only the employer of an open vacancy', () => {
+    // The slug only suggests a name. Following it would persist an alert key
+    // that may never match a job — a subscription that silently never fires.
+    // Behaviour: tests/job-inactive-canton-links.test.tsx.
     const orphan = readRepoFile('components/community/JobOrphanView.tsx');
-    expect(orphan).toContain('const companyFollowCta = slugParts.company ?');
-    // …and reuses the ONE derived key, rather than re-deriving a second one
-    // that could disagree about which employer the slug names.
-    expect(orphan).toContain('const derivedCompanyKey = useMemo(');
-    expect(orphan).toContain('companyKey={derivedCompanyKey || null}');
+    expect(orphan).toContain('const companyFollowCta = employer?.company ?');
+    // …with the vacancy's own name and key, which the hub link uses too.
+    expect(orphan).toContain('company={employer.company}');
+    expect(orphan).toContain('companyKey={employer.companyKey || null}');
   });
 
   it('the alerts cache is shared, so a follow from any surface invalidates it', () => {

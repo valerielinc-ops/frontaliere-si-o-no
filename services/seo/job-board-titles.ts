@@ -21,6 +21,8 @@
  *                            correct. Scoped callers pass the real canton
  *                            or city through `location`, which the builder
  *                            preserves before applying its length cap.
+ *                            The Ticino-only hub passes `region` («in
+ *                            Ticino», «au Tessin») from the canton data.
  *   - Recency (last N days): "Offerte Lavoro Ticino Ultimi {N} Giorni — {M} Nuove 2026"
  *
  * Each function takes a numeric live-job count read from `data/jobs.json`
@@ -37,6 +39,7 @@
  * Google counts visible characters, not UTF-16 code units.
  */
 
+import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from '../../build-plugins/shared/cityPhrases';
 import { buildTitleWithBrand, stableTitleToken } from '../../build-plugins/shared/titleSuffix';
@@ -119,18 +122,12 @@ interface CantonLandingArgs {
   year: number;
 }
 
-function germanCantonTitlePlace(display: string): string {
-  if (['Tessin', 'Wallis', 'Jura'].includes(display)) return `im ${display}`;
-  if (display === 'Schweiz') return 'in der Schweiz';
-  return `in ${display}`;
+export function germanCantonTitlePlace(display: string): string {
+  return cantonPlacePhrase(display, 'de');
 }
 
 export function frenchCantonTitlePlace(display: string): string {
-  if (display === 'Suisse') return 'en Suisse';
-  if (display === 'Tessin' || display === 'Jura') return `au ${display}`;
-  if (display === 'Grisons') return `aux ${display}`;
-  if (display === 'Valais') return `en ${display}`;
-  return `dans le canton de ${display}`;
+  return cantonPlacePhrase(display, 'fr');
 }
 
 /**
@@ -163,15 +160,18 @@ export function buildCantonLandingTitle({
   let fallback: string;
   let qualifier: string;
   switch (locale) {
-    case 'it':
+    case 'it': {
+      // «a Ginevra», «nei Grigioni»: the preposition belongs to the canton.
+      const inPlace = cantonPlacePhrase(location, 'it');
       dynamic = n > 0
-        ? `Offerte di lavoro in ${location} ${year} — ${n} posti oggi`
-        : `Offerte di lavoro in ${location} ${year} — Aggiornate ogni giorno`;
-      fresh = `Offerte di lavoro in ${location} ${year} — Aggiornate ogni giorno`;
-      compact = `Offerte di lavoro in ${location} ${year}`;
-      fallback = `Offerte di lavoro in ${location}`;
+        ? `Offerte di lavoro ${inPlace} ${year} — ${n} posti oggi`
+        : `Offerte di lavoro ${inPlace} ${year} — Aggiornate ogni giorno`;
+      fresh = `Offerte di lavoro ${inPlace} ${year} — Aggiornate ogni giorno`;
+      compact = `Offerte di lavoro ${inPlace} ${year}`;
+      fallback = `Offerte di lavoro ${inPlace}`;
       qualifier = 'in Svizzera';
       break;
+    }
     case 'en':
       dynamic = n > 0
         ? `Jobs in ${location} ${year} — ${n} openings today`
@@ -513,6 +513,13 @@ interface EmployerHubArgs {
    * same SERP title after `trimToMax`.
    */
   location?: string;
+  /** `location` is a canton, so it takes the canton's preposition, not the town's. */
+  locationIsCanton?: boolean;
+  /**
+   * «in <canton>» phrase of a hub that lists one canton only, from
+   * `cantonPlacePhrase`. Without it the unscoped title says Switzerland.
+   */
+  region?: string;
 }
 
 /**
@@ -542,6 +549,8 @@ export function buildEmployerHubTitle({
   count,
   year,
   location,
+  region,
+  locationIsCanton,
 }: EmployerHubArgs): string {
   const n = safeCount(count);
   const co = companyDisplay;
@@ -554,55 +563,59 @@ export function buildEmployerHubTitle({
   // titles for e.g. the Bern and Zurich KSML routes.
   if (place) {
     const shortCo = compactEmployerName(co);
+    // «a Lugano» but «in Ticino», «à Lugano» but «au Tessin».
+    const atPlace = locationIsCanton
+      ? cantonAtPhrase(place, locale)
+      : `${locale === 'it' ? 'a' : locale === 'fr' ? 'à' : 'in'} ${place}`;
     const scopedCandidates = (() => {
       switch (locale) {
         case 'it':
           return [
             n > 0
-              ? `${co}: offerte di lavoro a ${place} — ${n} posizioni aperte`
-              : `${co}: offerte di lavoro a ${place} — Candidature aperte`,
+              ? `${co}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              : `${co}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `${shortCo}: offerte di lavoro a ${place} — ${n} posizioni aperte`
-              : `${shortCo}: offerte di lavoro a ${place} — Candidature aperte`,
+              ? `${shortCo}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              : `${shortCo}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `Offerte a ${place}: ${shortCo} — ${n} posti`
-              : `Offerte di lavoro a ${place}: ${shortCo} — Candidati oggi`,
+              ? `Offerte ${atPlace}: ${shortCo} — ${n} posti`
+              : `Offerte di lavoro ${atPlace}: ${shortCo} — Candidati oggi`,
           ];
         case 'en':
           return [
             n > 0
-              ? `${co}: jobs in ${place} — ${n} open roles`
-              : `${co}: jobs in ${place} — Open roles updated`,
+              ? `${co}: jobs ${atPlace} — ${n} open roles`
+              : `${co}: jobs ${atPlace} — Open roles updated`,
             n > 0
-              ? `${shortCo}: jobs in ${place} — ${n} open roles`
-              : `${shortCo}: jobs in ${place} — Open roles updated`,
+              ? `${shortCo}: jobs ${atPlace} — ${n} open roles`
+              : `${shortCo}: jobs ${atPlace} — Open roles updated`,
             n > 0
               ? `Jobs ${place}: ${shortCo} — ${n} roles`
-              : `Jobs in ${place}: ${shortCo} — Apply today`,
+              : `Jobs ${atPlace}: ${shortCo} — Apply today`,
           ];
         case 'de':
           return [
             n > 0
-              ? `${co}: offene Stellen in ${place} — ${n} Jobs`
-              : `${co}: offene Stellen in ${place} — Bewerben`,
+              ? `${co}: offene Stellen ${atPlace} — ${n} Jobs`
+              : `${co}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
-              ? `${shortCo}: offene Stellen in ${place} — ${n} Jobs`
-              : `${shortCo}: offene Stellen in ${place} — Bewerben`,
+              ? `${shortCo}: offene Stellen ${atPlace} — ${n} Jobs`
+              : `${shortCo}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
               ? `Jobs ${place}: ${shortCo} — ${n} Stellen`
-              : `Jobs in ${place}: ${shortCo} — Jetzt bewerben`,
+              : `Jobs ${atPlace}: ${shortCo} — Jetzt bewerben`,
           ];
         case 'fr':
           return [
             n > 0
-              ? `${co} : offres d’emploi à ${place} — ${n} postes`
-              : `${co} : offres d’emploi à ${place} — Postuler`,
+              ? `${co} : offres d’emploi ${atPlace} — ${n} postes`
+              : `${co} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
-              ? `${shortCo} : offres d’emploi à ${place} — ${n} postes`
-              : `${shortCo} : offres d’emploi à ${place} — Postuler`,
+              ? `${shortCo} : offres d’emploi ${atPlace} — ${n} postes`
+              : `${shortCo} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
               ? `Emplois ${place} : ${shortCo} — ${n} postes`
-              : `Emplois à ${place} : ${shortCo} — Postulez`,
+              : `Emplois ${atPlace} : ${shortCo} — Postulez`,
           ];
       }
     })();
@@ -622,27 +635,29 @@ export function buildEmployerHubTitle({
     return scopedTitle;
   }
 
+  const where = region
+    || (locale === 'it' ? 'in Svizzera' : locale === 'en' ? 'in Switzerland' : locale === 'de' ? 'in der Schweiz' : 'en Suisse');
   let base: string;
   switch (locale) {
     case 'it':
       base = n > 0
-        ? `Lavorare da ${co} in Svizzera ${year} — ${n} posizioni aperte`
-        : `Lavorare da ${co} in Svizzera ${year} — Candidature Aperte`;
+        ? `Lavorare da ${co} ${where} ${year} — ${n} posizioni aperte`
+        : `Lavorare da ${co} ${where} ${year} — Candidature Aperte`;
       break;
     case 'en':
       base = n > 0
-        ? `Work at ${co} in Switzerland ${year} — ${n} open roles`
-        : `Work at ${co} in Switzerland ${year} — Open Roles Updated`;
+        ? `Work at ${co} ${where} ${year} — ${n} open roles`
+        : `Work at ${co} ${where} ${year} — Open Roles Updated`;
       break;
     case 'de':
       base = n > 0
-        ? `Arbeiten bei ${co} in der Schweiz ${year} — ${n} offene Stellen`
-        : `Arbeiten bei ${co} in der Schweiz ${year} — Offene Stellen`;
+        ? `Arbeiten bei ${co} ${where} ${year} — ${n} offene Stellen`
+        : `Arbeiten bei ${co} ${where} ${year} — Offene Stellen`;
       break;
     case 'fr':
       base = n > 0
-        ? `Travailler chez ${co} en Suisse ${year} — ${n} postes ouverts`
-        : `Travailler chez ${co} en Suisse ${year} — Postes Ouverts`;
+        ? `Travailler chez ${co} ${where} ${year} — ${n} postes ouverts`
+        : `Travailler chez ${co} ${where} ${year} — Postes Ouverts`;
       break;
   }
   base = trimToMax(base);

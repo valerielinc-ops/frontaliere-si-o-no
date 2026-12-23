@@ -160,6 +160,47 @@ describe('Offer status gated behind auth (logged-out)', () => {
   } finally { delete seeded.__STATIC_BODY_HTML__; }
  });
 
+ it('presents an unproven job URL as the list of open vacancies the build wrote, never above the gate', () => {
+  const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
+  seeded.__STATIC_BODY_HTML__ = '<h1 data-job-landing="TI">Lavoro da cuoco a Lugano: offerte attive</h1><section><h2>Annunci aperti</h2><ul><li><a href="/cerca-lavoro-ticino/cuoco-osteria-lugano/">Cuoco</a> — Osteria Uno, Lugano</li></ul></section>';
+  try {
+   const { container, rerender } = render(<JobOrphanView slug="cuoco-supsi-lugano" hasAccess={false} />);
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro da cuoco a Lugano: offerte attive');
+   const gate = container.querySelector('#job-auth-gate')!;
+   const list = container.querySelector('[data-job-orphan-related-grid]')!;
+   expect(gate.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(container.textContent).not.toMatch(/non è più disponibile|supsi/i);
+   expect(container.querySelector('[data-company-follow-inline]')).toBeNull();
+   rerender(<JobOrphanView slug="cuoco-supsi-lugano" hasAccess />);
+   expect(container.textContent).not.toMatch(/non è più disponibile/i);
+  } finally { delete seeded.__STATIC_BODY_HTML__; }
+ });
+
+ it('does not carry the page the visitor landed on over to a URL opened from there', () => {
+  const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
+  seeded.__STATIC_BODY_HTML__ = '<h1>Annuncio di partenza</h1><section data-job-description-full><p>Testo di partenza</p></section>';
+  const landingUrl = window.location.pathname;
+  try {
+   const { container, rerender } = render(<JobOrphanView slug="annuncio-di-partenza" canton="TI" hasAccess />);
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Annuncio di partenza');
+   const opened = 'commessa-abbigliamento-migros-lugano';
+   window.history.pushState({}, '', `/cerca-lavoro-ticino/${opened}/`);
+   // Before access nothing says the ad is gone, nor whose it was.
+   rerender(<JobOrphanView slug={opened} canton="TI" hasAccess={false} />);
+   expect(container.querySelector('#job-auth-gate')).not.toBeNull();
+   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Lavoro in Svizzera: offerte attive');
+   expect(container.textContent).not.toMatch(/partenza|abbigliamento|migros|non è più disponibile/i);
+   expect(container.querySelector('[data-company-follow-inline]')).toBeNull();
+   // After it, the visitor may know the ad is gone.
+   rerender(<JobOrphanView slug={opened} canton="TI" hasAccess />);
+   expect(container.textContent).not.toMatch(/partenza|abbigliamento|migros/i);
+   expect(container.textContent).toMatch(/non è più disponibile/i);
+  } finally {
+   window.history.replaceState({}, '', landingUrl);
+   delete seeded.__STATIC_BODY_HTML__;
+  }
+ });
+
  it('shows the historical body to a crawler without adding a duplicate H1', () => {
   vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Googlebot');
   const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };

@@ -11,7 +11,7 @@
  * locally so `npm test` keeps working without a full build.
  */
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   SECTOR_HUB_KEYS,
@@ -73,6 +73,19 @@ describe('Phase 3B — sector landing prosa block (data layer)', () => {
     }
   });
 
+  it('no build plugin calls require() inside an ES module', () => {
+    // Vitest defines `require`, the build does not: a call inside try/catch
+    // passed every test here and hid the curated prose in production.
+    const dir = join(ROOT_DIR, 'build-plugins');
+    const offenders = readdirSync(dir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.ts'))
+      .filter((file) => {
+        const source = readFileSync(join(dir, file), 'utf-8');
+        return !source.includes('createRequire') && /^(?!\s*(?:\*|\/\/)).*(?<![\w.`])require\(/m.test(source);
+      });
+    expect(offenders).toEqual([]);
+  });
+
   it('falls back to a generic block when sector key is missing', () => {
     const block = buildSectorProse('not-a-real-sector-xyz', 'it', 'Test', {});
     expect(block.curated).toBe(false);
@@ -91,7 +104,7 @@ describe('Phase 3B — sector landing prosa block (data layer)', () => {
       );
       const entry = data[sector]?.it;
       const hasCuratedData = !!(
-        entry && entry.intro && entry.salaryRange && entry.requirements && entry.trend
+        entry && entry.intro && entry.salaryRange && entry.requirements
       );
       // Sectors backed by curated data MUST render the curated block (no silent
       // downgrade to fallback for an entry that exists).

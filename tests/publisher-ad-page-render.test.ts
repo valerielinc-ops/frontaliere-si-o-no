@@ -306,7 +306,7 @@ describe('publisherAdPagesPlugin — emitted employer profile identity', () => {
           canton: 'TI',
           postingDateSource: 'reported',
           postedDate: new Date(Date.now() - 86400000).toISOString(),
-          description: 'Ruolo software presso Acme Corp con responsabilità su prodotti digitali e collaborazione con il team di Lugano.',
+          description: 'Ruolo software presso Acme Corp con responsabilità su prodotti digitali e collaborazione con il team di Lugano. Seguirai campagne da 200000 impression e 5000 clic al mese.',
           employmentType: 'FULL_TIME',
           tier: 'free',
         }]),
@@ -326,6 +326,8 @@ describe('publisherAdPagesPlugin — emitted employer profile identity', () => {
       const jobPosting = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
         .map((match) => JSON.parse(match[1]) as Record<string, unknown>)
         .find((schema) => schema['@type'] === 'JobPosting');
+      // The shared shell refuses search statistics, never an employer's own text.
+      expect(html).toContain('200000 impression e 5000 clic');
       expect(jobPosting?.hiringOrganization).toMatchObject({
         '@id': 'https://frontaliereticino.ch/aziende/acme-corp/#organization',
         url: 'https://frontaliereticino.ch/aziende/acme-corp/',

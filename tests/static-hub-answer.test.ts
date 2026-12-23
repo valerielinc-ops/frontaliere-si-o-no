@@ -5,7 +5,7 @@ import { renderHubJobAnswer } from '@/build-plugins/shared/hubJobAnswer';
 const ANSWER = renderHubJobAnswer({
   locale: 'it',
   where: 'in Ticino',
-  facts: { active: 1320, recent: 194 },
+  facts: { active: 1320, recent: 194, newest: '2026-12-22' },
   sectors: [{ label: 'Infermieri', count: 40, href: '/cerca-lavoro-ticino/infermieri/' }],
   employers: [],
 });

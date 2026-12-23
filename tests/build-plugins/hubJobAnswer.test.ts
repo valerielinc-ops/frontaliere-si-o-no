@@ -20,6 +20,7 @@ describe('summarizeHubJobs', () => {
     expect(summarize(JOBS)).toEqual({
       active: 7,
       recent: 4,
+      newest: null,
       sectors: [{ key: 'autisti', count: 3 }, { key: 'infermieri', count: 2 }],
       employers: [
         { id: 'alfa', name: 'Alfa SA', count: 3 },
@@ -35,26 +36,43 @@ describe('summarizeHubJobs', () => {
   });
 
   it('does not call one job a trend', () => {
-    expect(summarize([JOBS[5]])).toEqual({ active: 1, recent: 0, sectors: [], employers: [] });
+    expect(summarize([JOBS[5]])).toEqual({ active: 1, recent: 0, newest: null, sectors: [], employers: [] });
+  });
+});
+
+describe('newest job of the hub', () => {
+  const dated = (age: number, id: number) => ({ ...job(id, 'Alfa SA', null, 40), datePosted: daysBefore(age).slice(0, 10), postingDateSource: 'reported' });
+
+  it('is the newest reported date, whatever day the build runs', () => {
+    const jobs = [dated(20, 1), dated(9, 2)];
+    const at = (now: Date) => summarizeHubJobs(jobs, { fieldsOf: () => [], employerIdOf: () => '', now }).newest;
+    expect(at(NOW)).toBe('2026-12-14');
+    expect(at(new Date(NOW.getTime() + 3 * 86_400_000))).toBe('2026-12-14');
+  });
+
+  it('stays out when it would contradict the jobs of the last 7 days', () => {
+    expect(summarizeHubJobs([dated(20, 1), JOBS[0]], { fieldsOf: () => [], employerIdOf: () => '', now: NOW }))
+      .toMatchObject({ recent: 1, newest: null });
   });
 });
 
 describe('renderHubJobAnswer', () => {
   const where = { it: 'a Lugano', en: 'in Lugano', de: 'in Lugano', fr: 'à Lugano' } as const;
-  const render = (locale: keyof typeof where, active: number, recent: number, items: Array<{ label: string; count: number; href?: string }> = []) =>
-    renderHubJobAnswer({ locale, where: where[locale], facts: { active, recent }, sectors: items, employers: [], now: NOW });
+  const render = (locale: keyof typeof where, active: number, recent: number, items: Array<{ label: string; count: number; href?: string }> = [], newest: string | null = '2026-12-22') =>
+    renderHubJobAnswer({ locale, where: where[locale], facts: { active, recent, newest }, sectors: items, employers: [] });
 
-  it('answers in the four languages with the numbers and the day', () => {
-    expect(text(render('it', 1234, 41))).toBe(`A Lugano ci sono ${(1234).toLocaleString('de-CH')} offerte di lavoro attive al 23 dicembre 2026, di cui 41 pubblicate negli ultimi 7 giorni.`);
-    expect(text(render('en', 12, 4))).toBe('There are 12 open jobs in Lugano as of 23 December 2026, 4 of them posted in the last 7 days.');
-    expect(text(render('de', 12, 4))).toBe('In Lugano sind 12 Stellen offen (Stand 23. Dezember 2026), davon 4 aus den letzten 7 Tagen.');
-    expect(text(render('fr', 12, 4))).toBe('Au 23 décembre 2026, 12 offres d’emploi sont ouvertes à Lugano, dont 4 publiées ces 7 derniers jours.');
+  it('answers in the four languages with the numbers and the day of the newest job', () => {
+    expect(text(render('it', 1234, 41))).toBe(`A Lugano ci sono ${(1234).toLocaleString('de-CH')} offerte di lavoro attive, di cui 41 pubblicate negli ultimi 7 giorni; la più recente è del 22 dicembre 2026.`);
+    expect(text(render('en', 12, 4))).toBe('There are 12 open jobs in Lugano, 4 of them posted in the last 7 days; the newest is from 22 December 2026.');
+    expect(text(render('de', 12, 4))).toBe('In Lugano sind 12 Stellen offen, davon 4 aus den letzten 7 Tagen; die neueste ist vom 22. Dezember 2026.');
+    expect(text(render('fr', 12, 4))).toBe('À Lugano, 12 offres d’emploi sont ouvertes, dont 4 publiées ces 7 derniers jours\u00a0; la plus récente date du 22 décembre 2026.');
   });
 
   it('agrees with a single job and leaves out what is not there', () => {
-    expect(text(render('it', 1, 1))).toBe('A Lugano c’è 1 offerta di lavoro attiva al 23 dicembre 2026, di cui 1 pubblicata negli ultimi 7 giorni.');
-    expect(text(render('de', 1, 0))).toBe('In Lugano ist 1 Stelle offen (Stand 23. Dezember 2026).');
-    expect(text(render('fr', 1, 0))).toBe('Au 23 décembre 2026, 1 offre d’emploi est ouverte à Lugano.');
+    expect(text(render('it', 1, 1, [], '2026-12-08'))).toBe('A Lugano c’è 1 offerta di lavoro attiva, pubblicata l’8 dicembre 2026.');
+    expect(text(render('it', 5, 1, [], null))).toBe('A Lugano ci sono 5 offerte di lavoro attive, di cui 1 pubblicata negli ultimi 7 giorni.');
+    expect(text(render('de', 1, 0))).toBe('In Lugano ist 1 Stelle offen, ausgeschrieben am 22. Dezember 2026.');
+    expect(text(render('fr', 1, 0, [], null))).toBe('À Lugano, 1 offre d’emploi est ouverte.');
     expect(render('it', 0, 0)).toBe('');
   });
 

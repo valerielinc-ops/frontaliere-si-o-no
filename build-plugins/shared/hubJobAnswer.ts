@@ -3,10 +3,14 @@
  * jobs are open, how many appeared in the last 7 days, which fields and which
  * employers have the most. Every number is counted on the jobs of that hub, so
  * no two hubs say the same thing, and a fact the jobs do not support is left
- * out instead of being filled in.
+ * out instead of being filled in. The date is the one of the newest job, never
+ * the build day: a page whose jobs did not change keeps its bytes
+ * (tests/seo/job-section-build-clock-bytes.test.ts).
  */
 import { hubShownPostingMs } from './hubLatestOrder';
 import { escHtml } from './htmlEscape';
+import { formatPostingDay } from './jobPostedDate';
+import { latestReportedPostingDay } from './latestPostingDate';
 
 export type HubAnswerLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -16,10 +20,14 @@ export interface HubAnswerItem {
   href?: string;
 }
 
+type HubAnswerNumbers = Pick<HubJobFacts, 'active' | 'recent' | 'newest'>;
+
 export interface HubJobFacts {
   active: number;
   /** Jobs whose shown posting date falls in the last 7 days. */
   recent: number;
+  /** Day (YYYY-MM-DD) of the newest reported posting date, as in the page kicker. */
+  newest: string | null;
   /** Fields with at least two jobs, most jobs first. */
   sectors: Array<{ key: string; count: number }>;
   /** Employers with at least two jobs, most jobs first. `id` is the slug of the employer page. */
@@ -68,9 +76,13 @@ export function summarizeHubJobs<T extends HubAnswerJob>(jobs: readonly T[], { f
     entry.names.set(name, (entry.names.get(name) ?? 0) + 1);
     employers.set(id, entry);
   }
+  // A job without a reported date counts as recent by its first sighting: next to
+  // it, an older reported date would contradict the count.
+  const reported = latestReportedPostingDay(jobs);
   return {
     active: jobs.length,
     recent,
+    newest: reported && recent > 0 && Date.parse(reported) + DAY_MS < since ? null : reported,
     sectors: top(sectors),
     // The spelling most of its jobs use.
     employers: top(employers).map(({ id, names, count }) => ({
@@ -78,11 +90,6 @@ export function summarizeHubJobs<T extends HubAnswerJob>(jobs: readonly T[], { f
     })),
   };
 }
-
-const DATE_FORMAT = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((locale) => [
-  locale,
-  new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : `${locale}-CH`, { dateStyle: 'long', timeZone: 'Europe/Zurich' }),
-])) as Record<HubAnswerLocale, Intl.DateTimeFormat>;
 
 const AND: Record<HubAnswerLocale, string> = { it: 'e', en: 'and', de: 'und', fr: 'et' };
 const FIELDS: Record<HubAnswerLocale, string> = {
@@ -101,24 +108,32 @@ const EMPLOYERS: Record<HubAnswerLocale, string> = {
 const formatCount = (n: number): string => n.toLocaleString('de-CH');
 const capitalize = (phrase: string): string => phrase.charAt(0).toUpperCase() + phrase.slice(1);
 
-function opening(locale: HubAnswerLocale, where: string, active: number, recent: number, day: string): string {
+function opening(locale: HubAnswerLocale, where: string, { active, recent, newest }: HubAnswerNumbers): string {
   const n = formatCount(active);
-  const r = formatCount(recent);
+  const r = `<strong>${formatCount(recent)}</strong>`;
   const place = escHtml(where);
+  const day = newest ? escHtml(formatPostingDay(newest, locale)) : '';
   switch (locale) {
-    case 'it':
-      return `${capitalize(place)} ${active === 1 ? 'c’è <strong>1 offerta di lavoro attiva</strong>' : `ci sono <strong>${n} offerte di lavoro attive</strong>`} al ${day}`
-        + (recent > 0 ? `, di cui <strong>${r}</strong> ${recent === 1 ? 'pubblicata' : 'pubblicate'} negli ultimi 7 giorni.` : '.');
+    case 'it': {
+      const elided = [1, 8, 11].includes(Number(newest?.slice(8)));
+      if (active === 1) return `${capitalize(place)} c’è <strong>1 offerta di lavoro attiva</strong>${day ? `, pubblicata ${elided ? 'l’' : 'il '}${day}` : ''}.`;
+      return `${capitalize(place)} ci sono <strong>${n} offerte di lavoro attive</strong>`
+        + (recent > 0 ? `, di cui ${r} ${recent === 1 ? 'pubblicata' : 'pubblicate'} negli ultimi 7 giorni` : '')
+        + (day ? `; la più recente è ${elided ? 'dell’' : 'del '}${day}.` : '.');
+    }
     case 'en':
-      return `${active === 1 ? 'There is <strong>1 open job</strong>' : `There are <strong>${n} open jobs</strong>`} ${place} as of ${day}`
-        + (recent > 0 ? `, <strong>${r}</strong> of them posted in the last 7 days.` : '.');
+      if (active === 1) return `There is <strong>1 open job</strong> ${place}${day ? `, posted on ${day}` : ''}.`;
+      return `There are <strong>${n} open jobs</strong> ${place}`
+        + (recent > 0 ? `, ${r} of them posted in the last 7 days` : '') + (day ? `; the newest is from ${day}.` : '.');
     case 'de':
-      return `${capitalize(place)} ${active === 1 ? 'ist' : 'sind'} <strong>${n} ${active === 1 ? 'Stelle' : 'Stellen'}</strong> offen (Stand ${day})`
-        + (recent > 0 ? `, davon <strong>${r}</strong> aus den letzten 7 Tagen.` : '.');
+      if (active === 1) return `${capitalize(place)} ist <strong>1 Stelle</strong> offen${day ? `, ausgeschrieben am ${day}` : ''}.`;
+      return `${capitalize(place)} sind <strong>${n} Stellen</strong> offen`
+        + (recent > 0 ? `, davon ${r} aus den letzten 7 Tagen` : '') + (day ? `; die neueste ist vom ${day}.` : '.');
     case 'fr':
     default:
-      return `Au ${day}, ${active === 1 ? '<strong>1 offre d’emploi</strong> est ouverte' : `<strong>${n} offres d’emploi</strong> sont ouvertes`} ${place}`
-        + (recent > 0 ? `, dont <strong>${r}</strong> ${recent === 1 ? 'publiée' : 'publiées'} ces 7 derniers jours.` : '.');
+      if (active === 1) return `${capitalize(place)}, <strong>1 offre d’emploi</strong> est ouverte${day ? `, publiée le ${day}` : ''}.`;
+      return `${capitalize(place)}, <strong>${n} offres d’emploi</strong> sont ouvertes`
+        + (recent > 0 ? `, dont ${r} ${recent === 1 ? 'publiée' : 'publiées'} ces 7 derniers jours` : '') + (day ? `\u00a0; la plus récente date du ${day}.` : '.');
   }
 }
 
@@ -136,16 +151,15 @@ function sentence(locale: HubAnswerLocale, label: string, items: readonly HubAns
  * One paragraph. `where` carries its preposition: «a Lugano», «im Kanton
  * Zürich». Empty when the hub has no job of its own: its page explains that.
  */
-export function renderHubJobAnswer({ locale, where, facts, sectors, employers, now = new Date() }: {
+export function renderHubJobAnswer({ locale, where, facts, sectors, employers }: {
   locale: HubAnswerLocale;
   where: string;
-  facts: Pick<HubJobFacts, 'active' | 'recent'>;
+  facts: HubAnswerNumbers;
   sectors: readonly HubAnswerItem[];
   employers: readonly HubAnswerItem[];
-  now?: Date;
 }): string {
   if (facts.active === 0) return '';
-  return `<p class="s-rDKEKn" data-hub-answer>${opening(locale, where, facts.active, facts.recent, DATE_FORMAT[locale].format(now))}`
+  return `<p class="s-rDKEKn" data-hub-answer>${opening(locale, where, facts)}`
     + `${sentence(locale, FIELDS[locale], sectors)}${sentence(locale, EMPLOYERS[locale], employers)}</p>`;
 }
 
