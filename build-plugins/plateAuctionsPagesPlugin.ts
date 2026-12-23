@@ -26,6 +26,9 @@ import {
   PLATE_HUB_HEADING,
   plateCantonRows,
   plateCantonHeading,
+  plateDetailHeading,
+  plateDirectoryHeading,
+  plateRankingsHeading,
   plateCantonDescription,
   plateCantonPagedTitle,
   plateCantonTitle,
@@ -446,15 +449,19 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   // directory keeps its fuller descriptive heading even though its SERP title
   // is intentionally compact: this preserves visible context for large
   // catalogues without putting the redundant listing suffix back in `<title>`.
-  // Hub and canton pages take their heading from the module the app renders
-  // from, so it does not change when the feed arrives.
+  // Every view takes its heading from the module the app renders from, so it
+  // does not change when the feed arrives.
   const h1Source = view === 'directory'
-    ? `${copy.title}: ${name || canton || copy.title} — ${copy.allListings}`
+    ? plateDirectoryHeading(locale, name || canton || copy.title)
     : view === 'hub'
       ? PLATE_HUB_HEADING[locale]
-      : view === 'canton' && name
-        ? plateCantonHeading(locale, name, pageNumber)
-        : title;
+      : view === 'rankings'
+        ? plateRankingsHeading(locale)
+        : view === 'detail'
+          ? plateDetailHeading(locale, detailRow?.normalizedPlate || plate || copy.detail, name || detailRow?.canton || copy.title)
+          : name
+            ? plateCantonHeading(locale, name, pageNumber)
+            : title;
   const h1 = differentiateH1FromTitle(h1Source, title, locale);
   // Home is the site home, not the auction hub. Every level above the current
   // page is listed once, in the visible trail and in the BreadcrumbList.

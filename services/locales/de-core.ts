@@ -3459,7 +3459,7 @@ Regeln:
  'seo.shopping.description': 'Grenzüberschreitender Einkaufsrechner: Preisvergleich, Zollfreibeträge und Spartipps zwischen Italien und Schweiz.',
  'seo.guide.description': 'Kompletter Leitfaden für Grenzgänger: alles Wissenswerte zum Arbeiten in der Schweiz aus Italien im Jahr 2027.',
  'seo.fisco.description': 'Steuerbereich für Grenzgänger: Quellensteuer, IRPEF, Abkommen Italien-Schweiz, Steuerrechner und Vorsorgeplanung.',
- 'seo.stats.description': 'Echtzeit-Grenzgängerstatistiken: Löhne, Beschäftigung, Verkehr, Benzinpreise und Arbeitsmarkt-Observatorium.',
+ 'seo.stats.description': 'Grenzgängerstatistiken für das Tessin: Löhne, Beschäftigung, Verkehr an der Grenze, Benzinpreise und Arbeitsmarkt-Observatorium.',
  'seo.vita.description': 'Leben als Grenzgänger: beste Gemeinden, Schulen, Tessiner Unternehmen, Events und Lebensqualität im Kanton Tessin.',
  'seo.blog.description': 'Artikel und Leitfäden für Grenzgänger: Besteuerung, Vorsorge, Arbeitsmarkt, Versicherungen und Neuerungen 2027.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)

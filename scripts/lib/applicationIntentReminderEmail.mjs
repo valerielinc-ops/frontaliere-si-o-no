@@ -4,6 +4,8 @@ import { dataControllerFooterLine } from '../../functions/src/lib/dataController
 import { renderJobCard } from '../../services/newsletter/jobCard.mjs';
 import { renderRecommendedBlock } from '../../services/newsletter/recommendedBlock.mjs';
 import { renderEmailEngagementBanners } from '../../functions/src/lib/emailEngagementBanners.js';
+import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '../../functions/src/assistedApplicationConstants.js';
+import { truncateAtWordBoundary } from '../../services/newsletter-template.mjs';
 
 const BRAND_ORANGE = '#f97316';
 const BRAND_DARK = '#0f172a';
@@ -103,6 +105,94 @@ export function getApplicationIntentReminderStrings(locale = 'it') {
   return STRINGS[locale] || STRINGS.it;
 }
 
+/** «Your application is half done»: the wording that replaces the reminder's when the finish email is on. */
+const FINISH_STRINGS = {
+  it: {
+    subject: (role) => `La tua candidatura per ${role} è rimasta a metà`,
+    preheader: 'Scegli come concluderla.',
+    heroTitle: 'La tua candidatura è rimasta a metà',
+    heroDesc: 'Hai cliccato «Candidati». Se non l’hai ancora inviata, puoi concluderla da qui.',
+    sectionLabel: '📝 Da concludere',
+    sectionTitle: 'Concludi la candidatura',
+    sectionDesc: 'Se l’hai già inviata sul sito dell’azienda, ignora questa email.',
+    applicationIntentBadge: 'Da concludere',
+    closer: 'Scegli tu come concluderla: da parte nostra non parte nulla senza la tua richiesta.',
+    choicePaid: (price) => `Inviala per me, ${price}`,
+    choiceVideo: 'La invio io, gratis dopo un breve video',
+    choiceApply: 'La invio io',
+  },
+  en: {
+    subject: (role) => `Your application for ${role} is still unfinished`,
+    preheader: 'Choose how to finish it.',
+    heroTitle: 'Your application is still unfinished',
+    heroDesc: 'You clicked “Apply”. If you have not sent it yet, you can finish it from here.',
+    sectionLabel: '📝 To finish',
+    sectionTitle: 'Finish your application',
+    sectionDesc: 'If you already sent it on the employer’s site, ignore this email.',
+    applicationIntentBadge: 'To finish',
+    closer: 'You choose how to finish it: we send nothing unless you ask us to.',
+    choicePaid: (price) => `Send it for me, ${price}`,
+    choiceVideo: 'I’ll send it myself, free after a short video',
+    choiceApply: 'I’ll send it myself',
+  },
+  de: {
+    subject: (role) => `Ihre Bewerbung als ${role} ist auf halbem Weg stehen geblieben`,
+    preheader: 'Wählen Sie, wie Sie sie abschliessen.',
+    heroTitle: 'Ihre Bewerbung ist auf halbem Weg stehen geblieben',
+    heroDesc: 'Sie haben auf „Bewerben“ geklickt. Falls Sie sie noch nicht gesendet haben, können Sie sie hier abschliessen.',
+    sectionLabel: '📝 Noch offen',
+    sectionTitle: 'Bewerbung abschliessen',
+    sectionDesc: 'Falls Sie sie bereits auf der Website des Arbeitgebers gesendet haben, ignorieren Sie diese E-Mail.',
+    applicationIntentBadge: 'Abzuschliessen',
+    closer: 'Sie entscheiden, wie Sie sie abschliessen: ohne Ihren Auftrag senden wir nichts.',
+    choicePaid: (price) => `Für mich senden, ${price}`,
+    choiceVideo: 'Ich sende selbst, gratis nach einem kurzen Video',
+    choiceApply: 'Ich sende selbst',
+  },
+  fr: {
+    subject: (role) => `Votre candidature pour ${role} est restée à mi-chemin`,
+    preheader: 'Choisissez comment la terminer.',
+    heroTitle: 'Votre candidature est restée à mi-chemin',
+    heroDesc: 'Vous avez cliqué sur « Postuler ». Si vous ne l’avez pas encore envoyée, vous pouvez la terminer ici.',
+    sectionLabel: '📝 À terminer',
+    sectionTitle: 'Terminez votre candidature',
+    sectionDesc: 'Si vous l’avez déjà envoyée sur le site de l’employeur, ignorez cet e-mail.',
+    applicationIntentBadge: 'À terminer',
+    closer: 'Vous choisissez comment la terminer : nous n’envoyons rien sans votre demande.',
+    choicePaid: (price) => `Envoyez-la pour moi, ${price}`,
+    choiceVideo: 'Je l’envoie moi-même, gratuitement après une courte vidéo',
+    choiceApply: 'Je l’envoie moi-même',
+  },
+};
+
+const PRICE_LOCALES = { it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' };
+const MAX_SUBJECT_ROLE_LENGTH = 90;
+
+const finishLocale = (locale) => (FINISH_STRINGS[locale] ? locale : 'it');
+
+/** `role` is the job title in the reader's language, never cut inside a word. */
+export function finishEmailSubject(locale, role) {
+  const shortRole = truncateAtWordBoundary(role, MAX_SUBJECT_ROLE_LENGTH) || role;
+  return FINISH_STRINGS[finishLocale(locale)].subject(shortRole);
+}
+
+/** The choices under one card: they all open the job page; `utm_content` tells the click apart. */
+function renderFinishChoices(entry, locale, s) {
+  const key = finishLocale(locale);
+  const price = new Intl.NumberFormat(PRICE_LOCALES[key], { style: 'currency', currency: 'EUR' })
+    .format(ASSISTED_APPLICATION_PRICE_EUR_CENTS / 100);
+  const labels = { paid: s.choicePaid(price), video: s.choiceVideo, apply: s.choiceApply };
+  const buttons = (entry.choices || []).map((choice, index) => {
+    const url = new URL(entry.url);
+    url.searchParams.set('utm_content', `finish_${choice}`);
+    const colours = index === 0
+      ? `background:${BRAND_ORANGE};color:${WHITE};`
+      : `background:${WHITE};color:${BRAND_ORANGE};`;
+    return `<div style="margin:0 0 8px;"><a href="${escapeHtml(url.toString())}" style="display:block;${colours}border:2px solid ${BRAND_ORANGE};font-weight:700;font-size:14px;text-decoration:none;padding:12px 16px;border-radius:8px;">${escapeHtml(labels[choice])}</a></div>`;
+  }).join('');
+  return `<tr><td style="padding:0 0 16px;text-align:center;">${buttons}</td></tr>`;
+}
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -110,7 +200,8 @@ function escapeHtml(value) {
 }
 
 /**
- * @param {{locale?: string, applicationIntentEntries?: any[], recommendations?: any[], manageUrl?: string, unsubUrl?: string, email?: string}} [options]
+ * @param {{locale?: string, applicationIntentEntries?: any[], recommendations?: any[], manageUrl?: string, unsubUrl?: string, email?: string, finish?: boolean}} [options]
+ * `finish`: the «half done» version; each entry then carries `choices` (`paid`, `video`, `apply`).
  * @returns {string}
  */
 export function buildApplicationIntentReminderEmailHtml({
@@ -120,10 +211,14 @@ export function buildApplicationIntentReminderEmailHtml({
   manageUrl,
   unsubUrl,
   email,
+  finish = false,
 } = {}) {
-  const s = getApplicationIntentReminderStrings(locale);
+  const s = finish
+    ? { ...getApplicationIntentReminderStrings(locale), ...FINISH_STRINGS[finishLocale(locale)] }
+    : getApplicationIntentReminderStrings(locale);
   const sourceCards = applicationIntentEntries
-    .map((entry) => renderJobCard(entry, locale, s, { applicationIntent: true }))
+    .map((entry) => renderJobCard(entry, locale, s, { applicationIntent: true })
+      + (finish ? renderFinishChoices(entry, locale, s) : ''))
     .join('');
   const recommendationCards = recommendations
     .map((entry) => renderJobCard(entry, locale, s))

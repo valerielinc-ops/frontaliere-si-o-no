@@ -3433,7 +3433,7 @@ Règles :
  'seo.shopping.description': 'Calculateur courses transfrontalières : comparaison prix, franchise douanière et astuces pour économiser entre Italie et Suisse.',
  'seo.guide.description': 'Guide complet pour frontaliers : tout ce qu\'il faut savoir pour travailler en Suisse depuis l\'Italie en 2027.',
  'seo.fisco.description': 'Section fiscale pour frontaliers : impôt à la source, IRPEF, accord Italie-Suisse, simulateur fiscal et planification retraite.',
- 'seo.stats.description': 'Statistiques frontaliers en temps réel : salaires, emploi, trafic, prix carburant et observatoire du marché du travail.',
+ 'seo.stats.description': 'Statistiques sur les frontaliers au Tessin : salaires, emploi, trafic aux douanes, prix du carburant et observatoire du marché du travail.',
  'seo.vita.description': 'Vivre en tant que frontalier : meilleures communes, écoles, entreprises tessinoises, événements et qualité de vie au Tessin.',
  'seo.blog.description': 'Articles et guides pour frontaliers : fiscalité, prévoyance, marché du travail, assurances et nouveautés réglementaires 2027.',
  // SPA section landings — unique meta descriptions (SearchAtlas non_unique_meta_desc fix)
