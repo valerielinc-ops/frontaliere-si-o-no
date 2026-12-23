@@ -26,7 +26,7 @@ import {
 } from '../recruitingapp-2677-job-parser.mjs';
 import { extractPhysioswissListingCandidates } from '../physioswiss-job-parser.mjs';
 import { extractRuntimeDetailFields } from './detail-extract.mjs';
-import { platformListingExtractorFor } from './platform-extractors.mjs';
+import { specListingExtractorFor } from './platform-extractors.mjs';
 import {
   CRAWLER_FETCH_FAILURE_OUTCOMES,
   CRAWLER_FETCH_OUTCOMES,
@@ -116,7 +116,7 @@ const PRODUCTION_RUNTIME_OPTIONS = Object.freeze({
  * @returns {Record<string, any>|null}
  */
 export function productionRuntimeOptionsFor(spec) {
-  const familyListingExtractor = platformListingExtractorFor(spec?.platform);
+  const familyListingExtractor = specListingExtractorFor(spec);
   const companyOptions = PRODUCTION_RUNTIME_OPTIONS[String(spec?.companyKey || '')] || null;
   if (!familyListingExtractor && !companyOptions) return null;
   return {

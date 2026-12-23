@@ -1691,6 +1691,14 @@ export function estimateFastBatchPages(candidates, pageCountForId, planHubUpdate
     planHubUpdates(candidates.map(({ job }) => job)).length;
 }
 
+// Only detail pages may hold an offer back. Its hub list includes the national
+// aggregate in every locale, so counting hubs here let a single full shard stop
+// the whole queue. Hubs on a full shard are dropped from the batch by
+// deferFastShardHistoryCap; the full deploy rebuilds them.
+export function fastLaneOfferRoutes(pagePlan) {
+  return ({ id }) => (pagePlan.pagesById.get(id) || []).map(({ path }) => path);
+}
+
 export async function selectBatch(candidates, pageCountForId, planHubUpdates, history = null) {
   const selected = [];
   const skippedShards = new Set();
@@ -1919,7 +1927,8 @@ export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
   const plan = selectFastLaneWritableBatch(receipt, blocked, scopeForRoute);
   if (blocked.size > 0) {
     const shards = [...blocked].sort().map((key) => key.replace(":", "-"));
-    console.log(`[jobs-fast] deferred offers=${plan.deferredIds.size} reason=shard-history-cap shards=${shards.join(",")}`);
+    const skippedHubs = (receipt.hubUpdates || []).length - plan.receipt.hubUpdates.length;
+    console.log(`[jobs-fast] deferred offers=${plan.deferredIds.size} skipped_hubs=${skippedHubs} reason=shard-history-cap shards=${shards.join(",")}`);
   }
   return plan;
 }
@@ -2276,11 +2285,7 @@ export async function runJobsFastPublish({
     cap: historyCap,
     readHistory,
     scopeForRoute,
-    // Independent hub retries are planned for the run and do not block an offer.
-    routesForCandidate: ({ id, job }) => [
-      ...(discoveredPagePlan.pagesById.get(id) || []),
-      ...planFastLaneHubUpdates([job]),
-    ].map(({ path }) => path),
+    routesForCandidate: fastLaneOfferRoutes(discoveredPagePlan),
   });
   discovered.length = 0;
   let paritySample = null;

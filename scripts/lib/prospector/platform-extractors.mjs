@@ -9,9 +9,12 @@
  */
 import { extractLinks } from './careers-trail.mjs';
 import { normalizeHost, registrableDomain } from './registrable.mjs';
+import { parseReflineListing } from '../refline-common.mjs';
 
 const APPLYTOJOB_DOMAIN = 'applytojob.com';
 const ALTAMIRAWEB_DOMAIN = 'altamiraweb.com';
+const REFLINE_DOMAIN = 'refline.ch';
+const REFLINE_HOST = 'apply.refline.ch';
 
 /** @param {string} rawUrl @param {string} domain */
 function isTenantOnPlatform(rawUrl, domain) {
@@ -108,6 +111,32 @@ export function extractAltamirawebListingCandidates(html, effectiveUrl) {
   return out;
 }
 
+/**
+ * Refline lists vacancies in a table whose links carry no careers word, so the
+ * generic cascade returns zero rows. The reviewed parser of the production
+ * Refline crawlers reads it, bound to the tenant id of the fetched page.
+ *
+ * @param {string} html
+ * @param {string} effectiveUrl
+ * @returns {{ title: string, url: string, sourceUrl: string, urlExplicit: true, via: 'known-template', location?: string }[]}
+ */
+export function extractReflineListingCandidates(html, effectiveUrl) {
+  let page;
+  try { page = new URL(effectiveUrl); } catch { return []; }
+  const [, tenant, , section] = page.pathname.split('/');
+  // A vacancy page can link its own revisions; its JSON-LD is the evidence there.
+  if (page.origin !== `https://${REFLINE_HOST}` || !/^\d+$/.test(tenant || '') || section === 'pub') return [];
+  return parseReflineListing(html, { listingHost: REFLINE_HOST, tenant })
+    .map(({ title: rawTitle, url, workplace }) => ({
+      title: cleanTitle(rawTitle),
+      url,
+      sourceUrl: url,
+      urlExplicit: true,
+      via: 'known-template',
+      ...(workplace ? { location: workplace } : {}),
+    }));
+}
+
 export const PLATFORM_FAMILY_ADAPTERS = Object.freeze({
   [APPLYTOJOB_DOMAIN]: Object.freeze({
     version: 'applytojob-family-v1',
@@ -118,6 +147,15 @@ export const PLATFORM_FAMILY_ADAPTERS = Object.freeze({
     version: 'altamiraweb-family-v1',
     detailTemplate: '/annunci-lavoro/*',
     listingExtractor: extractAltamirawebListingCandidates,
+  }),
+  // Some tenants link `/pub/<revision>` without the trailing document.
+  // Older Refline specs start from a vacancy or a job-mail page and live on the
+  // generic cascade, which a family extractor would switch off.
+  [REFLINE_DOMAIN]: Object.freeze({
+    version: 'refline-family-v1',
+    specModes: Object.freeze(['known-template']),
+    detailTemplate: Object.freeze(['/*/*/pub/*/index.html', '/*/*/pub/*']),
+    listingExtractor: extractReflineListingCandidates,
   }),
 });
 
@@ -131,12 +169,25 @@ export function platformListingExtractorFor(platform) {
   return platformFamilyAdapterFor(platform)?.listingExtractor || null;
 }
 
+/**
+ * The extractor an existing spec runs with. `specModes` keeps an adapter away
+ * from the specs written before it existed.
+ *
+ * @param {{ platform?: string, mode?: string } | null | undefined} spec
+ * @returns {((html: string, effectiveUrl: string) => any)|null}
+ */
+export function specListingExtractorFor(spec) {
+  const adapter = platformFamilyAdapterFor(spec?.platform);
+  if (!adapter || (adapter.specModes && !adapter.specModes.includes(spec?.mode))) return null;
+  return adapter.listingExtractor;
+}
+
 /** @param {unknown} platform @returns {string|null} */
 export function platformFamilyVersionFor(platform) {
   return platformFamilyAdapterFor(platform)?.version || null;
 }
 
-/** @param {unknown} platform @returns {string|null} */
+/** @param {unknown} platform @returns {string|readonly string[]|null} */
 export function platformFamilyDetailTemplateFor(platform) {
   return platformFamilyAdapterFor(platform)?.detailTemplate || null;
 }

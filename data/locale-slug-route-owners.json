@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:57:08.023Z",
+  "updatedAt": "2026-12-22T23:25:50.404Z",
   "de|AG|anlagen-und-apparatebauer-in-fur-montageeinsatze-mit-fuhrerausweis-zofingen-aargau": {"owner":"fachkraft-1fadb63cb579","since":"2026-12-04"},
   "de|AG|anlagen-und-apparatebauer-in-mit-schweisskenntnissen-fur-crni-und-aluminium-baden-aargau": {"owner":"fachkraft-0d6acdae6379","since":"2026-12-04","inactiveSince":"2026-12-09"},
   "de|AG|anlagen-und-apparatebauer-in-mit-schweisskenntnissen-fur-rohrleitungsbau-zurzach-aargau": {"owner":"fachkraft-7a7a32c81687","since":"2026-12-04"},
@@ -198,7 +198,7 @@
   "de|GR|kochin-koch-pdgr-ch": {"owner":"pdgr-4b0da1cddab5","since":"2026-12-07"},
   "de|GR|lehre-als-logistiker-in-efz-distribution-gemischte-zustellung-briefe-und-pakete-post": {"owner":"posta-svizzera-centro-regionale-6ed92b783c1f","since":"2026-12-04"},
   "de|GR|lehrstelle-als-fachmann-frau-betriebsunterhalt-efz-werkdienst-kanton-gr-ch": {"owner":"kanton-gr-81886053e0af","since":"2026-12-04"},
-  "de|GR|mitarbeiter-in-gastronomie-coop-genossenschaft-chur": {"owner":"company-1u39nb","since":"2026-12-04","inactiveSince":"2026-12-22"},
+  "de|GR|mitarbeiter-in-gastronomie-coop-genossenschaft-chur": {"owner":"company-1u39nb","since":"2026-12-04"},
   "de|GR|mitarbeiter-in-gebaudebetrieb-chur-swiss-armed-forces-vtg-chur-xqzou0": {"owner":"confederazione-ticino-6e5b176fcac2","since":"2026-12-18"},
   "de|GR|mitarbeiter-in-raumpflege-pdgr-ch": {"owner":"pdgr-f6ca674e6515","since":"2026-12-07"},
   "de|GR|mitarbeiter-warenverraumung-m-w-d-rituals-cosmetics-ch": {"owner":"rituals-cosmetics-741b93ffda0c","since":"2026-12-04","inactiveSince":"2026-12-07"},
@@ -743,6 +743,7 @@
   "en|ZG|data-center-technician-ch-zug-on-site-reboot-monkey-zug": {"owner":"reboot-monkey-1381b4a27f04","since":"2026-12-04"},
   "en|ZG|data-center-technician-switzerland-hunenberg-on-site-reboot-monkey-hunenberg": {"owner":"reboot-monkey-1f42e5181b8e","since":"2026-12-04"},
   "en|ZG|delivery-manager-diagnostics-direct-procurement-roche-ch": {"owner":"roche-d7a34d4013c9","since":"2026-12-09"},
+  "en|ZH|administrative-assistant-universitat-zurich-zurich": {"owner":"uzh-bd8ef2f1d58a","since":"2026-12-22"},
   "en|ZH|airspace-operations-control-systems-engineer-swiss-armed-forces-vtg-dubendorf": {"owner":"confederazione-ticino-d94a8b285984","since":"2026-12-19"},
   "en|ZH|assistance-universitat-zurich-zurich": {"owner":"uzh-93d3165acef1","since":"2026-12-17"},
   "en|ZH|assistant-to-the-head-of-the-hinwil-army-logistics-centre-swiss-armed-forces-vtg-hinwil": {"owner":"confederazione-ticino-844019f99210","since":"2026-12-19"},
@@ -788,6 +789,7 @@
   "en|ZH|stv-filialleiter-in-denner-zurich": {"owner":"denner-b861cceb4e6f","since":"2026-12-04"},
   "en|ZH|temporary-customer-advisor-100-in-affoltern-am-albis-concordia-affoltern-am-albis": {"owner":"concordia-7d9d1abcb496","since":"2026-12-07"},
   "en|ZH|time-officer-platoon-leader-swiss-armed-forces-vtg-kloten": {"owner":"confederazione-ticino-090c063cc0ff","since":"2026-12-17"},
+  "en|ZH|verkaufer-in-frischprodukte-coop-genossenschaft-winterthur": {"owner":"company-hj4uk5","since":"2026-12-22"},
   "en|ZH|wissenschaftliche-assistenz-universitat-zurich-zurich": {"owner":"uzh-c72c5377ad96","since":"2026-12-18"},
   "fr|AG|assistant-e-medical-e-ou-assistant-e-en-soins-et-sante-communautaire-kantonsspital-aarau-ksa-aarau": {"owner":"ksa-fd3acb1567f5","since":"2026-12-04"},
   "fr|AG|bureau-de-la-faillite-du-personnel-100-kanton-aargau-aarau": {"owner":"kanton-aargau-63416a7ff3de","since":"2026-12-14"},
@@ -917,6 +919,7 @@
   "fr|VS|technicien-ne-reseau-swiss-armed-forces-vtg-sion": {"owner":"confederazione-ticino-a262b22e6f43","since":"2026-12-17","inactiveSince":"2026-12-22"},
   "fr|ZH|aliments-pour-vendeurs-coop-genossenschaft-zurich": {"owner":"company-k0d0tx","since":"2026-12-07","inactiveSince":"2026-12-17"},
   "fr|ZH|assistance-scientifique-universitat-zurich-zurich": {"owner":"uzh-c2062a10d4ba","since":"2026-12-17"},
+  "fr|ZH|assistant-e-administratif-ve-universitat-zurich-zurich": {"owner":"uzh-bd8ef2f1d58a","since":"2026-12-22"},
   "fr|ZH|assistant-e-du-chef-du-centre-logistique-de-l-armee-de-hinwil-swiss-armed-forces-vtg-hinwil": {"owner":"confederazione-ticino-844019f99210","since":"2026-12-19"},
   "fr|ZH|boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-zurich": {"owner":"company-l6ojju","since":"2026-12-09"},
   "fr|ZH|charpentier-pour-ateliers-et-travaux-d-assemblage-stellenpartner-ag-affoltern-am-albis": {"owner":"stellenpartner-31144a1c85fd","since":"2026-12-04"},
@@ -953,5 +956,6 @@
   "fr|ZH|vendeur-euse-denner-dubendorf": {"owner":"denner-5bb09c8df202","since":"2026-12-04"},
   "fr|ZH|vendeur-se-m-w-d-aldi-suisse-winterthur": {"owner":"aldi-suisse-b4efa071a041","since":"2026-12-04"},
   "fr|ZH|vendeur-vendeur-retourwerk-24-6-h-valora-group-zurich": {"owner":"valora-c689c73821aa","since":"2026-12-22"},
+  "fr|ZH|verkaufer-in-frischprodukte-coop-genossenschaft-winterthur": {"owner":"company-hj4uk5","since":"2026-12-22"},
   "fr|ZH|wissenschaftliche-assistenz-universitat-zurich-zurich": {"owner":"uzh-c72c5377ad96","since":"2026-12-18"}
 }
