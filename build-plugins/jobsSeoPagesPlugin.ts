@@ -49,9 +49,9 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
 import {
-  createRegisteredAddressLookup,
   EXPIRED_JOB_SITEMAP_GRACE_DAYS,
-  expiredJobAddresses,
+  expiredJobCurrentLocales,
+  expiredJobListableLocales,
   expiredJobSitemapLocales,
 } from './shared/expiredJobSitemapPolicy';
 import {
@@ -2364,7 +2364,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // BUILD_LOCALE shard of one deploy reaches the same verdict for a job.
  const p1TodayMs = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
  let expiredDemandNoindexCount = 0;
- // Addresses left out of sitemap-jobs-expired* by the per-language rule.
+ // `<loc>` left out of sitemap-jobs-expired* by the per-language demand rule.
  let expiredSitemapLocaleDemandDropped = 0;
  // Rows of the expired archive (BFS-1): the `<loc>` this build's sitemap rule keeps
  // for en/de/fr, collected where that rule decides. Each language shard collects
@@ -16249,7 +16249,6 @@ ${staticAnalyticsHtml}
   return canton !== null && canton !== AGGREGATE_KEY;
  };
  expiredSweepTiming = newExpiredSweepTiming();
- const registeredAddresses = createRegisteredAddressLookup(tracking);
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
@@ -16276,7 +16275,6 @@ ${staticAnalyticsHtml}
  sweepTask.owner = undefined;
  if (expiredRouteOwner && expiredRouteClaimKey) expiredSweepClaimKeyByRow.set(expiredRouteOwner, expiredRouteClaimKey);
  const expiredRouteSlugClaims = expiredSweepClaimsOf(expiredRouteOwner, slug);
- registeredAddresses.remember(expiredRouteOwner, slug);
  const trackedPaths = tracking[slug];
  const routeAwarePaths = sweepTask.routePaths ? { ...sweepTask.routePaths } : { ...trackedPaths };
  for (const locale of localeList) {
@@ -16544,29 +16542,25 @@ ${staticAnalyticsHtml}
   ownPaths.push(...(__slExtraDemandByLocale[locale] ?? []));
   return ownPaths;
  };
- // Every slug of a job is its own group of paths: here the languages for which
- // this slug is the job's current address, and those where it is a former one.
- const expiredAddresses = expiredJobAddresses<typeof localeList[number]>(ejData, paths, registeredAddresses.has);
- const __slSitemapJob = { expiredAt: __slExpiredAt, formerLocales: expiredAddresses.former };
- // Decided before any body is rendered: a language the rule leaves out needs no
- // decision-only render.
- const expiredSitemapRuleLocales = hasRealTitle && expiredDemandIndexable
-  ? expiredJobSitemapLocales(__slSitemapJob, expiredSitemapCandidateLocales, __slSitemapDemandPathsFor, gscDemand, p1TodayMs)
-  : new Set<typeof localeList[number]>();
- if (hasRealTitle && expiredDemandIndexable && shouldEmitLocale('it')) {
-  expiredSitemapLocaleDemandDropped += expiredSitemapCandidateLocales.size - expiredSitemapRuleLocales.size;
- }
  // BFS-1: a language shard (no IT) lists a job in its archive only when the
  // main build lists it in `sitemap-jobs-expired-*`, and that group decision is
- // anchored on the IT page (content floor + robots) unless the path is the
- // job's current address in its own language. The shard therefore also renders
- // the IT body, decision-only (no shell, no write), for the jobs whose language
- // the sitemap rule keeps; every other job costs nothing.
+ // anchored on the IT page (content floor + robots). The shard therefore also
+ // renders the IT body, decision-only (no shell, no write), for the jobs whose
+ // language the sitemap rule keeps; every other job costs nothing.
  const archiveItAnchorNeeded = !shouldEmitLocale('it')
+  && hasRealTitle
+  && expiredDemandIndexable
   && expiredSitemapCandidateLocales.has('it')
   && EXPIRED_ARCHIVE_LOCALES.some((archiveLocale) => shouldEmitLocale(archiveLocale)
-   && expiredSitemapRuleLocales.has(archiveLocale)
-   && !expiredAddresses.own.has(archiveLocale));
+   && expiredSitemapCandidateLocales.has(archiveLocale)
+   && expiredJobSitemapLocales(
+    { expiredAt: __slExpiredAt },
+    new Set([archiveLocale]),
+    __slSitemapDemandPathsFor,
+    gscDemand,
+    p1TodayMs,
+   ).has(archiveLocale));
+ const expiredCurrentLocales = expiredJobCurrentLocales(ejData, paths);
 
  for (const locale of localeList) {
  const relPath = paths[locale];
@@ -16609,8 +16603,8 @@ ${staticAnalyticsHtml}
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
  // verdict, so an IT build renders only the sibling's static body for that
- // decision, when the sitemap rule keeps the language and either the IT page
- // qualifies the group or the path is the job's current address there. It
+ // decision after the IT page qualifies the group, or when the path is the
+ // job's current address there and the sitemap rule keeps the language. It
  // skips shell, JSON-LD, reuse, and all writes below.
  const localeOwned = shouldEmitLocale(locale);
  const canRecordOffensiveAliasTarget = offensiveAliasesAwaitingTarget.has(withSlash(relPath))
@@ -16625,8 +16619,18 @@ ${staticAnalyticsHtml}
  }
  const decideSiblingIndexability = !localeOwned
   && shouldEmitLocale('it')
-  && expiredSitemapRuleLocales.has(locale)
-  && (itBodyWordCount >= MIN_INDEXABLE_WORDS || expiredAddresses.own.has(locale));
+  && expiredSitemapCandidateLocales.has(locale)
+  && hasRealTitle
+  && expiredDemandIndexable
+  && (itBodyWordCount >= MIN_INDEXABLE_WORDS
+   || (expiredCurrentLocales.has(locale)
+    && expiredJobSitemapLocales(
+     { expiredAt: __slExpiredAt },
+     new Set([locale]),
+     __slSitemapDemandPathsFor,
+     gscDemand,
+     p1TodayMs,
+    ).has(locale)));
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
@@ -17425,22 +17429,23 @@ ${staticAnalyticsHtml}
  // Only add expired slugs to sitemap when:
  // 1. The IT page has enough content (>= MIN_INDEXABLE_WORDS) -- thin content wastes crawl budget
  // 2. The IT page was actually written (not overwritten by an active page)
- // Group inclusion stays IT-anchored, with one exception: the job's current
- // address in another language. Its slug is not Italian, so the group has no
- // Italian archive page to anchor on, and the only address Google knew in that
- // language never reached the sitemap. Each locale must also pass the exact
+ // Group inclusion stays IT-anchored, except for the job's current address in
+ // another language (expiredJobListableLocales). Each locale must also pass the exact
  // robots/content-floor decision used by its page emitter; in a split IT build
  // `expiredIndexableLocales` is filled by decision-only sibling body renders.
  // Each eligible locale then gets its OWN <url> entry (#3499), so reciprocal
  // hreflang survives sanitizeSitemapHreflangReciprocity().
  const itPath = paths.it ? withSlash(paths.it) : '';
- const expiredGroupItAnchored = Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
-  && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it);
+ const expiredListableLocales = expiredJobListableLocales({
+  itAnchored: Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
+   && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it),
+  indexable: expiredIndexableLocales,
+  candidates: expiredSitemapCandidateLocales,
+  current: expiredCurrentLocales,
+ });
  const expiredIndexableSitemapLocales = indexableLocalePageSet(
   localeList,
-  (locale) => expiredIndexableLocales.has(locale)
-   && (expiredGroupItAnchored
-    || (expiredAddresses.own.has(locale) && expiredSitemapCandidateLocales.has(locale))),
+  (locale) => expiredListableLocales.has(locale),
  );
  if (expiredDemandIndexable && expiredIndexableSitemapLocales.size > 0) {
  // The same cluster decision that governs HTML also governs sitemap
@@ -17448,12 +17453,12 @@ ${staticAnalyticsHtml}
  // own paths, so an active path (or an earlier expired winner) can never leak
  // back into an expired `<loc>` after the render loop mutates claimedJobPaths.
  // Sitemap membership only (HTML, robots, hreflang and publication stay as
- // P1 decided): a language lists the job's current address while the job is
- // inside the 7-day sitemap window (P1 keeps its own 30-day indexability
- // window), and any address with its own Search Console demand. Dormant
- // evidence or an unknown `expiredAt` keep every indexable language.
+ // P1 decided): a language is listed while the job is inside the 7-day sitemap
+ // window (P1 keeps its own 30-day indexability window) or that language's own
+ // URL has Search Console demand. Dormant evidence or
+ // an unknown `expiredAt` keep every indexable language.
  const expiredSitemapLocales = expiredJobSitemapLocales(
-  __slSitemapJob,
+  { expiredAt: __slExpiredAt },
   expiredIndexableSitemapLocales,
   __slSitemapDemandPathsFor,
   gscDemand,
@@ -17476,6 +17481,12 @@ ${staticAnalyticsHtml}
  // A language shard runs this block only for the archive anchor: the expired
  // sitemap stays the main build's, exactly as before (no shard ever wrote one).
  if (shouldEmitLocale('it')) {
+  for (const locale of expiredIndexableSitemapLocales) {
+   // Count only `<loc>` that buildExpiredSitemapClusterEntries would have written.
+   if (!expiredSitemapLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
+    expiredSitemapLocaleDemandDropped++;
+   }
+  }
   const lastmod = renderSitemapLastmod(ejData?.expiredAt);
   appendExpiredSitemapEntries(
    buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
@@ -17561,7 +17572,7 @@ ${staticAnalyticsHtml}
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m P1 expired-job demand gate ${gscDemand.active ? 'active' : 'DORMANT'}: ${expiredDemandNoindexCount} job(s) noindex,follow (expired > 30 d, no GSC impression in 90 d)`);
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} address(es) left out (former slug, or expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d; no GSC impression on that URL); pages unchanged`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d, no GSC impression on that language's own URL); pages unchanged`);
  // Backpressure between expired-soft-landing (~150k pages) and the
  // next big emit (previousSlugs full-content ~65k pages).
  await collector.awaitDrainSlot(2);

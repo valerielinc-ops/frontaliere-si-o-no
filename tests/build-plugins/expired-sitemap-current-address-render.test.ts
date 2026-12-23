@@ -20,7 +20,7 @@ const TEXT = {
   fr: 'Dans la succursale vous accueillez la clientèle au comptoir, préparez les commandes et veillez au respect des règles d’hygiène. Vous travaillez en étroite collaboration avec l’équipe, gérez les commandes de marchandise et suivez la formation des apprentis pendant tout leur parcours.',
 };
 
-it('lists a recently closed job once per language, at its current address, and never a noindex page', async () => {
+it('adds the current address of a recently closed job, removes nothing and never lists a noindex page', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sitemap-address-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -45,7 +45,8 @@ it('lists a recently closed job once per language, at its current address, and n
     description: TEXT.de, descriptionByLocale: TEXT,
     datePosted: daysAgo(18), crawledAt: daysAgo(3), expiredAt: daysAgo(2), postingDateSource: 'reported',
   };
-  const build = async (locale: typeof LOCALES[number]): Promise<Map<string, boolean>> => {
+  // `withCurrent: false` hides the current address from the rule: the sitemap as it was before.
+  const build = async (locale: typeof LOCALES[number], withCurrent = true): Promise<Map<string, boolean>> => {
     fs.rmSync(dist, { recursive: true, force: true });
     fs.mkdirSync(dist);
     fs.writeFileSync(path.join(dist, 'index.html'),
@@ -53,6 +54,10 @@ it('lists a recently closed job once per language, at its current address, and n
     writeAllKnownJobSlugs(rows, root);
     vi.resetModules();
     vi.stubEnv('BUILD_LOCALE', locale);
+    vi.doMock('../../build-plugins/shared/expiredJobSitemapPolicy', async (importOriginal) => ({
+      ...await importOriginal<typeof import('../../build-plugins/shared/expiredJobSitemapPolicy')>(),
+      ...(withCurrent ? {} : { expiredJobCurrentLocales: () => new Set() }),
+    }));
     const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
     const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
@@ -86,17 +91,19 @@ it('lists a recently closed job once per language, at its current address, and n
       windowDays: 90, gsc: { pages: { ...pages, [impressed]: 3 } },
     }));
 
-    const indexable = await build('it');
     // The Italian build writes the expired sitemap for all four languages.
-    const listed = fs.readdirSync(dist)
+    const sitemap = () => [...new Set(fs.readdirSync(dist)
       .filter((file) => /^sitemap-jobs-expired.*\.xml$/u.test(file))
-      .flatMap((file) => [...fs.readFileSync(path.join(dist, file), 'utf8').matchAll(/<loc>https:\/\/[^/]+([^<]+)<\/loc>/gu)].map((m) => m[1]));
-    expect([...new Set(listed)].sort()).toEqual([
-      ...LOCALES.map((locale) => buildCanonicalJobDetailPath(locale, 'VS', current[locale])),
-      impressed,
-    ].sort());
-    // Membership only: the page of a former slug is still written.
-    expect(indexable.has(buildCanonicalJobDetailPath('it', 'VS', former))).toBe(true);
+      .flatMap((file) => [...fs.readFileSync(path.join(dist, file), 'utf8').matchAll(/<loc>https:\/\/[^/]+([^<]+)<\/loc>/gu)].map((m) => m[1])))].sort();
+    await build('it', false);
+    const before = sitemap();
+    const indexable = await build('it');
+    const listed = sitemap();
+    expect(before).toContain(impressed);
+    expect(before.filter((address) => !listed.includes(address))).toEqual([]);
+    expect(listed.filter((address) => !before.includes(address))).toEqual(
+      (['en', 'de', 'fr'] as const).map((locale) => buildCanonicalJobDetailPath(locale, 'VS', current[locale])).sort(),
+    );
 
     // Each language writes its own pages: what the sitemap lists is indexable there.
     for (const locale of ['en', 'de', 'fr'] as const) for (const [address, value] of await build(locale)) indexable.set(address, value);

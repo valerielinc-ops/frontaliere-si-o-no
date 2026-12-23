@@ -13,9 +13,9 @@ import {
   isExpiredJobDemandIndexable,
 } from '../build-plugins/shared/expiredJobIndexPolicy';
 import {
-  createRegisteredAddressLookup,
   EXPIRED_JOB_SITEMAP_GRACE_DAYS,
-  expiredJobAddresses,
+  expiredJobCurrentLocales,
+  expiredJobListableLocales,
   expiredJobSitemapLocales,
 } from '../build-plugins/shared/expiredJobSitemapPolicy';
 
@@ -127,60 +127,29 @@ describe('expiredJobSitemapLocales', () => {
   });
 });
 
-describe('one address per language inside the window', () => {
-  // The registry publishes every slug of a job in all four languages.
+describe('the current address without an Italian page', () => {
   const record = {
     slug: 'impiegato-ufficio-acme-lugano',
-    slugByLocale: {
-      it: 'impiegato-ufficio-acme-lugano', en: 'office-clerk-acme-lugano', de: 'buerokraft-acme-lugano', fr: 'employe-bureau-acme-lugano',
-    },
+    slugByLocale: { it: 'impiegato-ufficio-acme-lugano', en: 'office-clerk-acme-lugano', de: 'buerokraft-acme-lugano' },
   };
-  const OLD = 'office-worker-acme-lugano';
   const row = (slug: string): Record<L, string> => ({
     it: `/cerca-lavoro-ticino/${slug}/`, en: `/en/find-jobs-ticino/${slug}/`, de: `/de/jobs-im-tessin/${slug}/`, fr: `/fr/trouver-emploi-tessin/${slug}/`,
   });
-  const slugs = [...Object.values(record.slugByLocale), OLD];
-  const newRegistry = (): Record<string, Record<L, string>> => Object.fromEntries(slugs.map((slug) => [slug, row(slug)]));
-  const listed = (demand: ReturnType<typeof demandOn>, expiredAt: string) => slugs.flatMap((slug) => {
-    const paths = row(slug);
-    const { former } = expiredJobAddresses<L>(record, paths, createRegisteredAddressLookup(newRegistry()).has);
-    return sorted(expiredJobSitemapLocales({ expiredAt, formerLocales: former }, ALL, (l) => [paths[l]], demand, NOW))
-      .map((l) => paths[l]);
+
+  it('knows the slug the job has today in each language, the main one when a language has none', () => {
+    expect(sorted(expiredJobCurrentLocales<L>(record, row('office-clerk-acme-lugano')))).toEqual(['en']);
+    expect(sorted(expiredJobCurrentLocales<L>(record, row('impiegato-ufficio-acme-lugano')))).toEqual(['fr', 'it']);
+    expect(expiredJobCurrentLocales<L>(record, row('office-worker-acme-lugano')).size).toBe(0);
+    expect(expiredJobCurrentLocales<L>(undefined, row('office-clerk-acme-lugano')).size).toBe(0);
   });
 
-  it('a job closed yesterday lists its current address in each language, not 20 of them', () => {
-    expect(listed(noDemand, daysAgo(1)).sort()).toEqual([
-      row(record.slugByLocale.it).it, row(record.slugByLocale.en).en,
-      row(record.slugByLocale.de).de, row(record.slugByLocale.fr).fr,
-    ].sort());
-  });
-
-  it('a former slug that still has its own impression stays', () => {
-    expect(listed(demandOn(row(OLD).de), daysAgo(1))).toContain(row(OLD).de);
-    expect(listed(demandOn(row(OLD).de), daysAgo(1))).not.toContain(row(OLD).fr);
-  });
-
-  it('dormant evidence or an unknown expiry keep every address, as before', () => {
-    expect(listed({ active: false, hasImpressions: () => false }, daysAgo(1))).toHaveLength(20);
-    expect(listed(noDemand, '')).toHaveLength(20);
-  });
-
-  it('a former slug is ordinary while the current one has no published address', () => {
-    const registry = { [OLD]: row(OLD) };
-    const addresses = expiredJobAddresses<L>(record, row(OLD), createRegisteredAddressLookup(registry).has);
-    expect(addresses.own.size).toBe(0);
-    expect(addresses.former.size).toBe(0);
-    expect(expiredJobAddresses<L>(undefined, row(OLD), () => true).former.size).toBe(0);
-  });
-
-  it('the verdict does not change when the sweep has already deleted the current row', () => {
-    const registry = newRegistry();
-    const addresses = createRegisteredAddressLookup(registry);
-    for (const slug of Object.values(record.slugByLocale)) {
-      addresses.remember(record, slug);
-      delete registry[slug];
+  it('only adds: an anchored group keeps every language, the others list the current address alone', () => {
+    const subsets = Array.from({ length: 16 }, (_, bits) => new Set([...ALL].filter((_locale, n) => bits & (1 << n))));
+    for (const indexable of subsets) for (const candidates of subsets) for (const current of subsets) {
+      expect(expiredJobListableLocales<L>({ itAnchored: true, indexable, candidates, current })).toEqual(indexable);
+      expect(sorted(expiredJobListableLocales<L>({ itAnchored: false, indexable, candidates, current })))
+        .toEqual(sorted(new Set([...indexable].filter((l) => candidates.has(l) && current.has(l)))));
     }
-    expect(sorted(expiredJobAddresses<L>(record, row(OLD), addresses.has).former)).toEqual(['de', 'en', 'fr', 'it']);
   });
 });
 
