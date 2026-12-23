@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -13,12 +13,12 @@ const COUNTS_ONLY = ['scripts/ci/export-loop-outcomes.mjs'];
 const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 const isFile = (file: string) => existsSync(path.join(ROOT, file)) && statSync(path.join(ROOT, file)).isFile();
 
-/** Relative imports of a script, static and dynamic. */
+/** Static relative imports: a dynamic one can run after the first line is printed. */
 const imports = new Map<string, string[]>();
 function importsOf(file: string): string[] {
   let found = imports.get(file);
   if (!found) {
-    found = [...read(file).matchAll(/(?:from\s*|import\s*\(\s*|import\s+)['"](\.[^'"]+)['"]/g)]
+    found = [...read(file).matchAll(/(?:from\s+|^import\s+)['"](\.[^'"]+)['"]/gm)]
       .map(([, spec]) => path.posix.join(path.posix.dirname(file), spec))
       .map((target) => [target, `${target}.ts`, `${target}.mjs`, `${target}.js`].find(isFile))
       .filter((target): target is string => Boolean(target));
@@ -37,18 +37,27 @@ function loadsGuard(file: string): boolean {
 
 // This repository and its Actions logs are public.
 describe('addresses in workflow logs', () => {
-  const run = (env: Record<string, string>) => execFileSync(process.execPath, ['--input-type=module', '-e', `
-    import '${path.join(ROOT, GUARD)}';
-    console.log('✉️ %s (it)', 'anna.rossi+lavoro@example.com');
-    console.log('https://example.org/disiscrivi/?email=léa.b%40example.ch&token=x');
-    console.error(new Error('550 <Uno@Example.co.uk>: user is over quota'));
-  `], { env: { PATH: process.env.PATH ?? '', ...env }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const run = (env: Record<string, string>) => {
+    const { stdout, stderr, status } = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import '${path.join(ROOT, GUARD)}';
+      console.log('✉️ %s (it)', 'anna.rossi+lavoro@example.com');
+      console.log('https://example.org/disiscrivi/?email=léa.b%40example.ch&token=x');
+      await Promise.reject(new Error('550 <Uno@Example.co.uk>: user is over quota'));
+    `], { env: { PATH: process.env.PATH ?? '', ...env }, encoding: 'utf8' });
+    return { stdout, stderr, status };
+  };
 
-  it('leave stdout redacted inside Actions only', () => {
-    const output = run({ GITHUB_ACTIONS: 'true' });
-    expect(output).toContain('✉️ <email-redacted> (it)');
-    expect(output).toContain('?email=<email-redacted>&token=x');
-    expect(run({})).toContain('anna.rossi+lavoro@example.com');
+  it('leave the process redacted inside Actions only, the error that ends it included', () => {
+    const inActions = run({ GITHUB_ACTIONS: 'true' });
+    expect(inActions.stdout).toContain('✉️ <email-redacted> (it)');
+    expect(inActions.stdout).toContain('?email=<email-redacted>&token=x');
+    expect(inActions.stderr).toContain('550 <<email-redacted>>: user is over quota');
+    expect(inActions.stderr).not.toContain('Example.co.uk');
+    expect(inActions.status).toBe(1);
+
+    const elsewhere = run({});
+    expect(elsewhere.stdout).toContain('anna.rossi+lavoro@example.com');
+    expect(elsewhere.status).toBe(1);
   });
 
   it('are found in provider errors and left alone in package versions', () => {

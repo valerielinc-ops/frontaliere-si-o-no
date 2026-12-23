@@ -18,4 +18,10 @@ if (process.env.GITHUB_ACTIONS === 'true' && !process.env.VITEST) {
     const write = stream.write.bind(stream);
     stream.write = (chunk, ...rest) => write(typeof chunk === 'string' ? redactAddresses(chunk) : chunk, ...rest);
   }
+  // Node prints an uncaught error, or an unhandled rejection, past process.stderr.
+  process.on('uncaughtException', (error) => {
+    if (process.listenerCount('uncaughtException') > 1) return;
+    console.error(error);
+    process.exit(1);
+  });
 }
