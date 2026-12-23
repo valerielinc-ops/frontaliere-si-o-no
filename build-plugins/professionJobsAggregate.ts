@@ -39,7 +39,7 @@ import { resolveJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { jobMatchesCity, type CityHubKey } from './cityJobsHub';
-import { PROFESSION_CITY_DEFS } from './professionCityData';
+import { PROFESSION_CITY_DEFS, type ProfessionCityDef } from './professionCityData';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_RE } from './shared/architectTechQualifier';
 import {
@@ -100,6 +100,7 @@ export interface FeaturedJob {
   readonly companyDomain: string | null;
   readonly city: string;
   readonly addressLocality: string | null;
+  readonly location?: string | null;
   readonly canton: string | null;
   readonly contract: string | null;
   readonly salaryMin: number | null;
@@ -410,6 +411,7 @@ function toFeatured(job: JobRecord, now: number): FeaturedJob | null {
     companyDomain: job.companyDomain ?? null,
     city: job.addressLocality ?? '',
     addressLocality: job.addressLocality ?? null,
+    location: job.location ?? null,
     canton: job.canton ?? null,
     contract: job.employmentType ?? job.contract ?? null,
     salaryMin: typeof job.salaryMin === 'number' ? job.salaryMin : null,
@@ -526,6 +528,19 @@ export function aggregateProfessionJobs(
 
 // ── Recently-expired counts (job floor grace window, #5322) ──────────────────
 
+/** `data/expired-jobs.json`, or `null` when missing or unparseable. */
+function readExpiredJobs(rootDir: string): JobRecord[] | null {
+  const expiredPath = np.join(rootDir, 'data', 'expired-jobs.json');
+  if (!fs.existsSync(expiredPath)) return null;
+  try {
+    const parsed: unknown = readJsonFile(expiredPath);
+    return Array.isArray(parsed) ? (parsed as JobRecord[]) : null;
+  } catch (err) {
+    console.warn('[profession-aggregate] failed to read expired-jobs.json:', err);
+    return null;
+  }
+}
+
 /**
  * Count, per profession, the TI openings that matched recently but have since
  * expired — the grace half of the legacy TI job floor
@@ -553,20 +568,11 @@ export function aggregateRecentlyExpiredProfessionCounts(
   withinDays: number,
   now: number = Date.now(),
 ): Record<ProfessionId, number> | null {
-  const expiredPath = np.join(rootDir, 'data', 'expired-jobs.json');
-  if (!fs.existsSync(expiredPath)) return null;
-
-  let parsed: unknown;
-  try {
-    parsed = readJsonFile(expiredPath);
-  } catch (err) {
-    console.warn('[profession-aggregate] failed to read expired-jobs.json:', err);
-    return null;
-  }
-  if (!Array.isArray(parsed)) return null;
+  const rows = readExpiredJobs(rootDir);
+  if (!rows) return null;
 
   const cutoff = now - withinDays * DAY_MS;
-  const recentTi = (parsed as Array<JobRecord & { expiredAt?: string }>).filter((job) => {
+  const recentTi = rows.filter((job) => {
     const ts = Date.parse(job?.expiredAt ?? '');
     if (!Number.isFinite(ts) || ts < cutoff) return false;
     return resolveJobCanton(job as { canton?: string; location?: string }) === 'TI';
@@ -669,6 +675,43 @@ function jobMatchesChCity(job: JobRecord, display: string): boolean {
   return candidates.some((c) => c.includes(needle));
 }
 
+/** A job is a city's when BOTH its canton and its place name match. */
+function jobIsInCity(job: JobRecord, def: ProfessionCityDef): boolean {
+  return resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
+    && (def.isTi ? jobMatchesCity(job, def.key) : jobMatchesChCity(job, def.display));
+}
+
+/**
+ * Per-(city, profession) count of the openings that expired in the last
+ * `withinDays` — the bridge half of the city floor: a pair that may have been
+ * published before the url-first-seen ledger caught up must not vanish.
+ *
+ * `data/expired-jobs.json` is assembled by every build from the expired slices
+ * of all cantons, newest first and capped at 5000 rows, so a recent window is
+ * the part the cap never cuts first. `null` when it cannot be read.
+ */
+export function countRecentlyExpiredProfessionJobsByCity(
+  rootDir: string,
+  withinDays: number,
+  now: number = Date.now(),
+): Record<CityHubKey, Record<ProfessionId, number>> | null {
+  const rows = readExpiredJobs(rootDir);
+  if (!rows) return null;
+  const cutoff = now - withinDays * DAY_MS;
+  const recent = rows.filter((job) => Date.parse(job?.expiredAt ?? '') >= cutoff);
+
+  const out = {} as Record<CityHubKey, Record<ProfessionId, number>>;
+  for (const def of PROFESSION_CITY_DEFS) {
+    const cityJobs = recent.filter((job) => jobIsInCity(job, def));
+    const perProfession = {} as Record<ProfessionId, number>;
+    for (const id of PROFESSION_IDS) {
+      perProfession[id] = cityJobs.filter((job) => jobMatchesProfession(job, PROFESSION_MATCHERS[id])).length;
+    }
+    out[def.key] = perProfession;
+  }
+  return out;
+}
+
 /**
  * Per-(city, profession) snapshot for the profession × city landings — the
  * same PROFESSION_IDS set aggregateProfessionJobs uses (canton-only ids from
@@ -693,11 +736,7 @@ export function aggregateProfessionJobsByCity(
 
   const out = {} as Record<CityHubKey, Record<ProfessionId, ProfessionJobsSnapshot>>;
   for (const def of PROFESSION_CITY_DEFS) {
-    const cityJobs = liveInventory.filter((job) =>
-      resolveJobCanton(job as { canton?: string; location?: string }) === def.cantonUrlKey
-      && (def.isTi
-        ? jobMatchesCity(job, def.key)
-        : jobMatchesChCity(job, def.display)));
+    const cityJobs = liveInventory.filter((job) => jobIsInCity(job, def));
     const perProfession = {} as Record<ProfessionId, ProfessionJobsSnapshot>;
     for (const id of PROFESSION_IDS) {
       // `includeAllJobs`: the city landing names its real offers
