@@ -10233,9 +10233,9 @@
     },
     {
       "id": "raiffeisen-a2490087dee0",
-      "slug": "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil",
+      "slug": "addetto-a-all-elaborazione-dei-crediti-a-raiffeisen-adligenswil",
       "slugByLocale": {
-        "it": "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil",
+        "it": "addetto-a-all-elaborazione-dei-crediti-a-raiffeisen-adligenswil",
         "en": "loan-processing-officer-a-raiffeisen-adligenswil",
         "de": "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil",
         "fr": "collaborateur-trice-au-traitement-des-credits-a-raiffeisen-adligenswil"
@@ -10285,16 +10285,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil"
+          "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil",
+          "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil"
         ],
         "en": [
+          "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil",
           "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil"
         ],
         "fr": [
+          "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil",
           "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil"
+        ],
+        "de": [
+          "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-kreditverarbeitung-a-raiffeisen-adligenswil",
         "mitarbeiter-in-kreditverarbeitung-a-raiffeisen-adligenswil"
       ],
       "salaryMin": 86500,
@@ -10401,10 +10408,10 @@
     },
     {
       "id": "raiffeisen-0c15f3687112",
-      "slug": "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
+      "slug": "addetto-all-assistenza-bancomat-m-f-d-raiffeisen-argovia",
       "slugByLocale": {
-        "it": "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
-        "en": "atm-support-staff-m-f-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
+        "it": "addetto-all-assistenza-bancomat-m-f-d-raiffeisen-argovia",
+        "en": "atm-support-staff-m-f-d-raiffeisen-argovia",
         "de": "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach",
         "fr": "employe-charge-de-la-gestion-des-distributeurs-automatiques-de-billets-h-f-d-raiffeisen-berikon-birmensdorf-zh"
       },
@@ -10453,17 +10460,26 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach"
+          "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach",
+          "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon"
         ],
         "en": [
-          "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach"
+          "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
+          "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach",
+          "atm-support-staff-m-f-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon"
         ],
         "fr": [
+          "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
           "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach"
+        ],
+        "de": [
+          "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach"
+        "collaboratore-trice-bancomatenbetreuung-m-w-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon",
+        "mitarbeiter-bancomatenbetreuung-w-m-d-raiffeisen-berikon-birmensdorf-zh-fislisbach",
+        "atm-support-staff-m-f-d-raiffeisen-berikon-birmensdorf-zh-fislisbach-niederrohrdorf-oberrohrdorf-uitikon-waldegg-zufikon"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -10485,10 +10501,10 @@
     },
     {
       "id": "raiffeisen-2daaa7b44ba6",
-      "slug": "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona",
+      "slug": "consulente-per-clienti-privati-e-vicedirettore-della-filiale-di-rapperswil-jona-m-f-d-raiffeisen-rapperswil-jona",
       "slugByLocale": {
         "de": "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen",
-        "it": "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona",
+        "it": "consulente-per-clienti-privati-e-vicedirettore-della-filiale-di-rapperswil-jona-m-f-d-raiffeisen-rapperswil-jona",
         "en": "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen",
         "fr": "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen"
       },
@@ -10537,13 +10553,22 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen"
+          "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen",
+          "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona"
         ],
         "fr": [
+          "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona",
           "conseiller-client-prive-et-directeur-de-rapperswil-jona-h-f-d-raiffeisen-rapperswil-jona"
+        ],
+        "en": [
+          "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona"
+        ],
+        "de": [
+          "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona"
         ]
       },
       "previousSlugs": [
+        "privatkundenberater-e-stv-leiter-geschaftsstelle-rapperswil-jona-m-w-d-raiffeisen-rapperswil-jona",
         "privatkundenberater-und-stv-leiter-geschaftsstelle-rapperswil-jona-w-m-d-raiffeisen",
         "conseiller-client-prive-et-directeur-de-rapperswil-jona-h-f-d-raiffeisen-rapperswil-jona"
       ],
@@ -10817,12 +10842,12 @@
     },
     {
       "id": "raiffeisen-6820b4bcbdb7",
-      "slug": "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen",
+      "slug": "analisi-di-credito-specialistica-e-valutazione-immobiliare-clienti-aziendali-m-f-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen",
-        "it": "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen",
-        "en": "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen",
-        "fr": "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen"
+        "it": "analisi-di-credito-specialistica-e-valutazione-immobiliare-clienti-aziendali-m-f-d-raiffeisen-st-gallen",
+        "en": "specialist-credit-analysis-real-estate-valuation-corporate-clients-m-f-d-raiffeisen-st-gallen",
+        "fr": "specialiste-de-l-analyse-de-credit-et-de-l-evaluation-immobiliere-clients-corporatifs-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10884,7 +10909,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T09:57:36.302Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:57:36.302Z"
+      "firstSeenAt": "2026-12-23T09:57:36.302Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "spezialist-kreditanalyse-amp-immobilienbewertung-firmenkunden-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     }
   ]
 }

@@ -2146,7 +2146,7 @@
       "slugByLocale": {
         "de": "intern-software-development-ai-6-monate-buehler-uzwil",
         "it": "intern-software-development-ai-6-monate-buehler-uzwil",
-        "en": "intern-software-development-ai-6-monate-buehler-uzwil",
+        "en": "internal-software-development-ai-6-months-buhler-group-uzwil",
         "fr": "intern-software-development-ai-6-monate-buehler-uzwil"
       },
       "company": "Bühler Group",
@@ -2209,7 +2209,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:12:58.801Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:12:58.801Z"
+      "firstSeenAt": "2026-12-23T13:12:58.801Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "intern-software-development-ai-6-monate-buehler-uzwil"
+        ]
+      }
     },
     {
       "id": "buehler-8c591f8977f7",

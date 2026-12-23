@@ -4130,10 +4130,10 @@
     },
     {
       "id": "spital-maennedorf-05eb5de8a05a",
-      "slug": "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf",
+      "slug": "gestione-applicazioni-100-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "applikationsmanager-100-m-w-d-spital-maennedorf-ch",
-        "it": "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf",
+        "it": "gestione-applicazioni-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf"
       },
@@ -4185,16 +4185,21 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
-          "applikationsmanager-100-m-w-d-spital-maennedorf-ch"
+          "applikationsmanager-100-m-w-d-spital-maennedorf-ch",
+          "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf"
         ],
         "en": [
           "applikationsmanager-100-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
           "applikationsmanager-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf"
         ]
       },
       "previousSlugs": [
+        "applikationsmanager-100-m-w-d-spital-mannedorf-mannedorf",
         "applikationsmanager-100-m-w-d-spital-maennedorf-ch"
       ],
       "salaryMin": 79000,

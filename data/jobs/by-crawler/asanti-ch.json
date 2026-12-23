@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch",
         "it": "logistiker-m-w-d-cfc-asanti-ag-pratteln",
-        "en": "logistician-m-f-d-efz-asanti-ag-pratteln",
-        "fr": "logisticien-h-f-d-efz-asanti-ag-pratteln"
+        "en": "logistician-m-f-d-efz-asanti-ag-4133-pratteln",
+        "fr": "logisticien-h-f-d-efz-asanti-ag-4133-pratteln"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -59,14 +59,18 @@
           "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch"
         ],
         "en": [
-          "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch"
+          "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch",
+          "logistician-m-f-d-efz-asanti-ag-pratteln"
         ],
         "fr": [
-          "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch"
+          "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch",
+          "logisticien-h-f-d-efz-asanti-ag-pratteln"
         ]
       },
       "previousSlugs": [
-        "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch"
+        "logistiker-m-w-d-efz-4133-pratteln-asanti-ch-ch",
+        "logistician-m-f-d-efz-asanti-ag-pratteln",
+        "logisticien-h-f-d-efz-asanti-ag-pratteln"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -92,12 +96,12 @@
     },
     {
       "id": "asanti-ch-992baedbc28e",
-      "slug": "funzionario-amministrativo-80-100-asanti-ag-zurich",
+      "slug": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "funzionario-amministrativo-80-100-asanti-ag-zurich",
-        "en": "administrative-officer-80-100-asanti-ag-zurich",
-        "fr": "responsable-administratif-80-100-asanti-ag-zurich"
+        "it": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
+        "en": "administrative-officer-80-100-asanti-ag-8000-zurich",
+        "fr": "responsable-administratif-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -164,27 +168,33 @@
       "crawlerMissAt": "2026-12-23T15:02:51.246Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+          "funzionario-amministrativo-80-100-asanti-ag-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+          "administrative-officer-80-100-asanti-ag-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+          "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+          "responsable-administratif-80-100-asanti-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
+        "funzionario-amministrativo-80-100-asanti-ag-zurich",
+        "administrative-officer-80-100-asanti-ag-zurich",
+        "responsable-administratif-80-100-asanti-ag-zurich"
       ]
     },
     {
       "id": "asanti-ch-4d37eab08705",
-      "slug": "assistente-amministrativo-80-100-asanti-ag-zurich",
+      "slug": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistente-amministrativo-80-100-asanti-ag-zurich",
+        "it": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
         "en": "administration-assistant-80-100-asanti-ag-zurich",
-        "fr": "assistant-administratif-80-100-asanti-ag-zurich"
+        "fr": "assistant-administratif-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -251,17 +261,21 @@
       "crawlerMissAt": "2026-12-23T15:02:51.246Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
+          "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
+          "assistente-amministrativo-80-100-asanti-ag-zurich"
         ],
         "en": [
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
         ],
         "fr": [
-          "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
+          "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
+          "assistant-administratif-80-100-asanti-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
+        "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
+        "assistente-amministrativo-80-100-asanti-ag-zurich",
+        "assistant-administratif-80-100-asanti-ag-zurich"
       ]
     },
     {
@@ -360,7 +374,7 @@
       "slugByLocale": {
         "it": "m-f-d-asanti-ag-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "de": "plattenleger-m-w-d-asanti-ag-zurich",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -407,8 +421,7 @@
         "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
         "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
         "m-f-d-asanti-ag-8000-zurich-aarau",
-        "m-f-d-asanti-ag-8000-zurich",
-        "plattenleger-m-w-d-asanti-ag-zurich"
+        "m-f-d-asanti-ag-8000-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -422,7 +435,7 @@
         ],
         "de": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-asanti-ag-zurich"
+          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ],
         "fr": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",

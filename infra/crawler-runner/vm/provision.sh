@@ -7,7 +7,14 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 P=frontaliere-ticino
 R=europe-west6
-Z=europe-west6-a
+# La VM dei crawler sta a Milano. Ritorno a Zurigo (la VM e il suo disco restano li', spenti):
+#   CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh
+# ripunta i due Scheduler; non serve ricreare niente.
+Z="${CRAWLER_VM_ZONE:-europe-west8-c}"
+case "$Z" in
+  europe-west6-*) MACHINE=e2-highmem-8 ;;
+  *) MACHINE=c3-highmem-8 ;;
+esac
 VM=crawler-vm
 RUNNER_SA="crawler-runner@$P.iam.gserviceaccount.com"
 STARTER_SA="crawler-vm-starter@$P.iam.gserviceaccount.com"
@@ -18,13 +25,13 @@ instance="$(gcloud compute instances list --project=$P --zones=$Z --filter="name
 instance="$(jq -c --arg name "$VM" '.[] | select(.name == $name)' <<< "$instance")"
 if [[ -n "$instance" ]]; then
   machine_type="$(jq -er '.machineType | split("/") | last' <<< "$instance")"
-  if [[ "$machine_type" != e2-highmem-8 ]]; then
+  if [[ "$machine_type" != "$MACHINE" ]]; then
     status="$(jq -er .status <<< "$instance")"
     if [[ "$status" != TERMINATED ]]; then
-      printf 'Impossibile migrare %s da %s a e2-highmem-8: stato %s, richiesto TERMINATED.\n' "$VM" "$machine_type" "$status" >&2
+      printf 'Impossibile migrare %s da %s a %s: stato %s, richiesto TERMINATED.\n' "$VM" "$machine_type" "$MACHINE" "$status" >&2
       exit 1
     fi
-    gcloud compute instances set-machine-type "$VM" --project=$P --zone=$Z --machine-type=e2-highmem-8
+    gcloud compute instances set-machine-type "$VM" --project=$P --zone=$Z --machine-type="$MACHINE"
   fi
 fi
 
@@ -37,11 +44,11 @@ gcloud iam roles describe $ROLE --project=$P >/dev/null 2>&1 \
   || gcloud iam roles create $ROLE --project=$P --title="Crawler VM starter" \
        --description="Solo compute.instances.start; si lega all'istanza crawler-vm" --permissions=compute.instances.start --stage=GA
 
-# 2. La VM: spot, STOP all'interruzione, e2-highmem-8 (64 GB: 5 gruppi da 9g con CAP 4), COS,
+# 2. La VM: spot, STOP all'interruzione, 8 vCPU e 64 GB (5 gruppi da 9g con CAP 4), COS,
 #    disco balanced 50 GB, IP esterno effimero. Scelta motivata nel README.
 if [[ -z "$instance" ]]; then
   gcloud compute instances create $VM --project=$P --zone=$Z \
-    --machine-type=e2-highmem-8 --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
+    --machine-type="$MACHINE" --provisioning-model=SPOT --instance-termination-action=STOP --maintenance-policy=TERMINATE \
     --image-family=cos-stable --image-project=cos-cloud --boot-disk-size=50GB --boot-disk-type=pd-balanced \
     --service-account="$RUNNER_SA" --scopes=cloud-platform \
     --metadata=google-logging-enabled=true,block-project-ssh-keys=true \
@@ -64,10 +71,18 @@ SCHEDULE_RETRY="$(jq -er .retry "$SCHEDULE")"
 START_URI="https://compute.googleapis.com/compute/v1/projects/$P/zones/$Z/instances/$VM/start"
 for spec in "crawler-vm-start|$SCHEDULE_START" "crawler-vm-retry|$SCHEDULE_RETRY"; do
   name="${spec%%|*}"; cron="${spec#*|}"
-  gcloud scheduler jobs describe "$name" --location=$R --project=$P >/dev/null 2>&1 && continue
+  if gcloud scheduler jobs describe "$name" --location=$R --project=$P >/dev/null 2>&1; then
+    # Esistente: si ripunta solo sulla VM della zona scelta; orario e pausa restano come sono.
+    gcloud scheduler jobs update http "$name" --location=$R --project=$P --uri="$START_URI" >/dev/null
+    continue
+  fi
   gcloud scheduler jobs create http "$name" --location=$R --project=$P --schedule="$cron" --time-zone="$SCHEDULE_TZ" \
     --uri="$START_URI" --http-method=POST --oauth-service-account-email="$STARTER_SA" \
     --oauth-token-scope=https://www.googleapis.com/auth/compute --attempt-deadline=60s \
     --max-retry-attempts=3 --min-backoff=60s --max-backoff=600s
   gcloud scheduler jobs pause "$name" --location=$R --project=$P
 done
+
+# 5. Ripiego svizzero: la VM lancia il job `crawler-wave` con override (gruppo e membri respinti dalla rete).
+gcloud run jobs add-iam-policy-binding crawler-wave --project=$P --region=$R \
+  --member="serviceAccount:$RUNNER_SA" --role=roles/run.jobsExecutorWithOverrides >/dev/null

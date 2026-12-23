@@ -80,6 +80,22 @@ const FORBIDDEN: ReadonlyArray<{ pattern: RegExp; why: string }> = [
     pattern: /ristorni[^.\n]{0,60}(?:€\s?\d+ ?(?:milioni|million|Mio)|\d+ (?:milioni|million|millions|Millionen)[^.\n]{0,12}(?:€|euro))|(?:supera i|exceeds €?|übersteigt |dépasse )90 (?:milioni|million|Millionen|millions)/i,
     why: 'gli importi versati non sono verificati',
   },
+  {
+    pattern: /CHF 1[.,'’\s]?089\b/,
+    why: 'il pilastro 3a non riduce da solo l\'imposta alla fonte: nessun risparmio fisso',
+  },
+  {
+    pattern: /entro 8 giorni dall\\?.assunzione|within 8 days of hiring|innerhalb von 8 Tagen nach Einstellung|dans les 8 jours suivant l\\?.embauche/i,
+    why: 'nessun termine di 8 giorni per il permesso G: lo chiede il datore di lavoro al Cantone',
+  },
+  {
+    pattern: /(?:tasso|cambio)[^.\n]{0,20}medio mensile UIF|UIF monthly average|UIF-Monatsdurchschnitt|taux moyen mensuel UIF/i,
+    why: 'istruzioni 730 e Redditi: vale il cambio del giorno, la media del mese e\' solo un ripiego',
+  },
+  {
+    pattern: /120\s?%?\s?(?:[–-]|al|to|bis|à)\s?240\s?%/,
+    why: 'D.Lgs. 471/1997 art. 1: 120% se la dichiarazione manca, 70% se e\' infedele (D.Lgs. 87/2024)',
+  },
   { pattern: /tetto del 100|tassazione esclusiva svizzera[^.\n]{0,60}oltre 20 km|oltre 20 km[^.\n]{0,120}\*\*tassazione esclusiva svizzera/i, why: 'oltre 20 km l\'Italia tassa con credito' },
 ];
 
@@ -133,6 +149,38 @@ describe('frasi fiscali vietate', () => {
   }
 });
 
+describe('risposte SEO sulla dichiarazione italiana e sul permesso G', () => {
+  // Istruzioni 730/2026: stipendio nel quadro C, credito nel rigo G4, cambio del giorno
+  // («Conversione delle valute estere»). Accordo sulla libera circolazione, allegato I:
+  // per i cittadini UE/AELS il permesso G non ha un limite di distanza dal confine.
+  const FILES = ['services/seo/seo-pages.ts', 'services/seo/faq-translations.ts', 'build-plugins/editorialContent.ts', 'build-plugins/staticPagesPlugin.ts'];
+  const WRONG: ReadonlyArray<{ name: string; pattern: RegExp; example: string }> = [
+    {
+      name: 'credito nel quadro CE del 730',
+      pattern: /quadro CE del (?:modello )?730|section CE of the 730|Abschnitt CE des (?:Modells|Formulars) 730|cadre CE du 730/gi,
+      example: 'It is claimed in section CE of the 730 / Redditi form',
+    },
+    {
+      name: 'stipendio convertito al cambio medio annuo',
+      pattern: /cambio medio annuo|annual average (?:exchange )?rate|Jahresdurchschnittskurs|jaehrlichen SNB-Durchschnittskurs|taux (?:de change )?moyen annuel/gi,
+      example: 'Use the annual average exchange rate published by the Agenzia delle Entrate',
+    },
+    {
+      name: '20 km come requisito per lavorare in Svizzera',
+      pattern: /residence in an? (?:Italian )?municipality (?:\(preferably )?within 20 km|Wohnsitz in einer (?:italienischen )?Gemeinde (?:\(vorzugsweise )?innerhalb von 20 km|commune (?:italienne )?(?:\(de preference |situee )dans un rayon de 20 km/gi,
+      example: 'You need: a Swiss employment contract, residence in a municipality within 20 km of the border',
+    },
+  ];
+
+  for (const { name, pattern, example } of WRONG) {
+    it(`assente: ${name}`, () => {
+      expect(example.match(pattern), 'il controllo riconosce la frase vecchia').not.toBeNull();
+      const hits = FILES.flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(pattern)?.map((hit) => `${file}: ${hit}`) ?? []);
+      expect(hits).toEqual([]);
+    });
+  }
+});
+
 describe('citazioni valide anche dal 1/1/2027', () => {
   // D.Lgs. 117/2026 art. 376-377: artt. 4-6 e 8 L. 83/2023 e art. 165 TUIR sono abrogati dal 1/1/2027.
   const CITES_ABROGATED = /(?:L\.|Law|Gesetz|loi) 83\/2023,? (?:art\.|Art\.) ?[456]\b|art\. 165 TUIR|TUIR art\. 165|TUIR-Art\. 165/;
@@ -161,6 +209,59 @@ describe('fatti corretti nelle FAQ fisco', () => {
     expect(answer.en).toMatch(/^No,/);
     expect(answer.de).toMatch(/^Nein,/);
     expect(answer.fr).toMatch(/^Non,/);
+  });
+
+  const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+
+  it('vecchi e nuovi frontalieri: 45 giorni senza rientro ed eccezione del 25% in ogni lingua', () => {
+    // Accordo 23/12/2020 art. 2 e Protocollo; D.L. 113/2024 art. 6, dal 2027 D.Lgs. 117/2026 art. 221.
+    const answer = answers('fisco-nuovi-vs-vecchi-frontalieri');
+    for (const locale of LOCALES) {
+      expect(answer[locale], locale).toMatch(/\b45 (?:giorni|days|Tage|jours)\b/);
+      expect(answer[locale], locale).toMatch(/\b25\s?%/);
+      expect(answer[locale], locale).toMatch(/113\/2024[^\]]*117\/2026/);
+    }
+  });
+
+  it('franchigia e tredicesima distinguono il quadro C del 730 dal quadro RC dei Redditi', () => {
+    const SECTIONS = {
+      it: [/730[^.]*quadro C con il codice 4/, /quadro RC/],
+      en: [/730 form[^.]*section C with code 4/, /section RC/],
+      de: [/Formular 730[^.]*Abschnitt C mit Code 4/, /Abschnitt RC/],
+      fr: [/formulaire 730[^.]*cadre C avec le code 4/, /cadre RC/],
+    } as const;
+    for (const id of ['fisco-franchigia-10000-euro', 'fisco-tredicesima-dichiarazione']) {
+      for (const locale of LOCALES) {
+        for (const section of SECTIONS[locale]) expect(answers(id)[locale], `${id} ${locale}`).toMatch(section);
+      }
+    }
+  });
+
+  it('i premi medi del Ticino vengono da una sola edizione UFSP', () => {
+    // Edizione di settembre 2026: 582.30 / 404.20 / 148.20 (2026) e 603.60 / 418.40 / 153.20 (2027).
+    // 582.60 e 409.80 sono i valori 2026 dell'edizione di un anno prima.
+    const answer = answers('lamal-premi-2026-ticino');
+    for (const locale of LOCALES) {
+      for (const premium of ['582.30', '404.20', '148.20', '603.60', '418.40', '153.20']) {
+        expect(answer[locale], `${locale} ${premium}`).toContain(premium);
+      }
+      expect(answer[locale], locale).not.toMatch(/582\.60|409\.80|322\.80|586\.00/);
+    }
+  });
+
+  it('i sussidi per i premi non dichiarano una soglia unica e scadono il 31 dicembre', () => {
+    const DEADLINE = { it: '31 dicembre', en: '31 December', de: '31. Dezember', fr: '31 décembre' } as const;
+    // Istruzioni IAS per la RIPAM 2027: il termine vale anche per i tassati alla fonte.
+    // L'art. 11 lett. b del regolamento del 2007 («nel corso dell'anno medesimo») è abrogato.
+    const SOURCE_TAXED = { it: 'tassato alla fonte', en: 'taxed at source', de: 'quellenbesteuert', fr: 'imposées à la source' } as const;
+    const answer = answers('lamal-sussidi-premi');
+    for (const locale of LOCALES) {
+      expect(answer[locale], locale).toContain(SOURCE_TAXED[locale]);
+      expect(answer[locale], locale).toContain('Istruzioni_per_la_richiesta_di_RIPAM_2027.pdf');
+      expect(answer[locale], locale).toContain(DEADLINE[locale]);
+      expect(answer[locale], locale).toMatch(/65a/);
+      expect(answer[locale], locale).not.toMatch(/[69]0['.,\s]?000|iasti\.ch/);
+    }
   });
 
   it('i ristorni riportano il 40% fino al 2033 in ogni lingua', () => {

@@ -16,9 +16,9 @@
  *      testo. Righe compatte e non `renderJobCardHtml`: con la scheda condivisa
  *      il markup pesa venti volte il testo e l'intera famiglia finisce sotto
  *      la soglia di `audit:text-html-ratio`;
- *   2. `renderProfessionCityInsights` — la stessa professione nelle altre città
- *      della famiglia e le altre professioni con offerte nella stessa città, in
- *      ordine di offerte attive.
+ *   2. `renderProfessionCityInsights` — la stessa professione nelle città più
+ *      vicine che hanno la pagina (in ordine di distanza) e le altre
+ *      professioni con una pagina nella stessa città (in ordine di offerte).
  *
  * Un dato che l'annuncio non ha non si scrive e non si sostituisce: la data è
  * solo quella di pubblicazione dichiarata (mai `firstSeenAt`), lo stipendio
@@ -27,8 +27,8 @@
  * Le frasi sono testo semplice dentro un solo elemento: l'auditor spezza il
  * testo ai confini dei tag, quindi un nome dentro un `<a>` in mezzo alla frase
  * la frantumerebbe in pezzi sotto la soglia. I link stanno in un elenco a
- * parte, e puntano solo a coppie sopra il floor, cioè a pagine vere e mai a un
- * bridge `noindex`.
+ * parte, e puntano solo a coppie che hanno la pagina, mai a un bridge
+ * `noindex`.
  *
  * Fail-closed: una parte senza dati non viene emessa, e senza nessuna parte il
  * blocco è la stringa vuota — un titolo «altre città» senza città sarebbe una
@@ -38,10 +38,14 @@
  * link interni, e un ordine instabile rimescolerebbe il grafo dei link a ogni
  * build.
  */
-import type { CityHubKey } from './cityJobsHub';
-import type { FeaturedJob, ProfessionJobsSnapshot } from './professionJobsAggregate';
-import { PROFESSION_IDS, type ProfessionId, type ProfessionLocale } from './professionLandingsData';
-import { PROFESSION_CITY_DEFS, buildProfessionCityPath } from './professionCityData';
+import type { FeaturedJob, ProfessionCitySnapshots } from './professionJobsAggregate';
+import type { AnyProfessionId, ProfessionLocale } from './professionLandingsData';
+import {
+  PROFESSION_CITY_IDS,
+  buildProfessionCityPath,
+  getProfessionCityDef,
+  type ProfessionCityDef,
+} from './professionCityData';
 import { professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
 import { localizedContract, titleCaseLocalityIfLowercase } from './shared/jobCardHtml';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
@@ -62,10 +66,9 @@ export const MAX_OFFER_ROWS = 30;
  */
 const INFEED_AD_ABOVE_ROWS = 4;
 const INFEED_AD_ROWS = [3, 12, 21] as const;
-/** Other professions named per page. */
-export const MAX_OTHER_PROFESSIONS = 8;
-
-export type ProfessionCitySnapshots = Partial<Record<CityHubKey, Partial<Record<ProfessionId, ProfessionJobsSnapshot>>>>;
+/** Other professions and nearby cities named per page. */
+export const MAX_OTHER_PROFESSIONS = 12;
+export const MAX_NEARBY_CITIES = 6;
 
 interface InsightsCopy {
   relatedHeading: string;
@@ -76,26 +79,26 @@ interface InsightsCopy {
 
 const COPY: Record<ProfessionLocale, InsightsCopy> = {
   it: {
-    relatedHeading: 'Altre città, altre professioni',
-    otherCities: (r, list) => `Offerte attive per ${r} nelle altre città: ${list}.`,
+    relatedHeading: 'Città vicine, altre professioni',
+    otherCities: (r, list) => `Offerte attive per ${r} nelle città più vicine: ${list}.`,
     otherProfessions: (c, list) => `Altre professioni con offerte attive a ${c}: ${list}.`,
     and: ' e ',
   },
   en: {
-    relatedHeading: 'Other cities, other professions',
-    otherCities: (r, list) => `Active ${r} openings in the other cities: ${list}.`,
+    relatedHeading: 'Nearby towns, other professions',
+    otherCities: (r, list) => `Active ${r} openings in the nearest towns: ${list}.`,
     otherProfessions: (c, list) => `Other professions with active openings in ${c}: ${list}.`,
     and: ' and ',
   },
   de: {
-    relatedHeading: 'Andere Städte, andere Berufe',
-    otherCities: (r, list) => `Aktive Stellen als ${r} in den anderen Städten: ${list}.`,
+    relatedHeading: 'Orte in der Nähe, andere Berufe',
+    otherCities: (r, list) => `Aktive Stellen als ${r} in den nächstgelegenen Orten: ${list}.`,
     otherProfessions: (c, list) => `Weitere Berufe mit aktiven Stellen in ${c}: ${list}.`,
     and: ' und ',
   },
   fr: {
-    relatedHeading: 'Autres villes, autres professions',
-    otherCities: (r, list) => `Offres actives pour ${r} dans les autres villes : ${list}.`,
+    relatedHeading: 'Localités proches, autres professions',
+    otherCities: (r, list) => `Offres actives pour ${r} dans les localités les plus proches : ${list}.`,
     otherProfessions: (c, list) => `Autres professions avec des offres actives à ${c} : ${list}.`,
     and: ' et ',
   },
@@ -199,7 +202,15 @@ interface Ranked {
   count: number;
 }
 
-const byCountThenKey = (a: Ranked, b: Ranked): number => b.count - a.count || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+const byKey = (a: Ranked, b: Ranked): number => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+const byCountThenKey = (a: Ranked, b: Ranked): number => b.count - a.count || byKey(a, b);
+
+/** Flat-earth distance, enough to rank towns inside Switzerland. */
+function squaredDistance(a: ProfessionCityDef, b: ProfessionCityDef): number {
+  const x = (b.lng - a.lng) * Math.cos((a.lat * Math.PI) / 180);
+  const y = b.lat - a.lat;
+  return x * x + y * y;
+}
 
 function renderRankedLinks(rows: readonly Ranked[]): string {
   return `<ul class="flex flex-wrap gap-2 my-2">${rows
@@ -209,38 +220,48 @@ function renderRankedLinks(rows: readonly Ranked[]): string {
 
 export function renderProfessionCityInsights(opts: {
   locale: ProfessionLocale;
-  cityKey: CityHubKey;
-  id: ProfessionId;
+  cityKey: string;
+  id: AnyProfessionId;
   /** Every (city, profession) snapshot of the build: the two peer axes. */
   byCity?: ProfessionCitySnapshots;
-  /** Job floor a pair needs to be linked (the emitter's MIN_JOBS). */
+  /** Which pairs have a page to link to; by default those with `minJobs` openings. */
+  hasPage?: (cityKey: string, id: AnyProfessionId) => boolean;
+  /** Job floor of the emitter (its MIN_JOBS). */
   minJobs: number;
 }): string {
   const { locale, cityKey, id, byCity, minJobs } = opts;
   if (!byCity) return '';
+  const hasPage = opts.hasPage ?? ((city: string, other: AnyProfessionId) => (byCity[city]?.[other]?.liveCount ?? 0) >= minJobs);
   const c = COPY[locale];
-  const def = PROFESSION_CITY_DEFS.find((d) => d.key === cityKey);
-  const cityDisplay = professionCityName(locale, cityKey, def?.display ?? cityKey);
+  const def = getProfessionCityDef(cityKey);
+  if (!def) return '';
+  const cityDisplay = professionCityName(locale, cityKey, def.display);
   const related: string[] = [];
+  const link = (city: ProfessionCityDef, other: AnyProfessionId, name: string, key: string): Ranked => ({
+    key,
+    name,
+    href: buildProfessionCityPath(locale, city.key, other),
+    count: byCity[city.key]?.[other]?.liveCount ?? 0,
+  });
 
-  const otherCities: Ranked[] = PROFESSION_CITY_DEFS.flatMap((d) => {
-    if (d.key === cityKey) return [];
-    const n = byCity[d.key]?.[id]?.liveCount ?? 0;
-    if (n < minJobs) return [];
-    return [{ key: d.key, name: professionCityName(locale, d.key, d.display), href: buildProfessionCityPath(locale, d.key, id), count: n }];
-  }).sort(byCountThenKey);
-  if (otherCities.length > 0) {
-    const list = joinNames(otherCities.map((r) => `${r.name} (${r.count})`), c.and);
+  const nearby: Ranked[] = Object.keys(byCity)
+    .flatMap((key) => {
+      const other = key === cityKey ? undefined : getProfessionCityDef(key);
+      if (!other || !hasPage(key, id)) return [];
+      return [{ other, distance: squaredDistance(def, other) }];
+    })
+    .sort((a, b) => a.distance - b.distance || (a.other.key < b.other.key ? -1 : 1))
+    .slice(0, MAX_NEARBY_CITIES)
+    .map(({ other }) => link(other, id, professionCityName(locale, other.key, other.display), other.key));
+  if (nearby.length > 0) {
+    const list = joinNames(nearby.map((r) => `${r.name} (${r.count})`), c.and);
     related.push(`<p class="mt-2 text-sm text-body">${esc(c.otherCities(professionCityRoleInSentence(locale, id), list))}</p>
-${renderRankedLinks(otherCities)}`);
+${renderRankedLinks(nearby)}`);
   }
 
-  const cityProfessions = byCity[cityKey] ?? {};
-  const otherProfessions: Ranked[] = PROFESSION_IDS.flatMap((other) => {
-    if (other === id) return [];
-    const n = cityProfessions[other]?.liveCount ?? 0;
-    if (n < minJobs) return [];
-    return [{ key: other, name: professionCityRoleName(locale, other), href: buildProfessionCityPath(locale, cityKey, other), count: n }];
+  const otherProfessions: Ranked[] = PROFESSION_CITY_IDS.flatMap((other) => {
+    if (other === id || !hasPage(cityKey, other)) return [];
+    return [link(def, other, professionCityRoleName(locale, other), other)];
   }).sort(byCountThenKey).slice(0, MAX_OTHER_PROFESSIONS);
   if (otherProfessions.length > 0) {
     const list = joinNames(otherProfessions.map((r) => `${r.name} (${r.count})`), c.and);

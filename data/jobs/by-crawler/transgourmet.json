@@ -2709,8 +2709,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel",
         "it": "mitarbeiterin-addetto-a-alle-vendite-food-transgourmet-basel",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel"
+        "en": "food-sales-employee-transgourmet-basel",
+        "fr": "employe-de-la-vente-alimentaire-transgourmet-basel"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2774,6 +2774,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-verkauf-food-transgourmet-basel"
         ]
       },
       "previousSlugs": [
@@ -2803,8 +2809,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel",
         "it": "mitarbeiterin-addetto-a-alle-vendite-kasse-e-check-in-transgourmet-basel",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel"
+        "en": "staff-member-sales-checkout-and-check-in-transgourmet-basel",
+        "fr": "ventes-du-personnel-paiement-et-enregistrement-transgourmet-basel"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2867,6 +2873,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-basel"
         ]
       },

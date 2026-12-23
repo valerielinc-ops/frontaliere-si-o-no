@@ -501,7 +501,7 @@
         "it": "responsabile-apu-straumann-villeret",
         "en": "apu-manager-straumann-ch",
         "de": "apu-manager-straumann-ch",
-        "fr": "apu-manager-straumann-ch"
+        "fr": "apu-manager-straumann-villeret"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -549,6 +549,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "apu-manager-straumann-ch"
+        ],
+        "fr": [
           "apu-manager-straumann-ch"
         ]
       },

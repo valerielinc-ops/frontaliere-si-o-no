@@ -1115,10 +1115,10 @@
       "id": "h-ju-hopital-du-jura-822894d50440",
       "slug": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
       "slugByLocale": {
+        "fr": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
         "it": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
         "en": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont",
-        "de": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont",
-        "fr": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        "de": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont"
       },
       "company": "Hôpital du Jura (H-JU)",
       "companyKey": "h-ju-hopital-du-jura",
@@ -1162,21 +1162,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "5082",
-      "firstSeenAt": "2026-12-22T22:47:00.077Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
-        ],
-        "en": [
-          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
-        ],
-        "de": [
-          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
-        ]
-      },
-      "previousSlugs": [
-        "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
-      ],
       "salaryMin": 116000,
       "salaryMax": 162000,
       "salarySource": "estimated",
@@ -1193,7 +1178,22 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T14:44:42.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:47:00.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ],
+        "en": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ],
+        "de": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+      ]
     }
   ]
 }

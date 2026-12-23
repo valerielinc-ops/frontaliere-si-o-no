@@ -2401,12 +2401,12 @@
     },
     {
       "id": "stadt-bern-7c763c2edf2f",
-      "slug": "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern",
+      "slug": "caricatore-con-prospettiva-di-sviluppo-conducente-di-camion-stadt-bern-bern",
       "slugByLocale": {
         "de": "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern",
-        "it": "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern",
-        "en": "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern",
-        "fr": "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern"
+        "it": "caricatore-con-prospettiva-di-sviluppo-conducente-di-camion-stadt-bern-bern",
+        "en": "loader-with-development-perspective-truck-driver-stadt-bern-bern",
+        "fr": "chargeur-avec-perspective-developpement-chauffeur-de-camion-stadt-bern-bern"
       },
       "company": "Stadt Bern",
       "companyKey": "stadt-bern",
@@ -2468,7 +2468,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T21:27:11.372Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:27:11.372Z"
+      "firstSeenAt": "2026-12-22T21:27:11.372Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern"
+        ],
+        "en": [
+          "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern"
+        ],
+        "fr": [
+          "belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in-stadt-bern-bern"
+        ]
+      }
     }
   ]
 }

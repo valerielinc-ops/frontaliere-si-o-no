@@ -293,7 +293,7 @@ const translations: Record<string, string> = {
  'calendar.hf5.description': 'Lavorativo in Ticino (festivo in altri cantoni) — il datore di lavoro può concederlo',
  'calendar.hf6.title': 'San Silvestro (31 Dicembre)',
  'calendar.hf6.description': 'Giorno facoltativo nel Canton Ticino — ultimo giorno dell\'anno',
- 'calendar.hf.notes': 'Giorno facoltativo: il datore di lavoro non è obbligato a concederlo, ma molte aziende ticinesi lo riconoscono.',
+ 'calendar.hf.notes': 'Non è un festivo ufficiale: il datore di lavoro non è obbligato a concederlo.',
 
  // --- Health Insurance ---
  'taxReturn.title': 'Guida alla Dichiarazione dei Redditi',

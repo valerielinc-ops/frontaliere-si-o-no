@@ -6404,7 +6404,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-contabilita-m-f-d-50-70-clienia-ag-pfaffikon-zh",
         "en": "accounting-clerk-m-f-d-50-70-clienia-ag-pfaffikon-zh",
-        "de": "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
+        "de": "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
         "fr": "collaborateur-collaboratrice-comptable-h-f-d-50-70-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6449,11 +6449,10 @@
       "applyUrl": "https://www.clienia.ch/de/jobs-karriere/jobs/sachbearbeiter-in-rechnungswesen-m-w-d-31610084118818/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
-        "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
+        ],
         "it": [
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
@@ -6462,14 +6461,15 @@
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
         ],
-        "de": [
-          "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
-        ],
         "fr": [
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon",
           "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich"
         ]
       },
+      "previousSlugs": [
+        "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-zurich",
+        "sachbearbeiter-in-rechnungswesen-m-w-d-50-70-clienia-ag-pfaffikon"
+      ],
       "firstSeenAt": "2026-12-19T01:39:54.155Z",
       "salaryMin": 51500,
       "salaryMax": 78100,
@@ -6583,7 +6583,7 @@
       "slugByLocale": {
         "it": "farmacista-sostituto-a-40-clienia-ag-pfaffikon-zh",
         "en": "deputy-pharmacist-40-clienia-ag-pfaffikon-zh",
-        "de": "stellvertretende-r-apotheker-in-40-clienia-ag-zurich",
+        "de": "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon",
         "fr": "pharmacien-ne-adjoint-e-40-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6643,6 +6643,9 @@
         "fr": [
           "stellvertretende-r-apotheker-in-40-clienia-ag-pfaffikon",
           "stellvertretende-r-apotheker-in-40-clienia-ag-zurich"
+        ],
+        "de": [
+          "stellvertretende-r-apotheker-in-40-clienia-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-21T22:01:01.485Z",
@@ -6670,7 +6673,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-farmacia-50-clienia-ag-pfaffikon-zh",
         "en": "pharmacy-assistant-50-clienia-ag-pfaffikon-zh",
-        "de": "mitarbeiter-in-apotheke-50-clienia-ag-zurich",
+        "de": "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon",
         "fr": "collaborateur-rice-en-pharmacie-50-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
@@ -6730,6 +6733,9 @@
         ],
         "fr": [
           "mitarbeiter-in-apotheke-50-clienia-ag-pfaffikon",
+          "mitarbeiter-in-apotheke-50-clienia-ag-zurich"
+        ],
+        "de": [
           "mitarbeiter-in-apotheke-50-clienia-ag-zurich"
         ]
       },

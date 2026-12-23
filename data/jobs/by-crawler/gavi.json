@@ -176,8 +176,8 @@
       "id": "gavi-9c16382b711d",
       "slug": "consigliere-legale-senior-gavi-the-vaccine-alliance-le-grand-saconnex",
       "slugByLocale": {
-        "it": "consigliere-legale-senior-gavi-the-vaccine-alliance-le-grand-saconnex",
         "en": "senior-legal-counsel-gavi-le-grand-saconnex",
+        "it": "consigliere-legale-senior-gavi-the-vaccine-alliance-le-grand-saconnex",
         "de": "leitender-rechtsberater-gavi-the-vaccine-alliance-le-grand-saconnex",
         "fr": "conseiller-juridique-principal-gavi-the-vaccine-alliance-le-grand-saconnex"
       },
@@ -224,21 +224,6 @@
       "jobReqId": "VN2558",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T22:47:23.157Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-legal-counsel-gavi-le-grand-saconnex"
-        ],
-        "de": [
-          "senior-legal-counsel-gavi-le-grand-saconnex"
-        ],
-        "fr": [
-          "senior-legal-counsel-gavi-le-grand-saconnex"
-        ]
-      },
-      "previousSlugs": [
-        "senior-legal-counsel-gavi-le-grand-saconnex"
-      ],
       "salaryMin": 107000,
       "salaryMax": 183000,
       "salarySource": "estimated",
@@ -254,14 +239,29 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T14:45:13.314Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:47:23.157Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-legal-counsel-gavi-le-grand-saconnex"
+        ],
+        "de": [
+          "senior-legal-counsel-gavi-le-grand-saconnex"
+        ],
+        "fr": [
+          "senior-legal-counsel-gavi-le-grand-saconnex"
+        ]
+      },
+      "previousSlugs": [
+        "senior-legal-counsel-gavi-le-grand-saconnex"
+      ]
     },
     {
       "id": "gavi-afd0799dc3ad",
       "slug": "senior-risorse-umane-business-partner-gavi-the-vaccine-alliance-le-grand-saconnex",
       "slugByLocale": {
-        "it": "senior-risorse-umane-business-partner-gavi-the-vaccine-alliance-le-grand-saconnex",
         "en": "senior-human-resources-business-partner-gavi-le-grand-saconnex",
+        "it": "senior-risorse-umane-business-partner-gavi-the-vaccine-alliance-le-grand-saconnex",
         "de": "senior-personalwesen-business-partner-gavi-the-vaccine-alliance-le-grand-saconnex",
         "fr": "senior-ressources-humaines-business-partner-gavi-the-vaccine-alliance-le-grand-saconnex"
       },
@@ -308,21 +308,6 @@
       "jobReqId": "VN2562",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T22:47:22.499Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
-        ],
-        "de": [
-          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
-        ],
-        "fr": [
-          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
-        ]
-      },
-      "previousSlugs": [
-        "senior-human-resources-business-partner-gavi-le-grand-saconnex"
-      ],
       "salaryMin": 83500,
       "salaryMax": 126500,
       "salarySource": "estimated",
@@ -338,7 +323,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T14:45:12.794Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-22T22:47:22.499Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
+        ],
+        "de": [
+          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
+        ],
+        "fr": [
+          "senior-human-resources-business-partner-gavi-le-grand-saconnex"
+        ]
+      },
+      "previousSlugs": [
+        "senior-human-resources-business-partner-gavi-le-grand-saconnex"
+      ]
     }
   ]
 }

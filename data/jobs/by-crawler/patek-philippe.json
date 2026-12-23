@@ -1643,12 +1643,12 @@
     },
     {
       "id": "patek-philippe-9cb984f114f8",
-      "slug": "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates",
+      "slug": "compratore-approver-m-f-patek-philippe-plan-les-ouates",
       "slugByLocale": {
         "fr": "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates",
-        "it": "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates",
-        "en": "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates",
-        "de": "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates"
+        "it": "compratore-approver-m-f-patek-philippe-plan-les-ouates",
+        "en": "buyer-approver-m-f-patek-philippe-plan-les-ouates",
+        "de": "kaufer-approver-m-w-patek-philippe-plan-les-ouates"
       },
       "company": "Patek Philippe",
       "companyKey": "patek-philippe",
@@ -1711,7 +1711,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T09:12:44.950Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T09:12:44.950Z"
+      "firstSeenAt": "2026-12-23T09:12:44.950Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "en": [
+          "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates"
+        ],
+        "de": [
+          "acheteur-approvisionneur-h-f-patek-philippe-plan-les-ouates"
+        ]
+      }
     },
     {
       "id": "patek-philippe-2daf4ab828fd",

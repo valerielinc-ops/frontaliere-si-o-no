@@ -2451,9 +2451,9 @@
       "slug": "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch",
       "slugByLocale": {
         "it": "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch",
-        "en": "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch",
-        "de": "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch",
-        "fr": "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch"
+        "en": "apprentice-nel-commercio-al-dettaglio-sales-01-08-2027-31-07-2030-ikea-grancia",
+        "de": "lernende-r-nel-commercio-al-dettaglio-verkauf-01-08-2027-31-07-2030-ikea-grancia",
+        "fr": "apprenti-e-nel-commercio-al-dettaglio-vente-01-08-2027-31-07-2030-ikea-grancia"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2515,16 +2515,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:44.375Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:44.375Z"
+      "firstSeenAt": "2026-12-22T21:28:44.375Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch"
+        ],
+        "de": [
+          "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch"
+        ],
+        "fr": [
+          "apprendista-nel-commercio-al-dettaglio-vendita-01-08-2027-31-07-2030-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-74f4107c7544",
       "slug": "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch",
       "slugByLocale": {
         "it": "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch",
-        "en": "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch",
-        "de": "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch",
-        "fr": "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch"
+        "en": "apprentice-in-logistics-01-08-2027-31-07-2030-ikea-grancia",
+        "de": "lernende-r-in-logistik-01-08-2027-31-07-2030-ikea-grancia",
+        "fr": "apprenti-e-in-logistique-01-08-2027-31-07-2030-ikea-grancia"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2586,7 +2597,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:28:44.371Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:28:44.371Z"
+      "firstSeenAt": "2026-12-22T21:28:44.371Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch"
+        ],
+        "de": [
+          "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch"
+        ],
+        "fr": [
+          "apprendista-in-logistica-01-08-2027-31-07-2030-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-91071e3124e0",
@@ -2675,12 +2697,12 @@
     },
     {
       "id": "ikea-32d8d3039b2e",
-      "slug": "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach",
+      "slug": "dipendente-nella-cassa-e-nel-reparto-paradiso-per-bambini-80-100-ikea-spreitenbach",
       "slugByLocale": {
         "de": "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch",
-        "it": "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach",
-        "en": "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch",
-        "fr": "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch"
+        "it": "dipendente-nella-cassa-e-nel-reparto-paradiso-per-bambini-80-100-ikea-spreitenbach",
+        "en": "associate-bereich-kasse-und-kinderparadies-80-100-ikea-spreitenbach",
+        "fr": "employe-a-la-caisse-et-au-rayon-paradis-des-enfants-80-100-ikea-spreitenbach"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2728,10 +2750,23 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch",
+          "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach"
+        ],
+        "en": [
+          "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach",
           "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach",
+          "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch"
+        ],
+        "de": [
+          "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-bereich-kasse-e-kinderparadies-80-100-ikea-spreitenbach",
         "mitarbeiter-in-bereich-kasse-und-kinderparadies-80-100-ikea-ch"
       ],
       "salaryMin": 74000,

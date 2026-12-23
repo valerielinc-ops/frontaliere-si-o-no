@@ -3465,12 +3465,12 @@
     },
     {
       "id": "kanton-aargau-d2a7e3095533",
-      "slug": "kochin-koch-100-kanton-aargau-ch",
+      "slug": "cuocere-cucinare-100-kanton-aargau-lenzburg",
       "slugByLocale": {
         "de": "kochin-koch-100-kanton-aargau-ch",
-        "it": "kochin-koch-100-kanton-aargau-ch",
-        "en": "kochin-koch-100-kanton-aargau-ch",
-        "fr": "kochin-koch-100-kanton-aargau-ch"
+        "it": "cuocere-cucinare-100-kanton-aargau-lenzburg",
+        "en": "cook-cook-100-kanton-aargau-lenzburg",
+        "fr": "cuire-cuire-100-kanton-aargau-lenzburg"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -3533,7 +3533,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:58.429Z"
+      "firstSeenAt": "2026-12-23T09:12:58.429Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "kochin-koch-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "kochin-koch-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-12d3d947e722",
@@ -5007,7 +5018,7 @@
         "de": "ki-data-scientist-80-100-kanton-aargau-ch",
         "it": "ki-data-scientist-80-100-kanton-aargau-ch",
         "en": "ki-data-scientist-80-100-kanton-aargau-ch",
-        "fr": "ki-data-scientist-80-100-kanton-aargau-ch"
+        "fr": "chercheur-en-donnees-ai-80-100-kanton-aargau-buchs-ag"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5070,7 +5081,12 @@
       "streetAddress": "Buchs AG",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:47.111Z"
+      "firstSeenAt": "2026-12-23T09:12:47.111Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "ki-data-scientist-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-df1f219ebcca",
@@ -5078,8 +5094,8 @@
       "slugByLocale": {
         "de": "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch",
         "it": "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-schafisheim",
-        "en": "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch",
-        "fr": "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch"
+        "en": "senior-project-manager-project-manager-ict-80-100-kanton-aargau-schafisheim",
+        "fr": "directeur-principal-de-projet-gestionnaire-de-projet-tic-80-100-kanton-aargau-schafisheim"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5128,6 +5144,12 @@
       "department": "Kantonspolizei",
       "previousSlugsByLocale": {
         "it": [
+          "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
           "senior-projektleiterin-projektleiter-ict-80-100-kanton-aargau-ch"
         ]
       },
@@ -5241,12 +5263,12 @@
     },
     {
       "id": "kanton-aargau-0a3d260ad38c",
-      "slug": "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch",
+      "slug": "centro-di-identificazione-personale-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch"
+        "it": "centro-di-identificazione-personale-80-100-kanton-aargau-aarau",
+        "en": "personnel-personnel-id-centre-80-100-kanton-aargau-aarau",
+        "fr": "personnel-centre-d-identification-du-personnel-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5309,7 +5331,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:45.422Z"
+      "firstSeenAt": "2026-12-23T09:12:45.422Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-ausweiszentrum-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-11f80a27b115",
@@ -5398,10 +5431,10 @@
     },
     {
       "id": "kanton-aargau-7fae75650ccb",
-      "slug": "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch",
+      "slug": "segretario-generale-della-cosac-80-100-kanton-aargau-bern",
       "slugByLocale": {
         "de": "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch",
-        "it": "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch",
+        "it": "segretario-generale-della-cosac-80-100-kanton-aargau-bern",
         "en": "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch",
         "fr": "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch"
       },
@@ -5466,7 +5499,12 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:44.305Z"
+      "firstSeenAt": "2026-12-23T09:12:44.305Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-general-e-de-la-cosac-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-cc763bc63a43",
@@ -5561,12 +5599,12 @@
     },
     {
       "id": "kanton-aargau-f902f889190f",
-      "slug": "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch",
+      "slug": "consulente-clienti-consulente-clienti-permessi-di-lavoro-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch",
-        "it": "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch",
-        "en": "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch",
-        "fr": "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch"
+        "it": "consulente-clienti-consulente-clienti-permessi-di-lavoro-100-kanton-aargau-aarau",
+        "en": "customer-consultant-customer-consultant-work-permits-100-kanton-aargau-aarau",
+        "fr": "consultant-client-consultant-client-permis-de-travail-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5629,7 +5667,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:43.107Z"
+      "firstSeenAt": "2026-12-23T09:12:43.107Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "kundenberaterin-kundenberater-arbeitsbewilligungen-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-2a965ba875c7",
@@ -5637,8 +5686,8 @@
       "slugByLocale": {
         "de": "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch",
         "it": "juristisches-praktikum-80-100-stab-aufenthalt-e-massnahmen-kanton-aargau-aarau",
-        "en": "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch",
-        "fr": "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch"
+        "en": "legal-internship-80-100-staff-stay-and-measures-kanton-aargau-aarau",
+        "fr": "stage-juridique-80-100-personnel-sejour-et-mesures-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5689,6 +5738,12 @@
       "previousSlugsByLocale": {
         "it": [
           "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch"
+        ],
+        "en": [
+          "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch"
+        ],
+        "fr": [
+          "juristisches-praktikum-80-100-stab-aufenthalt-und-massnahmen-kanton-aargau-ch"
         ]
       },
       "previousSlugs": [
@@ -5717,8 +5772,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch",
         "it": "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen",
-        "en": "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch",
-        "fr": "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
+        "en": "employee-repair-service-logistics-60-kanton-aargau-staufen",
+        "fr": "employe-service-de-reparation-logistique-60-kanton-aargau-staufen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5768,6 +5823,12 @@
       "department": "Kantonaler Sozialdienst",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
         ]
       },
@@ -5958,12 +6019,12 @@
     },
     {
       "id": "kanton-aargau-fc4b4dd462fe",
-      "slug": "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch",
+      "slug": "specialista-specialista-valutazione-funzionale-40-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch",
-        "it": "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch",
-        "en": "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch",
-        "fr": "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch"
+        "it": "specialista-specialista-valutazione-funzionale-40-kanton-aargau-aarau",
+        "en": "specialist-specialist-functional-evaluation-40-kanton-aargau-aarau",
+        "fr": "specialiste-specialiste-evaluation-fonctionnelle-40-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6026,7 +6087,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:40.341Z"
+      "firstSeenAt": "2026-12-23T09:12:40.341Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-funktionsbewertung-40-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-76f2a564d853",
@@ -6200,12 +6272,12 @@
     },
     {
       "id": "kanton-aargau-ca8e63fd373c",
-      "slug": "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch",
+      "slug": "personale-personale-riferimento-fiscale-50-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch"
+        "it": "personale-personale-riferimento-fiscale-50-kanton-aargau-aarau",
+        "en": "personnel-personnel-tax-reference-50-kanton-aargau-aarau",
+        "fr": "personnel-reference-fiscale-50-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6268,16 +6340,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:38.672Z"
+      "firstSeenAt": "2026-12-23T09:12:38.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-steuerbezug-50-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-155ac124f012",
-      "slug": "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch",
+      "slug": "specialista-specialista-90-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch"
+        "it": "specialista-specialista-90-kanton-aargau-aarau",
+        "en": "specialist-specialist-90-kanton-aargau-aarau",
+        "fr": "specialiste-specialiste-90-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6340,16 +6423,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:38.169Z"
+      "firstSeenAt": "2026-12-23T09:12:38.169Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-spezialinkasso-90-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-912892e7879a",
-      "slug": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100",
+      "slug": "assistente-sociale-lavoratore-sociale-riscossione-debiti-np-imposta-federale-diretta-usero-avanzato-dbsn-80-100-kanton",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100",
-        "it": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100",
-        "en": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100",
-        "fr": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100"
+        "it": "assistente-sociale-lavoratore-sociale-riscossione-debiti-np-imposta-federale-diretta-usero-avanzato-dbsn-80-100-kanton",
+        "en": "caseworker-caseworker-debt-collection-direct-federal-tax-np-poweruser-dbsn-80-100-kanton-aargau-aarau",
+        "fr": "assistant-social-recouvrement-de-dettes-direct-federal-tax-np-poweruser-dbsn-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6412,16 +6506,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:37.655Z"
+      "firstSeenAt": "2026-12-23T09:12:37.655Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-poweruser-in-dbsn-80-100"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-13b6556f7e3e",
-      "slug": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch",
+      "slug": "personale-personale-debito-collezione-tassa-federale-diretta-np-80-100-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch"
+        "it": "personale-personale-debito-collezione-tassa-federale-diretta-np-80-100-kanton-aargau-aarau",
+        "en": "personnel-personnel-debt-collection-direct-federal-tax-np-80-100-kanton-aargau-aarau",
+        "fr": "personnel-personnel-recouvrement-des-dettes-impot-federal-direct-np-80-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6484,7 +6589,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:37.152Z"
+      "firstSeenAt": "2026-12-23T09:12:37.152Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-inkasso-direkte-bundessteuer-np-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-f94535427cc6",
@@ -6492,8 +6608,8 @@
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch",
         "it": "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-wohlen",
-        "en": "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch",
-        "fr": "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch"
+        "en": "project-manager-project-manager-road-construction-100-kanton-aargau-wohlen",
+        "fr": "gestionnaire-de-projet-gestionnaire-de-projet-construction-routiere-100-kanton-aargau-wohlen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6543,6 +6659,12 @@
       "department": "Abteilung Tiefbau",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch"
+        ],
+        "fr": [
           "projektleiterin-projektleiter-strassenbau-100-kanton-aargau-ch"
         ]
       },
@@ -6737,12 +6859,12 @@
     },
     {
       "id": "kanton-aargau-ab3b4f90f4ca",
-      "slug": "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch",
+      "slug": "specialista-nutrizione-specialistica-40-kanton-aargau-granichen",
       "slugByLocale": {
         "de": "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch",
-        "it": "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch",
-        "en": "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch",
-        "fr": "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch"
+        "it": "specialista-nutrizione-specialistica-40-kanton-aargau-granichen",
+        "en": "specialist-specialist-nutrition-40-kanton-aargau-granichen",
+        "fr": "specialiste-specialiste-en-nutrition-40-kanton-aargau-granichen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6805,16 +6927,27 @@
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:34.542Z"
+      "firstSeenAt": "2026-12-23T09:12:34.542Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch"
+        ],
+        "en": [
+          "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch"
+        ],
+        "fr": [
+          "fachspezialistin-fachspezialist-ernahrung-40-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-d859833e3e26",
-      "slug": "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch",
+      "slug": "social-pedagogue-asylum-femmina-uma-80-kanton-aargau-region-zofingen",
       "slugByLocale": {
         "de": "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch",
-        "it": "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch",
-        "en": "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch",
-        "fr": "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch"
+        "it": "social-pedagogue-asylum-femmina-uma-80-kanton-aargau-region-zofingen",
+        "en": "social-pedagogue-asylum-female-uma-80-kanton-aargau-region-zofingen",
+        "fr": "pedagogue-sociale-asile-femmes-uma-80-kanton-aargau-region-zofingen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6877,16 +7010,27 @@
       "streetAddress": "Region Zofingen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:33.927Z"
+      "firstSeenAt": "2026-12-23T09:12:33.927Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch"
+        ],
+        "en": [
+          "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sozialpadagogin-asyl-weiblicher-uma-80-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-33c67972d8f5",
-      "slug": "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch",
+      "slug": "consulente-consulente-biodiversita-in-agricoltura-60-100-kanton-aargau-granichen",
       "slugByLocale": {
         "de": "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch",
-        "it": "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch",
-        "en": "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch",
-        "fr": "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch"
+        "it": "consulente-consulente-biodiversita-in-agricoltura-60-100-kanton-aargau-granichen",
+        "en": "consultant-consultant-biodiversity-in-agriculture-60-100-kanton-aargau-granichen",
+        "fr": "consultant-consultant-biodiversite-en-agriculture-60-100-kanton-aargau-granichen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6949,16 +7093,27 @@
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:33.381Z"
+      "firstSeenAt": "2026-12-23T09:12:33.381Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "beraterin-berater-biodiversitat-in-der-landwirtschaft-60-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-4ef9c92ffccd",
-      "slug": "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch",
+      "slug": "personale-personale-registro-di-terra-80-100-kanton-aargau-zofingen",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch"
+        "it": "personale-personale-registro-di-terra-80-100-kanton-aargau-zofingen",
+        "en": "personnel-personnel-land-registry-80-100-kanton-aargau-zofingen",
+        "fr": "personnel-registre-foncier-du-personnel-80-100-kanton-aargau-zofingen"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -7021,7 +7176,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T09:12:32.516Z"
+      "firstSeenAt": "2026-12-23T09:12:32.516Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-grundbuchamt-80-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-6898182c18e4",
@@ -7112,7 +7278,7 @@
     },
     {
       "id": "kanton-aargau-23f526e9dee2",
-      "slug": "pedagoga-sociale-pedagoga-sociale-80-kanton-aargau-aarburg-d60db586a2",
+      "slug": "pedagoga-sociale-pedagoga-sociale-80-kanton-aargau-aarburg",
       "slugByLocale": {
         "it": "pedagoga-sociale-pedagoga-sociale-80-kanton-aargau-aarburg",
         "en": "social-pedagogue-social-pedagogue-80-kanton-aargau-aarburg",
@@ -7169,7 +7335,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sozialpadagogin-sozialpadagoge-80-kanton-aargau-ch"
+          "sozialpadagogin-sozialpadagoge-80-kanton-aargau-ch",
+          "pedagoga-sociale-pedagoga-sociale-80-kanton-aargau-aarburg-d60db586a2"
         ],
         "en": [
           "pedagoga-sociale-pedagoga-sociale-80-kanton-aargau-aarburg",
@@ -7469,7 +7636,7 @@
     },
     {
       "id": "kanton-aargau-858ee46fd864",
-      "slug": "specialist-project-manager-specialist-project-manager-building-manager-rappresentanza-building-technology-hlkk-s-80-100-kanton-e354963e49",
+      "slug": "specialist-project-manager-specialist-project-manager-building-manager-rappresentanza-building-technology-hlkk-s-80-100",
       "slugByLocale": {
         "it": "specialist-project-manager-specialist-project-manager-building-manager-rappresentanza-building-technology-hlkk-s-80-100",
         "en": "specialist-project-manager-specialist-project-manager-building-manager-representation-building-technology-hlkk-s-80-100",
@@ -7527,7 +7694,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachprojektleiterin-fachprojektleiter-bauherrenvertretung-gebaudetechnik-hlkk-s-80-100"
+          "fachprojektleiterin-fachprojektleiter-bauherrenvertretung-gebaudetechnik-hlkk-s-80-100",
+          "specialist-project-manager-specialist-project-manager-building-manager-rappresentanza-building-technology-hlkk-s-80-100-kanton-e354963e49"
         ],
         "en": [
           "specialist-project-manager-specialist-project-manager-building-manager-rappresentanza-building-technology-hlkk-s-80-100",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "p4b-ch-595d9598389a",
-      "slug": "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern",
+      "slug": "brillante-controllore-o-contabile-finanziario-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern",
-        "en": "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch",
+        "it": "brillante-controllore-o-contabile-finanziario-80-100-p4b-ag-bern",
+        "en": "brilliant-controller-or-financial-accountant-80-100-p4b-ag-bern",
         "de": "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch",
-        "fr": "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch"
+        "fr": "controleur-ou-comptable-financier-brillant-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -55,11 +55,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern",
         "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch",
+          "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern"
+        ],
+        "en": [
+          "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern",
           "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern",
+          "genialer-controller-oder-finanzbuchhalter-in-80-100-bern-p4b-ch-ch"
+        ],
+        "de": [
+          "genialer-controller-o-finanzbuchhalter-in-80-100-p4b-ag-bern"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.383Z",
@@ -82,12 +95,12 @@
     },
     {
       "id": "p4b-ch-2d4aad15eb43",
-      "slug": "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern",
+      "slug": "business-analyst-project-manager-trasformazione-digitale-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern",
-        "en": "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch",
+        "it": "business-analyst-project-manager-trasformazione-digitale-80-100-p4b-ag-bern",
+        "en": "business-analyst-project-manager-digital-transformation-80-100-p4b-ag-bern",
         "de": "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch",
-        "fr": "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch"
+        "fr": "analyste-metier-chef-de-projet-transformation-numerique-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -132,11 +145,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern",
         "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch",
+          "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern"
+        ],
+        "en": [
+          "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern",
           "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern",
+          "business-analyst-in-projektleiter-in-digitale-transformation-80-100-bern-p4b-ch-ch"
+        ],
+        "de": [
+          "business-analista-in-responsabile-di-progetto-digitale-transformation-80-100-p4b-ag-bern"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.382Z",
@@ -164,7 +190,7 @@
         "it": "digital-project-manager-hr-payroll-w-m-d-80-100-bern-p4b-ch-ch",
         "en": "digital-project-manager-hr-payroll-w-m-d-80-100-bern-p4b-ch-ch",
         "de": "digital-project-manager-hr-payroll-w-m-d-80-100-bern-p4b-ch-ch",
-        "fr": "digital-project-manager-hr-payroll-w-m-d-80-100-bern-p4b-ch-ch"
+        "fr": "responsable-de-projet-numerique-rh-paie-h-f-d-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -225,7 +251,12 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "digital-project-manager-hr-payroll-w-m-d-80-100-bern-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-d94b1659766a",
@@ -234,7 +265,7 @@
         "it": "junior-wirtschaftsinformatiker-in-come-business-to-it-consulente-80-100-p4b-ag-region-bern",
         "en": "junior-wirtschaftsinformatiker-in-als-business-to-it-consultant-80-100-region-bern-p4b-ch",
         "de": "junior-wirtschaftsinformatiker-in-als-business-to-it-consultant-80-100-region-bern-p4b-ch",
-        "fr": "junior-wirtschaftsinformatiker-in-als-business-to-it-consultant-80-100-region-bern-p4b-ch"
+        "fr": "specialiste-junior-en-informatique-d-entreprise-comme-consultant-business-to-it-80-100-p4b-ag-region-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -281,6 +312,9 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-wirtschaftsinformatiker-in-als-business-to-it-consultant-80-100-region-bern-p4b-ch"
+        ],
+        "fr": [
+          "junior-wirtschaftsinformatiker-in-als-business-to-it-consultant-80-100-region-bern-p4b-ch"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.381Z",
@@ -306,12 +340,12 @@
     },
     {
       "id": "p4b-ch-8dddd3a990e8",
-      "slug": "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland",
+      "slug": "benefit-per-gli-analisti-di-business-e-processi-assicurati-m-f-d-80-100-p4b-ag-region-mittelland",
       "slugByLocale": {
-        "it": "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland",
-        "en": "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch",
+        "it": "benefit-per-gli-analisti-di-business-e-processi-assicurati-m-f-d-80-100-p4b-ag-region-mittelland",
+        "en": "business-analyst-service-and-insured-processes-m-f-d-80-100-p4b-ag-region-mittelland",
         "de": "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch",
-        "fr": "business-analyste-leistungs-und-versichertenprozesse-w-m-d-80-100-p4b-ag-region-mittelland"
+        "fr": "avantages-et-processus-assures-pour-les-analystes-metier-h-f-d-80-100-p4b-ag-region-mittelland"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -353,14 +387,26 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch"
+        "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland",
+        "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch",
+        "business-analyste-leistungs-und-versichertenprozesse-w-m-d-80-100-p4b-ag-region-mittelland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch"
+          "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch",
+          "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland"
         ],
         "fr": [
+          "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland",
+          "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch",
+          "business-analyste-leistungs-und-versichertenprozesse-w-m-d-80-100-p4b-ag-region-mittelland"
+        ],
+        "en": [
+          "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland",
           "business-analyst-leistungs-und-versichertenprozesse-w-m-d-80-100-region-mittelland-p4b-ch"
+        ],
+        "de": [
+          "business-analista-leistungs-e-versichertenprozesse-m-w-d-80-100-p4b-ag-region-mittelland"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.380Z",
@@ -391,7 +437,7 @@
         "it": "erfahrene-r-business-analista-80-100-p4b-ag-region-bern",
         "en": "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch",
         "de": "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch",
-        "fr": "erfahrene-r-business-analyste-80-100-p4b-ag-region-bern"
+        "fr": "analyste-metier-experimente-80-100-p4b-ag-region-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -438,11 +484,13 @@
           "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch"
         ],
         "fr": [
-          "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch"
+          "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch",
+          "erfahrene-r-business-analyste-80-100-p4b-ag-region-bern"
         ]
       },
       "previousSlugs": [
-        "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch"
+        "erfahrene-r-business-analyst-80-100-region-bern-p4b-ch-ch",
+        "erfahrene-r-business-analyste-80-100-p4b-ag-region-bern"
       ],
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -466,12 +514,12 @@
     },
     {
       "id": "p4b-ch-aed8a7a00f9c",
-      "slug": "wanted-controller-w-m-d-region-bern-p4b-ch-ch",
+      "slug": "ricercato-controller-m-f-d-p4b-ag-region-bern",
       "slugByLocale": {
-        "it": "wanted-controller-w-m-d-region-bern-p4b-ch-ch",
+        "it": "ricercato-controller-m-f-d-p4b-ag-region-bern",
         "en": "wanted-controller-w-m-d-region-bern-p4b-ch-ch",
         "de": "wanted-controller-w-m-d-region-bern-p4b-ch-ch",
-        "fr": "wanted-controller-w-m-d-region-bern-p4b-ch-ch"
+        "fr": "recherche-controleur-h-f-d-p4b-ag-region-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -531,15 +579,23 @@
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.384Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "wanted-controller-w-m-d-region-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "wanted-controller-w-m-d-region-bern-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-1b615fa3a755",
-      "slug": "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch",
+      "slug": "psicologo-economico-nello-sviluppo-organizzativo-e-nella-formazione-fr-de-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch",
-        "en": "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch",
-        "de": "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch",
+        "it": "psicologo-economico-nello-sviluppo-organizzativo-e-nella-formazione-fr-de-80-100-p4b-ag-bern",
+        "en": "economic-psychologist-in-organizational-development-training-fr-de-80-100-p4b-ag-bern",
+        "de": "wirtschaftspsychologe-in-organisationsentwicklung-und-ausbildung-fr-de-80-100-p4b-ag-bern",
         "fr": "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch"
       },
       "company": "p4b ag",
@@ -600,16 +656,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch"
+        ],
+        "en": [
+          "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch"
+        ],
+        "de": [
+          "psychologue-economique-en-developpement-organisationnel-formation-fr-de-80-100-bern-p4b-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-030813a56e55",
-      "slug": "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch",
+      "slug": "specialista-senior-in-applicazioni-e-progetti-specialistici-80-100-p4b-ag-region-bern-mittelland",
       "slugByLocale": {
-        "it": "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch",
-        "en": "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch",
+        "it": "specialista-senior-in-applicazioni-e-progetti-specialistici-80-100-p4b-ag-region-bern-mittelland",
+        "en": "senior-specialist-in-specialist-applications-projects-80-100-p4b-ag-region-bern-mittelland",
         "de": "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch",
-        "fr": "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch"
+        "fr": "specialiste-senior-en-applications-et-projets-specialises-80-100-p4b-ag-region-bern-mittelland"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -669,16 +736,27 @@
       "streetAddress": "Region Bern-Mittelland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.382Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch"
+        ],
+        "en": [
+          "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch"
+        ],
+        "fr": [
+          "senior-spezialist-in-fachapplikationen-projekte-80-100-region-bern-mittelland-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-8ad24bcd6764",
-      "slug": "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+      "slug": "senior-project-manager-strategia-e-progetti-operativi-in-sanita-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
-        "en": "senior-project-manager-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+        "it": "senior-project-manager-strategia-e-progetti-operativi-in-sanita-80-100-p4b-ag-bern",
+        "en": "senior-project-manager-strategy-operational-projects-in-healthcare-80-100-p4b-ag-bern",
         "de": "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b",
-        "fr": "senior-chef-de-projet-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
+        "fr": "chef-de-projet-senior-strategie-et-projets-operationnels-dans-le-secteur-de-la-sante-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -723,17 +801,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b"
+        "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+        "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b",
+        "senior-project-manager-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+        "senior-chef-de-projet-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b"
+          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b",
+          "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
         ],
         "en": [
-          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b"
+          "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b",
+          "senior-project-manager-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
         ],
         "fr": [
-          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b"
+          "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern",
+          "senior-projektleiter-in-strategie-operative-projekte-im-gesundheitswesen-80-100-bern-p4b",
+          "senior-chef-de-projet-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
+        ],
+        "de": [
+          "senior-responsabile-di-progetto-strategie-operative-projekte-im-gesundheitswesen-80-100-p4b-ag-bern"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.375Z",
@@ -761,7 +850,7 @@
         "it": "senior-erp-application-manager-80-100-w-m-d-bern-p4b-ch-ch",
         "en": "senior-erp-application-manager-80-100-w-m-d-bern-p4b-ch-ch",
         "de": "senior-erp-application-manager-80-100-w-m-d-bern-p4b-ch-ch",
-        "fr": "senior-erp-application-manager-80-100-w-m-d-bern-p4b-ch-ch"
+        "fr": "gestionnaire-principal-d-applications-erp-80-100-h-f-d-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -821,16 +910,21 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.379Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-erp-application-manager-80-100-w-m-d-bern-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-6cc6341f4820",
       "slug": "erfahrener-erp-business-analista-con-fokus-finanzen-80-100-w-m-d-p4b-ag-region-bern",
       "slugByLocale": {
         "it": "erfahrener-erp-business-analista-con-fokus-finanzen-80-100-w-m-d-p4b-ag-region-bern",
-        "en": "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch",
+        "en": "experienced-erp-business-analyst-with-focus-finance-80-100-m-f-d-p4b-ag-region-bern",
         "de": "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch",
-        "fr": "erfahrener-erp-business-analyste-mit-fokus-finanzen-80-100-w-m-d-p4b-ag-region-bern"
+        "fr": "analyste-metier-erp-experimente-avec-une-specialisation-en-finance-80-100-h-f-d-p4b-ag-region-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -877,11 +971,16 @@
           "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch"
         ],
         "fr": [
+          "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch",
+          "erfahrener-erp-business-analyste-mit-fokus-finanzen-80-100-w-m-d-p4b-ag-region-bern"
+        ],
+        "en": [
           "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch"
         ]
       },
       "previousSlugs": [
-        "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch"
+        "erfahrener-erp-business-analyst-mit-fokus-finanzen-80-100-w-m-d-region-bern-p4b-ch-ch",
+        "erfahrener-erp-business-analyste-mit-fokus-finanzen-80-100-w-m-d-p4b-ag-region-bern"
       ],
       "salaryMin": 105500,
       "salaryMax": 185000,
@@ -905,12 +1004,12 @@
     },
     {
       "id": "p4b-ch-30e031582ac2",
-      "slug": "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch",
+      "slug": "psicologo-aziendale-sviluppo-e-formazione-organizzativa-de-fr-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch",
-        "en": "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch",
+        "it": "psicologo-aziendale-sviluppo-e-formazione-organizzativa-de-fr-80-100-p4b-ag-bern",
+        "en": "business-psychologist-organisational-development-training-de-fr-80-100-p4b-ag-bern",
         "de": "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch",
-        "fr": "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch"
+        "fr": "psychologue-du-travail-developpement-organisationnel-et-formation-de-fr-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -970,16 +1069,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.376Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch"
+        ],
+        "en": [
+          "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "wirtschaftspsycholog-in-organisationsentwicklung-training-de-fr-80-100-bern-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-779ccf6c74fb",
-      "slug": "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern",
+      "slug": "contabile-finanziario-a-come-finance-application-consultant-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern",
+        "it": "contabile-finanziario-a-come-finance-application-consultant-80-100-p4b-ag-bern",
         "en": "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch",
         "de": "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch",
-        "fr": "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch"
+        "fr": "comptable-financier-comptable-financiere-en-tant-que-finance-application-consultant-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -1024,11 +1134,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern",
         "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch",
+          "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern"
+        ],
+        "fr": [
+          "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern",
           "finanzbuchhalter-in-als-finance-application-consultant-80-100-bern-p4b-ch-ch"
+        ],
+        "en": [
+          "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern"
+        ],
+        "de": [
+          "finanzbuchhalter-in-come-finanza-application-consulente-80-100-p4b-ag-bern"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.370Z",
@@ -1201,12 +1323,12 @@
     },
     {
       "id": "p4b-ch-4b757a393b25",
-      "slug": "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern",
+      "slug": "specialista-finanziario-a-con-focus-su-erp-e-digitalizzazione-80-100-p4b-ag-region-bern",
       "slugByLocale": {
-        "it": "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern",
-        "en": "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch",
+        "it": "specialista-finanziario-a-con-focus-su-erp-e-digitalizzazione-80-100-p4b-ag-region-bern",
+        "en": "finance-specialist-with-a-focus-on-erp-and-digitalisation-80-100-p4b-ag-region-bern",
         "de": "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch",
-        "fr": "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch"
+        "fr": "specialiste-financier-specialiste-financiere-specialise-e-dans-l-erp-et-la-digitalisation-80-100-p4b-ag-region-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -1248,11 +1370,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern",
         "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch",
+          "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern"
+        ],
+        "en": [
+          "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern",
           "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern",
+          "finanzspezialist-in-mit-fokus-erp-und-digitalisierung-80-100-region-bern-p4b-ch-ch"
+        ],
+        "de": [
+          "finanzspezialist-in-con-fokus-erp-e-digitalisierung-80-100-p4b-ag-region-bern"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.366Z",
@@ -1347,12 +1482,12 @@
     },
     {
       "id": "p4b-ch-6ea5eff916cd",
-      "slug": "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch",
+      "slug": "specialista-in-finanza-e-contabilita-80-100-p4b-ag-bern",
       "slugByLocale": {
-        "it": "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch",
-        "en": "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch",
+        "it": "specialista-in-finanza-e-contabilita-80-100-p4b-ag-bern",
+        "en": "finance-accounting-specialist-80-100-p4b-ag-bern",
         "de": "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch",
-        "fr": "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch"
+        "fr": "specialiste-en-finances-et-comptabilite-80-100-p4b-ag-bern"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -1412,16 +1547,27 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:09:30.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch"
+        ],
+        "en": [
+          "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-finanzen-rechnungswesen-80-100-bern-p4b-ch-ch"
+        ]
+      }
     },
     {
       "id": "p4b-ch-c8d676a449ee",
-      "slug": "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland",
+      "slug": "responsabile-del-team-finanza-e-contabilita-controlling-80-100-p4b-ag-region-berner-seeland",
       "slugByLocale": {
-        "it": "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland",
-        "en": "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch",
+        "it": "responsabile-del-team-finanza-e-contabilita-controlling-80-100-p4b-ag-region-berner-seeland",
+        "en": "team-leader-finance-and-accounting-controlling-80-100-p4b-ag-region-berner-seeland",
         "de": "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch",
-        "fr": "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch"
+        "fr": "chef-fe-d-equipe-finances-et-comptabilite-controle-de-gestion-80-100-p4b-ag-region-berner-seeland"
       },
       "company": "p4b ag",
       "companyKey": "p4b-ch",
@@ -1463,11 +1609,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland",
         "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch",
+          "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland"
+        ],
+        "en": [
+          "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland",
           "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch"
+        ],
+        "fr": [
+          "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland",
+          "teamleiter-in-finanz-und-rechnungswesen-controlling-80-100-region-berner-seeland-p4b-ch-ch"
+        ],
+        "de": [
+          "teamleiter-in-finanz-e-rechnungswesen-controlling-80-100-p4b-ag-region-berner-seeland"
         ]
       },
       "firstSeenAt": "2026-12-23T06:56:11.360Z",

@@ -1103,12 +1103,12 @@
     },
     {
       "id": "michaelpage-75dc4fd89bed",
-      "slug": "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8",
+      "slug": "vp-ospitalita-e-proprieta-privata-michael-page-geneva-switzerland-75dc4fd8",
       "slugByLocale": {
         "en": "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8",
-        "it": "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8",
+        "it": "vp-ospitalita-e-proprieta-privata-michael-page-geneva-switzerland-75dc4fd8",
         "de": "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8",
-        "fr": "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8"
+        "fr": "vp-hospitalite-immobilier-prive-michael-page-geneva-switzerland-75dc4fd8"
       },
       "slugDisambiguator": "75dc4fd8",
       "company": "Michael Page",
@@ -1171,7 +1171,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T13:14:56.817Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:14:56.817Z"
+      "firstSeenAt": "2026-12-23T13:14:56.817Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8"
+        ],
+        "fr": [
+          "vp-hospitality-private-estate-michael-page-geneva-switzerland-75dc4fd8"
+        ]
+      }
     },
     {
       "id": "michaelpage-2ebb975c7744",

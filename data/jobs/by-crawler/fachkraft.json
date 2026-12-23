@@ -9506,7 +9506,7 @@
       "slugByLocale": {
         "it": "professionista-di-carpenteria-con-esperienza-nella-costruzione-di-finestre-fachkraft-ch-gmbh-herisau",
         "en": "carpentry-practitioner-with-window-construction-experience-fachkraft-ch-gmbh-herisau",
-        "de": "schreinerpraktiker-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch",
+        "de": "schreinerpraktiker-in-mit-fensterbau-erfahrung-fachkraft-ch-gmbh-herisau",
         "fr": "praticien-menuisier-avec-une-experience-en-construction-de-fenetres-fachkraft-ch-gmbh-herisau"
       },
       "company": "fachkraft.ch GmbH",
@@ -9553,7 +9553,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreinerpraktiker-in-mit-fensterbau-erfahrung-fachkraft-ch-gmbh-herisau"
+          "schreinerpraktiker-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch"
         ],
         "it": [
           "schreinerpraktiker-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch",
@@ -11607,7 +11607,7 @@
       "slugByLocale": {
         "it": "falegname-con-esperienza-nella-costruzione-di-finestre-fachkraft-ch-gmbh-herisau",
         "en": "carpenter-with-window-construction-experience-fachkraft-ch-gmbh-herisau",
-        "de": "schreiner-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch",
+        "de": "schreiner-in-mit-fensterbau-erfahrung-fachkraft-ch-gmbh-herisau",
         "fr": "charpentier-experimente-en-construction-de-fenetres-fachkraft-ch-gmbh-herisau"
       },
       "company": "fachkraft.ch GmbH",
@@ -11654,7 +11654,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreiner-in-mit-fensterbau-erfahrung-fachkraft-ch-gmbh-herisau"
+          "schreiner-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch"
         ],
         "it": [
           "schreiner-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch"
@@ -11667,8 +11667,7 @@
         ]
       },
       "previousSlugs": [
-        "schreiner-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch",
-        "schreiner-in-mit-fensterbau-erfahrung-fachkraft-ch-gmbh-herisau"
+        "schreiner-in-mit-fensterbau-erfahrung-herisau-appenzell-ausserrhoden-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:31.755Z",
       "salaryMin": 73000,
@@ -24475,12 +24474,12 @@
     },
     {
       "id": "fachkraft-f92401be6003",
-      "slug": "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
+      "slug": "falegname-per-finiture-interne-e-ristrutturazioni-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-renovationen-fachkraft-ch-gmbh-zofingen",
-        "it": "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
-        "en": "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
+        "it": "falegname-per-finiture-interne-e-ristrutturazioni-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "carpenter-for-interior-finishing-and-renovations-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "charpentier-pour-la-finition-interieure-et-les-renovations-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -24526,13 +24525,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch",
+          "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen"
         ],
         "de": [
+          "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
+          "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
           "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-innenausbau-e-renovationen-fachkraft-ch-gmbh-zofingen",
         "schreiner-in-fur-innenausbau-und-renovationen-zofingen-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -24554,7 +24564,7 @@
       "validThrough": "2027-03-22T14:07:02.154Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:02.154Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-d8ae2dd1ebe8",
@@ -25736,7 +25746,7 @@
       "slugByLocale": {
         "it": "falegname-per-la-lavorazione-del-legno-fachkraft-ch-gmbh-brugg",
         "en": "carpenter-for-woodworking-fachkraft-ch-gmbh-brugg",
-        "de": "schreiner-in-fur-holzbearbeitung-brugg-aargau-fachkraft-ch",
+        "de": "schreiner-in-fur-holzbearbeitung-fachkraft-ch-gmbh-brugg",
         "fr": "charpentier-pour-le-travail-du-bois-fachkraft-ch-gmbh-brugg"
       },
       "company": "fachkraft.ch GmbH",
@@ -25784,7 +25794,7 @@
       "previousSlugsByLocale": {
         "de": [
           "schreiner-in-per-holzbearbeitung-fachkraft-ch-gmbh-brugg",
-          "schreiner-in-fur-holzbearbeitung-fachkraft-ch-gmbh-brugg"
+          "schreiner-in-fur-holzbearbeitung-brugg-aargau-fachkraft-ch"
         ],
         "it": [
           "schreiner-in-fur-holzbearbeitung-brugg-aargau-fachkraft-ch",
@@ -54089,11 +54099,11 @@
     },
     {
       "id": "fachkraft-6dbc7875f057",
-      "slug": "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
+      "slug": "polimeccanica-per-lavori-di-saldatura-fachkraft-ch-gmbh-olten",
       "slugByLocale": {
-        "it": "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
+        "it": "polimeccanica-per-lavori-di-saldatura-fachkraft-ch-gmbh-olten",
         "en": "polymechanic-for-soldering-work-fachkraft-ch-gmbh-olten",
-        "de": "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch",
+        "de": "polymechaniker-in-fur-lotarbeiten-fachkraft-ch-gmbh-olten",
         "fr": "polymecanique-pour-le-travail-de-soudure-fachkraft-ch-gmbh-olten"
       },
       "company": "fachkraft.ch GmbH",
@@ -54140,21 +54150,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-lotarbeiten-fachkraft-ch-gmbh-olten"
-        ],
-        "it": [
+          "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch"
         ],
+        "it": [
+          "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch",
+          "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten"
+        ],
         "en": [
+          "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch"
         ],
         "fr": [
+          "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch",
-        "polymechaniker-in-fur-lotarbeiten-fachkraft-ch-gmbh-olten"
+        "polymechaniker-in-per-lotarbeiten-fachkraft-ch-gmbh-olten",
+        "polymechaniker-in-fur-lotarbeiten-olten-solothurn-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:31.576Z",
       "salaryMin": 68500,
@@ -57493,11 +57507,11 @@
     },
     {
       "id": "fachkraft-02df9b3b5618",
-      "slug": "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+      "slug": "polimeccanica-per-torni-cnc-fachkraft-ch-gmbh-muri-ag",
       "slugByLocale": {
-        "it": "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+        "it": "polimeccanica-per-torni-cnc-fachkraft-ch-gmbh-muri-ag",
         "en": "polymechanic-for-cnc-lathes-fachkraft-ch-gmbh-muri-ag",
-        "de": "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+        "de": "polymechaniker-in-fur-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
         "fr": "polymecanique-pour-tours-cnc-fachkraft-ch-gmbh-muri-ag"
       },
       "company": "fachkraft.ch GmbH",
@@ -57544,21 +57558,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-fur-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
-        ],
-        "it": [
+          "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
           "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch"
         ],
+        "it": [
+          "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch",
+          "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
+        ],
         "en": [
+          "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
           "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch"
         ],
         "fr": [
+          "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
           "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch",
-        "polymechaniker-in-fur-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag"
+        "polymechaniker-in-per-cnc-drehmaschinen-fachkraft-ch-gmbh-muri-ag",
+        "polymechaniker-in-fur-cnc-drehmaschinen-muri-ag-aargau-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:31.566Z",
       "salaryMin": 62000,
@@ -83594,11 +83612,11 @@
     },
     {
       "id": "fachkraft-48b4520a3d23",
-      "slug": "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
+      "slug": "polimeccanica-produzione-cnc-per-impiego-permanente-fachkraft-ch-gmbh-olten",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
+        "it": "polimeccanica-produzione-cnc-per-impiego-permanente-fachkraft-ch-gmbh-olten",
         "en": "polymechanic-cnc-manufacturing-for-permanent-employment-fachkraft-ch-gmbh-olten",
-        "de": "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch",
+        "de": "polymechaniker-in-cnc-fertigung-fur-festanstellung-fachkraft-ch-gmbh-olten",
         "fr": "polymecanique-fabrication-cnc-pour-un-emploi-permanent-fachkraft-ch-gmbh-olten"
       },
       "company": "fachkraft.ch GmbH",
@@ -83645,21 +83663,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "polymechaniker-in-cnc-fertigung-fur-festanstellung-fachkraft-ch-gmbh-olten"
-        ],
-        "it": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch"
         ],
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch",
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten"
+        ],
         "en": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch"
         ],
         "fr": [
+          "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
           "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch",
-        "polymechaniker-in-cnc-fertigung-fur-festanstellung-fachkraft-ch-gmbh-olten"
+        "polymechaniker-in-cnc-fertigung-per-festanstellung-fachkraft-ch-gmbh-olten",
+        "polymechaniker-in-cnc-fertigung-fur-festanstellung-olten-solothurn-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:31.481Z",
       "salaryMin": 68500,
@@ -117572,12 +117594,12 @@
     },
     {
       "id": "fachkraft-8525a54184ac",
-      "slug": "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
+      "slug": "metalmeccanista-project-manager-a-livello-europeo-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-projektleiter-in-europaweit-fachkraft-ch-gmbh-aarau",
-        "it": "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
-        "en": "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch",
-        "fr": "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
+        "it": "metalmeccanista-project-manager-a-livello-europeo-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "metalworker-project-manager-europe-wide-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "metallurgiste-chef-de-projet-a-l-echelle-europeenne-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -117623,13 +117645,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
+          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch",
+          "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau"
         ],
         "de": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
+          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
+          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
           "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-responsabile-di-progetto-europaweit-fachkraft-ch-gmbh-aarau",
         "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-fachkraft-ch"
       ],
       "salaryMin": 85500,
@@ -118570,12 +118603,12 @@
     },
     {
       "id": "fachkraft-1d0327dafd07",
-      "slug": "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
+      "slug": "muratore-muratrice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch",
-        "it": "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
-        "en": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch",
-        "fr": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch"
+        "it": "muratore-muratrice-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-winterthur-zurich",
+        "en": "bricklayer-for-new-builds-and-renovations-fachkraft-ch-gmbh-winterthur-zurich",
+        "fr": "macon-maconne-pour-les-constructions-neuves-et-les-transformations-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -118621,13 +118654,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
           "maurer-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-winterthur"
         ],
         "it": [
+          "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch",
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur"
+        ],
+        "en": [
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
+          "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
           "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maurer-in-per-neu-e-umbauten-fachkraft-ch-gmbh-winterthur",
         "maurer-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-winterthur",
         "maurer-in-fur-neu-und-umbauten-winterthur-zurich-fachkraft-ch"
       ],
@@ -118650,7 +118694,7 @@
       "validThrough": "2027-03-22T14:07:01.654Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-23T21:48:14.269Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-d607eb4afd48",
@@ -119535,12 +119579,12 @@
     },
     {
       "id": "fachkraft-c8e54ddb4147",
-      "slug": "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch",
+      "slug": "pittore-con-un-impegno-per-la-qualita-fachkraft-ch-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch",
-        "en": "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch"
+        "it": "pittore-con-un-impegno-per-la-qualita-fachkraft-ch-gmbh-zurich-zurich",
+        "en": "painter-with-a-commitment-to-quality-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-engage-envers-la-qualite-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -119603,7 +119647,18 @@
       "validThrough": "2027-03-23T14:07:01.650Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.650Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-mit-qualitatsanspruch-zurich-zurich-fachkraft-ch"
+        ]
+      }
     },
     {
       "id": "fachkraft-9a20c6ea748c",
@@ -119785,12 +119840,12 @@
     },
     {
       "id": "fachkraft-e028706729ce",
-      "slug": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch",
+      "slug": "pittore-con-lavoro-di-pittura-per-il-cliente-fachkraft-ch-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch",
-        "en": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch"
+        "it": "pittore-con-lavoro-di-pittura-per-il-cliente-fachkraft-ch-gmbh-zurich-zurich",
+        "en": "painter-with-client-painting-work-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-avec-travail-de-peinture-client-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -119853,7 +119908,18 @@
       "validThrough": "2027-03-23T14:07:01.649Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.649Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-mit-kundenmalerarbeiten-zurich-zurich-fachkraft-ch"
+        ]
+      }
     },
     {
       "id": "fachkraft-461e8743145c",
@@ -120388,12 +120454,12 @@
     },
     {
       "id": "fachkraft-b4fc7d7fcc33",
-      "slug": "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen",
+      "slug": "pittore-per-lavori-di-sabbiatura-e-verniciatura-fachkraft-ch-gmbh-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch",
-        "it": "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen",
-        "en": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch",
-        "fr": "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch"
+        "it": "pittore-per-lavori-di-sabbiatura-e-verniciatura-fachkraft-ch-gmbh-st-gallen-st-gallen",
+        "en": "painter-for-blasting-and-varnishing-work-fachkraft-ch-gmbh-st-gallen-st-gallen",
+        "fr": "peintre-pour-le-sablage-et-le-vernissage-fachkraft-ch-gmbh-st-gallen-st-gallen"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -120439,10 +120505,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch",
+          "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen"
+        ],
+        "en": [
+          "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen",
           "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen",
+          "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-strahl-e-lackierarbeiten-fachkraft-ch-gmbh-st-gallen",
         "maler-in-fur-strahl-und-lackierarbeiten-st-gallen-st-gallen-fachkraft-ch"
       ],
       "salaryMin": 57500,
@@ -120464,7 +120543,7 @@
       "validThrough": "2027-03-23T14:07:01.644Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.644Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-ddc1cbe0b319",
@@ -141706,11 +141785,11 @@
     },
     {
       "id": "fachkraft-7faa9f786628",
-      "slug": "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
+      "slug": "intonacatore-con-gestione-e-acquisizione-di-costruzioni-fachkraft-ch-gmbh-wil-sg",
       "slugByLocale": {
-        "it": "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
+        "it": "intonacatore-con-gestione-e-acquisizione-di-costruzioni-fachkraft-ch-gmbh-wil-sg",
         "en": "plasterer-with-construction-management-and-acquisition-fachkraft-ch-gmbh-wil-sg",
-        "de": "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch",
+        "de": "gipser-in-mit-bauleitung-und-akquise-fachkraft-ch-gmbh-wil-sg",
         "fr": "platrier-avec-gestion-et-acquisition-de-construction-fachkraft-ch-gmbh-wil-sg"
       },
       "company": "fachkraft.ch GmbH",
@@ -141757,21 +141836,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gipser-in-mit-bauleitung-und-akquise-fachkraft-ch-gmbh-wil-sg"
-        ],
-        "it": [
+          "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
           "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch"
         ],
+        "it": [
+          "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch",
+          "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg"
+        ],
         "en": [
+          "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
           "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch"
         ],
         "fr": [
+          "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
           "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch",
-        "gipser-in-mit-bauleitung-und-akquise-fachkraft-ch-gmbh-wil-sg"
+        "gipser-in-con-bauleitung-e-akquise-fachkraft-ch-gmbh-wil-sg",
+        "gipser-in-mit-bauleitung-und-akquise-wil-sg-st-gallen-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:31.296Z",
       "salaryMin": 57500,
@@ -173781,8 +173864,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf",
         "it": "installatore-trice-elettrico-a-in-per-service-e-storungsbehebung-fachkraft-ch-gmbh-hochdorf",
-        "en": "elektroinstallateur-in-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf",
-        "fr": "elektroinstallateur-in-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf"
+        "en": "electrician-for-service-and-troubleshooting-fachkraft-ch-gmbh-hochdorf-luzern",
+        "fr": "electricien-pour-la-maintenance-et-le-depannage-fachkraft-ch-gmbh-hochdorf-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -173828,7 +173911,6 @@
       },
       "previousSlugs": [
         "installatore-installatrice-elettrico-a-per-assistenza-e-risoluzione-dei-guasti-fachkraft-ch-gmbh-hochdorf-luzern",
-        "electrician-for-service-and-troubleshooting-fachkraft-ch-gmbh-hochdorf-luzern",
         "installateur-electricien-installatrice-electricienne-pour-le-service-et-le-depannage-fachkraft-ch-gmbh-hochdorf-luzern",
         "electrical-installer-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf-luzern",
         "installateur-trice-electricien-ne-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf-luzern",
@@ -173840,9 +173922,9 @@
           "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch"
         ],
         "en": [
-          "electrician-for-service-and-troubleshooting-fachkraft-ch-gmbh-hochdorf-luzern",
           "electrical-installer-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf-luzern",
-          "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch",
+          "elektroinstallateur-in-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf"
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch"
@@ -173850,7 +173932,8 @@
         "fr": [
           "installateur-electricien-installatrice-electricienne-pour-le-service-et-le-depannage-fachkraft-ch-gmbh-hochdorf-luzern",
           "installateur-trice-electricien-ne-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf-luzern",
-          "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch"
+          "elektroinstallateur-in-fur-service-und-storungsbehebung-hochdorf-luzern-fachkraft-ch",
+          "elektroinstallateur-in-fur-service-und-storungsbehebung-fachkraft-ch-gmbh-hochdorf"
         ]
       },
       "salaryMin": 78500,
@@ -225759,8 +225842,8 @@
       "slugByLocale": {
         "de": "konstrukteur-in-fur-try-hire-fachkraft-ch-gmbh-langenthal",
         "it": "konstrukteur-in-per-try-hire-fachkraft-ch-gmbh-langenthal",
-        "en": "konstrukteur-in-fur-try-amp-hire-langenthal-bern-fachkraft-ch",
-        "fr": "konstrukteur-in-fur-try-amp-hire-langenthal-bern-fachkraft-ch"
+        "en": "designer-for-try-hire-fachkraft-ch-gmbh-langenthal-bern",
+        "fr": "designer-pour-try-hire-fachkraft-ch-gmbh-langenthal-bern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -225810,6 +225893,12 @@
         ],
         "de": [
           "konstrukteur-in-fur-try-amp-hire-langenthal-bern-fachkraft-ch"
+        ],
+        "en": [
+          "konstrukteur-in-fur-try-amp-hire-langenthal-bern-fachkraft-ch"
+        ],
+        "fr": [
+          "konstrukteur-in-fur-try-amp-hire-langenthal-bern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -225834,7 +225923,7 @@
       "validThrough": "2027-03-22T14:07:01.084Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.084Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-6db55e35cb6f",
@@ -228581,12 +228670,12 @@
     },
     {
       "id": "fachkraft-2be4ee4117ca",
-      "slug": "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
+      "slug": "falegname-per-l-assemblaggio-e-il-contatto-con-il-cliente-fachkraft-ch-gmbh-kulm-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-kundenkontakt-fachkraft-ch-gmbh-kulm",
-        "it": "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
-        "en": "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch",
-        "fr": "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
+        "it": "falegname-per-l-assemblaggio-e-il-contatto-con-il-cliente-fachkraft-ch-gmbh-kulm-aargau",
+        "en": "carpenter-for-assembly-and-customer-contact-fachkraft-ch-gmbh-kulm-aargau",
+        "fr": "charpentier-pour-l-assemblage-et-le-contact-client-fachkraft-ch-gmbh-kulm-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -228632,13 +228721,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch",
+          "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm"
         ],
         "de": [
+          "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
+          "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
           "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-montage-e-kundenkontakt-fachkraft-ch-gmbh-kulm",
         "schreiner-in-fur-montage-und-kundenkontakt-kulm-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -228660,7 +228760,7 @@
       "validThrough": "2027-03-23T14:07:01.067Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.067Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-50e8982a134d",
@@ -232640,12 +232740,12 @@
     },
     {
       "id": "fachkraft-9e4674927cbd",
-      "slug": "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
+      "slug": "operaio-edile-ingegneria-civile-con-ottimi-salari-fachkraft-ch-gmbh-arbon-thurgau",
       "slugByLocale": {
         "de": "bauarbeiter-in-tiefbau-mit-tollem-lohn-fachkraft-ch-gmbh-arbon",
-        "it": "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
-        "en": "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch",
-        "fr": "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
+        "it": "operaio-edile-ingegneria-civile-con-ottimi-salari-fachkraft-ch-gmbh-arbon-thurgau",
+        "en": "construction-worker-civil-engineering-with-great-wages-fachkraft-ch-gmbh-arbon-thurgau",
+        "fr": "ouvrier-du-batiment-genie-civil-avec-de-tres-bons-salaires-fachkraft-ch-gmbh-arbon-thurgau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -232691,13 +232791,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
+          "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch",
+          "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon"
         ],
         "de": [
+          "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
+          "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
+        ],
+        "en": [
+          "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
+          "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
+        ],
+        "fr": [
+          "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
           "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "bauarbeiter-in-genio-civile-con-tollem-lohn-fachkraft-ch-gmbh-arbon",
         "bauarbeiter-in-tiefbau-mit-tollem-lohn-arbon-thurgau-fachkraft-ch"
       ],
       "salaryMin": 57500,
@@ -232719,7 +232830,7 @@
       "validThrough": "2027-03-23T14:07:01.044Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.044Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-1b11c252ba90",
@@ -233615,11 +233726,11 @@
     },
     {
       "id": "fachkraft-df3f8bb2570b",
-      "slug": "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
+      "slug": "strato-di-piastrelle-per-sigillatura-fachkraft-ch-gmbh-bulach",
       "slugByLocale": {
-        "it": "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
+        "it": "strato-di-piastrelle-per-sigillatura-fachkraft-ch-gmbh-bulach",
         "en": "tile-layer-for-sealing-fachkraft-ch-gmbh-bulach",
-        "de": "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch",
+        "de": "plattenleger-in-fur-abdichtungen-fachkraft-ch-gmbh-bulach",
         "fr": "couche-de-carreaux-pour-l-etancheite-fachkraft-ch-gmbh-bulach"
       },
       "company": "fachkraft.ch GmbH",
@@ -233666,21 +233777,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "plattenleger-in-fur-abdichtungen-fachkraft-ch-gmbh-bulach"
-        ],
-        "it": [
+          "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
           "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch"
         ],
+        "it": [
+          "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch",
+          "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach"
+        ],
         "en": [
+          "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
           "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch"
         ],
         "fr": [
+          "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
           "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch",
-        "plattenleger-in-fur-abdichtungen-fachkraft-ch-gmbh-bulach"
+        "plattenleger-in-per-abdichtungen-fachkraft-ch-gmbh-bulach",
+        "plattenleger-in-fur-abdichtungen-bulach-zurich-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:30.988Z",
       "salaryMin": 73500,
@@ -235967,12 +236082,12 @@
     },
     {
       "id": "fachkraft-eac4bb434f0d",
-      "slug": "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee",
+      "slug": "logistico-lavoratore-non-qualificato-ricevuta-merci-fachkraft-ch-gmbh-sursee-luzern",
       "slugByLocale": {
         "de": "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee",
-        "it": "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee",
-        "en": "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee",
-        "fr": "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee"
+        "it": "logistico-lavoratore-non-qualificato-ricevuta-merci-fachkraft-ch-gmbh-sursee-luzern",
+        "en": "logistician-unskilled-worker-goods-receipt-fachkraft-ch-gmbh-sursee-luzern",
+        "fr": "logisticien-travailleur-non-qualifie-reception-des-marchandises-fachkraft-ch-gmbh-sursee-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -236018,16 +236133,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch"
+          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch",
+          "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee"
         ],
         "en": [
-          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch"
+          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch",
+          "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee"
         ],
         "de": [
           "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch"
         ],
         "fr": [
-          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch"
+          "logistiker-in-hilfsarbeiter-in-wareneingang-sursee-luzern-fachkraft-ch",
+          "logistiker-in-hilfsarbeiter-in-wareneingang-fachkraft-ch-gmbh-sursee"
         ]
       },
       "previousSlugs": [
@@ -236052,7 +236170,7 @@
       "validThrough": "2027-03-23T14:07:01.026Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:01.026Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-8636c9510859",
@@ -236060,7 +236178,7 @@
       "slugByLocale": {
         "it": "pittore-per-finestre-e-lavori-di-ristrutturazione-fachkraft-ch-gmbh-willisau",
         "en": "painter-for-windows-and-renovation-work-fachkraft-ch-gmbh-willisau",
-        "de": "maler-in-fur-fenster-und-renovationsarbeiten-willisau-luzern-fachkraft-ch",
+        "de": "maler-in-fur-fenster-und-renovationsarbeiten-fachkraft-ch-gmbh-willisau",
         "fr": "peintre-pour-fenetres-et-travaux-de-renovation-fachkraft-ch-gmbh-willisau"
       },
       "company": "fachkraft.ch GmbH",
@@ -236108,7 +236226,7 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-per-fenster-e-renovationsarbeiten-fachkraft-ch-gmbh-willisau",
-          "maler-in-fur-fenster-und-renovationsarbeiten-fachkraft-ch-gmbh-willisau"
+          "maler-in-fur-fenster-und-renovationsarbeiten-willisau-luzern-fachkraft-ch"
         ],
         "it": [
           "maler-in-fur-fenster-und-renovationsarbeiten-willisau-luzern-fachkraft-ch",
@@ -242920,12 +243038,12 @@
     },
     {
       "id": "fachkraft-3b2b9ee72efd",
-      "slug": "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
+      "slug": "falegname-per-montaggio-e-allestimento-di-interni-fachkraft-ch-gmbh-baden-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch",
-        "it": "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
-        "en": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch",
-        "fr": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch"
+        "it": "falegname-per-montaggio-e-allestimento-di-interni-fachkraft-ch-gmbh-baden-aargau",
+        "en": "carpenter-for-assembly-and-interior-fittings-fachkraft-ch-gmbh-baden-aargau",
+        "fr": "menuisier-menuisiere-pour-le-montage-et-l-amenagement-interieur-fachkraft-ch-gmbh-baden-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -242971,13 +243089,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
           "schreiner-in-fur-montage-und-innenausbau-fachkraft-ch-gmbh-baden"
         ],
         "it": [
+          "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch",
+          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden"
+        ],
+        "en": [
+          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
+          "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
           "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-montage-e-innenausbau-fachkraft-ch-gmbh-baden",
         "schreiner-in-fur-montage-und-innenausbau-fachkraft-ch-gmbh-baden",
         "schreiner-in-fur-montage-und-innenausbau-baden-aargau-fachkraft-ch"
       ],
@@ -243000,7 +243129,7 @@
       "validThrough": "2027-03-22T14:07:00.995Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-06T10:16:48.961Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-d8664a604c85",
@@ -243274,11 +243403,11 @@
     },
     {
       "id": "fachkraft-da5b98ee130c",
-      "slug": "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
+      "slug": "falegname-per-sigillatura-fachkraft-ch-gmbh-dielsdorf",
       "slugByLocale": {
-        "it": "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
+        "it": "falegname-per-sigillatura-fachkraft-ch-gmbh-dielsdorf",
         "en": "carpenter-for-sealing-fachkraft-ch-gmbh-dielsdorf",
-        "de": "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch",
+        "de": "schreiner-in-fur-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
         "fr": "charpentier-pour-l-etancheite-fachkraft-ch-gmbh-dielsdorf"
       },
       "company": "fachkraft.ch GmbH",
@@ -243325,21 +243454,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schreiner-in-fur-abdichtungen-fachkraft-ch-gmbh-dielsdorf"
-        ],
-        "it": [
+          "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
           "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch"
         ],
+        "it": [
+          "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch",
+          "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf"
+        ],
         "en": [
+          "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
           "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch"
         ],
         "fr": [
+          "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
           "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch",
-        "schreiner-in-fur-abdichtungen-fachkraft-ch-gmbh-dielsdorf"
+        "schreiner-in-per-abdichtungen-fachkraft-ch-gmbh-dielsdorf",
+        "schreiner-in-fur-abdichtungen-dielsdorf-zurich-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:30.965Z",
       "salaryMin": 73500,
@@ -247078,12 +247211,12 @@
     },
     {
       "id": "fachkraft-63206c6fcc45",
-      "slug": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
+      "slug": "metallamerico-per-officina-e-assemblaggio-fachkraft-ch-gmbh-bremgarten-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-montage-fachkraft-ch-gmbh-bremgarten",
-        "it": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
+        "it": "metallamerico-per-officina-e-assemblaggio-fachkraft-ch-gmbh-bremgarten-aargau",
+        "en": "metalworker-for-workshop-and-assembly-fachkraft-ch-gmbh-bremgarten-aargau",
+        "fr": "metallurgiste-pour-atelier-et-assemblage-fachkraft-ch-gmbh-bremgarten-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -247129,13 +247262,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
+          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch",
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten"
         ],
         "de": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
+          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
+          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
           "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-bremgarten",
         "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -247157,16 +247301,16 @@
       "validThrough": "2027-03-22T14:07:00.974Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.974Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-c6b9cd55c799",
-      "slug": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
+      "slug": "metallamerico-per-officina-e-assemblaggio-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-montage-fachkraft-ch-gmbh-olten",
-        "it": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
+        "it": "metallamerico-per-officina-e-assemblaggio-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "metalworker-for-workshop-and-assembly-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "metallurgiste-pour-atelier-et-assemblage-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -247212,13 +247356,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch",
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
+        ],
+        "en": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
+          "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
+        ],
+        "fr": [
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
           "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-olten",
         "metallbauer-in-fur-werkstatt-und-montage-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -247240,7 +247395,7 @@
       "validThrough": "2027-03-22T14:07:00.973Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.973Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-14eab3807a20",
@@ -248240,12 +248395,12 @@
     },
     {
       "id": "fachkraft-99c92ff33ef7",
-      "slug": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch",
+      "slug": "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-fachkraft-ch-gmbh-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch",
-        "it": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch",
-        "en": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch",
-        "fr": "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch"
+        "it": "operaio-a-metalmeccanico-a-operaio-a-non-qualificato-a-fachkraft-ch-gmbh-st-gallen-st-gallen",
+        "en": "metalworker-unskilled-worker-fachkraft-ch-gmbh-st-gallen-st-gallen",
+        "fr": "constructeur-constructrice-metallique-ouvrier-ouvriere-non-qualifie-e-fachkraft-ch-gmbh-st-gallen-st-gallen"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -248296,13 +248451,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "carpentiere-metallico-a-operaio-a-ausiliario-a-fachkraft-ch-gmbh-st-gallen-st-gallen"
+          "carpentiere-metallico-a-operaio-a-ausiliario-a-fachkraft-ch-gmbh-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch"
         ],
         "en": [
-          "metalworker-laborer-fachkraft-ch-gmbh-st-gallen-st-gallen"
+          "metalworker-laborer-fachkraft-ch-gmbh-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch"
         ],
         "fr": [
-          "constructeur-trice-metallique-ouvrier-ouvriere-auxiliaire-fachkraft-ch-gmbh-st-gallen-st-gallen"
+          "constructeur-trice-metallique-ouvrier-ouvriere-auxiliaire-fachkraft-ch-gmbh-st-gallen-st-gallen",
+          "metallbauer-in-hilfsarbeiter-in-st-gallen-st-gallen-fachkraft-ch"
         ]
       },
       "salaryMin": 57500,
@@ -248515,12 +248673,12 @@
     },
     {
       "id": "fachkraft-d6c64b3720c5",
-      "slug": "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
+      "slug": "pittore-con-opzione-di-impiego-permanente-fachkraft-ch-gmbh-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-option-fur-festanstellung-fachkraft-ch-gmbh-lenzburg",
-        "it": "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
-        "en": "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch",
-        "fr": "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
+        "it": "pittore-con-opzione-di-impiego-permanente-fachkraft-ch-gmbh-lenzburg-aargau",
+        "en": "painter-with-option-for-permanent-employment-fachkraft-ch-gmbh-lenzburg-aargau",
+        "fr": "peintre-avec-option-d-emploi-permanent-fachkraft-ch-gmbh-lenzburg-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -248566,13 +248724,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch",
+          "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg"
         ],
         "de": [
+          "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
+          "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
           "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-con-option-per-festanstellung-fachkraft-ch-gmbh-lenzburg",
         "maler-in-mit-option-fur-festanstellung-lenzburg-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -248594,16 +248763,16 @@
       "validThrough": "2027-03-23T14:07:00.965Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.965Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-719f6d3e6374",
-      "slug": "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch",
+      "slug": "pittore-pittore-miglior-salario-orario-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-top-stundenlohn-fachkraft-ch-gmbh-aarau",
-        "it": "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch",
-        "en": "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch",
-        "fr": "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch"
+        "it": "pittore-pittore-miglior-salario-orario-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "painter-painter-top-hourly-wage-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "peintre-peintre-meilleur-salaire-horaire-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -248650,6 +248819,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch"
+        ],
+        "it": [
+          "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-top-stundenlohn-aarau-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -248674,16 +248852,16 @@
       "validThrough": "2027-03-23T14:07:00.965Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.965Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-4588fd04bd66",
-      "slug": "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch",
+      "slug": "pittore-pittore-miglior-salario-orario-fachkraft-ch-gmbh-kulm-aargau",
       "slugByLocale": {
         "de": "maler-in-top-stundenlohn-fachkraft-ch-gmbh-kulm",
-        "it": "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch",
-        "en": "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch",
-        "fr": "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch"
+        "it": "pittore-pittore-miglior-salario-orario-fachkraft-ch-gmbh-kulm-aargau",
+        "en": "painter-painter-top-hourly-wage-fachkraft-ch-gmbh-kulm-aargau",
+        "fr": "peintre-peintre-meilleur-salaire-horaire-fachkraft-ch-gmbh-kulm-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -248730,6 +248908,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch"
+        ],
+        "it": [
+          "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-top-stundenlohn-kulm-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -248754,7 +248941,7 @@
       "validThrough": "2027-03-23T14:07:00.965Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.965Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-9a7b427bff3f",
@@ -248930,12 +249117,12 @@
     },
     {
       "id": "fachkraft-c2d4d147137b",
-      "slug": "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg",
+      "slug": "pittore-con-compiti-vari-fachkraft-ch-gmbh-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg",
-        "it": "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg",
-        "en": "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg",
-        "fr": "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg"
+        "it": "pittore-con-compiti-vari-fachkraft-ch-gmbh-lenzburg-aargau",
+        "en": "painter-with-varied-tasks-fachkraft-ch-gmbh-lenzburg-aargau",
+        "fr": "peintre-aux-taches-variees-fachkraft-ch-gmbh-lenzburg-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -248981,16 +249168,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg"
         ],
         "en": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg"
         ],
         "de": [
           "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch"
         ],
         "fr": [
-          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch"
+          "maler-in-mit-abwechslungsreichen-aufgaben-lenzburg-aargau-fachkraft-ch",
+          "maler-in-mit-abwechslungsreichen-aufgaben-fachkraft-ch-gmbh-lenzburg"
         ]
       },
       "previousSlugs": [
@@ -249015,16 +249205,16 @@
       "validThrough": "2027-03-23T14:07:00.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.963Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-c3d25a28c5f3",
-      "slug": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch",
+      "slug": "pittore-con-un-salario-orario-attraente-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-attraktivem-stundenlohn-fachkraft-ch-gmbh-zofingen",
-        "it": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch",
-        "en": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch",
-        "fr": "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch"
+        "it": "pittore-con-un-salario-orario-attraente-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-with-an-attractive-hourly-wage-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-avec-un-salaire-horaire-attractif-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249071,6 +249261,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch"
+        ],
+        "it": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-mit-attraktivem-stundenlohn-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -249095,16 +249294,16 @@
       "validThrough": "2027-03-23T14:07:00.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.963Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-3701a9623b41",
-      "slug": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch",
+      "slug": "pittore-con-possibilita-di-impiego-permanente-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-chance-auf-festanstellung-fachkraft-ch-gmbh-zofingen",
-        "it": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch",
-        "en": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch",
-        "fr": "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch"
+        "it": "pittore-con-possibilita-di-impiego-permanente-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-with-a-chance-of-permanent-employment-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-avec-une-chance-d-emploi-permanent-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249151,6 +249350,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch"
+        ],
+        "it": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-mit-chance-auf-festanstellung-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -249175,16 +249383,16 @@
       "validThrough": "2027-03-23T14:07:00.963Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.963Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-686d45215928",
-      "slug": "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
+      "slug": "pittore-per-un-ottima-opera-temporanea-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
-        "it": "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
-        "en": "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
+        "it": "pittore-per-un-ottima-opera-temporanea-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-for-great-temporary-work-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-pour-une-grande-uvre-temporaire-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249230,13 +249438,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch",
+          "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen"
         ],
         "de": [
+          "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
           "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-tollen-temporaren-einsatz-fachkraft-ch-gmbh-zofingen",
         "maler-in-fur-tollen-temporaren-einsatz-zofingen-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -249258,16 +249477,16 @@
       "validThrough": "2027-03-23T14:07:00.962Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.962Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-49ad7ed8782e",
-      "slug": "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
+      "slug": "pittore-per-la-migliore-azienda-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-top-firma-fachkraft-ch-gmbh-aarau",
-        "it": "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
-        "en": "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
+        "it": "pittore-per-la-migliore-azienda-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "painter-for-top-company-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "peintre-pour-une-entreprise-de-premier-plan-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249313,13 +249532,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
+          "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch",
+          "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau"
         ],
         "de": [
+          "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
           "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-top-firma-fachkraft-ch-gmbh-aarau",
         "maler-in-fur-top-firma-aarau-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -249341,16 +249571,16 @@
       "validThrough": "2027-03-23T14:07:00.962Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.962Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-5b8afdd061ee",
-      "slug": "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
+      "slug": "pittore-ricercato-per-un-incarico-temporaneo-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
-        "it": "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
-        "en": "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch",
-        "fr": "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
+        "it": "pittore-ricercato-per-un-incarico-temporaneo-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "painter-wanted-for-temporary-assignment-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "peintre-recherche-pour-une-affectation-temporaire-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249396,13 +249626,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch",
+          "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
           "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-temporaren-einsatz-gesucht-fachkraft-ch-gmbh-olten",
         "maler-in-fur-temporaren-einsatz-gesucht-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -249424,16 +249665,16 @@
       "validThrough": "2027-03-23T14:07:00.961Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.961Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-05ed89a2b3e1",
-      "slug": "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
+      "slug": "pittore-per-incarico-temporaneo-in-una-piccola-impresa-fachkraft-ch-gmbh-langenthal-bern",
       "slugByLocale": {
         "de": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
-        "it": "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
-        "en": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch",
-        "fr": "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
+        "it": "pittore-per-incarico-temporaneo-in-una-piccola-impresa-fachkraft-ch-gmbh-langenthal-bern",
+        "en": "painter-for-temporary-assignment-in-a-small-business-fachkraft-ch-gmbh-langenthal-bern",
+        "fr": "peintre-pour-affectation-temporaire-dans-une-petite-entreprise-fachkraft-ch-gmbh-langenthal-bern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249479,13 +249720,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch",
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal"
         ],
         "de": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
+          "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
           "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-temporaren-einsatz-in-einem-kleinbetrieb-fachkraft-ch-gmbh-langenthal",
         "maler-in-fur-temporaren-einsatz-in-einem-kleinbetrieb-langenthal-bern-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -249507,7 +249759,7 @@
       "validThrough": "2027-03-23T14:07:00.961Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.961Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-33c38c8decf0",
@@ -249608,12 +249860,12 @@
     },
     {
       "id": "fachkraft-d7c41d1cb2ae",
-      "slug": "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
+      "slug": "pittore-per-clienti-privati-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-privatkundschaft-fachkraft-ch-gmbh-olten",
-        "it": "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
-        "en": "maler-in-fur-privatkundschaft-fachkraft-ch-gmbh-olten",
-        "fr": "maler-in-fur-privatkundschaft-fachkraft-ch-gmbh-olten"
+        "it": "pittore-per-clienti-privati-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "painter-for-private-clients-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "peintre-pour-clients-prives-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249659,19 +249911,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch"
+          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch",
+          "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten"
         ],
         "en": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch"
+          "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch",
+          "maler-in-fur-privatkundschaft-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
           "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch"
         ],
         "fr": [
-          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch"
+          "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch",
+          "maler-in-fur-privatkundschaft-fachkraft-ch-gmbh-olten"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-privatkundschaft-fachkraft-ch-gmbh-olten",
         "maler-in-fur-privatkundschaft-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -249693,16 +249952,16 @@
       "validThrough": "2027-03-23T14:07:00.960Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.960Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-eefbcf60471f",
-      "slug": "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
+      "slug": "pittore-per-ristrutturazioni-e-clienti-privati-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-renovationen-und-privatkundschaft-fachkraft-ch-gmbh-zofingen",
-        "it": "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
-        "en": "maler-in-fur-renovationen-und-privatkundschaft-fachkraft-ch-gmbh-zofingen",
-        "fr": "maler-in-fur-renovationen-und-privatkundschaft-fachkraft-ch-gmbh-zofingen"
+        "it": "pittore-per-ristrutturazioni-e-clienti-privati-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-for-renovations-and-private-clients-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-pour-renovations-et-clients-particuliers-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249748,19 +250007,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch"
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch",
+          "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen"
         ],
         "en": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch"
+          "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch",
+          "maler-in-fur-renovationen-und-privatkundschaft-fachkraft-ch-gmbh-zofingen"
         ],
         "de": [
+          "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
           "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch"
         ],
         "fr": [
-          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch"
+          "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch",
+          "maler-in-fur-renovationen-und-privatkundschaft-fachkraft-ch-gmbh-zofingen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-renovationen-e-privatkundschaft-fachkraft-ch-gmbh-zofingen",
         "maler-in-fur-renovationen-und-privatkundschaft-zofingen-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -249782,7 +250048,7 @@
       "validThrough": "2027-03-23T14:07:00.960Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.960Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-af465b4c7f3c",
@@ -249883,12 +250149,12 @@
     },
     {
       "id": "fachkraft-ba01ef649015",
-      "slug": "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
+      "slug": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-olten",
-        "it": "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
-        "en": "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch",
-        "fr": "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
+        "it": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "painter-for-new-builds-and-renovations-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "peintre-pour-constructions-neuves-et-transformations-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -249934,13 +250200,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch",
+          "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
           "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neu-e-umbauten-fachkraft-ch-gmbh-olten",
         "maler-in-fur-neu-und-umbauten-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -249962,7 +250239,7 @@
       "validThrough": "2027-03-23T14:07:00.959Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.959Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-81b06b75e6bd",
@@ -250056,12 +250333,12 @@
     },
     {
       "id": "fachkraft-bcdc8f5af0ba",
-      "slug": "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
+      "slug": "pittore-per-uso-a-lungo-termine-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
-        "it": "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
-        "en": "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
+        "it": "pittore-per-uso-a-lungo-termine-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "painter-for-long-term-use-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "peintre-pour-usage-a-long-terme-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250107,13 +250384,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch",
+          "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau"
         ],
         "de": [
+          "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
           "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-langfristigen-einsatz-fachkraft-ch-gmbh-aarau",
         "maler-in-fur-langfristigen-einsatz-aarau-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -250135,7 +250423,7 @@
       "validThrough": "2027-03-23T14:07:00.958Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.958Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-b0c5b2143350",
@@ -250231,12 +250519,12 @@
     },
     {
       "id": "fachkraft-7bd1e38224b3",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-entlebuch-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
-        "it": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-entlebuch-luzern",
+        "en": "painter-for-interior-and-exterior-work-fachkraft-ch-gmbh-entlebuch-luzern",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-fachkraft-ch-gmbh-entlebuch-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250282,13 +250570,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch",
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
+          "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
           "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-entlebuch",
         "maler-in-fur-innen-und-aussenarbeiten-entlebuch-luzern-fachkraft-ch"
       ],
       "salaryMin": 69500,
@@ -250310,16 +250609,16 @@
       "validThrough": "2027-03-23T14:07:00.957Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.957Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-9cb9caa56227",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-aarau",
-        "it": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-aarau-aargau",
+        "en": "painter-for-interior-and-exterior-work-fachkraft-ch-gmbh-aarau-aargau",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-fachkraft-ch-gmbh-aarau-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250365,13 +250664,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch",
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau"
         ],
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
+          "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
           "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-aarau",
         "maler-in-fur-innen-und-aussenarbeiten-aarau-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -250393,16 +250703,16 @@
       "validThrough": "2027-03-23T14:07:00.957Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.957Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-3d7d91674c7b",
-      "slug": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
+      "slug": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch",
-        "it": "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
-        "en": "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-interni-ed-esterni-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-for-interior-and-exterior-work-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250448,13 +250758,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
           "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-zofingen"
         ],
         "it": [
+          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch",
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen"
+        ],
+        "en": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
           "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
         "maler-in-fur-innen-und-aussenarbeiten-fachkraft-ch-gmbh-zofingen",
         "maler-in-fur-innen-und-aussenarbeiten-zofingen-aargau-fachkraft-ch"
       ],
@@ -250477,16 +250798,16 @@
       "validThrough": "2027-03-23T14:07:00.957Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.509Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-0d73a09fc524",
-      "slug": "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
+      "slug": "il-pittore-cercava-un-azienda-ben-nota-proveniente-dalla-regione-di-zofingen-fachkraft-ch-gmbh-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
-        "it": "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
-        "en": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch",
-        "fr": "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
+        "it": "il-pittore-cercava-un-azienda-ben-nota-proveniente-dalla-regione-di-zofingen-fachkraft-ch-gmbh-zofingen-aargau",
+        "en": "painter-wanted-for-a-well-known-company-from-the-zofingen-region-fachkraft-ch-gmbh-zofingen-aargau",
+        "fr": "peintre-recherche-une-entreprise-bien-connue-de-la-region-de-zofingen-fachkraft-ch-gmbh-zofingen-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250532,13 +250853,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch",
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen"
         ],
         "de": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
+          "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
           "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-bekannte-firma-aus-der-region-zofingen-gesucht-fachkraft-ch-gmbh-zofingen",
         "maler-in-fur-bekannte-firma-aus-der-region-zofingen-gesucht-zofingen-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -250560,16 +250892,16 @@
       "validThrough": "2027-03-23T14:07:00.956Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.956Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-b19228aabbb2",
-      "slug": "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
+      "slug": "pittore-per-la-facciata-e-gli-interni-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-innenarbeiten-fachkraft-ch-gmbh-olten",
-        "it": "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
-        "en": "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch",
-        "fr": "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
+        "it": "pittore-per-la-facciata-e-gli-interni-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "painter-for-facade-and-interior-work-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "peintre-pour-les-travaux-de-facade-et-d-interieur-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250615,13 +250947,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch",
+          "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
           "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassaden-e-innenarbeiten-fachkraft-ch-gmbh-olten",
         "maler-in-fur-fassaden-und-innenarbeiten-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -250643,16 +250986,16 @@
       "validThrough": "2027-03-23T14:07:00.956Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.956Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-060753285101",
-      "slug": "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
+      "slug": "pittore-per-opere-variegate-nella-pittura-architettonica-fachkraft-ch-gmbh-olten-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
-        "it": "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
-        "en": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
-        "fr": "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten"
+        "it": "pittore-per-opere-variegate-nella-pittura-architettonica-fachkraft-ch-gmbh-olten-solothurn",
+        "en": "painter-for-varied-work-in-architectural-painting-fachkraft-ch-gmbh-olten-solothurn",
+        "fr": "peintre-pour-des-uvres-variees-en-peinture-architecturale-fachkraft-ch-gmbh-olten-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250698,19 +251041,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch"
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch",
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten"
         ],
         "en": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch"
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten"
         ],
         "de": [
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
           "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch"
         ],
         "fr": [
-          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch"
+          "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch",
+          "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-abwechslungsreichen-einsatz-in-der-baumalerei-fachkraft-ch-gmbh-olten",
         "maler-in-fur-abwechslungsreichen-einsatz-in-der-baumalerei-olten-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -250732,16 +251082,16 @@
       "validThrough": "2027-03-23T14:07:00.955Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.955Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-56d8ac2327c4",
-      "slug": "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
+      "slug": "pittore-per-un-datore-di-lavoro-attraente-fachkraft-ch-gmbh-egerkingen-solothurn",
       "slugByLocale": {
         "de": "maler-in-fur-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
-        "it": "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
-        "en": "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch",
-        "fr": "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
+        "it": "pittore-per-un-datore-di-lavoro-attraente-fachkraft-ch-gmbh-egerkingen-solothurn",
+        "en": "painter-for-an-attractive-employer-fachkraft-ch-gmbh-egerkingen-solothurn",
+        "fr": "peintre-pour-un-employeur-attractif-fachkraft-ch-gmbh-egerkingen-solothurn"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250787,13 +251137,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch",
+          "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen"
         ],
         "de": [
+          "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
+          "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
           "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-attraktiven-arbeitgeber-fachkraft-ch-gmbh-egerkingen",
         "maler-in-fur-attraktiven-arbeitgeber-egerkingen-solothurn-fachkraft-ch"
       ],
       "salaryMin": 68500,
@@ -250815,16 +251176,16 @@
       "validThrough": "2027-03-23T14:07:00.955Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.955Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-350953a59c7d",
-      "slug": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch",
+      "slug": "stipendio-attraente-del-pittore-spese-fachkraft-ch-gmbh-lenzburg-aargau",
       "slugByLocale": {
         "de": "maler-in-attraktiver-lohn-spesen-fachkraft-ch-gmbh-lenzburg",
-        "it": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch",
-        "en": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch",
-        "fr": "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch"
+        "it": "stipendio-attraente-del-pittore-spese-fachkraft-ch-gmbh-lenzburg-aargau",
+        "en": "painter-s-attractive-salary-expenses-fachkraft-ch-gmbh-lenzburg-aargau",
+        "fr": "salaire-attractif-du-peintre-depenses-fachkraft-ch-gmbh-lenzburg-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250871,6 +251232,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch"
+        ],
+        "it": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-attraktiver-lohn-spesen-lenzburg-aargau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -250895,16 +251265,16 @@
       "validThrough": "2027-03-23T14:07:00.954Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.954Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-acd230eb7eb6",
-      "slug": "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
+      "slug": "logistico-con-responsabilita-fachkraft-ch-gmbh-lenzburg-aargau",
       "slugByLocale": {
         "de": "logistiker-in-mit-verantwortung-fachkraft-ch-gmbh-lenzburg",
-        "it": "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
-        "en": "logistiker-in-mit-verantwortung-fachkraft-ch-gmbh-lenzburg",
-        "fr": "logistiker-in-mit-verantwortung-fachkraft-ch-gmbh-lenzburg"
+        "it": "logistico-con-responsabilita-fachkraft-ch-gmbh-lenzburg-aargau",
+        "en": "logistician-with-responsibility-fachkraft-ch-gmbh-lenzburg-aargau",
+        "fr": "logisticien-responsable-fachkraft-ch-gmbh-lenzburg-aargau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -250950,19 +251320,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch"
+          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch",
+          "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg"
         ],
         "en": [
-          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch"
+          "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
+          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch",
+          "logistiker-in-mit-verantwortung-fachkraft-ch-gmbh-lenzburg"
         ],
         "de": [
+          "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
           "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch"
         ],
         "fr": [
-          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch"
+          "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
+          "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch",
+          "logistiker-in-mit-verantwortung-fachkraft-ch-gmbh-lenzburg"
         ]
       },
       "previousSlugs": [
+        "logistiker-in-con-verantwortung-fachkraft-ch-gmbh-lenzburg",
         "logistiker-in-mit-verantwortung-lenzburg-aargau-fachkraft-ch"
       ],
       "salaryMin": 62000,
@@ -250984,7 +251361,7 @@
       "validThrough": "2027-03-22T14:07:00.954Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.954Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-4a9c58721eaa",
@@ -257788,7 +258165,7 @@
       "slugByLocale": {
         "it": "costruttore-di-impianti-e-apparecchi-per-saldatura-e-lavorazione-della-lamiera-fachkraft-ch-gmbh-zofingen",
         "en": "plant-and-apparatus-builder-for-welding-and-sheet-metal-processing-fachkraft-ch-gmbh-zofingen",
-        "de": "anlagen-und-apparatebauer-in-fur-schweiss-und-blechbearbeitung-zofingen-aargau-fachkraft",
+        "de": "anlagen-und-apparatebauer-in-fur-schweiss-und-blechbearbeitung-fachkraft-ch-gmbh-zofingen",
         "fr": "constructeur-d-installations-et-d-appareils-pour-soudage-et-traitement-de-la-tole-fachkraft-ch-gmbh-zofingen"
       },
       "company": "fachkraft.ch GmbH",
@@ -257836,7 +258213,7 @@
       "previousSlugsByLocale": {
         "de": [
           "anlagen-e-apparatebauer-in-per-schweiss-e-blechbearbeitung-fachkraft-ch-gmbh-zofingen",
-          "anlagen-und-apparatebauer-in-fur-schweiss-und-blechbearbeitung-fachkraft-ch-gmbh-zofingen"
+          "anlagen-und-apparatebauer-in-fur-schweiss-und-blechbearbeitung-zofingen-aargau-fachkraft"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-schweiss-und-blechbearbeitung-zofingen-aargau-fachkraft",
@@ -258344,7 +258721,7 @@
       "slugByLocale": {
         "it": "costruttore-di-impianti-e-apparecchi-per-la-tecnologia-della-lamiera-sottile-fachkraft-ch-gmbh-bulach",
         "en": "plant-and-apparatus-builder-for-thin-sheet-metal-technology-fachkraft-ch-gmbh-bulach",
-        "de": "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-fachkraft-ch",
+        "de": "anlagen-und-apparatebauer-in-fur-feinblechtechnik-fachkraft-ch-gmbh-bulach",
         "fr": "constructeur-d-installations-et-d-appareils-pour-la-technologie-de-la-tole-fine-fachkraft-ch-gmbh-bulach"
       },
       "company": "fachkraft.ch GmbH",
@@ -258392,7 +258769,7 @@
       "previousSlugsByLocale": {
         "de": [
           "anlagen-e-apparatebauer-in-per-feinblechtechnik-fachkraft-ch-gmbh-bulach",
-          "anlagen-und-apparatebauer-in-fur-feinblechtechnik-fachkraft-ch-gmbh-bulach"
+          "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-fachkraft-ch"
         ],
         "it": [
           "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-fachkraft-ch",
@@ -259632,7 +260009,7 @@
       "slugByLocale": {
         "it": "pittore-per-la-facciata-e-i-lavori-di-ristrutturazione-fachkraft-ch-gmbh-stans",
         "en": "painter-for-facade-and-renovation-work-fachkraft-ch-gmbh-stans",
-        "de": "maler-in-fur-fassaden-und-sanierungsarbeiten-stans-nidwalden-fachkraft-ch",
+        "de": "maler-in-fur-fassaden-und-sanierungsarbeiten-fachkraft-ch-gmbh-stans",
         "fr": "peintre-pour-la-facade-et-les-travaux-de-renovation-fachkraft-ch-gmbh-stans"
       },
       "company": "fachkraft.ch GmbH",
@@ -259680,7 +260057,7 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-per-fassaden-e-sanierungsarbeiten-fachkraft-ch-gmbh-stans",
-          "maler-in-fur-fassaden-und-sanierungsarbeiten-fachkraft-ch-gmbh-stans"
+          "maler-in-fur-fassaden-und-sanierungsarbeiten-stans-nidwalden-fachkraft-ch"
         ],
         "it": [
           "maler-in-fur-fassaden-und-sanierungsarbeiten-stans-nidwalden-fachkraft-ch",
@@ -269398,11 +269775,11 @@
     },
     {
       "id": "fachkraft-223b235491bc",
-      "slug": "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
+      "slug": "intonacatore-per-intonaco-bianco-e-cartongesso-fachkraft-ch-gmbh-kreuzlingen",
       "slugByLocale": {
-        "it": "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
+        "it": "intonacatore-per-intonaco-bianco-e-cartongesso-fachkraft-ch-gmbh-kreuzlingen",
         "en": "plasterer-for-white-plaster-and-drywall-fachkraft-ch-gmbh-kreuzlingen",
-        "de": "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch",
+        "de": "gipser-in-fur-weissputz-und-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
         "fr": "platrier-pour-platre-blanc-et-placo-fachkraft-ch-gmbh-kreuzlingen"
       },
       "company": "fachkraft.ch GmbH",
@@ -269449,21 +269826,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "gipser-in-fur-weissputz-und-trockenbau-fachkraft-ch-gmbh-kreuzlingen"
-        ],
-        "it": [
+          "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
           "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch"
         ],
+        "it": [
+          "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch",
+          "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen"
+        ],
         "en": [
+          "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
           "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch"
         ],
         "fr": [
+          "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
           "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch"
         ]
       },
       "previousSlugs": [
-        "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch",
-        "gipser-in-fur-weissputz-und-trockenbau-fachkraft-ch-gmbh-kreuzlingen"
+        "gipser-in-per-weissputz-e-trockenbau-fachkraft-ch-gmbh-kreuzlingen",
+        "gipser-in-fur-weissputz-und-trockenbau-kreuzlingen-thurgau-fachkraft-ch"
       ],
       "firstSeenAt": "2026-12-22T10:10:30.895Z",
       "salaryMin": 57500,
@@ -274829,9 +275210,9 @@
       "slug": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee",
       "slugByLocale": {
         "it": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee",
-        "en": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee",
+        "en": "metalworker-for-workshop-and-assembly-fachkraft-ch-gmbh-sursee",
         "de": "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch",
-        "fr": "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee"
+        "fr": "metallurgiste-pour-atelier-et-assemblage-fachkraft-ch-gmbh-sursee"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -274894,7 +275275,8 @@
         "en": [
           "metal-fabricator-for-workshop-and-assembly-fachkraft-ch-gmbh-sursee-luzern",
           "metal-fabricator-for-workshop-and-installation-fachkraft-ch-gmbh-sursee-luzern",
-          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch"
+          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch",
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee"
         ],
         "de": [
           "metallbauer-in-fur-werkstatt-und-montage-fachkraft-ch-gmbh-sursee"
@@ -274902,7 +275284,8 @@
         "fr": [
           "constructeur-constructrice-metallique-en-atelier-et-montage-fachkraft-ch-gmbh-sursee-luzern",
           "constructeur-trice-metallique-pour-l-atelier-et-le-montage-fachkraft-ch-gmbh-sursee-luzern",
-          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch"
+          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-fachkraft-ch",
+          "metallbauer-in-per-werkstatt-e-montage-fachkraft-ch-gmbh-sursee"
         ]
       },
       "firstSeenAt": "2026-12-03T10:46:39.891Z",
@@ -279438,12 +279821,12 @@
     },
     {
       "id": "fachkraft-9e55cf53011f",
-      "slug": "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
+      "slug": "pittore-per-pittura-su-misura-e-ristrutturazioni-fachkraft-ch-gmbh-meilen-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch",
-        "it": "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
-        "en": "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch"
+        "it": "pittore-per-pittura-su-misura-e-ristrutturazioni-fachkraft-ch-gmbh-meilen-zurich",
+        "en": "painter-for-custom-painting-and-renovations-fachkraft-ch-gmbh-meilen-zurich",
+        "fr": "peintre-pour-la-peinture-sur-mesure-et-les-renovations-fachkraft-ch-gmbh-meilen-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279489,13 +279872,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
           "maler-in-fur-kundenmalerei-und-renovationen-fachkraft-ch-gmbh-meilen"
         ],
         "it": [
+          "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch",
+          "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen"
+        ],
+        "en": [
+          "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
+          "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
           "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerei-e-renovationen-fachkraft-ch-gmbh-meilen",
         "maler-in-fur-kundenmalerei-und-renovationen-fachkraft-ch-gmbh-meilen",
         "maler-in-fur-kundenmalerei-und-renovationen-meilen-zurich-fachkraft-ch"
       ],
@@ -279518,16 +279912,16 @@
       "validThrough": "2027-01-26T14:07:00.798Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-25T22:08:57.796Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-7849beda7923",
-      "slug": "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich",
+      "slug": "pittore-per-progetti-di-nuova-costruzione-e-ristrutturazione-fachkraft-ch-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich",
-        "en": "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch"
+        "it": "pittore-per-progetti-di-nuova-costruzione-e-ristrutturazione-fachkraft-ch-gmbh-zurich-zurich",
+        "en": "painter-for-new-construction-and-renovation-projects-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-pour-des-projets-de-construction-et-de-renovation-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279573,10 +279967,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch",
+          "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich"
+        ],
+        "en": [
+          "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich",
           "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich",
+          "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neubau-e-renovierungsprojekte-fachkraft-ch-gmbh-zurich",
         "maler-in-fur-neubau-und-renovierungsprojekte-zurich-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -279598,7 +280005,7 @@
       "validThrough": "2027-01-26T14:07:00.798Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-28T20:27:54.169Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-f355e9f3d125",
@@ -279684,16 +280091,16 @@
       "validThrough": "2027-01-28T14:07:00.797Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.630Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-ab83bc02b511",
-      "slug": "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich",
+      "slug": "imbianchino-a-per-facciate-e-verniciature-a-spruzzo-fachkraft-ch-gmbh-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich",
-        "en": "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-facciate-e-verniciature-a-spruzzo-fachkraft-ch-gmbh-zurich",
+        "en": "painter-for-facades-and-spray-painting-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-pour-facades-et-peintures-au-pistolet-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279739,10 +280146,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch",
+          "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich"
+        ],
+        "en": [
+          "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich",
           "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich",
+          "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassaden-e-spritzlackierungen-fachkraft-ch-gmbh-zurich",
         "maler-in-fur-fassaden-und-spritzlackierungen-zurich-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -279764,16 +280184,16 @@
       "validThrough": "2027-01-22T14:07:00.796Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-15T22:17:02.787Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-d44921e3e9de",
-      "slug": "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur",
+      "slug": "pittore-pittrice-afc-per-facciate-e-pittura-per-clienti-privati-fachkraft-ch-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch",
-        "it": "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur",
-        "en": "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch",
-        "fr": "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        "it": "pittore-pittrice-afc-per-facciate-e-pittura-per-clienti-privati-fachkraft-ch-gmbh-winterthur-zurich",
+        "en": "painter-with-an-efz-swiss-federal-certificate-of-proficiency-for-facade-and-decorative-painting-fachkraft-ch-gmbh",
+        "fr": "peintre-cfc-pour-la-peinture-de-facades-et-de-locaux-d-habitation-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279819,10 +280239,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch",
+          "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur"
+        ],
+        "en": [
+          "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur",
           "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur",
+          "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
+        "maler-in-cfc-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-winterthur",
         "maler-in-efz-fur-fassaden-und-kundenmalerei-winterthur-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -279844,16 +280277,16 @@
       "validThrough": "2027-01-22T14:07:00.795Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.517Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-80c21f989e4d",
-      "slug": "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen",
+      "slug": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-di-vario-tipo-fachkraft-ch-gmbh-meilen-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch",
-        "it": "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen",
-        "en": "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-di-vario-tipo-fachkraft-ch-gmbh-meilen-zurich",
+        "en": "painter-for-a-wide-range-of-new-builds-and-renovations-fachkraft-ch-gmbh-meilen-zurich",
+        "fr": "peintre-pour-des-constructions-neuves-et-des-renovations-variees-fachkraft-ch-gmbh-meilen-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279899,10 +280332,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch",
+          "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen"
+        ],
+        "en": [
+          "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen",
           "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen",
+          "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-vielseitige-neu-e-umbauten-fachkraft-ch-gmbh-meilen",
         "maler-in-fur-vielseitige-neu-und-umbauten-meilen-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -279924,16 +280370,16 @@
       "validThrough": "2027-01-22T14:07:00.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.513Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-ea33ec943783",
-      "slug": "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
+      "slug": "pittore-per-progetti-di-nuova-costruzione-e-ristrutturazione-fachkraft-ch-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch",
-        "it": "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
-        "en": "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch"
+        "it": "pittore-per-progetti-di-nuova-costruzione-e-ristrutturazione-fachkraft-ch-gmbh-winterthur-zurich",
+        "en": "painter-for-new-construction-and-renovation-projects-fachkraft-ch-gmbh-winterthur-zurich",
+        "fr": "peintre-pour-des-projets-de-construction-et-de-renovation-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -279979,13 +280425,24 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
           "maler-in-fur-neubau-und-umbauprojekte-fachkraft-ch-gmbh-winterthur"
         ],
         "it": [
+          "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch",
+          "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur"
+        ],
+        "en": [
+          "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
+          "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
           "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neubau-e-umbauprojekte-fachkraft-ch-gmbh-winterthur",
         "maler-in-fur-neubau-und-umbauprojekte-fachkraft-ch-gmbh-winterthur",
         "maler-in-fur-neubau-und-umbauprojekte-winterthur-zurich-fachkraft-ch"
       ],
@@ -280008,16 +280465,16 @@
       "validThrough": "2027-01-22T14:07:00.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.794Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-55b57c6fa627",
-      "slug": "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster",
+      "slug": "imbianchino-a-per-facciate-e-pittura-per-clienti-privati-fachkraft-ch-gmbh-uster-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch",
-        "it": "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster",
-        "en": "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-facciate-e-pittura-per-clienti-privati-fachkraft-ch-gmbh-uster-zurich",
+        "en": "painter-for-facades-and-custom-painting-fachkraft-ch-gmbh-uster-zurich",
+        "fr": "peintre-pour-facades-et-peinture-chez-les-clients-fachkraft-ch-gmbh-uster-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280063,10 +280520,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch",
+          "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster"
+        ],
+        "en": [
+          "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster",
           "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster",
+          "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassaden-e-kundenmalerei-fachkraft-ch-gmbh-uster",
         "maler-in-fur-fassaden-und-kundenmalerei-uster-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -280088,16 +280558,16 @@
       "validThrough": "2027-01-22T14:07:00.793Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.617Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-0e335c6ef810",
-      "slug": "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich",
+      "slug": "imbianchino-a-per-lavori-di-pittura-per-clienti-e-facciate-fachkraft-ch-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich",
-        "en": "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-di-pittura-per-clienti-e-facciate-fachkraft-ch-gmbh-zurich-zurich",
+        "en": "painter-for-customer-painting-and-facades-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-pour-la-peinture-chez-les-clients-et-les-facades-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280143,10 +280613,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch",
+          "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich"
+        ],
+        "en": [
+          "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich",
           "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich",
+          "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerei-e-fassaden-fachkraft-ch-gmbh-zurich",
         "maler-in-fur-kundenmalerei-und-fassaden-zurich-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -280168,16 +280651,16 @@
       "validThrough": "2027-01-22T14:07:00.793Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.534Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-d7ce96cd941d",
-      "slug": "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch",
+      "slug": "imbianchino-a-pittura-per-clienti-fachkraft-ch-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch",
-        "it": "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch",
-        "en": "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch",
-        "fr": "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        "it": "imbianchino-a-pittura-per-clienti-fachkraft-ch-gmbh-winterthur-zurich",
+        "en": "painter-customer-painting-fachkraft-ch-gmbh-winterthur-zurich",
+        "fr": "peintre-peinture-chez-les-clients-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280224,6 +280707,15 @@
       "previousSlugsByLocale": {
         "de": [
           "maler-in-kundenmalerei-fachkraft-ch-gmbh-winterthur"
+        ],
+        "it": [
+          "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-kundenmalerei-winterthur-zurich-fachkraft-ch"
         ]
       },
       "previousSlugs": [
@@ -280248,16 +280740,16 @@
       "validThrough": "2027-01-22T14:07:00.792Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.564Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-03cfba006c30",
-      "slug": "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
+      "slug": "imbianchino-a-per-lavori-di-facciata-fachkraft-ch-gmbh-winterthur-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch",
-        "it": "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
-        "en": "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-lavori-di-facciata-fachkraft-ch-gmbh-winterthur-zurich",
+        "en": "painter-for-facade-work-fachkraft-ch-gmbh-winterthur-zurich",
+        "fr": "peintre-pour-travaux-de-facade-fachkraft-ch-gmbh-winterthur-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280303,19 +280795,26 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur"
+          "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
+          "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
+          "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch"
         ],
         "de": [
+          "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
           "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur"
         ],
         "fr": [
-          "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur"
+          "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
+          "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
+          "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch"
         ],
         "it": [
-          "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch"
+          "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch",
+          "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
         "maler-in-fur-fassadenarbeiten-fachkraft-ch-gmbh-winterthur",
         "maler-in-fur-fassadenarbeiten-winterthur-zurich-fachkraft-ch"
       ],
@@ -280338,16 +280837,16 @@
       "validThrough": "2027-01-22T14:07:00.792Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:17.533Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-391bad5c3df5",
-      "slug": "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich",
+      "slug": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch",
-        "it": "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich",
-        "en": "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch",
-        "fr": "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch"
+        "it": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuove-costruzioni-fachkraft-ch-gmbh-zurich-zurich",
+        "en": "painter-for-renovation-and-new-build-projects-fachkraft-ch-gmbh-zurich-zurich",
+        "fr": "peintre-pour-projets-de-renovation-et-de-nouvelle-construction-fachkraft-ch-gmbh-zurich-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280393,10 +280892,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch",
+          "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich"
+        ],
+        "en": [
+          "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich",
           "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich",
+          "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch"
+        ],
+        "de": [
+          "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-renovations-e-neubauprojekte-fachkraft-ch-gmbh-zurich",
         "maler-in-fur-renovations-und-neubauprojekte-zurich-zurich-fachkraft-ch"
       ],
       "salaryMin": 73500,
@@ -280418,16 +280930,16 @@
       "validThrough": "2027-01-22T14:07:00.791Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-10T23:34:46.824Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z"
     },
     {
       "id": "fachkraft-5eafe99b66a0",
-      "slug": "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch",
+      "slug": "pittore-lavoro-pittorico-versatile-fachkraft-ch-gmbh-uster-zurich",
       "slugByLocale": {
         "de": "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch",
-        "it": "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch",
-        "en": "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch",
-        "fr": "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch"
+        "it": "pittore-lavoro-pittorico-versatile-fachkraft-ch-gmbh-uster-zurich",
+        "en": "painter-versatile-painting-work-fachkraft-ch-gmbh-uster-zurich",
+        "fr": "peintre-travail-de-peinture-polyvalent-fachkraft-ch-gmbh-uster-zurich"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -280490,7 +281002,18 @@
       "validThrough": "2027-01-22T14:07:00.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:07:00.789Z",
-      "translationHoldSince": "2026-12-23T14:09:34.180Z"
+      "translationHoldReleasedAt": "2026-12-23T17:46:50.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch"
+        ],
+        "en": [
+          "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch"
+        ],
+        "fr": [
+          "maler-in-vielseitige-malerarbeiten-uster-zurich-fachkraft-ch"
+        ]
+      }
     },
     {
       "id": "fachkraft-1906508331bf",
@@ -283439,9 +283962,9 @@
     },
     {
       "id": "fachkraft-5a12a3157de1",
-      "slug": "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
+      "slug": "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten",
       "slugByLocale": {
-        "it": "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
+        "it": "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten",
         "en": "metalworker-for-steel-construction-assemblies-fachkraft-ch-gmbh-olten",
         "de": "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-fachkraft-ch",
         "fr": "metallurgiste-pour-assemblages-de-construction-en-acier-fachkraft-ch-gmbh-olten"
@@ -283489,6 +284012,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
         "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-fachkraft-ch",
         "metallbauer-in-fur-stahlbau-montagen-fachkraft-ch-gmbh-olten",
         "metallbauer-in-per-stahlbau-montagen-fachkraft-ch-gmbh-olten",
@@ -283498,17 +284022,20 @@
         "it": [
           "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-fachkraft-ch",
           "metallbauer-in-per-stahlbau-montagen-fachkraft-ch-gmbh-olten",
-          "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten"
+          "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a"
         ],
         "en": [
+          "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
           "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten",
           "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-fachkraft-ch"
         ],
         "de": [
+          "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
           "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten",
           "metallbauer-in-fur-stahlbau-montagen-fachkraft-ch-gmbh-olten"
         ],
         "fr": [
+          "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten-54a2f0365a",
           "metallamerico-per-assemblaggi-in-acciaio-fachkraft-ch-gmbh-olten",
           "metallbauer-in-fur-stahlbau-montagen-olten-solothurn-fachkraft-ch"
         ]

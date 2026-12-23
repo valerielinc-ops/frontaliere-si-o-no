@@ -133,6 +133,59 @@ describe('stripContactPII', () => {
     expect(stripContactPII(once)).toBe(once);
   });
 
+  // A telephone label counts only as a whole word with a number behind it:
+  // words that merely start like it are part of the job text.
+  it.each([
+    ['German remote work', 'Flexible Arbeitsmodelle (Telearbeit möglich)'],
+    ['German remote work beside a date and a workload', 'Eintritt 1. März 2027 (Telearbeit, 80 %)'],
+    ['German «Telefon» as a duty', 'Sie beraten die Kundschaft (Telefon, Schalter, E-Mail).'],
+    ['German «Telefon:» without a number', 'Arbeitsort Stans (Telefon: 2 Tage Homeoffice)'],
+    ['German «Telefon» beside a workload', 'Kundendienst (Telefon 100 %)'],
+    ['a phone service and a year', 'Kundendienst (Telefon und Schalter, ab 2027)'],
+    ['German «mobile Arbeit» beside a date', 'Flexible Arbeitsmodelle (mobile Arbeit, ab 01.03.2027)'],
+    ['German «mobile Arbeit»', 'Flexible Arbeitsmodelle (mobile Arbeit möglich)'],
+    ['a start date after a phone duty', 'Kundendienst (Telefonarbeit möglich ab 01.03.2027)'],
+    ['two dates after «Telefon»', 'Vertretung Kundendienst (Telefon 01.03.2027 bis 31.12.2027)'],
+    ['office hours with minutes', 'Kundendienst (Telefonisch erreichbar: 08.00–12.00 / 13.00–17.00)'],
+    ['office hours without minutes', 'Kundendienst (Telefon 8-12 / 13-17 Uhr)'],
+    ['a postcode after «Telefon»', 'Kundendienst (Telefon 6500 Bellinzona)'],
+    ['a product and a year', 'Verkauf Zubehör (Handy 2026 Edition)'],
+    ['a product and a quantity', 'Verkauf Zubehör (Handy 1000 Stück)'],
+    ['a scientific subject and a year', 'Research Assistant (Cell Culture 2026)'],
+    ['Italian «telelavoro»', 'Orario Flessibile (telelavoro possibile)'],
+    ['French «télétravail»', 'Horaires Flexibles (télétravail possible, 80 %)'],
+    ['French «teletravail» without accents', 'Horaires Flexibles (Teletravail possible)'],
+  ])('keeps %s', (_case, text) => {
+    expect(stripContactPII(text)).toBe(text);
+  });
+
+  it.each([
+    'Tel. 058 123 00 00',
+    'tel: +41 (0)58 123 00 00',
+    'Telefon 058 123 00 00',
+    'telefonisch unter 058 123 00 00',
+    'telefono diretto 058 123 00 00',
+    'téléphone 058 123 00 00',
+    'Tél. 058 123 00 00',
+    'Telefonnr. 058 123 00 00',
+    'Telefonzentrale 058 123 00 00',
+    'Tel. Ansprechperson Muster 058 123 00 00',
+    'Tel. 058 – 123 00 00',
+    'Tel. 058|123|00|00',
+    'Tel. Herr Muster 058‒123 00 00',
+    'Tel. 058−123 00 00',
+    'tel. 04.91.42.00.00',
+    'tel. 335 123 0000',
+    'Tel. 4521',
+    'Tel. int. 4521',
+    'Natel 079 123 00 00',
+    'Handy: +41 79 123 00 00',
+    'cell. 079 123 00 00',
+  ])('removes the name and number of «(%s)»', (label) => {
+    const out = stripContactPII(`Contattare Max Muster (${label}) per info.`);
+    expect(out).toBe("Contattare l'agenzia per info.");
+  });
+
   it('passes through empty / non-string input unchanged', () => {
     expect(stripContactPII('')).toBe('');
     expect(stripContactPII(undefined)).toBe(undefined);

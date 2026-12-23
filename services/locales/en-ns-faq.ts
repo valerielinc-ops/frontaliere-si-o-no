@@ -61,7 +61,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.pension.q3': 'Do Swiss AVS contributions count toward Italian pension?',
  'faq.questions.pension.a3': 'Yes, thanks to CH-EU bilateral agreements. Swiss contribution periods add to Italian ones to meet minimum requirements.',
  'faq.questions.pension.q4': 'Is the 3rd pillar worthwhile for a cross-border worker?',
- 'faq.questions.pension.a4': 'Generally yes: direct deduction from withholding tax (savings ~15% × CHF 7,258 ≈ CHF 1,089/year) and tax-free capital at exit.',
+ 'faq.questions.pension.a4': 'It depends. Paying into pillar 3a (at most CHF 7,258 a year with a second pillar) does not reduce tax at source by itself. In Ticino you can ask online, by 31 March of the following year, for the tax to be recalculated, if at least 90% of your income is taxable in Switzerland. A saving is not guaranteed: the rate is based on all income, including income in Italy.',
  'faq.questions.pension.q5': 'At what age can I retire?',
  'faq.questions.pension.a5': 'In Switzerland: 65 (men and women from 2028). In Italy: 67. Early retirement possible with specific contribution requirements.',
  'faq.questions.pension.q6': 'How is the AVS pension calculated for a cross-border worker?',

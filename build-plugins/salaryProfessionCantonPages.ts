@@ -115,10 +115,41 @@ const REGION_REPRESENTATIVE: Record<Grossregion, string> = {
   ticino: 'TI',
 };
 
+/**
+ * Where the Ticino reference value comes from, said as precisely as the data
+ * file allows. A file generated before provenance was recorded may include
+ * inferred salaries, and the sentence says so instead of calling them reported.
+ */
+export function salaryReferenceSource(locale: ProfessionLocale, preset: { salarySource?: string; salarySamples?: number; measuredAt?: string }): string {
+  const measured = preset.measuredAt && !Number.isNaN(Date.parse(preset.measuredAt))
+    ? new Intl.DateTimeFormat({ it: 'it-CH', en: 'en-GB', de: 'de-CH', fr: 'fr-CH' }[locale], { month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date(preset.measuredAt))
+    : '';
+  const when = measured ? ` (${measured})` : '';
+  if (preset.salarySource === 'reported' && preset.salarySamples) {
+    return {
+      it: `calcolato sugli stipendi dichiarati in ${preset.salarySamples} annunci di lavoro ticinesi raccolti da Frontaliere Ticino${when}`,
+      en: `computed from the salaries stated in ${preset.salarySamples} Ticino job ads collected by Frontaliere Ticino${when}`,
+      de: `berechnet aus den Lohnangaben in ${preset.salarySamples} Tessiner Stelleninseraten, die Frontaliere Ticino gesammelt hat${when}`,
+      fr: `calculée sur les salaires indiqués dans ${preset.salarySamples} annonces tessinoises recueillies par Frontaliere Ticino${when}`,
+    }[locale];
+  }
+  return {
+    it: `calcolato sugli annunci di lavoro ticinesi raccolti da Frontaliere Ticino${when}: in quella rilevazione una parte delle retribuzioni può essere stimata e non dichiarata dal datore di lavoro`,
+    en: `computed from Ticino job ads collected by Frontaliere Ticino${when}: in that survey some salaries may be estimates rather than figures stated by the employer`,
+    de: `berechnet aus Tessiner Stelleninseraten, die Frontaliere Ticino gesammelt hat${when}: In dieser Erhebung können einige Löhne Schätzungen statt Angaben des Arbeitgebers sein`,
+    fr: `calculée sur les annonces tessinoises recueillies par Frontaliere Ticino${when} : dans ce relevé, certains salaires peuvent être des estimations et non des montants indiqués par l’employeur`,
+  }[locale];
+}
+
 interface MedianPreset {
   id: string;
   label: Partial<Record<ProfessionLocale, string>>;
   medianSalaryChf: number;
+  /** `reported` when the generator used only salaries stated in the ads. */
+  salarySource?: string;
+  salarySamples?: number;
+  /** When the aggregate was generated from the ads live at that moment. */
+  measuredAt?: string;
 }
 
 let _presetCache: Map<string, MedianPreset> | null = null;
@@ -132,10 +163,10 @@ function loadMedianPresets(rootDir: string): Map<string, MedianPreset> {
   const out = new Map<string, MedianPreset>();
   try {
     const p = np.join(rootDir, 'data', 'profession-salary-medians.json');
-    const parsed = JSON.parse(fs.readFileSync(p, 'utf-8')) as { presets?: MedianPreset[] };
+    const parsed = JSON.parse(fs.readFileSync(p, 'utf-8')) as { generatedAt?: string; presets?: MedianPreset[] };
     for (const preset of parsed.presets ?? []) {
       if (preset && typeof preset.id === 'string' && Number.isFinite(preset.medianSalaryChf)) {
-        out.set(preset.id, preset);
+        out.set(preset.id, { ...preset, measuredAt: parsed.generatedAt });
       }
     }
   } catch (err) {
@@ -205,7 +236,7 @@ interface Copy {
   hubProfession: (role: string) => string;
   hubCalc: string;
   methodologyHeading: string;
-  methodology: (role: string, canton: string) => string;
+  methodology: (role: string, canton: string, reference: string) => string;
   perYear: string;
   perMonth: string;
   breadcrumbHome: string;
@@ -224,7 +255,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileNetMonth: 'Netto mensile stimato',
     tileRange: 'Intervallo simulato',
     netHeading: 'Quanto resta netto',
-    netExplain: (r, c, n) => `Su una stima lorda per ${r} nel Canton ${c}, il netto mensile stimato per un frontaliere single è circa ${n}, dopo imposta alla fonte cantonale (dati ESTV) e contributi sociali svizzeri. Il netto reale dipende da situazione familiare, comune e accordo fiscale Italia-Svizzera 2024.`,
+    netExplain: (r, c, n) => `Su una stima lorda per ${r} nel Canton ${c}, il netto mensile stimato per un frontaliere single è circa ${n}, dopo imposte svizzere sul reddito (carico fiscale ESTV del capoluogo) e contributi sociali svizzeri. Il netto reale dipende da situazione familiare, comune e accordo fiscale Italia-Svizzera 2024.`,
     compareHeading: (r) => `Stipendio ${r}: confronto tra regioni svizzere`,
     compareColRegion: 'Cantone di riferimento',
     compareColGross: 'Lordo / anno',
@@ -238,7 +269,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     hubProfession: (r) => `Guida alla professione: ${r}`,
     hubCalc: 'Calcola il tuo netto frontaliere',
     methodologyHeading: 'Metodologia e fonti',
-    methodology: (r, c) => `La stima lorda per ${r} usa un valore di riferimento interno ticinese, la cui provenienza salariale non è verificata per tutti i dati storici, scalata sul livello salariale del Canton ${c} (mediana BFS della Grossregion, LSE 2024). Il netto usa la curva d'imposta alla fonte cantonale ESTV 2024 più i contributi sociali svizzeri. Le cifre sono simulazioni, non mediane osservate per questa professione nel cantone. Il fattore UST è generale e non specifico del mestiere.`,
+    methodology: (r, c, reference) => `La stima lorda per ${r} parte da un valore di riferimento per il Ticino ${reference}. Il valore è poi moltiplicato per il rapporto tra la mediana salariale BFS della Grossregion del Canton ${c} e quella del Ticino (Rilevazione della struttura dei salari 2024): il fattore è generale, non specifico del mestiere. Il netto toglie i contributi sociali svizzeri e il carico fiscale 2024 pubblicato dall'ESTV per il capoluogo del cantone (persona sola, senza figli): la trattenuta alla fonte in busta paga può essere diversa. È una simulazione, non la mediana di chi fa questo mestiere nel cantone.`,
     perYear: '/anno',
     perMonth: '/mese',
     breadcrumbHome: 'Home',
@@ -255,7 +286,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileNetMonth: 'Estimated net / month',
     tileRange: 'Modelled range',
     netHeading: 'What is left net',
-    netExplain: (r, c, n) => `On a estimated gross ${r} salary in Canton ${c}, the estimated monthly net for a single cross-border worker is around ${n}, after cantonal withholding tax (ESTV data) and Swiss social charges. Real net depends on family situation, commune and the 2024 Italy-Switzerland tax agreement.`,
+    netExplain: (r, c, n) => `On an estimated gross ${r} salary in Canton ${c}, the estimated monthly net for a single cross-border worker is around ${n}, after Swiss income taxes (ESTV tax burden in the cantonal capital) and Swiss social charges. Real net depends on family situation, commune and the 2024 Italy-Switzerland tax agreement.`,
     compareHeading: (r) => `${r} salary: comparison across Swiss regions`,
     compareColRegion: 'Reference canton',
     compareColGross: 'Gross / year',
@@ -269,7 +300,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     hubProfession: (r) => `Profession guide: ${r}`,
     hubCalc: 'Calculate your cross-border net',
     methodologyHeading: 'Methodology and sources',
-    methodology: (r, c) => `The estimated gross for ${r} uses an internal Ticino reference whose salary provenance is not verified for all historical records, scaled to the wage level of Canton ${c} (BFS Grossregion median, LSE 2024). Net uses the ESTV 2024 cantonal withholding-tax curve plus Swiss social charges. Figures are simulations, not observed medians for this profession in the canton. The FSO factor is general, not profession-specific.`,
+    methodology: (r, c, reference) => `The estimated gross for ${r} starts from a Ticino reference value ${reference}. It is then multiplied by the ratio between the BFS median wage of the Canton ${c} Grossregion and that of Ticino (Earnings Structure Survey 2024): a general factor, not specific to the profession. Net deducts Swiss social charges and the 2024 tax burden published by the ESTV for the cantonal capital (single person, no children): the withholding tax on a payslip can differ. It is a simulation, not the observed median of people doing this job in the canton.`,
     perYear: '/yr',
     perMonth: '/mo',
     breadcrumbHome: 'Home',
@@ -286,7 +317,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileNetMonth: 'Geschätztes Netto / Monat',
     tileRange: 'Modellierte Spanne',
     netHeading: 'Was netto bleibt',
-    netExplain: (r, c, n) => `Bei einem geschätzten Bruttolohn für ${r} im Kanton ${c} liegt das geschätzte Monatsnetto für einen alleinstehenden Grenzgänger bei rund ${n}, nach kantonaler Quellensteuer (ESTV-Daten) und Schweizer Sozialabgaben. Das reale Netto hängt von Familiensituation, Gemeinde und dem Steuerabkommen Italien-Schweiz 2024 ab.`,
+    netExplain: (r, c, n) => `Bei einem geschätzten Bruttolohn für ${r} im Kanton ${c} liegt das geschätzte Monatsnetto für einen alleinstehenden Grenzgänger bei rund ${n}, nach Schweizer Einkommenssteuern (ESTV-Steuerbelastung im Kantonshauptort) und Schweizer Sozialabgaben. Das reale Netto hängt von Familiensituation, Gemeinde und dem Steuerabkommen Italien-Schweiz 2024 ab.`,
     compareHeading: (r) => `${r}-Lohn: Vergleich der Schweizer Regionen`,
     compareColRegion: 'Referenzkanton',
     compareColGross: 'Brutto / Jahr',
@@ -300,13 +331,13 @@ const COPY: Record<ProfessionLocale, Copy> = {
     hubProfession: (r) => `Berufsratgeber: ${r}`,
     hubCalc: 'Berechne dein Grenzgänger-Netto',
     methodologyHeading: 'Methodik und Quellen',
-    methodology: (r, c) => `Der geschätzte Bruttolohn für ${r} verwendet einen internen Tessiner Richtwert, dessen Lohnherkunft nicht für alle historischen Datensätze verifiziert ist, skaliert auf das Lohnniveau des Kantons ${c} (BFS-Grossregion-Median, LSE 2024). Das Netto nutzt die ESTV-Quellensteuerkurve 2024 plus Schweizer Sozialabgaben. Die Zahlen sind Simulationen, keine beobachteten Berufsmediane im Kanton. Der BFS-Faktor ist allgemein, nicht berufsspezifisch.`,
+    methodology: (r, c, reference) => `Der geschätzte Bruttolohn für ${r} geht von einem Tessiner Richtwert aus, ${reference}. Er wird mit dem Verhältnis zwischen dem BFS-Medianlohn der Grossregion des Kantons ${c} und jenem des Tessins multipliziert (Lohnstrukturerhebung 2024): ein allgemeiner Faktor, nicht berufsspezifisch. Für das Netto werden die Schweizer Sozialabgaben und die von der ESTV für den Kantonshauptort veröffentlichte Steuerbelastung 2024 abgezogen (alleinstehend, ohne Kinder): Die Quellensteuer auf der Lohnabrechnung kann abweichen. Es ist eine Simulation, nicht der beobachtete Median dieses Berufs im Kanton.`,
     perYear: '/Jahr',
     perMonth: '/Monat',
     breadcrumbHome: 'Home',
     breadcrumbSalary: 'Löhne',
     metaTitle: (r, c, g) => `${r}-Lohn Kanton ${c} — brutto ${g} und netto`,
-    metaDesc: (r, c, g, n) => `Wie viel ${r} im Kanton ${c} verdient: geschätzte Bruttolohn ${g}/Jahr, geschätztes Netto ${n}/Monat, Regionenvergleich und offene Stellen. Quellen BFS und ESTV.`,
+    metaDesc: (r, c, g, n) => `Wie viel ${r} im Kanton ${c} verdient: geschätzter Bruttolohn ${g}/Jahr, geschätztes Netto ${n}/Monat, Regionenvergleich und offene Stellen. Quellen BFS und ESTV.`,
   },
   fr: {
     eyebrow: 'Salaire par métier et canton',
@@ -317,7 +348,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     tileNetMonth: 'Net mensuel estimé',
     tileRange: 'Fourchette simulée',
     netHeading: 'Ce qu’il reste net',
-    netExplain: (r, c, n) => `Sur un salaire brut estimé de ${r} dans ${frenchTheCanton(c)}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôt à la source cantonal (données ESTV) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
+    netExplain: (r, c, n) => `Sur un salaire brut estimé de ${r} dans ${frenchTheCanton(c)}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôts suisses sur le revenu (charge fiscale ESTV du chef-lieu) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
     compareHeading: (r) => `Salaire ${r} : comparaison entre régions suisses`,
     compareColRegion: 'Canton de référence',
     compareColGross: 'Brut / an',
@@ -331,7 +362,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     hubProfession: (r) => `Guide du métier : ${r}`,
     hubCalc: 'Calculez votre net frontalier',
     methodologyHeading: 'Méthodologie et sources',
-    methodology: (r, c) => `Le brut estimé pour ${r} utilise un repère interne tessinois dont la provenance salariale n’est pas vérifiée pour toutes les données historiques, mis à l’échelle du niveau salarial du ${frenchCantonNoun(c)} (médian OFS de la grande région, LSE 2024). Le net utilise la courbe d’impôt à la source cantonal ESTV 2024 plus les charges sociales suisses. Les chiffres sont des simulations, pas des médianes observées pour ce métier dans le canton. Le facteur OFS est général, non propre au métier.`,
+    methodology: (r, c, reference) => `Le brut estimé pour ${r} part d’une valeur de référence pour le Tessin ${reference}. Elle est ensuite multipliée par le rapport entre le salaire médian OFS de la grande région du ${frenchCantonNoun(c)} et celui du Tessin (enquête sur la structure des salaires 2024) : un facteur général, non propre au métier. Le net déduit les charges sociales suisses et la charge fiscale 2024 publiée par l’ESTV pour le chef-lieu du canton (personne seule, sans enfants) : l’impôt à la source de la fiche de paie peut être différent. C’est une simulation, pas la médiane observée des personnes exerçant ce métier dans le canton.`,
     perYear: '/an',
     perMonth: '/mois',
     breadcrumbHome: 'Accueil',
@@ -560,7 +591,7 @@ export function renderSalaryProfessionCantonPage(opts: {
 <li class="${CARD_CLASS}"><a href="${esc(calcHref)}" class="font-semibold text-heading">${esc(c.hubCalc)}</a></li>
 </ul>`;
 
-  const methodology = `<h2 style="${H2_STYLE}">${esc(c.methodologyHeading)}</h2><p style="${BODY_STYLE}">${esc(c.methodology(role, cantonName))}</p>`;
+  const methodology = `<h2 style="${H2_STYLE}">${esc(c.methodologyHeading)}</h2><p style="${BODY_STYLE}">${esc(c.methodology(role, cantonName, salaryReferenceSource(locale, preset)))}</p>`;
   const sourcesBlock = renderAuthoritativeSourcesHtml(locale, undefined, {
     headingStyle: H2_STYLE,
     list: 'my-2.5 ml-5 list-disc space-y-1.5 text-body',

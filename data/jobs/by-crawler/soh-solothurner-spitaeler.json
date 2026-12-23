@@ -13988,12 +13988,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-f88446561ed9",
-      "slug": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+      "slug": "addetto-a-amministrazione-hr-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
-        "it": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn",
-        "en": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn",
+        "it": "addetto-a-amministrazione-hr-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "personnel-personnel-hr-administration-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "de": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
-        "fr": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "fr": "gestionnaire-administration-rh-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14038,17 +14038,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler"
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
         ],
         "en": [
-          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler"
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
         ],
         "fr": [
-          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler"
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "de": [
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
         ]
       },
       "salaryMin": 68500,
@@ -14246,9 +14253,9 @@
     },
     {
       "id": "soh-solothurner-spitaeler-a068ccefbcbe",
-      "slug": "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten",
+      "slug": "studi-post-laurea-hf-intensive-care-m-f-d-solothurner-spitaler-ag-soh-olten-d0ee7b",
       "slugByLocale": {
-        "it": "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten",
+        "it": "studi-post-laurea-hf-intensive-care-m-f-d-solothurner-spitaler-ag-soh-olten-d0ee7b",
         "en": "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten",
         "de": "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-n4cv1a",
         "fr": "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten"
@@ -14296,17 +14303,20 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten",
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-2",
         "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-2"
+          "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-2",
+          "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten"
         ],
         "en": [
           "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-2"
         ],
         "de": [
+          "nachdiplomstudium-hf-intensivpflege-w-m-d-solothurner-spitaler-ag-soh-olten",
           "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten-2",
           "nachdiplomstudium-hf-intensivpflege-w-m-d-soh-solothurner-spitaeler-olten"
         ],

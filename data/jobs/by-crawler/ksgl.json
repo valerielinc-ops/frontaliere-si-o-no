@@ -1529,9 +1529,9 @@
     },
     {
       "id": "ksgl-665af828bcf9",
-      "slug": "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus",
+      "slug": "impiegato-in-economia-domestica-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus",
+        "it": "impiegato-in-economia-domestica-kantonsspital-glarus-ksgl-glarus",
         "en": "home-economics-employee-kantonsspital-glarus-ksgl-glarus",
         "de": "mitarbeiter-in-hauswirtschaft-ksgl-glarus",
         "fr": "employe-en-economie-domestique-kantonsspital-glarus-ksgl-glarus"
@@ -1579,17 +1579,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus",
         "mitarbeiter-in-hauswirtschaft-ksgl-glarus"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-hauswirtschaft-ksgl-glarus"
+          "mitarbeiter-in-hauswirtschaft-ksgl-glarus",
+          "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus"
         ],
         "en": [
+          "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus",
           "mitarbeiter-in-hauswirtschaft-ksgl-glarus"
         ],
         "fr": [
+          "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus",
           "mitarbeiter-in-hauswirtschaft-ksgl-glarus"
+        ],
+        "de": [
+          "collaboratore-trice-in-hauswirtschaft-kantonsspital-glarus-ksgl-glarus"
         ]
       },
       "firstSeenAt": "2026-12-22T11:51:14.444Z",
@@ -1613,12 +1620,12 @@
     },
     {
       "id": "ksgl-b5d79c8cd6b6",
-      "slug": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
+      "slug": "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
-        "it": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
+        "it": "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
         "en": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
-        "fr": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "fr": "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -1680,7 +1687,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T13:52:09.569Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:52:09.569Z"
+      "firstSeenAt": "2026-12-23T13:52:09.569Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        ],
+        "fr": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        ]
+      }
     }
   ]
 }

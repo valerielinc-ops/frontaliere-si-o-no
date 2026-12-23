@@ -6050,12 +6050,12 @@
     },
     {
       "id": "zkb-c20fff5f1a94",
-      "slug": "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich",
+      "slug": "ingegnere-devops-specializzato-in-java-nella-gestione-documentale-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich",
-        "it": "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich",
-        "en": "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich",
-        "fr": "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich"
+        "it": "ingegnere-devops-specializzato-in-java-nella-gestione-documentale-m-f-d-zurcher-kantonalbank-zurich",
+        "en": "devops-engineer-with-a-focus-on-java-in-document-management-m-f-d-zurcher-kantonalbank-zurich",
+        "fr": "ingenieur-devops-specialise-en-java-dans-la-gestion-documentaire-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6118,7 +6118,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-23T13:42:47.770Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:42:47.770Z"
+      "firstSeenAt": "2026-12-23T13:42:47.770Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich"
+        ],
+        "en": [
+          "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "devops-engineer-mit-schwerpunkt-java-im-bereich-dokumentenmanagement-m-w-d-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-062b4af23229",
@@ -6196,12 +6207,12 @@
     },
     {
       "id": "zkb-daba5590c146",
-      "slug": "devops-engineer-sap-bw-m-w-d-zkb-zurich",
+      "slug": "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-engineer-sap-bw-m-w-d-zkb-zurich",
-        "it": "devops-engineer-sap-bw-m-w-d-zkb-zurich",
+        "it": "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
         "en": "devops-engineer-sap-bw-m-w-d-zkb-zurich",
-        "fr": "devops-engineer-sap-bw-m-w-d-zkb-zurich"
+        "fr": "devops-ingenieur-sap-bw-m-w-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6264,7 +6275,15 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-23T13:42:46.982Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:42:46.982Z"
+      "firstSeenAt": "2026-12-23T13:42:46.982Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-sap-bw-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "devops-engineer-sap-bw-m-w-d-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-4d10fabdc162",
