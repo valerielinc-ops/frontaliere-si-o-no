@@ -74,6 +74,8 @@ BOUNDED_COMMAND_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/run-bounde
 MAIN_PUSH_GUARD_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/main-push-guard.mjs"
 READ_LARGE_JSON_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/read-large-json.mjs"
 export READ_LARGE_JSON_SCRIPT
+CRAWLER_COMMIT_OWNERSHIP_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/crawler-commit-ownership.mjs"
+export CRAWLER_COMMIT_OWNERSHIP_SCRIPT
 CRAWLER_GENERATION_LEDGER_PATH='data/crawler-generation-ledger.jsonl'
 
 # The fetch ceiling is supported by issue 12175's 61.6, 62.6, 83.0 and
@@ -1101,6 +1103,7 @@ merge_json_3way() {
   node - "$base_file" "$remote_file" "$local_file" "$out_file" "$key_field" "$label" <<'NODE'
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 const [basePath, remotePath, localPath, outPath, keyField, label] = process.argv.slice(2);
 
@@ -2028,13 +2031,33 @@ if (local === undefined) {
 const warnings = [];
 const merged = mergeValue(base, remote, local, warnings, '$', keyField);
 
-fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, JSON.stringify(merged, null, 2) + '\n', 'utf8');
-console.log(`  ✅ 3-way merged ${label}`);
-if (warnings.length > 0) {
-  const preview = warnings.slice(0, 3).map((w) => `     - ${w}`).join('\n');
-  console.log(`  ℹ️  merge notes (${warnings.length}):\n${preview}${warnings.length > 3 ? '\n     - ...' : ''}`);
+async function main() {
+  // The union above cannot tell a lost route from one a writer handed to
+  // another posting of the same slice, so it gives both back (issue 22758).
+  if (/^data\/jobs\/by-crawler\/[^/]+\.json$/.test(String(label).replace(/\\/g, '/'))
+    && (Array.isArray(merged) || Array.isArray(merged?.jobs))) {
+    const { releaseSiblingOwnedRoutes } = await import(
+      pathToFileURL(process.env.CRAWLER_COMMIT_OWNERSHIP_SCRIPT).href
+    );
+    const released = releaseSiblingOwnedRoutes(merged, { base, remote, local });
+    if (released.length > 0) {
+      console.log(`  🧭 ${released.length} route(s) left with the posting that owns them in ${label}`);
+    }
+  }
+
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+  console.log(`  ✅ 3-way merged ${label}`);
+  if (warnings.length > 0) {
+    const preview = warnings.slice(0, 3).map((w) => `     - ${w}`).join('\n');
+    console.log(`  ℹ️  merge notes (${warnings.length}):\n${preview}${warnings.length > 3 ? '\n     - ...' : ''}`);
+  }
 }
+
+main().catch((error) => {
+  console.error(`❌ Cannot merge ${label}: ${error.message}`);
+  process.exit(4);
+});
 NODE
 }
 

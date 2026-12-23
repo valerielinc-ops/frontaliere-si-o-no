@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { buildPdfBackedDescription } from '../scripts/lib/pdf-job-content.mjs';
+import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { buildStableJobIdentity } from '../scripts/lib/job-identity.mjs';
 import {
+  ailJobMatchKey,
+  ailPostingUrls,
   buildAilDescriptionFields,
   classifyAilListingHtml,
   dropAilFabricatedText,
@@ -285,5 +289,61 @@ describe('AIL crawler listing classification', () => {
       applyUrl: 'https://www.ail.ch/AIL/risorse-umane/concorsi.html?applicationId=972d6f71-cb83-44f6-817b-a9b9617e00c2',
       uuid: '972d6f71-cb83-44f6-817b-a9b9617e00c2',
     }]);
+  });
+});
+
+// Issue 22758: every AIL posting carried the careers page as its address, so
+// each new vacancy inherited the slug and the history of the previous one.
+describe('AIL posting identity', () => {
+  const article = (title: string, id: string) => `<article class="job-position"><h4>${title}</h4>
+    <a href="/AIL/risorse-umane/concorsi.html?applicationId=${id}">Candidati</a></article>`;
+  const FIRST = '11111111-aaaa-4bbb-8ccc-000000000001';
+  const SECOND = '22222222-aaaa-4bbb-8ccc-000000000002';
+  const postings = parseListingPage(article('Capo progetto', FIRST) + article('Contabile', SECOND))
+    .map((listing) => ({ ...ailPostingUrls(listing), title: listing.title }));
+
+  it('gives two postings two addresses, two identities and two slug hashes', () => {
+    expect(postings).toHaveLength(2);
+    expect(new Set(postings.map((job) => job.url)).size).toBe(2);
+    expect(new Set(postings.map((job) => buildStableJobIdentity(job))).size).toBe(2);
+    expect(new Set(postings.map((job) => stableSlugHash(job))).size).toBe(2);
+  });
+
+  it('identifies a posting without an application id by the PDF of its call', () => {
+    const block = (links: string) => `<article class="job-position"><h4>Contabile</h4>${links}</article>`;
+    const [withPdf] = parseListingPage(block('<a href="/dam/jcr:33333333-aaaa/Contabile.pdf">Bando</a>'));
+    expect(ailPostingUrls(withPdf).url).toBe(withPdf.pdfUrl);
+    expect(withPdf.pdfUrl).toContain('/dam/jcr:33333333-aaaa/');
+    // The source gives this one no address of its own.
+    const [bare] = parseListingPage(block(''));
+    expect(ailPostingUrls(bare).url).toBe(bare.applyUrl);
+  });
+
+  it('never takes a document common to several postings for the call of one', () => {
+    const service = '<a href="/dam/jcr:99999999-aaaa/Condizioni%20generali.pdf">Condizioni generali</a>';
+    const block = (title: string, own: string) => `<article class="job-position"><h4>${title}</h4>${service}${own}</article>`;
+    const call = (id: string) => `<a href="/dam/jcr:${id}/Bando.pdf"><span>Bando di concorso</span></a>`;
+    const listings = parseListingPage(
+      block('Contabile', call('44444444-aaaa')) + block('Capo progetto', call('55555555-aaaa')) + block('Giurista', ''),
+    );
+    expect(listings.map((listing) => listing.pdfUrl)).toEqual([
+      'https://www.ail.ch/dam/jcr:44444444-aaaa/Bando.pdf',
+      'https://www.ail.ch/dam/jcr:55555555-aaaa/Bando.pdf',
+      '',
+    ]);
+    expect(new Set(listings.slice(0, 2).map((listing) => ailPostingUrls(listing).url)).size).toBe(2);
+    // One call for two positions: both keep its text, neither takes its address.
+    const joint = parseListingPage(block('Contabile', call('66666666-aaaa')) + block('Giurista', call('66666666-aaaa')));
+    expect(joint.every((listing) => listing.pdfUrl.includes('/jcr:66666666-aaaa/'))).toBe(true);
+    expect(joint.some((listing) => ailPostingUrls(listing).url === listing.pdfUrl)).toBe(false);
+    // Alone on the page, nothing says the other document is shared: its name does.
+    expect(parseListingPage(block('Contabile', call('44444444-aaaa')))[0].pdfUrl).toContain('/jcr:44444444-aaaa/');
+  });
+
+  it('recognises a stored posting by its application id, not by its slug', () => {
+    const careersPage = 'https://www.ail.ch/AIL/risorse-umane/offerte-di-lavoro.html';
+    const stored = { url: careersPage, applyUrl: postings[0].applyUrl, slug: 'capo-progetto-ail-lugano' };
+    expect(ailJobMatchKey(stored)).toBe(ailJobMatchKey(postings[0]));
+    expect(ailJobMatchKey({ ...postings[1], slug: 'capo-progetto-ail-lugano' })).not.toBe(ailJobMatchKey(stored));
   });
 });
