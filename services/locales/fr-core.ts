@@ -3460,7 +3460,7 @@ Règles :
  'seo.municipalities.description': 'Les {borderMunicipalityCount} communes italiennes de la liste officielle, en tout ou en partie à moins de 20 km de la frontière suisse : carte, distances et surtaxe IRPEF.',
  'seo.calendar.description': 'Échéances fiscales des frontaliers en 2026 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Compte à rebours, documents requis et pénalités de retard.',
  'seo.morning.description': 'Tableau de bord matinal pour frontaliers : météo en temps réel entre Lugano et Côme, trafic aux passages frontières et taux de change CHF-EUR toujours à jour.',
- 'seo.ristorni.description': 'Comment fonctionnent les ristorni des frontaliers : compensation de 40 % prévue par l\'Accord, jusqu\'à l\'année fiscale 2033, avec estimation sur votre salaire.',
+ 'seo.ristorni.description': 'Ristorni, mode d\'emploi : 40 % de l\'impôt des frontaliers versés à l\'Italie, jusqu\'à l\'année fiscale 2033, avec estimation sur votre salaire.',
  'seo.trafficHistory.description': 'Historique du trafic aux passages frontières Suisse-Italie : graphiques, tendances hebdomadaires et mensuelles et comparaison des douanes pour planifier.',
  'seo.unemploymentStats.description': 'Taux de chômage en Suisse selon le SECO : tendance mensuelle sur 10 ans, moyenne annuelle, minimum et maximum historiques, avec données d\'arbeit.swiss.',
  'seo.mortgageComparison.description': 'Comparez un prêt italien et une hypothèque suisse pour frontaliers : mensualité, intérêts totaux et avantages fiscaux, avec capacité et 20% de fonds propres.',
