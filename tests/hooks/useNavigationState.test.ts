@@ -8,6 +8,7 @@ vi.mock('@/services/router', () => ({
   })),
   parseHashToPath: vi.fn(() => null),
   pushRoute: vi.fn(),
+  preservedSearch: vi.fn(() => ''),
   replaceRoute: vi.fn(),
   getSeoSection: vi.fn(() => 'home'),
   updatePathForLocale: vi.fn(),
@@ -59,7 +60,7 @@ vi.mock('@/services/analyticsProxy', () => ({
 }));
 
 import { useNavigationState } from '@/hooks/useNavigationState';
-import { buildPath, pushRoute, parseHashToPath, parsePath, preloadBlogData, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
+import { buildPath, preservedSearch, pushRoute, parseHashToPath, parsePath, preloadBlogData, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
 import { adoptRuntimeArticle } from '@/services/runtimeArticleResolution';
 import { adoptStaticFallbackIntoRoot, shouldAdoptStaticFallbackIntoRoot } from '@/services/staticFallbackHandoff';
 import { __resetStaticArticleFallback, stashStaticArticleFallback } from '@/services/staticArticleFallback';
@@ -237,7 +238,7 @@ describe('useNavigationState', () => {
       } finally {
         listen.mockRestore();
       }
-      return preventDefault;
+      return Object.assign(preventDefault, { link });
     }
 
     it.each([
@@ -251,8 +252,24 @@ describe('useNavigationState', () => {
       expect(window.location.pathname).toBe(start);
     });
 
+    it.each([
+      ['/calcola-stipendio/', '?ne=x&ac=abc'],
+      ['/calcola-stipendio/?utm_source=test', '?utm_source=test&ne=x&ac=abc'],
+    ])('carries the preserved query of the current page onto %s', (href, expected) => {
+      vi.mocked(preservedSearch).mockReturnValueOnce('?ne=x&ac=abc');
+      expect(clickFrom('/?ne=x&ac=abc', href).link.getAttribute('href')).toContain(`/calcola-stipendio/${expected}`);
+    });
+
+    it('lets the link win over a carried key and leaves a plain link untouched', () => {
+      vi.mocked(preservedSearch).mockReturnValueOnce('?utm_source=old');
+      expect(clickFrom('/?utm_source=old', '/calcola-stipendio/?utm_source=new').link.getAttribute('href'))
+        .toBe('/calcola-stipendio/?utm_source=new');
+      expect(clickFrom('/', '/calcola-stipendio/').link.getAttribute('href')).toBe('/calcola-stipendio/');
+    });
+
     it('keeps in-page clicks on the index inside the app', () => {
       expect(clickFrom('/calcola-stipendio/', '/calcola-stipendio/')).toHaveBeenCalledOnce();
+      expect(window.location.pathname).toBe('/calcola-stipendio/');
     });
   });
 
