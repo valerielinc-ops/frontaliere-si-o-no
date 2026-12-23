@@ -237,17 +237,42 @@ describe('public employers: what every one of the six shares', () => {
     expect(removeContactPersons('Du bist Ansprechperson für Kinder und Eltern, Tel. 031 000 00 00.')).toBe('Du bist Ansprechperson für Kinder und Eltern.');
     expect(removeContactPersons('Du bist Ansprechperson für Kinder und Eltern in der Stadt Bern.\n031 000 00 00'))
       .toBe('Du bist Ansprechperson für Kinder und Eltern in der Stadt Bern.');
+    // The same opening with a name beside the number is a contact.
+    for (const contact of [
+      'Als Ansprechperson steht Ihnen Max Muster zur Verfügung, Tel. 031 000 00 00.',
+      'Sie sind bei Fragen gerne für Sie da: Max Muster, Tel. 031 000 00 00.',
+      'Sie beantworten Fragen gerne: Max Muster, Tel. 031 000 00 00.',
+    ]) expect(removeContactPersons(`${SAMPLE_BODY}\n${contact}`)).toBe(SAMPLE_BODY);
   });
 
-  it('does not let one dead page stop an employer with few vacancies', async () => {
+  it('keeps what another clause of the sentence says about the job', () => {
+    expect(removeContactPersons('Sie unterstützen die Kundschaft bei Fragen zur Anmeldung, Auskunft erteilt Ihnen gerne Max Muster.'))
+      .toBe('Sie unterstützen die Kundschaft bei Fragen zur Anmeldung.');
+    expect(removeContactPersons('Die Stelle umfasst Kinderbetreuung und Fragen zu Lehrplänen; Auskunft erteilt Ihnen gerne Max Muster.'))
+      .toBe('Die Stelle umfasst Kinderbetreuung und Fragen zu Lehrplänen.');
+    expect(removeContactPersons(`${SAMPLE_BODY}\nFür Fragen zur Stelle, zum Team oder zum Pensum steht Ihnen Max Muster gerne zur Verfügung.`)).toBe(SAMPLE_BODY);
+  });
+
+  it('reads a long run of labels or spaces in linear time', () => {
+    const started = performance.now();
+    removeContactPersons('Tel. '.repeat(20_000));
+    removeContactPersons(`Tel. 031 000 00 00${' '.repeat(100_000)}x`);
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+
+  it('does not let one or two dead pages stop an employer with few vacancies', async () => {
     const entries = ['1', '2', '3', '4'].map((id) => ({ id, url: `https://jobs.example.ch/${id}` }));
-    const run = (dead: string[]) => collectPublicVacancies(employer, entries, async (entry: { id: string; url: string }) => {
-      if (dead.includes(entry.id)) throw Object.assign(new Error('Source page unavailable (404)'), { status: 404 });
+    const run = (dead: string[], status = 404) => collectPublicVacancies(employer, entries, async (entry: { id: string; url: string }) => {
+      if (dead.includes(entry.id)) throw Object.assign(new Error(`Source page unavailable (${status})`), { status });
       return buildPublicVacancy(employer, vacancy({ id: entry.id, url: entry.url }));
     });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect((await run(['2'])).map((job) => job.externalId)).toEqual(['1', '3', '4']);
-    await expect(run(['2', '3'])).rejects.toThrow('2/4 vacancies could not be read');
+    // Two the source removed neither; three of four, or two that cannot be read, say the source changed.
+    expect((await run(['2', '3'])).map((job) => job.externalId)).toEqual(['1', '4']);
+    await expect(run(['1', '2', '3'])).rejects.toThrow('3/4 vacancies could not be read');
+    await expect(run(['1', '2', '3', '4'])).rejects.toThrow('could not be read');
+    await expect(run(['2', '3'], 500)).rejects.toThrow('2/4 vacancies could not be read');
     warn.mockRestore();
   });
 

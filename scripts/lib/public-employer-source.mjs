@@ -140,20 +140,30 @@ const PHONE = String.raw`(?:(?:\+|00)41[\s./-]*(?:\(0\)[\s./-]*)?|\b0)\d{2}[\s./
 const OFFICE_WORD = String.raw`(?:jobs?|stellen?|bewerbung\p{L}*|hr|personal\p{L}*|recruiting|rekrutierung|info|kontakt|karriere|office|admin)`;
 const PERSONAL_EMAIL = String.raw`(?<![\w.+-])(?!(?:[\p{L}'’]+[._-])*${OFFICE_WORD}[._@-])\p{L}[\p{L}'’]*(?:[._-]\p{L}[\p{L}'’]*)+@[\w.-]+\.\p{L}{2,}`;
 // Words that only introduce a number or an address: they go with it.
-const LABEL = String.raw`(?<!\p{L})(?:(?:tel|telefon(?:nummer)?|tél|téléphone|mobile?|natel|direkt(?:wahl)?|t|m|d|e-?mail|mail|unter|oder|und|ou|per|via|an|au|der|die)(?!\p{L})|(?:auskunft|auskünfte|kontakt|rückfragen)(?=\s*:))[\s.:]*`;
-const RECAPITO_RE = new RegExp(String.raw`(?:[\s,;|·/–-]*${LABEL})*[\s,;|·/–-]*(?:${PHONE}|${PERSONAL_EMAIL})`, 'giu');
+const LABEL_WORD = String.raw`(?<!\p{L})(?:(?:tel|telefon(?:nummer)?|tél|téléphone|mobile?|natel|direkt(?:wahl)?|t|m|d|e-?mail|mail|unter|oder|und|ou|per|via|an|au|der|die)(?!\p{L})|(?:auskunft|auskünfte|kontakt|rückfragen)(?=\s{0,3}:))`;
+// Bounded, and one place only for the separators: nested they backtrack exponentially.
+const LABELS = String.raw`(?:${LABEL_WORD}[\s.:,;|·/–-]{0,10}){0,8}`;
+const RECAPITO_RE = new RegExp(String.raw`[\s,;|·/–-]{0,10}${LABELS}(?:${PHONE}|${PERSONAL_EMAIL})`, 'giu');
 const CARRIES_RECAPITO_RE = new RegExp(`${PHONE}|${PERSONAL_EMAIL}`, 'iu');
 // A number or address that opens its line: the signature under a name.
-const OPENS_WITH_CONTACT_RE = new RegExp(`^(?:${LABEL})*(?:${PHONE}|${PERSONAL_EMAIL})`, 'iu');
+const OPENS_WITH_CONTACT_RE = new RegExp(`^${LABELS}(?:${PHONE}|${PERSONAL_EMAIL})`, 'iu');
 
 // A contact person announced by a label goes with it, with or without a number.
 const PERSON = String.raw`(?:(?:Herrn?|Frau|Dr\.|Prof\.|M\.|Mme|Monsieur|Madame)\s+)*\p{Lu}[\p{L}'’-]+(?:\s+(?:von|van|de|del|da|di|le))?(?:\s+\p{Lu}[\p{L}'’-]+){1,2}`;
 const CONTACT_TITLE = String.raw`(?:Ansprechpartner(?:in(?:nen)?)?|Ansprechperson(?:en)?|Kontaktperson(?:en)?|Personne de contact|Persona di contatto)`;
 const NAMED_CONTACT_RE = new RegExp(String.raw`(?<!\p{L})(?:(?:[Ii]hre?|[Dd]eine?|[Uu]nsere?)\s+(?:${CONTACT_TITLE}|Kontakt)\s*:?|(?:${CONTACT_TITLE}|Kontakt|Auskunft|Auskünfte|Contact|(?:bei|für) Fragen)\s*:)\s*${PERSON}(?:\s*(?:und|&)\s+${PERSON})?(?:\s*,[^.!?:;\d%()]*)?`, 'gu');
-// «Auskünfte erteilt Ihnen Max Muster»: a sentence that only says whom to ask.
-const NAMES_WHOM_TO_ASK_RE = new RegExp(String.raw`(?<!\p{L})(?:Auskunft|Auskünfte|Fragen|Ansprech\p{L}{0,20})(?!\p{L})[^.!?]{0,80}?(?<!\p{L})(?:erteil\p{L}{0,3}|geben|gibt|steh(?:t|en)|beantworte[nt])(?:\s+\p{Ll}+){0,3}\s+(?:Ihnen|dir|euch|gerne)(?:\s+\p{Ll}+){0,3}\s+${PERSON}`, 'u');
+// «Auskünfte erteilt Ihnen Max Muster»: a clause that says whom to ask. The
+// cue and its verb may stand in one clause, or have an enumeration in between.
+const whomToAsk = (between) => new RegExp(String.raw`(?<!\p{L})(?:Auskunft|Auskünfte|Fragen|Ansprech\p{L}{0,20})(?!\p{L})${between}{0,80}?(?<!\p{L})(?:erteil\p{L}{0,3}|geben|gibt|steh(?:t|en)|beantworte[nt])(?:\s+\p{Ll}+){0,3}\s+(?:Ihnen|dir|euch|gerne)(?:\s+\p{Ll}+){0,3}\s+${PERSON}`, 'u');
+const WHOM_TO_ASK_RE = whomToAsk('[^.!?,;:]');
+const WHOM_TO_ASK_AFTER_LIST_RE = whomToAsk('[^.!?]');
 // «Du bist Ansprechperson für …», «Sie beantworten Fragen …»: a duty of the job.
-const DUTY_RE = /^[-–•*\s]*(?:(?:Du|Sie)\s+(?:bist|sind|beantworte\p{L}*|erteil\p{L}*|gibst|geben)|Als|Vous\s+(?:êtes|répondez|renseignez))(?!\p{L})/u;
+const DUTY_START_RE = /^[-–•*\s]*(?:(?:Du|Sie)\s+(?:bist|sind|beantworte\p{L}*|erteil\p{L}*|gibst|geben)|Als|Vous\s+(?:êtes|répondez|renseignez))(?!\p{L})/u;
+
+// A name that a number or an address follows is a person to call, not a duty.
+const ENDS_WITH_NAME_RE = new RegExp(String.raw`${PERSON}[\s,(:–-]{0,5}$`, 'u');
+const isDuty = (text) => DUTY_START_RE.test(text) && !WHOM_TO_ASK_AFTER_LIST_RE.test(text)
+  && !ENDS_WITH_NAME_RE.test(text.slice(0, Math.max(text.search(RECAPITO_RE), 0)));
 
 const CONTACT_CUE_RE = /Fragen|Auskunft|Auskünfte|Kontakt|Ansprech|Anruf|erreich|beantwort|Verfügung|(?:[Mm]elden?|[Ww]enden?) (?:dich|Sie sich)|für (?:Sie|dich) da|renseigne|[Ii]nformation|adresse[rz]|question|contact/u;
 // What a sentence may say about the job besides whom to call. A date alone is
@@ -186,8 +196,13 @@ const tidy = (text) => text
  * the job.
  */
 function withoutContact(text) {
-  const duty = DUTY_RE.test(text);
-  if (!duty && NAMES_WHOM_TO_ASK_RE.test(text) && !JOB_DATA_RE.test(text)) return { left: '', bare: false };
+  const duty = isDuty(text);
+  const whom = WHOM_TO_ASK_RE.exec(text) || WHOM_TO_ASK_AFTER_LIST_RE.exec(text);
+  if (whom && !JOB_DATA_RE.test(text)) {
+    // What another clause says about the job stays; «Für Fragen,» alone says nothing.
+    const before = text.slice(0, Math.max(...[...',;:'].map((mark) => text.lastIndexOf(mark, whom.index)), 0));
+    return { left: before.split(/\s+/).length > 3 && !CARRIES_RECAPITO_RE.test(before) ? `${tidy(before)}.` : '', bare: false };
+  }
   const stripped = text.replace(RECAPITO_RE, '').replace(NAMED_CONTACT_RE, '');
   if (stripped === text) return { left: text, bare: false };
   const left = tidy(stripped);
@@ -206,7 +221,7 @@ function dropIntroduction(kept) {
   const isName = (unit) => unit && unit.text.length <= 80 && NAME_LINE_RE.test(unit.text)
     && !JOB_DATA_RE.test(unit.text);
   const isRequest = (unit) => unit && CONTACT_CUE_RE.test(unit.text) && FULL_NAME_RE.test(unit.text)
-    && !DUTY_RE.test(unit.text) && !JOB_DATA_RE.test(unit.text);
+    && !DUTY_START_RE.test(unit.text) && !JOB_DATA_RE.test(unit.text);
   if (isName(kept.at(-2))) {
     const between = kept.at(-1).text;
     kept.splice(-2, /[.!?]$/.test(between) || JOB_DATA_RE.test(between) ? 1 : 2);
@@ -220,7 +235,7 @@ function dropIntroduction(kept) {
  * and the person's name go. The rest of the sentence that carried them stays.
  */
 export function removeContactPersons(description = '') {
-  const lines = String(description).split('\n');
+  const lines = String(description).replace(/[^\S\n]{20,}/g, ' ').split('\n');
   const sentences = lines.map((line) => line.trim().split(SENTENCE_BREAK_RE).filter(Boolean));
   const kept = [];
   let afterContact = false;
@@ -488,9 +503,12 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
       // A read that failed says nothing about the vacancy: what is online stays.
       const previous = gone ? null : stored.get(entry.url);
       console.warn(`  ⚠️ ${employer.key}: vacancy skipped (${error?.message || error}), ${previous ? 'stored record kept' : 'not published'}: ${entry.url}`);
-      // One dead page would freeze a small employer: it stops the run only when it is the whole list.
-      const alone = failures.length === 1 && entries.length > 1;
-      if (!alone && !isDetailFailureWithinGrace(failures.length, entries.length)) {
+      if (gone) detailDrop.gone += 1;
+      // One unreadable page, or two the source removed, would freeze a small
+      // employer: they stop the run only when nothing else is listed.
+      const few = failures.length < entries.length
+        && failures.length <= (detailDrop.gone === failures.length ? 2 : 1);
+      if (!few && !isDetailFailureWithinGrace(failures.length, entries.length)) {
         // An outage keeps its own error, which the pipeline treats as transient.
         if (failures.every(isConnectionLevelFetchError)) throw error;
         throw new Error(
@@ -498,9 +516,8 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
           + `(limit ${DETAIL_FAILURE_MAX_RATIO * 100}%), the source may have changed. Last: ${error?.message || error}`,
         );
       }
-      if (gone) detailDrop.gone += 1;
-      else if (!previous) detailDrop.rejected += 1;
-      else {
+      if (!gone && !previous) detailDrop.rejected += 1;
+      else if (previous) {
         const { crawlerMissStreak, crawlerMissAt, ...record } = previous;
         settled.push({ status: 'fulfilled', value: { ...record, crawledAt: new Date().toISOString() } });
       }
