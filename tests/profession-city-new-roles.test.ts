@@ -7,15 +7,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { emitProfessionCityPages } from '../build-plugins/professionCityLandings';
-import { professionCityLinksPlugin } from '../build-plugins/professionCityLinksPlugin';
+import { emitProfessionCityPages, professionCityHubPath } from '../build-plugins/professionCityLandings';
+import { planCityLinks, professionCityLinksPlugin } from '../build-plugins/professionCityLinksPlugin';
 import {
   germanRoleOpenings,
   professionCityRoleInSentence,
   professionCityRoleName,
   professionCitySearchRole,
 } from '../build-plugins/professionCityNames';
-import { buildProfessionCityPath } from '../build-plugins/professionCityData';
+import { buildProfessionCityPath, getProfessionCityDef, getProfessionCityPages } from '../build-plugins/professionCityData';
 import {
   ALL_PROFESSION_CITY_IDS,
   CITY_ONLY_PROFESSION_IDS,
@@ -200,5 +200,38 @@ describe('city-only professions: pages', () => {
     const plugin = professionCityLinksPlugin(root) as unknown as { closeBundle: () => Promise<void> };
     await expect(plugin.closeBundle()).resolves.toBeUndefined();
     expect(fs.readFileSync(path.join(dist, SITE_MAP_PAGE_DIR.it, 'index.html'), 'utf8')).toContain('/lavoro-winterthur-falegname/');
+  });
+
+  it('lists every profession on the city hub and none of them on the site map', async () => {
+    const titles = [
+      'Verkäufer', 'Schreiner', 'Maler', 'Gärtner', 'Zimmermann', 'Informatiker', 'Metallbauer',
+      'Filialleiter', 'Lehrperson', 'Kranführer', 'Gipser', 'Servicetechniker', 'Projektleiter', 'Kundenberater',
+    ];
+    const root = temporaryRoot(titles.flatMap((title, t) => [1, 2, 3].map((n) => rawJob(`${t}-${n}`, `${title} EFZ ${n}`))));
+    const dist = path.join(root, 'dist');
+    const fileOf = (p: string): string => path.join(dist, p, 'index.html');
+    const { emittedPaths } = await emitProfessionCityPages({ rootDir: root, distDir: dist });
+    const hubs = PROFESSION_LOCALES.map((locale) => professionCityHubPath(locale, getProfessionCityDef('winterthur')!));
+    for (const p of [...hubs, ...PROFESSION_LOCALES.map((locale) => SITE_MAP_PAGE_DIR[locale])]) {
+      fs.mkdirSync(path.dirname(fileOf(p)), { recursive: true });
+      fs.writeFileSync(fileOf(p), '<html><body><main></main></body></html>');
+    }
+    resolveProfessionCitiesFlushed(emittedPaths);
+    resolveProfessionCantonsFlushed([]);
+    resolveStaticPagesFlushed();
+    const plugin = professionCityLinksPlugin(root) as unknown as { closeBundle: () => Promise<void> };
+    await plugin.closeBundle();
+
+    PROFESSION_LOCALES.forEach((locale, i) => {
+      const links = planCityLinks(locale, getProfessionCityPages()).byCity.get('winterthur')!;
+      expect(links.length).toBeGreaterThan(12);
+      const hub = fs.readFileSync(fileOf(hubs[i]!), 'utf8');
+      const siteMap = fs.readFileSync(fileOf(SITE_MAP_PAGE_DIR[locale]), 'utf8');
+      expect(siteMap).toContain(`href="${hubs[i]}"`);
+      for (const { href } of links) {
+        expect(hub).toContain(`href="${href}"`);
+        expect(siteMap).not.toContain(`href="${href}"`);
+      }
+    });
   });
 });
