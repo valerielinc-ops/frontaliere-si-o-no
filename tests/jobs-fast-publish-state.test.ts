@@ -3,7 +3,10 @@ import {
   discoverFastPublishJobs,
   fastPublishJobFingerprint,
   markFastPublishJobsPublished,
+  offerHoldFingerprint,
+  readFastPublishOfferHolds,
   readFastPublishPendingHubs,
+  updateFastPublishOfferHolds,
   updateFastPublishPendingHubs,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 
@@ -75,6 +78,26 @@ function job(id, daysAgo, overrides = {}) {
 }
 
 describe("jobs-fast durable state", () => {
+  it("counts the attempts of a defective offer across runs and forgets settled ones", async () => {
+    const db = new FakeFirestore();
+    const failed = [{ id: "bad", hash: "h1", reason: "asset-unavailable: logo 404" }];
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+    await updateFastPublishOfferHolds({ failed }, { db, now });
+    await updateFastPublishOfferHolds({ failed }, { db, now: now + 3_600_000 });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([
+      { ...failed[0], attempts: 2, nextAttemptAtMs: now + 3 * 3_600_000 },
+    ]);
+    // A systemic run goes back to the holds it read at the start.
+    const before = await readFastPublishOfferHolds({ db });
+    await updateFastPublishOfferHolds(
+      { failed: [...failed, { id: "healthy", hash: "h2", reason: "asset-unavailable: logo 404" }] }, { db, now },
+    );
+    await updateFastPublishOfferHolds({ remove: ["bad", "healthy"], restore: before }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual(before);
+    await updateFastPublishOfferHolds({ remove: ["bad"] }, { db, now });
+    expect(await readFastPublishOfferHolds({ db })).toEqual([]);
+  });
+
   it("persists hub retries separately and acknowledges only verified routes", async () => {
     const db = new FakeFirestore();
     const hubs = [
@@ -370,7 +393,23 @@ describe("jobs-fast durable state", () => {
     for (const write of [false, true]) {
       const queued = await discoverFastPublishJobs(offers, { db, now, write });
       expect(queued.map((row) => row.id)).toEqual(expected);
+      expect(queued.filter((row) => row.recentNew).map((row) => row.id)).toEqual(expected.slice(0, 2));
     }
+  });
+
+  it("keeps the hold of a defective offer when a crawl only rewrites its bookkeeping", () => {
+    const base = job("same", 1, { validThrough: "2027-01-20T10:08:45.844Z" });
+    const recrawled = {
+      ...base,
+      validThrough: "2027-01-21T10:53:47.562Z",
+      crawlerMissStreak: 1,
+      needsRetranslation: false,
+      retranslationAttempts: 5,
+    };
+    expect(offerHoldFingerprint(recrawled)).toBe(offerHoldFingerprint(base));
+    expect(offerHoldFingerprint({ ...base, title: "Altro titolo" })).not.toBe(offerHoldFingerprint(base));
+    // The publish fingerprint must not move, or every published offer is queued again.
+    expect(fastPublishJobFingerprint(recrawled)).not.toBe(fastPublishJobFingerprint(base));
   });
 
   it("ignores volatile crawler timestamps without hiding content changes", () => {
