@@ -251,8 +251,13 @@ describe('fatti corretti nelle FAQ fisco', () => {
 
   it('i sussidi per i premi non dichiarano una soglia unica e scadono il 31 dicembre', () => {
     const DEADLINE = { it: '31 dicembre', en: '31 December', de: '31. Dezember', fr: '31 décembre' } as const;
+    // Istruzioni IAS per la RIPAM 2027: il termine vale anche per i tassati alla fonte.
+    // L'art. 11 lett. b del regolamento del 2007 («nel corso dell'anno medesimo») è abrogato.
+    const SOURCE_TAXED = { it: 'tassato alla fonte', en: 'taxed at source', de: 'quellenbesteuert', fr: 'imposées à la source' } as const;
     const answer = answers('lamal-sussidi-premi');
     for (const locale of LOCALES) {
+      expect(answer[locale], locale).toContain(SOURCE_TAXED[locale]);
+      expect(answer[locale], locale).toContain('Istruzioni_per_la_richiesta_di_RIPAM_2027.pdf');
       expect(answer[locale], locale).toContain(DEADLINE[locale]);
       expect(answer[locale], locale).toMatch(/65a/);
       expect(answer[locale], locale).not.toMatch(/[69]0['.,\s]?000|iasti\.ch/);
