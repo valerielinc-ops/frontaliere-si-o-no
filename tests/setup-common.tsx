@@ -7,6 +7,23 @@ import { resetStaticHeadAuthorityForTests } from '../services/seo/staticHeadAuth
 // at the module-mock registry level and remain registered even in node env.
 const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined';
 
+// A component test that leaves `fetch` unstubbed must never reach production:
+// on 2026-12-23 one of them wrote 657 fake «Candidati» clicks through the real
+// recordApplicationIntent function. Tests that stub `fetch` are not affected.
+const PRODUCTION_FUNCTIONS = /^https:\/\/[^/]+\.(?:cloudfunctions\.net|run\.app)(?:[/:?]|$)/i;
+const guarded = Symbol.for('frontaliere.test-fetch-guard');
+type GuardedFetch = typeof fetch & { [guarded]?: true };
+if (typeof globalThis.fetch === 'function' && !(globalThis.fetch as GuardedFetch)[guarded]) {
+  const realFetch = globalThis.fetch;
+  const guardedFetch: GuardedFetch = async (input, init) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (PRODUCTION_FUNCTIONS.test(url)) throw new TypeError(`blocked in tests: ${url}`);
+    return realFetch(input, init);
+  };
+  guardedFetch[guarded] = true;
+  globalThis.fetch = guardedFetch;
+}
+
 // JSDOM does not implement ResizeObserver; mock it to prevent error-boundary crashes.
 if (HAS_DOM) {
   global.ResizeObserver = class ResizeObserver {

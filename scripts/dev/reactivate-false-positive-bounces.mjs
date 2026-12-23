@@ -38,6 +38,7 @@
  * any time (idempotent no-op once the backlog is cleared); left in place
  * for any future one-off catch-up need.
  */
+import '../lib/public-log-redaction.mjs';
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { FieldValue } from 'firebase-admin/firestore';

@@ -18,6 +18,7 @@
  *   MAILEROO_EMAIL_TESTING_REPORT    JSON report path
  */
 
+import '../lib/public-log-redaction.mjs';
 import { realpathSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
