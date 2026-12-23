@@ -51,13 +51,6 @@ const EXTRA_NAMES = new Map([
 ]);
 
 /**
- * Aliases that sit inside ordinary words ("oss" in "possibile", "arbeiter" in
- * "Mitarbeiter"). A name recognised only here never brings them in; a keyword
- * the taxonomy already knew keeps the expansion it had.
- */
-const EMBEDDED_ALIASES = new Set(['oss', 'arbeiter']);
-
-/**
  * Matched as substrings of the listing text, which keeps accents and hyphens:
  * the taxonomy's unaccented "logopade" never matches "Logopäde".
  */
@@ -70,6 +63,12 @@ const EXTRA_SYNONYMS = new Map([
   ['assistente-cura', ['aide-soignant']],
   ['ostetrica', ['sage-femme']],
   ['pasticcere', ['pasticciere']],
+  // Blue-collar "-mitarbeiter" titles: found before only because "arbeiter"
+  // sat inside every "Mitarbeiter".
+  ['operaio', [
+    'betriebsmitarbeiter', 'lagermitarbeiter', 'logistikmitarbeiter', 'montagemitarbeiter',
+    'mitarbeiter logistik', 'mitarbeiter produktion',
+  ]],
   ['impiegato', ['employé de commerce', 'employée de commerce']],
   ['muratore', ['maçon']],
   ['elettricista', ['électricien']],
@@ -117,9 +116,7 @@ export function expandAlertKeywords(keywords) {
     const known = matchProfession(String(keyword));
     const extra = EXTRA_NAMES.get(name);
     if (extra && extra !== known) {
-      for (const alias of taxonomyEntry(extra)?.aliases ?? []) {
-        if (!EMBEDDED_ALIASES.has(alias)) expanded.add(alias);
-      }
+      for (const alias of taxonomyEntry(extra)?.aliases ?? []) expanded.add(alias);
     }
     for (const id of [known, extra]) {
       for (const synonym of EXTRA_SYNONYMS.get(id) ?? []) expanded.add(synonym);

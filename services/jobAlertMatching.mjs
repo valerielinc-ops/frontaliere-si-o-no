@@ -942,18 +942,70 @@ export function bitTest(bitset, index) {
   return (bitset[index >>> 5] & (1 << (index & 31))) !== 0;
 }
 
+/** A word this short sits inside too many others ("oss" in "possibile"). */
+const SHORT_WORD_MAX = 3;
+const WORD_CHAR = /[\p{L}\p{M}\p{N}]/u;
+const keywordEdges = new Map();
+
+/** Whether the character at `i` continues a word. ASCII first: this runs per hit. */
+function isWordCharAt(text, i) {
+  const code = text.charCodeAt(i);
+  if (code >= 128) return WORD_CHAR.test(text[i]);
+  return (code >= 97 && code <= 122) || (code >= 48 && code <= 57) || (code >= 65 && code <= 90);
+}
+
+/** Which ends of `keyword` are short words, which the text must not continue. */
+function shortEdges(keyword) {
+  let edges = keywordEdges.get(keyword);
+  if (edges === undefined) {
+    const first = keyword.match(/^[\p{L}\p{M}\p{N}]*/u)[0].length;
+    const last = keyword.match(/[\p{L}\p{M}\p{N}]*$/u)[0].length;
+    edges = {
+      start: first > 0 && first <= SHORT_WORD_MAX,
+      end: last > 0 && last <= SHORT_WORD_MAX,
+      // "Mitarbeiter" (employee) and "Bearbeitung" are not compounds of "Arbeit".
+      work: keyword.startsWith('arbeit'),
+    };
+    keywordEdges.set(keyword, edges);
+  }
+  return edges;
+}
+
+/**
+ * Whether `text` carries `keyword`, both lowercased. Longer words match as a
+ * piece of text, so German compounds keep working ("pfleger" in
+ * "Krankenpfleger", "koch" in "Jungkoch"); a word of up to three characters,
+ * on its own or at an end of a phrase, must be a whole word there. Unicode
+ * letters, not `\b`, which does not see accents ("è possibile").
+ */
+export function textHasKeyword(text, keyword, from = 0, to = text.length) {
+  if (!text.includes(keyword, from)) return false;
+  let at = text.indexOf(keyword, from);
+  const { start, end, work } = shortEdges(keyword);
+  if (!start && !end && !work) return at <= to;
+  for (; at !== -1 && at <= to; at = text.indexOf(keyword, at + 1)) {
+    if (start && at > 0 && isWordCharAt(text, at - 1)) continue;
+    if (end && at + keyword.length < text.length && isWordCharAt(text, at + keyword.length)) continue;
+    if (work && (text.startsWith('mit', at - 3) || text.startsWith('be', at - 2))) continue;
+    return true;
+  }
+  return false;
+}
+
 /** The only possible hit not fully inside one text segment. */
 export function keywordAcrossTextJoin(titleText, descriptionText, keyword) {
-  const edgeLength = Math.max(0, keyword.length - 1);
-  const titleTail = titleText.slice(Math.max(0, titleText.length - edgeLength));
-  const descriptionHead = descriptionText.slice(0, edgeLength);
-  return `${titleTail} ${descriptionHead}`.includes(keyword);
+  // Wider than the overlap: the word rule reads up to three characters before.
+  const titleTail = titleText.slice(Math.max(0, titleText.length - keyword.length - 2));
+  const joined = `${titleTail} ${descriptionText.slice(0, keyword.length)}`;
+  // Only a hit over the joining space: the others touch a cut edge, and were
+  // answered on the whole segments.
+  return textHasKeyword(joined, keyword, Math.max(0, titleTail.length - keyword.length + 1), titleTail.length);
 }
 
 /** `titleText + ' ' + descriptionText` without building that large string. */
 export function keywordInTextParts(titleText, descriptionText, keyword) {
-  return titleText.includes(keyword)
-    || descriptionText.includes(keyword)
+  return textHasKeyword(titleText, keyword)
+    || textHasKeyword(descriptionText, keyword)
     || keywordAcrossTextJoin(titleText, descriptionText, keyword);
 }
 
@@ -1001,8 +1053,11 @@ export function searchHaystack(job, features, locale) {
 }
 
 export function compileSearchQuery(query) {
-  const tokens = normalizeSearchText(query).split(' ').filter(Boolean).map(stemSearchToken);
-  return { query: String(query).toLowerCase(), tokens };
+  const words = normalizeSearchText(query).split(' ').filter(Boolean);
+  const tokens = words.map(stemSearchToken);
+  // Same rule as the keywords: a short word is not the start of a longer one.
+  const whole = words.map((word) => word.length <= SHORT_WORD_MAX);
+  return { query: String(query).toLowerCase(), tokens, whole };
 }
 
 export function matchesSearchQuery(compiled, job, features, locale, cached = null) {
@@ -1013,7 +1068,7 @@ export function matchesSearchQuery(compiled, job, features, locale, cached = nul
   const haystack = cached
     ? (cached.searchHaystack ??= searchHaystack(job, features, locale))
     : searchHaystack(job, features, locale);
-  return compiled.tokens.every((token) => haystack.includes(` ${token}`));
+  return compiled.tokens.every((token, i) => haystack.includes(compiled.whole[i] ? ` ${token} ` : ` ${token}`));
 }
 
 /**
@@ -1122,14 +1177,14 @@ function memoWrite(memo, index, found) {
 }
 
 /**
- * `features.fullText.includes(keyword)` for one cache entry, answered at most
+ * `textHasKeyword(features.fullText, keyword)` for one cache entry, answered at most
  * once per (locale, keyword, job) — and the description scan at most once per
  * (keyword, job) across locales.
  *
  * `fullText` is `titleText + ' ' + description`, and only `titleText` depends
  * on the locale. An occurrence of the keyword therefore lies inside the title,
  * inside the description, or across the joining space; the three checks below
- * cover exactly those cases, so the answer is the plain `includes` answer.
+ * cover exactly those cases, so the answer is the one over the joined text.
  *
  * @param {{features: {titleText: string, descriptionText: string}, sharedFeatures: object, index: number, jobIndex: number}} entry
  * @param {ReturnType<typeof createSubstringMemo>} localeMemo (locale, keyword) memo over entry indexes
@@ -1141,7 +1196,7 @@ function memoKeywordInFullText(entry, localeMemo, featureStore, keyword) {
   const known = memoRead(localeMemo, entry.index);
   if (known !== -1) return known === 1;
   const { titleText, descriptionText } = entry.features;
-  let found = titleText.includes(keyword);
+  let found = textHasKeyword(titleText, keyword);
   if (!found) {
     found = featureStore.descriptionContains(
       keyword,
@@ -1278,7 +1333,7 @@ export function createJobFeatureStore() {
   const descriptionContains = (keyword, index, text, sharedFeatures = null) => {
     // Bound bitmap growth as well as memo count: 2,048 memos × two bitmaps ×
     // 65,536 bits stays at 32 MiB. Later jobs are scanned without memoizing.
-    if (index >= MAX_SHARED_DESCRIPTION_MEMO_JOBS) return text.includes(keyword);
+    if (index >= MAX_SHARED_DESCRIPTION_MEMO_JOBS) return textHasKeyword(text, keyword);
     const memo = descriptionMemo(keyword, false);
     const known = memoRead(memo, index);
     if (known !== -1) return known === 1;
@@ -1293,7 +1348,7 @@ export function createJobFeatureStore() {
         return false;
       }
     }
-    const found = text.includes(keyword);
+    const found = textHasKeyword(text, keyword);
     memoWrite(memo, index, found);
     return found;
   };
@@ -1392,7 +1447,7 @@ export function createJobFeatureCache(featureStore = createJobFeatureStore()) {
      */
     entry,
     /**
-     * Internal to {@link createAlertScorer}: `(entry) => fullText.includes(keyword)`
+     * Internal to {@link createAlertScorer}: `(entry) => textHasKeyword(fullText, keyword)`
      * for `locale`, memoised as described on {@link memoKeywordInFullText}.
      */
     keywordTest(locale, keyword) {
@@ -1457,7 +1512,7 @@ export function createJobFeatureCache(featureStore = createJobFeatureStore()) {
  *   - the profile's location needles are normalized once per alert, the job's
  *     location once per job/locale (cache) — `locTokenHit` normalized both
  *     sides on every call;
- *   - with a cache, each hard-keyword `fullText.includes` is answered at most
+ *   - with a cache, each hard-keyword text test is answered at most
  *     once per (locale, keyword, job) for the whole run;
  *   - the hard geo filter runs before the hard keyword filter. Both are
  *     necessary conditions that return 0, the checks are pure, so the order
@@ -1682,7 +1737,7 @@ export function createAlertScorer(profile, locale, featureCache = null, options 
       locationMatch = includesAny(locHaystack, locationNeedles);
       cantonMatch = cantons.length > 0 && cantons.includes(jobCanton);
       // Sector (match against sector/category AND title — sectors often surface in titles).
-      sectorMatch = sectors.some((s) => jobSector.includes(s) || titleText.includes(s));
+      sectorMatch = sectors.some((s) => textHasKeyword(jobSector, s) || textHasKeyword(titleText, s));
       contractMatch = contractTypes.some((c) => jobContract.includes(c));
     }
     if (companyMatch) score += 4;
