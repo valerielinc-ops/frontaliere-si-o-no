@@ -376,7 +376,11 @@ export async function discoverFastPublishJobs(
         a.observedAtMs - b.observedAtMs ||
         a.id.localeCompare(b.id),
     )
-    .map(({ neverPublished, ...row }) => row);
+    .map(({ neverPublished, ...row }) => ({
+      ...row,
+      // Read by selectBatch, which reserves a share of every run to the rest.
+      recentNew: priority.get(row.id) > 0,
+    }));
 }
 
 /** Mark only the exact fingerprints just published as the durable baseline. */

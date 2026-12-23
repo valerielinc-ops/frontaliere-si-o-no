@@ -370,6 +370,7 @@ describe("jobs-fast durable state", () => {
     for (const write of [false, true]) {
       const queued = await discoverFastPublishJobs(offers, { db, now, write });
       expect(queued.map((row) => row.id)).toEqual(expected);
+      expect(queued.filter((row) => row.recentNew).map((row) => row.id)).toEqual(expected.slice(0, 2));
     }
   });
 

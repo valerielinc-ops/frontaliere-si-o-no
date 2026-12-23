@@ -82,6 +82,8 @@ const BASE_URL = "https://frontaliereticino.ch";
 const LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 const MAX_PAGES_PER_RUN = 200;
 const MAX_OFFERS_PER_RUN = 50;
+// One offer out of every five in a batch comes from the backlog (at least 20%).
+const BACKLOG_SHARE_DIVISOR = 5;
 const REQUEST_TIMEOUT_MS = 15_000;
 const RENDER_RECEIPT_SCHEMA = "jobs-fast-render/v1";
 const FAST_LANE_USER_AGENT =
@@ -1699,11 +1701,36 @@ export function fastLaneOfferRoutes(pagePlan) {
   return ({ id }) => (pagePlan.pagesById.get(id) || []).map(({ path }) => path);
 }
 
+// Merges the two queue groups while the batch is being filled: `recentNew`
+// offers (newest first) and the backlog (everything else, oldest first). The
+// backlog goes next whenever its share would drop below 20%, so every prefix of
+// the batch keeps the reserve (renderFastBatchWithinCap may halve it). The share
+// counts selected offers, not scanned ones: an offer skipped for a full shard
+// does not use up the reserve. When one group runs out, the other takes over.
+function* fastBatchQueue(candidates, selected) {
+  const recent = candidates.filter(({ recentNew }) => recentNew === true);
+  const backlog = candidates.filter(({ recentNew }) => recentNew !== true);
+  let nextRecent = 0;
+  let nextBacklog = 0;
+  while (nextRecent < recent.length || nextBacklog < backlog.length) {
+    const { backlog: selectedBacklog } = fastBatchSplit(selected);
+    const backlogDue = selectedBacklog * BACKLOG_SHARE_DIVISOR < selected.length + 1;
+    yield nextBacklog < backlog.length && (backlogDue || nextRecent >= recent.length)
+      ? backlog[nextBacklog++]
+      : recent[nextRecent++];
+  }
+}
+
+export function fastBatchSplit(offers) {
+  const recentNew = offers.filter((offer) => offer.recentNew === true).length;
+  return { recentNew, backlog: offers.length - recentNew };
+}
+
 export async function selectBatch(candidates, pageCountForId, planHubUpdates, history = null) {
   const selected = [];
   const skippedShards = new Set();
   let skippedOffers = 0;
-  for (const candidate of candidates) {
+  for (const candidate of fastBatchQueue(candidates, selected)) {
     if (selected.length >= MAX_OFFERS_PER_RUN) break;
     const candidatePageCount = pageCountForId(candidate.id);
     const sitemapOnlyOwnershipChange =
@@ -1738,6 +1765,10 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
     const shards = [...skippedShards].sort().map((key) => key.replace(":", "-"));
     console.log(`[jobs-fast] skipped-at-selection offers=${skippedOffers} reason=shard-history-cap shards=${shards.join(",")}`);
   }
+  const queued = fastBatchSplit(candidates);
+  const split = fastBatchSplit(selected);
+  const share = selected.length ? Math.round((split.backlog / selected.length) * 100) : 0;
+  console.log(`[jobs-fast] batch-split offers=${selected.length} recent_new=${split.recentNew} backlog=${split.backlog} backlog_share_pct=${share} queued_recent_new=${queued.recentNew} queued_backlog=${queued.backlog}`);
   return selected;
 }
 
@@ -2728,8 +2759,10 @@ export async function runJobsFastPublish({
       const maxCrawlToLiveMs = crawlToLiveSamples.length
         ? Math.max(...crawlToLiveSamples)
         : "unknown";
+      const publishedIds = new Set(stateRecords.map(({ id }) => id));
+      const publishedSplit = fastBatchSplit(candidates.filter(({ id }) => publishedIds.has(id)));
       console.log(
-        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${allHubUpdates.length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt}`,
+        `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${allHubUpdates.length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt} recent_new=${publishedSplit.recentNew} backlog=${publishedSplit.backlog}`,
       );
       return {
         outcome: "published",

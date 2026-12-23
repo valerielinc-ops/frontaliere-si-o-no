@@ -791,6 +791,62 @@ describe("jobs fast-publish HTML asset contract", () => {
     }
   });
 
+  describe("backlog reserve", () => {
+    // Queue order as discoverFastPublishJobs returns it: recent first, then the rest.
+    const queue = (recent: number, backlog: number) => [
+      ...Array.from({ length: recent }, (_, i) => ({ id: `new-${i}`, job: {}, recentNew: true })),
+      ...Array.from({ length: backlog }, (_, i) => ({ id: `old-${i}`, job: {}, recentNew: false })),
+    ];
+    const select = async (candidates: ReturnType<typeof queue>, history: unknown = null) => {
+      const log = vi.spyOn(console, "log").mockImplementation(() => {});
+      try {
+        const selected = await selectBatch(candidates, () => 4, () => [], history);
+        const ids: string[] = selected.map(({ id }: { id: string }) => id);
+        return {
+          ids,
+          recent: ids.filter((id) => id.startsWith("new-")),
+          backlog: ids.filter((id) => id.startsWith("old-")),
+          logs: log.mock.calls.map(([line]) => String(line)),
+        };
+      } finally {
+        log.mockRestore();
+      }
+    };
+
+    it("gives at least 20% of a full batch, and of every prefix, to the oldest offers", async () => {
+      const { ids, recent, backlog, logs } = await select(queue(500, 500));
+      expect(recent).toEqual(Array.from({ length: 40 }, (_, i) => `new-${i}`));
+      expect(backlog).toEqual(Array.from({ length: 10 }, (_, i) => `old-${i}`));
+      // renderFastBatchWithinCap publishes a prefix when the pages overflow.
+      for (let size = 1; size <= ids.length; size++) {
+        const old = ids.slice(0, size).filter((id) => id.startsWith("old-")).length;
+        expect(old / size).toBeGreaterThanOrEqual(0.2);
+      }
+      expect(logs).toContain(
+        "[jobs-fast] batch-split offers=50 recent_new=40 backlog=10 backlog_share_pct=20 queued_recent_new=500 queued_backlog=500",
+      );
+    });
+
+    it("hands the share one group cannot use to the other", async () => {
+      const fewOld = await select(queue(500, 3));
+      expect([fewOld.recent.length, fewOld.backlog.length]).toEqual([47, 3]);
+      const fewNew = await select(queue(5, 500));
+      expect([fewNew.recent.length, fewNew.backlog.length]).toEqual([5, 45]);
+    });
+
+    it("does not charge the reserve for old offers skipped on a full shard", async () => {
+      const { recent, backlog } = await select(queue(500, 500), {
+        cap: 50,
+        readHistory: async ({ section }: { section: string }) => (section === "full" ? 50 : 1),
+        routesForCandidate: ({ id }: { id: string }) =>
+          [/^old-1?\d$/u.test(id) ? "full" : "free"],
+        scopeForRoute: (section: string) => ({ section, locale: "it" }),
+      });
+      expect(recent).toHaveLength(40);
+      expect(backlog).toEqual(Array.from({ length: 10 }, (_, i) => `old-${i + 20}`));
+    });
+  });
+
   it("schedules zero-page ownership losses for sitemap cleanup only", async () => {
     const stalePath = "/cerca-lavoro-ticino/previous-owner/";
     const selected = await selectBatch(
