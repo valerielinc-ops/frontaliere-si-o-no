@@ -73,6 +73,8 @@ describe('splitAlertKeyword', () => {
     ['infermiere lugano ticino', 'infermiere', ['Lugano']],
     ['infermiere lugano mendrisio', 'infermiere', ['Lugano', 'Mendrisio']],
     ['infermiere (lugano)', 'infermiere', ['Lugano']],
+    ['developer lugano 100%', 'developer', ['Lugano']],
+    ['developer lugano.', 'developer', ['Lugano']],
     ['cuoco la chaux-de-fonds', 'cuoco', ['La Chaux-de-Fonds']],
     ['contabile san gallo', 'contabile', ['San Gallo']],
     ['pflege muri bei bern', 'pflege', ['Muri bei Bern']],
@@ -85,7 +87,7 @@ describe('splitAlertKeyword', () => {
   it.each([
     'infermiere', 'social worker', 'it lugano', 'zurich insurance',
     // Ordinary words and employers that are also municipality names.
-    'sales manager', 'addetto alle vendite', 'responsabile rolle', 'infirmier ems', 'laborant roche',
+    'sales manager', 'addetto alle vendite', 'responsabile rolle', 'infirmier ems', 'laborant roche', 'operaio bosco',
   ])('leaves «%s» as typed', (keyword) => {
     expect(splitAlertKeyword(keyword)).toEqual({ role: keyword, towns: [], cantonOnly: false });
   });
@@ -289,8 +291,8 @@ describe('email', () => {
   it.each([
     ['it', 'Poche novità a Lugano: ecco anche quelle nel resto del Canton Ticino.'],
     ['en', 'Few new jobs in Lugano: here are also those elsewhere in the canton of Ticino.'],
-    ['de', 'Wenig Neues in Lugano: Hier auch Stellen aus dem übrigen Kanton Tessin.'],
-    ['fr', 'voici aussi les offres ailleurs dans le canton (Tessin).'],
+    ['de', 'Wenig Neues in Lugano: Hier sind auch Stellen aus dem übrigen Kanton Tessin.'],
+    ['fr', 'Peu de nouveautés à Lugano\u00a0: voici aussi les offres ailleurs dans le canton du Tessin.'],
   ])('%s says when the canton completes the town', (locale, sentence) => {
     const email = build([lugano(), locarno()], locale);
     expect(email.html).toContain(sentence);
@@ -303,13 +305,28 @@ describe('email', () => {
     expect(buildAlertEmail(alert(), [locarno()]).html).not.toContain('novità a Lugano');
   });
 
-  it('leads the subject with a town job and keeps auto-login on every job link', () => {
-    // The town title is detected as German, the other as Italian: the headline
-    // language backstop must still pick inside the town.
+  it('contracts the French article of a town and names several cantons', () => {
+    const inFrench = (label: string, cantons: string[]) => buildAlertEmail(
+      alert({ locale: 'fr' }), [locarno()], true, null, null,
+      { townPreference: { towns: [{ name: label.toLowerCase(), label }], cantons } },
+    ).text;
+    expect(inFrench('Le Locle', ['ne'])).toContain('Pas de nouveautés au Locle\u00a0: voici les offres ailleurs dans le canton de Neuchâtel.');
+    expect(inFrench('Les Bois', ['ju'])).toContain('Pas de nouveautés aux Bois');
+    expect(inFrench('La Chaux-de-Fonds', ['ne', 'be'])).toContain('à La Chaux-de-Fonds\u00a0: voici les offres ailleurs dans les cantons (Neuchâtel, Berne).');
+  });
+
+  it('leads with a town job in the reader language, then with any job in it', () => {
+    const english = job({ title: 'We are looking for an experienced sales manager' });
+    const town = job({ title: 'Infermiere per il reparto di medicina' });
+    const outside = job({ title: 'Infermiere per il reparto notturno', location: 'Locarno', addressLocality: 'Locarno' });
+    expect(build([english, town, outside]).subject).toContain('medicina');
+    expect(build([english, outside]).subject).toContain('notturno');
+  });
+
+  it('keeps auto-login on every job link', () => {
     const germanTitle = job({ title: 'Pflegefachperson für die Nachtschicht gesucht' });
     const other = locarno();
     const email = build([germanTitle, other]);
-    expect(email.subject).toContain('Pflegefachperson');
     for (const row of [germanTitle, other]) {
       const links = email.html.match(new RegExp(`href="[^"]*${row.slug}[^"]*"`, 'g')) || [];
       expect(links.length).toBeGreaterThan(0);

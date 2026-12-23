@@ -22,7 +22,7 @@ export const AMBIGUOUS_TOWN_NAMES = new Set([
   // "EMS" care home: "Buch", "Dorf", "Rolle", "Wald".
   'buch', 'dorf', 'ems', 'rolle', 'wald',
   // Ordinary words of one of the four languages, too rare as towns to matter.
-  'arch', 'berg', 'egg', 'gams', 'grub', 'horn', 'lax', 'lens', 'mies', 'rain', 'thal',
+  'arch', 'berg', 'bosco', 'egg', 'gams', 'grub', 'horn', 'lax', 'lens', 'marin', 'mies', 'pura', 'rain', 'thal',
   // Employer names: every "Roche" ad is the company, none is in the village.
   'buhler', 'roche',
 ]);
@@ -133,13 +133,14 @@ export function splitAlertKeyword(keyword) {
     }
 
     const after = text.slice(words[stop - 1].index + words[stop - 1][0].length);
-    const role = `${text.slice(0, words[start].index)} ${after}`
+    // «lugano 100%», «lugano (m/w)»: a tail like that is no part of the role.
+    const closes = normalized.slice(stop).every((word) => /^(\d+|[a-z])$/.test(word));
+    const role = `${text.slice(0, words[start].index)} ${closes && start > 0 ? '' : after}`
       .replace(/\s+/g, ' ')
       .replace(SEPARATORS_AT_EDGES, '')
       .toLowerCase();
     if (!role) return { ...unchanged, place: { towns, cantonOnly } };
     if (role.length < MIN_ROLE_LENGTH) return unchanged;
-    const closes = normalized.slice(stop).every((word) => /^(\d+|[a-z])$/.test(word));
     if (!closes && !(start === 0 && matchProfession(role))) return unchanged;
     return { role, towns, cantonOnly };
   }

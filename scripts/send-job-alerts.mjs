@@ -60,6 +60,7 @@ import {
   GEO_PREFERENCE_MIN_LOCAL,
 } from '../services/jobAlertMatching.mjs';
 import { createTownMatcher } from '../services/jobAlertKeywordParts.mjs';
+import { frenchTheCanton } from '../services/cantonList.ts';
 import { getCantonDisplayName } from './lib/crawler-location-config.mjs';
 import {
   buildApplicationIntentJobKey,
@@ -912,7 +913,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Stellen',
     sectionTitle: 'Passende Stellenangebote',
     sectionDesc: 'Ausgew\u00e4hlt nach Ihren Filtern, t\u00e4glich aktualisiert.',
-    townFill: (towns, cantons, some) => `${some ? 'Wenig' : 'Nichts'} Neues in ${towns}: Hier ${some ? 'auch ' : ''}Stellen aus ${cantons.length > 1 ? 'den \u00fcbrigen Kantonen' : 'dem \u00fcbrigen Kanton'} ${cantons.join(', ')}.`,
+    townFill: (towns, cantons, some) => `${some ? 'Wenig' : 'Nichts'} Neues in ${towns}: Hier sind ${some ? 'auch ' : ''}Stellen aus ${cantons.length > 1 ? 'den \u00fcbrigen Kantonen' : 'dem \u00fcbrigen Kanton'} ${cantons.join(', ')}.`,
     viewAll: 'Alle Stellen ansehen \u2192',
     closer: 'Kennen Sie jemanden, der im Tessin arbeiten m\u00f6chte? Leiten Sie diese E-Mail weiter.',
     closerSign: 'Bis zum n\u00e4chsten Mal. \u2615',
@@ -942,7 +943,7 @@ const EMAIL_STRINGS = {
     sectionLabel: '\ud83d\udcbc Emploi',
     sectionTitle: 'Les offres qui vous correspondent',
     sectionDesc: 'S\u00e9lectionn\u00e9es selon vos filtres, mises \u00e0 jour chaque jour.',
-    townFill: (towns, cantons, some) => `${some ? 'Peu' : 'Pas'} de nouveaut\u00e9s \u00e0 ${towns}\u00a0: voici ${some ? 'aussi ' : ''}les offres ailleurs dans ${cantons.length > 1 ? 'les cantons' : 'le canton'} (${cantons.join(', ')}).`,
+    townFill: (towns, cantons, some) => `${some ? 'Peu' : 'Pas'} de nouveaut\u00e9s ${towns.replace(/^(?:(Le )|(Les ))?/, (_, le, les) => (le ? 'au ' : les ? 'aux ' : '\u00e0 '))}\u00a0: voici ${some ? 'aussi ' : ''}les offres ailleurs dans ${cantons.length > 1 ? `les cantons (${cantons.join(', ')})` : frenchTheCanton(cantons[0])}.`,
     viewAll: 'Voir toutes les offres \u2192',
     closer: 'Vous connaissez quelqu\'un qui cherche un emploi au Tessin? Transf\u00e9rez cet email.',
     closerSign: '\u00c0 bient\u00f4t. \u2615',
@@ -1299,7 +1300,7 @@ function buildAlertEmail(
   // displaced job is NOT dropped, just no longer leads (its salary/location/
   // company data is still valid; only its fitness as a headline was in doubt).
   // A keyword naming a town: its jobs come first (rankEmailJobs), so the
-  // headline is picked among them.
+  // headline leaves the town only when no title there is in the reader's language.
   const inTown = townPreference ? createTownMatcher(townPreference.towns) : null;
   const inTownCount = inTown ? shownJobs.filter(inTown).length : 0;
   const townNote = inTown && inTownCount < shownJobs.length
@@ -1309,7 +1310,7 @@ function buildAlertEmail(
       inTownCount > 0,
     )
     : '';
-  const headlineIdx = selectHeadlineIndex(inTownCount > 0 ? shownJobs.slice(0, inTownCount) : shownJobs, locale);
+  const headlineIdx = selectHeadlineIndex(shownJobs, locale);
   if (headlineIdx > 0) {
     [shownJobs[0], shownJobs[headlineIdx]] = [shownJobs[headlineIdx], shownJobs[0]];
   }
