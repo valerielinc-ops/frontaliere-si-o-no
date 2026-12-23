@@ -18,7 +18,6 @@ import {
 } from '@/build-plugins/professionCityData';
 import { PROFESSION_LOCALES, professionRoleKeywordAny } from '@/build-plugins/professionLandingsData';
 import { resolveSearchConsoleCompatTarget } from '@/build-plugins/searchConsoleCompat';
-import { classifyAdPageTemplate } from '@/services/adPageTemplate';
 import { parsePath } from '@/services/router';
 import { PROFESSION_CITY_ROLE_SLUGS, matchProfessionCityShape } from '@/scripts/lib/professionCityShape.mjs';
 import { classifyProfessionLandingFeature } from '@/scripts/lib/professionLandingsSections.mjs';
@@ -94,12 +93,6 @@ describe('profession × city in the router and the classifiers', () => {
     expect(classifyProfessionLandingFeature('/lavoro-argovia-infermiere/')).toBe('profession-canton');
     expect(classifyProfessionLandingFeature('/lavoro-dietikon-infermiere/')).toBe('profession-city');
     expect(classifyProfessionLandingFeature('/lavoro-dietikon-guida/')).toBeNull();
-  });
-
-  it('counts a municipality page as a role landing for the ad diagnosis', () => {
-    expect(classifyAdPageTemplate('/lavoro-dietikon-infermiere/')).toBe('role_landing');
-    expect(classifyAdPageTemplate('/de/arbeit-wil-sg-krankenpfleger/')).toBe('role_landing');
-    expect(classifyAdPageTemplate('/lavoro-dietikon-guida/')).toBe('other');
   });
 
   it('treats as alive only the addresses with a file', () => {

@@ -20,12 +20,14 @@
  * by the JobPosting JSON-LD the page carries (`hasJobPosting`).
  *
  * Every slug comes from the table the router and the emitters already read:
- * JOB_BOARD_SECTION_PREFIX_SOURCE (scripts/lib/jobBoardSections.mjs),
- * PROFESSION_CITY_SHAPE_SOURCE (scripts/lib/professionCityShape.mjs), SLUG_TABLES (services/routeSlugs.data.ts)
+ * JOB_BOARD_SECTION_PREFIX_SOURCE / PROFESSION_CITY_SLUG_SOURCE
+ * (scripts/lib/jobBoardSections.mjs), SLUG_TABLES (services/routeSlugs.data.ts)
  * and FUEL_SECTION_SLUG (build-plugins/fuelDailyData.ts).
  */
-import { JOB_BOARD_SECTION_PREFIX_SOURCE } from '../scripts/lib/jobBoardSections.mjs';
-import { PROFESSION_CITY_SHAPE_SOURCE } from '../scripts/lib/professionCityShape.mjs';
+import {
+  JOB_BOARD_SECTION_PREFIX_SOURCE,
+  PROFESSION_CITY_SLUG_SOURCE,
+} from '../scripts/lib/jobBoardSections.mjs';
 import { EVENTS_ROOT_SEGMENTS } from '../scripts/lib/eventsSections.mjs';
 import { FUEL_SECTION_SLUG } from '../build-plugins/fuelDailyData';
 import { SLUG_TABLES, type SlugTable } from './routeSlugs.data';
@@ -90,8 +92,7 @@ export const AD_PAGE_TEMPLATE_RULES: readonly AdPageTemplateRule[] = [
   ['jobboard_locale', `^/(?:en|de|fr)${BOARD_SECTION}(?:/|$)`, 0],
   ['jobboard_ticino', '^(?:/it)?/cerca-lavoro-ticino(?:/|$)', 0],
   ['jobboard_canton_it', `^${OPTIONAL_BOARD_LOCALE}${BOARD_SECTION}(?:/|$)`, 0],
-  // Ticino-wide pages, then every `{place}-{role}` leaf (municipality or canton).
-  ['role_landing', `^${OPTIONAL_LOCALE}/(?:lavoro|jobs|arbeit|travail)-(?:ticino|tessin)-[a-z0-9]|^${PROFESSION_CITY_SHAPE_SOURCE}(?:/|$)`, 0],
+  ['role_landing', `^${OPTIONAL_LOCALE}/(?:lavoro|jobs|arbeit|travail)-(?:ticino|tessin|${PROFESSION_CITY_SLUG_SOURCE})-[a-z0-9]`, 0],
   ['company', `^${OPTIONAL_LOCALE}/aziende`, 0],
   ['event_detail', EVENT_DETAIL, 0],
   ['article_detail', ARTICLE_DETAIL, 0],
