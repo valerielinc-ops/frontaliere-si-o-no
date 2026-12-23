@@ -195,6 +195,19 @@ jobs:
         timeout-minutes: 20
         run: node scripts/ci/publish-ui-release.mjs activate
 
+  # Without this job a rollback dispatched from another branch skips every job
+  # and the run ends green, as if the live interface had been restored.
+  rollback-refused:
+    name: Refuse a rollback outside main
+    if: inputs.rollback_release != '' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse
+        run: |
+          echo "::error::Nothing was rolled back: the live interface changes from main only. Dispatch again with --ref main."
+          exit 1
+
   rollback:
     name: Roll back a live UI release
     if: inputs.rollback_release != '' && github.ref == 'refs/heads/main'

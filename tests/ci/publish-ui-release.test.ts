@@ -211,6 +211,9 @@ describe('ui-fast-publish.yml', () => {
     // The branch is checked here, before any step can load a credential.
     expect(workflow.jobs.rollback.if).toBe("inputs.rollback_release != '' && github.ref == 'refs/heads/main'");
     expect(workflow.jobs.rollback.steps.at(-1).run).toBe('node scripts/ci/publish-ui-release.mjs rollback');
+    // From another branch the run must go red, not skip every job and pass.
+    expect(workflow.jobs['rollback-refused'].if).toBe("inputs.rollback_release != '' && github.ref != 'refs/heads/main'");
+    expect(workflow.jobs['rollback-refused'].steps.at(-1).run).toContain('exit 1');
   });
 
   it('gives the build every bundled Remote Config value and no credential', () => {
