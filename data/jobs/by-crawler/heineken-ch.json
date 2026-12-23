@@ -1,7 +1,7 @@
 {
   "crawlerKey": "heineken-ch",
-  "assembledAt": "2026-12-22T21:57:01.100Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T09:26:23.685Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "heineken-ch-3ed8481a3b74",
@@ -51,7 +51,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=127858&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:56.375Z",
+      "crawledAt": "2026-12-23T09:25:18.084Z",
       "previousSlugsByLocale": {
         "de": [
           "chauffeur-kat-c-e-heineken-ch-luzern",
@@ -60,7 +60,6 @@
           "autista-c-e-orion-heineken-switzerland-luzern"
         ],
         "it": [
-          "autista-di-camion-heineken-switzerland-content-width-device-width-bteei3",
           "autista-c-e-heineken-switzerland-content-width-device-width",
           "driver-c-e-heineken-switzerland-content-width-device-width",
           "chauffeur-c-e-heineken-switzerland-content-width-device-width",
@@ -79,7 +78,8 @@
           "chauffeur-c-e-heineken-switzerland-ungsvolle-aufgabe-erfolgreich-zu-erfullen",
           "autista-di-camion-heineken-switzerland-content-width-device-width",
           "chauffeur-de-camion-heineken-switzerland-content-width-device-width",
-          "titre-truck-driver-heineken-switzerland-content-width-device-width"
+          "titre-truck-driver-heineken-switzerland-content-width-device-width",
+          "autista-di-camion-heineken-switzerland-content-width-device-width-bteei3"
         ],
         "en": [
           "driver-cat-c-e-heineken-switzerland-luzern",
@@ -140,7 +140,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:55:56.375Z",
+      "validThrough": "2027-01-22T09:25:18.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -191,7 +191,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=164139&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:48.517Z",
+      "crawledAt": "2026-12-23T09:25:09.475Z",
       "previousSlugsByLocale": {
         "de": [
           "chauffeur-kat-c1-c-wintersaison-2026-27-chur-arosa-heineken-ch-arosa"
@@ -225,7 +225,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:55:48.517Z",
+      "validThrough": "2027-02-08T09:25:09.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -276,7 +276,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169100&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:40.467Z",
+      "crawledAt": "2026-12-23T09:25:01.753Z",
       "requirementsByLocale": {},
       "previousSlugs": [
         "brand-management-intern-schweizer-biermarken-m-w-d-heineken-ch-luzern",
@@ -315,7 +315,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:55:40.467Z",
+      "validThrough": "2027-02-20T09:25:01.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169210&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:32.269Z",
+      "crawledAt": "2026-12-23T09:24:53.628Z",
       "requirementsByLocale": {
         "it": [
           "La conoscenza di SAP e degli strumenti di dati di mercato e dei clienti come AC Nielsen è un vantaggio.",
@@ -414,7 +414,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:55:32.269Z",
+      "validThrough": "2027-02-24T09:24:53.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +465,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=169299&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:24.077Z",
+      "crawledAt": "2026-12-23T09:24:45.477Z",
       "previousSlugs": [
         "manager-corporate-affairs-w-m-d-switzerland-heineken-ch-luzern"
       ],
@@ -490,7 +490,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:55:24.077Z",
+      "validThrough": "2027-02-24T09:24:45.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170211&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:16.443Z",
+      "crawledAt": "2026-12-23T09:24:37.326Z",
       "requirementsByLocale": {
         "it": [
           "formazione completa come Logista AFC/EBA o esperienza pluriennale nella Logistica di magazzino."
@@ -581,7 +581,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:55:16.443Z",
+      "validThrough": "2027-03-16T09:24:37.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +632,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170422&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:08.105Z",
+      "crawledAt": "2026-12-23T09:24:29.759Z",
       "previousSlugs": [
         "teamleader-planner-trading-articles-m-w-d-heineken-ch-luzern"
       ],
@@ -660,7 +660,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:55:08.105Z",
+      "validThrough": "2027-03-19T09:24:29.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -711,7 +711,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170421&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:55:01.041Z",
+      "crawledAt": "2026-12-23T09:24:21.416Z",
       "previousSlugs": [
         "demand-planerin-m-w-d-heineken-ch-luzern"
       ],
@@ -742,7 +742,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:55:01.041Z",
+      "validThrough": "2027-03-19T09:24:21.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170486&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:54:52.184Z",
+      "crawledAt": "2026-12-23T09:24:13.782Z",
       "previousSlugs": [
         "logistikerin-m-w-d-heineken-ch-luzern",
         "logistikerin-m-w-d-heineken-switzerland-luzern"
@@ -831,7 +831,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:54:52.184Z",
+      "validThrough": "2027-03-19T09:24:13.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -882,7 +882,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?company=C0000032666P&career_job_req_id=170146&career_ns=job_application",
       "source": "Heineken Switzerland Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:54:44.356Z",
+      "crawledAt": "2026-12-23T09:24:05.541Z",
       "previousSlugs": [
         "chauffeurin-m-w-d-heineken-ch-chur",
         "chauffeurin-m-w-d-heineken-switzerland-chur"
@@ -917,7 +917,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:54:44.356Z",
+      "validThrough": "2027-03-19T09:24:05.541Z",
       "validThroughSource": "last-observed-window"
     }
   ]

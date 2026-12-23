@@ -1313,7 +1313,6 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-11T21:33:46.187Z",
     "previousSlugs": [
-      "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
       "med-praxisassistent-in-o-fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
       "med-praxisassistent-in-oder-fachfrau-mann-gesundheit-lindenhofgruppe-ch",
       "salute-professionale-lindenhofgruppe-sonnenhofspital",
@@ -1332,12 +1331,14 @@
       "sante-professionnelle-lindenhofgruppe-bern-ede4bc",
       "infirmier-ere-professionnel-le-lindenhofgruppe-bern",
       "sante-professionnelle-lindenhofgruppe-bern",
-      "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
+      "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
+      "fachfrau-mann-gesundheit-lindenhofgruppe-ch",
+      "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5"
     ],
     "previousSlugsByLocale": {
       "it": [
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad",
-        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5",
         "med-praxisassistent-in-o-fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
         "med-praxisassistent-in-oder-fachfrau-mann-gesundheit-lindenhofgruppe-ch",
         "salute-professionale-lindenhofgruppe-sonnenhofspital",
@@ -1349,6 +1350,7 @@
         "fachfrau-mann-gesundheit-lindenhofgruppe-bern",
         "salute-professionale-lindenhofgruppe-bern",
         "salute-professionale-lindenhofgruppe-bern-d2f9c0",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
       ],
       "en": [
@@ -1359,6 +1361,7 @@
         "healthcare-professional-lindenhofgruppe-bern",
         "professional-health-lindenhofgruppe-bern",
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch-2",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5",
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
       ],
       "fr": [
@@ -1370,10 +1373,13 @@
         "infirmier-ere-professionnel-le-lindenhofgruppe-bern",
         "sante-professionnelle-lindenhofgruppe-bern",
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch-2",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5",
         "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
       ],
       "de": [
-        "med-praxisassistent-in-oder-fachfrau-mann-gesundheit-lindenhofgruppe-ch"
+        "med-praxisassistent-in-oder-fachfrau-mann-gesundheit-lindenhofgruppe-ch",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad"
       ]
     },
     "postalCode": "3012",
@@ -1387,17 +1393,20 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital": "BE",
-        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE"
+        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5": "BE"
       },
       "en": {
-        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE"
+        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5": "BE"
       },
       "fr": {
-        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE"
+        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5": "BE"
       },
       "de": {
-        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE"
+        "fachfrau-mann-gesundheit-lindenhofgruppe-ch-8967a9ad": "BE",
+        "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital-20955cd5": "BE"
       }
     }
   },
