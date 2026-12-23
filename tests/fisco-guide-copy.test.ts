@@ -19,8 +19,9 @@ vi.mock('@/services/i18n', () => ({
       return Object.entries(params).reduce((text, [name, v]) => text.replaceAll(`{${name}}`, String(v)), value ?? key);
     },
   }),
+  useLocale: () => [state.locale, () => {}],
 }));
-vi.mock('@/services/router', () => ({ getHashSection: () => state.step, pushRoute: () => {} }));
+vi.mock('@/services/router', () => ({ getHashSection: () => state.step, pushRoute: () => {}, buildPath: () => '/' }));
 vi.mock('@/services/lazyRetry', () => ({ lazyRetry: () => () => null }));
 vi.mock('@/services/authService', () => ({
   useAuth: () => ({ user: null, signIn: () => {}, signInFacebook: () => {} }),
@@ -35,6 +36,7 @@ vi.mock('@/components/shared/EmailConsentCheckbox', () => ({ default: () => null
 const { default: SwissTaxReturn, WITHHOLDING_EXAMPLE_2026 } = await import('@/components/fisco/SwissTaxReturn');
 const { default: TaxReturnGuide } = await import('@/components/fisco/TaxReturnGuide');
 const { default: TaxCalendar } = await import('@/components/fisco/TaxCalendar');
+const { default: NewFrontierTaxSimHub } = await import('@/components/fisco/NewFrontierTaxSimHub');
 const { ticinoTariffRate } = await import('@/services/withholdingTariffTi');
 const { calculateSimulation } = await import('@/services/calculationService');
 const { DEFAULT_INPUTS } = await import('@/constants');
@@ -107,18 +109,64 @@ describe('calendario fiscale', () => {
   });
 });
 
+/**
+ * Conto rifatto qui a mano, senza il motore. Righe della tabella ufficiale AFC
+ * (https://www.estv2.admin.ch/qst/2026/loehne/tar26ti.zip, file tar26ti.txt): da 4'951 a
+ * 5'000 CHF al mese, A0N = 0840 e R0N = 0670, in centesimi di punto percentuale.
+ */
 describe('confronto tra vecchio e nuovo frontaliere a 60’000 CHF', () => {
-  const base = { ...DEFAULT_INPUTS, annualIncomeCHF: 60_000, age: 35, healthInsuranceCHF: 0 };
-  const old = calculateSimulation({ ...base, frontierWorkerType: 'OLD' }).itResident.netIncomeAnnual;
-  const next = calculateSimulation({ ...base, frontierWorkerType: 'NEW' }).itResident.netIncomeAnnual;
-  const hundreds = (value: number) => String(Math.round(value / 100) * 100);
+  const gross = 60_000;
+  const A0 = 0.084;
+  const R0 = 0.067;
+  const EUR_PER_CHF = 1.08;
+  // AVS/AI/IPG 5,3%, AD 1,1%, infortuni 0,7%, malattia 0,8%; LPP a 35 anni: metà del 10% oltre la deduzione di coordinamento.
+  const social = gross * (0.053 + 0.011 + 0.007 + 0.008) + (gross - 26_460) * 0.10 / 2;
+  const oldNet = gross - social - gross * A0;
 
-  it.each(LOCALES)('netti e aliquote in %s escono dal motore del calcolatore', locale => {
-    expect(numbers(TEXTS[locale]['fisco.table.row5.old'])).toContain(hundreds(old));
-    expect(numbers(TEXTS[locale]['fisco.table.row5.new'])).toContain(hundreds(next));
-    const rates = TEXTS[locale]['fisco.faq.a1'].replace(/,/g, '.');
-    for (const code of ['A0', 'R0']) {
-      expect(rates, code).toContain((ticinoTariffRate(code, 60_000, 2026)! * 100).toFixed(1));
+  // IRPEF 2026: 23% fino a 28.000 euro, 33% fino a 50.000; detrazione art. 13 TUIR;
+  // credito ridotto in proporzione alla parte di stipendio tassata in Italia (art. 165 c. 10).
+  const taxable = (gross - social) * EUR_PER_CHF - 10_000;
+  const irpef = 28_000 * 0.23 + (taxable - 28_000) * 0.33 - 1_910 * (50_000 - taxable) / 22_000;
+  const credit = gross * R0 * EUR_PER_CHF * taxable / (gross * EUR_PER_CHF);
+  const newNet = gross - social - gross * R0 - (irpef - credit + taxable * 0.02) / EUR_PER_CHF;
+
+  const shown = (value: number) => String(Math.round(value / 100) * 100);
+  const percent = (rate: number) => (rate * 100).toFixed(1);
+
+  it.each(LOCALES)('netti, aliquote e ipotesi in %s coincidono con il conto', locale => {
+    const copy = TEXTS[locale];
+    expect(numbers(copy['fisco.table.row5.old'])).toContain(shown(oldNet));
+    expect(numbers(copy['fisco.table.row5.new'])).toContain(shown(newNet));
+    for (const text of [copy['fisco.faq.a1'], copy['fisco.table.note']]) {
+      expect(text.replace(/,/g, '.')).toContain(percent(A0));
+      expect(text.replace(/,/g, '.')).toContain(percent(R0));
     }
+    const note = copy['fisco.table.note'].replace(/,/g, '.');
+    for (const assumption of ['5.3', '1.1', '0.7', '0.8', '1.08']) expect(note).toContain(assumption);
+  });
+
+  it('il motore del calcolatore dà gli stessi netti', () => {
+    const base = { ...DEFAULT_INPUTS, annualIncomeCHF: gross, age: 35, healthInsuranceCHF: 0, customExchangeRate: EUR_PER_CHF };
+    expect(calculateSimulation({ ...base, frontierWorkerType: 'OLD' }).itResident.netIncomeAnnual).toBeCloseTo(oldNet, 0);
+    expect(calculateSimulation({ ...base, frontierWorkerType: 'NEW' }).itResident.netIncomeAnnual).toBeCloseTo(newNet, 0);
+  });
+});
+
+describe('condizioni che un frontaliere deve leggere nelle quattro lingue', () => {
+  const DAILY = { it: 'ogni giorno', en: 'every day', de: 'täglich', fr: 'chaque jour' } as Record<string, string>;
+  const MONTHLY_RATE = { it: 'media del mese', en: 'monthly average', de: 'Monatsdurchschnitt', fr: 'moyenne du mois' } as Record<string, string>;
+
+  it.each(LOCALES)('la franchigia vale solo con il rientro quotidiano, in %s', locale => {
+    const html = render(locale, '', NewFrontierTaxSimHub);
+    const answer = html.split(/<[^>]+>/).find(text => text.includes('25/E'));
+    expect(answer).toContain(DAILY[locale]);
+    expect(html).toContain(MONTHLY_RATE[locale]);
+  });
+
+  it.each(LOCALES)('pilastro 3a e riscatti portano sempre la soglia del 90%%, in %s', locale => {
+    for (const key of ['calendar.d4.description', 'calendar.d16.description', 'taxReturn.directAnswer.svizzera', 'swissTaxReturn.overview.rettificaDesc']) {
+      expect(TEXTS[locale][key], key).toMatch(/90\s?%/);
+    }
+    expect(TEXTS[locale]['taxReturn.overview.whoMustFile3']).toContain(MONTHLY_RATE[locale]);
   });
 });

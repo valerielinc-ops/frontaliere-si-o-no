@@ -79,7 +79,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  'Parti dallo stipendio lordo annuo in CHF indicato nel contratto svizzero.',
  'Sottrai i contributi sociali: AVS 5,3%, AC 1,1%, LAINF, IGM e LPP (sul salario coordinato, minimo legale).',
  'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C o H negli altri casi.',
- 'Converti lo stipendio in euro. Nella dichiarazione vale il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino, non la media dell\'anno.',
+ 'Converti lo stipendio in euro. Nella dichiarazione vale il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese.',
  'Calcola l\'IRPEF italiana sul reddito estero meno la franchigia di \u20AC10.000.',
  'Detrai il credito d\'imposta per le imposte svizzere già pagate.',
  'Il risultato finale è il tuo stipendio netto mensile in euro.',
@@ -108,7 +108,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'La franchigia di \u20AC10.000 si applica sempre?',
- answer: 'No. Secondo l\'Agenzia delle Entrate (circolare 25/E del 2023) la soglia di \u20AC10.000 vale per i lavoratori frontalieri in generale: la distanza oltre 20 km non la esclude da sola. Verifica le condizioni di lavoro continuativo ed esclusivo.',
+ answer: 'No. Vale dal 2024, senza una data di fine, per i frontalieri che rientrano ogni giorno e pagano le imposte anche in Italia, compresi quelli che abitano fuori dai comuni dell\'elenco. Chi rientra una volta alla settimana non può contarci. Chi è vecchio frontaliere non ne ha bisogno: è tassato solo in Svizzera. Fonte: Agenzia delle Entrate, circolare 25/E del 2023.',
  },
  {
  question: 'Devo fare la dichiarazione dei redditi in Italia?',
@@ -170,7 +170,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  'Start from the gross annual salary in CHF stated in your Swiss contract.',
  'Deduct social contributions: AVS 5.3%, unemployment 1.1%, accident insurance, sickness benefits, and LPP (on the coordinated salary, legal minimum).',
  'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C or H in the other cases.',
- 'Convert the salary into euros. In the tax return, use the exchange rate of the day you received it, or of the closest previous day, not the yearly average.',
+ 'Convert the salary into euros. In the tax return, use the exchange rate of the day you received it, or of the closest previous day. Only if no rate was set on those days do you use the monthly average.',
  'Calculate Italian IRPEF on foreign income minus the EUR 10,000 franchise.',
  'Deduct the tax credit for Swiss taxes already paid.',
  'The result is your monthly net salary in euros.',
@@ -199,7 +199,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Does the EUR 10,000 franchise always apply?',
- answer: 'No. According to the Agenzia delle Entrate (circular 25/E of 2023) the EUR 10,000 threshold applies to cross-border workers in general: living beyond 20 km does not exclude it by itself. Check the conditions on continuous and exclusive employment.',
+ answer: 'No. Since 2024, with no end date, it applies to cross-border workers who return home every day and are also taxed in Italy, including those who live outside the listed municipalities. If you return once a week, you cannot count on it. Old cross-border workers do not need it: they are taxed only in Switzerland. Source: Agenzia delle Entrate, circular 25/E of 2023.',
  },
  {
  question: 'Do I need to file a tax return in Italy?',
@@ -261,7 +261,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  'Ausgangspunkt ist das Bruttojahresgehalt in CHF laut Schweizer Vertrag.',
  'Sozialabzüge abziehen: AHV 5,3%, ALV 1,1%, UVG, KTG und BVG (auf dem koordinierten Lohn, gesetzliches Minimum).',
  'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U für neue Grenzgänger (bereits zu 80%), A, B, C oder H in den anderen Fällen.',
- 'Lohn in Euro umrechnen. In der Steuererklärung gilt der Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages, nicht der Jahresdurchschnitt.',
+ 'Lohn in Euro umrechnen. In der Steuererklärung gilt der Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages. Nur wenn an diesen Tagen kein Kurs festgelegt wurde, gilt der Monatsdurchschnitt.',
  'Italienische IRPEF auf das ausländische Einkommen abzüglich der EUR 10.000 Franchise berechnen.',
  'Steuergutschrift für bereits gezahlte Schweizer Steuern abziehen.',
  'Das Ergebnis ist Ihr monatliches Nettogehalt in Euro.',
@@ -289,8 +289,8 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  answer: 'Wer im Tessin, in Graubünden oder im Wallis arbeitet, in einer italienischen Gemeinde der Liste wohnt, in der Regel täglich nach Hause zurückkehrt und kein alter Grenzgänger ist. Alt ist, wer schon zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger arbeitete und dabei in einer Gemeinde wohnte, die der Arbeitskanton damals als Grenzgemeinde anerkannte. Neue Grenzgänger zahlen in der Schweiz 80 % der ordentlichen Quellensteuer und deklarieren denselben Lohn in Italien.',
  },
  {
- question: 'Gilt die Franchise von EUR 10.000 immer?',
- answer: 'Nein. Laut Agenzia delle Entrate (Rundschreiben 25/E von 2023) gilt die Schwelle von EUR 10.000 für Grenzgänger allgemein: Ein Wohnsitz jenseits von 20 km schliesst sie nicht allein aus. Prüfen Sie die Bedingungen zur dauerhaften und ausschliesslichen Beschäftigung.',
+ question: 'Gilt der Freibetrag von EUR 10.000 immer?',
+ answer: 'Nein. Er gilt seit 2024 ohne Enddatum für Grenzgänger, die täglich nach Hause zurückkehren und auch in Italien Steuern zahlen, auch wenn sie ausserhalb der Gemeinden der Liste wohnen. Wer nur einmal pro Woche zurückkehrt, kann nicht damit rechnen. Alte Grenzgänger brauchen ihn nicht: Sie werden nur in der Schweiz besteuert. Quelle: Agenzia delle Entrate, Rundschreiben 25/E von 2023.',
  },
  {
  question: 'Muss ich in Italien eine Steuererklärung abgeben?',
@@ -352,7 +352,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  'Partez du salaire brut annuel en CHF indiqué dans votre contrat suisse.',
  'Déduisez les cotisations sociales : AVS 5,3%, AC 1,1%, LAA, IJM et LPP (sur le salaire coordonné, minimum légal).',
  'Lisez l\'impôt à la source tessinois dans le bon barème : R, S, T ou U pour les nouveaux frontaliers (déjà à 80%), A, B, C ou H dans les autres cas.',
- 'Convertissez le salaire en euros. Dans la déclaration, on utilise le cours du jour où vous l\'avez reçu, ou du jour précédent le plus proche, pas la moyenne de l\'année.',
+ 'Convertissez le salaire en euros. Dans la déclaration, on utilise le cours du jour où vous l\'avez reçu, ou du jour précédent le plus proche. La moyenne du mois ne sert que si aucun cours n\'a été fixé ces jours-là.',
  'Calculez l\'IRPEF italienne sur le revenu étranger moins la franchise de 10 000 EUR.',
  'Déduisez le crédit d\'impôt pour les impôts suisses déjà payés.',
  'Le résultat est votre salaire net mensuel en euros.',
@@ -381,7 +381,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'La franchise de 10 000 EUR s\'applique-t-elle toujours ?',
- answer: 'Non. Selon l\'Agenzia delle Entrate (circulaire 25/E de 2023), le seuil de 10 000 EUR vaut pour les frontaliers en général : résider au-delà de 20 km ne l\'exclut pas à lui seul. Vérifiez les conditions de travail continu et exclusif.',
+ answer: 'Non. Depuis 2024 et sans date de fin, elle vaut pour les frontaliers qui rentrent chaque jour et paient aussi l\'impôt en Italie, y compris ceux qui habitent hors des communes de la liste. Qui rentre une fois par semaine ne peut pas compter dessus. Les anciens frontaliers n\'en ont pas besoin : ils sont imposés uniquement en Suisse. Source : Agenzia delle Entrate, circulaire 25/E de 2023.',
  },
  {
  question: 'Dois-je faire une déclaration de revenus en Italie ?',

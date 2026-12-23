@@ -3,6 +3,7 @@
  * fiscale. L'anno è quello in cui si paga o si dichiara (nel 2027: redditi 2026).
  *
  * Fonti 2026: istruzioni 730/2026 e istruzioni Redditi Persone fisiche 2026 (Agenzia delle Entrate).
+ *  CU e 730 integrativo del 2026 seguono le stesse norme del 2027: 16 marzo; il 25 ottobre 2026 è domenica, quindi il 26.
  * Fonti 2027: i termini annuali di legge, letti su Normattiva nel testo in vigore dal 1.1.2027.
  *  - CU: D.P.R. 322/1998 art. 4 c. 6-quater (16 marzo).
  *  - Precompilata: D.Lgs. 141/2026 art. 66 (30 aprile).
