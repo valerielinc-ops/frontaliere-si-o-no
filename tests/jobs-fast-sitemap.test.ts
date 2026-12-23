@@ -162,6 +162,26 @@ describe("jobs-fast sitemap merge", () => {
     expect(stalePublishedActiveJobDetailLocs(sources, allowlist, null).size).toBe(0);
   });
 
+  it("keeps the Ticino municipality hubs and a live job whose slug starts like a category hub", () => {
+    const base = "https://frontaliereticino.ch";
+    const hubs = [
+      `${base}/de/jobs-im-tessin/lavizzara/`,
+      `${base}/de/jobs-im-tessin/collina-d-oro/`,
+    ];
+    const categoryManager = `${base}/de/jobs-im-tessin/category-manager-acme-lugano/`;
+    const retiredCategoryManager = `${base}/de/jobs-im-tessin/category-manager-acme-chiasso/`;
+    const retired = `${base}/de/jobs-im-tessin/retired-job/`;
+    const removals = stalePublishedActiveJobDetailLocs(
+      new Map([[
+        "/sitemap-jobs-ticino-de.xml",
+        rootXml([...hubs, categoryManager, retiredCategoryManager, retired].map(urlEntry)),
+      ]]),
+      new Set([categoryManager]),
+      new Set(),
+    );
+    expect([...removals.get("/sitemap-jobs-ticino-de.xml")]).toEqual([retiredCategoryManager, retired]);
+  });
+
   it("lists only active job-detail sitemap files from the sitemap index", () => {
     const xml = indexXml([
       "sitemap-jobs.xml",

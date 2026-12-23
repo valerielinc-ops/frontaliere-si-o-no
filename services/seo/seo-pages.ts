@@ -392,7 +392,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'IRPEF e perché riguarda anche i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "L’IRPEF è l’imposta italiana sul reddito delle persone fisiche. Riguarda il salario svizzero dei nuovi frontalieri fiscali perché l’accordo prevede imposizione italiana con credito per l’imposta svizzera. Il salario dei vecchi frontalieri qualificati dall’articolo 9 resta invece soggetto alla sola imposizione svizzera. Non basta una data di assunzione per stabilire il regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { '@type': 'Question', name: "Quali sono gli scaglioni IRPEF 2026 per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Nel 2026 gli scaglioni IRPEF italiani sono: 23% fino a €28.000, 33% tra €28.000 e €50.000, 43% oltre €50.000. A questi si sommano addizionale regionale (1,23%–3,33%) e comunale (0–0,9%). Per i nuovi frontalieri, i primi €10.000 di reddito svizzero convertito in EUR sono esenti grazie alla franchigia." } },
- { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Il reddito lordo svizzero va convertito in euro al cambio medio annuo BCE dell'anno d'imposta e indicato nel quadro RC (lavoro dipendente estero) del Redditi PF o nel quadro C del 730. Va allegata copia della Lohnausweis svizzera. L'imposta alla fonte pagata in Svizzera si indica nel quadro CE come credito d'imposta per evitare la doppia tassazione." } },
+ { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
  { '@type': 'Question', name: "Come funziona il credito d'imposta per la doppia tassazione?", acceptedAnswer: { '@type': 'Answer', text: "Il credito d'imposta permette di detrarre dall'IRPEF italiana le imposte già pagate in Svizzera sullo stesso reddito. Il credito è limitato alla quota di IRPEF proporzionalmente riferita al reddito estero. In pratica si paga la differenza tra IRPEF italiana teorica e imposta alla fonte svizzera effettivamente versata, evitando la doppia imposizione come previsto dalla Convenzione contro le doppie imposizioni." } },
  { '@type': 'Question', name: "Cos'è l'acconto IRPEF e devo pagarlo anche come frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Sì. L'acconto IRPEF è un anticipo sulle tasse dell'anno in corso, pari al 100% dell'imposta dell'anno precedente (se superiore a €51,65), diviso in due rate: 40% a giugno e 60% a novembre. I nuovi frontalieri sono soggetti all'acconto a partire dal secondo anno di dichiarazione. Se non si paga, si applicano sanzioni e interessi." } },
  { '@type': 'Question', name: "Il vecchio frontaliere paga IRPEF sul reddito svizzero?", acceptedAnswer: { '@type': 'Answer', text: "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } }
@@ -443,7 +443,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { '@type': 'Question', name: "Cosa sono i ristorni fiscali per i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "I ristorni fiscali sono somme che i Cantoni Grigioni, Ticino e Vallese versano all'Italia a beneficio dei Comuni di frontiera. L'Accordo 2020 prevede il 40% dell'imposta lorda dei frontalieri dell'art. 9, fino all'anno fiscale 2033. Il pagamento avviene su un conto di Tesoreria intestato al MEF e le autorità italiane trasferiscono le somme ai Comuni." } },
  { '@type': 'Question', name: "Chi riceve i ristorni: i frontalieri o i comuni?", acceptedAnswer: { '@type': 'Answer', text: "I comuni italiani di frontiera, non i singoli frontalieri. Il comune usa i ristorni per finanziare infrastrutture e servizi locali (scuole, strade, trasporti, servizi sociali). Il frontaliere non riceve denaro direttamente, ma beneficia indirettamente attraverso migliori servizi nel proprio comune di residenza. Alcuni comuni hanno azzerato l'addizionale IRPEF grazie ai ristorni." } },
  { '@type': 'Question', name: "I ristorni cambiano con l’accordo fiscale Italia-Svizzera del 2020?", acceptedAnswer: { '@type': 'Answer', text: "L’articolo 9 prevede una compensazione all’Italia pari al 40% del gettito sui vecchi frontalieri fino all’anno fiscale 2033, senza riduzione graduale della percentuale. Dopo tale anno la Svizzera conserva il gettito. Questo non fa passare automaticamente i vecchi frontalieri al regime concorrente. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { '@type': 'Question', name: "Quali comuni italiani ricevono i ristorni?", acceptedAnswer: { '@type': 'Answer', text: "I comuni italiani entro 20 km dal confine svizzero nelle province di Como, Varese, Verbano-Cusio-Ossola, Sondrio (per il Canton Ticino e Grigioni) e i comuni confinanti per Canton Vallese e Giura. L'elenco è stabilito dalla Convenzione CH-IT del 1974 e aggiornato periodicamente. I principali beneficiari storici sono Como, Chiasso, Ponte Tresa, Luino e Varese." } },
+ { '@type': 'Question', name: "Quali comuni italiani ricevono i ristorni?", acceptedAnswer: { '@type': 'Answer', text: "I Cantoni Ticino, Grigioni e Vallese versano all'Italia il 40% dell'imposta dei vecchi frontalieri, fino all'anno fiscale 2033. Le autorità italiane trasferiscono poi le somme ai comuni di confine. Non è un rimborso per chi lavora." } },
  { '@type': 'Question', name: "Quanto valgono complessivamente i ristorni annui?", acceptedAnswer: { '@type': 'Answer', text: "L'Accordo fissa una percentuale, non un importo: il 40% dell'imposta lorda dei frontalieri dell'art. 9, fino all'anno fiscale 2033. Le somme dipendono dal gettito dei Cantoni. Lo Stato italiano garantisce inoltre ai Comuni di frontiera 89 milioni di euro l'anno (L. 83/2023 art. 10)." } },
  { '@type': 'Question', name: "I ristorni riguardano anche i nuovi frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "No. Per i nuovi frontalieri la Svizzera applica l'80% dell'imposta alla fonte ordinaria e non è prevista alcuna compensazione: l'Italia tassa il reddito con credito per l'imposta svizzera." } }
  ],
@@ -560,7 +560,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'AVS e chi è tenuto a versare i contributi?", acceptedAnswer: { '@type': 'Answer', text: "L'AVS (Assicurazione Vecchiaia e Superstiti) è il primo pilastro del sistema pensionistico svizzero. Tutti i lavoratori dipendenti in Svizzera, compresi i frontalieri, versano il 5,3% del salario lordo; il datore di lavoro contribuisce con un altro 5,3%. Il prelievo è obbligatorio e compare automaticamente in busta paga sotto la voce AVS/AI/IPG (5,3% = 4,35% AVS + 0,7% AI + 0,25% IPG)." } },
- { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per coppie (o singoli sopra un certo reddito medio rivalutato)." } },
+ { '@type': 'Question', name: "Quando ho diritto alla pensione AVS?", acceptedAnswer: { '@type': 'Answer', text: "L'età ordinaria di pensionamento AVS è 65 anni per gli uomini e, dal 2028, 65 anni anche per le donne (aumento graduale da 64). La rendita piena (scala 44) richiede 44 anni contributivi. Ogni anno mancante riduce la rendita di 1/44. Esempio 2026: rendita minima CHF 1.260/mese, rendita massima CHF 2.520/mese per una persona. Le due rendite di una coppia sposata non superano insieme il 150% della massima: CHF 3.780/mese." } },
  { '@type': 'Question', name: "Posso cumulare AVS e pensione INPS italiana?", acceptedAnswer: { '@type': 'Answer', text: "Sì, grazie alla totalizzazione prevista dall'Accordo CH-UE. I periodi contributivi svizzeri e italiani si sommano per raggiungere il diritto minimo a pensione in entrambi i Paesi. Ogni Stato paga però la propria quota in proporzione (pro-rata) agli anni di contribuzione effettivi. Non si ottiene quindi doppia pensione piena: si riceve la quota svizzera per gli anni AVS e la quota italiana per gli anni INPS." } },
  { '@type': 'Question', name: "Cosa succede all'AVS se torno a lavorare in Italia?", acceptedAnswer: { '@type': 'Answer', text: "I contributi AVS versati restano accreditati a vita sul conto individuale AVS svizzero. Al compimento dei 65 anni si percepisce la pensione pro-rata direttamente in Italia tramite bonifico dalla Cassa di Compensazione. Non è possibile riscuotere l'AVS in anticipo come capitale (a differenza del 2° pilastro LPP): l'AVS si riceve solo sotto forma di rendita mensile." } },
  { '@type': 'Question', name: "Come verifico i miei contributi AVS maturati?", acceptedAnswer: { '@type': 'Answer', text: "Si richiede l'estratto conto individuale (ECI) gratuito alla Cassa Cantonale di Compensazione del cantone dove si lavora (per il Ticino: IAS Ticino). È disponibile online sul portale AHV-eco.ch con autenticazione SwissID. L'estratto mostra i contributi anno per anno: è fondamentale controllarlo ogni 5 anni per individuare buchi contributivi prima che diventino irreversibili dopo 5 anni di prescrizione." } },
@@ -632,7 +632,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è il tasso di cambio CHF/EUR per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Il tasso di cambio CHF/EUR è il rapporto tra franco svizzero ed euro. Indica quanti euro corrispondono a 1 franco (o viceversa). Per un frontaliere è cruciale: determina quanto vale in euro lo stipendio ricevuto in CHF, quanto si pagano le tasse italiane convertendo il reddito svizzero, e quanto costa convertire ogni mese gli stipendi in euro per le spese in Italia. Oscillazioni dell'1% su uno stipendio di CHF 5.000 valgono €50 al mese." } },
- { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "L'Agenzia delle Entrate richiede il cambio medio annuo BCE dell'anno fiscale per convertire il reddito svizzero. Questo valore è pubblicato ufficialmente dall'Agenzia delle Entrate ogni anno (circolare dedicata). Non si usa il cambio giornaliero né quello della banca. Esempio: per il 2025 la media dei tassi di riferimento BCE è circa CHF 1 = €1,067 (da confermare nelle tabelle ufficiali). Usare il cambio sbagliato è un errore frequente che può causare ricalcoli." } },
+ { '@type': 'Question', name: "Quale tasso di cambio si usa in dichiarazione dei redditi italiana?", acceptedAnswer: { '@type': 'Answer', text: "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
  { '@type': 'Question', name: "Conviene cambiare CHF in EUR con la banca o con Wise?", acceptedAnswer: { '@type': 'Answer', text: "Wise e Revolut applicano il cambio interbancario con markup 0,25–0,5%, mentre banche tradizionali applicano markup 2–3%. Per un frontaliere che cambia CHF 5.000/mese, la differenza è CHF 100–150/mese, ovvero CHF 1.200–1.800/anno. PostFinance, UBS e Credit Suisse hanno spread più alti; N26 e Revolut offrono condizioni competitive. Molti frontalieri mantengono conto in CHF (svizzero) + conto in EUR (italiano o Wise)." } },
  { '@type': 'Question', name: "Come proteggersi dal rischio di cambio CHF/EUR?", acceptedAnswer: { '@type': 'Answer', text: "Le strategie principali: 1) Mantenere un conto CHF svizzero e convertire solo il necessario ogni mese; 2) Diversificare negli strumenti a cambio forward (Wise, Interactive Brokers) per bloccare un tasso; 3) Tenere un cuscinetto di liquidità CHF per evitare conversioni forzate in periodi di franco debole; 4) Considerare il franco come valuta di riserva (storicamente rifugio), quindi meno volatile in valore reale." } },
  { '@type': 'Question', name: "Il cambio CHF/EUR influisce sul mutuo in Italia?", acceptedAnswer: { '@type': 'Answer', text: "Sì, indirettamente. Le banche italiane valutano il reddito svizzero convertendolo in EUR al cambio attuale per calcolare la capacità di rimborso. Cambi sfavorevoli possono ridurre la somma concessa. Per mitigare, alcune banche accettano la media dei 12 cambi mensili ufficiali. Inoltre, chi ha un mutuo in euro paga con stipendio in franchi: un franco forte riduce la rata in termini relativi; un franco debole la aumenta." } },
@@ -742,7 +742,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Come funziona il calcolatore stipendio per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Inserisci il tuo stipendio lordo annuo in CHF, stato civile, numero di figli, comune di residenza e tipo di frontaliere (nuovo o vecchio). Il simulatore calcola automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte ticinese, IRPEF italiana con franchigia, e mostra il netto mensile in CHF e EUR." } },
- { "@type": "Question", "name": "Il calcolatore è aggiornato al 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il calcolatore utilizza le aliquote 2026: tabelle imposta alla fonte Ticino, scaglioni IRPEF, contributi AVS 5.3%, LPP per fascia d'età, e il tasso di cambio CHF/EUR aggiornato in tempo reale. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato." } },
+ { "@type": "Question", "name": "Il calcolatore è aggiornato al 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il calcolatore utilizza le aliquote 2026: tabelle imposta alla fonte Ticino, scaglioni IRPEF, contributi AVS 5.3%, LPP per fascia d'età, e il tasso di cambio CHF/EUR aggiornato in tempo reale. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato. Nel pannello «Stima dell’imposta alla fonte in Ticino» è selezionabile anche l'anno fiscale 2027, con la tariffa ufficiale; il confronto del netto resta sulle tariffe 2026." } },
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con uno stipendio lordo CH di CHF 60.000 il netto mensile è circa 3.200–3.500 €, superiore di 800–1.200 € rispetto all'equivalente italiano. La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
@@ -756,12 +756,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  guide: {
- title: 'Guida frontaliere Svizzera 2026: permesso G, tasse e dogana',
- h1: 'Frontalieri Svizzera — guida completa 2026 a permesso G, tasse, dogana e primo giorno',
- description: 'Guida frontalieri Svizzera 2026: permesso G, tasse, LAMal, dogana, auto e primo giorno. Requisiti, costi e strumenti pratici.',
+ title: 'Guida frontaliere Svizzera 2027: permesso G, tasse e dogana',
+ h1: 'Frontalieri Svizzera — guida completa 2027 a permesso G, tasse, dogana e primo giorno',
+ description: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana, auto e primo giorno. Requisiti, costi e strumenti pratici.',
  keywords: 'frontalieri svizzera, guida frontaliere svizzera, permesso g come ottenerlo, nuovo accordo frontalieri 2026, primo giorno frontaliere, dogana svizzera tempi, trasferire auto svizzera, disoccupazione frontaliere, comuni di frontiera svizzera, lamal frontalieri',
- ogTitle: 'Guida frontaliere Svizzera 2026 — permesso G, tasse e dogana',
- ogDescription: 'Guida frontalieri Svizzera 2026: permesso G, tasse, LAMal, dogana e auto. Requisiti, costi e checklist pratiche per iniziare.',
+ ogTitle: 'Guida frontaliere Svizzera 2027 — permesso G, tasse e dogana',
+ ogDescription: 'Guida frontalieri Svizzera 2027: permesso G, tasse, LAMal, dogana e auto. Requisiti, costi e checklist pratiche per iniziare.',
  canonicalPath: '/guida-frontaliere/',
  structuredData: [
  {
@@ -953,7 +953,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si compila il modello 730 da frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il nuovo frontaliere dichiara il reddito CH al quadro C (redditi da lavoro dipendente) convertito in EUR al cambio medio annuo BNS, compila il rigo RC6 per i contributi AVS deducibili, applica la franchigia €10.000 al rigo C14, e inserisce l'imposta alla fonte pagata al rigo CR10 per il credito d'imposta estero. Serve il certificato di salario CH (Lohnausweis) rilasciato dal datore entro gennaio. La scadenza 730 è il 30 settembre."
+ "text": "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Il termine del 730/2026 era il 30 settembre 2026. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  },
  {
@@ -961,7 +961,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per un nuovo frontaliere l'omessa dichiarazione del reddito CH è evasione fiscale: scambio automatico di informazioni CRS tra CH e IT dal 2018 rende la scoperta quasi certa. Sanzioni: 120–240% dell'IRPEF non versata, più interessi legali (~3% annui), più obbligo di ravvedimento operoso. Per redditi sopra €50.000 scatta anche la denuncia penale (D.lgs 74/2000). Un vecchio frontaliere è esente dall'IRPEF ma deve comunque compilare il quadro RW se detiene conti CH."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  }
  ]
@@ -1105,7 +1105,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta per evitare la doppia tassazione?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Le imposte pagate in Svizzera (imposta alla fonte) vengono detratte dall'IRPEF italiana tramite il credito d'imposta nel quadro CE della dichiarazione dei redditi. Il credito non può superare la quota di IRPEF relativa al reddito estero."
+ "text": "L'imposta pagata in Svizzera si scala dall'IRPEF con il credito d'imposta. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Il credito non può superare la quota di IRPEF relativa al reddito svizzero."
  }
  },
  {
@@ -1272,13 +1272,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  transport: {
- title: 'Trasporti Frontalieri Ticino 2026 | Treno, Auto, Car-Sharing',
- description: 'Calcola i costi reali di trasporto per frontalieri: auto (carburante, usura, pedaggi), treno (Trenitalia, FFS), bus transfrontalieri. Confronta convenienza.',
+ title: 'Trasporti frontalieri Ticino: treno o auto Como-Lugano',
+ description: 'Treno o auto tra Como e Lugano: abbonamento Arcobaleno e benzina a confronto su 20 giorni al mese, con listino, vignetta e costi da aggiungere.',
  keywords: 'costi trasporto frontalieri, calcolo costi auto, abbonamento treno svizzera, trenitalia frontalieri, ffs ticino, pedaggi autostrada, costo benzina diesel, usura auto, trasporti pubblici frontalieri',
  ogTitle: 'Calcolo Costi Trasporto Frontalieri | Auto vs Treno',
  ogDescription: '🚗 Calcola i costi reali di trasporto per frontalieri. Confronta auto, treno e bus per trovare la soluzione più conveniente!',
  canonicalPath: '/vivere-in-ticino/trasporti-frontalieri/',
- h1: 'Trasporti frontalieri Ticino 2026 — treni TILO, auto, car-sharing e abbonamenti',
+ h1: 'Trasporti frontalieri Ticino: treno, auto e abbonamenti',
  structuredData: {
  "@context": "https://schema.org",
  "@type": "WebPage",
@@ -1350,10 +1350,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pension: {
  title: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- description: 'Un frontaliere versa il 5,3% in AVS e il 5–9% in LPP. Con 30 anni a 70.000 CHF/anno, la rendita AVS è circa 1.800 CHF/mese. Calcola la pensione CH-IT.',
+ description: 'Un frontaliere versa il 5,3% in AVS e 3,5–9% in LPP. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la pensione CH-IT.',
  keywords: 'pensione frontalieri, calcolo lpp, avs svizzera, inps italia, secondo pilastro svizzera, contributi pensionistici, totalizzazione pensione, età pensionabile svizzera, previdenza frontalieri, cassa pensione ticino',
  ogTitle: 'Pensione Frontalieri AVS e LPP | Calcolo Previdenza CH-IT',
- ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (5–9%) + INPS italiano. Con 30 anni a 70.000 CHF, la rendita AVS è circa 1.800 CHF/mese. Calcola la tua previdenza combinata CH-IT.',
+ ogDescription: 'Pensione frontalieri: AVS (5,3% del lordo) + LPP (3,5–9%) + INPS italiano. Con 30 anni di contributi la rendita AVS è al massimo 1.718 CHF/mese. Calcola la tua previdenza combinata CH-IT.',
  canonicalPath: '/tasse-e-pensione/calcola-previdenza/',
  structuredData: [
  {
@@ -1567,7 +1567,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quando scade la dichiarazione dei redditi per frontalieri in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il Modello 730 scade il 30 settembre 2026, il Modello Redditi PF (ex Unico) scade il 2 novembre 2026 per l'invio telematico. Il pagamento del saldo IRPEF e primo acconto scade il 30 giugno 2026."
+ "text": "Il modello 730 si invia entro il 30 settembre. Il modello Redditi Persone fisiche scade per legge il 31 ottobre: nel 2026 e nel 2027 non è un giorno lavorativo, quindi il termine è il 2 novembre. Il saldo IRPEF e il primo acconto si pagano entro il 30 giugno. Le istruzioni 2027 dell'Agenzia delle Entrate e le proroghe possono ancora spostare le date."
  }
  },
  {
@@ -1575,7 +1575,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Entro quando va richiesta la rettifica TDR in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La richiesta di rettifica dell'imposta alla fonte (TDR) va presentata entro il 31 marzo dell'anno successivo a quello fiscale. Per il reddito 2025, la scadenza è il 31 marzo 2026."
+ "text": "In Ticino la correzione dell'imposta alla fonte si chiede online entro il 31 marzo dell'anno dopo: per il 2026, entro il 31 marzo 2027. I frontalieri dell'Accordo possono chiederla anche per i versamenti al pilastro 3a e i riscatti del secondo pilastro, se almeno il 90% dei loro redditi è imponibile in Svizzera. Il risparmio non è garantito: l'aliquota si calcola su tutti i redditi, anche italiani. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
  {
@@ -1583,7 +1583,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cosa succede se non dichiaro il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La mancata dichiarazione dei redditi esteri comporta sanzioni dal 120% al 240% dell'imposta dovuta, più interessi di mora. Per il quadro RW (monitoraggio conto svizzero) la sanzione va dal 3% al 15% delle somme non dichiarate."
+ "text": "Se non presenti la dichiarazione, la sanzione è del 120% dell'imposta dovuta in Italia, con un minimo di 250 euro, più gli interessi. Se la presenti ma lasci fuori lo stipendio svizzero, è del 70% della maggiore imposta. Una dichiarazione presentata entro 90 giorni dalla scadenza è ancora valida, e le sanzioni scendono se rimedi prima di un controllo. Se l'imposta evasa supera 50.000 euro, non presentare la dichiarazione può essere un reato. Chi deve segnalare conti esteri nel quadro RW e non lo fa paga dal 3% al 15% degli importi non dichiarati; di regola il frontaliere non deve segnalare il conto che ha nel Paese in cui lavora. Un vecchio frontaliere non dichiara lo stipendio svizzero in Italia. Fonti: D.Lgs. 471/1997, art. 1; D.L. 167/1990, art. 5; D.Lgs. 74/2000, art. 5. Dal 2027 queste regole stanno nel D.Lgs. 173/2024."
  }
  },
  {
@@ -1591,7 +1591,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quando viene emesso il certificato di salario svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il Lohnausweis (certificato di salario) viene emesso dal datore di lavoro svizzero entro il 31 gennaio dell'anno successivo. È il documento base per la dichiarazione dei redditi sia in Italia sia per la TDR in Svizzera."
+ "text": "Il datore di lavoro svizzero rilascia il certificato di salario (Lohnausweis) dopo la fine dell'anno. Riporta lo stipendio lordo, i contributi e l'imposta alla fonte trattenuta: serve per la dichiarazione dei redditi in Italia e, in Ticino, per chiedere la correzione dell'imposta alla fonte."
  }
  },
  {
@@ -1599,7 +1599,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quali sono le scadenze per il versamento dell'acconto IRPEF?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il primo acconto IRPEF (40%) scade il 30 giugno 2026. Il secondo acconto (60%) scade il 30 novembre 2026. Per importi inferiori a €257,52 l'acconto si versa in un'unica soluzione a novembre."
+ "text": "Il primo acconto IRPEF (40%) si paga entro il 30 giugno, il secondo (60%) entro il 30 novembre: vale per il 2026 e per il 2027. Se l'acconto è inferiore a 257,52 euro si paga in una sola volta a novembre. Una proroga può spostare le date."
  }
  }
  ]
@@ -1608,24 +1608,24 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  permits: {
- title: 'Permesso G Svizzera 2026: Requisiti, Costi e Durata 5 Anni',
+ title: 'Permesso G Svizzera 2027: Requisiti, Costi e Durata 5 Anni',
  h1: 'Permesso G e permessi di lavoro in Svizzera',
- description: 'Permesso G 2026 per frontalieri: residenza all’estero, contratto svizzero e rientro almeno settimanale. Requisiti e costi a confronto con B, C e L.',
+ description: 'Permesso G 2027 per frontalieri: residenza all’estero, contratto svizzero e rientro almeno settimanale. Requisiti e costi a confronto con B, C e L.',
  keywords: 'permesso g svizzera, permesso b svizzera, permesso c svizzera, permesso l svizzera, permesso frontaliere requisiti, permesso dimora svizzera, documenti permesso lavoro svizzera',
  ogTitle: 'Permessi Lavoro Svizzera | Guida G, B, C, L per Frontalieri',
- ogDescription: 'Permesso G: residenza principale all’estero, contratto CH e rientro almeno settimanale. Permesso B: dimora in Svizzera. Confronta G, B, C e L con requisiti, documenti e costi aggiornati 2026.',
+ ogDescription: 'Permesso G: residenza principale all’estero, contratto CH e rientro almeno settimanale. Permesso B: dimora in Svizzera. Confronta G, B, C e L con requisiti, documenti e costi aggiornati 2027.',
  canonicalPath: '/guida-frontaliere/permessi-di-lavoro/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Permesso G Svizzera 2026: Requisiti, Costi e Durata 5 Anni",
+ "headline": "Permesso G Svizzera 2027: Requisiti, Costi e Durata 5 Anni",
  "url": `${BASE_URL}/guida-frontaliere/permessi-di-lavoro/`,
  "description": "Guida completa ai permessi di lavoro in Svizzera: G (frontalieri), B (dimora), C (domicilio), L (breve durata)",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00"
+ "dateModified": "2026-12-23T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -1805,7 +1805,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  shopping: {
  title: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  description: 'Confronta i prezzi della spesa tra Migros, Coop, Aldi in Svizzera e Esselunga, Lidl, Eurospin in Italia. Mappa interattiva di 40+ supermercati di frontiera.',
- keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 300, indice convenienza zona confine',
+ keywords: 'prezzi supermercato svizzera vs italia, migros prezzi, coop svizzera caro, spesa frontiera ticino, supermercati confine svizzera italia, esselunga como prezzi, lidl italia vs lidl svizzera, denner prezzi, shopping transfrontaliero, aldi svizzera prezzi, eurospin como, risparmio spesa frontaliere, limite doganale CHF 150, indice convenienza zona confine',
  ogTitle: 'Prezzi Supermercato Svizzera vs Italia | Mappa e Confronto',
  ogDescription: '🛒 Mappa 40+ supermercati di frontiera + confronto prezzi 25 prodotti CH vs IT. Indice di convenienza per zona: risparmio fino al 42%!',
  canonicalPath: '/compara-servizi/confronta-prezzi-spesa/',
@@ -1837,7 +1837,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@type": "Question",
  "name": "Quali sono i limiti doganali per la spesa in Italia?",
- "acceptedAnswer": { "@type": "Answer", "text": "Il limite di franchigia doganale è di CHF 300 per persona al giorno. Oltre questa soglia, si applicano dazi e IVA svizzera (8.1%). Per carne e latticini esistono limiti quantitativi specifici: max 1 kg di carne, 1 kg di burro. L'alcol è soggetto a limiti separati." }
+ "acceptedAnswer": { "@type": "Answer", "text": "Per riportare in Svizzera la spesa fatta in Italia: la franchigia è di 150 franchi a persona al giorno e vale anche per i bambini. Se il totale supera 150 franchi, l'IVA svizzera si paga su tutto il valore: 2,6% per gli alimenti, 8,1% per il resto. Ci sono anche limiti di quantità a persona: 1 kg di carne, 1 kg o litro di burro e panna, 5 litri di bevande fino a 18% vol e 1 litro oltre 18% vol. Oltre queste quantità si paga il dazio." }
  },
  {
  "@type": "Question",
@@ -1933,8 +1933,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  border: {
- title: 'Traffico Dogana Chiasso 2026: Attese e Brogeda Live',
- description: 'Traffico dogana Chiasso 2026: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
+ title: 'Traffico Dogana Chiasso 2027: Attese e Brogeda Live',
+ description: 'Traffico dogana Chiasso 2027: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
  keywords: 'traffico dogana chiasso brogeda, tempi di attesa dogana chiasso, coda dogana chiasso, valichi frontiera svizzera italia, dogana chiasso, tempi attesa dogana, ponte tresa orari, gaggiolo brogeda, stabio valico, percorsi alternativi frontiera, coda brogeda',
  ogTitle: 'Traffico Dogana Chiasso Brogeda | Tempi di Attesa e Code',
  ogDescription: 'Traffico dogana Chiasso e Brogeda: tempi di attesa live, webcam e valichi alternativi per evitare le code.',
@@ -1959,7 +1959,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "A che ora c'è più traffico alla dogana di Chiasso?", "acceptedAnswer": { "@type": "Answer", "text": "Le ore di punta sono 7:00-8:30 (ingresso in Svizzera) e 17:00-18:30 (rientro in Italia). Il lunedì e il venerdì sono i giorni più trafficati." } },
  { "@type": "Question", "name": "Come evitare le code alla frontiera Svizzera-Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Controlla traffico e orari prima di partire, confronta percorsi alternativi e valuta il treno quando adatto al tragitto. Viaggiare in treno non esclude eventuali controlli doganali; evita di interpretarlo come una garanzia di assenza di controlli." } },
  { "@type": "Question", "name": "Traffico dogana Chiasso Brogeda: quanto si attende in media oggi?", "acceptedAnswer": { "@type": "Answer", "text": "Il tempo di attesa di oggi dipende dall’ora, dalla direzione e dagli eventi in corso. Consulta la pagina traffico dogane e controlla l’orario dell’ultima osservazione: un dato scaduto non descrive la coda attuale. Una media storica non può sostituire una misura aggiornata." } },
- { "@type": "Question", "name": "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Confronta il percorso completo, le condizioni del traffico e il tipo di veicolo. Brogeda Autostrada, a Chiasso, è presidiata 24 ore su 24 per il traffico turistico. Per gli altri uffici e per lo sdoganamento commerciale verifica gli orari del servizio specifico nel repertorio UDSC; non si può garantire un risparmio fisso di minuti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" } },
+ { "@type": "Question", "name": "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2027?", "acceptedAnswer": { "@type": "Answer", "text": "Confronta il percorso completo, le condizioni del traffico e il tipo di veicolo. Brogeda Autostrada, a Chiasso, è presidiata 24 ore su 24 per il traffico turistico. Per gli altri uffici e per lo sdoganamento commerciale verifica gli orari del servizio specifico nel repertorio UDSC; non si può garantire un risparmio fisso di minuti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" } },
  { "@type": "Question", "name": "Come vedo il traffico dogana Chiasso in tempo reale?", "acceptedAnswer": { "@type": "Answer", "text": "Apri la pagina traffico dogane e leggi fonte, direzione e orario dell’osservazione. Le stime di flusso e le webcam non sono la stessa misura: verifica la freschezza di ciascun dato. Gli orari degli uffici UDSC descrivono i servizi disponibili, non la lunghezza della coda." } }
  ]
  }
@@ -2051,9 +2051,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // Il conteggio nei quattro meta resta letterale, perché i parser di build leggono questi
  // campi come testo; tests/border-municipality-count.test.ts lo confronta col dataset.
  municipalities: {
- title: '518 Comuni di Frontiera Svizzera 2026 | Mappa Interattiva',
+ title: '518 Comuni di Frontiera Svizzera 2027 | Mappa Interattiva',
  description: 'I 518 comuni italiani dell’elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero. Mappa con distanze e addizionale IRPEF.',
- keywords: 'comuni di frontiera, elenco comuni frontalieri svizzera 2026, comuni frontalieri svizzera mappa, comuni 20 km confine svizzera, comuni como varese frontiera, distanza valichi frontiera, mappa comuni frontiera',
+ keywords: 'comuni di frontiera, elenco comuni frontalieri svizzera 2027, comuni frontalieri svizzera mappa, comuni 20 km confine svizzera, comuni como varese frontiera, distanza valichi frontiera, mappa comuni frontiera',
  ogTitle: '518 Comuni di Frontiera Svizzera — Mappa e Distanze',
  ogDescription: 'Mappa interattiva dei 518 comuni italiani di frontiera dell’elenco ufficiale. Distanze dai valichi, addizionale IRPEF e trasporti per frontalieri.',
  canonicalPath: '/vivere-in-ticino/comuni-di-frontiera/',
@@ -2160,8 +2160,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  unemployment: {
- title: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1 2026',
- description: 'Disoccupazione frontalieri: cosa fare dopo il licenziamento in Svizzera, PD U1, NASpI in Italia, importi 2026 e tempi.',
+ title: 'Disoccupazione frontalieri 2026: NASpI o cassa svizzera',
+ description: 'Disoccupazione frontalieri: chi paga e quanto. NASpI dopo il licenziamento, cassa svizzera per il lavoro ridotto, importi 2026, durata e PD U1.',
  keywords: 'disoccupazione frontalieri, naspi frontalieri svizzera, disoccupazione svizzera ALV, PD U1 formulario, indennità disoccupazione frontaliere, naspi italia procedura, assicurazione disoccupazione svizzera, URC ticino, cassa disoccupazione',
  ogTitle: 'Disoccupazione Frontalieri Svizzera: NASpI e PD U1',
  ogDescription: 'Licenziamento in Svizzera? PD U1, NASpI Italia, importi e passaggi pratici per i frontalieri.',
@@ -2176,7 +2176,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00"
+ "dateModified": "2026-12-23T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -2187,7 +2187,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Un frontaliere licenziato in Svizzera prende la disoccupazione in Italia o in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. Il frontaliere deve richiedere immediatamente il formulario PD U1 in Svizzera per non perdere il diritto alla NASpI."
+ "text": "Il frontaliere con permesso G che perde il lavoro in Svizzera riceve la disoccupazione in Italia (NASpI), non in Svizzera. Il regolamento UE 883/2004 prevede che i lavoratori frontalieri in disoccupazione totale siano a carico del Paese di residenza. La domanda va presentata all'INPS entro 68 giorni dalla cessazione, allegando il formulario PD U1."
  }
  },
  {
@@ -2195,7 +2195,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il formulario PD U1 e come si ottiene?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede alla cassa di disoccupazione svizzera (es. URC Bellinzona) e serve per aprire la NASpI in Italia. Senza PD U1 l'INPS non può totalizzare i contributi svizzeri."
+ "text": "Il PD U1 è il formulario europeo che certifica i periodi di assicurazione e contribuzione in Svizzera. Si richiede per iscritto a una cassa di disoccupazione svizzera e si allega alla domanda di NASpI. Se manca, l'INPS chiede i dati direttamente all'istituzione svizzera."
  }
  },
  {
@@ -2234,7 +2234,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Disoccupazione Svizzera per frontalieri: importi e durata 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera AD/ALV pari al 70-80% dello stipendio con tetto CHF 12.350/mese per massimo 18 mesi (fonte: SECO, art. 8 LADI). La residenza fiscale italiana non cambia la durata.` }
+ "text": `Nel 2026 la disoccupazione Svizzera per frontalieri totali si paga in Italia come NASpI: 75% dello stipendio medio mensile fino a €${NASPI_REFERENCE_WAGE_IT} + 25% dell'eccedenza, con tetto mensile di €${NASPI_MAX_MONTHLY_IT} lordi (INPS, circolare 4/2026). La durata è pari alla metà delle settimane di contribuzione negli ultimi 4 anni (fino a 24 mesi con PD U1). Il frontaliere in disoccupazione parziale (es. riduzione orario concordata col datore CH) riceve invece l'indennità svizzera per lavoro ridotto, pari all'80% del guadagno perso, per 12 mesi in ogni termine quadro di due anni, portati a 24 fino al 31 gennaio 2027 (fonte: SECO, LADI art. 31 e seguenti). La residenza fiscale italiana non cambia la durata.` }
  },
  {
  "@type": "Question",
@@ -2267,7 +2267,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Article",
  "headline": "Festività Ticino 2026: Calendario Completo dei Giorni Festivi del Canton Ticino",
  "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/`,
- "abstract": "Il Canton Ticino riconosce 15 giorni festivi ufficiali, fissati dalla Legge concernente i giorni festivi ufficiali del 15 dicembre 2009: tra questi San Giuseppe (19 marzo), mentre il Venerdì Santo è lavorativo. I frontalieri seguono il calendario svizzero (lex loci laboris), non quello italiano.",
+ "abstract": "Il Canton Ticino riconosce 15 giorni festivi ufficiali, fissati dalla Legge concernente i giorni festivi ufficiali del 15 dicembre 2009: tra questi San Giuseppe (19 marzo), mentre il Venerdì Santo non è un festivo ufficiale. I frontalieri seguono il calendario svizzero (lex loci laboris), non quello italiano.",
  "description": "Festività Ticino 2026: tutti i 15 giorni festivi ufficiali del Canton Ticino con date, giorno della settimana, ponti, differenze con il resto della Svizzera e impatto sulla busta paga del frontaliere",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
@@ -2287,13 +2287,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {"@type": "ListItem", "position": 1, "item": {"@type": "Schedule", "name": "Capodanno", "startDate": "2026-01-01", "endDate": "2026-01-01", "description": "Capodanno — giovedì 1 gennaio 2026. Giorno festivo ufficiale in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#1`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 2, "item": {"@type": "Schedule", "name": "Epifania", "startDate": "2026-01-06", "endDate": "2026-01-06", "description": "Epifania — martedì 6 gennaio 2026. Giorno festivo ufficiale in Ticino, riconosciuto anche in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#2`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 3, "item": {"@type": "Schedule", "name": "San Giuseppe", "startDate": "2026-03-19", "endDate": "2026-03-19", "description": "San Giuseppe — giovedì 19 marzo 2026. Giorno festivo ufficiale in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#3`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 4, "item": {"@type": "Schedule", "name": "Lunedì dell'Angelo (Pasquetta)", "startDate": "2026-04-06", "endDate": "2026-04-06", "description": "Lunedì dell'Angelo (Pasquetta) — lunedì 6 aprile 2026. Festivo in Ticino e in Italia; il Venerdì Santo (3 aprile) in Ticino è lavorativo.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#4`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
+ {"@type": "ListItem", "position": 4, "item": {"@type": "Schedule", "name": "Lunedì dell'Angelo (Pasquetta)", "startDate": "2026-04-06", "endDate": "2026-04-06", "description": "Lunedì dell'Angelo (Pasquetta) — lunedì 6 aprile 2026. Festivo in Ticino e in Italia; il Venerdì Santo (3 aprile) in Ticino non è un festivo ufficiale.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#4`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 5, "item": {"@type": "Schedule", "name": "Festa del Lavoro", "startDate": "2026-05-01", "endDate": "2026-05-01", "description": "Festa del Lavoro — venerdì 1 maggio 2026. Giorno festivo ufficiale in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#5`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 6, "item": {"@type": "Schedule", "name": "Ascensione", "startDate": "2026-05-14", "endDate": "2026-05-14", "description": "Ascensione — giovedì 14 maggio 2026. Festivo in Ticino, lavorativo in Italia; cade sempre di giovedì (ponte).", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#6`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 7, "item": {"@type": "Schedule", "name": "Lunedì di Pentecoste", "startDate": "2026-05-25", "endDate": "2026-05-25", "description": "Lunedì di Pentecoste — lunedì 25 maggio 2026. Festivo in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#7`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 8, "item": {"@type": "Schedule", "name": "Corpus Domini", "startDate": "2026-06-04", "endDate": "2026-06-04", "description": "Corpus Domini — giovedì 4 giugno 2026. Festivo in Ticino, lavorativo in Italia; cade sempre di giovedì (ponte).", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#8`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 9, "item": {"@type": "Schedule", "name": "SS. Pietro e Paolo", "startDate": "2026-06-29", "endDate": "2026-06-29", "description": "SS. Pietro e Paolo — lunedì 29 giugno 2026. Festivo in Ticino, lavorativo in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#9`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
- {"@type": "ListItem", "position": 10, "item": {"@type": "Schedule", "name": "Festa Nazionale Svizzera", "startDate": "2026-08-01", "endDate": "2026-08-01", "description": "Festa Nazionale Svizzera — sabato 1 agosto 2026. Unico festivo fissato dalla legge federale; nel 2026 cade di sabato: non c'è recupero.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#10`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
+ {"@type": "ListItem", "position": 10, "item": {"@type": "Schedule", "name": "Festa Nazionale Svizzera", "startDate": "2026-08-01", "endDate": "2026-08-01", "description": "Festa Nazionale Svizzera — sabato 1 agosto 2026. Unico festivo fissato dalla legge federale; nel 2026 cade di sabato: la legge non prevede un giorno sostitutivo.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#10`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 11, "item": {"@type": "Schedule", "name": "Assunzione di Maria", "startDate": "2026-08-15", "endDate": "2026-08-15", "description": "Assunzione di Maria (Ferragosto) — sabato 15 agosto 2026. Festivo in Ticino e in Italia, cade di sabato.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#11`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 12, "item": {"@type": "Schedule", "name": "Ognissanti", "startDate": "2026-11-01", "endDate": "2026-11-01", "description": "Ognissanti — domenica 1 novembre 2026. Festivo in Ticino e in Italia, cade di domenica.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#12`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
  {"@type": "ListItem", "position": 13, "item": {"@type": "Schedule", "name": "Immacolata Concezione", "startDate": "2026-12-08", "endDate": "2026-12-08", "description": "Immacolata Concezione — martedì 8 dicembre 2026. Festivo in Ticino e in Italia.", "url": `${BASE_URL}/tasse-e-pensione/festivita-ticino/#13`, "repeatFrequency": "P1Y", "repeatCount": 1, "scheduleTimezone": "Europe/Zurich"}},
@@ -2305,17 +2305,17 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quanti giorni festivi ci sono in Canton Ticino nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Il Canton Ticino riconosce 15 giorni festivi ufficiali (Legge concernente i giorni festivi ufficiali del 15 dicembre 2009): Capodanno, Epifania, San Giuseppe, Lunedì di Pasqua, Festa del Lavoro, Ascensione, Lunedì di Pentecoste, Corpus Domini, SS. Pietro e Paolo, Festa nazionale del 1° agosto, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano. Il Venerdì Santo, festivo in molti cantoni d'oltralpe, in Ticino è lavorativo." } },
- { "@type": "Question", "name": "Il 1° agosto 2026 è festivo in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il 1° agosto 2026 è la Festa Nazionale Svizzera ed è un giorno festivo federale in tutto il Paese, Ticino incluso. Nel 2026 cade di sabato, quindi per chi non lavora il sabato non è previsto un giorno di recupero secondo il Codice delle Obbligazioni svizzero (art. 110 ss.): la maggior parte dei CCL ticinesi non prevede compensazione." } },
- { "@type": "Question", "name": "Cosa succede se un festivo cade di sabato o domenica in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "In Svizzera, a differenza dell'Italia, se un festivo cade di sabato o domenica NON viene recuperato: il lavoratore perde semplicemente il beneficio del giorno libero. Nel 2026 questo capita a quattro festività ticinesi: il 1° agosto e il 15 agosto - Assunzione (sabato), Ognissanti (domenica 1° novembre) e Santo Stefano (sabato 26 dicembre). Solo alcuni CCL di settore prevedono un giorno di recupero." } },
- { "@type": "Question", "name": "Quali festività sono riconosciute in Ticino ma NON nel resto della Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino, come cantone storicamente cattolico, riconosce 7 festività cantonali aggiuntive rispetto ai cantoni protestanti: Epifania (6/1), San Giuseppe (19/3), Corpus Domini, SS. Pietro e Paolo (29/6), Assunzione (15/8), Ognissanti (1/11), Immacolata (8/12). Questo significa che un frontaliere in Ticino ha in media 3-5 giorni festivi in più rispetto a chi lavora a Zurigo o Basilea." } },
- { "@type": "Question", "name": "Le festività italiane (25 aprile, 2 giugno) valgono per il frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Il frontaliere segue il calendario festivo svizzero/ticinese perché il rapporto di lavoro è regolato dal diritto del lavoro svizzero (lex loci laboris). Le festività italiane (25 aprile Liberazione, 2 giugno Festa della Repubblica, santo patrono locale, ecc.) non sono riconosciute come giorni non lavorativi dal datore svizzero: per non andare al lavoro il frontaliere deve prendere un giorno di ferie ordinarie." } },
- { "@type": "Question", "name": "Come viene pagato il frontaliere nei giorni festivi in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Il Codice delle Obbligazioni e la Legge sul Lavoro stabiliscono che il datore svizzero debba pagare i festivi che cadono in un giorno lavorativo anche se il lavoratore è assente. Il lavoratore in Stundenlohn (orario) riceve il compenso regolare, quello in salario mensile riceve lo stipendio pieno. Se il frontaliere lavora in un giorno festivo, la maggior parte dei CCL ticinesi prevede una maggiorazione del 50% o un giorno di recupero; alcuni settori (sanità, ospitalità, trasporti) arrivano al 100% di maggiorazione." } },
- { "@type": "Question", "name": "Quali sono i ponti migliori per frontalieri nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Nel 2026 i ponti più convenienti sono: San Giuseppe (giovedì 19 marzo, ponte con un giorno di ferie venerdì 20), Pasqua (da sabato 4 a Pasquetta lunedì 6 aprile — 3 giorni; il Venerdì Santo in Ticino è lavorativo), Ascensione (giovedì 14 maggio, ponte con un giorno di ferie venerdì 15), Corpus Domini (giovedì 4 giugno, ponte con venerdì 5), SS. Pietro e Paolo (lunedì 29 giugno, weekend lungo). Meno fortunati i festivi 2026: il 1° agosto cade di sabato e il 15 agosto pure." } },
- { "@type": "Question", "name": "Quanti giorni di ferie ha un frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Per legge svizzera (CO art. 329a) il minimo è 4 settimane (20 giorni lavorativi) all'anno per adulti e 5 settimane per lavoratori sotto i 20 anni. Molti CCL ticinesi prevedono 5 settimane dopo una certa anzianità (5-10 anni) e 6 settimane per over 50. I giorni festivi NON rientrano nel conteggio delle ferie: si aggiungono ai 20 giorni di ferie minime." } },
- { "@type": "Question", "name": "Qual è la festa del Canton Ticino più sentita?", "acceptedAnswer": { "@type": "Answer", "text": "La festa del Canton Ticino più sentita è il 1° agosto (Festa Nazionale Svizzera) con falò sulle montagne di Lugano, Mendrisio, Chiasso e Bellinzona, più il Ferragosto (Assunzione, 15 agosto) con processioni nei borghi cattolici del Mendrisiotto e del Malcantone. Storicamente anche San Giuseppe (19 marzo) è festa patronale in diversi comuni ticinesi. Il Canton Ticino non ha una festa 'cantonale' unica analoga al Giura: la sua identità festiva combina calendario federale svizzero e tradizioni cattoliche italofone." } },
- { "@type": "Question", "name": "Quali sono i prossimi festivi in Ticino 2026?", "acceptedAnswer": { "@type": "Answer", "text": "I prossimi festivi in Ticino nel 2026 — partendo dalla metà dell'anno — sono: SS. Pietro e Paolo (lunedì 29 giugno), Festa Nazionale Svizzera (sabato 1 agosto), Assunzione (sabato 15 agosto), Ognissanti (domenica 1 novembre), Immacolata Concezione (martedì 8 dicembre), Natale (venerdì 25 dicembre) e Santo Stefano (sabato 26 dicembre). Quattro di questi cadono nel weekend e non danno giorno di recupero nelle aziende ticinesi senza CCL migliorativo." } },
- { "@type": "Question", "name": "I festivi in Ticino sono uguali a quelli della Svizzera italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: il Canton Ticino e le valli italofone del Canton Grigioni (Mesolcina, Calanca, Bregaglia, Poschiavo) condividono lo stesso calendario festivo cattolico, con Epifania, San Giuseppe, Corpus Domini, Assunzione, Ognissanti e Immacolata. La differenza emerge rispetto ai cantoni protestanti (Zurigo, Berna, Basilea Città) dove queste ricorrenze non sono giorni festivi ufficiali. Un frontaliere trasferito da Lugano a Zurigo perde in media 5-7 giorni festivi all'anno." } }
+ { "@type": "Question", "name": "Quanti giorni festivi ci sono in Canton Ticino nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Il Canton Ticino ha 15 giorni festivi ufficiali (legge del 15 dicembre 2009, RL 843.200): Capodanno, Epifania, San Giuseppe, Lunedì di Pasqua, Primo maggio, Ascensione, Lunedì di Pentecoste, Corpus Domini, SS. Pietro e Paolo, 1° agosto, Assunzione, Ognissanti, Immacolata, Natale e Santo Stefano. Il Venerdì Santo non è un festivo ufficiale." } },
+ { "@type": "Question", "name": "Il 1° agosto 2026 è festivo in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Il 1° agosto è festivo in tutta la Svizzera e per legge federale è pagato (Costituzione federale, art. 110 cpv. 3). Nel 2026 cade di sabato: la legge non dà diritto a un giorno libero sostitutivo." } },
+ { "@type": "Question", "name": "Cosa succede se un festivo cade di sabato o domenica in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La legge non dà diritto a un giorno libero sostitutivo: se il contratto collettivo o individuale ne prevede uno, vale quello. Nel 2026 quattro festivi ticinesi cadono nel fine settimana: 1° agosto, 15 agosto e 26 dicembre di sabato, 1° novembre di domenica." } },
+ { "@type": "Question", "name": "In che cosa il calendario festivo del Ticino è diverso dagli altri cantoni?", "acceptedAnswer": { "@type": "Answer", "text": "Ogni cantone stabilisce i propri giorni festivi; di federale c'è il 1° agosto. Il Ticino ne ha 15 ed è, alla pari con Svitto, il cantone che ne ha di più. Se cambi cantone di lavoro, controlla il calendario del nuovo cantone." } },
+ { "@type": "Question", "name": "Le festività italiane (25 aprile, 2 giugno) valgono per il frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Chi lavora in Ticino segue il calendario del luogo di lavoro. Il 25 aprile, il 2 giugno e il santo patrono italiano non sono festivi in Ticino: per non andare al lavoro servono ferie o un permesso concordato con il datore di lavoro." } },
+ { "@type": "Question", "name": "Come viene pagato il frontaliere nei giorni festivi in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Per legge è pagato solo il 1° agosto; per gli altri festivi conta il contratto (individuale, collettivo o normale). La legge sul lavoro parifica alla domenica il 1° agosto e al massimo altri otto festivi scelti dal Cantone (art. 20a): in quei giorni il lavoro domenicale temporaneo dà diritto a un supplemento del 50% (art. 19). Altre maggiorazioni le decide il contratto collettivo." } },
+ { "@type": "Question", "name": "Quali sono i ponti migliori per frontalieri nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Con un giorno di ferie si ottengono quattro giorni di fila per San Giuseppe (giovedì 19 marzo), Ascensione (giovedì 14 maggio), Corpus Domini (giovedì 4 giugno) e Immacolata (martedì 8 dicembre). Senza ferie ci sono i fine settimana lunghi di Pasqua (4-6 aprile) e di SS. Pietro e Paolo (27-29 giugno)." } },
+ { "@type": "Question", "name": "Quanti giorni di ferie ha un frontaliere in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Il minimo legale è di quattro settimane all'anno, cinque fino ai 20 anni compiuti (art. 329a del Codice delle obbligazioni). Il contratto collettivo o individuale può prevederne di più." } },
+ { "@type": "Question", "name": "Qual è la festa del Canton Ticino più sentita?", "acceptedAnswer": { "@type": "Answer", "text": "Non esiste una classifica ufficiale. Il 1° agosto, Festa nazionale, è l'unico festivo comune a tutta la Svizzera; il calendario ticinese comprende anche ricorrenze religiose come l'Epifania, San Giuseppe, il Corpus Domini e l'Assunzione." } },
+ { "@type": "Question", "name": "Quali sono i prossimi festivi in Ticino 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Nella seconda parte del 2026 i festivi sono SS. Pietro e Paolo (lunedì 29 giugno), 1° agosto (sabato), Assunzione (sabato 15 agosto), Ognissanti (domenica 1° novembre), Immacolata (martedì 8 dicembre), Natale (venerdì 25 dicembre) e Santo Stefano (sabato 26 dicembre). Per il 2027 vedi la pagina dei giorni festivi in Ticino." } },
+ { "@type": "Question", "name": "I festivi in Ticino sono uguali a quelli della Svizzera italiana?", "acceptedAnswer": { "@type": "Answer", "text": "Non necessariamente. L'elenco di questa pagina è quello della legge del Canton Ticino. Le valli italofone dei Grigioni si trovano in un altro cantone: per loro valgono le regole grigionesi, da verificare presso il comune in cui si lavora." } }
  ],
  "speakable": SPEAKABLE_SECTION
  },
@@ -2375,17 +2375,17 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "inLanguage": "de",
  "mainEntity": [
- { "@type": "Question", "name": "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Der Kanton Tessin anerkennt 15 offizielle Feiertage (Gesetz über die offiziellen Feiertage vom 15. Dezember 2009): Neujahr, Dreikönigstag, Josefstag, Ostermontag, Tag der Arbeit, Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul, Bundesfeier am 1. August, Mariä Himmelfahrt, Allerheiligen, Mariä Empfängnis, Weihnachten und Stephanstag. Der Karfreitag, in vielen Deutschschweizer Kantonen ein Feiertag, ist im Tessin ein Arbeitstag." } },
- { "@type": "Question", "name": "Ist der 1. August 2026 ein Feiertag im Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, der 1. August 2026 ist der Schweizer Nationalfeiertag und ein Bundesfeiertag, auch im Tessin. 2026 fällt er auf einen Samstag: Wer nicht samstags arbeitet, erhält gemäss Schweizer Obligationenrecht (Art. 110 ff.) keinen Nachholtag — die meisten Tessiner GAV sehen keine Kompensation vor." } },
- { "@type": "Question", "name": "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?", "acceptedAnswer": { "@type": "Answer", "text": "Anders als in Italien werden Feiertage in der Schweiz NICHT nachgeholt, wenn sie auf einen Samstag oder Sonntag fallen: Der freie Tag geht schlicht verloren. 2026 betrifft das vier Tessiner Feiertage: den 1. August und den 15. August — Mariä Himmelfahrt (beide Samstag), Allerheiligen (Sonntag, 1. November) und den Stephanstag (Samstag, 26. Dezember). Nur einige Branchen-GAV sehen einen Nachholtag vor." } },
- { "@type": "Question", "name": "Welche Feiertage werden im Tessin anerkannt, im Rest der Schweiz aber NICHT?", "acceptedAnswer": { "@type": "Answer", "text": "Das Tessin als historisch katholischer Kanton anerkennt 7 zusätzliche kantonale Feiertage gegenüber den protestantischen Kantonen: Dreikönigstag (6.1.), Josefstag (19.3.), Fronleichnam, Peter und Paul (29.6.), Mariä Himmelfahrt (15.8.), Allerheiligen (1.11.) und Mariä Empfängnis (8.12.). Ein Grenzgänger im Tessin hat im Durchschnitt 3 bis 5 bezahlte Feiertage mehr als jemand in Zürich oder Basel." } },
- { "@type": "Question", "name": "Gelten italienische Feiertage (25. April, 2. Juni) auch für Grenzgänger?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Grenzgänger richten sich nach dem Schweizer/Tessiner Feiertagskalender, weil das Arbeitsverhältnis dem Schweizer Arbeitsrecht unterliegt (lex loci laboris). Italienische Feiertage (25. April Befreiungstag, 2. Juni Tag der Republik, lokale Patronatsfeste etc.) gelten beim Schweizer Arbeitgeber nicht als arbeitsfreie Tage: Wer zu Hause bleiben möchte, muss reguläre Ferien nehmen." } },
- { "@type": "Question", "name": "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?", "acceptedAnswer": { "@type": "Answer", "text": "Obligationenrecht und Arbeitsgesetz verpflichten den Schweizer Arbeitgeber, Feiertage, die auf einen Arbeitstag fallen, auch bei Abwesenheit des Arbeitnehmers zu bezahlen. Im Stundenlohn Beschäftigte erhalten den üblichen Lohn, Monatslohnempfänger den vollen Lohn. Wer an einem Feiertag arbeitet, erhält in den meisten Tessiner GAV einen Zuschlag von 50 % oder einen Kompensationstag; manche Branchen (Gesundheit, Gastgewerbe, Transport) zahlen bis zu 100 %." } },
- { "@type": "Question", "name": "Was sind die besten Brückentage für Grenzgänger 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Die besten Brückentage 2026 sind: Josefstag (Donnerstag 19. März, Brücke mit einem Ferientag am Freitag 20.3.), Ostern (Samstag 4. bis Ostermontag 6. April — 3 freie Tage; der Karfreitag ist im Tessin ein Arbeitstag), Auffahrt (Donnerstag 14. Mai, Brücke mit einem Ferientag am Freitag 15.5.), Fronleichnam (Donnerstag 4. Juni, Brücke mit Freitag 5.6.), Peter und Paul (Montag 29. Juni, langes Wochenende). Weniger glücklich: Der 1. August fällt 2026 auf einen Samstag, ebenso Mariä Himmelfahrt (15. August)." } },
- { "@type": "Question", "name": "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Nach Schweizer Recht (OR Art. 329a) beträgt das Minimum 4 Wochen (20 Arbeitstage) pro Jahr für Erwachsene und 5 Wochen für Arbeitnehmende unter 20 Jahren. Viele Tessiner GAV sehen nach einer gewissen Betriebszugehörigkeit (5–10 Jahre) 5 Wochen vor und 6 Wochen für Beschäftigte über 50. Feiertage zählen NICHT zur Ferienberechnung: sie kommen zu den Mindestferientagen hinzu." } },
- { "@type": "Question", "name": "Welcher ist der bedeutendste Feiertag im Kanton Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Der bedeutendste Feiertag im Tessin ist der 1. August (Schweizer Bundesfeier) mit Höhenfeuern auf den Bergen rund um Lugano, Mendrisio, Chiasso und Bellinzona, gefolgt von Mariä Himmelfahrt (15. August) mit Prozessionen in den katholischen Dörfern des Mendrisiotto und Malcantone. Auch der Josefstag (19. März) ist in mehreren Tessiner Gemeinden Patronatsfest. Das Tessin hat keinen einzigen 'Kantonsfeiertag' wie der Jura: Seine Festkultur kombiniert Schweizer Bundeskalender mit italienisch-katholischen Traditionen." } },
- { "@type": "Question", "name": "Welche sind die nächsten Feiertage im Tessin 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Die nächsten Feiertage im Tessin 2026 — ab Jahresmitte — sind: Peter und Paul (Montag 29. Juni), Schweizer Bundesfeier (Samstag 1. August), Mariä Himmelfahrt (Samstag 15. August), Allerheiligen (Sonntag 1. November), Mariä Empfängnis (Dienstag 8. Dezember), Weihnachten (Freitag 25. Dezember) und Stephanstag (Samstag 26. Dezember). Vier davon fallen aufs Wochenende und ergeben in Tessiner Betrieben ohne besseren GAV keinen Nachholtag." } },
- { "@type": "Question", "name": "Sind die Feiertage im Tessin gleich wie in der italienischen Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Ja: Der Kanton Tessin und die italienischsprachigen Täler des Kantons Graubünden (Misox, Calanca, Bergell, Puschlav) teilen denselben katholischen Feiertagskalender mit Dreikönigstag, Josefstag, Fronleichnam, Mariä Himmelfahrt, Allerheiligen und Mariä Empfängnis. Der Unterschied zeigt sich gegenüber den protestantischen Kantonen (Zürich, Bern, Basel-Stadt), wo diese Tage keine offiziellen Feiertage sind. Ein Grenzgänger, der von Lugano nach Zürich versetzt wird, verliert im Schnitt 5–7 Feiertage pro Jahr." } }
+ { "@type": "Question", "name": "Wie viele Feiertage gibt es im Kanton Tessin im Jahr 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Der Kanton Tessin hat 15 offizielle Feiertage (Gesetz vom 15. Dezember 2009, RL 843.200): Neujahr, Dreikönigstag, Josefstag, Ostermontag, 1. Mai, Auffahrt, Pfingstmontag, Fronleichnam, Peter und Paul, 1. August, Mariä Himmelfahrt, Allerheiligen, Mariä Empfängnis, Weihnachten und Stephanstag. Der Karfreitag ist kein offizieller Feiertag." } },
+ { "@type": "Question", "name": "Ist der 1. August 2026 ein Feiertag im Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Der 1. August ist in der ganzen Schweiz Feiertag und von Bundesrechts wegen bezahlt (Bundesverfassung, Art. 110 Abs. 3). 2026 fällt er auf einen Samstag: Das Gesetz gibt keinen Anspruch auf einen Ersatztag." } },
+ { "@type": "Question", "name": "Was passiert, wenn ein Feiertag in der Schweiz auf einen Samstag oder Sonntag fällt?", "acceptedAnswer": { "@type": "Answer", "text": "Das Gesetz gibt keinen Anspruch auf einen Ersatztag: Sieht der Gesamt- oder Einzelarbeitsvertrag einen vor, gilt der Vertrag. 2026 fallen vier Tessiner Feiertage auf ein Wochenende: 1. August, 15. August und 26. Dezember auf Samstag, 1. November auf Sonntag." } },
+ { "@type": "Question", "name": "Worin unterscheidet sich der Tessiner Feiertagskalender von dem anderer Kantone?", "acceptedAnswer": { "@type": "Answer", "text": "Jeder Kanton legt seine Feiertage selbst fest; bundesweit gilt der 1. August. Das Tessin hat 15 und damit zusammen mit Schwyz die meisten aller Kantone. Wer den Arbeitskanton wechselt, prüft den Kalender des neuen Kantons." } },
+ { "@type": "Question", "name": "Gelten italienische Feiertage (25. April, 2. Juni) auch für Grenzgänger?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wer im Tessin arbeitet, richtet sich nach dem Kalender des Arbeitsorts. Der 25. April, der 2. Juni und italienische Patronatsfeste sind im Tessin keine Feiertage: Dafür braucht es Ferien oder eine mit dem Arbeitgeber vereinbarte Freistellung." } },
+ { "@type": "Question", "name": "Wie wird ein Grenzgänger im Tessin an Feiertagen bezahlt?", "acceptedAnswer": { "@type": "Answer", "text": "Von Gesetzes wegen bezahlt ist nur der 1. August; bei den übrigen Feiertagen gilt der Vertrag (Einzel-, Gesamt- oder Normalarbeitsvertrag). Das Arbeitsgesetz stellt den 1. August und höchstens acht weitere vom Kanton bestimmte Feiertage den Sonntagen gleich (Art. 20a): An diesen Tagen ist für vorübergehende Sonntagsarbeit ein Zuschlag von 50 % geschuldet (Art. 19). Weitere Zuschläge regelt der Gesamtarbeitsvertrag." } },
+ { "@type": "Question", "name": "Was sind die besten Brückentage für Grenzgänger 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Mit einem Ferientag ergeben sich vier freie Tage am Stück: Josefstag (Donnerstag, 19. März), Auffahrt (Donnerstag, 14. Mai), Fronleichnam (Donnerstag, 4. Juni) und Mariä Empfängnis (Dienstag, 8. Dezember). Ohne Ferien gibt es lange Wochenenden an Ostern (4. bis 6. April) und um Peter und Paul (27. bis 29. Juni)." } },
+ { "@type": "Question", "name": "Wie viele Ferientage hat ein Grenzgänger in der Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Der gesetzliche Mindestanspruch beträgt vier Wochen pro Jahr, bis zum vollendeten 20. Altersjahr fünf Wochen (Art. 329a OR). Gesamt- oder Einzelarbeitsverträge können mehr vorsehen." } },
+ { "@type": "Question", "name": "Welcher ist der bedeutendste Feiertag im Kanton Tessin?", "acceptedAnswer": { "@type": "Answer", "text": "Eine offizielle Rangliste gibt es nicht. Der 1. August, der Nationalfeiertag, gilt in der ganzen Schweiz; der Tessiner Kalender enthält zudem kirchliche Feste wie Dreikönig, Josefstag, Fronleichnam und Mariä Himmelfahrt." } },
+ { "@type": "Question", "name": "Welche sind die nächsten Feiertage im Tessin 2026?", "acceptedAnswer": { "@type": "Answer", "text": "In der zweiten Jahreshälfte 2026 liegen Peter und Paul (Montag, 29. Juni), 1. August (Samstag), Mariä Himmelfahrt (Samstag, 15. August), Allerheiligen (Sonntag, 1. November), Mariä Empfängnis (Dienstag, 8. Dezember), Weihnachten (Freitag, 25. Dezember) und Stephanstag (Samstag, 26. Dezember). Für 2027 siehe die Seite zu den Feiertagen im Tessin." } },
+ { "@type": "Question", "name": "Sind die Feiertage im Tessin gleich wie in der italienischen Schweiz?", "acceptedAnswer": { "@type": "Answer", "text": "Nicht unbedingt. Die Liste auf dieser Seite stammt aus dem Gesetz des Kantons Tessin. Die italienischsprachigen Täler Graubündens gehören zu einem anderen Kanton: Dort gelten die Bündner Regeln, die man bei der Gemeinde des Arbeitsorts prüfen sollte." } }
  ],
  "speakable": SPEAKABLE_SECTION
  },
@@ -2461,13 +2461,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'border-map': {
- title: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live',
+ title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
  description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, tempi di attesa live, webcam e comuni italiani entro 20 km.',
  keywords: 'mappa valichi ticino, mappa dogane svizzera italia, valichi confine ticino, chiasso brogeda mappa, gaggiolo ponte tresa mappa, webcam valichi confine, tempi attesa dogane ticino, comuni frontiera svizzera, mappa comuni frontalieri, addizionale irpef comuni confine, dove vivere frontaliere, comuni como varese frontalieri, affitti comuni frontiera',
- ogTitle: 'Mappa Confine Svizzera-Italia 2026: Valichi e Tempi Live',
+ ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
  ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, tempi live, webcam e comuni di frontiera.',
  canonicalPath: '/guida-frontaliere/mappa-confine/',
- h1: 'Mappa confine Svizzera-Italia 2026 — valichi, comuni 20 km e addizionali IRPEF',
+ h1: 'Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa',
  structuredData: [
  {
  "@context": "https://schema.org",
@@ -2491,7 +2491,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi con tempi medi d'attesa più bassi al mattino sono Zenna-Dirinella (2-5 min, Locarnese), Ponte Tresa (5-15 min, Luganese ovest), Luino-Fornasette (4-10 min, Malcantone) e Bizzarone-Novazzano (4-10 min, Mendrisiotto). Brogeda A2 e Chiasso Centro restano i più congestionati con 15-30 minuti di coda nelle fasce di punta. Verifica i tempi aggiornati sulle webcam BAZG/USTRA incorporate nelle schede di ogni valico." } },
  { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
  { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: la mappa incorpora i feed live di BAZG (Ufficio federale della dogana e della sicurezza dei confini) e di USTRA (Ufficio federale delle strade) per i valichi autostradali Chiasso-Brogeda e Gaggiolo. I feed si aggiornano ogni 60-120 secondi. Per i valichi minori senza webcam ufficiale pubblichiamo i tempi medi calcolati dai dati storici BAZG delle ultime 12 settimane per ogni fascia oraria." } },
- { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2026?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2026 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
+ { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
  { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Tempi ottimali dal centro di Lugano: 25-35 min via autostrada A2 verso Como, 20-25 min verso Varese via Ponte Tresa in orari non di punta. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
  { "@type": "Question", "name": "La mappa confine Svizzera-Italia mostra anche le dogane secondarie?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. La nostra mappa confine Svizzera-Italia distingue i 4 valichi principali aperti 24/7 (Chiasso-Brogeda A2, Chiasso Strada, Gaggiolo, Ponte Tresa) dalle 5 dogane secondarie con orari ridotti (Bizzarone-Novazzano 06:00-23:00, Luino-Fornasette 06:00-21:00, Zenna-Dirinella 06:00-22:00, Maslianico-Roggiana 05:00-23:00, Chiasso Centro 05:00-01:00). Per ogni valico indichiamo orari, stato attuale (aperto/chiuso/coda), tipologia di merci ammesse e restrizioni (es. Pizzamiglio/Maslianico non ammette camion > 3,5 t). Dati ufficiali UDSC/BAZG aggiornati mensilmente." } }
  ],
@@ -2500,14 +2500,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Mappa confine Svizzera-Italia 2026 — valichi, comuni 20 km e addizionali IRPEF",
+ "headline": "Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa",
  "url": `${BASE_URL}/guida-frontaliere/mappa-confine/`,
  "abstract": "La mappa confine Svizzera-Italia è lo strumento di riferimento per frontalieri: 9 valichi ticinesi, comuni italiani entro 20 km, addizionali IRPEF e ristorni fiscali in un unico colpo d'occhio.",
  "description": "Mappa interattiva dei valichi Ticino-Italia (Chiasso-Brogeda, Chiasso Centro, Gaggiolo, Ponte Tresa, Bizzarone, Luino, Zenna, Maslianico, Chiasso Strada) con tempi d'attesa, webcam, orari, e lista dei comuni di frontiera con le addizionali IRPEF 2026.",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-01-01T00:00:00+01:00",
+ "dateModified": "2026-12-23T00:00:00+01:00",
  "keywords": "mappa confine italia svizzera, valichi ticino, comuni frontalieri 20 km, addizionali irpef frontiera",
  "speakable": SPEAKABLE_SECTION
  },
@@ -2931,8 +2931,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'permit-compare': {
- title: 'Permesso G vs B 2026: Tasse, Contributi e Costo della Vita',
- description: 'Permesso G o B nel 2026? Confronta tasse, contributi e costo della vita Svizzera-Italia con la simulazione fiscale: calcolo netto e spese reali.',
+ title: 'Permesso G o B nel 2026: netto a confronto in tre casi',
+ description: 'Permesso G o B: netto 2026 a parità di lordo, in un comune dell’elenco o fuori. Confronto fiscale, con affitto e cassa malati da aggiungere.',
  keywords: 'permesso G vs B, confronto permesso frontaliere dimora, tasse permesso G, tasse permesso B svizzera, conviene trasferirsi svizzera, frontaliere vs residente',
  ogTitle: 'Confronto Permesso G vs B Costo Vita | Conviene Trasferirsi?',
  ogDescription: '⚖️ Confronto permesso G vs B costo vita: tasse, contributi e spese. Conviene vivere in Svizzera o pendolare?',
@@ -2943,7 +2943,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Permesso G vs B",
  "url": `${BASE_URL}/guida-frontaliere/confronta-permesso-g-vs-b/`,
- "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): tasse, contributi, costi",
+ "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): netto 2026 a parità di lordo",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -3249,7 +3249,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta per frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta evita la doppia imposizione: le tasse pagate in Svizzera (imposta alla fonte) vengono detratte dall'IRPEF italiana nel quadro CE della dichiarazione dei redditi. Il credito è limitato alla quota di imposta italiana corrispondente al reddito estero. È essenziale conservare il certificato di salario svizzero (Lohnausweis) come prova dell'imposta alla fonte pagata."
+ "text": "L'imposta pagata in Svizzera si scala dall'IRPEF con il credito d'imposta. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Il credito non può superare la quota di IRPEF relativa al reddito svizzero. Conserva il certificato di salario svizzero: prova l'imposta trattenuta."
  }
  },
  {
@@ -3265,7 +3265,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "In quale quadro della dichiarazione si indica il credito d'imposta?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta per le imposte pagate all'estero si indica nel Quadro CE del Modello Redditi PF (Persone Fisiche). Si riportano il reddito prodotto all'estero e l'imposta estera definitiva pagata."
+ "text": "Dipende dal modello. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38."
  }
  },
  {
@@ -3281,7 +3281,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo convertire l'imposta svizzera da CHF a EUR?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, l'imposta alla fonte pagata in CHF va convertita in EUR usando il tasso di cambio medio annuo pubblicato dall'Agenzia delle Entrate. Per il 2025 la media dei tassi di riferimento BCE è di circa 0,937 franchi per euro, cioè circa 1,067 euro per franco."
+ "text": "Sì. L'imposta alla fonte si converte con lo stesso cambio dello stipendio a cui si riferisce: quello del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. La media del mese vale solo se in quei giorni il cambio non è stato fissato. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -3290,10 +3290,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  jobboard: {
- title: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno',
+ title: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  description: 'Cerca offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto, confronta le posizioni e candidati direttamente alle aziende.',
  keywords: 'offerte di lavoro ticino, lavoro ticino, offerte lavoro ticino, cerco lavoro ticino, lavoro in svizzera per italiani, posti vacanti ticino, offerte di lavoro frontalieri svizzera, lavoro frontaliere ticino 2026, impiego ticino, lavoro lugano, lavoro mendrisio, offerte lavoro ticino oggi, posti di lavoro ticino, lavoro ticino offerte, offerte di lavoro lugano, lavoro in ticino, offerte di lavoro ticino negli ultimi 3 giorni, lavoro ticino da ieri, lavoro ticino negli ultimi 3 giorni, case anziani ticino offerte di lavoro',
- ogTitle: 'Offerte di lavoro in Ticino 2026 | Aggiornate ogni giorno',
+ ogTitle: 'Offerte di lavoro in Ticino | Aggiornate ogni giorno',
  ogDescription: 'Offerte di lavoro in Ticino per frontalieri: filtra per città, settore e contratto e candidati direttamente alle aziende.',
  canonicalPath: '/cerca-lavoro-ticino/',
  structuredData: [
@@ -3859,9 +3859,9 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'tax-return': {
  title: 'Dichiarazione Redditi Frontalieri 2026 | Italia e Svizzera',
  description: 'Dichiarazione redditi frontalieri 2026: Italia (730, Redditi PF, credito d\'imposta) e Svizzera (imposta alla fonte, rettifica, TDR). Guida con scadenze.',
- keywords: 'dichiarazione redditi frontaliere, 730 frontaliere, credito imposta svizzera, quadro CE, redditi svizzeri italia, modello unico frontaliere, scadenze fiscali frontaliere, imposta alla fonte, rettifica quellensteuer, TDR frontaliere',
+ keywords: 'dichiarazione redditi frontaliere, 730 frontaliere, credito imposta svizzera, rigo G4 730, redditi svizzeri italia, modello unico frontaliere, scadenze fiscali frontaliere, imposta alla fonte, rettifica quellensteuer, TDR frontaliere',
  ogTitle: 'Dichiarazione Redditi Frontalieri 2026 | Italia e Svizzera',
- ogDescription: 'Dichiarazione redditi frontalieri 2026: guida Italia (730, quadro CE) e Svizzera (imposta alla fonte, rettifica, TDR). Passo passo con scadenze.',
+ ogDescription: 'Dichiarazione redditi frontalieri 2026: guida Italia (730, rigo G4) e Svizzera (imposta alla fonte, correzione). Passo passo con scadenze.',
  canonicalPath: '/tasse-e-pensione/dichiarazione-redditi/',
  structuredData: [
  {
@@ -3902,14 +3902,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scadenze fiscali 2026",
- "text": "Rispetta le scadenze: certificato stipendio (31/01), CU precompilato (31/03), precompilata online (30/04), invio 730 (30/06), invio Redditi PF (30/09), acconto IRPEF (30/11).",
+ "text": "Le scadenze del 2026: Certificazione Unica entro il 16 marzo, precompilata online dal 30 aprile, modello 730 entro il 30 settembre, modello Redditi Persone fisiche entro il 2 novembre, secondo acconto IRPEF entro il 30 novembre.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  },
  {
  "@type": "HowToStep",
  "position": 5,
  "name": "Compilazione e invio",
- "text": "Compila il Modello Redditi PF con quadro RC per redditi di lavoro dipendente, quadro CE per il credito d'imposta sulle tasse svizzere, e quadro RW per il monitoraggio del conto bancario svizzero.",
+ "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa il quadro RC, il quadro CE e, se devi dichiarare il conto svizzero, il quadro RW.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  }
  ]
@@ -3965,7 +3965,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'tax-return-italia': {
  title: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
- description: 'Dichiarazione redditi Italia frontalieri 2026: Modello 730, Redditi PF, IRPEF con franchigia €10.000, credito d\'imposta, quadro CE e RW.',
+ description: 'Dichiarazione redditi Italia frontalieri 2026: Modello 730, Redditi PF, IRPEF con franchigia €10.000, credito d\'imposta nel rigo G4 o nel quadro CE.',
  keywords: 'dichiarazione redditi frontaliere italia, 730 frontaliere, redditi PF frontaliere, credito imposta svizzera, quadro CE, quadro RW, IRPEF frontaliere, franchigia 10000, scadenze fiscali italia 2026',
  ogTitle: 'Dichiarazione Redditi Italia Frontalieri | 730 e Redditi PF',
  ogDescription: 'Guida alla dichiarazione dei redditi in Italia per frontalieri: 730, Redditi PF, IRPEF, credito d\'imposta e scadenze 2026.',
@@ -3983,7 +3983,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
- { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Quadro RC per redditi, quadro CE per credito d'imposta, quadro RW per conto svizzero. Scadenza 730: 30/06, Redditi PF: 30/09.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
+ { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC, CE e, se serve, RW. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
  ]
  },
  {
@@ -4019,7 +4019,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona il credito d'imposta nel quadro CE?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Nel quadro CE si indica l'imposta alla fonte svizzera pagata, convertita in euro al cambio medio annuo. Il credito d'imposta riduce l'IRPEF dovuta fino a concorrenza: non può mai superare l'IRPEF italiana calcolata sul reddito estero. L'eventuale eccedenza del credito può essere riportata nelle otto dichiarazioni successive."
+ "text": "Il quadro CE serve a chi usa il modello Redditi Persone fisiche; nel modello 730 il credito per l'imposta svizzera va nel quadro G, rigo G4. Il credito riduce l'IRPEF, ma non può superare la quota di IRPEF relativa al reddito svizzero. La parte che non riesci a usare si può riportare nelle otto dichiarazioni successive."
  }
  },
  {
@@ -4027,7 +4027,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quale tasso di cambio uso per convertire lo stipendio CHF in EUR?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Si usa il cambio medio annuo pubblicato dall'Agenzia delle Entrate (provvedimento di gennaio dell'anno successivo). Per il 2025, il tasso viene pubblicato a gennaio 2026. Non si usa il cambio del giorno di pagamento."
+ "text": "Per dichiarare in Italia uno stipendio in franchi si usa il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese. Fonte: istruzioni del 730/2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -4091,7 +4091,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come viene calcolato il rimborso della rettifica?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'Ufficio di tassazione ricalcola l'imposta alla fonte includendo le deduzioni dichiarate. La differenza tra l'imposta trattenuta dal datore di lavoro e quella ricalcolata viene rimborsata direttamente sul conto bancario, generalmente entro 3-6 mesi."
+ "text": "L'ufficio cantonale ricalcola l'imposta alla fonte con i dati corretti. Se chiedi di considerare i versamenti al pilastro 3a o i riscatti del secondo pilastro, l'aliquota si calcola su tutti i tuoi redditi, anche italiani: il risparmio non è garantito. Fonte: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte"
  }
  },
  {
@@ -4507,7 +4507,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Chi riceve i ristorni fiscali?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I ristorni vengono versati ai comuni italiani situati nella fascia di 20 km dal confine svizzero. I comuni principali beneficiari sono nelle province di Como, Varese, Verbano-Cusio-Ossola e Sondrio."
+ "text": "I Cantoni Ticino, Grigioni e Vallese versano all'Italia il 40% dell'imposta dei vecchi frontalieri, fino all'anno fiscale 2033. Le autorità italiane trasferiscono poi le somme ai comuni di confine. Non è un rimborso per chi lavora."
  }
  },
  {
@@ -4777,10 +4777,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ─── Blog / Articoli ─────────────────────────────────────────────────────,
 
  blog: {
- title: 'Articoli Frontaliere 2026 | Guide Pratiche Svizzera-Italia',
+ title: 'Articoli Frontaliere 2027 | Guide Pratiche Svizzera-Italia',
  description: 'Articoli e guide aggiornate per frontalieri: stipendio netto, nuovo accordo fiscale 2024, LAMal vs CMI, terzo pilastro 3a, migliori comuni, costo della.',
- keywords: 'articoli frontalieri, guida frontaliere 2026, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
- ogTitle: 'Articoli Frontaliere 2026 | Guide Pratiche',
+ keywords: 'articoli frontalieri, guida frontaliere 2027, blog frontaliere svizzera italia, stipendio netto svizzera, nuovo accordo fiscale, lamal cmi frontaliere, terzo pilastro frontaliere',
+ ogTitle: 'Articoli Frontaliere 2027 | Guide Pratiche',
  ogDescription: 'Articoli aggiornati per frontalieri: stipendio netto, tasse, assicurazioni, pensione e vita pratica per chi lavora in Svizzera.',
  canonicalPath: '/articoli-frontaliere/',
  structuredData: [
@@ -6456,7 +6456,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola il credito d'imposta per le tasse pagate in Svizzera?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il credito d'imposta si calcola come rapporto tra reddito estero e reddito complessivo, moltiplicato per l'IRPEF lorda dovuta. Il limite massimo del credito è la minore tra (a) l'imposta svizzera effettivamente pagata e (b) la quota proporzionale di IRPEF relativa al reddito svizzero. La franchigia di 10.000 EUR (art. 1 c. 175 L.213/2023) riduce la base imponibile prima del calcolo. Il credito si richiede nel Modello 730/Redditi PF compilando il Quadro CE (redditi esteri)."
+ "text": "Il credito è il minore tra l'imposta svizzera pagata in via definitiva e la quota di IRPEF relativa al reddito svizzero. La franchigia di 10.000 euro (art. 4 della legge 83/2023) si toglie dal reddito prima del calcolo. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE."
  }
  },
  {
@@ -6523,7 +6523,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'sindacati': {
- title: 'Sindacati Frontalieri Svizzera 2026 | Guida',
+ title: 'Sindacati Frontalieri Svizzera: Costi, Sedi e Tutele',
  description: 'UNIA, Syndicom, SEV, OCST: sindacati per frontalieri in Ticino. Costi, sedi, servizi legali, CCL e assistenza su licenziamento, busta paga e controversie.',
  keywords: 'sindacati frontalieri, unia ticino, ocst, syndicom, sev, sindacato svizzero, contratto collettivo, ccl, diritti lavoratori frontalieri, assistenza legale',
  ogTitle: 'Sindacati per Frontalieri in Ticino — Guida Completa',
@@ -6869,7 +6869,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto è la tassa salute frontalieri nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "La legge prevede il 3–6% del salario netto svizzero, con quota familiare progressiva e limiti di 30–200 euro per mese lavorato, raddoppiabili in caso di omesso pagamento o comunicazione. La quota annuale è definita dalla Regione o Provincia autonoma competente: per importo e scadenza 2026 occorre consultare il relativo provvedimento, non applicare automaticamente il 6%."
+ "text": "Al 23 dicembre 2026 il contributo sanitario introdotto dal 2024 non risulta ancora attuato dalle Regioni, secondo un documento della Camera dei deputati del 20 dicembre. Oggi la legge indica il 3–6% del salario netto svizzero, con limiti di 30–200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre e non ancora legge, prevede un importo fisso deciso dalla Regione tra 30 e 150 euro al mese e, per i familiari a carico, fino a 50 euro al mese. Riguarda i vecchi frontalieri che hanno scelto il servizio sanitario italiano, i frontalieri che scelgono l'imposta sostitutiva italiana pari al 25% di quella svizzera e chi risiede in Italia, lavora e soggiorna in Svizzera e usa il servizio sanitario italiano. Non riguarda gli altri nuovi frontalieri che rientrano ogni giorno."
  }
  },
  {
@@ -6964,7 +6964,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Si può cambiare cassa malati dopo aver scelto la LAMal?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. Un eventuale nuovo esercizio del diritto di opzione verso il SSN italiano va verificato con il Cantone di lavoro in base agli eventi e ai requisiti applicabili. Il cambio di cassa malati all'interno del sistema LAMal è possibile una volta all'anno: comunicando la disdetta entro il 30 novembre con effetto dal 1° gennaio dell'anno successivo (franchigia ordinaria) o entro il 31 marzo ed il 30 settembre per le franchigie opzionali. Il nuovo assicuratore LAMal non può rifiutare l'adesione per motivi di salute: è obbligato per legge ad accettare chiunque rispetti i requisiti di residenza e attività."
+ "text": "Sì. La disdetta deve arrivare alla cassa entro il 30 novembre per cambiare dal 1° gennaio, oppure entro il 31 marzo per cambiare dal 1° luglio. Conta la data di ricezione, non il timbro postale. La copertura di base è uguale in tutte le casse: cambia il premio. La cassa non può rifiutarti per motivi di salute. Tornare al servizio sanitario italiano è un'altra cosa: la scelta fatta all'inizio non si riapre perché cambia il premio."
  }
  },
  {
@@ -6980,7 +6980,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "La LAMal è detraibile dalle tasse italiane?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i nuovi frontalieri (dal 17/07/2023) i premi LAMal effettivamente versati in Svizzera sono deducibili fino a €3.000 annui ai fini IRPEF italiana, come previsto dall'art. 3 del Nuovo Accordo. La deduzione va indicata nel Quadro RP del modello Redditi PF conservando le ricevute della cassa malati e l'attestazione annuale del premio versato. Per i vecchi frontalieri la LAMal non è deducibile in Italia, ma non essendo tassati in Italia, non ne hanno beneficio diretto."
+ "text": "Le istruzioni del modello 730/2026 non elencano i premi della LAMal tra le spese da detrarre, e l'Accordo sui frontalieri non prevede la deduzione di 3.000 euro l'anno che si legge spesso. Un vecchio frontaliere non dichiara in Italia lo stipendio tassato solo in Svizzera, quindi per lui la domanda non si pone. Nei casi particolari chiedi a un CAF. Fonte: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  }
  ]
@@ -6989,11 +6989,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'outlet-fox-town-mendrisio': {
- title: 'Fox Town Outlet Mendrisio — Orari, Sconti, Come Arrivare 2026',
- h1: 'Fox Town Mendrisio — l\'outlet della Svizzera italiana: orari, marchi, sconti 2026',
+ title: 'Fox Town Outlet Mendrisio — Orari 2027, Sconti, Come Arrivare',
+ h1: 'Fox Town Mendrisio — l\'outlet della Svizzera italiana: orari 2027, marchi e sconti',
  description: 'Guida Fox Town Mendrisio: orari, oltre 160 marchi di lusso, sconti 30-70%, come arrivare da Como e Varese, parcheggio gratuito, ristoranti e cashback frontalieri.',
  keywords: 'fox town mendrisio, outlet svizzera, outlet mendrisio, outlet ticino, fox town orari, fox town marchi, outlet lusso svizzera, outlet vicino confine italiano, outlet fox town sconti',
- ogTitle: 'Fox Town Mendrisio — Outlet Svizzera di Lusso 2026',
+ ogTitle: 'Fox Town Mendrisio — Outlet Svizzera di Lusso, Orari 2027',
  ogDescription: '🛍️ Oltre 160 marchi di lusso scontati 30-70% a soli 3 km dal confine italiano. Orari, parcheggio, ristoranti e consigli per risparmiare a Fox Town Mendrisio.',
  canonicalPath: '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/',
  structuredData: [
@@ -7036,10 +7036,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Quali sono gli orari di Fox Town Mendrisio nel 2026?",
+ "name": "Quali sono gli orari di Fox Town Mendrisio nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Fox Town Mendrisio è aperto tutti i giorni dell'anno, compresi domeniche e festivi, dalle 11:00 alle 19:00. Chiude solo il 25 dicembre (Natale) e il 1° gennaio (Capodanno) mattina. L'orario dei ristoranti e del Casinò interno è esteso fino a tarda notte. Nei periodi di saldi (gennaio e luglio) gli orari possono essere prolungati per eventi speciali — verificare sempre sul sito ufficiale prima della visita."
+ "text": "Fox Town Mendrisio è aperto tutti i giorni, domeniche comprese, dalle 11:00 alle 19:00; il 24 e il 31 dicembre chiude alle 17:00. Chiude cinque giorni all'anno: nel 2027 il 1° gennaio, la domenica di Pasqua (28 marzo), il 1° agosto, il 25 e il 26 dicembre. Verifica sempre sul sito ufficiale prima della visita."
  }
  },
  {
@@ -7063,7 +7063,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Serve la carta di credito o si paga in euro a Fox Town?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Ai turisti non residenti in Svizzera è possibile richiedere il rimborso IVA svizzera (7,7%) presso il banco Tax Refund all'uscita, per acquisti superiori a CHF 300."
+ "text": "Tutti i negozi accettano euro (EUR) oltre ai franchi svizzeri (CHF). Il tasso di cambio applicato dai negozi è generalmente meno favorevole di quello di mercato, quindi conviene pagare in CHF se si dispone di un conto svizzero o di una carta multivaluta (Revolut, Wise, N26). Tutte le carte di credito principali (Visa, Mastercard, Amex) sono accettate. Chi non abita in Svizzera può chiedere al banco Tax Refund il rimborso dell'IVA svizzera (aliquota 8,1%) per acquisti oltre CHF 300; il servizio trattiene una commissione."
  }
  },
  {
@@ -7271,7 +7271,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Quanto pagano di tasse i frontalieri in Svizzera nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "L’imposta dipende dalla tariffa cantonale, dal reddito e dalla situazione familiare. Per i nuovi frontalieri fiscali si applica l’80% dell’ordinaria imposta alla fonte svizzera, a cui si affianca l’imposta italiana con credito. I vecchi qualificati dall’articolo 9 restano tassati solo in Svizzera sul salario interessato. Usa il tariffario dell’anno e il tuo status documentato, non una percentuale media generalizzata. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Qual è la differenza fra nuovi e vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta permette al nuovo frontaliere di detrarre dall'IRPEF italiana l'imposta alla fonte già versata in Svizzera. Si compila nel quadro CE del 730/Redditi allegando l'attestazione dell'imposta svizzera (art. 15 Convenzione Italia-Svizzera). Evita la doppia imposizione sullo stesso reddito." } },
+ { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta evita che un nuovo frontaliere paghi due volte sullo stesso stipendio: dall'IRPEF si scala l'imposta alla fonte già pagata in Svizzera. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Conserva il certificato di salario svizzero: prova l'imposta trattenuta." } },
  { "@type": "Question", "name": "Le tasse svizzere sono più basse di quelle italiane?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto dipende da reddito, situazione personale, contributi, regime fiscale e deduzioni riconosciute nei due Paesi. Per un nuovo frontaliere qualificato va considerata anche l'imposta italiana e il credito per quella svizzera; confronta il netto del tuo caso." } },
  { "@type": "Question", "name": "Come si calcola l'imposta alla fonte in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta alla fonte è una ritenuta mensile applicata dal datore di lavoro svizzero secondo le tabelle A/B/C/H del Canton Ticino: A per single senza figli, B per single con figli, C per coniugati, H per monoparentali. L'aliquota è progressiva e dipende dal reddito lordo mensile, dalla confessione religiosa e dal numero di figli a carico." } },
  { "@type": "Question", "name": "Devo presentare la dichiarazione dei redditi in Italia da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
@@ -7347,7 +7347,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Cosa cambia con il regime fiscale dei frontalieri nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Chi è considerato nuovo frontaliere secondo il Nuovo Accordo?", "acceptedAnswer": { "@type": "Answer", "text": "È nuovo frontaliere fiscale chi soddisfa la definizione dell’accordo ma non può beneficiare dell’articolo 9 per attività qualificante nel periodo 31 dicembre 2018–17 luglio 2023. La definizione richiede residenza in un comune dell’elenco ufficiale entro 20 km, lavoro in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. Il solo cambio di datore non determina il regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "La franchigia di €10.000 è cumulabile con altre deduzioni?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, la franchigia di €10.000 si somma alle normali deduzioni IRPEF italiane (no tax area, detrazioni per lavoro dipendente, detrazioni familiari). Viene applicata come riduzione della base imponibile ai fini IRPEF, non come credito d'imposta. Va indicata nel quadro CE del modello Redditi PF o 730." } },
+ { "@type": "Question", "name": "La franchigia di €10.000 è cumulabile con altre deduzioni?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. I 10.000 euro si tolgono dal reddito prima di calcolare l'IRPEF; le altre deduzioni, le detrazioni e il credito per l'imposta svizzera si applicano a parte. Nel modello 730 indichi lo stipendio intero nel quadro C: la franchigia la toglie chi calcola l'imposta." } },
  { "@type": "Question", "name": "Quanto pagherò in più rispetto al vecchio regime?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta italiana residua dipende dal reddito complessivo, dalle deduzioni e detrazioni spettanti, dalle addizionali e dal credito per l'imposta svizzera. Usa dati personali aggiornati e non un importo standard." } },
  { "@type": "Question", "name": "Cosa succede ai vecchi frontalieri dopo il 2033?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "La nuova legge si applica anche a chi lavora fuori Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'accordo del 2020 si applica, per la Svizzera, ai frontalieri che soddisfano i requisiti nei Cantoni Ticino, Grigioni e Vallese. Per i nuovi frontalieri qualificati si applicano imposta svizzera alla fonte e imposizione italiana con credito; verifica separatamente la deduzione italiana e le condizioni individuali." } },

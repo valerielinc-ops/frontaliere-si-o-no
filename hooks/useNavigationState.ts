@@ -1033,7 +1033,10 @@ export function useNavigationState(): NavigationState {
  });
  if (tab !== 'calculator') setSeoLanding(null);
  if (tab !== 'glossario') setGlossaryTerm(null);
- if (tab !== 'job-board') setJobSlug(null);
+ // A top-nav click always opens the section root: from a job detail, «Lavoro»
+ // goes back to the board instead of re-pushing the open posting.
+ setJobSlug(null);
+ if (tab === 'job-board') setJobBoardFilterParams(null);
  if (tab !== 'autore') setAuthor(null);
  if (tab === 'blog') {
   setBlogArticle(null);
@@ -1059,7 +1062,6 @@ export function useNavigationState(): NavigationState {
  }
  if (tab === 'stats') route.statsSubTab = statsSubTab;
  if (tab === 'glossario' && glossaryTerm) route.glossaryTerm = glossaryTerm;
- if (tab === 'job-board' && jobSlug) route.jobSlug = jobSlug;
  pushRoute(route);
  // Always scroll to top on explicit top-nav tab changes
  window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1067,7 +1069,7 @@ export function useNavigationState(): NavigationState {
  const seoKey = getSeoSection(route);
  updateMetaTags(seoKey);
  trackSectionView(seoKey);
- }, [clearStaticArticleFallback, confrontiSubTab, fiscoSubTab, taxReturnCountry, guidaSubTab, vitaSubTab, calcolatoreSubTab, seoLanding, statsSubTab, glossaryTerm, jobSlug]);
+ }, [clearStaticArticleFallback, confrontiSubTab, fiscoSubTab, taxReturnCountry, guidaSubTab, vitaSubTab, calcolatoreSubTab, seoLanding, statsSubTab, glossaryTerm]);
 
  // handleSearchNavigate
  const handleSearchNavigate = useCallback((

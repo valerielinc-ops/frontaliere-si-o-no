@@ -5765,12 +5765,12 @@
     },
     {
       "id": "lups-9b7434305b89",
-      "slug": "psychologe-m-w-d-60-80-lups-hochdorf",
+      "slug": "psicologo-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
       "slugByLocale": {
-        "de": "psychologe-m-w-d-60-80-lups-hochdorf",
-        "it": "psychologe-m-w-d-60-80-lups-hochdorf",
-        "en": "psychologe-m-w-d-60-80-lups-hochdorf",
-        "fr": "psychologe-m-w-d-60-80-lups-hochdorf"
+        "de": "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "it": "psicologo-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "en": "psychologist-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "fr": "psychologue-h-f-d-60-80-luzerner-psychiatrie-lups-hochdorf"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -5832,16 +5832,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T21:27:52.551Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:27:52.551Z"
+      "firstSeenAt": "2026-12-22T21:27:52.551Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologe-m-w-d-60-80-lups-hochdorf"
+        ],
+        "en": [
+          "psychologe-m-w-d-60-80-lups-hochdorf"
+        ],
+        "de": [
+          "psychologe-m-w-d-60-80-lups-hochdorf"
+        ],
+        "fr": [
+          "psychologe-m-w-d-60-80-lups-hochdorf"
+        ]
+      },
+      "previousSlugs": [
+        "psychologe-m-w-d-60-80-lups-hochdorf"
+      ]
     },
     {
       "id": "lups-4dda8fa2e938",
-      "slug": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+      "slug": "assistente-medico-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
       "slugByLocale": {
-        "de": "assistenzarztin-m-w-d-60-80-lups-hochdorf",
-        "it": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
-        "en": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
-        "fr": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+        "de": "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "it": "assistente-medico-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "en": "assistant-doctor-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
+        "fr": "assistant-medecin-h-f-d-60-80-luzerner-psychiatrie-lups-hochdorf"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -5888,12 +5905,18 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarztin-m-w-d-60-80-lups-hochdorf"
+          "assistenzarztin-m-w-d-60-80-lups-hochdorf",
+          "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
         ],
         "en": [
-          "assistenzarztin-m-w-d-60-80-lups-hochdorf"
+          "assistenzarztin-m-w-d-60-80-lups-hochdorf",
+          "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
         ],
         "fr": [
+          "assistenzarztin-m-w-d-60-80-lups-hochdorf",
+          "assistenzarztin-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+        ],
+        "de": [
           "assistenzarztin-m-w-d-60-80-lups-hochdorf"
         ]
       },

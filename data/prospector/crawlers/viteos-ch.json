@@ -1,0 +1,27 @@
+{
+  "companyKey": "viteos-ch",
+  "companyName": "Viteos",
+  "companyHost": "viteos.ch",
+  "verifiedEmployerDomain": "viteos.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.viteos.ch/offres-emploi/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Stagiaire RH (niveau master) 50-60%",
+    "Contrôleur de gestion senior – Investissements (80–100 %)",
+    "Monteur Installateur électricien (100%)",
+    "Contremaître Réseau Eau (100%)",
+    "Responsable d’Unité Ouvrages Eau (100%)"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-23T13:14:40.330Z",
+  "candidateKey": "viteos@neuchatel"
+}

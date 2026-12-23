@@ -17,6 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { renderArticlePages } from '../build-plugins/ogPagesPlugin';
+import { articleBodySectionLabel, buildArticleSeoSections } from '../build-plugins/articleSeoFallback';
 import { renderArticleHubPages } from '../packages/articles/engine/articleHubPagesPlugin';
 import { renderArticleHubCards } from '../packages/articles/engine/articlesHubCards';
 import { computeTickerArticles } from '../packages/articles/engine/newsTickerDataPlugin';
@@ -205,6 +206,45 @@ describe('partial publication · article pages (renderArticlePages)', () => {
         expect(read(distDir, entry.paths[locale]!)).toContain(`${locale === 'it' ? '' : `/${locale}`}/${HUB[locale]}/${siblingSlug}-${locale}/`);
       }
     }
+  }, 120_000);
+});
+
+describe('short article pages (#23007)', () => {
+  const DELTA: FixtureArticle = {
+    ...ALPHA, id: 'delta-complete', date: '2026-11-02',
+    slugs: { it: 'delta-it', en: 'delta-en', de: 'delta-de', fr: 'delta-fr' },
+  };
+  const BODYLESS: FixtureArticle = {
+    ...ALPHA, id: 'omega-bodyless', date: '2026-11-01', bodies: [],
+    slugs: { it: 'omega-it', en: 'omega-en', de: 'omega-de', fr: 'omega-fr' },
+  };
+  const headings = (html: string) => (
+    Array.from(new JSDOM(html).window.document.querySelectorAll('article h2')) as Element[]
+  ).map((el) => el.textContent);
+
+  it('never pads a short body with generic prose, and titles related links in the page language', async () => {
+    const rootDir = makeRoot([ALPHA, DELTA]);
+    const distDir = path.join(rootDir, 'dist');
+    const { entries } = await renderArticlePages({ rootDir, distDir, section: 'frontaliere' });
+    const alpha = entries.find((entry) => entry.articleId === ALPHA.id)!;
+    for (const locale of LOCALES) {
+      const html = read(distDir, alpha.paths[locale]!);
+      const found = headings(html);
+      expect(found, locale).toContain(articleBodySectionLabel(locale, 1));
+      for (const { heading } of buildArticleSeoSections(locale, 'x', 'x', '')) {
+        expect(found, `${locale} filler`).not.toContain(heading);
+      }
+      const related = new JSDOM(html).window.document.querySelector(`[data-article-related] a[href*="/delta-${locale}/"]`);
+      expect(related?.textContent, `${locale} related title`).toBe(`Titolo delta-complete ${locale}`);
+    }
+  }, 120_000);
+
+  it('still renders the generic prose for an article without any body', async () => {
+    const rootDir = makeRoot([ALPHA, BODYLESS]);
+    const distDir = path.join(rootDir, 'dist');
+    const { entries } = await renderArticlePages({ rootDir, distDir, section: 'frontaliere' });
+    const page = entries.find((entry) => entry.articleId === BODYLESS.id)!;
+    expect(headings(read(distDir, page.paths.it!))).toContain(buildArticleSeoSections('it', 'x', 'x', '')[0].heading);
   }, 120_000);
 });
 

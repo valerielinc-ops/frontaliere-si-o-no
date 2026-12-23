@@ -13,9 +13,10 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import {
-  buildClusterSignalsParagraph,
+  buildClusterOpeningsParagraph,
 } from '../../build-plugins/orphanQueryLandingPlugin';
 import type {
+  OrphanCountableJob,
   OrphanQueryCluster,
   OrphanLandingLocale,
 } from '../../build-plugins/orphanQueryData';
@@ -41,7 +42,7 @@ function hashOf(text: string): string {
   return createHash('sha256').update(normalize(text), 'utf-8').digest('hex');
 }
 
-describe('Orphan-query cluster signals paragraph', () => {
+describe('Search landing openings paragraph', () => {
   const baseCluster = (overrides: Partial<OrphanQueryCluster>): OrphanQueryCluster => ({
     clusterId: 'c',
     locale: 'it',
@@ -69,7 +70,7 @@ describe('Orphan-query cluster signals paragraph', () => {
       baseCluster({ canonicalQuery: 'panettiere mendrisio', canonicalSlug: 'panettiere-mendrisio', roleTokens: ['panettiere'], regionTokens: ['mendrisio'] }),
     ];
 
-    const paragraphs = clusters.map((c) => buildClusterSignalsParagraph(c, 'it'));
+    const paragraphs = clusters.map((c) => buildClusterOpeningsParagraph(c, 'it', []));
     const hashes = new Set(paragraphs.map(hashOf));
     expect(hashes.size).toBe(10);
   });
@@ -82,12 +83,17 @@ describe('Orphan-query cluster signals paragraph', () => {
       baseCluster({ canonicalQuery: 'query delta ticino', canonicalSlug: 'query-delta', queries: [{ query: 'query delta ticino', clicks: 0, impressions: 40 }] }),
       baseCluster({ canonicalQuery: 'query epsilon ticino', canonicalSlug: 'query-epsilon', queries: [{ query: 'query epsilon ticino', clicks: 0, impressions: 20 }] }),
     ];
-    const paragraphs = clusters.map((c) => buildClusterSignalsParagraph(c, 'it'));
+    const paragraphs = clusters.map((c) => buildClusterOpeningsParagraph(c, 'it', []));
     const hashes = new Set(paragraphs.map(hashOf));
     expect(hashes.size).toBe(clusters.length);
   });
 
-  it('emits a distinct paragraph in every locale for the same cluster', () => {
+  const OPENINGS: OrphanCountableJob[] = [
+    { id: 'a', title: 'Infermiere', company: 'Clinica Alfa', canton: 'TI', location: 'Mendrisio', slug: 'a' },
+    { id: 'b', title: 'Infermiera', company: 'Casa Beta', canton: 'TI', location: 'Lugano', slug: 'b' },
+  ];
+
+  it.each([['no openings', []], ['openings', OPENINGS]])('emits a distinct paragraph in every locale for the same cluster (%s)', (_case, jobs) => {
     const cluster = baseCluster({
       canonicalQuery: 'infermiere mendrisio',
       canonicalSlug: 'infermiere-mendrisio',
@@ -95,16 +101,22 @@ describe('Orphan-query cluster signals paragraph', () => {
       regionTokens: ['mendrisio'],
     });
     const locales: OrphanLandingLocale[] = ['it', 'en', 'de', 'fr'];
-    const paragraphs = locales.map((l) => buildClusterSignalsParagraph(cluster, l));
+    const paragraphs = locales.map((l) => buildClusterOpeningsParagraph(cluster, l, jobs));
     const hashes = new Set(paragraphs.map(hashOf));
     // Different locale = different natural-language text.
     expect(hashes.size).toBe(4);
   });
 
-  it('every paragraph contains the canonical query (capitalised)', () => {
+  it('the same openings give a distinct paragraph for every search', () => {
+    const paragraphs = ['infermiere mendrisio', 'infermiera lugano', 'cure a domicilio ticino'].map((canonicalQuery) =>
+      buildClusterOpeningsParagraph(baseCluster({ canonicalQuery }), 'it', OPENINGS));
+    expect(new Set(paragraphs.map(hashOf)).size).toBe(paragraphs.length);
+  });
+
+  it.each([['no openings', []], ['openings', OPENINGS]])('every paragraph contains the canonical query, capitalised (%s)', (_case, jobs) => {
     const cluster = baseCluster({ canonicalQuery: 'operatore socio sanitario', canonicalSlug: 'oss' });
     for (const loc of ['it', 'en', 'de', 'fr'] as OrphanLandingLocale[]) {
-      const p = buildClusterSignalsParagraph(cluster, loc);
+      const p = buildClusterOpeningsParagraph(cluster, loc, jobs);
       expect(p).toContain('Operatore socio sanitario');
       expect(p.length).toBeGreaterThan(40);
     }

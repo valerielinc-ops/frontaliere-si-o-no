@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  articleBodySectionLabel,
   buildArticleSeoSections,
   cleanupArticleBodySections,
   renderArticleDerivedSectionsHtml,
@@ -51,6 +54,25 @@ describe('article SEO fallback builder', () => {
     expect(allText).not.toMatch(/\b2031\b/);
     expect(allText).toContain('novita');
     expect(allText).toContain('regime');
+  });
+
+  it('never states a fixed fiscal year, in any language (#23007)', () => {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const text = JSON.stringify(buildArticleSeoSections(locale, 'Titolo', 'Descrizione.', ''));
+      expect(text, locale).not.toMatch(/\b20\d\d\b/);
+    }
+  });
+
+  it('is never added on a word-count threshold, in either emitter (#23007)', () => {
+    for (const file of ['packages/articles/engine/ogPagesPlugin.ts', 'build-plugins/staticPagesPlugin.ts']) {
+      expect(readFileSync(resolve(__dirname, '..', file), 'utf8'), file).not.toMatch(/bodyWordCount/);
+    }
+  });
+
+  it('labels body sections in natural, accented German and French (#23007)', () => {
+    expect(articleBodySectionLabel('de', 2)).toBe('Praktische Details');
+    expect(articleBodySectionLabel('fr', 2)).toBe('Détails pratiques');
+    expect(articleBodySectionLabel('fr', 3)).toBe('Points clés');
   });
 
   it('renders markdown-like article body sections into semantic HTML', () => {

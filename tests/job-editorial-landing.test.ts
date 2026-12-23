@@ -352,6 +352,58 @@ describe('jobEditorialLanding', () => {
     expect(model.faq).toHaveLength(3);
   });
 
+  it('counts only the official competitions still open and links the public competitions page', () => {
+    const official = (slug: string, extra: Record<string, unknown>) => job({
+      slug,
+      title: slug,
+      company: 'Repubblica e Cantone Ticino',
+      location: 'Bellinzona',
+      url: `https://www.concorsi.ti.ch/offerte-d-impieghi.html?yid=${slug}`,
+      postedDate: '2026-12-01',
+      ...extra,
+    });
+    const model = buildJobOfficialGazetteLandingModel({
+      jobs: [
+        official('open', { crawledAt: '2026-12-23T04:00:00Z', description: '## Scadenza\n31 gennaio 2027' }),
+        official('deadline-passed', { crawledAt: '2026-12-23T04:00:00Z', description: '## Scadenza\n9 dicembre 2026' }),
+        official('dropped-by-source', { crawledAt: '2026-11-02T04:00:00Z' }),
+        official('no-stated-deadline', { crawledAt: '2026-12-22T04:00:00Z' }),
+      ],
+      locale: 'it',
+      now: '2026-12-23T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+
+    expect(model.totalJobs).toBe(2);
+    expect(model.internalLinks[0]).toEqual({ label: 'Concorsi pubblici Ticino', href: 'https://frontaliereticino.ch/concorsi-pubblici-lugano/' });
+  });
+
+  it('closes a competition at midnight in Switzerland, not at midnight UTC', () => {
+    const modelAt = (now: string) => buildJobOfficialGazetteLandingModel({
+      jobs: [job({
+        slug: 'last-day',
+        title: 'last-day',
+        company: 'Repubblica e Cantone Ticino',
+        location: 'Bellinzona',
+        url: 'https://www.concorsi.ti.ch/offerte-d-impieghi.html?yid=last-day',
+        postedDate: '2026-12-01',
+        crawledAt: '2026-12-31T04:00:00Z',
+        description: '## Scadenza\n31 dicembre 2026',
+      })],
+      locale: 'it',
+      now,
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+    expect(modelAt('2026-12-31T23:30:00+01:00').totalJobs).toBe(1);
+    expect(modelAt('2027-01-01T00:30:00+01:00').totalJobs).toBe(0);
+  });
+
   it('builds a nurses hub with care variants and localized copy', () => {
     const jobs = [
       job({ slug: 'infermiere-clinica', title: 'Infermiere di clinica', description: 'Ruolo in clinica privata a Lugano', company: 'Clinica Sant Anna', location: 'Lugano', category: 'health', postedDate: '2026-03-09' }),

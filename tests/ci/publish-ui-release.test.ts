@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,6 +10,7 @@ import {
   assertAdditiveKeys,
   isAdditiveKey,
   judgeProtectedKeys,
+  LIVE_CACHE_CONTROL,
   parseOverlay,
   pickSnapshot,
   planRelease,
@@ -16,6 +18,7 @@ import {
   uploadArgs,
   verifyRelease,
 } from '../../scripts/ci/publish-ui-release.mjs';
+import { RC_TO_ENV } from '../../scripts/load-rc-env.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ID = '1790000000000';
@@ -99,6 +102,15 @@ describe('release plan', () => {
       `assets/${loaderName(loader)}`,
       'assets/layers-BWBAp2CZ.png',
     ]);
+  });
+
+  it('leaves the retired vendor tag to the full deploy instead of failing on its frozen names', () => {
+    const dir = assetsDir({
+      [`releases/${ID}/index-entry.js`]: '',
+      'partnerize-tag.js': 'inert',
+      'partnerize-tag-bd99f75355f6.js': 'inert',
+    });
+    expect(planRelease({ assetsDir: dir, buildId: ID }).keys).toEqual([`assets/releases/${ID}/index-entry.js`]);
   });
 
   it('stops on a loader whose bytes do not match its name, and on a missing release', () => {
@@ -195,7 +207,74 @@ describe('deploy snapshot', () => {
 describe('ui-fast-publish.yml', () => {
   const load = (name: string) => YAML.parse(readFileSync(path.join(ROOT, '.github/workflows', name), 'utf8'));
   const workflow = load('ui-fast-publish.yml');
-  const steps = workflow.jobs.release.steps as Array<{ name: string; run?: string }>;
+  type Step = { name: string; run?: string; if?: string; with?: Record<string, unknown> };
+  const steps = workflow.jobs.release.steps as Step[];
+  const indexOf = (run: string) => steps.findIndex((step) => step.run?.includes(run));
+
+  it('goes live only when asked, after the upload, and rolls back without building', () => {
+    expect(workflow.on.workflow_dispatch.inputs.activate).toMatchObject({ type: 'boolean', default: false });
+    expect(workflow.on.workflow_dispatch.inputs.rollback_release.default).toBe('');
+    expect(steps[indexOf('publish-ui-release.mjs activate')].if).toBe('inputs.activate');
+    expect(indexOf('publish-ui-release.mjs activate')).toBeGreaterThan(indexOf('publish-ui-release.mjs publish'));
+    expect(workflow.jobs.release.if).toBe("inputs.rollback_release == ''");
+    // The branch is checked here, before any step can load a credential.
+    expect(workflow.jobs.rollback.if).toBe("inputs.rollback_release != '' && github.ref == 'refs/heads/main'");
+    expect(workflow.jobs.rollback.steps.at(-1).run).toBe('node scripts/ci/publish-ui-release.mjs rollback');
+    // From another branch the run must go red, not skip every job and pass.
+    expect(workflow.jobs['rollback-refused'].if).toBe("inputs.rollback_release != '' && github.ref != 'refs/heads/main'");
+    expect(workflow.jobs['rollback-refused'].steps.at(-1).run).toContain('exit 1');
+  });
+
+  it('gives the build every bundled Remote Config value and no credential', () => {
+    const scopes = steps.map((step) => /load-rc-env\.mjs\s+--only-env=(\S+)/.exec(step.run ?? '')?.[1]?.split(','));
+    const [bundle, publish] = scopes.filter((scope) => scope !== undefined);
+    // Vite inlines VITE_ names only: a new one mapped from Remote Config must be added here.
+    const inlined = Object.values(RC_TO_ENV).flat().filter((name) => name.startsWith('VITE_'));
+    expect(bundle).toEqual(expect.arrayContaining(inlined));
+    expect(bundle!.filter((name) => /^(?:R2|CF)_|SECRET|TOKEN|PAT$/.test(name))).toEqual([]);
+    expect(scopes.indexOf(publish)).toBeGreaterThan(indexOf('build:ci:stage'));
+    expect(steps.filter((step) => /load-rc-env\.mjs(?!\s+--only-env=)/.test(step.run ?? ''))).toEqual([]);
+  });
+
+  it('leaves no git credentials in its checkouts', () => {
+    const checkouts = [...steps, ...workflow.jobs.rollback.steps as Step[]].filter((step) => step.name.startsWith('Checkout'));
+    expect(checkouts.map((step) => step.with?.['persist-credentials'])).toEqual([false, false]);
+  });
+
+  it('checks the same rclone archive in every script that installs it', () => {
+    const read = (file: string) => readFileSync(path.join(ROOT, 'scripts', file), 'utf8');
+    const pinned = read('ci/install-pinned-rclone.sh');
+    const version = /^VERSION=(\S+)$/m.exec(pinned)![1];
+    const sha = /^SHA256=([0-9a-f]{64})$/m.exec(pinned)![1];
+    for (const file of ['lib/upload-cdn-file.sh', 'lib/upload-cdn-json-dir.sh']) {
+      expect(read(file), file).toContain(`https://downloads.rclone.org/${version}/rclone-${version}-linux-amd64.zip`);
+      expect(read(file), file).toContain(`echo "${sha}  $rtmp/rclone.zip" | sha256sum -c -`);
+    }
+  });
+
+  it('upload-cdn-file.sh fails on a wrong rclone archive and only skips when the host is down', () => {
+    const dir = assetsDir({ 'a.json': '{}' });
+    const stub = (name: string, body: string) => writeFileSync(path.join(dir, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
+    stub('curl', '[ "$CURL_FAILS" = 1 ] && exit 6; while [ $# -gt 0 ]; do [ "$1" = -o ] && echo tampered > "$2"; shift; done');
+    stub('sha256sum', 'read -r want file; [ "$(cat "$file")" != tampered ]');
+    const upload = (curlFails: string) => spawnSync('/bin/bash', [path.join(ROOT, 'scripts/lib/upload-cdn-file.sh'), path.join(dir, 'a.json'), 'data/a.json'], {
+      encoding: 'utf8',
+      env: {
+        PATH: `${dir}:/usr/bin:/bin`, RUNNER_TEMP: dir, CURL_FAILS: curlFails,
+        R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', R2_S3_ENDPOINT: 'https://r2.invalid', R2_BUCKET: 'b',
+      },
+    });
+    const wrong = upload('0');
+    expect([wrong.status, wrong.stdout]).toEqual([1, expect.stringContaining('does not match its sha256')]);
+    const down = upload('1');
+    expect([down.status, down.stdout]).toEqual([0, expect.stringContaining('skipping CDN upload')]);
+  });
+
+  it('gives the live pair the cache policy of the full deploy', () => {
+    const prep = readFileSync(path.join(ROOT, 'scripts/lib/deploy-it-pages-prep.sh'), 'utf8');
+    expect(prep).toContain(`_r2_sync 420 "$stage/assets" assets "${LIVE_CACHE_CONTROL}"`);
+    expect(prep).toContain(`_r2_sync 120 "$_bootstrap_asset_stage" assets "${LIVE_CACHE_CONTROL}"`);
+  });
 
   it('is manual only, read-only on GitHub and outside the deploy lock', () => {
     expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch']);

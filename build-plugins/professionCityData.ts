@@ -1,102 +1,124 @@
 /**
- * professionCityData.ts — routing + path data for city x profession
- * landings (e.g. IT `/lavoro-lugano-infermiere/`, EN `/en/jobs-lugano-nurse/`,
+ * professionCityData.ts — BUILD registry of the profession × city landings
+ * (e.g. IT `/lavoro-lugano-infermiere/`, EN `/en/jobs-lugano-nurse/`,
  * DE `/de/arbeit-lugano-pflegefachperson/`, FR `/fr/travail-lugano-infirmier/`).
  *
- * The canton family (professionCantonData.ts) already covers
- * `/lavoro-ticino-{role}/` for TI; this family covers the CROSS of
- * profession x a city hub — real on-site search demand (e.g. "autista
- * lugano", "ergoterapista zurigo") that neither the canton-wide page nor the
- * city hub itself names explicitly. Issue #4301 seeded the 5 legacy TI hubs
- * (data/search-location-gaps.json mined the gap); issue #4488 extends the
- * family to the 6 major non-TI cities (Zürich, Basel, Bern, Luzern, Genève,
- * Lausanne) whose extra-TI demand is visible in
- * data/profession-keyword-opportunities.json.
+ * The family covers every Swiss municipality (data/swiss-municipality-map.json)
+ * × the professions of the canton family. Never import this module from code
+ * that reaches the browser: the router recognises the addresses by their shape
+ * (scripts/lib/professionCityShape.mjs), and only the build knows the cities.
  *
- * Imported by services/router.ts (SPA — no fs) and the build plugin.
- * Routes enumerated over PROFESSION_CITY_DEFS (5 legacy TI hubs + 6 major CH
- * cities = 11) x PROFESSION_IDS (24, the TI-scoped profession set already used
- * by aggregateProfessionJobs — the 5 canton-only ids from #3657 are out of
- * scope here) x 4 locales = 1056 routes. The emitter gates each on a real
- * job-count floor: not every enumerated route gets static HTML, below-floor
- * pairs get a noindex,follow bridge to the always-live city hub (TI:
- * `/cerca-lavoro-ticino/{city}/`; CH: canton-aware
- * `/cerca-lavoro-{canton}/{city}/`) instead of a hard 404.
+ * City slug: the plain municipality name when no other municipality shares it,
+ * `{name}-{canton}` otherwise (`wil-sg`, `wil-zh`). It depends on the list of
+ * municipalities alone, so it never moves when the job inventory does.
+ *
+ * Which pairs get a file is decided by professionCityLandings.ts.
  */
+import municipalityFile from '../data/swiss-municipality-map.json';
 import {
-  PROFESSION_IDS,
-  PROFESSION_LOCALES,
+  ALL_CANTON_PROFESSION_IDS,
   PROFESSION_LOCALE_PREFIX,
-  professionRoleKeyword,
-  type ProfessionId,
+  professionRoleKeywordAny,
+  type AnyProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
-import {
-  TI_LEGACY_CITY_HUB_KEYS,
-  CITY_HUB_SLUG,
-  CITY_HUB_DISPLAY_NAME,
-  type CityHubKey,
-} from './cityJobsHub';
+import { normalizeCitySlug, resolveCantonCityHub } from './shared/cantonCities';
+import { resolveCantonGroup, TI_LEGACY_CITY_HUB_SLUGS } from './shared/cantonSection';
+import { matchProfessionCityShape } from '../scripts/lib/professionCityShape.mjs';
 
-/**
- * A city this family covers, with the canton context the emitter needs to
- * build the always-live bridge/CTA target (`cantonUrlKey` -> canton section
- * slug + localized canton display) and the fallback salary median
- * (`cantonBfs` -> grossregion). `isTi` marks the 5 legacy TI hubs whose HTML
- * render path stays byte-frozen (issue #4301).
- */
+/** Professions a city page exists for: the same set as the canton family. */
+export const PROFESSION_CITY_IDS: readonly AnyProfessionId[] = ALL_CANTON_PROFESSION_IDS;
+
 export interface ProfessionCityDef {
-  /** URL city segment + aggregation key (locale-independent), e.g. 'lugano', 'zurich'. */
-  readonly key: CityHubKey;
-  /** Native display name, e.g. 'Lugano', 'Zürich'. */
+  /** URL city segment and aggregation key (locale-independent), e.g. 'zurich', 'wil-sg'. */
+  readonly key: string;
+  /** Visible native name; shared names carry the canton, e.g. 'Wil (SG)'. */
   readonly display: string;
+  /** Native name without the canton, as listings write it. */
+  readonly plainName: string;
   /** URL/group canton key for section slug + canton display, e.g. 'TI', 'ZH', 'BASILEA'. */
   readonly cantonUrlKey: string;
   /** BFS canton code for the grossregion salary median, e.g. 'TI', 'ZH', 'BS'. */
   readonly cantonBfs: string;
-  /** True for the 5 legacy TI city hubs (byte-frozen render path). */
-  readonly isTi: boolean;
+  /** City hub segment under the canton job-board section. */
+  readonly hubSlug: string;
+  /** One of the 5 Ticino hubs whose breadcrumb stays as first published (#4301). */
+  readonly isLegacyTi: boolean;
+  readonly lat: number;
+  readonly lng: number;
 }
-
-const TI_CITY_DEFS: readonly ProfessionCityDef[] = TI_LEGACY_CITY_HUB_KEYS.map((key) => ({
-  key,
-  display: CITY_HUB_DISPLAY_NAME[key] ?? key,
-  cantonUrlKey: 'TI',
-  cantonBfs: 'TI',
-  isTi: true,
-}));
 
 /**
- * The 6 major non-TI Swiss cities (issue #4488). Each reuses the always-live
- * per-canton city hub `/cerca-lavoro-{canton}/{city}/` (emitted unconditionally
- * by jobsSeoPagesPlugin.ts) as its below-floor bridge + CTA target. `key` is the
- * canonical asciifolded city slug the city hub itself uses; `cantonUrlKey` is the
- * half-canton URL group where applicable (Basel -> BASILEA); `cantonBfs` is the
- * real BFS code the grossregion salary index is keyed on (Basel -> BS).
+ * The 11 cities the family started with. All their URLs exist already (page or
+ * bridge), so they keep a file even when a pair has no reason of its own.
  */
-const CH_CITY_DEFS: readonly ProfessionCityDef[] = [
-  { key: 'zurich', display: 'Zürich', cantonUrlKey: 'ZH', cantonBfs: 'ZH', isTi: false },
-  { key: 'basel', display: 'Basel', cantonUrlKey: 'BASILEA', cantonBfs: 'BS', isTi: false },
-  { key: 'bern', display: 'Bern', cantonUrlKey: 'BE', cantonBfs: 'BE', isTi: false },
-  { key: 'luzern', display: 'Luzern', cantonUrlKey: 'LU', cantonBfs: 'LU', isTi: false },
-  { key: 'geneve', display: 'Genève', cantonUrlKey: 'GE', cantonBfs: 'GE', isTi: false },
-  { key: 'lausanne', display: 'Lausanne', cantonUrlKey: 'VD', cantonBfs: 'VD', isTi: false },
+export const PROFESSION_CITY_BASELINE_KEYS: readonly string[] = [
+  ...TI_LEGACY_CITY_HUB_SLUGS,
+  'zurich', 'basel', 'bern', 'luzern', 'geneve', 'lausanne',
 ];
+/** The professions those 11 cities started with: the 24 of the Ticino landings. */
+export const PROFESSION_CITY_BASELINE_IDS: readonly AnyProfessionId[] = ALL_CANTON_PROFESSION_IDS.slice(0, 24);
 
-/** Every city this family enumerates: 5 legacy TI hubs + 6 major CH cities. */
-export const PROFESSION_CITY_DEFS: readonly ProfessionCityDef[] = [...TI_CITY_DEFS, ...CH_CITY_DEFS];
-
-const DEF_BY_KEY: ReadonlyMap<CityHubKey, ProfessionCityDef> = new Map(
-  PROFESSION_CITY_DEFS.map((d) => [d.key, d]),
-);
-
-/** Resolve the canton context for a city key (undefined for unknown keys). */
-export function getProfessionCityDef(key: CityHubKey): ProfessionCityDef | undefined {
-  return DEF_BY_KEY.get(key);
+interface Municipality {
+  readonly name: string;
+  readonly cantonCode: string;
+  readonly lat: number;
+  readonly lng: number;
 }
 
-/** All city keys this family covers (5 legacy TI hubs + 6 major CH cities). */
-export const PROFESSION_CITY_KEYS: readonly CityHubKey[] = PROFESSION_CITY_DEFS.map((d) => d.key);
+/** 'Wil (SG)' → 'Wil'; a district qualifier ('Campo (Vallemaggia)') is part of the name. */
+export function municipalityPlainName(name: string): string {
+  return name.replace(/\s*\([A-Z]{2}\)\s*$/, '');
+}
+
+function buildDefs(): ProfessionCityDef[] {
+  const rows = (municipalityFile as { municipalities: Municipality[] }).municipalities;
+  const nameCount = new Map<string, number>();
+  for (const row of rows) {
+    const slug = normalizeCitySlug(municipalityPlainName(row.name));
+    nameCount.set(slug, (nameCount.get(slug) ?? 0) + 1);
+  }
+  const legacyTi = new Set<string>(TI_LEGACY_CITY_HUB_SLUGS);
+  return rows.map((row) => {
+    const plainName = municipalityPlainName(row.name);
+    const slug = normalizeCitySlug(plainName);
+    const shared = (nameCount.get(slug) ?? 0) > 1;
+    const cantonUrlKey = resolveCantonGroup(row.cantonCode);
+    const hub = resolveCantonCityHub(cantonUrlKey, plainName);
+    if (!hub) throw new Error(`[profession-city-data] no city hub for ${row.name} (${row.cantonCode})`);
+    return {
+      key: shared ? `${slug}-${row.cantonCode.toLowerCase()}` : slug,
+      display: shared ? `${plainName} (${row.cantonCode})` : plainName,
+      plainName,
+      cantonUrlKey,
+      cantonBfs: row.cantonCode,
+      hubSlug: hub.slug,
+      isLegacyTi: legacyTi.has(slug),
+      lat: row.lat,
+      lng: row.lng,
+    };
+  });
+}
+
+const DEF_BY_KEY: ReadonlyMap<string, ProfessionCityDef> = new Map(buildDefs().map((d) => [d.key, d]));
+
+/** Every municipality, the 11 baseline cities first, then by key. */
+export const PROFESSION_CITY_DEFS: readonly ProfessionCityDef[] = [
+  ...PROFESSION_CITY_BASELINE_KEYS.map((key) => {
+    const def = DEF_BY_KEY.get(key);
+    if (!def) throw new Error(`[profession-city-data] baseline city without a municipality: ${key}`);
+    return def;
+  }),
+  ...[...DEF_BY_KEY.values()]
+    .filter((d) => !PROFESSION_CITY_BASELINE_KEYS.includes(d.key))
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)),
+];
+
+export const PROFESSION_CITY_KEYS: readonly string[] = PROFESSION_CITY_DEFS.map((d) => d.key);
+
+export function getProfessionCityDef(key: string): ProfessionCityDef | undefined {
+  return DEF_BY_KEY.get(key);
+}
 
 /** Locale-natural "area" word that fronts every profession-city slug (same convention as professionCantonData.ts). */
 export const PROFESSION_CITY_AREA_WORD: Record<ProfessionLocale, string> = {
@@ -106,54 +128,73 @@ export const PROFESSION_CITY_AREA_WORD: Record<ProfessionLocale, string> = {
   fr: 'travail',
 };
 
-/** Build the canonical path for a profession x TI-city landing. */
+/** Build the canonical path for a profession × city landing. */
 export function buildProfessionCityPath(
   locale: ProfessionLocale,
-  cityKey: CityHubKey,
-  id: ProfessionId,
+  cityKey: string,
+  id: AnyProfessionId,
 ): string {
-  const citySlug = CITY_HUB_SLUG[locale]?.[cityKey] ?? cityKey;
-  const role = professionRoleKeyword(locale, id);
-  return `${PROFESSION_LOCALE_PREFIX[locale]}/${PROFESSION_CITY_AREA_WORD[locale]}-${citySlug}-${role}/`
+  const role = professionRoleKeywordAny(locale, id);
+  return `${PROFESSION_LOCALE_PREFIX[locale]}/${PROFESSION_CITY_AREA_WORD[locale]}-${cityKey}-${role}/`
     .replace(/\/{2,}/g, '/');
 }
 
 export interface ProfessionCityPath {
   locale: ProfessionLocale;
-  cityKey: CityHubKey;
-  id: ProfessionId;
+  cityKey: string;
+  id: AnyProfessionId;
   path: string;
 }
 
-export function listAllProfessionCityPaths(): ProfessionCityPath[] {
-  const out: ProfessionCityPath[] = [];
-  for (const locale of PROFESSION_LOCALES) {
-    for (const cityKey of PROFESSION_CITY_KEYS) {
-      for (const id of PROFESSION_IDS) {
-        out.push({ locale, cityKey, id, path: buildProfessionCityPath(locale, cityKey, id) });
-      }
-    }
-  }
-  return out;
-}
-
-export const PROFESSION_CITY_ROUTES: readonly string[] = Object.freeze(
-  listAllProfessionCityPaths().map((p) => p.path),
-);
-
-const PATH_INDEX: ReadonlyMap<string, ProfessionCityPath> = new Map(
-  listAllProfessionCityPaths().map((p) => [p.path, p]),
-);
-
-function normalizePath(urlPath: string): string {
-  const p = String(urlPath || '').split('?')[0].split('#')[0];
-  return p.endsWith('/') ? p : `${p}/`;
-}
-
+/** `null` unless the city and the role are both known. */
 export function parseProfessionCityPath(urlPath: string): ProfessionCityPath | null {
-  return PATH_INDEX.get(normalizePath(urlPath)) ?? null;
+  const match = matchProfessionCityShape(urlPath);
+  if (!match || !DEF_BY_KEY.has(match.citySlug)) return null;
+  const id = ALL_CANTON_PROFESSION_IDS.find((other) => professionRoleKeywordAny(match.locale, other) === match.role);
+  if (!id) return null;
+  return { locale: match.locale, cityKey: match.citySlug, id, path: buildProfessionCityPath(match.locale, match.citySlug, id) };
 }
 
-export function isProfessionCityPath(urlPath: string): boolean {
-  return PATH_INDEX.has(normalizePath(urlPath));
+// ── Addresses that really have a file ────────────────────────────────────────
+
+/** The URLs of the 11 baseline cities: every build writes a page or a bridge. */
+let baselinePaths: ReadonlySet<string> | null = null;
+let writtenPaths: ReadonlySet<string> = new Set();
+
+export interface ProfessionCityPageRef {
+  readonly cityKey: string;
+  readonly id: AnyProfessionId;
+  /** Openings the page lists. */
+  readonly count: number;
+}
+
+let builtPages: readonly ProfessionCityPageRef[] = [];
+
+/** The full pages of this build, for the links plugin. */
+export function recordProfessionCityPages(pages: readonly ProfessionCityPageRef[]): void {
+  builtPages = pages;
+}
+
+export function getProfessionCityPages(): readonly ProfessionCityPageRef[] {
+  return builtPages;
+}
+
+/** The emitter records here the files (pages and bridges) of this build. */
+export function recordProfessionCityWrittenPaths(paths: Iterable<string>): void {
+  writtenPaths = new Set(paths);
+}
+
+/**
+ * True only for an address that has a file. The shape is NOT enough here: it
+ * would call alive any invented city.
+ */
+export function isWrittenProfessionCityPath(urlPath: string): boolean {
+  const raw = String(urlPath || '').split('?')[0].split('#')[0];
+  const path = raw.endsWith('/') ? raw : `${raw}/`;
+  baselinePaths ??= new Set(
+    PROFESSION_CITY_BASELINE_KEYS.flatMap((city) =>
+      (['it', 'en', 'de', 'fr'] as const).flatMap((locale) =>
+        PROFESSION_CITY_BASELINE_IDS.map((id) => buildProfessionCityPath(locale, city, id)))),
+  );
+  return baselinePaths.has(path) || writtenPaths.has(path);
 }

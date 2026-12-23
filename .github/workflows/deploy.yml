@@ -1997,11 +1997,12 @@ jobs:
           set -euo pipefail
           rm -rf .cache/hreflang-index-manifest
           mkdir -p .cache/hreflang-index-manifest
-          args=(--manifest-dir .cache/hreflang-index-manifest --dry-run --manifest-only)
-          if [[ '${{ matrix.locale }}' == 'it' ]]; then
-            args+=(--prepass-cache .cache/hreflang-index-manifest/it.pages.jsonl)
-          fi
-          node scripts/ci/hreflang-index-manifest.mjs dist "${args[@]}"
+          # Whatever changes in dist after this instant voids the page list a
+          # non-IT leg hands to the publisher (hreflang-prepass-handoff.sh).
+          touch .cache/hreflang-index-manifest/prepass-start
+          node scripts/ci/hreflang-index-manifest.mjs dist \
+            --manifest-dir .cache/hreflang-index-manifest --dry-run --manifest-only \
+            --prepass-cache '.cache/hreflang-index-manifest/${{ matrix.locale }}.pages.jsonl'
 
       # Every check is joined even when one is red, so the log shows them all.
       # `wait` prints the command's own log and returns its own exit code; a
@@ -2187,7 +2188,13 @@ jobs:
           fi
           out="$RUNNER_TEMP/locale-shard-source-${{ matrix.locale }}"
           rm -rf "$out"
+          # Beside the tar, so it can never become published content. It walks
+          # the same tree while tar reads it, and its verdict is joined below.
+          bash scripts/ci/background-step.sh start hreflang-prepass-handoff -- \
+            bash scripts/ci/hreflang-prepass-handoff.sh dist '${{ matrix.locale }}' \
+            .cache/hreflang-index-manifest "$out/hreflang-prepass"
           ptar_create dist "$out" "locale-shard-source-${{ matrix.locale }}" "${LOCALE_SOURCE_TAR_PARTS:-1}" "${members[@]}"
+          bash scripts/ci/background-step.sh wait hreflang-prepass-handoff || rm -rf "$out/hreflang-prepass"
           find "$out" -maxdepth 1 -type f \( -name '*.tar' -o -name '*.tar.zst' \) -size +0 | grep -q .
           grep -qx "${{ matrix.locale }}/" "$out/locale-shard-source-${{ matrix.locale }}.members"
           rm -f "$out/locale-shard-source-${{ matrix.locale }}.members"

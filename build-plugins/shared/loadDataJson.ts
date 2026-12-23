@@ -106,10 +106,12 @@ export function loadDataJson<T = unknown>(relPath: string, rootDir?: string): T 
  * 3822 MB after og-pages → 4367 MB after employer-profile-pages, post-forced-GC,
  * run 31219771845), on a build whose RSS was already 11.6 GB of the runner's 16.
  *
- * Evicting here does NOT lose the parse for the plugins that run later
- * (`healthFacilitiesPlugin`, `legacyRedirectsPlugin`, `jobOrphanBridgePlugin`):
- * the first of them re-reads the file once and repopulates the cache for the
- * rest, ~5 s, at a point in the build where the peak is already behind us.
+ * The plugins that run later read the file again, twice in all:
+ * `healthFacilitiesPlugin` releases it as soon as its snapshots are built, and
+ * `legacyRedirectsPlugin` leaves it for `jobOrphanBridgePlugin`, which runs
+ * next, is the last reader and releases it. Without those two releases the
+ * corpus stayed on the heap to the end of the build (+875 MB in the IT leg,
+ * run 51275876283).
  *
  * @returns `true` when an entry was actually evicted, `false` when the path was
  *   not cached (never loaded, or already released) — so a caller or a test can

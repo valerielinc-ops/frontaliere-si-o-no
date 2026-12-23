@@ -913,12 +913,12 @@
     },
     {
       "id": "spitex-basel-391946609c2d",
-      "slug": "allrounder-empfang-amp-administration-a-spitex-basel-basel",
+      "slug": "ricezione-e-amministrazione-a-spitex-basel-basel",
       "slugByLocale": {
         "de": "allrounder-empfang-amp-administration-a-spitex-basel-basel",
-        "it": "allrounder-empfang-amp-administration-a-spitex-basel-basel",
-        "en": "allrounder-empfang-amp-administration-a-spitex-basel-basel",
-        "fr": "allrounder-empfang-amp-administration-a-spitex-basel-basel"
+        "it": "ricezione-e-amministrazione-a-spitex-basel-basel",
+        "en": "all-rounder-reception-and-administration-a-spitex-basel-basel",
+        "fr": "reception-et-administration-completes-a-spitex-basel-basel"
       },
       "company": "SPITEX BASEL",
       "companyKey": "spitex-basel",
@@ -980,7 +980,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:16:27.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:16:27.180Z"
+      "firstSeenAt": "2026-12-22T23:16:27.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-empfang-amp-administration-a-spitex-basel-basel"
+        ],
+        "en": [
+          "allrounder-empfang-amp-administration-a-spitex-basel-basel"
+        ],
+        "fr": [
+          "allrounder-empfang-amp-administration-a-spitex-basel-basel"
+        ]
+      }
     },
     {
       "id": "spitex-basel-7de9972bc193",

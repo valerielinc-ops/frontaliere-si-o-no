@@ -84,12 +84,15 @@ export function listActiveJobSitemapFilenames(indexXml) {
  * disappeared. Firestore previous-path state cannot see a stable ID that was
  * retired entirely, so the live sitemap is the authoritative cleanup input.
  * Only the shared positive detail matcher is eligible; hubs and other URLs
- * remain untouched by construction.
+ * remain untouched by construction. The editorial landings (nurses, clinics,
+ * jobs today...) share the shape of a detail and their registry is TypeScript,
+ * so the publisher passes it in as `isEditorialLandingSlug`.
  */
 export function stalePublishedActiveJobDetailLocs(
   sitemapXmlByPath,
   fullBuildSitemapLocs,
   emittedCategoryHubLocs = null,
+  { isEditorialLandingSlug = () => false } = {},
 ) {
   if (!(sitemapXmlByPath instanceof Map)) {
     throw new Error("[jobs-fast-sitemap] sitemap sources must be a Map");
@@ -124,11 +127,13 @@ export function stalePublishedActiveJobDetailLocs(
         continue;
       }
       const loc = parsed.href;
+      // First of all: a "Category Manager" job has the slug prefix of a hub.
+      if (fullBuildSitemapLocs.has(loc)) continue;
       if (isJobBoardCategoryHubPath(parsed.pathname)) {
         if (emittedCategoryHubLocs === null || emittedCategoryHubLocs.has(loc)) continue;
       } else if (
         !isJobBoardSitemapDetailPath(parsed.pathname) ||
-        fullBuildSitemapLocs.has(loc)
+        isEditorialLandingSlug(parsed.pathname.split("/").filter(Boolean).at(-1))
       ) {
         continue;
       }
@@ -137,6 +142,47 @@ export function stalePublishedActiveJobDetailLocs(
     }
   }
   return staleByPath;
+}
+
+function localeSlugKey(route) {
+  const segments = route.split("/").filter(Boolean);
+  const locale = ["en", "de", "fr"].includes(segments[0]) ? segments[0] : "it";
+  return { locale, key: `${locale}/${segments.at(-1)}` };
+}
+
+/**
+ * Index the current URLs of the active jobs by every address they had: the
+ * current slug (the canton may have changed), the previous slugs, and the paths
+ * this lane published before. The returned lookup answers "which active job was
+ * at this old URL, and where is it now, in the same language?".
+ */
+export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords = []) {
+  const currentLocsByKey = new Map();
+  const add = (key, loc) => {
+    const locs = currentLocsByKey.get(key);
+    if (!locs) currentLocsByKey.set(key, [loc]);
+    else if (!locs.includes(loc)) locs.push(loc);
+  };
+  const previousPathsById = new Map(
+    publishedRecords
+      .filter(({ previousPaths }) => previousPaths?.length > 0)
+      .map(({ id, previousPaths }) => [id, previousPaths.map(localeSlugKey)]),
+  );
+  for (const job of jobs) {
+    for (const route of pathsForJob(job)) {
+      const { locale, key } = localeSlugKey(route);
+      const loc = `https://frontaliereticino.ch${route}`;
+      add(key, loc);
+      for (const slug of [
+        ...(job.previousSlugsByLocale?.[locale] || []),
+        ...(job.previousSlugs || []),
+      ]) add(`${locale}/${slug}`, loc);
+      for (const previous of previousPathsById.get(job.id) || []) {
+        if (previous.locale === locale) add(previous.key, loc);
+      }
+    }
+  }
+  return (oldLoc) => currentLocsByKey.get(localeSlugKey(new URL(oldLoc).pathname).key) || [];
 }
 
 /**

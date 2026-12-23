@@ -1,7 +1,7 @@
 {
   "crawlerKey": "see-spital",
-  "assembledAt": "2026-12-22T23:42:37.466Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:11:37.096Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "see-spital-5c7a070a875d",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/301/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:31.838Z",
+      "crawledAt": "2026-12-23T14:10:31.106Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:31.838Z",
+      "validThrough": "2027-01-22T14:10:31.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:31.021Z",
+      "crawledAt": "2026-12-23T14:10:30.208Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -219,7 +219,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:31.021Z",
+      "validThrough": "2027-01-22T14:10:30.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -254,7 +254,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:30.228Z",
+      "crawledAt": "2026-12-23T14:10:29.372Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -322,7 +322,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:30.228Z",
+      "validThrough": "2027-01-22T14:10:29.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/688/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:29.400Z",
+      "crawledAt": "2026-12-23T14:10:28.533Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -483,7 +483,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:29.400Z",
+      "validThrough": "2027-01-22T14:10:28.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,9 @@
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T23:41:28.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
     },
     {
       "id": "see-spital-00ed8d5dfb61",
@@ -673,7 +675,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:27.818Z",
+      "crawledAt": "2026-12-23T14:10:27.679Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -760,7 +762,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:27.818Z",
+      "validThrough": "2027-01-22T14:10:27.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -795,7 +797,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:27.005Z",
+      "crawledAt": "2026-12-23T14:10:26.804Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -893,7 +895,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:27.005Z",
+      "validThrough": "2027-01-22T14:10:26.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -928,7 +930,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:26.198Z",
+      "crawledAt": "2026-12-23T14:10:25.972Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1028,7 +1030,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:26.198Z",
+      "validThrough": "2027-01-22T14:10:25.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1063,7 +1065,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:25.396Z",
+      "crawledAt": "2026-12-23T14:10:25.055Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1156,7 +1158,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:25.396Z",
+      "validThrough": "2027-01-22T14:10:25.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1284,7 +1286,9 @@
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T23:41:24.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
     },
     {
       "id": "see-spital-50f9b4fcb057",
@@ -1318,7 +1322,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:23.781Z",
+      "crawledAt": "2026-12-23T14:10:24.187Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1414,7 +1418,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:23.781Z",
+      "validThrough": "2027-01-22T14:10:24.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1449,7 +1453,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:23.414Z",
+      "crawledAt": "2026-12-23T14:10:23.358Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1545,7 +1549,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:23.414Z",
+      "validThrough": "2027-01-22T14:10:23.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1579,7 +1583,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/717/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:22.599Z",
+      "crawledAt": "2026-12-23T14:10:22.504Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1675,7 +1679,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:22.599Z",
+      "validThrough": "2027-01-22T14:10:22.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1709,7 +1713,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1137/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:22.223Z",
+      "crawledAt": "2026-12-23T14:10:21.664Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1799,7 +1803,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:22.223Z",
+      "validThrough": "2027-01-22T14:10:21.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1833,7 +1837,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1129/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:21.427Z",
+      "crawledAt": "2026-12-23T14:10:20.847Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1929,7 +1933,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:21.427Z",
+      "validThrough": "2027-01-22T14:10:20.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1964,7 +1968,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:20.602Z",
+      "crawledAt": "2026-12-23T14:10:19.965Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2059,7 +2063,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:20.602Z",
+      "validThrough": "2027-01-22T14:10:19.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2093,7 +2097,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1198/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:19.798Z",
+      "crawledAt": "2026-12-23T14:10:19.128Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2189,7 +2193,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:19.798Z",
+      "validThrough": "2027-01-22T14:10:19.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2224,7 +2228,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:18.991Z",
+      "crawledAt": "2026-12-23T14:10:18.293Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2318,7 +2322,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:18.991Z",
+      "validThrough": "2027-01-22T14:10:18.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2353,7 +2357,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:18.186Z",
+      "crawledAt": "2026-12-23T14:10:17.434Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2459,7 +2463,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:18.186Z",
+      "validThrough": "2027-01-22T14:10:17.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2493,7 +2497,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1256/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:17.410Z",
+      "crawledAt": "2026-12-23T14:10:16.586Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2596,7 +2600,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:17.410Z",
+      "validThrough": "2027-01-22T14:10:16.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2630,7 +2634,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1278/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:17.081Z",
+      "crawledAt": "2026-12-23T14:10:15.733Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2695,7 +2699,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:17.081Z",
+      "validThrough": "2027-01-22T14:10:15.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2730,7 +2734,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:16.250Z",
+      "crawledAt": "2026-12-23T14:10:14.877Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2795,7 +2799,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:16.250Z",
+      "validThrough": "2027-01-22T14:10:14.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2830,7 +2834,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:15.464Z",
+      "crawledAt": "2026-12-23T14:10:14.035Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2895,7 +2899,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:15.464Z",
+      "validThrough": "2027-01-22T14:10:14.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2930,7 +2934,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:14.619Z",
+      "crawledAt": "2026-12-23T14:10:13.189Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2997,7 +3001,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:14.619Z",
+      "validThrough": "2027-01-22T14:10:13.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3031,7 +3035,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1290/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:13.819Z",
+      "crawledAt": "2026-12-23T14:10:12.358Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3111,7 +3115,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:13.819Z",
+      "validThrough": "2027-01-22T14:10:12.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3146,7 +3150,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:13.042Z",
+      "crawledAt": "2026-12-23T14:10:11.504Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3211,7 +3215,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:13.042Z",
+      "validThrough": "2027-01-22T14:10:11.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3312,7 +3316,9 @@
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T23:41:12.222Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
     },
     {
       "id": "see-spital-af008c5189b5",
@@ -3345,7 +3351,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1311/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:11.414Z",
+      "crawledAt": "2026-12-23T14:10:10.677Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3417,7 +3423,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:11.414Z",
+      "validThrough": "2027-01-22T14:10:10.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3451,7 +3457,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1312/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:10.622Z",
+      "crawledAt": "2026-12-23T14:10:09.817Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3518,7 +3524,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:10.622Z",
+      "validThrough": "2027-01-22T14:10:09.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3553,7 +3559,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:09.795Z",
+      "crawledAt": "2026-12-23T14:10:08.947Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3618,7 +3624,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T23:41:09.795Z",
+      "validThrough": "2027-02-20T14:10:08.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3653,7 +3659,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:09.003Z",
+      "crawledAt": "2026-12-23T14:10:08.083Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3718,7 +3724,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T23:41:09.003Z",
+      "validThrough": "2027-01-26T14:10:08.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3752,7 +3758,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1318/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:08.192Z",
+      "crawledAt": "2026-12-23T14:10:07.190Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3819,7 +3825,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:41:08.192Z",
+      "validThrough": "2027-02-03T14:10:07.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3854,7 +3860,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:07.337Z",
+      "crawledAt": "2026-12-23T14:10:06.329Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3923,7 +3929,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T23:41:07.337Z",
+      "validThrough": "2027-02-11T14:10:06.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3958,7 +3964,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:06.507Z",
+      "crawledAt": "2026-12-23T14:10:05.501Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4025,7 +4031,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T23:41:06.507Z",
+      "validThrough": "2027-02-11T14:10:05.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4060,7 +4066,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:05.735Z",
+      "crawledAt": "2026-12-23T14:10:04.641Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4125,7 +4131,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T23:41:05.735Z",
+      "validThrough": "2027-02-15T14:10:04.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4160,7 +4166,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:04.957Z",
+      "crawledAt": "2026-12-23T14:10:03.714Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4239,7 +4245,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T23:41:04.957Z",
+      "validThrough": "2027-02-18T14:10:03.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4273,7 +4279,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1322/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:04.153Z",
+      "crawledAt": "2026-12-23T14:10:02.846Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4340,7 +4346,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T23:41:04.153Z",
+      "validThrough": "2027-02-22T14:10:02.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4375,7 +4381,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:03.355Z",
+      "crawledAt": "2026-12-23T14:10:01.995Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4440,7 +4446,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T23:41:03.355Z",
+      "validThrough": "2027-03-03T14:10:01.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4474,7 +4480,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1331/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:02.531Z",
+      "crawledAt": "2026-12-23T14:10:01.125Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4539,7 +4545,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T23:41:02.531Z",
+      "validThrough": "2027-03-08T14:10:01.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4640,7 +4646,9 @@
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-18T23:41:01.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
     },
     {
       "id": "see-spital-2c544d0b564a",
@@ -4674,7 +4682,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:00.936Z",
+      "crawledAt": "2026-12-23T14:10:00.280Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4739,7 +4747,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:41:00.936Z",
+      "validThrough": "2027-03-18T14:10:00.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4773,7 +4781,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1300/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:00.130Z",
+      "crawledAt": "2026-12-23T14:09:59.370Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4838,14 +4846,14 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T23:41:00.130Z",
+      "validThrough": "2027-03-19T14:09:59.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "see-spital-7149e90aa275",
-      "slug": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+      "slug": "dipendente-dell-amministrazione-di-progetto-see-spital-horgen",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-projektadministration-see-spital-horgen",
+        "it": "dipendente-dell-amministrazione-di-progetto-see-spital-horgen",
         "en": "project-administration-employee-see-spital-horgen",
         "de": "mitarbeiter-in-projektadministration-see-spital-ch",
         "fr": "employe-de-l-administration-de-projet-see-spital-horgen"
@@ -4873,7 +4881,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:40:59.275Z",
+      "crawledAt": "2026-12-23T14:09:58.502Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4894,17 +4902,24 @@
       "department": "See-Spital",
       "contractDuration": "permanent",
       "previousSlugs": [
+        "collaboratore-trice-in-projektadministration-see-spital-horgen",
         "mitarbeiter-in-projektadministration-see-spital-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-projektadministration-see-spital-ch"
+          "mitarbeiter-in-projektadministration-see-spital-ch",
+          "collaboratore-trice-in-projektadministration-see-spital-horgen"
         ],
         "en": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen",
           "mitarbeiter-in-projektadministration-see-spital-ch"
         ],
         "fr": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen",
           "mitarbeiter-in-projektadministration-see-spital-ch"
+        ],
+        "de": [
+          "collaboratore-trice-in-projektadministration-see-spital-horgen"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.990Z",
@@ -4938,14 +4953,14 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T23:40:59.275Z",
+      "validThrough": "2027-03-22T14:09:58.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "see-spital-83bb1e71d022",
-      "slug": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+      "slug": "dipl-specialista-in-infermieristica-in-hf-o-endoscopia-per-assistente-medico-see-spital-horgen",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
+        "it": "dipl-specialista-in-infermieristica-in-hf-o-endoscopia-per-assistente-medico-see-spital-horgen",
         "en": "dipl-nursing-specialist-hf-or-medical-practice-assistant-endoscopy-see-spital-horgen",
         "de": "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
         "fr": "dipl-specialiste-en-soins-infirmiers-en-endoscopie-hf-ou-assistant-medical-see-spital-horgen"
@@ -4973,7 +4988,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:40:58.452Z",
+      "crawledAt": "2026-12-23T14:09:57.619Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4994,17 +5009,24 @@
       "department": "See-Spital",
       "contractDuration": "temporary",
       "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
         "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+          "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital",
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen"
         ],
         "en": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
           "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
         ],
         "fr": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen",
           "dipl-pflegefachfrau-mann-hf-oder-medizinische-r-praxisassistent-in-endoskopie-see-spital"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-hf-o-medizinische-r-praxisassistent-in-endoskopie-see-spital-horgen"
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.135Z",
@@ -5038,17 +5060,17 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T23:40:58.452Z",
+      "validThrough": "2027-03-22T14:09:57.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "see-spital-249dab48f18e",
-      "slug": "stv-abteilungsleiter-in-excellence-see-spital-ch",
+      "slug": "vice-capo-del-dipartimento-eccellenza-see-spital-horgen",
       "slugByLocale": {
         "de": "stv-abteilungsleiter-in-excellence-see-spital-ch",
-        "it": "stv-abteilungsleiter-in-excellence-see-spital-ch",
-        "en": "stv-abteilungsleiter-in-excellence-see-spital-ch",
-        "fr": "stv-abteilungsleiter-in-excellence-see-spital-ch"
+        "it": "vice-capo-del-dipartimento-eccellenza-see-spital-horgen",
+        "en": "deputy-head-of-department-excellence-see-spital-horgen",
+        "fr": "chef-adjoint-du-departement-excellence-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -5072,7 +5094,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1339/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:40:57.609Z",
+      "crawledAt": "2026-12-23T14:09:56.695Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -5089,21 +5111,19 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1339/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "department": "See-Spital",
       "contractDuration": "permanent",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
+      "salaryMin": 124000,
+      "salaryMax": 173000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
+          "minValue": 124000,
+          "maxValue": 173000,
           "unitText": "YEAR"
         }
       },
@@ -5124,9 +5144,24 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T23:40:57.609Z",
+      "validThrough": "2027-03-23T14:09:56.695Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:40:57.609Z"
+      "firstSeenAt": "2026-12-22T23:40:57.609Z",
+      "needsRetranslation": false,
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-abteilungsleiter-in-excellence-see-spital-ch"
+        ],
+        "en": [
+          "stv-abteilungsleiter-in-excellence-see-spital-ch"
+        ],
+        "fr": [
+          "stv-abteilungsleiter-in-excellence-see-spital-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stv-abteilungsleiter-in-excellence-see-spital-ch"
+      ]
     },
     {
       "id": "see-spital-41ac4d180cae",

@@ -14,26 +14,3 @@ export function hasRecordedJobIdentity(archive?: TitleRecord | null, enriched?: 
   return enriched.source.some((source) => source === 'wayback' || source === 'translation-cache'
     || source === 'translation-cache:exact');
 }
-
-export const unverifiedJobCopy = {
-  it: {
-    title: 'Offerta non verificata',
-    banner: 'Non abbiamo trovato l’annuncio originale per questo link. I riferimenti mostrati provengono dall’URL, non da un’offerta verificata. Consulta le posizioni attualmente disponibili.',
-    details: 'Riferimenti ricavati dal link',
-  },
-  en: {
-    title: 'Unverified job reference',
-    banner: 'We could not find the original listing for this link. The references shown come from the URL, not a verified vacancy. Browse the positions currently available.',
-    details: 'References derived from the link',
-  },
-  de: {
-    title: 'Unbestätigte Stellenreferenz',
-    banner: 'Wir haben das ursprüngliche Inserat zu diesem Link nicht gefunden. Die gezeigten Angaben stammen aus der URL, nicht aus einer bestätigten Stellenausschreibung. Sehen Sie sich die aktuell verfügbaren Stellen an.',
-    details: 'Aus dem Link abgeleitete Angaben',
-  },
-  fr: {
-    title: 'Référence d’emploi non vérifiée',
-    banner: 'Nous n’avons pas trouvé l’annonce originale pour ce lien. Les références affichées proviennent de l’URL, pas d’une offre vérifiée. Consultez les postes actuellement disponibles.',
-    details: 'Références déduites du lien',
-  },
-};

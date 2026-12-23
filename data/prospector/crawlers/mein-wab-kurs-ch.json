@@ -1,0 +1,27 @@
+{
+  "companyKey": "mein-wab-kurs-ch",
+  "companyName": "Pataki GmbH",
+  "companyHost": "mein-wab-kurs.ch",
+  "verifiedEmployerDomain": "mein-wab-kurs.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://mein-wab-kurs.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 7,
+  "sampleTitles": [
+    "Baden/Brugg ›",
+    "Basel ›",
+    "Biel/Bienne ›",
+    "St. Gallen ›",
+    "Winterthur ›"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-23T13:24:15.531Z",
+  "candidateKey": "pataki@wallisellen"
+}

@@ -122,6 +122,30 @@ describe('offerwallClickGate', () => {
     expect(onShown).not.toHaveBeenCalled();
   });
 
+  it('waits 6 s, no longer, for an Offerwall that was not prepared ahead', async () => {
+    expect(OFFERWALL_APPEAR_TIMEOUT_MS).toBe(6000);
+    holdOfferwall();
+    const settled = vi.fn();
+    void releaseHeldOfferwall().then(settled);
+    await vi.advanceTimersByTimeAsync(5800);
+    expect(settled).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(400);
+    expect(settled).toHaveBeenCalledWith({ outcome: 'not_shown', reason: 'appear_timeout' });
+  });
+
+  it('still shows an Offerwall that renders 5 s after the release', async () => {
+    holdOfferwall(() => {
+      setTimeout(() => mountRoot('fc-message-root'), 5000);
+    });
+    const onShown = vi.fn();
+    const watch = new AbortController();
+    const pending = releaseHeldOfferwall({ onShown, signal: watch.signal });
+    await vi.advanceTimersByTimeAsync(5400);
+    expect(onShown).toHaveBeenCalledWith({ shownMs: 5000, root: 'fc-message-root' });
+    watch.abort();
+    await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'aborted' });
+  });
+
   it('completes as soon as Google writes a new entitlement, while the thank-you screen is still up', async () => {
     // Live E4 (25-09): FCOEC ~100 ms after the ad's close, root removed ~3.1 s later.
     holdOfferwall(() => {

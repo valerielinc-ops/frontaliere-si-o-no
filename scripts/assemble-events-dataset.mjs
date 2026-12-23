@@ -77,6 +77,7 @@ import {
   EVENTS_SLICE_DIR,
   EVENTS_DATASET_PATH,
   loadEventsDataset,
+  withKnownStartTime,
   normalizeText,
   resolveItalianFrontierComuni,
   haversineKm,
@@ -908,7 +909,7 @@ export function assemble({
   if (!Array.isArray(recovery.events)) throw new Error('Invalid event recovery archive: expected events array');
   const priorEvents = retainPublishedPastEvents(
     priorDataset.events.map(sanitizeEventForPublication),
-    recovery.events,
+    recovery.events.map(withKnownStartTime),
   );
   const priorById = new Map(priorEvents.map((event) => [event.id, event]));
   const priorRoutes = publishedEventRoutes(priorEvents, priorDataset.generatedAt?.slice(0, 10));
@@ -923,7 +924,7 @@ export function assemble({
     for (const rawEvent of slice.events) {
       if (!rawEvent || !rawEvent.id || !rawEvent.startDate || !rawEvent.title) continue;
       const ev = applyEditorialOverride(
-        sanitizeEventForPublication(stripUnauthorizedEventImage(rawEvent)),
+        sanitizeEventForPublication(stripUnauthorizedEventImage(withKnownStartTime(rawEvent))),
         editorialOverrides,
       );
       // Eventfrog & co. (scripts/lib/private-event-sources.mjs): a record of a

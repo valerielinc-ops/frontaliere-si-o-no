@@ -139,7 +139,7 @@ describe('collection salary population and provenance', () => {
     expect(aggregateCareerLandings(root)['contratti-lavoro-frontalieri'].reportedSalary).toEqual(sample);
   });
   it('public-sector pages show vacancy counts and never expose an unused salary aggregate', () => {
-    const root = seed(records(5, { company: 'Cantone Ticino', companyKey: 'cantone-ticino' }));
+    const root = seed(records(5, { company: 'Cantone Ticino', companyKey: 'cantone-ticino', crawledAt: new Date().toISOString() }));
     const snapshot = aggregateCareerLandings(root)['concorsi-pubblici-lugano'];
     expect(snapshot.liveCount).toBe(5);
     expect(snapshot.medianSalaryChf).toBeNull();

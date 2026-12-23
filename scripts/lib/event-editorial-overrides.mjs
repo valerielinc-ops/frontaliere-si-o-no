@@ -33,6 +33,12 @@ export function applyEditorialOverride(event, registry = {}) {
       next.descriptionByLocale = { ...(event.descriptionByLocale || {}), ...descriptions };
     }
   }
+  // A programme read from the organiser: shown in the page header, where a
+  // crawled or AI-rewritten description cannot replace it.
+  if (override.programmeByLocale && typeof override.programmeByLocale === 'object') {
+    next.programmeByLocale = override.programmeByLocale;
+    next.programmeSourceUrl = override.programmeSourceUrl;
+  }
   return next;
 }
 

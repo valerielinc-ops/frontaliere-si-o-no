@@ -84,11 +84,17 @@ import {
 import { generateRelatedLinksBlock } from './shared/relatedLinks';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { CALC_HREF } from './shared/calcHref';
-import { renderLatestPostingKicker } from './shared/latestPostingDate';
+import {
+  formatLatestPostingSentence,
+  latestReportedPostingDay,
+  renderLatestPostingKicker,
+} from './shared/latestPostingDate';
 import { hasSalaryIntent } from '../services/jobSearchIntent';
 import { buildSalaryAnswer, searchSalaryMedian } from './shared/searchSalaryAnswer';
 import { inlineScriptJson } from './shared/inlineJsonScript';
-import { AGGREGATE_KEY, resolveCantonSection } from './shared/cantonSection';
+import { AGGREGATE_KEY, resolveCantonGroup, resolveCantonSection, resolveKnownJobCanton } from './shared/cantonSection';
+import { getCantonDisplayName } from './shared/cantonDisplay';
+import { classifyClusterToken, splitClusterTokens } from './shared/clusterQueryTokens';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { listSliceFileNames } from '../scripts/lib/crawler-slice-files.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
@@ -427,101 +433,190 @@ function buildEditorialTitle(query: string, locale: OrphanLandingLocale): string
   return truncateToClauseNonEmpty(q, MAX);
 }
 
+/** Rows a landing lists at most: `matchingJobs` never holds more. */
+export const MAX_LISTED_JOBS = 15;
+
+/** "A", "A e B", "A, B e C" with the conjunction of the locale. */
+function formatNameList(names: readonly string[], conjunction: string): string {
+  if (names.length <= 1) return names[0] ?? '';
+  return `${names.slice(0, -1).join(', ')} ${conjunction} ${names[names.length - 1]}`;
+}
+
 /**
- * Build a cluster-specific "signals" paragraph that injects per-entity data
- * (role tokens, region tokens, top variant queries, impression volume) so the
- * body is unique even when the matching-jobs list is empty and the family
- * editorial block collapses to the generic fallback. Keeps the page indexable
- * by making body content unambiguously about the searched query, not about
- * "the Swiss labour market in general".
+ * What the reader finds behind this search today: how many openings, which
+ * employers, where, and how recent the newest one is.
  *
- * IMPORTANT: all 4 locales return an editorial sentence — never an empty
- * string — so this paragraph is always a distinguishing signal regardless of
- * how sparse the cluster is.
+ * It replaces a paragraph that printed our own Search Console numbers
+ * (impressions, clicks, "queries grouped in this cluster") on 2,242 public
+ * pages. Nothing about how people reach the site belongs in the page: the
+ * paragraph takes the jobs, never `totalImpressions`/`totalClicks`/`queries`
+ * (locked by tests/seo/no-search-metrics-in-pages.test.ts).
+ *
+ * All four locales always return a sentence that names the search, also with
+ * zero openings, so two sparse landings never collapse to the same body.
  */
-function buildClusterSignalsParagraph(
-  cluster: OrphanQueryCluster,
+function buildClusterOpeningsParagraph(
+  cluster: Pick<OrphanQueryCluster, 'canonicalQuery'>,
   locale: OrphanLandingLocale,
+  jobs: readonly OrphanCountableJob[],
 ): string {
   const q = cap(cluster.canonicalQuery);
-  const roleTokens = cluster.roleTokens.slice(0, 5).filter(Boolean);
-  const regionTokens = cluster.regionTokens.slice(0, 3).filter(Boolean);
-  const variantQueries = cluster.queries
-    .filter((v) => v.query && v.query !== cluster.canonicalQuery)
-    .slice(0, 4)
-    .map((v) => v.query);
-  const variantCount = cluster.queries.length;
-  const impressions = cluster.totalImpressions;
-  const clicks = cluster.totalClicks;
+  const count = jobs.length;
+  if (count === 0) {
+    return {
+      it: `Per la ricerca «${q}» oggi non c'è nessun annuncio attivo nella nostra bacheca. Ogni giorno rileggiamo le pagine lavoro dei datori svizzeri: quando esce un annuncio pertinente compare in questa pagina, con sede, datore e data di pubblicazione.`,
+      en: `There is no active opening for “${q}” on our job board today. We re-read the careers pages of Swiss employers every day: as soon as a matching ad is published it appears on this page with its location, employer and publication date.`,
+      de: `Für die Suche «${q}» gibt es heute kein aktives Inserat in unserer Stellenbörse. Wir lesen die Karriereseiten der Schweizer Arbeitgeber täglich neu ein: Sobald ein passendes Inserat erscheint, steht es auf dieser Seite, mit Arbeitsort, Arbeitgeber und Publikationsdatum.`,
+      fr: `Aucune annonce active pour « ${q} » aujourd'hui dans notre bourse d'emploi. Nous relisons chaque jour les pages carrières des employeurs suisses : dès qu'une annonce correspondante paraît, elle s'affiche sur cette page avec le lieu, l'employeur et la date de publication.`,
+    }[locale];
+  }
 
-  // Cross-border commuter context that varies by the FIRST region token.
-  const region = regionTokens[0] || '';
-
-  const formatList = (xs: string[], conj: string): string => {
-    if (xs.length === 0) return '';
-    if (xs.length === 1) return xs[0];
-    return `${xs.slice(0, -1).join(', ')} ${conj} ${xs[xs.length - 1]}`;
-  };
+  const capped = count >= MAX_LISTED_JOBS;
+  const employers = topCounts(jobs.map((job) => job.company), jobs.length);
+  const places = topCounts(jobs.map((job) => job.addressLocality || job.location), 3).map((place) => place.name);
+  const conjunction = { it: 'e', en: 'and', de: 'und', fr: 'et' }[locale];
+  const employerNames = formatNameList(
+    employers.slice(0, 3).map((employer) => (
+      employer.count > 1 && employers.length > 1 ? `${employer.name} (${employer.count})` : employer.name
+    )),
+    conjunction,
+  );
+  const placeNames = formatNameList(places, conjunction);
+  const day = latestReportedPostingDay(jobs);
+  const latest = day ? ` ${formatLatestPostingSentence(day, locale)}.` : '';
+  const one = count === 1;
+  const singlePlace = places.length === 1;
+  const more = employers.length > 3;
 
   if (locale === 'it') {
-    const rolesPart = roleTokens.length > 0
-      ? `Le varianti con cui gli utenti cercano questa posizione includono ${formatList(roleTokens, 'e')}.`
-      : `Il cluster non contiene sinonimi consolidati.`;
-    const regionPart = region
-      ? ` Il volume principale di queste ricerche proviene dall'area di ${cap(region)}, un bacino rilevante per frontalieri italiani.`
-      : '';
-    const variantPart = variantQueries.length > 0
-      ? ` Fra le ${variantCount} query raggruppate in questa pagina segnaliamo in particolare: "${variantQueries.join('", "')}".`
-      : ` Questa pagina raggruppa ${variantCount} query affini.`;
-    const volumePart = impressions > 0
-      ? ` Secondo i dati Google Search Console, il cluster ha generato ${impressions.toLocaleString('it-CH')} impression e ${clicks.toLocaleString('it-CH')} clic nell'ultimo snapshot.`
-      : '';
-    return `Segnali specifici per ${q}. ${rolesPart}${regionPart}${variantPart}${volumePart}`;
+    const opening = one
+      ? `Per la ricerca «${q}» c'è un annuncio attivo`
+      : capped
+        ? `Per la ricerca «${q}» la pagina mostra i ${count} annunci attivi più recenti`
+        : `Per la ricerca «${q}» ci sono ${count} annunci attivi`;
+    const by = !employerNames ? '' : one ? ` di ${employerNames}` : more
+      ? `, pubblicati da ${employers.length} datori di lavoro: i primi sono ${employerNames}`
+      : `, pubblicati da ${employerNames}`;
+    const where = placeNames ? ` ${one ? 'Il posto di lavoro è a' : singlePlace ? 'La sede più frequente è' : 'Le sedi più frequenti sono'} ${placeNames}.` : '';
+    return `${opening}${by}.${where}${latest}`;
   }
   if (locale === 'en') {
-    const rolesPart = roleTokens.length > 0
-      ? `People searching for this role often phrase it as ${formatList(roleTokens, 'or')}.`
-      : `The cluster does not contain consolidated synonyms.`;
-    const regionPart = region
-      ? ` Most of this search volume comes from the ${cap(region)} area, an important catchment for Italian cross-border workers.`
-      : '';
-    const variantPart = variantQueries.length > 0
-      ? ` Among the ${variantCount} grouped queries, the most typical variants are: "${variantQueries.join('", "')}".`
-      : ` This page consolidates ${variantCount} related queries.`;
-    const volumePart = impressions > 0
-      ? ` According to Google Search Console, the cluster delivered ${impressions.toLocaleString('en-US')} impressions and ${clicks.toLocaleString('en-US')} clicks in the latest snapshot.`
-      : '';
-    return `Specific signals for ${q}. ${rolesPart}${regionPart}${variantPart}${volumePart}`;
+    const opening = one
+      ? `There is one active opening for “${q}”`
+      : capped
+        ? `This page shows the ${count} most recent active openings for “${q}”`
+        : `There are ${count} active openings for “${q}”`;
+    const by = !employerNames ? '' : one ? ` from ${employerNames}` : more
+      ? `, published by ${employers.length} employers: the main ones are ${employerNames}`
+      : `, published by ${employerNames}`;
+    const where = placeNames ? ` ${one ? 'The workplace is in' : singlePlace ? 'The most frequent location is' : 'The most frequent locations are'} ${placeNames}.` : '';
+    return `${opening}${by}.${where}${latest}`;
   }
   if (locale === 'de') {
-    const rolesPart = roleTokens.length > 0
-      ? `Nutzer suchen diese Rolle häufig als ${formatList(roleTokens, 'oder')}.`
-      : `Dieses Cluster enthält keine etablierten Synonyme.`;
-    const regionPart = region
-      ? ` Das Suchvolumen stammt hauptsächlich aus dem Raum ${cap(region)}, einem wichtigen Einzugsgebiet für italienische Grenzgänger.`
-      : '';
-    const variantPart = variantQueries.length > 0
-      ? ` Unter den ${variantCount} gebündelten Suchanfragen fallen besonders auf: "${variantQueries.join('", "')}".`
-      : ` Diese Seite bündelt ${variantCount} verwandte Suchanfragen.`;
-    const volumePart = impressions > 0
-      ? ` Laut Google Search Console generierte dieses Cluster im letzten Snapshot ${impressions.toLocaleString('de-CH')} Impressions und ${clicks.toLocaleString('de-CH')} Klicks.`
-      : '';
-    return `Spezifische Signale zu ${q}. ${rolesPart}${regionPart}${variantPart}${volumePart}`;
+    const opening = one
+      ? `Für die Suche «${q}» gibt es ein aktives Inserat`
+      : capped
+        ? `Für die Suche «${q}» zeigt diese Seite die ${count} neuesten aktiven Inserate`
+        : `Für die Suche «${q}» gibt es ${count} aktive Inserate`;
+    const by = !employerNames ? '' : one ? ` von ${employerNames}` : more
+      ? `, publiziert von ${employers.length} Arbeitgebern, allen voran ${employerNames}`
+      : `, publiziert von ${employerNames}`;
+    const where = placeNames ? ` ${one ? 'Der Arbeitsort ist' : singlePlace ? 'Der häufigste Arbeitsort ist' : 'Die häufigsten Arbeitsorte sind'} ${placeNames}.` : '';
+    return `${opening}${by}.${where}${latest}`;
   }
-  // fr
-  const rolesPart = roleTokens.length > 0
-    ? `Les internautes formulent cette recherche sous différentes variantes : ${formatList(roleTokens, 'ou')}.`
-    : `Ce cluster ne contient pas de synonymes consolidés.`;
-  const regionPart = region
-    ? ` Le volume principal provient de la zone de ${cap(region)}, bassin de référence pour les frontaliers italiens.`
-    : '';
-  const variantPart = variantQueries.length > 0
-    ? ` Parmi les ${variantCount} requêtes regroupées, les variantes les plus typiques sont : « ${variantQueries.join(' », « ')} ».`
-    : ` Cette page regroupe ${variantCount} requêtes apparentées.`;
-  const volumePart = impressions > 0
-    ? ` D'après Google Search Console, le cluster a enregistré ${impressions.toLocaleString('fr-CH')} impressions et ${clicks.toLocaleString('fr-CH')} clics dans le dernier instantané.`
-    : '';
-  return `Signaux propres à ${q}. ${rolesPart}${regionPart}${variantPart}${volumePart}`;
+  const opening = one
+    ? `Une annonce est active pour « ${q} »`
+    : capped
+      ? `Cette page montre les ${count} annonces actives les plus récentes pour « ${q} »`
+      : `${count} annonces sont actives pour « ${q} »`;
+  const by = !employerNames ? '' : one ? `, publiée par ${employerNames}` : more
+    ? `, publiées par ${employers.length} employeurs, dont ${employerNames}`
+    : `, publiées par ${employerNames}`;
+  const where = placeNames ? ` ${one ? 'Le lieu de travail est' : singlePlace ? 'Le lieu le plus fréquent est' : 'Les lieux les plus fréquents sont'} ${placeNames}.` : '';
+  return `${opening}${by}.${where}${latest}`;
+}
+
+/** One-line summary under the H1. At the cap the list is "the most recent N", not the total. */
+function landingLede(query: string, locale: OrphanLandingLocale, count: number, medianSalary: number): string {
+  const capped = count >= MAX_LISTED_JOBS;
+  const salary = medianSalary > 0 ? `CHF ${medianSalary.toLocaleString('de-CH')}` : '';
+  if (locale === 'it') {
+    const jobs = count === 1 ? "Un'offerta attiva" : capped ? `Le ${count} offerte attive più recenti` : `${count} offerte attive`;
+    return `${jobs} per "${query}"${salary ? ` · mediana salario ${salary}` : ''}.`;
+  }
+  if (locale === 'en') {
+    const jobs = count === 1 ? 'One active opening' : capped ? `The ${count} most recent active openings` : `${count} active openings`;
+    return `${jobs} for "${query}"${salary ? ` · median salary ${salary}` : ''}.`;
+  }
+  if (locale === 'de') {
+    const jobs = count === 1 ? 'Eine aktive Stelle' : capped ? `Die ${count} neuesten aktiven Stellen` : `${count} aktive Stellen`;
+    return `${jobs} für "${query}"${salary ? ` · Median ${salary}` : ''}.`;
+  }
+  const jobs = count === 1 ? 'Une offre active' : capped ? `Les ${count} offres actives les plus récentes` : `${count} offres actives`;
+  return `${jobs} pour « ${query} »${salary ? ` · médiane ${salary}` : ''}.`;
+}
+
+/** The board the page sends the reader to, and the sentence that says so. */
+interface LandingBoard {
+  readonly href: string;
+  readonly label: string;
+}
+
+/**
+ * The call to action said "all jobs in Ticino" on every landing and opened the
+ * national board. The board now follows the place the search names: Ticino, a
+ * single other canton (named directly or through one of its towns), otherwise
+ * Switzerland. Label and link come from the same decision.
+ */
+export function resolveLandingBoard(
+  cluster: Pick<OrphanQueryCluster, 'locale' | 'roleTokens' | 'regionTokens'>,
+): LandingBoard {
+  const { locale } = cluster;
+  const cantons = new Set<string>();
+  for (const code of splitClusterTokens(cluster.roleTokens).cantonCodes) cantons.add(resolveCantonGroup(code));
+  for (const token of cluster.regionTokens) {
+    const kind = classifyClusterToken(token);
+    if (kind?.kind === 'canton') {
+      for (const code of kind.codes) cantons.add(resolveCantonGroup(code));
+      continue;
+    }
+    const canton = resolveKnownJobCanton({ location: token });
+    if (canton) cantons.add(resolveCantonGroup(canton));
+  }
+  const canton = cantons.size === 1 ? [...cantons][0] : AGGREGATE_KEY;
+  const href = `${ORPHAN_LANDING_LOCALE_PREFIX[locale]}/${resolveCantonSection(locale, canton)}/`.replace(/\/+/g, '/');
+  if (canton === 'TI') {
+    return {
+      href,
+      label: {
+        it: 'Vedi tutte le offerte di lavoro in Ticino',
+        en: 'Browse all jobs in Ticino',
+        de: 'Alle Jobs im Tessin anzeigen',
+        fr: 'Voir toutes les offres au Tessin',
+      }[locale],
+    };
+  }
+  if (canton === AGGREGATE_KEY) {
+    return {
+      href,
+      label: {
+        it: 'Vedi tutte le offerte di lavoro in Svizzera',
+        en: 'Browse all jobs in Switzerland',
+        de: 'Alle Jobs in der Schweiz anzeigen',
+        fr: 'Voir toutes les offres en Suisse',
+      }[locale],
+    };
+  }
+  const name = getCantonDisplayName(canton, locale);
+  return {
+    href,
+    label: {
+      it: `Vedi tutte le offerte di lavoro: ${name}`,
+      en: `Browse all jobs: ${name}`,
+      de: `Alle Jobs anzeigen: ${name}`,
+      fr: `Voir toutes les offres : ${name}`,
+    }[locale],
+  };
 }
 
 /** Build an editorialized meta description per locale. */
@@ -671,17 +766,20 @@ function renderPage(opts: {
     ].join('\n')
     : '';
 
-  // Generic "all jobs" / "similar queries" link — not scoped to any single
-  // job's canton, so it points at the Switzerland-wide aggregate board
-  // (same pattern as legacyRedirectsPlugin.ts's `_AGGREGATE_` fallback).
+  // "Active job board" links inside the prose: not scoped to a canton, so they
+  // point at the Switzerland-wide board (same pattern as
+  // legacyRedirectsPlugin.ts's `_AGGREGATE_` fallback). The call to action and
+  // the similar searches follow the place of the search (`landingBoard`).
   const jobBoardRootPath = `${ORPHAN_LANDING_LOCALE_PREFIX[locale]}/${resolveCantonSection(locale, AGGREGATE_KEY)}/`.replace(/\/+/g, '/');
+
+  const landingBoard = resolveLandingBoard(cluster);
 
   const editorialFam = pickEditorialFamily(cluster);
   const editorialBody = t(editorialKey(editorialFam),
-    'Swiss cross-border job market: competitive wages, withholding tax, mandatory health insurance, and 13th-month pay. The 2026 Cross-Border Workers Agreement applies within 20 km of the border.',
+    'Openings published by Swiss employers, with workplace, employer and publication date.',
   );
   const genericBody = t('orphanLanding.editorialGeneric',
-    'The Swiss labour market offers attractive economic and legal conditions for Italian cross-border workers.',
+    'Compare the net salary, not only the gross amount shown in the ad.',
   );
 
   const medianSalary = searchSalaryMedian(matchingJobs);
@@ -713,7 +811,7 @@ function renderPage(opts: {
   });
   const jobCards = renderJobCardListHtml(cardItems, { locale });
 
-  const similarList = similar.map((q) => `<li class="s-F6hoFh"><a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">${esc(q.query)}</a> <span class="s-7pwP-Z">(${q.impressions})</span></li>`).join('');
+  const similarList = similar.map((q) => `<li class="s-F6hoFh"><a href="${esc(landingBoard.href)}" style="${LINK_ACCENT_STYLE}">${esc(q.query)}</a></li>`).join('');
 
   const employerList = topEmployers.length > 0
     ? topEmployers.map((e) => `<li>${esc(e.name)} (${e.count})</li>`).join('')
@@ -773,7 +871,7 @@ function renderPage(opts: {
     <header class="s-YcUNX5">
       ${renderLatestPostingKicker(matchingJobs, locale, `style="${HERO_EYEBROW_STYLE}"`)}
       <h1 style="${H1_STYLE}">${esc(buildEditorialH1(cluster.canonicalQuery, locale))}</h1>
-      <p style="${LEDE_STYLE}">${esc(matchingJobs.length > 0 ? (locale === 'it' ? `${matchingJobs.length} offerte attive per "${cluster.canonicalQuery}"${medianSalary > 0 ? ` · mediana salario CHF ${medianSalary.toLocaleString('de-CH')}` : ''}.` : locale === 'en' ? `${matchingJobs.length} active openings for "${cluster.canonicalQuery}"${medianSalary > 0 ? ` · median salary CHF ${medianSalary.toLocaleString('de-CH')}` : ''}.` : locale === 'de' ? `${matchingJobs.length} aktive Stellen für "${cluster.canonicalQuery}"${medianSalary > 0 ? ` · Median CHF ${medianSalary.toLocaleString('de-CH')}` : ''}.` : `${matchingJobs.length} offres actives pour « ${cluster.canonicalQuery} »${medianSalary > 0 ? ` · médiane CHF ${medianSalary.toLocaleString('de-CH')}` : ''}.`) : esc(t('orphanLanding.noResults', 'No openings.')))}</p>
+      <p style="${LEDE_STYLE}">${esc(matchingJobs.length > 0 ? landingLede(cluster.canonicalQuery, locale, matchingJobs.length, medianSalary) : t('orphanLanding.noResults', 'No openings.'))}</p>
     </header>
     ${regionCoverageHtml}
     <section class="s-IdxvJZ">
@@ -813,12 +911,12 @@ function renderPage(opts: {
       </details>
     </section>
     <section class="s-p1QaOi">
-      <a href="${esc(jobBoardRootPath)}" class="s-cta">${esc(t('orphanLanding.ctaAllJobs', 'All jobs'))}</a>
+      <a href="${esc(landingBoard.href)}" class="s-cta">${esc(landingBoard.label)}</a>
       <a class="s-bX1C8q" href="${CALC_HREF[locale]}">${esc(t('orphanLanding.ctaCalculator', 'Calculate net salary'))}</a>
     </section>
     <section class="s-86Shfc">
       <p class="s-lx0qs8">${esc(editorialBody)}</p>
-      <p class="s-R5y55I">${esc(buildClusterSignalsParagraph(cluster, locale))}</p>
+      <p class="s-R5y55I">${esc(buildClusterOpeningsParagraph(cluster, locale, matchingJobs))}</p>
       <p class="s-mLcS-R">${esc(genericBody)}</p>
     </section>
     ${generateRelatedLinksBlock(locale, 'orphan_landing', { city: topCities[0]?.name })}
@@ -849,7 +947,7 @@ function renderPage(opts: {
           <h2 class="s-sOn5-B">What the 2026 New Agreement changes</h2>
           <p class="s-zQltsL">${esc(CROSS_BORDER_TAX_FACTS[locale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>
           <h2 class="s-sOn5-B">Who this selection is for</h2>
-          <p class="s-AA8lz_">Compare location, responsibilities and contractual terms. Available salary data describe only the current sample; a missing amount does not mean a position is unpaid. To broaden your search use related queries or the <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">active job board</a>.</p>
+          <p class="s-AA8lz_">Compare location, responsibilities and contractual terms. Available salary data describe only the current sample; a missing amount does not mean a position is unpaid. To broaden your search use the similar searches or the <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">active job board</a>.</p>
         </section>`;
       }
       if (locale === 'de') {
@@ -1028,7 +1126,7 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       // helper makes that drift impossible by construction.
       const renderClusterPage = (cluster: OrphanQueryCluster): RenderedPageResult => {
         const localeJobs = jobsByLocale.get(cluster.locale) ?? [];
-        const selected = selectOrphanLandingJobs(localeJobs, cluster, 15, MIN_MATCHING_JOBS);
+        const selected = selectOrphanLandingJobs(localeJobs, cluster, MAX_LISTED_JOBS, MIN_MATCHING_JOBS);
         const demandProtected = demand.active && demand.hasImpressions([
           buildOrphanLandingPath(cluster.locale, cluster.canonicalSlug),
         ]);
@@ -1155,35 +1253,35 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       const HUB_COPY: Record<OrphanLandingLocale, { title: string; description: string; h1: string; intro: string; breadcrumbHome: string; sectionLabel: string }> = {
         it: {
           title: 'Ricerche correlate per frontalieri',
-          description: 'Indice completo delle pagine di ricerca lavoro generate da query reali dei frontalieri italo-svizzeri.',
+          description: 'Tutte le ricerche di lavoro con annunci attivi, per professione e località: apri una voce e confronta datori, sedi e data di pubblicazione.',
           h1: 'Ricerche correlate per frontalieri',
-          intro: 'Questo indice raccoglie tutte le pagine di ricerca lavoro indicizzate, generate a partire dalle query effettive dei frontalieri italo-svizzeri.',
+          intro: 'Scegli una professione o una località: ogni voce apre gli annunci attivi per quella ricerca, con datore di lavoro, sede e data di pubblicazione.',
           breadcrumbHome: 'Home',
           sectionLabel: 'Ricerche correlate',
         },
         en: {
           title: 'Cross-border worker job searches',
-          description: 'Full index of indexable job search landing pages generated from real cross-border worker queries.',
+          description: 'Every job search with active openings, by occupation and location: open an entry to compare employers, workplaces and publication dates.',
           h1: 'Cross-border worker job searches',
-          intro: 'This index lists every indexable search landing page, generated from actual cross-border worker queries.',
+          intro: 'Pick an occupation or a location: each entry opens the active ads for that search, with employer, workplace and publication date.',
           breadcrumbHome: 'Home',
-          sectionLabel: 'Search landings',
+          sectionLabel: 'Job searches',
         },
         de: {
           title: 'Grenzgänger-Jobsuche — Index',
-          description: 'Vollständiger Index der indexierbaren Such-Landingpages, erzeugt aus echten Grenzgänger-Suchanfragen.',
+          description: 'Alle Stellensuchen mit aktiven Inseraten, nach Beruf und Ort: Eintrag öffnen und Arbeitgeber, Arbeitsort und Publikationsdatum vergleichen.',
           h1: 'Grenzgänger-Jobsuche — Index',
-          intro: 'Dieser Index enthält alle indexierbaren Suchlandingpages, erzeugt aus echten Grenzgänger-Suchanfragen.',
+          intro: 'Wählen Sie einen Beruf oder einen Ort: Jeder Eintrag öffnet die aktiven Inserate zu dieser Suche, mit Arbeitgeber, Arbeitsort und Publikationsdatum.',
           breadcrumbHome: 'Home',
-          sectionLabel: 'Suchseiten',
+          sectionLabel: 'Stellensuchen',
         },
         fr: {
           title: 'Recherches d\'emploi pour frontaliers',
-          description: 'Index complet des pages d\'atterrissage de recherche indexables, générées à partir de vraies requêtes de frontaliers.',
+          description: 'Toutes les recherches d\'emploi avec des annonces actives, par métier et par lieu : ouvrez une entrée pour comparer employeurs, lieux et dates.',
           h1: 'Recherches d\'emploi pour frontaliers',
-          intro: 'Cet index liste toutes les pages d\'atterrissage de recherche indexables, générées à partir de vraies requêtes de frontaliers.',
+          intro: 'Choisissez un métier ou un lieu : chaque entrée ouvre les annonces actives pour cette recherche, avec l\'employeur, le lieu et la date de publication.',
           breadcrumbHome: 'Home',
-          sectionLabel: 'Pages de recherche',
+          sectionLabel: 'Recherches d\'emploi',
         },
       };
 
@@ -1354,6 +1452,6 @@ export type { OrphanLandingRoute, OrphanLandingLocale };
  * jobs, `generic` editorial family) cannot collide on body hash.
  */
 export {
-  buildClusterSignalsParagraph,
+  buildClusterOpeningsParagraph,
   renderPage as __renderOrphanLandingPage,
 };

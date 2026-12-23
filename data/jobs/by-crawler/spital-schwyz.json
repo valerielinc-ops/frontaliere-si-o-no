@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-schwyz",
-  "assembledAt": "2026-12-22T22:46:25.605Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:45:00.907Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "spital-schwyz-fc779ca87d47",
@@ -35,7 +35,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Dipl-Expertin-Intensivpflege-NDS-HF-Herbst-20-de-j574.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:12.870Z",
+      "crawledAt": "2026-12-23T14:44:49.936Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:12.870Z",
+      "validThrough": "2027-01-22T14:44:49.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Dipl-Expertin-Anaesthesiepflege-NDS-HF-Herbst-de-j570.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:12.196Z",
+      "crawledAt": "2026-12-23T14:44:49.314Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:12.196Z",
+      "validThrough": "2027-01-22T14:44:49.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Ausbildung-dipl-Pflegefachperson-HF-Ausbildun-de-j535.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:11.466Z",
+      "crawledAt": "2026-12-23T14:44:48.636Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:11.466Z",
+      "validThrough": "2027-01-22T14:44:48.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://jobs.spital-schwyz.ch/Studienplatz-Ausbildung-dipl-Pflegefachperson-HF-Ausbildun-de-j557.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:10.923Z",
+      "crawledAt": "2026-12-23T14:44:48.168Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:10.923Z",
+      "validThrough": "2027-01-22T14:44:48.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +370,7 @@
       "url": "https://jobs.spital-schwyz.ch/Sachbearbeiterin-Patientenabrechnung-80-90-de-j591.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:10.207Z",
+      "crawledAt": "2026-12-23T14:44:47.581Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -419,16 +419,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:44:10.207Z",
+      "validThrough": "2027-03-07T14:44:47.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-schwyz-0455e1abb5e3",
       "slug": "responsabile-di-progetto-175-jahre-spital-schwyz-40-70-spital-schwyz",
       "slugByLocale": {
-        "de": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz",
         "it": "responsabile-di-progetto-175-jahre-spital-schwyz-40-70-spital-schwyz",
         "en": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz",
+        "de": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz",
         "fr": "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
       },
       "company": "Spital Schwyz",
@@ -436,16 +436,16 @@
       "companyDomain": "spital-schwyz.ch",
       "title": "Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %)",
       "titleByLocale": {
-        "de": "Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %)",
         "it": "Responsabile di progetto «175 Jahre Spital Schwyz» (40 – 70 %)",
         "en": "Project Manager «175 Jahre Spital Schwyz» (40 – 70 %)",
+        "de": "Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %)",
         "fr": "Chef de projet «175 Jahre Spital Schwyz» (40 – 70 %)"
       },
       "description": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
       "descriptionByLocale": {
-        "de": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
         "it": "175 anni di storia. Un progetto con un futuro. Nel 2028, l'ospedale Schwyz celebra i suoi 175 anni. Vogliamo utilizzare questo anniversario per rendere visibile la nostra storia, per rafforzare le nostre radici regionali e per dare impulso al futuro. Per questo cerchiamo temporaneamente da ca. Dal marzo 2027 all’agosto 2028, un’iniziativa, una personalità forte e consolidata come project manager: in “175 anni Spital Schwyz” (40 – 70 %) Si guida questo progetto versatile indipendentemente, mantenere le corde insieme e godere di portare persone e idee insieme. Conoscerai la cultura locale e userai la tua rete regionale per rendere l'anniversario un'esperienza condivisa per l'ospedale e la popolazione. I loro compiti\n• Gestione operativa responsabile e controllo del progetto anniversario\n• Coordinamento di tutti i sottoprogetti, uffici specializzati interni e partner esterni\n• Concezione e realizzazione di attività e eventi anniversario\n• Riconoscimento attivo della necessità di azione e soluzione indipendente delle sfide\n• Responsabilità per obiettivi di progetto, scadenze, budget e qualità\n• Una stretta collaborazione con il responsabile del marketing e della comunicazione I requisiti\n• diversi anni di esperienza nella gestione indipendente di progetti complessi\n• formazione approfondita ed esperienza nella gestione dei progetti, nella gestione degli eventi, nel marketing o in un campo comparabile\n• Forte competenza organizzativa e problem solving\n• pensiero imprenditoriale, iniziativa e forza di attuazione\n• Competenze di comunicazione, assertività e impegno La nostra offerta Un progetto eccezionale e significativo con elevata visibilità regionale, molta responsabilità personale e portata per il design. Per ulteriori informazioni, rivolgersi alla Sig.ra Regina Stern, Responsabile Marketing e Comunicazione, T 041 818 41 26. Janis Büeler, Personale e Sviluppo, non vede l'ora della tua applicazione digitale tramite il nostro portale di lavoro - www.spital-schwyz.ch",
         "en": "175 years of history. A project with a future. In 2028, the Schwyz Hospital celebrates its 175th anniversary. We want to use this anniversary to make our history visible, to strengthen our regional roots and to provide impetus for the future. For this we search temporarily from approx. From March 2027 to August 2028, an initiative, a strong and well-established personality as a project manager: in “175 years Spital Schwyz” (40 – 70 %) You lead this versatile project independently, keep the strings together and enjoy bringing people and ideas together. You will know the local culture and use your regional network to make the anniversary a shared experience for the hospital and the population. Their tasks\n• Responsible operational management and control of the anniversary project\n• Coordination of all subprojects, internal specialist offices and external partners\n• Conception and implementation of anniversary activities and events\n• Proactive recognition of the need for action and independent solution of challenges\n• Responsibility for project goals, deadlines, budget and quality\n• Close cooperation with Head of Marketing and Communication The requirements\n• several years of experience in the independent management of complex projects\n• in-depth training and experience in project management, event management, marketing or a comparable field\n• Strong organisational and problem-solving competence\n• entrepreneurial thinking, initiative and implementation strength\n• Communication skills, assertiveness and commitment Our offer An exceptional, meaningful project with high regional visibility, a lot of personal responsibility and scope for design. For more information, please contact Ms. Regina Stern, Head of Marketing and Communication, T 041 818 41 26. Janis Büeler, Personnel and Development, is looking forward to your digital application via our job portal - www.spital-schwyz.ch",
+        "de": "175 Jahre Geschichte. Ein Projekt mit Zukunft. Im Jahr 2028 feiert das Spital Schwyz sein 175-jähriges Bestehen. Wir wollen dieses Jubiläum nutzen, um unsere Geschichte sichtbar zu machen, unsere regionale Verankerung zu stärken und Impulse für die Zukunft zu setzen. Dafür suchen wir befristet ab ca. März 2027 bis August 2028 eine initiative, umsetzungsstarke und im Schwyzer Talkessel gut verankerte Persönlichkeit als Projektleiter:in «175 Jahre Spital Schwyz» (40 – 70 %) Sie leiten dieses vielseitige Projekt eigenverantwortlich, halten die Fäden zusammen und haben Freude daran, Menschen und Ideen zusammenzubringen. Sie kennen die lokale Kultur und nutzen Ihr regionales Netzwerk, um das Jubiläum zu einem gemeinsamen Erlebnis für das Spital und die Bevölkerung zu machen. Ihre Aufgaben\n• eigenverantwortliche operative Leitung und Steuerung des Jubiläumsprojekts\n• Koordination sämtlicher Teilprojekte, interner Fachstellen und externer Partner\n• Konzeption und Umsetzung von Jubiläumsaktivitäten und Veranstaltungen\n• proaktives Erkennen von Handlungsbedarf und selbstständige Lösung von Herausforderungen\n• Verantwortung für Projektziele, Termine, Budget und Qualität\n• enge Zusammenarbeit mit der Leitung Marketing und Kommunikation Die Anforderungen\n• mehrjährige Erfahrung in der eigenständigen Leitung komplexer Projekte\n• fundierte Ausbildung und Erfahrung im Projektmanagement, Eventmanagement, Marketing oder einem vergleichbaren Bereich\n• ausgeprägte Organisations- und Problemlösungskompetenz\n• unternehmerisches Denken, Eigeninitiative und Umsetzungsstärke\n• Kommunikationsgeschick, Durchsetzungsvermögen und Verbindlichkeit Unser Angebot Ein aussergewöhnliches, sinnstiftendes Projekt mit hoher regionaler Sichtbarkeit, viel Eigenverantwortung und Gestaltungsspielraum. Für weitere Informationen wenden Sie sich bitte an Frau Regina Stern, Leiterin Marketing und Kommunikation, T 041 818 41 26. Janis Büeler, Personal und Entwicklung, freut sich auf Ihre digitale Bewerbung über unser Jobportal - www.spital-schwyz.ch",
         "fr": "175 ans d'histoire. Un projet avec un avenir. En 2028, l'Hôpital Schwyz célèbre son 175e anniversaire. Nous voulons profiter de cet anniversaire pour rendre notre histoire visible, renforcer nos racines régionales et donner un élan à l'avenir. Pour cela nous recherchons temporairement à partir d'environ. De mars 2027 à août 2028, une initiative, une personnalité forte et bien établie en tant que gestionnaire de projet : en 175 ans Spital Schwyz Vous dirigez ce projet polyvalent indépendamment, gardez les cordes ensemble et aimez rassembler les gens et les idées. Vous connaîtrez la culture locale et utiliserez votre réseau régional pour faire de l'anniversaire une expérience partagée pour l'hôpital et la population. Leurs tâches\n• Gestion opérationnelle et contrôle responsables du projet anniversaire\n• Coordination de tous les sous-projets, bureaux internes spécialisés et partenaires extérieurs\n• Conception et mise en œuvre des activités et manifestations anniversaires\n• Reconnaissance proactive de la nécessité d'agir et de résoudre les problèmes en toute indépendance\n• Responsabilité en ce qui concerne les objectifs du projet, les échéances, le budget et la qualité\n• Coopération étroite avec le responsable du marketing et de la communication Les exigences\n• plusieurs années d'expérience dans la gestion indépendante de projets complexes\n• formation approfondie et expérience en gestion de projet, gestion d'événements, marketing ou domaine comparable\n• Forte compétence en matière d'organisation et de résolution de problèmes\n• la pensée entrepreneuriale, l'initiative et la force de mise en œuvre\n• Compétences en communication, assurance et engagement Notre offre Un projet exceptionnel et significatif avec une visibilité régionale élevée, une grande responsabilité personnelle et une portée de conception. Pour de plus amples renseignements, veuillez communiquer avec Mme Regina Stern, responsable du marketing et de la communication, T 041 818 41 26. Janis Büeler, Personnel et Développement, attend avec impatience votre application numérique via notre portail d'emploi - www.spital-schwyz.ch"
       },
       "location": "Schwyz",
@@ -453,7 +453,7 @@
       "url": "https://jobs.spital-schwyz.ch/Projektleiterin-175-Jahre-Spital-Schwyz-40-70--de-j594.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:09.689Z",
+      "crawledAt": "2026-12-23T14:44:47.098Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -472,17 +472,16 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.spital-schwyz.ch/Projektleiterin-175-Jahre-Spital-Schwyz-40-70--de-j594.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
         ]
       },
-      "previousSlugs": [
-        "projektleiter-in-175-jahre-spital-schwyz-40-70-spital-schwyz-schwyz"
-      ],
+      "firstSeenAt": "2026-12-22T22:44:09.689Z",
       "salaryMin": 81900,
       "salaryMax": 114100,
       "salarySource": "estimated",
@@ -497,9 +496,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:44:09.689Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:44:09.689Z"
+      "validThrough": "2027-03-22T14:44:47.098Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spital-schwyz-16b441bee8a3",
@@ -532,7 +530,7 @@
       "url": "https://jobs.spital-schwyz.ch/Physiotherapeutin-80-100-de-j583.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:09.083Z",
+      "crawledAt": "2026-12-23T14:44:46.543Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -581,7 +579,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:44:09.083Z",
+      "validThrough": "2027-02-03T14:44:46.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +614,7 @@
       "url": "https://jobs.spital-schwyz.ch/Pflegefachperson-im-Pflegepool-auf-Abruf-de-j242.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:08.520Z",
+      "crawledAt": "2026-12-23T14:44:46.017Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -665,7 +663,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:08.520Z",
+      "validThrough": "2027-01-22T14:44:46.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -700,7 +698,7 @@
       "url": "https://jobs.spital-schwyz.ch/Mitarbeiterin-Reinigung-auf-Abruf-Aushilfe-de-j561.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:07.934Z",
+      "crawledAt": "2026-12-23T14:44:45.473Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -752,7 +750,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:44:07.934Z",
+      "validThrough": "2027-03-16T14:44:45.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -786,7 +784,7 @@
       "url": "https://jobs.spital-schwyz.ch/Medizinische-Praxisassistentin-Fachperson-Gesundheit-Angio-de-j579.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:07.253Z",
+      "crawledAt": "2026-12-23T14:44:44.916Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -842,7 +840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:07.253Z",
+      "validThrough": "2027-01-22T14:44:44.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -877,7 +875,7 @@
       "url": "https://jobs.spital-schwyz.ch/Logopaede-Logopaedin-20-40-de-j572.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:06.622Z",
+      "crawledAt": "2026-12-23T14:44:44.362Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -926,7 +924,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:06.622Z",
+      "validThrough": "2027-01-22T14:44:44.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -960,7 +958,7 @@
       "url": "https://jobs.spital-schwyz.ch/Lehrstelle-Fachperson-Betriebsunterhalt-EFZ-2027-de-j548.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:05.964Z",
+      "crawledAt": "2026-12-23T14:44:43.856Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1009,7 +1007,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:05.964Z",
+      "validThrough": "2027-01-22T14:44:43.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1041,7 @@
       "url": "https://jobs.spital-schwyz.ch/HR-Spezialistin-Payroll-Zeitwirtschaft-60-80-de-j587.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:05.234Z",
+      "crawledAt": "2026-12-23T14:44:43.285Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1099,7 +1097,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T22:44:05.234Z",
+      "validThrough": "2027-02-08T14:44:43.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1134,7 +1132,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-Onkologiepflege-40-60--de-j590.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:04.590Z",
+      "crawledAt": "2026-12-23T14:44:42.749Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1183,7 +1181,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:44:04.590Z",
+      "validThrough": "2027-02-18T14:44:42.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1215,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-FH-40-80-Dialyse-de-j536.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:04.061Z",
+      "crawledAt": "2026-12-23T14:44:42.269Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1293,7 +1291,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:44:04.061Z",
+      "validThrough": "2027-03-14T14:44:42.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1328,7 +1326,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Fachperson-Operationstechnik-HF-oder-Dipl-Pflegefachp-de-j95.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:03.377Z",
+      "crawledAt": "2026-12-23T14:44:41.676Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1383,7 +1381,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:03.377Z",
+      "validThrough": "2027-01-22T14:44:41.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1418,7 +1416,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Expertin-Notfallpflege-NDS-HF-40-100--de-j568.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:02.664Z",
+      "crawledAt": "2026-12-23T14:44:41.134Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1467,7 +1465,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:02.664Z",
+      "validThrough": "2027-01-22T14:44:41.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1502,7 +1500,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Expertin-Anaesthesiepflege-NDS-HF-80-100--de-j532.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:01.808Z",
+      "crawledAt": "2026-12-23T14:44:40.528Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1587,7 +1585,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:01.808Z",
+      "validThrough": "2027-01-22T14:44:40.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1621,7 +1619,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Ergotherapeutin-FH-40-100--de-j499.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:00.991Z",
+      "crawledAt": "2026-12-23T14:44:39.932Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1679,7 +1677,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:00.991Z",
+      "validThrough": "2027-01-22T14:44:39.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1714,7 +1712,7 @@
       "url": "https://jobs.spital-schwyz.ch/Dipl-Pflegefachperson-HF-in-der-Notfallpflege-40-100--de-j511.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:44:00.371Z",
+      "crawledAt": "2026-12-23T14:44:39.411Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1778,7 +1776,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:44:00.371Z",
+      "validThrough": "2027-01-22T14:44:39.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1812,7 +1810,7 @@
       "url": "https://jobs.spital-schwyz.ch/Diaetkoechin-Diaetkoch-50--de-j559.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:43:59.679Z",
+      "crawledAt": "2026-12-23T14:44:38.819Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1865,7 +1863,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:43:59.679Z",
+      "validThrough": "2027-02-11T14:44:38.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1900,7 +1898,7 @@
       "url": "https://jobs.spital-schwyz.ch/Stv-Oberaerztin-Oberarzt-Innere-Medizin-50-100-de-j593.html",
       "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:43:58.957Z",
+      "crawledAt": "2026-12-23T14:44:38.251Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1920,6 +1918,9 @@
       "applyUrl": "https://jobs.spital-schwyz.ch/Stv-Oberaerztin-Oberarzt-Innere-Medizin-50-100-de-j593.html",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
@@ -1931,9 +1932,6 @@
           "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
         ]
       },
-      "previousSlugs": [
-        "stv-oberarztin-oberarzt-innere-medizin-50-100-spital-schwyz-schwyz"
-      ],
       "salaryMin": 117000,
       "salaryMax": 163000,
       "salarySource": "estimated",
@@ -1948,113 +1946,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:43:58.957Z",
+      "validThrough": "2027-03-22T14:44:38.251Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spital-schwyz-5e83d3aed081",
-      "slug": "impiegato-a-di-segreteria-centro-terapie-50-70-spital-schwyz-schwyz",
-      "slugByLocale": {
-        "it": "impiegato-a-di-segreteria-centro-terapie-50-70-spital-schwyz-schwyz",
-        "en": "secretariat-employee-therapy-centre-50-70-spital-schwyz-schwyz",
-        "de": "mitarbeiter-in-sekretriat-therapiezentrum-50-70-spital-schwyz-schwyz",
-        "fr": "employe-e-de-secretariat-centre-de-therapie-50-70-spital-schwyz-schwyz"
-      },
-      "company": "Spital Schwyz",
-      "companyKey": "spital-schwyz",
-      "companyDomain": "spital-schwyz.ch",
-      "title": "Mitarbeiter:in Sekretriat Therapiezentrum 50 - 70%",
-      "titleByLocale": {
-        "it": "Impiegato/a di segreteria Centro terapie 50 - 70%",
-        "en": "Secretariat Employee Therapy Centre 50 - 70%",
-        "de": "Mitarbeiter:in Sekretriat Therapiezentrum 50 - 70%",
-        "fr": "Employé(e) de secrétariat Centre de thérapie 50 - 70%"
-      },
-      "description": "Willkommen im Spital Schwyz. Gesundheit ist unser höchstes Gut. Deshalb setzen wir Tag für Tag alles daran, Menschen zu helfen – professionell und persönlich. Als regional verankertes Spital liegen uns der direkte Bezug zur Bevölkerung der Region und deren Vertrauen am Herzen. Das umfangreiche medizinische Versorgungsangebot und die moderne Infrastruktur machen das Spital Schwyz für Menschen aus der ganzen Zentralschweiz – und darüber hinaus - attraktiv. Das Therapiezentrum behandelt Patient:innen entlang der gesamten Behandlungskette: Akutstation, Rehabilitation sowie ambulant in modernsten Räumen. Unser Team sucht ab Februar 2027 oder nach Vereinbarung eine:n motivierte:n und engagierte:n Mitarbeiter:in Sekretariat Therapiezentrum (50 - 70 %) Ihre Herausforderung\n• Controlling und Abrechnung von Leistungen und Therapiesitzungen\n• Patientenanmeldung, Terminvergabe\n• Betreuung von Fitness Abo Kunden, Korrespondenz und Abonnentenerstellung\n• Terminplanung für stationäre, ambulante und REHA Patient:innen; Koordination des Therapiepersonals\n• Korrespondenz mit Versicherungen\n• Planung und Abrechnung von ambulanten Gruppentherapien und externen Mietern (Therapiebad/Gymnastiksaal)\n• Diverse administrative Tätigkeiten, inkl. Bestellwesen (Büromaterial und Therapiebedarf) Ihr Profil\n• Ausbildung als medizinische:r Praxisassistent:in oder Arztsekretär:in von Vorteil\n• gute Kenntnisse der medizinischen Terminologie\n• Sehr gute PC-Anwenderkenntnisse (Excel/Word)\n• Multitasking-Fähigkeit und Belastbarkeit\n• Organisationstalent\n• Teamfähigkeit und Bereitschaft, in einem interdisziplinären Team aktiv mitzuarbeiten Unser Angebot\n• Abwechslungsreiches, verantwortungsvolles Aufgabengebiet in einem eingespielten, motivierten und interdisziplinären Team mit viel Know-how und starkem Teamgeist\n• Modernste Infrastruktur im Therapiezentrum mit Therapiecenter, Therapiegarten und Therapiebad\n• Möglichkeit, Ideen und Entwicklungen einzubringen und langfristig zu etablieren\n• Sehr gute Aus- und Weiterbildungsmöglichkeiten\n• Attraktive Anstellungsbedingungen sowie ein Arbeitsort mit viel Lebensqualität Interessiert? Für weitere Informationen wenden Sie sich bitte an Doris Quesada-Schibig, Leiterin Physio- und Ergotherapie, T 041 818 43 28. Corina Rüst, HR Business Partner, freut sich auf Ihre digitale Bewerbung über das Jobportal auf unserer Webseite.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nBenvenuti allo Spital Schwyz. La salute è il nostro bene più prezioso. Per questo motivo ci impegniamo ogni giorno al massimo per aiutare le persone – in modo professionale e personale.\n\nIn quanto ospedale regionalmente radicato, ci sta particolarmente a cuore il contatto diretto con la popolazione della regione e la sua fiducia. L'ampio ventaglio di prestazioni mediche e l'infrastruttura moderna rendono lo Spital Schwyz attrattivo per persone di tutta la Svizzera centrale – e oltre.\n\nIl Centro terapie cura i pazienti lungo l'intera catena di trattamento: degenza acuta, riabilitazione e attività ambulatoriale in ambienti all'avanguardia.\n\nIl nostro team cerca, a partire da febbraio 2027 o dopo accordo, una dipendente motivata e impegnata come Impiegato/a di segreteria Centro terapie (50 - 70 %)\n\nLa sua sfida\n\n- Controllo e fatturazione delle prestazioni e delle sedute di terapia\n- Iscrizione dei pazienti, assegnazione degli appuntamenti\n- Gestione dei clienti con abbonamento fitness, corrispondenza e creazione degli abbonamenti\n- Pianificazione degli appuntamenti per pazienti stazionari, ambulatoriali e REHA; coordinamento del personale terapista\n- Corrispondenza con le assicurazioni\n- Pianificazione e fatturazione delle terapie di gruppo ambulatoriali e degli inquilini esterni (bagno terapeutico/sala di ginnastica)\n- Diversas attività amministrative, incl. gestione degli ordini (materiale d'ufficio e materiale terapeutico)\n\nIl suo profilo\n\n- Formazione come assistente medico di studio o segretaria medica costituisce un vantaggio\n- Buone conoscenze della terminologia medica\n- Ottime conoscenze informatiche (Excel/Word)\n- Capacità di multitasking e resistenza allo stress\n- Talento organizzativo\n- Capacità di lavorare in team e disponibilità a collaborare attivamente in un team interdisciplinare\n\nLa nostra offerta\n\n- Campo di attività vario e responsabile in un team collaudato, motivato e interdisciplinare con molte competenze e un forte spirito di squadra\n- Infrastruttura all'avanguardia nel Centro terapie con centro terapico, giardino terapeutico e bagno terapeutico\n- Possibilità di portare idee e sviluppi e di consolidarli a lungo termine\n- Ottime possibilità di formazione iniziale e continua\n- Condizioni di impiego attractive, nonché un luogo di lavoro con alta qualità della vita\n\nLe interessa?\n\n- Per ulteriori informazioni si prega di contattare Doris Quesada-Schibig, responsabile di Fisioterapia ed Ergoterapia, Tel. 041 818 43 28.\n- Corina Rüst, HR Business Partner, è in attesa della Sua candidatura digitale tramite il portale impieghi sul nostro sito web.",
-        "en": "Description\n\nWelcome to Spital Schwyz. Health is our greatest asset. That is why we do everything we can, day after day, to help people – professionally and personally.\n\nAs a hospital rooted in the region, we care deeply about the direct connection to the region's population and their trust. The extensive range of medical services and the modern infrastructure make Spital Schwyz attractive to people from all of Central Switzerland – and beyond.\n\nThe Therapy Centre treats patients along the entire chain of care: acute inpatient ward, rehabilitation and outpatient care in the most modern facilities.\n\nOur team is looking for a motivated and committed Secretariat Employee Therapy Centre (50 - 70 %) from February 2027 or by agreement\n\nYour challenge\n\n- Controlling and billing of services and therapy sessions\n- Patient registration, appointment scheduling\n- Care of fitness subscription customers, correspondence and creation of subscriptions\n- Appointment planning for inpatient, outpatient and REHA patients; coordination of the therapy staff\n- Correspondence with insurance companies\n- Planning and billing of outpatient group therapies and external tenants (therapy bath/gymnasium)\n- Various administrative tasks, incl. ordering (office supplies and therapy supplies)\n\nYour profile\n\n- Training as a medical practice assistant or medical secretary is a plus\n- Good knowledge of medical terminology\n- Very good PC skills (Excel/Word)\n- Multitasking ability and resilience\n- Organizational talent\n- Teamwork and willingness to actively contribute in an interdisciplinary team\n\nWhat we offer\n\n- A varied, responsible field of activity in an experienced, motivated and interdisciplinary team with a great deal of know-how and a strong team spirit\n- Most modern infrastructure in the Therapy Centre with therapy centre, therapy garden and therapy bath\n- Opportunity to contribute ideas and developments and establish them in the long term\n- Very good training and continuing education opportunities\n- Attractive employment conditions as well as a workplace with a high quality of life\n\nInterested?\n\n- For further information please contact Doris Quesada-Schibig, Head of Physiotherapy and Occupational Therapy, T 041 818 43 28.\n- Corina Rüst, HR Business Partner, looks forward to your digital application via the job portal on our website.",
-        "de": "Willkommen im Spital Schwyz. Gesundheit ist unser höchstes Gut. Deshalb setzen wir Tag für Tag alles daran, Menschen zu helfen – professionell und persönlich. Als regional verankertes Spital liegen uns der direkte Bezug zur Bevölkerung der Region und deren Vertrauen am Herzen. Das umfangreiche medizinische Versorgungsangebot und die moderne Infrastruktur machen das Spital Schwyz für Menschen aus der ganzen Zentralschweiz – und darüber hinaus - attraktiv. Das Therapiezentrum behandelt Patient:innen entlang der gesamten Behandlungskette: Akutstation, Rehabilitation sowie ambulant in modernsten Räumen. Unser Team sucht ab Februar 2027 oder nach Vereinbarung eine:n motivierte:n und engagierte:n Mitarbeiter:in Sekretariat Therapiezentrum (50 - 70 %) Ihre Herausforderung\n• Controlling und Abrechnung von Leistungen und Therapiesitzungen\n• Patientenanmeldung, Terminvergabe\n• Betreuung von Fitness Abo Kunden, Korrespondenz und Abonnentenerstellung\n• Terminplanung für stationäre, ambulante und REHA Patient:innen; Koordination des Therapiepersonals\n• Korrespondenz mit Versicherungen\n• Planung und Abrechnung von ambulanten Gruppentherapien und externen Mietern (Therapiebad/Gymnastiksaal)\n• Diverse administrative Tätigkeiten, inkl. Bestellwesen (Büromaterial und Therapiebedarf) Ihr Profil\n• Ausbildung als medizinische:r Praxisassistent:in oder Arztsekretär:in von Vorteil\n• gute Kenntnisse der medizinischen Terminologie\n• Sehr gute PC-Anwenderkenntnisse (Excel/Word)\n• Multitasking-Fähigkeit und Belastbarkeit\n• Organisationstalent\n• Teamfähigkeit und Bereitschaft, in einem interdisziplinären Team aktiv mitzuarbeiten Unser Angebot\n• Abwechslungsreiches, verantwortungsvolles Aufgabengebiet in einem eingespielten, motivierten und interdisziplinären Team mit viel Know-how und starkem Teamgeist\n• Modernste Infrastruktur im Therapiezentrum mit Therapiecenter, Therapiegarten und Therapiebad\n• Möglichkeit, Ideen und Entwicklungen einzubringen und langfristig zu etablieren\n• Sehr gute Aus- und Weiterbildungsmöglichkeiten\n• Attraktive Anstellungsbedingungen sowie ein Arbeitsort mit viel Lebensqualität Interessiert? Für weitere Informationen wenden Sie sich bitte an Doris Quesada-Schibig, Leiterin Physio- und Ergotherapie, T 041 818 43 28. Corina Rüst, HR Business Partner, freut sich auf Ihre digitale Bewerbung über das Jobportal auf unserer Webseite.",
-        "fr": "Description\n\nBienvenue au Spital Schwyz. La santé est notre bien le plus précieux. C'est pourquoi nous mettons tout en œuvre, jour après jour, pour aider les gens – de manière professionnelle et personnelle.\n\nEn tant qu'hôpital ancré dans sa région, la relation directe avec la population de la région et sa confiance nous tiennent à cœur. L'offre médicale étendue et l'infrastructure moderne rendent le Spital Schwyz attrayant pour les habitants de toute la Suisse centrale – et au-delà.\n\nLe Centre de thérapie prend en charge les patientes et les patients tout au long de la chaîne de traitement: hospitalisation aiguë, réadaptation ainsi qu'en ambulatoire dans des locaux des plus modernes.\n\nNotre équipe recherche, à partir de février 2027 ou après entente, une employée de secrétariat motivée et engagée pour le Centre de thérapie (50 - 70 %)\n\nVotre défi\n\n- Contrôle et facturation des prestations et des séances de thérapie\n- Inscription des patients, attribution des rendez-vous\n- Prise en charge des clients avec abonnement fitness, correspondance et création des abonnements\n- Planification des rendez-vous pour les patientes et patients stationnaires, ambulatoires et de REHA; coordination du personnel thérapeute\n- Correspondance avec les assurances\n- Planification et facturation des thérapies de groupe ambulatoires et des locataires externes (bain thérapeutique/salle de gymnastique)\n- Diverses tâches administratives, dont la gestion des commandes (fournitures de bureau et matériel thérapeutique)\n\nVotre profil\n\n- Une formation d'assistant(e) médical(e) de cabinet ou de secrétaire médicale constitue un atout\n- Bonnes connaissances de la terminologie médicale\n- Très bonnes connaissances en informatique (Excel/Word)\n- Capacité de multitâche et résistance à la pression\n- Talent organisationnel\n- Esprit d'équipe et volonté de collaborer activement au sein d'une équipe interdisciplinaire\n\nCe que nous offrons\n\n- Un domaine d'activité varié et responsabilisant au sein d'une équipe rodée, motivée et interdisciplinaire, dotée d'un grand savoir-faire et d'un fort esprit d'équipe\n- Une infrastructure des plus modernes au Centre de thérapie avec centre de thérapie, jardin thérapeutique et bain thérapeutique\n- La possibilité de contribuer à des idées et des développements et de les établir durablement\n- Très bonnes possibilités de formation initiale et continue\n- Des conditions d'embauche attrayantes ainsi qu'un lieu de travail offrant une grande qualité de vie\n\nIntéressé(e)?\n\n- Pour plus d'informations, veuillez contacter Doris Quesada-Schibig, responsable de la physiothérapie et de l'ergothérapie, Tél. 041 818 43 28.\n- Corina Rüst, HR Business Partner, se réjouit de recevoir votre candidature numérique via le portail d'emplois de notre site web."
-      },
-      "needsRetranslation": false,
-      "location": "Schwyz",
-      "canton": "SZ",
-      "url": "https://jobs.spital-schwyz.ch/Mitarbeiterin-Sekretriat-Therapiezentrum-50-70-de-j592.html",
-      "source": "Spital Schwyz Dedicated Parser (rexx systems jobs.spital-schwyz.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T23:22:34.438Z",
-      "addressLocality": "Schwyz",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6430",
-      "streetAddress": "Waldeggstrasse 10",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-10",
-      "postedDate": "2026-12-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.spital-schwyz.ch/Mitarbeiterin-Sekretriat-Therapiezentrum-50-70-de-j592.html",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione come assistente medico di studio o segretaria medica: preferita",
-          "Buone conoscenze della terminologia medica",
-          "Ottima conoscenza del PC (Excel/Word)",
-          "Capacità di multitasking e resistenza allo stress",
-          "Talento organizzativo",
-          "Spirito di squadra e disponibilità a collaborare attivamente in un team interdisciplinare"
-        ],
-        "en": [
-          "Training as a medical practice assistant or medical secretary is a plus",
-          "Good knowledge of medical terminology",
-          "Very good PC skills (Excel/Word)",
-          "Multitasking ability and resilience",
-          "Organizational talent",
-          "Teamwork and willingness to actively contribute in an interdisciplinary team"
-        ],
-        "fr": [
-          "Formation d'assistant(e) médical(e) de cabinet ou de secrétaire médicale: un atout",
-          "Bonnes connaissances de la terminologie médicale",
-          "Très bonnes connaissances en informatique (Excel/Word)",
-          "Capacité de multitâche et résistance à la pression",
-          "Talents organisationnels",
-          "Esprit d'équipe et volonté de collaborer activement dans une équipe interdisciplinaire"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeiter-in-sekretriat-therapiezentrum-50-70-spital-schwyz-schwyz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-sekretriat-therapiezentrum-50-70-spital-schwyz-schwyz"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T09:52:22.241Z",
-      "salaryMin": 48700,
-      "salaryMax": 74200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48700,
-          "maxValue": 74200,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T23:22:34.438Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T11:42:01.271Z"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "companyKey": "paulcramatte-ch-2",
+  "companyName": "Paul Cramatte SA",
+  "companyHost": "paulcramatte.ch",
+  "verifiedEmployerDomain": "paulcramatte.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://paulcramatte.ch/fr/offres-d-emploi.html"
+  ],
+  "detailTemplate": "/fr/offres-d-emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 43,
+  "sampleTitles": [
+    "Opérateur/trice en horlogerie",
+    "Polymécanicien H/F",
+    "Opérateur/régleur CNC (H/F)",
+    "Gestionnaire d'outillage (H/F)",
+    "Technicien qualité (H/F)"
+  ],
+  "canton": "JU",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-23T13:08:58.419Z",
+  "candidateKey": "paul-cramatte@delemont"
+}

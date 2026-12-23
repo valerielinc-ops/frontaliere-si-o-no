@@ -1,7 +1,7 @@
 {
   "crawlerKey": "givaudan",
-  "assembledAt": "2026-12-22T23:50:03.093Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:56:36.105Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "givaudan-4fdb34f28919",
@@ -34,7 +34,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120959EXTERNALENGLOBAL/continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:48:56.444Z",
+      "crawledAt": "2026-12-23T14:55:12.010Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -54,7 +54,9 @@
       "applyUrl": "https://careers.givaudan.com/global/en/job/GIVGIVGB120959EXTERNALENGLOBAL/continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T11:12:15.737Z",
+      "previousSlugs": [
+        "continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique-givaudan-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique-givaudan-ch"
@@ -66,9 +68,7 @@
           "continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique-givaudan-ch"
         ]
       },
-      "previousSlugs": [
-        "continuous-improvement-specialist-h-f-d-90-a-100-departement-logistique-givaudan-ch"
-      ],
+      "firstSeenAt": "2026-12-22T11:12:15.737Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:48:56.444Z",
+      "validThrough": "2027-03-22T14:55:12.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120857EXTERNALENGLOBAL/transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:56.098Z",
+      "crawledAt": "2026-12-23T14:55:11.413Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -137,7 +137,9 @@
       "applyUrl": "https://careers.givaudan.com/global/en/job/GIVGIVGB120857EXTERNALENGLOBAL/transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T11:12:15.518Z",
+      "previousSlugs": [
+        "transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december"
@@ -149,9 +151,7 @@
           "transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december"
         ]
       },
-      "previousSlugs": [
-        "transport-and-trade-affairs-representative-m-w-d-fixed-term-contract-ending-on-31-december"
-      ],
+      "firstSeenAt": "2026-12-22T11:12:15.518Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T23:48:56.098Z",
+      "validThrough": "2027-03-08T14:55:11.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120779EXTERNALENGLOBAL/operateur-en-production-ingredients-3x8-h-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:48:55.684Z",
+      "crawledAt": "2026-12-23T14:55:11.048Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -246,7 +246,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:48:55.684Z",
+      "validThrough": "2027-03-21T14:55:11.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120481EXTERNALENGLOBAL/global-marketing-intern-m-f-d-12-months",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:55.435Z",
+      "crawledAt": "2026-12-23T14:55:10.488Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -329,17 +329,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:48:55.435Z",
+      "validThrough": "2027-02-03T14:55:10.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "givaudan-27a5d74afc2f",
-      "slug": "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch",
+      "slug": "responsabile-globale-del-digitale-e-dell-innovazione-ops-t-w-m-f-d-givaudan-kemptthal",
       "slugByLocale": {
         "en": "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch",
-        "it": "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch",
-        "de": "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch",
-        "fr": "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch"
+        "it": "responsabile-globale-del-digitale-e-dell-innovazione-ops-t-w-m-f-d-givaudan-kemptthal",
+        "de": "globaler-digital-und-innovationsleiter-ops-t-w-m-w-d-givaudan-kemptthal",
+        "fr": "global-digital-innovation-leader-ops-t-w-h-f-d-givaudan-kemptthal"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -363,7 +363,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120932EXTERNALENGLOBAL/global-digital-innovation-lead-ops-t-w-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:54.844Z",
+      "crawledAt": "2026-12-23T14:55:09.465Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -382,9 +382,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.givaudan.com/global/en/job/GIVGIVGB120932EXTERNALENGLOBAL/global-digital-innovation-lead-ops-t-w-m-f-d",
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -399,9 +397,24 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:48:54.844Z",
+      "validThrough": "2027-03-16T14:55:09.465Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:48:54.844Z"
+      "firstSeenAt": "2026-12-22T23:48:54.844Z",
+      "needsRetranslation": false,
+      "previousSlugsByLocale": {
+        "it": [
+          "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch"
+        ],
+        "de": [
+          "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch"
+        ],
+        "fr": [
+          "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch"
+        ]
+      },
+      "previousSlugs": [
+        "global-digital-innovation-lead-ops-t-w-m-f-d-givaudan-ch"
+      ]
     },
     {
       "id": "givaudan-ad469c208278",
@@ -422,10 +435,10 @@
         "de": "EAME Lieferkette Praktikant (m/f/d)",
         "fr": "EAME Chaîne d'approvisionnement Stagiaire (m/f/d)"
       },
-      "description": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\nAre you someone who wants to grow your world? Who wants to collaborate and learn together with teams who are as passionate as you are? Then join us – and improve your world.\n\n## About the role:\n\nWe are looking for a proactive, analytical and hands-on supply chain intern to support our **EAME Supply Chain team.**\n\nAs a Supply Chain Management Intern you will play an important role in the EMEA Regional Supply chain team team that is working on projects within the Fragrance and Beauty Division. You will contribute to projects and activity related to improving service, cost optimization and improving information flow. You will work with our Demand, Supply and Logistics teams within the F&B organization allowing you to gain a holistic understanding of our supply chain and it's nuances.\n\nThe paid internship is a minimum duration of **6 months**, starting in early **2027** and based in **Vernier, Geneva.**\n\n## What do we offer:\n\n- A rewarding experience with a global leader in the fragrance and flavour industry\n- The opportunity to work on real concrete projects and contribute to their delivery and implementation\n- To work with a team who wants to ensure that the time adds benefit to your career credentials and enables you to create a network\n\n## Main responsibilities:\n\nSupport regional supply chain projects through data analysis, reporting, and project coordinationDevelop dashboards and performance reports to improve operational visibilityAnalyze operational and transport data to identify trends and improvement opportunitiesSupport process documentation, standardisation, and continuous improvement projectsHelp maintain freight provider scorecards and transport performance reporting\n\n## Requirements:\n\n- Currently enrolled or graduated from a Bachelors or Masters degree in Supply Chain Management / Logistics, Statistics, Data Science, or Business Administration\n- Analytical and data management skills\n- Excellent collaboration skills with all members of the team\n- An interest in projects and project management; experience in those fields\n- Understanding and use of power BI and SAP would be preferable\n- Language skills – fluent in French and proficient in English or vice versa\n\n## Our Benefits:\n\nHealthcare supportPaid time off and family leaveRetirement planSport and leisure clubsCompany shopStaff restaurantMobility allowance\n\nAre you interested in this exciting challenge? We are looking forward to receiving your application!\n\n#LI-OnSite\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
+      "description": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\nAre you someone who wants to grow your world? Who wants to collaborate and learn together with teams who are as passionate as you are? Then join us – and improve your world.\n\n## About the role:\n\nWe are looking for a proactive, analytical and hands-on supply chain intern to support our **EAME Supply Chain team.**\n\nAs a Supply Chain Management Intern you will play an important role in the EMEA Regional Supply chain team team that is working on projects within the Fragrance and Beauty Division. You will contribute to projects and activity related to improving service, cost optimization and improving information flow. You will gain a holistic understanding of our supply chain and regional operation, including the various touch points and teams we collaborate with.\n\nThe paid internship is a minimum duration of **6 months**, starting in early **2027** and based in **Vernier, Geneva.**\n\n## What do we offer:\n\n- A rewarding experience with a global leader in the fragrance and flavour industry\n- The opportunity to work on real concrete projects and contribute to their delivery and implementation\n- To work with a team who wants to ensure that the time adds benefit to your career credentials and enables you to create a network\n\n## Main responsibilities:\n\nSupport regional supply chain projects through data analysis, reporting, and project coordinationDevelop dashboards and performance reports to improve operational visibilityAnalyze operational and transport data to identify trends and improvement opportunitiesSupport process documentation, standardisation, and continuous improvement projectsHelp maintain freight provider scorecards and transport performance reporting\n\n## Requirements:\n\n- Currently enrolled or graduated from a Bachelors or Masters degree in Supply Chain Management / Logistics, Statistics, Data Science, or Business Administration\n- Analytical and data management skills\n- Excellent collaboration skills with all members of the team\n- An interest in projects and project management; experience in those fields\n- Understanding and use of power BI and SAP would be preferable\n- Language skills – fluent in French and proficient in English or vice versa\n\n## Our Benefits:\n\nHealthcare supportPaid time off and family leaveRetirement planSport and leisure clubsCompany shopStaff restaurantMobility allowance\n\nAre you interested in this exciting challenge? We are looking forward to receiving your application!\n\n#LI-OnSite\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
       "descriptionByLocale": {
         "it": "Unisciti a noi e celebra la bellezza dell'esperienza umana. Crea per una vita più felice e più sana, con amore per la natura. Insieme, con gentilezza, umiltà e spirito di avventura, forniamo innovazioni alimentari, artigianato fragranze ispirate e sviluppiamo soluzioni di bellezza e benessere. C'è molto da imparare dai nostri 79 siti di produzione in tutto il mondo, noti per i loro processi e procedure di migliore classe. Ci sono molti da imparare, con leader di alto livello e colleghi attenti a esplorare idee e ambizioni con. Ogni giorno, la vostra energia, la vostra personalità e la vostra determinazione plasmano il nostro futuro, facendo una differenza positiva su miliardi di persone. Ogni vostra essenza arricchisce il nostro mondo. Siamo Givaudan. Umano per natura.\n\nSei qualcuno che vuole crescere il tuo mondo? Chi vuole collaborare e imparare insieme a team appassionati come te? Allora unisciti a noi – e migliora il tuo mondo.\n\n## Riguardo al ruolo:\n\nStiamo cercando uno stagista proattivo, analitico e pratico per supportare il nostro team EAME Supply Chain.\n\nIn qualità di centro di gestione della supply chain, svolgerai un ruolo importante nel team di EMEA Regional Supply Chain che sta lavorando a progetti all'interno della Divisione Fragrance e Beauty. Contribuirai a progetti e attività connesse al miglioramento del servizio, all'ottimizzazione dei costi e al miglioramento del flusso di informazioni. Potrai lavorare con i nostri team di richiesta, fornitura e logistica all'interno dell'organizzazione F&B che ti permette di ottenere una comprensione olistica della nostra supply chain e delle sue sfumature.\n\nLo stage a pagamento è una durata minima di 6 mesi, a partire dai primi 2027 e con sede a Vernier, Ginevra.\n\n## Cosa offriamo:\n\n- Un'esperienza gratificante con un leader globale nel settore della fragranza e del gusto\n- L'opportunità di lavorare su progetti concreti e contribuire alla loro consegna e implementazione\n- Per lavorare con un team che vuole garantire che il tempo aggiunge beneficio alle credenziali di carriera e consente di creare una rete\n\n## Principali responsabilità:\n\nSostenere i progetti della supply chain regionale attraverso l'analisi dei dati, la segnalazione e il coordinamento dei progettiSviluppare dashboard e report sulle prestazioni per migliorare la visibilità operativa Analizzare i dati operativi e di trasporto per identificare le tendenze e le opportunità di miglioramentoSostegno documentazione del processo, standardizzazione e progetti di miglioramento continuoHelp mantenere cartoline del fornitore di merci e report sulle prestazioni dei trasporti\n\n## Requisiti:\n\n- Attualmente iscritta o laureata in Bachelor o Master in Gestione della Supply Chain / Logistica, Statistica, Scienza dei dati o Business Administration\n- Analitica e gestione dei dati\n- Eccellente capacità di collaborazione con tutti i membri del team\n- Un interesse per i progetti e la gestione dei progetti; esperienza in questi settori\n- Comprensione e utilizzo del potere BI e SAP sarebbero preferibili\n- Capacità linguistiche – fluente in francese e competente in inglese o viceversa\n\n## I nostri vantaggi:\n\nAssistenza sanitariaPaid time off e congedo di famigliaPiano di pensionamentoSport e club per il tempo liberoCompany shopRistorante dello statoIndennità di mobilità\n\nSei interessato a questa sfida emozionante? Siamo lieti di ricevere la vostra applicazione!\n\n#LI-OnSite #\n\nA Givaudan, si contribuisce a piacevoli esperienze di gusto e profumo che toccano la vita delle persone.\n\nApprezziamo le diverse prospettive che provengono da diverse culture, sfondi ed esperienze.\n\nTutti — indipendentemente dalla razza, dall'identità di genere, dall'orientamento sessuale, dall'età, dalla disabilità, dalla cultura, dalla religione o da qualsiasi circostanza personale — sono accolti calorosamente a Givaudan, un luogo dove tutti amiamo essere e crescere.\n\nOgni vostra essenza arricchisce il nostro mondo. Unisciti a noi per fare la differenza insieme.",
-        "en": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\nAre you someone who wants to grow your world? Who wants to collaborate and learn together with teams who are as passionate as you are? Then join us – and improve your world.\n\n## About the role:\n\nWe are looking for a proactive, analytical and hands-on supply chain intern to support our **EAME Supply Chain team.**\n\nAs a Supply Chain Management Intern you will play an important role in the EMEA Regional Supply chain team team that is working on projects within the Fragrance and Beauty Division. You will contribute to projects and activity related to improving service, cost optimization and improving information flow. You will work with our Demand, Supply and Logistics teams within the F&B organization allowing you to gain a holistic understanding of our supply chain and it's nuances.\n\nThe paid internship is a minimum duration of **6 months**, starting in early **2027** and based in **Vernier, Geneva.**\n\n## What do we offer:\n\n- A rewarding experience with a global leader in the fragrance and flavour industry\n- The opportunity to work on real concrete projects and contribute to their delivery and implementation\n- To work with a team who wants to ensure that the time adds benefit to your career credentials and enables you to create a network\n\n## Main responsibilities:\n\nSupport regional supply chain projects through data analysis, reporting, and project coordinationDevelop dashboards and performance reports to improve operational visibilityAnalyze operational and transport data to identify trends and improvement opportunitiesSupport process documentation, standardisation, and continuous improvement projectsHelp maintain freight provider scorecards and transport performance reporting\n\n## Requirements:\n\n- Currently enrolled or graduated from a Bachelors or Masters degree in Supply Chain Management / Logistics, Statistics, Data Science, or Business Administration\n- Analytical and data management skills\n- Excellent collaboration skills with all members of the team\n- An interest in projects and project management; experience in those fields\n- Understanding and use of power BI and SAP would be preferable\n- Language skills – fluent in French and proficient in English or vice versa\n\n## Our Benefits:\n\nHealthcare supportPaid time off and family leaveRetirement planSport and leisure clubsCompany shopStaff restaurantMobility allowance\n\nAre you interested in this exciting challenge? We are looking forward to receiving your application!\n\n#LI-OnSite\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
+        "en": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\nAre you someone who wants to grow your world? Who wants to collaborate and learn together with teams who are as passionate as you are? Then join us – and improve your world.\n\n## About the role:\n\nWe are looking for a proactive, analytical and hands-on supply chain intern to support our **EAME Supply Chain team.**\n\nAs a Supply Chain Management Intern you will play an important role in the EMEA Regional Supply chain team team that is working on projects within the Fragrance and Beauty Division. You will contribute to projects and activity related to improving service, cost optimization and improving information flow. You will gain a holistic understanding of our supply chain and regional operation, including the various touch points and teams we collaborate with.\n\nThe paid internship is a minimum duration of **6 months**, starting in early **2027** and based in **Vernier, Geneva.**\n\n## What do we offer:\n\n- A rewarding experience with a global leader in the fragrance and flavour industry\n- The opportunity to work on real concrete projects and contribute to their delivery and implementation\n- To work with a team who wants to ensure that the time adds benefit to your career credentials and enables you to create a network\n\n## Main responsibilities:\n\nSupport regional supply chain projects through data analysis, reporting, and project coordinationDevelop dashboards and performance reports to improve operational visibilityAnalyze operational and transport data to identify trends and improvement opportunitiesSupport process documentation, standardisation, and continuous improvement projectsHelp maintain freight provider scorecards and transport performance reporting\n\n## Requirements:\n\n- Currently enrolled or graduated from a Bachelors or Masters degree in Supply Chain Management / Logistics, Statistics, Data Science, or Business Administration\n- Analytical and data management skills\n- Excellent collaboration skills with all members of the team\n- An interest in projects and project management; experience in those fields\n- Understanding and use of power BI and SAP would be preferable\n- Language skills – fluent in French and proficient in English or vice versa\n\n## Our Benefits:\n\nHealthcare supportPaid time off and family leaveRetirement planSport and leisure clubsCompany shopStaff restaurantMobility allowance\n\nAre you interested in this exciting challenge? We are looking forward to receiving your application!\n\n#LI-OnSite\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
         "de": "Begleiten Sie uns und feiern Sie die Schönheit der menschlichen Erfahrung. Schaffen Sie ein glücklicheres, gesünderes Leben mit Liebe zur Natur. Gemeinsam mit Freundlichkeit, Demut und Abenteuergeist liefern wir Lebensmittelinnovationen, gestalten inspirierte Düfte und entwickeln Schönheits- und Wohlbefindenslösungen. Es gibt viel zu lernen von unseren 79 Produktionsstätten weltweit, die für ihre erstklassigen Prozesse und Verfahren bekannt sind. Es gibt viele zu lernen, mit leistungsstarken Führungskräften und fürsorglichen Kollegen, um Ideen und Ambitionen zu erkunden. Jeden Tag werden Ihre Energie, Ihre Persönlichkeit und Ihre Entschlossenheit unsere Zukunft prägen und Milliarden von Menschen einen positiven Unterschied machen. Jede Essenz von dir bereichert unsere Welt. Wir sind Givaudan. Menschlich von Natur aus.\n\nBist du jemand, der deine Welt wachsen lassen will? Wer möchte mit Teams zusammenarbeiten und lernen, die so leidenschaftlich sind wie Sie? Dann kommen Sie zu uns – und verbessern Sie Ihre Welt.\n\n## Über die Rolle:\n\nWir suchen einen proaktiven, analytischen und praktischen Supply Chain Praktikanten, der unser **EAME Supply Chain Team unterstützt.**\n\nAls Praktikant für Supply Chain Management spielen Sie eine wichtige Rolle im EMEA Regional Supply Chain Team, das an Projekten innerhalb der Division Fragrance and Beauty arbeitet. Sie werden zu Projekten und Aktivitäten im Zusammenhang mit der Verbesserung des Service, der Kostenoptimierung und der Verbesserung des Informationsflusses beitragen. Sie werden mit unseren Demand-, Supply- und Logistikteams innerhalb der F & B-Organisation zusammenarbeiten, um ein ganzheitliches Verständnis unserer Lieferkette und ihrer Nuancen zu erlangen.\n\nDas bezahlte Praktikum dauert mindestens **6 Monate **, beginnt Anfang **2027 ** und hat seinen Sitz in **Vernier, Genf.**\n\n## Was bieten wir an:\n\n- Eine lohnende Erfahrung mit einem globalen Marktführer in der Duft- und Geschmacksindustrie\n- Die Möglichkeit, an realen konkreten Projekten zu arbeiten und zu deren Umsetzung beizutragen\n- Arbeiten Sie mit einem Team zusammen, das sicherstellen möchte, dass die Zeit Ihren beruflichen Qualifikationen zugute kommt und Sie ein Netzwerk aufbauen können\n\n## Hauptzuständigkeiten:\n\nUnterstützung regionaler Supply-Chain-Projekte durch Datenanalyse, Reporting und ProjektkoordinationEntwicklungs-Dashboards und Leistungsberichte zur Verbesserung der operativen Sichtbarkeit Analysieren Sie Betriebs- und Transportdaten, um Trends und Verbesserungsmöglichkeiten zu identifizierenUnterstützen Sie die Prozessdokumentation, Standardisierung und kontinuierliche VerbesserungsprojekteHilfe Wartung von Frachtanbieter-Scorecards und Transportleistungsberichten\n\n## Anforderungen:\n\n- Derzeit eingeschrieben oder abgeschlossen mit einem Bachelor- oder Master-Abschluss in Supply Chain Management / Logistik, Statistik, Data Science oder Business Administration\n- Analyse- und Datenmanagementfähigkeiten\n- Ausgezeichnete Zusammenarbeit mit allen Mitgliedern des Teams\n- Interesse an Projekten und Projektmanagement; Erfahrung in diesen Bereichen\n- Verständnis und Nutzung von Power BI und SAP wäre vorzuziehen\n- Sprachkenntnisse – fließend Französisch und Englisch beherrschend oder umgekehrt\n\n## Unsere Vorteile:\n\nUnterstützung im GesundheitswesenPaid Freizeit und FamilienurlaubRetirement PlanSport und FreizeitclubsUnternehmensshopStaff RestaurantMobilitätszulage\n\nSie interessieren sich für diese spannende Herausforderung? Wir freuen uns auf Ihre Bewerbung!\n\n#LI-OnSite\n\nBei Givaudan tragen Sie zu herrlichen Geschmacks- und Dufterlebnissen bei, die das Leben der Menschen berühren.\n\nWir schätzen die verschiedenen Perspektiven, die aus verschiedenen Kulturen, Hintergründen und Erfahrungen kommen.\n\nJeder - unabhängig von Rasse, Geschlechtsidentität, sexueller Orientierung, Alter, Behinderung, Kultur, Religion oder persönlichen Umständen - wird in Givaudan herzlich willkommen geheißen, einem Ort, an dem wir alle gerne sind und wachsen.\n\nJede Essenz von dir bereichert unsere Welt. Machen Sie gemeinsam mit uns einen Unterschied.",
         "fr": "Rejoignez-nous et célébrez la beauté de l'expérience humaine. Créer pour des vies plus heureuses et plus saines, avec amour pour la nature. Ensemble, avec gentillesse, humilité et esprit d'aventure, nous livrons des innovations alimentaires, des parfums inspirés de l'artisanat et développons des solutions de beauté et de bien-être. Il y a beaucoup à apprendre de nos 79 sites de production dans le monde entier, connus pour leurs processus et procédures de classe. Il ya beaucoup d'apprendre de, avec des dirigeants hautement performants et collègues bienveillants pour explorer des idées et des ambitions avec. Chaque jour, votre énergie, votre personnalité et votre détermination façonneront notre avenir, faisant une différence positive sur des milliards de personnes. Chaque essence de vous enrichit notre monde. Nous sommes Givaudan. De nature humaine.\n\nVous voulez faire grandir votre monde ? Qui veut collaborer et apprendre avec des équipes aussi passionnées que vous ? Alors rejoignez-nous – et améliorez votre monde.\n\n## Au sujet du rôle :\n\nNous sommes à la recherche d'un interne proactif, analytique et pratique de la chaîne d'approvisionnement pour soutenir notre équipe **EAME Supply Chain.**\n\nEn tant que stagiaire en gestion de la chaîne d'approvisionnement, vous jouerez un rôle important dans l'équipe régionale de la chaîne d'approvisionnement de l'EMEA qui travaille sur des projets au sein de la Division Fragrance et Beauté. Vous contribuerez à des projets et activités liés à l'amélioration du service, à l'optimisation des coûts et à l'amélioration du flux d'information. Vous travaillerez avec nos équipes de demande, d'approvisionnement et de logistique au sein de l'organisation F&B, ce qui vous permettra d'acquérir une compréhension holistique de notre chaîne d'approvisionnement et de ses nuances.\n\nLe stage rémunéré est d'une durée minimale de **6 mois**, à partir du début **2027** et basé à **Vernier, Genève**.\n\n## Que proposons-nous :\n\n- Une expérience enrichissante avec un leader mondial dans l'industrie des parfums et des saveurs\n- La possibilité de travailler sur des projets concrets concrets et de contribuer à leur exécution et à leur mise en œuvre\n- Travailler avec une équipe qui veut s'assurer que le temps ajoute des avantages à vos qualifications professionnelles et vous permet de créer un réseau\n\n## Principales responsabilités:\n\nAppuyer les projets de la chaîne d'approvisionnement régionale par l'analyse des données, l'établissement de rapports et la coordination des projets. Analyser les données opérationnelles et de transport pour identifier les tendances et les possibilités d'améliorationAppui à la documentation des processus, à la normalisation et aux projets d'amélioration continueAidez à maintenir les cartes de pointage des fournisseurs de fret et les rapports sur les performances des transports\n\n## Exigences:\n\n- Actuellement inscrit ou diplômé d'un baccalauréat ou d'une maîtrise en gestion de la chaîne d'approvisionnement / logistique, statistiques, sciences des données, ou administration des affaires\n- Compétences en analyse et gestion des données\n- Excellentes compétences en collaboration avec tous les membres de l'équipe\n- Intérêt pour les projets et la gestion des projets; expérience dans ces domaines\n- La compréhension et l'utilisation du pouvoir BI et du SAP seraient préférables\n- Compétences linguistiques – maîtrise du français et maîtrise de l'anglais ou vice versa\n\n## Nos avantages :\n\nAide aux soins de santéDélai d'aide et congé familialPlan de retraiteClubs de sport et de loisirsBoutique d'entrepriseRestaurant du personnel Indemnité de mobilité\n\nÊtes-vous intéressé par ce défi passionnant? Nous sommes impatients de recevoir votre candidature!\n\n#LI-OnSite\n\nChez Givaudan, vous contribuez à de délicieuses expériences de goût et de parfum qui touchent les vies des gens.\n\nNous apprécions les différentes perspectives qui proviennent de diverses cultures, milieux et expériences.\n\nChacun, indépendamment de sa race, de son identité de genre, de son orientation sexuelle, de son âge, de son handicap, de sa culture, de sa religion ou de toute autre situation personnelle, est chaleureusement accueilli à Givaudan, un lieu où nous aimons tous être et grandir.\n\nChaque essence de vous enrichit notre monde. Rejoignez-nous pour faire la différence ensemble."
       },
@@ -434,7 +447,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120792EXTERNALENGLOBAL/eame-supply-chain-intern-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:54.622Z",
+      "crawledAt": "2026-12-23T14:55:12.369Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -469,6 +482,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:36:06.219Z",
+      "needsRetranslation": true,
       "salaryMin": 51100,
       "salaryMax": 77500,
       "salarySource": "estimated",
@@ -483,7 +497,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:48:54.622Z",
+      "validThrough": "2027-03-17T14:55:12.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -517,7 +531,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120854EXTERNALENGLOBAL/senior-operator-stv-schichtleiter-spruhtrocknung-w-m-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:54.457Z",
+      "crawledAt": "2026-12-23T14:55:09.038Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -570,7 +584,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:48:54.457Z",
+      "validThrough": "2027-03-17T14:55:09.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -604,7 +618,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120855EXTERNALENGLOBAL/roboterfuhrer-stv-schichtleiter-liquids-w-m-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:54.260Z",
+      "crawledAt": "2026-12-23T14:55:08.745Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -653,7 +667,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:48:54.260Z",
+      "validThrough": "2027-03-17T14:55:08.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,7 +701,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120860EXTERNALENGLOBAL/fachkraft-naturals-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:53.853Z",
+      "crawledAt": "2026-12-23T14:55:07.837Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -740,7 +754,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:48:53.853Z",
+      "validThrough": "2027-03-17T14:55:07.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -774,7 +788,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120823EXTERNALENGLOBAL/legal-counsel-procurement-taste-wellbeing",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:53.608Z",
+      "crawledAt": "2026-12-23T14:55:07.550Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -823,7 +837,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T23:48:53.608Z",
+      "validThrough": "2027-03-11T14:55:07.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -857,7 +871,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120354EXTERNALENGLOBAL/lab-specialist-analytics-mass-spectrometry-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:53.190Z",
+      "crawledAt": "2026-12-23T14:55:06.654Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -906,7 +920,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T23:48:53.190Z",
+      "validThrough": "2027-01-30T14:55:06.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +954,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB119521EXTERNALENGLOBAL/ot-technical-lead-m-w-d-your-next-role",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:52.959Z",
+      "crawledAt": "2026-12-23T14:55:05.695Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -989,7 +1003,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:52.959Z",
+      "validThrough": "2027-01-22T14:55:05.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1023,7 +1037,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120451EXTERNALENGLOBAL/marketing-intern-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:52.681Z",
+      "crawledAt": "2026-12-23T14:55:05.405Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -1072,7 +1086,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:48:52.681Z",
+      "validThrough": "2027-02-03T14:55:05.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1106,7 +1120,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120488EXTERNALENGLOBAL/senior-business-development-chef-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:52.496Z",
+      "crawledAt": "2026-12-23T14:55:05.191Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -1155,7 +1169,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:48:52.496Z",
+      "validThrough": "2027-02-04T14:55:05.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1189,7 +1203,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120463EXTERNALENGLOBAL/ehs-manager-m-w-d-your-next-role",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:52.041Z",
+      "crawledAt": "2026-12-23T14:55:04.946Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -1238,7 +1252,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T23:48:52.041Z",
+      "validThrough": "2027-01-28T14:55:04.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1272,7 +1286,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB119102EXTERNALENGLOBAL/agent-prevention-et-intervention-h-f-d-3x8-cdd-jusqu-au-31-12-2027",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:48:51.854Z",
+      "crawledAt": "2026-12-23T14:55:04.625Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -1321,7 +1335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:51.854Z",
+      "validThrough": "2027-01-22T14:55:04.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1355,7 +1369,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120046EXTERNALENGLOBAL/chef-d-equipe-en-production-chimique-3x8-h-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:48:51.597Z",
+      "crawledAt": "2026-12-23T14:55:04.350Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -1404,7 +1418,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:51.597Z",
+      "validThrough": "2027-01-22T14:55:04.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1438,7 +1452,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120856EXTERNALENGLOBAL/ehs-process-safety-specialist-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:51.272Z",
+      "crawledAt": "2026-12-23T14:55:04.093Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -1487,7 +1501,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T23:48:51.272Z",
+      "validThrough": "2027-03-14T14:55:04.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1521,7 +1535,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB116426EXTERNALENGLOBAL/talent-pool-operations-internship-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:51.074Z",
+      "crawledAt": "2026-12-23T14:55:03.799Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -1569,7 +1583,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:51.074Z",
+      "validThrough": "2027-01-22T14:55:03.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1603,7 +1617,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120489EXTERNALENGLOBAL/regional-chains-chef-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:50.833Z",
+      "crawledAt": "2026-12-23T14:55:03.358Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -1652,7 +1666,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T23:48:50.833Z",
+      "validThrough": "2027-02-04T14:55:03.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1686,7 +1700,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120106EXTERNALENGLOBAL/fachkraft-produktion-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:50.646Z",
+      "crawledAt": "2026-12-23T14:55:02.842Z",
       "addressLocality": "Volketswil",
       "postalCode": "8604",
       "streetAddress": "Industriestrasse 8A",
@@ -1739,7 +1753,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:50.646Z",
+      "validThrough": "2027-01-22T14:55:02.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1773,7 +1787,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120837EXTERNALENGLOBAL/footprint-intern-m-wd",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:50.308Z",
+      "crawledAt": "2026-12-23T14:55:02.294Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -1826,7 +1840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T23:48:50.308Z",
+      "validThrough": "2027-03-11T14:55:02.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1860,7 +1874,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120084EXTERNALENGLOBAL/principal-flavourist-lead-savoury-eu-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:50.083Z",
+      "crawledAt": "2026-12-23T14:55:02.061Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -1909,7 +1923,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:50.083Z",
+      "validThrough": "2027-01-22T14:55:02.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1943,7 +1957,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120803EXTERNALENGLOBAL/fragrance-ingredients-business-sales-director-europe-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:49.870Z",
+      "crawledAt": "2026-12-23T14:55:01.807Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -1992,7 +2006,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:48:49.870Z",
+      "validThrough": "2027-03-08T14:55:01.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2026,7 +2040,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120681EXTERNALENGLOBAL/internship-digital-graphic-designer",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:49.189Z",
+      "crawledAt": "2026-12-23T14:55:00.419Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -2075,7 +2089,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T23:48:49.189Z",
+      "validThrough": "2027-02-22T14:55:00.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2123,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120636EXTERNALENGLOBAL/anlagenfuhrer-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:48.955Z",
+      "crawledAt": "2026-12-23T14:55:00.095Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -2175,7 +2189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T23:48:48.955Z",
+      "validThrough": "2027-01-22T14:55:00.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2209,7 +2223,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120695EXTERNALENGLOBAL/process-safety-chemist-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:48.744Z",
+      "crawledAt": "2026-12-23T14:54:59.778Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -2258,7 +2272,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:48:48.744Z",
+      "validThrough": "2027-02-24T14:54:59.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2292,7 +2306,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120736EXTERNALENGLOBAL/process-safety-engineer-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:48.287Z",
+      "crawledAt": "2026-12-23T14:54:58.775Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Neugutstrasse 46",
@@ -2339,7 +2353,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:48:48.287Z",
+      "validThrough": "2027-02-25T14:54:58.775Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1
     },
@@ -2374,7 +2388,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120485EXTERNALENGLOBAL/senior-regulatory-science-manager-feed-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:48.081Z",
+      "crawledAt": "2026-12-23T14:54:58.382Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -2427,7 +2441,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T23:48:48.081Z",
+      "validThrough": "2027-02-03T14:54:58.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2461,7 +2475,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120626EXTERNALENGLOBAL/process-safety-specialist-m-w-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:47.599Z",
+      "crawledAt": "2026-12-23T14:54:57.739Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "streetAddress": "5, Ch. de la Parfumerie",
@@ -2510,7 +2524,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T23:48:47.599Z",
+      "validThrough": "2027-02-10T14:54:57.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2544,7 +2558,7 @@
       "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120677EXTERNALENGLOBAL/project-manager-scientist-pet-food-m-f-d",
       "source": "Givaudan Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:48:47.344Z",
+      "crawledAt": "2026-12-23T14:54:57.436Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptpark 50",
@@ -2593,93 +2607,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:48:47.344Z",
+      "validThrough": "2027-02-25T14:54:57.436Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "givaudan-4c04d8d360c1",
-      "slug": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
-      "slugByLocale": {
-        "it": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
-        "en": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "de": "verkehrs-und-handelsvertreter-m-w-s-befristeter-vertrag-endet-am-31-dezember-2027-givaudan-vernier",
-        "fr": "representant-pour-les-transports-et-le-commerce-m-m-s-contrat-a-duree-determinee-prenant-fin-le-31-decembre-2027"
-      },
-      "company": "Givaudan",
-      "companyKey": "givaudan",
-      "companyDomain": "givaudan.com",
-      "title": "Transport and Trade Affairs Representative (m/w/s) - Fixed-term contract ending on 31 December 2027",
-      "titleByLocale": {
-        "it": "Rappresentante per i trasporti e gli affari commerciali (m/w/s) - Contratto a tempo determinato che termina il 31 dicembre 2027",
-        "en": "Transport and Trade Affairs Representative (m/w/s) - Fixed-term contract ending on 31 December 2027",
-        "de": "Verkehrs- und Handelsvertreter (m/w/s) - Befristeter Vertrag endet am 31. Dezember 2027",
-        "fr": "Représentant pour les transports et le commerce (m/m/s) - Contrat à durée déterminée prenant fin le 31 décembre 2027"
-      },
-      "description": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\n**Transport and Trade Affairs Representative (m/w/s) - Fixed-term contract ending on 31 December 2027**\n\nAs a**Transport and Trade Affairs Representative (m/w/s)**, you will directly report to our **Transport Team Lead**and you will join our **Logistics Department** in **Vernier**. In this challenging role, you will coordinate manual shipment and trade affairs activities, ensuring customs compliance, regulatory adherence.\n\nSounds interesting? It could well be your perfect opportunity if, like us, you always aim to exceed customer needs, provide value and are experienced at promoting relationships\n\n## In this exciting role you will :\n\n- Check conformity of import documents for correct values, commodity classiﬁcations, tariﬀ codes and authorizations, and record in SAP ;\n- Participate in the creation of reports or records concerning potential or veriﬁed matters of non-compliance ;\n- Assist with internal and/or external audits and assessments ;\n- Validation of supplier invoices ;\n- Creation and following of export and import licenses, CITES, drug precursors permits, EUR1, COV ;\n- Manual outbound shipments, out of SAP, coordination with internal stakeholders ;\n- Maintain records of import, KPI, customs documents to ensure accuracy and compliance with regulatory requirements ;\n- Keep current with local import/export regulations.\n\n## Your success profile includes :\n\n- Supply chain or international trade diploma ;\n- Fluent in French and English ;\n- 2 to 5 years of experience in shipping/logistics, customs in a manufacturing environment ;\n- Basic knowledge of processes inbound and outbound flow ;\n- Good knowledge of transportation supplier landscape ;\n- Good IT skills (SAP preferred, MS Office, GTS) ;\n- Knowledge regulations applicable to import/export ;\n- Continious Improvement mind set ;\n- Demonstrates a strong customer focus and consistently drives results ;\n- Makes well-founded decisions, and continuously adapts through nimble learning while maintaining strong self-awareness.\n\nDue to its activities, Givaudan is subject to the regulations of the OFAC (Office Fédéral de l'Aviation Civile). Please note that later in the recruitment process you will be asked to provide a criminal record.\n\n## Our Benefits:\n\n- Healthcare support\n- Paid time off and family leave\n- Retirement plan\n- Sport and leisure clubs\n- Company shop\n- Staff restaurant\n- Mobility allowance\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
-      "descriptionByLocale": {
-        "it": "Unisciti a noi e celebra la bellezza dell'esperienza umana. Crea per una vita più felice e più sana, con amore per la natura. Insieme, con gentilezza, umiltà e spirito di avventura, forniamo innovazioni alimentari, artigianato fragranze ispirate e sviluppiamo soluzioni di bellezza e benessere. C'è molto da imparare dai nostri 79 siti di produzione in tutto il mondo, noti per i loro processi e procedure di migliore classe. Ci sono molti da imparare, con leader altamente performanti e colleghi attenti a esplorare idee e ambizioni con. Ogni giorno, la vostra energia, la vostra personalità e la vostra determinazione plasmano il nostro futuro, facendo una differenza positiva su miliardi di persone. Ogni vostra essenza arricchisce il nostro mondo. Siamo Givaudan. Umano per natura.\n\nRappresentante per i trasporti e gli affari commerciali (m/w/s) - Contributo a termine al 31 dicembre 2027\n\nIn qualità di rappresentante del trasporto e degli affari commerciali (m/w/s), riferirai direttamente al nostro Transport Team Lead e ti unirai al nostro Logistics Department in Vernier. In questo ruolo impegnativo, coordinare le attività di spedizione manuale e affari commerciali, garantendo la conformità doganale, l'adesione normativa.\n\nSembra interessante? Potrebbe essere la vostra occasione perfetta se, come noi, si mira sempre a superare le esigenze del cliente, fornire valore e sono esperti nella promozione delle relazioni\n\n## In questo ruolo entusiasmante:\n\n- Verificare la conformità dei documenti di importazione per i valori corretti, le classificazioni delle materie prime, i codici tariffari e le autorizzazioni e registrare in SAP;\n- Partecipazione alla creazione di relazioni o documenti relativi a questioni potenziali o verificate di non conformità ;\n- Assistere con verifiche e valutazioni interne e/o esterne;\n- Validazione delle fatture dei fornitori ;\n- Creazione e seguito di licenze di esportazione e di importazione, CITES, permessi precursori della droga, EUR1, COV ;\n- Spedizioni manuali in uscita da SAP, coordinamento con gli stakeholder interni;\n- Mantenere i record di importazione, KPI, documenti doganali per garantire l'accuratezza e il rispetto dei requisiti normativi;\n- Tenere corrente con le normative locali di importazione/esportazione.\n\n## Il tuo profilo di successo include:\n\n- Catena di approvvigionamento o diploma commerciale internazionale ;\n- Fluente in francese e inglese;\n- da 2 a 5 anni di esperienza nella spedizione/logistica, le usanze in un ambiente di produzione ;\n- Conoscenza di base dei processi in entrata e flusso in uscita;\n- Buona conoscenza del paesaggio dei fornitori di trasporto ;\n- Buone competenze IT (preferito SAP, MS Office, GTS) ;\n- Norme di conoscenza applicabili all'importazione/esportazione ;\n- Set di menti per il miglioramento con­tinuo ;\n- Dimostra un forte focus del cliente e guida costantemente i risultati;\n- Prende decisioni ben fondate, e si adatta continuamente attraverso l'apprendimento agile pur mantenendo una forte consapevolezza di sé.\n\nA causa delle sue attività, Givaudan è soggetto ai regolamenti dell'OFS (Office Fédéral de l'Aviation Civile). Si prega di notare che in seguito nel processo di reclutamento vi verrà chiesto di fornire un record penale.\n\n## I nostri vantaggi:\n\n- Assistenza sanitaria\n- Tempo pagato e congedo di famiglia\n- Piano di pensionamento\n- Sport e tempo libero\n- Negozio di articoli\n- Ristorante personale\n- Indennità di mobilità\n\nA Givaudan, si contribuisce a piacevoli esperienze di gusto e profumo che toccano la vita delle persone.\n\nApprezziamo le diverse prospettive che provengono da diverse culture, sfondi ed esperienze.\n\nTutti — indipendentemente dalla razza, dall'identità di genere, dall'orientamento sessuale, dall'età, dalla disabilità, dalla cultura, dalla religione o da qualsiasi circostanza personale — sono accolti calorosamente a Givaudan, un luogo dove tutti amiamo essere e crescere.\n\nOgni vostra essenza arricchisce il nostro mondo. Unisciti a noi per fare la differenza insieme.",
-        "en": "Join us and celebrate the beauty of human experience. Create for happier, healthier lives, with love for nature. Together, with kindness, humility, and a spirit of adventure, we deliver food innovations, craft inspired fragrances and develop beauty and wellbeing solutions. There’s much to learn from our 79 production sites worldwide, known for their best-in-class processes and procedures. There’s many to learn from, with high-performing leaders and caring colleagues to explore ideas and ambitions with. Every day, your energy, your personality, and your determination will shape our future, making a positive difference on billions of people. Every essence of you enriches our world. We are Givaudan. Human by nature.\n\n**Transport and Trade Affairs Representative (m/w/s) - Fixed-term contract ending on 31 December 2027**\n\nAs a**Transport and Trade Affairs Representative (m/w/s)**, you will directly report to our **Transport Team Lead**and you will join our **Logistics Department** in **Vernier**. In this challenging role, you will coordinate manual shipment and trade affairs activities, ensuring customs compliance, regulatory adherence.\n\nSounds interesting? It could well be your perfect opportunity if, like us, you always aim to exceed customer needs, provide value and are experienced at promoting relationships\n\n## In this exciting role you will :\n\n- Check conformity of import documents for correct values, commodity classiﬁcations, tariﬀ codes and authorizations, and record in SAP ;\n- Participate in the creation of reports or records concerning potential or veriﬁed matters of non-compliance ;\n- Assist with internal and/or external audits and assessments ;\n- Validation of supplier invoices ;\n- Creation and following of export and import licenses, CITES, drug precursors permits, EUR1, COV ;\n- Manual outbound shipments, out of SAP, coordination with internal stakeholders ;\n- Maintain records of import, KPI, customs documents to ensure accuracy and compliance with regulatory requirements ;\n- Keep current with local import/export regulations.\n\n## Your success profile includes :\n\n- Supply chain or international trade diploma ;\n- Fluent in French and English ;\n- 2 to 5 years of experience in shipping/logistics, customs in a manufacturing environment ;\n- Basic knowledge of processes inbound and outbound flow ;\n- Good knowledge of transportation supplier landscape ;\n- Good IT skills (SAP preferred, MS Office, GTS) ;\n- Knowledge regulations applicable to import/export ;\n- Continious Improvement mind set ;\n- Demonstrates a strong customer focus and consistently drives results ;\n- Makes well-founded decisions, and continuously adapts through nimble learning while maintaining strong self-awareness.\n\nDue to its activities, Givaudan is subject to the regulations of the OFAC (Office Fédéral de l'Aviation Civile). Please note that later in the recruitment process you will be asked to provide a criminal record.\n\n## Our Benefits:\n\n- Healthcare support\n- Paid time off and family leave\n- Retirement plan\n- Sport and leisure clubs\n- Company shop\n- Staff restaurant\n- Mobility allowance\n\nAt Givaudan, you contribute to delightful taste and scent experiences that touch people’s lives.\n\nWe value the different perspectives that come from diverse cultures, backgrounds, and experiences.\n\nEveryone — regardless of race, gender identity, sexual orientation, age, disability, culture, religion, or any personal circumstances — is warmly welcomed at Givaudan, a place where we all love to be and grow.\n\nEvery essence of you enriches our world. Join us in making a difference together.",
-        "de": "Begleiten Sie uns und feiern Sie die Schönheit der menschlichen Erfahrung. Schaffen Sie ein glücklicheres, gesünderes Leben mit Liebe zur Natur. Gemeinsam mit Freundlichkeit, Demut und Abenteuergeist liefern wir Lebensmittelinnovationen, gestalten inspirierte Düfte und entwickeln Schönheits- und Wohlbefindenslösungen. Es gibt viel zu lernen von unseren 79 Produktionsstätten weltweit, die für ihre erstklassigen Prozesse und Verfahren bekannt sind. Es gibt viele zu lernen, mit leistungsstarken Führungskräften und fürsorglichen Kollegen, um Ideen und Ambitionen zu erkunden. Jeden Tag werden Ihre Energie, Ihre Persönlichkeit und Ihre Entschlossenheit unsere Zukunft prägen und Milliarden von Menschen einen positiven Unterschied machen. Jede Essenz von dir bereichert unsere Welt. Wir sind Givaudan. Menschlich von Natur aus.\n\n**Verkehrs- und Handelsvertreter (m/w/s) - Befristeter Vertrag endet am 31. Dezember 2027**\n\nAls **Verkehrs- und Handelsvertreter (m/w/s)** berichten Sie direkt an unseren **Verkehrsteam-Lead** und treten unserer **Logistikabteilung** in **Vernier** bei. In dieser herausfordernden Rolle koordinieren Sie manuelle Versand- und Handelsaktivitäten und gewährleisten die Einhaltung der Zollvorschriften.\n\nKlingt interessant? Es könnte Ihre perfekte Gelegenheit sein, wenn Sie wie wir immer darauf abzielen, die Kundenbedürfnisse zu übertreffen, einen Mehrwert zu bieten und Erfahrung darin zu haben, Beziehungen zu fördern.\n\n## In dieser spannenden Rolle werden Sie :\n\n- Überprüfung der Konformität von Importdokumenten auf korrekte Werte, Warenklassifizierungen, Zollcodes und Genehmigungen und Aufzeichnung in SAP;\n- Beteiligen Sie sich an der Erstellung von Berichten oder Aufzeichnungen über mögliche oder verifizierte Verstöße;\n- Unterstützung bei internen und/oder externen Audits und Bewertungen;\n- Validierung von Lieferantenrechnungen ;\n- Erstellung und Nachverfolgung von Ausfuhr- und Einfuhrlizenzen, CITES, Genehmigungen für Drogenausgangsstoffe, EUR1, COV ;\n- Manuelle ausgehende Sendungen, außerhalb von SAP, Koordination mit internen Stakeholdern;\n- Führen Sie Aufzeichnungen über Import-, KPI- und Zolldokumente, um die Genauigkeit und Einhaltung der regulatorischen Anforderungen zu gewährleisten;\n- Bleiben Sie auf dem Laufenden mit lokalen Import- / Exportbestimmungen.\n\n## Ihr Erfolgsprofil umfasst:\n\n- Diplom in der Lieferkette oder im internationalen Handel ;\n- fließend in Französisch und Englisch ;\n- 2 bis 5 Jahre Erfahrung im Versand / Logistik, Zoll in einer Fertigungsumgebung;\n- Grundkenntnisse der Prozesse Inbound und Outbound Flow;\n- Gute Kenntnisse der Transport Lieferanten Landschaft;\n- Gute IT-Kenntnisse (SAP preferred, MS Office, GTS) ;\n- Wissensvorschriften für Import / Export;\n- Kontinuierliche Verbesserung Mind Set;\n- Demonstriert eine starke Kundenorientierung und führt konsequent zu Ergebnissen;\n- Trifft fundierte Entscheidungen und passt sich kontinuierlich durch agiles Lernen an, während es gleichzeitig ein starkes Selbstbewusstsein beibehält.\n\nAufgrund seiner Aktivitäten unterliegt Givaudan den Vorschriften des OFAC (Office Fédéral de l'Aviation Civile). Bitte beachten Sie, dass Sie später im Rekrutierungsprozess aufgefordert werden, ein Strafregister vorzulegen.\n\n## Unsere Vorteile:\n\n- Unterstützung im Gesundheitswesen\n- Bezahlte Freizeit und Familienurlaub\n- Altersvorsorgeplan\n- Sport- und Freizeitclubs\n- Firmenshop\n- Personalrestaurant\n- Mobilitätszulage\n\nBei Givaudan tragen Sie zu herrlichen Geschmacks- und Dufterlebnissen bei, die das Leben der Menschen berühren.\n\nWir schätzen die verschiedenen Perspektiven, die aus verschiedenen Kulturen, Hintergründen und Erfahrungen kommen.\n\nJeder - unabhängig von Rasse, Geschlechtsidentität, sexueller Orientierung, Alter, Behinderung, Kultur, Religion oder persönlichen Umständen - wird in Givaudan herzlich willkommen geheißen, einem Ort, an dem wir alle gerne sind und wachsen.\n\nJede Essenz von dir bereichert unsere Welt. Machen Sie gemeinsam mit uns einen Unterschied.",
-        "fr": "Rejoignez-nous et célébrez la beauté de l'expérience humaine. Créer pour une vie plus heureuse et plus saine, avec amour pour la nature. Ensemble, avec gentillesse, humilité et esprit d'aventure, nous livrons des innovations alimentaires, des parfums inspirés de l'artisanat et développons des solutions de beauté et de bien-être. Il y a beaucoup à apprendre de nos 79 sites de production dans le monde entier, connus pour leurs processus et procédures de classe. Il ya beaucoup d'apprendre de, avec des dirigeants hautement performants et collègues bienveillants pour explorer des idées et des ambitions avec. Chaque jour, votre énergie, votre personnalité et votre détermination façonneront notre avenir, faisant une différence positive sur des milliards de personnes. Chaque essence de vous enrichit notre monde. Nous sommes Givaudan. De nature humaine.\n\nReprésentant pour les transports et le commerce (m/m/s) - Contrat à durée déterminée prenant fin le 31 décembre 2027\n\nEn tant que représentant des transports et des affaires commerciales (m/m/s), vous ferez directement rapport à notre responsable de l'équipe de transport et vous rejoindrez notre service de logistique en Vernier. Dans ce rôle difficile, vous coordonnerez les activités d'expédition manuelle et d'affaires commerciales, en assurant la conformité des douanes et l'observation de la réglementation.\n\nÇa semble intéressant ? Il pourrait bien être votre occasion parfaite si, comme nous, vous visez toujours à dépasser les besoins des clients, fournir de la valeur et sont expérimentés dans la promotion des relations\n\n## Dans ce rôle passionnant, vous allez :\n\n- Vérifier la conformité des documents d'importation pour les valeurs correctes, les classifications des produits, les codes tarifaires et les autorisations, et enregistrer dans SAP ;\n- Participer à la création de rapports ou de dossiers concernant des questions de non-conformité potentielles ou vérifiées ;\n- Aider aux vérifications et évaluations internes et/ou externes ;\n- Validation des factures des fournisseurs ;\n- Création et suivi des licences d'exportation et d'importation, CITES, permis de précurseurs de drogues, EUR1, COV ;\n- Envois manuels à destination, hors SAP, coordination avec les intervenants internes ;\n- Tenir des registres des importations, des ICP, des documents douaniers pour assurer l'exactitude et la conformité aux exigences réglementaires;\n- Restez à jour avec les règlements locaux d'importation/exportation.\n\n## Votre profil de réussite comprend :\n\n- Diplôme de chaîne d'approvisionnement ou de commerce international ;\n- Fluent en français et en anglais ;\n- 2 à 5 ans d'expérience en transport/logistique, douane dans un environnement manufacturier ;\n- Connaissance de base des processus entrants et sortants ;\n- Bonne connaissance du paysage des fournisseurs de transport ;\n- Bonnes compétences en TI (SAP préféré, MS Office, GTS) ;\n- Règlement sur les connaissances applicables aux importations/exportations ;\n- Ensemble d'esprit d'amélioration continue ;\n- Démontre une forte concentration client et entraîne des résultats constants ;\n- Prend des décisions fondées, et s'adapte continuellement à travers un apprentissage agile tout en maintenant une forte conscience de soi.\n\nEn raison de ses activités, Givaudan est soumis aux règlements de l'OFAC. Veuillez noter que plus tard dans le processus de recrutement, vous devrez fournir un casier judiciaire.\n\n## Nos avantages :\n\n- Soutien sanitaire\n- Congé payé et congé familial\n- Régime de retraite\n- Clubs de sport et de loisirs\n- Boutique d'entreprise\n- Restaurant du personnel\n- Indemnité de mobilité\n\nChez Givaudan, vous contribuez à de délicieuses expériences de goût et de parfum qui touchent les vies des gens.\n\nNous apprécions les différentes perspectives qui proviennent de diverses cultures, milieux et expériences.\n\nChacun, indépendamment de sa race, de son identité de genre, de son orientation sexuelle, de son âge, de son handicap, de sa culture, de sa religion ou de toute autre situation personnelle, est chaleureusement accueilli à Givaudan, un endroit où nous aimons tous être et grandir.\n\nChaque essence de vous enrichit notre monde. Rejoignez-nous pour faire la différence ensemble."
-      },
-      "location": "Vernier",
-      "canton": "GE",
-      "url": "https://careers.givaudan.com/global/en/job/GIVGIVGB120857EXTERNALENGLOBAL/transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-      "source": "Givaudan Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:28:52.750Z",
-      "addressLocality": "Vernier",
-      "postalCode": "1214",
-      "streetAddress": "5, Ch. de la Parfumerie",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Flavors & Fragrances (chemicals / FMCG ingredients)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-08T13:28:34.000+00:00",
-      "postedDate": "2026-12-08T13:28:34.000+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.givaudan.com/global/en/job/GIVGIVGB120857EXTERNALENGLOBAL/transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
-        ],
-        "de": [
-          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
-        ],
-        "fr": [
-          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
-        ]
-      },
-      "firstSeenAt": "2026-12-08T21:28:39.910Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T22:28:52.750Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T11:12:15.752Z"
     }
   ]
 }

@@ -914,12 +914,12 @@
     },
     {
       "id": "bcv-c8c61aa22df4",
-      "slug": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+      "slug": "gestione-dei-servizi-di-applicazione-banque-cantonale-vaudoise-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+        "it": "gestione-dei-servizi-di-applicazione-banque-cantonale-vaudoise-lausanne",
         "en": "application-services-manager-banque-cantonale-vaudoise-lausanne",
         "de": "application-services-manager-banque-cantonale-vaudoise-lausanne",
-        "fr": "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        "fr": "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne"
       },
       "company": "Banque Cantonale Vaudoise",
       "companyKey": "bcv",
@@ -965,16 +965,23 @@
       "requirementsByLocale": {},
       "sfJobId": "1468564933",
       "previousSlugs": [
+        "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
         "gestionnaire-de-services-applicatifs-bcv-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-de-services-applicatifs-bcv-lausanne"
+          "gestionnaire-de-services-applicatifs-bcv-lausanne",
+          "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne"
         ],
         "en": [
+          "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
           "gestionnaire-de-services-applicatifs-bcv-lausanne"
         ],
         "de": [
+          "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+          "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        ],
+        "fr": [
           "gestionnaire-de-services-applicatifs-bcv-lausanne"
         ]
       },
@@ -2657,7 +2664,7 @@
         "it": "specialista-fiscale-operativo-banque-cantonale-vaudoise-lausanne",
         "en": "operational-tax-specialist-banque-cantonale-vaudoise-lausanne",
         "de": "betriebssteuerspezialist-banque-cantonale-vaudoise-lausanne",
-        "fr": "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        "fr": "specialiste-fiscalite-operationnelle-banque-cantonale-vaudoise-lausanne"
       },
       "company": "Banque Cantonale Vaudoise",
       "companyKey": "bcv",
@@ -2713,6 +2720,9 @@
           "specialiste-fiscalite-operationnelle-bcv-lausanne"
         ],
         "de": [
+          "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        ],
+        "fr": [
           "specialiste-fiscalite-operationnelle-bcv-lausanne"
         ]
       },

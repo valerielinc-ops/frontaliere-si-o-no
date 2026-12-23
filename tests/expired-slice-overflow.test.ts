@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
+import { archiveIdentity, ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildExpiredEntry } from '../scripts/lib/expired-jobs-archive.mjs';
@@ -22,6 +22,29 @@ const persistActiveRouteOwners = <T extends Record<string, any>>(job: T): T => {
 };
 
 describe('expired slice overflow', () => {
+  it('identifies a posting with a 53-bit number built from every field that tells two apart', () => {
+    const base = { id: 'x-1', url: 'https://example.test/jobs/1', companyKey: 'acme', company: 'Acme', location: 'Lugano', title: 'Cuoco' };
+    const rows = [
+      base,
+      { ...base, id: 'x-2' },
+      { ...base, sourceIdentity: 'url:https://example.test/jobs/2' },
+      { ...base, companyKey: 'other' },
+      { ...base, location: 'Locarno' },
+      { ...base, id: '' },
+      { ...base, id: '', title: 'Pasticcere' },
+    ];
+    expect(new Set(rows.map(archiveIdentity)).size).toBe(rows.length);
+    // The title of a row with a stable id may change between two crawls.
+    expect(archiveIdentity({ ...base, title: 'Cuoca' })).toBe(archiveIdentity({ ...base }));
+
+    const identities = Array.from({ length: 5_000 }, (_, i) => archiveIdentity({ ...base, id: `x-${i}` }));
+    expect(identities.every(Number.isSafeInteger)).toBe(true);
+    expect(new Set(identities).size).toBe(identities.length);
+    // Both ends of the number carry the hash: fewer bits would tie too often.
+    expect(Math.max(...identities)).toBeGreaterThan(2 ** 52);
+    expect(new Set(identities.map((identity) => identity % 1024)).size).toBeGreaterThan(1000);
+  });
+
   it('streams each crawler slice instead of materializing its JSON array', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const sliceReader = source.slice(source.indexOf('function* expiredSliceJobs()'), source.indexOf('const sliceAugmented'));
@@ -698,6 +721,20 @@ describe('expired slice overflow', () => {
       expect(fallback.take(fallbackPath)).toBeUndefined();
       expect(overflow.size).toBe(0);
     } finally { vi.restoreAllMocks(); overflow.close(); }
+  });
+
+  it('gives a path two postings claim to neither, however often they claim it', () => {
+    const overflow = new ExpiredSliceOverflow<{ id: string; company: string; title: string; description: string }>();
+    const payloads = new HistoricalArchivePayloads(overflow);
+    const first = { id: '1', company: 'Acme', title: 'Cuoco', description: 'one' };
+    try {
+      payloads.retain('first', ['shared', 'own'], first, 1);
+      payloads.retain('second', ['shared'], { ...first, id: '2' }, 2);
+      payloads.retain('first', ['shared', 'own'], { ...first }, 3);
+      payloads.finishRetention();
+      expect(payloads.take('shared')).toBeUndefined();
+      expect(payloads.take('own')).toEqual(first);
+    } finally { overflow.close(); }
   });
 
   it('recovers every late alias with original Unicode content and first-owner identity', () => {

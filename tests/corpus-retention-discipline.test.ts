@@ -185,6 +185,34 @@ describe('corpus retention discipline (#5330)', () => {
     ).toEqual([]);
   });
 
+  // After the peak a pinned corpus is not an OOM, but it sits under everything
+  // the build still has to emit (+875 MB from health-facilities to the end, run
+  // 51275876283). A loader releases it, or hands it to the plugin that does.
+  const HANDS_OVER: Record<string, { from: string; to: string; toFile: string }> = {
+    'legacyRedirectsPlugin.ts': {
+      from: 'legacy-redirects', to: 'job-orphan-bridge', toFile: 'jobOrphanBridgePlugin.ts',
+    },
+  };
+
+  it('leaves no loader pinning the corpus after the peak', () => {
+    const releases = (file: string): boolean => (
+      CALLS_RELEASE.test(stripComments(all.find((entry) => entry.file === file)?.source ?? '')));
+    expect(loaders.map(({ file }) => file).filter((file) => !releases(file)).sort())
+      .toEqual(Object.keys(HANDS_OVER));
+
+    const loaderIndices = loaders.flatMap(({ file, source }) => owningPlugins(file, source, all))
+      .map((name) => order.indexOf(name));
+    for (const [file, { from, to, toFile }] of Object.entries(HANDS_OVER)) {
+      const start = order.indexOf(from);
+      const end = order.indexOf(to);
+      expect(start, `${from} is not registered`).toBeGreaterThan(-1);
+      expect(end, `${to} must run after ${from}`).toBeGreaterThan(start);
+      expect(releases(toFile), `${toFile} must release what ${file} leaves cached`).toBe(true);
+      // The receiver is the last reader: one after it would pin the corpus again.
+      expect(loaderIndices.filter((index) => index > end)).toEqual([]);
+    }
+  });
+
   it('keeps the peak plugin itself off the shared cache', () => {
     // jobs-seo-pages parses data/jobs.json with its own readFileSync on
     // purpose: routing it through loadJobsJson would hand the 545 MB graph to
@@ -253,7 +281,7 @@ describe('corpus retention discipline (#5330)', () => {
     const activeMarker = source.indexOf("logJobsSeoMem('after-active-pages'");
     const activePhase = source.indexOf('const ACTIVE_HTML_CACHE_CHUNK_SIZE');
     const activeLoop = source.indexOf(
-      'for (let activeJobIndex = 0; activeJobIndex < validJobs.length; activeJobIndex++)',
+      'for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++)',
       activePhase,
     );
     const useCount = source.indexOf('const canonicalFallbackUsesRemaining =');
@@ -285,7 +313,7 @@ describe('corpus retention discipline (#5330)', () => {
     const helper = source.indexOf('const cacheCanonicalCleaned =');
     const prepass = source.indexOf('const precomputeCanonicalFallbackWorkerBatch = async');
     const activeLoop = source.indexOf(
-      'for (let activeJobIndex = 0; activeJobIndex < validJobs.length; activeJobIndex++)',
+      'for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++)',
       prepass,
     );
     const merge = source.indexOf('const tStartMerge = Date.now();');
@@ -301,7 +329,7 @@ describe('corpus retention discipline (#5330)', () => {
     expect(source.slice(merge, merge + 900)).toContain('cacheCanonicalCleaned(entry.key, entry.cleaned);');
     expect(source.slice(merge, merge + 900)).not.toContain('canonicalCleanedCache.set(entry.key, entry.cleaned);');
     expect(source.slice(activeLoop, activeLoop + 700))
-      .toContain('validJobs.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
+      .toContain('activeJobsToRender.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
   });
 
   it('keeps the retention probe opt-in and limited to one candidate', () => {

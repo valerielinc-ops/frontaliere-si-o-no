@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csvp-poschiavo",
-  "assembledAt": "2026-12-21T21:29:07.425Z",
-  "runId": "179788682629964780",
+  "assembledAt": "2026-12-23T13:11:52.649Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "csvp-poschiavo-44a8dc95f025",
@@ -35,7 +35,7 @@
       "url": "https://www.csvp.ch/it/lavora-con-noi/cerchiamo/941-medico-di-famiglia-specialista-fmh-in-medicina-interna-generale",
       "source": "CSVP Dedicated Parser (Joomla HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-21T21:29:02.186Z",
+      "crawledAt": "2026-12-23T13:11:40.185Z",
       "addressLocality": "Poschiavo",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -70,7 +70,7 @@
       },
       "streetAddress": "Poschiavo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:29:02.186Z",
+      "validThrough": "2027-01-22T13:11:40.185Z",
       "validThroughSource": "last-observed-window"
     }
   ]
