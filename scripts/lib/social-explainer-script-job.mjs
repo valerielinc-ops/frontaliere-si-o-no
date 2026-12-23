@@ -31,7 +31,7 @@ import {
   speakablePlace,
   speakable,
 } from './social-explainer-speech.mjs';
-import { SCRIPT_WORDS, scriptEnvelope } from './social-explainer-script.mjs';
+import { SCRIPT_WORDS, VIDEO_LIMITS, scriptEnvelope } from './social-explainer-script.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const ORDINALS = Object.freeze(['primo', 'secondo', 'terzo', 'quarto', 'quinto']);
@@ -220,6 +220,38 @@ function winnerSentence(item, day) {
   ], day, 'job-winner');
 }
 
+// Phrases the video can do without, cheapest loss first: the card or another scene already says each of them.
+// The roles, the figures, the podium names and the invitations to act stay.
+const JOB_CUTS = Object.freeze([
+  ['document', / È il più visto(?: ieri| sul sito)\./u, ''],
+  ['document', / Lo trovi sul sito\./u, ''],
+  ['follow', / Domani una nuova classifica\./u, ''],
+  ['outro', / Le offerte complete sono sul sito, link in bio\./u, ''],
+  ['outro', / Trovi le offerte sul sito\./u, ''],
+  ['recap', /^In breve, ecco il podio da ricordare\.$/u, 'Ecco il podio.'],
+  ['recap', /^In breve, il podio:/u, 'Il podio:'],
+  ['follow', /^(Salvalo e segui il profilo) per le nuove offerte di lavoro\./u, '$1.'],
+  ['follow', /^(?!Salvalo).+$/u, 'Segui il profilo: ogni giorno le offerte più viste.'],
+]);
+
+/**
+ * Long role and employer names push the script over what the voice reads inside a story: drop redundant phrases, one
+ * at a time, until it fits, without ever falling under the minimum. Changes the scenes in place.
+ */
+export function shortenJobScenes(scenes, { max, min }) {
+  const total = () => scenes.reduce((sum, scene) => sum + countWords(scene.say), 0);
+  for (const [type, pattern, replacement] of JOB_CUTS) {
+    if (total() <= max) return;
+    const scene = scenes.find((candidate) => candidate.type === type);
+    if (!scene) continue;
+    const before = scene.say;
+    const after = before.replace(pattern, replacement);
+    if (countWords(after) >= countWords(before)) continue;
+    scene.say = after;
+    if (total() < min) scene.say = before;
+  }
+}
+
 /**
  * @param {{ items: object[], day: string, viewsSource?: string }} input
  *   `items` are describeJob() results, best first (rank 1). 3 to 5 items.
@@ -335,6 +367,8 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
     restore();
     if (total() > SCRIPT_WORDS.max || scenes.some((scene) => countWords(scene.say) > MAX_SAY_WORDS)) scenes.forEach((scene, i) => { scene.say = snapshot[i]; });
   }
+
+  shortenJobScenes(scenes, { max: VIDEO_LIMITS.jobMaxSpokenWords, min: SCRIPT_WORDS.min });
 
   for (const scene of scenes) {
     const count = scene.say.trim().split(/\s+/u).length;
