@@ -70,11 +70,12 @@ describe('fasce per anno di formazione', () => {
   it('ogni riga delle tabelle ha importi crescenti e plausibili', () => {
     for (const [profession, , regions] of APPRENTICESHIP_PAY) {
       for (const pay of Object.values(regions).flatMap((region) => Object.values(region as Record<string, string>))) {
-        const years = pay.split(' x')[0].split(' | ').map((year) => Number(year.split('-')[0]));
+        // Conta l'importo più alto di ogni anno: l'agricoltore parte da 1'400 CHF al secondo e da 1'250 al terzo.
+        const years = pay.split(' x')[0].split(' | ').map((year) => Number(year.split('-').at(-1)));
         expect(years, `${profession}: ${pay}`).toEqual([...years].sort((a, b) => a - b));
         expect(Math.min(...years), profession).toBeGreaterThanOrEqual(200);
-        // Il massimo dell'elenco: costruttore stradale AFC in Ticino, terzo anno, 2'915 CHF.
-        expect(Math.max(...years), profession).toBeLessThanOrEqual(2915);
+        // Il massimo dell'elenco SDBB: posatore di pavimenti AFC, quarto anno, 3'000 CHF.
+        expect(Math.max(...years), profession).toBeLessThanOrEqual(3000);
       }
     }
   });
