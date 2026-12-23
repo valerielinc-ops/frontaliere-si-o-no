@@ -50,6 +50,9 @@ describe('resolveJobMunicipality', () => {
     for (const addressLocality of ['Muri', 'Oberwil', 'Rapperswil', 'Wohlen']) {
       expect(at({ addressLocality }), addressLocality).toBeNull();
     }
+    // The first word of an ambiguous name is no answer either.
+    expect(at({ addressLocality: 'Martigny-Combe' })).toBeNull();
+    expect(at({ addressLocality: 'Martigny-Combe', canton: 'VS' })).toBe('martigny-combe');
     expect(at({ addressLocality: 'Muri', canton: 'AG' })).toBe('muri');
     expect(at({ addressLocality: 'Muri', canton: 'BE' })).toBe('muri-bei-bern');
     expect(at({ addressLocality: 'Rapperswil', canton: 'SG' })).toBe('rapperswil-jona');

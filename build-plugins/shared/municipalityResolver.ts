@@ -332,7 +332,8 @@ function exactMatch(value: string, canton: string | null, idx: Indexes): Profess
 
 /** A name at the end («Kantonsspital Frauenfeld») or at the start («Lugano Centro») of the string. */
 function edgeMatch(value: string, canton: string | null, idx: Indexes, edge: 'tail' | 'head'): ProfessionCityDef | null {
-  if (/\s(?:bei|near|presso|nahe|près de)\s/i.test(value)) return null;
+  // A full name that is ambiguous stays so: «Martigny-Combe» is not Martigny.
+  if (/\s(?:bei|near|presso|nahe|près de)\s/i.test(value) || isSharedName(nameKey(value), canton, idx)) return null;
   const words = nameKey(value).split(' ');
   for (let size = Math.min(4, words.length - 1); size >= 1; size -= 1) {
     const part = (edge === 'tail' ? words.slice(-size) : words.slice(0, size)).join(' ');
