@@ -51,8 +51,9 @@ describe('Stadt Winterthur', () => {
     const kept = await run(all, 500, [{ url: ad(2), title: 'Muster 2 wie gestern' }]);
     expect(kept.map((job) => job.title)).toContain('Muster 2 wie gestern');
     expect(kept).toHaveLength(7);
-    // One of two is far above the grace.
-    await expect(run(table(row(1, 'Muster A'), row(2, 'Muster B')), 500)).rejects.toThrow('1/2 vacancies could not be read');
+    // A single dead page never stops an employer, unless it is the whole list.
+    await expect(run(table(row(1, 'Muster A'), row(2, 'Muster B')), 500)).resolves.toHaveLength(1);
+    await expect(run(table(row(2, 'Muster B')), 500)).rejects.toThrow('1/1 vacancies could not be read');
     await expect(run(503, 410)).rejects.toThrow('503');
     await expect(run(table(row(1, 'Muster A'), '<tr class="alternative_0"><td>neu</td></tr>'), 410)).rejects.toThrow('1 vacancies read from 2 rows');
     // A vacancy row in a class nobody expected still counts.

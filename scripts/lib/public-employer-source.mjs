@@ -488,8 +488,9 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
       // A read that failed says nothing about the vacancy: what is online stays.
       const previous = gone ? null : stored.get(entry.url);
       console.warn(`  ⚠️ ${employer.key}: vacancy skipped (${error?.message || error}), ${previous ? 'stored record kept' : 'not published'}: ${entry.url}`);
-      // The first one never stops the run: one dead page would freeze a small employer.
-      if (failures.length > 1 && !isDetailFailureWithinGrace(failures.length, entries.length)) {
+      // One dead page would freeze a small employer: it stops the run only when it is the whole list.
+      const alone = failures.length === 1 && entries.length > 1;
+      if (!alone && !isDetailFailureWithinGrace(failures.length, entries.length)) {
         // An outage keeps its own error, which the pipeline treats as transient.
         if (failures.every(isConnectionLevelFetchError)) throw error;
         throw new Error(

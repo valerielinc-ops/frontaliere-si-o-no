@@ -225,8 +225,7 @@ describe('public employers: what every one of the six shares', () => {
       'Auskünfte erteilt Ihnen Max Muster.',
       'Ihre Fragen beantwortet Ihnen gerne Erika Beispiel, Leiterin Musterdienste.',
     ]) {
-      expect(removeContactPersons(`${SAMPLE_BODY}\n${named} Telearbeit ist möglich.`)).not.toMatch(/Muster|Beispiel/);
-      expect(removeContactPersons(`${SAMPLE_BODY}\n${named} Telearbeit ist möglich.`)).toContain('Telearbeit ist möglich.');
+      expect(removeContactPersons(`${SAMPLE_BODY}\n${named} Telearbeit ist möglich.`)).toBe(`${SAMPLE_BODY}\nTelearbeit ist möglich.`);
     }
     // An office that answers is not a person.
     const office = 'Für Auskünfte steht Ihnen unser Personaldienst gerne zur Verfügung.';
