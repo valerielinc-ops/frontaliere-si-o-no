@@ -197,6 +197,16 @@ export function frenchCantonNoun(name: string): string {
   return frenchCantonOfPhrase(name).replace(/^dans le /, '');
 }
 
+/** The canton as a French subject or object: «le canton de Vaud», «la Suisse». */
+export function frenchTheCanton(name: string): string {
+  return name === 'Suisse' ? 'la Suisse' : `le ${frenchCantonNoun(name)}`;
+}
+
+/** For a phrase that opens a sentence: «le canton…» → «Le canton…». */
+export function capitalizeFirst(phrase: string): string {
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
 /** Cantons that French names like their main town: «à Genève» is right for them. */
 const FRENCH_TOWN_CANTONS = new Set([
   'Genève', 'Zurich', 'Berne', 'Lucerne', 'Fribourg', 'Neuchâtel', 'Zoug',

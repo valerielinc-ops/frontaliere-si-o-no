@@ -40,6 +40,8 @@
  * Namespace: distinct from publisherAdPagesPlugin (`/lavoro/<slug>/`) — no
  * collision. Gate: SKIP_EMPLOYER_PROFILE_PAGES=1 fast-exits local builds.
  */
+import { getCantonDisplayName } from './shared/cantonDisplay';
+import { cantonPlacePhrase, capitalizeFirst, frenchTheCanton } from '../services/cantonList';
 import { reportedSalarySummary, isReportedAnnualChfSalary } from './shared/realSalaryMedian';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
 import fs from 'node:fs';
@@ -597,8 +599,8 @@ const PROSE_TEMPLATES: Record<Locale, ProseTemplate> = {
   },
   fr: {
     intro: (name, n, cantonCount) => `${name} compte actuellement ${n} postes ouverts publiés sur Frontaliere Ticino, répartis dans ${cantonCount} canton${cantonCount === 1 ? '' : 's'} suisse${cantonCount === 1 ? '' : 's'}.`,
-    cantonsSingle: (canton, count) => `Tous les postes sont concentrés dans le canton de ${canton} (${count} offres).`,
-    cantonsMulti: (first, firstCount, rest) => `Le canton de ${first} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
+    cantonsSingle: (canton, count) => `Tous les postes sont concentrés ${cantonPlacePhrase(canton, 'fr')} (${count} offres).`,
+    cantonsMulti: (first, firstCount, rest) => `${capitalizeFirst(frenchTheCanton(first))} compte le plus grand nombre d’offres (${firstCount}), suivi de ${rest}.`,
     citiesSingle: (city) => `Le site principal avec des postes ouverts est ${city}.`,
     citiesMulti: (first, firstCount, rest) => `Par ville, les sites avec le plus de postes ouverts sont ${first} (${firstCount} offres), suivi de ${rest}.`,
     salary: (sal) => `La médiane des fourchettes déclarées de l’échantillon est de ${sal} brut par an.`,
@@ -882,10 +884,10 @@ function emitEmployerBelowFloorBridge(rec: BelowFloorRecord, locale: Locale): st
   const weekly = buildCurrentWeekPath(locale, 'ticino');
   const jobBoard = `${legacyTiSectionRoot(locale)}/`.replace(/\/+/g, '/');
   const lede: Record<Locale, string> = {
-    it: `${rec.name} ha attualmente ${rec.activeJobs} posizioni aperte. Esplora tutte le offerte in ${canton} e gli employer che assumono questa settimana.`,
-    en: `${rec.name} currently has ${rec.activeJobs} open positions. Explore all jobs in ${canton} and the employers hiring this week.`,
-    de: `${rec.name} hat aktuell ${rec.activeJobs} offene Stellen. Entdecken Sie alle Stellen in ${canton} und die Arbeitgeber, die diese Woche einstellen.`,
-    fr: `${rec.name} compte actuellement ${rec.activeJobs} postes ouverts. Explorez toutes les offres à ${canton} et les employeurs qui recrutent cette semaine.`,
+    it: `${rec.name} ha attualmente ${rec.activeJobs} posizioni aperte. Esplora tutte le offerte ${cantonPlacePhrase(getCantonDisplayName(canton, 'it'), 'it')} e gli employer che assumono questa settimana.`,
+    en: `${rec.name} currently has ${rec.activeJobs} open positions. Explore all jobs in ${getCantonDisplayName(canton, 'en')} and the employers hiring this week.`,
+    de: `${rec.name} hat aktuell ${rec.activeJobs} offene Stellen. Entdecken Sie alle Stellen ${cantonPlacePhrase(getCantonDisplayName(canton, 'de'), 'de')} und die Arbeitgeber, die diese Woche einstellen.`,
+    fr: `${rec.name} compte actuellement ${rec.activeJobs} postes ouverts. Explorez toutes les offres ${cantonPlacePhrase(getCantonDisplayName(canton, 'fr'), 'fr')} et les employeurs qui recrutent cette semaine.`,
   };
   return `<main class="seo-static-content max-w-[760px] mx-auto px-5 pt-8 pb-14 text-body">
 ${breadcrumbHtml(locale, rec.name)}

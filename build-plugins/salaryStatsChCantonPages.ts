@@ -11,6 +11,7 @@
  * Plugin contract: apply 'build', enforce 'post', emit in closeBundle(),
  * distDir passed through. Pure/deterministic so output is stable.
  */
+import { cantonPlacePhrase, frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -87,7 +88,7 @@ const JOB_HUB_LINK_COPY: Record<SalaryStatsLocale, (canton: string) => { before:
   it: (c) => ({ before: `Cerchi lavoro nel Canton ${c}? Confronta lo stipendio con le `, anchor: `offerte di lavoro nel Canton ${c}`, after: ', aggiornate ogni giorno.' }),
   en: (c) => ({ before: `Looking for work in Canton ${c}? Compare these salaries with the `, anchor: `job openings in ${c}`, after: ', updated daily.' }),
   de: (c) => ({ before: `Auf Stellensuche im Kanton ${c}? Vergleichen Sie die Löhne mit den `, anchor: `Stellenangeboten im Kanton ${c}`, after: ', täglich aktualisiert.' }),
-  fr: (c) => ({ before: `Vous cherchez un emploi dans le canton ${c} ? Comparez ces salaires avec les `, anchor: `offres d’emploi dans le canton ${c}`, after: ', mises à jour chaque jour.' }),
+  fr: (c) => ({ before: `Vous cherchez un emploi dans ${frenchTheCanton(c)} ? Comparez ces salaires avec les `, anchor: `offres d’emploi dans ${frenchTheCanton(c)}`, after: ', mises à jour chaque jour.' }),
 };
 
 /** Locale-prefixed, trailing-slash canton job-hub path (`/cerca-lavoro-zurigo/`). */
@@ -126,10 +127,10 @@ const COMPARISON_COPY: Record<SalaryStatsLocale, ComparisonCopy> = {
   },
   fr: {
     heading: 'Comparer deux marchés cantonaux',
-    profile: (canton, peer) => `La médiane du canton ${canton} prend son sens lorsqu'elle est comparée à celle du canton ${peer} : les deux marchés combinent différemment industrie, services et travail transfrontalier, si bien que la même qualification ne produit pas automatiquement la même opportunité.`,
-    practical: (canton, peer) => `Si vous hésitez entre le canton ${canton} et le canton ${peer}, vérifiez d'abord la langue de l'annonce, le secteur et le lieu réel de travail : le brut n'est qu'une partie du choix lorsque le trajet et les dépenses quotidiennes changent.`,
-    application: (canton, peer) => `Pour une candidature ciblée dans le canton ${canton}, comparez des annonces équivalentes avec des postes du canton ${peer} et notez les responsabilités, l'horaire et la présence demandée ; cette comparaison transforme la statistique en décision de poste, pas en promesse de salaire individuel.`,
-    caution: (canton, peer) => `La comparaison entre les cantons ${canton} et ${peer} replace la donnée OFS dans son contexte : l'offre concrète dépend encore du contrat, des compétences demandées et de votre commune de résidence.`,
+    profile: (canton, peer) => `La médiane du ${frenchCantonNoun(canton)} prend son sens lorsqu'elle est comparée à celle du ${frenchCantonNoun(peer)} : les deux marchés combinent différemment industrie, services et travail transfrontalier, si bien que la même qualification ne produit pas automatiquement la même opportunité.`,
+    practical: (canton, peer) => `Si vous hésitez entre ${frenchTheCanton(canton)} et ${frenchTheCanton(peer)}, vérifiez d'abord la langue de l'annonce, le secteur et le lieu réel de travail : le brut n'est qu'une partie du choix lorsque le trajet et les dépenses quotidiennes changent.`,
+    application: (canton, peer) => `Pour une candidature ciblée ${cantonPlacePhrase(canton, 'fr')}, comparez des annonces équivalentes avec des postes du ${frenchCantonNoun(peer)} et notez les responsabilités, l'horaire et la présence demandée ; cette comparaison transforme la statistique en décision de poste, pas en promesse de salaire individuel.`,
+    caution: (canton, peer) => `La comparaison entre ${frenchTheCanton(canton)} et ${frenchTheCanton(peer)} replace la donnée OFS dans son contexte : l'offre concrète dépend encore du contrat, des compétences demandées et de votre commune de résidence.`,
   },
 };
 
@@ -241,8 +242,8 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Statistiques salariales',
-    h1: (c) => `Salaires dans le canton ${c}`,
-    lede: (c, m) => `Salaire médian brut dans le canton ${c} : ${m}/mois (source : OFS, enquête structure des salaires).`,
+    h1: (c) => `Salaires dans ${frenchTheCanton(c)}`,
+    lede: (c, m) => `Salaire médian brut dans ${frenchTheCanton(c)} : ${m}/mois (source : OFS, enquête structure des salaires).`,
     tileMedianMonth: 'Médian brut / mois',
     tileMedianYear: 'Médian brut / an',
     tileVsNational: 'vs moyenne suisse',
@@ -254,12 +255,12 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
     netSingle: 'Célibataire, sans enfants',
     netCouple: 'Couple, deux enfants',
     methodologyHeading: 'Méthodologie et sources',
-    methodology: (c) => `Les chiffres du canton ${c} dérivent du salaire médian officiel OFS de la grande région (enquête sur la structure des salaires, LSE 2024) à laquelle appartient le canton, mis à l'échelle des niveaux sectoriels. Le médian mensuel brut est standardisé à plein temps (4⅓ semaines). Les estimations sectorielles et nettes sont indicatives ; le net réel dépend de l'impôt à la source cantonal, des charges sociales et de l'accord fiscal Italie-Suisse 2024.`,
+    methodology: (c) => `Les chiffres du ${frenchCantonNoun(c)} dérivent du salaire médian officiel OFS de la grande région (enquête sur la structure des salaires, LSE 2024) à laquelle appartient le canton, mis à l'échelle des niveaux sectoriels. Le médian mensuel brut est standardisé à plein temps (4⅓ semaines). Les estimations sectorielles et nettes sont indicatives ; le net réel dépend de l'impôt à la source cantonal, des charges sociales et de l'accord fiscal Italie-Suisse 2024.`,
     cta: 'Calculez votre net frontalier',
     breadcrumbHome: 'Accueil',
     breadcrumbCh: 'Suisse',
     metaTitle: (c) => `Salaires canton ${c} 2026 — médian et secteurs (données OFS)`,
-    metaDesc: (c, m) => `Salaires dans le canton ${c} : médian brut ${m}/mois, brut annuel par secteur et net mensuel estimé pour frontaliers. Source OFS.`,
+    metaDesc: (c, m) => `Salaires dans ${frenchTheCanton(c)} : médian brut ${m}/mois, brut annuel par secteur et net mensuel estimé pour frontaliers. Source OFS.`,
     sectorIt: 'IT / Software',
     sectorFinance: 'Banque / Finance',
     sectorPharma: 'Pharma',

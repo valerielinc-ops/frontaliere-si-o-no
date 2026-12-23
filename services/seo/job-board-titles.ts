@@ -39,7 +39,7 @@
  * Google counts visible characters, not UTF-16 code units.
  */
 
-import { cantonPlacePhrase } from '../cantonList';
+import { cantonAtPhrase, cantonPlacePhrase } from '../cantonList';
 import { peelDanglingClauseTail } from '../../build-plugins/shared/clauseTail.mjs';
 import { buildTitleWithBrand, stableTitleToken } from '../../build-plugins/shared/titleSuffix';
 
@@ -157,15 +157,18 @@ export function buildCantonLandingTitle({
   let fallback: string;
   let qualifier: string;
   switch (locale) {
-    case 'it':
+    case 'it': {
+      // «a Ginevra», «nei Grigioni»: the preposition belongs to the canton.
+      const inPlace = cantonPlacePhrase(location, 'it');
       dynamic = n > 0
-        ? `Offerte di lavoro in ${location} ${year} — ${n} posti oggi`
-        : `Offerte di lavoro in ${location} ${year} — Aggiornate ogni giorno`;
-      fresh = `Offerte di lavoro in ${location} ${year} — Aggiornate ogni giorno`;
-      compact = `Offerte di lavoro in ${location} ${year}`;
-      fallback = `Offerte di lavoro in ${location}`;
+        ? `Offerte di lavoro ${inPlace} ${year} — ${n} posti oggi`
+        : `Offerte di lavoro ${inPlace} ${year} — Aggiornate ogni giorno`;
+      fresh = `Offerte di lavoro ${inPlace} ${year} — Aggiornate ogni giorno`;
+      compact = `Offerte di lavoro ${inPlace} ${year}`;
+      fallback = `Offerte di lavoro ${inPlace}`;
       qualifier = 'in Svizzera';
       break;
+    }
     case 'en':
       dynamic = n > 0
         ? `Jobs in ${location} ${year} — ${n} openings today`
@@ -394,7 +397,7 @@ export function buildCityHubTitle({
   base = trimToMax(base);
   if (visibleLength(base) < TITLE_MIN_CHARS) {
     const padWord = locale === 'it'
-      ? (cantonDisplay ? `in ${cantonDisplay}` : 'in Ticino')
+      ? (cantonDisplay ? cantonPlacePhrase(cantonDisplay, 'it') : 'in Ticino')
       : locale === 'en'
         ? 'Switzerland'
         : locale === 'de'
@@ -472,6 +475,8 @@ interface EmployerHubArgs {
    * same SERP title after `trimToMax`.
    */
   location?: string;
+  /** `location` is a canton, so it takes the canton's preposition, not the town's. */
+  locationIsCanton?: boolean;
   /**
    * «in <canton>» phrase of a hub that lists one canton only, from
    * `cantonPlacePhrase`. Without it the unscoped title says Switzerland.
@@ -507,6 +512,7 @@ export function buildEmployerHubTitle({
   year,
   location,
   region,
+  locationIsCanton,
 }: EmployerHubArgs): string {
   const n = safeCount(count);
   const co = companyDisplay;
@@ -519,55 +525,59 @@ export function buildEmployerHubTitle({
   // titles for e.g. the Bern and Zurich KSML routes.
   if (place) {
     const shortCo = compactEmployerName(co);
+    // «a Lugano» but «in Ticino», «à Lugano» but «au Tessin».
+    const atPlace = locationIsCanton
+      ? cantonAtPhrase(place, locale)
+      : `${locale === 'it' ? 'a' : locale === 'fr' ? 'à' : 'in'} ${place}`;
     const scopedCandidates = (() => {
       switch (locale) {
         case 'it':
           return [
             n > 0
-              ? `${co}: offerte di lavoro a ${place} — ${n} posizioni aperte`
-              : `${co}: offerte di lavoro a ${place} — Candidature aperte`,
+              ? `${co}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              : `${co}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `${shortCo}: offerte di lavoro a ${place} — ${n} posizioni aperte`
-              : `${shortCo}: offerte di lavoro a ${place} — Candidature aperte`,
+              ? `${shortCo}: offerte di lavoro ${atPlace} — ${n} posizioni aperte`
+              : `${shortCo}: offerte di lavoro ${atPlace} — Candidature aperte`,
             n > 0
-              ? `Offerte a ${place}: ${shortCo} — ${n} posti`
-              : `Offerte di lavoro a ${place}: ${shortCo} — Candidati oggi`,
+              ? `Offerte ${atPlace}: ${shortCo} — ${n} posti`
+              : `Offerte di lavoro ${atPlace}: ${shortCo} — Candidati oggi`,
           ];
         case 'en':
           return [
             n > 0
-              ? `${co}: jobs in ${place} — ${n} open roles`
-              : `${co}: jobs in ${place} — Open roles updated`,
+              ? `${co}: jobs ${atPlace} — ${n} open roles`
+              : `${co}: jobs ${atPlace} — Open roles updated`,
             n > 0
-              ? `${shortCo}: jobs in ${place} — ${n} open roles`
-              : `${shortCo}: jobs in ${place} — Open roles updated`,
+              ? `${shortCo}: jobs ${atPlace} — ${n} open roles`
+              : `${shortCo}: jobs ${atPlace} — Open roles updated`,
             n > 0
               ? `Jobs ${place}: ${shortCo} — ${n} roles`
-              : `Jobs in ${place}: ${shortCo} — Apply today`,
+              : `Jobs ${atPlace}: ${shortCo} — Apply today`,
           ];
         case 'de':
           return [
             n > 0
-              ? `${co}: offene Stellen in ${place} — ${n} Jobs`
-              : `${co}: offene Stellen in ${place} — Bewerben`,
+              ? `${co}: offene Stellen ${atPlace} — ${n} Jobs`
+              : `${co}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
-              ? `${shortCo}: offene Stellen in ${place} — ${n} Jobs`
-              : `${shortCo}: offene Stellen in ${place} — Bewerben`,
+              ? `${shortCo}: offene Stellen ${atPlace} — ${n} Jobs`
+              : `${shortCo}: offene Stellen ${atPlace} — Bewerben`,
             n > 0
               ? `Jobs ${place}: ${shortCo} — ${n} Stellen`
-              : `Jobs in ${place}: ${shortCo} — Jetzt bewerben`,
+              : `Jobs ${atPlace}: ${shortCo} — Jetzt bewerben`,
           ];
         case 'fr':
           return [
             n > 0
-              ? `${co} : offres d’emploi à ${place} — ${n} postes`
-              : `${co} : offres d’emploi à ${place} — Postuler`,
+              ? `${co} : offres d’emploi ${atPlace} — ${n} postes`
+              : `${co} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
-              ? `${shortCo} : offres d’emploi à ${place} — ${n} postes`
-              : `${shortCo} : offres d’emploi à ${place} — Postuler`,
+              ? `${shortCo} : offres d’emploi ${atPlace} — ${n} postes`
+              : `${shortCo} : offres d’emploi ${atPlace} — Postuler`,
             n > 0
               ? `Emplois ${place} : ${shortCo} — ${n} postes`
-              : `Emplois à ${place} : ${shortCo} — Postulez`,
+              : `Emplois ${atPlace} : ${shortCo} — Postulez`,
           ];
       }
     })();

@@ -22,6 +22,7 @@
  * Plugin contract: apply 'build', enforce 'post', emit in closeBundle(),
  * distDir passed through. Pure/deterministic so output is stable.
  */
+import { frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -309,34 +310,34 @@ const COPY: Record<ProfessionLocale, Copy> = {
   },
   fr: {
     eyebrow: 'Salaire par métier et canton',
-    h1: (r, c) => `Salaire ${r} dans le canton ${c}`,
-    lede: (r, c, g, n) => `Estimation du salaire brut de ${r} dans le canton ${c} : ${g}/an, environ ${n}/mois net estimé pour un frontalier célibataire.`,
+    h1: (r, c) => `Salaire ${r} dans ${frenchTheCanton(c)}`,
+    lede: (r, c, g, n) => `Estimation du salaire brut de ${r} dans ${frenchTheCanton(c)} : ${g}/an, environ ${n}/mois net estimé pour un frontalier célibataire.`,
     tileGrossYear: 'Brut estimé / an',
     tileGrossMonth: 'Brut estimé / mois',
     tileNetMonth: 'Net mensuel estimé',
     tileRange: 'Fourchette simulée',
     netHeading: 'Ce qu’il reste net',
-    netExplain: (r, c, n) => `Sur un salaire brut estimé de ${r} dans le canton ${c}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôt à la source cantonal (données ESTV) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
+    netExplain: (r, c, n) => `Sur un salaire brut estimé de ${r} dans ${frenchTheCanton(c)}, le net mensuel estimé pour un frontalier célibataire est d’environ ${n}, après impôt à la source cantonal (données ESTV) et charges sociales suisses. Le net réel dépend de la situation familiale, de la commune et de l’accord fiscal Italie-Suisse 2024.`,
     compareHeading: (r) => `Salaire ${r} : comparaison entre régions suisses`,
     compareColRegion: 'Canton de référence',
     compareColGross: 'Brut / an',
     compareColNet: 'Net / mois (est.)',
     thisCanton: (c) => `Canton ${c} (cette page)`,
-    jobsHeading: (r, c) => `Offres actives pour ${r} dans le canton ${c}`,
-    jobsIntro: (n, r, c) => `${n} offres réelles pour ${r} dans le canton ${c}, d’employeurs suisses.`,
-    jobsCta: (r, c) => `Voir toutes les offres de ${r} dans le canton ${c}`,
+    jobsHeading: (r, c) => `Offres actives pour ${r} dans ${frenchTheCanton(c)}`,
+    jobsIntro: (n, r, c) => `${n} offres réelles pour ${r} dans ${frenchTheCanton(c)}, d’employeurs suisses.`,
+    jobsCta: (r, c) => `Voir toutes les offres de ${r} dans ${frenchTheCanton(c)}`,
     hubsHeading: 'Aller plus loin',
-    hubCanton: (c) => `Tous les salaires dans le canton ${c}`,
+    hubCanton: (c) => `Tous les salaires dans ${frenchTheCanton(c)}`,
     hubProfession: (r) => `Guide du métier : ${r}`,
     hubCalc: 'Calculez votre net frontalier',
     methodologyHeading: 'Méthodologie et sources',
-    methodology: (r, c) => `Le brut estimé pour ${r} utilise un repère interne tessinois dont la provenance salariale n’est pas vérifiée pour toutes les données historiques, mis à l’échelle du niveau salarial du canton ${c} (médian OFS de la grande région, LSE 2024). Le net utilise la courbe d’impôt à la source cantonal ESTV 2024 plus les charges sociales suisses. Les chiffres sont des simulations, pas des médianes observées pour ce métier dans le canton. Le facteur OFS est général, non propre au métier.`,
+    methodology: (r, c) => `Le brut estimé pour ${r} utilise un repère interne tessinois dont la provenance salariale n’est pas vérifiée pour toutes les données historiques, mis à l’échelle du niveau salarial du ${frenchCantonNoun(c)} (médian OFS de la grande région, LSE 2024). Le net utilise la courbe d’impôt à la source cantonal ESTV 2024 plus les charges sociales suisses. Les chiffres sont des simulations, pas des médianes observées pour ce métier dans le canton. Le facteur OFS est général, non propre au métier.`,
     perYear: '/an',
     perMonth: '/mois',
     breadcrumbHome: 'Accueil',
     breadcrumbSalary: 'Salaires',
     metaTitle: (r, c, g) => `Salaire ${r} canton ${c} — brut ${g} et net`,
-    metaDesc: (r, c, g, n) => `Combien gagne ${r} dans le canton ${c} : brut estimé ${g}/an, net estimé ${n}/mois, comparaison régionale et offres actives. Sources OFS et ESTV.`,
+    metaDesc: (r, c, g, n) => `Combien gagne ${r} dans ${frenchTheCanton(c)} : brut estimé ${g}/an, net estimé ${n}/mois, comparaison régionale et offres actives. Sources OFS et ESTV.`,
   },
 };
 
@@ -363,9 +364,9 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
     cta: (c) => `Zu den Lohnen im Kanton ${c}`,
   },
   fr: {
-    title: (r, c) => `Salaire ${r} dans le canton ${c}`,
-    body: (r, c) => `Il n'y a pas assez de donnees d'offres pour ${r} dans le canton ${c} pour une page de salaire dediee actuellement. Consultez les salaires du canton ${c}.`,
-    cta: (c) => `Voir les salaires du canton ${c}`,
+    title: (r, c) => `Salaire ${r} dans ${frenchTheCanton(c)}`,
+    body: (r, c) => `Il n'y a pas assez de donnees d'offres pour ${r} dans ${frenchTheCanton(c)} pour une page de salaire dediee actuellement. Consultez les salaires du ${frenchCantonNoun(c)}.`,
+    cta: (c) => `Voir les salaires du ${frenchCantonNoun(c)}`,
   },
 };
 

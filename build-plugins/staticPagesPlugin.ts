@@ -1566,7 +1566,7 @@ const REPORTED_ORPHAN_LINKS: Record<HpSeoLocale, ReadonlyArray<{ href: string; l
   { href: '/fr/impots-et-retraite/declaration-revenus/', label: 'Guide de déclaration fiscale' },
   { href: '/fr/impots-et-retraite/echeances-fiscales/', label: 'Échéances fiscales' },
   { href: '/fr/impots-et-retraite/simuler-troisieme-pilier/', label: 'Simulateur du troisième pilier' },
-  { href: '/fr/impots-et-retraite/ristornes-fiscaux/', label: 'Ristournes fiscales' },
+  { href: '/fr/impots-et-retraite/ristornes-fiscaux/', label: 'Rétrocessions fiscales' },
   { href: '/fr/vivre-au-tessin/transports-frontaliers/', label: 'Transports frontaliers' },
   { href: '/fr/calculer-salaire/salaire-net-60000-chf/', label: 'Salaire net CHF 60 000' },
   { href: '/fr/calculer-salaire/salaire-net-80000-chf/', label: 'Salaire net CHF 80 000' },

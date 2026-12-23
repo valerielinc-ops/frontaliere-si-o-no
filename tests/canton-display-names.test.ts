@@ -45,12 +45,12 @@ describe('French «in the canton of»', () => {
     ]);
   });
 
-  it('elides on the editorial landings and keeps their idioms', () => {
+  it('elides on the editorial landings', () => {
     const heading = (canton: string) =>
       buildJobNursesHubLandingModel({ jobs: [], locale: 'fr', canton, localizedSlug: (job) => String(job.slug), baseUrl: 'https://example.test', sectionSlug: 'x', localePrefix: '/fr' }).heading;
     expect(heading('UR')).toBe("Infirmiers et sante dans le canton d'Uri");
     expect(heading('OW')).toBe("Infirmiers et sante dans le canton d'Obwald");
-    expect(heading('AG')).toBe('Infirmiers et sante en Argovie');
+    expect(heading('AG')).toBe("Infirmiers et sante dans le canton d'Argovie");
     expect(heading('ZH')).toBe('Infirmiers et sante dans le canton de Zurich');
   });
 

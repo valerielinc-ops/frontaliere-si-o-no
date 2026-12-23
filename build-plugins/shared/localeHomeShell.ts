@@ -96,7 +96,9 @@ export const SHELL_TEXT: Readonly<Record<string, Localized>> = {
   'Scadenze Fiscali': { en: 'Tax deadlines', de: 'Steuerfristen', fr: 'Échéances fiscales' },
   'Calcola Previdenza': { en: 'Calculate your pension', de: 'Rente berechnen', fr: 'Calculer la pension' },
   'Simulatore 3° Pilastro': { en: 'Third-pillar simulator', de: 'Rechner zur 3. Säule', fr: 'Simulateur du 3e pilier' },
-  'Ristorni Fiscali': { en: 'Cross-border tax refunds', de: 'Steuerrückerstattungen', fr: 'Ristournes fiscales' },
+  // The page is about what the cantons pay Italy, not a refund to the worker
+  // (de: «finanzieller Ausgleich», https://www.newsd.admin.ch/newsd/message/attachments/81133.pdf).
+  'Ristorni Fiscali': { en: 'Tax compensation paid to Italy', de: 'Ausgleichszahlungen an Italien', fr: 'Rétrocessions fiscales' },
   'Guide Pratiche': { en: 'Practical guides', de: 'Praktische Ratgeber', fr: 'Guides pratiques' },
   'Frontaliere in Svizzera: la guida completa': { en: 'Cross-border worker in Switzerland: the complete guide', de: 'Grenzgänger in der Schweiz: der komplette Ratgeber', fr: 'Frontalier en Suisse : le guide complet' },
   'Guida Frontaliere': { en: 'Cross-border guide', de: 'Grenzgänger-Ratgeber', fr: 'Guide frontalier' },

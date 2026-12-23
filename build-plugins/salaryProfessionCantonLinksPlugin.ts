@@ -14,6 +14,7 @@
  * marker discipline and hard-fail contract as professionCantonLandingsLinksPlugin.
  */
 
+import { frenchTheCanton } from '../services/cantonList';
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
@@ -58,7 +59,7 @@ const HUB_SPOKE_COPY: Record<ProfessionLocale, { heading: (canton: string) => st
   it: { heading: (c) => `Stipendio per professione nel Canton ${c}` },
   en: { heading: (c) => `Salary by profession in Canton ${c}` },
   de: { heading: (c) => `Lohn nach Beruf im Kanton ${c}` },
-  fr: { heading: (c) => `Salaire par métier dans le canton ${c}` },
+  fr: { heading: (c) => `Salaire par métier dans ${frenchTheCanton(c)}` },
 };
 
 function esc(s: string): string {

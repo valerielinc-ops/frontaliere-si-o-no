@@ -10,7 +10,8 @@ import municipalitiesFile from '../data/canton-municipalities.json';
 import { resolveJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
-import { cantonPlacePhrase, frenchCantonOfPhrase } from '../services/cantonList';
+import { cantonPlacePhrase } from '../services/cantonList';
+import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
 import {
@@ -55,29 +56,9 @@ type CantonMunicipalitiesFile = {
 
 // ── Canton display names by locale ────────────────────────────────────
 //
-// TI/GR/VS rows preserved BYTE-IDENTICALLY from the legacy implementation
-// (Phase 5 P1-A — must keep TI editorial URLs invariant). The remaining
-// 21 cantons are auto-generated from data/canton-url-slugs.json using a
-// title-case helper applied to the locale slug.
-const CANTON_DISPLAY_LOCALE: Record<string, Record<JobLandingLocale, string>> = (() => {
- const out: Record<string, Record<JobLandingLocale, string>> = {
-  TI: { it: 'Ticino', en: 'Ticino', de: 'Tessin', fr: 'Tessin' },
-  GR: { it: 'Grigioni', en: 'Graubünden', de: 'Graubünden', fr: 'Grisons' },
-  VS: { it: 'Vallese', en: 'Valais', de: 'Wallis', fr: 'Valais' },
- };
- const cap = (s: string): string => s
-  .split('-')
-  .map((word) => word.split(' ')
-   .map((w) => (w.length === 0 ? w : w.charAt(0).toUpperCase() + w.slice(1)))
-   .join(' '))
-  .join('-');
- const cantonsTable = (cantonSlugFile as { cantons: Record<string, CantonSlugEntry> }).cantons;
- for (const [code, raw] of Object.entries(cantonsTable)) {
-  if (out[code]) continue;
-  out[code] = { it: cap(raw.it), en: cap(raw.en), de: cap(raw.de), fr: cap(raw.fr) };
- }
- return out;
-})();
+// The shared table: names derived from the URL slugs wrote «Geneve», «Bale»
+// and «San-Gallo» on these pages only.
+const CANTON_DISPLAY_LOCALE: Record<string, Record<JobLandingLocale, string>> = CANTON_DISPLAY;
 
 // ── Canton slug by locale (URL-safe) ──────────────────────────────────
 //
@@ -97,29 +78,11 @@ const CANTON_SLUG_LOCALE: Record<string, Record<JobLandingLocale, string>> = (()
  return out;
 })();
 
-// French preposition for canton names — keep legacy special cases for
-// TI/GR/VS exactly; add Jura/Vaud/Argovie special cases for the wider
-// rollout. Default fallback "dans le canton de X" (with elision) stays safe.
-const frenchCantonPrep = (display: string): string => {
- if (['Tessin', 'Jura'].includes(display)) return `au ${display}`;
- if (display === 'Grisons') return `aux ${display}`;
- if (['Valais', 'Vaud', 'Argovie'].includes(display)) return `en ${display}`;
- return frenchCantonOfPhrase(display);
-};
-
-// «a Ginevra», «nei Grigioni», «in Ticino»: the Italian forms have one home.
-// The title-cased slug of St. Gallen carries a hyphen the name does not have.
-const italianCantonPrep = (display: string): string =>
-  cantonPlacePhrase(display === 'San-Gallo' ? 'San Gallo' : display, 'it');
-
-// German preposition for canton names — legacy cases (Tessin/Wallis/Jura)
-// preserved; Aargau + Thurgau added based on `dePrefix: jobs-im-` in
-// canton-url-slugs.json. Vaud (Waadt) takes "in der Waadt".
-const germanCantonPrep = (display: string): string => {
- if (['Tessin', 'Wallis', 'Jura', 'Aargau', 'Thurgau'].includes(display)) return `im ${display}`;
- if (display === 'Waadt') return `in der ${display}`;
- return `in ${display}`;
-};
+// «a Ginevra», «im Tessin», «dans le canton de Vaud»: the prepositions have one
+// home, shared with the job pages.
+const frenchCantonPrep = (display: string): string => cantonPlacePhrase(display, 'fr');
+const italianCantonPrep = (display: string): string => cantonPlacePhrase(display, 'it');
+const germanCantonPrep = (display: string): string => cantonPlacePhrase(display, 'de');
 
 // ── Editorial canton constants ────────────────────────────────────────
 //
@@ -2571,7 +2534,7 @@ function makePartTimeCopy(cantonCode: string): Record<JobLandingLocale, {
  title: `Temps partiel ${frenchCantonPrep(cd.fr)} | Postes flexibles`,
  heading: `Emploi temps partiel ${frenchCantonPrep(cd.fr)}`,
  description: (count) => `Consultez ${count} offres a temps partiel ${frenchCantonPrep(cd.fr)} pour frontaliers. Postes flexibles mis a jour quotidiennement, filtrables par ville et secteur.`,
- intro: `Cette page regroupe toutes les offres a temps partiel disponibles dans le canton ${cd.fr}, ideales pour les frontaliers a la recherche de flexibilite. Les postes vont de contrats a 20% jusqu'a 80% dans tous les secteurs majeurs.`,
+ intro: `Cette page regroupe toutes les offres a temps partiel disponibles ${frenchCantonPrep(cd.fr)}, ideales pour les frontaliers a la recherche de flexibilite. Les postes vont de contrats a 20% jusqu'a 80% dans tous les secteurs majeurs.`,
  updatedLabel: 'Mis a jour',
  countsLabel: 'offres temps partiel actives',
  feedLabel: `Offres a temps partiel ${frenchCantonPrep(cd.fr)}`,
