@@ -10,8 +10,16 @@
  * «Autres»: they are other employers and are left out.
  */
 import {
-  assertListingComplete, buildPublicVacancy, cleanText, collectPublicVacancies,
-  publicEmployerMatchers, readJobPosting, resolvePublicWorkplace, withPublicReader, writtenSourceDate,
+  assertListingComplete,
+  buildPublicVacancy,
+  cleanText,
+  collectPublicVacancies,
+  isoSourceDate,
+  publicEmployerMatchers,
+  readJobPosting,
+  resolvePublicWorkplace,
+  withPublicReader,
+  writtenSourceDate,
 } from './public-employer-source.mjs';
 import { decodeEntities, htmlToText } from './hospital-custom-html-helpers.mjs';
 
@@ -163,7 +171,7 @@ export function fetchAllEtatDeGeneveJobs(options = {}) {
         term: detail.contract === 'CDD' ? 'durée déterminée' : '',
         places: [detail.workplace].filter(Boolean),
         datePosted: posting?.datePosted,
-        validThrough: detail.deadline,
+        validThrough: isoSourceDate(detail.deadline),
         description: detail.description,
       });
     }, options);

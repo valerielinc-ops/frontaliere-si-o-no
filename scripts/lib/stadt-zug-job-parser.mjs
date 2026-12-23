@@ -5,8 +5,13 @@
  * is left out; ads carry no publication date.
  */
 import {
-  buildPublicVacancy, cleanText, collectPublicVacancies, publicEmployerMatchers,
-  withPublicReader, writtenSourceDate,
+  buildPublicVacancy,
+  cleanText,
+  collectPublicVacancies,
+  isoSourceDate,
+  publicEmployerMatchers,
+  withPublicReader,
+  writtenSourceDate,
 } from './public-employer-source.mjs';
 import { htmlToText } from './hospital-custom-html-helpers.mjs';
 
@@ -92,7 +97,7 @@ export function fetchAllStadtZugJobs(options = {}) {
         id: detail.posting || new URL(entry.url).pathname.split('/').pop().toLowerCase(),
         workload: detail.workload,
         listed: detail.place,
-        validThrough: detail.deadline,
+        validThrough: isoSourceDate(detail.deadline),
         description: detail.description,
       });
     }, options);

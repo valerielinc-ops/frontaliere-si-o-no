@@ -5,8 +5,14 @@
  * publication date and is not used.
  */
 import {
-  assertListingComplete, buildPublicVacancy, cleanText, collectPublicVacancies,
-  publicEmployerMatchers, withPublicReader, writtenSourceDate,
+  assertListingComplete,
+  buildPublicVacancy,
+  cleanText,
+  collectPublicVacancies,
+  isoSourceDate,
+  publicEmployerMatchers,
+  withPublicReader,
+  writtenSourceDate,
 } from './public-employer-source.mjs';
 import { decodeEntities, htmlToText } from './hospital-custom-html-helpers.mjs';
 
@@ -85,7 +91,7 @@ export function fetchAllKantonUriJobs(options = {}) {
         ...entry,
         workload: detail.workload || entry.workload,
         places: depot ? [{ locality: depot }] : [],
-        validThrough: detail.deadline,
+        validThrough: isoSourceDate(detail.deadline),
         description: detail.description,
       });
     }, options);
