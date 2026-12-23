@@ -40,6 +40,7 @@ export function normalizeTrainingTitle(value) {
  * - person: one trainee, the role even after a noun ("Juriste stagiaire").
  * - people: several trainees, more often the object of somebody else's job.
  * - german / english / latin: the activity, by the word order of the language.
+ * - schooling: "Ausbildung", any schooling at all, so it needs an apprenticeship trade beside it.
  */
 const TRAINING_WORDS = [
   ['german', 'orientation', String.raw`\w*schnupper\w*|berufswahlprakti\w*`],
@@ -57,6 +58,7 @@ const TRAINING_WORDS = [
   ['english', 'internship', 'internships?|interns'],
   ['latin', 'internship', String.raw`stages?|tirocinio?`],
   ['intern', 'internship', 'intern(?:noun|word)'],
+  ['schooling', 'apprenticeship', String.raw`(?:berufs|grund)?ausbildung|ausbildungsplatz(?:en?)?|formation|formazione`],
 ];
 const FAMILIES = TRAINING_WORDS.map(([family, kind, pattern]) => ({ family, kind, re: new RegExp(`^(?:${pattern})$`) }));
 const TRAINING_WORD_RE = new RegExp(String.raw`\b(?:${TRAINING_WORDS.map(([, , pattern]) => pattern).join('|')})\b`, 'g');
@@ -94,23 +96,37 @@ const OTHER_SENSE = {
   stage: /^(?:(?:manager|coordinator|technician|hand|design\w*|gate|crew|director|engineer|lighting|operator)\b|als |(?:de )?18 ?(?:monate|mois|mesi)|capo |specialista |responsabile |\w*(?:leiter|spezialist|berater) )/,
 };
 
-/** German in-house functions that end like English words: "Mitarbeiter Verkauf Intern". */
-const GERMAN_WORD_RE = /(?:^| )(?:und|fur|mit|bei|von|zur|zum|der|die|das|\w*(?:mitarbeit|berat|bearbeit|leit|verkauf|dienst|buchhalt|einkauf|betreu|fach|kauf|pruf|pfleg|planung|verwalt|vertret|ung|keit|schaft)\w*)(?= |$)/;
+/** A German title: small words, German word parts, trades that no other language shares. */
+const GERMAN_WORD_RE = /(?:^| )(?:und|fur|mit|bei|von|zur|zum|der|die|das|koch|kochin|arzt|arztin|\w*(?:mitarbeit|berat|bearbeit|leit|verkauf|dienst|buchhalt|einkauf|betreu|fach|kauf|pruf|pfleg|planung|verwalt|vertret|ung|keit|schaft|entwickl|monteur|meister|schreiner|gartner|fahrer|maler|kellner|helfer|lehrer|teamlead)\w*|\w{3,}(?:iker|wart)(?:in)?)(?= |$)/;
 
 /**
- * "intern" is two words. English: the trainee. German: in-house, for staff who
- * apply from within ("Sachbearbeiter (m/w) intern"), or the medical specialty.
+ * "intern" is two words. English: the trainee ("Junior controller intern").
+ * German: in-house, for staff who apply from within ("Sachbearbeiter (m/w)
+ * intern"), or the medical specialty. The language of the title decides.
  */
 function isInternTrainee({ word, before, after, first, german }) {
   if (/^(?:und|oder|bzw|extern|onkolog|medizin)/.test(after)) return false;
-  if (!before) return word === 'internnoun' ? first || after !== '' || !german : first;
+  if (!before) return first || !german || (word === 'internnoun' && after !== '');
   if (/medecine$/.test(before)) return false;
-  return !GERMAN_WORD_RE.test(before) && (word === 'internnoun' || !ROLE_RE.test(before));
+  return !GERMAN_WORD_RE.test(before);
+}
+
+/** Trades learnt with a federal certificate (EFZ/EBA), for the titles that leave the certificate out. */
+const APPRENTICE_TRADE_RE = /\b(?:detailhandel\w*|koch|kochin|(?:industrie)?kauf(?:mann|frau)|mpa|fage|fabe|polydesigner\w*|logistiker\w*|recyclist\w*|wohntextilgestalter\w*|\w*(?:mechan|elektron|informat|mediamat)iker(?:in)?|(?:maschinen und )?anlagenfu\w*|technischen systemplaner|digitales business|fachkraft fu\w*|(?:fachfrau|fachmann|fachperson) (?:gesundheit|betreuung|hotellerie|betriebsunterhalt|reinigungstechnik|textilpflege))\b/;
+/** Schools after the apprenticeship: "Ausbildung dipl. Pflegefachperson HF" is a student, not an apprentice. */
+const HIGHER_SCHOOL_RE = /\b(?:hf|fh|nds|dipl\w*|eidg\w*|fachausweis|studi\w*|bachelor|master)\b/;
+
+/** "Ausbildung als Koch EFZ", "Koch EFZ in Ausbildung", "Logistiker EBA (Ausbildung)": an apprenticeship. */
+function isApprenticeSchooling({ before, after, diploma, text, teacher }) {
+  if (teacher || HIGHER_SCHOOL_RE.test(text) || !(diploma || APPRENTICE_TRADE_RE.test(text))) return false;
+  if (/^(?:und|von|der|fur|continue|et|des|professionnelle|professionale)\b/.test(after)) return false;
+  return OPENING_RE.test(before) || /(?:^| )(?:in|en|\d jahrige|berufliche)$/.test(before);
 }
 
 /** Is the training word at this place the role on offer? */
 function isOffered(context) {
   const { family, word, before, after, first, diploma, roleEarlier, teacher } = context;
+  if (family === 'schooling') return isApprenticeSchooling(context);
   if (family === 'intern') return isInternTrainee(context) && !SUBJECT_AFTER_RE.test(after);
   if (SUBJECT_AFTER_RE.test(after) && family !== 'german') return false;
   if (OTHER_SENSE[word]?.test(`${after} `)) return false;
@@ -188,6 +204,7 @@ export function classifyTrainingRole(title) {
         before: segment.slice(0, match.index).trim(),
         after: segment.slice(match.index + match[0].length).trim(),
         first: index === 0,
+        text,
         diploma,
         german,
         teacher,

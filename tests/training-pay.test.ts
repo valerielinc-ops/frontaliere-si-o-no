@@ -59,6 +59,18 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     ['Event Manager Internship', 'internship'],
     ['Marketing intern', 'internship'],
     ['Juristisches Volontariat', 'internship'],
+    // «intern» in un titolo che non è tedesco: chi si forma, non chi è già in azienda.
+    ['Junior controller intern', 'internship'],
+    ['FHH forum, intern', 'internship'],
+    ['Auditor intern', 'internship'],
+    // «Ausbildung» vale con un mestiere che si impara con il tirocinio EFZ/EBA.
+    ['Ausbildung als Fachfrau / Fachmann Gesundheit EFZ ab August 2027', 'apprenticeship'],
+    ['Ausbildung Augenoptiker EFZ (w/m/d)', 'apprenticeship'],
+    ['2 Ausbildungsplätze als Kauffrau/Kaufmann EFZ', 'apprenticeship'],
+    ['Köchin / Koch EFZ in Ausbildung 2027 (m/w/d)', 'apprenticeship'],
+    ['Detailhandelsfachfrau/-mann Möbel (Ausbildung)', 'apprenticeship'],
+    ['Formation Cuisinier/ère CFC', 'apprenticeship'],
+    ['Formazione Cuoco/a AFC', 'apprenticeship'],
   ])('«%s» → %s', (title, kind) => {
     expect(classifyTrainingRole(title)).toBe(kind);
   });
@@ -86,7 +98,9 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     'Software-Entwickler intern',
     'Oberärztin für intern.-onkologische Rehabilitation',
     'Sachbearbeiter (m/w) intern',
-    'Auditor intern',
+    'Koch (intern)',
+    'Projektleiter intern',
+    'Hauswart, intern',
     'Stellvertretung intern',
     'Kundenberater intern/extern',
     // La parola segue un altro ruolo: chi si candida lavora con apprendisti e stagisti.
@@ -101,6 +115,14 @@ describe('riconoscimento dei ruoli formativi dal titolo originale', () => {
     'Responsabile tirocini e stage',
     'Lehrperson Vorlehre',
     'Koch mit abgeschlossener Lehre',
+    // Il diploma da solo è di chi ce l'ha già; le scuole superiori non sono un tirocinio.
+    'Informatiker/in EFZ Applikationsentwicklung',
+    'Ausbildung dipl. Pflegefachperson HF, September 2027',
+    'Filialleiter*in in Ausbildung',
+    'Leiter/in Ausbildung Logistiker EFZ',
+    'Lehrperson in der Ausbildung Mediamatiker:in EFZ',
+    'Schreiner EFZ für Ausbildung von Lernenden',
+    'Assistante en pharmacie CFC – Formation continue',
     // L’apprendimento delle macchine.
     'Ingénieur apprentissage automatique',
     'Ingénieur(e) en apprentissage par renforcement',
@@ -191,6 +213,20 @@ describe('annunci già salvati con lo stipendio di un dipendente', () => {
     }
     // Un numero che non è una paga non è una dichiarazione.
     expect(ensureStructuredSalary({ ...intern, description: 'Azienda con 60\'500 clienti.' }).job.salarySource).toBe('estimated');
+  });
+
+  it.each([
+    ['Ausbildung als Fachfrau / Fachmann Gesundheit EFZ ab August 2027', 'BS', 'healthcare', 64500, 110000, 'apprenticeship'],
+    ['Ausbildung Augenoptiker EFZ (w/m/d)', 'BE', 'retail', 68500, 104000, 'apprenticeship'],
+    ['Junior controller intern', 'TI', 'finance', 41600, 63000, 'internship'],
+    ['FHH forum, intern', 'GE', 'other', 51100, 77500, 'internship'],
+  ])('la stima da impiegato già salvata si ricalcola: «%s»', (title, canton, category, salaryMin, salaryMax, kind) => {
+    for (const salarySource of ['estimated', 'reported', undefined]) {
+      const job = ensureStructuredSalary({ title, canton, category, salaryMin, salaryMax, salarySource, company: 'Azienda di prova SA' }).job;
+      expect(job.salarySource).toBe('estimated');
+      expect(job.salaryMax).toBeLessThan(kind === 'apprenticeship' ? 25000 : salaryMin * 1.31);
+      expect([job.salaryMin, job.salaryMax]).not.toEqual([salaryMin, salaryMax]);
+    }
   });
 
   it('una nostra stima non diventa mai la cifra dell’azienda quando l’annuncio viene letto in altro modo', () => {
