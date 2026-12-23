@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-thusis",
-  "assembledAt": "2026-12-22T10:12:55.425Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:47:01.333Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "spital-thusis-f0cec9bc194e",
@@ -34,7 +34,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Radiologiefachperson-Pensum-flexibel-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:51.501Z",
+      "crawledAt": "2026-12-23T21:46:58.067Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -113,7 +113,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:51.501Z",
+      "validThrough": "2027-01-22T21:46:58.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -147,7 +147,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Assistenzaerztin-arzt-Innere-Medizin-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:50.969Z",
+      "crawledAt": "2026-12-23T21:46:57.537Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -242,7 +242,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:50.969Z",
+      "validThrough": "2027-01-22T21:46:57.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -276,7 +276,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Fachperson-Gesundheit-SPITEX-50-70-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:50.447Z",
+      "crawledAt": "2026-12-23T21:46:57.011Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -363,7 +363,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:50.447Z",
+      "validThrough": "2027-01-22T21:46:57.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -397,7 +397,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Dipl-Pflegefachperson-HF-80-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:49.919Z",
+      "crawledAt": "2026-12-23T21:46:56.487Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -474,7 +474,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:49.919Z",
+      "validThrough": "2027-01-22T21:46:56.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -508,7 +508,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Lehrstelle-Fachperson-Gesundheit-EFZ-Spitex-Viamala/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:49.392Z",
+      "crawledAt": "2026-12-23T21:46:55.932Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -595,22 +595,22 @@
         ]
       },
       "firstSeenAt": "2026-07-08T22:24:27.047Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:49.392Z",
+      "validThrough": "2027-01-22T21:46:55.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +644,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Lehrstelle-als-Fachperson-Hotellerie-Hauswirtschaft-EFZ/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:48.868Z",
+      "crawledAt": "2026-12-23T21:46:55.407Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -718,22 +718,22 @@
         ]
       },
       "firstSeenAt": "2026-07-08T22:24:28.312Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:48.868Z",
+      "validThrough": "2027-01-22T21:46:55.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +767,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Dipl-Pflegefachperson-HF-SPITEX-40-80-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:48.346Z",
+      "crawledAt": "2026-12-23T21:46:54.853Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -859,7 +859,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:48.346Z",
+      "validThrough": "2027-01-22T21:46:54.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +893,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Dipl-Pflegefachperson-mit-Zusatzaufgabe-Berufsbildner-in-SPITEX-60-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:47.825Z",
+      "crawledAt": "2026-12-23T21:46:54.294Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -993,7 +993,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:47.825Z",
+      "validThrough": "2027-01-22T21:46:54.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1027,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Ausbildungsplatz-als-Pflegefachperson-HF-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:47.282Z",
+      "crawledAt": "2026-12-23T21:46:53.763Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -1103,7 +1103,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:47.282Z",
+      "validThrough": "2027-01-22T21:46:53.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1137,7 +1137,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Dipl-Fachperson-Operationstechnik-HF-mit-Option-einer-Stv-Leitungsfunktion-40-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:46.760Z",
+      "crawledAt": "2026-12-23T21:46:53.238Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -1217,7 +1217,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:46.760Z",
+      "validThrough": "2027-01-22T21:46:53.238Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1251,7 +1251,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Dipl-Pflegefachperson-Ueberwachungsstation-40-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:46.237Z",
+      "crawledAt": "2026-12-23T21:46:52.701Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -1330,7 +1330,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:46.237Z",
+      "validThrough": "2027-01-22T21:46:52.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1364,7 +1364,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Fachkraft-Hauswirtschaft-50-100-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:45.707Z",
+      "crawledAt": "2026-12-23T21:46:52.173Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -1439,7 +1439,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T10:12:45.707Z",
+      "validThrough": "2027-01-22T21:46:52.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1473,7 +1473,7 @@
       "url": "https://www.spitalthusis.ch/karriere-jobs/offene-stellen/Physiotherapeut-in-80-100-befristet-/",
       "source": "Spital Thusis Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:12:45.174Z",
+      "crawledAt": "2026-12-23T21:46:51.624Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "streetAddress": "Alte Strasse 31",
@@ -1557,7 +1557,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T10:12:45.174Z",
+      "validThrough": "2027-02-07T21:46:51.624Z",
       "validThroughSource": "last-observed-window"
     }
   ]
