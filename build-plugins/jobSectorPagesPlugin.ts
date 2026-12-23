@@ -36,7 +36,7 @@ import {
   FAVICON_LINKS,
   GTAG_SNIPPET,
   META_PIXEL_BASE_CODE,
-  PARTNERIZE_TAG_SNIPPET,
+  THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   ADSENSE_SNIPPET,
   CDN_PRECONNECT_HINT,
   robotsMetaEnhancedForContent,
@@ -971,7 +971,7 @@ ${alternates}
     ${GTAG_SNIPPET}
     ${META_PIXEL_BASE_CODE}
     ${ADSENSE_SNIPPET}
-    ${PARTNERIZE_TAG_SNIPPET}
+    ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}
     ${jobBoardHeadTags(canonicalUrl)}
   </head>
   <body>

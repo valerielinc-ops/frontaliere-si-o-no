@@ -100,13 +100,32 @@ describe('deploy-it-pages-prep.sh — R2 /assets/ cache policy', () => {
       ['gtag-init', 'gtag-init.js'],
       ['site-support', 'site-support.js'],
       ['adsense-loader', 'adsense-loader.js'],
-      ['partnerize-tag', 'partnerize-tag.js'],
       ['meta-pixel-base-code', 'meta-pixel-base-code.js'],
     ]) {
       expect(PREP).toContain(`_validate_stable_shell_asset_pair ${stem} ${alias}`);
     }
     expect(PREP).toContain('stable shell asset ${stable_filename} must match its current ${versioned_filename} target byte for byte');
     expect(PREP).toContain('generated HTML must use stable global shell URLs');
+  });
+
+  it('publishes the retired vendor tag names without requiring them in HTML or matching their hashes', () => {
+    const root = mkdtempSync(join(tmpdir(), 'cdn-retired-tag-'));
+    const assets = writeGlobalShellFixture(root);
+    const shell = GLOBAL_SHELL_ASSETS.filter((name) => name !== 'partnerize-tag');
+    writeFileSync(join(root, 'dist', 'index.html'), shell.map((name) => `<script src="/assets/${name}.js"></script>`).join(''));
+    rmSync(join(assets, 'partnerize-tag-aaaaaaaaaaaa.js'));
+    // Two hashed names with bytes that match neither: exactly what the build writes.
+    for (const name of ['partnerize-tag.js', 'partnerize-tag-36e15c1b9672.js', 'partnerize-tag-bd99f75355f6.js']) {
+      writeFileSync(join(assets, name), 'inert');
+    }
+    try {
+      const result = runCdnPush(root);
+      expect(result.status, result.output).toBe(0);
+      expect(PREP).toContain("-name 'partnerize-tag-*.js'");
+      expect(PREP).not.toContain('_validate_stable_shell_asset_pair partnerize-tag');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('rejects new HTML that still points at a content-addressed global producer', () => {

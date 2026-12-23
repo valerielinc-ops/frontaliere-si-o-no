@@ -7,7 +7,7 @@ import {
   ANALYTICS_SNIPPET,
   GTAG_SNIPPET,
   META_PIXEL_BASE_CODE,
-  PARTNERIZE_TAG_SNIPPET,
+  THIRD_PARTY_DOCUMENT_GUARD_SNIPPET,
   POSTHOG_SNIPPET,
 } from '../build-plugins/constants';
 import { readBuildPluginSource } from './helpers/buildPluginSource';
@@ -23,7 +23,7 @@ describe('static-page analytics ownership', () => {
     expect(ANALYTICS_SNIPPET).toContain(META_PIXEL_BASE_CODE);
     expect(ANALYTICS_SNIPPET).toContain(POSTHOG_SNIPPET);
     expect(ANALYTICS_SNIPPET).toContain(ADSENSE_SNIPPET);
-    expect(ANALYTICS_SNIPPET).toContain(PARTNERIZE_TAG_SNIPPET);
+    expect(ANALYTICS_SNIPPET).toContain(THIRD_PARTY_DOCUMENT_GUARD_SNIPPET);
   });
 
   it('does not bootstrap standalone PostHog on pages that hydrate the SPA', () => {
@@ -35,7 +35,7 @@ describe('static-page analytics ownership', () => {
     expect(source).toContain('${GTAG_SNIPPET}');
     expect(source).toContain('${META_PIXEL_BASE_CODE}');
     expect(source).toContain('${ADSENSE_SNIPPET}');
-    expect(source).toContain('${PARTNERIZE_TAG_SNIPPET}');
+    expect(source).toContain('${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}');
     expect(spaBranch).not.toContain('${POSTHOG_SNIPPET}');
   });
 });
