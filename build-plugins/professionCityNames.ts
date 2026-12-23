@@ -102,6 +102,16 @@ export function professionCityName(locale: ProfessionLocale, cityKey: string, di
   return CITY_NAMES[cityKey]?.[locale] ?? display;
 }
 
+/** French contracts «à» and «de» with a commune's own article: «au Locle», «des Bois». */
+export function contractFrenchPlace(text: string, city: string): string {
+  const match = /^(Les?) (.+)$/.exec(city);
+  if (!match) return text;
+  const [, article, rest] = match;
+  return text
+    .replaceAll(`à ${city}`, `${article === 'Le' ? 'au' : 'aux'} ${rest}`)
+    .replaceAll(`de ${city}`, `${article === 'Le' ? 'du' : 'des'} ${rest}`);
+}
+
 /** In Italian these two also name the canton, which has its own landing family. */
 const IT_MARKED_AS_CITY: ReadonlySet<string> = new Set(['zurich', 'geneve']);
 

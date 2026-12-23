@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { emitProfessionCityPages, professionCityHubPath, type ProfessionCityEmitResult } from '@/build-plugins/professionCityLandings';
 import { professionCityLinksPlugin } from '@/build-plugins/professionCityLinksPlugin';
 import { getProfessionCityDef, isWrittenProfessionCityPath } from '@/build-plugins/professionCityData';
+import { contractFrenchPlace } from '@/build-plugins/professionCityNames';
 import { buildProfessionCantonPath } from '@/build-plugins/professionCantonData';
 import { _resetProfessionJobsAggregateCache } from '@/build-plugins/professionJobsAggregate';
 import {
@@ -59,6 +60,7 @@ beforeAll(async () => {
     ...jobs(4, 'Infermiere diplomato', 'Schlieren', 'ZH'),
     ...jobs(3, 'Meccanico', 'Lugano', 'TI'),
     ...jobs(3, 'Saldatore', 'Region Zürich', 'ZH'),
+    ...jobs(3, 'Cuoco', 'Le Locle', 'NE'),
   ]));
   result = await emitProfessionCityPages({ rootDir: root, distDir: dist() });
 }, 120_000);
@@ -92,6 +94,13 @@ describe('pages over every municipality', () => {
     const html = read('/lavoro-lugano-meccanico/');
     expect(html).toContain('Lavoro come meccanico a Lugano: 3 offerte');
     expect(result.emittedPaths).toContain('/de/arbeit-lugano-mechaniker/');
+  });
+
+  it('contracts the French preposition with the article of a commune', () => {
+    const html = read('/fr/travail-le-locle-cuisinier/');
+    expect(html).toContain('au Locle');
+    expect(html).not.toMatch(/(?:à|de) Le Locle/);
+    expect(contractFrenchPlace('offres à Les Bois, près de Les Bois', 'Les Bois')).toBe('offres aux Bois, près des Bois');
   });
 
   it('links nearby communes with a page and the canton page of the profession', () => {
