@@ -267,6 +267,64 @@ jobs:
           # on that file, so all shards must agree.
           echo "build_id=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
 
+  # ── Source gate: SEO source tests + merge-marker audit, beside prep. ──
+  # Both read only the checked-out tree, never the dataset prep assembles, so
+  # they run on their own runner instead of adding 1.3-1.6 min to the critical
+  # path (runs of 2026-12-23). They stay a gate: build-locale lists this job in
+  # `needs`, so a source regression still blocks the matrix as a whole instead
+  # of letting the IT leg fail while en/de/fr build work that cannot publish.
+  seo-source-gate:
+    needs: matrix-setup
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Restore runner CA trust before checkout (#9681)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Rebuild the standard bundle only when it is missing, then make the
+          # trust paths explicit for actions/checkout. Never disable TLS checks.
+          ca_file=/etc/ssl/certs/ca-certificates.crt
+          if [[ ! -s "$ca_file" ]]; then
+            sudo update-ca-certificates --fresh
+          fi
+          test -s "$ca_file"
+          {
+            echo "GIT_SSL_CAINFO=$ca_file"
+            echo "GIT_SSL_CAPATH=/etc/ssl/certs"
+          } >> "$GITHUB_ENV"
+      - name: Checkout
+        uses: actions/checkout@v7
+        # checkout profile: intentionally full
+        # The SEO source gate reads the complete article registry and its
+        # generated shard tree; a sparse verdict would conflate missing
+        # checkout inputs with a source regression.
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        # Restore only: prep, running at the same time, owns the save.
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: Run SEO source tests once per build
+        timeout-minutes: 25
+        env:
+          BUILD_LOCALE: ''
+          # The gate runs on the committed tree: no assembled jobs dataset.
+          VITEST_SKIP_LIVE_DATA: 'true'
+        run: npm run gate:seo-source
+      - name: Audit no merge conflict markers
+        run: npm run audit:no-merge-markers
+
   # ── Shared prep: assemble the dataset ONCE → atomic snapshot artifact. ──
   # Removes the ×4 duplicated data-prep from the locale shards and guarantees
   # every shard builds from the IDENTICAL job snapshot (no crawler-commit-window
@@ -299,9 +357,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         # checkout profile: intentionally full
-        # The SEO source gate reads the complete article registry and its
-        # generated shard tree; a sparse verdict would conflate missing
-        # checkout inputs with a source regression.
+        # prep packs the whole data/ tree into the snapshot and encodes the
+        # thumbnails of the whole public/images tree: nothing can be left out.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -316,18 +373,6 @@ jobs:
         if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: npm ci
 
-      # This gate inspects the shared SEO source tree and is independent of the
-      # locale-specific build. Keep it before the expensive dataset assembly:
-      # a source regression must block the matrix as a whole, not let the IT
-      # leg fail while en/de/fr spend hours building work that cannot publish.
-      - name: Run SEO source tests once per build
-        timeout-minutes: 25
-        env:
-          BUILD_LOCALE: ''
-          # The prep checkout intentionally omits the live jobs dataset.
-          VITEST_SKIP_LIVE_DATA: 'true'
-        run: npm run gate:seo-source
-
       # The thumbnail encoder reads only the checked-out public/images tree and
       # writes only its thumbnails/ subdirs, which nothing reads before the
       # snapshot pack: it overlaps the single-threaded dataset steps below
@@ -337,8 +382,6 @@ jobs:
       # still fails the job there (scripts/ci/background-step.sh).
       - name: Start responsive image thumbnails (background)
         run: bash scripts/ci/background-step.sh start thumbnails -- node scripts/generate-image-thumbnails.mjs
-      - name: Audit no merge conflict markers
-        run: npm run audit:no-merge-markers
       - name: Prepare Firebase credentials
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -558,7 +601,7 @@ jobs:
   # ── Matrix build: one runner per locale. IT serves Pages + uploads the same
   # artifacts as the monolith; en/de/fr push to their frontaliere-<loc> shards.
   build-locale:
-    needs: [matrix-setup, prep]
+    needs: [matrix-setup, seo-source-gate, prep]
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     # Recovery runs use a separate workflow lane so a manual pending dispatch
@@ -3608,7 +3651,7 @@ jobs:
   # that file's header for the full argument.
   # ───────────────────────────────────────────────────────────────────────
   rearm:
-    needs: [validate-promotion-trigger, matrix-setup, prep, build-locale]
+    needs: [validate-promotion-trigger, matrix-setup, seo-source-gate, prep, build-locale]
     # `always()` bypasses the implicit needs-success gate, so admission is
     # evaluated here even after a failed/cancelled build. The resolver allows
     # only a translation-handoff failure through; every other promotion-gate
@@ -3872,7 +3915,7 @@ jobs:
   # ───────────────────────────────────────────────────────────────────────
   in-run-alarm:
     name: in-run deploy alarm (run without workflow_run)
-    needs: [validate-promotion-trigger, matrix-setup, prep, build-locale]
+    needs: [validate-promotion-trigger, matrix-setup, seo-source-gate, prep, build-locale]
     if: >-
       ${{ github.event_name != 'schedule' && !cancelled() && github.ref == 'refs/heads/main' &&
           (github.actor == 'github-actions[bot]' || github.triggering_actor == 'github-actions[bot]') &&
@@ -3963,6 +4006,7 @@ jobs:
         if: >-
           needs.validate-promotion-trigger.result == 'failure' ||
           needs.matrix-setup.result == 'failure' ||
+          needs.seo-source-gate.result == 'failure' ||
           needs.prep.result == 'failure' ||
           needs.build-locale.result == 'failure'
         env:
@@ -4002,6 +4046,7 @@ jobs:
           always() && !cancelled() && steps.open.outcome != 'success' &&
           (needs.validate-promotion-trigger.result == 'failure' ||
            needs.matrix-setup.result == 'failure' ||
+           needs.seo-source-gate.result == 'failure' ||
            needs.prep.result == 'failure' ||
            needs.build-locale.result == 'failure')
         env:
