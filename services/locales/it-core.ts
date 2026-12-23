@@ -998,6 +998,8 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.noResponseGuarantee': 'La risposta e l’assunzione dipendono dall’azienda e non sono garantite.',
  'jobBoard.assisted.checkoutRetry': 'Riprova ad aprire il pagamento',
  'jobBoard.assisted.checkoutContinue': 'Continua al pagamento sicuro',
+ 'jobBoard.assisted.signInAndPay': 'Accedi e paga {price}',
+ 'jobBoard.assisted.signInAndContinue': 'Accedi e continua',
  'jobBoard.concierge.eyebrow': 'Ricerca lavoro automatizzata',
  'jobBoard.concierge.title': 'Automatizza la tua ricerca di lavoro in Svizzera',
  'jobBoard.concierge.description': 'Per 30 giorni il servizio cerca le posizioni compatibili con il tuo profilo, prepara CV, lettera e risposte su misura e organizza le candidature. Una candidatura mirata e tempestiva può aumentare le probabilità di ottenere un colloquio; non garantiamo però risposte o assunzioni.',

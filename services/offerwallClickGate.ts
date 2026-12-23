@@ -49,7 +49,9 @@
  * watch aborted) is marked and stays hidden alone for the page view, and the
  * stage rule comes down: at once when it is already in the page, otherwise
  * when Google renders it (the scroll lock it then takes is put back) or at
- * the appear timeout. Other Funding Choices messages are never kept hidden.
+ * the appear timeout. Which message is the Offerwall cannot be told before it
+ * renders, so every Funding Choices message that appears after the release is
+ * hidden this way, the consent one aside.
  *
  * That parked Offerwall is the one a later "Candidati" click on the same page
  * reuses (`showParkedOfferwall`): the gate is `released` by then, and Funding
@@ -481,13 +483,19 @@ function watchOfferwall({
       // verdict the choice stays open): a lock taken later is Google's.
       let bodyOverflow: string | null = null;
       let restoreTicks = 0;
+      // The restore lifts a lock and never adds one: the choice may have closed and released its own in
+      // between. A `hidden` read while a closing choice still held the page is not one to put back.
+      const liftLock = (value: string) => {
+        if (doc.body?.style.overflow !== 'hidden') return;
+        doc.body.style.overflow = value === 'hidden' && options.signal?.aborted ? '' : value;
+      };
       const deadline = releasedAt + Math.max(appearTimeoutMs, OFFERWALL_DISCARD_WATCH_MS);
       const sweep = win.setInterval(() => {
         const overflow = doc.body?.style.overflow ?? '';
         if (bodyOverflow === null || (restoreTicks === 0 && overflow !== 'hidden')) bodyOverflow = overflow;
         if (restoreTicks > 0) {
           // Google may take the lock a moment after the root lands.
-          if (doc.body) doc.body.style.overflow = bodyOverflow;
+          liftLock(bodyOverflow);
           restoreTicks -= 1;
           if (restoreTicks === 0) win.clearInterval(sweep);
           return;
@@ -496,7 +504,7 @@ function watchOfferwall({
         if (late.length) {
           hideDiscardedOfferwall(doc, late);
           revealStagedOfferwall(doc);
-          if (doc.body) doc.body.style.overflow = bodyOverflow;
+          liftLock(bodyOverflow);
           restoreTicks = 2;
           return;
         }

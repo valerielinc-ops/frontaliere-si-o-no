@@ -59,7 +59,14 @@ export interface AssistedApplicationCheckoutInput {
   successUrl: string;
   cancelUrl: string;
   requestKey?: string;
+  /**
+   * `auto`: the offer opened the order by itself; `explicit`: the candidate asked to pay. Not part of the
+   * checkout identity: a later `explicit` request with the same key promotes the same order.
+   */
+  checkoutInitiation?: AssistedCheckoutInitiation;
 }
+
+export type AssistedCheckoutInitiation = 'auto' | 'explicit';
 
 export interface AssistedApplicationCheckoutStripeResult {
   ok: true;
@@ -254,40 +261,25 @@ async function loadAssistedApplicationAuth() {
     import('firebase/auth'),
   ]);
   const auth = authModule.getAuth(await getApp());
-  return { auth, authModule };
-}
-
-/** Restore the existing session in idle. Anonymous sign-in stays in the checkout path. */
-export async function preloadAssistedApplicationAuth(): Promise<void> {
-  if (typeof window === 'undefined') return;
-  const { auth } = await loadAssistedApplicationAuth();
-  await auth.authStateReady?.();
+  return { auth };
 }
 
 /**
- * The upload rules need a Firebase owner. Prefer the existing account; when
- * the visitor is anonymous, use Firebase Anonymous Auth only for this funnel.
- * If the provider is disabled in the project, the caller can fall back to the
- * normal sign-in route without ever creating an unowned paid order.
+ * The session this browser already holds, or null. It never creates one: anonymous sign-in is off in
+ * Identity Platform, and a visitor without an account signs in from the offer's own button.
  */
-export async function ensureAssistedApplicationAuth(): Promise<any | null> {
+export async function restoreAssistedApplicationSession(): Promise<any | null> {
   if (typeof window === 'undefined') return null;
 
-  const { auth, authModule } = await loadAssistedApplicationAuth();
-  if (auth.currentUser) return auth.currentUser;
+  const { auth } = await loadAssistedApplicationAuth();
+  if (!auth.currentUser) await auth.authStateReady?.();
+  const user = auth.currentUser;
+  return user && user.isAnonymous !== true ? user : null;
+}
 
-  await auth.authStateReady?.();
-  if (auth.currentUser) return auth.currentUser;
-
-  try {
-    const result = await authModule.signInAnonymously(auth);
-    return result?.user || null;
-  } catch (error) {
-    // Anonymous Auth may be disabled in a project; surface one stable caller
-    // error so the UI can route the visitor to the existing sign-in flow.
-    const code = getAssistedApplicationCheckoutErrorCode(error);
-    throw checkoutError(code === 'unknown' ? 'assisted_application_auth_failed' : code);
-  }
+/** Restore the existing session in idle, ahead of the checkout. */
+export async function preloadAssistedApplicationAuth(): Promise<void> {
+  await restoreAssistedApplicationSession();
 }
 
 /**

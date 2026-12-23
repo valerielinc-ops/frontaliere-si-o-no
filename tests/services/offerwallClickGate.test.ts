@@ -547,6 +547,22 @@ describe('offerwallClickGate', () => {
       expect(document.body.style.overflow).toBe('auto');
     });
 
+    it('never writes the closing choice\'s lock back on the page', async () => {
+      // Google renders right after the choice closed, before the first sweep reads the page.
+      document.body.style.overflow = 'hidden';
+      holdOfferwall();
+      const controller = new AbortController();
+      void releaseHeldOfferwall({ staged: true, signal: controller.signal });
+      await vi.advanceTimersByTimeAsync(400);
+      controller.abort();
+      document.body.style.overflow = '';
+      mountRoot('fc-message-root');
+      document.body.style.overflow = 'hidden';
+
+      await vi.advanceTimersByTimeAsync(800);
+      expect(document.body.style.overflow).toBe('');
+    });
+
     it('takes the stage down once a late render can no longer come after the choice closed', async () => {
       holdOfferwall();
       const controller = new AbortController();
@@ -720,6 +736,23 @@ describe('offerwallClickGate', () => {
       expect(consent.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(false);
       expect(document.body.style.overflow).toBe('');
       expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('leaves the page unlocked when the choice closes while the late Offerwall is being hidden', async () => {
+      document.body.style.overflow = 'hidden';
+      holdOfferwall();
+      const pending = releaseHeldOfferwall({ staged: true });
+      setVerdict(BLOCKED);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toEqual({ outcome: 'not_shown', reason: 'ad_blocked' });
+
+      // Google renders under the choice's own lock; the choice closes one sweep later.
+      const root = mountRoot('fc-message-root');
+      await vi.advanceTimersByTimeAsync(200);
+      expect(root.hasAttribute(OFFERWALL_DISCARDED_ATTR)).toBe(true);
+      document.body.style.overflow = '';
+      await vi.advanceTimersByTimeAsync(800);
+      expect(document.body.style.overflow).toBe('');
     });
 
     it('stops watching for a late Offerwall that never comes', async () => {

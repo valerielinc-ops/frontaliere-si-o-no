@@ -32,7 +32,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
       const result = await createAssistedApplicationCheckout({
         proposalId: proposal.proposalId, requestKey: proposal.proposalId,
         jobId: proposal.jobId, jobUrl: proposal.jobUrl, jobTitle: proposal.title,
-        companyId: proposal.company, companyName: proposal.company, experimentVariant: 'control',
+        companyId: proposal.company, companyName: proposal.company, experimentVariant: 'control', checkoutInitiation: 'explicit',
         successUrl: successUrl().href, cancelUrl: window.location.href,
       }, user);
       if (result.paymentProvider === 'sumup') setPayment(result);

@@ -32,6 +32,7 @@ import {
   resolveAssistedApplicationVariant,
   shouldSuppressAssistedApplicationEvent,
   trackAssistedApplicationEvent,
+  useAssistedApplicationBoardSingleScreen,
   useAssistedApplicationCopyVariant,
   useAssistedApplicationVariant,
 } from '../services/assistedApplicationExperiment';
@@ -212,6 +213,32 @@ describe('assisted application funnel events', () => {
     expect(mocks.trackExperimentEvent).toHaveBeenCalledTimes(2);
   });
 
+  it('records who started a checkout and mirrors into the experiments only the ones a tap asked for', () => {
+    const context = { variant: 'assisted_application' as const, copy_variant: 'time_saved' as const, jobId: 'job-42', companyId: 'company-acme' };
+    trackAssistedApplicationEvent('checkout_started', { ...context, details: 'auto' });
+    expect(mocks.trackExperimentEvent.mock.calls.map(([name]) => name)).toEqual(['checkout_started']);
+    expect(mocks.trackExperimentEvent.mock.calls[0][1]).toMatchObject({ details: 'auto' });
+
+    mocks.trackExperimentEvent.mockClear();
+    trackAssistedApplicationEvent('checkout_started', { ...context, details: 'tap' });
+    expect(mocks.trackExperimentEvent.mock.calls.map(([name]) => name)).toEqual(['checkout_started', 'aa_copy_started_time_saved']);
+  });
+
+  it('keeps the server error code next to the response shape of a failed checkout', () => {
+    trackAssistedApplicationEvent('checkout_failed', {
+      variant: 'assisted_application',
+      jobId: 'job-42',
+      companyId: 'company-acme',
+      reason: 'session_creation_failed',
+      error_code: 'assisted_application_rate_limited',
+      details: 'status:429',
+    });
+
+    expect(mocks.trackExperimentEvent).toHaveBeenCalledWith('checkout_failed', expect.objectContaining({
+      details: 'assisted_application_rate_limited;status:429',
+    }));
+  });
+
   it('keeps administrator-only events outside the copy experiment', () => {
     trackAssistedApplicationEvent('refund_issued', {
       variant: 'assisted_application',
@@ -266,5 +293,15 @@ describe('Offerwall paid fallback', () => {
     const failing = renderHook(() => useOfferwallPaidFallback(true));
     await waitFor(() => expect(getConfigValueMock).toHaveBeenCalled());
     expect(failing.result.current).toBe(false);
+  });
+});
+
+describe('board single screen switch', () => {
+  it('is unknown while Remote Config is read, then on only for the opt-in', async () => {
+    const { getPublicConfigValue } = await import('@/services/firebase');
+    vi.mocked(getPublicConfigValue).mockResolvedValueOnce('on');
+    const { result } = renderHook(() => useAssistedApplicationBoardSingleScreen());
+    expect(result.current).toBeNull();
+    await waitFor(() => expect(result.current).toBe(true));
   });
 });

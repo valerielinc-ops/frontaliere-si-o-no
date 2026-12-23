@@ -156,11 +156,13 @@ export default function PasteLinkApplicationPage({
         jobTitle: found.title,
         location: found.location || null,
         experimentVariant: 'control',
+        // The candidate pasted the link to have this application sent.
+        checkoutInitiation: 'explicit',
         successUrl: currentPath,
         cancelUrl: currentPath,
       }, authUser);
       if (run !== checkoutRunRef.current) return;
-      trackAssistedApplicationEvent('checkout_started', eventContext(found.jobId, { price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS }));
+      trackAssistedApplicationEvent('checkout_started', eventContext(found.jobId, { price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS, details: 'tap' }));
       if ('resumePaidOrder' in result && result.resumePaidOrder === true) {
         window.location.assign(result.url);
         return;

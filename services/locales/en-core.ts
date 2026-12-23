@@ -959,6 +959,8 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.noResponseGuarantee': 'The company decides whether to reply or hire; neither is guaranteed.',
  'jobBoard.assisted.checkoutRetry': 'Try payment again',
  'jobBoard.assisted.checkoutContinue': 'Continue to secure payment',
+ 'jobBoard.assisted.signInAndPay': 'Sign in and pay {price}',
+ 'jobBoard.assisted.signInAndContinue': 'Sign in and continue',
  'jobBoard.concierge.eyebrow': 'Automated job search',
  'jobBoard.concierge.title': 'Automate your job search in Switzerland',
  'jobBoard.concierge.description': 'For 30 days the service looks for positions that fit your profile, prepares tailored CVs, cover letters and answers, and organises your applications. A targeted, timely application can improve your chances of reaching an interview; replies and hiring are not guaranteed.',
