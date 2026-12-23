@@ -7,6 +7,7 @@ import {
   isJobBoardSitemapDetailPath,
 } from "./job-board-detail-path.mjs";
 import { SITEMAP_SHARD_CAP } from "./sitemap-limits.mjs";
+import { DATASET_MIN_RECORDS } from "./indexing-jobs-dataset.mjs";
 
 const URL_BLOCK_RX = /<url>[\s\S]*?<\/url>/g;
 const LOC_RX = /<loc>\s*([^<]+?)\s*<\/loc>/;
@@ -153,8 +154,9 @@ function localeSlugKey(route) {
 /**
  * Index the current URLs of the active jobs by every address they had: the
  * current slug (the canton may have changed), the previous slugs, and the paths
- * this lane published before. The returned lookup answers "which active job was
- * at this old URL, and where is it now, in the same language?".
+ * published before, by this lane or by the full deploy. The returned lookup
+ * answers "which active job was at this old URL, and where is it now, in the
+ * same language?".
  */
 export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords = []) {
   const currentLocsByKey = new Map();
@@ -163,11 +165,12 @@ export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords =
     if (!locs) currentLocsByKey.set(key, [loc]);
     else if (!locs.includes(loc)) locs.push(loc);
   };
-  const previousPathsById = new Map(
-    publishedRecords
-      .filter(({ previousPaths }) => previousPaths?.length > 0)
-      .map(({ id, previousPaths }) => [id, previousPaths.map(localeSlugKey)]),
-  );
+  const previousPathsById = new Map();
+  for (const { id, previousPaths } of publishedRecords) {
+    if (!previousPaths?.length) continue;
+    const known = previousPathsById.get(id) || [];
+    previousPathsById.set(id, [...known, ...previousPaths.map(localeSlugKey)]);
+  }
   for (const job of jobs) {
     for (const route of pathsForJob(job)) {
       const { locale, key } = localeSlugKey(route);
@@ -183,6 +186,30 @@ export function indexActiveJobReplacements(jobs, pathsForJob, publishedRecords =
     }
   }
   return (oldLoc) => currentLocsByKey.get(localeSlugKey(new URL(oldLoc).pathname).key) || [];
+}
+
+/**
+ * The addresses the last full deploy gave to every job, as records for
+ * {@link indexActiveJobReplacements}. The housekeeping pass rewrites slugs in
+ * memory on every run, so the crawler data never records the address a deploy
+ * served: only the slug map the deploy publishes has it. A job dropped as a
+ * duplicate hands its addresses to the posting that was kept.
+ */
+export function deployedJobAddressRecords(slugMap, pathsForRow, retainedIds = new Map()) {
+  if (!Array.isArray(slugMap) || slugMap.length < DATASET_MIN_RECORDS) {
+    throw new Error("[jobs-fast-sitemap] the deployed slug map is missing or truncated");
+  }
+  const records = [];
+  for (const row of slugMap) {
+    if (!row?.id) continue;
+    let id = row.id;
+    for (const seen = new Set(); retainedIds.has(id) && !seen.has(id);) {
+      seen.add(id);
+      id = retainedIds.get(id);
+    }
+    records.push({ id, previousPaths: pathsForRow(row) });
+  }
+  return records;
 }
 
 /**

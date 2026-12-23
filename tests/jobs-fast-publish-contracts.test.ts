@@ -21,6 +21,7 @@ import {
   prepareOffloadedPages,
   MAX_SITEMAP_REMOVALS_PER_RUN,
   prepareSitemapUpdates,
+  formatSitemapRemovals,
   publishPreparedFastBatch,
   previousJobSitemapEntriesToRemove,
   pruneAssetDeferredRelatedLinks,
@@ -44,7 +45,7 @@ import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPa
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
 import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
-import { indexActiveJobReplacements } from "../scripts/lib/jobs-fast-sitemap.mjs";
+import { deployedJobAddressRecords, indexActiveJobReplacements } from "../scripts/lib/jobs-fast-sitemap.mjs";
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -413,7 +414,7 @@ describe("jobs fast-publish sitemap ownership", () => {
     const slugToSection = new Map([["jobs-in-luzern", "lucerna"], ["jobs-in-zurich", "zurigo"]]);
     const sectionSlugs = { lucerna: { it: "lucerna" }, zurigo: { it: "zurigo" } };
     const plan = async ({ root = [itOld], zurich = [] as string[], sitemapEntries = [] as any[], previousPaths = [] as string[],
-      allowed = [itNew, deNew], jobs = [job] as any[], legacy = [] as string[] } = {}) => {
+      allowed = [itNew, deNew], jobs = [job] as any[], legacy = [] as string[], published = [] as any[] } = {}) => {
       const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
       const files: Record<string, string> = {
         "sitemap-jobs-lucerna-de.xml": urlset(deOld, retired),
@@ -426,7 +427,7 @@ describe("jobs fast-publish sitemap ownership", () => {
           { pages: [], sitemapEntries }, temp, previousPaths, slugToSection, sectionSlugs, new Set(allowed),
           new Set([itNew, deNew]), urlset(...root),
           async (url: string) => files[url.slice(apex.length + 1)],
-          { replacementLocsFor: indexActiveJobReplacements(jobs, () => [itNew, deNew].map((loc) => loc.slice(apex.length))) },
+          { replacementLocsFor: indexActiveJobReplacements(jobs, () => [itNew, deNew].map((loc) => loc.slice(apex.length)), published) },
         );
         return [...result.removalsByPath.values()].flatMap((locs) => [...locs]).sort();
       } finally {
@@ -463,6 +464,40 @@ describe("jobs fast-publish sitemap ownership", () => {
       expect(lookup(deOld)).toEqual([deNew]);
       expect(lookup(retired)).toEqual([]);
     });
+
+    // Run 51410582802: 244 URLs of 126 active jobs left the sitemaps because the
+    // housekeeping rewrite had given the deployed slug, which no crawler field records.
+    describe("addresses only the last deploy knew", () => {
+      const filler = Array.from({ length: 1000 }, (_, i) => ({ id: `other-${i}`, slug: `altro-${i}`, canton: "ZH" }));
+      const pathsForRow = (row: any) => [`/cerca-lavoro-lucerna/${row.slug}/`, `/de/jobs-in-luzern/${row.slugByLocale?.de || row.slug}/`];
+      const row = { id: "job-1", slug: "muratore-esempio-lucerna", slugByLocale: { de: "maurer-esempio-luzern" }, canton: "LU" };
+      const bare = [{ id: "job-1" }];
+
+      it("holds the deployed URL of an active job until its new URL is in a sitemap", async () => {
+        expect(await plan({ jobs: bare })).toContain(deOld);
+        expect(await plan({ jobs: bare, published: deployedJobAddressRecords([row, ...filler], pathsForRow) })).toEqual([retired]);
+      });
+
+      it("adds the deployed addresses to the ones this lane published, for the same job", () => {
+        const lane = { id: "job-1", previousPaths: ["/de/jobs-in-luzern/maurer-lane-luzern/"] };
+        const lookup = indexActiveJobReplacements(bare, () => [deNew.slice(apex.length)],
+          [lane, ...deployedJobAddressRecords([row, ...filler], pathsForRow)]);
+        expect(lookup(`${apex}/de/jobs-in-luzern/maurer-lane-luzern/`)).toEqual([deNew]);
+        expect(lookup(deOld)).toEqual([deNew]);
+      });
+
+      it("hands the address of a dropped duplicate to the posting that was kept", () => {
+        const records = deployedJobAddressRecords([{ ...row, id: "job-2" }, ...filler], pathsForRow,
+          new Map([["job-2", "job-3"], ["job-3", "job-1"]]));
+        const lookup = indexActiveJobReplacements(bare, () => [deNew.slice(apex.length)], records);
+        expect(lookup(deOld)).toEqual([deNew]);
+        expect(() => deployedJobAddressRecords([{ ...row, id: "a" }, ...filler], pathsForRow, new Map([["a", "b"], ["b", "a"]]))).not.toThrow();
+      });
+
+      it("refuses a missing or truncated slug map instead of treating active jobs as retired", () => {
+        for (const map of [null, {}, [row]]) expect(() => deployedJobAddressRecords(map as any, pathsForRow)).toThrow("slug map");
+      });
+    });
   });
   it("removes nothing when the removals are over the cap, and still adds the new job", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
@@ -480,16 +515,20 @@ describe("jobs fast-publish sitemap ownership", () => {
         );
         const xml = result.updates.get("/sitemap-jobs.xml");
         expect(xml).toContain(added);
-        return { left: xml.split("annuncio-ritirato-").length - 1, blocked: result.blockedRemovals, recorded: result.removalsByPath.size };
+        return {
+          left: xml.split("annuncio-ritirato-").length - 1, blocked: result.blockedRemovals, recorded: result.removalsByPath.size,
+          listed: formatSitemapRemovals(result.blockedRemovals > 0 ? result.refusedRemovals : result.removalsByPath).split("\n").length - 1,
+        };
       } finally {
         rmSync(temp, { recursive: true, force: true });
       }
     };
     try {
-      expect(await plan(MAX_SITEMAP_REMOVALS_PER_RUN)).toEqual({ left: 0, blocked: 0, recorded: 1 });
+      expect(await plan(MAX_SITEMAP_REMOVALS_PER_RUN)).toEqual({ left: 0, blocked: 0, recorded: 1, listed: MAX_SITEMAP_REMOVALS_PER_RUN });
       expect(log.mock.calls.flat().join("\n")).not.toContain("::error");
       const over = MAX_SITEMAP_REMOVALS_PER_RUN + 1;
-      expect(await plan(over)).toEqual({ left: over, blocked: over, recorded: 0 });
+      expect(await plan(over)).toEqual({ left: over, blocked: over, recorded: 0, listed: over });
+      expect(log.mock.calls.flat().join("\n")).toContain(`sitemap details not in the full build=${over} held=0 to_remove=${over}`);
       expect(log.mock.calls.flat().join("\n")).toContain("::error title=Job sitemap removals blocked::");
       // Measured on 22-23 December 2026: sound runs up to 524, faulty ones from 4169.
       expect(MAX_SITEMAP_REMOVALS_PER_RUN).toBeGreaterThan(524);
