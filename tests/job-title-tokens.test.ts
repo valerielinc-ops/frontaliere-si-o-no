@@ -61,7 +61,7 @@ describe('distinct job titles', () => {
     ], 'it')).toEqual([
       'Polimeccanico/a — STA Personal AG a Sursee | Frontaliere Ticino',
       'Polimeccanico/a - Produzione CNC a Sursee | Frontaliere Ticino',
-      'Polimeccanico/a - Produzione CNC a Sursee · STA Personal',
+      'Polimeccanico/a — STA Personal AG a Sursee · CHF 60-85k',
     ]);
   });
 
