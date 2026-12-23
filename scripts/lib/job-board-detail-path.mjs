@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  createCantonResolvers,
   SECTION_LEGACY_TI,
   TI_LEGACY_CITY_HUB_SLUGS,
 } from '../../build-plugins/shared/cantonResolvers.mjs';
@@ -19,6 +20,7 @@ export { JOB_BOARD_DETAIL_PATH_RE, parseJobBoardDetailPath };
 const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data');
 let matcher;
 let isJobBoardPartTimeLandingPath;
+let isKnownCityHubSlug;
 
 /**
  * Sparse-checkout adapter for tools that need the route helper without the
@@ -33,6 +35,7 @@ function getMatcher() {
     const cantonSlugFile = read('canton-url-slugs.json');
     const municipalitiesFile = read('canton-municipalities.json');
     ({ isJobBoardPartTimeLandingPath } = createJobPartTimeLandingMatcher(cantonSlugFile, municipalitiesFile));
+    ({ isKnownCityHubSlug } = createCantonResolvers({ cantonSlugFile, municipalitiesFile }));
     matcher = createJobBoardDetailPathMatcher({
       cantonSlugFile,
       municipalitiesFile,
@@ -105,6 +108,10 @@ export function isJobBoardSitemapDetailPath(input) {
   if (isJobBoardSectorHubPath(input)) return false;
   // Stale-route cleanup must have the registry before it can exclude editorial landings.
   if (!isJobBoardPartTimeLandingPath || isJobBoardPartTimeLandingPath(input)) return false;
+  // The Ticino section emits a hub for every municipality, not only for the five
+  // legacy ones the route matcher knows.
+  const { locale, section, tail } = parseJobBoardDetailPath(input);
+  if (section === SECTION_LEGACY_TI[locale] && tail.length === 1 && isKnownCityHubSlug(tail[0], 'TI')) return false;
   const slug = String(input).split('/').filter(Boolean).at(-1)?.toLowerCase() || '';
   return (
     !NON_DETAIL_EXACT_SLUGS.has(slug) &&

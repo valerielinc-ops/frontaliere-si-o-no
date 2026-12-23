@@ -83,6 +83,16 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: node scripts/assemble-jobs-dataset.mjs --stats
 
+      # Same pass, same env as the prep job of deploy.yml. It repairs slugs, gives
+      # one URL per job in every language and drops duplicate postings, so without
+      # it this lane computes other addresses than the full build and removes the
+      # full build's live job pages from the sitemaps after every deploy.
+      - name: Housekeeping (cross-crawler dedup + locale hardening)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          JOBS_SKIP_URL_VALIDATION: '1'
+        run: node scripts/cleanup-jobs.mjs
+
       - name: Render and publish active-job delta
         id: fast-publish
         if: steps.gate.outputs.run == 'true'

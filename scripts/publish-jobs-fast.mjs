@@ -71,6 +71,7 @@ import {
   getEmittedJobCategoryHubLocs,
   getJobSitemapAllowlist,
 } from "../build-plugins/shared/buildSignals.ts";
+import { resolveEditorialJobLandingDescriptor } from "../build-plugins/jobEditorialLanding.ts";
 import {
   isListingInventoryJob,
   normalizeListingIdentity,
@@ -1193,6 +1194,7 @@ export async function prepareSitemapUpdates(
     activeSitemapSources,
     fullBuildSitemapLocs,
     getEmittedJobCategoryHubLocs(),
+    { isEditorialLandingSlug: (slug) => resolveEditorialJobLandingDescriptor(slug) !== null },
   );
   const stalePublishedCount = [...stalePublishedRemovals.values()].reduce(
     (count, locs) => count + locs.size,

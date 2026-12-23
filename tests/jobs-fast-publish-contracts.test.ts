@@ -375,6 +375,30 @@ describe("jobs fast-publish sitemap ownership", () => {
       rmSync(temp, { recursive: true, force: true });
     }
   });
+  it("removes a retired detail from the live root but keeps the editorial landings beside it", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
+    const landings = [
+      "/cerca-lavoro-soletta/cliniche-soletta/",
+      "/cerca-lavoro-glarona/infermieri-in-glarona/",
+      "/cerca-lavoro-uri/offerte-di-lavoro-uri-oggi/",
+      "/cerca-lavoro-ticino/lavoro-weekend-ticino/",
+      "/cerca-lavoro-ticino/brissago/",
+    ].map((route) => apex + route);
+    const retired = `${apex}/cerca-lavoro-soletta/annuncio-ritirato/`;
+    const urlset = `<?xml version="1.0"?><urlset>${[...landings, retired].map((loc) => `<url><loc>${loc}</loc></url>`).join("")}</urlset>`;
+    const emptyIndex = '<?xml version="1.0"?><sitemapindex></sitemapindex>';
+    try {
+      const plan = await prepareSitemapUpdates(
+        { pages: [], sitemapEntries: [] }, temp, [], new Map(), {}, new Set(),
+        new Set(), urlset, async () => emptyIndex,
+      );
+      const updated = plan.updates.get("/sitemap-jobs.xml");
+      expect(updated).not.toContain(retired);
+      for (const landing of landings) expect(updated).toContain(landing);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
   it("does not copy a Pages continuation loc into the edge root", async () => {
     const temp = mkdtempSync(join(tmpdir(), "jobs-fast-sitemaps-"));
     const loc = apex + "/cerca-lavoro-zurigo/esempio/";

@@ -84,12 +84,15 @@ export function listActiveJobSitemapFilenames(indexXml) {
  * disappeared. Firestore previous-path state cannot see a stable ID that was
  * retired entirely, so the live sitemap is the authoritative cleanup input.
  * Only the shared positive detail matcher is eligible; hubs and other URLs
- * remain untouched by construction.
+ * remain untouched by construction. The editorial landings (nurses, clinics,
+ * jobs today...) share the shape of a detail and their registry is TypeScript,
+ * so the publisher passes it in as `isEditorialLandingSlug`.
  */
 export function stalePublishedActiveJobDetailLocs(
   sitemapXmlByPath,
   fullBuildSitemapLocs,
   emittedCategoryHubLocs = null,
+  { isEditorialLandingSlug = () => false } = {},
 ) {
   if (!(sitemapXmlByPath instanceof Map)) {
     throw new Error("[jobs-fast-sitemap] sitemap sources must be a Map");
@@ -124,11 +127,13 @@ export function stalePublishedActiveJobDetailLocs(
         continue;
       }
       const loc = parsed.href;
+      // First of all: a "Category Manager" job has the slug prefix of a hub.
+      if (fullBuildSitemapLocs.has(loc)) continue;
       if (isJobBoardCategoryHubPath(parsed.pathname)) {
         if (emittedCategoryHubLocs === null || emittedCategoryHubLocs.has(loc)) continue;
       } else if (
         !isJobBoardSitemapDetailPath(parsed.pathname) ||
-        fullBuildSitemapLocs.has(loc)
+        isEditorialLandingSlug(parsed.pathname.split("/").filter(Boolean).at(-1))
       ) {
         continue;
       }
