@@ -342,6 +342,9 @@ import { renderLatestPostingKicker, renderLatestPostingTime } from './shared/lat
 import { renderCompanyHubFrontalierContext } from './shared/companyHubFrontalierContext';
 import { publicEmployerHubCopy } from './shared/publicEmployerCopy';
 import { publicEmployerOfJobs } from './shared/publicEmployers';
+import { planPublicAdminCantons } from './shared/publicAdminCantons';
+import { publicAdminCantonLink, publicAdminEmployerLink } from './shared/publicAdminLinks';
+import { PUBLIC_ADMIN_SEGMENT, takesPublicAdminSlug } from './shared/publicAdminPaths';
 import { openListingDeadline } from './shared/publicSectorListings';
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
 import { resolveHubCompanyKey } from './shared/companyFollowIdentity';
@@ -1227,6 +1230,7 @@ export function buildReservedHubSlugs(): Set<string> {
   for (const slug of Object.values(HUB_SLUG_BY_LOCALE[locale])) reserved.add(slug);
  }
  for (const slug of SEO_HUB_RESERVED_SLUGS) reserved.add(slug);
+ for (const slug of Object.values(PUBLIC_ADMIN_SEGMENT)) reserved.add(slug);
  return reserved;
 }
 
@@ -3163,7 +3167,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
   if (exclusionReason !== null) continue;
   const normalized = normalizeListingIdentity(rawJob);
-  if (normalized.slug) activeCandidates.push(normalized);
+  if (normalized.slug && !takesPublicAdminSlug(normalized)) activeCandidates.push(normalized);
  }
  let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
   activeCandidates.sort(compareActiveJobsByStableOrder),
@@ -6102,6 +6106,20 @@ ${staticAnalyticsHtml}
  };
 
  const publicEmployerNow = Date.now();
+ // Which cantons have the «public administration» page: the same decision as
+ // the plugin that writes it. A ledger that cannot answer stops that plugin,
+ // so here it only costs the link.
+ const publicAdminPlan = planPublicAdminCantons(validJobs, {
+  now: publicEmployerNow,
+  isPublished: (paths) => {
+   try {
+    return trafficFilter.isPublished(paths);
+   } catch (err) {
+    console.warn('[jobs-seo-pages] public administration links: publication ledger unreadable', err);
+    return false;
+   }
+  },
+ });
  /**
   * Render a single open-role `<li>` card. Delegates to the SPA-matching
   * shared renderer (`build-plugins/shared/jobCardHtml.ts`) and injects the
@@ -10500,7 +10518,7 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)} ansehen`
  : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
- const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale, !!publicEmployer)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>`;
+ const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale, !!publicEmployer)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, fullSlug.slice(companyRoutePrefix[locale].length + 1))}`;
  const html = buildSeoPageHtml({
  locale,
  title: pageTitle,
@@ -10720,7 +10738,7 @@ ${staticAnalyticsHtml}
  const heroCtaLabel = locale === 'it' ? 'Vedi le offerte' : locale === 'en' ? 'View open roles' : locale === 'de' ? 'Offene Stellen ansehen' : 'Voir les postes ouverts';
  const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(publicCopy?.name ?? companyName)}</span></nav>`;
  const heroHtml = `<header class="company-hub-hero" aria-labelledby="company-hub-title"><div class="company-hub-hero-grid"><div class="company-hub-identity">${companyHubLogoHtml(companyName, companyHubLogoKey, cappedJobs)}<div class="company-hub-identity-copy"><h1 id="company-hub-title" class="company-hub-title">${esc(pageHeading)}</h1><p class="company-hub-lede">${esc(pageDesc)}</p><div class="company-hub-facts" role="list"><span class="company-hub-fact" role="listitem"><strong>${companyJobs.length}</strong> ${esc(activeLabel)}</span><span class="company-hub-fact" role="listitem"><strong>${companyLocations.length}</strong> ${esc(locationsLabel)} · ${esc(cDisplay)}</span><span class="company-hub-fact company-hub-fact-muted" role="listitem">${esc(refreshedLabel)}</span></div></div></div><div class="company-hub-hero-actions"><a class="company-hub-primary-action" href="#company-openings">${esc(heroCtaLabel)}</a>${companyFollowHtml}</div></div></header>`;
- const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p></section>`;
+ const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, cSlug)}</section>`;
  const bodyHtml = `${breadcrumbHtml}\n${heroHtml}\n${openingsHtml}\n${companyLocationsHtml}\n${salaryBlockHtml}\n${alsoHiringHtml}\n${faqHtml}\n${marketSection}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, cantonDisplay: cDisplay, cantonSlot: 'company-landing', cantonEntityName: companyName }))}`;
  // Use buildSeoPageHtml (NOT buildSimplePage) so the page emits
  // `<main class="seo-static-content">` OUTSIDE `<div id="root">` +
@@ -13001,6 +13019,7 @@ ${staticAnalyticsHtml}
        // Every canton hub links the 72-hour recency hub (same anchor text and
        // href as the Ticino hub block, one definition in recencyHubLink).
        `<a class="s-_B_R2g" data-recency-hub-link href="${recencyHubPath(entry.locale)}">${esc(RECENCY_HUB_LINK_LABEL[entry.locale])}</a>` +
+       publicAdminCantonLink(publicAdminPlan, entry.locale, entry.key, 's-_B_R2g') +
        `</nav>`;
      // P6 — aggregator landing (`/cerca-lavoro-svizzera/`) lists every
      // canton section so the link graph fans out from one root URL.
