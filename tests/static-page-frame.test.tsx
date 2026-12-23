@@ -276,6 +276,15 @@ describe('static page frame — ownership', () => {
     expect(staticPageFrameFor('/tasse-e-pensione/')).toBeNull();
   });
 
+  it('drops from the copy the blocks the view prints from the same records', () => {
+    document.body.innerHTML = toolPage.replace('</h1>', '</h1><p>Lede.</p><section><h2 id="official-withholding-tables-title">Tabelle</h2></section>');
+    const frame = captureStaticPageFrame(rootElement(), tool, '/tasse-e-pensione/scadenze-fiscali/');
+    const text = (nodes?: readonly Node[]) => nodes?.map((node) => node.textContent).join('|') ?? '';
+    expect(text(frame?.body?.nodes)).toContain('Tabelle');
+    expect(text(frame?.bodyAfterView?.nodes)).not.toContain('Tabelle');
+    expect(frame?.bodyAfterView?.nodes.length).toBe((frame?.body?.nodes.length ?? 0) - 1);
+  });
+
   it('follows the router when a section index takes the URL of its default tool', () => {
     document.body.innerHTML = toolPage;
     const { route, locale } = parsePath('/compara-servizi/');

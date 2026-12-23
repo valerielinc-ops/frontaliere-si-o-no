@@ -9,6 +9,7 @@ import {
   waitForInitialPaintOpportunity,
 } from './services/initialPaintBootstrap';
 import type { StaticFallbackKind } from './services/staticFallbackHandoff';
+import { urlLocaleReady } from './services/urlLocaleReady';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -248,6 +249,7 @@ const bootstrapApp = async () => {
  hasJobBoardPreRenderedPaintContent()
    ? import('@/components/community/JobBoard').catch(() => null)
    : Promise.resolve(null),
+ urlLocaleReady(window.location.pathname),
  ]);
 
  if (homeCritical && i18n) {

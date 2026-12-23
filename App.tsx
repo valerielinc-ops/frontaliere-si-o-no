@@ -327,7 +327,7 @@ import { FOOTER_LINK_GROUP_CLASS } from '@/components/footer/footerLinkGroup';
 import type { FuelStationMapPayload } from '@/components/pages/FuelStationMap';
 
 import StaticPrefooterSlot from '@/components/shared/StaticPrefooterSlot';
-import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, ToolSuspense } from '@/components/shared/StaticPageFrame';
+import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, ToolSuspense } from '@/components/shared/StaticPageFrame';
 import { staticPageFrameFor } from '@/services/staticPageFrame';
 import SkeletonFallback, { SkeletonPageShell, SkeletonComparator, SkeletonGuide, SkeletonDashboard, SkeletonFisco, SkeletonStats, SkeletonBlog, SkeletonVita, SkeletonNewsTicker, SkeletonWeeklyFact, SkeletonInputCard, SkeletonFooterSlot } from '@/components/shared/Skeletons';
 
@@ -3236,6 +3236,7 @@ const App: React.FC = () => {
  <StaticPageFrameProvider value={staticPageFrame}>
  <StaticPageHeading />
  <Suspense fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}>
+ <StaticPageTool>
  {notFoundPath ? (
  <div className="max-w-2xl mx-auto">
  <NotFoundSuggestions
@@ -3587,6 +3588,7 @@ const App: React.FC = () => {
  <FeedbackSection />
  </div>
  )}
+ </StaticPageTool>
  <StaticPageBody />
 
  {!staticOverlay && contextualConversion && (

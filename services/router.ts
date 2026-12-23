@@ -21,6 +21,7 @@ import { STABIO_DOSSO_PETITION_PATHS } from './petitionRoute';
 import { EVENTS_ARCHIVE_SEGMENT } from './eventsArchivePaths';
 import { SLUG_TABLES, type SlugTable } from './routeSlugs.data';
 import { isCalculatorIndexPath } from './calculatorIndexPath';
+import { isServedStaticPage } from './servedStaticPage';
 import { isAdminSectionSlug } from '../components/admin/adminSections';
 import { cdnDataUrl } from './cdnDataBase';
 import { buildJobSlugRecord, jobSlugShardKey, jobSlugShardPath } from './jobSlugShards';
@@ -3858,6 +3859,12 @@ export function parsePath(pathname: string): ParseResult {
  // OAuth callback routes are handled by App.tsx useEffect — don't flag as 404
  if (pathname.startsWith('/auth/')) {
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale };
+ }
+
+ // No pattern above knows this URL, but the document on screen IS its static
+ // page: keep it, like every other build-only landing.
+ if (isServedStaticPage(pathname)) {
+ return { route: { activeTab: 'guida', guidaSubTab: 'first-day', staticOverlay: true }, locale };
  }
 
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale, notFoundPath: pathname };

@@ -19,7 +19,9 @@ test.use({
  * is read right away, after 6 s and after 20 s.
  *
  * One page per handoff: article hub, guide cover, tool inside a hub tab,
- * calculator tool, standalone tool, overlay page.
+ * calculator tool, standalone tool, overlay page, page the router has no
+ * pattern for (/eventi/altri-cantoni/ and /en/work-in-lugano/ turned into the
+ * calculator, canonical included).
  */
 const LIVE_BASE_URL = (process.env.LIVE_BASE_URL || 'https://frontaliereticino.ch').replace(/\/+$/, '');
 const SAMPLES_S = [0, 6, 20] as const;
@@ -31,9 +33,12 @@ const TARGETS = [
   '/calcola-stipendio/simula-cambio-residenza/',
   '/calcolo-tredicesima-frontaliere/',
   '/guida-tassazione-frontalieri-2026/',
+  '/eventi/altri-cantoni/',
+  '/en/work-in-lugano/',
 ] as const;
 
 interface PageContent {
+  readonly canonical: string | null;
   readonly h1: string[];
   readonly links: number;
   readonly articleLinks: number;
@@ -49,6 +54,7 @@ function readContent(page: Page, servedHtml?: string): Promise<PageContent> {
       .filter((node) => node.closest('main') && !node.closest('nav.s-eazYqN'));
     const shown = (node: HTMLElement) => !!html || node.checkVisibility();
     return {
+      canonical: source.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
       h1: Array.from(source.querySelectorAll<HTMLElement>('h1'))
         .filter(shown).map((node) => (node.textContent ?? '').replace(/\s+/g, ' ').trim()),
       links: inBody('a[href]').filter(shown).length,
@@ -79,9 +85,58 @@ for (const path of TARGETS) {
       elapsed = at;
       const live = await readContent(page);
       expect(live.h1, `H1 at ${at} s`).toEqual(served.h1);
+      expect(live.canonical, `canonical at ${at} s`).toBe(served.canonical);
       expect(live.links, `links in the page body at ${at} s`).toBeGreaterThanOrEqual(served.links);
       expect(live.articleLinks, `article links at ${at} s`).toBeGreaterThanOrEqual(served.articleLinks);
       expect(live.faq, `FAQ entries at ${at} s`).toBeGreaterThanOrEqual(served.faq);
     }
   });
 }
+
+/**
+ * The home of every other language turned its H1 into the Italian one, next to
+ * a second Italian H1, for up to a second while the language chunks loaded.
+ */
+for (const path of ['/', '/en/', '/de/', '/fr/']) {
+  test(`the home never changes its H1 while the app starts (${path})`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.addInitScript(() => {
+      const seen = new Set<string>();
+      Object.assign(window, { __h1Seen: seen });
+      const read = () => {
+        const h1 = Array.from(document.querySelectorAll('h1'), (node) => (node.textContent ?? '').trim());
+        if (h1.length) seen.add(h1.join(' | '));
+        requestAnimationFrame(read);
+      };
+      requestAnimationFrame(read);
+    });
+    await page.goto(`${LIVE_BASE_URL}${path}`, { waitUntil: 'domcontentloaded', timeout: 25_000 });
+    await page.waitForTimeout(12_000);
+    const seen = await page.evaluate(() => Array.from((window as unknown as { __h1Seen: Set<string> }).__h1Seen));
+    expect(seen, 'every H1 shown between first paint and 12 s').toHaveLength(1);
+  });
+}
+
+/**
+ * An offer page showed a skeleton with no H1 for as long as the session check
+ * took (between 6 and 12 s on a phone). What a signed-out visitor reads after
+ * that check is the contract of docs/JOB-DETAIL-RENDERING-CONTRACT.md; the
+ * title of the offer has to be there all along.
+ */
+test('a job page has its H1 at every moment of the handoff', async ({ page }) => {
+  test.setTimeout(liveRequestTimeoutMs(15_000) + 60_000);
+  const hub = await getLiveWithRetry(page.request.get.bind(page.request), `${LIVE_BASE_URL}/cerca-lavoro-ticino/`, {
+    maxRedirects: 5,
+    timeout: 15_000,
+  });
+  const jobPath = /<a[^>]+class="[^"]*jc-link[^"]*"[^>]+href="([^"]+)"|<a[^>]+href="([^"]+)"[^>]+class="[^"]*jc-link/.exec(await hub.text());
+  const href = jobPath?.[1] ?? jobPath?.[2];
+  expect(href, 'the hub links at least one offer').toBeTruthy();
+
+  await page.goto(new URL(href!, LIVE_BASE_URL).href, { waitUntil: 'domcontentloaded', timeout: 25_000 });
+  for (let second = 0; second <= 20; second += 1) {
+    const { h1 } = await readContent(page);
+    expect(h1.filter(Boolean), `H1 at ${second} s`).toHaveLength(1);
+    await page.waitForTimeout(1000);
+  }
+});

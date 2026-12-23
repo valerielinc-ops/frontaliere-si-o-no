@@ -40,6 +40,8 @@ export interface StaticPageFrame {
   heading: StaticPagePart | null;
   view: StaticPagePart | null;
   body: StaticPagePart | null;
+  /** `body` without the blocks the view prints itself: what stays once it is there. */
+  bodyAfterView: StaticPagePart | null;
 }
 
 type CapturedParts = Pick<StaticPageFrame, 'heading' | 'view' | 'body'>;
@@ -57,6 +59,21 @@ const STANDALONE_TOOL_TABS: ReadonlySet<AppRoute['activeTab']> = new Set([
   'tredicesima', 'weekly-digest', 'tool-of-week', 'sindacati', 'gamification', 'forum', 'feedback',
   'sitemap', 'glossario',
 ]);
+
+/** Served blocks a view prints from the same records: keeping them would show them twice. */
+function blocksInView(route: AppRoute): string | null {
+  if (route.activeTab === 'confronti' && route.confrontiSubTab === 'banks') return '*';
+  if (route.activeTab === 'fisco') return '#official-withholding-tables-title';
+  return null;
+}
+
+function withoutBlocks(body: StaticPagePart | null, selector: string | null): StaticPagePart | null {
+  if (!body || !selector) return body;
+  return part(
+    body.nodes.filter((node) => !(isElement(node) && (node.matches(selector) || node.querySelector(selector)))),
+    body.className,
+  );
+}
 
 /** Which routes carry a frame, and which kind. */
 export function staticPageFrameKind(route: AppRoute): StaticPageFrameKind | null {
@@ -112,15 +129,20 @@ function meaningful(nodes: readonly Node[]): Node[] {
 const part = (nodes: readonly Node[], className: string): StaticPagePart | null =>
   (nodes.length > 0 ? { nodes, className } : null);
 
-function localeVariants(main: HTMLElement): Node[] {
-  return Array.from(main.querySelectorAll<HTMLElement>('nav.seo-locale-variants'));
+/** Everything of `<main>` around the shell: related links, partner boxes, language versions. */
+function aroundShell(main: HTMLElement, shell: HTMLElement): Node[] {
+  const nodes: Node[] = [];
+  for (let inner = shell; inner !== main && inner.parentElement; inner = inner.parentElement) {
+    nodes.push(...meaningful(Array.from(inner.parentElement.childNodes)).filter((node) => node !== inner));
+  }
+  return nodes;
 }
 
 function captureDossier(main: HTMLElement, dossier: HTMLElement): CapturedParts | null {
   const children = meaningful(Array.from(dossier.childNodes));
   const copyAt = children.findIndex((node) => isElement(node) && node.matches('.guide-dossier-copy'));
   if (copyAt <= 0) return null;
-  const body = [...children.slice(copyAt), ...localeVariants(main)];
+  const body = [...children.slice(copyAt), ...aroundShell(main, dossier)];
   return {
     heading: part(children.slice(0, copyAt), dossier.className),
     view: null,
@@ -146,7 +168,7 @@ function captureArticlePage(main: HTMLElement, h1: HTMLElement): CapturedParts |
     return {
       heading: part([...before, opening], shell.className),
       view: null,
-      body: part([...after, ...localeVariants(main)], shell.className),
+      body: part([...after, ...aroundShell(main, shell)], shell.className),
     };
   }
 
@@ -163,7 +185,7 @@ function captureArticlePage(main: HTMLElement, h1: HTMLElement): CapturedParts |
   return {
     heading: part([...before, ...copy.slice(0, headingEnd)], shell.className),
     view: part(after.slice(0, gridAt + 1), shell.className),
-    body: part([...copy.slice(headingEnd), ...after.slice(gridAt + 1), ...localeVariants(main)], shell.className),
+    body: part([...copy.slice(headingEnd), ...after.slice(gridAt + 1), ...aroundShell(main, shell)], shell.className),
   };
 }
 
@@ -207,7 +229,12 @@ export function captureStaticPageFrame(
   // Heading and copy stay for good, where an empty box would be a hole.
   parts.view?.nodes.forEach((node) => releaseStaticAds(node, true));
   for (const kept of [parts.heading, parts.body]) kept?.nodes.forEach((node) => releaseStaticAds(node, false));
-  current = { kind, paths: paths.map(normalizePath), ...parts };
+  current = {
+    kind,
+    paths: paths.map(normalizePath),
+    ...parts,
+    bodyAfterView: withoutBlocks(parts.body, blocksInView(route)),
+  };
   return current;
 }
 

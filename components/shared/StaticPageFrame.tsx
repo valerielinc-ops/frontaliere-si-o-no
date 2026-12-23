@@ -90,10 +90,20 @@ export function StaticPagePending({ fallback }: { fallback: ReactNode }) {
   );
 }
 
+/**
+ * Box of the interactive view. A tool starts short and grows when its own data
+ * arrives: with the served copy right below, that copy would be on screen and
+ * jump away. It gets most of a screen from the start, so the copy begins below.
+ */
+export function StaticPageTool({ children }: { children: ReactNode }) {
+  const isTool = useStaticPageFrame()?.kind === 'tool';
+  return <div className={isTool ? 'min-h-[70svh]' : 'contents'}>{children}</div>;
+}
+
 /** Copy, FAQ and links of the served page, after the interactive view. */
 export function StaticPageBody() {
   const frame = useStaticPageFrame();
-  const body = frame?.body ?? null;
+  const body = frame?.bodyAfterView ?? null;
   const isTool = frame?.kind === 'tool';
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
