@@ -5,33 +5,45 @@
  * once, and does what its own command would have done.
  */
 
-/** The visitor never waits longer: past this the link opens the employer by itself. */
+/** Past this the link opens the employer by itself again; the held tap still waits for the view. */
 export const HELD_APPLY_MAX_MS = 10_000;
 
-let held = false;
-let gaveUp = false;
+let held: HTMLElement | null = null;
+let linkWorks = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-/** `false` when the wait is over: the caller lets the link work. */
+function showBusy(link: HTMLElement, busy: boolean): void {
+  if (busy) link.setAttribute('aria-busy', 'true');
+  else link.removeAttribute('aria-busy');
+  link.classList.toggle('animate-pulse', busy);
+}
+
+/** `false` when the link opens the employer by itself: that also answers the tap held before. */
 export function holdApplyTap(link: HTMLElement): boolean {
-  if (gaveUp) return false;
+  if (linkWorks) {
+    dropHeldApplyTap();
+    return false;
+  }
   if (held) return true;
-  held = true;
-  link.setAttribute('aria-busy', 'true');
-  link.classList.add('animate-pulse');
+  held = link;
+  showBusy(link, true);
   timer = setTimeout(() => {
-    held = false;
-    gaveUp = true;
-    link.removeAttribute('aria-busy');
-    link.classList.remove('animate-pulse');
+    linkWorks = true;
+    showBusy(link, false);
   }, HELD_APPLY_MAX_MS);
   return true;
 }
 
-/** `true` once per held tap, and never for a tap given back to the link. */
-export function takeHeldApplyTap(): boolean {
-  if (!held) return false;
-  held = false;
+/** The visitor has gone elsewhere, or has applied with another command. */
+export function dropHeldApplyTap(): void {
+  if (held) showBusy(held, false);
+  held = null;
   clearTimeout(timer);
-  return true;
+}
+
+/** `true` once per held tap, however long the view took. */
+export function takeHeldApplyTap(): boolean {
+  const taken = held !== null;
+  dropHeldApplyTap();
+  return taken;
 }

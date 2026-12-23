@@ -202,7 +202,11 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain('startInHandoff={rewardedApplicationOpenCardOnly}');
     // Its "open" click keeps the entitlement surface and opens a new tab.
     expect(jobBoardSource).toMatch(
-      /if \(rewardedApplicationOpenCardOnly\) \{[\s\S]*?redirectExternalApplication\(job, 'rewarded_application_entitlement', false\);/,
+      /if \(rewardedApplicationOpenCardOnly\) \{[\s\S]*?redirectExternalApplication\(job, openCardSurfaceRef\.current, false\);/,
+    );
+    expect(jobBoardSource).toContain("const openCardSurfaceRef = useRef('rewarded_application_entitlement');");
+    expect(jobBoardSource).toMatch(
+      /if \(!rewardedApplicationJob\) \{[^}]*openCardSurfaceRef\.current = 'rewarded_application_entitlement';/,
     );
   });
 

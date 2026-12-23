@@ -271,6 +271,7 @@ import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
 import { StaticPageView } from '@/components/shared/StaticPageFrame';
 import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
+import { dropHeldApplyTap } from '@/services/heldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
@@ -329,7 +330,7 @@ import {
  type AssistedApplicationPriceVariant,
  type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
-import { hasTransientUserActivation, watchNewTabOpened } from '@/services/userActivation';
+import { hasTransientUserActivation, usesWebKitPopupPolicy, watchNewTabOpened } from '@/services/userActivation';
 import { flushHandoffReceipts } from '@/services/rewardedHandoffLedger';
 import {
  getRewardedApplicationAccessExpiresAt,
@@ -3191,8 +3192,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // The open rewarded offer resumes a click after the Offerwall recovery reload.
  const [rewardedApplicationResumed, setRewardedApplicationResumed] = useState(false);
  // The resumed click already holds the access: the offer shows only its
- // "open" card, since no click activation survives the reload.
+ // "open" card, since no click activation survives the reload. A held tap that
+ // cannot open the employer any more (openEmployer) gets the same card, in
+ // every variant; the ref is the surface its click counts.
  const [rewardedApplicationOpenCardOnly, setRewardedApplicationOpenCardOnly] = useState(false);
+ const openCardSurfaceRef = useRef('rewarded_application_entitlement');
  // The resumed click had already taken the free path of the paid choice: it
  // goes straight to the Offerwall, and a failure never brings the choice back.
  const [rewardedApplicationFreeChosen, setRewardedApplicationFreeChosen] = useState(false);
@@ -3214,6 +3218,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    setRewardedApplicationResumed(false);
    setRewardedApplicationOpenCardOnly(false);
    setRewardedApplicationFreeChosen(false);
+   openCardSurfaceRef.current = 'rewarded_application_entitlement';
    rewardedDirectHandoffReasonRef.current = null;
    rewardedExitCountedRef.current = false;
   }
@@ -8535,8 +8540,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const destination = buildReferralUrl(job);
    if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
   } else if (rewardedApplicationOpenCardOnly) {
-   // A resumed click whose access was granted before the reload.
-   void redirectExternalApplication(job, 'rewarded_application_entitlement', false);
+   // A resumed click whose access was granted before the reload, or a held tap.
+   void redirectExternalApplication(job, openCardSurfaceRef.current, false);
   } else if (directReason !== null) {
    // The "open" card of a direct hand-off that had no click's activation
    // left: nothing was counted when the card appeared, this click is the exit.
@@ -9247,9 +9252,37 @@ const JobBoard: React.FC<JobBoardProps> = ({
   openDetail(rewardedApplicationJob, true);
  }, [rewardedApplicationJob, authResolved, isJobDetailView]);
 
- // True only while a held tap is answered too late for a new tab (useHeldApplyTap below).
- const heldTapExpiredRef = useRef(false);
+ // True only while handleApply answers a held tap (useHeldApplyTap below).
+ const answeringHeldTapRef = useRef(false);
+ // The employer opens in a new tab, never in this one (owner decision
+ // 2026-09-29), and a new tab wants a recent click. Behind a held tap there
+ // may be none left, and WebKit takes only the click itself: the visitor gets
+ // the offer's "open" card, whose click opens it. A tab blocked all the same
+ // brings that card too, so the tap always has an answer.
+ const openEmployer = (job: JobListing, surface: string) => {
+  const showOpenCard = () => {
+   applicationOfferOpenRef.current = true;
+   openCardSurfaceRef.current = surface;
+   setRewardedApplicationOpenCardOnly(true);
+   setRewardedApplicationResumed(true);
+   setRewardedApplicationJob(job);
+  };
+  const heldTap = answeringHeldTapRef.current;
+  if (heldTap && (navigator.userActivation?.isActive === false || usesWebKitPopupPolicy())) {
+   showOpenCard();
+   return;
+  }
+  const opened = heldTap ? watchNewTabOpened() : null;
+  void redirectExternalApplication(job, surface, false);
+  void opened?.then((ok) => {
+   if (ok || applicationOfferOpenRef.current) return;
+   // This exit is already counted: the card only opens the employer.
+   rewardedExitCountedRef.current = true;
+   showOpenCard();
+  });
+ };
  const handleApply = (job: JobListing, surface = 'job_board_apply') => {
+  dropHeldApplyTap(); // this command answers it
   if (candidateProposalId && job.id === selectedJob?.id) {
    const panel = document.getElementById(CANDIDATE_PROPOSAL_ANCHOR);
    panel?.focus({ preventScroll: true });
@@ -9311,19 +9344,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
      { ...assistedApplicationJobContext(job, assistedApplicationVariant), surface, access_expires_at: rewardedAccessExpiresAt, access_ttl_hours: REWARDED_APPLICATION_ACCESS_TTL_HOURS },
     );
    }
-   if (heldTapExpiredRef.current) {
-    // A new tab would be blocked: as for a resumed click, the offer shows only
-    // its "open" card, whose click opens it.
-    applicationOfferOpenRef.current = true;
-    setRewardedApplicationOpenCardOnly(true);
-    setRewardedApplicationResumed(true);
-    setRewardedApplicationJob(job);
-    return;
-   }
-   void redirectExternalApplication(
+   openEmployer(
     job,
     killSwitches.rewardedApplicationAd ? 'rewarded_application_killswitch' : 'rewarded_application_entitlement',
-    false,
    );
    return;
   }
@@ -9354,7 +9377,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!isJobDetailView) openDetail(job, true);
   return;
  }
- void redirectExternalApplication(job, surface, false);
+ openEmployer(job, surface);
  };
 
  // Receipts of earlier rewarded grants (services/rewardedHandoffLedger.ts)
@@ -9413,20 +9436,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // The apply link of the served page was tapped while the session was being checked: answer that tap, once.
  useHeldApplyTap({
+  offerSlug: initialJobSlug,
   decided: Boolean(selectedJob) && authResolved && !newsletterAutologinInFlight,
   hasAccess,
   applyReady: assistedApplicationVariantReady,
-  // The cases in which handleApply goes straight to the employer.
-  opensEmployer: Boolean(selectedJob) && isExternalApplicationJob(selectedJob!) && !conciergeAction.active
-   && assistedApplicationVariant !== 'assisted_application'
-   && !(assistedApplicationVariant === 'rewarded_ad' && !killSwitches.rewardedApplicationAd && getRewardedApplicationAccessExpiresAt() === null),
-  apply: (tapExpired) => {
-   // Without the rewarded offer there is no card to show, and a hand-off that
-   // cannot open must not be counted: the visitor has the commands of this view.
-   if (!selectedJob || (tapExpired && (assistedApplicationVariant !== 'rewarded_ad' || killSwitches.rewardedApplicationAd))) return;
-   heldTapExpiredRef.current = tapExpired;
+  apply: () => {
+   if (!selectedJob) return;
+   answeringHeldTapRef.current = true;
    handleApply(selectedJob);
-   heldTapExpiredRef.current = false;
+   answeringHeldTapRef.current = false;
   },
  });
 
@@ -10057,7 +10075,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // The list view has no offer host of its own: a spontaneous application opens the same offer here.
  const spontaneousOfferJsx = assistedApplicationJob && isSpontaneousJob(assistedApplicationJob) ? assistedApplicationOfferJsx : null;
 
- const rewardedApplicationOfferJsx = (!activeSumUpPayment || boardSingleScreen) && rewardedApplicationJob && assistedApplicationVariant === 'rewarded_ad' ? (
+ const rewardedApplicationOfferJsx = (!activeSumUpPayment || boardSingleScreen) && rewardedApplicationJob
+  && (assistedApplicationVariant === 'rewarded_ad' || rewardedApplicationOpenCardOnly) ? (
   <Suspense fallback={applicationOfferCodeLoadingJsx}>
    <RewardedApplicationOffer
     jobId={String(rewardedApplicationJob.id)}

@@ -1,8 +1,8 @@
 import {
-  createContext, Suspense, useCallback, useContext, useLayoutEffect, useRef, useState,
+  createContext, Suspense, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState,
   type HTMLAttributes, type MouseEvent, type ReactNode,
 } from 'react';
-import { holdApplyTap } from '@/services/heldApplyTap';
+import { dropHeldApplyTap, holdApplyTap } from '@/services/heldApplyTap';
 import {
   keepReadingPosition, mountStaticPagePart, staticPageFrameFor,
   type StaticPageFrame, type StaticPagePart,
@@ -26,7 +26,11 @@ export function useStaticPageFrame(): StaticPageFrame | null {
  */
 export function useServedPageFrame(pathname: string, viewKey: string): StaticPageFrame | null {
   const [servedViewKey] = useState(viewKey);
-  return viewKey === servedViewKey ? staticPageFrameFor(pathname) : null;
+  const onServedView = viewKey === servedViewKey;
+  useEffect(() => {
+    if (!onServedView) dropHeldApplyTap();
+  }, [onServedView]);
+  return onServedView ? staticPageFrameFor(pathname) : null;
 }
 
 /**

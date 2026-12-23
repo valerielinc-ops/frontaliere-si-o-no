@@ -1,11 +1,10 @@
 /**
  * The apply link of a served offer, tapped while the session is being checked:
- * the tap must be answered once by the view that takes over, or given back.
+ * the tap must be answered once by the view that takes over, however late.
+ * The same tap on the real job view: held-apply-tap-job-view.test.tsx.
  */
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, render, renderHook } from '@testing-library/react';
 import { StaticPageFrameProvider, StaticPageView } from '@/components/shared/StaticPageFrame';
 import type { StaticPageFrame } from '@/services/staticPageFrame';
 
@@ -13,14 +12,16 @@ const apply = vi.fn();
 const scrolled: string[] = [];
 let useHeldApplyTap: typeof import('@/hooks/useHeldApplyTap').useHeldApplyTap;
 let HELD_APPLY_MAX_MS: number;
+let dropHeldApplyTap: typeof import('@/services/heldApplyTap').dropHeldApplyTap;
+let useServedPageFrame: typeof import('@/components/shared/StaticPageFrame').useServedPageFrame;
 let Provider: typeof StaticPageFrameProvider;
 let View: typeof StaticPageView;
 
-type State = { decided: boolean; hasAccess: boolean; applyReady: boolean; opensEmployer?: boolean };
+type State = { decided: boolean; hasAccess: boolean; applyReady: boolean; offerSlug?: string };
 
 /** The job view as JobBoard composes it. */
 function Offer({ frame, ...state }: State & { frame: StaticPageFrame }) {
-  useHeldApplyTap({ opensEmployer: false, ...state, apply });
+  useHeldApplyTap({ offerSlug: 'offerta-a', ...state, apply });
   if (!state.decided) return <Provider value={frame}><View fallback={null} /></Provider>;
   return state.hasAccess
     ? <button type="button">Candidati</button>
@@ -51,8 +52,8 @@ beforeEach(async () => {
   vi.useFakeTimers();
   vi.resetModules();
   ({ useHeldApplyTap } = await import('@/hooks/useHeldApplyTap'));
-  ({ HELD_APPLY_MAX_MS } = await import('@/services/heldApplyTap'));
-  ({ StaticPageFrameProvider: Provider, StaticPageView: View } = await import('@/components/shared/StaticPageFrame'));
+  ({ HELD_APPLY_MAX_MS, dropHeldApplyTap } = await import('@/services/heldApplyTap'));
+  ({ StaticPageFrameProvider: Provider, StaticPageView: View, useServedPageFrame } = await import('@/components/shared/StaticPageFrame'));
   apply.mockReset();
   scrolled.length = 0;
   Element.prototype.scrollIntoView = function record(this: Element) { scrolled.push(this.id || this.textContent || ''); };
@@ -89,33 +90,49 @@ describe('a tap on the served apply link during the session check', () => {
     expect(apply).not.toHaveBeenCalled();
   });
 
-  it.each([
-    ['fresh, the employer can open in a new tab', true, true, false],
-    ['a few seconds old, the employer needs another click', false, true, true],
-    ['old, but applying stays on the page', false, false, false],
-  ])('tells the view whether the tap has expired: %s', (_case, isActive, opensEmployer, tapExpired) => {
-    vi.stubGlobal('navigator', { ...navigator, userActivation: { isActive } });
-    const show = open();
-    tap();
-    show({ decided: true, hasAccess: true, applyReady: true, opensEmployer });
-    expect(apply.mock.calls).toEqual([[tapExpired]]);
-  });
-
-  it('never opens the employer in the current tab, and counts no hand-off that cannot open', () => {
-    // The offer's "open" card is the answer to a click too old for a new tab (owner decision 2026-09-29).
-    const board = readFileSync(resolve(__dirname, '../components/community/JobBoard.tsx'), 'utf8');
-    const entitled = board.slice(board.indexOf("'rewarded_application_access_used'"), board.indexOf("'rewarded_application_killswitch'"));
-    expect(entitled).toMatch(/if \(heldTapExpiredRef\.current\) \{[\s\S]*?setRewardedApplicationOpenCardOnly\(true\);[\s\S]*?setRewardedApplicationJob\(job\);\s*return;\s*\}\s*void redirectExternalApplication\(/);
-    expect(board).toMatch(/if \(!selectedJob \|\| \(tapExpired && \(assistedApplicationVariant !== 'rewarded_ad' \|\| killSwitches\.rewardedApplicationAd\)\)\) return;/);
-  });
-
-  it('gives the link back when the view does not come in time, and forgets the tap', () => {
+  it('gives the link back after the deadline, and still answers the tap when the view comes', () => {
     const show = open();
     tap();
     act(() => { vi.advanceTimersByTime(HELD_APPLY_MAX_MS); });
-    const link = document.querySelector('a.mab-cta')!;
-    expect(link.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('a.mab-cta')!.hasAttribute('aria-busy')).toBe(false);
+    show({ decided: true, hasAccess: true, applyReady: true });
+    expect(apply).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a second tap after the deadline open the link, in place of the first', () => {
+    const show = open();
+    tap();
+    act(() => { vi.advanceTimersByTime(HELD_APPLY_MAX_MS); });
     expect(tap().defaultPrevented).toBe(false);
+    show({ decided: true, hasAccess: true, applyReady: true });
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  it('does not answer on another offer, nor on the same one opened again', () => {
+    const show = open();
+    tap();
+    show({ ...checking, offerSlug: 'offerta-b' });
+    show({ decided: true, hasAccess: true, applyReady: true });
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  it('forgets the tap when the visitor leaves for another section', () => {
+    const section = (view: string) => renderHook(({ key }) => useServedPageFrame('/', key), { initialProps: { key: view } });
+    const show = open();
+    const app = section('job-board');
+    tap();
+    app.rerender({ key: 'job-board' });
+    app.rerender({ key: 'stats' });
+    expect(document.querySelector('a.mab-cta')!.hasAttribute('aria-busy')).toBe(false);
+    show({ decided: true, hasAccess: true, applyReady: true });
+    expect(apply).not.toHaveBeenCalled();
+  });
+
+  it('is answered by the command the visitor uses in the meantime', () => {
+    const show = open();
+    tap();
+    show({ decided: true, hasAccess: true, applyReady: false });
+    dropHeldApplyTap(); // first thing handleApply does
     show({ decided: true, hasAccess: true, applyReady: true });
     expect(apply).not.toHaveBeenCalled();
   });
