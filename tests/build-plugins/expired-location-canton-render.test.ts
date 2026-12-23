@@ -53,7 +53,9 @@ it('renders the archived text of rows without canton only when the place names o
     fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([{
       ...archivedRow('bueroleitung-fleisch-beispiel-bern', 'Bern', 'AKTIV'), expiredAt: undefined, canton: 'BE',
       // Long enough to have a page of its own, so other pages may link to it.
-      titleByLocale: { de: 'Metzgerin AKTIV' }, descriptionByLocale: { de: `${description('AKTIV')} ${description('AKTIV')}` },
+      titleByLocale: { de: 'Metzgerin AKTIV' },
+      description: `${description('AKTIV')} ${description('AKTIV')}`,
+      descriptionByLocale: { de: `${description('AKTIV')} ${description('AKTIV')}` },
       datePosted: daysAgo(2), crawledAt: daysAgo(1),
     }]));
     // One row through data/expired-jobs.json, the others through a crawler slice
