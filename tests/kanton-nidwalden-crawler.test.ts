@@ -36,6 +36,7 @@ describe('Kanton Nidwalden', () => {
       read: pagesReader({ [kantonNidwaldenListingUrl(1)]: page as never, [kantonNidwaldenListingUrl(2)]: listing(5), [ad('a')]: html }),
     });
     await expect(run(503)).rejects.toThrow('503');
+    await expect(run({ body: JSON.stringify([post(1, 'a', 'Muster')]) })).rejects.toThrow('declared total');
     await expect(run(listing(5, post(1, 'a', 'Muster')))).rejects.toThrow('incomplete');
     await expect(run(listing(1, post(1, 'a', 'Muster')))).rejects.toThrow('no title or body');
   });

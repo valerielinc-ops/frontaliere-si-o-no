@@ -69,7 +69,8 @@ export function fetchAllKantonNidwaldenJobs(options = {}) {
     for (let page = 1; ; page += 1) {
       const result = await read(kantonNidwaldenListingUrl(page), { captureHeaders: ['x-wp-total'] });
       const posts = parseKantonNidwaldenListing(result.body);
-      declared = Number(result.headers?.['x-wp-total'] ?? NaN);
+      declared = Number(result.headers?.['x-wp-total'] || NaN);
+      if (!Number.isFinite(declared)) throw new Error('kanton-nidwalden: listing without its declared total');
       listing.push(...posts);
       if (!posts.length || !(listing.length < declared)) break;
     }
