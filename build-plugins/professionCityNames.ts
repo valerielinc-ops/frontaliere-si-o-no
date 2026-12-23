@@ -5,14 +5,13 @@
  * reader sees and what the job-board search is asked for, so they carry accents
  * and natural forms.
  */
-import type { ProfessionId, ProfessionLocale } from './professionLandingsData';
-import type { CityHubKey } from './cityJobsHub';
+import type { AnyProfessionId, ProfessionLocale } from './professionLandingsData';
 
 type LocaleNames = Readonly<Record<ProfessionLocale, string>>;
 
 const names = (it: string, en: string, de: string, fr: string): LocaleNames => ({ it, en, de, fr });
 
-const ROLE_NAMES: Readonly<Record<ProfessionId, LocaleNames>> = {
+const ROLE_NAMES: Readonly<Record<AnyProfessionId, LocaleNames>> = {
   infermiere: names('Infermiere', 'Nurse', 'Krankenpfleger', 'Infirmier'),
   operaio: names('Operaio', 'Worker', 'Arbeiter', 'Ouvrier'),
   impiegato: names('Impiegato', 'Clerk', 'Sachbearbeiter', 'Employé'),
@@ -37,15 +36,20 @@ const ROLE_NAMES: Readonly<Record<ProfessionId, LocaleNames>> = {
   macellaio: names('Macellaio', 'Butcher', 'Metzger', 'Boucher'),
   saldatore: names('Saldatore', 'Welder', 'Schweisser', 'Soudeur'),
   architetto: names('Architetto', 'Architect', 'Architekt', 'Architecte'),
+  dietista: names('Dietista', 'Dietitian', 'Ernährungsberater', 'Diététicien'),
+  meccanico: names('Meccanico', 'Mechanic', 'Mechaniker', 'Mécanicien'),
+  automazione: names('Tecnico di automazione', 'Automation technician', 'Automatiker', 'Technicien en automatisation'),
+  montatore: names('Montatore', 'Fitter', 'Monteur', 'Monteur'),
+  'addetto-pulizie': names('Addetto alle pulizie', 'Cleaner', 'Reinigungskraft', 'Agent de nettoyage'),
 };
 
 /** Capitalised role name, for titles, labels and link text. */
-export function professionCityRoleName(locale: ProfessionLocale, id: ProfessionId): string {
+export function professionCityRoleName(locale: ProfessionLocale, id: AnyProfessionId): string {
   return ROLE_NAMES[id][locale];
 }
 
 /** The role name inside a sentence: German nouns and acronyms keep their capital. */
-export function professionCityRoleInSentence(locale: ProfessionLocale, id: ProfessionId): string {
+export function professionCityRoleInSentence(locale: ProfessionLocale, id: AnyProfessionId): string {
   const name = ROLE_NAMES[id][locale];
   if (locale === 'de' || /^\p{Lu}{2}/u.test(name)) return name;
   return name.charAt(0).toLowerCase() + name.slice(1);
@@ -55,10 +59,10 @@ export function professionCityRoleInSentence(locale: ProfessionLocale, id: Profe
  * The role as job-board search text. The board requires every word, so the
  * connector goes; slug words would miss ads («logopaede» is not «Logopäde»).
  */
-export function professionCitySearchRole(locale: ProfessionLocale, id: ProfessionId): string {
+export function professionCitySearchRole(locale: ProfessionLocale, id: AnyProfessionId): string {
   // The Italian acronym also matches unrelated ads; the spelled-out role does not.
   if (locale === 'it' && id === 'oss') return 'operatore socio sanitario';
-  return ROLE_NAMES[id][locale].toLowerCase().replace(/ (?:di|en) /, ' ');
+  return ROLE_NAMES[id][locale].toLowerCase().replace(/ (?:di|alle|en|de) /, ' ');
 }
 
 const CITY_NAMES: Readonly<Record<string, LocaleNames>> = {
@@ -73,18 +77,55 @@ const CITY_NAMES: Readonly<Record<string, LocaleNames>> = {
   luzern: names('Lucerna', 'Lucerne', 'Luzern', 'Lucerne'),
   geneve: names('Ginevra', 'Geneva', 'Genf', 'Genève'),
   lausanne: names('Losanna', 'Lausanne', 'Lausanne', 'Lausanne'),
+  appenzell: names('Appenzello', 'Appenzell', 'Appenzell', 'Appenzell'),
+  'biel-bienne': names('Bienne', 'Biel/Bienne', 'Biel', 'Bienne'),
+  'brig-glis': names('Briga-Glis', 'Brig-Glis', 'Brig-Glis', 'Brigue-Glis'),
+  chur: names('Coira', 'Chur', 'Chur', 'Coire'),
+  delemont: names('Delémont', 'Delémont', 'Delsberg', 'Delémont'),
+  fribourg: names('Friburgo', 'Fribourg', 'Freiburg', 'Fribourg'),
+  glarus: names('Glarona', 'Glarus', 'Glarus', 'Glaris'),
+  murten: names('Morat', 'Murten', 'Murten', 'Morat'),
+  neuchatel: names('Neuchâtel', 'Neuchâtel', 'Neuenburg', 'Neuchâtel'),
+  porrentruy: names('Porrentruy', 'Porrentruy', 'Pruntrut', 'Porrentruy'),
+  schaffhausen: names('Sciaffusa', 'Schaffhausen', 'Schaffhausen', 'Schaffhouse'),
+  schwyz: names('Svitto', 'Schwyz', 'Schwyz', 'Schwytz'),
+  sierre: names('Sierre', 'Sierre', 'Siders', 'Sierre'),
+  sion: names('Sion', 'Sion', 'Sitten', 'Sion'),
+  solothurn: names('Soletta', 'Solothurn', 'Solothurn', 'Soleure'),
+  'st-gallen': names('San Gallo', 'St. Gallen', 'St. Gallen', 'Saint-Gall'),
+  thun: names('Thun', 'Thun', 'Thun', 'Thoune'),
+  visp: names('Visp', 'Visp', 'Visp', 'Viège'),
+  winterthur: names('Winterthur', 'Winterthur', 'Winterthur', 'Winterthour'),
+  zug: names('Zugo', 'Zug', 'Zug', 'Zoug'),
 };
 
 /** City name as the reader's language writes it; `display` covers an unlisted key. */
-export function professionCityName(locale: ProfessionLocale, cityKey: CityHubKey, display: string): string {
+export function professionCityName(locale: ProfessionLocale, cityKey: string, display: string): string {
   return CITY_NAMES[cityKey]?.[locale] ?? display;
+}
+
+/** French contracts «à» and «de» with a commune's own article: «au Locle», «des Bois». */
+export function contractFrenchPlace(text: string, city: string): string {
+  const match = /^(Les?) (.+)$/.exec(city);
+  if (!match) return text;
+  const [, article, rest] = match;
+  return text
+    .replaceAll(`à ${city}`, `${article === 'Le' ? 'au' : 'aux'} ${rest}`)
+    .replaceAll(`de ${city}`, `${article === 'Le' ? 'du' : 'des'} ${rest}`);
+}
+
+/** Fits the prepositions of a finished text to the town: «au Locle», «ad Ascona». */
+export function fitPlacePrepositions(locale: ProfessionLocale, text: string, city: string): string {
+  if (locale === 'fr') return contractFrenchPlace(text, city);
+  if (locale === 'it' && city.startsWith('A')) return text.replaceAll(` a ${city}`, ` ad ${city}`);
+  return text;
 }
 
 /** In Italian these two also name the canton, which has its own landing family. */
 const IT_MARKED_AS_CITY: ReadonlySet<string> = new Set(['zurich', 'geneve']);
 
 /** City name in the `<title>` and `<h1>`: «Zurigo (città)», «Ginevra (città)». */
-export function professionCityHeadlineName(locale: ProfessionLocale, cityKey: CityHubKey, display: string): string {
+export function professionCityHeadlineName(locale: ProfessionLocale, cityKey: string, display: string): string {
   const name = professionCityName(locale, cityKey, display);
   return locale === 'it' && IT_MARKED_AS_CITY.has(cityKey) ? `${name} (città)` : name;
 }

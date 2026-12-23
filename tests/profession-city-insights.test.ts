@@ -28,9 +28,8 @@ import {
   renderProfessionCityOffers,
   distinctOffers,
   MAX_OFFER_ROWS,
-  type ProfessionCitySnapshots,
 } from '@/build-plugins/professionCityInsights';
-import { buildProfessionCityPath, PROFESSION_CITY_KEYS } from '@/build-plugins/professionCityData';
+import { buildProfessionCityPath, PROFESSION_CITY_BASELINE_KEYS } from '@/build-plugins/professionCityData';
 import { PROFESSION_IDS, type ProfessionId, type ProfessionLocale } from '@/build-plugins/professionLandingsData';
 import type { FeaturedJob, ProfessionJobsSnapshot } from '@/build-plugins/professionJobsAggregate';
 
@@ -139,7 +138,7 @@ const snapshotFor = (cityKey: string, id: ProfessionId): ProfessionJobsSnapshot 
 };
 
 const byCity: ProfessionCitySnapshots = Object.fromEntries(
-  PROFESSION_CITY_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, snapshotFor(k, id)]))]),
+  PROFESSION_CITY_BASELINE_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, snapshotFor(k, id)]))]),
 );
 
 const emptySnapshot: ProfessionJobsSnapshot = {
@@ -172,7 +171,7 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
     expect(renderProfessionCityInsights({ locale: 'it', cityKey: 'lugano', id: 'infermiere', minJobs: MIN_JOBS })).toBe('');
     // Anche con le sorelle tutte sotto il floor: nessuna città, nessuna professione da nominare.
     const allBelow: ProfessionCitySnapshots = Object.fromEntries(
-      PROFESSION_CITY_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, { ...emptySnapshot, liveCount: MIN_JOBS - 1 }]))]),
+      PROFESSION_CITY_BASELINE_KEYS.map((k) => [k, Object.fromEntries(PROFESSION_IDS.map((id) => [id, { ...emptySnapshot, liveCount: MIN_JOBS - 1 }]))]),
     );
     expect(renderProfessionCityInsights({ locale: 'fr', cityKey: 'geneve', id: 'infermiere', byCity: allBelow, minJobs: MIN_JOBS })).toBe('');
     const page = renderProfessionCityPage({ locale: 'it', cityKey: 'lugano', id: 'infermiere', snapshot: { ...emptySnapshot, liveCount: MIN_JOBS }, distDir: DIST });
@@ -215,7 +214,7 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(0);
     expect(links).not.toContain(buildProfessionCityPath('en', 'bern', 'infermiere'));
-    for (const k of PROFESSION_CITY_KEYS) {
+    for (const k of PROFESSION_CITY_BASELINE_KEYS) {
       for (const id of PROFESSION_IDS) {
         if ((byCity[k]?.[id]?.liveCount ?? 0) < MIN_JOBS) expect(links).not.toContain(buildProfessionCityPath('en', k, id));
       }
@@ -225,7 +224,7 @@ describe('blocco professione × città: dati diversi, testo diverso', () => {
 
 describe('information gain della famiglia professione × città, sull’output del renderer', () => {
   const render = (locale: ProfessionLocale, withBlock: boolean) =>
-    PROFESSION_CITY_KEYS.flatMap((cityKey) =>
+    PROFESSION_CITY_BASELINE_KEYS.flatMap((cityKey) =>
       PROFESSION_IDS.flatMap((id) => {
         const snap = byCity[cityKey]![id]!;
         if (snap.liveCount < MIN_JOBS) return [];
