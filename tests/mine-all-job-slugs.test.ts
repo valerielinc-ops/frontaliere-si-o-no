@@ -17,12 +17,12 @@
  * `process.argv[1] === fileURLToPath(import.meta.url)` guard around `main()`
  * in mine-all-job-slugs.mjs).
  */
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { knownSlugsShardFile, knownSlugsShardIndex } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { writeCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import {
@@ -159,6 +159,54 @@ describe('mine-all-job-slugs bounded source handling', () => {
       warning.mockRestore();
       fs.rmSync(cwd, { recursive: true, force: true });
     }
+  });
+});
+
+describe('mineGitRemovedSlugs — single-commit clone (deploy prep, fetch-depth 1)', () => {
+  const roots: string[] = [];
+  afterEach(() => {
+    vi.restoreAllMocks();
+    for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+  });
+  const git = (cwd: string, ...args: string[]) => execFileSync('git', [
+    '-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...args,
+  ], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const OLD_SLUG = 'old-warehouse-clerk-lugano';
+  const NEW_SLUG = 'new-warehouse-clerk-lugano';
+
+  /** Two commits: the second one replaces OLD_SLUG with NEW_SLUG. */
+  function repoWithRename() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mine-single-commit-'));
+    roots.push(root);
+    const repo = path.join(root, 'repo');
+    const slice = path.join(repo, 'data/jobs/by-crawler/example.json');
+    fs.mkdirSync(path.dirname(slice), { recursive: true });
+    git(repo, 'init', '-q', '-b', 'main');
+    for (const slug of [OLD_SLUG, NEW_SLUG]) {
+      fs.writeFileSync(slice, `${JSON.stringify({ jobs: [{ slug, slugByLocale: { it: slug } }] }, null, 2)}\n`);
+      git(repo, 'add', '-A');
+      git(repo, 'commit', '-q', '-m', slug);
+    }
+    return { root, repo };
+  }
+
+  it('returns no slug, without marking the source incomplete, and skips the diff', async () => {
+    const { root, repo } = repoWithRename();
+    git(root, 'clone', '-q', '--depth', '1', `file://${repo}`, 'shallow');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const mined = await mineGitRemovedSlugs({ cwd: path.join(root, 'shallow') });
+    expect(mined.size).toBe(0);
+    expect((mined as Map<string, unknown> & { miningIncomplete?: boolean }).miningIncomplete).toBeUndefined();
+    expect(log.mock.calls.flat().join('\n')).toContain('single-commit clone');
+  });
+
+  it('still mines the removed slug as soon as the clone has two commits', async () => {
+    const { root, repo } = repoWithRename();
+    git(root, 'clone', '-q', '--depth', '2', `file://${repo}`, 'two');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const mined = await mineGitRemovedSlugs({ cwd: path.join(root, 'two') });
+    expect([...mined.keys()]).toEqual([OLD_SLUG]);
+    expect(log.mock.calls.flat().join('\n')).not.toContain('single-commit clone');
   });
 });
 

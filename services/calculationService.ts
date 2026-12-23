@@ -1,6 +1,7 @@
 import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './frontierHealthContribution';
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
+import { NASPI_AMOUNTS_BY_YEAR } from './naspiParameters';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
 import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 
@@ -298,9 +299,16 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
 
  const taxPercentage = normalizeFrontierSsnRate(ssnHealthTaxPercentage ?? 3);
  let franchigiaUsed = 0;
+ const concurrentRegime = frontierWorkerType === 'OLD' ? 'calc.regime.oldFrontierOver20km' : 'calc.regime.newFrontier';
  let irpefDetails = undefined;
 
- if (frontierWorkerType === 'OLD') {
+ // Vecchio frontaliere: l'imposizione esclusiva in Svizzera (art. 1 Accordo 1974,
+ // art. 9 Accordo 2020) vale solo se il comune di residenza e' nella fascia di
+ // 20 km. Oltre, si applica l'art. 15 della Convenzione: l'Italia tassa il
+ // reddito con la franchigia (10.000 EUR dal 2024, L. 83/2023 art. 4) e il
+ // credito per l'imposta svizzera, come per il nuovo frontaliere oltre 20 km
+ // (Agenzia delle Entrate, circ. 25/E del 18/8/2023, parte II, par. 2.4.1 e 2.4.4).
+ if (frontierWorkerType === 'OLD' && distanceZone !== 'OVER_20KM') {
  notesIT = ["calc.notes.exclusiveTax"];
  
  // Calculate SSN Health Tax for Old Frontier Workers (if enabled)
@@ -404,7 +412,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  const finalItTaxCHF = finalItTaxEUR / EXCHANGE_RATE;
 
  irpefDetails = { taxableBaseEUR: italianTaxableBaseEUR, grossTaxEUR: irpefGross, deductionsEUR: itDeductions, workDeductionEUR: progressiveWorkDeduction, addizionaliEUR: italianTax.addizionaleDueEUR, creditSwissTaxEUR: usableTaxCredit, finalNetTaxEUR: finalItTaxEUR };
- notesIT = ["calc.regime.newFrontier", "calc.notes.concurrentTax", "calc.notes.franchiseApplied"];
+ notesIT = [concurrentRegime, "calc.notes.concurrentTax", "calc.notes.franchiseApplied"];
 
  // Build IRPEF sub-items for expandable breakdown
  const irpefSubItems = [
@@ -454,7 +462,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  swissNetIncomeMonthlyCHF: netSwissSalaryAnnual / monthsBasis,
  currency: 'CHF', 
  breakdown: itBreakdown, 
- details: { regime: "calc.regime.newFrontier", effectiveRate: (totalTaxIT_CHF / grossTotalCH) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: franchigiaUsed, notes: notesIT, irpefDetails: irpefDetails } 
+ details: { regime: concurrentRegime, effectiveRate: (totalTaxIT_CHF / grossTotalCH) * 100, source: "calc.notes.fiscalAgreement", franchigiaEUR: franchigiaUsed, notes: notesIT, irpefDetails: irpefDetails } 
  },
  savingsCHF: netAnnualIT_CHF - netIncomeAnnualCH,
  savingsEUR: (netAnnualIT_CHF - netIncomeAnnualCH) * EXCHANGE_RATE,
@@ -734,6 +742,8 @@ export function applyTicinoMunicipalMultiplier(
 /**
  * Single source of truth for NASpI constants — previously duplicated only
  * inside `components/calculator/NaspiCalculator.tsx` (see AGENTS.md #6).
+ * Gli importi rivalutati ogni anno stanno in services/naspiParameters.ts, da cui
+ * li leggono anche i testi SEO.
  *
  * THRESHOLD/MAX_MONTHLY per Circolare INPS n.4 del 28/1/2026 (rivalutati
  * annualmente — verificare i valori correnti al momento dell'implementazione).
@@ -742,8 +752,8 @@ export function applyTicinoMunicipalMultiplier(
  * alla NASpI).
  */
 export const NASPI_2026 = {
-  THRESHOLD: 1_456.72, // € — soglia retribuzione mensile
-  MAX_MONTHLY: 1_584.70, // € — tetto massimo mensile
+  THRESHOLD: NASPI_AMOUNTS_BY_YEAR[2026].referenceWageEUR, // € — soglia retribuzione mensile
+  MAX_MONTHLY: NASPI_AMOUNTS_BY_YEAR[2026].maxMonthlyEUR, // € — tetto massimo mensile
   RATE_BELOW: 0.75, // 75% fino alla soglia
   RATE_ABOVE: 0.25, // 25% sull'eccedenza
   DECALAGE_RATE: 0.03, // -3% al mese

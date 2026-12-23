@@ -12,13 +12,13 @@ export const SEND_CALCULATOR_REPORT_URL = `${FUNCTIONS_BASE}/sendCalculatorRepor
 /** Stripe Checkout Session creation for /consulenza/ one-time session payments. */
 export const CREATE_CONSULTING_CHECKOUT_URL = `${FUNCTIONS_BASE}/createConsultingCheckout`;
 
-/** Stripe Checkout Session creation for the €2.99 assisted-application flow. */
+/** Stripe Checkout Session creation for the one-off assisted-application flow. */
 export const CREATE_ASSISTED_APPLICATION_CHECKOUT_URL = `${FUNCTIONS_BASE}/createAssistedApplicationCheckout`;
 
-/** «Paga dopo»: registers a card (0 € checkout) on an existing order; 5.99 € is charged once the application is sent. */
+/** «Paga dopo»: registers a card (0 € checkout) on an existing order; the fee is charged once the application is sent. */
 export const CREATE_ASSISTED_APPLICATION_CARD_SETUP_URL = `${FUNCTIONS_BASE}/createAssistedApplicationCardSetup`;
 
-/** «Incolla link»: reads the posting of another site a candidate pasted, before the 2.99 € checkout. */
+/** «Incolla link»: reads the posting of another site a candidate pasted, before the immediate-payment checkout. */
 export const PREVIEW_EXTERNAL_POSTING_URL = `${FUNCTIONS_BASE}/previewExternalPosting`;
 
 /** CV-vs-posting fit analysis of an open paid offer; the checkout only reads its cached verdict. */

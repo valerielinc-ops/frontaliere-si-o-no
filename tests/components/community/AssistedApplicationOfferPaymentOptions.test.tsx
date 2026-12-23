@@ -6,11 +6,12 @@ import type { ComponentProps } from 'react';
 
 const mocks = vi.hoisted(() => ({
   trackAssistedApplicationEvent: vi.fn(),
+  locale: 'it',
 }));
 
 vi.mock('@/services/i18n', () => ({
-  getLocale: () => 'it',
-  useLocale: () => ['it'],
+  getLocale: () => mocks.locale,
+  useLocale: () => [mocks.locale],
   // Keys, with the values: the wording belongs to the locale files.
   useTranslation: () => ({
     t: (key: string, values?: Record<string, string>) => (
@@ -20,7 +21,7 @@ vi.mock('@/services/i18n', () => ({
 }));
 
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 399,
   getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
@@ -60,6 +61,7 @@ function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicatio
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  mocks.locale = 'it';
 });
 
 describe('AssistedApplicationOffer, two ways to pay', () => {
@@ -68,7 +70,7 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
 
     expect(screen.queryByTestId('assisted-application-payment-options')).toBeNull();
     expect(screen.queryByTestId('assisted-application-two-options')).toBeNull();
-    expect(screen.getByTestId('assisted-application-price-presentation')).toHaveTextContent('2,99');
+    expect(screen.getByTestId('assisted-application-price-presentation')).toHaveTextContent('3,99');
     expect(mocks.trackAssistedApplicationEvent).not.toHaveBeenCalledWith(
       'assisted_application_payment_options_shown',
       expect.anything(),
@@ -93,10 +95,10 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     const later = within(group).getByRole('radio', { name: /jobBoard\.assisted\.payLater\.title/ });
     expect(now).toBeChecked();
     expect(later).not.toBeChecked();
-    expect(group).toHaveTextContent('2,99');
-    expect(group).toHaveTextContent('5,99');
+    expect(group).toHaveTextContent('3,99');
+    expect(group).toHaveTextContent('7,99');
     expect(screen.getByTestId('assisted-application-today')).toHaveTextContent('jobBoard.assisted.bar.today');
-    expect(screen.getByTestId('assisted-application-today')).toHaveTextContent('2,99');
+    expect(screen.getByTestId('assisted-application-today')).toHaveTextContent('3,99');
     expect(screen.getByTestId('widget-slot')).toBeInTheDocument();
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_payment_options_shown',
@@ -117,7 +119,7 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     expect(onSelect).toHaveBeenCalledWith('on_submission');
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_payment_option_selected',
-      expect.objectContaining({ payment_option: 'on_submission', price_eur_cents: 599 }),
+      expect.objectContaining({ payment_option: 'on_submission', price_eur_cents: 799 }),
     );
   });
 
@@ -144,8 +146,8 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
 
     const bar = screen.getByTestId('assisted-application-today');
     expect(bar).toHaveTextContent('0');
-    expect(bar).toHaveTextContent('jobBoard.assisted.bar.later|5,99');
-    expect(bar).not.toHaveTextContent('2,99');
+    expect(bar).toHaveTextContent('jobBoard.assisted.bar.later|7,99');
+    expect(bar).not.toHaveTextContent('3,99');
     expect(screen.getByTestId('assisted-application-offer-external')).toBeInTheDocument();
   });
 
@@ -161,21 +163,21 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
 
   it.each([
     ['control', null, null],
-    ['discount_reference', '5,99', 'jobBoard.assisted.discount.reference'],
-    ['discount_percent', '5,99', 'jobBoard.assisted.discount.percent'],
-    ['discount_savings', '5,99', 'jobBoard.assisted.discount.savings'],
+    ['discount_reference', '7,99', 'jobBoard.assisted.discount.reference'],
+    ['discount_percent', '7,99', 'jobBoard.assisted.discount.percent'],
+    ['discount_savings', '7,99', 'jobBoard.assisted.discount.savings'],
   ] as const)('the %s price arm changes only the "Subito" card', (priceVariant, strike, pill) => {
     renderOffer({ priceVariant, priceExperimentActive: true });
 
     const now = screen.getByTestId('assisted-application-option-now');
     const later = screen.getByTestId('assisted-application-option-on_submission');
-    expect(now).toHaveTextContent('2,99');
+    expect(now).toHaveTextContent('3,99');
     if (strike) expect(now.querySelector('del')).toHaveTextContent(strike);
     else expect(now.querySelector('del')).toBeNull();
     if (pill) expect(now).toHaveTextContent(pill);
     // The second option is the same in every arm.
     expect(later.querySelector('del')).toBeNull();
-    expect(later).toHaveTextContent('5,99');
+    expect(later).toHaveTextContent('7,99');
     expect(later).not.toHaveTextContent('jobBoard.assisted.discount');
   });
 
@@ -196,7 +198,61 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     renderOffer();
 
     expect(screen.getByTestId('assisted-application-job-summary')).toHaveTextContent('Acme · Mendrisio');
+    expect(screen.getByTestId('assisted-application-option-now')).toHaveTextContent('3,99');
+    expect(screen.getByTestId('assisted-application-option-on_submission')).toHaveTextContent('7,99');
+  });
+
+  const shownEvent = (name: string) => mocks.trackAssistedApplicationEvent.mock.calls
+    .find(([eventName]) => eventName === name)?.[1];
+
+  // 3,99 € against 7,99 €: half the price, 4,00 € saved.
+  it.each([
+    ['it', '3,99 €', '7,99 €', '50%', '4,00 €'],
+    ['en', '€3.99', '€7.99', '50%', '€4.00'],
+    ['de', '3,99 €', '7,99 €', '50 %', '4,00 €'],
+    ['fr', '3,99 €', '7,99 €', '50 %', '4,00 €'],
+  ])('%s: the four price presentations show 3,99 € against the price of the second option', (locale, now, later, percent, saved) => {
+    mocks.locale = locale;
+    for (const priceVariant of ['control', 'discount_reference', 'discount_percent', 'discount_savings'] as const) {
+      renderOffer({ priceVariant, priceExperimentActive: true });
+      const card = screen.getByTestId('assisted-application-option-now');
+      expect(card).toHaveTextContent(now);
+      expect(screen.getByTestId('assisted-application-option-on_submission')).toHaveTextContent(later);
+      if (priceVariant === 'control') expect(card.querySelector('del')).toBeNull();
+      else expect(card.querySelector('del')).toHaveTextContent(later);
+      if (priceVariant === 'discount_percent') expect(card).toHaveTextContent(`jobBoard.assisted.discount.percent|${percent}`);
+      if (priceVariant === 'discount_savings') expect(card).toHaveTextContent(`jobBoard.assisted.discount.savings|${saved}`);
+      cleanup();
+    }
+  });
+
+  it.each([
+    ['the second option is blocked', { paymentOptions: { enabled: true, selected: 'now' as const, onSelect: noop, laterBlocked: 'limit' as const } }],
+    ['the second option is off', { paymentOptions: { enabled: false, selected: 'now' as const, onSelect: noop } }],
+    ['there is no unified checkout', { unifiedCheckout: false }],
+    ['the open card registration asks another price', { orderLaterAmountCents: 599 }],
+  ])('shows the plain price, and counts no arm, when %s', (_why, overrides) => {
+    renderOffer({ priceVariant: 'discount_percent', priceExperimentActive: true, ...overrides });
+
+    const offer = screen.getByTestId('assisted-application-offer');
+    expect(offer).toHaveTextContent('3,99');
+    expect(offer.querySelector('del')).toBeNull();
+    expect(offer).not.toHaveTextContent('jobBoard.assisted.discount');
+    expect(shownEvent('assisted_application_offer_viewed')).not.toHaveProperty('price_variant');
+  });
+
+  it('counts the control arm where the arms differ', () => {
+    renderOffer({ priceVariant: 'control', priceExperimentActive: true });
+
+    expect(shownEvent('assisted_application_offer_viewed')).toMatchObject({ price_variant: 'control', price_eur_cents: 399 });
+    expect(shownEvent('assisted_application_payment_options_shown')).toMatchObject({ price_variant: 'control' });
+  });
+
+  it('shows the amounts of an order opened before the price change', () => {
+    renderOffer({ orderAmountCents: 299, orderLaterAmountCents: 599 });
+
     expect(screen.getByTestId('assisted-application-option-now')).toHaveTextContent('2,99');
     expect(screen.getByTestId('assisted-application-option-on_submission')).toHaveTextContent('5,99');
+    expect(shownEvent('assisted_application_offer_viewed')).toMatchObject({ price_eur_cents: 299 });
   });
 });

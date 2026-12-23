@@ -1,7 +1,7 @@
 {
   "crawlerKey": "suchthilfe-region-basel",
-  "assembledAt": "2026-12-22T09:40:05.380Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T09:54:24.829Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "suchthilfe-region-basel-9ee6eb185429",
@@ -34,7 +34,7 @@
       "url": "https://www.suchthilfe.ch/wp-content/uploads/2026/10/PflegeHF_ESTA_2026.pdf",
       "source": "Suchthilfe Region Basel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:40:01.665Z",
+      "crawledAt": "2026-12-23T09:54:19.749Z",
       "addressLocality": "Reinach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:40:01.665Z",
+      "validThrough": "2027-01-22T09:54:19.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.suchthilfe.ch/wp-content/uploads/2020/09/Gastfamilien_2020.pdf",
       "source": "Suchthilfe Region Basel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:40:01.119Z",
+      "crawledAt": "2026-12-23T09:54:19.183Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -169,7 +169,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:40:01.119Z",
+      "validThrough": "2027-01-22T09:54:19.183Z",
       "validThroughSource": "last-observed-window"
     }
   ]

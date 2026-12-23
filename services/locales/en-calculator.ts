@@ -352,6 +352,7 @@ const enCalculator: Record<string, string> = {
  'calc.irpefSwissCredit': 'Swiss tax credit (Art. 165)',
  'calc.regime.chResident': 'Ticino Resident',
  'calc.regime.oldFrontier': 'Old Frontier Worker',
+ 'calc.regime.oldFrontierOver20km': 'Old Frontier Worker, over 20 km',
  'calc.regime.newFrontier': 'New Frontier Worker',
  'calc.notes.standardRates': 'Standard Rates 2026',
  'calc.notes.taxTable': 'Tax Table',

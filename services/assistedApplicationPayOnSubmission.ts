@@ -5,6 +5,7 @@ import { withAssistedPaymentResponseShape } from './assistedApplicationResponseS
 import { fetchWithAttemptTimeout, retryTransientPaymentCall } from './assistedApplicationTransientRetry';
 import type { Locale } from './i18n';
 import {
+  ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION,
   isKnownCardSetupErrorCode,
   type AssistedApplicationCardSetupError,
@@ -35,6 +36,8 @@ export async function createAssistedApplicationCardSetup(
     orderId: input.orderId,
     acceptedTextVersion: ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION,
     locale: input.locale,
+    // The price next to the button: the card is charged no more than this.
+    quotedPriceEurCents: ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   });
 
   // Idempotent on the server (the open registration of the order is returned again): a transient failure is
@@ -63,6 +66,7 @@ export async function createAssistedApplicationCardSetup(
       orderId: String(data.orderId),
       checkoutId: pending ? String(data.checkoutId) : null,
       status: authorized ? 'authorized' : 'pending',
+      ...(Number.isSafeInteger(data.amountCents) ? { amountCents: data.amountCents as number } : {}),
     };
   };
 
@@ -71,29 +75,27 @@ export async function createAssistedApplicationCardSetup(
 
 /** Fail closed: the choice appears only once public Remote Config says `on`. */
 export function useAssistedApplicationPayOnSubmission(enabled = true): { enabled: boolean; ready: boolean } {
-  const [on, setOn] = useState(false);
-  const [ready, setReady] = useState(false);
+  // The answer remembers which question it answers: `ready` is false again while a newly enabled read is pending.
+  const [answer, setAnswer] = useState<{ asked: boolean; on: boolean } | null>(null);
 
   useEffect(() => {
     if (!enabled) {
-      setOn(false);
-      setReady(true);
+      setAnswer({ asked: false, on: false });
       return undefined;
     }
     let cancelled = false;
     getPublicConfigValue(ASSISTED_APPLICATION_PAY_ON_SUBMISSION_RC_KEY)
       .then((value) => {
         if (cancelled) return;
-        setOn(String(value ?? '').trim().toLowerCase() === 'on');
-        setReady(true);
+        setAnswer({ asked: true, on: String(value ?? '').trim().toLowerCase() === 'on' });
       })
       .catch(() => {
         if (cancelled) return;
-        setOn(false);
-        setReady(true);
+        setAnswer({ asked: true, on: false });
       });
     return () => { cancelled = true; };
   }, [enabled]);
 
-  return { enabled: on, ready };
+  const ready = answer?.asked === enabled;
+  return { enabled: ready && answer.on, ready };
 }

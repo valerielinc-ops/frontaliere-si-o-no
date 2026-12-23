@@ -1,5 +1,6 @@
 import { ArrowUpRight, Link2 } from 'lucide-react';
-import { useTranslation } from '@/services/i18n';
+import { useLocale, useTranslation } from '@/services/i18n';
+import { formatAssistedApplicationPrice } from '@/services/assistedApplicationPrice';
 import { usePasteLinkApplicationEnabled, usePasteLinkEntry } from '@/services/pasteLinkApplication';
 
 /**
@@ -13,6 +14,7 @@ export default function PasteLinkCallout({ surface }: { surface: 'concierge' | '
 function PasteLinkCalloutBox({ surface }: { surface: 'concierge' | 'job_list' }) {
   const { href, onClick } = usePasteLinkEntry(surface === 'concierge' ? 'concierge_page' : 'job_list');
   const { t } = useTranslation();
+  const [locale] = useLocale();
   return (
     <a
       href={href}
@@ -23,7 +25,7 @@ function PasteLinkCalloutBox({ surface }: { surface: 'concierge' | 'job_list' })
       <Link2 className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-heading">{t('jobBoard.pasteLink.callout.title')}</span>
-        <span className="block text-xs leading-snug text-subtle">{t('jobBoard.pasteLink.callout.body')}</span>
+        <span className="block text-xs leading-snug text-subtle">{t('jobBoard.pasteLink.callout.body', { price: formatAssistedApplicationPrice(locale) })}</span>
       </span>
       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-accent">
         {t('jobBoard.pasteLink.callout.cta')}

@@ -29,6 +29,7 @@ import {
 import { isTransientRunError } from './assistedApplicationFlow.js';
 import { ADMIN_QUEUE_URL } from './assistedApplicationNotifications.js';
 import { PAY_LATER_COPY } from './assistedApplicationPaymentCopy.js';
+import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from './assistedApplicationConstants.js';
 
 
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
@@ -799,8 +800,9 @@ export function buildCandidateAutomationEmail(kind, vars) {
     deadline: formatDeadline(vars.deadlineAt, locale),
     count: String(vars.openQuestions || 0),
     reason: copy.reasons[vars.reason] || copy.reasons.portal_needs_candidate,
-    // `price` is the order's own (the effect passes it); the old default is the one-off price of a payment at checkout.
-    price: vars.price || (payLaterCopy ? payLaterCopy.amountFallback : '2,99 €'),
+    // `price` is the order's own (the effect passes it); the default is the one-off price of a payment at checkout.
+    price: vars.price || (payLaterCopy ? payLaterCopy.amountFallback
+      : `${(ASSISTED_APPLICATION_PRICE_EUR_CENTS / 100).toFixed(2).replace('.', ',')} €`),
     days: String(vars.days || 7),
   };
   const greeting = copy.greeting(clean(vars.name, 80).split(' ')[0] || '');

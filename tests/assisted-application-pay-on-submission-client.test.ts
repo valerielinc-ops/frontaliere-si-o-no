@@ -46,9 +46,17 @@ describe('createAssistedApplicationCardSetup', () => {
       orderId: 'order_TEST01',
       acceptedTextVersion: ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION,
       locale: 'it',
+      quotedPriceEurCents: 799,
     });
     // The server accepts only this shape of version.
     expect(ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION).toMatch(/^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$/);
+  });
+
+  it('keeps the amount the server says the card will be charged', async () => {
+    reply(200, { ok: true, orderId: 'order_TEST01', status: 'authorized', amountCents: 599 });
+
+    await expect(createAssistedApplicationCardSetup({ orderId: 'order_TEST01', locale: 'it' }, user))
+      .resolves.toMatchObject({ amountCents: 599 });
   });
 
   it('understands a card that is already registered (no checkout to mount)', async () => {

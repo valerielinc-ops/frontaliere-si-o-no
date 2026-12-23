@@ -307,3 +307,61 @@ describe('the registration switch and the secrets collection', () => {
     expect(rules).not.toMatch(/if (true|request)/);
   });
 });
+
+// «Paga dopo» went from 5,99 € to 7,99 €: a registration is charged at most what its page showed.
+describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
+  const path = `assisted_applications/${ORDER}`;
+  const quoted = (quotedPriceEurCents: unknown) => ({ quotedPriceEurCents });
+
+  it.each([
+    ['no field, a page built before the change', {}, 599],
+    ['the new price', quoted(799), 799],
+    ['the old price', quoted(599), 599],
+  ])('%s is what gets authorized and answered', async (_label, body, expected) => {
+    const { call, memory, sumup, deps } = setup();
+    expect((await call(body)).body).toMatchObject({ ok: true, checkoutId: 'setup-1', amountCents: expected });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: expected, currency: 'EUR' });
+    await applyCardSetupCheckout(paidSetup(sumup, 'setup-1'), { db: deps.db, sumup: sumup.client });
+    expect(memory.read(path)!.paymentStatus).toBe('authorized');
+    expect(memory.read(`${path}/events/payment-authorized-1`)).toMatchObject({ amountCents: expected });
+    // A repeat on the registered card names the same amount.
+    expect((await call(quoted(799))).body).toMatchObject({ status: 'authorized', amountCents: expected });
+  });
+
+  it.each([399, 500, 'abc', '799', 799.5, -799, 0, null])('refuses %j and registers nothing', async (price) => {
+    const { call, memory, sumup } = setup();
+    expect(await call(quoted(price))).toEqual({ status: 400, body: { ok: false, error: 'invalid_quoted_price' } });
+    expect(memory.read(path)!.paymentAuthorization).toBeUndefined();
+    expect(sumup.created).toHaveLength(0);
+  });
+
+  it('lowers an open 7,99 € registration to what an older tab shows', async () => {
+    const { call, memory } = setup();
+    await call(quoted(799));
+    expect((await call({ acceptedTextVersion: 'v1' })).body).toMatchObject({ checkoutId: 'setup-1', amountCents: 599 });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599, textVersion: 'v1' });
+  });
+
+  it('never raises an open 5,99 € registration', async () => {
+    const { call, memory } = setup();
+    await call();
+    expect((await call({ ...quoted(799), acceptedTextVersion: 'v2' })).body).toMatchObject({ checkoutId: 'setup-1', amountCents: 599 });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599, textVersion: 'v1' });
+  });
+
+  it('keeps the lower promise when the same attempt is still being created', async () => {
+    const { call, memory, sumup } = setup();
+    sumup.client.createSetupCheckout.mockRejectedValueOnce(new Error('sumup_down'));
+    expect((await call()).status).toBe(502);
+    expect((await call(quoted(799))).body).toMatchObject({ amountCents: 599 });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599 });
+  });
+
+  it('a new registration after a failed one is at the price this page shows', async () => {
+    const { call, memory, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = 'FAILED';
+    expect((await call(quoted(799))).body).toMatchObject({ checkoutId: 'setup-2', amountCents: 799 });
+    expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 799 });
+  });
+});

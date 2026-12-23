@@ -133,6 +133,13 @@ describe('AssistedApplicationCardPanel', () => {
     });
     expect(options).not.toHaveProperty('googlePay');
     expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.registerCta');
+    expect(screen.getByText(/^jobBoard\.assisted\.card\.registerNote\|7,99/)).toBeInTheDocument();
+  });
+
+  it('authorizes the amount of the open registration, not today’s price', async () => {
+    renderPanel({ option: 'on_submission', checkoutId: 'checkout-setup', laterAmountCents: 599 });
+    await formOnScreen();
+
     expect(screen.getByText(/^jobBoard\.assisted\.card\.registerNote\|5,99/)).toBeInTheDocument();
   });
 

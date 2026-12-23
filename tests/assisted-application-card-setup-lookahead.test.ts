@@ -22,7 +22,7 @@ function setup(initiallyChosen = false) {
   const lookahead = createCardSetupLookahead();
   const create = vi.fn();
   const onFormSpy = vi.fn();
-  const onForm = (orderId: string, checkoutId: string) => { state.form = orderId; onFormSpy(orderId, checkoutId); };
+  const onForm = (...args: [orderId: string, checkoutId: string, amountCents?: number]) => { state.form = args[0]; onFormSpy(...args); };
   const onRegistered = vi.fn();
   const onFailure = vi.fn();
   const onStart = vi.fn();
@@ -58,6 +58,20 @@ describe('card registration look-ahead', () => {
     expect(t.onRegistered).toHaveBeenCalledWith('order-1');
     // The answer was kept aside: no second request.
     expect(t.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('hands the amount of the registration to the page, on the form and on a card already registered', async () => {
+    const form = setup(true);
+    form.create.mockResolvedValue({ ...pending, amountCents: 599 });
+    await form.call();
+    expect(form.onForm).toHaveBeenCalledWith('order-1', 'setup-1', 599);
+
+    const card = setup(false);
+    card.create.mockResolvedValue({ ...authorized, amountCents: 599 });
+    await card.call(); // look-ahead
+    card.state.chosen = true;
+    await card.call();
+    expect(card.onRegistered).toHaveBeenCalledWith('order-1', 599);
   });
 
   it('changing mind while the answer is on its way does nothing', async () => {

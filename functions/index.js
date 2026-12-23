@@ -2685,7 +2685,7 @@ export const sumupPaymentTestWebhook = onRequest(
 );
 
 // «Paga dopo»: the candidate registers a card (0 € SumUp checkout, 3DS in the payment widget) instead of paying
-// now; 5.99 € is charged once, after the application was sent. Same authentication, CORS and region as the
+// now; the fee is charged once, after the application was sent. Same authentication, CORS and region as the
 // checkout. Remote Config `ASSISTED_APPLICATION_PAY_ON_SUBMISSION` (`on`) gates new registrations only.
 export const createAssistedApplicationCardSetup = onRequest(
   {
@@ -3169,7 +3169,7 @@ export const purgePublisherApplications = onSchedule(
  },
 );
 
-// Email concierge for the 2,99 € assisted application: on the payment, the
+// Email concierge for the one-off assisted application: on the payment, the
 // materials upload and the "submitted" transition, the customer gets an email
 // from valerie@ (and Valerie an internal notice). Transition-based, so the
 // handler's own `notifications.*` bookkeeping never re-triggers a send.

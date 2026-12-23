@@ -69,7 +69,7 @@ import { borderReadingState, formatSourceDate, sourceDateIso } from '../services
 
 // ── URL slugs for the map hub page ────────────────────────────────
 
-const MAP_PATH: Record<BorderWaitLocale, string> = {
+export const MAP_PATH: Record<BorderWaitLocale, string> = {
   it: 'guida-frontaliere/mappa-live-valichi',
   en: 'cross-border-guide/live-border-crossings-map',
   de: 'grenzgaenger-ratgeber/live-grenzuebergaenge-karte',

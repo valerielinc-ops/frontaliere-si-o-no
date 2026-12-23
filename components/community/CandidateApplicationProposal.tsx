@@ -20,7 +20,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
   const [busy, setBusy] = useState(false);
   const [declined, setDeclined] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [payment, setPayment] = useState<{ checkoutId: string; orderId: string } | null>(null);
+  const [payment, setPayment] = useState<{ checkoutId: string; orderId: string; amountCents?: number } | null>(null);
   const successUrl = () => new URL(buildPath({ activeTab: 'job-board' }, locale), window.location.origin);
 
   const checkout = async () => {
@@ -91,7 +91,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
       {failed && <p role="alert" className="text-sm">{t('jobBoard.assisted.checkoutError')}</p>}
       {payment && (
         <Suspense fallback={null}>
-          <SumUpPaymentWidget checkoutId={payment.checkoutId} locale={locale} busy={busy}
+          <SumUpPaymentWidget checkoutId={payment.checkoutId} amountCents={payment.amountCents} locale={locale} busy={busy}
             error={failed ? t('jobBoard.assisted.checkoutError') : null}
             onClose={() => setPayment(null)} onError={() => setFailed(true)}
             onResponse={type => {

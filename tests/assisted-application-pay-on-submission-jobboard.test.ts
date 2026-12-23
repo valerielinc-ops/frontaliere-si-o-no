@@ -133,7 +133,7 @@ describe('JobBoard, two ways to pay', () => {
     expect(complete).toContain('payment_option: option');
     expect(complete).toContain("returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);");
     const response = between('const handleSumUpResponse = useCallback(', 'const handleSumUpReady = useCallback(');
-    expect(response).toContain('completeSumUpOrder(activeSumUpPayment, assistedPayOption);');
+    expect(response).toContain('completeSumUpOrder(activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents);');
   });
 
   it('opens the order as the 2.99 € one and says so in the checkout events', () => {
@@ -177,7 +177,7 @@ describe('JobBoard, two ways to pay', () => {
     expect(prepare).toContain('cardSetupLookaheadRef.current.prepare({');
     expect(prepare).toContain("chosen: () => assistedPayOptionRef.current === 'on_submission'");
     // The confirmation goes through the look-ahead, never straight from the hover handler.
-    expect(prepare).toContain("onRegistered: () => completeSumUpOrder(payment, 'on_submission')");
+    expect(prepare).toContain("onRegistered: (_orderId, amountCents) => completeSumUpOrder(payment, 'on_submission', amountCents)");
     const select = between('const selectAssistedPayOption = useCallback(', 'The order may be created');
     expect(select).toContain('assistedPayOptionRef.current = option;');
     expect(source).toContain('onPrepare: () => { void prepareCardSetup(); }');

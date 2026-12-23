@@ -360,6 +360,7 @@ const translations: Record<string, string> = {
  'calc.irpefSwissCredit': 'Credito d\'imposta svizzero (Art. 165)',
  'calc.regime.chResident': 'Residente Ticinese',
  'calc.regime.oldFrontier': 'Vecchio Frontaliere',
+ 'calc.regime.oldFrontierOver20km': 'Vecchio Frontaliere oltre 20 km',
  'calc.regime.newFrontier': 'Nuovo Frontaliere',
  'calc.notes.standardRates': 'Aliquote Standard 2026',
  'calc.notes.taxTable': 'Tabella Fiscale',

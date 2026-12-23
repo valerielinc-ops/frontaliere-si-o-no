@@ -285,6 +285,11 @@ jobs:
       # NB: each flag is appended with an `if`, never with `[ c ] && ARGS+=…`.
       # continue-on-error: the contents that WERE built must still be
       # committed below; the run is failed at the end instead.
+      # Server-only key, so it is named: the reserve for when Codex is out of quota.
+      - name: Load the Gemini reserve
+        if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
+        run: node scripts/load-rc-env.mjs --only-env=SERVER_GEMINI_API_KEY
+
       - name: Build the videos and queue them
         id: build
         if: env.SOCIAL_EXPLAINER_RUN == 'true' && env.DRY_BORDER_FIXTURE == 'false'
@@ -292,6 +297,8 @@ jobs:
         env:
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
           OUT_DIR: ${{ runner.temp }}/social-explainer
+          # Scripts are written from public pages and job ads only.
+          GEMINI_FALLBACK_ENABLED: '1'
           # The alarm (createAlarm → github-issue-creator → gh) runs inside this step:
           # without a token gh refuses, the open-issue lookup is "unreliable" and the
           # issue is never opened (run 50465061170) nor closed on recovery.

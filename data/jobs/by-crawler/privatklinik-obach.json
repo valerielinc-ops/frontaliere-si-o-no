@@ -1,7 +1,7 @@
 {
   "crawlerKey": "privatklinik-obach",
-  "assembledAt": "2026-12-22T09:42:17.124Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T09:56:42.716Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "privatklinik-obach-6c5a6f2d6c81",
@@ -37,7 +37,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000133075633-lagerungspfleger-in-60-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:42:11.277Z",
+      "crawledAt": "2026-12-23T09:56:34.062Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:42:11.277Z",
+      "validThrough": "2027-01-22T09:56:34.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000154931979-dipl-pflegefachperson-mit-berufsbildner-funktion",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:42:11.275Z",
+      "crawledAt": "2026-12-23T09:56:34.060Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T09:42:11.275Z",
+      "validThrough": "2027-01-22T09:56:34.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162224969-pflegefachperson-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:42:11.274Z",
+      "crawledAt": "2026-12-23T09:56:34.058Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -223,10 +223,11 @@
       "postingDateSource": "reported",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pflegefachperson-hf-privatklinik-obach",
+        "pflegefachperson-hf-privatklinik-obach-solothurn"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "pflegefachperson-hf-privatklinik-obach-solothurn"
-        ],
         "it": [
           "pflegefachperson-hf-privatklinik-obach",
           "pflegefachperson-hf-privatklinik-obach-solothurn"
@@ -235,15 +236,14 @@
           "pflegefachperson-hf-privatklinik-obach-solothurn",
           "pflegefachperson-hf-privatklinik-obach"
         ],
+        "de": [
+          "pflegefachperson-hf-privatklinik-obach-solothurn"
+        ],
         "fr": [
           "pflegefachperson-hf-privatklinik-obach-solothurn",
           "pflegefachperson-hf-privatklinik-obach"
         ]
       },
-      "previousSlugs": [
-        "pflegefachperson-hf-privatklinik-obach",
-        "pflegefachperson-hf-privatklinik-obach-solothurn"
-      ],
       "firstSeenAt": "2026-11-18T09:29:07.547Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -259,7 +259,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T09:42:11.274Z",
+      "validThrough": "2027-02-16T09:56:34.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163254359-dipl-expertin-experte-anasthesiepflege-hf-40-100-",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:42:11.273Z",
+      "crawledAt": "2026-12-23T09:56:34.055Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -343,7 +343,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T09:42:11.273Z",
+      "validThrough": "2027-02-22T09:56:34.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -380,7 +380,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163469144-dipl-fachperson-operationstechnik-hf",
       "source": "Privatklinik Obach Dedicated Parser (SMN public board PKO)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:42:11.270Z",
+      "crawledAt": "2026-12-23T09:56:34.050Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T09:42:11.270Z",
+      "validThrough": "2027-02-23T09:56:34.050Z",
       "validThroughSource": "last-observed-window"
     }
   ]

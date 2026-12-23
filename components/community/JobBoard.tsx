@@ -2893,10 +2893,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
   && assistedApplicationPaymentProviderReady
   && assistedApplicationPaymentProvider === 'sumup';
  const payOnSubmissionFlag = useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout || sumUpSheetCheckout);
- const sheetPaymentPrices = useAssistedApplicationPaymentPrices(
-  assistedApplicationPriceVariant,
-  sumUpSheetCheckout && assistedApplicationPriceExperimentActive,
- );
  const assistedApplicationJobContext = (job: JobListing, variant: AssistedApplicationVariant) => (
   buildAssistedApplicationJobContext(
    job,
@@ -2905,12 +2901,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    assistedApplicationLayoutVariant,
    assistedApplicationLayoutExperimentActive,
    assistedApplicationPriceVariant,
-   assistedApplicationPriceExperimentActive,
+   priceExperimentShown,
   )
  );
- const assistedApplicationPriceEventContext = assistedApplicationPriceExperimentActive
-  ? { price_variant: assistedApplicationPriceVariant }
-  : {};
  const assistedApplicationJobDetails = (job: JobListing): AssistedApplicationJobDetails => ({
   location: String(job.location || '').trim()
    ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton))
@@ -2921,7 +2914,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : null,
   description: String(job.descriptionByLocale?.[locale] ?? job.description ?? '').trim(),
  });
- // Paid 2,99 € offer as the fallback of an Offerwall that could not load
+ // Paid offer as the fallback of an Offerwall that could not load
  // (owner decision 2026-09-29), only on the rewarded job-board surface.
  const offerwallPaidFallbackEnabled = useOfferwallPaidFallback(
   alwaysRewardedApplicationSurface && !shouldBypassAssistedApplicationExperiment,
@@ -3246,11 +3239,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   successUrl: string;
   /** `choose_paid` went out with the tap that started this checkout: the form does not repeat it. */
   choiceCounted: boolean;
+  /** What the order asks, as the server answered: it may be less than today's price. */
+  amountCents: number;
   initiation: AssistedCheckoutInitiation;
   /** The request that opened the order, repeated to promote an automatic one (same identity, same order). */
   input: AssistedApplicationCheckoutInput;
   user: { uid?: string; getIdToken: () => Promise<string> };
-  eventContext: ReturnType<typeof buildAssistedApplicationJobContext>;
+  eventContext: ReturnType<typeof buildAssistedApplicationJobContext> & { price_eur_cents: number };
  } | null>(null);
  // «Accedi e paga» (services/assistedApplicationAuthResume.ts): the job whose offer reopened after the
  // sign-in, and the way to pay that was chosen before it.
@@ -3260,13 +3255,31 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [assistedSignInBusy, setAssistedSignInBusy] = useState(false);
  const assistedChoiceReportedRef = useRef(new Set<string>());
  const assistedPromotedOrdersRef = useRef(new Set<string>());
- const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string } | null>(null);
+ const [assistedCheckoutRedirect, setAssistedCheckoutRedirect] = useState<{ jobId: string; url: string; amountCents: number } | null>(null);
  const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
- // Two ways to pay on the same order: the 2.99 € checkout above, or a 0 € card registration (5.99 € after sending).
+ // The amount of the order now open, if any: the window names that one, not today's price.
+ const openOrderAmountCents = sumUpPayment?.amountCents ?? assistedCheckoutRedirect?.amountCents;
+ const openOrderAmountRef = useRef(openOrderAmountCents);
+ openOrderAmountRef.current = openOrderAmountCents;
+ // Two ways to pay on the same order: the immediate-payment checkout above, or a 0 € card registration (charged after sending).
  const [assistedPayOption, setAssistedPayOption] = useState<AssistedApplicationPaymentOption>('now');
- const [cardSetup, setCardSetup] = useState<{ orderId: string; checkoutId: string } | null>(null);
+ const [cardSetup, setCardSetup] = useState<{ orderId: string; checkoutId: string; amountCents?: number } | null>(null);
  const [cardSetupFailed, setCardSetupFailed] = useState(false);
  const [payLaterBlock, setPayLaterBlock] = useState<PayOnSubmissionBlock | null>(null);
+ // The four price presentations compare «pay now» with «pay once it is sent»: without the second on offer every
+ // arm reads the plain price, and no event is attributed to an arm.
+ const payLaterShown = (unifiedAssistedCheckout || sumUpSheetCheckout) && payOnSubmissionFlag.enabled && !payLaterBlock;
+ const priceExperimentShown = assistedApplicationPriceExperimentActive && payLaterShown;
+ const assistedApplicationPriceEventContext = priceExperimentShown
+  ? { price_variant: assistedApplicationPriceVariant }
+  : {};
+ // What the card of the open order will be charged, as the server answered to its registration.
+ const openOrderLaterAmountCents = cardSetup && cardSetup.orderId === sumUpPayment?.orderId ? cardSetup.amountCents : undefined;
+ const sheetPaymentPrices = useAssistedApplicationPaymentPrices(assistedApplicationPriceVariant, sumUpSheetCheckout && priceExperimentShown, {
+  payLaterShown: sumUpSheetCheckout && payLaterShown,
+  orderAmountCents: openOrderAmountCents,
+  orderLaterAmountCents: openOrderLaterAmountCents,
+ });
  // The option as the candidate last chose it (updated on the click, not on the next render): a registration that
  // was prepared ahead acts on the screen only if this is the second option when its answer arrives.
  const assistedPayOptionRef = useRef<AssistedApplicationPaymentOption>('now');
@@ -8780,7 +8793,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...extra,
    ...(isSpontaneousJob(job) ? { source: 'spontaneous' } : {}),
    price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
-   // The order is always opened as the 2.99 € one; a registered card is a later step on the same order.
+   // The order is always opened as the immediate-payment one; a registered card is a later step on the same order.
    payment_option: 'now' as const,
   };
   assistedCheckoutInFlightRef.current = true;
@@ -8836,7 +8849,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     copyVariant: assistedApplicationCopyVariant,
     ...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {}),
     ...(!isBoardCheckout && assistedApplicationLayoutExperimentActive ? { layoutVariant: assistedApplicationLayoutVariant } : {}),
-    ...(assistedApplicationPriceExperimentActive ? { priceVariant: assistedApplicationPriceVariant } : {}),
+    ...(priceExperimentShown ? { priceVariant: assistedApplicationPriceVariant } : {}),
     successUrl: currentPath,
     cancelUrl: currentPath,
    };
@@ -8855,7 +8868,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
     window.location.assign(result.url);
     return;
    }
-   trackAssistedApplicationEvent('checkout_started', { ...checkoutEventContext, details: startedBy === 'auto' ? 'auto' : 'tap' });
+   const amountCents = result.amountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+   const orderEventContext = { ...checkoutEventContext, price_eur_cents: amountCents };
+   trackAssistedApplicationEvent('checkout_started', { ...orderEventContext, details: startedBy === 'auto' ? 'auto' : 'tap' });
    if (result.paymentProvider === 'sumup') {
     assistedCheckoutInFlightRef.current = false;
     setAssistedCheckoutBusy(false);
@@ -8867,10 +8882,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
      orderId: result.orderId,
      successUrl: currentPath,
      choiceCounted: !isUnifiedCheckoutStart || checkoutResumed,
+     amountCents,
      initiation: startedBy,
      input: checkoutInput,
      user,
-     eventContext: checkoutEventContext,
+     eventContext: orderEventContext,
     });
     return;
    }
@@ -8878,7 +8894,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     assistedCheckoutInFlightRef.current = false;
     setAssistedCheckoutBusy(false);
     setSumUpPaymentBusy(false);
-    setAssistedCheckoutRedirect({ jobId: String(job.id), url: result.url });
+    setAssistedCheckoutRedirect({ jobId: String(job.id), url: result.url, amountCents });
     return;
    }
    assistedCheckoutInFlightRef.current = false;
@@ -9015,7 +9031,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     : t('jobBoard.assisted.checkoutError'));
    trackAssistedApplicationEvent('checkout_failed', {
     ...assistedApplicationJobContext(job, assistedApplicationVariant),
-    price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+    price_eur_cents: openOrderAmountRef.current ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS,
     reason: 'fit_incompatible_before_payment',
     error_code: 'assisted_application_incompatible',
    });
@@ -9094,13 +9110,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // The payment of the order is under way or done: back to the order page, which waits for the server to
  // record it (the webhook), not for this callback.
- const completeSumUpOrder = useCallback((payment: NonNullable<typeof sumUpPayment>, option: AssistedApplicationPaymentOption) => {
+ const completeSumUpOrder = useCallback((payment: NonNullable<typeof sumUpPayment>, option: AssistedApplicationPaymentOption, laterAmountCents = ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS) => {
   setSumUpPaymentBusy(true);
   trackAssistedApplicationEvent('assisted_application_order_confirmed', {
    ...payment.eventContext,
    payment_provider: 'sumup',
    payment_option: option,
-   price_eur_cents: option === 'now' ? ASSISTED_APPLICATION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+   price_eur_cents: option === 'now' ? payment.amountCents : laterAmountCents,
   });
   const returnUrl = new URL(payment.successUrl, window.location.origin);
   returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);
@@ -9127,11 +9143,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...assistedApplicationPriceEventContext,
    payment_provider: 'sumup',
    payment_option: assistedPayOption,
-   price_eur_cents: assistedPayOption === 'now'
-    ? ASSISTED_APPLICATION_PRICE_EUR_CENTS
-    : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+   price_eur_cents: assistedPayOption === 'now' ? payment.amountCents : openOrderLaterAmountCents ?? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   });
- }, [activeSumUpPayment, assistedPayOption, assistedApplicationPriceExperimentActive, assistedApplicationPriceVariant]);
+ }, [activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents, priceExperimentShown, assistedApplicationPriceVariant]);
 
  const handleSumUpResponse = useCallback((type: string) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
@@ -9144,7 +9158,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    // SumUp's callback is the client-side completion signal. The destination
    // page remains locked until the server webhook marks this order as paid
    // (or, for a registered card, as authorized).
-   completeSumUpOrder(activeSumUpPayment, assistedPayOption);
+   completeSumUpOrder(activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents);
    return;
   }
   if (type === 'fail' || type === 'error') {
@@ -9177,7 +9191,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...activeSumUpPayment.eventContext,
    payment_provider: 'sumup',
    payment_option: readyOption,
-   // The timings belong to the first form (the 2.99 € checkout); the registration form is prepared apart.
+   // The timings belong to the first form (the immediate-payment checkout); the registration form is prepared apart.
    ...(!registering && opened?.jobId === activeSumUpPayment.jobId ? { ready_ms: Math.round(now - opened.at) } : {}),
    ...(!registering && timing ? { checkout_ms: Math.round(now - timing.startedAt) } : {}),
    ...(!registering && timing?.functionMs != null ? { function_ms: timing.functionMs } : {}),
@@ -9212,9 +9226,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    isStale: (version) => assistedCheckoutRequestVersionRef.current !== version,
    chosen: () => assistedPayOptionRef.current === 'on_submission',
    onStart: () => setCardSetupFailed(false),
-   onForm: (orderId, checkoutId) => setCardSetup({ orderId, checkoutId }),
+   onForm: (orderId, checkoutId, amountCents) => setCardSetup({ orderId, checkoutId, amountCents }),
    // The card of this order is registered already: nothing left to pay here.
-   onRegistered: () => completeSumUpOrder(payment, 'on_submission'),
+   onRegistered: (_orderId, amountCents) => completeSumUpOrder(payment, 'on_submission', amountCents),
    onFailure: (error) => {
     const code = getAssistedApplicationCardSetupErrorCode(error);
     trackAssistedApplicationEvent('checkout_failed', {
@@ -9255,6 +9269,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   void prepareCardSetup();
  }, [prepareCardSetup]);
 
+ // The offer is counted once it is known which screen it is: the provider and the «paga dopo» switch decide it.
+ const priceExperimentReady = assistedApplicationPriceVariantReady && assistedApplicationPaymentProviderReady && payOnSubmissionFlag.ready;
  const payOnSubmissionOffered = (unifiedAssistedCheckout || sumUpSheetCheckout)
   && payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';
  useEffect(() => {
@@ -9280,7 +9296,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...sheetPaymentOptionsContext,
    trigger: 'offerwall_first',
    payment_option: 'now',
-   price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+   // The context is the open order's, with its own amount.
+   price_eur_cents: sheetPaymentOptionsContext.price_eur_cents,
   });
  }, [sheetPaymentOptionsContext]);
 
@@ -9290,7 +9307,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...sheetPaymentOptionsContext,
    trigger: 'offerwall_first',
    payment_option: option,
-   price_eur_cents: option === 'now' ? ASSISTED_APPLICATION_PRICE_EUR_CENTS : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+   price_eur_cents: option === 'now' ? sheetPaymentOptionsContext.price_eur_cents : openOrderLaterAmountCents ?? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   });
   selectAssistedPayOption(option);
  };
@@ -9948,6 +9965,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     busy={sumUpPaymentBusy || assistedCheckoutBusy}
     prepareFailed={(assistedPayOption === 'on_submission' && cardSetupFailed)
      || cardCheckoutFailed}
+    amountCents={activeSumUpPayment?.amountCents}
+    laterAmountCents={openOrderLaterAmountCents}
    />
   </Suspense>
  );
@@ -9959,8 +9978,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   ...(isSpontaneousJob(checkoutContinueJob) ? { source: 'spontaneous' } : {}),
   payment_option: assistedPayOption,
   price_eur_cents: assistedPayOption === 'now'
-   ? ASSISTED_APPLICATION_PRICE_EUR_CENTS
-   : ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
+   ? openOrderAmountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS
+   : openOrderLaterAmountCents ?? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
  } : null;
  const assistedCheckoutContinueJsx = activeCheckoutRedirect ? (
   <div role="status" aria-live="polite" className="w-full">
@@ -9995,6 +10014,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ) : null;
 
  const boardCheckoutPaymentProps = {
+  orderAmountCents: openOrderAmountCents,
+  orderLaterAmountCents: openOrderLaterAmountCents,
   paymentOptions: unifiedPaymentOptions ? {
    ...unifiedPaymentOptions,
    disabled: sumUpPaymentBusy || (!activeSumUpPayment && Boolean(assistedCheckoutError)),
@@ -10029,6 +10050,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      onClose={closeSumUpPayment}
      error={assistedCheckoutError}
      busy={sumUpPaymentBusy}
+     amountCents={activeSumUpPayment.amountCents}
     />
    )}
   </Suspense>
@@ -10044,8 +10066,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
     layoutVariant={boardFallbackSingleScreen ? 'variant_7' : assistedApplicationLayoutVariant}
     layoutExperimentActive={!boardFallbackSingleScreen && assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
-    priceExperimentActive={assistedApplicationPriceExperimentActive}
-    priceExperimentReady={assistedApplicationPriceVariantReady}
+    priceExperimentActive={priceExperimentShown}
+    priceExperimentReady={priceExperimentReady}
+    orderAmountCents={openOrderAmountCents}
+    orderLaterAmountCents={openOrderLaterAmountCents}
     unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}
     trigger={spontaneousOfferOpen ? 'spontaneous' : boardFallbackSingleScreen ? OFFERWALL_FIRST_UNIFIED_TRIGGER : undefined}
     paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}
@@ -10063,6 +10087,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
        onRetry={retryUnifiedCheckout}
        error={assistedCheckoutError}
        busy={sumUpPaymentBusy || assistedCheckoutBusy}
+       amountCents={activeSumUpPayment.amountCents}
        embedded
       />
      </Suspense>
@@ -10095,8 +10120,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     layoutVariant={assistedApplicationLayoutVariant}
     layoutExperimentActive={assistedApplicationLayoutExperimentActive}
     priceVariant={assistedApplicationPriceVariant}
-    priceExperimentActive={assistedApplicationPriceExperimentActive}
-    priceExperimentReady={assistedApplicationPriceVariantReady}
+    priceExperimentActive={priceExperimentShown}
+    priceExperimentReady={priceExperimentReady}
     jobDetails={assistedApplicationJobDetails(rewardedApplicationJob)}
     onContinue={handleRewardedApplicationContinue}
     onUnavailable={handleRewardedApplicationUnavailable}

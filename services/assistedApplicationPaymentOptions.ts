@@ -2,13 +2,15 @@
  * «Paga dopo»: the constants and types of the second way to pay, free of any network or Firebase import so the
  * offer, the card panel and the order page can use them without loading the SDK.
  */
-export const ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS = 599;
+import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from '../functions/src/assistedApplicationConstants.js';
+
+export { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS };
 /**
  * Version of the text next to the «Ordina con obbligo di pagare» button, kept by the server with the order.
  * Change it whenever the wording of that authorization (amount, when it is charged, what happens if the
  * application does not go out) changes in a way that matters.
  */
-export const ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION = 'assisted-application-pay-on-submission-v1';
+export const ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION = 'assisted-application-pay-on-submission-v2';
 
 export type AssistedApplicationPaymentOption = 'now' | 'on_submission';
 
@@ -20,6 +22,8 @@ export interface AssistedApplicationCardSetupResult {
   /** Absent when the card is already registered. */
   checkoutId: string | null;
   status: 'pending' | 'authorized';
+  /** What the card will be charged; absent from older functions. */
+  amountCents?: number;
 }
 
 export interface AssistedApplicationCardSetupError extends Error {

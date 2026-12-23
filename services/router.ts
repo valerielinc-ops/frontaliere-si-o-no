@@ -1021,7 +1021,7 @@ export interface AppRoute {
  author?: string;
  /** Locale marker for the public application-concierge landing mounted in the job-board shell. */
  applicationConciergeLocale?: Locale;
- /** Locale marker for «Incolla link», the page of the 2.99 € application for a posting of another site. */
+ /** Locale marker for «Incolla link», the page of the paid application for a posting of another site. */
  pasteLinkApplicationLocale?: Locale;
  /**
   * When true, this URL is a build-time static SEO page with NO equivalent

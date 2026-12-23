@@ -22,10 +22,25 @@ export interface AssistedApplicationPaymentOptionsProps {
 export function useAssistedApplicationPaymentPrices(
   priceVariant: AssistedApplicationPriceVariant,
   priceExperimentActive: boolean,
+  {
+    payLaterShown = false,
+    orderAmountCents,
+    orderLaterAmountCents,
+  }: {
+    /** «Pay once it is sent» can be taken on this screen: without it there is no price to compare with. */
+    payLaterShown?: boolean;
+    /** The amounts of the order already open, when there is one: they win over today's prices. */
+    orderAmountCents?: number;
+    orderLaterAmountCents?: number;
+  } = {},
 ) {
   const { t } = useTranslation();
   const [locale] = useLocale();
-  const priceDisclosure = useAssistedApplicationPriceDisclosure();
+  const disclosed = useAssistedApplicationPriceDisclosure();
+  const laterAmountCents = orderLaterAmountCents ?? ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS;
+  // The crossed-out price is only ever the one the second option asks, on screen next to the first.
+  const priceDisclosure = payLaterShown && disclosed?.referencePriceEurCents === laterAmountCents ? disclosed : null;
+  const experimentOnScreen = priceExperimentActive && priceDisclosure !== null;
   const displayedPriceVariant = priceDisclosure && priceExperimentActive ? priceVariant : 'control';
   const priceLocale = ({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale]
     || locale;
@@ -33,8 +48,9 @@ export function useAssistedApplicationPaymentPrices(
     style: 'currency',
     currency: 'EUR',
   }).format(cents / 100);
-  const currentPrice = formatPrice(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-  const laterPrice = formatPrice(ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS);
+  const amountCents = orderAmountCents ?? ASSISTED_APPLICATION_PRICE_EUR_CENTS;
+  const currentPrice = formatPrice(amountCents);
+  const laterPrice = formatPrice(laterAmountCents);
   // «oggi 0 €», not «0,00 €»: zero has no cents to show.
   const todayZero = new Intl.NumberFormat(priceLocale, {
     style: 'currency',
@@ -45,17 +61,17 @@ export function useAssistedApplicationPaymentPrices(
   const promotion = displayedPriceVariant !== 'control' ? priceDisclosure : null;
   let discountMessage: string | null = null;
   if (promotion && displayedPriceVariant === 'discount_percent') {
-    const savingsRatio = 1 - ASSISTED_APPLICATION_PRICE_EUR_CENTS / promotion.referencePriceEurCents;
+    const savingsRatio = 1 - amountCents / promotion.referencePriceEurCents;
     const amount = new Intl.NumberFormat(priceLocale, {
       style: 'percent',
       maximumFractionDigits: 0,
     }).format(savingsRatio);
     discountMessage = t('jobBoard.assisted.discount.percent', { amount });
   } else if (promotion && displayedPriceVariant === 'discount_savings') {
-    const savingsAmount = formatPrice(promotion.referencePriceEurCents - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
+    const savingsAmount = formatPrice(promotion.referencePriceEurCents - amountCents);
     discountMessage = t('jobBoard.assisted.discount.savings', { amount: savingsAmount });
   }
-  return { priceLocale, displayedPriceVariant, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage };
+  return { priceLocale, displayedPriceVariant, experimentOnScreen, amountCents, laterAmountCents, formatPrice, currentPrice, laterPrice, todayZero, promotion, discountMessage };
 }
 
 export default function AssistedApplicationPaymentChoice({

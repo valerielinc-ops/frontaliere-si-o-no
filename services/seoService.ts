@@ -5,6 +5,7 @@ import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs'
 import { buildCorrezioniSeo } from './seo/seo-correzioni';
 import { METHODOLOGY_COPY } from './editorialMethodology';
 import { localizeArticlePageIdentity } from './seo/article-page-identity';
+import { formatAssistedApplicationPrice } from './assistedApplicationPrice';
 /**
  * SEO Service - Dynamic Meta Tags Management
  * Manages SEO metadata for different sections of the app
@@ -142,6 +143,7 @@ export { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
+import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
 
 /**
  * E-E-A-T Author & Publisher Schema for YMYL content.
@@ -1334,7 +1336,7 @@ const SEO_SECTION_DESCRIPTION_KEY_MAP: Record<string, string> = {
 
 function translateIfExists(key: string | undefined, cantonCode?: string): string | null {
  if (!key) return null;
- const value = t(key, getCantonI18nParams(cantonCode));
+ const value = t(key, { ...getCantonI18nParams(cantonCode), borderMunicipalityCount: BORDER_MUNICIPALITY_COUNT });
  return value && value !== key ? value : null;
 }
 
@@ -1770,7 +1772,7 @@ function isLocaleChunkLoaded(locale: Locale): boolean {
 /** «Incolla link»: head of its page. No structured data: a posting of another site is never ours to describe. */
 function buildPasteLinkSeoMetadata(locale: Locale): SEOMetadata {
  const title = t('jobBoard.pasteLink.seoTitle');
- const description = t('jobBoard.pasteLink.seoDescription');
+ const description = t('jobBoard.pasteLink.seoDescription', { price: formatAssistedApplicationPrice(locale) });
  return {
   title,
   description,

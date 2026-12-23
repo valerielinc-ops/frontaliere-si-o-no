@@ -3,7 +3,7 @@
  * is deterministic so retrying a crashed creator still finds the same checkout.
  *
  * «Paga dopo» adds two more kinds on the same order id: `~setup~N` (the 0 € card registration) and `~charge~N`
- * (the 5.99 € charge on the saved card), each numbered per attempt. A reference tells both the order and the
+ * (the «paga dopo» charge on the saved card), each numbered per attempt. A reference tells both the order and the
  * kind, so a setup or charge checkout can never be read as the order's own payment checkout.
  */
 const RENEWAL_MARKER = '~sumup~';

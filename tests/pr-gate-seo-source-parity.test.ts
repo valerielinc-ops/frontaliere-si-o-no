@@ -1,4 +1,4 @@
-// F1.1 / F1.2: the PR gate runs the same SEO source tests as the deploy prep, and
+// F1.1 / F1.2: the PR gate runs the same SEO source tests as the deploy source gate, and
 // gate:seo-source holds no wall-clock test.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,13 +17,13 @@ describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every 
   const vitestJob = tests.jobs.vitest;
   const prStep = find(stepsOf(vitestJob), 'SEO source tests (same gate as deploy prep)');
   const detachedStep = find(stepsOf(vitestJob), 'Start detached test & typecheck pipeline');
-  const deployStep = find(stepsOf(deploy.jobs.prep), 'Run SEO source tests once per build');
+  const deployStep = find(stepsOf(deploy.jobs['seo-source-gate']), 'Run SEO source tests once per build');
 
   it('keeps the required check name', () => {
     expect(vitestJob.name).toBe('vitest (unit + integration)');
   });
 
-  it('runs the same command with the same environment as the deploy prep step', () => {
+  it('runs the same command with the same environment as the deploy gate step', () => {
     expect(prStep).toBeTruthy();
     expect(detachedStep).toBeTruthy();
     expect(deployStep).toBeTruthy();
@@ -58,7 +58,7 @@ describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every 
     expect(raw).not.toContain('steps.seo-source-gate.outputs');
   });
 
-  it('leaves the deploy prep step in place', () => {
+  it('leaves the deploy gate step in place', () => {
     expect(deployStep).toBeTruthy();
   });
 
@@ -66,7 +66,7 @@ describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every 
     const prCheckout = stepsOf(vitestJob).find(
       (step) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
-    const deployCheckout = stepsOf(deploy.jobs.prep).find(
+    const deployCheckout = stepsOf(deploy.jobs['seo-source-gate']).find(
       (step) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
 
