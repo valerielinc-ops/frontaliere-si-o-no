@@ -108,27 +108,43 @@ describe('sosta di 7 giorni', () => {
   const now = new Date('2026-12-24T09:00:00Z');
   const IN_SEVEN_DAYS = '2026-12-31T09:00:00.000Z';
 
-  it('il lancio svizzero mette in sosta chi non legge piu di Milano', async () => {
-    const input = run({
-      // letto quanto Milano: cronico
-      cronico: { status: '0', jobs: 4, before: 0, after: { parsed: 0, outcome: 'selector_miss' } },
-      // Milano 0, Svizzera 83: utile, nessuna sosta
-      'kanton-aargau': { status: '0', jobs: 98, before: 0, after: { parsed: 83 } },
-      // morto anche in Svizzera
-      caduto: { status: '124', jobs: 5, after: null },
-      'non-rilanciato': { status: '0', jobs: 5, after: { parsed: 0 } },
-    });
+  const record = async (members: Record<string, Member>, counts: string) => {
     const written = new Map<string, any>();
     await recordSwissOutcomes({
-      ...input, now, milanCounts: parseMilanCounts('cronico:0,kanton-aargau:0,caduto:0')!,
+      ...run(members), now, milanCounts: parseMilanCounts(counts)!,
       write: async (object: string, body: any) => { written.set(object, body); },
     });
-    expect([...written.keys()]).toEqual(['vm/egress/cronico.json', 'vm/egress/kanton-aargau.json', 'vm/egress/caduto.json']);
-    expect(written.get(egressStateObject('cronico'))).toMatchObject({ milan: 0, swiss: 0, until: IN_SEVEN_DAYS });
-    expect(written.get(egressStateObject('kanton-aargau'))).toMatchObject({ milan: 0, swiss: 83, until: null });
-    expect(written.get(egressStateObject('caduto'))).toMatchObject({ swiss: 0, until: IN_SEVEN_DAYS });
-    // uno stato che non si scrive non fa fallire il gruppo
-    await expect(recordSwissOutcomes({ ...input, now, milanCounts: parseMilanCounts('cronico:0')!, write: async () => { throw new Error('HTTP 503'); } })).resolves.toBeUndefined();
+    return written;
+  };
+
+  it('lettura svizzera pulita pari o sotto Milano: sosta di 7 giorni', async () => {
+    const written = await record({
+      pari: { status: '0', jobs: 4, before: 0, after: { parsed: 0 } },
+      sotto: { status: '0', jobs: 9, after: { parsed: 1, outcome: 'ok' } },
+      'non-rilanciato': { status: '0', jobs: 5, after: { parsed: 0 } },
+    }, 'pari:0,sotto:2');
+    expect([...written.keys()]).toEqual(['vm/egress/pari.json', 'vm/egress/sotto.json']);
+    expect(written.get(egressStateObject('pari'))).toMatchObject({ milan: 0, swiss: 0, until: IN_SEVEN_DAYS });
+    expect(written.get(egressStateObject('sotto'))).toMatchObject({ milan: 2, swiss: 1, until: IN_SEVEN_DAYS });
+  });
+
+  it('lancio svizzero guasto, o che legge di piu: nessuna scrittura', async () => {
+    const written = await record({
+      timeout: { status: '124', jobs: 340, after: null },
+      crash: { status: '1', jobs: 5, after: { parsed: 0 } },
+      'limite-429': { status: '0', jobs: 84, after: { parsed: 0, outcome: 'exhausted_retry' } },
+      'senza-riepilogo': { status: '0', jobs: 7, after: null },
+      'senza-conteggio': { status: '0', jobs: 7, after: {} },
+      'zero-dopo-429': { status: '0', log: 'HTTP 429 on detail page', jobs: 7, after: { parsed: 0 } },
+      'zero-dopo-timeout': { status: '0', log: 'page.goto: Timeout 60000ms', jobs: 7, after: { parsed: 0 } },
+      'kanton-aargau': { status: '0', jobs: 98, before: 0, after: { parsed: 83 } },
+    }, 'timeout:0,crash:0,limite-429:0,senza-riepilogo:0,senza-conteggio:0,zero-dopo-429:0,zero-dopo-timeout:0,kanton-aargau:0');
+    expect([...written.keys()]).toEqual([]);
+  });
+
+  it('uno stato che non si scrive non fa fallire il gruppo', async () => {
+    const input = run({ pari: { status: '0', jobs: 4, before: 0, after: { parsed: 0 } } });
+    await expect(recordSwissOutcomes({ ...input, now, milanCounts: parseMilanCounts('pari:0')!, write: async () => { throw new Error('HTTP 503'); } })).resolves.toBeUndefined();
   });
 
   it('la VM salta solo il calo di un membro in sosta: il rifiuto di rete parte sempre', async () => {

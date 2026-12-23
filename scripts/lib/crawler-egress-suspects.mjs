@@ -11,9 +11,11 @@
  *    dell'ultimo giro accettato. Vale qualunque sia l'uscita: un rifiuto puo' presentarsi come pagina
  *    vuota, filtro a zero o elenco monco, con uscita 0 e senza errori di rete nel log.
  *
- * Sosta: il lancio svizzero confronta quanto ha letto con quanto aveva letto Milano. Se non legge di piu',
- * il membro non si rilancia per il solo calo per 7 giorni (un oggetto per membro in `vm/egress/`, cosi'
- * lanci contemporanei non si sovrascrivono). Il rifiuto di rete ignora la sosta.
+ * Sosta: il lancio svizzero confronta quanto ha letto con quanto aveva letto Milano. Se termina pulito e non
+ * legge di piu', il membro non si rilancia per il solo calo per 7 giorni (un oggetto per membro in
+ * `vm/egress/`, cosi' lanci contemporanei non si sovrascrivono). Un lancio svizzero guasto (uscita diversa
+ * da 0, esito di guasto, riepilogo non riscritto) non prova niente e non scrive. Il rifiuto di rete ignora
+ * la sosta.
  *
  * Un membro nuovo, bloccato dal primo giorno e senza annunci, resta fuori: lo coprono le segnalazioni di
  * guasto del crawler.
@@ -114,9 +116,27 @@ async function putEgressState(object, body, { bucket, fetchImpl = fetch }) {
   if (!response.ok) throw new Error(`GCS put ${object} HTTP ${response.status}`);
 }
 
+/** Limiti di ritmo e guasti del server: accanto a zero annunci, come un rifiuto di rete, non provano nulla. */
+const SOURCE_TROUBLE_RE = /HTTP (?:429|5\d\d)\b/u;
+
 /**
- * Nel lancio svizzero: per ogni membro rilanciato scrive se ha letto piu' di Milano (`until: null`) o no
- * (`until` fra 7 giorni). Un errore di scrittura non fa fallire il gruppo: al massimo si rilancia ancora.
+ * Lettura che prova qualcosa: uscita 0, riepilogo riscritto in questo giro, nessun esito di guasto. L'esito e'
+ * facoltativo: uno zero con una riga di rete, 429 o 5xx nel log non vale, anche senza esito.
+ */
+function cleanRead(member, { memberStateDir, workDir, before }) {
+  if (memberStatus(member, memberStateDir) !== '0') return null;
+  const summary = readJson(dataFiles(member, workDir).summary);
+  if (summary === null || (summary.generatedAt ?? null) === before?.generatedAt) return null;
+  if (CRAWLER_FETCH_FAILURE_OUTCOMES.has(summary.lastFetchOutcome)) return null;
+  const count = observedCount(summary);
+  const log = count === 0 ? readText(path.join(memberStateDir, `${member.slug}.log`)) : '';
+  return NETWORK_REFUSAL_RE.test(log) || SOURCE_TROUBLE_RE.test(log) ? null : count;
+}
+
+/**
+ * Nel lancio svizzero: mette in sosta per 7 giorni i membri letti senza guasti e senza superare Milano. Negli
+ * altri casi non scrive: un timeout o un 429 in Svizzera non dicono che il membro non serva. Un errore di
+ * scrittura non fa fallire il gruppo: al massimo si rilancia ancora.
  */
 export async function recordSwissOutcomes({
   milanCounts, members, memberStateDir, workDir, baselines, bucket, now = new Date(), log = () => {},
@@ -125,12 +145,15 @@ export async function recordSwissOutcomes({
   for (const member of members) {
     if (!milanCounts.has(member.slug)) continue;
     const milan = milanCounts.get(member.slug);
-    const swiss = observedThisRun(member, { memberStateDir, workDir, before: baselines.get(member.slug) });
-    const useful = swiss !== null && swiss > milan;
-    const until = useful ? null : new Date(now.getTime() + EGRESS_COOLDOWN_DAYS * 86_400_000).toISOString();
+    const swiss = cleanRead(member, { memberStateDir, workDir, before: baselines.get(member.slug) });
+    if (swiss === null || swiss > milan) {
+      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss ?? 'senza lettura pulita'}, nessuna sosta`);
+      continue;
+    }
+    const until = new Date(now.getTime() + EGRESS_COOLDOWN_DAYS * 86_400_000).toISOString();
     try {
       await write(egressStateObject(member.slug), { slug: member.slug, milan, swiss, until, checkedAt: now.toISOString() });
-      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss ?? 'ignoto'}${until ? `, niente rilancio per calo fino al ${until}` : ''}`);
+      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss}, niente rilancio per calo fino al ${until}`);
     } catch (error) {
       log(`[egress] ${member.slug}: stato non scritto (${error.message})`);
     }

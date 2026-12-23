@@ -16,7 +16,11 @@ La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e j
   pubblicati; oppure, qualunque sia l'uscita, non ha letto annunci o ne ha letti meta' o meno di quelli
   dell'ultimo giro accettato. `run-wave.mjs` rilancia dal job `crawler-wave` solo quei membri (`--tasks 1`,
   `WAVE_MODE=commit`, `SITE_CODE_COMMIT` dell'ondata, una volta per gruppo e per ondata) e lo scrive nello
-  stato dell'ondata (`groups.NN.egressFallback`). `"egressFallback": false` in `config.json` lo spegne.
+  stato dell'ondata (`groups.NN.egressFallback`).
+  **Sosta**: se il lancio svizzero termina pulito (uscita 0, nessun esito di guasto, riepilogo riscritto) e
+  non legge piu' di Milano, scrive `vm/egress/<slug>.json` e per 7 giorni il solo calo non rilancia quel
+  membro. Un lancio svizzero guasto (anche zero annunci con 429, 5xx o timeout nel log) non scrive; il rifiuto di rete
+  ignora la sosta. `"egressFallback": false` in `config.json` lo spegne.
 - **Costo noto**: un membro bloccato fa comunque il suo tentativo a Milano (per `stadt-zuerich` fino al
   watchdog di 1800 s) e un membro rotto o calato anche dalla Svizzera viene rilanciato lo stesso.
 - **Prima misura** (ondata shadow del 23-12, 7 gruppi): da `www.stadt-zuerich.ch` nessuna risposta e da
