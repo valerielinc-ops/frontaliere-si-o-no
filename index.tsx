@@ -224,7 +224,8 @@ const bootstrapApp = async () => {
  // services/domReconciliationGuard.ts.
  installDomReconciliationGuard();
 
- const root = ReactDOM.createRoot(rootElement);
+ // Where React renders: a new `#root` on the pages whose served copy keeps its place.
+ let appRoot: HTMLElement = rootElement;
  if (maybeHandleCvDownload()) return;
 
  let mounted = false;
@@ -365,8 +366,12 @@ const bootstrapApp = async () => {
        hasStaticFrame = true;
        if (frame.kind === 'tool') toolTexts = pageTextsReady(window.location.pathname);
        keepStaticRootVisible = true;
-     } else if (parsedRoute.staticOverlay && staticPageFrame.releaseStaticMainFromRoot(rootElement)) {
-       staticPage = false;
+     } else if (parsedRoute.staticOverlay) {
+       const released = staticPageFrame.releaseStaticMainFromRoot(rootElement);
+       if (released) {
+         appRoot = released;
+         staticPage = false;
+       }
      }
    }
  } catch {
@@ -424,6 +429,7 @@ const bootstrapApp = async () => {
  (await import('./services/staticPageFrame')).measureStaticAds();
  }
 
+ const root = ReactDOM.createRoot(appRoot);
  root.render(React.createElement(
    React.StrictMode,
    null,

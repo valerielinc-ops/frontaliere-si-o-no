@@ -114,8 +114,6 @@ const STATIC_SITE_NAV_SELECTOR = 'nav.s-eazYqN';
 const ARTICLE_GRID_SELECTOR = '.ssg-article-grid';
 /** The last one is a unit the static loader parks, class off, until it nears the screen. */
 const AD_SELECTOR = '.google-auto-placed, ins.adsbygoogle, ins[data-ft-static-ad-pending]';
-/** Already asked for at Google: moving it reloads its iframe empty. The others can move. */
-const REQUESTED_AD_SELECTOR = '.google-auto-placed, ins[data-adsbygoogle-status]';
 const MEDIA_SELECTOR = 'img, picture, svg, video, iframe, canvas, input, button';
 
 /** Empty boxes the build emits to reserve the space of the interactive tool. */
@@ -302,8 +300,12 @@ export function keepReadingPosition(body: HTMLElement, heading: Element | null):
 
 /**
  * A `staticOverlay` page whose copy was emitted INSIDE `#root`: the SPA draws no
- * main for it, so the first render would leave the page empty. Move the static
- * main next to `#root`, where App.tsx expects the body of an overlay page.
+ * main for it, so the first render would leave the page empty. App.tsx expects
+ * the body of an overlay page after `#root`.
+ *
+ * The copy does not move: React gets a new `#root` above it, returned here, and
+ * the served one stays as a plain wrapper. An ad iframe reloads empty as soon as
+ * its node is moved, and only Chromium has a way around that (`moveBefore`).
  */
 export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null {
   releasedPath = null;
@@ -318,27 +320,24 @@ export function releaseStaticMainFromRoot(root: HTMLElement): HTMLElement | null
   for (const box of main.querySelectorAll<HTMLElement>('article + div:empty')) {
     if (box.style.height) box.remove();
   }
+  // What React would have cleared around the copy, the header space first of all.
+  for (const node of Array.from(root.children)) {
+    if (node !== main && !node.matches(AD_SELECTOR)) node.remove();
+  }
+  const appRoot = root.ownerDocument.createElement('div');
   const reserve = root.ownerDocument.createElement('div');
   reserve.className = 'ft-hdr-reserve';
   reserve.setAttribute('aria-hidden', 'true');
-  root.prepend(reserve);
-  // `moveBefore` keeps the ad iframes alive; a plain move (Safari) reloads them
-  // empty: there the units already requested leave their space instead.
-  const parent = root.parentNode as (ParentNode & Node & { moveBefore?: (node: Node, child: Node | null) => void }) | null;
-  if (parent?.moveBefore) {
-    parent.moveBefore(main, root.nextSibling);
-  } else {
-    const requested = Array.from(main.querySelectorAll<HTMLElement>(REQUESTED_AD_SELECTOR));
-    const heights = requested.map((ad) => ad.offsetHeight);
-    requested.forEach((ad, index) => leaveAdSpace(ad, heights[index]));
-    root.after(main);
-  }
+  appRoot.append(reserve);
+  root.removeAttribute('id');
+  appRoot.id = 'root';
+  root.before(appRoot);
   releasedPath = normalizePath(root.ownerDocument.location.pathname);
-  return main;
+  return appRoot;
 }
 
 /**
- * The page `releaseStaticMainFromRoot` moved the copy of: it is on screen right
+ * The page `releaseStaticMainFromRoot` left the copy of: it is on screen right
  * under the header, so whatever React adds between the two pushes it down.
  */
 export function isReleasedStaticPage(pathname: string): boolean {

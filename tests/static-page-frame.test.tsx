@@ -421,41 +421,47 @@ describe('static page frame — ownership', () => {
     expect(staticPageFrameKind(parsed.route)).toBe(kind);
   });
 
-  it('moves the copy of an overlay page out of #root before React clears it', () => {
+  it('gives React a new #root above the copy of an overlay page', () => {
     document.body.innerHTML = `${toolPage}<div id="footer-root"></div>`;
-    const main = releaseStaticMainFromRoot(rootElement());
-    mounted = createRoot(rootElement());
+    const main = document.querySelector<HTMLElement>('#root > main')!;
+    const appRoot = releaseStaticMainFromRoot(rootElement())!;
+    expect(rootElement()).toBe(appRoot);
+    expect(document.querySelectorAll('#root')).toHaveLength(1);
+    mounted = createRoot(appRoot);
     act(() => mounted!.render(<header>menu</header>));
     expect(h1s()).toEqual(['Scadenze fiscali 2026']);
-    expect(main?.matches('main.seo-static-content')).toBe(true);
+    expect(main.matches('main.seo-static-content')).toBe(true);
     // Laid out as it was served: the grid and padding of that class would move the text (CLS 0.13).
-    expect(main?.style.cssText).toBe('display: block; max-width: none; padding: 0px;');
-    expect(rootElement().nextElementSibling).toBe(main);
-    expect(main?.nextElementSibling?.id).toBe('footer-root');
+    expect(main.style.cssText).toBe('display: block; max-width: none; padding: 0px;');
+    expect(appRoot.contains(main)).toBe(false);
+    expect(appRoot.nextElementSibling).toBe(main.parentElement);
+    expect(main.parentElement?.nextElementSibling?.id).toBe('footer-root');
     // The box reserved for the tool under the article: no tool comes on an overlay page.
-    expect(main?.querySelector('article + div:empty')).toBeNull();
+    expect(main.querySelector('article + div:empty')).toBeNull();
     // App.tsx puts the section menu after that copy, on this page only.
     expect(isReleasedStaticPage(window.location.pathname)).toBe(true);
     expect(isReleasedStaticPage('/altra-pagina/')).toBe(false);
   });
 
-  it.each([
-    ['moves every unit alive where the browser can', true],
-    ['keeps the unit not yet requested, and the space of the others, where it cannot (Safari)', false],
-  ])('%s', (_case, canMoveAlive) => {
-    document.body.innerHTML = `${toolPage}<div id="footer-root"></div>`;
-    document.querySelector('.s-body')!.insertAdjacentHTML('beforeend', '<ins class="adsbygoogle" data-adsbygoogle-status="done" id="riempita"></ins><ins class="adsbygoogle" data-adsbygoogle-status="done" id="vuota"></ins><ins class="adsbygoogle" id="in-attesa"></ins>');
-    Object.defineProperty(document.getElementById('riempita')!, 'offsetHeight', { value: 280 });
-    if (canMoveAlive) Object.assign(document.body, { moveBefore: (node: Node, child: Node | null) => document.body.insertBefore(node, child) });
-    const waiting = document.getElementById('in-attesa');
-    try {
-      const main = releaseStaticMainFromRoot(rootElement())!;
-      expect(document.getElementById('in-attesa')).toBe(waiting);
-      expect(main.querySelectorAll('ins')).toHaveLength(canMoveAlive ? 3 : 1);
-      expect(main.querySelectorAll('[aria-hidden="true"][style*="min-height: 280px"]')).toHaveLength(canMoveAlive ? 0 : 1);
-    } finally {
-      Reflect.deleteProperty(document.body, 'moveBefore');
+  it('never moves the ad units of that copy, which would reload them empty', () => {
+    document.body.innerHTML = `${toolPage.replace('<main', '<div class="ft-hdr-reserve"></div><ins class="adsbygoogle" data-adsbygoogle-status="done"></ins><main')}<div id="footer-root"></div>`;
+    document.querySelector('.s-body')!.insertAdjacentHTML('beforeend', '<div class="google-auto-placed"><ins class="adsbygoogle" data-adsbygoogle-status="done"><iframe></iframe></ins></div><ins class="adsbygoogle" id="in-attesa"></ins>');
+    const units = Array.from(document.querySelectorAll('.google-auto-placed, ins'));
+    const observer = new MutationObserver(() => {});
+    observer.observe(document.body, { childList: true, subtree: true });
+    const appRoot = releaseStaticMainFromRoot(rootElement())!;
+    mounted = createRoot(appRoot);
+    act(() => mounted!.render(<header>menu</header>));
+    // A node that moves is a node removed, wherever it lands.
+    const removed = observer.takeRecords().flatMap((record) => Array.from(record.removedNodes));
+    observer.disconnect();
+    expect(units).toHaveLength(4);
+    for (const unit of units) {
+      expect(unit.isConnected).toBe(true);
+      expect(removed.some((node) => node.contains(unit))).toBe(false);
     }
+    // One header space, in the new root until React fills it.
+    expect(document.querySelectorAll('.ft-hdr-reserve')).toHaveLength(0);
   });
 
   it('gives the tools a title that yields to the H1 of the page', () => {
