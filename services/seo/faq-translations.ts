@@ -2555,15 +2555,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Il calcolatore è aggiornato al 2026?": {
  en: {
  q: "Is the calculator updated for 2026?",
- a: "Yes, the calculator uses 2026 rates: Ticino withholding tax tables, IRPEF brackets, AVS contributions at 5.3%, LPP by age group, and the real-time CHF/EUR exchange rate. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. For 2027, the «Ticino withholding tax estimate» panel uses the official 2027 tariff and computes the Swiss withholding only; the net pay comparison stays on 2026 rates."
+ a: "Yes, the calculator uses 2026 rates: Ticino withholding tax tables, IRPEF brackets, AVS contributions at 5.3%, LPP by age group, and the real-time CHF/EUR exchange rate. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can also select tax year 2027, with the official tariff; the net pay comparison stays on 2026 rates."
  },
  de: {
  q: "Ist der Rechner auf dem Stand von 2026?",
- a: "Ja, der Rechner verwendet die Sätze 2026: Tessiner Quellensteuertabellen, IRPEF-Stufen, AHV-Beiträge von 5,3 %, BVG nach Altersgruppe und den Echtzeit-Wechselkurs CHF/EUR. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Für 2027 rechnet das Feld zur Tessiner Quellensteuer mit dem offiziellen Tarif 2027 und ermittelt nur den Schweizer Abzug; der Nettovergleich bleibt bei den Tarifen 2026."
+ a: "Ja, der Rechner verwendet die Sätze 2026: Tessiner Quellensteuertabellen, IRPEF-Stufen, AHV-Beiträge von 5,3 %, BVG nach Altersgruppe und den Echtzeit-Wechselkurs CHF/EUR. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» lässt sich auch das Steuerjahr 2027 mit dem offiziellen Tarif auswählen; der Nettovergleich bleibt bei den Tarifen 2026."
  },
  fr: {
  q: "Le calculateur est-il mis à jour pour 2026 ?",
- a: "Oui, le calculateur utilise les taux 2026 : barèmes d'imposition à la source du Tessin, tranches IRPEF, cotisations AVS à 5,3 %, LPP par groupe d'âge et le taux de change CHF/EUR en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Pour 2027, le panneau d'estimation de l'impôt à la source au Tessin utilise le barème officiel 2027 et calcule la seule retenue suisse ; la comparaison du net reste sur les barèmes 2026."
+ a: "Oui, le calculateur utilise les taux 2026 : barèmes d'imposition à la source du Tessin, tranches IRPEF, cotisations AVS à 5,3 %, LPP par groupe d'âge et le taux de change CHF/EUR en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», l'année fiscale 2027 est aussi sélectionnable, avec le barème officiel ; la comparaison du net reste sur les barèmes 2026."
  }
  },
  "Qual è la differenza tra gli strumenti disponibili?": {
@@ -4602,10 +4602,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Trafic douane Chiasso-Brogeda : quelle est l'attente moyenne aujourd'hui ?", a: "L’attente dépend de l’heure, du sens et des événements en cours. Consultez la page trafic et l’heure de l’observation: une donnée expirée ne décrit pas la file actuelle. Une moyenne historique ne remplace pas une mesure récente." }
  },
 
- "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2026?": {
- en: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada: which is best in 2026?", a: "Compare the complete route, traffic conditions and vehicle type. Brogeda Autostrada in Chiasso is staffed around the clock for tourist traffic. Check the FOCBS directory for other offices and commercial-clearance hours; no fixed time saving can be guaranteed. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" },
- de: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada: Welcher Uebergang lohnt sich 2026?", a: "Vergleichen Sie die gesamte Strecke, die Verkehrslage und den Fahrzeugtyp. Brogeda Autostrada in Chiasso ist für den Reiseverkehr rund um die Uhr besetzt. Prüfen Sie andere Dienststellen und gewerbliche Abfertigungszeiten im BAZG-Verzeichnis; eine feste Zeitersparnis lässt sich nicht garantieren. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" },
- fr: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada : lequel choisir en 2026 ?", a: "Comparez le trajet complet, le trafic et le type de véhicule. Brogeda Autostrada à Chiasso est occupé 24h/24 pour le trafic touristique. Consultez le répertoire OFDF pour les autres offices et le dédouanement commercial; aucun gain fixe en minutes ne peut être garanti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" }
+ "Brogeda vs Ponte Chiasso vs Chiasso Strada: quale conviene nel 2027?": {
+ en: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada: which is best in 2027?", a: "Compare the complete route, traffic conditions and vehicle type. Brogeda Autostrada in Chiasso is staffed around the clock for tourist traffic. Check the FOCBS directory for other offices and commercial-clearance hours; no fixed time saving can be guaranteed. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" },
+ de: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada: Welcher Übergang lohnt sich 2027?", a: "Vergleichen Sie die gesamte Strecke, die Verkehrslage und den Fahrzeugtyp. Brogeda Autostrada in Chiasso ist für den Reiseverkehr rund um die Uhr besetzt. Prüfen Sie andere Dienststellen und gewerbliche Abfertigungszeiten im BAZG-Verzeichnis; eine feste Zeitersparnis lässt sich nicht garantieren. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" },
+ fr: { q: "Brogeda vs Ponte Chiasso vs Chiasso Strada : lequel choisir en 2027 ?", a: "Comparez le trajet complet, le trafic et le type de véhicule. Brogeda Autostrada à Chiasso est occupé 24h/24 pour le trafic touristique. Consultez le répertoire OFDF pour les autres offices et le dédouanement commercial; aucun gain fixe en minutes ne peut être garanti. https://dst.bazg.admin.ch/dst/print?id=386&lang=4" }
  },
 
  "Come vedo il traffico dogana Chiasso in tempo reale?": {

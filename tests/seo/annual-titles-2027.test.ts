@@ -17,6 +17,14 @@ const byPath = (path: string) => {
   return entry!;
 };
 
+/** Domande e risposte FAQ di un nodo JSON-LD, a qualsiasi profondità. */
+const faqs = (node: unknown): { q: string; a: string }[] => {
+  if (!node || typeof node !== 'object') return [];
+  const item = node as { '@type'?: string; name?: string; acceptedAnswer?: { text: string } };
+  if (item['@type'] === 'Question') return [{ q: item.name!, a: item.acceptedAnswer!.text }];
+  return Object.values(node).flatMap(faqs);
+};
+
 describe('titoli annuali 2027 (#22629, R1)', () => {
   it.each([
     '/guida-frontaliere/',
@@ -26,11 +34,19 @@ describe('titoli annuali 2027 (#22629, R1)', () => {
     '/vivere-in-ticino/comuni-di-frontiera/',
     '/traffico-dogane/',
     '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/',
-  ])('%s: titolo, H1, description e OG non dicono più 2026', (path) => {
-    const { title, h1, description, ogTitle, ogDescription } = byPath(path);
+  ])('%s: titolo, H1, description, OG e FAQ non dicono più 2026', (path) => {
+    const { title, h1, description, ogTitle, ogDescription, structuredData } = byPath(path);
     expect(title).toContain('2027');
     expect(title.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
     for (const text of [title, h1, description, ogTitle, ogDescription]) expect(text ?? '').not.toContain('2026');
+    for (const { q, a } of faqs(structuredData)) {
+      expect(`${q} ${a}`).not.toContain('2026');
+      for (const locale of ['en', 'de', 'fr'] as const) {
+        const translated = getFaqTranslation(q, locale);
+        expect(translated, `${locale}: ${q}`).toBeTruthy();
+        expect(`${translated!.q} ${translated!.a}`, locale).not.toContain('2026');
+      }
+    }
   });
 
   it('il pilastro dice 2027 nelle quattro lingue e porta alle aliquote 2027', () => {
@@ -45,15 +61,15 @@ describe('titoli annuali 2027 (#22629, R1)', () => {
     expect(resolveGuideLocaleSeoByPath('/guida-frontaliere/', locale)?.description).toContain('2027');
   });
 
-  it("il calcolatore nomina per il netto l'anno della tariffa che usa davvero", () => {
+  it("il calcolatore nomina l'anno della tariffa che usa e dà il 2027 solo come selezionabile", () => {
     const calculator = byPath('/calcola-stipendio/');
     expect(byPath('/').title).toContain(String(TI_WITHHOLDING_TARIFF_YEAR));
-    expect(calculator.title).toBe(`Calcolo stipendio netto Svizzera ${TI_WITHHOLDING_TARIFF_YEAR}, ritenuta 2027`);
+    expect(calculator.title).toBe(`Calcolo stipendio netto Svizzera ${TI_WITHHOLDING_TARIFF_YEAR}`);
     const question = 'Il calcolatore è aggiornato al 2026?';
-    const italian = JSON.stringify(calculator.structuredData).split(question)[1].slice(0, 700);
-    for (const answer of [italian, ...(['en', 'de', 'fr'] as const).map((locale) => getFaqTranslation(question, locale)!.a)]) {
-      expect(answer).toContain('2027');
-    }
+    expect(faqs(calculator.structuredData).find(({ q }) => q === question)!.a).toMatch(/selezionabile anche l'anno fiscale 2027/);
+    expect(getFaqTranslation(question, 'en')!.a).toMatch(/can also select tax year 2027/);
+    expect(getFaqTranslation(question, 'de')!.a).toMatch(/Steuerjahr 2027 .*auswählen/);
+    expect(getFaqTranslation(question, 'fr')!.a).toMatch(/année fiscale 2027 est aussi sélectionnable/);
   });
 
   it("l'elenco lavoro non ha un anno scritto a mano", () => {
