@@ -470,6 +470,9 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   { file: "tests/ete-crawler.test.ts", roots: ["data/prospector/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/frontaliere-article-canonical-overrides.test.ts", roots: ["packages/articles/content/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/generated-content-parses.test.ts", roots: ["packages/articles/content/"], since: "2026-09-19", evidence: "replay", runtime: true },
+  // I dati pubblicati sono il soggetto: il test confronta gli snapshot annuali
+  // reali fra loro, una fixture non vedrebbe un anno con la tariffa sbagliata.
+  { file: "tests/health-premium-yoy-scale.test.ts", roots: ["data/health-premiums/"], since: "2026-12-23", evidence: "review", runtime: true },
   { file: "tests/healthInsurance.test.ts", roots: ["data/health-premiums/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/information-gain-families-floor.test.ts", roots: ["data/border-wait-averages.json", "data/health-premiums/", "public/data/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/ipersonal-source-locale-brand-slug.test.ts", roots: ["data/jobs/"], since: "2026-09-19", evidence: "replay", runtime: true },

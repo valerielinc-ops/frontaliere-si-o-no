@@ -22,6 +22,7 @@ import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { renderAuthoritativeSourcesHtml } from './shared/authoritativeSources';
 import { buildNearestExchangeAmountPath } from '../services/exchangeSsgPaths';
+import { italianPercent } from './shared/italianPercent';
 import { formatExchangeRateAttribution } from './shared/publishedMeasurements.mjs';
 import { renderScenarioLeverComparison } from './shared/scenarioLeverComparison';
 import {
@@ -159,12 +160,62 @@ function fmtPercentForLocale(value: number, locale: Locale): string {
   return new Intl.NumberFormat(localeTag[locale], { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 }
 
-function taxTableFaqAnswer(s: SalaryHubScenario, r: SimulationResult, locale: Locale): string {
-  const table = taxTableCode(r.chResident.details.source);
+/**
+ * Imposta alla fonte in percento del lordo, unica fonte per meta, testo e FAQ.
+ * `itResident.details.effectiveRate` NON e' questa cifra: somma ritenuta
+ * svizzera e IRPEF, e la meta la chiamava «aliquota» accanto alla tabella.
+ */
+export function withholdingRates(s: SalaryHubScenario, r: SimulationResult): {
+  readonly ordinaryCHF: number;
+  readonly actualCHF: number;
+  readonly ordinaryPct: number;
+  readonly actualPct: number;
+  readonly ordinaryTariff: string;
+  readonly actualTariff: string;
+} {
+  const ordinaryTariff = taxTableCode(r.chResident.details.source);
   const ordinaryCHF = Math.round(r.chResident.taxes);
   const actualCHF = Math.round(getSwissWithholdingAmountCHF(r));
-  const ordinaryRate = fmtPercentForLocale((ordinaryCHF / s.salary) * 100, locale);
-  const actualRate = fmtPercentForLocale((actualCHF / s.salary) * 100, locale);
+  return {
+    ordinaryCHF,
+    actualCHF,
+    ordinaryPct: (ordinaryCHF / s.salary) * 100,
+    actualPct: (actualCHF / s.salary) * 100,
+    ordinaryTariff,
+    actualTariff: frontierTariffLetter(s, ordinaryTariff),
+  };
+}
+
+/** Frase sull'imposta alla fonte: residente e frontaliere hanno tariffe diverse entro 20 km. */
+function withholdingSentence(s: SalaryHubScenario, r: SimulationResult, locale: Locale): string {
+  const w = withholdingRates(s, r);
+  const ordinary = fmtPercentForLocale(w.ordinaryPct, locale);
+  const actual = fmtPercentForLocale(w.actualPct, locale);
+  const same = w.ordinaryTariff === w.actualTariff && ordinary === actual;
+  if (locale === 'en') {
+    return same
+      ? `The Ticino withholding tax follows tariff ${w.actualTariff} and takes ${actual}% of gross pay.`
+      : `The Ticino withholding tax comes on top: tariff ${w.actualTariff} for this cross-border worker takes ${actual}% of gross pay, while a Swiss resident pays ${ordinary}% under tariff ${w.ordinaryTariff}.`;
+  }
+  if (locale === 'de') {
+    return same
+      ? `Hinzu kommt die Tessiner Quellensteuer nach Tarif ${w.actualTariff}: ${actual}% des Bruttolohns.`
+      : `Hinzu kommt die Tessiner Quellensteuer: Für diesen Grenzgänger gilt Tarif ${w.actualTariff} mit ${actual}% des Bruttolohns, für Einwohner der Schweiz Tarif ${w.ordinaryTariff} mit ${ordinary}%.`;
+  }
+  if (locale === 'fr') {
+    return same
+      ? `S'y ajoute l'impôt à la source tessinois selon le barème ${w.actualTariff} : ${actual} % du salaire brut.`
+      : `S'y ajoute l'impôt à la source tessinois : ce frontalier relève du barème ${w.actualTariff}, soit ${actual} % du salaire brut, et un résident suisse du barème ${w.ordinaryTariff}, soit ${ordinary} %.`;
+  }
+  return same
+    ? `A questi si aggiunge l'imposta alla fonte ticinese: con la tariffa ${w.actualTariff} è ${italianPercent(w.actualPct, 'il', 2, '%')} del lordo.`
+    : `A questi si aggiunge l'imposta alla fonte ticinese: per questo frontaliere si usa la tariffa ${w.actualTariff}, cioè ${italianPercent(w.actualPct, 'il', 2, '%')} del lordo; un residente in Svizzera paga ${italianPercent(w.ordinaryPct, 'il', 2, '%')} con la tariffa ${w.ordinaryTariff}.`;
+}
+
+function taxTableFaqAnswer(s: SalaryHubScenario, r: SimulationResult, locale: Locale): string {
+  const { ordinaryCHF, actualCHF, ordinaryPct, actualPct, ordinaryTariff: table } = withholdingRates(s, r);
+  const ordinaryRate = fmtPercentForLocale(ordinaryPct, locale);
+  const actualRate = fmtPercentForLocale(actualPct, locale);
   const ordinary = `CHF ${fmtCHF(ordinaryCHF)} (${ordinaryRate}%)`;
   const actual = `CHF ${fmtCHF(actualCHF)} (${actualRate}%)`;
   const isNewFrontierWithin20 = s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM';
@@ -225,9 +276,9 @@ const IT: Labels = {
   budgetTitle: 'Budget mensile indicativo',
   tipsTitle: 'Consigli pratici e servizi utili',
   howToCalc: (salary, s, r) =>
-    `Con un reddito lordo di CHF ${fmtCHF(salary)} annui, il datore di lavoro svizzero trattiene contributi sociali obbligatori per circa CHF ${fmtCHF(r.chResident.socialContributions)}: AVS (5,3%), assicurazione disoccupazione (1,1%), LAINF (0,7%), indennità giornaliera malattia (0,8%) e previdenza professionale LPP (5% a 35 anni). A queste si aggiunge l'imposta alla fonte ticinese calcolata secondo la tabella ${taxTableCode(r.chResident.details.source)}, che per questo reddito corrisponde a un'aliquota effettiva del ${fmtPct(r.chResident.details.effectiveRate / 100)}%.`,
+    `Con un reddito lordo di CHF ${fmtCHF(salary)} annui, il datore di lavoro svizzero trattiene contributi sociali obbligatori per circa CHF ${fmtCHF(r.chResident.socialContributions)}: AVS (5,3%), assicurazione disoccupazione (1,1%), LAINF (0,7%), indennità giornaliera malattia (0,8%) e previdenza professionale LPP (5% a 35 anni). ${withholdingSentence(s, r, 'it')}`,
   regimeExplain: (s, r) => {
-    if (s.frontierType === 'OLD') return `In qualità di vecchio frontaliere (art. 9 dell'Accordo Italia-Svizzera), il salario è imponibile soltanto in Svizzera tramite l'imposta alla fonte: su questo salario non c'è IRPEF italiana. L'aliquota effettiva complessiva è del ${fmtPct(r.itResident.details.effectiveRate / 100)}%.`;
+    if (s.frontierType === 'OLD') return `In qualità di vecchio frontaliere (art. 9 dell'Accordo Italia-Svizzera), il salario è imponibile soltanto in Svizzera tramite l'imposta alla fonte: su questo salario non c'è IRPEF italiana. Qui l'imposta alla fonte è ${italianPercent(withholdingRates(s, r).actualPct, 'il', 2, '%')} del lordo.`;
     const ch = s.distanceZone === 'WITHIN_20KM'
       ? 'Come nuovo frontaliere (Accordo applicato dal 1° gennaio 2024), la Svizzera preleva l\'80% dell\'imposta alla fonte ordinaria.'
       : 'Oltre la fascia dei 20 km non si è frontalieri ai sensi dell\'Accordo: la Svizzera applica la ritenuta alla fonte ordinaria.';
@@ -279,7 +330,8 @@ const IT: Labels = {
   },
   metaDesc: (s, r) => {
     const netMonthEUR = fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate);
-    return `Con ${fmtCHF(s.salary)} CHF lordi, un frontaliere ${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} ${s.maritalStatus === 'MARRIED' ? 'sposato' : 'single'}${s.children > 0 ? ` con ${s.children} figli` : ''} netta circa EUR ${netMonthEUR}/mese. Tabella ${taxTableCode(r.chResident.details.source)}, aliquota ${fmtPct(r.itResident.details.effectiveRate / 100)}%. Simulazione 2026.`;
+    const { actualPct, actualTariff } = withholdingRates(s, r);
+    return `Con ${fmtCHF(s.salary)} CHF lordi, un frontaliere ${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} ${s.maritalStatus === 'MARRIED' ? 'sposato' : 'single'}${s.children > 0 ? ` con ${IT.childrenLabel(s.children)}` : ''} netta circa EUR ${netMonthEUR}/mese. Imposta alla fonte ${fmtPercentForLocale(actualPct, 'it')}% (tariffa ${actualTariff}). Simulazione 2026.`;
   },
   h1: (s) => {
     const parts = [`Stipendio Netto ${fmtCHF(s.salary)} CHF`];
@@ -350,9 +402,9 @@ const EN: Labels = {
   budgetTitle: 'Indicative monthly budget',
   tipsTitle: 'Practical tips and useful services',
   howToCalc: (salary, s, r) =>
-    `With a gross annual income of CHF ${fmtCHF(salary)}, the Swiss employer withholds mandatory social contributions of approximately CHF ${fmtCHF(r.chResident.socialContributions)}: AVS (5.3%), unemployment insurance (1.1%), accident insurance (0.7%), daily sickness allowance (0.8%), and occupational pension LPP. The Ticino withholding tax is calculated using table ${taxTableCode(r.chResident.details.source)}, resulting in an effective rate of ${fmtPct(r.chResident.details.effectiveRate / 100)}%.`,
+    `With a gross annual income of CHF ${fmtCHF(salary)}, the Swiss employer withholds mandatory social contributions of approximately CHF ${fmtCHF(r.chResident.socialContributions)}: AVS (5.3%), unemployment insurance (1.1%), accident insurance (0.7%), daily sickness allowance (0.8%), and occupational pension LPP. ${withholdingSentence(s, r, 'en')}`,
   regimeExplain: (s, r) => {
-    if (s.frontierType === 'OLD') return `As an old cross-border worker (Article 9 of the Italy-Switzerland agreement), your salary is taxable only in Switzerland through withholding tax: no Italian IRPEF is due on it. The overall effective rate is ${fmtPct(r.itResident.details.effectiveRate / 100)}%.`;
+    if (s.frontierType === 'OLD') return `As an old cross-border worker (Article 9 of the Italy-Switzerland agreement), your salary is taxable only in Switzerland through withholding tax: no Italian IRPEF is due on it. Here the withholding tax amounts to ${fmtPercentForLocale(withholdingRates(s, r).actualPct, 'en')}% of gross pay.`;
     const ch = s.distanceZone === 'WITHIN_20KM'
       ? 'As a new cross-border worker (agreement applied since 1 January 2024), Switzerland levies 80% of the ordinary withholding tax.'
       : 'Beyond the 20 km zone you are not a cross-border worker under the agreement: Switzerland applies the ordinary withholding tax.';
@@ -415,10 +467,10 @@ const DE: Labels = {
   taxTable: 'Steuertabelle',
   effectiveRate: 'Effektiver Satz',
   familyAllowance: 'Familienzulagen',
-  howToCalc: (salary, _s, r) =>
-    `Bei einem Bruttojahreseinkommen von CHF ${fmtCHF(salary)} behält der Schweizer Arbeitgeber obligatorische Sozialabzüge von rund CHF ${fmtCHF(r.chResident.socialContributions)} ein: AHV/IV/EO (5,3%), Arbeitslosenversicherung (1,1%), Unfallversicherung (0,7%), Krankentaggeld (0,8%) und berufliche Vorsorge BVG (5% mit 35 Jahren). Hinzu kommt die Tessiner Quellensteuer nach Tabelle ${taxTableCode(r.chResident.details.source)}, was einem effektiven Satz von ${fmtPct(r.chResident.details.effectiveRate / 100)}% entspricht.`,
+  howToCalc: (salary, s, r) =>
+    `Bei einem Bruttojahreseinkommen von CHF ${fmtCHF(salary)} behält der Schweizer Arbeitgeber obligatorische Sozialabzüge von rund CHF ${fmtCHF(r.chResident.socialContributions)} ein: AHV/IV/EO (5,3%), Arbeitslosenversicherung (1,1%), Unfallversicherung (0,7%), Krankentaggeld (0,8%) und berufliche Vorsorge BVG (5% mit 35 Jahren). ${withholdingSentence(s, r, 'de')}`,
   regimeExplain: (s, r) => {
-    if (s.frontierType === 'OLD') return `Als alter Grenzgänger (Art. 9 des Abkommens Italien-Schweiz) ist Ihr Lohn nur in der Schweiz über die Quellensteuer steuerbar: Auf diesen Lohn fällt keine italienische IRPEF an. Der effektive Gesamtsatz beträgt ${fmtPct(r.itResident.details.effectiveRate / 100)}%.`;
+    if (s.frontierType === 'OLD') return `Als alter Grenzgänger (Art. 9 des Abkommens Italien-Schweiz) ist Ihr Lohn nur in der Schweiz über die Quellensteuer steuerbar: Auf diesen Lohn fällt keine italienische IRPEF an. Die Quellensteuer beträgt hier ${fmtPercentForLocale(withholdingRates(s, r).actualPct, 'de')}% des Bruttolohns.`;
     const ch = s.distanceZone === 'WITHIN_20KM'
       ? 'Als neuer Grenzgänger (Abkommen seit dem 1. Januar 2024 angewendet) erhebt die Schweiz 80% der ordentlichen Quellensteuer.'
       : 'Ausserhalb der 20-km-Zone sind Sie kein Grenzgänger im Sinne des Abkommens: Die Schweiz wendet die ordentliche Quellensteuer an.';
@@ -514,10 +566,10 @@ const FR: Labels = {
   taxTable: 'Barème fiscal',
   effectiveRate: 'Taux effectif',
   familyAllowance: 'Allocations familiales',
-  howToCalc: (salary, _s, r) =>
-    `Avec un revenu brut annuel de CHF ${fmtCHF(salary)}, l'employeur suisse retient des cotisations sociales obligatoires d'environ CHF ${fmtCHF(r.chResident.socialContributions)} : AVS/AI/APG (5,3 %), assurance-chômage (1,1 %), assurance-accidents (0,7 %), indemnité journalière maladie (0,8 %) et prévoyance professionnelle LPP (5 % à 35 ans). S'y ajoute l'impôt à la source tessinois selon le barème ${taxTableCode(r.chResident.details.source)}, soit un taux effectif de ${fmtPct(r.chResident.details.effectiveRate / 100)} %.`,
+  howToCalc: (salary, s, r) =>
+    `Avec un revenu brut annuel de CHF ${fmtCHF(salary)}, l'employeur suisse retient des cotisations sociales obligatoires d'environ CHF ${fmtCHF(r.chResident.socialContributions)} : AVS/AI/APG (5,3 %), assurance-chômage (1,1 %), assurance-accidents (0,7 %), indemnité journalière maladie (0,8 %) et prévoyance professionnelle LPP (5 % à 35 ans). ${withholdingSentence(s, r, 'fr')}`,
   regimeExplain: (s, r) => {
-    if (s.frontierType === 'OLD') return `En tant qu'ancien frontalier (art. 9 de l'accord Italie-Suisse), votre salaire est imposable uniquement en Suisse par l'impôt à la source : il n'y a pas d'IRPEF italienne sur ce salaire. Le taux effectif global est de ${fmtPct(r.itResident.details.effectiveRate / 100)} %.`;
+    if (s.frontierType === 'OLD') return `En tant qu'ancien frontalier (art. 9 de l'accord Italie-Suisse), votre salaire est imposable uniquement en Suisse par l'impôt à la source : il n'y a pas d'IRPEF italienne sur ce salaire. L'impôt à la source représente ici ${fmtPercentForLocale(withholdingRates(s, r).actualPct, 'fr')} % du salaire brut.`;
     const ch = s.distanceZone === 'WITHIN_20KM'
       ? 'En tant que nouveau frontalier (accord appliqué depuis le 1er janvier 2024), la Suisse prélève 80 % de l\'impôt à la source ordinaire.'
       : 'Au-delà de la zone des 20 km, vous n\'êtes pas frontalier au sens de l\'accord : la Suisse applique l\'impôt à la source ordinaire.';

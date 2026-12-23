@@ -23,6 +23,8 @@ import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
 import { buildFullPath, LOCALE_CALC_PREFIX, type SalaryHubScenario } from './salaryHubScenarios';
+import { withholdingRates } from './salaryHubContent';
+import { italianPercent } from './shared/italianPercent';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { differentiateH1FromTitle } from './shared/seoContentTokens';
@@ -483,6 +485,154 @@ function getNetForScenario(data: ScenarioDataMap, salary: number, type: 'NEW' | 
   return fmtCHF(r.itResident.netIncomeAnnual);
 }
 
+interface ProgressionStep {
+  salary: number;
+  net: number;
+  withholdingPct: number;
+  /** Contributi, imposta svizzera e saldo IRPEF insieme, in percento del lordo. */
+  totalPct: number;
+}
+
+interface ProgressionFigures {
+  steps: ProgressionStep[];
+  /** Passo fra due fasce in cui resta la quota minore del lordo aggiunto. */
+  hardestStep: { from: number; to: number; extraGross: number; extraNet: number };
+  regimeGaps: Array<{ salary: number; gap: number }>;
+}
+
+/** Cifre dell'articolo sulla progressione, tutte dal motore: single senza figli entro 20 km. */
+export function progressionFigures(data: ScenarioDataMap): ProgressionFigures {
+  const pick = (salary: number, type: 'NEW' | 'OLD') => {
+    const scenario = data.scenarios.find((s) => s.salary === salary && s.frontierType === type
+      && s.maritalStatus === 'SINGLE' && s.children === 0 && s.distanceZone === 'WITHIN_20KM');
+    const result = scenario && data.results.get(scenario);
+    if (!scenario || !result) throw new Error(`[salary-articles] scenario mancante: ${type} ${salary}`);
+    return { scenario, result, net: result.itResident.netIncomeAnnual };
+  };
+  const steps = [50_000, 60_000, 70_000, 80_000, 90_000, 100_000, 120_000, 150_000].map((salary) => {
+    const { scenario, result, net } = pick(salary, 'NEW');
+    return {
+      salary,
+      net,
+      withholdingPct: withholdingRates(scenario, result).actualPct,
+      totalPct: (1 - net / salary) * 100,
+    };
+  });
+  const jumps = steps.slice(1).map((step, i) => ({
+    from: steps[i].salary,
+    to: step.salary,
+    extraGross: step.salary - steps[i].salary,
+    extraNet: step.net - steps[i].net,
+  }));
+  return {
+    steps,
+    hardestStep: jumps.reduce((min, j) => (j.extraNet / j.extraGross < min.extraNet / min.extraGross ? j : min)),
+    regimeGaps: [50_000, 100_000, 150_000].map((salary) => ({
+      salary,
+      gap: pick(salary, 'OLD').net - pick(salary, 'NEW').net,
+    })),
+  };
+}
+
+const RATE_LOCALE: Record<Locale, string> = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
+const fmtRate = (value: number, locale: Locale): string =>
+  `${value.toLocaleString(RATE_LOCALE[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${locale === 'en' ? '%' : ' %'}`;
+
+interface ProgressionCopy {
+  intro: string;
+  listHeading: string;
+  listIntro: string;
+  gross: string;
+  netYear: string;
+  withheld: string;
+  stepHeading: string;
+  step: (s: ProgressionFigures['hardestStep'], locale: Locale) => string;
+  gapHeading: string;
+  gap: (gaps: ProgressionFigures['regimeGaps']) => string;
+  faq: (p: ProgressionFigures, locale: Locale) => Array<{ q: string; a: string }>;
+}
+
+const edgeSteps = (p: ProgressionFigures) => ({ low: p.steps[0], high: p.steps[p.steps.length - 1] });
+
+const PROGRESSION_COPY: Record<Locale, ProgressionCopy> = {
+  it: {
+    intro: 'La tassazione dei frontalieri in Ticino è progressiva: se il lordo aumenta, cresce anche la percentuale trattenuta alla fonte. Per i nuovi frontalieri si aggiunge il saldo IRPEF in Italia, che segue scaglioni propri.',
+    listHeading: 'Netto e imposta alla fonte per fascia di reddito',
+    listIntro: 'Caso calcolato: nuovo frontaliere single, senza figli, 35 anni, residente entro 20 km. Il netto tiene conto di contributi sociali, imposta alla fonte svizzera e saldo IRPEF.',
+    gross: 'lordi',
+    netYear: 'netti all’anno',
+    withheld: 'imposta alla fonte',
+    stepHeading: 'Dove la progressione pesa di più',
+    step: (s) => `Fra le fasce della lista, il passaggio che rende meno è quello da CHF ${fmtCHF(s.from)} a CHF ${fmtCHF(s.to)}: su CHF ${fmtCHF(s.extraGross)} lordi in più ne restano CHF ${fmtCHF(s.extraNet)}, cioè ${italianPercent((s.extraNet / s.extraGross) * 100, 'il')}. Il netto però cresce a ogni passaggio.`,
+    gapHeading: 'Vecchio e nuovo regime a confronto',
+    gap: (gaps) => `Non c’è un reddito della lista in cui i due regimi si equivalgono. A parità di lordo il vecchio regime lascia ogni anno ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} in più a CHF ${fmtCHF(g.salary)}`).join(', ')}. La franchigia italiana di EUR 10’000 riduce lo scarto, non lo annulla.`,
+    faq: (p) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Qual è l’aliquota dell’imposta alla fonte per un frontaliere?', a: `Dipende dal reddito e dalla famiglia. Per un nuovo frontaliere single senza figli entro 20 km va ${italianPercent(low.withholdingPct, 'dal')} a CHF ${fmtCHF(low.salary)} lordi ${italianPercent(high.withholdingPct, 'al')} a CHF ${fmtCHF(high.salary)}. Con contributi sociali e saldo IRPEF le trattenute totali passano ${italianPercent(low.totalPct, 'dal')} ${italianPercent(high.totalPct, 'al')} del lordo.` },
+        { q: 'Conviene guadagnare di più come frontaliere?', a: 'Sì: in tutte le fasce calcolate qui il netto cresce insieme al lordo. Cresce però meno del lordo, perché aumentano sia l’imposta alla fonte sia il saldo IRPEF.' },
+      ];
+    },
+  },
+  en: {
+    intro: 'Taxation of cross-border workers in Ticino is progressive: as gross pay rises, so does the share withheld at source. New cross-border workers also pay the remaining Italian IRPEF, which has its own brackets.',
+    listHeading: 'Net pay and withholding tax by income level',
+    listIntro: 'Calculated case: new cross-border worker, single, no children, aged 35, living within 20 km. Net pay is after social contributions, Swiss withholding tax and the IRPEF balance.',
+    gross: 'gross',
+    netYear: 'net a year',
+    withheld: 'withholding tax',
+    stepHeading: 'Where progression bites most',
+    step: (s, locale) => `Of the steps listed, the least rewarding is from CHF ${fmtCHF(s.from)} to CHF ${fmtCHF(s.to)}: out of CHF ${fmtCHF(s.extraGross)} of extra gross pay you keep CHF ${fmtCHF(s.extraNet)}, or ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Net pay still rises at every step.`,
+    gapHeading: 'Old and new regime compared',
+    gap: (gaps) => `At none of these income levels do the two regimes break even. For the same gross pay, the old regime leaves ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} more a year at CHF ${fmtCHF(g.salary)}`).join(', ')}. The Italian EUR 10,000 allowance narrows the gap but does not close it.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'What is the withholding tax rate for a cross-border worker?', a: `It depends on income and family situation. For a new cross-border worker who is single, without children and living within 20 km, it ranges from ${fmtRate(low.withholdingPct, locale)} at CHF ${fmtCHF(low.salary)} gross to ${fmtRate(high.withholdingPct, locale)} at CHF ${fmtCHF(high.salary)}. Including social contributions and the IRPEF balance, total deductions go from ${fmtRate(low.totalPct, locale)} to ${fmtRate(high.totalPct, locale)} of gross pay.` },
+        { q: 'Is it worth earning more as a cross-border worker?', a: 'Yes: at every income level calculated here, net pay rises with gross pay. It rises more slowly, because both the withholding tax and the IRPEF balance increase.' },
+      ];
+    },
+  },
+  de: {
+    intro: 'Die Besteuerung von Grenzgängern im Tessin ist progressiv: Mit dem Bruttolohn steigt auch der Prozentsatz der Quellensteuer. Neue Grenzgänger zahlen zusätzlich den Restbetrag der italienischen IRPEF, die eigene Stufen hat.',
+    listHeading: 'Nettolohn und Quellensteuer nach Einkommen',
+    listIntro: 'Berechneter Fall: neuer Grenzgänger, ledig, ohne Kinder, 35 Jahre alt, Wohnsitz innerhalb von 20 km. Vom Nettolohn sind Sozialabgaben, Schweizer Quellensteuer und IRPEF-Restbetrag bereits abgezogen.',
+    gross: 'brutto',
+    netYear: 'netto pro Jahr',
+    withheld: 'Quellensteuer',
+    stepHeading: 'Wo die Progression am stärksten wirkt',
+    step: (s, locale) => `Von den aufgeführten Stufen lohnt sich der Schritt von CHF ${fmtCHF(s.from)} auf CHF ${fmtCHF(s.to)} am wenigsten: Von CHF ${fmtCHF(s.extraGross)} mehr Bruttolohn bleiben CHF ${fmtCHF(s.extraNet)}, also ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Der Nettolohn steigt trotzdem bei jedem Schritt.`,
+    gapHeading: 'Alte und neue Regelung im Vergleich',
+    gap: (gaps) => `Bei keinem dieser Einkommen sind beide Regelungen gleichwertig. Bei gleichem Bruttolohn bleiben nach der alten Regelung pro Jahr ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} mehr bei CHF ${fmtCHF(g.salary)}`).join(', ')}. Der italienische Freibetrag von EUR 10’000 verringert den Abstand, hebt ihn aber nicht auf.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Wie hoch ist die Quellensteuer für Grenzgänger?', a: `Das hängt von Einkommen und Familiensituation ab. Für neue Grenzgänger, die ledig und kinderlos sind und innerhalb von 20 km wohnen, reicht sie von ${fmtRate(low.withholdingPct, locale)} bei CHF ${fmtCHF(low.salary)} brutto bis ${fmtRate(high.withholdingPct, locale)} bei CHF ${fmtCHF(high.salary)}. Mit Sozialabgaben und IRPEF-Restbetrag steigen die gesamten Abzüge von ${fmtRate(low.totalPct, locale)} auf ${fmtRate(high.totalPct, locale)} des Bruttolohns.` },
+        { q: 'Lohnt es sich als Grenzgänger, mehr zu verdienen?', a: 'Ja: Bei allen hier berechneten Einkommen steigt der Nettolohn mit dem Bruttolohn. Er steigt aber langsamer, weil sowohl die Quellensteuer als auch der IRPEF-Restbetrag zunehmen.' },
+      ];
+    },
+  },
+  fr: {
+    intro: 'L’imposition des frontaliers au Tessin est progressive : quand le salaire brut augmente, le pourcentage retenu à la source augmente aussi. Les nouveaux frontaliers paient en plus le solde de l’IRPEF en Italie, qui a ses propres tranches.',
+    listHeading: 'Salaire net et impôt à la source par niveau de revenu',
+    listIntro: 'Cas calculé : nouveau frontalier célibataire, sans enfant, 35 ans, domicilié à moins de 20 km. Le net tient compte des cotisations sociales, de l’impôt à la source suisse et du solde de l’IRPEF.',
+    gross: 'bruts',
+    netYear: 'nets par an',
+    withheld: 'impôt à la source',
+    stepHeading: 'Où la progression pèse le plus',
+    step: (s, locale) => `Parmi les paliers de la liste, le moins avantageux est le passage de CHF ${fmtCHF(s.from)} à CHF ${fmtCHF(s.to)} : sur CHF ${fmtCHF(s.extraGross)} bruts de plus, il reste CHF ${fmtCHF(s.extraNet)}, soit ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Le net augmente pourtant à chaque palier.`,
+    gapHeading: 'Ancien et nouveau régime comparés',
+    gap: (gaps) => `À aucun de ces revenus les deux régimes ne se valent. À salaire brut égal, l’ancien régime laisse chaque année ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} de plus à CHF ${fmtCHF(g.salary)}`).join(', ')}. La franchise italienne de EUR 10’000 réduit l’écart sans le supprimer.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Quel est le taux de l’impôt à la source pour un frontalier ?', a: `Il dépend du revenu et de la famille. Pour un nouveau frontalier célibataire, sans enfant et domicilié à moins de 20 km, il va de ${fmtRate(low.withholdingPct, locale)} à CHF ${fmtCHF(low.salary)} bruts jusqu’à ${fmtRate(high.withholdingPct, locale)} à CHF ${fmtCHF(high.salary)}. Avec les cotisations sociales et le solde de l’IRPEF, les retenues totales passent de ${fmtRate(low.totalPct, locale)} à ${fmtRate(high.totalPct, locale)} du brut.` },
+        { q: 'Est-il intéressant de gagner plus comme frontalier ?', a: 'Oui : à tous les niveaux calculés ici, le net augmente avec le brut. Il augmente toutefois moins vite, car l’impôt à la source et le solde de l’IRPEF progressent tous les deux.' },
+      ];
+    },
+  },
+};
+
 const WITHHOLDING_REGIMES: Record<Locale, string> = {
   it: 'Il Cantone assegna A/B/C/H al gruppo ordinario e R/S/T/U ai nuovi frontalieri fiscali secondo l’accordo Svizzera–Italia. All’interno di ciascun gruppo, il codice dipende dalla situazione familiare.',
   en: 'Canton Ticino uses A/B/C/H for the ordinary group and R/S/T/U for new cross-border workers under the Switzerland–Italy tax agreement. The applicable code within each group depends on household circumstances.',
@@ -780,37 +930,20 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       fr: 'Analyse de la progression fiscale pour frontaliers de CHF 50.000 à CHF 150.000 bruts.',
     },
     body: (locale, data) => {
-      const salaries = [50_000, 60_000, 70_000, 80_000, 90_000, 100_000, 120_000, 150_000];
-      const rows = salaries.map(s => {
-        const net = getNetForScenario(data, s, 'NEW', 'SINGLE', 0);
-        return `<li><strong>CHF ${fmtCHF(s)} lordi:</strong> CHF ${net} netti/anno</li>`;
-      }).join('\n');
-      if (locale === 'it') return `
-        <p>La pressione fiscale sui frontalieri in Ticino è progressiva: all'aumentare del reddito lordo, l'aliquota effettiva dell'imposta alla fonte cresce. Ma non cresce in modo lineare — ci sono fasce dove l'incremento è più marcato e altre dove è più graduale.</p>
-        <h2>Progressione netta per un nuovo frontaliere single</h2>
-        <p>Ecco il netto annuo per le fasce di reddito più comuni (frontaliere single, nuovo regime, entro 20 km):</p>
-        <ul>${rows}</ul>
-        <h2>Dove "morde" di più la progressione</h2>
-        <p>Il salto fiscale più significativo si verifica tra CHF 80'000 e CHF 100'000, dove l'aliquota marginale dell'imposta alla fonte cresce rapidamente. Per i nuovi frontalieri, a questo si aggiunge l'effetto della tassazione IRPEF italiana che amplifica la progressione.</p>
-        <h2>Il "punto di equilibrio" tra regimi</h2>
-        <p>Per redditi sotto CHF 50'000, la differenza tra vecchio e nuovo regime è minima grazie alla franchigia. Sopra CHF 100'000, il vecchio regime diventa progressivamente più vantaggioso. Il "punto di equilibrio" dove i due regimi si equivalgono si aggira intorno ai CHF 60'000-70'000.</p>`;
+      const c = PROGRESSION_COPY[locale];
+      const p = progressionFigures(data);
+      const rows = p.steps.map((s) => `<li><strong>CHF ${fmtCHF(s.salary)} ${c.gross}:</strong> CHF ${fmtCHF(s.net)} ${c.netYear}, ${c.withheld} ${fmtRate(s.withholdingPct, locale)}</li>`).join('\n');
       return `
-        <p>Tax pressure on cross-border workers in Ticino is progressive: as gross income increases, the effective withholding tax rate grows.</p>
-        <h2>Net progression for a new single cross-border worker</h2>
+        <p>${c.intro}</p>
+        <h2>${c.listHeading}</h2>
+        <p>${c.listIntro}</p>
         <ul>${rows}</ul>
-        <h2>Where progression bites most</h2>
-        <p>The most significant tax jump occurs between CHF 80,000 and CHF 100,000, where the marginal withholding tax rate increases rapidly.</p>`;
+        <h2>${c.stepHeading}</h2>
+        <p>${c.step(p.hardestStep, locale)}</p>
+        <h2>${c.gapHeading}</h2>
+        <p>${c.gap(p.regimeGaps)}</p>`;
     },
-    faqItems: (locale, _data) => {
-      if (locale === 'it') return [
-        { q: 'Qual è l\'aliquota fiscale media per un frontaliere?', a: 'L\'aliquota effettiva varia dal 5-7% per redditi intorno a CHF 50\'000 fino al 15-20% per redditi sopra CHF 120\'000, inclusi contributi sociali.' },
-        { q: 'Conviene guadagnare di più come frontaliere?', a: 'Sì, sempre. Anche se l\'aliquota marginale aumenta, il netto in valore assoluto cresce sempre con il reddito. Non esistono "trappole fiscali" dove guadagnare di più riduce il netto.' },
-      ];
-      return [
-        { q: 'What is the average tax rate for a cross-border worker?', a: 'The effective rate varies from 5-7% for income around CHF 50,000 to 15-20% for income above CHF 120,000, including social contributions.' },
-        { q: 'Is it worth earning more as a cross-border worker?', a: 'Yes, always. Even though the marginal rate increases, the absolute net always grows with income. There are no "tax traps" where earning more reduces net income.' },
-      ];
-    },
+    faqItems: (locale, data) => PROGRESSION_COPY[locale].faq(progressionFigures(data), locale),
     relatedScenarioFilter: (s) => s.maritalStatus === 'SINGLE' && s.children === 0 && s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM',
   },
 

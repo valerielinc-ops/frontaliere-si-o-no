@@ -15,6 +15,7 @@
  * from `body` so the page matches the rest of the site without re-loading.
  */
 
+import { italianPercent } from './italianPercent';
 import {
   H1_STYLE,
   HERO_EYEBROW_STYLE,
@@ -1408,6 +1409,18 @@ export function tierNetMonthly(ral: number, variant: TierVariant): string {
 /** Contributi sociali annui dello scenario base, arrotondati a CHF 100. */
 export function tierSocialAnnual(ral: number): string {
   return `CHF ${round100(tierDecomposition(ral, 'base').social).toLocaleString('de-CH').replace('’', "'")}`;
+}
+
+/** Quota del lordo annuo (assegni inclusi) assorbita da una voce, con l'articolo italiano. */
+export function tierSharePct(ral: number, variant: TierVariant, part: 'social' | 'source'): string {
+  const d = tierDecomposition(ral, variant);
+  return italianPercent((d[part] / d.gross) * 100, 'il');
+}
+
+/** Netto mensile in piu' del vecchio regime rispetto al nuovo, stesso profilo celibe entro 20 km. */
+export function tierRegimeGapMonthly(ral: number): string {
+  const gap = (tierDecomposition(ral, 'old').net - tierDecomposition(ral, 'new').net) / DEFAULT_INPUTS.monthsBasis;
+  return `CHF ${(Math.round(gap / 10) * 10).toLocaleString('de-CH').replace('’', "'")}`;
 }
 
 function tierDecomposition(ral: number, variant: TierVariant): TierDecomposition {
