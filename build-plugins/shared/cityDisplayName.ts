@@ -8,7 +8,7 @@ import type { CantonDisplayLocale } from './cantonDisplay';
 import { officialPlaceName } from './swissPlaces';
 
 /** Only where the everyday name differs from the official one. Key: hub slug. */
-const LOCAL_NAMES: Record<string, Partial<Record<CantonDisplayLocale, string>>> = {
+export const CITY_EXONYMS: Record<string, Partial<Record<CantonDisplayLocale, string>>> = {
   zurich: { it: 'Zurigo', en: 'Zurich', fr: 'Zurich' },
   geneve: { it: 'Ginevra', en: 'Geneva', de: 'Genf' },
   basel: { it: 'Basilea', fr: 'Bâle' },
@@ -39,5 +39,5 @@ export function localizedCityName(
   locale: CantonDisplayLocale,
   fallback: string,
 ): string {
-  return LOCAL_NAMES[citySlug]?.[locale] ?? officialPlaceName(citySlug, canton) ?? fallback;
+  return CITY_EXONYMS[citySlug]?.[locale] ?? officialPlaceName(citySlug, canton) ?? fallback;
 }
