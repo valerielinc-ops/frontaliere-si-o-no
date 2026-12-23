@@ -9,9 +9,6 @@ export type NewestJobOrderFields = {
   slug?: unknown;
 };
 
-/** 0 when neither the crawlers nor the source know when the job appeared. */
-const arrivedAt = (job: NewestJobOrderFields): number => firstParsableMs(job.firstSeenAt, job.datePosted);
-
 /**
  * Newest first, for every capped list of active jobs (canton pagination, city,
  * sector, category, company pages). `crawledAt` cannot decide: each run stamps the same
@@ -19,14 +16,35 @@ const arrivedAt = (job: NewestJobOrderFields): number => firstParsableMs(job.fir
  * the jobs. On 2026-12-23 the 25 pages of Zurich linked 18 of the 209 jobs
  * published in the previous two days, and the crawl never met the others.
  * A job with no known arrival comes after all the others, never as the newest:
- * only among such jobs does the crawl decide.
+ * only among such jobs does the crawl decide. A date still to come is not known.
  */
-export function compareNewestJobs(a: NewestJobOrderFields, b: NewestJobOrderFields): number {
-  const arrivedA = arrivedAt(a);
-  const arrivedB = arrivedAt(b);
-  return arrivedB - arrivedA
-    || (arrivedA ? 0 : firstParsableMs(b.crawledAt) - firstParsableMs(a.crawledAt))
-    || firstParsableMs(b.datePosted) - firstParsableMs(a.datePosted)
-    || Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0)
-    || String(a.id || a.slug || '').localeCompare(String(b.id || b.slug || ''));
+export function sortNewestJobs<T>(
+  rows: readonly T[],
+  jobOf: (row: T) => NewestJobOrderFields = (row) => row as NewestJobOrderFields,
+): T[] {
+  const now = Date.now();
+  const past = (value: unknown): number => {
+    const ms = firstParsableMs(value);
+    return ms > now ? 0 : ms;
+  };
+  return rows
+    .map((row) => {
+      const job = jobOf(row);
+      const posted = past(job.datePosted);
+      const arrived = past(job.firstSeenAt) || posted;
+      return {
+        row,
+        arrived,
+        crawled: arrived ? 0 : firstParsableMs(job.crawledAt),
+        posted,
+        quality: Number(job.qualityScore ?? 0),
+        id: String(job.id || job.slug || ''),
+      };
+    })
+    .sort((a, b) => b.arrived - a.arrived
+      || b.crawled - a.crawled
+      || b.posted - a.posted
+      || b.quality - a.quality
+      || a.id.localeCompare(b.id))
+    .map(({ row }) => row);
 }

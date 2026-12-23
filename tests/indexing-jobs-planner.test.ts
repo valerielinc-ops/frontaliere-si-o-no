@@ -435,7 +435,16 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     const zhDe = job('/de/jobs-in-zurich/ingenieur/');
     const zhIt = job('/cerca-lavoro-zurigo/ingegnere/');
     const demanded = job('/en/find-jobs-zurich/senior-data-analyst/');
+    // Two jobs whose Italian page only the dataset knows: the listed page is the one to send.
+    const rest = job('/de/jobs-in-zurich/hauswart/');
+    const datasetIt = job('/cerca-lavoro-zurigo/custode/');
+    const grRest = job('/de/jobs-in-graubunden/maurer/');
+    const datasetGrIt = job('/cerca-lavoro-grigioni/muratore/');
     const entries = [
+      { loc: rest, lastmod: '2026-12-02', group: datasetIt, sourceLang: 'de' },
+      { loc: datasetIt, lastmod: '2026-12-02', group: datasetIt, sourceLang: 'de' },
+      { loc: grRest, lastmod: '2026-12-02', group: datasetGrIt, sourceLang: 'de' },
+      { loc: datasetGrIt, lastmod: '2026-12-02', group: datasetGrIt, sourceLang: 'de' },
       { loc: zhDe, lastmod: today, group: zhIt, sourceLang: 'de' },
       { loc: zhIt, lastmod: today, group: zhIt, sourceLang: 'de' },
       { loc: demanded, lastmod: '2026-12-03' },
@@ -445,8 +454,9 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
       { loc: ti, lastmod: '2026-12-03' },
     ];
     const l = createLedger(day0);
-    observeSitemap(l, entries, today);
-    const groups = buildJobGroups(entries, new Set());
+    const datasetOnly = new Set([datasetIt, datasetGrIt]);
+    observeSitemap(l, entries, today, { datasetOnly });
+    const groups = buildJobGroups(entries, datasetOnly);
     const newValueCounts = [0, 0, 0];
     const hasDemand = buildJobDemand({ gsc: { queries: {
       'vacancy dáta analyst': { imp: 5 },
@@ -455,9 +465,12 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     const newItems = planSubmissions(l, { today, max: 10, groups, hasDemand, newValueCounts })
       .filter((item) => item.tier === 'new');
     expect(newItems.map(({ url, valueGroup }) => [url, valueGroup])).toEqual([
-      [ti, 1], [grIt, 1], [demanded, 2], [vd, 2], [zhDe, 3],
+      [ti, 1], [grIt, 1], [grRest, 1], [demanded, 2], [vd, 2], [zhDe, 3], [rest, 3],
     ]);
-    expect(newValueCounts).toEqual([2, 2, 1]);
+    expect(newValueCounts).toEqual([3, 2, 2]);
+    // Without the demand file only the canton counts, then the date.
+    expect(planSubmissions(l, { today, max: 10, groups }).filter((item) => item.tier === 'new').map((item) => item.url))
+      .toEqual([ti, grIt, grRest, vd, zhDe, demanded, rest]);
   });
 
   it('knows the section of every canton with demand in every language', () => {

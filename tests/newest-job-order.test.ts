@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { compareNewestJobs } from '../build-plugins/shared/newestJobOrder';
+import { sortNewestJobs } from '../build-plugins/shared/newestJobOrder';
 
 const NOW = Date.now();
 const daysAgo = (n: number): string => new Date(NOW - n * 86_400_000).toISOString();
-const ids = (jobs: Array<{ id: string }>) => [...jobs].sort(compareNewestJobs).map((job) => job.id);
+const ids = (jobs: Array<{ id: string }>) => sortNewestJobs(jobs).map((job) => job.id);
 
-describe('compareNewestJobs', () => {
+describe('sortNewestJobs', () => {
   it('ranks by first appearance, whatever crawler ran last', () => {
     // One run stamps the same `crawledAt` on every row it carries, old and new.
     const jobs = [
@@ -23,6 +23,16 @@ describe('compareNewestJobs', () => {
       { id: 'posted', datePosted: daysAgo(2), crawledAt: daysAgo(9) },
       { id: 'seen', firstSeenAt: daysAgo(1), datePosted: daysAgo(20) },
     ])).toEqual(['seen', 'posted', 'unknown', 'unknown-stale']);
+  });
+
+  it('a date still to come does not make a job the newest', () => {
+    expect(ids([
+      { id: 'future', datePosted: daysAgo(-40), crawledAt: daysAgo(0) },
+      { id: 'future-both', firstSeenAt: daysAgo(-2), datePosted: daysAgo(3) },
+      { id: 'tie-future', firstSeenAt: daysAgo(4), datePosted: daysAgo(-1) },
+      { id: 'tie', firstSeenAt: daysAgo(4), datePosted: daysAgo(5) },
+      { id: 'seen', firstSeenAt: daysAgo(1) },
+    ])).toEqual(['seen', 'future-both', 'tie', 'tie-future', 'future']);
   });
 
   it('inside one run: posting date, quality, then id, so the order is the same at every build', () => {
