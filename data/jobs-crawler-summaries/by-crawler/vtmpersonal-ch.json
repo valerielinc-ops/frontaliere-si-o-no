@@ -1,7 +1,7 @@
 {
   "key": "vtmpersonal-ch",
   "label": "VTM Dienstleistung AG",
-  "generatedAt": "2026-12-22T22:17:46.278Z",
+  "generatedAt": "2026-12-23T10:11:35.558Z",
   "total": 20,
   "discovered": 20,
   "parsed": 20,
@@ -56,10 +56,6 @@
       },
       {
         "status": 200,
-        "url": "https://vtmpersonal.ch/jobs/versicherungs-vorsorgeberater-in-100/"
-      },
-      {
-        "status": 200,
         "url": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100/"
       },
       {
@@ -73,6 +69,10 @@
       {
         "status": 200,
         "url": "https://vtmpersonal.ch/jobs/sicherheitsdienst-mitarbeiter-in-100/"
+      },
+      {
+        "status": 200,
+        "url": "https://vtmpersonal.ch/jobs/versicherungs-vorsorgeberater-in-100/"
       },
       {
         "status": 200,
@@ -92,15 +92,7 @@
       },
       {
         "status": 200,
-        "url": "https://vtmpersonal.ch/jobs/mitarbeiter-mitarbeiterin-hauswirtschaft-60-100/"
-      },
-      {
-        "status": 200,
         "url": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100/"
-      },
-      {
-        "status": 200,
-        "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-chirurgie-und-orthopaedie-80-100/"
       },
       {
         "status": 200,
@@ -108,11 +100,19 @@
       },
       {
         "status": 200,
-        "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-80-100/"
+        "url": "https://vtmpersonal.ch/jobs/mitarbeiter-mitarbeiterin-hauswirtschaft-60-100/"
       },
       {
         "status": 200,
         "url": "https://vtmpersonal.ch/jobs/glasfaser-spleisser-in-lwl-100/"
+      },
+      {
+        "status": 200,
+        "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-chirurgie-und-orthopaedie-80-100/"
+      },
+      {
+        "status": 200,
+        "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-80-100/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -134,10 +134,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 20,
-  "durationMs": 49799,
-  "avgDurationMs": 49799,
+  "durationMs": 51561,
+  "avgDurationMs": 51561,
   "durationHistory": [
-    49799
+    51561
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -155,7 +155,7 @@
       "url": "https://vtmpersonal.ch/jobs/glasfaser-spleisser-in-lwl-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.634Z",
+      "crawledAt": "2026-12-23T10:11:27.365Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -178,7 +178,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.634Z",
+      "validThrough": "2027-01-22T10:11:27.365Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -200,7 +200,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-80-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.633Z",
+      "crawledAt": "2026-12-23T10:11:27.364Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -223,7 +223,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.633Z",
+      "validThrough": "2027-01-22T10:11:27.364Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -245,7 +245,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.632Z",
+      "crawledAt": "2026-12-23T10:11:27.363Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -268,7 +268,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.632Z",
+      "validThrough": "2027-01-22T10:11:27.363Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -290,7 +290,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-chirurgie-und-orthopaedie-80-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.631Z",
+      "crawledAt": "2026-12-23T10:11:27.362Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -313,7 +313,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.631Z",
+      "validThrough": "2027-01-22T10:11:27.362Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -335,7 +335,7 @@
       "url": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.629Z",
+      "crawledAt": "2026-12-23T10:11:27.361Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -358,7 +358,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.629Z",
+      "validThrough": "2027-01-22T10:11:27.361Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -380,7 +380,7 @@
       "url": "https://vtmpersonal.ch/jobs/mitarbeiter-mitarbeiterin-hauswirtschaft-60-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.628Z",
+      "crawledAt": "2026-12-23T10:11:27.360Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -403,7 +403,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.628Z",
+      "validThrough": "2027-01-22T10:11:27.360Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -425,7 +425,7 @@
       "url": "https://vtmpersonal.ch/jobs/reinigungsmitarbeiter-innen-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.627Z",
+      "crawledAt": "2026-12-23T10:11:27.359Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -448,7 +448,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.627Z",
+      "validThrough": "2027-01-22T10:11:27.359Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -470,7 +470,7 @@
       "url": "https://vtmpersonal.ch/jobs/isoleur-100-m-w-montage-lueftungsdaemmungen",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.626Z",
+      "crawledAt": "2026-12-23T10:11:27.358Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -493,7 +493,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.626Z",
+      "validThrough": "2027-01-22T10:11:27.358Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -515,7 +515,7 @@
       "url": "https://vtmpersonal.ch/jobs/leiter-in-logistiker-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.624Z",
+      "crawledAt": "2026-12-23T10:11:27.356Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -538,7 +538,7 @@
       "salaryMax": 129500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.624Z",
+      "validThrough": "2027-01-22T10:11:27.356Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -560,7 +560,7 @@
       "url": "https://vtmpersonal.ch/jobs/teamleiter-in-lager-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.623Z",
+      "crawledAt": "2026-12-23T10:11:27.355Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -583,7 +583,7 @@
       "salaryMax": 129500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.623Z",
+      "validThrough": "2027-01-22T10:11:27.355Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -605,7 +605,7 @@
       "url": "https://vtmpersonal.ch/jobs/sicherheitsdienst-mitarbeiter-in-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.621Z",
+      "crawledAt": "2026-12-23T10:11:27.353Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -628,7 +628,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.621Z",
+      "validThrough": "2027-01-22T10:11:27.353Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -650,7 +650,7 @@
       "url": "https://vtmpersonal.ch/jobs/isolierspengler-efz-100-m-w-montage-industrie",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.619Z",
+      "crawledAt": "2026-12-23T10:11:27.351Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -673,7 +673,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.619Z",
+      "validThrough": "2027-01-22T10:11:27.351Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -695,7 +695,7 @@
       "url": "https://vtmpersonal.ch/jobs/isoleur-montage-haustechnik-100-m-w",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.617Z",
+      "crawledAt": "2026-12-23T10:11:27.350Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -718,7 +718,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.617Z",
+      "validThrough": "2027-01-22T10:11:27.350Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -740,7 +740,7 @@
       "url": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.615Z",
+      "crawledAt": "2026-12-23T10:11:27.348Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -763,7 +763,7 @@
       "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.615Z",
+      "validThrough": "2027-01-22T10:11:27.348Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -785,7 +785,7 @@
       "url": "https://vtmpersonal.ch/jobs/versicherungs-vorsorgeberater-in-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.613Z",
+      "crawledAt": "2026-12-23T10:11:27.346Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -808,7 +808,7 @@
       "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.613Z",
+      "validThrough": "2027-01-22T10:11:27.346Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -830,7 +830,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachpersonen-70-100-m-w",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.608Z",
+      "crawledAt": "2026-12-23T10:11:27.342Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -853,7 +853,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.608Z",
+      "validThrough": "2027-01-22T10:11:27.342Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -875,7 +875,7 @@
       "url": "https://vtmpersonal.ch/jobs/expertin-experte-nds-80-100-intensivpflege",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.606Z",
+      "crawledAt": "2026-12-23T10:11:27.340Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -898,7 +898,7 @@
       "salaryMax": 123000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.606Z",
+      "validThrough": "2027-01-22T10:11:27.340Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -920,7 +920,7 @@
       "url": "https://vtmpersonal.ch/jobs/hochbauzeichner-in-efz-100-fachrichtung-architektur",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.604Z",
+      "crawledAt": "2026-12-23T10:11:27.338Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -943,7 +943,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.604Z",
+      "validThrough": "2027-01-22T10:11:27.338Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -965,7 +965,7 @@
       "url": "https://vtmpersonal.ch/jobs/fieldsales-agent-m-w-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.602Z",
+      "crawledAt": "2026-12-23T10:11:27.336Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -988,7 +988,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.602Z",
+      "validThrough": "2027-01-22T10:11:27.336Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1010,7 +1010,7 @@
       "url": "https://vtmpersonal.ch/jobs/gipser-trockenbauer-m-w-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:17:35.595Z",
+      "crawledAt": "2026-12-23T10:11:27.331Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1033,7 +1033,7 @@
       "salaryMax": 110500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:17:35.595Z",
+      "validThrough": "2027-01-22T10:11:27.331Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1044,5 +1044,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
 }
