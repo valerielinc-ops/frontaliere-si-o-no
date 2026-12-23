@@ -25,7 +25,7 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     expect(NASPI_AMOUNTS_BY_YEAR[2026]).toMatchObject({ referenceWageEUR: 1456.72, maxMonthlyEUR: 1584.7 });
   });
 
-  it.each(LOCALES)('%s: verdetto con il massimale, poi tabella con sette voci', (locale) => {
+  it.each(LOCALES)('%s: verdetto con il massimale, poi tabella con otto voci', (locale) => {
     const blocks = renderUnemploymentComparison(PATH, locale)!;
     const { referenceWage, maxMonthly } = naspiAmountsText(locale);
     expect(blocks[1]).toContain(maxMonthly);
@@ -33,12 +33,29 @@ describe('confronto NASpI / cassa di disoccupazione svizzera', () => {
     const table = blocks[2];
     expect(table).toContain('<caption');
     expect(table.match(/scope="col"/g)).toHaveLength(3);
-    expect(table.match(/scope="row"/g)).toHaveLength(7);
+    expect(table.match(/scope="row"/g)).toHaveLength(8);
     for (const value of [referenceWage, maxMonthly, 'PD U1', '13', '68']) expect(table).toContain(value);
-    expect(blocks[4]).toContain('2026/2359');
+    expect(blocks[6]).toContain('2026/2359');
     // Data del testo del regolamento (S6, D15), non quella della pagina SECO.
-    expect(blocks[4]).toMatch(/\b2\.? (?:novembre|November) 2028/);
-    expect(blocks[5]).toContain(`arbeit.swiss/${locale}/`);
+    expect(blocks[6]).toMatch(/\b2\.? (?:novembre|November) 2028/);
+    expect(blocks[7]).toContain(`arbeit.swiss/${locale}/`);
+  });
+
+  // LADI art. 17, 18, 20, 27 e 32, OADI art. 50; scheda INPS «NASpI», «Decorrenza e durata».
+  it.each([
+    ['it', /ottavo giorno/, /Un giorno di attesa/, 'abiti in Italia, queste regole non ti riguardano', 'tre mesi', '5 giorni'],
+    ['en', /eighth day/, /One waiting day/, 'live in Italy, these rules do not apply to you', 'three months', '5 days'],
+    ['de', /achten Tag/, /Ein Wartetag/, 'wohnen in Italien, gelten diese Regeln nicht für Sie', 'drei Monaten', '5 Tage'],
+    ['fr', /huitième jour/, /Un jour d’attente/, 'habitez en Italie, ces règles ne vous concernent pas', 'trois mois', '5 jours'],
+  ] as const)('%s: attesa, durata e termini svizzeri senza offrirli a chi abita in Italia', (locale, naspiStart, shortTimeWait, notForItaly, claimDeadline, wait) => {
+    const blocks = renderUnemploymentComparison(PATH, locale)!;
+    expect(blocks[2]).toMatch(naspiStart);
+    expect(blocks[2]).toMatch(shortTimeWait);
+    // 5 e 520 giorni valgono per la disoccupazione totale: mai nella colonna del lavoro ridotto.
+    expect(blocks[2]).not.toContain('520');
+    const resident = blocks[4];
+    expect(resident).toContain(notForItaly);
+    for (const value of [claimDeadline, `${wait}</strong>`, '10, 15', '520', '22', '55', '40', '400', '18', '260', '12', '200']) expect(resident).toContain(value);
   });
 
   it('vale solo per la guida sulla disoccupazione', () => {
