@@ -22,19 +22,41 @@ const loadFromI18n: LocaleLoader = async (locale) => {
   await ensureLocaleLoaded(locale);
 };
 
-/** Resolves (never rejects) when the first frame can speak the page's language. */
-export async function urlLocaleReady(pathname: string, load: LocaleLoader = loadFromI18n): Promise<void> {
-  const locale = prefixedLocale(pathname);
-  if (!locale) return;
+/** Waits for `loading`, but neither forever nor for its success. */
+async function boundedWait(loading: Promise<unknown>): Promise<void> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     await Promise.race([
-      load(locale),
+      loading,
       new Promise<void>((resolve) => { timer = setTimeout(resolve, URL_LOCALE_WAIT_MS); }),
     ]);
   } catch {
-    // Same outcome as before the wait: Italian text until i18n retries.
+    // Same outcome as before the wait: fallback text until i18n retries.
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Resolves (never rejects) when the first frame can speak the page's language. */
+export async function urlLocaleReady(pathname: string, load: LocaleLoader = loadFromI18n): Promise<void> {
+  const locale = prefixedLocale(pathname);
+  if (locale) await boundedWait(load(locale));
+}
+
+type PageTextsLoader = (locale: 'it' | PrefixedLocale) => Promise<unknown>;
+
+const loadPageTexts: PageTextsLoader = async (locale) => {
+  const { loadAllTranslations } = await import('./i18n');
+  await loadAllTranslations(locale);
+};
+
+/**
+ * The texts of a tool live in chunks that i18n fetches in the background, and
+ * not always in the one of its own tab (`transport.*` is with the comparators).
+ * A tool drawn before them shows its keys, then grows when the sentences come:
+ * 0.11 of CLS on /vivere-in-ticino/trasporti-frontalieri/. While the served
+ * page is on screen the tool can wait for them: they are already on their way.
+ */
+export function pageTextsReady(pathname: string, load: PageTextsLoader = loadPageTexts): Promise<void> {
+  return boundedWait(load(prefixedLocale(pathname) ?? 'it'));
 }

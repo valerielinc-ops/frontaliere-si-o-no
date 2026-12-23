@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, Suspense, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import FrontierGuide from '@/components/guide/FrontierGuide';
 import {
   StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageView,
   TitledSection, ToolSuspense, ToolTitle,
@@ -22,6 +23,7 @@ import {
 } from '@/services/staticPageFrame';
 import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
 import { buildPath, parsePath } from '@/services/router';
+import * as popupQueue from '@/services/popupQueue';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -265,6 +267,34 @@ describe('static page frame — active job detail', () => {
     expect(frame).toBeNull();
     waiting(frame);
     expect(document.querySelector('[data-skeleton]')).not.toBeNull();
+  });
+});
+
+describe('static page frame — guide welcome banner', () => {
+  const guide = `<div id="root"><main id="main-content"><div class="s-wWmcGm"><article><h1 class="s-lHdmvf">Scuole per frontalieri</h1><p class="s-zvDmuv">Dall'asilo alle superiori.</p>${FAQ}</article></div></main></div>`;
+  const route = { activeTab: 'vita', vitaSubTab: 'schools' } as const;
+
+  // The banner is a queued popup: it asked for its slot and pushed the tool
+  // down 166px about 3s after load (CLS 0.10-0.15 on /vivere-in-ticino/*).
+  it.each([
+    ['stays out of a page that already has its served title', true, 0],
+    ['still welcomes on a guide opened inside the app', false, 1],
+  ])('%s', (_name, served, slots) => {
+    localStorage.clear();
+    document.body.innerHTML = guide;
+    const frame = served
+      ? captureStaticPageFrame(rootElement(), route, '/vivere-in-ticino/scuole-svizzera-italiana/')
+      : null;
+    if (served) expect(frame?.heading).toBeTruthy();
+    const slot = vi.spyOn(popupQueue, 'requestSlot');
+    mounted = createRoot(rootElement());
+    act(() => mounted!.render(
+      <StaticPageFrameProvider value={frame}>
+        <FrontierGuide activeSection="schools" />
+      </StaticPageFrameProvider>,
+    ));
+    expect(slot.mock.calls.filter(([id]) => id === 'guide-banner')).toHaveLength(slots);
+    slot.mockRestore();
   });
 });
 

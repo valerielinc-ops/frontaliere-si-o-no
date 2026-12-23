@@ -9,7 +9,7 @@ import {
   waitForInitialPaintOpportunity,
 } from './services/initialPaintBootstrap';
 import type { StaticFallbackKind } from './services/staticFallbackHandoff';
-import { urlLocaleReady } from './services/urlLocaleReady';
+import { pageTextsReady, urlLocaleReady } from './services/urlLocaleReady';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -235,6 +235,7 @@ const bootstrapApp = async () => {
  let staticPage = hasStaticContent();
  let keepStaticRootVisible = false;
  let hasStaticFrame = false;
+ let toolTexts: Promise<void> | null = null;
  // Let the browser present the static HTML once before anything below can
  // hide it (adoption into #root + opacity crossfade). Started now so the wait
  // overlaps the App chunk download; awaited right before the first hide.
@@ -357,10 +358,12 @@ const bootstrapApp = async () => {
    // fade out and nothing disappears.
    if (!notFoundPath) {
      // Section indexes open their default tool, whose own URL replaces theirs.
-     if (staticPageFrame.captureStaticPageFrame(
+     const frame = staticPageFrame.captureStaticPageFrame(
        rootElement, parsedRoute, window.location.pathname, buildPath(parsedRoute, locale),
-     )) {
+     );
+     if (frame) {
        hasStaticFrame = true;
+       if (frame.kind === 'tool') toolTexts = pageTextsReady(window.location.pathname);
        keepStaticRootVisible = true;
      } else if (parsedRoute.staticOverlay && staticPageFrame.releaseStaticMainFromRoot(rootElement)) {
        staticPage = false;
@@ -416,7 +419,7 @@ const bootstrapApp = async () => {
  if (!homeCritical && (!staticPage || hasStaticFrame)) {
  await waitForAsyncStylesheet();
  }
- if (hasStaticFrame) await bodyFont;
+ if (hasStaticFrame) await Promise.all([bodyFont, toolTexts]);
 
  root.render(React.createElement(
    React.StrictMode,

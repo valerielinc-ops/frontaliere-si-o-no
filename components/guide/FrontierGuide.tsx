@@ -3,6 +3,7 @@ const U1_SECO_SOURCE = 'https://www.arbeit.swiss/it/persone-in-cerca-dimpiego/pr
 import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue, Suspense } from 'react';
 import AvgRentValue from '@/components/shared/AvgRentValue';
 import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
+import { useStaticPageFrame } from '@/components/shared/StaticPageFrame';
 import { useTranslation } from '../../services/i18n';
 import { PROVINCE_NAMES } from '../../services/provinceList';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -843,7 +844,11 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
 
  // Guide welcome banner — shown once, auto-dismissed after 15s
  const BANNER_KEY = 'frontaliere_guide_banner_dismissed';
+ // The served page already opens with its own title and introduction: there the
+ // banner would only repeat them, and push the tool down seconds after load.
+ const titledByServedPage = Boolean(useStaticPageFrame()?.heading);
  const [showBanner, setShowBanner] = useState(() => {
+ if (titledByServedPage) return false;
  try { return localStorage.getItem(BANNER_KEY) !== 'true'; } catch { return true; }
  });
  const [bannerVisible, setBannerVisible] = useState(false);
