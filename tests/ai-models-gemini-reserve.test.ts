@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   AI_MODELS, getPreferredModel, isModelAvailable, resetState, __installScoreStoreForTests,
@@ -12,9 +13,11 @@ import { RC_TO_ENV, SOCIAL_SCOPED_RC_KEYS, SOCIAL_SERVER_RC_KEYS } from '../scri
 describe('Gemini reserve', () => {
   const ROOT = path.resolve(__dirname, '..');
   const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
-  const filesUnder = (top: string) => (readdirSync(path.join(ROOT, top), { recursive: true }) as string[])
-    .map((name) => path.join(top, name))
-    .filter((file) => /\.(ya?ml|m?js|cjs|ts|sh)$/.test(file) && !file.includes('node_modules'));
+  /** Tracked files of the folders that can set an environment variable for a run. */
+  const trackedUnder = (...tops: string[]) => execFileSync('git', ['ls-files', '-z', '--', ...tops], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+    .split('\0')
+    .filter((file) => /(\.(ya?ml|m?js|cjs|ts|sh|json|toml)|(^|\/)\.env[^/]*)$/.test(file) && existsSync(path.join(ROOT, file)));
+  const codeLines = (file: string) => read(file).split('\n').filter((line) => !/^\s*(#|\/\/|\*|\/\*)/.test(line));
 
   beforeAll(() => { __installScoreStoreForTests(null); });
   beforeEach(() => {
@@ -53,21 +56,23 @@ describe('Gemini reserve', () => {
     expect(getPreferredModel({ chain: [AI_MODELS.GEMMA_4_26B] })).toBe(AI_MODELS.GEMMA_4_26B);
   });
 
-  it('keeps the key a scoped server parameter that the explainer names', () => {
+  it('keeps the key a scoped server parameter, loaded before the videos are built', () => {
     expect(RC_TO_ENV.SERVER_GEMINI_API_KEY).toEqual(['SERVER_GEMINI_API_KEY']);
     expect(SOCIAL_SERVER_RC_KEYS.has('SERVER_GEMINI_API_KEY')).toBe(true);
     expect(SOCIAL_SCOPED_RC_KEYS.has('SERVER_GEMINI_API_KEY')).toBe(true);
-    expect(read('.github/workflows/social-explainer-video.yml')).toContain('--only-env=SERVER_GEMINI_API_KEY');
+    const lines = codeLines('.github/workflows/social-explainer-video.yml');
+    const load = lines.findIndex((line) => line.includes('--only-env=SERVER_GEMINI_API_KEY'));
+    const build = lines.findIndex((line) => line.includes('name: Build the videos and queue them'));
+    expect(load).toBeGreaterThan(-1);
+    expect(build).toBeGreaterThan(load);
   });
 
   // Workflows, composite actions shared with the mail senders, scripts and functions: whoever
-  // sets the switch gets the reserve, so every one of them is looked at.
+  // assigns the switch can get the reserve, whatever value it assigns (an expression too).
   it('is switched on only by the explainer, which writes from public pages', () => {
-    const assigns = /GEMINI_FALLBACK_ENABLED['"\]]*\s*[:=](?!=)\s*['"]?(1|true)/;
-    const enabled = ['.github', 'scripts', 'functions/src']
-      .flatMap((top) => filesUnder(top))
-      .filter((file) => read(file).split('\n')
-        .some((line) => !/^\s*(#|\/\/|\*|\/\*)/.test(line) && assigns.test(line)));
-    expect(enabled).toEqual(['.github/workflows/social-explainer-video.yml']);
+    const assigns = /GEMINI_FALLBACK_ENABLED['"\]]*\s*(?:\?\?=|\|\|=|=(?!=)|:)/;
+    const assigning = trackedUnder('.github', 'scripts', 'functions')
+      .filter((file) => codeLines(file).some((line) => assigns.test(line)));
+    expect(assigning).toEqual(['.github/workflows/social-explainer-video.yml']);
   });
 });
