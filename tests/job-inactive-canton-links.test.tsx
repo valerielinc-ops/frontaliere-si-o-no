@@ -243,6 +243,30 @@ describe('vanished ad view', () => {
     });
   });
 
+  // The board loads the ads of the section it is in: under «Lavoro in Svizzera»
+  // the Ticino section lists Ticino only, and the list has to say so.
+  it.each([
+    ['it', 'Lavoro in Svizzera: offerte attive', 'Posizioni attive simili', 'nel Canton Ticino'],
+    ['en', 'Jobs in Switzerland: open positions', 'Similar active jobs', 'in the canton of Ticino'],
+    ['de', 'Stellen in der Schweiz: offene Angebote', 'Ähnliche offene Stellen', 'im Kanton Tessin'],
+    ['fr', 'Emploi en Suisse : offres ouvertes', 'Postes similaires ouverts', 'dans le canton du Tessin'],
+  ] as const)('names the only canton its list holds in %s', (locale, heading, list, where) => {
+    setLocale(locale);
+    const ads = (...cantons: string[]) => cantons.map((canton, n) => (
+      { company: `Ditta ${n}`, canton, location: '', slug: `posto-${n}`, title: `Posto ${n}` }));
+    const listTitle = (activeJobs: ReturnType<typeof ads>) => {
+      const { container, unmount } = render(<JobOrphanView slug="annuncio-senza-luogo" canton="TI" activeJobs={activeJobs} />);
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(heading);
+      const title = container.querySelector('[data-job-orphan-related-grid]')!.parentElement!.querySelector('h2')!.textContent;
+      unmount();
+      return title;
+    };
+    expect(listTitle(ads('TI', 'TI', 'TI'))).toBe(`${list} ${where}`);
+    expect(listTitle(ads('TI', 'ZH', 'TI'))).toBe(list);
+    // Only the six ads on the page count.
+    expect(listTitle(ads('TI', 'TI', 'TI', 'TI', 'TI', 'TI', 'ZH'))).toBe(`${list} ${where}`);
+  });
+
   it('takes the canton of a page the build wrote from that page', () => {
     const seeded = window as unknown as { __STATIC_BODY_HTML__?: string };
     const listing = (h1: string) => {

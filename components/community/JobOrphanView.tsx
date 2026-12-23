@@ -225,6 +225,7 @@ interface ActiveJobLink {
  title: string;
  company: string;
  location: string;
+ canton?: string;
  /** From the `data-job-*` attributes: the bookmark works without the jobs dataset. */
  save?: SaveableJob;
 }
@@ -254,6 +255,7 @@ function openJobsOfSection(jobs: readonly OpenJob[], section: string, locale: Lo
  title,
  company: job.company || '',
  location: job.location || '',
+ canton,
  });
  }
  return links;
@@ -657,10 +659,16 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  );
 
 
+ // The heading of the page names its scope, this one what is listed: in the Ticino
+ // section the board has loaded Ticino only, below a page about all Switzerland.
+ const listedCantons = new Set(activeJobLinks.slice(0, 6)
+ .map((link) => resolveJobListingCanton({ canton: link.canton ?? link.save?.canton ?? '' })));
+ const [listedCanton] = listedCantons.size === 1 ? listedCantons : [AGGREGATE_KEY];
  const activeJobsSection = activeJobLinks.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">
  {locale === 'it' ? 'Posizioni attive simili' : locale === 'de' ? 'Ähnliche offene Stellen' : locale === 'fr' ? 'Postes similaires ouverts' : 'Similar active jobs'}
+ {listedCanton !== AGGREGATE_KEY && ` ${cantonScopeText(listedCanton, locale)}`}
  </h2>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" data-job-related-grid data-job-orphan-related-grid>
  {activeJobLinks.slice(0, 6).flatMap((link, index, links) => {
