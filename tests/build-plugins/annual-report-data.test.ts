@@ -11,6 +11,7 @@ import path from 'node:path';
 import { annualReportPlugin } from '../../build-plugins/annualReportPlugin';
 import { adsCsv, borderCsv, DATA_CSV, DATA_CSV_METADATA, salariesCsv, sectorSalaryRows } from '../../build-plugins/shared/citableData';
 import { estimatedItAds, ticinoCrossings, writeBorderHistory, writeReportData } from '../helpers/annualReportFixture';
+import { BASE_URL } from '../../build-plugins/constants';
 
 // jsdom is an existing dependency without bundled TypeScript declarations.
 const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
@@ -81,7 +82,7 @@ describe('data page: three series and their CSV', () => {
       expect(page.text).not.toContain('placeholder');
       expect(page.text).not.toContain('jobs.json');
       // The citation quotes the page's own address.
-      expect(page.text).toContain(`${page.h1}. https://frontaliereticino.ch${page.url}`);
+      expect(page.text).toContain(`${page.h1}. ${BASE_URL}${page.url}`);
       // Ads, borders, salaries.
       expect(page.tables).toHaveLength(3);
       // Latest reading first: 41 online, 3 new, 2 closed; the first one has nothing to compare with.

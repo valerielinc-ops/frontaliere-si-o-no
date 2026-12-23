@@ -678,7 +678,7 @@ function renderReport(opts: {
       ${data.wages ? `<p style="${BODY_STYLE}">${esc(copy.methodSourcesLabel)} <a href="${esc(data.wages.sourceUrl)}" rel="nofollow noopener" target="_blank" style="${LINK_ACCENT_STYLE};text-decoration:underline;text-underline-offset:2px">Ustat / RSS</a></p>` : ''}
       <p style="${BODY_STYLE}">${esc(copy.licence)}</p>
       <h3 class="s-FoC0jz">${esc(copy.citationH3)}</h3>
-      <p class="s-pz9soM">${esc(`Frontaliere Ticino (${REPORT_YEAR}). ${copy.h1}. ${canonicalUrl}`)}</p>
+      <p class="s-pz9soM">${esc(`Frontaliere Ticino (${REPORT_YEAR}). ${copy.h1.replace(/[.!?]+$/, '')}. ${canonicalUrl}`)}</p>
     </section>
     <section class="s-ixDYj7">
       <h2 style="${H2_STYLE}">${esc(copy.relatedH2)}</h2>
