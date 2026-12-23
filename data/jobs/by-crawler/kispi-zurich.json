@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kispi-zurich",
-  "assembledAt": "2026-12-23T13:49:23.426Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:21:05.796Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "kispi-zurich-d6d4e0ac5eee",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2963/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:49:08.696Z",
+      "crawledAt": "2026-12-23T23:20:56.313Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:49:08.696Z",
+      "validThrough": "2027-01-22T23:20:56.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2476/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:49:06.708Z",
+      "crawledAt": "2026-12-23T23:20:54.309Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:49:06.708Z",
+      "validThrough": "2027-01-22T23:20:54.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +188,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3060/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:49:04.702Z",
+      "crawledAt": "2026-12-23T23:20:52.311Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -234,7 +234,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:49:04.702Z",
+      "validThrough": "2027-01-22T23:20:52.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -269,7 +269,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1231/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:49:02.717Z",
+      "crawledAt": "2026-12-23T23:20:50.312Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -309,22 +309,22 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:24.358Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:49:02.717Z",
+      "validThrough": "2027-01-22T23:20:50.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -359,7 +359,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2348/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:59.831Z",
+      "crawledAt": "2026-12-23T23:20:47.389Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -408,7 +408,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:59.831Z",
+      "validThrough": "2027-01-22T23:20:47.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +443,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1330/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:58.859Z",
+      "crawledAt": "2026-12-23T23:20:46.422Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -494,7 +494,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:58.859Z",
+      "validThrough": "2027-01-22T23:20:46.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2929/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:57.712Z",
+      "crawledAt": "2026-12-23T23:20:45.323Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -582,7 +582,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:57.712Z",
+      "validThrough": "2027-01-22T23:20:45.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2448/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:55.713Z",
+      "crawledAt": "2026-12-23T23:20:43.291Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -725,7 +725,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:55.713Z",
+      "validThrough": "2027-01-22T23:20:43.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,7 +759,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3429/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:53.708Z",
+      "crawledAt": "2026-12-23T23:20:41.313Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -808,7 +808,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:53.708Z",
+      "validThrough": "2027-01-22T23:20:41.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1915/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:51.713Z",
+      "crawledAt": "2026-12-23T23:20:39.319Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -894,7 +894,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:51.713Z",
+      "validThrough": "2027-01-22T23:20:39.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -929,7 +929,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3699/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:49.718Z",
+      "crawledAt": "2026-12-23T23:20:37.310Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1011,7 +1011,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:49.718Z",
+      "validThrough": "2027-01-22T23:20:37.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1046,7 +1046,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3502/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:47.723Z",
+      "crawledAt": "2026-12-23T23:20:35.312Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1099,7 +1099,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:47.723Z",
+      "validThrough": "2027-01-22T23:20:35.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1134,7 +1134,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1566/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:43.719Z",
+      "crawledAt": "2026-12-23T23:20:31.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1187,7 +1187,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:43.719Z",
+      "validThrough": "2027-01-22T23:20:31.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1222,7 +1222,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/393/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:41.850Z",
+      "crawledAt": "2026-12-23T23:20:29.408Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1275,7 +1275,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:41.850Z",
+      "validThrough": "2027-01-22T23:20:29.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1310,7 +1310,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3747/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:40.722Z",
+      "crawledAt": "2026-12-23T23:20:28.314Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1368,7 +1368,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:40.722Z",
+      "validThrough": "2027-01-22T23:20:28.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1403,7 +1403,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3576/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:38.719Z",
+      "crawledAt": "2026-12-23T23:20:26.305Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1452,7 +1452,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:38.719Z",
+      "validThrough": "2027-01-22T23:20:26.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1487,7 +1487,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3592/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:36.721Z",
+      "crawledAt": "2026-12-23T23:20:24.312Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1540,7 +1540,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:36.721Z",
+      "validThrough": "2027-01-22T23:20:24.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1575,7 +1575,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3599/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:34.721Z",
+      "crawledAt": "2026-12-23T23:20:22.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1618,7 +1618,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:34.721Z",
+      "validThrough": "2027-01-22T23:20:22.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1653,7 +1653,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3563/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:32.727Z",
+      "crawledAt": "2026-12-23T23:20:20.341Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1710,7 +1710,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:32.727Z",
+      "validThrough": "2027-01-22T23:20:20.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1745,7 +1745,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3540/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:30.718Z",
+      "crawledAt": "2026-12-23T23:20:18.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1788,7 +1788,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:30.718Z",
+      "validThrough": "2027-01-22T23:20:18.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1823,7 +1823,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3196/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:28.723Z",
+      "crawledAt": "2026-12-23T23:20:16.323Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1877,7 +1877,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:28.723Z",
+      "validThrough": "2027-01-22T23:20:16.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1912,7 +1912,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3512/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:26.723Z",
+      "crawledAt": "2026-12-23T23:20:14.305Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1961,7 +1961,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:26.723Z",
+      "validThrough": "2027-01-22T23:20:14.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1996,7 +1996,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3134/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:24.727Z",
+      "crawledAt": "2026-12-23T23:20:12.302Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2051,22 +2051,22 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:17:24.358Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:24.727Z",
+      "validThrough": "2027-01-22T23:20:12.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2101,7 +2101,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3704/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:22.742Z",
+      "crawledAt": "2026-12-23T23:20:10.328Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2136,7 +2136,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:22.742Z",
+      "validThrough": "2027-01-22T23:20:10.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2171,7 +2171,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3629/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:20.715Z",
+      "crawledAt": "2026-12-23T23:20:08.323Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2229,7 +2229,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T13:48:20.715Z",
+      "validThrough": "2027-01-26T23:20:08.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2264,7 +2264,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3782/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:18.734Z",
+      "crawledAt": "2026-12-23T23:20:06.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2315,7 +2315,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T13:48:18.734Z",
+      "validThrough": "2027-02-14T23:20:06.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2350,7 +2350,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3784/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:16.722Z",
+      "crawledAt": "2026-12-23T23:20:04.292Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2399,7 +2399,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T13:48:16.722Z",
+      "validThrough": "2027-02-15T23:20:04.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2434,7 +2434,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1645/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:14.876Z",
+      "crawledAt": "2026-12-23T23:20:02.419Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2488,7 +2488,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:14.876Z",
+      "validThrough": "2027-01-22T23:20:02.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2523,7 +2523,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3786/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:13.722Z",
+      "crawledAt": "2026-12-23T23:20:01.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2572,7 +2572,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:13.722Z",
+      "validThrough": "2027-01-22T23:20:01.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2607,7 +2607,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3755/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:11.719Z",
+      "crawledAt": "2026-12-23T23:19:59.316Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2661,7 +2661,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:11.719Z",
+      "validThrough": "2027-01-22T23:19:59.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2670,7 +2670,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -2695,7 +2695,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3789/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:09.723Z",
+      "crawledAt": "2026-12-23T23:19:57.330Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2714,23 +2714,24 @@
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3789/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+        ],
         "it": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
         "en": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
-        "de": [
-          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
-        ],
         "fr": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+      ],
       "firstSeenAt": "2026-12-03T09:19:23.890Z",
       "salaryMin": 86900,
       "salaryMax": 121600,
@@ -2747,7 +2748,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:48:09.723Z",
+      "validThrough": "2027-03-03T23:19:57.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2781,7 +2782,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3788/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:07.727Z",
+      "crawledAt": "2026-12-23T23:19:55.320Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2843,7 +2844,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:48:07.727Z",
+      "validThrough": "2027-03-03T23:19:55.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2878,7 +2879,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3340/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:05.717Z",
+      "crawledAt": "2026-12-23T23:19:53.313Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2940,7 +2941,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:48:05.717Z",
+      "validThrough": "2027-01-22T23:19:53.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2975,7 +2976,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3792/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:03.729Z",
+      "crawledAt": "2026-12-23T23:19:51.315Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3031,7 +3032,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T13:48:03.729Z",
+      "validThrough": "2027-03-03T23:19:51.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3040,7 +3041,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
         "fr": "secretaire-medical-h-f-d-80-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3065,7 +3066,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3793/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:48:01.730Z",
+      "crawledAt": "2026-12-23T23:19:49.317Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3084,23 +3085,24 @@
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3793/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+        ],
         "it": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ],
         "en": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ],
-        "de": [
-          "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
-        ],
         "fr": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
+        "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+      ],
       "firstSeenAt": "2026-12-07T21:16:58.856Z",
       "salaryMin": 73200,
       "salaryMax": 102400,
@@ -3117,7 +3119,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T13:48:01.730Z",
+      "validThrough": "2027-03-07T23:19:49.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3152,7 +3154,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3780/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:59.725Z",
+      "crawledAt": "2026-12-23T23:19:47.292Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3208,7 +3210,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T13:47:59.725Z",
+      "validThrough": "2027-02-15T23:19:47.292Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3243,7 +3245,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3772/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:57.715Z",
+      "crawledAt": "2026-12-23T23:19:45.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3299,7 +3301,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T13:47:57.715Z",
+      "validThrough": "2027-02-12T23:19:45.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3333,7 +3335,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3771/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:55.728Z",
+      "crawledAt": "2026-12-23T23:19:43.311Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3385,7 +3387,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T13:47:55.728Z",
+      "validThrough": "2027-03-03T23:19:43.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3420,7 +3422,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3684/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:53.734Z",
+      "crawledAt": "2026-12-23T23:19:41.320Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3476,7 +3478,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:47:53.734Z",
+      "validThrough": "2027-01-22T23:19:41.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3511,7 +3513,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3700/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:51.695Z",
+      "crawledAt": "2026-12-23T23:19:39.297Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3574,7 +3576,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T13:47:51.695Z",
+      "validThrough": "2027-02-19T23:19:39.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3609,7 +3611,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3773/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:49.748Z",
+      "crawledAt": "2026-12-23T23:19:37.295Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3658,7 +3660,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T13:47:49.748Z",
+      "validThrough": "2027-01-31T23:19:37.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3693,7 +3695,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3712/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:48.242Z",
+      "crawledAt": "2026-12-23T23:19:35.325Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3751,7 +3753,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:47:48.242Z",
+      "validThrough": "2027-01-22T23:19:35.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3786,7 +3788,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3769/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:47.778Z",
+      "crawledAt": "2026-12-23T23:19:33.843Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3846,7 +3848,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:47:47.778Z",
+      "validThrough": "2027-01-22T23:19:33.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3881,7 +3883,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3794/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:46.815Z",
+      "crawledAt": "2026-12-23T23:19:32.903Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3952,7 +3954,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T13:47:46.815Z",
+      "validThrough": "2027-01-29T23:19:32.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3987,7 +3989,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3799/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:46.326Z",
+      "crawledAt": "2026-12-23T23:19:32.426Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4038,7 +4040,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T13:47:46.326Z",
+      "validThrough": "2027-03-19T23:19:32.426Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4072,7 +4074,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3452/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:45.840Z",
+      "crawledAt": "2026-12-23T23:19:31.951Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4121,7 +4123,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T13:47:45.840Z",
+      "validThrough": "2027-02-19T23:19:31.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4155,7 +4157,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3574/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:45.360Z",
+      "crawledAt": "2026-12-23T23:19:31.473Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4204,7 +4206,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T13:47:45.360Z",
+      "validThrough": "2027-01-24T23:19:31.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4239,7 +4241,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3623/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:44.888Z",
+      "crawledAt": "2026-12-23T23:19:30.965Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4295,7 +4297,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T13:47:44.888Z",
+      "validThrough": "2027-03-21T23:19:30.965Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4330,7 +4332,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3191/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:44.394Z",
+      "crawledAt": "2026-12-23T23:19:30.459Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4379,16 +4381,16 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T13:47:44.394Z",
+      "validThrough": "2027-03-21T23:19:30.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-2f6f40200e37",
       "slug": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
-        "de": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
         "it": "medico-senior-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
         "en": "senior-physician-orl-focus-on-pedaudiology-50-70-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich",
         "fr": "medecin-principal-orl-axe-sur-la-pedaudiologie-50-70-h-f-d-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -4396,24 +4398,25 @@
       "companyDomain": "kispi.uzh.ch",
       "title": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
       "titleByLocale": {
-        "de": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
         "it": "Medico senior ORL (focus on pedaudiology) 50-70% (m/f/d)",
         "en": "Senior physician ORL (focus on pedaudiology) 50-70% (m/f/d)",
+        "de": "Oberarzt / Oberärztin ORL (Schwerpunkt Pädaudiologie) 50-70% (m/w/d)",
         "fr": "Médecin principal ORL (axé sur la pédaudiologie) 50-70% (h/f/d)"
       },
       "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
       "descriptionByLocale": {
-        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
         "it": "Ospedale per bambini Zurigo Eleonorenstiftung | online dal: 23.12.2026\n\nPedaudiologia\n\nI tuoi compiti\n• A questo punto, sei attivo sia clinicamente che chirurgicamente nell'intero spettro di ORL pediatrico.\n• Con altre specialità in pediatria e chirurgia pediatrica, si mantiene una stretta cooperazione interdisciplinare.\n• Siete coinvolti nell'ulteriore istruzione dei medici assistenti.\n\nIl tuo profilo\n• Titoli specialistici per ORL e pedaudiologia\n• Flair per il trattamento di bambini e adolescenti\n• Interessi in attività indipendente e diversificata\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
         "en": "Children's Hospital Zurich Eleonorenstiftung | online since : 23.12.2026\n\nPedaudiology\n\nYour tasks\n• At this point, you are active both clinically and surgically in the entire spectrum of pediatric ORL.\n• With other specialties in pediatrics and pediatric surgery, you maintain a close interdisciplinary cooperation.\n• You are involved in the further education of assistant doctors.\n\nYour profile\n• Specialist titles for ORL and pedaudiology\n• Flair for the treatment of children and adolescents\n• Interest in an independent and diverse activity\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nI am interested and would like to apply\n\nBack",
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nPädaudiologie\n\nDeine Aufgaben\n• An dieser Stelle bist du sowohl klinisch als auch chirurgisch im gesamten Spektrum der pädiatrischen ORL tätig.\n• Mit anderen Spezialgebieten der Pädiatrie und der Kinderchirurgie pflegst du eine enge interdisziplinäre Zusammenarbeit.\n• Du engagierst dich in der Weiterbildung von Assistenzärztinnen und -ärzten.\n\nDein Profil\n• Facharztitel für ORL und Pädaudiologie\n• Flair für die Behandlung von Kindern und Jugendlichen\n• Interesse an einer selbständigen und vielfältigen Tätigkeit\n\nDenise Rudolf von Rohr Senior HR Business Partner +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
         "fr": "L'hôpital des enfants Zurich Eleonorenstiftung en ligne depuis : 23.12.2026\n\nPédaudiologie\n\nVos tâches\n• À ce stade, vous êtes actif à la fois cliniquement et chirurgicalement dans tout le spectre des ORL pédiatriques.\n• Avec d'autres spécialités en pédiatrie et en chirurgie pédiatrique, vous maintenez une étroite coopération interdisciplinaire.\n• Vous participez à la formation continue des médecins adjoints.\n\nVotre profil\n• Titres de spécialistes pour l'ORL et la pédagogie\n• Flair pour le traitement des enfants et des adolescents\n• Intérêt pour une activité indépendante et diversifiée\n\nDenise Rudolf von Rohr Associée principale en RH +41 44 249 23 35\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3798/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:47:43.900Z",
+      "crawledAt": "2026-12-23T23:19:29.941Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4431,27 +4434,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3798/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 64000,
-      "salaryMax": 89600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 64000,
-          "maxValue": 89600,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T13:47:43.900Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:47:43.900Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
@@ -4462,7 +4445,100 @@
         "fr": [
           "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "oberarzt-oberarztin-orl-schwerpunkt-padaudiologie-50-70-m-w-d-kispi-zurich-zurich"
+      ],
+      "firstSeenAt": "2026-12-23T13:47:43.900Z",
+      "salaryMin": 86800,
+      "salaryMax": 121100,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86800,
+          "maxValue": 121100,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:19:29.941Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-ad572a6a6922",
+      "slug": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
+      "slugByLocale": {
+        "de": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
+        "it": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
+        "en": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
+        "fr": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Leitende Ärztin / Arzt (m/w/d) 60-100%",
+      "titleByLocale": {
+        "de": "Leitende Ärztin / Arzt (m/w/d) 60-100%",
+        "it": "Leitende Ärztin / Arzt (m/w/d) 60-100%",
+        "en": "Leitende Ärztin / Arzt (m/w/d) 60-100%",
+        "fr": "Leitende Ärztin / Arzt (m/w/d) 60-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nAllgemeinpädiatrie\n\nDeine Aufgaben\n• Du übernimmst eine zentrale medizinische und personelle Führungsfunktion und stellst gemeinsam mit der Abteilungsleiterin die qualitativ hochstehende Versorgung sowie die strategische und organisatorische Weiterentwicklung der Allgemeinpädiatrie sicher.\n• Du trägst die übergeordnete medizinische Verantwortung für die stationären Patientinnen und Patienten der Allgemeinpädiatrie und gewährleistest eine qualitativ hochstehende, ganzheitliche Betreuung, dabei führst du komplexe medizinische und interdisziplinäre Entscheidungsprozesse.\n• Du verantwortest die effiziente interprofessionelle Organisation sowie die kontinuierliche Optimierung der klinischen Abläufe und Behandlungsprozesse auf den Bettenstationen der Allgemeinpädiatrie.\n• Du führst, förderst und entwickelst das ärztliche Team der Allgemeinpädiatrie fachlich und persönlich weiter und koordinierst und verantwortest die ärztliche Aus- und Weiterbildung auf allen Weiterbildungsstufen und engagierst dich aktiv im Kaderarztdienstsystem.\n\nDein Profil\n• Fachärztin/Facharzt für Kinder- und Jugendmedizin mit mehrjähriger klinischer Erfahrung, intensivmedizinische Erfahrung erwünscht\n• Führungserfahrung, hohe Sozial-, Kommunikations- und Führungskompetenz sowie ein wertschätzender und integrativer Führungsstil\n• Ausgeprägtes Interesse und Engagement in der ärztlichen Aus- und Weiterbildung sowie Freude an Teaching und Mentoring\n• Interesse an der strategischen und konzeptionellen und operativen Weiterentwicklung klinischer Strukturen und Prozesse\n• Freude an interdisziplinärer und interprofessioneller Zusammenarbeit\n• Selbstständige, lösungsorientierte und verantwortungsbewusste Arbeitsweise mit hoher Belastbarkeit und Entscheidungsfähigkeit\n\nClaudia Guetg Senior HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nAllgemeinpädiatrie\n\nDeine Aufgaben\n• Du übernimmst eine zentrale medizinische und personelle Führungsfunktion und stellst gemeinsam mit der Abteilungsleiterin die qualitativ hochstehende Versorgung sowie die strategische und organisatorische Weiterentwicklung der Allgemeinpädiatrie sicher.\n• Du trägst die übergeordnete medizinische Verantwortung für die stationären Patientinnen und Patienten der Allgemeinpädiatrie und gewährleistest eine qualitativ hochstehende, ganzheitliche Betreuung, dabei führst du komplexe medizinische und interdisziplinäre Entscheidungsprozesse.\n• Du verantwortest die effiziente interprofessionelle Organisation sowie die kontinuierliche Optimierung der klinischen Abläufe und Behandlungsprozesse auf den Bettenstationen der Allgemeinpädiatrie.\n• Du führst, förderst und entwickelst das ärztliche Team der Allgemeinpädiatrie fachlich und persönlich weiter und koordinierst und verantwortest die ärztliche Aus- und Weiterbildung auf allen Weiterbildungsstufen und engagierst dich aktiv im Kaderarztdienstsystem.\n\nDein Profil\n• Fachärztin/Facharzt für Kinder- und Jugendmedizin mit mehrjähriger klinischer Erfahrung, intensivmedizinische Erfahrung erwünscht\n• Führungserfahrung, hohe Sozial-, Kommunikations- und Führungskompetenz sowie ein wertschätzender und integrativer Führungsstil\n• Ausgeprägtes Interesse und Engagement in der ärztlichen Aus- und Weiterbildung sowie Freude an Teaching und Mentoring\n• Interesse an der strategischen und konzeptionellen und operativen Weiterentwicklung klinischer Strukturen und Prozesse\n• Freude an interdisziplinärer und interprofessioneller Zusammenarbeit\n• Selbstständige, lösungsorientierte und verantwortungsbewusste Arbeitsweise mit hoher Belastbarkeit und Entscheidungsfähigkeit\n\nClaudia Guetg Senior HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nAllgemeinpädiatrie\n\nDeine Aufgaben\n• Du übernimmst eine zentrale medizinische und personelle Führungsfunktion und stellst gemeinsam mit der Abteilungsleiterin die qualitativ hochstehende Versorgung sowie die strategische und organisatorische Weiterentwicklung der Allgemeinpädiatrie sicher.\n• Du trägst die übergeordnete medizinische Verantwortung für die stationären Patientinnen und Patienten der Allgemeinpädiatrie und gewährleistest eine qualitativ hochstehende, ganzheitliche Betreuung, dabei führst du komplexe medizinische und interdisziplinäre Entscheidungsprozesse.\n• Du verantwortest die effiziente interprofessionelle Organisation sowie die kontinuierliche Optimierung der klinischen Abläufe und Behandlungsprozesse auf den Bettenstationen der Allgemeinpädiatrie.\n• Du führst, förderst und entwickelst das ärztliche Team der Allgemeinpädiatrie fachlich und persönlich weiter und koordinierst und verantwortest die ärztliche Aus- und Weiterbildung auf allen Weiterbildungsstufen und engagierst dich aktiv im Kaderarztdienstsystem.\n\nDein Profil\n• Fachärztin/Facharzt für Kinder- und Jugendmedizin mit mehrjähriger klinischer Erfahrung, intensivmedizinische Erfahrung erwünscht\n• Führungserfahrung, hohe Sozial-, Kommunikations- und Führungskompetenz sowie ein wertschätzender und integrativer Führungsstil\n• Ausgeprägtes Interesse und Engagement in der ärztlichen Aus- und Weiterbildung sowie Freude an Teaching und Mentoring\n• Interesse an der strategischen und konzeptionellen und operativen Weiterentwicklung klinischer Strukturen und Prozesse\n• Freude an interdisziplinärer und interprofessioneller Zusammenarbeit\n• Selbstständige, lösungsorientierte und verantwortungsbewusste Arbeitsweise mit hoher Belastbarkeit und Entscheidungsfähigkeit\n\nClaudia Guetg Senior HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nAllgemeinpädiatrie\n\nDeine Aufgaben\n• Du übernimmst eine zentrale medizinische und personelle Führungsfunktion und stellst gemeinsam mit der Abteilungsleiterin die qualitativ hochstehende Versorgung sowie die strategische und organisatorische Weiterentwicklung der Allgemeinpädiatrie sicher.\n• Du trägst die übergeordnete medizinische Verantwortung für die stationären Patientinnen und Patienten der Allgemeinpädiatrie und gewährleistest eine qualitativ hochstehende, ganzheitliche Betreuung, dabei führst du komplexe medizinische und interdisziplinäre Entscheidungsprozesse.\n• Du verantwortest die effiziente interprofessionelle Organisation sowie die kontinuierliche Optimierung der klinischen Abläufe und Behandlungsprozesse auf den Bettenstationen der Allgemeinpädiatrie.\n• Du führst, förderst und entwickelst das ärztliche Team der Allgemeinpädiatrie fachlich und persönlich weiter und koordinierst und verantwortest die ärztliche Aus- und Weiterbildung auf allen Weiterbildungsstufen und engagierst dich aktiv im Kaderarztdienstsystem.\n\nDein Profil\n• Fachärztin/Facharzt für Kinder- und Jugendmedizin mit mehrjähriger klinischer Erfahrung, intensivmedizinische Erfahrung erwünscht\n• Führungserfahrung, hohe Sozial-, Kommunikations- und Führungskompetenz sowie ein wertschätzender und integrativer Führungsstil\n• Ausgeprägtes Interesse und Engagement in der ärztlichen Aus- und Weiterbildung sowie Freude an Teaching und Mentoring\n• Interesse an der strategischen und konzeptionellen und operativen Weiterentwicklung klinischer Strukturen und Prozesse\n• Freude an interdisziplinärer und interprofessioneller Zusammenarbeit\n• Selbstständige, lösungsorientierte und verantwortungsbewusste Arbeitsweise mit hoher Belastbarkeit und Entscheidungsfähigkeit\n\nClaudia Guetg Senior HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.12.2026\n\nAllgemeinpädiatrie\n\nDeine Aufgaben\n• Du übernimmst eine zentrale medizinische und personelle Führungsfunktion und stellst gemeinsam mit der Abteilungsleiterin die qualitativ hochstehende Versorgung sowie die strategische und organisatorische Weiterentwicklung der Allgemeinpädiatrie sicher.\n• Du trägst die übergeordnete medizinische Verantwortung für die stationären Patientinnen und Patienten der Allgemeinpädiatrie und gewährleistest eine qualitativ hochstehende, ganzheitliche Betreuung, dabei führst du komplexe medizinische und interdisziplinäre Entscheidungsprozesse.\n• Du verantwortest die effiziente interprofessionelle Organisation sowie die kontinuierliche Optimierung der klinischen Abläufe und Behandlungsprozesse auf den Bettenstationen der Allgemeinpädiatrie.\n• Du führst, förderst und entwickelst das ärztliche Team der Allgemeinpädiatrie fachlich und persönlich weiter und koordinierst und verantwortest die ärztliche Aus- und Weiterbildung auf allen Weiterbildungsstufen und engagierst dich aktiv im Kaderarztdienstsystem.\n\nDein Profil\n• Fachärztin/Facharzt für Kinder- und Jugendmedizin mit mehrjähriger klinischer Erfahrung, intensivmedizinische Erfahrung erwünscht\n• Führungserfahrung, hohe Sozial-, Kommunikations- und Führungskompetenz sowie ein wertschätzender und integrativer Führungsstil\n• Ausgeprägtes Interesse und Engagement in der ärztlichen Aus- und Weiterbildung sowie Freude an Teaching und Mentoring\n• Interesse an der strategischen und konzeptionellen und operativen Weiterentwicklung klinischer Strukturen und Prozesse\n• Freude an interdisziplinärer und interprofessioneller Zusammenarbeit\n• Selbstständige, lösungsorientierte und verantwortungsbewusste Arbeitsweise mit hoher Belastbarkeit und Entscheidungsfähigkeit\n\nClaudia Guetg Senior HR Business Partner\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3801/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:19:29.417Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3801/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:19:29.417Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:19:29.417Z"
     }
   ]
 }
