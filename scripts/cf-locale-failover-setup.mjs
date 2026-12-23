@@ -480,6 +480,9 @@ const IT_APEX_CACHE_REQUEST_EXPRESSION =
   'and not starts_with(http.request.uri.path, "/de/") ' +
   'and not starts_with(http.request.uri.path, "/fr/") ' +
   'and not starts_with(http.request.uri.path, "/api/") ' +
+  // The Worker's last-good copies (synthetic cache keys): never a public page,
+  // also when the Worker is bypassed over the request cap.
+  'and not starts_with(http.request.uri.path, "/__last-good/") ' +
   'and not http.request.uri.path in {"/en" "/de" "/fr" "/en.html" "/de.html" "/fr.html"}';
 
 const PUBLIC_CONFIG_CACHE_REQUEST_EXPRESSION =

@@ -164,7 +164,7 @@ describe('locale-router expired job R2 soft landings', () => {
 
   it('serves the last-good copy before failing closed when the edge dataset is unavailable', async () => {
     datasetMode = 'unavailable';
-    const cache = new Map([[`${APEX}${PAGE_PATH}`, new Response('<html>last good</html>', { status: 200 })]]);
+    const cache = new Map([[`${APEX}/__last-good${PAGE_PATH}`, new Response('<html>last good</html>', { status: 200 })]]);
     vi.stubGlobal('caches', {
       default: {
         match: vi.fn(async (request: Request) => cache.get(request.url)?.clone()),

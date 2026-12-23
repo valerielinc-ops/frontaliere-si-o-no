@@ -23,22 +23,15 @@
  * configured TTL; 5xx responses are never cached.
  * The editorial sections have no Pages origin: they come from their R2 mirror.
  *
- * Cache API (caches.default): apex-keyed last-good copies are WRITTEN on every
+ * Cache API (caches.default): last-good copies (synthetic `/__last-good` keys) are WRITTEN on every
  * happy-path shard 200 (below) and READ when the origin fails (5xx / timeout /
  * network) to serve stale. Separate synthetic-key entries cache verified job
  * alias redirects and definitive unresolved-job 404s; GET/HEAD job-detail paths
- * check those entries only after the origin confirms a 404. The last-good copy does
- * double duty: (1) stale-if-error (serve last-good 200 instead of propagating
- * an origin 5xx to crawlers/users), and (2) the over-cap fail-open path on the
- * free plan — when the daily cap is exceeded and the route is configured
- * `request_limit_fail_open: true`, Cloudflare bypasses the Worker and the
- * request flows through the normal CDN pipeline, which finds this apex-keyed
- * copy (a zone Cache Rule marks /en|/de|/fr eligible for cache lookup — see
- * scripts/cf-locale-failover-setup.mjs, re-run by deploy-worker.yml after every
- * deploy). A routed Worker is invoked on EVERY matching request — the edge
- * cache cannot answer in front of it ("Workers run before the cache") — so
- * this never reduces invocation count; it only changes WHAT is served on error
- * or for a previously resolved job alias.
+ * check those entries only after the origin confirms a 404. The last-good copy
+ * is for stale-if-error only (serve the last good 200 instead of propagating an
+ * origin 5xx to crawlers/users). It is deliberately NOT keyed on the public
+ * URL: see lastGoodCacheKey. Over the request cap, with
+ * `request_limit_fail_open: true`, the request goes straight to the origin.
  *
  * Cache API history (#1791/#1814/#1830/#1842): every Cache API op is logged in
  * zone analytics as a synthetic `requestSource: edgeWorkerCacheAPI` row —
@@ -3663,7 +3656,21 @@ export async function serveCorpusSection(request, url, ctx) {
   return corpusResponse(request, body, { status: 200, headers });
 }
 
-// Apex-keyed last-good copy read by serveStaleOnError. Always an explicit
+// The last-good copy lives under a synthetic path, never under the public URL.
+// On the apex passthrough the origin fetch IS the public URL and goes through
+// the same edge cache: a copy stored there answered that fetch as a 200 and was
+// stored again for 24h more, so any page with daily traffic froze (2026-12-23:
+// Italian pages still served the build of 12-17). The synthetic path is never
+// served.
+const LAST_GOOD_PATH_PREFIX = '/__last-good';
+
+function lastGoodCacheKey(url) {
+  const keyUrl = new URL(url.toString());
+  keyUrl.pathname = `${LAST_GOOD_PATH_PREFIX}${keyUrl.pathname}`;
+  return new Request(keyUrl.toString(), { method: 'GET' });
+}
+
+// Last-good copy read by serveStaleOnError. Always an explicit
 // buffer, never a tee (#1791); query-string URLs are not canonical.
 function storeLastGoodCopy(request, url, ctx, body, headers) {
   if (!ctx || request.method !== 'GET' || url.search) return;
@@ -3672,7 +3679,7 @@ function storeLastGoodCopy(request, url, ctx, body, headers) {
   try {
     ctx.waitUntil(
       caches.default
-        .put(new Request(url.toString(), { method: 'GET' }), new Response(body, { status: 200, headers: cacheHeaders }))
+        .put(lastGoodCacheKey(url), new Response(body, { status: 200, headers: cacheHeaders }))
         .catch(() => {}),
     );
   } catch {
@@ -4127,9 +4134,7 @@ function logUpstreamFailure(reason, url, response) {
 
 async function readStaleCopy(url, reason) {
   try {
-    const cached = await caches.default.match(
-      new Request(url.toString(), { method: 'GET' }),
-    );
+    const cached = await caches.default.match(lastGoodCacheKey(url));
     if (cached) {
       const headers = new Headers(cached.headers);
       // Short TTLs: a stale page must be re-checked soon, not held for hours.
@@ -5767,6 +5772,10 @@ export const router = {
     // Placed AFTER servePushedEdgeFile because the two sets are disjoint by
     // construction (apex files vs. section paths) and that keeps the existing
     // fail-open ordering untouched.
+    if (url.pathname.startsWith(`${LAST_GOOD_PATH_PREFIX}/`)) {
+      return new Response('Not found\n', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
+
     const retiredResponse = retiredEdgeResponse(url);
     if (retiredResponse) return retiredResponse;
 
