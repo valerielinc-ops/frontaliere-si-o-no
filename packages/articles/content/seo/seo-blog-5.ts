@@ -59697,16 +59697,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-infortunio-lainf-2026-oltre-20-km': {
     title: 'Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026',
-    description: 'Scopri le novità sull\'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su \'oltre 20 km\' e checklist operativa.',
+    description: 'LAINF per frontalieri oltre 20 km dal confine: che cosa copre, come notificare un infortunio e come contestare una decisione.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, lavoro, assicurazione, lainf',
     ogTitle: 'Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026',
-    ogDescription: 'Scopri le novità sull\'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su \'oltre 20 km\' e checklist operativa.',
+    ogDescription: 'La distanza dal confine non cambia la copertura infortuni: prestazioni, premi, notifica e ricorsi per chi lavora in Svizzera.',
     canonicalPath: '/articoli-frontaliere/frontaliere-infortunio-lainf-2026-oltre-20-km',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026",
-"description": "Scopri le novità sull'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su 'oltre 20 km' e checklist operativa.",
+"description": "LAINF per frontalieri oltre 20 km dal confine: che cosa copre, come notificare un infortunio e come contestare una decisione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/frontaliere-infortunio-lainf-2026-oltre-20-km.webp`,
@@ -66508,16 +66508,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-infortunio-in-itinere-confine-assicurazione-frontaliere': {
     title: 'Infortunio in itinere al confine: copertura LAINF e procedura di denuncia',
-    description: 'I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato.',
+    description: 'Infortunio in itinere al confine: la copertura LAINF vale anche in Italia. Chi paga, come notificarlo e che cosa spetta.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, itinere, confine, copertura',
     ogTitle: 'Infortunio in itinere al confine: copertura LAINF e procedura di denuncia',
-    ogDescription: 'I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato di malattia.',
+    ogDescription: 'Incidente tra casa e lavoro al confine? Non servono denunce entro 24 ore alla SECO: ecco a chi notificarlo e che cosa paga l’assicurazione.',
     canonicalPath: '/articoli-frontaliere/infortunio-in-itinere-confine-assicurazione-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Infortunio in itinere al confine: copertura LAINF e procedura di denuncia",
-      "description": "I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato.",
+      "description": "Infortunio in itinere al confine: la copertura LAINF vale anche in Italia. Chi paga, come notificarlo e che cosa spetta.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -76562,16 +76562,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lainf-infortunio-checklist-denunzia': {
     title: 'LAINF infortunio: checklist denunzia per frontalieri',
-    description: 'Guida pratica per denunciare un infortunio a LAINF da frontaliere. Procedure corrette, scadenze di 3 giorni, differenze con malattia professionale, checklist.',
+    description: 'Checklist per frontalieri dopo un infortunio: notifica immediata alla LAINF, documenti da raccogliere e termini per contestare una decisione.',
     keywords: 'frontalieri, ticino, svizzera, italia, lainf, infortunio, checklist, denunzia',
     ogTitle: 'LAINF infortunio: checklist denunzia per frontalieri',
-    ogDescription: 'Cosa fare se subisci un infortunio al lavoro in Svizzera? Guida completa su LAINF per frontalieri: procedure di denunzia, scadenze di 3 giorni, differenze con malattie professionali. Scarica la checklist operativa per proteggere i tuoi diritti.',
+    ogDescription: 'Infortunio sul lavoro o sul tragitto? La checklist per notificarlo subito, raccogliere i documenti e rispettare i termini per contestare.',
     canonicalPath: '/articoli-frontaliere/lainf-infortunio-checklist-denunzia',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "LAINF infortunio: checklist denunzia per frontalieri",
-      "description": "Guida pratica per denunciare un infortunio a LAINF da frontaliere. Procedure corrette, scadenze di 3 giorni, differenze con malattia professionale, checklist.",
+      "description": "Checklist per frontalieri dopo un infortunio: notifica immediata alla LAINF, documenti da raccogliere e termini per contestare una decisione.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
