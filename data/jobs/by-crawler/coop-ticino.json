@@ -511,6 +511,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:13:36.861Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -553,9 +555,7 @@
         "fetchedAt": "2026-12-24T10:09:17.381Z"
       },
       "postalCode": "3014",
-      "needsRetranslation": true,
-      "salaryMin": 70500,
-      "salaryMax": 105500
+      "needsRetranslation": true
     },
     {
       "id": "company-ya380y",
