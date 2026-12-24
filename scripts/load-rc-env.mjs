@@ -522,6 +522,7 @@ export const RC_TO_ENV = {
   // Every explainer video also as a story (off | dry | live, default off): the
   // queue entry and the slot record carry `story: true`. Values < 6 chars.
   SOCIAL_STORY_MODE:                   ['SOCIAL_STORY_MODE'],
+  SOCIAL_THREADS_WEB_MODE:             ['SOCIAL_THREADS_WEB_MODE'],
 
   // CODEX_AUTH_JSON lives in Remote Config but is deliberately NOT mapped,
   // the one exception to "every secret in RC is mapped here" (DECISIONS.md
@@ -799,6 +800,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'SOCIAL_EXPLAINER_SEARCH_MODE',
   'SOCIAL_EXPLAINER_THEME',
   'SOCIAL_LONG_CUT_WEEKDAY',
+  'SOCIAL_THREADS_WEB_MODE',
   'SOCIAL_TOPIC_FEED_WEIGHT',
   'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
   'SOCIAL_VIDEO_FACEBOOK_MODE',
