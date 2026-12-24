@@ -18,7 +18,7 @@ import { stripHtml } from './crawler-template.mjs';
 import { extractDetailFields } from './prospector/extract.mjs';
 import { buildSlug as buildCanonicalSlug } from './regenerate-slugs-helpers.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSpecRowSwissGeography } from './prospector/location-evidence.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
 import { lookupSwissPostalCode } from './swiss-postal-code.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -319,8 +319,8 @@ export async function fetchAllAnkerSwissJobs() {
       || listing.addressCountry
       || listing.postalCode
       || listing.streetAddress
-      ? resolveSourceBackedSwissGeography(listing)
-      : resolveSourceBackedSwissGeography(listing.location);
+      ? resolveSpecRowSwissGeography(listing)
+      : resolveSpecRowSwissGeography(listing, listing.location);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
     if (!geography) {

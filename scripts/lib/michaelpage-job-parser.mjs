@@ -17,8 +17,8 @@ import { appendSlugDisambiguator, detectLang } from './dedicated-crawler-common.
 import { stripHtml } from './crawler-template.mjs';
 import { buildSlug } from './regenerate-slugs-helpers.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 
@@ -148,7 +148,7 @@ export async function fetchAllMichaelpageJobs() {
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) continue;
 
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing.location);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing, listing.location);
     const geography = sourceBackedSwissGeographyFields(listing, resolvedGeography);
     if (!geography) continue;
     const { location, canton, addressLocality, addressRegion, addressCountry } = geography;

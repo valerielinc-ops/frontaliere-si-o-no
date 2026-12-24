@@ -23,7 +23,7 @@ vi.mock('../scripts/lib/prospector/spec-crawler.mjs', async (importOriginal) => 
 }));
 
 vi.mock('../scripts/lib/prospector/location-evidence.mjs', () => ({
-  resolveSourceBackedSwissGeography: () => ({
+  resolveSpecRowSwissGeography: () => ({
     location: '6460 Altdorf',
     canton: 'UR',
     postalCode: '6460',

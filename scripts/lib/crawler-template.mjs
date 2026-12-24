@@ -179,6 +179,7 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { listedUnpublishedWarning, splitListedUnpublished } from './listed-vacancy-retention.mjs';
 import { restoreDeferredDetailBodies } from './deferred-detail-body.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -1490,7 +1491,21 @@ export async function runStandardCrawlerPipeline(config) {
     (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url)
       && !rejectedVacancyKeys.has(sourceBodyMatchKey(job)),
   );
-  const merged = mergePreserveLocaleData(mergeBaseline, sourceBodyJobs, mergeOpts);
+  // Listed by the source but not published by this run is not closed: those
+  // stored records skip the miss grace (listed-vacancy-retention.mjs).
+  const listing = splitListedUnpublished({
+    stored: mergeBaseline,
+    fresh: sourceBodyJobs,
+    listedUrls: (fetchMetadata.listedVacancyUrls || [])
+      .filter((url) => !rejectedVacancyKeys.has(sourceBodyMatchKey({ url }))),
+    keyOf: sourceBodyMatchKey,
+  });
+  const unpublishedWarning = listedUnpublishedWarning(companyLabel, listing);
+  if (unpublishedWarning) console.warn(`  ⚠️ ${unpublishedWarning}`);
+  const merged = [
+    ...mergePreserveLocaleData(listing.mergeable, sourceBodyJobs, mergeOpts),
+    ...listing.retained,
+  ];
   const slugStableMergeWithSpontaneous = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs
     : merged;
@@ -1760,6 +1775,9 @@ export async function runStandardCrawlerPipeline(config) {
     written: sliceJobs.length,
     ...(fetchMetadata.locationExclusions?.count > 0 ? { locationExclusions: fetchMetadata.locationExclusions } : {}),
     ...detailDropSummaryFields(counts.detailDrop),
+    ...(listing.unpublished > 0
+      ? { listedUnpublishedCount: listing.unpublished, listedRetainedCount: listing.retained.length }
+      : {}),
     ...flapSummaryFields(flap),
     ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),
     ...(spontaneous.diverted.length > 0 ? { spontaneousChannels: spontaneous.channels } : {}),

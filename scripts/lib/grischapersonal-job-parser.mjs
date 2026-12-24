@@ -19,7 +19,7 @@ import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospect
 import { textFragmentUrl } from './text-fragment-url.mjs';
 import {
   resolveDetailOrListingSwissGeography,
-  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -195,7 +195,7 @@ export async function fetchAllGrischapersonalJobs() {
     // listing decision so structured canton evidence is not rejected as a
     // missing municipality.
     const geography = resolveDetailOrListingSwissGeography({}, listing).geography
-      || resolveSourceBackedSwissGeography(listing);
+      || resolveSpecRowSwissGeography(listing);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
     if (!geography) continue;

@@ -17,8 +17,8 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -152,7 +152,7 @@ export async function fetchAllFisbaJobs() {
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && sourceBackedSwissGeographyFields(sourceGeographyEvidence, resolvedGeography);
     // Required structured-data geography must come from the vacancy source.

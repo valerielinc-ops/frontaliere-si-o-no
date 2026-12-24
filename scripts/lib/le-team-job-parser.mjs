@@ -5,7 +5,10 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { extractDetailFields } from './prospector/extract.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import {
+  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
+} from './prospector/location-evidence.mjs';
 
 export const LE_TEAM_KEY = 'le-team';
 export const LE_TEAM_COMPANY_NAME = 'le team sa';
@@ -83,7 +86,7 @@ export async function fetchAllLeTeamJobs(runtime = {}) {
     const title = normalizeSpace(listing.title);
     const description = stripHtml(listing.description || '');
     const url = normalizeSpace(listing.url);
-    const geography = resolveSourceBackedSwissGeography(listing.locationCandidates?.[0]
+    const geography = resolveSpecRowSwissGeography(listing, listing.locationCandidates?.[0]
       || listing.location
       || '');
     if (title.length < 3 || !description || !url || !geography || !isTrustedDomain(url)) continue;

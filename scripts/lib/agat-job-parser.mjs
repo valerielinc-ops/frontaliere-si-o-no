@@ -5,7 +5,10 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { bodyTextOf, extractDetailFields } from './prospector/extract.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import {
+  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
+} from './prospector/location-evidence.mjs';
 
 export const AGAT_KEY = 'agat';
 export const AGAT_COMPANY_NAME = 'AGAT ! Placements fixes et temporaires SA';
@@ -154,7 +157,7 @@ export async function fetchAllAgatJobs(runtime = {}) {
     const title = normalizeSpace(listing.title);
     const description = stripHtml(listing.description || '');
     const url = normalizeSpace(listing.url);
-    const geography = resolveSourceBackedSwissGeography(listing.locationCandidates?.[0]
+    const geography = resolveSpecRowSwissGeography(listing, listing.locationCandidates?.[0]
       || listing.location
       || '');
     if (title.length < 3 || !description || !url || !geography || !isTrustedDomain(url)) continue;

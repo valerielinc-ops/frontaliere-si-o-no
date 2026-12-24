@@ -416,6 +416,7 @@ const SPEC_FETCH_METADATA_KEYS = [
   'freeTextRejectedReasons',
   'freeTextContractVersion',
   'listingCompletion',
+  'listedVacancyUrls',
 ];
 
 /**
@@ -741,7 +742,8 @@ function declaredOfferLocation(record = {}) {
 
 function rowNeedsOfficialEmployerLocation(row = {}) {
   const decision = resolveDetailOrListingSwissGeography({}, row);
-  return !decision.geography && !decision.explicitlyForeign && !decision.hasDeclaredLocation;
+  return !decision.geography && !decision.explicitlyForeign
+    && (!decision.hasDeclaredLocation || decision.declaredMacroRegion === true);
 }
 
 function officialEmployerSeedUrls(domain = '') {
@@ -3026,10 +3028,14 @@ export async function runSpecInProduction(spec, runtime = {}) {
       };
       let sourceBackedLocationCount = 0;
       const geographyDropReasons = {};
+      // Rows placed abroad are the source saying «not ours»; every other listed
+      // row is still open, whether or not this run can publish it.
+      const listedVacancyUrls = [];
       const safeRows = rows.flatMap((row) => {
         const decision = resolveDetailOrListingSwissGeography({}, row, {
           officialEmployerSiteLocation,
         });
+        if (!decision.explicitlyForeign && row.url) listedVacancyUrls.push(row.url);
         const fields = geographyFieldsForDecision(
           decision,
           {
@@ -3115,6 +3121,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
         fetchReceipt: completedReceipt,
         detailDrop: observation.detailDrop,
         discoveredCount: rows.length,
+        listedVacancyUrls,
         expectedFilterCount: observation.expectedFilterCount,
         expectedFilters: observation.expectedFilters,
         ...(detailPagesByUrl ? { observedDetailsByUrl: detailPagesByUrl } : {}),
@@ -3168,6 +3175,9 @@ export async function runSpecInProduction(spec, runtime = {}) {
     let titleDrops = 0;
     let sourceBackedLocationCount = 0;
     const geographyDropReasons = {};
+    // Listed rows the source itself disowns: a page gone (404/410), a place
+    // abroad, another employer. Every other listed row is still open.
+    const disownedRows = new Set();
     let next = 0;
     const worker = async () => {
       while (next < rows.length) {
@@ -3232,6 +3242,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           // detail discriminator when the detail response omits that evidence.
           const detailCandidate = { ...detail };
           const tenantIdentity = detailCandidateIdentityState(spec, detailCandidate, row, decision);
+          if (tenantIdentity === 'mismatch' || decision.explicitlyForeign) disownedRows.add(row);
           if (tenantIdentity !== 'matched') {
             if (tenantIdentity === 'mismatch') detailTenantMismatches++;
             else detailTenantMissing++;
@@ -3310,6 +3321,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           });
         } catch (err) {
           if (err?.antiBotExhausted) detailAntiBotFailures++;
+          if ((err?.status === 404 || err?.status === 410) && !err?.antiBotExhausted) disownedRows.add(row);
           // Some indexes keep withdrawn vacancy URLs in their listing for a
           // while. A definitive 404 is an expected source filter only when the
           // spec explicitly declares that contract; all other detail failures
@@ -3520,6 +3532,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
     }
     const output = copySpecFetchMetadata(outputRows, rows);
     copySpecFetchMetadata(output, {
+      listedVacancyUrls: rows.filter((row) => !disownedRows.has(row)).map((row) => row.url).filter(Boolean),
       fetchReceipt: completedReceipt,
       detailDrop,
       discoveredCount: rows.length,
