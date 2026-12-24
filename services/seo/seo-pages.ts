@@ -2689,7 +2689,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT30M",
  "step": [
  { "@type": "HowToStep", "name": "Assicurazione svizzera", "text": "Stipulare un'assicurazione RC con una compagnia svizzera" },
- { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera con il modulo 18.44" },
+ { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera; come masserizia di trasloco si usa il modulo 18.44" },
  { "@type": "HowToStep", "name": "Collaudo MFK", "text": "Superare il controllo tecnico svizzero presso la Sezione della Circolazione" },
  { "@type": "HowToStep", "name": "Immatricolazione", "text": "Richiedere le targhe svizzere cantonali" },
  { "@type": "HowToStep", "name": "Cambio patente", "text": "Convertire la patente italiana in patente svizzera entro 12 mesi" }
@@ -4108,20 +4108,20 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  nursery: {
- title: 'Confronta Asili Nido Ticino vs Italia 2026 | Costi',
- description: 'Confronta asili nido tra Ticino e Italia: costi mensili, orari, criteri di ammissione, sussidi disponibili. Calcola il costo reale della custodia per.',
- keywords: 'asili nido ticino, asili nido como, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido, sussidi asilo svizzera italia',
- ogTitle: 'Asili Nido Ticino vs Italia | Confronto per Frontalieri',
- ogDescription: '👶 Confronta costi, orari e sussidi asili nido tra Ticino e Italia per famiglie di frontalieri.',
+ title: 'Asili Nido in Ticino per Frontalieri | Rette e Orari',
+ description: 'Dieci asili nido ticinesi campione con fasce di retta, orari e liste d’attesa indicativi, e una stima del costo in base al tuo stipendio.',
+ keywords: 'asili nido ticino, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido ticino',
+ ogTitle: 'Asili Nido in Ticino | Confronto per Frontalieri',
+ ogDescription: '👶 Fasce di retta, orari e liste d’attesa indicativi di 10 asili nido ticinesi campione.',
  canonicalPath: '/vivere-in-ticino/confronta-asili-nido/',
- h1: 'Confronta asili nido Ticino vs Italia 2026 — costi, orari e liste d\'attesa',
+ h1: 'Confronta asili nido in Ticino — rette, orari e liste d\'attesa',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Confronto Asili Nido Ticino-Italia",
+ "name": "Confronto Asili Nido in Ticino",
  "url": `${BASE_URL}/vivere-in-ticino/confronta-asili-nido/`,
- "description": "Confronto costi e disponibilità asili nido tra Canton Ticino e Italia per famiglie di frontalieri",
+ "description": "Confronto di un campione di asili nido del Canton Ticino per famiglie di frontalieri",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -4131,19 +4131,19 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "Asili Nido nel Canton Ticino",
- "description": "Elenco degli asili nido nel Canton Ticino con costi, orari e disponibilità",
+ "description": "Campione di asili nido nel Canton Ticino con fasce di retta indicative",
  "numberOfItems": 10,
  "itemListElement": [
- { "@type": "ListItem", "position": 1, "item": { "@type": "ChildCare", "name": "Nido Comunale Lugano", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:30-18:30", "priceRange": "CHF 400-2200/mese" } },
- { "@type": "ListItem", "position": 2, "item": { "@type": "ChildCare", "name": "Nido Comunale Bellinzona", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:45-18:30", "priceRange": "CHF 350-2000/mese" } },
- { "@type": "ListItem", "position": 3, "item": { "@type": "ChildCare", "name": "Nido Comunale Locarno", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 380-2100/mese" } },
- { "@type": "ListItem", "position": 4, "item": { "@type": "ChildCare", "name": "Nido Comunale Mendrisio", "address": { "@type": "PostalAddress", "addressLocality": "Mendrisio", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:30-18:30", "priceRange": "CHF 350-1900/mese" } },
- { "@type": "ListItem", "position": 5, "item": { "@type": "ChildCare", "name": "Nido Comunale Chiasso", "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 300-1800/mese" } },
- { "@type": "ListItem", "position": 6, "item": { "@type": "ChildCare", "name": "Asilo Nido Piccoli Passi", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-19:00", "priceRange": "CHF 1800-2800/mese" } },
- { "@type": "ListItem", "position": 7, "item": { "@type": "ChildCare", "name": "Centro Infanzia Girotondo", "address": { "@type": "PostalAddress", "addressLocality": "Manno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:30", "priceRange": "CHF 1600-2500/mese" } },
- { "@type": "ListItem", "position": 8, "item": { "@type": "ChildCare", "name": "Nido Aziendale USI/SUPSI", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:30-18:00", "priceRange": "CHF 800-1800/mese" } },
- { "@type": "ListItem", "position": 9, "item": { "@type": "ChildCare", "name": "Micro-nido Il Sole", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 1500-2300/mese" } },
- { "@type": "ListItem", "position": 10, "item": { "@type": "ChildCare", "name": "Nido Familiare Le Stelle", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:30-18:00", "priceRange": "CHF 1400-2200/mese" } }
+ { "@type": "ListItem", "position": 1, "item": { "@type": "ChildCare", "name": "Nido Comunale Lugano", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 400-2200/mese" } },
+ { "@type": "ListItem", "position": 2, "item": { "@type": "ChildCare", "name": "Nido Comunale Bellinzona", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 350-2000/mese" } },
+ { "@type": "ListItem", "position": 3, "item": { "@type": "ChildCare", "name": "Nido Comunale Locarno", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 380-2100/mese" } },
+ { "@type": "ListItem", "position": 4, "item": { "@type": "ChildCare", "name": "Nido Comunale Mendrisio", "address": { "@type": "PostalAddress", "addressLocality": "Mendrisio", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 350-1900/mese" } },
+ { "@type": "ListItem", "position": 5, "item": { "@type": "ChildCare", "name": "Nido Comunale Chiasso", "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 300-1800/mese" } },
+ { "@type": "ListItem", "position": 6, "item": { "@type": "ChildCare", "name": "Asilo Nido Piccoli Passi", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1800-2800/mese" } },
+ { "@type": "ListItem", "position": 7, "item": { "@type": "ChildCare", "name": "Centro Infanzia Girotondo", "address": { "@type": "PostalAddress", "addressLocality": "Manno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1600-2500/mese" } },
+ { "@type": "ListItem", "position": 8, "item": { "@type": "ChildCare", "name": "Nido Aziendale USI/SUPSI", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 800-1800/mese" } },
+ { "@type": "ListItem", "position": 9, "item": { "@type": "ChildCare", "name": "Micro-nido Il Sole", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1500-2300/mese" } },
+ { "@type": "ListItem", "position": 10, "item": { "@type": "ChildCare", "name": "Nido Familiare Le Stelle", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1400-2200/mese" } }
  ]
  },
  {

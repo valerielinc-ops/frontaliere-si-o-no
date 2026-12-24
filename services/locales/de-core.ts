@@ -3469,7 +3469,7 @@ Regeln:
  'seo.jobs.description': 'Vergleiche bis zu 4 Stellenangebote in der Schweiz für Grenzgänger: echtes Netto nach Steuern, Pendelkosten, Reisezeit, Homeoffice und Zusatzleistungen.',
  'seo.taxReturnItalia.description': 'Italienische Steuererklärung für Grenzgänger: Formular 730 und Redditi PF, Freibetrag von 10.000 Euro, Anrechnung ausländischer Steuern und Fristen 2026.',
  'seo.taxReturnSvizzera.description': 'Quellensteuer der Grenzgänger: wer im Tessin bis zum 31. März eine Neuberechnung verlangen kann, welche Einzahlungen zählen und wann es sich lohnt.',
- 'seo.nursery.description': 'Vergleiche Kitas zwischen dem Tessin und Italien für Grenzgänger: Monatsgebühren, Öffnungszeiten, Aufnahmekriterien und Zuschüsse für die echten Kosten.',
+ 'seo.nursery.description': 'Vergleichen Sie eine Auswahl von Kitas im Tessin: ungefähre Tarife, Öffnungszeiten und Wartelisten, mit Kostenschätzung für Grenzgängerfamilien.',
  'seo.renovation.description': 'Italienische Renovierungsboni für in Italien wohnhafte Grenzgänger: Superbonus, Ökobonus, Möbelbonus und Fassadenbonus, mit Berechnung der Steuerabzüge.',
  'seo.quiz.description': 'Wöchentliches Quiz zur grenzüberschreitenden Besteuerung Schweiz-Italien: teste dein Wissen über Steuern, Abzüge, Bewilligungen und Grenzgängerregeln.',
  'seo.firstDay.description': 'Leitfaden für den ersten Tag als Grenzgänger: Checkliste mit allen Schritten, von der G-Bewilligung über die Krankenkasse bis zum Schweizer Bankkonto.',

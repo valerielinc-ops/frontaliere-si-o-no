@@ -47,7 +47,7 @@ const SLICE_DIR_REL = 'data/jobs/by-crawler';
 const LOCALE_LIST = ['it', 'en', 'de', 'fr'];
 const LOCALE_PREFIX = { it: '', en: '/en', de: '/de', fr: '/fr' };
 
-const TICINO_MIN_SALARY_CHF = 41080;
+const TICINO_MIN_SALARY_CHF = 41600;
 const FALLBACK_POSTAL_CODE = '6900';
 const FALLBACK_LOCALITY = 'Ticino';
 const FALLBACK_REGION = 'TI';

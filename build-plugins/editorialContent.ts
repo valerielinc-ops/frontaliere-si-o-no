@@ -1668,22 +1668,22 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'The car transfer guide covers procedures for registering an Italian vehicle in Switzerland and vice versa: customs clearance, MFK technical inspection, insurance, and timelines for re-registration.',
  'For cross-border workers using an Italian-plated vehicle, it explains the rules for driving in Switzerland: time limits, Swiss-valid insurance, fines, and special cases with company vehicles.',
  'Key topics include the temporary import rules (Form 15.30), the 60-day re-export deadline, and the documentation needed for customs clearance at the Stabio or Chiasso offices.',
- 'Transferring a vehicle between countries involves significant costs: Swiss customs duties (4% of the vehicle\'s value), VAT (8.1%), the MFK technical inspection fee (CHF 100–250), new Swiss registration (CHF 50–120), and mandatory Swiss-valid insurance. Italian de-registration fees and PRA charges also apply. In total, transferring an average car from Italy to Switzerland costs CHF 2,500–5,000 depending on the vehicle\'s declared value.',
- 'The documentation process typically takes 4–8 weeks from start to finish. Required documents include the original Italian registration certificate (carta di circolazione), proof of ownership, a valid EU roadworthiness certificate (revisione), customs Form 18.44 for definitive import, and proof of Swiss residence or employment. Starting the process early and booking the MFK inspection in advance is critical, as waiting times at Ticino inspection centres can exceed three weeks.',
+ 'Transferring a vehicle between countries involves significant costs: the 4% motor vehicle tax (customs duty on cars has been zero since 2024) and 8.1% import VAT (neither is due on a car admitted as household effects), the MFK technical inspection fee (CHF 100–250), new Swiss registration (CHF 50–120), and mandatory Swiss-valid insurance. Italian de-registration fees and PRA charges also apply. In total, transferring an average car from Italy to Switzerland costs CHF 2,500–5,000 depending on the vehicle\'s declared value.',
+ 'The documentation process typically takes 4–8 weeks from start to finish. Required documents include the original Italian registration certificate (carta di circolazione), proof of ownership, a valid EU roadworthiness certificate (revisione), customs Form 18.44 if the car is imported as household effects, and proof of Swiss residence or employment. Starting the process early and booking the MFK inspection in advance is critical, as waiting times at Ticino inspection centres can exceed three weeks.',
  ],
  de: [
  'Der Leitfaden zum Autotransfer deckt die Verfahren zur Ummatrikulierung eines italienischen Fahrzeugs in der Schweiz und umgekehrt ab: Verzollung, MFK-Prüfung, Versicherung und Fristen für die Ummeldung.',
  'Für Grenzgänger mit italienischem Kennzeichen werden die Fahrregeln in der Schweiz erläutert: Zeitlimits, in der Schweiz gültige Versicherung, Bussen und Sonderfälle mit Geschäftsfahrzeugen.',
  'Wichtige Themen sind die Regeln zur vorübergehenden Einfuhr (Formular 15.30), die 60-Tage-Wiederausfuhrfrist und die für die Verzollung am Zollamt Stabio oder Chiasso erforderlichen Dokumente.',
- 'Der Fahrzeugtransfer zwischen den Ländern verursacht erhebliche Kosten: Schweizer Zollgebühren (4 % des Fahrzeugwerts), MwSt. (8,1 %), MFK-Prüfungsgebühr (CHF 100–250), Schweizer Neuanmeldung (CHF 50–120) und eine obligatorische, in der Schweiz gültige Versicherung. Zusätzlich fallen italienische Abmeldegebühren und PRA-Kosten an. Insgesamt kostet der Transfer eines durchschnittlichen Autos CHF 2.500–5.000.',
- 'Das Dokumentationsverfahren dauert üblicherweise 4–8 Wochen. Erforderliche Unterlagen sind die italienische Zulassungsbescheinigung (Carta di Circolazione), Eigentumsnachweis, ein gültiges EU-Prüfzeugnis (Revisione), Zollformular 18.44 für die definitive Einfuhr sowie Nachweis des Schweizer Wohnsitzes oder der Beschäftigung. Eine frühzeitige Planung und rechtzeitige Buchung der MFK-Prüfung ist entscheidend, da die Wartezeiten an Tessiner Prüfstellen drei Wochen übersteigen können.',
+ 'Der Fahrzeugtransfer zwischen den Ländern verursacht erhebliche Kosten: 4 % Automobilsteuer (Zölle auf Autos betragen seit 2024 null) und 8,1 % Einfuhr-MwSt. (beides entfällt für Übersiedlungsgut), MFK-Prüfungsgebühr (CHF 100–250), Schweizer Neuanmeldung (CHF 50–120) und eine obligatorische, in der Schweiz gültige Versicherung. Zusätzlich fallen italienische Abmeldegebühren und PRA-Kosten an. Insgesamt kostet der Transfer eines durchschnittlichen Autos CHF 2.500–5.000.',
+ 'Das Dokumentationsverfahren dauert üblicherweise 4–8 Wochen. Erforderliche Unterlagen sind die italienische Zulassungsbescheinigung (Carta di Circolazione), Eigentumsnachweis, ein gültiges EU-Prüfzeugnis (Revisione), Zollformular 18.44, falls das Auto als Übersiedlungsgut eingeführt wird, sowie Nachweis des Schweizer Wohnsitzes oder der Beschäftigung. Eine frühzeitige Planung und rechtzeitige Buchung der MFK-Prüfung ist entscheidend, da die Wartezeiten an Tessiner Prüfstellen drei Wochen übersteigen können.',
  ],
  fr: [
  'Le guide de transfert auto couvre les procédures d\'immatriculation d\'un véhicule italien en Suisse et vice versa : dédouanement, contrôle technique MFK, assurance et délais de réimmatriculation.',
  'Pour les frontaliers utilisant un véhicule à plaques italiennes, il explique les règles de circulation en Suisse : limites de temps, assurance valable en Suisse, amendes et cas particuliers avec véhicules d\'entreprise.',
  'Les sujets clés incluent les règles d\'importation temporaire (formulaire 15.30), le délai de réexportation de 60 jours et les documents nécessaires au dédouanement aux bureaux de Stabio ou Chiasso.',
- 'Le transfert d\'un véhicule entre les deux pays implique des coûts importants : droits de douane suisses (4 % de la valeur du véhicule), TVA (8,1 %), frais du contrôle technique MFK (CHF 100–250), nouvelle immatriculation suisse (CHF 50–120) et assurance obligatoire valable en Suisse. Des frais de radiation italiens et des charges PRA s\'ajoutent. Au total, le transfert d\'une voiture moyenne coûte CHF 2 500–5 000.',
- 'La procédure documentaire prend généralement 4 à 8 semaines. Les documents requis comprennent le certificat d\'immatriculation italien original (carta di circolazione), la preuve de propriété, un contrôle technique EU valide (revisione), le formulaire douanier 18.44 pour l\'importation définitive et la preuve de résidence ou d\'emploi en Suisse. Commencer tôt et réserver le contrôle MFK à l\'avance est crucial, car les délais d\'attente au Tessin peuvent dépasser trois semaines.',
+ 'Le transfert d\'un véhicule entre les deux pays implique des coûts importants : impôt sur les véhicules de 4 % (les droits de douane sur les voitures sont nuls depuis 2024) et TVA à l\'importation de 8,1 % (aucun des deux n\'est dû pour un effet de déménagement), frais du contrôle technique MFK (CHF 100–250), nouvelle immatriculation suisse (CHF 50–120) et assurance obligatoire valable en Suisse. Des frais de radiation italiens et des charges PRA s\'ajoutent. Au total, le transfert d\'une voiture moyenne coûte CHF 2 500–5 000.',
+ 'La procédure documentaire prend généralement 4 à 8 semaines. Les documents requis comprennent le certificat d\'immatriculation italien original (carta di circolazione), la preuve de propriété, un contrôle technique EU valide (revisione), le formulaire douanier 18.44 si la voiture est importée comme effet de déménagement, et la preuve de résidence ou d\'emploi en Suisse. Commencer tôt et réserver le contrôle MFK à l\'avance est crucial, car les délais d\'attente au Tessin peuvent dépasser trois semaines.',
  ],
  },
  '/guida-frontaliere/': {
@@ -1812,19 +1812,16 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  },
  '/vivere-in-ticino/asili-nido': {
  en: [
- 'The nursery comparator compares costs and availability of childcare facilities in Ticino and the Italian border provinces, with information on fees, schedules, waiting lists, and municipal subsidies.',
- 'For cross-border families with young children, the choice of nursery is crucial: in Ticino and in Italy the fee depends on the municipality, the facility and family income, so ask for the current price list before comparing.',
- 'The comparator also covers eligibility criteria, registration deadlines, and the Italian bonus asilo nido, which can reduce out-of-pocket childcare costs.',
+ 'The nursery comparator lists a sample of childcare facilities in Ticino, with indicative fee ranges, opening hours and waiting lists.',
+ 'For cross-border families with young children, the choice of nursery is crucial: in Ticino, as in Italy, the fee depends on the municipality, the facility and family income. Ask for the current price list before comparing.',
  ],
  de: [
- 'Der Kindertagesstätten-Vergleicher vergleicht Kosten und Verfügbarkeit von Betreuungseinrichtungen im Tessin und den italienischen Grenzprovinzen, mit Informationen zu Gebühren, Öffnungszeiten, Wartelisten und Gemeindezuschüssen.',
- 'Für Grenzgängerfamilien mit Kleinkindern ist die Wahl der Kindertagesstätte entscheidend: Im Tessin wie in Italien hängt der Preis von der Gemeinde, der Einrichtung und dem Familieneinkommen ab. Verlangen Sie vor dem Vergleich die aktuelle Preisliste.',
- 'Der Vergleicher zeigt auch Zulassungskriterien, Anmeldefristen und den italienischen Bonus Asilo Nido, der die Betreuungskosten senken kann.',
+ 'Der Kita-Vergleich führt eine Auswahl von Betreuungseinrichtungen im Tessin auf, mit ungefähren Tarifspannen, Öffnungszeiten und Wartelisten.',
+ 'Für Grenzgängerfamilien mit Kleinkindern ist die Wahl der Kita entscheidend: Im Tessin wie in Italien hängt der Tarif von der Gemeinde, der Einrichtung und dem Familieneinkommen ab. Verlangen Sie vor dem Vergleich die aktuelle Preisliste.',
  ],
  fr: [
- 'Le comparateur de crèches compare les coûts et la disponibilité des structures d\'accueil au Tessin et dans les provinces frontalières italiennes, avec des informations sur les tarifs, horaires, listes d\'attente et subventions communales.',
+ 'Le comparateur de crèches présente un échantillon de structures d’accueil au Tessin, avec des fourchettes de tarifs, des horaires et des listes d’attente indicatifs.',
  'Pour les familles frontalières avec de jeunes enfants, le choix de la crèche est déterminant : au Tessin comme en Italie, le tarif dépend de la commune, de la structure et du revenu familial. Demandez la grille tarifaire à jour avant de comparer.',
- 'Le comparateur présente aussi les critères d\'éligibilité, les délais d\'inscription et le bonus asilo nido italien, qui peut réduire les frais de garde à votre charge.',
  ],
  },
  '/vivere-in-ticino/ristrutturazioni': {
@@ -2669,19 +2666,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Vita: nursery comparison ─────────────────────────────
  '/vivere-in-ticino/confronta-asili-nido': {
  en: [
- 'The nursery comparison tool provides a detailed side-by-side analysis of childcare options in Swiss Canton Ticino and the Italian border provinces (Como, Varese, VCO). It compares monthly fees, opening hours, inclusion criteria, and available subsidies on both sides of the border.',
- 'In Ticino, nursery costs depend on the municipality and family income, with subsidies for lower incomes. In Italy, municipal nursery fees depend on the municipality and the ISEE, and eligible families can apply to INPS for the Bonus Asilo Nido.',
- 'For cross-border families, the choice between Italian and Swiss childcare involves trade-offs: Italian nurseries are often cheaper but may not match Swiss working hours, while Ticino nurseries are closer to the workplace.',
+ 'The nursery comparator lists 10 sample facilities in Canton Ticino (municipal, private and company nurseries) in Lugano, Bellinzona, Locarno, Mendrisio, Chiasso and Manno, with monthly fee range, ages, opening hours and waiting list. It includes no Italian nurseries. The values are indicative, with no official source for each facility: ask every nursery for its current fees, hours and places.',
+ 'For subsidised facilities the estimate places the fee within the range according to the monthly gross salary you enter, multiplied by 12: the minimum up to CHF 40,000 a year, the maximum from CHF 140,000. For the others it uses the top of the range. It then subtracts the family allowance for each child. This is our own simplification, not the rule of any municipality or nursery.',
+ 'In Italy municipal nursery fees depend on the municipality and the ISEE, and eligible families can apply to INPS for the Bonus Asilo Nido.',
  ],
  de: [
- 'Das Kita-Vergleichstool bietet eine detaillierte Gegenüberstellung von Kinderbetreuungsoptionen im Schweizer Kanton Tessin und den italienischen Grenzprovinzen (Como, Varese, VCO). Es vergleicht Monatsgebühren, Öffnungszeiten, Aufnahmekriterien und verfügbare Zuschüsse beiderseits der Grenze.',
- 'Im Tessin hängen die Kita-Kosten von der Gemeinde und vom Familieneinkommen ab, mit Subventionen für tiefere Einkommen. In Italien richten sich die Tarife der kommunalen Kitas nach Gemeinde und ISEE; berechtigte Familien können beim INPS den Bonus Asilo Nido beantragen.',
- 'Für Grenzgängerfamilien beinhaltet die Wahl zwischen italienischer und Schweizer Kinderbetreuung Abwägungen: Italienische Kitas sind oft günstiger, passen aber nicht immer zu Schweizer Arbeitszeiten, während Tessiner Kitas näher am Arbeitsplatz liegen.',
+ 'Der Kita-Vergleich führt 10 Beispiel-Einrichtungen im Kanton Tessin auf (kommunale, private und betriebliche Kitas) in Lugano, Bellinzona, Locarno, Mendrisio, Chiasso und Manno, mit monatlicher Tarifspanne, Alter, Öffnungszeiten und Warteliste. Italienische Kitas sind nicht enthalten. Die Werte sind Richtwerte ohne amtliche Quelle je Einrichtung: Fragen Sie jede Kita nach aktuellen Tarifen, Zeiten und Plätzen.',
+ 'Bei subventionierten Einrichtungen ordnet die Schätzung den Tarif nach dem eingegebenen monatlichen Bruttolohn (mal 12) in die Spanne ein: das Minimum bis CHF 40’000 im Jahr, das Maximum ab CHF 140’000. Bei den übrigen gilt der obere Wert. Anschliessend wird die Familienzulage je Kind abgezogen. Das ist unsere eigene Vereinfachung, nicht die Regel einer Gemeinde oder Kita.',
+ 'In Italien richten sich die Tarife der kommunalen Kitas nach Gemeinde und ISEE; berechtigte Familien können beim INPS den Bonus Asilo Nido beantragen.',
  ],
  fr: [
- 'L\'outil de comparaison des crèches fournit une analyse détaillée côte à côte des options de garde d\'enfants au Canton du Tessin et dans les provinces frontalières italiennes (Côme, Varèse, VCO). Il compare les tarifs mensuels, les horaires d\'ouverture, les critères d\'admission et les subventions disponibles des deux côtés de la frontière.',
- 'Au Tessin, les frais de crèche dépendent de la commune et du revenu familial, avec des subventions pour les revenus plus modestes. En Italie, les tarifs des crèches municipales dépendent de la commune et de l\'ISEE, et les familles éligibles peuvent demander à l\'INPS le Bonus Asilo Nido.',
- 'Pour les familles frontalières, le choix entre garde italienne et suisse implique des compromis : les crèches italiennes sont souvent moins chères mais leurs horaires ne suivent pas toujours les horaires de travail suisses, tandis que les crèches tessinoises sont plus proches du lieu de travail.',
+ 'Le comparateur de crèches présente 10 structures témoins au Tessin (communales, privées et d’entreprise) à Lugano, Bellinzone, Locarno, Mendrisio, Chiasso et Manno, avec fourchette mensuelle, âges, horaires et liste d’attente. Il ne contient aucune crèche italienne. Les valeurs sont indicatives, sans source officielle pour chaque structure : demandez à chaque crèche ses tarifs, horaires et places à jour.',
+ 'Pour les structures subventionnées, l’estimation place le tarif dans la fourchette selon le salaire brut mensuel saisi, multiplié par 12 : le minimum jusqu’à CHF 40 000 par an, le maximum dès CHF 140 000. Pour les autres, elle retient le haut de la fourchette. Elle soustrait ensuite l’allocation familiale par enfant. C’est notre propre simplification, pas la règle d’une commune ou d’une crèche.',
+ 'En Italie, les tarifs des crèches communales dépendent de la commune et de l’ISEE, et les familles éligibles peuvent demander à l’INPS le Bonus Asilo Nido.',
  ],
  },
 

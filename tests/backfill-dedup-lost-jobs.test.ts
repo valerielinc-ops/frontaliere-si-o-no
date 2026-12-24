@@ -151,7 +151,7 @@ describe('buildBackfillExpiredEntry', () => {
     // archive record where that distinction can never be re-checked.
     expect(entry?.addressCountry).toBeUndefined();
     expect(entry?.employmentType).toBe('OTHER');
-    expect(entry?.salaryMin).toBe(41080);
+    expect(entry?.salaryMin).toBe(41600);
     expect(entry?.salaryCurrency).toBe('CHF');
     expect(entry?.salaryPeriod).toBe('YEAR');
   });

@@ -106,7 +106,7 @@ function plainPeriodYear(job) {
  * that marks a monthly pay as yearly would otherwise become «fino a 5 mila
  * franchi l'anno» (measured 2026-12-22 on a concierge job in Lugano).
  */
-export const MIN_SPOKEN_YEARLY_CHF = 41080;
+export const MIN_SPOKEN_YEARLY_CHF = 41600;
 
 /**
  * The salary of a job as it may be spoken, or null. A figure is spoken only
