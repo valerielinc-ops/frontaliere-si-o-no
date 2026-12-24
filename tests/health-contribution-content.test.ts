@@ -65,6 +65,29 @@ it('calculator static FAQ does not promise a flat SSN premium', () => {
   expect(block.match(/30–200 EUR|EUR 30–200/g)).toHaveLength(4);
 });
 
+// Who pays, per art. 1(237) of Law 213/2023, art. 6 of D.L. 113/2024 and the
+// Chamber dossier on the 2027 bill (A.C. 3174-bis-A/R, vol. II, pp. 156-161).
+describe('tassa salute: chi paga e chi no', () => {
+  const excluded = {
+    it: ['Non pagano i nuovi frontalieri', '17 luglio 2023', 'comuni elencati dalla legge', 'retroattiva', '100%', 'non è prevista', 'aprile 2027'],
+    en: ['do not pay', '17 July 2023', 'municipalities listed by law', 'retroactively', '100%', 'not currently planned', 'April 2027'],
+    de: ['zahlen nicht', '17. Juli 2023', 'gesetzlich aufgeführten Gemeinden', 'rückwirkende', '100 %', 'nicht vorgesehen', 'April 2027'],
+    fr: ['ne paient pas', '17 juillet 2023', 'communes énumérées par la loi', 'rétroactive', '100 %', 'pas prévue', 'avril 2027'],
+  } as const;
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('%s states the exclusions, the 2027 penalty and the latest regional positions', (locale) => {
+    const visible = editorial[locale].join('\n');
+    for (const phrase of excluded[locale]) expect(visible, phrase).toContain(phrase);
+    expect(visible).toContain('documenti.camera.it/leg19/dossier/Pdf/ID0016fvol2.pdf');
+    expect(visible).toContain('lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/');
+  });
+
+  it('says new daily cross-border workers are not among those liable', () => {
+    const lamal = questions.find(question => question.name.startsWith('Tassa salute e LAMal'))!.acceptedAnswer.text;
+    expect(lamal).toContain('non sono tra chi deve il contributo');
+  });
+});
+
 describe('stato regionale della tassa salute', () => {
   it.each(['it', 'en', 'de', 'fr'] as const)('%s nomina Lombardia e Piemonte con le fonti ufficiali', locale => {
     const visible = editorial[locale].join('\n');
