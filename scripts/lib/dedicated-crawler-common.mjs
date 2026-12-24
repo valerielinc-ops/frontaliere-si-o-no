@@ -72,6 +72,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -6713,11 +6714,46 @@ function resolveSlugRegistryPath() {
   return override ? path.resolve(override) : SLUG_REGISTRY_PATH;
 }
 
+const CORRECTION_LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
+const isCorrectionTarget = (slug, slot) => Boolean(slot) && [slot.from].flat().includes(slug);
+
+/**
+ * Apply the explicit slug corrections (slug-registry-corrections.mjs) to a
+ * loaded registry, in place. Idempotent: a value that is no longer `from` is not
+ * touched. It changes pins only: the job records keep the outgoing slug through
+ * captureLostSlugs on the next merge.
+ *
+ * @param {Record<string, any>} registry parsed data/slug-registry.json
+ * @param {readonly import('./slug-registry-corrections.mjs').SlugRegistryCorrection[]} [corrections]
+ * @returns {number} slots changed (canonicalSlug counts as one)
+ */
+export function applySlugRegistryCorrections(registry, corrections = SLUG_REGISTRY_CORRECTIONS) {
+  let changed = 0;
+  for (const { key, locales } of corrections) {
+    const entry = registry?.[key];
+    if (!entry || typeof entry !== 'object') continue;
+    const canonicalLocale = CORRECTION_LOCALE_ORDER.find((l) => isCorrectionTarget(entry.canonicalSlug, locales[l]));
+    if (canonicalLocale) {
+      // The canonical slug is the Italian route: take the Italian replacement when there is one.
+      entry.canonicalSlug = (locales.it || locales[canonicalLocale]).to;
+      changed += 1;
+    }
+    for (const [locale, slot] of Object.entries(locales)) {
+      if (!isCorrectionTarget(entry.slugByLocale?.[locale], slot)) continue;
+      entry.slugByLocale[locale] = slot.to;
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
 export function loadSlugRegistry() {
   try {
     const registryPath = resolveSlugRegistryPath();
     if (fs.existsSync(registryPath)) {
-      return JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      applySlugRegistryCorrections(registry);
+      return registry;
     }
   } catch { /* ignore malformed file */ }
   return {};
