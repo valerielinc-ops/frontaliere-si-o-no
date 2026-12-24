@@ -268,7 +268,7 @@ export const JOB_BOARD_STATIC_HANDOFF_RESERVE_CSS =
   '.job-detail-top-banner-reserve{display:none}' +
   '.static-job-rail-center{min-width:0;width:100%}' +
   '.static-job-inner-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}' +
-  '@media(min-width:1024px){main.seo-static-content.static-job-page{padding-top:32px;padding-inline:16px}.job-detail-top-banner-reserve{display:block;flex:1 1 0%;min-width:0;min-height:100px}.static-job-inner-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem}.static-job-inner-grid>.proposal{grid-column:span 8/span 8}.static-job-inner-grid>.job-detail-rail{grid-column:span 4/span 4}}';
+  '@media(min-width:1024px){main.seo-static-content.static-job-page{padding-top:32px;padding-inline:16px}.job-detail-top-row .bn{max-width:40%}.job-detail-top-banner-reserve{display:block;flex:1 1 0%;min-width:0;min-height:100px}.static-job-inner-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem}.static-job-inner-grid>.proposal{grid-column:span 8/span 8}.static-job-inner-grid>.job-detail-rail{grid-column:span 4/span 4}}';
 
 /**
  * The bare job-board hub has no SPA sub-navigation. Align its static rail

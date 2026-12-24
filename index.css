@@ -1015,6 +1015,8 @@ main.seo-static-content.static-job-page {
 }
 @media (min-width: 1024px) {
   main.seo-static-content.static-job-page { padding: 32px 16px 56px; }
+  /* A long breadcrumb must leave the top banner its width. */
+  .job-detail-top-row .bn { max-width: 40%; }
   .job-detail-top-banner-reserve {
     display: block;
     flex: 1 1 0%;

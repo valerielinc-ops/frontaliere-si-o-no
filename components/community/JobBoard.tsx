@@ -50,6 +50,7 @@ import {
 } from '@/services/spontaneousApplications';
 import type { CantonJobsData, CityJobsData, SwissBubbleMapCopy } from '@/components/community/SwissBubbleMap';
 import { JobDetailLinkedInPeopleButton } from '@/components/community/JobDetailPresentation';
+import { JobDetailBreadcrumbs } from '@/components/community/JobDetailBreadcrumbs';
 import { openJobAlertForm, requestJobAlertOpen } from '@/services/jobAlertOpenSignal';
 import { JobCvFitMatcher } from '@/components/community/JobCvFitMatcher';
 import { DOWNLOAD_BILINGUAL_CV_URL } from '@/services/functionsBase';
@@ -11622,13 +11623,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  return (
  <div className="space-y-5">
- <button
- onClick={backToList}
- className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-accent hover:underline"
- >
- <ArrowLeft size={14} />
- {t('jobBoard.backToList')}
- </button>
+ <JobDetailBreadcrumbs locale={locale} job={selectedJob} title={localizedTitle} onSectionClick={backToList} />
 
  {conciergeAction.active && <div className="rounded-xl border border-accent-border bg-accent-subtle p-4 text-sm leading-6 text-body" role="status">
   <p>{t(conciergeAction.error || (conciergeAction.busy ? 'jobBoard.concierge.acceptingProposal' : 'jobBoard.concierge.proposalDetailContext'))}</p>
@@ -12408,13 +12403,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  .hybrid-ab-wrap { max-width: 100%; }
  }
  `}</style>
- <button
- onClick={backToList}
- className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-accent hover:underline"
- >
- <ArrowLeft size={14} />
- {t('jobBoard.backToList')}
- </button>
+ <JobDetailBreadcrumbs locale={locale} job={selectedJob} title={selectedJobTitle} onSectionClick={backToList} />
 
  {conciergeAction.active && <div className="rounded-xl border border-accent-border bg-accent-subtle p-4 text-sm leading-6 text-body" role="status">
   <p>{t(conciergeAction.error || (conciergeAction.busy ? 'jobBoard.concierge.acceptingProposal' : 'jobBoard.concierge.proposalDetailContext'))}</p>
@@ -12558,19 +12547,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  return (
  <div className="space-y-6">
- {/* Back link + top leaderboard share one row: the "back" link keeps its
-     natural width on the left, the desktop banner fills the rest of the row
-     to its right (the empty band beside the link). Banner is lg+ only; on
-     mobile the row collapses to just the link. Auto Ads stay untouched —
+ {/* Breadcrumb + top leaderboard share one row, as on the static page: the
+     trail keeps its natural width (its canton level goes back to the list),
+     the desktop banner fills the rest of the row. Banner is lg+ only; on
+     mobile the row collapses to just the trail. Auto Ads stay untouched —
      additional manual display unit. */}
- <div className="flex items-center gap-4">
- <button
- onClick={backToList}
- className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-accent hover:underline shrink-0"
- >
- <ArrowLeft size={14} />
- {t('jobBoard.backToList')}
- </button>
+ <JobDetailBreadcrumbs locale={locale} job={selectedJob} title={selectedJobTitle} onSectionClick={backToList}>
  {isDesktopLg && (
  <AdSenseBanner
  adSlot={AD_SLOTS.JOBDETAIL_TOP_BANNER.slot}
@@ -12579,7 +12561,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  className="flex-1 min-w-0"
  />
  )}
- </div>
+ </JobDetailBreadcrumbs>
 
  {conciergeAction.active && <div className="rounded-xl border border-accent-border bg-accent-subtle p-4 text-sm leading-6 text-body" role="status">
   <p>{t(conciergeAction.error || (conciergeAction.busy ? 'jobBoard.concierge.acceptingProposal' : 'jobBoard.concierge.proposalDetailContext'))}</p>
