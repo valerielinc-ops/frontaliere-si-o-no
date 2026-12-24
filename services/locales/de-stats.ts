@@ -196,7 +196,7 @@ const deStats: Record<string, string> = {
  'glossary.terms.lpp.desc': 'Obligatorische berufliche Vorsorge, zweite Säule. Beiträge steigen mit dem Alter: 7-18% des koordinierten Lohns.',
  'glossary.terms.lpp.example': 'Mit 45 Jahren bei koordiniertem Lohn von CHF 60.000: BVG-Gesamtbeitrag ~15%, Hälfte vom Arbeitnehmer.',
  'glossary.terms.terzoPilastro.title': '3. Säule (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Freiwillige individuelle Vorsorge. Mit zweiter Säule sind 2026 höchstens CHF 7\'258 (ab 2027 CHF 7\'373) pro Jahr möglich. Die Einzahlung senkt die Quellensteuer nicht automatisch: Im Tessin verlangt man bis zum 31. März des Folgejahres eine Neuberechnung, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind.',
+ 'glossary.terms.terzoPilastro.desc': 'Freiwillige individuelle Vorsorge. Mit zweiter Säule sind 2026 höchstens CHF 7\'258 (ab 2027 CHF 7\'373) pro Jahr möglich. Die Einzahlung senkt die Quellensteuer nicht automatisch: Im Tessin verlangt man bis zum 31. März des Folgejahres eine Neuberechnung, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'glossary.terms.terzoPilastro.example': 'Du zahlst CHF 7\'258 in die Säule 3a ein und verlangst im Tessin die Neuberechnung. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen.',
  'glossary.terms.rendita.title': 'Rente',
  'glossary.terms.rendita.desc': 'Monatliche periodische Zahlung im Ruhestand von AHV und/oder BVG. Alternative zum Kapitalbezug.',

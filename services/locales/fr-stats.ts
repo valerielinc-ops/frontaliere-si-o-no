@@ -196,7 +196,7 @@ const frStats: Record<string, string> = {
  'glossary.terms.lpp.desc': 'Prévoyance professionnelle obligatoire suisse, deuxième pilier. Cotisations croissantes avec l\'âge : 7-18% du salaire coordonné.',
  'glossary.terms.lpp.example': 'À 45 ans avec salaire coordonné de CHF 60 000 : cotisation LPP totale ~15%, moitié à charge de l\'employé.',
  'glossary.terms.terzoPilastro.title': '3e pilier (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Prévoyance individuelle facultative. Avec un deuxième pilier, on peut verser au maximum CHF 7 258 par an en 2026 (CHF 7 373 dès 2027). Le versement ne réduit pas à lui seul l\'impôt à la source : au Tessin, on demande un nouveau calcul jusqu\'au 31 mars de l\'année suivante, si au moins 90 % des revenus sont imposables en Suisse.',
+ 'glossary.terms.terzoPilastro.desc': 'Prévoyance individuelle facultative. Avec un deuxième pilier, on peut verser au maximum CHF 7 258 par an en 2026 (CHF 7 373 dès 2027). Le versement ne réduit pas à lui seul l\'impôt à la source : au Tessin, on demande un nouveau calcul jusqu\'au 31 mars de l\'année suivante, si au moins 90 % des revenus sont imposables en Suisse. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'glossary.terms.terzoPilastro.example': 'Vous versez CHF 7 258 dans le pilier 3a et demandez le nouveau calcul au Tessin. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens.',
  'glossary.terms.rendita.title': 'Rente',
  'glossary.terms.rendita.desc': 'Paiement périodique mensuel reçu à la retraite de l\'AVS et/ou LPP. Alternative au retrait en capital.',

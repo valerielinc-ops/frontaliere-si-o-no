@@ -196,7 +196,7 @@ const enStats: Record<string, string> = {
  'glossary.terms.lpp.desc': 'Mandatory Swiss occupational pension, second pillar. Contributions increase with age: 7-18% of coordinated salary.',
  'glossary.terms.lpp.example': 'At age 45 with coordinated salary of CHF 60,000: total LPP contribution ~15%, half paid by employee.',
  'glossary.terms.terzoPilastro.title': '3rd pillar (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Voluntary individual pension saving. With a second pillar you can pay in at most CHF 7,258 a year in 2026 (CHF 7,373 from 2027). The payment does not reduce tax at source by itself: in Ticino you request a recalculation by 31 March of the following year, if at least 90% of your income is taxable in Switzerland.',
+ 'glossary.terms.terzoPilastro.desc': 'Voluntary individual pension saving. With a second pillar you can pay in at most CHF 7,258 a year in 2026 (CHF 7,373 from 2027). The payment does not reduce tax at source by itself: in Ticino you request a recalculation by 31 March of the following year, if at least 90% of your income is taxable in Switzerland. Source: Canton Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'glossary.terms.terzoPilastro.example': 'You pay CHF 7,258 into pillar 3a and request the recalculation in Ticino. A saving is not guaranteed: the rate is based on all income, including income in Italy.',
  'glossary.terms.rendita.title': 'Pension annuity',
  'glossary.terms.rendita.desc': 'Monthly periodic payment received in retirement from AVS and/or LPP. Alternative to lump-sum withdrawal.',

@@ -205,7 +205,7 @@ const translations: Record<string, string> = {
  'glossary.terms.lpp.desc': 'Previdenza professionale obbligatoria svizzera, secondo pilastro. Contributi crescenti con l\'età: 7-18% del salario coordinato.',
  'glossary.terms.lpp.example': 'A 45 anni con salario coordinato di CHF 60.000: contributo LPP totale ~15%, metà a carico del dipendente.',
  'glossary.terms.terzoPilastro.title': '3° pilastro (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Previdenza individuale facoltativa. Chi ha il secondo pilastro può versare al massimo CHF 7.258 all\'anno nel 2026 (7.373 dal 2027). Il versamento non riduce da solo l\'imposta alla fonte: in Ticino si chiede un ricalcolo entro il 31 marzo dell\'anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera.',
+ 'glossary.terms.terzoPilastro.desc': 'Previdenza individuale facoltativa. Chi ha il secondo pilastro può versare al massimo CHF 7.258 all\'anno nel 2026 (7.373 dal 2027). Il versamento non riduce da solo l\'imposta alla fonte: in Ticino si chiede un ricalcolo entro il 31 marzo dell\'anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera. Fonte: Cantone Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'glossary.terms.terzoPilastro.example': 'Versi CHF 7.258 nel 3a e chiedi il ricalcolo in Ticino. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani.',
  'glossary.terms.rendita.title': 'Rendita pensionistica',
  'glossary.terms.rendita.desc': 'Pagamento periodico mensile ricevuto in pensione dall\'AVS e/o LPP. Alternativa al ritiro in capitale.',

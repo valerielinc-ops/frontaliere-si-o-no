@@ -42,4 +42,17 @@ describe('2027 pension figures next to the 2026 ones', () => {
       expect(seo).toContain(phrase);
     }
   });
+
+  // Directive of the Ticino withholding tax office, 2026, p. 21 (31 March, 90% of income):
+  // https://m4.ti.ch/fileadmin/DFE/DC/DOC-IF/Direttive/Direttiva_UIF__vers._1.0_del_01.01.2026_.pdf
+  it.each(LOCALES)('%s: the 31 March recalculation rule names the Ticino page it comes from', (locale) => {
+    for (const [file, key] of [
+      ['ns-payslip', 'payslip.faq.q7.a'],
+      ['ns-faq', 'faq.questions.taxes.a3'],
+      ['ns-faq', 'faq.questions.pension.a4'],
+      ['stats', 'glossary.terms.terzoPilastro.desc'],
+    ]) {
+      expect(line(`services/locales/${locale}-${file}.ts`, key), key).toContain('https://www4.ti.ch/dfe/dc/');
+    }
+  });
 });
