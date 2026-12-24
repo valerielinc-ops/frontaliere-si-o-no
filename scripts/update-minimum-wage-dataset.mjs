@@ -128,7 +128,13 @@ const CANTONS = [
     hourlyMin: 21.52,
     hourlyMax: 21.52,
     effectiveFrom: `${YEAR}-01-01`,
-    previous: { year: YEAR - 1, hourlyMin: 21.35, hourlyMax: 21.35 },
+    previous: {
+      year: YEAR - 1,
+      hourlyMin: 21.35,
+      hourlyMax: 21.35,
+      // «Pour l’année 2026, le salaire minimum de base se monte à 21.35 CHF/heure», p. 1.
+      sourceUrl: 'https://www.ne.ch/sites/default/files/2026-02/SEMP_salaireminimum_archives_1.pdf',
+    },
     since: 2017,
     law: {
       it: 'Legge cantonale sull’occupazione (LEmpl)',
@@ -152,7 +158,13 @@ const CANTONS = [
     hourlyMin: 20.50,
     hourlyMax: 21.00,
     effectiveFrom: `${YEAR}-01-01`,
-    previous: { year: YEAR - 1, hourlyMin: 20.00, hourlyMax: 20.50 },
+    previous: {
+      year: YEAR - 1,
+      hourlyMin: 20.00,
+      hourlyMax: 20.50,
+      // Decreto esecutivo dell’11 dicembre 2025 (BU 2025, 364), allegato, pag. 1.
+      sourceUrl: 'https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/11921',
+    },
     since: 2021,
     law: {
       it: 'Legge sul salario minimo cantonale (LSM)',
@@ -216,13 +228,13 @@ const CCLS = [
         unit: 'month',
       },
     ],
-    source: 'Contratto nazionale mantello per l’edilizia (CNM/LMV), registro gav-service',
-    sourceUrl: 'https://www.gav-service.ch/gav/100001/version/26/vertrag/14436',
+    source: 'CNM / LMV 2026, Anhang 4, p. 34–35 (gav-service)',
+    sourceUrl: 'https://www.gav-service.ch/contract/downloadfile?documentid=69437',
     note: {
-      it: 'Minimi mensili dal 1° gennaio 2026 della zona salariale «verde», che per il genio civile e l’edilizia principale comprende il Ticino; in altre zone sono più alti. Si aggiunge la 13a mensilità.',
-      en: 'Monthly minimums from 1 January 2026 for the “green” wage zone, which includes Ticino for main construction work; other zones are higher. A 13th salary is added.',
-      de: 'Monatsminima ab 1. Januar 2026 der Lohnzone «grün», zu der das Tessin im Hoch- und Tiefbau gehört; andere Zonen liegen höher. Dazu kommt der 13. Monatslohn.',
-      fr: 'Minimums mensuels dès le 1er janvier 2026 de la zone «verte», qui comprend le Tessin pour le gros œuvre; les autres zones sont plus élevées. Un 13e salaire s’ajoute.',
+      it: 'Minimi mensili dal 1° gennaio 2026 della zona salariale «verde», in cui l’allegato 4 colloca il Ticino, di obbligatorietà generale dal 1° aprile 2026; in altre zone sono più alti. Per le classi B e C la tariffa oraria del Ticino è però quella della zona «blu» (CHF 30.25 e 27.35). Si aggiunge la 13a mensilità.',
+      en: 'Monthly minimums from 1 January 2026 for the “green” wage zone, where Appendix 4 places Ticino, generally binding from 1 April 2026; other zones are higher. For classes B and C, however, Ticino’s hourly rate is the “blue” zone one (CHF 30.25 and 27.35). A 13th salary is added.',
+      de: 'Monatsminima ab 1. Januar 2026 der Lohnzone «grün», der Anhang 4 das Tessin zuordnet, allgemeinverbindlich ab 1. April 2026; andere Zonen liegen höher. In den Klassen B und C gilt für das Tessin beim Stundenlohn jedoch die Zone «blau» (CHF 30.25 und 27.35). Dazu kommt der 13. Monatslohn.',
+      fr: 'Minimums mensuels dès le 1er janvier 2026 de la zone «verte», où l’annexe 4 place le Tessin, de force obligatoire dès le 1er avril 2026; les autres zones sont plus élevées. Pour les classes B et C, le tarif horaire du Tessin est toutefois celui de la zone «bleue» (CHF 30.25 et 27.35). Un 13e salaire s’ajoute.',
     },
   },
   {
@@ -385,7 +397,9 @@ const CCLS = [
 
 /**
  * City minimum wages (CHF/hour, gross, without holiday and public-holiday pay).
- * The Federal Supreme Court upheld the Zurich and Winterthur ordinances in 2026.
+ * The Federal Supreme Court upheld the Zurich and Winterthur ordinances on
+ * 12 May 2026; both are in force from 2027 with an adaptation period to the end
+ * of 2027.
  * `payableFrom` is the date from which employers actually have to pay it.
  */
 const CITIES = [

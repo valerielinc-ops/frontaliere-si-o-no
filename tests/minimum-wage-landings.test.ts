@@ -278,4 +278,28 @@ describe('minimum-wage landings — city minimums and sector rates', () => {
       expect(html).not.toContain('5’187');
     }
   });
+
+  it('links the document behind last year’s Ticino and Neuchâtel rates', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'hub');
+      expect(html).toContain('pdfatto/atto/11921');
+      expect(html).toContain('SEMP_salaireminimum_archives_1.pdf');
+    }
+  });
+
+  it('cites the construction appendix that places Ticino in its wage zone', () => {
+    const construction = DATASET.ccls.find((c) => c.id === 'edilizia')!;
+    expect(construction.sourceUrl).toContain('documentid=69437');
+    for (const locale of MINWAGE_LOCALES) {
+      expect(construction.note[locale]).toContain('2026');
+      expect(construction.note[locale]).toContain('30.25');
+    }
+  });
+
+  it('says the 2026 court ruling covers Zurich and Winterthur, not the three cities', () => {
+    for (const locale of MINWAGE_LOCALES) {
+      const html = render(locale, 'hub');
+      expect(html).toMatch(/12 maggio 2026|12 May 2026|12\. Mai 2026|12 mai 2026/);
+    }
+  });
 });

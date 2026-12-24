@@ -254,7 +254,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `La Svizzera non ha un salario minimo nazionale. Minimi cantonali ${y} all’ora: ${cantonRates}. Si aggiungono le città di Lucerna, Zurigo e Winterthur. Altrove conta il contratto collettivo, se il settore ne ha uno.`,
       cityTitle: (y) => `Salario minimo nelle città ${y}`,
       cityIntro:
-        'Tre città hanno un proprio salario minimo, confermato possibile dal Tribunale federale nel 2026. Importi orari lordi senza indennità per vacanze e festivi; ci sono eccezioni, per esempio per apprendisti e alcuni stage.',
+        'Tre città hanno un proprio salario minimo. Il 12 maggio 2026 il Tribunale federale ha confermato quelli di Zurigo e Winterthur, in vigore dal 1° gennaio 2027 con un periodo di adeguamento fino al 31 dicembre 2027. Importi orari lordi senza indennità per vacanze e festivi; ci sono eccezioni, per esempio per apprendisti e alcuni stage.',
       cityNameLabel: 'Città',
       cityFromLabel: 'Da pagare dal',
       intro:
@@ -366,7 +366,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `Switzerland has no national minimum wage. Cantonal hourly minimums in ${y}: ${cantonRates}. The cities of Lucerne, Zurich and Winterthur have their own. Elsewhere the sector’s collective agreement applies, where there is one.`,
       cityTitle: (y) => `City minimum wages ${y}`,
       cityIntro:
-        'Three cities set their own minimum wage, which the Federal Supreme Court held admissible in 2026. Gross hourly amounts without holiday and public-holiday pay; there are exceptions, for example for apprentices and some internships.',
+        'Three cities set their own minimum wage. On 12 May 2026 the Federal Supreme Court upheld those of Zurich and Winterthur, in force from 1 January 2027 with an adaptation period until 31 December 2027. Gross hourly amounts without holiday and public-holiday pay; there are exceptions, for example for apprentices and some internships.',
       cityNameLabel: 'City',
       cityFromLabel: 'Payable from',
       intro:
@@ -478,7 +478,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `Die Schweiz hat keinen nationalen Mindestlohn. Kantonale Mindestlöhne ${y} pro Stunde: ${cantonRates}. Dazu kommen die Städte Luzern, Zürich und Winterthur. Anderswo gilt der Gesamtarbeitsvertrag der Branche, sofern es einen gibt.`,
       cityTitle: (y) => `Mindestlohn in den Städten ${y}`,
       cityIntro:
-        'Drei Städte haben einen eigenen Mindestlohn, den das Bundesgericht 2026 für zulässig erklärt hat. Bruttobeträge pro Stunde ohne Ferien- und Feiertagsentschädigung; es gibt Ausnahmen, etwa für Lernende und bestimmte Praktika.',
+        'Drei Städte haben einen eigenen Mindestlohn. Jene von Zürich und Winterthur hat das Bundesgericht am 12. Mai 2026 bestätigt; sie gelten ab 1. Januar 2027 mit einer Übergangsfrist bis 31. Dezember 2027. Bruttobeträge pro Stunde ohne Ferien- und Feiertagsentschädigung; es gibt Ausnahmen, etwa für Lernende und bestimmte Praktika.',
       cityNameLabel: 'Stadt',
       cityFromLabel: 'Zu bezahlen ab',
       intro:
@@ -590,7 +590,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `La Suisse n’a pas de salaire minimum national. Minimums cantonaux ${y} par heure: ${cantonRates}. Les villes de Lucerne, Zurich et Winterthour ont le leur. Ailleurs s’applique la convention collective de la branche, s’il y en a une.`,
       cityTitle: (y) => `Salaire minimum dans les villes ${y}`,
       cityIntro:
-        'Trois villes fixent leur propre salaire minimum, admis par le Tribunal fédéral en 2026. Montants horaires bruts sans les indemnités de vacances et de jours fériés; il y a des exceptions, par exemple pour les apprentis et certains stages.',
+        'Trois villes fixent leur propre salaire minimum. Le 12 mai 2026, le Tribunal fédéral a confirmé ceux de Zurich et de Winterthour, en vigueur dès le 1er janvier 2027 avec un délai d’adaptation jusqu’au 31 décembre 2027. Montants horaires bruts sans les indemnités de vacances et de jours fériés; il y a des exceptions, par exemple pour les apprentis et certains stages.',
       cityNameLabel: 'Ville',
       cityFromLabel: 'Dû dès le',
       intro:
@@ -740,7 +740,10 @@ function renderPage(opts: {
     const effective = c.effectiveFrom
       ? `${esc(L.effectiveLabel)} <time datetime="${esc(c.effectiveFrom)}">${esc(formatUpdatedDate(c.effectiveFrom, locale))}</time>`
       : '';
-    const previous = c.previous ? `${c.previous.year} · ${esc(fmtHourly(c.previous))}` : '';
+    const previousText = c.previous ? `${c.previous.year} · ${esc(fmtHourly(c.previous))}` : '';
+    const previous = c.previous?.sourceUrl
+      ? `<a href="${esc(c.previous.sourceUrl)}" rel="nofollow noopener" style="${LINK_ACCENT_STYLE}">${previousText}</a>`
+      : previousText;
     return [effective, previous].filter(Boolean).map((line) => `<p class="mwsrc">${line}</p>`).join('');
   }
 
@@ -777,8 +780,8 @@ function renderPage(opts: {
         <h2 style="${H2_STYLE}">${esc(transition.heading)}</h2>
         <p style="${BODY_STYLE}">${esc(transition.text)}</p>
         <p class="mwsrc">${esc(L.sourceLabel)}:
-          <a href="https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf" rel="noopener" style="${LINK_ACCENT_STYLE}">DFE · FAQ</a> ·
-          <a href="https://www3.ti.ch/CAN/fu/2026/BU_022.pdf#page=2" rel="noopener" style="${LINK_ACCENT_STYLE}">BU 22/2026 · LSM</a>
+          <a href="https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf" rel="noopener" style="${LINK_ACCENT_STYLE}">DFE · FAQ, p. 1</a> ·
+          <a href="https://www3.ti.ch/CAN/fu/2026/BU_022.pdf#page=2" rel="noopener" style="${LINK_ACCENT_STYLE}">BU 22/2026, p. 2 · LSM</a>
         </p>
       </section>`
     : '';

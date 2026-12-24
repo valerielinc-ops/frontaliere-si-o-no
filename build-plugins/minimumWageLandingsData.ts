@@ -136,6 +136,8 @@ export interface CantonMinWage {
     readonly year: number;
     readonly hourlyMin: number;
     readonly hourlyMax: number;
+    /** Document that states last year's rate, when the canton's page no longer does. */
+    readonly sourceUrl?: string;
   };
   readonly year: number;
   readonly law: Record<MinWageLocale, string>;
