@@ -1,7 +1,7 @@
 {
   "crawlerKey": "michaelpage",
-  "assembledAt": "2026-12-24T09:06:34.641Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:21:41.422Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "michaelpage-30ad19323615",
@@ -35,7 +35,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-administratifve-financiere/ref/jn-072026-7062316",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:06:31.488Z",
+      "crawledAt": "2026-12-24T21:21:30.607Z",
       "addressLocality": "Vaud",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -111,7 +111,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.488Z",
+      "validThrough": "2027-01-23T21:21:30.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -146,7 +146,7 @@
       "url": "https://www.pageexecutive.com/job-detail/food-beverage-director-luxury-alpine-resort/ref/jn-052026-7015573",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.486Z",
+      "crawledAt": "2026-12-24T21:21:30.606Z",
       "addressLocality": "Valais",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       "postalCode": "1950",
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.486Z",
+      "validThrough": "2027-01-23T21:21:30.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeur-ou-directrice-des-soins/ref/jn-032026-6980934",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:06:31.485Z",
+      "crawledAt": "2026-12-24T21:21:30.606Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.485Z",
+      "validThrough": "2027-01-23T21:21:30.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurice-comptabilit%C3%A9-reporting-consolidation/ref/jn-052026-7014706",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:06:31.484Z",
+      "crawledAt": "2026-12-24T21:21:30.605Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -361,7 +361,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.484Z",
+      "validThrough": "2027-01-23T21:21:30.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +396,7 @@
       "url": "https://www.pageexecutive.com/job-detail/finance-director-finance-business-partner/ref/jn-112026-7146093",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.483Z",
+      "crawledAt": "2026-12-24T21:21:30.604Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -442,7 +442,100 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:06:31.483Z",
+      "validThrough": "2027-02-14T21:21:30.604Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "michaelpage-727de1ff38ab",
+      "slug": "managing-direttore-michael-page-pfaffikon-727de1ff",
+      "slugByLocale": {
+        "it": "managing-direttore-michael-page-pfaffikon-727de1ff",
+        "en": "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+        "de": "managing-direktor-michael-page-zurich-switzerland-727de1ff",
+        "fr": "managing-directeur-michael-page-zurich-switzerland-727de1ff"
+      },
+      "slugDisambiguator": "727de1ff",
+      "company": "Michael Page",
+      "companyKey": "michaelpage",
+      "companyDomain": "pageexecutive.com",
+      "title": "Managing Director",
+      "titleByLocale": {
+        "it": "Managing Direttore",
+        "en": "Managing Director",
+        "de": "Managing Direktor",
+        "fr": "Managing Directeur"
+      },
+      "description": "About Our Client\nOur client is a founder-led technology and marketplace business building a leading ecosystem across the DACH region within the travel, leisure, tourism, and digital services sectors.Headquartered in Zurich, the company is entering its next stage of growth and is seeking a successor to the founder who can lead the transition from an entrepreneurial start-up to a scalable up to an institutionally managed organization. The business combines a strong customer-facing platform with a broad network of commercial partners and service providers.We are looking for an entrepreneurial, hands-on CEO with a proven track record of building and scaling high-growth businesses. The successful candidate will define and execute a compelling B2B go-to-market strategy, accelerate commercial expansion, responsibility for all finance matters, and build the organizational capabilities required to support the company's ambitious growth trajectory. The role requires a true company builder who thrives in dynamic environments and can transform vision into sustainable scale\n\nJob Description\nAs a member of the senior leadership team, the Managing Director will contribute to the further development, professionalisation and expansion of the organisation. The position combines broad commercial leadership with responsibility for selected corporate and financial matters. Working closely with the main shareholder, the successful candidate will help translate the company's strategic ambitions into a scalable operating model.Key responsibilities will include:\n• Contributing to the definition and execution of the company's growth strategy.\n• Developing the organisation's commercial presence and routes to market in a Be2Be environment\n• Building and strengthening strategic relationships with commercial partners, service providers and other relevant stakeholders.\n• Structuring and scaling the company's partnership-management capabilities.\n• Supporting the development of new markets, channels and business opportunities.\n• Establishing clear commercial objectives, performance indicators and management processes.\n• Building financial planning, controlling, reporting and performance management.\n• Monitoring profitability, cash flow and the overall financial performance of the business.\n• Contributing to the ongoing development of governance, organisational and decision-making structures.\n• Supporting the coordination and performance management of activities across different markets.\n• Building and developing teams and leadership capabilities as the organisation grows.\n• Ensuring that commercial growth is supported by appropriate financial discipline and organizational structures.\n• Acting as a trusted sparring partner to the shareholder\n• Build and develop a lean team\nThe role will require a combination of strategic perspective and hands-on involvement. It offers the opportunity to influence the next stage of development of a business operating in a dynamic, consumer-oriented environment.\n\nThe Successful Applicant\nThe successful candidate will be a builder with an entrepreneurial and commercially mindsete with the ability to operate across strategy, business development, finance and organisational leadership.\nThe profile should ideally include:\n• Senior leadership experience as a Managing Director, CEO, Commercial Director in a comparable scale-up environment\n• A successful track record in building, scaling a business to an institutional level, business unit or commercial organisation.\n• Relevant exposure to travel, tourism, hospitality, leisure, retail, consumer services, e-commerce, digital platforms or marketplace businesses.\n• Experience developing and managing B2B, B2B2C or partner-led commercial models.\n• Demonstrated ability to build relationships with independent commercial partners, distributors, agents, franchisees, affiliates or service providers.\n• Strong commercial judgement, including experience in business development, partner acquisition and the long-term development of partner performance.\n• Solid financial capabilities across planning, budgeting, controlling, reporting, liquidity management and profitability analysis.\n• Previous exposure to international, multi-site, decentralised or multi-entity organisations.\n• Strong analytical and strategic capabilities, combined with a pragmatic and execution-oriented approach.\n• Experience working with digital products, platforms or technology-enabled business models.\n• A leadership style characterised by integrity, resilience, sound judgement and a genuine willingness to build.\n• Only fluent German will be considered on top of very good command of English.\n• Willingness to travel regularly.\n\nWhat's on Offer\n• A senior leadership position with meaningful influence on the future development of the organisation.\n• A broad mandate combining commercial growth, organisational development and financial leadership.\n• Equity stake for the entrepreneurial upside",
+      "descriptionByLocale": {
+        "it": "Informazioni sul nostro cliente\nIl nostro cliente è una tecnologia guidata dal fondatore e business building di mercato un ecosistema leader nella regione di DACH all'interno dei settori di viaggi, tempo libero, turismo e servizi digitali. Con sede a Zurigo, l'azienda sta entrando nella sua prossima fase di crescita e sta cercando un successore del fondatore che può condurre la transizione da una start-up imprenditoriale a una scalabile fino a un'organizzazione istituzionale gestita. L'azienda combina una forte piattaforma di customer-facing con un'ampia rete di partner commerciali e fornitori di servizi. Siamo alla ricerca di un amministratore delegato imprenditoriale e pratico con un record di traccia comprovato di costruzione e scalare le imprese ad alta crescita. Il candidato di successo definirà ed eseguirà una strategia di go-to-market B2B convincente, accelererà l'espansione commerciale, la responsabilità di tutte le questioni finanziarie e costruirà le capacità organizzative necessarie per sostenere l'ambiziosa traiettoria di crescita dell'azienda. Il ruolo richiede un vero costruttore aziendale che prospera in ambienti dinamici e può trasformare la visione in scala sostenibile\n\nDescrizione del lavoro\nCome membro del team di leadership senior, il Direttore Generale contribuirà allo sviluppo, alla professionalità e all'espansione dell'organizzazione. La posizione combina ampia leadership commerciale con la responsabilità di questioni aziendali e finanziarie selezionate. Lavorando a stretto contatto con il principale azionista, il candidato di successo aiuterà a tradurre le ambizioni strategiche dell'azienda in un modello operativo scalabile. Le responsabilità chiave includono:\n• Contribuire alla definizione e all'esecuzione della strategia di crescita dell'azienda.\n• Sviluppare la presenza commerciale dell'organizzazione e le rotte verso il mercato in un ambiente Be2Be\n• Costruire e rafforzare le relazioni strategiche con partner commerciali, fornitori di servizi e altri stakeholder rilevanti.\n• Structuring e scalare le capacità di gestione della società.\n• Sostenere lo sviluppo di nuovi mercati, canali e opportunità di business.\n• Stabilire obiettivi commerciali chiari, indicatori di performance e processi di gestione.\n• Costruire pianificazione finanziaria, controllo, reporting e gestione delle prestazioni.\n• Monitoraggio della redditività, del flusso di cassa e delle prestazioni finanziarie globali del business.\n• Contribuire allo sviluppo continuo di strutture di governance, organizzative e decisionali.\n• Sostenere il coordinamento e la gestione delle prestazioni delle attività in diversi mercati.\n• Costruire e sviluppare team e capacità di leadership come l'organizzazione cresce.\n• Assicurarsi che la crescita commerciale è sostenuta da una disciplina finanziaria appropriata e strutture organizzative.\n• Agire come partner di risparmio affidabile per l'azionista\n• Costruire e sviluppare un team magro\nIl ruolo richiederà una combinazione di prospettiva strategica e coinvolgimento pratico. Offre l'opportunità di influenzare la prossima fase di sviluppo di un'impresa che opera in un ambiente dinamico e orientato al consumatore.\n\nIl candidato di successo\nIl candidato di successo sarà un costruttore con una mentalità imprenditoriale e commerciale con la capacità di operare attraverso la strategia, lo sviluppo aziendale, la finanza e la leadership organizzativa.\nIl profilo dovrebbe includere idealmente:\n• Esperienza di leadership senior come amministratore delegato, direttore commerciale o CFO commerciale o in un ambiente di scala comparabile\n• Un record di successo nella costruzione, scalare un business a livello istituzionale, unità aziendale o organizzazione commerciale.\n• Rilevante esposizione a viaggi, turismo, ospitalità, tempo libero, vendita al dettaglio, servizi di consumo, e-commerce, piattaforme digitali o business di mercato.\n• Scopri lo sviluppo e la gestione di modelli commerciali B2B, B2B2C o partner.\n• Dimostrata capacità di costruire relazioni con partner commerciali indipendenti, distributori, agenti, franchisees, affiliati o fornitori di servizi.\n• Forte giudizio commerciale, compresa l'esperienza nello sviluppo aziendale, l'acquisizione di partner e lo sviluppo a lungo termine delle prestazioni dei partner.\n• Solide capacità finanziarie attraverso la pianificazione, il bilancio, il controllo, il reporting, la gestione della liquidità e l'analisi della redditività.\n• Precedente esposizione a organizzazioni internazionali, multi-sito, decentrate o multi-entity.\n• Forte capacità analitiche e strategiche, combinate con un approccio pragmatico e orientato all'esecuzione.\n• Esperienza di lavoro con prodotti digitali, piattaforme o modelli di business abilitati alla tecnologia.\n• Uno stile di leadership caratterizzato da integrità, resilienza, giudizio sonoro e una genuina volontà di costruire.\n• Solo il tedesco fluente può essere considerato in cima a un ottimo comando dell'inglese.\n• Volontà di viaggiare regolarmente.\n\nCosa c'è in Offerta\n• Una posizione di leadership senior con un'influenza significativa sul futuro sviluppo dell'organizzazione.\n• Un ampio mandato che unisce crescita commerciale, sviluppo organizzativo e leadership finanziaria.\n• Partecipazione all'impresa",
+        "en": "About Our Client\nOur client is a founder-led technology and marketplace business building a leading ecosystem across the DACH region within the travel, leisure, tourism, and digital services sectors.Headquartered in Zurich, the company is entering its next stage of growth and is seeking a successor to the founder who can lead the transition from an entrepreneurial start-up to a scalable up to an institutionally managed organization. The business combines a strong customer-facing platform with a broad network of commercial partners and service providers.We are looking for an entrepreneurial, hands-on CEO with a proven track record of building and scaling high-growth businesses. The successful candidate will define and execute a compelling B2B go-to-market strategy, accelerate commercial expansion, responsibility for all finance matters, and build the organizational capabilities required to support the company's ambitious growth trajectory. The role requires a true company builder who thrives in dynamic environments and can transform vision into sustainable scale\n\nJob Description\nAs a member of the senior leadership team, the Managing Director will contribute to the further development, professionalisation and expansion of the organisation. The position combines broad commercial leadership with responsibility for selected corporate and financial matters. Working closely with the main shareholder, the successful candidate will help translate the company's strategic ambitions into a scalable operating model.Key responsibilities will include:\n• Contributing to the definition and execution of the company's growth strategy.\n• Developing the organisation's commercial presence and routes to market in a Be2Be environment\n• Building and strengthening strategic relationships with commercial partners, service providers and other relevant stakeholders.\n• Structuring and scaling the company's partnership-management capabilities.\n• Supporting the development of new markets, channels and business opportunities.\n• Establishing clear commercial objectives, performance indicators and management processes.\n• Building financial planning, controlling, reporting and performance management.\n• Monitoring profitability, cash flow and the overall financial performance of the business.\n• Contributing to the ongoing development of governance, organisational and decision-making structures.\n• Supporting the coordination and performance management of activities across different markets.\n• Building and developing teams and leadership capabilities as the organisation grows.\n• Ensuring that commercial growth is supported by appropriate financial discipline and organizational structures.\n• Acting as a trusted sparring partner to the shareholder\n• Build and develop a lean team\nThe role will require a combination of strategic perspective and hands-on involvement. It offers the opportunity to influence the next stage of development of a business operating in a dynamic, consumer-oriented environment.\n\nThe Successful Applicant\nThe successful candidate will be a builder with an entrepreneurial and commercially mindsete with the ability to operate across strategy, business development, finance and organisational leadership.\nThe profile should ideally include:\n• Senior leadership experience as a Managing Director, CEO, Commercial Director in a comparable scale-up environment\n• A successful track record in building, scaling a business to an institutional level, business unit or commercial organisation.\n• Relevant exposure to travel, tourism, hospitality, leisure, retail, consumer services, e-commerce, digital platforms or marketplace businesses.\n• Experience developing and managing B2B, B2B2C or partner-led commercial models.\n• Demonstrated ability to build relationships with independent commercial partners, distributors, agents, franchisees, affiliates or service providers.\n• Strong commercial judgement, including experience in business development, partner acquisition and the long-term development of partner performance.\n• Solid financial capabilities across planning, budgeting, controlling, reporting, liquidity management and profitability analysis.\n• Previous exposure to international, multi-site, decentralised or multi-entity organisations.\n• Strong analytical and strategic capabilities, combined with a pragmatic and execution-oriented approach.\n• Experience working with digital products, platforms or technology-enabled business models.\n• A leadership style characterised by integrity, resilience, sound judgement and a genuine willingness to build.\n• Only fluent German will be considered on top of very good command of English.\n• Willingness to travel regularly.\n\nWhat's on Offer\n• A senior leadership position with meaningful influence on the future development of the organisation.\n• A broad mandate combining commercial growth, organisational development and financial leadership.\n• Equity stake for the entrepreneurial upside",
+        "de": "Über unseren Kunden\nUnser Kunde ist ein gründergeführtes Technologie- und Marktplatzunternehmen, das ein führendes Ökosystem in der DACH-Region in den Bereichen Reise, Freizeit, Tourismus und digitale Dienstleistungen aufbaut. Mit Hauptsitz in Zürich geht das Unternehmen in die nächste Wachstumsphase und sucht einen Nachfolger des Gründers, der den Übergang von einem unternehmerischen Start-up zu einer skalierbaren zu einer institutionell geführten Organisation führen kann. Das Unternehmen kombiniert eine starke kundenorientierte Plattform mit einem breiten Netzwerk von Geschäftspartnern und Dienstleistern. Wir suchen einen unternehmerischen, praxisorientierten CEO mit einer nachgewiesenen Erfolgsbilanz beim Aufbau und der Skalierung von wachstumsstarken Unternehmen. Der erfolgreiche Kandidat wird eine überzeugende B2B-Go-to-Market-Strategie definieren und umsetzen, die kommerzielle Expansion beschleunigen, die Verantwortung für alle Finanzangelegenheiten übernehmen und die organisatorischen Fähigkeiten aufbauen, die erforderlich sind, um den ehrgeizigen Wachstumspfad des Unternehmens zu unterstützen. Die Rolle erfordert einen echten Unternehmensbauer, der in dynamischen Umgebungen gedeiht und Visionen in nachhaltige Größenordnungen verwandeln kann.\n\nStellenbeschreibung\nAls Mitglied des Senior Leadership Teams wird der Geschäftsführer zur Weiterentwicklung, Professionalisierung und Erweiterung der Organisation beitragen. Die Position verbindet eine breite kaufmännische Führung mit Verantwortung für ausgewählte Unternehmens- und Finanzangelegenheiten. In enger Zusammenarbeit mit dem Hauptaktionär wird der erfolgreiche Kandidat dazu beitragen, die strategischen Ambitionen des Unternehmens in ein skalierbares Betriebsmodell umzusetzen. Zu den wichtigsten Aufgaben gehören:\n• Beitrag zur Definition und Umsetzung der Wachstumsstrategie des Unternehmens.\n• Entwicklung der kommerziellen Präsenz des Unternehmens und der Vermarktungswege in einer Be2Be-Umgebung\n• Aufbau und Stärkung strategischer Beziehungen zu Geschäftspartnern, Dienstleistern und anderen relevanten Interessengruppen.\n• Strukturierung und Skalierung der Partnerschaftsmanagementfähigkeiten des Unternehmens.\n• Unterstützung der Entwicklung neuer Märkte, Kanäle und Geschäftsmöglichkeiten.\n• Festlegung klarer kommerzieller Ziele, Leistungsindikatoren und Managementprozesse.\n• Aufbau von Finanzplanung, Controlling, Reporting und Performance Management.\n• Überwachung der Rentabilität, des Cashflows und der finanziellen Gesamtleistung des Unternehmens.\n• Beitrag zur Weiterentwicklung von Governance-, Organisations- und Entscheidungsstrukturen.\n• Unterstützung der Koordination und des Leistungsmanagements von Aktivitäten in verschiedenen Märkten.\n• Aufbau und Entwicklung von Teams und Führungsfähigkeiten, während die Organisation wächst.\n• Sicherstellen, dass das kommerzielle Wachstum durch angemessene Finanzdisziplin und Organisationsstrukturen unterstützt wird.\n• Als vertrauenswürdiger Sparringspartner des Aktionärs\n• Aufbau und Entwicklung eines Lean Teams\nDie Rolle erfordert eine Kombination aus strategischer Perspektive und praktischem Engagement. Es bietet die Möglichkeit, die nächste Entwicklungsphase eines Unternehmens in einem dynamischen, verbraucherorientierten Umfeld zu beeinflussen.\n\nDer erfolgreiche Bewerber\nDer erfolgreiche Kandidat wird ein Bauherr mit einer unternehmerischen und kommerziellen Denkweise sein, der in der Lage ist, über Strategie, Geschäftsentwicklung, Finanzen und organisatorische Führung hinweg zu operieren.\nDas Profil sollte idealerweise umfassen:\n• Führungserfahrung als Managing Director, CEO, Commercial Director oder Commercial CFO oder in einem vergleichbaren Scale-up-Umfeld\n• Eine erfolgreiche Erfolgsbilanz beim Aufbau und der Skalierung eines Unternehmens auf institutionelle Ebene, Geschäftseinheit oder kommerzielle Organisation.\n• Relevante Exposition gegenüber Reisen, Tourismus, Gastgewerbe, Freizeit, Einzelhandel, Verbraucherdienstleistungen, E-Commerce, digitalen Plattformen oder Marktplatzunternehmen .\n• Erfahrung in der Entwicklung und Verwaltung von B2B-, B2B2C- oder partnergeführten kommerziellen Modellen.\n• Nachgewiesene Fähigkeit, Beziehungen zu unabhängigen Handelspartnern, Distributoren, Agenten, Franchisenehmern, verbundenen Unternehmen oder Dienstleistern aufzubauen.\n• Starkes kaufmännisches Urteilsvermögen, einschließlich Erfahrung in der Geschäftsentwicklung, der Partnerakquise und der langfristigen Entwicklung der Partnerleistung.\n• Solide finanzielle Fähigkeiten in den Bereichen Planung, Budgetierung, Controlling, Reporting, Liquiditätsmanagement und Rentabilitätsanalyse.\n• Vorherige Exposition gegenüber internationalen, multi-site, dezentralen oder multi-Entity-Organisationen.\n• Starke analytische und strategische Fähigkeiten, kombiniert mit einem pragmatischen und umsetzungsorientierten Ansatz.\n• Erfahrung in der Arbeit mit digitalen Produkten, Plattformen oder technologiefähigen Geschäftsmodellen.\n• Ein Führungsstil, der sich durch Integrität, Widerstandsfähigkeit, fundiertes Urteilsvermögen und eine echte Bereitschaft zum Aufbau auszeichnet.\n• Nur fließendes Deutsch kann zusätzlich zu sehr guten Englischkenntnissen in Betracht gezogen werden.\n• Bereitschaft, regelmäßig zu reisen.\n\nWas ist im Angebot\n• Eine Führungsposition mit bedeutendem Einfluss auf die zukünftige Entwicklung der Organisation.\n• Ein breites Mandat, das wirtschaftliches Wachstum, organisatorische Entwicklung und finanzielle Führung kombiniert.\n• Eigenkapitalbeteiligung für den unternehmerischen Aufwärtstrend",
+        "fr": "À propos de notre client\nNotre client est une entreprise axée sur la technologie et le marché qui construit un écosystème de premier plan dans la région de DACH dans les secteurs des voyages, des loisirs, du tourisme et des services numériques. Basée à Zurich, la société entre dans sa prochaine phase de croissance et cherche un successeur au fondateur qui peut mener la transition d'une start-up entrepreneuriale à une organisation évolutive à une organisation gérée par une institution. L'entreprise combine une solide plateforme orientée vers le client avec un vaste réseau de partenaires commerciaux et de fournisseurs de services. Nous sommes à la recherche d'un chef de la direction entreprenant, avec une expérience éprouvée de la construction et de l'expansion d'entreprises à forte croissance. Le candidat retenu définira et exécutera une stratégie de mise en marché convaincante de B2B, accélérera l'expansion commerciale, assumera la responsabilité de toutes les questions financières et renforcera les capacités organisationnelles nécessaires pour soutenir la trajectoire de croissance ambitieuse de l'entreprise. Le rôle exige un véritable constructeur d'entreprise qui prospère dans des environnements dynamiques et peut transformer la vision en échelle durable\n\nDescription de l'emploi\nEn tant que membre de l'équipe de direction, le directeur général contribuera au développement, à la professionnalisation et à l'expansion de l'organisation. Le poste combine un large leadership commercial et la responsabilité de certaines questions organisationnelles et financières. En étroite collaboration avec l'actionnaire principal, le candidat retenu aidera à traduire les ambitions stratégiques de l'entreprise en un modèle opérationnel évolutif. Les principales responsabilités seront les suivantes :\n• Contribuer à la définition et à l'exécution de la stratégie de croissance de l'entreprise.\n• Développer la présence commerciale de l'organisation et les itinéraires vers le marché dans un environnement Be2Be\n• Établir et renforcer des relations stratégiques avec les partenaires commerciaux, les fournisseurs de services et les autres parties prenantes concernées.\n• Structurer et développer les capacités de gestion de partenariat de l'entreprise.\n• Soutenir le développement de nouveaux marchés, canaux et opportunités commerciales.\n• Établir des objectifs commerciaux clairs, des indicateurs de rendement et des processus de gestion.\n• Établir la planification financière, le contrôle, l'établissement de rapports et la gestion du rendement.\n• Surveillance de la rentabilité, des flux de trésorerie et de la performance financière globale de l'entreprise.\n• Contribuer au développement continu des structures de gouvernance, d'organisation et de décision.\n• Soutenir la coordination et la gestion des performances des activités sur différents marchés.\n• Créer et développer des équipes et des capacités de leadership à mesure que l'organisation grandit.\n• Veiller à ce que la croissance commerciale soit soutenue par une discipline financière et des structures organisationnelles appropriées.\n• Agir en tant qu'associé de confiance auprès de l'actionnaire\n• Construire et développer une équipe maigre\nCe rôle exigera une combinaison de perspectives stratégiques et de participation pratique. Il offre la possibilité d'influencer la prochaine étape du développement d'une entreprise opérant dans un environnement dynamique et axé sur le consommateur.\n\nLe candidat retenu\nLe candidat retenu sera un constructeur avec un esprit d'entreprise et commercial avec la capacité de fonctionner à travers la stratégie, le développement des affaires, les finances et le leadership organisationnel.\nLe profil devrait idéalement comprendre:\n• Expérience en leadership en tant que directeur général, directeur général, directeur commercial ou directeur commercial ou dans un environnement comparable\n• Une expérience réussie dans la construction, l'extension d'une entreprise à un niveau institutionnel, unité commerciale ou organisation commerciale.\n• Exposition pertinente aux voyages, au tourisme, à l'hospitalité, aux loisirs, au détail, aux services aux consommateurs, au commerce électronique, aux plateformes numériques ou aux entreprises du marché.\n• Expérience du développement et de la gestion de modèles commerciaux B2B, B2B2C ou dirigés par des partenaires.\n• Capacité démontrée d'établir des relations avec des partenaires commerciaux indépendants, des distributeurs, des agents, des franchisés, des affiliés ou des fournisseurs de services.\n• Forte opinion commerciale, y compris l'expérience en développement des affaires, l'acquisition de partenaires et le développement à long terme de la performance des partenaires.\n• Des capacités financières solides pour la planification, la budgétisation, le contrôle, l'information, la gestion de la liquidité et l'analyse de la rentabilité.\n• Exposition antérieure à des organisations internationales, multi-sites, décentralisées ou multi-entités.\n• Fortes capacités analytiques et stratégiques, associées à une approche pragmatique et axée sur l'exécution.\n• Expérience de travail avec des produits numériques, des plateformes ou des modèles d'affaires axés sur la technologie.\n• Un style de leadership caractérisé par l'intégrité, la résilience, un jugement sain et une réelle volonté de construire.\n• Seul l'allemand couramment peut être considéré en plus de très bonne maîtrise de l'anglais.\n• Volonté de voyager régulièrement.\n\nCe qui est en offre\n• Un poste de direction avec une influence significative sur le développement futur de l'organisation.\n• Un vaste mandat combinant croissance commerciale, développement organisationnel et leadership financier.\n• Participation au capital de l'entreprise"
+      },
+      "location": "Pfäffikon, Zürich",
+      "canton": "ZH",
+      "url": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
+      "source": "Michael Page Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T21:21:30.603Z",
+      "addressLocality": "Pfäffikon",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "sales",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-17",
+      "postedDate": "2026-11-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "managing-director-michael-page-zurich-switzerland-727de1ff",
+        "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+        "managing-direttore-michael-page-zurich-switzerland-727de1ff"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "managing-director-michael-page-zurich-switzerland-727de1ff",
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+          "managing-direttore-michael-page-zurich-switzerland-727de1ff"
+        ],
+        "en": [
+          "managing-director-michael-page-zurich-switzerland-727de1ff"
+        ],
+        "de": [
+          "managing-director-michael-page-zurich-switzerland-727de1ff",
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
+        ],
+        "fr": [
+          "managing-director-michael-page-zurich-switzerland-727de1ff",
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
+        ]
+      },
+      "firstSeenAt": "2026-11-18T09:59:19.434Z",
+      "salaryMin": 119000,
+      "salaryMax": 185500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 185500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8330",
+      "streetAddress": "Pfäffikon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T21:21:30.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -477,7 +570,7 @@
       "url": "https://www.pageexecutive.com/job-detail/compliance-director/ref/jn-082026-7087874",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.482Z",
+      "crawledAt": "2026-12-24T21:21:30.603Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -520,7 +613,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.482Z",
+      "validThrough": "2027-01-23T21:21:30.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -555,7 +648,7 @@
       "url": "https://www.pageexecutive.com/job-detail/senior-private-bankers-swiss-private-bank/ref/jn-082026-7087025",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.482Z",
+      "crawledAt": "2026-12-24T21:21:30.603Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -616,170 +709,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.482Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "michaelpage-727de1ff38ab",
-      "slug": "managing-direttore-michael-page-pfaffikon-727de1ff",
-      "slugByLocale": {
-        "it": "managing-direttore-michael-page-pfaffikon-727de1ff",
-        "en": "managing-director-michael-page-pfaffikon-zurich-727de1ff",
-        "de": "managing-direktor-michael-page-zurich-switzerland-727de1ff",
-        "fr": "managing-directeur-michael-page-zurich-switzerland-727de1ff"
-      },
-      "slugDisambiguator": "727de1ff",
-      "company": "Michael Page",
-      "companyKey": "michaelpage",
-      "companyDomain": "pageexecutive.com",
-      "title": "Managing Director",
-      "titleByLocale": {
-        "it": "Managing Direttore",
-        "en": "Managing Director",
-        "de": "Managing Direktor",
-        "fr": "Managing Directeur"
-      },
-      "description": "About Our Client\nOur client is a founder-led technology and marketplace business building a leading ecosystem across the DACH region within the travel, leisure, tourism, and digital services sectors.Headquartered in Zurich, the company is entering its next stage of growth and is seeking a successor to the founder who can lead the transition from an entrepreneurial start-up to a scalable up to an institutionally managed organization. The business combines a strong customer-facing platform with a broad network of commercial partners and service providers.We are looking for an entrepreneurial, hands-on CEO with a proven track record of building and scaling high-growth businesses. The successful candidate will define and execute a compelling B2B go-to-market strategy, accelerate commercial expansion, responsibility for all finance matters, and build the organizational capabilities required to support the company's ambitious growth trajectory. The role requires a true company builder who thrives in dynamic environments and can transform vision into sustainable scale\n\nJob Description\nAs a member of the senior leadership team, the Managing Director will contribute to the further development, professionalisation and expansion of the organisation. The position combines broad commercial leadership with responsibility for selected corporate and financial matters. Working closely with the main shareholder, the successful candidate will help translate the company's strategic ambitions into a scalable operating model.Key responsibilities will include:\n• Contributing to the definition and execution of the company's growth strategy.\n• Developing the organisation's commercial presence and routes to market in a Be2Be environment\n• Building and strengthening strategic relationships with commercial partners, service providers and other relevant stakeholders.\n• Structuring and scaling the company's partnership-management capabilities.\n• Supporting the development of new markets, channels and business opportunities.\n• Establishing clear commercial objectives, performance indicators and management processes.\n• Building financial planning, controlling, reporting and performance management.\n• Monitoring profitability, cash flow and the overall financial performance of the business.\n• Contributing to the ongoing development of governance, organisational and decision-making structures.\n• Supporting the coordination and performance management of activities across different markets.\n• Building and developing teams and leadership capabilities as the organisation grows.\n• Ensuring that commercial growth is supported by appropriate financial discipline and organizational structures.\n• Acting as a trusted sparring partner to the shareholder\n• Build and develop a lean team\nThe role will require a combination of strategic perspective and hands-on involvement. It offers the opportunity to influence the next stage of development of a business operating in a dynamic, consumer-oriented environment.\n\nThe Successful Applicant\nThe successful candidate will be a builder with an entrepreneurial and commercially mindsete with the ability to operate across strategy, business development, finance and organisational leadership.\nThe profile should ideally include:\n• Senior leadership experience as a Managing Director, CEO, Commercial Director in a comparable scale-up environment\n• A successful track record in building, scaling a business to an institutional level, business unit or commercial organisation.\n• Relevant exposure to travel, tourism, hospitality, leisure, retail, consumer services, e-commerce, digital platforms or marketplace businesses.\n• Experience developing and managing B2B, B2B2C or partner-led commercial models.\n• Demonstrated ability to build relationships with independent commercial partners, distributors, agents, franchisees, affiliates or service providers.\n• Strong commercial judgement, including experience in business development, partner acquisition and the long-term development of partner performance.\n• Solid financial capabilities across planning, budgeting, controlling, reporting, liquidity management and profitability analysis.\n• Previous exposure to international, multi-site, decentralised or multi-entity organisations.\n• Strong analytical and strategic capabilities, combined with a pragmatic and execution-oriented approach.\n• Experience working with digital products, platforms or technology-enabled business models.\n• A leadership style characterised by integrity, resilience, sound judgement and a genuine willingness to build.\n• Only fluent German will be considered on top of very good command of English.\n• Willingness to travel regularly.\n\nWhat's on Offer\n• A senior leadership position with meaningful influence on the future development of the organisation.\n• A broad mandate combining commercial growth, organisational development and financial leadership.\n• Equity stake for the entrepreneurial upside",
-      "descriptionByLocale": {
-        "it": "Informazioni sul nostro cliente\nIl nostro cliente è una tecnologia guidata dal fondatore e business building di mercato un ecosistema leader nella regione di DACH all'interno dei settori di viaggi, tempo libero, turismo e servizi digitali. Con sede a Zurigo, l'azienda sta entrando nella sua prossima fase di crescita e sta cercando un successore del fondatore che può condurre la transizione da una start-up imprenditoriale a una scalabile fino a un'organizzazione istituzionale gestita. L'azienda combina una forte piattaforma di customer-facing con un'ampia rete di partner commerciali e fornitori di servizi. Siamo alla ricerca di un amministratore delegato imprenditoriale e pratico con un record di traccia comprovato di costruzione e scalare le imprese ad alta crescita. Il candidato di successo definirà ed eseguirà una strategia di go-to-market B2B convincente, accelererà l'espansione commerciale, la responsabilità di tutte le questioni finanziarie e costruirà le capacità organizzative necessarie per sostenere l'ambiziosa traiettoria di crescita dell'azienda. Il ruolo richiede un vero costruttore aziendale che prospera in ambienti dinamici e può trasformare la visione in scala sostenibile\n\nDescrizione del lavoro\nCome membro del team di leadership senior, il Direttore Generale contribuirà allo sviluppo, alla professionalità e all'espansione dell'organizzazione. La posizione combina ampia leadership commerciale con la responsabilità di questioni aziendali e finanziarie selezionate. Lavorando a stretto contatto con il principale azionista, il candidato di successo aiuterà a tradurre le ambizioni strategiche dell'azienda in un modello operativo scalabile. Le responsabilità chiave includono:\n• Contribuire alla definizione e all'esecuzione della strategia di crescita dell'azienda.\n• Sviluppare la presenza commerciale dell'organizzazione e le rotte verso il mercato in un ambiente Be2Be\n• Costruire e rafforzare le relazioni strategiche con partner commerciali, fornitori di servizi e altri stakeholder rilevanti.\n• Structuring e scalare le capacità di gestione della società.\n• Sostenere lo sviluppo di nuovi mercati, canali e opportunità di business.\n• Stabilire obiettivi commerciali chiari, indicatori di performance e processi di gestione.\n• Costruire pianificazione finanziaria, controllo, reporting e gestione delle prestazioni.\n• Monitoraggio della redditività, del flusso di cassa e delle prestazioni finanziarie globali del business.\n• Contribuire allo sviluppo continuo di strutture di governance, organizzative e decisionali.\n• Sostenere il coordinamento e la gestione delle prestazioni delle attività in diversi mercati.\n• Costruire e sviluppare team e capacità di leadership come l'organizzazione cresce.\n• Assicurarsi che la crescita commerciale è sostenuta da una disciplina finanziaria appropriata e strutture organizzative.\n• Agire come partner di risparmio affidabile per l'azionista\n• Costruire e sviluppare un team magro\nIl ruolo richiederà una combinazione di prospettiva strategica e coinvolgimento pratico. Offre l'opportunità di influenzare la prossima fase di sviluppo di un'impresa che opera in un ambiente dinamico e orientato al consumatore.\n\nIl candidato di successo\nIl candidato di successo sarà un costruttore con una mentalità imprenditoriale e commerciale con la capacità di operare attraverso la strategia, lo sviluppo aziendale, la finanza e la leadership organizzativa.\nIl profilo dovrebbe includere idealmente:\n• Esperienza di leadership senior come amministratore delegato, direttore commerciale o CFO commerciale o in un ambiente di scala comparabile\n• Un record di successo nella costruzione, scalare un business a livello istituzionale, unità aziendale o organizzazione commerciale.\n• Rilevante esposizione a viaggi, turismo, ospitalità, tempo libero, vendita al dettaglio, servizi di consumo, e-commerce, piattaforme digitali o business di mercato.\n• Scopri lo sviluppo e la gestione di modelli commerciali B2B, B2B2C o partner.\n• Dimostrata capacità di costruire relazioni con partner commerciali indipendenti, distributori, agenti, franchisees, affiliati o fornitori di servizi.\n• Forte giudizio commerciale, compresa l'esperienza nello sviluppo aziendale, l'acquisizione di partner e lo sviluppo a lungo termine delle prestazioni dei partner.\n• Solide capacità finanziarie attraverso la pianificazione, il bilancio, il controllo, il reporting, la gestione della liquidità e l'analisi della redditività.\n• Precedente esposizione a organizzazioni internazionali, multi-sito, decentrate o multi-entity.\n• Forte capacità analitiche e strategiche, combinate con un approccio pragmatico e orientato all'esecuzione.\n• Esperienza di lavoro con prodotti digitali, piattaforme o modelli di business abilitati alla tecnologia.\n• Uno stile di leadership caratterizzato da integrità, resilienza, giudizio sonoro e una genuina volontà di costruire.\n• Solo il tedesco fluente può essere considerato in cima a un ottimo comando dell'inglese.\n• Volontà di viaggiare regolarmente.\n\nCosa c'è in Offerta\n• Una posizione di leadership senior con un'influenza significativa sul futuro sviluppo dell'organizzazione.\n• Un ampio mandato che unisce crescita commerciale, sviluppo organizzativo e leadership finanziaria.\n• Partecipazione all'impresa",
-        "en": "About Our Client\nOur client is a founder-led technology and marketplace business building a leading ecosystem across the DACH region within the travel, leisure, tourism, and digital services sectors.Headquartered in Zurich, the company is entering its next stage of growth and is seeking a successor to the founder who can lead the transition from an entrepreneurial start-up to a scalable up to an institutionally managed organization. The business combines a strong customer-facing platform with a broad network of commercial partners and service providers.We are looking for an entrepreneurial, hands-on CEO with a proven track record of building and scaling high-growth businesses. The successful candidate will define and execute a compelling B2B go-to-market strategy, accelerate commercial expansion, responsibility for all finance matters, and build the organizational capabilities required to support the company's ambitious growth trajectory. The role requires a true company builder who thrives in dynamic environments and can transform vision into sustainable scale\n\nJob Description\nAs a member of the senior leadership team, the Managing Director will contribute to the further development, professionalisation and expansion of the organisation. The position combines broad commercial leadership with responsibility for selected corporate and financial matters. Working closely with the main shareholder, the successful candidate will help translate the company's strategic ambitions into a scalable operating model.Key responsibilities will include:\n• Contributing to the definition and execution of the company's growth strategy.\n• Developing the organisation's commercial presence and routes to market in a Be2Be environment\n• Building and strengthening strategic relationships with commercial partners, service providers and other relevant stakeholders.\n• Structuring and scaling the company's partnership-management capabilities.\n• Supporting the development of new markets, channels and business opportunities.\n• Establishing clear commercial objectives, performance indicators and management processes.\n• Building financial planning, controlling, reporting and performance management.\n• Monitoring profitability, cash flow and the overall financial performance of the business.\n• Contributing to the ongoing development of governance, organisational and decision-making structures.\n• Supporting the coordination and performance management of activities across different markets.\n• Building and developing teams and leadership capabilities as the organisation grows.\n• Ensuring that commercial growth is supported by appropriate financial discipline and organizational structures.\n• Acting as a trusted sparring partner to the shareholder\n• Build and develop a lean team\nThe role will require a combination of strategic perspective and hands-on involvement. It offers the opportunity to influence the next stage of development of a business operating in a dynamic, consumer-oriented environment.\n\nThe Successful Applicant\nThe successful candidate will be a builder with an entrepreneurial and commercially mindsete with the ability to operate across strategy, business development, finance and organisational leadership.\nThe profile should ideally include:\n• Senior leadership experience as a Managing Director, CEO, Commercial Director in a comparable scale-up environment\n• A successful track record in building, scaling a business to an institutional level, business unit or commercial organisation.\n• Relevant exposure to travel, tourism, hospitality, leisure, retail, consumer services, e-commerce, digital platforms or marketplace businesses.\n• Experience developing and managing B2B, B2B2C or partner-led commercial models.\n• Demonstrated ability to build relationships with independent commercial partners, distributors, agents, franchisees, affiliates or service providers.\n• Strong commercial judgement, including experience in business development, partner acquisition and the long-term development of partner performance.\n• Solid financial capabilities across planning, budgeting, controlling, reporting, liquidity management and profitability analysis.\n• Previous exposure to international, multi-site, decentralised or multi-entity organisations.\n• Strong analytical and strategic capabilities, combined with a pragmatic and execution-oriented approach.\n• Experience working with digital products, platforms or technology-enabled business models.\n• A leadership style characterised by integrity, resilience, sound judgement and a genuine willingness to build.\n• Only fluent German will be considered on top of very good command of English.\n• Willingness to travel regularly.\n\nWhat's on Offer\n• A senior leadership position with meaningful influence on the future development of the organisation.\n• A broad mandate combining commercial growth, organisational development and financial leadership.\n• Equity stake for the entrepreneurial upside",
-        "de": "Über unseren Kunden\nUnser Kunde ist ein gründergeführtes Technologie- und Marktplatzunternehmen, das ein führendes Ökosystem in der DACH-Region in den Bereichen Reise, Freizeit, Tourismus und digitale Dienstleistungen aufbaut. Mit Hauptsitz in Zürich geht das Unternehmen in die nächste Wachstumsphase und sucht einen Nachfolger des Gründers, der den Übergang von einem unternehmerischen Start-up zu einer skalierbaren zu einer institutionell geführten Organisation führen kann. Das Unternehmen kombiniert eine starke kundenorientierte Plattform mit einem breiten Netzwerk von Geschäftspartnern und Dienstleistern. Wir suchen einen unternehmerischen, praxisorientierten CEO mit einer nachgewiesenen Erfolgsbilanz beim Aufbau und der Skalierung von wachstumsstarken Unternehmen. Der erfolgreiche Kandidat wird eine überzeugende B2B-Go-to-Market-Strategie definieren und umsetzen, die kommerzielle Expansion beschleunigen, die Verantwortung für alle Finanzangelegenheiten übernehmen und die organisatorischen Fähigkeiten aufbauen, die erforderlich sind, um den ehrgeizigen Wachstumspfad des Unternehmens zu unterstützen. Die Rolle erfordert einen echten Unternehmensbauer, der in dynamischen Umgebungen gedeiht und Visionen in nachhaltige Größenordnungen verwandeln kann.\n\nStellenbeschreibung\nAls Mitglied des Senior Leadership Teams wird der Geschäftsführer zur Weiterentwicklung, Professionalisierung und Erweiterung der Organisation beitragen. Die Position verbindet eine breite kaufmännische Führung mit Verantwortung für ausgewählte Unternehmens- und Finanzangelegenheiten. In enger Zusammenarbeit mit dem Hauptaktionär wird der erfolgreiche Kandidat dazu beitragen, die strategischen Ambitionen des Unternehmens in ein skalierbares Betriebsmodell umzusetzen. Zu den wichtigsten Aufgaben gehören:\n• Beitrag zur Definition und Umsetzung der Wachstumsstrategie des Unternehmens.\n• Entwicklung der kommerziellen Präsenz des Unternehmens und der Vermarktungswege in einer Be2Be-Umgebung\n• Aufbau und Stärkung strategischer Beziehungen zu Geschäftspartnern, Dienstleistern und anderen relevanten Interessengruppen.\n• Strukturierung und Skalierung der Partnerschaftsmanagementfähigkeiten des Unternehmens.\n• Unterstützung der Entwicklung neuer Märkte, Kanäle und Geschäftsmöglichkeiten.\n• Festlegung klarer kommerzieller Ziele, Leistungsindikatoren und Managementprozesse.\n• Aufbau von Finanzplanung, Controlling, Reporting und Performance Management.\n• Überwachung der Rentabilität, des Cashflows und der finanziellen Gesamtleistung des Unternehmens.\n• Beitrag zur Weiterentwicklung von Governance-, Organisations- und Entscheidungsstrukturen.\n• Unterstützung der Koordination und des Leistungsmanagements von Aktivitäten in verschiedenen Märkten.\n• Aufbau und Entwicklung von Teams und Führungsfähigkeiten, während die Organisation wächst.\n• Sicherstellen, dass das kommerzielle Wachstum durch angemessene Finanzdisziplin und Organisationsstrukturen unterstützt wird.\n• Als vertrauenswürdiger Sparringspartner des Aktionärs\n• Aufbau und Entwicklung eines Lean Teams\nDie Rolle erfordert eine Kombination aus strategischer Perspektive und praktischem Engagement. Es bietet die Möglichkeit, die nächste Entwicklungsphase eines Unternehmens in einem dynamischen, verbraucherorientierten Umfeld zu beeinflussen.\n\nDer erfolgreiche Bewerber\nDer erfolgreiche Kandidat wird ein Bauherr mit einer unternehmerischen und kommerziellen Denkweise sein, der in der Lage ist, über Strategie, Geschäftsentwicklung, Finanzen und organisatorische Führung hinweg zu operieren.\nDas Profil sollte idealerweise umfassen:\n• Führungserfahrung als Managing Director, CEO, Commercial Director oder Commercial CFO oder in einem vergleichbaren Scale-up-Umfeld\n• Eine erfolgreiche Erfolgsbilanz beim Aufbau und der Skalierung eines Unternehmens auf institutionelle Ebene, Geschäftseinheit oder kommerzielle Organisation.\n• Relevante Exposition gegenüber Reisen, Tourismus, Gastgewerbe, Freizeit, Einzelhandel, Verbraucherdienstleistungen, E-Commerce, digitalen Plattformen oder Marktplatzunternehmen .\n• Erfahrung in der Entwicklung und Verwaltung von B2B-, B2B2C- oder partnergeführten kommerziellen Modellen.\n• Nachgewiesene Fähigkeit, Beziehungen zu unabhängigen Handelspartnern, Distributoren, Agenten, Franchisenehmern, verbundenen Unternehmen oder Dienstleistern aufzubauen.\n• Starkes kaufmännisches Urteilsvermögen, einschließlich Erfahrung in der Geschäftsentwicklung, der Partnerakquise und der langfristigen Entwicklung der Partnerleistung.\n• Solide finanzielle Fähigkeiten in den Bereichen Planung, Budgetierung, Controlling, Reporting, Liquiditätsmanagement und Rentabilitätsanalyse.\n• Vorherige Exposition gegenüber internationalen, multi-site, dezentralen oder multi-Entity-Organisationen.\n• Starke analytische und strategische Fähigkeiten, kombiniert mit einem pragmatischen und umsetzungsorientierten Ansatz.\n• Erfahrung in der Arbeit mit digitalen Produkten, Plattformen oder technologiefähigen Geschäftsmodellen.\n• Ein Führungsstil, der sich durch Integrität, Widerstandsfähigkeit, fundiertes Urteilsvermögen und eine echte Bereitschaft zum Aufbau auszeichnet.\n• Nur fließendes Deutsch kann zusätzlich zu sehr guten Englischkenntnissen in Betracht gezogen werden.\n• Bereitschaft, regelmäßig zu reisen.\n\nWas ist im Angebot\n• Eine Führungsposition mit bedeutendem Einfluss auf die zukünftige Entwicklung der Organisation.\n• Ein breites Mandat, das wirtschaftliches Wachstum, organisatorische Entwicklung und finanzielle Führung kombiniert.\n• Eigenkapitalbeteiligung für den unternehmerischen Aufwärtstrend",
-        "fr": "À propos de notre client\nNotre client est une entreprise axée sur la technologie et le marché qui construit un écosystème de premier plan dans la région de DACH dans les secteurs des voyages, des loisirs, du tourisme et des services numériques. Basée à Zurich, la société entre dans sa prochaine phase de croissance et cherche un successeur au fondateur qui peut mener la transition d'une start-up entrepreneuriale à une organisation évolutive à une organisation gérée par une institution. L'entreprise combine une solide plateforme orientée vers le client avec un vaste réseau de partenaires commerciaux et de fournisseurs de services. Nous sommes à la recherche d'un chef de la direction entreprenant, avec une expérience éprouvée de la construction et de l'expansion d'entreprises à forte croissance. Le candidat retenu définira et exécutera une stratégie de mise en marché convaincante de B2B, accélérera l'expansion commerciale, assumera la responsabilité de toutes les questions financières et renforcera les capacités organisationnelles nécessaires pour soutenir la trajectoire de croissance ambitieuse de l'entreprise. Le rôle exige un véritable constructeur d'entreprise qui prospère dans des environnements dynamiques et peut transformer la vision en échelle durable\n\nDescription de l'emploi\nEn tant que membre de l'équipe de direction, le directeur général contribuera au développement, à la professionnalisation et à l'expansion de l'organisation. Le poste combine un large leadership commercial et la responsabilité de certaines questions organisationnelles et financières. En étroite collaboration avec l'actionnaire principal, le candidat retenu aidera à traduire les ambitions stratégiques de l'entreprise en un modèle opérationnel évolutif. Les principales responsabilités seront les suivantes :\n• Contribuer à la définition et à l'exécution de la stratégie de croissance de l'entreprise.\n• Développer la présence commerciale de l'organisation et les itinéraires vers le marché dans un environnement Be2Be\n• Établir et renforcer des relations stratégiques avec les partenaires commerciaux, les fournisseurs de services et les autres parties prenantes concernées.\n• Structurer et développer les capacités de gestion de partenariat de l'entreprise.\n• Soutenir le développement de nouveaux marchés, canaux et opportunités commerciales.\n• Établir des objectifs commerciaux clairs, des indicateurs de rendement et des processus de gestion.\n• Établir la planification financière, le contrôle, l'établissement de rapports et la gestion du rendement.\n• Surveillance de la rentabilité, des flux de trésorerie et de la performance financière globale de l'entreprise.\n• Contribuer au développement continu des structures de gouvernance, d'organisation et de décision.\n• Soutenir la coordination et la gestion des performances des activités sur différents marchés.\n• Créer et développer des équipes et des capacités de leadership à mesure que l'organisation grandit.\n• Veiller à ce que la croissance commerciale soit soutenue par une discipline financière et des structures organisationnelles appropriées.\n• Agir en tant qu'associé de confiance auprès de l'actionnaire\n• Construire et développer une équipe maigre\nCe rôle exigera une combinaison de perspectives stratégiques et de participation pratique. Il offre la possibilité d'influencer la prochaine étape du développement d'une entreprise opérant dans un environnement dynamique et axé sur le consommateur.\n\nLe candidat retenu\nLe candidat retenu sera un constructeur avec un esprit d'entreprise et commercial avec la capacité de fonctionner à travers la stratégie, le développement des affaires, les finances et le leadership organisationnel.\nLe profil devrait idéalement comprendre:\n• Expérience en leadership en tant que directeur général, directeur général, directeur commercial ou directeur commercial ou dans un environnement comparable\n• Une expérience réussie dans la construction, l'extension d'une entreprise à un niveau institutionnel, unité commerciale ou organisation commerciale.\n• Exposition pertinente aux voyages, au tourisme, à l'hospitalité, aux loisirs, au détail, aux services aux consommateurs, au commerce électronique, aux plateformes numériques ou aux entreprises du marché.\n• Expérience du développement et de la gestion de modèles commerciaux B2B, B2B2C ou dirigés par des partenaires.\n• Capacité démontrée d'établir des relations avec des partenaires commerciaux indépendants, des distributeurs, des agents, des franchisés, des affiliés ou des fournisseurs de services.\n• Forte opinion commerciale, y compris l'expérience en développement des affaires, l'acquisition de partenaires et le développement à long terme de la performance des partenaires.\n• Des capacités financières solides pour la planification, la budgétisation, le contrôle, l'information, la gestion de la liquidité et l'analyse de la rentabilité.\n• Exposition antérieure à des organisations internationales, multi-sites, décentralisées ou multi-entités.\n• Fortes capacités analytiques et stratégiques, associées à une approche pragmatique et axée sur l'exécution.\n• Expérience de travail avec des produits numériques, des plateformes ou des modèles d'affaires axés sur la technologie.\n• Un style de leadership caractérisé par l'intégrité, la résilience, un jugement sain et une réelle volonté de construire.\n• Seul l'allemand couramment peut être considéré en plus de très bonne maîtrise de l'anglais.\n• Volonté de voyager régulièrement.\n\nCe qui est en offre\n• Un poste de direction avec une influence significative sur le développement futur de l'organisation.\n• Un vaste mandat combinant croissance commerciale, développement organisationnel et leadership financier.\n• Participation au capital de l'entreprise"
-      },
-      "location": "Pfäffikon, Zürich",
-      "canton": "ZH",
-      "url": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
-      "source": "Michael Page Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.481Z",
-      "addressLocality": "Pfäffikon",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "sales",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17",
-      "postedDate": "2026-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pageexecutive.com/job-detail/managing-director/ref/jn-112026-7144871",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "managing-director-michael-page-zurich-switzerland-727de1ff",
-        "managing-director-michael-page-pfaffikon-zurich-727de1ff",
-        "managing-direttore-michael-page-zurich-switzerland-727de1ff"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff",
-          "managing-director-michael-page-pfaffikon-zurich-727de1ff",
-          "managing-direttore-michael-page-zurich-switzerland-727de1ff"
-        ],
-        "en": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff"
-        ],
-        "de": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff",
-          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
-        ],
-        "fr": [
-          "managing-director-michael-page-zurich-switzerland-727de1ff",
-          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
-        ]
-      },
-      "firstSeenAt": "2026-11-18T09:59:19.434Z",
-      "salaryMin": 119000,
-      "salaryMax": 185500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 185500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8330",
-      "streetAddress": "Pfäffikon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:06:31.481Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "michaelpage-f09ea684be2c",
-      "slug": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
-      "slugByLocale": {
-        "it": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
-        "en": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
-        "de": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
-        "fr": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684"
-      },
-      "slugDisambiguator": "f09ea684",
-      "company": "Michael Page",
-      "companyKey": "michaelpage",
-      "companyDomain": "pageexecutive.com",
-      "title": "Head of Group Financial Planning & Analysis",
-      "titleByLocale": {
-        "it": "Responsabile Group Financial Planning & Analysis",
-        "en": "Head of Group Financial Planning & Analysis",
-        "de": "Leiter Group Financial Planning & Analysis",
-        "fr": "Responsable Group Financial Planning & Analysis"
-      },
-      "description": "About Our Client\nOur client is an international organization operating across multiple markets.\n\nJob Description\n• Lead the global FP&A function, overseeing budgeting, forecasting, long-range planning, and performance management processes.\n• Translate corporate strategy into financial plans, targets, and actionable business priorities.\n• Provide forward-looking financial insights, identifying risks and opportunities to support executive decision-making.\n• Partner with senior business leaders and finance teams across regions to drive financial performance and accountability.\n• Establish and monitor key financial and operational performance indicators.\n• Lead performance reviews, variance analyses, and strategic planning cycles.\n• Drive continuous improvement of planning processes, reporting capabilities, and analytical frameworks.\n• Manage and develop a small FP&A team while fostering collaboration across the organization.\n\nThe Successful Applicant\n• Extensive experience in Financial Planning & Analysis, Controlling, Corporate Finance, or related finance leadership functions.\n• Proven track record leading FP&A activities within an international and multi-market environment.\n• Strong business partnering and stakeholder management skills, with the ability to influence senior executives.\n• Demonstrated experience driving performance management, budgeting, forecasting, and strategic planning processes.\n• Experience within a Consumer Good environment is a strong asset\n• Excellent analytical capabilities combined with strong commercial acumen.\n• Experience leading and developing high-performing teams in complex organizations.\n• Degree in Finance, Accounting, Economics, Business Administration, or a related field. Professional qualifications are advantageous.\n\nWhat's on Offer\n• Direct exposure to executive leadership and strategic decision-making.\n• Influence on business performance and financial strategy.\n• Opportunity to lead a global finance function within a complex international organization.",
-      "descriptionByLocale": {
-        "it": "Informazioni sul nostro cliente\nIl nostro cliente è un'organizzazione internazionale che opera su più mercati.\n\nDescrizione del lavoro\n• Guidare la funzione FP&A globale, supervisionare i processi di budgeting, previsione, pianificazione a lungo raggio e gestione delle prestazioni.\n• Traduci la strategia aziendale in piani finanziari, obiettivi e priorità aziendali attuabili.\n• Fornire approfondimenti finanziari previsionali, identificare i rischi e le opportunità per sostenere il processo decisionale esecutivo.\n• Partner con senior business leader e team di finanza in tutte le regioni per guidare le prestazioni finanziarie e la responsabilità.\n• Stabilire e monitorare i principali indicatori di performance finanziarie e operative.\n• Analisi delle prestazioni di piombo, analisi di varianza e cicli di pianificazione strategica.\n• Migliorare continuamente i processi di pianificazione, le capacità di reporting e le strutture analitiche.\n• Gestire e sviluppare un piccolo team FP&A, promuovendo la collaborazione in tutta l'organizzazione.\n\nIl candidato di successo\n• Ampia esperienza nella pianificazione finanziaria e analisi, controllo, finanza aziendale, o relative funzioni di leadership finanziaria.\n• Prove attività di track record leader nell'ambito di un ambiente internazionale e multi-mercato.\n• Forte business partner e competenze di gestione degli stakeholder, con la capacità di influenzare dirigenti senior.\n• Esperienza dimostrata che guida la gestione delle prestazioni, budgeting, previsione e processi di pianificazione strategica.\n• L'esperienza all'interno di un ambiente Consumer Good è una risorsa forte\n• Eccellente capacità analitiche combinate con forte acume commerciale.\n• Esperienza leader e sviluppo di team altamente performanti in organizzazioni complesse.\n• Laurea in finanza, contabilità, economia, amministrazione aziendale, o un campo relativo. Le qualifiche professionali sono vantaggiose.\n\nCosa c'è in Offerta\n• Esposizione diretta alla leadership esecutiva e al processo decisionale strategico.\n• Influenza sulle prestazioni aziendali e sulla strategia finanziaria.\n• Opportunità di condurre una funzione finanziaria globale all'interno di una complessa organizzazione internazionale.",
-        "en": "About Our Client\nOur client is an international organization operating across multiple markets.\n\nJob Description\n• Lead the global FP&A function, overseeing budgeting, forecasting, long-range planning, and performance management processes.\n• Translate corporate strategy into financial plans, targets, and actionable business priorities.\n• Provide forward-looking financial insights, identifying risks and opportunities to support executive decision-making.\n• Partner with senior business leaders and finance teams across regions to drive financial performance and accountability.\n• Establish and monitor key financial and operational performance indicators.\n• Lead performance reviews, variance analyses, and strategic planning cycles.\n• Drive continuous improvement of planning processes, reporting capabilities, and analytical frameworks.\n• Manage and develop a small FP&A team while fostering collaboration across the organization.\n\nThe Successful Applicant\n• Extensive experience in Financial Planning & Analysis, Controlling, Corporate Finance, or related finance leadership functions.\n• Proven track record leading FP&A activities within an international and multi-market environment.\n• Strong business partnering and stakeholder management skills, with the ability to influence senior executives.\n• Demonstrated experience driving performance management, budgeting, forecasting, and strategic planning processes.\n• Experience within a Consumer Good environment is a strong asset\n• Excellent analytical capabilities combined with strong commercial acumen.\n• Experience leading and developing high-performing teams in complex organizations.\n• Degree in Finance, Accounting, Economics, Business Administration, or a related field. Professional qualifications are advantageous.\n\nWhat's on Offer\n• Direct exposure to executive leadership and strategic decision-making.\n• Influence on business performance and financial strategy.\n• Opportunity to lead a global finance function within a complex international organization.",
-        "de": "Über unseren Kunden\nUnser Kunde ist eine internationale Organisation, die in mehreren Märkten tätig ist.\n\nStellenbeschreibung\n• Führen Sie die globale FP&A-Funktion und überwachen Sie die Budgetierung, Prognose, langfristige Planung und Performance-Management-Prozesse.\n• Übersetzen Sie die Unternehmensstrategie in Finanzpläne, Ziele und umsetzbare Geschäftsprioritäten.\n• Bieten Sie zukunftsgerichtete finanzielle Einblicke und identifizieren Sie Risiken und Möglichkeiten, um die Entscheidungsfindung der Führungskräfte zu unterstützen.\n• Partnerschaft mit leitenden Führungskräften und Finanzteams in allen Regionen, um die finanzielle Leistung und Rechenschaftspflicht zu fördern.\n• Festlegung und Überwachung der wichtigsten finanziellen und operativen Leistungsindikatoren.\n• Lead Performance Reviews, Varianzanalysen und strategische Planungszyklen.\n• Führen Sie die kontinuierliche Verbesserung von Planungsprozessen, Berichtsfähigkeiten und analytischen Rahmenbedingungen voran.\n• Verwalten und entwickeln Sie ein kleines FP & A-Team und fördern Sie die Zusammenarbeit im gesamten Unternehmen.\n\nDer erfolgreiche Bewerber\n• Umfangreiche Erfahrung in Finanzplanung und -analyse, Controlling, Corporate Finance oder verwandten Führungsfunktionen im Finanzbereich.\n• Nachgewiesene Erfolgsbilanz führender FP&A-Aktivitäten in einem internationalen und multi-marktorientierten Umfeld.\n• Starke Geschäftspartner- und Stakeholder-Management-Fähigkeiten mit der Fähigkeit, Führungskräfte zu beeinflussen.\n• Demonstrierte Erfahrung in den Bereichen Performance Management, Budgetierung, Prognose und strategische Planungsprozesse.\n• Erfahrung in einer Consumer Good Umgebung ist ein starkes Kapital\n• Hervorragende analytische Fähigkeiten kombiniert mit starkem kommerziellem Scharfsinn.\n• Erleben Sie die Leitung und Entwicklung leistungsstarker Teams in komplexen Organisationen.\n• Abschluss in Finanzen, Rechnungswesen, Wirtschaft, Betriebswirtschaft oder einem verwandten Bereich. Berufsqualifikationen sind vorteilhaft.\n\nWas ist im Angebot\n• Direkte Exposition gegenüber Führungskräften und strategischen Entscheidungen.\n• Einfluss auf die Geschäftsleistung und die Finanzstrategie.\n• Möglichkeit, eine globale Finanzfunktion innerhalb einer komplexen internationalen Organisation zu führen.",
-        "fr": "À propos de notre client\nNotre client est une organisation internationale opérant sur plusieurs marchés.\n\nDescription de l'emploi\n• Diriger la fonction globale des FP et A, superviser les processus de budgétisation, de prévision, de planification à long terme et de gestion du rendement.\n• Traduire la stratégie d'entreprise en plans financiers, cibles et priorités opérationnelles réalisables.\n• Fournir des renseignements financiers prospectifs, en identifiant les risques et les possibilités d'appuyer la prise de décisions par les cadres.\n• Établir des partenariats avec des chefs d'entreprise et des équipes financières de toutes les régions pour stimuler le rendement financier et la reddition de comptes.\n• Établir et surveiller les principaux indicateurs de rendement financier et opérationnel.\n• Diriger les examens du rendement, les analyses des écarts et les cycles de planification stratégique.\n• Favoriser l'amélioration continue des processus de planification, des capacités de rapport et des cadres analytiques.\n• Gérer et développer une petite équipe de FP&A tout en favorisant la collaboration dans l'ensemble de l'organisation.\n\nLe demandeur retenu\n• Expérience approfondie en planification et analyse financières, contrôle, finances d'entreprise ou fonctions connexes de leadership financier.\n• Expérience éprouvée des activités de FP&A dans un environnement international et multi-marchés.\n• Des compétences solides en partenariat d'affaires et en gestion des intervenants, avec la capacité d'influencer les cadres supérieurs.\n• Expérience démontrée à l'origine des processus de gestion du rendement, de budgétisation, de prévision et de planification stratégique.\n• L'expérience dans un environnement favorable au consommateur est un atout important\n• Excellentes capacités d'analyse associées à un fort acuité commerciale.\n• Expérience de diriger et de développer des équipes hautement performantes dans des organisations complexes.\n• Diplôme en finance, comptabilité, économie, administration des affaires ou un domaine connexe. Les qualifications professionnelles sont avantageuses.\n\nCe qui est en offre\n• Exposition directe au leadership exécutif et à la prise de décisions stratégiques.\n• Influence sur la performance opérationnelle et la stratégie financière.\n• Possibilité de diriger une fonction financière mondiale au sein d'une organisation internationale complexe."
-      },
-      "location": "Zürich, Switzerland",
-      "canton": "ZH",
-      "url": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
-      "source": "Michael Page Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.480Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T22:04:09.115Z",
-      "salaryMin": 176500,
-      "salaryMax": 375000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 176500,
-          "maxValue": 375000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:06:31.480Z",
+      "validThrough": "2027-01-23T21:21:30.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +744,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-zurich/ref/jn-102026-7126910",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.480Z",
+      "crawledAt": "2026-12-24T21:21:30.602Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -863,7 +793,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.480Z",
+      "validThrough": "2027-01-23T21:21:30.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -898,7 +828,7 @@
       "url": "https://www.pageexecutive.com/job-detail/medical-director/ref/jn-122026-7159735",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.479Z",
+      "crawledAt": "2026-12-24T21:21:30.601Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -947,7 +877,77 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:06:31.479Z",
+      "validThrough": "2027-03-04T21:21:30.601Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "michaelpage-f09ea684be2c",
+      "slug": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
+      "slugByLocale": {
+        "it": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
+        "en": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
+        "de": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684",
+        "fr": "head-of-group-financial-planning-analysis-michael-page-zurich-switzerland-f09ea684"
+      },
+      "slugDisambiguator": "f09ea684",
+      "company": "Michael Page",
+      "companyKey": "michaelpage",
+      "companyDomain": "pageexecutive.com",
+      "title": "Head of Group Financial Planning & Analysis",
+      "titleByLocale": {
+        "it": "Responsabile Group Financial Planning & Analysis",
+        "en": "Head of Group Financial Planning & Analysis",
+        "de": "Leiter Group Financial Planning & Analysis",
+        "fr": "Responsable Group Financial Planning & Analysis"
+      },
+      "description": "About Our Client\nOur client is an international organization operating across multiple markets.\n\nJob Description\n• Lead the global FP&A function, overseeing budgeting, forecasting, long-range planning, and performance management processes.\n• Translate corporate strategy into financial plans, targets, and actionable business priorities.\n• Provide forward-looking financial insights, identifying risks and opportunities to support executive decision-making.\n• Partner with senior business leaders and finance teams across regions to drive financial performance and accountability.\n• Establish and monitor key financial and operational performance indicators.\n• Lead performance reviews, variance analyses, and strategic planning cycles.\n• Drive continuous improvement of planning processes, reporting capabilities, and analytical frameworks.\n• Manage and develop a small FP&A team while fostering collaboration across the organization.\n\nThe Successful Applicant\n• Extensive experience in Financial Planning & Analysis, Controlling, Corporate Finance, or related finance leadership functions.\n• Proven track record leading FP&A activities within an international and multi-market environment.\n• Strong business partnering and stakeholder management skills, with the ability to influence senior executives.\n• Demonstrated experience driving performance management, budgeting, forecasting, and strategic planning processes.\n• Experience within a Consumer Good environment is a strong asset\n• Excellent analytical capabilities combined with strong commercial acumen.\n• Experience leading and developing high-performing teams in complex organizations.\n• Degree in Finance, Accounting, Economics, Business Administration, or a related field. Professional qualifications are advantageous.\n\nWhat's on Offer\n• Direct exposure to executive leadership and strategic decision-making.\n• Influence on business performance and financial strategy.\n• Opportunity to lead a global finance function within a complex international organization.",
+      "descriptionByLocale": {
+        "it": "Informazioni sul nostro cliente\nIl nostro cliente è un'organizzazione internazionale che opera su più mercati.\n\nDescrizione del lavoro\n• Guidare la funzione FP&A globale, supervisionare i processi di budgeting, previsione, pianificazione a lungo raggio e gestione delle prestazioni.\n• Traduci la strategia aziendale in piani finanziari, obiettivi e priorità aziendali attuabili.\n• Fornire approfondimenti finanziari previsionali, identificare i rischi e le opportunità per sostenere il processo decisionale esecutivo.\n• Partner con senior business leader e team di finanza in tutte le regioni per guidare le prestazioni finanziarie e la responsabilità.\n• Stabilire e monitorare i principali indicatori di performance finanziarie e operative.\n• Analisi delle prestazioni di piombo, analisi di varianza e cicli di pianificazione strategica.\n• Migliorare continuamente i processi di pianificazione, le capacità di reporting e le strutture analitiche.\n• Gestire e sviluppare un piccolo team FP&A, promuovendo la collaborazione in tutta l'organizzazione.\n\nIl candidato di successo\n• Ampia esperienza nella pianificazione finanziaria e analisi, controllo, finanza aziendale, o relative funzioni di leadership finanziaria.\n• Prove attività di track record leader nell'ambito di un ambiente internazionale e multi-mercato.\n• Forte business partner e competenze di gestione degli stakeholder, con la capacità di influenzare dirigenti senior.\n• Esperienza dimostrata che guida la gestione delle prestazioni, budgeting, previsione e processi di pianificazione strategica.\n• L'esperienza all'interno di un ambiente Consumer Good è una risorsa forte\n• Eccellente capacità analitiche combinate con forte acume commerciale.\n• Esperienza leader e sviluppo di team altamente performanti in organizzazioni complesse.\n• Laurea in finanza, contabilità, economia, amministrazione aziendale, o un campo relativo. Le qualifiche professionali sono vantaggiose.\n\nCosa c'è in Offerta\n• Esposizione diretta alla leadership esecutiva e al processo decisionale strategico.\n• Influenza sulle prestazioni aziendali e sulla strategia finanziaria.\n• Opportunità di condurre una funzione finanziaria globale all'interno di una complessa organizzazione internazionale.",
+        "en": "About Our Client\nOur client is an international organization operating across multiple markets.\n\nJob Description\n• Lead the global FP&A function, overseeing budgeting, forecasting, long-range planning, and performance management processes.\n• Translate corporate strategy into financial plans, targets, and actionable business priorities.\n• Provide forward-looking financial insights, identifying risks and opportunities to support executive decision-making.\n• Partner with senior business leaders and finance teams across regions to drive financial performance and accountability.\n• Establish and monitor key financial and operational performance indicators.\n• Lead performance reviews, variance analyses, and strategic planning cycles.\n• Drive continuous improvement of planning processes, reporting capabilities, and analytical frameworks.\n• Manage and develop a small FP&A team while fostering collaboration across the organization.\n\nThe Successful Applicant\n• Extensive experience in Financial Planning & Analysis, Controlling, Corporate Finance, or related finance leadership functions.\n• Proven track record leading FP&A activities within an international and multi-market environment.\n• Strong business partnering and stakeholder management skills, with the ability to influence senior executives.\n• Demonstrated experience driving performance management, budgeting, forecasting, and strategic planning processes.\n• Experience within a Consumer Good environment is a strong asset\n• Excellent analytical capabilities combined with strong commercial acumen.\n• Experience leading and developing high-performing teams in complex organizations.\n• Degree in Finance, Accounting, Economics, Business Administration, or a related field. Professional qualifications are advantageous.\n\nWhat's on Offer\n• Direct exposure to executive leadership and strategic decision-making.\n• Influence on business performance and financial strategy.\n• Opportunity to lead a global finance function within a complex international organization.",
+        "de": "Über unseren Kunden\nUnser Kunde ist eine internationale Organisation, die in mehreren Märkten tätig ist.\n\nStellenbeschreibung\n• Führen Sie die globale FP&A-Funktion und überwachen Sie die Budgetierung, Prognose, langfristige Planung und Performance-Management-Prozesse.\n• Übersetzen Sie die Unternehmensstrategie in Finanzpläne, Ziele und umsetzbare Geschäftsprioritäten.\n• Bieten Sie zukunftsgerichtete finanzielle Einblicke und identifizieren Sie Risiken und Möglichkeiten, um die Entscheidungsfindung der Führungskräfte zu unterstützen.\n• Partnerschaft mit leitenden Führungskräften und Finanzteams in allen Regionen, um die finanzielle Leistung und Rechenschaftspflicht zu fördern.\n• Festlegung und Überwachung der wichtigsten finanziellen und operativen Leistungsindikatoren.\n• Lead Performance Reviews, Varianzanalysen und strategische Planungszyklen.\n• Führen Sie die kontinuierliche Verbesserung von Planungsprozessen, Berichtsfähigkeiten und analytischen Rahmenbedingungen voran.\n• Verwalten und entwickeln Sie ein kleines FP & A-Team und fördern Sie die Zusammenarbeit im gesamten Unternehmen.\n\nDer erfolgreiche Bewerber\n• Umfangreiche Erfahrung in Finanzplanung und -analyse, Controlling, Corporate Finance oder verwandten Führungsfunktionen im Finanzbereich.\n• Nachgewiesene Erfolgsbilanz führender FP&A-Aktivitäten in einem internationalen und multi-marktorientierten Umfeld.\n• Starke Geschäftspartner- und Stakeholder-Management-Fähigkeiten mit der Fähigkeit, Führungskräfte zu beeinflussen.\n• Demonstrierte Erfahrung in den Bereichen Performance Management, Budgetierung, Prognose und strategische Planungsprozesse.\n• Erfahrung in einer Consumer Good Umgebung ist ein starkes Kapital\n• Hervorragende analytische Fähigkeiten kombiniert mit starkem kommerziellem Scharfsinn.\n• Erleben Sie die Leitung und Entwicklung leistungsstarker Teams in komplexen Organisationen.\n• Abschluss in Finanzen, Rechnungswesen, Wirtschaft, Betriebswirtschaft oder einem verwandten Bereich. Berufsqualifikationen sind vorteilhaft.\n\nWas ist im Angebot\n• Direkte Exposition gegenüber Führungskräften und strategischen Entscheidungen.\n• Einfluss auf die Geschäftsleistung und die Finanzstrategie.\n• Möglichkeit, eine globale Finanzfunktion innerhalb einer komplexen internationalen Organisation zu führen.",
+        "fr": "À propos de notre client\nNotre client est une organisation internationale opérant sur plusieurs marchés.\n\nDescription de l'emploi\n• Diriger la fonction globale des FP et A, superviser les processus de budgétisation, de prévision, de planification à long terme et de gestion du rendement.\n• Traduire la stratégie d'entreprise en plans financiers, cibles et priorités opérationnelles réalisables.\n• Fournir des renseignements financiers prospectifs, en identifiant les risques et les possibilités d'appuyer la prise de décisions par les cadres.\n• Établir des partenariats avec des chefs d'entreprise et des équipes financières de toutes les régions pour stimuler le rendement financier et la reddition de comptes.\n• Établir et surveiller les principaux indicateurs de rendement financier et opérationnel.\n• Diriger les examens du rendement, les analyses des écarts et les cycles de planification stratégique.\n• Favoriser l'amélioration continue des processus de planification, des capacités de rapport et des cadres analytiques.\n• Gérer et développer une petite équipe de FP&A tout en favorisant la collaboration dans l'ensemble de l'organisation.\n\nLe demandeur retenu\n• Expérience approfondie en planification et analyse financières, contrôle, finances d'entreprise ou fonctions connexes de leadership financier.\n• Expérience éprouvée des activités de FP&A dans un environnement international et multi-marchés.\n• Des compétences solides en partenariat d'affaires et en gestion des intervenants, avec la capacité d'influencer les cadres supérieurs.\n• Expérience démontrée à l'origine des processus de gestion du rendement, de budgétisation, de prévision et de planification stratégique.\n• L'expérience dans un environnement favorable au consommateur est un atout important\n• Excellentes capacités d'analyse associées à un fort acuité commerciale.\n• Expérience de diriger et de développer des équipes hautement performantes dans des organisations complexes.\n• Diplôme en finance, comptabilité, économie, administration des affaires ou un domaine connexe. Les qualifications professionnelles sont avantageuses.\n\nCe qui est en offre\n• Exposition directe au leadership exécutif et à la prise de décisions stratégiques.\n• Influence sur la performance opérationnelle et la stratégie financière.\n• Possibilité de diriger une fonction financière mondiale au sein d'une organisation internationale complexe."
+      },
+      "location": "Zürich, Switzerland",
+      "canton": "ZH",
+      "url": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
+      "source": "Michael Page Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T21:21:30.601Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Finanza",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-04",
+      "postedDate": "2026-12-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.pageexecutive.com/job-detail/head-group-financial-planning-analysis/ref/jn-112026-7156237",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-04T22:04:09.115Z",
+      "salaryMin": 176500,
+      "salaryMax": 375000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 176500,
+          "maxValue": 375000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T21:21:30.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -982,7 +982,7 @@
       "url": "https://www.pageexecutive.com/job-detail/vp-strategic-ventures-ai/ref/jn-102026-7136619",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.478Z",
+      "crawledAt": "2026-12-24T21:21:30.600Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1040,7 +1040,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:06:31.478Z",
+      "validThrough": "2027-01-27T21:21:30.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1075,7 +1075,7 @@
       "url": "https://www.pageexecutive.com/job-detail/directeurtrice-de-limmobilier-ad-interim-secteur-public/ref/jn-122026-7169224",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:06:31.477Z",
+      "crawledAt": "2026-12-24T21:21:30.599Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1124,7 +1124,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:06:31.477Z",
+      "validThrough": "2027-03-21T21:21:30.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1159,7 +1159,7 @@
       "url": "https://www.pageexecutive.com/job-detail/vp-hospitality-private-estate/ref/jn-122026-7156613",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.476Z",
+      "crawledAt": "2026-12-24T21:21:30.598Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1205,7 +1205,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:06:31.476Z",
+      "validThrough": "2027-03-01T21:21:30.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1240,7 +1240,7 @@
       "url": "https://www.pageexecutive.com/job-detail/head-private-banking-switzerland-benelux-markets/ref/jn-102026-7132672",
       "source": "Michael Page Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:06:31.475Z",
+      "crawledAt": "2026-12-24T21:21:30.597Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1275,7 +1275,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:06:31.475Z",
+      "validThrough": "2027-01-23T21:21:30.597Z",
       "validThroughSource": "last-observed-window"
     }
   ]

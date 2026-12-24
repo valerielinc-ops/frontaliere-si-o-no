@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-le-noirmont",
-  "assembledAt": "2026-12-24T09:15:20.844Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:29:37.575Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "title": "Responsable du service (F/H) 80%",
@@ -27,7 +27,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-16T09:15:20.555Z",
+      "validThrough": "2027-03-15T21:29:37.315Z",
       "description": "La Clinique Le Noirmont, centre de réadaptation situé dans une région idyllique, au cœur des Franches-Montagnes, recherche pour une entrée en fonction de suite ou à convenir: un(e) responsable du service en salle à manger et cafétéria (80%) Profil\n\n• vous êtes au bénéfice du CFC de spécialiste en restauration (le brevet est un\n\natout).\n\n• Vous avez de l’expérience dans le service en salle et la gestion d’équipe (env. 15\n\npersonnes).\n\n• Vous êtes de langue maternelle française ou allemande, avec de bonnes\n\nconnaissances de l’autre langue.\n\n• Vous maîtrisez les programmes informatiques de base (outlook, protel, pep).\n\nNous vous offrons\n\n• Nous vous offrons une place stable dans un environnement privilégié, au sein d’une\n\nclinique réputée dans toute la Suisse.\n\n• Prestations sociales attractives, en particulier en matière de prévoyance\n\nprofessionnelle.\n\n• Des possibilités de perfectionnement.\n\nRenseignements: M. Pascal Aubert, Chef du service Hôtelier, 032 957 55 20, pascal.aubert@clen.ch\n\nPostulations, avec documents usuels à:\n\nClinique Le Noirmont, Ressources humaines, Ch. de Roc-Montès 20, 2340 Le Noirmont, rh@clen.ch",
       "titleByLocale": {
         "it": "Responsabile del servizio (M/F) 80%",
@@ -80,7 +80,161 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-24T09:15:20.555Z",
+      "crawledAt": "2026-12-24T21:29:37.315Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddress": "Le Noirmont",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "title": "ASSC (F/H) 80%-100%",
+      "slug": "assc-f-h-80-100-clinique-le-noirmont",
+      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1053",
+      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
+      "company": "Clinique Le Noirmont",
+      "companyKey": "clinique-le-noirmont",
+      "companyDomain": "cliniquelenoirmont.ch",
+      "location": "Le Noirmont",
+      "addressLocality": "Le Noirmont",
+      "addressRegion": "JU",
+      "postalCode": "2340",
+      "addressCountry": "CH",
+      "canton": "JU",
+      "country": "CH",
+      "category": "health",
+      "sector": "Réadaptation cardiovasculaire et médecine interne",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "source": "clinique-le-noirmont-dedicated-crawler",
+      "sourceLang": "fr",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-01-29T21:29:37.315Z",
+      "description": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche afin de compléter son équipe, pour une entrée en fonction de suite ou à convenir: un(e) ASSC à 80% - 100%\n\nVotre profil:\n\n• vous êtes titulaire du CFC d’Assistant(e) en soins et santé communautaire\n\n• vous êtes idéalement au bénéfice du cours de formateur en entreprise (FEE) pour la prise en\n\ncharge des apprentis ASSC\n\n• 2 ans d’expérience en soins hospitaliers aigus souhaitée\n\n• vous êtes de langue maternelle française ou allemande, avec de bonnes connaissances de\n\nl’autre langue\n\nNous vous offrons:\n\n• une place stable dans une équipe multidisciplinaire dynamique et expérimentée\n\n• un travail intéressant dans un environnement privilégié\n\n• de larges possibilités de perfectionnement\n\n• des conditions de prévoyance professionnelle attractives\n\nRenseignements: Corinne Villard, Cheffe des Soins, 032 957 56 50, corinne.villard@clen.ch\n\nPostulations avec CV et documents usuels:\n\nClinique Le Noirmont, Ressources humaines, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Délai de postulation: 26 novembre 2026",
+      "titleByLocale": {
+        "it": "ASSC (M/F) 80%-100%",
+        "en": "ASSC (M/F) 80%-100%",
+        "de": "ASSC (M/W) 80%-100%",
+        "fr": "ASSC (F/H) 80%-100%"
+      },
+      "descriptionByLocale": {
+        "it": "Il Clinique Le Noirmont, il principale centro di riabilitazione nel suo campo di attività, situato in una regione idilliaca, nel cuore delle Franches-Montagnes, sta cercando di completare il suo team, per un inizio di fila o per concordare: un ASSC all'80% - 100%\n\nIl tuo profilo:\n\n• Lei è il titolare del CWC di assistenza sanitaria e di assistenza sanitaria comunitaria\n\n• sei idealmente a beneficio del corso di formazione in azienda (FEE) per l'assunzione\n\ncarica di apprendisti ASSC\n\n• 2 anni di esperienza nella cura ospedaliera acuta desiderata\n\n• sei lingua madre francese o tedesca, con buona conoscenza\n\nAltre lingue\n\nVi offriamo:\n\n• un posto stabile in un team multidisciplinare dinamico ed esperto\n\n• interessante lavoro in un ambiente privilegiato\n\n• ampie opportunità di sviluppo\n\n• condizioni di lavoro\n\nInformazioni: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulazioni con CV e documenti abituali:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Termine ultimo per l'applicazione: 26 novembre 2026",
+        "en": "The Clinique Le Noirmont, the leading rehabilitation centre in its field of activity, located in an idyllic region, in the heart of the Franches-Montagnes, is looking to complete its team, for a start in a row or to agree: an ASSC at 80% - 100%\n\nYour profile:\n\n• you are the holder of the CWC of Community Care and Health Assistance\n\n• you are ideally to the benefit of the course of trainer in company (FEE) for the taking in\n\ncharge of apprentices ASSC\n\n• 2 years of experience in acute hospital care desired\n\n• you are French or German mother tongue, with good knowledge of\n\nOther language\n\nWe offer you:\n\n• a stable place in a dynamic and experienced multidisciplinary team\n\n• interesting work in a privileged environment\n\n• broad development opportunities\n\n• attractive occupational pension conditions\n\nInformation: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulations with CV and usual documents:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Deadline for application: 26 November 2026",
+        "de": "Die Clinique Le Noirmont, das führende Rehabilitationszentrum in ihrem Tätigkeitsbereich, befindet sich in einer idyllischen Region, im Herzen der Franches-Montagnes, sucht sein Team zu vervollständigen, für einen Start in Folge oder zu vereinbaren: ein ASSC bei 80% - 100%\n\nIhr Profil:\n\n• Sie sind Inhaber des CWÜ für Pflege und Gesundheitsfürsorge\n\n• Sie sind ideal zum Vorteil des Kurses Trainer in Unternehmen (FEE) für die Aufnahme in\n\nGebühr für Auszubildende ASSC\n\n• 2 Jahre Erfahrung in akuter Krankenhausversorgung gewünscht\n\n• Sie sind Französisch oder Deutsch Muttersprache, mit guten Kenntnissen von\n\nAndere Sprache\n\nWir bieten Ihnen:\n\n• ein stabiler Platz in einem dynamischen und erfahrenen multidisziplinären Team\n\n• Interessante Arbeit in einem privilegierten Umfeld\n\n• Breite Entwicklungsmöglichkeiten\n\n• attraktive betriebliche Altersversorgung\n\nInformationen: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulationen mit Lebenslauf und üblichen Dokumenten:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Antragsfrist: 26. November 2026",
+        "fr": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche afin de compléter son équipe, pour une entrée en fonction de suite ou à convenir: un(e) ASSC à 80% - 100%\n\nVotre profil:\n\n• vous êtes titulaire du CFC d’Assistant(e) en soins et santé communautaire\n\n• vous êtes idéalement au bénéfice du cours de formateur en entreprise (FEE) pour la prise en\n\ncharge des apprentis ASSC\n\n• 2 ans d’expérience en soins hospitaliers aigus souhaitée\n\n• vous êtes de langue maternelle française ou allemande, avec de bonnes connaissances de\n\nl’autre langue\n\nNous vous offrons:\n\n• une place stable dans une équipe multidisciplinaire dynamique et expérimentée\n\n• un travail intéressant dans un environnement privilégié\n\n• de larges possibilités de perfectionnement\n\n• des conditions de prévoyance professionnelle attractives\n\nRenseignements: Corinne Villard, Cheffe des Soins, 032 957 56 50, corinne.villard@clen.ch\n\nPostulations avec CV et documents usuels:\n\nClinique Le Noirmont, Ressources humaines, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Délai de postulation: 26 novembre 2026"
+      },
+      "slugByLocale": {
+        "it": "assc-f-h-80-100-clinique-le-noirmont",
+        "en": "assc-f-h-80-100-clinique-le-noirmont",
+        "de": "assc-f-h-80-100-clinique-le-noirmont",
+        "fr": "assc-f-h-80-100-clinique-le-noirmont"
+      },
+      "_meta": {
+        "sourceIdentifier": "dl:1053"
+      },
+      "id": "clinique-le-noirmont-f87c89ba1a26",
+      "firstSeenAt": "2026-10-30T21:55:42.507Z",
+      "salaryMin": 84500,
+      "salaryMax": 120000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84500,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-24T21:29:37.315Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddress": "Le Noirmont",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "title": "Places d'apprentissage 2027",
+      "slug": "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont-12de32d837",
+      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1061",
+      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
+      "company": "Clinique Le Noirmont",
+      "companyKey": "clinique-le-noirmont",
+      "companyDomain": "cliniquelenoirmont.ch",
+      "location": "Le Noirmont",
+      "addressLocality": "Le Noirmont",
+      "addressRegion": "JU",
+      "postalCode": "2340",
+      "addressCountry": "CH",
+      "canton": "JU",
+      "country": "CH",
+      "category": "health",
+      "sector": "Réadaptation cardiovasculaire et médecine interne",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "source": "clinique-le-noirmont-dedicated-crawler",
+      "sourceLang": "fr",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-01-23T21:29:37.315Z",
+      "description": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche des apprentis pour le 1er août 2027: Gestionnaire en hôtellerie-intendance CFC Spécialiste en restauration CFC Cuisinier(-ère) CFC Nos apprenti(e)s bénéficient de conditions de travail agréables et découvrent le domaine de la santé avec la grande expérience et le soutien d’une équipe dynamique et conviviale. Envoyez votre postulation avec vos bulletins de notes, délai au 30 novembre 2026, à: rh@clen.ch\n\nRenseignements pour ces postes:\n\nM. Mathieu Monnerat, 032 957 55 01",
+      "titleByLocale": {
+        "it": "Luoghi di apprendimento 2027",
+        "en": "Learning places 2027",
+        "de": "Lernorte 2027",
+        "fr": "Places d'apprentissage 2027"
+      },
+      "descriptionByLocale": {
+        "it": "La Clinique Le Noirmont, un centro di riabilitazione leader nel suo campo, situato in una regione idilliaca nel cuore delle Franches-Montagnes, è alla ricerca di apprendisti per il 1° agosto 2027: ASSC CFC Medical Assistant EFZ Hotel Manager-Stewardship EFZ Restaurant Specialist EFZ Cook EFZ I nostri apprendisti beneficiano di condizioni di lavoro piacevoli e scoprono il settore sanitario grazie all'ampia esperienza e al supporto di un team dinamico e cordiale. Invia la tua candidatura con le tue pagelline, scadenza 30 novembre 2026, a: rh@clen.ch Informazioni per queste posizioni: Sig. Mathieu Monnerat, 032 957 55 01",
+        "en": "Clinique Le Noirmont, a leading rehabilitation centre in its field of activity, located in an idyllic region in the heart of the Franches-Montagnes, is looking for apprentices for 1 August 2027: ASSC CFC Medical Assistant EFZ Hotel Manager-Stewardship EFZ Restaurant Specialist EFZ Cook EFZ Our apprentices benefit from pleasant working conditions and discover the health sector with the extensive experience and support of a dynamic and friendly team. Send your application with your report cards, deadline 30 November 2026, to: rh@clen.ch Information for these positions: Mr. Mathieu Monnerat, 032 957 55 01",
+        "de": "Clinique Le Noirmont, ein führendes Rehabilitationszentrum in seinem Tätigkeitsbereich, gelegen in einer idyllischen Region im Herzen der Franches-Montagnes, sucht Auszubildende für den 1. August 2027: ASSC CFC Medizinischer Assistent EFZ Hotelmanager-Stewardship EFZ Restaurantspezialist EFZ Koch EFZ Unsere Auszubildenden profitieren von angenehmen Arbeitsbedingungen und entdecken den Gesundheitssektor mit der umfassenden Erfahrung und Unterstützung eines dynamischen und freundlichen Teams. Senden Sie Ihre Bewerbung mit Ihren Zeugnissen, Stichtag 30. November 2026, an: rh@clen.ch Informationen zu diesen Positionen: Herr Mathieu Monnerat, 032 957 55 01",
+        "fr": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche des apprentis pour le 1er août 2027: Gestionnaire en hôtellerie-intendance CFC Spécialiste en restauration CFC Cuisinier(-ère) CFC Nos apprenti(e)s bénéficient de conditions de travail agréables et découvrent le domaine de la santé avec la grande expérience et le soutien d’une équipe dynamique et conviviale. Envoyez votre postulation avec vos bulletins de notes, délai au 30 novembre 2026, à: rh@clen.ch\n\nRenseignements pour ces postes:\n\nM. Mathieu Monnerat, 032 957 55 01"
+      },
+      "slugByLocale": {
+        "it": "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont-12de32d837",
+        "en": "learning-places-2027-clinique-le-noirmont-le-noirmont",
+        "de": "lernorte-2027-clinique-le-noirmont-le-noirmont",
+        "fr": "places-d-apprentissage-2027-clinique-le-noirmont"
+      },
+      "_meta": {
+        "sourceIdentifier": "dl:1061"
+      },
+      "id": "clinique-le-noirmont-1d12aba28699",
+      "previousSlugs": [
+        "places-d-apprentissage-2027-clinique-le-noirmont",
+        "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "places-d-apprentissage-2027-clinique-le-noirmont",
+          "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont"
+        ],
+        "en": [
+          "places-d-apprentissage-2027-clinique-le-noirmont"
+        ],
+        "de": [
+          "places-d-apprentissage-2027-clinique-le-noirmont"
+        ]
+      },
+      "firstSeenAt": "2026-08-12T10:17:37.356Z",
+      "salaryMin": 9000,
+      "salaryMax": 16500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 9000,
+          "maxValue": 16500,
+          "unitText": "YEAR"
+        }
+      },
+      "crawledAt": "2026-12-24T21:29:37.315Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
@@ -164,7 +318,9 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T21:29:31.475Z"
     },
     {
       "title": "Diététicien (F/H) 90%",
@@ -247,76 +403,9 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "title": "ASSC (F/H) 80%-100%",
-      "slug": "assc-f-h-80-100-clinique-le-noirmont",
-      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1053",
-      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
-      "company": "Clinique Le Noirmont",
-      "companyKey": "clinique-le-noirmont",
-      "companyDomain": "cliniquelenoirmont.ch",
-      "location": "Le Noirmont",
-      "addressLocality": "Le Noirmont",
-      "addressRegion": "JU",
-      "postalCode": "2340",
-      "addressCountry": "CH",
-      "canton": "JU",
-      "country": "CH",
-      "category": "health",
-      "sector": "Réadaptation cardiovasculaire et médecine interne",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "source": "clinique-le-noirmont-dedicated-crawler",
-      "sourceLang": "fr",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-01-29T09:15:20.555Z",
-      "description": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche afin de compléter son équipe, pour une entrée en fonction de suite ou à convenir: un(e) ASSC à 80% - 100%\n\nVotre profil:\n\n• vous êtes titulaire du CFC d’Assistant(e) en soins et santé communautaire\n\n• vous êtes idéalement au bénéfice du cours de formateur en entreprise (FEE) pour la prise en\n\ncharge des apprentis ASSC\n\n• 2 ans d’expérience en soins hospitaliers aigus souhaitée\n\n• vous êtes de langue maternelle française ou allemande, avec de bonnes connaissances de\n\nl’autre langue\n\nNous vous offrons:\n\n• une place stable dans une équipe multidisciplinaire dynamique et expérimentée\n\n• un travail intéressant dans un environnement privilégié\n\n• de larges possibilités de perfectionnement\n\n• des conditions de prévoyance professionnelle attractives\n\nRenseignements: Corinne Villard, Cheffe des Soins, 032 957 56 50, corinne.villard@clen.ch\n\nPostulations avec CV et documents usuels:\n\nClinique Le Noirmont, Ressources humaines, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Délai de postulation: 26 novembre 2026",
-      "titleByLocale": {
-        "it": "ASSC (M/F) 80%-100%",
-        "en": "ASSC (M/F) 80%-100%",
-        "de": "ASSC (M/W) 80%-100%",
-        "fr": "ASSC (F/H) 80%-100%"
-      },
-      "descriptionByLocale": {
-        "it": "Il Clinique Le Noirmont, il principale centro di riabilitazione nel suo campo di attività, situato in una regione idilliaca, nel cuore delle Franches-Montagnes, sta cercando di completare il suo team, per un inizio di fila o per concordare: un ASSC all'80% - 100%\n\nIl tuo profilo:\n\n• Lei è il titolare del CWC di assistenza sanitaria e di assistenza sanitaria comunitaria\n\n• sei idealmente a beneficio del corso di formazione in azienda (FEE) per l'assunzione\n\ncarica di apprendisti ASSC\n\n• 2 anni di esperienza nella cura ospedaliera acuta desiderata\n\n• sei lingua madre francese o tedesca, con buona conoscenza\n\nAltre lingue\n\nVi offriamo:\n\n• un posto stabile in un team multidisciplinare dinamico ed esperto\n\n• interessante lavoro in un ambiente privilegiato\n\n• ampie opportunità di sviluppo\n\n• condizioni di lavoro\n\nInformazioni: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulazioni con CV e documenti abituali:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Termine ultimo per l'applicazione: 26 novembre 2026",
-        "en": "The Clinique Le Noirmont, the leading rehabilitation centre in its field of activity, located in an idyllic region, in the heart of the Franches-Montagnes, is looking to complete its team, for a start in a row or to agree: an ASSC at 80% - 100%\n\nYour profile:\n\n• you are the holder of the CWC of Community Care and Health Assistance\n\n• you are ideally to the benefit of the course of trainer in company (FEE) for the taking in\n\ncharge of apprentices ASSC\n\n• 2 years of experience in acute hospital care desired\n\n• you are French or German mother tongue, with good knowledge of\n\nOther language\n\nWe offer you:\n\n• a stable place in a dynamic and experienced multidisciplinary team\n\n• interesting work in a privileged environment\n\n• broad development opportunities\n\n• attractive occupational pension conditions\n\nInformation: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulations with CV and usual documents:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Deadline for application: 26 November 2026",
-        "de": "Die Clinique Le Noirmont, das führende Rehabilitationszentrum in ihrem Tätigkeitsbereich, befindet sich in einer idyllischen Region, im Herzen der Franches-Montagnes, sucht sein Team zu vervollständigen, für einen Start in Folge oder zu vereinbaren: ein ASSC bei 80% - 100%\n\nIhr Profil:\n\n• Sie sind Inhaber des CWÜ für Pflege und Gesundheitsfürsorge\n\n• Sie sind ideal zum Vorteil des Kurses Trainer in Unternehmen (FEE) für die Aufnahme in\n\nGebühr für Auszubildende ASSC\n\n• 2 Jahre Erfahrung in akuter Krankenhausversorgung gewünscht\n\n• Sie sind Französisch oder Deutsch Muttersprache, mit guten Kenntnissen von\n\nAndere Sprache\n\nWir bieten Ihnen:\n\n• ein stabiler Platz in einem dynamischen und erfahrenen multidisziplinären Team\n\n• Interessante Arbeit in einem privilegierten Umfeld\n\n• Breite Entwicklungsmöglichkeiten\n\n• attraktive betriebliche Altersversorgung\n\nInformationen: Corinne Villard, Head of Care, 032 957-5650, corinne.villard@clen.ch\n\nPostulationen mit Lebenslauf und üblichen Dokumenten:\n\nClinique Le Noirmont, Human Resources, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Antragsfrist: 26. November 2026",
-        "fr": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche afin de compléter son équipe, pour une entrée en fonction de suite ou à convenir: un(e) ASSC à 80% - 100%\n\nVotre profil:\n\n• vous êtes titulaire du CFC d’Assistant(e) en soins et santé communautaire\n\n• vous êtes idéalement au bénéfice du cours de formateur en entreprise (FEE) pour la prise en\n\ncharge des apprentis ASSC\n\n• 2 ans d’expérience en soins hospitaliers aigus souhaitée\n\n• vous êtes de langue maternelle française ou allemande, avec de bonnes connaissances de\n\nl’autre langue\n\nNous vous offrons:\n\n• une place stable dans une équipe multidisciplinaire dynamique et expérimentée\n\n• un travail intéressant dans un environnement privilégié\n\n• de larges possibilités de perfectionnement\n\n• des conditions de prévoyance professionnelle attractives\n\nRenseignements: Corinne Villard, Cheffe des Soins, 032 957 56 50, corinne.villard@clen.ch\n\nPostulations avec CV et documents usuels:\n\nClinique Le Noirmont, Ressources humaines, Ch. de Roc Montès 20, 2340 Le Noirmont, rh@clen.ch Délai de postulation: 26 novembre 2026"
-      },
-      "slugByLocale": {
-        "it": "assc-f-h-80-100-clinique-le-noirmont",
-        "en": "assc-f-h-80-100-clinique-le-noirmont",
-        "de": "assc-f-h-80-100-clinique-le-noirmont",
-        "fr": "assc-f-h-80-100-clinique-le-noirmont"
-      },
-      "_meta": {
-        "sourceIdentifier": "dl:1053"
-      },
-      "id": "clinique-le-noirmont-f87c89ba1a26",
-      "firstSeenAt": "2026-10-30T21:55:42.507Z",
-      "salaryMin": 84500,
-      "salaryMax": 120000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84500,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "crawledAt": "2026-12-24T09:15:20.555Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Le Noirmont",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T21:29:31.475Z"
     },
     {
       "title": "Responsable technique et sécurité (F/H) 80%-100%",
@@ -399,92 +488,9 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "title": "Places d'apprentissage 2027",
-      "slug": "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont-12de32d837",
-      "url": "https://www.cliniquelenoirmont.ch/FileDownload/Download/1061",
-      "applyUrl": "https://www.cliniquelenoirmont.ch/La-clinique/Offres-demploi",
-      "company": "Clinique Le Noirmont",
-      "companyKey": "clinique-le-noirmont",
-      "companyDomain": "cliniquelenoirmont.ch",
-      "location": "Le Noirmont",
-      "addressLocality": "Le Noirmont",
-      "addressRegion": "JU",
-      "postalCode": "2340",
-      "addressCountry": "CH",
-      "canton": "JU",
-      "country": "CH",
-      "category": "health",
-      "sector": "Réadaptation cardiovasculaire et médecine interne",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "source": "clinique-le-noirmont-dedicated-crawler",
-      "sourceLang": "fr",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-01-23T09:15:20.555Z",
-      "description": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche des apprentis pour le 1er août 2027: Gestionnaire en hôtellerie-intendance CFC Spécialiste en restauration CFC Cuisinier(-ère) CFC Nos apprenti(e)s bénéficient de conditions de travail agréables et découvrent le domaine de la santé avec la grande expérience et le soutien d’une équipe dynamique et conviviale. Envoyez votre postulation avec vos bulletins de notes, délai au 30 novembre 2026, à: rh@clen.ch\n\nRenseignements pour ces postes:\n\nM. Mathieu Monnerat, 032 957 55 01",
-      "titleByLocale": {
-        "it": "Luoghi di apprendimento 2027",
-        "en": "Learning places 2027",
-        "de": "Lernorte 2027",
-        "fr": "Places d'apprentissage 2027"
-      },
-      "descriptionByLocale": {
-        "it": "La Clinique Le Noirmont, un centro di riabilitazione leader nel suo campo, situato in una regione idilliaca nel cuore delle Franches-Montagnes, è alla ricerca di apprendisti per il 1° agosto 2027: ASSC CFC Medical Assistant EFZ Hotel Manager-Stewardship EFZ Restaurant Specialist EFZ Cook EFZ I nostri apprendisti beneficiano di condizioni di lavoro piacevoli e scoprono il settore sanitario grazie all'ampia esperienza e al supporto di un team dinamico e cordiale. Invia la tua candidatura con le tue pagelline, scadenza 30 novembre 2026, a: rh@clen.ch Informazioni per queste posizioni: Sig. Mathieu Monnerat, 032 957 55 01",
-        "en": "Clinique Le Noirmont, a leading rehabilitation centre in its field of activity, located in an idyllic region in the heart of the Franches-Montagnes, is looking for apprentices for 1 August 2027: ASSC CFC Medical Assistant EFZ Hotel Manager-Stewardship EFZ Restaurant Specialist EFZ Cook EFZ Our apprentices benefit from pleasant working conditions and discover the health sector with the extensive experience and support of a dynamic and friendly team. Send your application with your report cards, deadline 30 November 2026, to: rh@clen.ch Information for these positions: Mr. Mathieu Monnerat, 032 957 55 01",
-        "de": "Clinique Le Noirmont, ein führendes Rehabilitationszentrum in seinem Tätigkeitsbereich, gelegen in einer idyllischen Region im Herzen der Franches-Montagnes, sucht Auszubildende für den 1. August 2027: ASSC CFC Medizinischer Assistent EFZ Hotelmanager-Stewardship EFZ Restaurantspezialist EFZ Koch EFZ Unsere Auszubildenden profitieren von angenehmen Arbeitsbedingungen und entdecken den Gesundheitssektor mit der umfassenden Erfahrung und Unterstützung eines dynamischen und freundlichen Teams. Senden Sie Ihre Bewerbung mit Ihren Zeugnissen, Stichtag 30. November 2026, an: rh@clen.ch Informationen zu diesen Positionen: Herr Mathieu Monnerat, 032 957 55 01",
-        "fr": "La Clinique Le Noirmont, centre de réadaptation leader dans son domaine d'activité, située dans une région idyllique, au cœur des Franches-Montagnes, recherche des apprentis pour le 1er août 2027: Gestionnaire en hôtellerie-intendance CFC Spécialiste en restauration CFC Cuisinier(-ère) CFC Nos apprenti(e)s bénéficient de conditions de travail agréables et découvrent le domaine de la santé avec la grande expérience et le soutien d’une équipe dynamique et conviviale. Envoyez votre postulation avec vos bulletins de notes, délai au 30 novembre 2026, à: rh@clen.ch\n\nRenseignements pour ces postes:\n\nM. Mathieu Monnerat, 032 957 55 01"
-      },
-      "slugByLocale": {
-        "it": "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont-12de32d837",
-        "en": "learning-places-2027-clinique-le-noirmont-le-noirmont",
-        "de": "lernorte-2027-clinique-le-noirmont-le-noirmont",
-        "fr": "places-d-apprentissage-2027-clinique-le-noirmont"
-      },
-      "_meta": {
-        "sourceIdentifier": "dl:1061"
-      },
-      "id": "clinique-le-noirmont-1d12aba28699",
-      "previousSlugs": [
-        "places-d-apprentissage-2027-clinique-le-noirmont",
-        "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "places-d-apprentissage-2027-clinique-le-noirmont",
-          "luoghi-di-apprendimento-2027-clinique-le-noirmont-le-noirmont"
-        ],
-        "en": [
-          "places-d-apprentissage-2027-clinique-le-noirmont"
-        ],
-        "de": [
-          "places-d-apprentissage-2027-clinique-le-noirmont"
-        ]
-      },
-      "firstSeenAt": "2026-08-12T10:17:37.356Z",
-      "salaryMin": 9000,
-      "salaryMax": 16500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 9000,
-          "maxValue": 16500,
-          "unitText": "YEAR"
-        }
-      },
-      "crawledAt": "2026-12-24T09:15:20.555Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Le Noirmont",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T21:29:31.475Z"
     }
   ]
 }

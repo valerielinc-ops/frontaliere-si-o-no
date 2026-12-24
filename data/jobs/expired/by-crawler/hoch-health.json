@@ -738,6 +738,9 @@
       "fr": [
         "assistenzarztin-arzt-medizinische-onkologie-60-100-hoch-health-st-gallen-ecdba904",
         "assistenzarztin-arzt-medizinische-onkologie-60-100-hoch-health-st-gallen"
+      ],
+      "de": [
+        "assistenzarztin-arzt-medizinische-onkologie-60-100-hoch-health-st-gallen-ecdba904"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -3620,7 +3623,8 @@
       "de": [
         "dipl-fachfrau-mann-operationstechnik-50-100-hoch-health-st-gallen-2",
         "dipl-fachfrau-mann-operationstechnik-50-100-hoch-health-ostschweiz-st-gallen",
-        "technicien-ne-diplome-e-en-salle-d-operation-50-100-hoch-health-ostschweiz-st-gallen"
+        "technicien-ne-diplome-e-en-salle-d-operation-50-100-hoch-health-ostschweiz-st-gallen",
+        "dipl-fachfrau-mann-operationstechnik-50-100-hoch-health-st-gallen-d7fe3191"
       ]
     },
     "postalCode": "9000",
@@ -4160,14 +4164,14 @@
       "dipl-pflegefachfrau-mann-als-dauernachtwache-50-100-hoch-health-st-gallen-10f7e5b2",
       "dipl-pflegefachfrau-mann-come-ausbildner-in-80-100-hoch-health-ostschweiz-st-gallen-c7c0a3ff",
       "dipl-pflegefachfrau-mann-als-ausbildner-in-80-100-hoch-health-st-gallen-bdeee0e6",
-      "dipl-pflegefachfrau-mann-come-dauernachtwache-50-100-hoch-health-ostschweiz-st-gallen",
-      "dipl-pflegefachfrau-mann-als-dauernachtwache-50-100-hoch-health-st-gallen",
-      "dipl-pflegefachfrau-mann-come-ausbildner-in-80-100-hoch-health-ostschweiz-st-gallen",
-      "dipl-pflegefachfrau-mann-als-ausbildner-in-80-100-hoch-health-st-gallen",
       "infermiere-a-diplomato-a-guardia-notturna-permanente-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
       "dipl-pflegefachfrau-mann-dauernachtwache-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
       "dipl-nurse-man-permanent-night-watch-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
-      "dipl-infirmiere-infirmiere-permanente-de-nuit-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung"
+      "dipl-infirmiere-infirmiere-permanente-de-nuit-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
+      "dipl-pflegefachfrau-mann-come-dauernachtwache-50-100-hoch-health-ostschweiz-st-gallen",
+      "dipl-pflegefachfrau-mann-als-dauernachtwache-50-100-hoch-health-st-gallen",
+      "dipl-pflegefachfrau-mann-come-ausbildner-in-80-100-hoch-health-ostschweiz-st-gallen",
+      "dipl-pflegefachfrau-mann-als-ausbildner-in-80-100-hoch-health-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -4909,8 +4913,8 @@
       "secretaire-clinique-dans-80-100-hoch-health-ostschweiz-st-gallen",
       "responsabile-del-dipartimento-100-hoch-health-ostschweiz-uznach",
       "department-manager-in-100-hoch-health-ostschweiz-st-gallen",
-      "kliniksekretar-in-80-100-hoch-health-st-gallen",
-      "lehrorthoptist-in-40-60-kantonsspital-st-gallen-kssg-hoch-festanstellung"
+      "lehrorthoptist-in-40-60-kantonsspital-st-gallen-kssg-hoch-festanstellung",
+      "kliniksekretar-in-80-100-hoch-health-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5690,13 +5694,13 @@
       "fachfrau-mann-gesundheit-80-100-hoch-health-st-gallen-11637c74",
       "sante-professionnelle-80-100-hoch-health-ostschweiz-st-gallen-ac6e22aa",
       "specialiste-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen-d407b2ac",
+      "salute-professionale-80-100-hoch-health-ostschweiz-st-gallen-cf39a314b2",
+      "health-professional-80-100-hoch-health-ostschweiz-st-gallen",
+      "professionnels-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen",
       "fachfrau-mann-gesundheit-80-100-hoch-health-ostschweiz-st-gallen",
       "specialiste-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen",
       "specialist-man-health-80-100-hoch-health-ostschweiz-st-gallen",
-      "assistant-e-en-soins-et-sante-communautaire-80-100-hoch-health-ostschweiz-st-gallen",
-      "salute-professionale-80-100-hoch-health-ostschweiz-st-gallen-cf39a314b2",
-      "health-professional-80-100-hoch-health-ostschweiz-st-gallen",
-      "professionnels-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen"
+      "assistant-e-en-soins-et-sante-communautaire-80-100-hoch-health-ostschweiz-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5786,6 +5790,7 @@
         "salute-professionale-80-100-hoch-health-ostschweiz-st-gallen-cf39a314b2",
         "health-professional-80-100-hoch-health-ostschweiz-st-gallen",
         "professionnels-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen",
+        "assistant-e-en-soins-et-sante-communautaire-80-100-hoch-health-ostschweiz-st-gallen-b79b9c41",
         "specialiste-de-la-sante-80-100-hoch-health-ostschweiz-st-gallen",
         "assistant-e-en-soins-et-sante-communautaire-80-100-hoch-health-ostschweiz-st-gallen"
       ],
@@ -7293,12 +7298,12 @@
       "restaurantfachfrau-mann-room-service-80-100-hoch-health-st-gallen-56f90eb6",
       "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen-7d2286cd",
       "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen-c2ed6793",
+      "apprenticeship-as-a-restaurant-expert-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
+      "apprentissage-comme-expert-de-restaurant-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
       "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen",
       "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
       "restaurantfachfrau-mann-room-service-80-100-hoch-health-st-gallen",
-      "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen",
-      "apprenticeship-as-a-restaurant-expert-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
-      "apprentissage-comme-expert-de-restaurant-efz-kantonsspital-st-gallen-kssg-hoch-lehre"
+      "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7323,9 +7328,9 @@
         "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen-c2ed6793",
         "teaching-as-a-system-gassing-specialist-mann-efz-hoch-health-ostschweiz-st-gallen",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen",
-        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "apprenticeship-as-a-restaurant-expert-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
         "apprentissage-comme-expert-de-restaurant-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
+        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-st-gallen",
         "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen"
       ],
@@ -7335,9 +7340,9 @@
         "lehrstelle-als-restaurantfachfrau-mann-efz-kssg-ch",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen",
-        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "apprenticeship-as-a-restaurant-expert-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
         "apprentissage-comme-expert-de-restaurant-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
+        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-st-gallen"
       ],
       "fr": [
@@ -7345,9 +7350,9 @@
         "enseignement-en-tant-que-specialiste-du-gazage-du-systeme-mann-efz-hoch-health-ostschweiz-st-gallen",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-ostschweiz-st-gallen-7d2286cd",
         "restaurant-specialist-room-service-80-100-hoch-health-ostschweiz-st-gallen",
-        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "apprenticeship-as-a-restaurant-expert-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
         "apprentissage-comme-expert-de-restaurant-efz-kantonsspital-st-gallen-kssg-hoch-lehre",
+        "ristorante-specializzato-room-service-80-100-hoch-health-ostschweiz-st-gallen",
         "restaurantfachfrau-mann-room-service-80-100-hoch-health-st-gallen"
       ]
     },
@@ -9314,11 +9319,11 @@
       "dipl-registered-nurse-50-100-hoch-health-ostschweiz-wil",
       "infirmier-ere-diplome-e-50-100-hoch-health-ostschweiz-wil",
       "infirmier-ere-diplome-e-50-100-hoch-health-ostschweiz-wil-d523d566",
-      "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-wil",
-      "dipl-pflegefachfrau-mann-40-60-hoch-health-wil",
       "infermiere-certificato-50-100-hoch-health-ostschweiz-wil",
       "certified-nurse-50-100-hoch-health-ostschweiz-wil",
-      "infirmiere-certifiee-50-100-hoch-health-ostschweiz-wil"
+      "infirmiere-certifiee-50-100-hoch-health-ostschweiz-wil",
+      "dipl-pflegefachfrau-mann-40-60-hoch-health-ostschweiz-wil",
+      "dipl-pflegefachfrau-mann-40-60-hoch-health-wil"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -22624,6 +22629,7 @@
         "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach-618993f736",
         "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach",
         "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach-7664ed09",
+        "dipl-pflegefachfrau-mann-40-100-hoch-health-ostschweiz-uznach-c51218a9",
         "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
         "dipl-pflegefachfrau-mann-40-100-hoch-health-ostschweiz-uznach"
       ],
@@ -22657,6 +22663,7 @@
         "dipl-pflegefachfrau-mann-40-100-hoch-health-ostschweiz-uznach-c51218a9",
         "dipl-nursing-professional-40-100-kantonsspital-st-gallen-kssg-hoch-festanstellung-c4004a-c48a6da0",
         "dipl-professionnels-des-soins-infirmiers-40-100-kantonsspital-st-gallen-kssg-hoch-festanstellung-c4004a-2f8a41ad",
+        "dipl-pflegefachfrau-mann-40-100-hoch-health-uznach-b51e1238",
         "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
         "dipl-pflegefachfrau-mann-40-100-hoch-health-uznach"
       ],
@@ -27553,7 +27560,10 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-08T21:40:04.771Z",
     "previousSlugs": [
-      "assistenzarztin-arzt-100-hoch-health-st-gallen"
+      "assistenzarztin-arzt-100-hoch-health-st-gallen",
+      "assistant-doctor-doctor-100-hoch-health-ostschweiz-st-gallen",
+      "assistenzarztin-arzt-100-kssg-ch",
+      "assistant-medecin-medecin-100-hoch-health-ostschweiz-st-gallen"
     ],
     "postalCode": "9007",
     "salaryCurrency": "CHF",
@@ -27572,7 +27582,73 @@
         "firstSeenAt": "2026-06-03T13:52:34.971Z",
         "title": "Assistenzärztin/-arzt 100%"
       }
-    ]
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "path": "/cerca-lavoro-ticino/assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "path": "/en/find-jobs-st-gallen/assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "path": "/de/jobs-in-st-gallen/assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "path": "/fr/trouver-emploi-saint-gall/assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "canton": "SG"
+      },
+      {
+        "locale": "it",
+        "slug": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "path": "/cerca-lavoro-san-gallo/assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
+        "canton": "SG"
+      }
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "assistenzarztin-arzt-100-hoch-health-st-gallen"
+      ],
+      "en": [
+        "assistant-doctor-doctor-100-hoch-health-ostschweiz-st-gallen",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen"
+      ],
+      "de": [
+        "assistenzarztin-arzt-100-kssg-ch",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen"
+      ],
+      "fr": [
+        "assistant-medecin-medecin-100-hoch-health-ostschweiz-st-gallen",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistenzarztin-arzt-100-hoch-health-st-gallen": "SG"
+      },
+      "en": {
+        "assistant-doctor-doctor-100-hoch-health-ostschweiz-st-gallen": "SG",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen": "SG"
+      },
+      "de": {
+        "assistenzarztin-arzt-100-kssg-ch": "SG",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen": "SG"
+      },
+      "fr": {
+        "assistant-medecin-medecin-100-hoch-health-ostschweiz-st-gallen": "SG",
+        "assistenzarztin-arzt-100-hoch-health-st-gallen": "SG"
+      }
+    }
   },
   {
     "slug": "dipl-pflegefachfrau-mann-80-100-hoch-health-grabs-5mqtzc",
@@ -38854,8 +38930,8 @@
       "tecnico-a-diplomato-a-di-sala-operatoria-40-100-hoch-health-ostschweiz-st-gallen-88b7e6af",
       "dipl-operating-room-technician-40-100-hoch-health-ostschweiz-st-gallen-c9f07c11",
       "technicien-ne-diplome-e-en-salle-d-operation-40-100-hoch-health-ostschweiz-st-gallen-a0644974",
-      "dipl-fachfrau-mann-operationstechnik-40-100-hoch-health-st-gallen",
-      "dipl-fachfrau-mann-operationstechnik-40-100-kantonsspital-st-gallen-kssg-hoch-festanstellung"
+      "dipl-fachfrau-mann-operationstechnik-40-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
+      "dipl-fachfrau-mann-operationstechnik-40-100-hoch-health-st-gallen"
     ],
     "previousSlugsByLocale": {
       "de": [

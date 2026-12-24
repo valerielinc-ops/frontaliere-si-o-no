@@ -1,7 +1,7 @@
 {
   "crawlerKey": "geberit",
-  "assembledAt": "2026-12-24T09:15:33.452Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:29:42.375Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "geberit-1829",
@@ -34,7 +34,7 @@
       "url": "https://jobs.geberit.com/job-invite/1829/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.014Z",
+      "crawledAt": "2026-12-24T21:29:39.024Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.014Z",
+      "validThrough": "2027-01-23T21:29:39.024Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-15T11:30:58.134Z"
     },
@@ -121,7 +121,7 @@
       "url": "https://jobs.geberit.com/job-invite/1968/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.013Z",
+      "crawledAt": "2026-12-24T21:29:39.023Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -174,9 +174,99 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.013Z",
+      "validThrough": "2027-01-23T21:29:39.023Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
+    },
+    {
+      "id": "geberit-1977",
+      "slug": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "lernender-logistiker-a-lehrbeginn-2027-geberit-ch",
+        "it": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "en": "apprentice-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "fr": "apprenti-e-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Lernender Logistiker (a) - Lehrbeginn 2027",
+      "titleByLocale": {
+        "it": "Apprendista Logistiker (a) - Lehrbeginn 2027",
+        "en": "Apprentice Logistiker (a) - Lehrbeginn 2027",
+        "de": "Lernender Logistiker (a) - Lehrbeginn 2027",
+        "fr": "Apprenti/e Logistiker (a) - Lehrbeginn 2027"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nLogistici specializzati in magazzini accettano merci, controllarli in relazione al destinatario giusto, quantità e qualità. Inoltre, sono responsabili del trasporto delle merci, sia verso magazzini, produzione o spedizione. Lo stoccaggio professionale comprende vari tipi di stoccaggio, l'inventario corretto e una gestione ordinata delle merci. Quando si selezionano gli articoli, le quantità, gli articoli, la data e la qualità per tutti i possibili destinatari devono essere osservati internamente ed esternamente. Durante la fornitura e la spedizione delle merci, i diversi modi di trasporto e di spedizione devono essere utilizzati correttamente e la merce deve essere consegnata al posto giusto con documenti appropriati. Ci sono altre due discipline: distribuzione e trasporto, che fanno parte della formazione in pratica e/o teoria. I compiti principali sono:\n\n- Accettazione e conservazione delle merci\n- Ordine di raccolta e spedizione\n- Utilizzo dei sistemi di gestione del magazzino\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Scuola reale\n- Divertimento dell'attività pratica\n- Lavoro di squadra\n- Indipendenza, affidabilità\n- Flessibilità\n- Lavoro preciso\n- Godetevi il lavoro con attrezzature tecniche\n- Buona immaginazione spaziale",
+        "en": "## MAIN TASKS\n\nLogisticians specializing in warehouses accept goods, control them in relation to the right recipient, quantities and quality. Furthermore, they are responsible for transporting the goods, whether to warehouses, production or shipping. Professional storage includes various types of storage, the correct inventory and an orderly management of the goods. When picking the articles, quantities, articles, date and quality for all possible recipients must be observed internally and externally. During the provision and dispatch of the goods, different modes of transport and shipping providers must be used correctly and the goods must be delivered to the right place with appropriate documents. There are two other disciplines: distribution and transport, which are part of training in practice and/or theory. The main tasks are:\n\n- Acceptance and storage of goods\n- Order picking and dispatch\n- Use of warehouse management systems\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Real School\n- Enjoyment of practical activity\n- Teamwork\n- Independence, reliability\n- Flexibility\n- Precise work\n- Enjoy working with technical equipment\n- Good spatial imagination",
+        "de": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
+        "fr": "## PRINCIPALES TÂCHES\n\nLes logisticiens spécialisés dans les entrepôts acceptent les marchandises, les contrôlent par rapport au bon destinataire, les quantités et la qualité. De plus, ils sont responsables du transport des marchandises, que ce soit vers les entrepôts, la production ou l'expédition. L'entreposage professionnel comprend divers types d'entreposage, le bon inventaire et une gestion ordonnée des marchandises. Lors de la cueillette des articles, les quantités, les articles, la date et la qualité pour tous les destinataires possibles doivent être observés à l'intérieur et à l'extérieur. Lors de la fourniture et de l'expédition des marchandises, différents modes de transport et prestataires de services maritimes doivent être utilisés correctement et les marchandises doivent être livrées au bon endroit avec les documents appropriés. Il existe deux autres disciplines : la distribution et le transport, qui font partie de la formation en pratique et/ou en théorie. Les principales tâches sont les suivantes:\n\n- Acceptation et stockage des marchandises\n- Commande de cueillette et d'expédition\n- Utilisation des systèmes de gestion des entrepôts\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- École réelle\n- Profitez de l'activité pratique\n- Travail d'équipe\n- Indépendance, fiabilité\n- Flexibilité\n- Travaux précis\n- Profitez de travailler avec des équipements techniques\n- Bonne imagination spatiale"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:29:39.023Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Logistica",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
+        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "en": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "de": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ]
+      },
+      "salaryMin": 9600,
+      "salaryMax": 17400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 9600,
+          "maxValue": 17400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T21:29:39.023Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-20T09:49:50.659Z"
     },
     {
       "id": "geberit-1969",
@@ -209,7 +299,7 @@
       "url": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.013Z",
+      "crawledAt": "2026-12-24T21:29:39.023Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -287,187 +377,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.013Z",
+      "validThrough": "2027-01-23T21:29:39.023Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
-    },
-    {
-      "id": "geberit-1977",
-      "slug": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "lernender-logistiker-a-lehrbeginn-2027-geberit-ch",
-        "it": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "en": "apprentice-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "fr": "apprenti-e-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Lernender Logistiker (a) - Lehrbeginn 2027",
-      "titleByLocale": {
-        "it": "Apprendista Logistiker (a) - Lehrbeginn 2027",
-        "en": "Apprentice Logistiker (a) - Lehrbeginn 2027",
-        "de": "Lernender Logistiker (a) - Lehrbeginn 2027",
-        "fr": "Apprenti/e Logistiker (a) - Lehrbeginn 2027"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nLogistici specializzati in magazzini accettano merci, controllarli in relazione al destinatario giusto, quantità e qualità. Inoltre, sono responsabili del trasporto delle merci, sia verso magazzini, produzione o spedizione. Lo stoccaggio professionale comprende vari tipi di stoccaggio, l'inventario corretto e una gestione ordinata delle merci. Quando si selezionano gli articoli, le quantità, gli articoli, la data e la qualità per tutti i possibili destinatari devono essere osservati internamente ed esternamente. Durante la fornitura e la spedizione delle merci, i diversi modi di trasporto e di spedizione devono essere utilizzati correttamente e la merce deve essere consegnata al posto giusto con documenti appropriati. Ci sono altre due discipline: distribuzione e trasporto, che fanno parte della formazione in pratica e/o teoria. I compiti principali sono:\n\n- Accettazione e conservazione delle merci\n- Ordine di raccolta e spedizione\n- Utilizzo dei sistemi di gestione del magazzino\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Scuola reale\n- Divertimento dell'attività pratica\n- Lavoro di squadra\n- Indipendenza, affidabilità\n- Flessibilità\n- Lavoro preciso\n- Godetevi il lavoro con attrezzature tecniche\n- Buona immaginazione spaziale",
-        "en": "## MAIN TASKS\n\nLogisticians specializing in warehouses accept goods, control them in relation to the right recipient, quantities and quality. Furthermore, they are responsible for transporting the goods, whether to warehouses, production or shipping. Professional storage includes various types of storage, the correct inventory and an orderly management of the goods. When picking the articles, quantities, articles, date and quality for all possible recipients must be observed internally and externally. During the provision and dispatch of the goods, different modes of transport and shipping providers must be used correctly and the goods must be delivered to the right place with appropriate documents. There are two other disciplines: distribution and transport, which are part of training in practice and/or theory. The main tasks are:\n\n- Acceptance and storage of goods\n- Order picking and dispatch\n- Use of warehouse management systems\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Real School\n- Enjoyment of practical activity\n- Teamwork\n- Independence, reliability\n- Flexibility\n- Precise work\n- Enjoy working with technical equipment\n- Good spatial imagination",
-        "de": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
-        "fr": "## PRINCIPALES TÂCHES\n\nLes logisticiens spécialisés dans les entrepôts acceptent les marchandises, les contrôlent par rapport au bon destinataire, les quantités et la qualité. De plus, ils sont responsables du transport des marchandises, que ce soit vers les entrepôts, la production ou l'expédition. L'entreposage professionnel comprend divers types d'entreposage, le bon inventaire et une gestion ordonnée des marchandises. Lors de la cueillette des articles, les quantités, les articles, la date et la qualité pour tous les destinataires possibles doivent être observés à l'intérieur et à l'extérieur. Lors de la fourniture et de l'expédition des marchandises, différents modes de transport et prestataires de services maritimes doivent être utilisés correctement et les marchandises doivent être livrées au bon endroit avec les documents appropriés. Il existe deux autres disciplines : la distribution et le transport, qui font partie de la formation en pratique et/ou en théorie. Les principales tâches sont les suivantes:\n\n- Acceptation et stockage des marchandises\n- Commande de cueillette et d'expédition\n- Utilisation des systèmes de gestion des entrepôts\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- École réelle\n- Profitez de l'activité pratique\n- Travail d'équipe\n- Indépendance, fiabilité\n- Flexibilité\n- Travaux précis\n- Profitez de travailler avec des équipements techniques\n- Bonne imagination spatiale"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.012Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Logistica",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
-        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "en": [
-          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "de": [
-          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
-        ],
-        "fr": [
-          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ]
-      },
-      "salaryMin": 9600,
-      "salaryMax": 17400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 9600,
-          "maxValue": 17400,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.012Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-20T09:49:50.659Z"
-    },
-    {
-      "id": "geberit-2270",
-      "slug": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch",
-        "en": "responsible-business-informatics-with-management-task-a-100-geberit-rapperswil-jona",
-        "fr": "informatique-commerciale-responsable-avec-tache-de-gestion-a-100-geberit-rapperswil-jona",
-        "it": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
-      "titleByLocale": {
-        "it": "Responsabile tecnico dell'informatica aziendale con mansioni dirigenziali (a) 100%",
-        "en": "Responsible business informatics with management task (a) 100%",
-        "de": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
-        "fr": "Informatique commerciale responsable avec tâche de gestion (a) 100%"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nChi conosce la nostra produzione sa: stare fermo non è un'opzione. Ecco perché stiamo cercando una personalità pratica che non disegna l'IT dalla scrivania. Siete vicini alla produzione, comprendere le esigenze dei nostri clienti interni e trovare soluzioni pragmatiche con valore aggiunto reale. Con il vostro orientamento al servizio, la vostra comprensione tecnica e il vostro senso dei processi operativi, assicurate che i nostri sistemi legati alla produzione funzionino in modo affidabile e sono continuamente sviluppati. Tu guida una piccola squadra con un dipendente. La vostra funzione include in particolare le seguenti attività:\n\n- Garantire il funzionamento e il supporto dei sistemi IT, OT e di produzione legati alla produzione, nonché SAP, MES e altre applicazioni\n- Analizzare i requisiti delle aree di produzione e di specializzazione, nonché coordinare i cambiamenti, i test e i comunicati\n- Gestione e realizzazione di progetti tecnici nell'ambiente produttivo\n- Gestione e sviluppo di un dipendente e risorse di pianificazione nel settore della responsabilità\n- Cooperazione con la produzione, i dipartimenti, i gruppi IT e i partner esterni nonché l'attuazione dei requisiti di sicurezza\n\n## PROFESSIONALE\n\nSi porterà una laurea come ICT Supporter EFZ, Computer Scientist EFZ o una formazione comparabile con ulteriore livello di istruzione HF/FH, ulteriore formazione nella leadership e / o vantaggio nella gestione del progetto. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Esperienza con sistemi IT, OT e produzione legati alla produzione, idealmente nell'ambiente SAP e MES\n- Buona conoscenza delle reti, dei database e della sicurezza IT e OT; buona conoscenza del tedesco e dell'inglese\n- mentalità a mano, alto orientamento di servizio e piacere nel lavorare vicino alla produzione e nell'attuazione di soluzioni pragmatiche insieme alle aree specializzate\n- Esperienza nella gestione o nello sviluppo dei dipendenti\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
-        "en": "## MAIN TASKS\n\nAnyone who knows our production knows: Standing still is not an option. This is why we are looking for a hands-on personality that does not design IT from the desk. You are close to production, understand the needs of our internal customers and find pragmatic solutions with real added value. With your service orientation, your technical understanding and your sense of operational processes, you ensure that our production-related systems function reliably and are continuously developed. You lead a small team with one employee. Your function includes in particular the following activities:\n\n- Ensuring the operation and support of production-related IT, OT and production systems as well as SAP, MES and other applications\n- Analyzing requirements from production and specialist areas as well as coordinating changes, tests and releases\n- Managing and implementing technical projects in the production environment\n- Managing and developing an employee and planning resources in the area of responsibility\n- Cooperation with production, departments, group IT and external partners as well as implementation of security requirements\n\n## PROFILE\n\nYou will bring a degree as ICT Supporter EFZ, Computer Scientist EFZ or a comparable education with further education level HF/FH, further education in leadership and/or advantage in project management. In addition, the following characteristics and abilities characterize you:\n\n- Experience with production-related IT, OT and production systems, ideally in the SAP and MES environment\n- Good knowledge of networks, databases and IT and OT security; good knowledge of German and English\n- Hands-on mentality, high service orientation and pleasure in working close to production and implementing pragmatic solutions together with the specialist areas\n- Experience in managing or developing employees\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
-        "de": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-        "fr": "## PRINCIPALES TÂCHES\n\nQuiconque connaît notre production le sait : rester debout n'est pas une option. C'est pourquoi nous recherchons une personnalité pratique qui ne conçoit pas l'informatique depuis le bureau. Vous êtes proche de la production, comprenez les besoins de nos clients internes et trouvez des solutions pragmatiques à valeur ajoutée réelle. Avec votre orientation service, votre compréhension technique et votre sens des processus opérationnels, vous assurez que nos systèmes liés à la production fonctionnent de manière fiable et sont continuellement développés. Vous dirigez une petite équipe avec un employé. Votre fonction comprend notamment les activités suivantes:\n\n- Assurer le fonctionnement et le soutien des systèmes informatiques, OT et de production liés à la production ainsi que des applications SAP, MES et autres\n- Analyser les besoins des secteurs de production et des secteurs spécialisés et coordonner les changements, les essais et les rejets\n- Gestion et réalisation de projets techniques dans l'environnement de production\n- Gestion et perfectionnement des employés et planification des ressources dans le domaine de responsabilité\n- Coopération avec la production, les départements, le groupe TI et les partenaires externes ainsi que mise en œuvre des exigences de sécurité\n\n## PROFIL\n\nVous obtiendrez un diplôme en tant que support des TIC EFZ, Computer Scientist EFZ ou une formation comparable avec un niveau de formation complémentaire HF/FH, une formation complémentaire en leadership et/ou un avantage dans la gestion de projet. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience des systèmes informatiques, OT et de production liés à la production, idéalement dans l'environnement SAP et MES\n- Bonne connaissance des réseaux, des bases de données et de la sécurité informatique et OT; bonne connaissance de l'allemand et de l'anglais\n- La mentalité pratique, l'orientation haut service et le plaisir de travailler près de la production et de mettre en œuvre des solutions pragmatiques avec les domaines spécialisés\n- Expérience en gestion ou en perfectionnement des employés\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.011Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06T06:03:34Z",
-      "postedDate": "2026-10-06T06:03:34Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
-        "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-        ],
-        "en": [
-          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
-          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-        ],
-        "de": [
-          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
-        ],
-        "fr": [
-          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
-          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 58000,
-      "salaryMax": 86500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 86500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.011Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:39:54.630Z"
     },
     {
       "id": "geberit-2271",
@@ -500,7 +412,7 @@
       "url": "https://jobs.geberit.com/job-invite/2271/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.010Z",
+      "crawledAt": "2026-12-24T21:29:39.022Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -553,9 +465,97 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.010Z",
+      "validThrough": "2027-01-23T21:29:39.022Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-19T09:47:49.153Z"
+    },
+    {
+      "id": "geberit-2270",
+      "slug": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch",
+        "en": "responsible-business-informatics-with-management-task-a-100-geberit-rapperswil-jona",
+        "fr": "informatique-commerciale-responsable-avec-tache-de-gestion-a-100-geberit-rapperswil-jona",
+        "it": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
+      "titleByLocale": {
+        "it": "Responsabile tecnico dell'informatica aziendale con mansioni dirigenziali (a) 100%",
+        "en": "Responsible business informatics with management task (a) 100%",
+        "de": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
+        "fr": "Informatique commerciale responsable avec tâche de gestion (a) 100%"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nChi conosce la nostra produzione sa: stare fermo non è un'opzione. Ecco perché stiamo cercando una personalità pratica che non disegna l'IT dalla scrivania. Siete vicini alla produzione, comprendere le esigenze dei nostri clienti interni e trovare soluzioni pragmatiche con valore aggiunto reale. Con il vostro orientamento al servizio, la vostra comprensione tecnica e il vostro senso dei processi operativi, assicurate che i nostri sistemi legati alla produzione funzionino in modo affidabile e sono continuamente sviluppati. Tu guida una piccola squadra con un dipendente. La vostra funzione include in particolare le seguenti attività:\n\n- Garantire il funzionamento e il supporto dei sistemi IT, OT e di produzione legati alla produzione, nonché SAP, MES e altre applicazioni\n- Analizzare i requisiti delle aree di produzione e di specializzazione, nonché coordinare i cambiamenti, i test e i comunicati\n- Gestione e realizzazione di progetti tecnici nell'ambiente produttivo\n- Gestione e sviluppo di un dipendente e risorse di pianificazione nel settore della responsabilità\n- Cooperazione con la produzione, i dipartimenti, i gruppi IT e i partner esterni nonché l'attuazione dei requisiti di sicurezza\n\n## PROFESSIONALE\n\nSi porterà una laurea come ICT Supporter EFZ, Computer Scientist EFZ o una formazione comparabile con ulteriore livello di istruzione HF/FH, ulteriore formazione nella leadership e / o vantaggio nella gestione del progetto. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Esperienza con sistemi IT, OT e produzione legati alla produzione, idealmente nell'ambiente SAP e MES\n- Buona conoscenza delle reti, dei database e della sicurezza IT e OT; buona conoscenza del tedesco e dell'inglese\n- mentalità a mano, alto orientamento di servizio e piacere nel lavorare vicino alla produzione e nell'attuazione di soluzioni pragmatiche insieme alle aree specializzate\n- Esperienza nella gestione o nello sviluppo dei dipendenti\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
+        "en": "## MAIN TASKS\n\nAnyone who knows our production knows: Standing still is not an option. This is why we are looking for a hands-on personality that does not design IT from the desk. You are close to production, understand the needs of our internal customers and find pragmatic solutions with real added value. With your service orientation, your technical understanding and your sense of operational processes, you ensure that our production-related systems function reliably and are continuously developed. You lead a small team with one employee. Your function includes in particular the following activities:\n\n- Ensuring the operation and support of production-related IT, OT and production systems as well as SAP, MES and other applications\n- Analyzing requirements from production and specialist areas as well as coordinating changes, tests and releases\n- Managing and implementing technical projects in the production environment\n- Managing and developing an employee and planning resources in the area of responsibility\n- Cooperation with production, departments, group IT and external partners as well as implementation of security requirements\n\n## PROFILE\n\nYou will bring a degree as ICT Supporter EFZ, Computer Scientist EFZ or a comparable education with further education level HF/FH, further education in leadership and/or advantage in project management. In addition, the following characteristics and abilities characterize you:\n\n- Experience with production-related IT, OT and production systems, ideally in the SAP and MES environment\n- Good knowledge of networks, databases and IT and OT security; good knowledge of German and English\n- Hands-on mentality, high service orientation and pleasure in working close to production and implementing pragmatic solutions together with the specialist areas\n- Experience in managing or developing employees\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
+        "de": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+        "fr": "## PRINCIPALES TÂCHES\n\nQuiconque connaît notre production le sait : rester debout n'est pas une option. C'est pourquoi nous recherchons une personnalité pratique qui ne conçoit pas l'informatique depuis le bureau. Vous êtes proche de la production, comprenez les besoins de nos clients internes et trouvez des solutions pragmatiques à valeur ajoutée réelle. Avec votre orientation service, votre compréhension technique et votre sens des processus opérationnels, vous assurez que nos systèmes liés à la production fonctionnent de manière fiable et sont continuellement développés. Vous dirigez une petite équipe avec un employé. Votre fonction comprend notamment les activités suivantes:\n\n- Assurer le fonctionnement et le soutien des systèmes informatiques, OT et de production liés à la production ainsi que des applications SAP, MES et autres\n- Analyser les besoins des secteurs de production et des secteurs spécialisés et coordonner les changements, les essais et les rejets\n- Gestion et réalisation de projets techniques dans l'environnement de production\n- Gestion et perfectionnement des employés et planification des ressources dans le domaine de responsabilité\n- Coopération avec la production, les départements, le groupe TI et les partenaires externes ainsi que mise en œuvre des exigences de sécurité\n\n## PROFIL\n\nVous obtiendrez un diplôme en tant que support des TIC EFZ, Computer Scientist EFZ ou une formation comparable avec un niveau de formation complémentaire HF/FH, une formation complémentaire en leadership et/ou un avantage dans la gestion de projet. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience des systèmes informatiques, OT et de production liés à la production, idéalement dans l'environnement SAP et MES\n- Bonne connaissance des réseaux, des bases de données et de la sécurité informatique et OT; bonne connaissance de l'allemand et de l'anglais\n- La mentalité pratique, l'orientation haut service et le plaisir de travailler près de la production et de mettre en œuvre des solutions pragmatiques avec les domaines spécialisés\n- Expérience en gestion ou en perfectionnement des employés\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:29:39.022Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Risorse Umane",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06T06:03:34Z",
+      "postedDate": "2026-10-06T06:03:34Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+        "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ],
+        "en": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ],
+        "de": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ]
+      },
+      "salaryMin": 58000,
+      "salaryMax": 86500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 58000,
+          "maxValue": 86500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T21:29:39.022Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-06T09:39:54.630Z"
     },
     {
       "id": "geberit-2172",
@@ -588,7 +588,7 @@
       "url": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.005Z",
+      "crawledAt": "2026-12-24T21:29:39.016Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -641,7 +641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T09:15:23.005Z",
+      "validThrough": "2027-02-20T21:29:39.016Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:39:48.681Z"
     },
@@ -676,7 +676,7 @@
       "url": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:23.004Z",
+      "crawledAt": "2026-12-24T21:29:39.015Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -729,7 +729,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:23.004Z",
+      "validThrough": "2027-01-23T21:29:39.015Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-22T21:40:49.717Z"
     },
@@ -764,7 +764,7 @@
       "url": "https://jobs.geberit.com/job-invite/2407/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.980Z",
+      "crawledAt": "2026-12-24T21:29:38.988Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -817,7 +817,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:22.980Z",
+      "validThrough": "2027-01-23T21:29:38.988Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.492Z"
     },
@@ -852,7 +852,7 @@
       "url": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.979Z",
+      "crawledAt": "2026-12-24T21:29:38.987Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "addressRegion": "SG",
@@ -904,7 +904,7 @@
       },
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:15:22.979Z",
+      "validThrough": "2027-03-08T21:29:38.987Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-07T21:42:41.378Z"
     },
@@ -939,7 +939,7 @@
       "url": "https://jobs.geberit.com/job-invite/2201/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.979Z",
+      "crawledAt": "2026-12-24T21:29:38.987Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -992,7 +992,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:22.979Z",
+      "validThrough": "2027-01-23T21:29:38.987Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:53:23.828Z"
     },
@@ -1027,7 +1027,7 @@
       "url": "https://jobs.geberit.com/job-invite/2416/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.978Z",
+      "crawledAt": "2026-12-24T21:29:38.986Z",
       "addressLocality": "Givisiez",
       "postalCode": "1762",
       "streetAddress": "Route Jo Siffert 38",
@@ -1110,9 +1110,96 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T09:15:22.978Z",
+      "validThrough": "2027-03-15T21:29:38.986Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-15T14:24:24.387Z"
+    },
+    {
+      "id": "geberit-2425",
+      "slug": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "lead-buyer-it-it-services-100-geberit-ch",
+        "it": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
+        "fr": "acheteur-principal-it-et-services-informatiques-100-geberit-rapperswil-jona",
+        "en": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Lead Buyer IT & IT-Services 100%",
+      "titleByLocale": {
+        "it": "Responsabile acquisti IT e servizi IT 100%",
+        "en": "Lead PUKU IT & IT-Services 100%",
+        "de": "Lead Buyer IT & IT-Services 100%",
+        "fr": "Acheteur principal IT et services informatiques 100%"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nEine leistungsfähige IT ist entscheidend für den Erfolg von Geberit. Unser strategischer Einkauf schafft dafür die richtigen Voraussetzungen. Als Lead Buyer IT & IT-Services verantwortest du das gruppenweite Category Management für IT-Produkte und -Dienstleistungen. Du entwickelst internationale Beschaffungsstrategien, gestaltest Lieferantenpartnerschaften und arbeitest eng mit unseren IT-Fachbereichen und internationalen Einkaufsteams zusammen.\n\n- Category Management: Du entwickelst und steuerst gruppenweite Beschaffungsstrategien für IT-Hardware, Software, IT-Services, IoT und weitere IT-Bereiche.\n- Strategische Beschaffung: Du führst internationale Ausschreibungen und Verhandlungen und verantwortest das Vertragsmanagement.\n- Lieferantenmanagement: Du entwickelst strategische Lieferantenpartnerschaften und steuerst Lieferantenperformance und Risiken unter Berücksichtigung von Wirtschaftlichkeit, Versorgungssicherheit und Compliance.\n- Marktanalyse: Du erkennst Trends, Chancen und Risiken auf internationalen IT-Beschaffungsmärkten.\n- Zusammenarbeit & Projekte: Du leitest strategische Beschaffungsprojekte, arbeitest eng mit IT-Fachbereichen und internationalen Einkaufsteams zusammen und führst lokale strategische Einkäufer fachlich.\n\n## PROFIL\n\nDu bringst fundierte Erfahrung im strategischen Einkauf mit, kennst die Anforderungen der IT-Beschaffung und überzeugst mit Verhandlungsgeschick und unternehmerischem Denken. Zudem zeichnet dich Folgendes aus:\n\n- Abgeschlossenes Studium oder kaufmännische bzw. technische Ausbildung, idealerweise mit Weiterbildung im Supply Chain Management oder Projektmanagement\n- Mindestens 5 Jahre Erfahrung im strategischen Einkauf, vorzugsweise im IT-Umfeld\n- Fundierte Kenntnisse im Category Management sowie in der Beschaffung von IT-Hardware, Software, Telekommunikation und IT-Services\n- Verhandlungsstarke, kommunikative Persönlichkeit mit analytischem Denken, Eigeninitiative und Erfahrung im Stakeholder-Management\n- Sehr gute Deutsch- und Englischkenntnisse (C2/C1) sowie sicherer Umgang mit MS Office, ERP-Systemen und digitalen Einkaufslösungen",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nPotente IT è fondamentale per il successo di Geberit. Il nostro acquisto strategico crea le condizioni giuste per questo. In qualità di Lead Buyer IT & IT Services, sei responsabile della gestione delle categorie di Gruppo per prodotti e servizi IT. Svilupperai strategie di approvvigionamento internazionale, partnership di fornitori di design e lavorerai a stretto contatto con i nostri dipartimenti IT e i team di acquisto internazionali.\n\n- Gestione della categoria: Sviluppi e controlli strategie di approvvigionamento a livello di gruppo per hardware, software, servizi IT, IoT e altre aree IT.\n- Appalti Strategici: Conduci offerte e trattative internazionali e sei responsabile della gestione dei contratti.\n- Gestione del Fornitore: Sviluppi partnership strategiche dei fornitori e gestisci prestazioni e rischi dei fornitori, tenendo conto dell'efficienza, della sicurezza dell'offerta e della conformità.\n- Analisi di mercato: è possibile identificare tendenze, opportunità e rischi nei mercati internazionali degli appalti IT.\n- Collaborazione e progetti: Si guida progetti di approvvigionamento strategico, lavorare a stretto contatto con i dipartimenti IT e i team di acquisto internazionali, e guidare gli acquirenti strategici locali professionalmente.\n\n## PROFESSIONALE\n\nPorti un'esperienza approfondita nell'acquisto strategico, conosci i requisiti degli appalti IT e convinci con le competenze di negoziazione e il pensiero imprenditoriale. Inoltre, il seguente ti distingue:\n\n- Studi completi o formazione commerciale o tecnica, idealmente con ulteriore formazione nella gestione della supply chain o nella gestione del progetto\n- Almeno 5 anni di esperienza nell'acquisto strategico, preferibilmente nell'ambiente IT\n- Conoscenza approfondita nella gestione delle categorie e nell'approvvigionamento di hardware, software, telecomunicazioni e servizi IT\n- Collocamento, personalità comunicativa con il pensiero analitico, l'iniziativa e l'esperienza nella gestione degli stakeholder\n- Ottima conoscenza del tedesco e dell'inglese (C2/C1) e della gestione sicura di MS Office, sistemi ERP e soluzioni di acquisto digitale",
+        "en": "MAIN TASKS\n\nA high-performance IT is crucial for Geberit's success. Our strategic purchasing creates the right conditions for this. As Lead Buyer IT & IT-Services, you are responsible for group-wide Category Management for IT products and services. You develop international procurement strategies, form supplier partnerships and work closely with our IT departments and international purchasing teams.\n\n- Category Management: You develop and control group-wide procurement strategies for IT hardware, software, IT-Services, and other IT areas.\n- Strategic procurement: You conduct international tenders and negotiations and are responsible for contract management.\n- Supplier management: You develop strategic supplier partnerships and control suppliers' performance and risks, taking into account cost-effectiveness, security of supply and compliance.\n- Market analysis: You recognize trends, opportunities and risks in international IT procurement markets.\n- Cooperation & Projects: You manage strategic procurement projects, work closely with IT departments and international purchasing teams, and lead local strategic buyers professionally.\n\nPROFILE\n\nYou bring with you sound experience in strategic purchasing, know the requirements of IT procurement and convince with negotiation skills and entrepreneurial thinking. In addition, the following distinguishes you:\n\n- Completed studies or commercial or technical training, ideally with further education in supply chain management or project management\n- At least 5 years of experience in strategic purchasing, preferably in IT environment\n- Well-founded knowledge in the area of the management of the company and in the procurement of IT hardware, software, telecommunications and IT-Services\n- Negotiating strong communicative personality with analytical thinking, initiative and experience in stakeholder management\n- Very good German and English skills (C2/C1) as well as safe handling of MS Office, ERP systems and digital shopping solutions",
+        "de": "## HAUPTAUFGABEN​\n\nEine leistungsfähige IT ist entscheidend für den Erfolg von Geberit. Unser strategischer Einkauf schafft dafür die richtigen Voraussetzungen. Als Lead Buyer IT & IT-Services verantwortest du das gruppenweite Category Management für IT-Produkte und -Dienstleistungen. Du entwickelst internationale Beschaffungsstrategien, gestaltest Lieferantenpartnerschaften und arbeitest eng mit unseren IT-Fachbereichen und internationalen Einkaufsteams zusammen.\n\n- Category Management: Du entwickelst und steuerst gruppenweite Beschaffungsstrategien für IT-Hardware, Software, IT-Services, IoT und weitere IT-Bereiche.\n- Strategische Beschaffung: Du führst internationale Ausschreibungen und Verhandlungen und verantwortest das Vertragsmanagement.\n- Lieferantenmanagement: Du entwickelst strategische Lieferantenpartnerschaften und steuerst Lieferantenperformance und Risiken unter Berücksichtigung von Wirtschaftlichkeit, Versorgungssicherheit und Compliance.\n- Marktanalyse: Du erkennst Trends, Chancen und Risiken auf internationalen IT-Beschaffungsmärkten.\n- Zusammenarbeit & Projekte: Du leitest strategische Beschaffungsprojekte, arbeitest eng mit IT-Fachbereichen und internationalen Einkaufsteams zusammen und führst lokale strategische Einkäufer fachlich.\n\n## PROFIL\n\nDu bringst fundierte Erfahrung im strategischen Einkauf mit, kennst die Anforderungen der IT-Beschaffung und überzeugst mit Verhandlungsgeschick und unternehmerischem Denken. Zudem zeichnet dich Folgendes aus:\n\n- Abgeschlossenes Studium oder kaufmännische bzw. technische Ausbildung, idealerweise mit Weiterbildung im Supply Chain Management oder Projektmanagement\n- Mindestens 5 Jahre Erfahrung im strategischen Einkauf, vorzugsweise im IT-Umfeld\n- Fundierte Kenntnisse im Category Management sowie in der Beschaffung von IT-Hardware, Software, Telekommunikation und IT-Services\n- Verhandlungsstarke, kommunikative Persönlichkeit mit analytischem Denken, Eigeninitiative und Erfahrung im Stakeholder-Management\n- Sehr gute Deutsch- und Englischkenntnisse (C2/C1) sowie sicherer Umgang mit MS Office, ERP-Systemen und digitalen Einkaufslösungen",
+        "fr": "## PRINCIPAUX TÂCHES\n\nUne TI puissante est cruciale pour le succès de Geberit. Nos achats stratégiques créent les bonnes conditions pour cela. En tant que responsable des services informatiques et informatiques, vous êtes responsable de la gestion des produits et services informatiques à l'échelle du Groupe. Vous développerez des stratégies d'approvisionnement internationales, concevoirez des partenariats avec les fournisseurs et travaillerez en étroite collaboration avec nos services informatiques et nos équipes d'achats internationaux.\n\n- Gestion de la catégorie : Vous développez et contrôlez des stratégies d'approvisionnement à l'échelle du groupe pour le matériel informatique, les logiciels, les services informatiques, l'IoT et d'autres domaines informatiques.\n- Achats stratégiques : Vous effectuez des appels d'offres et des négociations internationales et êtes responsable de la gestion des contrats.\n- Gestion des fournisseurs : Vous développez des partenariats stratégiques avec les fournisseurs et gérez les performances et les risques des fournisseurs, en tenant compte de l'efficacité, de la sécurité d'approvisionnement et de la conformité.\n- Analyse du marché : Vous pouvez identifier les tendances, les possibilités et les risques sur les marchés internationaux d'approvisionnement en TI.\n- Collaboration et projets : Vous dirigez des projets d'approvisionnement stratégique, travaillez en étroite collaboration avec les services informatiques et les équipes d'achat internationales et dirigez les acheteurs stratégiques locaux de façon professionnelle.\n\n## PROFIL\n\nVous apportez une expérience approfondie dans les achats stratégiques, connaissez les exigences de l'approvisionnement en TI et convainquez avec les compétences de négociation et la pensée entrepreneuriale. En outre, les points suivants vous distinguent:\n\n- Études terminées ou formation commerciale ou technique, idéalement avec une formation continue en gestion de la chaîne d'approvisionnement ou de projet\n- Au moins 5 ans d'expérience dans les achats stratégiques, de préférence dans l'environnement informatique\n- Connaissance approfondie de la gestion par catégorie ainsi que de l'acquisition de matériel informatique, de logiciels, de télécommunications et de services informatiques\n- Négociation, personnalité communicative avec réflexion analytique, initiative et expérience dans la gestion des parties prenantes\n- Très bonne connaissance de l'allemand et de l'anglais (C2/C1) ainsi que la gestion sûre des systèmes MS Office, ERP et solutions d'achat numériques"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2425/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:29:38.979Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2425/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
+        "lead-buyer-it-it-services-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-buyer-it-it-services-100-geberit-ch"
+        ],
+        "en": [
+          "lead-buyer-it-it-services-100-geberit-ch"
+        ],
+        "de": [
+          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona"
+        ],
+        "fr": [
+          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
+          "lead-buyer-it-it-services-100-geberit-ch"
+        ]
+      },
+      "salaryMin": 92000,
+      "salaryMax": 159000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 92000,
+          "maxValue": 159000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T21:29:38.979Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-17T22:44:23.338Z"
     },
     {
       "id": "geberit-2418",
@@ -1145,7 +1232,7 @@
       "url": "https://jobs.geberit.com/job-invite/2418/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.971Z",
+      "crawledAt": "2026-12-24T21:29:38.979Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1206,7 +1293,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:22.971Z",
+      "validThrough": "2027-01-23T21:29:38.979Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T23:37:18.096Z"
     },
@@ -1241,7 +1328,7 @@
       "url": "https://jobs.geberit.com/job-invite/2437/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.970Z",
+      "crawledAt": "2026-12-24T21:29:38.978Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1294,105 +1381,18 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:15:22.970Z",
+      "validThrough": "2027-03-18T21:29:38.978Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.336Z"
-    },
-    {
-      "id": "geberit-2425",
-      "slug": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "lead-buyer-it-it-services-100-geberit-ch",
-        "it": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
-        "fr": "acheteur-principal-it-et-services-informatiques-100-geberit-rapperswil-jona",
-        "en": "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Lead Buyer IT & IT-Services 100%",
-      "titleByLocale": {
-        "it": "Responsabile acquisti IT e servizi IT 100%",
-        "en": "Lead PUKU IT & IT-Services 100%",
-        "de": "Lead Buyer IT & IT-Services 100%",
-        "fr": "Acheteur principal IT et services informatiques 100%"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nEine leistungsfähige IT ist entscheidend für den Erfolg von Geberit. Unser strategischer Einkauf schafft dafür die richtigen Voraussetzungen. Als Lead Buyer IT & IT-Services verantwortest du das gruppenweite Category Management für IT-Produkte und -Dienstleistungen. Du entwickelst internationale Beschaffungsstrategien, gestaltest Lieferantenpartnerschaften und arbeitest eng mit unseren IT-Fachbereichen und internationalen Einkaufsteams zusammen.\n\n- Category Management: Du entwickelst und steuerst gruppenweite Beschaffungsstrategien für IT-Hardware, Software, IT-Services, IoT und weitere IT-Bereiche.\n- Strategische Beschaffung: Du führst internationale Ausschreibungen und Verhandlungen und verantwortest das Vertragsmanagement.\n- Lieferantenmanagement: Du entwickelst strategische Lieferantenpartnerschaften und steuerst Lieferantenperformance und Risiken unter Berücksichtigung von Wirtschaftlichkeit, Versorgungssicherheit und Compliance.\n- Marktanalyse: Du erkennst Trends, Chancen und Risiken auf internationalen IT-Beschaffungsmärkten.\n- Zusammenarbeit & Projekte: Du leitest strategische Beschaffungsprojekte, arbeitest eng mit IT-Fachbereichen und internationalen Einkaufsteams zusammen und führst lokale strategische Einkäufer fachlich.\n\n## PROFIL\n\nDu bringst fundierte Erfahrung im strategischen Einkauf mit, kennst die Anforderungen der IT-Beschaffung und überzeugst mit Verhandlungsgeschick und unternehmerischem Denken. Zudem zeichnet dich Folgendes aus:\n\n- Abgeschlossenes Studium oder kaufmännische bzw. technische Ausbildung, idealerweise mit Weiterbildung im Supply Chain Management oder Projektmanagement\n- Mindestens 5 Jahre Erfahrung im strategischen Einkauf, vorzugsweise im IT-Umfeld\n- Fundierte Kenntnisse im Category Management sowie in der Beschaffung von IT-Hardware, Software, Telekommunikation und IT-Services\n- Verhandlungsstarke, kommunikative Persönlichkeit mit analytischem Denken, Eigeninitiative und Erfahrung im Stakeholder-Management\n- Sehr gute Deutsch- und Englischkenntnisse (C2/C1) sowie sicherer Umgang mit MS Office, ERP-Systemen und digitalen Einkaufslösungen",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nPotente IT è fondamentale per il successo di Geberit. Il nostro acquisto strategico crea le condizioni giuste per questo. In qualità di Lead Buyer IT & IT Services, sei responsabile della gestione delle categorie di Gruppo per prodotti e servizi IT. Svilupperai strategie di approvvigionamento internazionale, partnership di fornitori di design e lavorerai a stretto contatto con i nostri dipartimenti IT e i team di acquisto internazionali.\n\n- Gestione della categoria: Sviluppi e controlli strategie di approvvigionamento a livello di gruppo per hardware, software, servizi IT, IoT e altre aree IT.\n- Appalti Strategici: Conduci offerte e trattative internazionali e sei responsabile della gestione dei contratti.\n- Gestione del Fornitore: Sviluppi partnership strategiche dei fornitori e gestisci prestazioni e rischi dei fornitori, tenendo conto dell'efficienza, della sicurezza dell'offerta e della conformità.\n- Analisi di mercato: è possibile identificare tendenze, opportunità e rischi nei mercati internazionali degli appalti IT.\n- Collaborazione e progetti: Si guida progetti di approvvigionamento strategico, lavorare a stretto contatto con i dipartimenti IT e i team di acquisto internazionali, e guidare gli acquirenti strategici locali professionalmente.\n\n## PROFESSIONALE\n\nPorti un'esperienza approfondita nell'acquisto strategico, conosci i requisiti degli appalti IT e convinci con le competenze di negoziazione e il pensiero imprenditoriale. Inoltre, il seguente ti distingue:\n\n- Studi completi o formazione commerciale o tecnica, idealmente con ulteriore formazione nella gestione della supply chain o nella gestione del progetto\n- Almeno 5 anni di esperienza nell'acquisto strategico, preferibilmente nell'ambiente IT\n- Conoscenza approfondita nella gestione delle categorie e nell'approvvigionamento di hardware, software, telecomunicazioni e servizi IT\n- Collocamento, personalità comunicativa con il pensiero analitico, l'iniziativa e l'esperienza nella gestione degli stakeholder\n- Ottima conoscenza del tedesco e dell'inglese (C2/C1) e della gestione sicura di MS Office, sistemi ERP e soluzioni di acquisto digitale",
-        "en": "MAIN TASKS\n\nA high-performance IT is crucial for Geberit's success. Our strategic purchasing creates the right conditions for this. As Lead Buyer IT & IT-Services, you are responsible for group-wide Category Management for IT products and services. You develop international procurement strategies, form supplier partnerships and work closely with our IT departments and international purchasing teams.\n\n- Category Management: You develop and control group-wide procurement strategies for IT hardware, software, IT-Services, and other IT areas.\n- Strategic procurement: You conduct international tenders and negotiations and are responsible for contract management.\n- Supplier management: You develop strategic supplier partnerships and control suppliers' performance and risks, taking into account cost-effectiveness, security of supply and compliance.\n- Market analysis: You recognize trends, opportunities and risks in international IT procurement markets.\n- Cooperation & Projects: You manage strategic procurement projects, work closely with IT departments and international purchasing teams, and lead local strategic buyers professionally.\n\nPROFILE\n\nYou bring with you sound experience in strategic purchasing, know the requirements of IT procurement and convince with negotiation skills and entrepreneurial thinking. In addition, the following distinguishes you:\n\n- Completed studies or commercial or technical training, ideally with further education in supply chain management or project management\n- At least 5 years of experience in strategic purchasing, preferably in IT environment\n- Well-founded knowledge in the area of the management of the company and in the procurement of IT hardware, software, telecommunications and IT-Services\n- Negotiating strong communicative personality with analytical thinking, initiative and experience in stakeholder management\n- Very good German and English skills (C2/C1) as well as safe handling of MS Office, ERP systems and digital shopping solutions",
-        "de": "## HAUPTAUFGABEN​\n\nEine leistungsfähige IT ist entscheidend für den Erfolg von Geberit. Unser strategischer Einkauf schafft dafür die richtigen Voraussetzungen. Als Lead Buyer IT & IT-Services verantwortest du das gruppenweite Category Management für IT-Produkte und -Dienstleistungen. Du entwickelst internationale Beschaffungsstrategien, gestaltest Lieferantenpartnerschaften und arbeitest eng mit unseren IT-Fachbereichen und internationalen Einkaufsteams zusammen.\n\n- Category Management: Du entwickelst und steuerst gruppenweite Beschaffungsstrategien für IT-Hardware, Software, IT-Services, IoT und weitere IT-Bereiche.\n- Strategische Beschaffung: Du führst internationale Ausschreibungen und Verhandlungen und verantwortest das Vertragsmanagement.\n- Lieferantenmanagement: Du entwickelst strategische Lieferantenpartnerschaften und steuerst Lieferantenperformance und Risiken unter Berücksichtigung von Wirtschaftlichkeit, Versorgungssicherheit und Compliance.\n- Marktanalyse: Du erkennst Trends, Chancen und Risiken auf internationalen IT-Beschaffungsmärkten.\n- Zusammenarbeit & Projekte: Du leitest strategische Beschaffungsprojekte, arbeitest eng mit IT-Fachbereichen und internationalen Einkaufsteams zusammen und führst lokale strategische Einkäufer fachlich.\n\n## PROFIL\n\nDu bringst fundierte Erfahrung im strategischen Einkauf mit, kennst die Anforderungen der IT-Beschaffung und überzeugst mit Verhandlungsgeschick und unternehmerischem Denken. Zudem zeichnet dich Folgendes aus:\n\n- Abgeschlossenes Studium oder kaufmännische bzw. technische Ausbildung, idealerweise mit Weiterbildung im Supply Chain Management oder Projektmanagement\n- Mindestens 5 Jahre Erfahrung im strategischen Einkauf, vorzugsweise im IT-Umfeld\n- Fundierte Kenntnisse im Category Management sowie in der Beschaffung von IT-Hardware, Software, Telekommunikation und IT-Services\n- Verhandlungsstarke, kommunikative Persönlichkeit mit analytischem Denken, Eigeninitiative und Erfahrung im Stakeholder-Management\n- Sehr gute Deutsch- und Englischkenntnisse (C2/C1) sowie sicherer Umgang mit MS Office, ERP-Systemen und digitalen Einkaufslösungen",
-        "fr": "## PRINCIPAUX TÂCHES\n\nUne TI puissante est cruciale pour le succès de Geberit. Nos achats stratégiques créent les bonnes conditions pour cela. En tant que responsable des services informatiques et informatiques, vous êtes responsable de la gestion des produits et services informatiques à l'échelle du Groupe. Vous développerez des stratégies d'approvisionnement internationales, concevoirez des partenariats avec les fournisseurs et travaillerez en étroite collaboration avec nos services informatiques et nos équipes d'achats internationaux.\n\n- Gestion de la catégorie : Vous développez et contrôlez des stratégies d'approvisionnement à l'échelle du groupe pour le matériel informatique, les logiciels, les services informatiques, l'IoT et d'autres domaines informatiques.\n- Achats stratégiques : Vous effectuez des appels d'offres et des négociations internationales et êtes responsable de la gestion des contrats.\n- Gestion des fournisseurs : Vous développez des partenariats stratégiques avec les fournisseurs et gérez les performances et les risques des fournisseurs, en tenant compte de l'efficacité, de la sécurité d'approvisionnement et de la conformité.\n- Analyse du marché : Vous pouvez identifier les tendances, les possibilités et les risques sur les marchés internationaux d'approvisionnement en TI.\n- Collaboration et projets : Vous dirigez des projets d'approvisionnement stratégique, travaillez en étroite collaboration avec les services informatiques et les équipes d'achat internationales et dirigez les acheteurs stratégiques locaux de façon professionnelle.\n\n## PROFIL\n\nVous apportez une expérience approfondie dans les achats stratégiques, connaissez les exigences de l'approvisionnement en TI et convainquez avec les compétences de négociation et la pensée entrepreneuriale. En outre, les points suivants vous distinguent:\n\n- Études terminées ou formation commerciale ou technique, idéalement avec une formation continue en gestion de la chaîne d'approvisionnement ou de projet\n- Au moins 5 ans d'expérience dans les achats stratégiques, de préférence dans l'environnement informatique\n- Connaissance approfondie de la gestion par catégorie ainsi que de l'acquisition de matériel informatique, de logiciels, de télécommunications et de services informatiques\n- Négociation, personnalité communicative avec réflexion analytique, initiative et expérience dans la gestion des parties prenantes\n- Très bonne connaissance de l'allemand et de l'anglais (C2/C1) ainsi que la gestion sûre des systèmes MS Office, ERP et solutions d'achat numériques"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2425/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.970Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2425/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
-        "lead-buyer-it-it-services-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lead-buyer-it-it-services-100-geberit-ch"
-        ],
-        "en": [
-          "lead-buyer-it-it-services-100-geberit-ch"
-        ],
-        "de": [
-          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona"
-        ],
-        "fr": [
-          "responsabile-acquisti-it-e-servizi-it-100-geberit-rapperswil-jona",
-          "lead-buyer-it-it-services-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 92000,
-      "salaryMax": 159000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 159000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:15:22.970Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T22:44:23.338Z"
     },
     {
       "id": "geberit-2450",
       "slug": "trade-marketing-specialista-geberit-manno",
       "slugByLocale": {
-        "it": "trade-marketing-specialista-geberit-manno",
-        "en": "trade-marketing-specialist-geberit-ch",
         "de": "trade-marketing-specialist-geberit-ch",
-        "fr": "trade-marketing-specialiste-geberit-manno"
+        "it": "trade-marketing-specialista-geberit-manno",
+        "fr": "trade-marketing-specialiste-geberit-manno",
+        "en": "trade-marketing-specialista-geberit-manno"
       },
       "company": "Geberit",
       "companyKey": "geberit",
@@ -1416,7 +1416,7 @@
       "url": "https://jobs.geberit.com/job-invite/2450/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.969Z",
+      "crawledAt": "2026-12-24T21:29:38.977Z",
       "addressLocality": "Manno",
       "postalCode": "6928",
       "streetAddress": "Via Gerre 4",
@@ -1435,18 +1435,25 @@
       "applyUrl": "https://jobs.geberit.com/job-invite/2450/?locale=de_DE",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-23T22:51:25.284Z",
+      "previousSlugs": [
+        "trade-marketing-specialista-geberit-manno",
+        "trade-marketing-specialist-geberit-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "trade-marketing-specialist-geberit-ch"
         ],
         "fr": [
+          "trade-marketing-specialista-geberit-manno",
           "trade-marketing-specialist-geberit-ch"
+        ],
+        "en": [
+          "trade-marketing-specialist-geberit-ch"
+        ],
+        "de": [
+          "trade-marketing-specialista-geberit-manno"
         ]
       },
-      "previousSlugs": [
-        "trade-marketing-specialist-geberit-ch"
-      ],
       "salaryMin": 47000,
       "salaryMax": 75500,
       "salarySource": "estimated",
@@ -1461,8 +1468,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T09:15:22.969Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-24T21:29:38.977Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T22:51:25.284Z"
     },
     {
       "id": "geberit-2404",
@@ -1495,7 +1503,7 @@
       "url": "https://jobs.geberit.com/job-invite/2404/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.952Z",
+      "crawledAt": "2026-12-24T21:29:38.960Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1574,7 +1582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:15:22.952Z",
+      "validThrough": "2027-03-04T21:29:38.960Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:30.554Z"
     },
@@ -1609,7 +1617,7 @@
       "url": "https://jobs.geberit.com/job-invite/2432/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.951Z",
+      "crawledAt": "2026-12-24T21:29:38.959Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1662,7 +1670,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:15:22.951Z",
+      "validThrough": "2027-03-18T21:29:38.959Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.333Z"
     },
@@ -1697,7 +1705,7 @@
       "url": "https://jobs.geberit.com/job-invite/2430/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.950Z",
+      "crawledAt": "2026-12-24T21:29:38.958Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1750,7 +1758,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:15:22.950Z",
+      "validThrough": "2027-03-18T21:29:38.958Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-17T22:44:23.331Z"
     },
@@ -1785,7 +1793,7 @@
       "url": "https://jobs.geberit.com/job-invite/2148/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:15:22.947Z",
+      "crawledAt": "2026-12-24T21:29:38.956Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1838,7 +1846,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:15:22.947Z",
+      "validThrough": "2027-01-23T21:29:38.956Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "firstSeenAt": "2026-08-18T22:16:49.334Z"
