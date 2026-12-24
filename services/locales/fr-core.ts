@@ -3456,7 +3456,7 @@ Règles :
  'seo.schools.description': 'Guide des écoles du canton du Tessin pour frontaliers : crèche, maternelle, primaire, collège et lycée, avec coûts, horaires et proximité des frontières.',
  'seo.places.description': 'Que visiter au canton du Tessin : montagnes, lacs, villes, culture, activités familiales et shopping, avec des conseils pour les frontaliers du coin.',
  'seo.municipalities.description': 'Les {borderMunicipalityCount} communes italiennes de la liste officielle, en tout ou en partie à moins de 20 km de la frontière suisse : carte, distances et surtaxe IRPEF.',
- 'seo.calendar.description': 'Échéances fiscales des frontaliers en 2026 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Compte à rebours, documents requis et pénalités de retard.',
+ 'seo.calendar.description': 'Échéances fiscales des frontaliers en 2026 et 2027 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Documents requis et pénalités de retard.',
  'seo.morning.description': 'Tableau de bord matinal pour frontaliers : météo en temps réel entre Lugano et Côme, trafic aux passages frontières et taux de change CHF-EUR toujours à jour.',
  'seo.ristorni.description': 'Ristorni, mode d\'emploi : 40 % de l\'impôt des frontaliers versés à l\'Italie, jusqu\'à l\'année fiscale 2033, avec estimation sur votre salaire.',
  'seo.trafficHistory.description': 'Attentes aux passages entre la Suisse et l’Italie par jour de la semaine et à l’heure suisse : moyennes des mesures, pour choisir quand partir.',

@@ -3568,7 +3568,7 @@ Regole:
  'seo.schools.description': 'Guida alle scuole del Canton Ticino per frontalieri: nido, infanzia, elementare, media e liceo, con costi, orari e vicinanza ai valichi di confine.',
  'seo.places.description': 'Cosa visitare in Canton Ticino: montagne, laghi, città, cultura, attività per famiglie e shopping, con consigli per i frontalieri che vivono in zona.',
  'seo.municipalities.description': 'I {borderMunicipalityCount} comuni italiani dell\'elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero: mappa con distanze e addizionale IRPEF.',
- 'seo.calendar.description': 'Scadenze fiscali dei frontalieri nel 2026: imposta alla fonte, IRPEF, Modello 730 e Redditi, AVS. Countdown, documenti necessari e sanzioni per i ritardi.',
+ 'seo.calendar.description': 'Scadenze fiscali dei frontalieri 2026 e 2027: imposta alla fonte, IRPEF, Modello 730 e Redditi, AVS. Date, documenti necessari e sanzioni.',
  'seo.morning.description': 'Dashboard mattutino per frontalieri: meteo in tempo reale tra Lugano e Como, traffico ai valichi di frontiera e tasso di cambio CHF-EUR sempre aggiornato.',
  'seo.ristorni.description': 'Come funzionano i ristorni dei frontalieri: compensazione del 40% prevista dall\'Accordo, fino all\'anno fiscale 2033, con stima sul tuo salario.',
  'seo.trafficHistory.description': 'Attese ai valichi tra Svizzera e Italia per giorno della settimana e ora svizzera: medie delle misure, valico per valico, per scegliere l’orario.',

@@ -3482,7 +3482,7 @@ Regeln:
  'seo.schools.description': 'Leitfaden zu den Schulen im Kanton Tessin für Grenzgänger: Kita, Kindergarten, Primar-, Sekundarschule und Gymnasium, mit Kosten, Zeiten und Grenznähe.',
  'seo.places.description': 'Was man im Kanton Tessin besuchen kann: Berge, Seen, Städte, Kultur, Familienaktivitäten und Shopping, mit Tipps für Grenzgänger aus der Umgebung.',
  'seo.municipalities.description': 'Die {borderMunicipalityCount} italienischen Gemeinden der offiziellen Liste, ganz oder teilweise innerhalb von 20 km zur Schweizer Grenze: Karte mit Distanzen und IRPEF-Zuschlag.',
- 'seo.calendar.description': 'Steuertermine der Grenzgänger 2026: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit Countdown, nötigen Dokumenten und Strafen bei Verspätung.',
+ 'seo.calendar.description': 'Steuertermine der Grenzgänger 2026 und 2027: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit nötigen Dokumenten und Strafen bei Verspätung.',
  'seo.morning.description': 'Morgen-Dashboard für Grenzgänger: Echtzeitwetter zwischen Lugano und Como, Verkehr an den Grenzübergängen und stets aktueller CHF-EUR-Wechselkurs am Start.',
  'seo.ristorni.description': 'So funktionieren die Ristorni der Grenzgänger: Ausgleich von 40 % nach dem Abkommen, bis zum Steuerjahr 2033, mit Schätzung für Ihren Lohn.',
  'seo.trafficHistory.description': 'Wartezeiten an den Grenzübergängen Schweiz–Italien nach Wochentag und Schweizer Zeit: Durchschnitte der Messungen, um die Abfahrt zu planen.',

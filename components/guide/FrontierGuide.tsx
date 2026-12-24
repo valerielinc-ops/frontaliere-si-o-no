@@ -866,7 +866,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  Analytics.trackMapInteraction(type === 'border' ? 'Border Crossings' : 'Municipalities', 'Click Marker', location);
  };
 
- // Comuni frontalieri — lista completa da data/municipalities.ts (115 comuni, 5 province)
+ // Comuni frontalieri — elenco ufficiale completo da data/municipalities.ts (518 comuni, 12 province in 4 regioni)
  // Static fields: nearestOpenCrossing is expensive and doesn't depend on liveWait;
  // computed once at mount so the live-fetch update doesn't re-run them 518×.
  const lombardyMunicipalitiesBase = useMemo(() => BORDER_MUNICIPALITIES.map(m => {

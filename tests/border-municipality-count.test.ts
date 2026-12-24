@@ -6,9 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { MUNICIPALITIES } from '../data/municipalities';
 import { BORDER_MUNICIPALITY_COUNT } from '../services/borderMunicipalityCount';
 import de from '../services/locales/de-core';
+import deGuide from '../services/locales/de-guide';
 import en from '../services/locales/en-core';
+import enGuide from '../services/locales/en-guide';
 import fr from '../services/locales/fr-core';
+import frGuide from '../services/locales/fr-guide';
 import it_ from '../services/locales/it-core';
+import itGuide from '../services/locales/it-guide';
 import { FAQ_TRANSLATIONS, getFaqTranslation } from '../services/seo/faq-translations';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
@@ -47,6 +51,22 @@ describe('numero dei comuni di frontiera', () => {
     const italian = JSON.stringify(SEO_PAGES_METADATA).split(question)[1].slice(0, 1200);
     const answers = [italian, ...(['en', 'de', 'fr'] as const).map((locale) => getFaqTranslation(question, locale)!.a)];
     for (const answer of answers) expect(answer).toContain(` ${COUNT} `);
+  });
+
+  // «Lista completa dei 115 comuni frontalieri lombardi (… Verbania …)»: Verbania è in Piemonte
+  // e l'elenco copre quattro regioni. I testi della sezione non lo riducono più alla Lombardia.
+  it.each(Object.entries({ it: itGuide, en: enGuide, de: deGuide, fr: frGuide }))('%s: la sezione dei comuni non è solo lombarda e non dà altri numeri', (_locale, guide) => {
+    const REGIONS = { Lombardia: 'CO VA LC SO MB BG BS', Piemonte: 'VB VC', 'Valle d’Aosta': 'AO', 'Trentino-Alto Adige': 'TN BZ' };
+    const counts = Object.entries(REGIONS).map(([region, codes]) => [region, MUNICIPALITIES.filter((m) => codes.split(' ').includes(m.province)).length] as const);
+    expect(counts.reduce((sum, [, count]) => sum + count, 0)).toBe(MUNICIPALITIES.length);
+    for (const [region, count] of counts) expect(count, region).toBeGreaterThan(0);
+
+    const texts = Object.entries(guide as Record<string, string>).filter(([key]) => /^guide\.municipalities\.(title|subtitle|mapTitle|mapPageNote|note\d)$/.test(key));
+    expect(texts.length).toBeGreaterThanOrEqual(8);
+    for (const [key, text] of texts) {
+      expect(text, key).not.toMatch(/lombard/i);
+      for (const [, number] of text.matchAll(/(\d+) (?:[\p{L}’']+ ){0,3}(?:comuni|municipalities|\p{L}*gemeinden|communes)/giu)) expect(number, key).toBe(COUNT);
+    }
   });
 
   it('nessun testo conserva il vecchio conteggio', () => {
