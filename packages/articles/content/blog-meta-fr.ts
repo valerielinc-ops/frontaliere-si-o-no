@@ -8767,7 +8767,7 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.parrucchiere-frontaliere-ticino.excerpt': 'Le salaire d\'un coiffeur frontalier au Tessin peut varier en fonction de son expérience et du type d\'activité qu\'il exerce.',
     'blog.article.parrucchiere-frontaliere-ticino.imageAlt': 'Vue de Lugano avec le lac en arrière-plan',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.title': 'Barman frontalier : salaire et exigences au Tessin',
-    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Salaire moyen d\'un barman frontalier au Tessin : non encore précisé.',
+    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Tessin, ESS OFS 2024 : CHF 3’810–4’995 bruts par mois (P25–P75) dans le groupe CH-ISCO 51, qui inclut les barmans.',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.imageAlt': 'Un barman travaillant à Lugano',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.title': 'Combien gagne une aide cuisine frontalière au Tessin',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.excerpt': 'Le salaire d\'une aide-cuisinière frontalière au Tessin : comment fonctionne l\'impôt à la source et ce que cela signifie pour les travailleurs.',
