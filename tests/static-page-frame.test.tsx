@@ -14,7 +14,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import FrontierGuide from '@/components/guide/FrontierGuide';
 import {
-  StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, StaticPageView,
+  StaticOfferLinks, StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, StaticPageView,
   TitledSection, ToolSuspense, ToolTitle, useServedPageFrame,
 } from '@/components/shared/StaticPageFrame';
 import {
@@ -285,6 +285,43 @@ describe('static page frame — active job detail', () => {
     expect(document.querySelector<HTMLElement>('.ft-infeed-ad > div')?.style.minHeight).toBe('280px');
   });
 
+
+  const offerPage = jobPage.replace('</main>',
+    '<section class="related"><h2>Annunci correlati</h2><ul class="rul"><li class="rj"><a href="/cerca-lavoro-ticino/bagnino/">Bagnino</a></li></ul></section>'
+    + '<section class="related" data-relevant-articles="1"><a href="/articoli-ticino/uno/">Articolo</a></section>'
+    + '<nav class="fn"><a href="/cerca-lavoro-ticino/">Cerca lavoro in Ticino</a></nav></main>');
+
+  it.each([
+    ['gives back the served related offers and section links a board without a listing lost', false, 1],
+    ['leaves the list to a board that computed its own, and keeps the section links', true, 0],
+  ])('%s', (_name, hasRelatedOffers, offers) => {
+    seedJob({ slug: 'custode' });
+    document.body.innerHTML = offerPage;
+    const frame = captureStaticPageFrame(rootElement(), job, '/cerca-lavoro-ticino/custode/');
+    // The served offer is on screen first, then the access form takes its place.
+    waiting(frame);
+    act(() => mounted!.render(
+      <StaticPageFrameProvider value={frame}>
+        <div id="job-auth-gate" />
+        <StaticOfferLinks hasRelatedOffers={hasRelatedOffers} />
+      </StaticPageFrameProvider>,
+    ));
+    expect(links('a[href="/cerca-lavoro-ticino/bagnino/"]')).toBe(offers);
+    expect(links('a[href="/cerca-lavoro-ticino/"]')).toBe(1);
+    expect(links('a[href="/articoli-ticino/uno/"]')).toBe(0);
+    expect(document.querySelector('[data-page-loading]')).toBeNull();
+    const gate = document.getElementById('job-auth-gate')!;
+    for (const link of document.querySelectorAll('#root a')) {
+      expect(gate.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
+  it('places the served links after the access form, in both views of the offer', () => {
+    const board = readFileSync(resolve(__dirname, '../components/community/JobBoard.tsx'), 'utf8');
+    const uses = [...board.matchAll(/<StaticOfferLinks /g)].map((match) => match.index);
+    expect(uses).toHaveLength(2);
+    expect(uses[0]).toBeGreaterThan(board.indexOf('id="job-auth-gate"'));
+  });
 
   it('keeps the skeleton on a page that seeds no active offer (expired, removed)', () => {
     document.body.innerHTML = jobPage;

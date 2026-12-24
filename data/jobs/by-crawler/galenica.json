@@ -668,7 +668,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-8523b93da857",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-financial-accountant-w-m-d-bern"
@@ -1108,7 +1107,7 @@
       "slug": "product-customer-specialista-w-m-d-galenica-ag-galenica-bern",
       "slugByLocale": {
         "it": "product-customer-specialista-w-m-d-galenica-ag-galenica-bern",
-        "en": "galenica-galenica-ag-product-customer-specialist-w-m-d-bern",
+        "en": "galenica-galenica-ag-product-customer-specialist-w-m-d-bern-nvikm8",
         "de": "galenica-galenica-ag-product-customer-specialist-w-m-d-bern",
         "fr": "product-customer-specialiste-w-m-d-galenica-ag-galenica-bern"
       },
@@ -1128,10 +1127,17 @@
         ],
         "fr": [
           "galenica-galenica-ag-product-customer-specialist-w-m-d-bern"
+        ],
+        "en": [
+          "galenica-galenica-ag-product-customer-specialist-w-m-d-bern"
+        ],
+        "de": [
+          "galenica-galenica-ag-product-customer-specialist-w-m-d-bern-nvikm8"
         ]
       },
       "previousSlugs": [
-        "galenica-galenica-ag-product-customer-specialist-w-m-d-bern"
+        "galenica-galenica-ag-product-customer-specialist-w-m-d-bern",
+        "galenica-galenica-ag-product-customer-specialist-w-m-d-bern-nvikm8"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5225,7 +5231,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-57924e66d7fc",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-apotheker-apothekerin-als-stellvertretung-w-m-d-zurich"
@@ -5304,7 +5309,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-149fac6c7514",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharma-assistent-pharma-assistentin-w-m-d-ebikon"
@@ -8339,7 +8343,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-e3597255692d",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-langenthal"
@@ -9122,7 +9125,6 @@
         ]
       },
       "firstSeenAt": "2026-04-13T21:44:00.314Z",
-      "needsRetranslation": true,
       "salaryMin": 86500,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -9825,7 +9827,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:38:07.250Z",
-      "needsRetranslation": true,
       "salaryMin": 85000,
       "salaryMax": 119000,
       "currency": "CHF",

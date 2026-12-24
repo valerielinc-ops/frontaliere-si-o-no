@@ -8064,17 +8064,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-spese-sanitarie-rimborsabili': {
-    title: 'Frontaliere: spese sanitarie rimborsabili in Italia e limiti',
-    description: 'Guida pratica alle spese sanitarie rimborsabili in Italia per frontalieri che lavorano in Svizzera. Limiti, procedure e documenti.',
-    keywords: 'frontalieri, ticino, svizzera, italia, spese, sanitarie, rimborsabili, limiti',
-    ogTitle: 'Frontaliere: spese sanitarie rimborsabili Italia e limiti',
-    ogDescription: 'Quali spese sanitarie sostenute in Svizzera sono rimborsabili in Italia per frontalieri, limiti e procedure.',
+    title: 'Spese sanitarie in Svizzera: detrazione e copertura dall’Italia',
+    description: 'Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.',
+    keywords: 'frontalieri, ticino, svizzera, italia, spese, sanitarie, detrazione, assicurazione',
+    ogTitle: 'Spese sanitarie in Svizzera: detrazione e copertura dall’Italia',
+    ogDescription: 'Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.',
     canonicalPath: '/articoli-svizzera/frontaliere-spese-sanitarie-rimborsabili/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere: spese sanitarie rimborsabili in Italia e limiti",
-      "description": "Guida pratica alle spese sanitarie rimborsabili in Italia per frontalieri che lavorano in Svizzera. Limiti, procedure e documenti.",
+      "headline": "Spese sanitarie in Svizzera: detrazione e copertura dall’Italia",
+      "description": "Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -8088,7 +8088,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Documenti sanitari frontalieri tra Svizzera e Italia su una scrivania."
       },
       "datePublished": "2026-06-27T21:23:21+00:00",
-      "dateModified": "2026-06-27T21:23:21+00:00",
+      "dateModified": "2026-12-24T00:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -19110,16 +19110,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-terzo-pilastro-3a-vantaggi-canton-ginevra': {
     title: 'Terzo pilastro 3a: vantaggi per il Canton Ginevra',
-    description: 'La nuova convenzione tra la Svizzera e l\'Italia per i frontalieri prevede la creazione di un regime di imposta unico.',
+    description: 'Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L\'Accordo Italia-Svizzera non riguarda Ginevra.',
     keywords: 'frontalieri, ticino, svizzera, italia, terzo, pilastro, vantaggi, canton',
     ogTitle: 'Terzo pilastro 3a: vantaggi per il Canton Ginevra',
-    ogDescription: 'La nuova convenzione tra la Svizzera e l\'Italia per i frontalieri prevede la creazione di un regime di imposta unico.',
+    ogDescription: 'Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L\'Accordo Italia-Svizzera non riguarda Ginevra.',
     canonicalPath: '/articoli-svizzera/terzo-pilastro-3a-vantaggi-canton-ginevra/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Terzo pilastro 3a: vantaggi per il Canton Ginevra",
-      "description": "La nuova convenzione tra la Svizzera e l'Italia per i frontalieri prevede la creazione di un regime di imposta unico.",
+      "description": "Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L'Accordo Italia-Svizzera non riguarda Ginevra.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -25226,16 +25226,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-premi-cassa-malati-lamal-2026-cantone-bern': {
     title: 'LAMal nel Cantone Berna: guida ai premi e sussidi',
-    description: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa.',
+    description: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia e cambio cassa.',
     keywords: 'frontalieri, ticino, svizzera, italia, lamal, cantone, berna, premi',
     ogTitle: 'Guida ai premi LAMal nel Cantone Berna',
-    ogDescription: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa e sui sussidi disponibili.',
+    ogDescription: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia, cambio cassa e sussidi.',
     canonicalPath: '/articoli-svizzera/premi-cassa-malati-lamal-2026-cantone-bern/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "LAMal nel Cantone Berna: guida ai premi e sussidi",
-      "description": "I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa.",
+      "description": "I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia e cambio cassa.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/premi-cassa-malati-lamal-2026-cantone-bern.webp`,

@@ -2552,18 +2552,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  a: "Saisissez votre salaire brut annuel en CHF, état civil, nombre d'enfants, commune de résidence et type de frontalier (nouveau ou ancien). Le simulateur calcule automatiquement les cotisations suisses (AVS, LPP, AC), l'impôt à la source tessinois, l'IRPEF italienne avec franchise, et affiche le net mensuel en CHF et EUR."
  }
  },
- "Il calcolatore è aggiornato al 2026?": {
+ "Quale tariffa usa il calcolatore?": {
  en: {
- q: "Is the calculator updated for 2026?",
- a: "Yes. Until 31 December 2026 the calculator uses the Ticino 2026 withholding tax tariff; from 1 January 2027 it switches to the 2027 tariff by itself. Contributions (AVS 5.3%, LPP by age group) and IRPEF brackets are those of 2026, and the CHF/EUR exchange rate is updated in real time. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can choose the tax year yourself, 2026 or 2027, with the official tariff."
+ q: "Which tariff does the calculator use?",
+ a: "Until 31 December 2026 the calculator uses the Ticino 2026 withholding tax tariff; from 1 January 2027 it switches to the 2027 tariff by itself. Contributions (AVS 5.3%, LPP by age group) and IRPEF brackets used are those published for 2026; the CHF/EUR exchange rate is updated frequently. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can choose the tax year yourself, 2026 or 2027, with the official tariff."
  },
  de: {
- q: "Ist der Rechner auf dem Stand von 2026?",
- a: "Ja. Bis zum 31. Dezember 2026 verwendet der Rechner den Tessiner Quellensteuertarif 2026; ab dem 1. Januar 2027 wechselt er von selbst zum Tarif 2027. Beiträge (AHV 5,3 %, BVG nach Altersgruppe) und IRPEF-Stufen sind jene von 2026, der Wechselkurs CHF/EUR wird in Echtzeit aktualisiert. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» können Sie das Steuerjahr selbst wählen, 2026 oder 2027, mit dem offiziellen Tarif."
+ q: "Welchen Tarif verwendet der Rechner?",
+ a: "Bis zum 31. Dezember 2026 verwendet der Rechner den Tessiner Quellensteuertarif 2026; ab dem 1. Januar 2027 wechselt er von selbst zum Tarif 2027. Beiträge (AHV 5,3 %, BVG nach Altersgruppe) und die verwendeten IRPEF-Stufen sind die für 2026 veröffentlichten; der Wechselkurs CHF/EUR wird häufig aktualisiert. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» können Sie das Steuerjahr selbst wählen, 2026 oder 2027, mit dem offiziellen Tarif."
  },
  fr: {
- q: "Le calculateur est-il mis à jour pour 2026 ?",
- a: "Oui. Jusqu'au 31 décembre 2026, le calculateur utilise le barème tessinois 2026 de l'impôt à la source ; dès le 1er janvier 2027, il passe de lui-même à celui de 2027. Les cotisations (AVS 5,3 %, LPP par groupe d'âge) et les tranches IRPEF sont celles de 2026, le taux de change CHF/EUR est actualisé en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», vous pouvez choisir vous-même l'année fiscale, 2026 ou 2027, avec le barème officiel."
+ q: "Quel barème utilise le calculateur ?",
+ a: "Jusqu'au 31 décembre 2026, le calculateur utilise le barème tessinois 2026 de l'impôt à la source ; dès le 1er janvier 2027, il passe de lui-même à celui de 2027. Les cotisations (AVS 5,3 %, LPP par groupe d'âge) et les tranches IRPEF utilisées sont celles publiées pour 2026 ; le taux de change CHF/EUR est actualisé fréquemment. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», vous pouvez choisir vous-même l'année fiscale, 2026 ou 2027, avec le barème officiel."
  }
  },
  "Qual è la differenza tra gli strumenti disponibili?": {
