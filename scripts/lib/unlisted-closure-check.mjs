@@ -17,9 +17,11 @@
  *            page that answered 403 is never requested again: the following
  *            runs count it as unknown without reading it.
  *
- * A source whose page cannot show that a vacancy closed (pages kept for good,
- * no notice) turns the check off in its spec:
- * `"closureCheck": { "enabled": false, "reason": "…" }`.
+ * The extension is off by default: without it the merge result stands. A source
+ * turns it on only once it is shown that a closed vacancy can be told on its
+ * page (404/410, a notice, an emptied page), either in its spec
+ * (`"closureCheck": { "enabled": true, "reason": "…" }`) or, without a spec, in
+ * its runner (`closureCheck: true` in the pipeline config).
  *
  * No job outlives UNLISTED_MAX_DAYS outside the listing. A job that the run
  * publishes again under another address is not read: keeping it would show the
@@ -47,17 +49,22 @@ const HOUR_MS = 60 * 60 * 1000;
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 /**
- * `CRAWLER_CLOSURE_CHECK=0` turns the check off (test runs, offline replays);
- * a spec turns it off for its own source (`closureCheck.enabled: false`).
+ * Off unless the source declares it (see the header);
+ * `CRAWLER_CLOSURE_CHECK=0` also turns it off for test runs and offline replays.
+ *
+ * @param {string} companyKey
+ * @param {{ declared?: boolean, env?: Record<string, string|undefined>, specDir?: string }} [options]
+ *   `declared` is the runner's `closureCheck`, for a source without a spec
  */
-export function closureCheckEnabled(companyKey = '', { env = process.env, specDir = SPEC_DIR } = {}) {
+export function closureCheckEnabled(companyKey = '', { declared, env = process.env, specDir = SPEC_DIR } = {}) {
   if (env.CRAWLER_CLOSURE_CHECK === '0') return false;
-  if (!/^[a-z0-9][a-z0-9-]*$/i.test(companyKey)) return true;
+  if (declared === true) return true;
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(companyKey)) return false;
   try {
     const spec = JSON.parse(fs.readFileSync(path.join(specDir, `${companyKey}.json`), 'utf8'));
-    return spec?.closureCheck?.enabled !== false;
+    return spec?.closureCheck?.enabled === true;
   } catch {
-    return true; // no spec file: nothing declared
+    return false; // no spec file: nothing declared
   }
 }
 

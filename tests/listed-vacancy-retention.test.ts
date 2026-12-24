@@ -137,7 +137,7 @@ const job = (n: number, extra: Record<string, unknown> = {}) => ({
 // Already charged one miss, more than the minimum interval ago: the next one retires it.
 const onItsLastMiss = (n: number) => job(n, { crawlerMissStreak: 1, crawlerMissAt: hoursAgo(30) });
 
-async function written(listedVacancyUrls: string[] | undefined) {
+async function written(listedVacancyUrls: string[] | undefined, config: { closureCheck?: boolean } = {}) {
   mocks.readExistingCrawlerJobs.mockReturnValue([job(1), onItsLastMiss(2), onItsLastMiss(3)]);
   await runStandardCrawlerPipeline({
     companyKey: COMPANY_KEY,
@@ -146,6 +146,7 @@ async function written(listedVacancyUrls: string[] | undefined) {
     fetchJobs: async () => Object.assign([job(1, { slug: 'stored-job-1' })], { listedVacancyUrls, discoveredCount: 3 }),
     isCompanyJob: (row: { companyKey?: string }) => row.companyKey === COMPANY_KEY,
     defaultSourceLang: 'de',
+    ...config,
   });
   const [, jobs] = mocks.writeJobsCrawlerSliceVerified.mock.calls.at(-1) as unknown as [string, any[]];
   return jobs;
@@ -192,11 +193,20 @@ describe('a vacancy gone from the listing', () => {
       ? new Response(page, { status: 200 })
       : new Response('', { status: 404 })));
     vi.stubGlobal('fetch', read);
-    const jobs = await written([url(1)]);
+    const jobs = await written([url(1)], { closureCheck: true });
     expect(jobs.map((row) => row.id).sort()).toEqual(['job-1', 'job-2']);
     expect(jobs.find((row) => row.id === 'job-2')).toMatchObject({ slug: 'stored-job-2', url: url(2) });
     expect(jobs.find((row) => row.id === 'job-2')).not.toHaveProperty('crawlerMissStreak');
     expect(read.mock.calls.map(([input]) => String(input)).sort()).toEqual([url(2), url(3)]);
+  });
+
+  it('gets no extension from a source that is not declared', async () => {
+    vi.stubEnv('CRAWLER_CLOSURE_CHECK', '1');
+    const read = vi.fn(async () => new Response('', { status: 200 }));
+    vi.stubGlobal('fetch', read);
+    const jobs = await written([url(1)]);
+    expect(jobs.map((row) => row.id)).toEqual(['job-1']);
+    expect(read).not.toHaveBeenCalled();
   });
 });
 

@@ -149,12 +149,18 @@ describe('keepUnlistedStillOpen', () => {
     expect(withoutClosureState(stored)).not.toHaveProperty('crawlerClosureForbidden');
   });
 
-  it('can be turned off, for a run or for a source that cannot show a closure', () => {
-    expect(closureCheckEnabled('spitex-ch', { env: { CRAWLER_CLOSURE_CHECK: '0' } })).toBe(false);
-    expect(closureCheckEnabled('spitex-ch', { env: {} })).toBe(true);
-    expect(closureCheckEnabled('no-spec-crawler', { env: {} })).toBe(true);
-    for (const key of ['anker-swiss', 'apleona-schweiz-ag', 'seiro']) {
+  it('gives no extension to a source that does not declare it', () => {
+    for (const key of ['no-spec-crawler', 'coop', '', '../x', 'anker-swiss', 'apleona-schweiz-ag', 'seiro']) {
       expect(closureCheckEnabled(key, { env: {} }), key).toBe(false);
     }
+  });
+
+  it('is on for the sources where a closed vacancy is shown, unless a run turns it off', () => {
+    for (const key of ['asanti-ch', 'medimeo', 'medimeo-ch', 'assura-ch']) {
+      expect(closureCheckEnabled(key, { env: {} }), key).toBe(true);
+    }
+    // spitex-ch has no spec: its runner declares it
+    expect(closureCheckEnabled('spitex-ch', { env: {}, declared: true })).toBe(true);
+    expect(closureCheckEnabled('spitex-ch', { env: { CRAWLER_CLOSURE_CHECK: '0' }, declared: true })).toBe(false);
   });
 });

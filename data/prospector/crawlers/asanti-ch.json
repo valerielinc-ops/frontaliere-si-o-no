@@ -30,5 +30,9 @@
       "order": "DESC"
     },
     "pageParam": "page"
+  },
+  "closureCheck": {
+    "enabled": true,
+    "reason": "Un posto chiuso risponde 404 o mostra «listing has expired» senza JobPosting (misura del 24-12)."
   }
 }

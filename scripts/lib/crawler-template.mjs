@@ -686,6 +686,8 @@ export async function verifyUrlNoRedirect(url, options = {}) {
  * @property {string}   [root]              — Project root (default: cwd)
  * @property {string}   [defaultSourceLang] — Fallback source language (default: 'it')
  * @property {Function} [isTrustedDomain]   — (url) => boolean. For URL validation.
+ * @property {boolean}  [closureCheck]       — A closed vacancy can be told on its page: an ad
+ *                                             gone from the listing gets an extension while open.
  * @property {Function} [matchKey]          — Custom URL matching for merge dedup
  * @property {boolean}  [preserveExistingSlugs] — Keep every existing active slug for matched stable IDs
  * @property {(jobs: object[]|undefined|null) => boolean} [validateAuthoritativeSnapshot] — Throws unless the fresh batch proves a complete source snapshot
@@ -1005,6 +1007,7 @@ export async function runStandardCrawlerPipeline(config) {
     authoritativeSnapshotScope = 'all',
     baseCrawlerOpts = {},
     prepareExistingJobs,
+    closureCheck,
   } = config;
 
   if (!companyKey || !companyLabel || !fetchJobs || !isCompanyJob) {
@@ -1511,7 +1514,7 @@ export async function runStandardCrawlerPipeline(config) {
   // A job the merge is about to drop only because the listing no longer has it
   // is read on its own page first (unlisted-closure-check.mjs). A crawler that
   // proved its snapshot complete needs no second opinion.
-  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey)) {
+  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey, { declared: closureCheck })) {
     const unlisted = await keepUnlistedStillOpen({
       stored: listing.mergeable,
       fresh: sourceBodyJobs,
